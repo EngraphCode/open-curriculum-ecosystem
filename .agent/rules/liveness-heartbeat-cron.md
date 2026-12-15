@@ -145,8 +145,8 @@ Run a 4-minute-cadence loop that emits a heartbeat event each cycle.
 **A claim-holding seat's loop bumps BOTH liveness surfaces every tick**:
 the comms heartbeat event AND the claims registry
 (`claims heartbeat --active <path> --claim-id <id> …`), on EVERY estate's
-registry the seat holds a claim in: a heartbeat-tagged send to a second
-estate's stream needs a claim on that estate's registry too, and after each
+registry the seat holds a claim in: a heartbeat-tagged send to another
+Practice repo's stream needs a claim on that repo's registry too, and after each
 re-arm the seat reads `heartbeat_at` back on both (2026-09-28: a Director's
 pulse lapsed two hours when its scratchpad script vanished, unnoticed
 because nothing read the registry back). The two are
@@ -263,7 +263,7 @@ failure instance from the 2026-06-11 team window:
   owner-transport-holds (worked instance: the third detached-heartbeat
   variant in one day, 2026-06-10; owner-approved 2026-06-11). A long
   owner-held turn can outlast the seat's monitors, the heartbeat among
-  them: in three seat reports across both estates (2026-09-24 to
+  them: in three seat reports (2026-09-24 to
   2026-09-29) a seat read dark on the peer-liveness poll after its
   monitors expired inside an owner card or a plan-approval turn, one of
   sixteen hours. On leaving such a turn the seat re-arms first and reads

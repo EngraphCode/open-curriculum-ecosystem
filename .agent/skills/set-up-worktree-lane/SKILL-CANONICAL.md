@@ -97,7 +97,7 @@ detected ChatGPT Work cloud session, step 0 replaces it completely.
 
 The identity lives once in the clone's shared local config and every worktree
 inherits it. The estate's committer identity rule sets who is author and who
-is committer, on the owner's word in each estate (OCE, 2026-08-04: "we need
+is committer, on the owner's word (OCE, 2026-08-04: "we need
 to tell Vercel on whose authority this work was done"; "keep the bot identity
 locally shared, not in version control": the team bot the clone's merge-bot
 config names is the committer and the push transport, and the human on whose
@@ -178,7 +178,7 @@ vintage stays honest.
 Issue `EnterWorktree` with the path. The platform prompts the human only for a path
 outside `.claude/worktrees/` ([Claude Code worktrees documentation](https://code.claude.com/docs/en/worktrees),
 since v2.1.206), so a lane cut at step 1 enters without a prompt whether or not the
-owner is at the keyboard. The one worktree the tool cannot enter is a SIBLING
+owner is at the keyboard. The one worktree the tool cannot enter is ANOTHER
 repository's (it enters worktrees of the session's own repository alone): operate that
 one non-resident from the principal (`git -C <path>` for git, the platform's
 file-editing tool on absolute paths for edits, one plain command per call — not

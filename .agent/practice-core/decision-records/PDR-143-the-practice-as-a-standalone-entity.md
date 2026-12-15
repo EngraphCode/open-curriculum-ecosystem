@@ -7,8 +7,8 @@ pdr_kind: governance
 **Status**: Accepted (the owner's direction, stated 2026-10-02 and recorded verbatim below, is
 standing; the definition in §Decision was ratified by the owner on 2026-10-04 as the canonical
 definition of the Practice, by card answer to the Director seat Crucible binds Slag, "Ratify as
-canonical"; the Amendment Log entry of that date carries the ratified text and the review that
-is its evidence)
+canonical"; the Amendment Log entry of that date carries the ratified text, the review it rests
+on and the owner's words on each placement)
 **Date**: 2026-10-02
 **Related**: [PDR-142](PDR-142-the-best-of-each-practice.md) (the exchange that defines excellent;
 its §Two axes names the scopes this record uses, and its §Boundaries reserves the package's shape
@@ -33,16 +33,13 @@ falsifier).
 
 ### The owner's words
 
-2026-10-02, verbatim, given in the second estate's session:
+2026-10-02, verbatim:
 
 > "The Practice will be extracted as a standalone entity from both repos, but what that means has
 > not yet been defined; it must preserve the ability to learn, but it is not clear how once it
 > becomes a centralised thing with a single canonical definition, and it is not clear what is the
 > separate, installable Practice, what is the Practice installed in the context of a specific
 > repo, and what belongs in the repos that the installed Practice supports."
-
-And of the second estate, the same day: it "is thinner, but still real, this is my professional
-identity repo and does genuinely matter in its own right."
 
 Earlier owner words this record stands on, carried by PDR-142: "Once the Practice contains the
 best of both it will be extracted into an installable entity" (2026-09-25); "nothing is delayed
@@ -63,13 +60,10 @@ where fully portable, and then evolve apart in each repository with no mechanism
 same. Learning crosses between instances by exchange: transformation (a Core taken up at a pin)
 and conjugation (two live seats repairing each other's drift).
 
-### What two instances showed
+### What the copied code showed
 
-The two instances were measured on 2026-10-02; the counts are in each estate's Practice inventory
-report of that date, which the delivery node `practice-parity-for-extraction` names.
-
-Code travelled between the estates in those lanes as copied bytes under the Director's ruling on
-shared changes (three changes carried by seven pull requests, one seat, one day; an observation,
+Code was carried as copied bytes under the Director's ruling on shared changes (three changes
+carried by seven pull requests, one seat, one day; an observation,
 not a class), while PDR-142 §How each kind travels says code does not travel by copy and the
 receiver authors. PDR-142's clause governs the reading, and none of the seven landings declared
 the copy in its integrating commit as PDR-125 clause 7 asks. This record is that declaration:
@@ -228,13 +222,13 @@ record's amendment log or in a record of its own.
   words, ends: a host whose context does not fit the canonical text has a parameter missing or an
   extension to add.
 - PDR-007's Core-package contract grows to the entity's content.
-- The twin lane ends for code and for shared text: a change lands once in the entity and reaches
-  each repository by its bump. Until the entity exists, PDR-142 governs.
+- Copying between repositories ends for code and for shared text: a change lands once in the
+  entity and reaches each repository by its bump. Until the entity exists, PDR-142 governs.
 - The exchange's concept-level comparison becomes the promotion review.
 
 ## Prediction and falsifiers
 
-Prediction: with the definition applied, the shared paths of the two estates reach zero differing
+Prediction: with the definition applied, the shared paths of every installation reach zero differing
 files at the first install, and a Practice-wide claim distilled in either repository reaches the
 entity within one lane's time.
 
@@ -254,17 +248,15 @@ Falsifiers, each reopening the clause it names with the owner:
 
 ## Provenance
 
-The owner's words of 2026-10-02, given in the second estate's session to the implementer seat
+The owner's words of 2026-10-02, given to the implementer seat
 Crucible binds Slag, who authored this record after reflecting with the Practice's cognition
 skills on an analysis first given in conversation, and revised it on two reviews before it was
 committed. Corrections made in the reflection and the reviews: the route for code was already the
 owner's choice in PDR-142, not an open question; the scopes are the owner's axis, not a seat's
-layers; the first draft sized every two-estate lane against the extraction, which the owner's
-ratified word in PDR-142 forbids, and the clause is gone; the first draft claimed the whole
-phenotype was already the same bytes in both estates, and the measurement above replaced the
-claim; the first draft moved distillation to the entity, against PDR-119 and this record's own §1.
-Numbering allotted from the lineage, where both estates' sets ended at PDR-142. Lands as the same
-bytes in both estates.
+layers; the first draft sized every lane against the extraction, which the owner's
+ratified word in PDR-142 forbids, and the clause is gone; the first draft moved distillation to
+the entity, against PDR-119 and this record's own §1. Numbering allotted from the lineage, whose
+set ended at PDR-142.
 
 ## Amendment Log
 
@@ -280,10 +272,9 @@ already follow") and the per-revision cost ("A committed render costs a diff in 
 at every revision of the entity; the check is what keeps that diff a render and never an edit").
 
 **Decision.** The three passages leave this record and are held verbatim, host-side, in the delivery
-node of the two estates that made this decision (`practice-parity-for-extraction`, §Inputs) until
+node `practice-parity-for-extraction` (§Inputs) until
 the extraction's design node takes them; a repository that hydrates this record takes it without
-them, as planning content, and loses nothing it needs to apply the decision. The counts become one
-dated line pointing at the inventory report. The record's status and its
+them, as planning content, and loses nothing it needs to apply the decision. The record's status and its
 decision are unchanged: the direction, the scopes, the membership tests, §3's constraints and its
 installed-in-itself decision, §4's committed and checked render, and §5 stand as written.
 
@@ -293,37 +284,47 @@ passage returns here with this log saying so.
 
 ### 2026-10-04 — the definition ratified as canonical; the family layer added; the owner's words of 2026-10-03
 
-**Context.** Two days of aligning the two estates' Practice instances by bytes ended at the owner's
-word of 2026-10-03, heard first-hand by the Director seat Crucible binds Slag (7b999c), verbatim:
-"there are two estates with one system of development and value provision and contracts and
-authority and so on, and that system currently has divergences that we are trying to resolve."
-And: "There is the Practice in general, the Practice in a context, and the ephemeral state and
-memory and records that the Practice accumulates over time in a context and _learns from_. There
-is the learning loop itself. I don't think we have a definition of what the Practice is." The
-review that followed read both estates side by side from what runs (scripts, hooks, workflows,
+**Context.** The owner's word of 2026-10-03, heard first-hand by the Director seat Crucible binds
+Slag (7b999c), verbatim: "there are two estates with one system of development and value
+provision and contracts and authority and so on, and that system currently has divergences
+that we are trying to resolve." And: "There is the Practice in general, the Practice in a
+context, and the
+ephemeral state and memory and records that the Practice accumulates over time in a context and
+_learns from_. There is the learning loop itself. I don't think we have a definition of what the
+Practice is." The review that followed read the Practice from what runs (scripts, hooks, workflows,
 configuration, the Practice directory, the tooling, the records) and derived the layers from the
 reading; on 2026-10-04 the owner added the family layer ("between the general Practice and a
 contextual instance in a repo, there is the repo tooling family, e.g. Typescript, Python, Rust,
 each family has conventions, for instance I would expect all Typescript family repos to have the
 same package.json scripts, at least for Practice operations, which includes all quality gates")
-and a Python-family instance confirmed it. The review's evidence is each estate's own report
-of that month on the Practice system, an estate record cited here as evidence and never carried
-by this Core.
+and a Python-family instance confirmed it.
 
 **Decision.** The definition in §Decision is the owner's, ratified 2026-10-04 by card answer
 ("Ratify as canonical"); the status reads Accepted. The seven scopes of §1 stand, read as the five
-layers. Six placements the review found are decided with the owner's words recorded in the
-report: patterns are general-layer content and a core part of the memory loop, each to be placed
-in a layer, with their reachability from rules, directives, skills and records the measure of
-their value; the Core changelog is Core text, its two copies merged; the fourteen
-reviewer-invocation rules become one rule and a roster table in every instance; one CI shape
-(the fan-in) per family; the implementation of the Practice's own runtime across families is the
-extraction's first design question, under the direction quoted in §Decision; the family layer's
-falsifier was met. The open question the owner named for another day stands as §3's successor:
-how learning feeds from a repository's operations into its local Practice and then the central
-one.
+layers. Six placements the review found are decided, with the owner's words of 2026-10-04,
+verbatim. Patterns are general-layer content and a core part of the memory loop, each to be
+placed in a layer, with their reachability from rules, directives, skills and records the measure
+of their value: "agreed, patterns are a core part of the memory loop. Although, an observation,
+unless they are linked to from strategy or architecture or rules or some other known source of
+information or process, I am not sure if they are providing value, and I am not sure how best to
+improve their ability to provide value. Patterns likely fall into the same layers as the
+Practice, some will always apply, some are tooling family, some may be specific to a repo". The
+Core changelog is Core text, handled under the owner's word: "I don't mind what happens to the
+changelog, if you think we have redundant information without the redundancy being valuable then
+please handle it." The fourteen reviewer-invocation rules become one rule and a roster table in
+every instance: "Agreed on turning the 14 rules in to 1 rule and a table". One CI shape (the
+fan-in) per family: "Agreed." The implementation of the
+Practice's own runtime across families is the extraction's first design question, under the
+direction quoted in §Decision: "This is a question for the extraction, and I was thinking about
+it, I suspect that there will be general Practice files, markdown, json etc that are universal,
+and then tooling family specific adapters which adhere to strict and comprehensive universal
+contracts and schemas." The family layer's falsifier was met: "Agreed." The open question the
+owner named for another day stands as §3's successor, how learning feeds from a repository's
+operations into its local Practice and then the central one: "There is also the open question of
+how we feed learning from the repo operations back into the local Practice and then the central
+Practice, but those are questions for another day, important questions."
 
-**Falsifier.** A mechanism both estates rely on that fits no layer or two, found by a seat
+**Falsifier.** A mechanism the Practice relies on that fits no layer or two, found by a seat
 applying the definition and not placed by a decision within the next review; or a repository of
 a family whose Practice-operation scripts the family's contract cannot name. One such instance
 reopens this entry with the owner, and this log says so.

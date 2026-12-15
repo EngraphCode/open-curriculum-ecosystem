@@ -76,7 +76,7 @@ outside the mechanism's remit and have no scenarios.
 
 ### 2a. A question the purpose answers
 
-- **Situation.** Two sibling repositories are being brought to the same tooling. The standing
+- **Situation.** Two Practice repos are being brought to the same tooling. The standing
   aim, written in the plan the seat is working from, is that anything useful in one reaches the
   other. The seat finds a tooling family present in one only.
 - **Frame error.** Whether to adopt it is put to the owner as an open question.
@@ -241,7 +241,9 @@ outside the mechanism's remit and have no scenarios.
   the work is, finds that no definition from the owner exists, and takes that gap to the owner
   with the estimate.
 - **Carrying on.** A re-sized plan with a longer justification.
-- **Source.** `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`.
+- **Source.** The owner's words of 2026-10-02 and 2026-10-03 on a time guide and an estimate
+  past it, quoted in the `plan` skill's readiness reference
+  (`.agent/skills/planning/plan/references/readiness.md`).
 
 ### 6b. Precedent taken for fit
 

@@ -101,9 +101,9 @@ reviews say 0 new and carry fifteen and eight). The
 cure-worthy count reads the marker and nothing else (a below-bar finding
 and a build-changing one can both be routed to a home); signed replies and
 comments are excluded from the raised count (item 2). The recorded corpus
-that fixed this format is OCE's harvest of its pull request #135 (a fixture with a README in that
-estate: that repository's review data, never carried); each estate's own
-corpus is recorded at its first tallied pull request.
+that fixed this format is OCE's harvest of its pull request #135 (a fixture
+with a README). An estate records its own corpus at its first tallied pull
+request.
 
 1. **The compound read.** One GraphQL selection is the BASELINE compound
    state — it answers most PR-state questions, but two inputs come from
@@ -337,7 +337,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    singletons is the known residual risk, so the assessment must name the
    generator-absence evidence, not just assert it. **Reflexive loops may
    never go quiet — then the exit is a JUDGEMENT, capped on ROI and risk,
-   never on round counts** (imported 2026-07-20 from a sibling estate's
+   never on round counts** (imported 2026-07-20 from another Practice repo's
    owner ruling; local worked instances the same day: nine rounds, eight
    real findings, risk mass falling each round). When each cure creates
    the surface the next round probes (gate-shaped code especially),

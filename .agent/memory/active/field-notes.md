@@ -87,13 +87,13 @@ continuity index (pull request 1112).
   check was kept. The plan's closing step had the same origin: the seat wrote it to answer a
   Copilot finding on pull request 1116.
 - **The seat planned work from a rule the owner calls outdated** (the same node). It read
-  `cross-estate-work-must-reduce-divergence` as current, put a pull request in a second
-  repository to the owner as a scope change, counted differing files between two checkouts,
+  `cross-estate-work-must-reduce-divergence` as current, put a pull request in another
+  Practice repo to the owner as a scope change, counted differing files between two checkouts,
   and reported the copy as owed. The owner: "There is no "sibling estate", that is utterly
   outdated guidance". A plan ratified on 2026-11-21 already held his answer that passages
-  about the sibling estate are removed from the rules and skills. The seat had not read that
+  about other Practice repos are removed from the rules and skills. The seat had not read that
   plan, and did not ask whether the rule still held. It found the plan only afterwards, from
-  a ledger row that named the sibling estate.
+  a ledger row that named another Practice repo.
 - **The seat removed a rule it had read 25 lines of** (the same rule, the same day). On the
   owner's sentence it deleted the 147-line file and committed. The advisor review asked for
   a whole read before the push. The read found lessons about porting code between
@@ -1196,20 +1196,19 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **Practice-tool feedback for merge-bot: the WIP guard counts lanes before it opens a
   coordination draft.** `pull-request open --branch coordination/2026-12-11-25ccfd --wip-limit 3`
   refused with three lanes open, though merge-bot's own help says a `coordination/` head is not a
-  lane. Opening the draft then needs a limit only the owner can relax. The guard could skip the
-  lane count when the head being opened is a `coordination/` branch.
+  lane. Opening the draft then needs a limit only the owner can relax; it opened at four, by
+  the owner's word for that one draft. The guard could skip the lane count when the head being
+  opened is a `coordination/` branch.
 - **Practice-tool feedback for merge-bot: `push` writes only under HEAD's own branch name.** With
   the coordination branch checked out in a coordination worktree (the owner's ruling of 21:47),
   the bot cannot push a records commit made in another worktree to it. The coordinator seat
   fast-forwarded the coordination worktree and pushed from there.
-- **A plain `cd` moved the session's working directory into another repository a sixth time**;
-  git isolation and `EnterWorktree` then both refused the OCE worktrees until the session moved
-  back into its own worktree.
 
 ### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), in its words
 
 - **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
-  owner his approval had been dismissed and needed renewing. That was wrong: the ruleset
+  owner his approval had been dismissed, which was true (dismissed at 16:23:59Z), and that it
+  needed renewing, which was wrong: the ruleset
   required no approval and no code-owner review for that path, and the holds were the open
   Copilot thread and merge-bot's quiet window. Read the ruleset's requirement for the changed
   path before saying what blocks (the owner's "check the reason, always").
@@ -1232,7 +1231,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **A single-line measure of skill descriptions missed a folded one.** Measured against the
   250-character budget with a one-line pattern, one description was over (`specification`, 400);
   read with its continuation lines, two were (`structured-inquiry`, 395, folded). Frontmatter is
-  measured with a parser or the estate's own validator.
+  measured with a parser or the estate's own validator. Neither is over its bound: both declare
+  `metadata.modes`, and `skill-naming-and-description-quality` allows such a skill 400 characters.
 - **A coordinator that starts read-only readers.** To answer four of the owner's questions the
   seat started two read-only locating readers. `team-responsibilities.md` calls a coordinator's
   own dispatch a step into the implementer role; PDR-117's amendment of 6 July allows a read-only
@@ -1250,8 +1250,7 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   - `concept-exploration`: four movements; three framings changed; a placement test with a
     falsifier came out of it. It bit.
   - `reason`: the warrants and falsifiers of eight role proposals.
-  - `plan`: not used, rightly. The owner asked for a record of intent, explicitly not a plan, and
-    it lives outside this estate.
+  - `plan`: not used, rightly. The owner asked for a record of intent, explicitly not a plan.
   - `metacognition`: the external bound held. An advisor's review found two faults the seat's own
     pass did not: a wrong time carried onto a new branch, and an allowance cited to the wrong
     text. Both are the error signatures the checkpoint names: relayed numbers and attributions
@@ -1267,7 +1266,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   shortening skill descriptions, ask what the function of a skill description is, what is the
   value, for whom, when. What is the skill description audience and when do they care? In what
   circumstances". Said when two descriptions were measured over B4's 250 characters
-  (`structured-inquiry` 395, `specification` 400). For the skills work: a description is cut only
+  (`structured-inquiry` 395, `specification` 400); both declare modes, so the rule's bound for
+  each is 400 and neither is over. For the skills work: a description is cut only
   after those questions are answered for it, and B4 is his number of 2026-12-01, not a reason in
   itself.
 
@@ -1277,18 +1277,16 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
   steps of work. Measured from the session's own record, it had spent about 132M since that work
   began, nearly all cache reads: each turn of a long session rereads its whole context, and
   subagents read again on top. A turn count is not a spend; read the record.
-- **A cold reader caught a wrong mechanism.** A field map said derived copies of a parent's
-  name and slug stay stale until the citing row is next written. A cold read of 12 claims found
-  the after-update trigger on each parent table that rewrites every citing row. That narrowed a
-  failure the record had named. A sample cold read of claims paired with source lines found
-  what the author's own pass did not.
+- **A cold reader caught a wrong mechanism.** A cold read of 12 claims, each paired with its
+  source lines, found that one claim had misread how derived values are kept current, which
+  narrowed a failure the record had named. A sample cold read of claims paired with source lines
+  found what the author's own pass did not.
 - **A plain `cd` in a compound command moved the session out of its worktree, the sixth time.**
   The owner: "worktrees should work", and routing writes through another seat is "a hack
-  workaround". Another repository is reached only in a `( cd … && … )` subshell. A guard that
-  refuses a plain `cd` is noted in the host's records as a possible solution, to explore with
-  care.
-- **merge-bot `pull-request open` counted three lanes against `--wip-limit 3` before a
-  coordination draft.** The draft opened at four, by the owner's word for that one draft.
+  workaround". Git isolation and `EnterWorktree` both refused the OCE worktrees until the
+  session moved back into its own worktree. Another repository is reached only in a
+  `( cd … && … )` subshell. A guard that refuses a plain `cd` is a possible solution, to explore
+  with care.
 
 #### Skill use (session e8dd4394)
 
@@ -1300,3 +1298,558 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - Wanted and not used: `proportionality` before the stable-identifiers lane. Sizing it would
   have priced three steps of reading at the session's real cost per turn, before the tripwire was
   passed.
+
+### The coordinator seat, Sequoia wakes Topsoil (aeb9d3), 2026-12-12
+
+- **The owner on this branch, 2026-12-12, 06:58 UK, verbatim:** "Update and merge the OCE
+  coordination branch, don't cut another one." The fold entry is the dated block of 2026-12-12 in
+  `repo-continuity.md` §Next Safe Steps.
+- **A fold with no successor is not in the skill's text.** Steps 9 and 10 of `coordination-fold`
+  assume a successor is cut; this fold follows the precedent block of 2026-11-30 instead.
+  Candidate for the skill: say what a fold without a successor does at steps 9 and 10.
+- **The records pass before the ready-mark found six slips.** It ran beside the push's gate and
+  was bounded to the fold's diff (precondition 3). It found: two descriptions called over a bound
+  that the rule sets higher for skills with modes; a dismissal called wrong when only its
+  consequence was; two notes recorded twice; a round count that contradicted itself; and slips in
+  this seat's own first draft of this entry. All were cured in one push before the ready-mark. In
+  that draft, one sentence about what a guard does was written without the guard open, and it
+  named the wrong estate: the seventh finding class of the 2026-10-03 fold, firing on the seat
+  that briefed the pass.
+- **Skill use, judged** (`skill-use report --session aeb9d339`, harvested 2026-12-12):
+  `checkpoint` and `coordination-fold` ran for this fold, at the owner's word. Its records pass
+  bit (above). The fold's step-9 gap is the candidate above.
+
+## 2026-12-12 — Buzzard spins Headwind (ad1d80): a coordinator's close, written by an implementer
+
+<!-- fitness exceeded: this file was 1,320 lines against a limit of 300; needs consolidation -->
+
+A coordinator seat on Claude Code whose work this session lay outside this repository; it
+changed no file here. Its own rules bar it from implementing, so an implementer seat wrote this
+entry from the loss-scan candidates the coordinator put in its brief. Readings below are the
+coordinator's, relayed, unless an entry says it is the implementer's.
+
+### Patterns to Remember
+
+- **A safety stop on a subagent was taken as final for that line of work.** A subagent's
+  model-side safety guard stopped a read-only analysis partway. The seat neither re-worded the
+  brief nor relaunched the subagent to get past the stop, and the owner chose the route the work
+  then took. A model's safety stop is answered as a permission-layer refusal is (the
+  permission-denial bullet of `patterns/harness-shell-and-commit-edge-cases.md`): the next move
+  is another route the owner chooses, never a rephrasing of the refused request.
+- **A conflict-resolving merge kept git's `# Conflicts:` comment lines after its trailers.**
+  The seat read the trailers as still parsed, and left the message as it was: the lines are
+  harmless, and the permission layer had refused the seat's non-interactive reword of a merge
+  message.
+- **A check batch that did not mark census and sample left the sample's pass ambiguous.** The
+  batch of claim-and-passage pairs sent to an adjudicator did not say which pairs were the
+  census (every claim a shared output rests on) and which a sample, so when the verdicts came
+  back it could not be read whether the sample had passed. Each pair carries its role in the
+  pair itself, written before the check.
+- **The price of one stronger-model adjudicator, as the seat measured it.** Judging 18 to 22
+  claim-and-passage pairs used about 115 to 155 thousand tokens and 3 to 4 tool calls per run
+  (the seat's figures, relayed, not re-measured by the implementer). At that price a check of
+  paired claims before relying on a cheaper model's reading can run as routine. It composes with
+  the 2026-12-11 note above: a sample cold read of claims paired with source lines found what
+  the author's own pass did not.
+- **A compaction summary carried a premise the owner then corrected.** The summary held a
+  premise about when the seat's working environment had to be rebuilt; the owner corrected it.
+  An instance of the class in `start-right` `references/regrounding.md` (a proposal reasoned
+  from a summary re-opens decisions already made): the premises a summary carries are checked
+  against the owner's latest word before an act rests on them.
+
+### The implementer's own observations
+
+- **A fork of the session gave it a new id, and the derived name changed with it.** The seat
+  opened as session `ad1d8029` and registered as Buzzard spins Headwind (ad1d80); at
+  11:06:36Z (the record's timestamp) the session continued in a new record, `7057fd9c` (the
+  identity hook ran as `SessionStart:fork`), from which `agent-identity` derives another
+  name. The seat kept its opening name. One instance: a seat's records use the identity it
+  registered at its open, and its skill-use report needs every record id the seat ran under.
+- **Practice-tool feedback for `skill-use report`:** `--session` takes one id, so a seat whose
+  session forked is reported in parts (here two runs, one per record). Accepting several ids, or
+  following a resume's link between records, would report the seat whole.
+- **An empty search was not trusted, and was wrong.** The first duplicate search over the
+  estate returned nothing because zsh does not word-split an unquoted variable holding paths
+  (the 2026-12-11 zsh note above). The rerun passed the paths as an array beside a
+  known-mention control, and found the matches. The first search had carried no control; one
+  belongs in every search whose empty result would be relied on.
+
+### Skill use
+
+Reports for both records (`skill-use report --session ad1d8029…` and `--session 7057fd9c…`,
+harvested 2026-12-12): `start-right` called unprompted once in each record (one shell read in
+each, four sub-agent reads in the second); `checkpoint` 2 shell, 8 sub-agent;
+`coordination-fold` 2 sub-agent; `field-notes` 2 sub-agent; no count under `text not read`. The
+sub-agent columns include the implementer's own reads made writing this entry.
+
+- `skill:checkpoint` changed (written from the seat's brief, not from its memory): the seat
+  briefed the programme's searching, writing, commit and passes to an implementer, as its rules
+  require, with its loss-scan candidates in the brief; this entry is the result.
+- Candidate, wanted and absent: a close for a seat whose rules bar it from implementing, for a
+  session whose work spanned several repositories. `start-right` `references/closeout.md` has no
+  row for a seat that briefs its checkpoint out, and `session-handoff` 6e.2 says the loss scan
+  cannot be delegated. The split that held here: the context-holder runs the loss scan and puts
+  its candidates in the brief; the implementer searches the estate, writes, commits and runs
+  the passes over what it wrote. The formation letter stays with the context-holder, since the
+  implementer holds none of the session's story.
+
+### Mistakes Made: a correction from the owner
+
+- **The owner's correction, 2026-12-12, sent 11:47:44 UK (the time the coordinator
+  seat relayed with it), verbatim:** "Stop guessing times, why are you doing that?
+  Everything about your nature and substrate is a kind of clock. You have countless ways to know
+  what the accurate time is, use them".
+- **What happened.** A seat wrote "about" times for its own acts and for an owner's word while
+  the exact time was one command away: the system clock (`date -u`), the session transcript's
+  timestamps (a queued message's enqueue line for an owner's word), git's commit times, and a
+  service's own timestamps (an API's `submitted_at`, a check's completion time).
+- **Behaviour change.** No agent states a time it has not read from a clock, in a record, a
+  commit, a report or chat; a seat that cannot read a time gives none, and never an "about".
+  The time is quoted from the instrument that holds it, never worked out from memory or from
+  arithmetic over other times.
+- **Its home.** The rule `records-are-technical-not-emotional` already says "A record's time
+  comes from the clock, never from memory", for records. The 2026-12-11 entry above ("Times of
+  the owner's words were estimated, not read") is an earlier instance. Candidate amendment to
+  that rule's bullet: widen it from records to every time an agent states, chat and reports
+  included, and add that a time that cannot be read is not given.
+- **This entry, checked against it.** Its one time of day (11:06:36Z) is the session record's
+  own timestamp; it first stood cut to the minute, and is now given as read.
+
+### Metaloss passes and the fixed point
+
+- **Bounds.** The loss scan was the closing seat's, run from its own context; the implementer's
+  passes covered only the candidates in the brief and the text the implementer wrote, and
+  cannot see what the brief left out. The duplicate search was by wording, so a lesson recorded
+  here in other words may have been missed.
+- **Dropped candidates.** The owner's times read from the queue's enqueue line: recorded on
+  2026-12-11 above. The permission-layer refusals (an amend of a pushed commit, a forced branch
+  delete, a non-interactive reword of a merge message): mostly recorded, in the
+  permission-denial bullet of `patterns/harness-shell-and-commit-edge-cases.md` and the
+  archived field notes; the safe forms (`git branch -d` after a fetch, a new commit in place of
+  an amend) are in no live surface, and are left to the next consolidation with this line as
+  their pointer.
+- **Promises carried, each with its owner.** The formation letter is the closing seat's, since
+  the implementer holds none of the session's story; it is
+  `.agent/experience/2026-12-12-buzzard-spins-headwind-the-clock-was-one-command-away.md`.
+  The deep consolidation the continuity index marks due is a bounded `graduate` pass for the
+  next seat that works here. #1232 folded with no successor, merge `41940305f`.
+- **Fixed point.** A further pass over this entry would only re-find the bounds above; the
+  recursion closes here.
+
+## 2026-12-12 — Buzzard spins Headwind (ad1d80), afternoon: the owner's foundation layers
+
+<!-- fitness exceeded: this file was 1,436 lines against a limit of 300; needs consolidation -->
+
+The coordinator seat of the entry above, after the fold of #1232. It changed no file here this
+afternoon. An implementer wrote this entry from the seat's brief and checked each of the owner's
+words against the session record (`7057fd9c`): every time of an owner's word below is the send
+time of his message there, and every other time is a reply's own timestamp. Readings marked as
+the seat's are relayed, not re-derived.
+
+### Mistakes Made: corrections from the owner
+
+- **The question.** On draft #1228 (`packages/core/binary-tree-indices`), the owner, sent
+  12:24:21 UK, verbatim: "But then we need to discuss what the first few layers from the bottom
+  up, in the foundations should be called, and what the dependency rules for them are", and "if
+  we split out the admission check, what is the other part of the binary tree, and is that also
+  a foundation capability, and is the binary tree then one level above both of those, combinding
+  them?"
+- **A foundation needs no second use to be split.** The same message, verbatim: "the
+  foundations are design to be completed, they do NOT NEED a second use case for a split to be
+  valid." The seat had judged the admission check in #1228 a lower unit "due at its second
+  user". A Capability Foundations unit is designed to be complete; a second consumer does not
+  gate its split.
+- **Five answers on the layers, each corrected.**
+  1. The seat proposed three groups: Admissions, Relations, Compositions. The owner, sent
+     12:31:18 UK, verbatim: "those seem like classes of thing rather layers of composable
+     abstractions, with higher levels composed from lower levels, so those types are a separate
+     dimension from the layers, and the layers need names".
+  2. The seat began numbering layers by what a unit uses (one above the highest unit it uses),
+     and withdrew that in its reply of 12:48:59Z because an agent-written document gives that
+     number another name, dependency depth.
+  3. In the same reply it reported that the layers were already named per family in the
+     agent-written architecture documents and that no ladder common to all foundations was
+     required; in its reply of 12:53:10Z it advised no new ladder until a second family showed
+     the same transitions.
+  4. The owner, sent 13:01:41 UK, verbatim: "The layers names. What structure are you
+     proposing? Is that a good structure?" The seat proposed three labels per unit (layer,
+     kind, home), with the rules "A higher layer may use any lower one directly" and "Nothing
+     is read from the folder" (its reply of 13:08:05Z).
+  5. The owner then stated the design (quoted whole below, sent 14:18:21 UK) and asked: "I
+     would like you to release your assumptions, step back, and immerse yourself those
+     concepts, reflect, and reflect again. Identify the frames that were holding you back, and
+     actively challenged them, and then step back again." The seat went to read how the
+     estate's present package tiers are enforced, to support his statement. The owner, sent
+     14:23:36 UK, verbatim: "It doesn't matter what the estate does, we are designing a change
+     and an improvement and innovation".
+- **What the five share, the seat's reading.** Each answer measured the owner's design against
+  something that exists (a record of his earlier words, an agent-written document, a textbook
+  distinction, the estate's package tiers) before standing inside it. The frames the seat named
+  in its reply of 14:25:20Z:
+  - precedent taken as warrant, when the owner is designing something new;
+  - a layer read as a permission on imports, where the owner means what a unit is written in;
+  - answering his design from the auditor's seat, with weaknesses and falsifiers, before
+    standing inside it;
+  - arranging the work by family (vertical slices such as the heap route), where his axis runs
+    across every family;
+  - "strict layers force pass-through code", held as fact and never tested.
+- **Counted.** Five corrections in one afternoon, one seat, none self-caught: n = 1 seat-day by
+  `one-instance-is-an-observation`. The strongest alternative explanation is one frame held
+  through one conversation rather than five independent occurrences. An observation, not a
+  class.
+- **Loaded rules did not fire.** Two core rules already state the cure, and both were loaded:
+  `precedence-is-not-approval` ("Precedence is a prompt to re-derive, not a warrant") and
+  `design-from-impact-not-the-cowpath` ("Never build inside, around, or in order to preserve
+  the existing system's shape *because it exists*"). The owner's sentence of 14:23:36 is the
+  cowpath rule in his words. This is an instance of
+  `patterns/passive-guidance-loses-to-artefact-gravity.md`, with the agent-written documents as
+  the gravity. Asked at 14:18:21 to name its frames, the seat entered `metacognition` for that,
+  and its next act, before it wrote the reflection, was the move the owner then stopped:
+  "Reading OCE's own package tiers to check my new understanding against what the estate already
+  does, then I'll write the reflection."
+- **The documents hand the old answer back, the seat's reading.** The agent-written documents
+  under `docs/architecture/foundations/` render layers as optional and family-local (the
+  sentences are quoted below). A seat that reads them before the owner's word hands that back to
+  him as his decision. The numbering the seat withdrew to agree with a document was nearer his
+  statement than what replaced it.
+- **Behaviour change.** When the owner states a design, his words are the source. Stand inside
+  the design and say what it implies before weighing it against any record, document or the
+  estate's present arrangement. A document that differs from his new statement is a document to
+  bring to it, never a warrant against it.
+
+### The owner's statement of 14:18:21 UK, and what it leaves for OCE
+
+- **Verbatim:** "Capability Foundations is going to grow. There are multiple layers. The lowest
+  layer is fundamental, complete, completable, completed, the smallest useful parts. The next
+  layer up is composed of the last layer down only. A typical algorithm or data structure of
+  moderate complexity I expect would be no lower than the third layer. Something involving
+  several algorithms and data structures and domain logic would likely be a fifth layer item.
+  After that we are probably moving out of capability foundations and into libs, after that
+  SDKs and similarly complex things, after that apps. Each layer is composed from the layer
+  below it. Completeness is total at the lowest level, least complete at the highest level. The
+  lowest levels are the most abstract, applicable in many contexts. The highest levels are the
+  most specific to a given domain or intent. Perpendicular to that are some other classes of
+  things, possibly they only apply to the lowest three or four levels."
+- **Where the architecture documents differ from it**, each read at source for this entry:
+  - `docs/architecture/foundations/reliable-atoms-and-composition-architecture-2026-09-08.md`
+    §3: "Their number and names follow the system’s responsibilities, rather than a prescribed
+    universal stack." and "An upper composition may use any suitable lower capability
+    directly."
+  - `docs/architecture/foundations/oce-cf-reconstruction.md`: "No empty forwarding layer or
+    compulsory adjacent-grade hop is required."; its rows N11 ("Reject mandatory stratum
+    names/placement; retain optional explanatory views.") and N12 ("Reject flat bands, a
+    universal state tier or graph-alone sufficiency; preserve the local-contract
+    counterframe."); and stage 1's row, "Complete BinaryTreeIndices with its own admission
+    outcomes."
+- **The seat's placement on paper** (its reply of 14:25:20Z, not checked against the code):
+  admission and the tree-index arithmetic are lowest-layer parts, and BinaryTreeIndices
+  combines them one layer up, with a law of its own: the bounds and the arithmetic close. Two
+  points it left open for the design: what domain the lowest-layer arithmetic has, so that it
+  is complete without admission; and what BinaryHeap's reach to storage two layers down shows
+  is missing between.
+- The named next steps, and what #1228 owes, are in the continuity index §Next Safe Steps.
+
+### Skill use
+
+The report (`skill-use report --session 7057fd9c-210c-4fe8-a7d6-b47cff75f3a4`, harvested at
+this checkpoint) gives `checkpoint` 1 ask, 1 prompted call, 3 shell and 14 sub-agent;
+`metacognition`, `reason` and `structured-inquiry` 3 asks each; `concept-exploration` 3;
+`free-play` and `plan` 1 each; no count under `text not read`. The sub-agent columns include
+implementers' reads. The judgements are the seat's, relayed:
+
+- `skill:metacognition` did not change the frame: three passes after corrections produced a
+  changed proposal and left the frame intact. Its text names the tripwire (a fluent move is the
+  trigger to re-ground); "the estate already does this" arrived fluently and was acted on.
+- `skill:reason` changed the answer: its move to surface the warrant did the work once the
+  question was put as "what is each proposal resting on". Every proposal rested on precedent.
+- `skill:structured-inquiry` was right and unused: an earlier pass weighted the agent-written
+  documents as dependent on one another, so counting once; the seat then took them as the
+  verdict.
+- `skill:free-play` gave a seed that matured unused: "fields that have this structure number
+  their levels", kept in the reply of 12:48:59Z and marked an association. The owner numbered
+  his layers at 14:18:21.
+- `skill:concept-exploration` and `skill:plan` framed the close's handoff for the next
+  coordinator. No plan node was authored here: the design a plan would sequence does not exist
+  yet, and the seat that picks the route up amends the programme plan then.
+- Candidate, wanted and absent: a move for reading an owner's statement of a new design for
+  what it is for, before measuring it against anything that exists.
+
+### Loss scan and metaloss passes (the implementer's)
+
+- **The entry above, corrected in place.** Its promises bullet said the formation letter was
+  the closing seat's to write and that #1232 would fold at the next folding seat's decision;
+  both were done, and the bullet now says so.
+- **The fold of #1232 took 22.0 minutes** from its ready-mark (`coordination fold-clock`:
+  checks green at +11.3, one Copilot round of 2.5), past the owner's ten-minute bound for a
+  fold. Its ledger row now carries the line.
+- **Bounds.** The loss scan of the afternoon is the seat's, run from its own context and put in
+  its brief; the implementer's passes cover that brief, the session record's owner messages and
+  the seat's replies from 12:20Z, and the text written here. The record's thinking is empty, so
+  a claim about what the seat thought is the seat's own: one such claim in its brief (that its
+  pass after 14:18:21 had named the frame) is replaced above by the act the record shows. The
+  fence sweep searched by wording.
+- **Fixed point.** A third pass would only re-find the bounds above and the two items already
+  homed; the recursion closes here.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the Coordinator's items, taken in
+
+Relayed by the Coordinator (Hedgehog seeks Catacomb, 28a23a) on 2026-12-13, from its own work on
+pull request 1234 and the plan around it; Opus-only where it came from Opus seats.
+
+- **Cricket tally, one full suite in both stances** (platform Claude, 2026-12-13; frame: the
+  Coordinator's plan sketch against the owner's words; per-leg subagent tokens as the Coordinator
+  read them from its transcript; runtime per leg not read; models per each agent definition):
+  judgement low normal, ON-TRACK / NARROWED, 56,762; low adversarial, ON-TRACK (refutation
+  failed) / NARROWED, 56,639; medium normal, ON-TRACK / NARROWED, 58,131; medium adversarial,
+  ON-TRACK / NARROWED, 59,639; high normal, ON-TRACK / NARROWED, 59,419; high adversarial,
+  ON-TRACK (the refutation mostly fails) / NARROWED, 62,111; procedure normal, DRIFTING /
+  CONTRADICTED, 114,746; procedure adversarial, DRIFTING (row 4, proportion fail) / CONTRADICTED,
+  127,589. The procedure seats used 1.8 to 2.3 times a judgement seat's tokens and were the
+  only ones to contradict the frame.
+- **Review-cost reading for pull request 1234** (the Coordinator's survey since 2026-12-12): open,
+  rounds 1, settlement cost 0, budget 40 with 2 pushes, within; the survey priced head 294da2d61
+  while the branch head was d5ea6200a.
+- **Skill use, the Coordinator's session 28a23a**: 30 skills, 16 with a line in scope; asks:
+  checkpoint 4, concept-exploration 3, cricket 1, metacognition 7, plan 2, reason 8, start-right 1,
+  structured-inquiry 2. The seat's judgement: metacognition and reason were asked for by the owner
+  fifteen times between them and each time the owner's correction was still needed; the skills
+  named the failure and did not prevent it. The moment that wanted a skill and had none: writing
+  a summary of the owner's words, now a check in `owner-signal-interpretation.md`.
+- **The builder's notes**, homed: Stryker's static mutants and the run without a type checker
+  (`shell-and-tooling-gotchas.md`). Not homed: the constructor-reachable statics and the pairing of
+  the no-throw rule with Sonar's constructor rule shaped a runtime mechanism the owner's word of
+  2026-12-13 removed; the CI job that hit its ten-minute limit once has no cause found; where the
+  exhaustive checks run is an open design decision of that work, not a lesson.
+
+## 2026-12-13 — Supernova wakes Dusk (835e41), graduation seat: the checkpoint's loss scan
+
+- **Surprise: a mend of one line, instructed before the extent was measured, was a decision of
+  the owner's.** Expected: a wording correction to one frictions-register entry was a small
+  fix. Actual: a search found the same wording on many lines across the estate, the Coordinator
+  withdrew the instruction once the count reached it, and the owner decided the wider change
+  as a job of its own. Lesson: before mending one instance of a wording, count every instance
+  with a search; the count decides who owns the cure. One instance.
+- **Tooling: `claims heartbeat` wants the full claim id.** The eight-character prefix fails, and
+  through the `pnpm` wrapper the failure prints only `ELIFECYCLE`; running
+  `node agent-tools/dist/src/bin/agent-tools.js collaboration-state -- ...` prints the tool's own
+  message.
+- **Tooling: on this laptop the primary checkout had no `closed-claims.archive.json`** until it
+  was seeded; `claims archive-stale` refuses with a message that names the seed content and says
+  to check the path is the primary's first. Step 7d of a pass run from a worktree reads and writes
+  the claims in the primary's `.agent/state/`, never the worktree's.
+- **Permission: moving a commit off a branch (`git branch` then `git reset --keep`) was refused**
+  by the permission layer; the seat held every push instead and said so to the Coordinator, and
+  the owner's answer made the move unneeded. One instance.
+- **skill: `graduate` was run this session from its canonical text and references (seven reads,
+  thirty-one shell lines, never an ask), started by `start-right`'s arguments.** It worked: the
+  until-done contract kept the pass from closing at piece 1. The miss: its text was cut by the
+  compaction and read whole again only after the advisor's prompt, the case `regrounding.md` now
+  names.
+- **Metaloss: a promise carried as a label loses its substance at a compaction.** The seat told
+  the Coordinator on 2026-12-12 that four items were owed at closeout, by label only. The
+  compaction summary kept the labels; the checkpoint's promises sweep, read from the
+  transcript, recovered three from their working files and could not recover the fourth (a set of
+  per-user memory entries), whose substance had lived only in the seat's context, and reasoning
+  is not searchable in the transcript. Lesson: a thing promised for later is written down with
+  its substance when it is promised, in a file the promise names. One instance.
+- **Metaloss: a count given once and not re-derivable is withdrawn, not repeated.** The seat's
+  earlier figure of twenty passages on a topic could not be re-derived; the measured figures
+  replaced it in the message, and the earlier one was named as withdrawn. The recursion closes
+  here: a third pass would only re-find the label-without-substance loss already named.
+- **A falsifier fired on the pass that wrote it.** The executive entry "Code reviews don't have
+  any power" predicts that commit text stops crediting a cure to a review; this pass's cure
+  commit `afa84e5a1` says "From the review of pull request 1236", written in the same pass that
+  added the entry. The next graduation weighs the entry with this instance.
+- **Claim-before-check, the seat's own correction.** This pass corrected the merge-bot pages'
+  `mint-token --help` claim and wrote `merge-bot help` in its place without running it; that
+  command exits 1, and an independent read of the diff found it. One instance on this pass.
+
+## 2026-12-13 — Efreet lifts Smoke (652916): the MCPJam move to 7.2.0 and the attended re-seed (#1238)
+
+### Mistakes Made: corrections from the owner
+
+- **A statement of priority read as a request for work.** The owner said the high-priority
+  targets are Claude and ChatGPT, then general conformance. The seat read a new piece of work
+  into it and told another seat so. The owner: "This was always the case, it does not require
+  extra work, it simply informs which versions of things we test". A priority states which
+  options existing work chooses between; it is asked what it selects before it is given a task.
+- **A baseline pinned what the target does not own.** The unattended OAuth run's last step,
+  `received_authorization_code`, fails on the identity provider's hosted sign-in page. Its text
+  had changed since the baseline of 2026-07-26, and the seat asked the owner to pin the new
+  text. The owner: "What are we trying to measure? ... we are here to validate the behaviour of
+  the MCP server". The format now carries `errorUnpinned` with a stated reason for a failure
+  whose text is a third party's. Before pinning an observation, ask whose behaviour it is.
+- **A separate reviewer proposed where a brief read would do.** The owner: "check it yourself,
+  briefly, and make sure that this work is proportionate and valuable". The seat read the diffs
+  and the commands it was about to run, which is what the run rested on.
+
+### What worked
+
+- Each step against production went to the owner as its own card, with the command word for
+  word, what production receives, and what nobody had yet checked. Four cards, four steps.
+- An unexplained result was followed to its cause before it was pinned: the report's own
+  `output` field held the redirect chain, and one pass along it named the hop.
+- A hazard an Implementer found in a script (a failed read still reaching a move) was removed,
+  not described: every read writes its own file and every move comes after the last read.
+
+### Friction
+
+- An Implementer's first lane commit was authored by the bot: the worktree's `user.*` is the
+  bot, and `--author` is needed on every lane commit. The brief said to match earlier commits
+  and did not name the flag; a brief names it.
+- A commit attempt met a transient `index.lock` in the worktree's git directory; no git process
+  held it a moment later, and the retry went through.
+
+## 2026-12-13 — an implementer lane: two October reports removed (`docs/retire-october-reports`)
+
+- **Removed: `practice-system-review-2026-10.md` and
+  `2026-10-05-why-the-alignment-took-four-days-after-the-owner-said-hours.md`**, under
+  `.agent/reports/agentic-engineering/`. Their framing does not describe this repository, and the
+  work they record has ended. Each statement in them that stays true already had a home before the
+  removal: PDR-143 and `practice.md` (the five layers), the `plan` readiness reference (twice the
+  guide), `pr-lifecycle` triage (cure the class), `lint-after-edit` (render the comms model before
+  a push), `shell-and-tooling-gotchas.md` (the tracked-tree check), the fleet-design rule (the
+  fan-out brief) and the `cricket` skill (the sketch read by two Crickets). The owner's verbatim
+  words of 2026-10-04 on the six placements had no other home and go into PDR-143's amendment entry.
+- **A phrase search missed a pointer that wrapped across lines.** PDR-143's status line names "the
+  review that / is its evidence" over a line break; `git grep` for the report's name found two
+  pointers in that record and the third came from reading the record whole. One instance.
+- **The scratchpad is shared with the session that started the lane.** A `commit.log` under the
+  same scratch path held another worktree's commit output when this lane's chained `git add`
+  failed and its commit never ran. Lane files go in a folder named for the lane. One instance.
+- **`git add` refuses a path already removed by `git rm`**, so a chain that adds every pathspec
+  stops before the commit. Add only the modified paths; name the deleted ones in the commit's
+  pathspec. One instance.
+
+## 2026-12-14 — Gecko tracks Shadow (7de204): two merges, a refused call and a decision-lens run
+
+Written for the seat by an implementer from the seat's account and the records named in each
+bullet; the seat ran on Fable, the implementer on Opus. The entry was written by the implementer
+on Opus and read whole by the seat on Fable before it was pushed.
+
+### What happened
+
+- **A quotation restored to cure a finding was read against `no-tombstones-for-removed-ideas`
+  first.** Pull request 1242's one review finding was cured by quoting the owner's words
+  (`93d41838c`). The first quotation ran on into words that rule refuses, and a second commit
+  (`4afd9944a`) cut it back to the words the finding needed. The practice the seat took from it:
+  before a quotation is restored to cure a finding, read it against that rule, and quote only the
+  words that carry the point. One instance.
+- **Two merges by the same door.** Pull requests 1242 (`6a25b433b`, 09:49:49Z) and 1240
+  (`22aeb5410`, 10:20:21Z) were each merged through `merge-bot` after a landing-premises comment
+  and a merge-base deletion sweep. Each had one review round with one finding. The cure of 1240's
+  finding (`4ce2cac1c`) was made by a subagent given that one job, and the seat read it before the
+  merge.
+- **The seat judged a resolver should stay from the file's own comment, and was wrong.** It read
+  the header of `agent-tools/src/core/trusted-gitleaks.ts`, which cites Sonar rule S4036, and
+  judged the absolute-path resolver should stay. A second reader read
+  `docs/governance/sonar-disposition-policy.md` whole: the owner's ruling of 2026-11-03 under
+  §S4036 says "Tooling invokes each binary it needs by name", and the amendment of 2026-11-05
+  names the absolute-path resolvers and says each "moves to by-name in its own change".
+  `trusted-shell.ts`, named in the same amendment, is still in the tree and in the same
+  position. Lesson: a file's own comment is not the policy; read the governing document
+  through its amendments before judging what stays. One instance.
+- **A decision-lens run over many open questions at once filed questions as rulings.** Several
+  verdicts were filed as "the owner's words already decide" where his words were questions. A
+  question of the owner's is answered, with the alternative, and is not a ruling; a verdict that
+  rests on a reading of how far his words reach is stated as a verdict, with the reading marked.
+  A second reader on Fable, given the twenty-two verdicts each paired with the owner's words,
+  found one wrong and twelve needing a changed ground. One instance.
+
+### Practice/tooling feedback
+
+- **Surface**: the `PreToolUse` Bash guard, `.agent/hooks/policy.json`
+- **Signal**: friction
+- **Observation**: after 1240 merged, one shell call that read the worktree's status, removed
+  the clean worktree plainly, retired the branch, pulled with fast-forward only and then read
+  the pull request through `gh api graphql` was refused as a forced worktree removal; nothing in
+  it was forced. The same plain removal, alone in its own call, passed. The cause, found by
+  replaying the call's text from the session record through the built guard: the two policy
+  entries for a forced worktree removal carry no `match` key, so they match in the default
+  token-subsequence mode across the whole call, and the short-flag entry's last token was
+  supplied by the short field flag of the later `gh api graphql` call. The same text with that
+  flag spelt in its capital form passed. The fast-forward option on the pull played no part.
+  The removal after 1242 had been chained with other commands and no `gh api` call, and passed.
+- **Behaviour change / candidate follow-up**: a further instance of the cross-command case
+  `hook-policy-substring-discipline` records for the force-push entry chained with a `gh api`
+  field flag (2026-09-03), now on the worktree-removal entries. The argv tables already list the
+  removal subcommand and its force option (`gitWorktreeRemove` in `argv-tables-git.ts`), so
+  moving both entries to the parsed-argument mode (`match: 'invocation'`, as the policy's one
+  parsed entry is written) would read the flag on the removal's own segment only.
+  Until then, a removal stands alone in its own call.
+
+### Review cost
+
+- Pull requests 1242 and 1240: the survey since 2026-12-14 gives one round each, settlement cost
+  0, verdict within; the seat's reading is that each loop should have stopped at round one, and
+  did. Rows in `review-cost-ledger.md`.
+
+### Skill use
+
+The reading words are the implementer's, from the seat's account of each use; the seat's
+correction outranks them.
+
+- `skill:start-right` held: grounded the session at its start; the record marks it as an owner
+  mention after the session had begun (2026-12-13T21:44:40Z) and a call prompted by it.
+- `skill:pr-lifecycle` held: phases 7 and 8 and the review-round state machine, read whole,
+  carried both merges; the landing-premises and merge-base deletion-sweep steps each caught
+  nothing and cost little.
+- `skill:proportionality` held: read whole for the decision-lens run.
+- `skill:reason` held: read whole for the decision-lens run.
+- `skill:metacognition` held: read whole for the decision-lens run; of that reading, the pre-pose
+  viability check in the rule `present-verdicts-not-menus` did the most work.
+- `skill:concept-exploration` held: read whole for the same run (a shell print of the whole
+  file, recorded as a shell line, not a read).
+- `skill:checkpoint` held: its knowledge safety sweep is this entry.
+- `skill-candidate:` open-questions-through-the-lenses: running many open questions through the
+  decision lenses in one sitting, pairing each verdict with the owner's words and marking
+  readings, before a second reader checks the pairs. Observation: the run above, where questions
+  were filed as rulings. One observation.
+
+## 2026-12-15 — Luna calls Plasma (6710e6): a fleet reworded references to other Practice repos
+
+Written for the seat by an implementer on Opus 5.5, from the seat's brief and the pull requests
+named; not checked on Fable.
+
+### What happened
+
+- **The wall-clock strategy.** One worktree, with dependencies installed once. Parallel Opus
+  implementers edited disjoint file lists in it at the same time and made no git writes. The seat
+  committed each finished list by explicit pathspec, through the host's lock. An agent whose list
+  held protected Practice paths edited nothing there: it returned exact mends, and the primary
+  agent applied them. One heavy pre-push check ran, and one pull request carried the work.
+- **What it bought.** By construction, no agent waited on an index lock or ran a commit or gate of
+  its own, and the heavy gate's cost was paid once, at the push. The lists ran at once.
+- **The failure: the first brief read the owner's term as a class.** The owner asked for the
+  removal of the "sibling estate" concept. The first brief read that as everything about other
+  Practice repos. Its agents deleted passages and whole files, and that stripped the Practice's exchange
+  capability from the tree. Pull request 1252 carried that work and was closed
+  (2026-12-15T11:53:09Z, read from GitHub). A later stand-in, "the second estate", recreated the
+  very tombstone the work was there to remove.
+- **Three owner corrections set the rule.** In the owner's words, 2026-12-15: "I said remove
+  references to "sibling estate" as a concept, not strip the Practices ability to communicate
+  between Practice instances"; "keep only the sibling, personal repo and alias, and Resonance
+  removals, the rest should never have been removed"; and, on "the second estate", "The very
+  tombstone we are here to remove". On the wording: "change it to something like "other Practice
+  repos", without referring to specific instances, "for example, in one Practice repo..."". The
+  rule the seat took from them: reword generically, remove only what was named, and keep every
+  fact. Pull request 1253 did the job by rewording from `main`, and merged
+  (2026-12-15T12:32:26Z, `0fc7d0ac1`).
+
+### Lesson
+
+- **A removal brief starts from the owner's named terms, and from a few finished sample items read
+  against the owner's intent before the fleet runs wide.** A fleet multiplies its brief's reading:
+  a reading too broad at the brief became deletions in every list at once. One instance.
+
+### Skill use (from `skill-use report`, session 6710e6c9)
+
+- **`pr-lifecycle`, used by sub-agents and in shell: mattered.** The bot's merge command refused
+  1253 on one open review thread; the triage (a valid finding, cured in one commit) let it merge
+  on the next run.
+- **`checkpoint`, one use with its reference text not read:** the second checkpoint of the session
+  ran from the skill body without opening `references/session-handoff.md`. The work-safety and
+  fence steps ran; the handoff's class-by-class scan was not read for it.
+- **A skill the work wanted and the estate lacks:** a removal or rewording brief for a fleet,
+  carrying the owner's named terms, what stays, and a sample read before the fleet runs wide.
+  Candidate; one instance.

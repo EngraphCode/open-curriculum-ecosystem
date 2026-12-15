@@ -17,17 +17,16 @@ The agent statusline is the estate's always-on glance surface (PDR-111). Today i
 ArcAngel rapid-comms liveness as a single boolean wing derived from filename-substring
 matching — a mechanism with a recorded false-negative class (short-slug channels, dark
 wings) whose structural cure the ARC reference doc has tracked since 2026-06. Castr
-(a sibling Practice estate) built that cure: per-channel identity-coloured feather badges,
+(another Practice repo) built that cure: per-channel identity-coloured feather badges,
 where each channel file records its own colour index and roster, and the statusline
 projects them per tick.
 
 The rapid-comms channel corpus is a shared cross-host surface — castr sessions read the
 same channel files — so its shape is a grammar shared between estates, not a per-consumer
-convention. The adopted feather design's upstream source is
-[castr PR #22](https://github.com/EngraphCode/castr/pull/22) (the feather/ARC estate)
-with [castr PR #29](https://github.com/EngraphCode/castr/pull/29) (gauge relabelling),
-both merged to [`EngraphCode/castr`](https://github.com/EngraphCode/castr) main
-2026-07-20.
+convention. The adopted feather design's upstream source is castr PR #22 (the
+feather/ARC estate) with castr PR #29 (gauge relabelling), both merged to castr's main
+on 2026-07-20; the ARC reference links them under
+[Upstream sources](../../../.agent/reference/arc-rapid-communication.md#upstream-sources).
 
 ## Decision
 

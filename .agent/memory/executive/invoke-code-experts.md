@@ -356,7 +356,19 @@ Brief-construction disciplines (per PDR-015 reviewer authority):
   counts and labels are checked first-hand and its framing is tested against
   the owner's stated intent before the note is acted on or repeated (the
   owner, 2026-11-08: "the sideagent feedback is always to be carefully and
-  critically analysed before being acted on").
+  critically analysed before being acted on"). A reviewer's finding is the same: the
+  owner, 2026-11-30, "Code reviews don't have any power. They are suggestions to be
+  critically analysed and considered, they do not have agency." Its claim is checked on
+  record before a cure is built, and the cure is recorded as the seat's decision, never as
+  the review's doing. Prediction: commit and pull request text stops crediting a cure to a
+  review; falsifier: one more such credit written with this entry loaded.
+- **A cure commit gets the same expert read as the commit it cures, before the merge.** The
+  review request policy does not re-request a review of each tip, so a cure pushed after a
+  round can merge with no reader. Three pull requests merged on tips no reviewer had read
+  after cure commits (2026-12-04); 1205 merged with its cure, records and default-branch merge
+  unread (2026-12-08); on 1222 a reviewer read the cure after the merge and found it rested
+  on an unverified reading of the runner's glob matching (2026-12-10). Prediction: no cure
+  merges unread by an expert; falsifier: a post-merge read finds a defect in an unread cure.
 - **Stop a returned agent in the turn its findings are acted on.** A returned
   in-process agent stays alive until it is stopped.
 
@@ -638,7 +650,7 @@ standing requirement, 2026-06-10):
   the claim is testable); apply true ones. Reply with the verdicts on the PR
   so the adjudication is visible. Verify the flagged findings AND
   adversarially challenge the clean bills — a verification layer scoped to
-  positives leaves false-negatives untouched (a donor estate's ledger
+  positives leaves false-negatives untouched (another Practice repo's ledger
   challenge of ALL mappings, clean ones included, found zero overturns but
   33 real detail-drops the flag-scoped layer missed).
 - **Assess the finding's LENS, not only its cited facts.** A reviewer can be
@@ -714,7 +726,7 @@ standing requirement, 2026-06-10):
 ## This host's reviewers and triggers
 
 The reviewers and triggers this host adds to the general layer above, for this
-host (OCE). The sibling estate's copy of this file carries its own section
+host (OCE). Another Practice repo's copy of this file carries its own section
 here; everything above it is the same text in both. The triggers were carried
 by one `invoke-*` rule per reviewer until the rules collapsed into the one
 reviewer-invocation rule; this section is their home.

@@ -110,7 +110,11 @@ Two majors are held deliberately. A sweep must not cross either, and
   admits (`24.x || 26.x`), so code compiles against the API both have. Enforced by
   the `'@types/node': '^24.x.y'` override in `pnpm-workspace.yaml`, which
   covers workspaces that pull it only as a transitive peer. Lift it when the
-  project drops Node 24.
+  project drops Node 24. Vercel deploys the newest Node major the deployed app's
+  `engines.node` range matches, per deployment (a pull request's preview first,
+  production at the next release build; Vercel's Node versions page, read on 2026-12-06),
+  so that range admitting 26 means
+  production runs 26; the field cannot admit both and prefer the lower.
 
 One version is pinned exactly, and raised only with a proof:
 
@@ -538,7 +542,7 @@ run tests/<name>/` from `agent-tools/`), and read the hook's turbo summary
   reads, landed as its own config change with the classification test as
   the proof.
 
-The rule behind both disciplines, held with the second estate: **a task is
+The rule behind both disciplines, held with another Practice repo: **a task is
 cached only on inputs that cover every file it reads.** Where a task's reads
 can be listed, they are declared and a check fails when the list is wrong.
 The agent-tools end-to-end task declares the hook scripts,
@@ -551,7 +555,7 @@ workspace-config-isolation validator's `turbo-inputs` check refuses a
 read the inputs do not declare, has no check yet and is the one to build.
 Where a task's reads cannot be listed (a spawned process reading root
 surfaces), the task is uncached and its cost is named in the table below;
-the second estate runs its smoke suite that way on every gate.
+that repo runs its smoke suite that way on every gate.
 
 ### Uncached tasks (always run)
 

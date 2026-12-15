@@ -20,16 +20,15 @@ falsifiability discipline the fast lane rides);
 [PDR-100](PDR-100-decision-debt-as-a-first-class-pillar.md)
 (decision-debt and single-instance graduation — unchanged for operational
 lessons). Provenance: imported and
-adapted 2026-07-20 from the sibling Resonance estate's owner-ratified
+adapted 2026-07-20 from another Practice repo's owner-ratified
 two-speed-learning record (a private Practice repo — no public upstream
-URL exists, so the durable citation is the estate name plus the PDR-125
-exchange vehicle; the host-side exchange ticket is named in the host
-changelog, not here, per portability; the
-sequential-identifier collision rule applied — the source estate numbers
+URL exists, so the durable citation is the PDR-125 exchange vehicle; the
+host-side exchange ticket is named in the host changelog, not here, per portability;
+the sequential-identifier collision rule applied — the source repo numbers
 it differently). The originating owner question — "do you have feelings on
 how we approach deeper and longer term learning and enhancement from the
 concepts in these reports and our experiences?" — and its ratification
-occurred in the source estate; adoption here is the exchange's
+occurred in the source repo; adoption here is the exchange's
 graduation-by-adaptation, surfaced for owner review through the normal
 consolidation flow (PDR-104).
 
@@ -112,12 +111,10 @@ the fast lane: if graduations routinely land without prediction lines
 three months after adoption, the obligation has no traction and needs a
 mechanical check or retirement.
 
-**First review, 2026-10-01: retained.** Decided by the curating seat of the
-second two-estate consolidation, on computed evidence. The slow-lane
-falsifier did not fire. Prediction lines stand in rule and skill files in
-both estates. In
-JC.net five slow-lane rows were decided on 2026-10-01 by the owner's cards. In
-OCE the lane held eight rows; none had reached a review date before this one,
+**First review, 2026-10-01: retained.** Decided by the curating seat of
+that day's consolidation, on computed evidence. The slow-lane falsifier did
+not fire. Prediction lines stand in rule and skill files. The lane held eight
+rows; none had reached a review date before this one,
 and this review decided the first two (this record retained; PDR-075
 promoted to Proposed). The fast-lane falsifier falls due three months after adoption, on
 2026-10-20, and is not yet measured as a rate: nobody has counted the
