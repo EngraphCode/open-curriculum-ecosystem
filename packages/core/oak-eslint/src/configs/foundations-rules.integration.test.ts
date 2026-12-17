@@ -129,10 +129,15 @@ describe('neither an ESLint directive nor a compiler comment loosens a rule', ()
 });
 
 describe('a number with no name', () => {
-  const code = 'export function leftOf(index: number): number { return 2 * index + 1; }';
+  const code = 'export function scaled(index: number): number { return 7 * index + 1; }';
 
   it('is refused in source', () => {
     expect(rulesBroken(code, SOURCE_FILE)).toContain('@typescript-eslint/no-magic-numbers');
+  });
+
+  it('is accepted in source when it is a two, which doubling and halving are written with', () => {
+    const doubled = 'export function leftOf(index: number): number { return 2 * index + 1; }';
+    expect(rulesBroken(doubled, SOURCE_FILE)).not.toContain('@typescript-eslint/no-magic-numbers');
   });
 
   it('is accepted in a test, where cases are numbers written where they are used', () => {
