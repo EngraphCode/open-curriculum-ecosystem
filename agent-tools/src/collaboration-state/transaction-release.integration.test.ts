@@ -62,14 +62,15 @@ describe('jsonStateTransactionRunner', () => {
       expect.objectContaining({
         constructor: AggregateError,
         errors: [operationError, releaseError],
+        message: `the state transaction failed and a transaction lock could not be released: ${operationError.message}; ${releaseError.message}`,
       }),
     );
   });
 
   it('releases every other lock when one release fails', async () => {
     const { acquire, released } = recordingAcquirer({
-      '/state/a.json': () => Promise.reject(releaseError),
-      '/state/b.json': () => Promise.resolve(),
+      '/state/a.json': () => Promise.resolve(),
+      '/state/b.json': () => Promise.reject(releaseError),
     });
 
     await expect(
@@ -78,6 +79,6 @@ describe('jsonStateTransactionRunner', () => {
         operation: async () => 7,
       }),
     ).rejects.toThrow(TransactionReleaseError);
-    expect(released).toStrictEqual(['/state/b.json']);
+    expect(released).toStrictEqual(['/state/a.json']);
   });
 });

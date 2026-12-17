@@ -7,6 +7,7 @@ import {
   acquireFileTransactionLock,
   type FileTransactionLockAcquirer,
 } from './transaction-lock.js';
+import { aggregateWithMessages } from './error-messages.js';
 
 const DEFAULT_LOCK_STALE_MS = 30000;
 const DEFAULT_LOCK_ATTEMPTS = 100;
@@ -69,7 +70,7 @@ export function jsonStateTransactionRunner(acquire: FileTransactionLockAcquirer)
     if (releaseError === undefined) {
       throw outcome.error;
     }
-    throw new AggregateError(
+    throw aggregateWithMessages(
       [outcome.error, releaseError],
       'the state transaction failed and a transaction lock could not be released',
     );
@@ -94,7 +95,7 @@ async function releaseLocks(releases: readonly (() => Promise<void>)[]): Promise
     });
   }
   return failures.length > 1
-    ? new AggregateError(failures, 'transaction locks could not be released')
+    ? aggregateWithMessages(failures, 'transaction locks could not be released')
     : failures[0];
 }
 

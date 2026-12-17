@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 
+import { aggregateWithMessages, messageOf } from './error-messages.js';
 import { isErrnoCode } from './errno.js';
 
 /**
@@ -44,7 +45,7 @@ export type FileTransactionLockAcquirer = (input: {
  * out, so on Windows `EPERM` is waited out like `EEXIST`. Outside Windows an
  * `EPERM` from `mkdir` is a real refusal and fails at once. A Windows `EPERM`
  * that never clears is not lost: when the attempts run out, the acquisition
- * error names the last refusal as its cause.
+ * error names the last refusal as its cause and carries its message.
  *
  * `platform` is injected so both readings are provable from any host.
  */
@@ -94,9 +95,10 @@ export function transactionLockAcquirer(host: TransactionLockHost): FileTransact
       await host.wait(Math.min(attempt * 10, 100));
     }
 
-    throw new Error(`could not acquire state transaction for ${input.filePath}`, {
-      cause: lastRefusal,
-    });
+    throw new Error(
+      `could not acquire state transaction for ${input.filePath}: ${messageOf(lastRefusal)}`,
+      { cause: lastRefusal },
+    );
   };
 }
 
@@ -127,7 +129,7 @@ async function tryCreateLock(host: TransactionLockHost, lockDir: string): Promis
     );
   } catch (writeError) {
     await host.removeTree(lockDir).catch((removeError: unknown) => {
-      throw new AggregateError(
+      throw aggregateWithMessages(
         [writeError, removeError],
         `could not write the owner record of ${lockDir}, nor remove it`,
       );
@@ -150,10 +152,11 @@ async function removeStaleLock(
 
 /**
  * When the lock was taken: its owner record's `created_at`, or, with no
- * readable record, its directory's last modification. `undefined` when the
- * lock directory is gone, or is being removed (the refusal the platform
- * reads as held: on Windows, `EPERM` from a directory whose removal is
- * pending), since either way its holder is leaving.
+ * readable record, its directory's last modification. `undefined` when
+ * neither can be read: the directory may be gone or being removed, or its
+ * age unreadable for another reason; the lock is then not judged, and the
+ * acquirer carries on to its next attempt, whose refusal, if the last, is
+ * the cause of the acquisition error.
  */
 async function readLockCreatedAt(
   host: TransactionLockHost,
@@ -163,14 +166,7 @@ async function readLockCreatedAt(
   if (metadata !== undefined) {
     return Date.parse(metadata.created_at);
   }
-  try {
-    return await host.readModifiedTime(lockDir);
-  } catch (error) {
-    if (isErrnoCode(error, 'ENOENT') || host.isHeldRefusal(error)) {
-      return undefined;
-    }
-    throw error;
-  }
+  return host.readModifiedTime(lockDir).catch(() => undefined);
 }
 
 async function readLockMetadata(

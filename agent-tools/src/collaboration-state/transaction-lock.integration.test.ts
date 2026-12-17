@@ -84,7 +84,7 @@ describe('transactionLockAcquirer', () => {
     ).rejects.toBe(eperm);
   });
 
-  it('when every attempt is refused, names the last refusal as the cause', async () => {
+  it('when every attempt is refused, names the last refusal as the cause and in the message', async () => {
     const last = refusal('EPERM');
     const { host } = scriptedHost('win32', [refused('EPERM'), () => Promise.reject(last)]);
 
@@ -92,7 +92,7 @@ describe('transactionLockAcquirer', () => {
       transactionLockAcquirer(host)({ filePath: FILE_PATH, staleMs: STALE_MS, attempts: 2 }),
     ).rejects.toThrow(
       expect.objectContaining({
-        message: `could not acquire state transaction for ${FILE_PATH}`,
+        message: `could not acquire state transaction for ${FILE_PATH}: ${last.message}`,
         cause: last,
       }),
     );
@@ -119,6 +119,61 @@ describe('transactionLockAcquirer', () => {
       transactionLockAcquirer(host)({ filePath: FILE_PATH, staleMs: STALE_MS, attempts: 2 }),
     ).resolves.toEqual(expect.any(Function));
     expect(removed).toStrictEqual([LOCK_DIR]);
+  });
+
+  it('reports the write error and the removal error together when neither the owner record nor the lock directory can be handled', async () => {
+    const writeError = refusal('ENOSPC');
+    const removeError = refusal('EBUSY');
+    const { host } = scriptedHost('linux', [created], {
+      writeText: () => Promise.reject(writeError),
+      removeTree: () => Promise.reject(removeError),
+    });
+
+    await expect(
+      transactionLockAcquirer(host)({ filePath: FILE_PATH, staleMs: STALE_MS, attempts: 1 }),
+    ).rejects.toThrow(
+      expect.objectContaining({
+        constructor: AggregateError,
+        errors: [writeError, removeError],
+        message: `could not write the owner record of ${LOCK_DIR}, nor remove it: ${writeError.message}; ${removeError.message}`,
+      }),
+    );
+  });
+
+  it('ages a lock by its owner record before its directory: an old record is stale', async () => {
+    const { host, removed } = scriptedHost('linux', [refused('EEXIST'), created], {
+      readText: async () => JSON.stringify({ created_at: new Date(0).toISOString() }),
+      readModifiedTime: async () => STALE_MS + 1,
+      now: () => STALE_MS + 1,
+    });
+
+    await expect(
+      transactionLockAcquirer(host)({ filePath: FILE_PATH, staleMs: STALE_MS, attempts: 2 }),
+    ).resolves.toEqual(expect.any(Function));
+    expect(removed).toStrictEqual([LOCK_DIR]);
+  });
+
+  it('ages a lock by its owner record before its directory: a young record is kept', async () => {
+    const { host, removed } = scriptedHost('linux', [refused('EEXIST')], {
+      readText: async () => JSON.stringify({ created_at: new Date(STALE_MS).toISOString() }),
+      readModifiedTime: async () => 0,
+      now: () => STALE_MS + 1,
+    });
+
+    await expect(
+      transactionLockAcquirer(host)({ filePath: FILE_PATH, staleMs: STALE_MS, attempts: 1 }),
+    ).rejects.toThrow(`could not acquire state transaction for ${FILE_PATH}`);
+    expect(removed).toStrictEqual([]);
+  });
+
+  it('carries on to the next attempt when the age of a lock with no owner record cannot be read', async () => {
+    const { host } = scriptedHost('linux', [refused('EEXIST'), created], {
+      readModifiedTime: () => Promise.reject(refusal('EACCES')),
+    });
+
+    await expect(
+      transactionLockAcquirer(host)({ filePath: FILE_PATH, staleMs: STALE_MS, attempts: 2 }),
+    ).resolves.toEqual(expect.any(Function));
   });
 
   it('keeps a lock with no readable owner record while its directory is younger than staleMs', async () => {
