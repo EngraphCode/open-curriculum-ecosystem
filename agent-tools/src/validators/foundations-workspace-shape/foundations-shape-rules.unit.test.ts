@@ -302,8 +302,11 @@ describe('checkShape, the interface', () => {
 });
 
 describe('checkShape, JavaScript', () => {
-  it.each(['lower/a/index.js', 'lower/a/p/a.mjs', 'upper/c/a/a.jsx'])('refuses %s', (file) => {
-    const element = file.startsWith('lower') ? 'lower/a' : 'upper/c/a';
+  it.each([
+    { file: 'lower/a/index.js', element: 'lower/a' },
+    { file: 'lower/a/p/a.mjs', element: 'lower/a' },
+    { file: 'upper/c/a/a.jsx', element: 'upper/c/a' },
+  ])('refuses $file', ({ file, element }) => {
     expect(check(...unit(element), ...unit(`${element}/p`), file)).toStrictEqual([
       {
         rule: INTERFACE,
@@ -341,20 +344,21 @@ describe('checkShape, the name of a folder', () => {
     expect(refused(...unit('lower/a'), ...unit('lower/a/A_part'))).toStrictEqual([]);
   });
 
-  it.each(['lower/An-element', 'lower/an_element', 'lower/1-element', 'upper/a.b/an-element'])(
-    'refuses the folder named in %s',
-    (element) => {
-      const named = element.startsWith('upper') ? 'upper/a.b' : element;
-      expect(check(...unit(element))).toStrictEqual([
-        {
-          rule: PLACE,
-          path: `packages/foundations/${named}`,
-          what: 'has a name that is not lower-case letters, digits and hyphens, opening with a letter.',
-          cure: 'Rename the folder: its name is part of the specifier that an importer writes.',
-        },
-      ]);
-    },
-  );
+  it.each([
+    { element: 'lower/An-element', named: 'lower/An-element' },
+    { element: 'lower/an_element', named: 'lower/an_element' },
+    { element: 'lower/1-element', named: 'lower/1-element' },
+    { element: 'upper/a.b/an-element', named: 'upper/a.b' },
+  ])('refuses the folder named in $element', ({ element, named }) => {
+    expect(check(...unit(element))).toStrictEqual([
+      {
+        rule: PLACE,
+        path: `packages/foundations/${named}`,
+        what: 'has a name that is not lower-case letters, digits and hyphens, opening with a letter.',
+        cure: 'Rename the folder: its name is part of the specifier that an importer writes.',
+      },
+    ]);
+  });
 });
 
 describe('checkShape, the root of a package over its limit', () => {

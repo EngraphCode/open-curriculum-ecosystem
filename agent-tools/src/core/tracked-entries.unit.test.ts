@@ -1,6 +1,7 @@
 /**
  * Proves `parseTrackedEntries` over literal git outputs. The run of git itself
- * goes through the shared runner, which the tests of `repository-paths.ts` cover.
+ * is proved by the smoke `validate-foundations-workspace-shape-cli.smoke.ts`,
+ * which lists the tracked tree through it.
  */
 import { describe, expect, it } from 'vitest';
 
