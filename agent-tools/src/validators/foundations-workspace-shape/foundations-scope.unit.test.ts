@@ -13,6 +13,8 @@ const WORKSPACE = 'pnpm-workspace.yaml';
 const CONFIGURATION = 'packages/foundations/lower/eslint.config.ts';
 const TEST_CONFIGURATION = 'packages/foundations/lower/vitest.config.ts';
 const MUTATION_CONFIGURATION = 'packages/foundations/lower/stryker.config.json';
+const TYPE_CONFIGURATION = 'packages/foundations/lower/tsconfig.json';
+const BUILD_TYPE_CONFIGURATION = 'packages/foundations/lower/tsconfig.build.json';
 const VALIDATOR = 'agent-tools/src/validators/foundations-workspace-shape/a-policy.ts';
 const PLUGIN = 'packages/core/oak-eslint/src/configs/a-config.ts';
 const CRUISER = '.dependency-cruiser.mjs';
@@ -26,6 +28,8 @@ const READ = [
   CONFIGURATION,
   TEST_CONFIGURATION,
   MUTATION_CONFIGURATION,
+  TYPE_CONFIGURATION,
+  BUILD_TYPE_CONFIGURATION,
   VALIDATOR,
   PLUGIN,
   CRUISER,
@@ -42,7 +46,9 @@ const NOT_READ = [
   'packages/foundations/lower/a/eslint.config.ts',
   'packages/foundations/vitest.config.ts',
   'packages/foundations/lower/a/stryker.config.json',
-  'packages/foundations/lower/tsconfig.json',
+  'packages/foundations/tsconfig.json',
+  'packages/foundations/lower/a/tsconfig.build.json',
+  'packages/core/a/tsconfig.json',
   'agent-tools/src/validators/foundations-workspace-shape/a-policy.unit.test.ts',
   'agent-tools/src/validators/code-owner-names/a-policy.ts',
   'packages/core/oak-eslint/README.md',
@@ -79,7 +85,13 @@ describe('gatherTexts', () => {
         readme: README,
         workspace: WORKSPACE,
         manifests: files(['package.json', 'packages/core/a/package.json']),
-        configurations: files([CONFIGURATION, TEST_CONFIGURATION, MUTATION_CONFIGURATION]),
+        configurations: files([
+          CONFIGURATION,
+          TEST_CONFIGURATION,
+          MUTATION_CONFIGURATION,
+          TYPE_CONFIGURATION,
+          BUILD_TYPE_CONFIGURATION,
+        ]),
         sources: files([VALIDATOR, PLUGIN, CRUISER]),
         entries: tracked,
       },

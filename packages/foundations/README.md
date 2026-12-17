@@ -186,10 +186,20 @@ The root pipeline runs every package that holds elements alike, so the validator
 | `build`      | `tsup && tsc --project tsconfig.build.json` |
 | `type-check` | `tsc --project tsconfig.json --noEmit`      |
 | `lint`       | `eslint --max-warnings 0 .`                 |
+| `lint:fix`   | `eslint --max-warnings 0 --fix .`           |
 | `test`       | `vitest run --coverage`                     |
 | `mutate`     | `stryker run`                               |
 
-`vitest.config.ts` is the text of [`parts/vitest.config.ts`](parts/vitest.config.ts), to the byte, so coverage fails under 100% in every package. `stryker.config.json` is tracked and sets `thresholds.break` to 100, so a mutant that survives fails the run. A package that changed any of these would drop a gate and stay green.
+The configurations at the root are each the text of the same file in [`parts`](parts/), to the byte:
+
+- `vitest.config.ts`, so coverage fails under 100% in every package;
+- `stryker.config.json`, so every source file is mutated, and a mutant that survives fails the run;
+- `tsconfig.json`, so every file is type-checked at the strictness of the tier;
+- `tsconfig.build.json`, so the declarations of every interface are emitted.
+
+The `tsup` block of `package.json` holds the settings `parts` has beside its `entry`, so every package is built alike. A package that changed any of these would drop or loosen a gate and stay green.
+
+The validator does not hold three things here, because no one text can: the `tsup` block's `entry`, which names the package's own interfaces (`exports` is held to the elements, "One interface a folder"); the `clean` script, which runs no gate; and the fields of `package.json` that only describe the package, such as `description`, `keywords` and `repository`.
 
 A new package also needs one thing outside its folder that the validator does not read: its block in the root [`knip.config.ts`](../../knip.config.ts), which makes each element's `index.ts` an entry, as the block of `parts` does. Knip reads the package's `tsconfig.json`, which names no build folder, so it cannot map the `exports` into `dist` back to the elements; without the block the elements are entries only through their tests.
 

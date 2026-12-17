@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { checkFoundations, formatFinding, type FoundationsTexts } from './foundations-gate.js';
-import { TEST_CONFIGURATION } from './foundations-pipeline.js';
+import { BUNDLE_SETTINGS, ONE_TEXTS } from './foundations-pipeline-texts.js';
 import { LIMITS } from './foundations-scope.js';
 
 /** The tools are the test's own; the limits are those the validator holds the foundations to. */
@@ -126,6 +126,7 @@ const SCRIPTS = {
   build: 'tsup && tsc --project tsconfig.build.json',
   'type-check': 'tsc --project tsconfig.json --noEmit',
   lint: 'eslint --max-warnings 0 .',
+  'lint:fix': 'eslint --max-warnings 0 --fix .',
   test: 'vitest run --coverage',
   mutate: 'stryker run',
 };
@@ -142,15 +143,15 @@ const A_PACKAGE: FoundationsTexts = {
         ]),
       ),
       scripts: SCRIPTS,
+      tsup: { entry: {}, ...BUNDLE_SETTINGS },
     }),
   ],
   configurations: [
     CONFIGURATION,
-    { path: 'packages/foundations/lower/vitest.config.ts', content: TEST_CONFIGURATION },
-    {
-      path: 'packages/foundations/lower/stryker.config.json',
-      content: JSON.stringify({ thresholds: { break: 100 } }),
-    },
+    ...ONE_TEXTS.map(({ file, text }) => ({
+      path: `packages/foundations/lower/${file}`,
+      content: text,
+    })),
   ],
   workspace: 'packages: [packages/foundations/*]',
   entries: tracked(
@@ -234,7 +235,9 @@ describe('checkFoundations', () => {
       policy: 'how the root pipeline runs a package',
       texts: {
         ...A_PACKAGE,
-        configurations: A_PACKAGE.configurations.filter(({ path }) => !path.endsWith('.json')),
+        configurations: A_PACKAGE.configurations.filter(
+          ({ path }) => !path.endsWith('stryker.config.json'),
+        ),
       },
       finding: {
         rule: 'foundations-one-configuration',

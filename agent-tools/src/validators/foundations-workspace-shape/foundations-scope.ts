@@ -19,7 +19,7 @@ import { LAYERS_PATH, README_PATH, type FoundationsTexts } from './foundations-g
 import { FOUNDATIONS_FOLDER } from './foundations-layers.js';
 import { CONFIGURATION_FILE } from './foundations-one-configuration.js';
 import { WORKSPACE_PATH } from './foundations-overrides.js';
-import { MUTATION_CONFIGURATION_FILE, TEST_CONFIGURATION_FILE } from './foundations-pipeline.js';
+import { ONE_TEXT_FILES } from './foundations-pipeline.js';
 import { type FoundationsTools } from './foundations-tools.js';
 
 /**
@@ -57,11 +57,7 @@ const SOURCE_FOLDERS = [
 const CRUISER_PATH = '.dependency-cruiser.mjs';
 
 /** The configurations read at a package's root. */
-const CONFIGURATION_FILES: ReadonlySet<string> = new Set([
-  CONFIGURATION_FILE,
-  TEST_CONFIGURATION_FILE,
-  MUTATION_CONFIGURATION_FILE,
-]);
+const CONFIGURATION_FILES: ReadonlySet<string> = new Set([CONFIGURATION_FILE, ...ONE_TEXT_FILES]);
 
 /** The texts read one by one; the others are read as many of a kind. */
 const SINGLE_TEXTS: ReadonlySet<string> = new Set([LAYERS_PATH, README_PATH, WORKSPACE_PATH]);
