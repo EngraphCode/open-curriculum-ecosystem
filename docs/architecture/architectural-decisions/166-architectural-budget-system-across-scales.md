@@ -156,14 +156,14 @@ are not acceptable terminal states.
 
 ## Implementation Status
 
-| Surface                       | Status                                                                                                                                                                 | Owner                                                               |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Concept and vocabulary        | Accepted in this ADR                                                                                                                                                   | Architecture doctrine                                               |
-| Directory-cardinality rollout | Blocking validator for the Capability Foundations workspace class, in force (§Amendment 2026-12-16); the estate-wide report-only signal remains an unratified proposal | Reliable Atoms programme (class); architecture doctrine (elsewhere) |
-| Workspace layer matrix        | Queued audit                                                                                                                                                           | Architecture and infrastructure                                     |
-| Visibility layer              | Strategic future plan                                                                                                                                                  | Architecture and infrastructure                                     |
-| Enforcement layer             | Strategic future plan                                                                                                                                                  | Architecture and infrastructure                                     |
-| Quality-gate matrix           | Not changed by this ADR                                                                                                                                                | ADR-121 and build-system docs                                       |
+| Surface                       | Status                                                                                                                                                                 | Owner                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Concept and vocabulary        | Accepted in this ADR                                                                                                                                                   | Architecture doctrine                                                       |
+| Directory-cardinality rollout | Blocking validator for the Capability Foundations workspace class, in force (§Amendment 2026-12-16); the estate-wide report-only signal remains an unratified proposal | Capability Foundations programme (class); architecture doctrine (elsewhere) |
+| Workspace layer matrix        | Queued audit                                                                                                                                                           | Architecture and infrastructure                                             |
+| Visibility layer              | Strategic future plan                                                                                                                                                  | Architecture and infrastructure                                             |
+| Enforcement layer             | Strategic future plan                                                                                                                                                  | Architecture and infrastructure                                             |
+| Quality-gate matrix           | Not changed by this ADR                                                                                                                                                | ADR-121 and build-system docs                                               |
 
 ## Amendment — 2026-09-14 (owner-ruled): class-scoped budgets and the directory scale's instrument
 
@@ -204,12 +204,13 @@ programme-side consequence):
 ## Amendment — 2026-12-16: the class's placement and its validator
 
 The class of the amendment above is named `capability-foundations`, as ADR-230
-names it. Membership stays declared on the manifest (`workspaceClass`). ADR-041
+names it. Membership is declared on the manifest (`workspaceClass`). ADR-041
 places the class's workspaces under `packages/foundations` (its amendment of
 2026-12-16), and the repository validator
 `validate-foundations-workspace-shape`, in `pnpm repo-validators:check`, holds
-that placement and the declaration to each other.
-`packages/foundations/layers.json` names and orders the class's layers. The
+that placement and the declaration to each other. Membership is still the
+declaration: the placement is checked against it, and neither stands without the
+other. `packages/foundations/layers.json` names and orders the class's layers. The
 class's directory budget is in force, held by that validator, and so is its
 package API: each package that holds elements exports them and nothing else, and
 `proofs`, which holds none, is outside that budget.

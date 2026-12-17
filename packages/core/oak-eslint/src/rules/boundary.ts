@@ -146,7 +146,7 @@ export const vendorBoundaryRules = {
  * Apply these to all core packages (src files only)
  */
 export const coreBoundaryRules: Partial<Linter.RulesRecord> = {
-  // Prevent any imports from outside core
+  // Prevent imports from outside core but the foundations' top layer
   'import-x/no-restricted-paths': [
     'error',
     {
@@ -167,7 +167,7 @@ export const coreBoundaryRules: Partial<Linter.RulesRecord> = {
           target: './src/**',
           from: '../../../packages/sdks/**',
           message:
-            'Core cannot import from SDKs. Core packages must remain domain-agnostic and free of cross-workspace dependencies.',
+            'Core cannot import from SDKs. Core packages must remain domain-agnostic and free of dependencies on higher tiers.',
         },
         {
           target: './src/**',
@@ -209,7 +209,7 @@ export const coreBoundaryRules: Partial<Linter.RulesRecord> = {
         ),
         ...createPackageSpecifierPatterns(
           SDK_PACKAGE_IMPORTS,
-          'Core cannot import from SDKs. Core packages must remain domain-agnostic and free of cross-workspace dependencies.',
+          'Core cannot import from SDKs. Core packages must remain domain-agnostic and free of dependencies on higher tiers.',
         ),
         ...createPackageSpecifierPatterns(
           APP_PACKAGE_IMPORTS,
@@ -412,9 +412,11 @@ export function createLibBoundaryRules(libName: LibPackage): Partial<Linter.Rule
 /**
  * Generate boundary rules for design-token workspaces.
  *
- * Design workspaces may depend on core packages and upstream design workspaces
- * only when the dependency direction stays within the design container. No
- * design workspace may depend on apps, SDKs, libs, or tooling packages.
+ * Design workspaces may depend on core packages, the foundations' top layer
+ * (`@oaknational/foundations`; never the kit, `oak-design-system`, ADR-213 §4)
+ * and upstream design workspaces only when the dependency direction stays
+ * within the design container. No design workspace may depend on apps, SDKs,
+ * libs, or tooling packages.
  *
  * @param designName - The current design workspace name
  */

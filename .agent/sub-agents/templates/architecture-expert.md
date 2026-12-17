@@ -243,8 +243,8 @@ foundations  <--  core  <--  libs  <--  apps
 - libs/ can import from core/
 - sdks/ can import from core/, libs/, and other sdks/ (no circular dependencies)
 - core/ imports from core/ and from the foundations' top layer, `@oaknational/foundations`, and nothing else of this monorepo
-- every tier may import the foundations' top layer, by its package's subpaths; only `oak-design-system` may not (ADR-213 §4)
-- foundations/ imports NOTHING from this monorepo in source
+- every tier may import the foundations' top layer, by its package's subpaths; oak-design-system may not (ADR-213 §4), nor may a package the foundations are developed with, or one it lists (ADR-041, 2026-12-16 amendment)
+- foundations/ imports nothing of this monorepo outside packages/foundations in source; inside it, a layer imports only layers earlier in packages/foundations/layers.json
 
 **Invalid patterns:**
 
@@ -252,7 +252,7 @@ foundations  <--  core  <--  libs  <--  apps
 - libs/ importing from apps/ or sdks/
 - Circular SDK-to-SDK imports (e.g. if A imports B, B must not import A)
 - Cross-app imports (one app importing from another)
-- any import of a foundations package but `@oaknational/foundations`, or of a path inside `packages/foundations/`
+- from outside packages/foundations/: any import of a foundations package but @oaknational/foundations, or of a path inside packages/foundations/
 
 ## Your Responsibilities
 
