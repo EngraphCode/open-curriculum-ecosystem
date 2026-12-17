@@ -20,11 +20,8 @@ import {
 import { createCollaborationJsonSchemaValidator } from './collaboration-json-validation.js';
 import { commitQueueDirForActivePath, writeCommitQueueEntry } from './commit-queue-store.js';
 import { activeClaimsWriteValidator } from './state-io-write-validators.js';
-import {
-  runJsonStateTransaction,
-  serializeJson,
-  writeJsonFileWithinTransaction,
-} from './transaction.js';
+import { serializeJson, writeJsonFileWithinTransaction } from './transaction.js';
+import { runJsonStateTransaction } from './transaction-runner.js';
 
 /**
  * A legacy file is valid JSON at exactly schema_version 1.3.0 still carrying

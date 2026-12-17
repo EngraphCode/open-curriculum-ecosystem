@@ -3,10 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { unwrapOrThrow, type Result } from '@oaknational/result';
 
 import { writeTextAtomically } from './atomic-file.js';
-import { acquireFileTransactionLock } from './transaction-lock.js';
-
-const DEFAULT_LOCK_STALE_MS = 30000;
-const DEFAULT_LOCK_ATTEMPTS = 100;
+import { runJsonStateTransaction } from './transaction-runner.js';
 
 /**
  * Optimistically update JSON text, retrying when another writer changes the
@@ -48,33 +45,6 @@ export async function updateJsonStateWithRetry<T>(input: {
   }
 
   throw new Error(`state changed during ${input.maxAttempts} write attempts`);
-}
-
-/**
- * Run a JSON state transaction behind short-lived file transaction directories.
- */
-export async function runJsonStateTransaction<T>(input: {
-  readonly filePaths: readonly string[];
-  readonly operation: () => Promise<T>;
-  readonly lockStaleMs?: number;
-  readonly lockAttempts?: number;
-}): Promise<T> {
-  const releases: (() => Promise<void>)[] = [];
-  try {
-    for (const filePath of uniqueSortedPaths(input.filePaths)) {
-      releases.push(
-        await acquireFileTransactionLock({
-          filePath,
-          staleMs: input.lockStaleMs ?? DEFAULT_LOCK_STALE_MS,
-          attempts: input.lockAttempts ?? DEFAULT_LOCK_ATTEMPTS,
-        }),
-      );
-    }
-
-    return await input.operation();
-  } finally {
-    await releaseLocks(releases);
-  }
 }
 
 /**
@@ -159,16 +129,6 @@ export async function updateJsonFileWithRetry<T>(input: {
         maxAttempts: input.maxAttempts,
       }),
   });
-}
-
-async function releaseLocks(releases: readonly (() => Promise<void>)[]): Promise<void> {
-  for (const release of releases.toReversed()) {
-    await release();
-  }
-}
-
-function uniqueSortedPaths(filePaths: readonly string[]): readonly string[] {
-  return Array.from(new Set(filePaths)).toSorted((a, b) => a.localeCompare(b));
 }
 
 async function writeJsonTextAtomically(

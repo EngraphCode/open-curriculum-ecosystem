@@ -24,7 +24,8 @@ import { type CliRuntime } from './cli-runtime.js';
 import { resolveCanonicalCommsWatchPaths } from './comms-watch-paths.js';
 import { activeClaimsWriteValidator } from './state-io-write-validators.js';
 import { parseCollaborationRegistry } from './state-parsers.js';
-import { runJsonStateTransaction, writeJsonFileWithinTransaction } from './transaction.js';
+import { writeJsonFileWithinTransaction } from './transaction.js';
+import { runJsonStateTransaction } from './transaction-runner.js';
 import { type WatcherPresenceVerdict } from './watcher-presence.js';
 import {
   type CollaborationAgentId,

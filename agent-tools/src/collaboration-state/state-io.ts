@@ -18,10 +18,10 @@ import {
 import { parseCollaborationRegistry, parseCommsEvent } from './state-parsers.js';
 import {
   createJsonFileAtomically,
-  runJsonStateTransaction,
   updateJsonFileWithRetry,
   writeJsonFileWithinTransaction,
 } from './transaction.js';
+import { runJsonStateTransaction } from './transaction-runner.js';
 import {
   type ClosedClaimsArchive,
   type CollaborationRegistry,

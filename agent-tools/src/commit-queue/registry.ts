@@ -15,10 +15,8 @@ import {
 } from '../collaboration-state/commit-queue-store.js';
 import { validateCollaborationJsonFileText } from '../collaboration-state/collaboration-json-validation.js';
 import { isErrnoCode } from '../collaboration-state/errno.js';
-import {
-  runJsonStateTransaction,
-  writeJsonFileWithinTransaction,
-} from '../collaboration-state/transaction.js';
+import { writeJsonFileWithinTransaction } from '../collaboration-state/transaction.js';
+import { runJsonStateTransaction } from '../collaboration-state/transaction-runner.js';
 import { type ReadTextFile } from '../collaboration-state/state-file-readers.js';
 import { failureAsError } from '../core/failure-as-error.js';
 import {
