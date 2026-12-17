@@ -7,8 +7,11 @@ name: Upstream mirror
 # merge-back is inert there (a skipped job per slot, zero minutes, no write).
 # No repository, organisation or branch is named here: the parent and its
 # default branch are read from the API at run time, and the mirror branch is
-# by construction this repository's branch of the same name. The parent reads
-# use the run's own token, which works because the parent is public.
+# the branch the repository variable UPSTREAM_MIRROR_BRANCH names, or, where
+# that variable is unset or empty, this repository's branch of the parent's
+# default name. The carrier workflow resolves the mirror branch the same way.
+# The parent reads use the run's own token, which works because the parent is
+# public.
 #
 #   identical         — one log line, exit 0.
 #   ahead             — the parent is ahead: fast-forward the mirror by a
@@ -70,6 +73,8 @@ jobs:
     steps:
       - name: Read the parent and compare the mirror branch with its default branch
         id: compare
+        env:
+          CONFIGURED_MIRROR_BRANCH: ${{ vars.UPSTREAM_MIRROR_BRANCH }}
         run: |
           set -euo pipefail
           repo="$(gh api "repos/${GITHUB_REPOSITORY}")"
@@ -78,10 +83,18 @@ jobs:
             echo "status=not-a-fork" >>"$GITHUB_OUTPUT"
             exit 0
           fi
+          default_branch="$(jq -r '.default_branch' <<<"$repo")"
           parent="$(jq -r '.parent.full_name' <<<"$repo")"
           parent_branch="$(jq -r '.parent.default_branch' <<<"$repo")"
-          # The mirror is this repository's branch of the parent's default name.
-          MIRROR_BRANCH="$parent_branch"
+          # The mirror is the branch UPSTREAM_MIRROR_BRANCH names; unset or
+          # empty, this repository's branch of the parent's default name. Every
+          # later step reads this one value from this step's outputs.
+          MIRROR_BRANCH="${CONFIGURED_MIRROR_BRANCH:-$parent_branch}"
+          git check-ref-format --branch "$MIRROR_BRANCH" >/dev/null || { echo "::error title=Invalid mirror branch::UPSTREAM_MIRROR_BRANCH is not a valid branch name."; exit 1; }
+          if [ "$MIRROR_BRANCH" = "$default_branch" ]; then
+            echo "::error title=Mirror branch is the default branch::${MIRROR_BRANCH} is this repository's default branch, where its pull requests merge; the mirror must be a separate branch. Set UPSTREAM_MIRROR_BRANCH to another branch."
+            exit 1
+          fi
           comparison="$(gh api \
             "repos/${GITHUB_REPOSITORY}/compare/${MIRROR_BRANCH}...${parent%%/*}:${parent##*/}:${parent_branch}")"
           status="$(jq -r '.status' <<<"$comparison")"

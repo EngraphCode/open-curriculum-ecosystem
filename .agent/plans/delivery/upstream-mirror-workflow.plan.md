@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-11-03
+last_updated: 2026-12-17
 ---
 
 # Upstream mirror workflow
@@ -42,14 +42,14 @@ a reference and never creates a commit.
 
 ## Decisions (decision-complete, 2026-09-10)
 
-Every execution-time decision is settled here; the todo authors the file below verbatim and
+Every execution-time decision is settled here; the todo authors the file from them and
 proves it. Each vendor shape names where it was verified at author time.
 
 | # | Decision | Verdict and warrant |
 | --- | --- | --- |
 | 1 | Where the file lives | `.github/workflows/upstream-mirror.yml` on the default branch. `schedule` fires only from the default branch (verified: the owner's draft's header note and the exploration record, 2026-09-10). Committing it to `main` would itself put the mirror ahead of upstream. |
 | 2 | Off by default | Job-level `if: vars.UPSTREAM_MIRROR_ENABLED == 'true'`. An unset variable evaluates to the empty string, so a copy inherited by upstream at the merge-back runs a skipped job per slot: zero minutes, no write, no notification. The residual is the skipped-run row in upstream's Actions tab, named for the owner at the merge-back; the fallback if upstream objects is a second repository that dispatches into this one (exploration record, Movement 3). |
-| 3 | No identity in the tree | No repository, organisation or branch literal at all. The parent and its default branch are read from `GET /repos/{owner}/{repo}` (`fork`, `parent.full_name`, `parent.default_branch`, verified live 2026-09-10 on the fork: `fork=true`, `parent=<the parent>`, `parent_default=main`), and the mirror branch IS the fork's copy of the parent's default branch by construction, so its name is derived from the same record rather than configured (ADR-231's ladder: derive first; `closed-shape-design-optionality`: a variable with no nameable second instance is not a design). A repository with `fork=false` exits zero with a notice. |
+| 3 | No identity in the tree | No repository, organisation or branch literal at all. The parent and its default branch are read from `GET /repos/{owner}/{repo}` (`fork`, `parent.full_name`, `parent.default_branch`, verified live 2026-09-10 on the fork: `fork=true`, `parent=<the parent>`, `parent_default=main`). The mirror branch is the branch the repository variable `UPSTREAM_MIRROR_BRANCH` names; unset or empty, the fork's branch of `parent.default_branch`. It is read through the compare step's `env:`, resolved once, checked as a branch name, refused when it equals the default branch, and every later step, the App-token fallback included, reads it from that step's outputs. A repository with `fork=false` exits zero with a notice. |
 | 4 | The compare | `GET /repos/{owner}/{repo}/compare/{mirror}...{parentOwner}:{parentRepo}:{parentBranch}` — the owner's draft's call, verified live 2026-09-10 (`identical`, `ahead_by 0`, `behind_by 0` with the mirror current). Direction convention: `status`, `ahead_by`, `behind_by` are reported from the head side, so `ahead` means the PARENT is ahead and `behind` means the MIRROR is ahead. |
 | 5 | The write | `PATCH /repos/{owner}/{repo}/git/refs/heads/{mirror}` with `sha` = the parent's tip and `force=false` ("make sure the update is a fast-forward update", REST docs read 2026-09-10). Not `POST …/merge-upstream`: that endpoint returns `merge_type: merge` and MINTS A MERGE COMMIT when the branches have diverged, which is the one state a mirror must never reach by automation (docs read 2026-09-10; `merge_type` enum `merge, fast-forward, none`). The reference update either fast-forwards to exactly the parent's tip or answers 422, so a race between the compare and the write can never create a commit. |
 | 6 | The parent's tip | `GET /repos/{parent}/branches/{parentBranch}` → `.commit.sha`, a public read of the parent. A parent-only commit is writable through the fork's own API, verified by a repo-safe probe on 2026-09-10 (the probe refs deleted after): `POST git/refs` on the fork at a sha present only on the parent answered 201; `PATCH …/git/refs/heads/<probe>` with `force=false` from that sha to a later parent-only sha answered 200 (a genuine fast-forward between two parent-only commits); the same update back to the older sha answered 422 `Update is not a fast forward`. Todo 2's first dispatch is the drift detector for the platform keeping this behaviour. |
@@ -60,124 +60,9 @@ proves it. Each vendor shape names where it was verified at author time.
 | 10 | Workflow state on the fork | What was verified on 2026-09-10 is that every INHERITED workflow on the fork reads `active` from `GET /repos/{owner}/{repo}/actions/workflows`, so the fork-time disablement of scheduled workflows has been lifted here; the platform documents nothing about a file added to a fork later. Decided handling, not a deferral: todo 2 reads the new workflow's `state` from that endpoint immediately after the file lands, and if it is anything but `active` runs `gh workflow enable upstream-mirror.yml` before the dispatch; either reading is recorded on the thread record as the fact for the carrier workflow to inherit. |
 | 11 | Formatting and validators | Prettier formats `.github/workflows/*.yml` (root `format-check:root`); no actionlint in the estate. `validate-check-ci-parity` parses workflow files for the root `check` legs only, so a workflow with no check leg passes it. |
 
-### The file (authored verbatim by todo 1)
+### The file
 
-```yaml
-name: Upstream mirror
-
-# Keeps this repository's mirror branch identical to its parent's default
-# branch by moving one reference; it never creates a commit. Off by default:
-# the job runs only where the repository variable UPSTREAM_MIRROR_ENABLED is
-# the string 'true', so a copy of this file that reaches the parent by a
-# merge-back is inert there (a skipped job per slot, zero minutes, no write).
-# No repository, organisation or branch is named here: the parent and its
-# default branch are read from the API at run time, and the mirror branch is
-# by construction this repository's branch of the same name. The parent reads
-# use the run's own token, which works because the parent is public.
-#
-#   identical         — one log line, exit 0.
-#   ahead             — the parent is ahead: fast-forward the mirror by a
-#                       reference update with force=false (never a merge).
-#   behind / diverged — the mirror carries commits the parent lacks: the run
-#                       fails; nothing is written.
-#
-# The compare endpoint reports status, ahead_by and behind_by from the HEAD
-# side, so `ahead` means the PARENT is ahead and `behind` means THIS mirror
-# is ahead.
-#
-# A dispatched run's own token is capped at the permissions of the token that
-# dispatched it, in addition to the job's own `permissions:` block: a dispatch
-# under a token carrying `actions: write` alone ran the compare and then
-# failed the reference update with 403 (run 35240876819, 2026-09-17), while
-# the same step succeeds on every scheduled run. Dispatch with a token that
-# also carries `contents: write` (in this estate, the bot's
-# `upstream-mirror-dispatch` scope, named for this act).
-
-on:
-  schedule:
-    # Every six hours, Monday to Friday, UTC.
-    - cron: '0 0,6,12,18 * * 1-5'
-  workflow_dispatch:
-
-concurrency:
-  group: upstream-mirror
-  cancel-in-progress: false
-
-permissions: {}
-
-jobs:
-  mirror:
-    name: Fast-forward the mirror branch to the parent's default branch
-    if: vars.UPSTREAM_MIRROR_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - name: Read the parent and compare the mirror branch with its default branch
-        id: compare
-        run: |
-          set -euo pipefail
-          repo="$(gh api "repos/${GITHUB_REPOSITORY}")"
-          if [ "$(jq -r '.fork' <<<"$repo")" != "true" ]; then
-            echo "::notice title=Not a fork::${GITHUB_REPOSITORY} has no parent; nothing to mirror."
-            echo "status=not-a-fork" >>"$GITHUB_OUTPUT"
-            exit 0
-          fi
-          parent="$(jq -r '.parent.full_name' <<<"$repo")"
-          parent_branch="$(jq -r '.parent.default_branch' <<<"$repo")"
-          # The mirror is this repository's branch of the parent's default name.
-          MIRROR_BRANCH="$parent_branch"
-          comparison="$(gh api \
-            "repos/${GITHUB_REPOSITORY}/compare/${MIRROR_BRANCH}...${parent%%/*}:${parent##*/}:${parent_branch}")"
-          status="$(jq -r '.status' <<<"$comparison")"
-          parent_tip="$(gh api "repos/${parent}/branches/${parent_branch}" --jq '.commit.sha')"
-          {
-            echo "status=${status}"
-            echo "mirror_branch=${MIRROR_BRANCH}"
-            echo "parent=${parent}"
-            echo "parent_branch=${parent_branch}"
-            echo "parent_tip=${parent_tip}"
-            echo "parent_ahead_by=$(jq -r '.ahead_by' <<<"$comparison")"
-            echo "mirror_ahead_by=$(jq -r '.behind_by' <<<"$comparison")"
-          } >>"$GITHUB_OUTPUT"
-          echo "compare ${MIRROR_BRANCH}...${parent}:${parent_branch} => ${status}"
-
-      - name: Fail when the mirror branch carries commits the parent lacks
-        if: steps.compare.outputs.status == 'behind' || steps.compare.outputs.status == 'diverged'
-        env:
-          MIRROR_BRANCH: ${{ steps.compare.outputs.mirror_branch }}
-          PARENT: ${{ steps.compare.outputs.parent }}
-          PARENT_BRANCH: ${{ steps.compare.outputs.parent_branch }}
-          MIRROR_AHEAD_BY: ${{ steps.compare.outputs.mirror_ahead_by }}
-        run: |
-          set -euo pipefail
-          echo "::error title=Mirror branch is ahead of the parent::${MIRROR_AHEAD_BY} commit(s) on ${GITHUB_REPOSITORY}@${MIRROR_BRANCH} are not on ${PARENT}@${PARENT_BRANCH}. The mirror branch follows the parent and carries no work of its own. Compare: https://github.com/${PARENT}/compare/${PARENT_BRANCH}...${GITHUB_REPOSITORY_OWNER}:${GITHUB_REPOSITORY#*/}:${MIRROR_BRANCH}"
-          exit 1
-
-      - name: Fast-forward the mirror branch to the parent's tip
-        if: steps.compare.outputs.status == 'ahead'
-        env:
-          MIRROR_BRANCH: ${{ steps.compare.outputs.mirror_branch }}
-          PARENT_TIP: ${{ steps.compare.outputs.parent_tip }}
-          PARENT_AHEAD_BY: ${{ steps.compare.outputs.parent_ahead_by }}
-        run: |
-          set -euo pipefail
-          # force=false makes the platform refuse anything but a fast-forward,
-          # so a commit landing on the mirror between the compare and this
-          # update answers 422 and nothing is written.
-          moved="$(gh api --method PATCH "repos/${GITHUB_REPOSITORY}/git/refs/heads/${MIRROR_BRANCH}" \
-            -f "sha=${PARENT_TIP}" -F force=false --jq '.object.sha')"
-          echo "::notice title=Mirror fast-forwarded::${MIRROR_BRANCH} moved to ${moved} (${PARENT_AHEAD_BY} commit(s))."
-
-      - name: Report in sync
-        if: steps.compare.outputs.status == 'identical'
-        env:
-          MIRROR_BRANCH: ${{ steps.compare.outputs.mirror_branch }}
-        run: |
-          echo "In sync: ${MIRROR_BRANCH} equals the parent's default branch. No action taken."
-```
+The shipped file is [`.github/workflows/upstream-mirror.yml`](../../../.github/workflows/upstream-mirror.yml).
 
 ## Acceptance criteria (each with a proof)
 
@@ -225,7 +110,7 @@ read the same day and the in-tree workflows):
 | --- | --- |
 | Decision 6 stated a write capability verified only by a read | Cured: a repo-safe probe (create at a parent-only sha, `force=false` update to a later parent-only sha → 200, the reverse → 422 "Update is not a fast forward", both probe refs deleted) is now the warrant. |
 | Decision 10 over-claimed: only inherited workflows were observed `active` | Cured: the warrant states what was observed; the decided handling (read the state after landing, enable if needed) stands. |
-| `UPSTREAM_MIRROR_BRANCH` was a configurable surface with no second instance | Cured: the mirror branch is derived from `parent.default_branch` in the run; the variable is gone from both nodes. |
+| The mirror branch's name: a configurable surface or a derivation | `UPSTREAM_MIRROR_BRANCH` names the mirror, with `parent.default_branch` as the fallback: on the owner's ruling of 2026-12-17 a fork's default branch is where its pull requests merge and a separate branch mirrors the parent's default branch, the second instance the variable needs (decision 3). |
 | The mirror's gate could be a seat act on the 12:5xZ ruling | Held as an owner act: the bot app cannot read or write repository variables (403, 2026-09-10); the gate now names the ruling and the residue. |
 | "zero rulesets" contradicted the exploration record | Cured: "no ruleset applies to `main`". |
 | The parent reads assume a public parent | Cured: stated in the file's header and as decision 8a. |
