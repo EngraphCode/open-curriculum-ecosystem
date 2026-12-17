@@ -8,6 +8,16 @@ import {
   type FixtureViolation,
 } from '../tests/test-helpers/depcruise-fixture.js';
 
+import {
+  BY_NAME,
+  casesFor,
+  ENTRY,
+  INNER,
+  INNER_NAME,
+  OUTER,
+  type Form,
+} from './depcruise-foundations-entry-cases.js';
+
 /**
  * Smoke for the dependency-cruiser rules of the Capability Foundations, run
  * against the real root `.dependency-cruiser.mjs` and its real options over a
@@ -17,11 +27,10 @@ import {
  * a path). It writes files and links folders, so it is a smoke and not an
  * in-process test.
  *
- * Each case is one file that imports one thing. A case that should be
- * refused must be reported by its rule, at its file; a lawful one must be
- * reported by neither rule. The fixture names its inner layers `inner` and
- * `outer`, and takes the top layer's folder from the repository's own list,
- * so no case names a real layer.
+ * Each case, in `depcruise-foundations-entry-cases.ts`, is one file that
+ * reaches one thing: by an import, a type import, a re-export or an import
+ * for its effect alone. A case that should be refused must be reported by its
+ * rule, at its file; a lawful one must be reported by neither rule.
  *
  * How the configuration reads the list of layers is proved by the smoke
  * `depcruise-foundations-layers.smoke.ts`.
@@ -33,132 +42,7 @@ import {
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
 const repoRoot = path.resolve(smokeDir, '..', '..');
 const TOP = topLayerFolder(repoRoot);
-const ENTRY = 'foundations-entered-by-the-top-layer';
-const BY_NAME = 'foundations-layers-import-by-name';
-
-interface Case {
-  /** What the case reaches, as the report names it. */
-  readonly reach: string;
-  /** The importing file, from the fixture's root. */
-  readonly from: string;
-  /** What it imports: a path in the fixture, or a specifier that starts with `@`. */
-  readonly to: string;
-  readonly keyword?: string;
-  /** The rule that must refuse it; none for a lawful reach. */
-  readonly refusedBy?: string;
-}
-
-const CASES: readonly Case[] = [
-  // From outside the tier.
-  {
-    reach: 'a source file by its path, from core',
-    from: 'packages/core/a/src/by-path.ts',
-    to: 'packages/foundations/inner/x/index.ts',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: 'a type by its path, from core',
-    from: 'packages/core/a/src/type-by-path.ts',
-    to: 'packages/foundations/inner/x/index.ts',
-    keyword: 'import type',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: 'a source file by its path, from libs',
-    from: 'packages/libs/b/src/by-path.ts',
-    to: 'packages/foundations/inner/x/index.ts',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: 'a source file by its path, from apps',
-    from: 'apps/c/src/by-path.ts',
-    to: 'packages/foundations/inner/x/index.ts',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: 'a type by its path, from apps',
-    from: 'apps/c/src/type-by-path.ts',
-    to: `${TOP}/a/face/index.ts`,
-    keyword: 'import type',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: 'the build of a layer below the top, from agent-tools',
-    from: 'agent-tools/src/inner-build.ts',
-    to: 'packages/foundations/inner/dist/x/index.js',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: "a type from a lower layer's build, from agent-tools",
-    from: 'agent-tools/src/inner-build-type.ts',
-    to: 'packages/foundations/inner/dist/x/index.js',
-    keyword: 'import type',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: "the top layer's source, from core",
-    from: 'packages/core/a/src/top-source.ts',
-    to: `${TOP}/a/face/index.ts`,
-    refusedBy: ENTRY,
-  },
-  {
-    reach: "the top layer's build by a path, from core",
-    from: 'packages/core/a/src/top-build-by-path.ts',
-    to: `${TOP}/dist/a/face/index.js`,
-    refusedBy: ENTRY,
-  },
-  {
-    reach: 'an inner package by a name not yet built, from core',
-    from: 'packages/core/a/src/unbuilt.ts',
-    to: '@oaknational/foundations-inner/x',
-    refusedBy: ENTRY,
-  },
-  {
-    reach: "the top layer's package by its name, from core",
-    from: 'packages/core/a/src/top-by-name.ts',
-    to: '@oaknational/foundations/a/face',
-  },
-  {
-    reach: 'a folder whose name only begins as the foundations do, from core',
-    from: 'packages/core/a/src/another-folder.ts',
-    to: 'packages/foundations-x/y/index.ts',
-  },
-  // Inside the tier.
-  {
-    reach: "another layer's source by a path",
-    from: 'packages/foundations/outer/y/index.ts',
-    to: 'packages/foundations/inner/x/index.ts',
-    refusedBy: BY_NAME,
-  },
-  {
-    reach: "another layer's build by a path",
-    from: 'packages/foundations/outer/y/build-by-path.ts',
-    to: 'packages/foundations/inner/dist/x/index.js',
-    refusedBy: BY_NAME,
-  },
-  {
-    reach: "another layer's source by a path, from a test",
-    from: 'packages/foundations/outer/y/index.unit.test.ts',
-    to: 'packages/foundations/inner/x/index.ts',
-    refusedBy: BY_NAME,
-  },
-  {
-    reach: "the top layer's source by a path, from a layer",
-    from: 'packages/foundations/outer/y/top-by-path.ts',
-    to: `${TOP}/a/face/index.ts`,
-    refusedBy: BY_NAME,
-  },
-  {
-    reach: 'another layer by its name',
-    from: 'packages/foundations/outer/y/by-name.ts',
-    to: '@oaknational/foundations-inner/x',
-  },
-  {
-    reach: 'its own package by a path',
-    from: 'packages/foundations/outer/y/own.ts',
-    to: 'packages/foundations/outer/z/index.ts',
-  },
-];
+const CASES = casesFor(TOP);
 
 /** The path an import from `from` writes to reach `to`. */
 function specifierOf(from: string, to: string): string {
@@ -167,6 +51,23 @@ function specifierOf(from: string, to: string): string {
   }
   const relative = path.posix.relative(path.posix.dirname(from), to);
   return relative.replace(/\.ts$/u, '.js');
+}
+
+/** The one statement by which a file reaches what it imports. */
+function statementOf(form: Form, specifier: string): string {
+  switch (form) {
+    case 'import':
+    case 'import type':
+      return `${form} { x } from '${specifier}';\nexport { x };\n`;
+    case 'export':
+      return `export { x } from '${specifier}';\n`;
+    case 'effect':
+      return `import '${specifier}';\n`;
+    default: {
+      const exhaustive: never = form;
+      return exhaustive;
+    }
+  }
 }
 
 function fail(message: string): never {
@@ -185,9 +86,9 @@ try {
     },
   });
   write(
-    'packages/foundations/inner/package.json',
+    `${INNER}/package.json`,
     JSON.stringify({
-      name: '@oaknational/foundations-inner',
+      name: INNER_NAME,
       type: 'module',
       exports: exportsOf('x'),
     }),
@@ -197,22 +98,26 @@ try {
     JSON.stringify({
       name: '@oaknational/foundations',
       type: 'module',
-      exports: exportsOf('a/face'),
+      exports: {
+        ...exportsOf('a/face'),
+        './other': { import: './dist-old/other/index.js' },
+      },
     }),
   );
-  write('packages/foundations/inner/dist/x/index.js', 'export const x = 1;\n');
+  write(`${INNER}/dist/x/index.js`, 'export const x = 1;\n');
   write(`${TOP}/dist/a/face/index.js`, 'export const x = 1;\n');
-  // As pnpm links what a manifest lists: the inner layer into the outer, the top into core.
-  fixture.linkFolder(
-    'packages/foundations/outer/node_modules/@oaknational/foundations-inner',
-    'packages/foundations/inner',
-  );
+  write(`${TOP}/dist-old/other/index.js`, 'export const x = 1;\n');
+  // As pnpm links what a manifest lists: the inner layer into the outer and
+  // into agent-tools, the top into core. Apps link nothing, so a name there
+  // is unresolved, as it is before a build.
+  fixture.linkFolder(`${OUTER}/node_modules/${INNER_NAME}`, INNER);
+  fixture.linkFolder(`agent-tools/node_modules/${INNER_NAME}`, INNER);
   fixture.linkFolder('packages/core/a/node_modules/@oaknational/foundations', TOP);
-  for (const { from, to, keyword = 'import' } of CASES) {
+  for (const { from, to, form = 'import' } of CASES) {
     if (!to.startsWith('@')) {
       write(to, 'export const x = 1;\n');
     }
-    write(from, `${keyword} { x } from '${specifierOf(from, to)}';\nexport { x };\n`);
+    write(from, statementOf(form, specifierOf(from, to)));
   }
   violations = await cruiseFixture({
     repoRoot,
