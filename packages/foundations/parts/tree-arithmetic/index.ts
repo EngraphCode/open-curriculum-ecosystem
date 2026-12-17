@@ -47,8 +47,8 @@ export function parentOf(index: number): number {
  * far past it is, because nothing here narrows it to 32 bits.
  *
  * The two is written where it is used. A two held in a module constant is
- * bundled as a module variable, which V8 cannot fold, so every call would
- * multiply by an unknown number and check it for overflow.
+ * bundled as a module variable, which V8 did not fold (Node v26.14.0): every
+ * call multiplied by an unknown number and checked it for overflow.
  *
  * @param index - A whole number from 0 to {@link MAX_TREE_INDEX}.
  * @returns The left child's index, whether or not the row reaches it.

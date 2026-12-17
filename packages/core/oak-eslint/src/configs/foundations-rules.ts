@@ -2,9 +2,9 @@
  * The rule blocks of the lint configuration of the Capability Foundations.
  *
  * @remarks
- * This module imports neither `shared.ts`, which reads the working directory
- * when it loads, nor a Node built-in, so a test can lint text in memory under
- * the blocks. `foundations.ts` adds what reads a workspace's own files.
+ * This module imports neither `shared.ts` nor a Node built-in, so a test can
+ * lint text in memory under the blocks. `foundations.ts` adds what reads a
+ * workspace's own files.
  */
 import type { TSESLint } from '@typescript-eslint/utils';
 import type { Linter } from 'eslint';

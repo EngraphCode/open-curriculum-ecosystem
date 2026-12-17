@@ -1883,12 +1883,16 @@ The element is `tree-arithmetic` in `packages/foundations/parts`: three one-line
 entry is one instance, from this one element on one laptop, and says whether the next element
 would be built differently for it.
 
-- **A call across a module boundary measured about 5% slower than the expression written in
-  place.** `parentOf` read 5.3% to 5.8% slower in three runs of 30 processes, with noise under
-  0.6%. `leftChildOf`, once its body was the by-hand expression itself (`2 * index + 1`), read
-  4.3% and 5.6%. That the remainder is the call and not the arithmetic is a reading; no compiler
-  output was taken for the final form. Next element: the cost of the boundary is measured once as
-  a baseline, so an element's own arithmetic is told apart from the cost every element pays.
+- **An imported one-line function measured up to about 5% slower than the expression written in
+  place, and the cause was not found.** `parentOf` read 5.3% to 5.8% slower in three runs of 30
+  processes, with noise under 0.6%. `leftChildOf`, once its body was the by-hand expression
+  itself (`2 * index + 1`), read 4.3% and 5.6%. The seat's first account, a call across the module
+  boundary, did not survive the check: V8 inlined both functions, `parentOf` declared in the
+  caller's own module compiled to the same loop as the imported one, and in the one build
+  examined `leftChildOf`'s loop was the by-hand loop. No timing separated the import from the
+  arithmetic, and no compiler output was taken for the final form. Next element: before a cause
+  is written down, a timing is made that isolates it, and the compiler's output is taken at the
+  commit that is timed.
 - **A lint rule shaped the code before anyone asked what the rule was for.** The magic-number
   rule refused a literal 2, so the two went into a module constant; the bundler emitted a module
   variable, and the first timing read `leftChildOf` 25.5% to 27.2% slower. It became
