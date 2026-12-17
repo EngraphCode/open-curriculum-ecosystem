@@ -52,7 +52,9 @@ describe('checkExports', () => {
   });
 
   it('refuses a package of one element and no exports', () => {
-    expect(check('lower', ['a'], {})).toHaveLength(1);
+    expect(check('lower', ['a'], {})).toStrictEqual([
+      expect.objectContaining({ what: 'does not export its element ./a.' }),
+    ]);
   });
 
   it.each(['.', './a/p', './package.json', './*', './d'])('refuses an export of %s', (name) => {
@@ -87,8 +89,16 @@ describe('checkExports', () => {
 
   it.each([
     { stated: 'main', fields: { main: './dist/a/index.js' } },
+    { stated: 'module', fields: { module: './dist/a/index.js' } },
+    { stated: 'browser', fields: { browser: './dist/a/index.js' } },
+    { stated: 'types', fields: { types: './dist/a/index.d.ts' } },
+    { stated: 'typings', fields: { typings: './dist/a/index.d.ts' } },
+    { stated: 'typesVersions', fields: { typesVersions: { '*': { a: ['./dist/a/index.d.ts'] } } } },
+    { stated: 'bin', fields: { bin: { a: './dist/a/index.js' } } },
+    { stated: 'imports', fields: { imports: { '#up': '../upper/capability/a/index.ts' } } },
     { stated: 'publishConfig.exports', fields: { publishConfig: { exports: {} } } },
     { stated: 'publishConfig.main', fields: { publishConfig: { main: './dist/a/index.js' } } },
+    { stated: 'publishConfig.bin', fields: { publishConfig: { bin: './dist/a/index.js' } } },
   ])('refuses $stated, a second way in', ({ stated, fields }) => {
     expect(check('lower', ['a'], { exports: A, ...fields })).toStrictEqual([
       {
@@ -100,12 +110,13 @@ describe('checkExports', () => {
     ]);
   });
 
-  it.each([{ publishConfig: { access: 'public' } }, { publishConfig: 'x' }, { types: './x.d.ts' }])(
-    'passes %j, which opens no way in',
-    (fields) => {
-      expect(check('lower', ['a'], { exports: A, ...fields })).toStrictEqual([]);
-    },
-  );
+  it.each([
+    { publishConfig: { access: 'public' } },
+    { publishConfig: 'x' },
+    { sideEffects: false },
+  ])('passes %j, which opens no way in', (fields) => {
+    expect(check('lower', ['a'], { exports: A, ...fields })).toStrictEqual([]);
+  });
 
   it('does not ask for the folders tools write', () => {
     expect(check('lower', ['a', 'dist/a'], { exports: A })).toStrictEqual([]);

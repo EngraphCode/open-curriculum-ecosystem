@@ -1,6 +1,6 @@
 /**
- * The rules of packages: every folder of the foundations is a package the list
- * gives a place, named for its folder and declared to be of the foundations'
+ * The rules of packages: `packages/foundations` holds its list, its README and
+ * packages alone, and every folder there is a package the list gives a place, named for its folder and declared to be of the foundations'
  * class, and no manifest anywhere else declares that class.
  *
  * @remarks
@@ -16,8 +16,15 @@ import { type TrackedEntry } from '../../core/tracked-entries.js';
 import { type ScanFile } from '../../core/tracked-file-scan.js';
 
 import { type Finding } from './foundations-findings.js';
-import { packageFolders, readFolders, type PackageFolder } from './foundations-folders.js';
 import {
+  INSTALLED,
+  packageFolders,
+  readFolders,
+  type Folders,
+  type PackageFolder,
+} from './foundations-folders.js';
+import {
+  FOUNDATIONS_FOLDER,
   kindOfManifest,
   packageNameOfLayer,
   PROOFS_PACKAGE,
@@ -26,6 +33,9 @@ import {
   type ManifestKind,
 } from './foundations-layers.js';
 import { manifestObject } from './foundations-manifest-reading.js';
+
+/** The files `packages/foundations` holds beside its packages, and no other. */
+const TIER_FILES: ReadonlySet<string> = new Set(['README.md', 'layers.json']);
 
 /** The class every package of the foundations states, in its manifest's `workspaceClass`. */
 const CLASS = 'capability-foundations';
@@ -37,8 +47,9 @@ const CLASS = 'capability-foundations';
  * @param layers - The list of layers.
  * @param entries - Every tracked entry.
  * @param manifests - Every tracked `package.json`.
- * @returns One finding for a folder that is no package of the list, or that has
- * no manifest; and one for each wrong name or class.
+ * @returns One finding for each file in `packages/foundations` but its list and
+ * README, and for a `node_modules` there; one for a folder that is no package
+ * of the list, or that has no manifest; and one for each wrong name or class.
  */
 export function checkPackages(
   layers: FoundationsLayers,
@@ -46,12 +57,43 @@ export function checkPackages(
   manifests: readonly ScanFile[],
 ): readonly Finding[] {
   const textOf = new Map(manifests.map(({ path, content }) => [path, content]));
+  const folders = readFolders(entries);
   return [
-    ...packageFolders(layers, readFolders(entries)).flatMap((each) =>
-      checkPackage(layers, each, textOf),
-    ),
+    ...checkTier(folders),
+    ...packageFolders(layers, folders).flatMap((each) => checkPackage(layers, each, textOf)),
     ...manifests.filter((manifest) => isDeclaredOutside(layers, manifest)).map(classOutside),
   ];
+}
+
+/** What `packages/foundations` holds directly that is neither its list, its README nor a package. */
+function checkTier(folders: Folders): readonly Finding[] {
+  const tier = folders.get(FOUNDATIONS_FOLDER);
+  if (tier === undefined) {
+    return [];
+  }
+  const installed = tier.folders.includes(INSTALLED)
+    ? [
+        {
+          rule: 'foundations-packages-are-the-list' as const,
+          path: `${FOUNDATIONS_FOLDER}/${INSTALLED}`,
+          what: 'is a folder of installed packages, and holds a tracked file.',
+          cure:
+            'Untrack it. What is installed is never tracked, and a package here lists what it ' +
+            'uses in its manifest.',
+        },
+      ]
+    : [];
+  const files = tier.files
+    .filter((file) => !TIER_FILES.has(file))
+    .map((file) => ({
+      rule: 'foundations-packages-are-the-list' as const,
+      path: `${FOUNDATIONS_FOLDER}/${file}`,
+      what: 'is a file in packages/foundations outside every package.',
+      cure:
+        'packages/foundations holds layers.json, README.md and its packages, and no other file. ' +
+        'Move the file into the package it belongs to.',
+    }));
+  return [...files, ...installed];
 }
 
 function checkPackage(

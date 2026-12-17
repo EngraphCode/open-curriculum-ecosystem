@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { checkFoundations, formatFinding, type FoundationsTexts } from './foundations-gate.js';
-import { LIMITS, TOOLS as THE_TOOLS } from './foundations-scope.js';
+import { TEST_CONFIGURATION } from './foundations-pipeline.js';
+import { LIMITS } from './foundations-scope.js';
 
 /** The tools are the test's own; the limits are those the validator holds the foundations to. */
 const TERMS = {
@@ -105,7 +106,7 @@ const LAWFUL: FoundationsTexts = {
   ],
   sources: [{ path: SOURCE, content: `'${README}#the-top-layer'` }],
   configurations: [],
-  workspace: "overrides:\n  a-package: '1.0.0'\n",
+  workspace: "packages: [packages/foundations/*]\noverrides:\n  a-package: '1.0.0'\n",
   entries: [
     { path: LIST, mode: '100644' },
     { path: 'a-link', mode: '120000' },
@@ -120,6 +121,14 @@ const CONFIGURATION = {
     "import { createFoundationsWorkspaceConfig } from '@oaknational/eslint-plugin-standards';\n\n" +
     'export default createFoundationsWorkspaceConfig({ dir: import.meta.dirname });\n',
 };
+/** The scripts the root pipeline runs on a package. */
+const SCRIPTS = {
+  build: 'tsup && tsc --project tsconfig.build.json',
+  'type-check': 'tsc --project tsconfig.json --noEmit',
+  lint: 'eslint --max-warnings 0 .',
+  test: 'vitest run --coverage',
+  mutate: 'stryker run',
+};
 const A_PACKAGE: FoundationsTexts = {
   ...LAWFUL,
   manifests: [
@@ -132,10 +141,17 @@ const A_PACKAGE: FoundationsTexts = {
           { types: `./dist/${name}/index.d.ts`, import: `./dist/${name}/index.js` },
         ]),
       ),
-      scripts: { lint: 'eslint --max-warnings 0 .' },
+      scripts: SCRIPTS,
     }),
   ],
-  configurations: [CONFIGURATION],
+  configurations: [
+    CONFIGURATION,
+    { path: 'packages/foundations/lower/vitest.config.ts', content: TEST_CONFIGURATION },
+    {
+      path: 'packages/foundations/lower/stryker.config.json',
+      content: JSON.stringify({ thresholds: { break: 100 } }),
+    },
+  ],
   workspace: 'packages: [packages/foundations/*]',
   entries: tracked(
     'layers.json',
@@ -157,12 +173,6 @@ const A_PACKAGE: FoundationsTexts = {
 /** That package, with more tracked under the foundations. */
 function withMore(...paths: readonly string[]): FoundationsTexts {
   return { ...A_PACKAGE, entries: [...A_PACKAGE.entries, ...tracked(...paths)] };
-}
-
-/** A package developed with the names given, judged by the tools the validator gives. */
-function developedWith(path: string, devDependencies: object) {
-  const manifests = [manifest(path, { devDependencies })];
-  return checkFoundations({ ...LAWFUL, manifests }, { tools: THE_TOOLS, limits: LIMITS });
 }
 
 /** The lawful texts, and a manifest of the lower layer that lists the layer above it. */
@@ -187,7 +197,10 @@ describe('checkFoundations', () => {
     {
       policy: 'how much a folder holds',
       texts: withMore('lower/one-more.json'),
-      finding: { rule: 'foundations-folder-at-its-limit', path: 'packages/foundations/lower' },
+      finding: {
+        rule: 'foundations-folder-at-its-limit',
+        path: 'packages/foundations/lower/one-more.json',
+      },
     },
     {
       policy: 'what an element holds',
@@ -204,7 +217,7 @@ describe('checkFoundations', () => {
     },
     {
       policy: 'which folders are packages',
-      texts: withMore('other/a.md'),
+      texts: withMore('other/package.json'),
       finding: { rule: 'foundations-packages-are-the-list', path: 'packages/foundations/other' },
     },
     {
@@ -214,8 +227,27 @@ describe('checkFoundations', () => {
     },
     {
       policy: 'how a package is linted',
-      texts: { ...A_PACKAGE, configurations: [] },
+      texts: { ...A_PACKAGE, configurations: A_PACKAGE.configurations.slice(1) },
       finding: { rule: 'foundations-one-configuration', path: CONFIGURATION.path },
+    },
+    {
+      policy: 'how the root pipeline runs a package',
+      texts: {
+        ...A_PACKAGE,
+        configurations: A_PACKAGE.configurations.filter(({ path }) => !path.endsWith('.json')),
+      },
+      finding: {
+        rule: 'foundations-one-configuration',
+        path: 'packages/foundations/lower/stryker.config.json',
+      },
+    },
+    {
+      policy: 'what packages/foundations holds',
+      texts: withMore('shared.ts'),
+      finding: {
+        rule: 'foundations-packages-are-the-list',
+        path: 'packages/foundations/shared.ts',
+      },
     },
   ])('refuses a breach in that package of the policy over $policy', ({ texts, finding }) => {
     expect(checkFoundations(texts, TERMS)).toStrictEqual([expect.objectContaining(finding)]);
@@ -249,22 +281,33 @@ describe('checkFoundations', () => {
       finding: { rule: 'foundations-read-whole', path: SOURCE },
     },
     {
-      policy: 'what is tracked',
-      texts: { ...LAWFUL, entries: [{ path: 'packages/foundations/lower', mode: '120000' }] },
-      finding: { rule: 'foundations-read-whole', path: 'packages/foundations/lower' },
-    },
-    {
       policy: 'the overrides',
-      texts: { ...LAWFUL, workspace: "overrides:\n  '@oaknational/foundations': '1.0.0'\n" },
+      texts: { ...LAWFUL, workspace: `${LAWFUL.workspace}  '@oaknational/foundations': '1.0.0'\n` },
       finding: { rule: 'foundations-read-whole', path: 'pnpm-workspace.yaml' },
     },
   ])('refuses a breach of the policy over $policy', ({ texts, finding }) => {
     expect(checkFoundations(texts, TERMS)).toStrictEqual([expect.objectContaining(finding)]);
   });
 
+  it('refuses a breach of the policy over what is tracked, and the file it leaves in packages/foundations', () => {
+    const entries = [{ path: 'packages/foundations/lower', mode: '120000' }];
+    expect(checkFoundations({ ...LAWFUL, entries }, TERMS)).toStrictEqual([
+      expect.objectContaining({ rule: 'foundations-read-whole', what: 'is a symbolic link.' }),
+      expect.objectContaining({
+        rule: 'foundations-packages-are-the-list',
+        what: 'is a file in packages/foundations outside every package.',
+      }),
+    ]);
+  });
+
   it('holds the overrides to the tools it is given', () => {
-    const workspace = "overrides:\n  a-tool: 'npm:another@1'\n";
-    expect(checkFoundations({ ...LAWFUL, workspace }, TERMS)).toHaveLength(1);
+    const workspace = `${LAWFUL.workspace}  a-tool: 'npm:another@1'\n`;
+    expect(checkFoundations({ ...LAWFUL, workspace }, TERMS)).toStrictEqual([
+      expect.objectContaining({
+        path: 'pnpm-workspace.yaml',
+        what: 'overrides a-tool with npm:another@1, so the tool the foundations list by that name may not be the one installed.',
+      }),
+    ]);
     expect(
       checkFoundations(
         { ...LAWFUL, workspace },
@@ -273,21 +316,6 @@ describe('checkFoundations', () => {
     ).toEqual(
       expect.not.arrayContaining([expect.objectContaining({ path: 'pnpm-workspace.yaml' })]),
     );
-  });
-
-  it('passes a package developed with the tools the validator gives, test-support with its own', () => {
-    const inEvery = {
-      '@oaknational/eslint-plugin-standards': 'workspace:^',
-      eslint: '^10.0.0',
-      typescript: '^6.0.0',
-      vitest: '^5.0.0',
-      '@stryker-mutator/core': '^9.0.0',
-    };
-    const helpers = { ...inEvery, '@oaknational/type-helpers': 'workspace:^' };
-    const supportPath = 'packages/foundations/test-support/package.json';
-    expect(developedWith(LOWER, inEvery)).toStrictEqual([]);
-    expect(developedWith(supportPath, helpers)).toStrictEqual([]);
-    expect(developedWith(LOWER, helpers)).toHaveLength(1);
   });
 
   it('answers a list that is not tracked with that alone, whatever else is wrong', () => {
@@ -309,11 +337,10 @@ describe('checkFoundations', () => {
 
   it('answers a README that is not tracked once, reads no link, and judges the rest', () => {
     const findings = checkFoundations({ ...WITH_A_BREACH, readme: undefined }, TERMS);
-    expect(findings).toHaveLength(2);
-    expect(findings).toContainEqual({ ...NOT_TRACKED, path: README });
-    expect(findings).toContainEqual(
+    expect(findings).toStrictEqual([
+      { ...NOT_TRACKED, path: README },
       expect.objectContaining({ rule: 'foundations-layers-import-downward', path: LOWER }),
-    );
+    ]);
   });
 });
 

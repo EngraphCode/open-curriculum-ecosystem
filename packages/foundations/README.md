@@ -27,6 +27,8 @@ Each layer is one package, in the folder of its name. The package is named `@oak
 
 Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, holds what proves the others. Each arrives with the first thing it holds.
 
+`packages/foundations` holds `layers.json`, this README and its packages, and no other file: a file here would be in no package, so nothing would lint, type-check or mutate it. A tracked `node_modules` here is refused too, because any package could resolve a name from it that its manifest does not list.
+
 Every folder of `packages/foundations` is a package: a layer's, `test-support` or `proofs`. It is registered under `packages` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml), because nothing builds, lints or tests a folder that file leaves out, and no other check would say so. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
 
 The names are the foundations' own: a package anywhere else in the repository that takes one is refused.
@@ -78,15 +80,17 @@ The foundations rest on nothing but the language. This is what each manifest may
 - **`test-support` needs something from a layer.** It depends on no layer. The test that uses the helper hands it the values it needs.
 - **Something needs `proofs`.** A proof is run by its own task and imported by nothing.
 
-**The tools are one closed list**, the constant `TOOLS` of [`foundations-scope.ts`](../../agent-tools/src/validators/foundations-workspace-shape/foundations-scope.ts): what lints, compiles, builds, tests and mutates a package. A tool joins it with its reason, in the pull request that first needs it.
+**The tools are one closed list**, the constant `TOOLS` of [`foundations-scope.ts`](../../agent-tools/src/validators/foundations-workspace-shape/foundations-scope.ts): what lints, compiles, builds, tests and mutates a package, each a name some package lists. A tool joins it with its reason, in the pull request that first needs it; `test-support` has no tool of its own until it arrives.
 
 **No tool rests on a foundation.** Some of the tools are packages of this repository. If one of them came to depend on a foundation, itself or through a package it lists, the foundation could not be built before its tool, nor the tool before the foundation. So the validator follows what those packages list, and refuses a tool that reaches a package of the foundations. The message gives the chain of names that leads there. Remove the dependency from the tool.
 
 ## A folder at its limit
 
-A folder holds at most five TypeScript files, seven files of any kind, and seven folders. The limits bind every folder here, `packages/foundations` and the root of each package among them, and they count what git tracks. A test is a TypeScript file, and so is a declaration file.
+A folder holds at most five TypeScript files, seven files of any kind, and seven folders. The limits count what git tracks. A test is a TypeScript file, and so is a declaration file.
 
-The root of a package is full from its birth. It holds `package.json`, `README.md`, `eslint.config.ts`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts` and `stryker.config.json`, and no other file. What else a tool needs goes in `package.json`, as the options of `tsup` do, and everything else belongs in a folder.
+The root of a package is full from its birth. It holds `package.json`, `README.md`, `eslint.config.ts`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts` and `stryker.config.json`, and no other file: the validator judges the files at a package's root by these names. What else a tool needs goes in `package.json`, as the options of `tsup` do, and everything else belongs in a folder. A package's root holds seven folders at most, as any folder does.
+
+Two counts are caps, because the folder they count cannot be divided. `packages/foundations` holds seven packages at most, `test-support` and `proofs` among them, so the foundations have five layers at most: a package is never nested. The top layer holds seven capabilities at most, because a capability is not divided again. Work beyond either cap is built in a layer, or offered by a capability, there is.
 
 Any other folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
 
@@ -125,7 +129,7 @@ An element is a folder that offers one thing. It sits at the root of its package
 
 The interface declares what the folder offers, or offers by name what the folder's other files and its parts declare. Whatever is outside the folder imports the interface and no other file of it, so what is inside can change freely.
 
-A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that the test file is there. What the test imports is for the review of a pull request.
+A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that a file whose name ends `.test.ts` is there, and reads no test's imports: what a test imports is for the review of a pull request.
 
 A package is entered through its `exports`, which names each of its elements by the path of its folder, and nothing else:
 
@@ -138,9 +142,9 @@ A package is entered through its `exports`, which names each of its elements by 
 }
 ```
 
-There is no `.` entry: an importer names the element it composes. No `main` and no `publishConfig` opens another way in. An element joins `exports` when it arrives, and leaves it when it goes.
+There is no `.` entry: an importer names the element it composes. No other field opens another way in: the validator refuses `main`, `module`, `browser`, `types`, `typings`, `typesVersions`, `bin` and `imports` in the manifest of a package that holds elements, and any of those or `exports` under `publishConfig`. An element joins `exports` when it arrives, and leaves it when it goes.
 
-A package's root holds folders and the files that configure its tools. Its only TypeScript files are `eslint.config.ts` and `vitest.config.ts`; a source file there belongs in an element.
+A package's root holds folders and the files that configure its tools ("A folder at its limit", above). Its only TypeScript files are `eslint.config.ts` and `vitest.config.ts`; a source file there belongs in an element.
 
 Everything is written in TypeScript. A JavaScript file is refused, because no type check would read it.
 
@@ -168,6 +172,20 @@ Its `lint` script is `eslint --max-warnings 0 .`. A package holds no other ESLin
 
 When the lint refuses something, mend the code. A rule that is wrong for every package here is changed once, in the shared configuration.
 
+The root pipeline runs every package that holds elements alike, so the validator holds what it runs to one text each, those of `parts`. The scripts:
+
+| Script       | Its one text                                |
+| ------------ | ------------------------------------------- |
+| `build`      | `tsup && tsc --project tsconfig.build.json` |
+| `type-check` | `tsc --project tsconfig.json --noEmit`      |
+| `lint`       | `eslint --max-warnings 0 .`                 |
+| `test`       | `vitest run --coverage`                     |
+| `mutate`     | `stryker run`                               |
+
+`vitest.config.ts` is the text of [`parts/vitest.config.ts`](parts/vitest.config.ts), to the byte, so coverage fails under 100% in every package. `stryker.config.json` is tracked and sets `thresholds.break` to 100, so a mutant that survives fails the run. A package that changed any of these would drop a gate and stay green.
+
+A new package also needs one thing outside its folder that the validator does not read: its block in the root [`knip.config.ts`](../../knip.config.ts), which makes each element's `index.ts` an entry, as the block of `parts` does. Knip reads the package's `tsconfig.json`, which names no build folder, so it cannot map the `exports` into `dist` back to the elements; without the block the elements are entries only through their tests.
+
 ## What the checker reads
 
 The validator reads what git tracks, as it is written, and nothing that a build makes. It must be able to read all of it, or a breach could hide in what it could not read. `foundations-read-whole` refuses:
@@ -176,5 +194,8 @@ The validator reads what git tracks, as it is written, and nothing that a build 
 - **A `package.json`, anywhere in the repository, that is not a JSON object** whose dependency fields are objects of strings.
 - **A dependency listed by anything but a version or a range**, alone or after `workspace:`, in any manifest of the repository. The rules know a package by its name, and an alias, a path, an address or a tag can put another package behind that name. List the package by its own name, with a version or with `workspace:*`.
 - **An override in `pnpm-workspace.yaml` that names a package of the foundations**, or a folder of theirs, and one that puts another package behind the name of a tool on the closed list. It would change what a name installs in every manifest at once. Remove it, or give the tool a version or a range. An override of anything else is not judged.
+- **An entry of `packageExtensions` in `pnpm-workspace.yaml` that names a package of the foundations**, which would give it a dependency its manifest does not list. Remove it.
+- **A pnpmfile**: a tracked `.pnpmfile.cjs` or `.pnpmfile.mjs` anywhere, or a `pnpmfile` or `globalPnpmfile` setting in `pnpm-workspace.yaml`. Its code can change any manifest as pnpm reads it. Remove it.
+- **A `pnpm-workspace.yaml` whose `packages` cannot be read**, once, with the reason; no package is then judged against it.
 - **A symbolic link or a submodule**, at `packages/foundations` or under it. Track the file itself.
 - **A link to a section this README does not have**, in the source of the validator, of the shared lint plugin, [`packages/core/oak-eslint`](../core/oak-eslint/README.md), or of `.dependency-cruiser.mjs`. Every refusal says where its mend is explained, so a section and the links to it change together.

@@ -41,9 +41,21 @@ const LINT_SCRIPT = 'eslint --max-warnings 0 .';
 /** Any file ESLint takes for a configuration, of this form or the one before it. */
 const ESLINT_CONFIGURATION = /^(?:eslint\.config\.|\.eslintrc)/u;
 
-const CURE =
-  'Every package of the foundations is linted by one configuration with nothing ignored but ' +
-  'build output. Mend the code the rule refuses.';
+/** How each breach is mended. */
+const CURES = {
+  missing:
+    'Track the one configuration, to the byte, as the README gives it: every package is linted ' +
+    'alike.',
+  another:
+    'Write the one configuration, to the byte, as the README gives it, and nothing beside it.',
+  second:
+    "Delete it: ESLint takes a file's configuration from the folder nearest to it, so a second " +
+    'one changes how that folder is linted.',
+  script: `Set the lint script to "${LINT_SCRIPT}": a warning fails it, and it reads the whole package.`,
+  ignored:
+    'Untrack what is there: a build or a tool writes it, and the lint never reads it. An element ' +
+    'with that name is renamed.',
+} as const;
 
 /**
  * Judge how each package of the foundations is linted.
@@ -85,12 +97,9 @@ function checkConfiguration(
   if (text === CONFIGURATION) {
     return [];
   }
-  return [
-    refused(
-      path,
-      text === undefined ? 'is not tracked.' : 'is not the one text every package has.',
-    ),
-  ];
+  return text === undefined
+    ? [refused(path, 'is not tracked.', CURES.missing)]
+    : [refused(path, 'is not the one text every package has.', CURES.another)];
 }
 
 function furtherConfigurations(
@@ -101,7 +110,7 @@ function furtherConfigurations(
     .map(({ path }) => path)
     .filter((path) => path.startsWith(`${folder}/`) && path !== `${folder}/${CONFIGURATION_FILE}`)
     .filter((path) => ESLINT_CONFIGURATION.test(path.slice(path.lastIndexOf('/') + 1)))
-    .map((path) => refused(path, 'is a second lint configuration.'));
+    .map((path) => refused(path, 'is a second lint configuration.', CURES.second));
 }
 
 function checkLintScript(
@@ -115,7 +124,9 @@ function checkLintScript(
   }
   const { scripts } = manifest;
   const isTheOne = isJsonObject(scripts) && scripts.lint === LINT_SCRIPT;
-  return isTheOne ? [] : [refused(path, `has a lint script that is not "${LINT_SCRIPT}".`)];
+  return isTheOne
+    ? []
+    : [refused(path, `has a lint script that is not "${LINT_SCRIPT}".`, CURES.script)];
 }
 
 /** The lint ignores what tools write at a package's root, and what is installed at any depth. */
@@ -127,10 +138,10 @@ function trackedWhereIgnored(root: Folder, folders: Folders): readonly Finding[]
     (path) => path.startsWith(`${root.path}/`) && path.endsWith(`/${INSTALLED}`),
   );
   return [...new Set([...atTheRoot, ...installed])].map((path) =>
-    refused(path, 'is a folder the lint ignores, and holds a tracked file.'),
+    refused(path, 'is a folder the lint ignores, and holds a tracked file.', CURES.ignored),
   );
 }
 
-function refused(path: string, what: string): Finding {
-  return { rule: 'foundations-one-configuration', path, what, cure: CURE };
+function refused(path: string, what: string, cure: string): Finding {
+  return { rule: 'foundations-one-configuration', path, what, cure };
 }

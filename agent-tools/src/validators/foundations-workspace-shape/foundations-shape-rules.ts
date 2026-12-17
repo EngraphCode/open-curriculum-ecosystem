@@ -12,7 +12,7 @@
 import { type TrackedEntry } from '../../core/tracked-entries.js';
 
 import { type Finding } from './foundations-findings.js';
-import { checkLimits, TYPESCRIPT_FILE, type FolderLimits } from './foundations-folder-limits.js';
+import { checkLimits, type FolderLimits, type Standing } from './foundations-folder-limits.js';
 import {
   holdsElements,
   INTERFACE_FILE,
@@ -26,18 +26,12 @@ import {
   type PackageFolder,
   type PlacedFolder,
 } from './foundations-folders.js';
-import { FOLDER_NAME, type FoundationsLayers } from './foundations-layers.js';
+import { FOLDER_NAME, FOUNDATIONS_FOLDER, type FoundationsLayers } from './foundations-layers.js';
 
 const JAVASCRIPT_FILE = /\.[cm]?jsx?$/u;
 
 /** A TypeScript file that a resolver may take for a folder's interface. */
 const INDEX_FILE = /^index\.(?:d\.)?[cm]?tsx?$/u;
-
-/**
- * The TypeScript files a package's root may hold: the configurations of its
- * tools. One joins them with its reason, in the pull request that first needs it.
- */
-const TOOL_CONFIGURATIONS: ReadonlySet<string> = new Set(['eslint.config.ts', 'vitest.config.ts']);
 
 /**
  * Judge every folder of the foundations.
@@ -47,7 +41,7 @@ const TOOL_CONFIGURATIONS: ReadonlySet<string> = new Set(['eslint.config.ts', 'v
  * @param entries - Every tracked entry.
  * @returns The folders over a limit, wherever they are; and, in each package
  * that holds elements, the folders too far down, the elements and parts without
- * one interface and a test, the JavaScript, the source files at its root, and
+ * one interface and a test, the JavaScript in its folders, and
  * the elements that sit where none may or are named as none may be.
  */
 export function checkShape(
@@ -57,7 +51,9 @@ export function checkShape(
 ): readonly Finding[] {
   const folders = readFolders(entries);
   return [
-    ...[...folders.values()].flatMap((folder) => checkLimits(limits, folder)),
+    ...[...folders.values()].flatMap((folder) =>
+      checkLimits(limits, folder, standingOf(layers, folder.path)),
+    ),
     ...packageFolders(layers, folders)
       .filter(({ kind }) => holdsElements(kind))
       .flatMap((each) => checkPackageShape(layers, folders, each)),
@@ -72,25 +68,23 @@ function checkPackageShape(
   const placed = placeFolders(folders, folder.path);
   const isTop = kind.kind === 'layer' && kind.layer === layers.names.at(-1);
   return [
-    ...sourcesAtTheRoot(folder),
-    ...[folder, ...placed.map((each) => each.folder)].flatMap(javaScriptIn),
+    ...placed.map((each) => each.folder).flatMap(javaScriptIn),
     ...placed.flatMap(checkName),
     ...placed.flatMap(checkPlacedFolder),
     ...(isTop ? facesAtTheRoot(folder, placed) : elementsBesideADivision(folder, placed)),
   ];
 }
 
-function sourcesAtTheRoot({ path, files }: Folder): readonly Finding[] {
-  return files
-    .filter((file) => TYPESCRIPT_FILE.test(file) && !TOOL_CONFIGURATIONS.has(file))
-    .map((file) => ({
-      rule: 'foundations-interface-file',
-      path: `${path}/${file}`,
-      what: "is a TypeScript file at a package's root that configures none of its tools.",
-      cure:
-        "A package's root holds folders, and of TypeScript only eslint.config.ts and " +
-        'vitest.config.ts. Put the file in the element it belongs to.',
-    }));
+/** Where a folder stands, by its depth under `packages/foundations` and the top layer's name. */
+function standingOf(layers: FoundationsLayers, path: string): Standing {
+  const names = path.slice(FOUNDATIONS_FOLDER.length + 1).split('/');
+  if (path === FOUNDATIONS_FOLDER) {
+    return 'tier';
+  }
+  if (names.length > 1) {
+    return 'inside';
+  }
+  return names[0] === layers.names.at(-1) ? 'top-layer-root' : 'package-root';
 }
 
 function javaScriptIn({ path, files }: Folder): readonly Finding[] {
@@ -177,8 +171,8 @@ function checkInterface({ path, files }: Folder): readonly Finding[] {
       path,
       what: `holds ${what}.`,
       cure:
-        'Every element and every part has exactly one interface file, index.ts, and a test ' +
-        'beside it that enters through it.',
+        'Every element and every part has exactly one interface file, index.ts, and beside it ' +
+        'a test file, whose name ends .test.ts.',
     }));
 }
 

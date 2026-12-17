@@ -26,10 +26,10 @@ import { WORKSPACE_PATH } from './foundations-overrides.js';
  *
  * @param layers - The list of layers.
  * @param entries - Every tracked entry.
- * @param workspace - The text of the workspace file. One that gives no entries
- * covers no package.
+ * @param workspace - The text of the workspace file.
  * @returns One finding for each package the list names that has a manifest and
- * that no entry covers, or that a negated entry takes out.
+ * that no entry covers, or that a negated entry takes out; or one alone, with
+ * the reason, for a file whose entries cannot be read.
  */
 export function checkRegistered(
   layers: FoundationsLayers,
@@ -37,7 +37,10 @@ export function checkRegistered(
   workspace: string,
 ): readonly Finding[] {
   const parsed = parseWorkspacePatterns(WORKSPACE_PATH, workspace);
-  const patterns = parsed.ok ? parsed.value : [];
+  if (!parsed.ok) {
+    return [unreadable(parsed.error.replaceAll(/\s+/gu, ' '))];
+  }
+  const patterns = parsed.value;
   return packageFolders(layers, readFolders(entries))
     .filter(
       ({ folder, kind }) =>
@@ -69,5 +72,14 @@ function unregistered(folder: string): Finding {
     cure:
       `Add its folder to the packages of ${WORKSPACE_PATH}, and remove any entry that takes it ` +
       'out.',
+  };
+}
+
+function unreadable(reason: string): Finding {
+  return {
+    rule: 'foundations-read-whole',
+    path: WORKSPACE_PATH,
+    what: `has packages that could not be read, so no package could be checked for them. ${reason}.`,
+    cure: `Mend the file so that its packages are a list of folders.`,
   };
 }

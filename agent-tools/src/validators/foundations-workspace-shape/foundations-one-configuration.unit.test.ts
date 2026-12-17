@@ -44,14 +44,28 @@ function check(given: Given) {
   return checkOneConfiguration(LAYERS, entries, manifests, configurations);
 }
 
-/** The one finding expected, at a path of the lower layer. */
+/** How each breach is mended, by what is said of it. */
+const CURES: Readonly<Record<string, string>> = {
+  'is not tracked.':
+    'Track the one configuration, to the byte, as the README gives it: every package is linted alike.',
+  'is not the one text every package has.':
+    'Write the one configuration, to the byte, as the README gives it, and nothing beside it.',
+  'is a second lint configuration.':
+    "Delete it: ESLint takes a file's configuration from the folder nearest to it, so a second one changes how that folder is linted.",
+  'has a lint script that is not "eslint --max-warnings 0 .".':
+    'Set the lint script to "eslint --max-warnings 0 .": a warning fails it, and it reads the whole package.',
+  'is a folder the lint ignores, and holds a tracked file.':
+    'Untrack what is there: a build or a tool writes it, and the lint never reads it. An element with that name is renamed.',
+};
+
+/** The one finding expected, at a path of the lower layer, with the cure of its breach. */
 function refusal(path: string, what: string) {
   return [
     {
       rule: 'foundations-one-configuration',
       path: `packages/foundations/lower/${path}`,
       what,
-      cure: 'Every package of the foundations is linted by one configuration with nothing ignored but build output. Mend the code the rule refuses.',
+      cure: CURES[what],
     },
   ];
 }
@@ -62,10 +76,12 @@ describe('checkOneConfiguration', () => {
     (folder) => {
       expect(check({ folder })).toStrictEqual([]);
       expect(check({ folder, text: undefined })).toStrictEqual([
-        expect.objectContaining({
+        {
+          rule: 'foundations-one-configuration',
           path: `packages/foundations/${folder}/eslint.config.ts`,
           what: 'is not tracked.',
-        }),
+          cure: CURES['is not tracked.'],
+        },
       ]);
     },
   );

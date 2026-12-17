@@ -81,16 +81,34 @@ function breachOfElement(exports: JsonObject, element: string): readonly string[
   return JSON.stringify(exports[name]) === form ? [] : [`exports ${name} as other than ${form}.`];
 }
 
-/** A resolver enters by `main` where it finds no exports, and publishing puts publishConfig's fields in their place. */
-function otherWaysIn({ main, publishConfig }: JsonObject): readonly string[] {
+/**
+ * The fields that open a way into a package beside its `exports`: an older
+ * resolver's entries, a bundler's, the compiler's, an executable's, the
+ * package's own path aliases, and what publishing puts in their place.
+ */
+const OTHER_WAYS_IN = [
+  'main',
+  'module',
+  'browser',
+  'types',
+  'typings',
+  'typesVersions',
+  'bin',
+  'imports',
+];
+
+/** The fields of `publishConfig` that publishing puts in place of the manifest's own. */
+const PUBLISHED_WAYS_IN = ['exports', ...OTHER_WAYS_IN];
+
+function otherWaysIn(manifest: JsonObject): readonly string[] {
+  const { publishConfig } = manifest;
   const published = isJsonObject(publishConfig) ? publishConfig : {};
   return [
-    { field: 'main', value: main },
-    { field: 'publishConfig.exports', value: published.exports },
-    { field: 'publishConfig.main', value: published.main },
-  ]
-    .filter(({ value }) => value !== undefined)
-    .map(({ field }) => field);
+    ...OTHER_WAYS_IN.filter((field) => manifest[field] !== undefined),
+    ...PUBLISHED_WAYS_IN.filter((field) => published[field] !== undefined).map(
+      (field) => `publishConfig.${field}`,
+    ),
+  ];
 }
 
 function secondWayIn(path: string, field: string): Finding {

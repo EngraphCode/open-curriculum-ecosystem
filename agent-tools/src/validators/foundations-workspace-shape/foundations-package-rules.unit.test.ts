@@ -126,3 +126,37 @@ describe('checkPackages, the class', () => {
     },
   );
 });
+
+/** What is said of the paths given, tracked under `packages/foundations`. */
+function checkTracked(...paths: readonly string[]) {
+  const entries = paths.map((path) => ({ path: `packages/foundations/${path}`, mode: '100644' }));
+  return checkPackages(LAYERS, entries, []);
+}
+
+describe('checkPackages, the folder of the foundations itself', () => {
+  it('passes its list and its README', () => {
+    expect(checkTracked('layers.json', 'README.md')).toStrictEqual([]);
+  });
+
+  it.each(['shared.ts', 'a.json', '.npmrc', 'readme.md'])('refuses %s, in no package', (file) => {
+    expect(checkTracked('layers.json', 'README.md', file)).toStrictEqual([
+      {
+        rule: RULE,
+        path: `packages/foundations/${file}`,
+        what: 'is a file in packages/foundations outside every package.',
+        cure: 'packages/foundations holds layers.json, README.md and its packages, and no other file. Move the file into the package it belongs to.',
+      },
+    ]);
+  });
+
+  it('refuses a tracked node_modules there, once, which any package could resolve', () => {
+    expect(checkTracked('node_modules/x/index.js', 'node_modules/y.js')).toStrictEqual([
+      {
+        rule: RULE,
+        path: 'packages/foundations/node_modules',
+        what: 'is a folder of installed packages, and holds a tracked file.',
+        cure: 'Untrack it. What is installed is never tracked, and a package here lists what it uses in its manifest.',
+      },
+    ]);
+  });
+});

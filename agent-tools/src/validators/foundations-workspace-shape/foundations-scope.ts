@@ -19,28 +19,29 @@ import { LAYERS_PATH, README_PATH, type FoundationsTexts } from './foundations-g
 import { FOUNDATIONS_FOLDER } from './foundations-layers.js';
 import { CONFIGURATION_FILE } from './foundations-one-configuration.js';
 import { WORKSPACE_PATH } from './foundations-overrides.js';
+import { MUTATION_CONFIGURATION_FILE, TEST_CONFIGURATION_FILE } from './foundations-pipeline.js';
 import { type FoundationsTools } from './foundations-tools.js';
 
 /**
  * What the packages of the foundations may list for development: the closed
- * list. A tool joins it with its reason, in the pull request that first needs it.
+ * list, each name one that a package lists. A tool joins it with its reason, in
+ * the pull request that first needs it; `test-support` has no tool of its own
+ * until it arrives.
  */
 export const TOOLS: FoundationsTools = {
   every: [
     '@oaknational/eslint-plugin-standards',
-    '@oaknational/workspace-config',
     'eslint',
     'typescript',
     'tsup',
     'vitest',
     '@vitest/coverage-v8',
     '@stryker-mutator/core',
-    '@stryker-mutator/api',
     '@stryker-mutator/vitest-runner',
     '@stryker-mutator/typescript-checker',
     '@types/node',
   ],
-  testSupport: ['@oaknational/type-helpers'],
+  testSupport: [],
 };
 
 /** The most a folder of the foundations holds. A folder that needs more is divided, and these stay. */
@@ -55,6 +56,13 @@ const SOURCE_FOLDERS = [
 /** The configuration that refuses an import by path, whose rule links there too. */
 const CRUISER_PATH = '.dependency-cruiser.mjs';
 
+/** The configurations read at a package's root. */
+const CONFIGURATION_FILES: ReadonlySet<string> = new Set([
+  CONFIGURATION_FILE,
+  TEST_CONFIGURATION_FILE,
+  MUTATION_CONFIGURATION_FILE,
+]);
+
 /** The texts read one by one; the others are read as many of a kind. */
 const SINGLE_TEXTS: ReadonlySet<string> = new Set([LAYERS_PATH, README_PATH, WORKSPACE_PATH]);
 
@@ -63,7 +71,7 @@ const SINGLE_TEXTS: ReadonlySet<string> = new Set([LAYERS_PATH, README_PATH, WOR
  *
  * @param path - The path, from the repository's root.
  * @returns True for the list, the README, the workspace file, every manifest,
- * the lint configuration at the root of a package of the foundations, and every
+ * the lint, test and mutation configurations at the root of a package of the foundations, and every
  * source whose links to the README are read.
  */
 export function isRead(path: string): boolean {
@@ -107,10 +115,14 @@ function isManifest(path: string): boolean {
   return path === 'package.json' || path.endsWith('/package.json');
 }
 
-/** Whether a path is the lint configuration at a package's root. */
+/** Whether a path is a configuration read at a package's root. */
 function isConfiguration(path: string): boolean {
   const [folder, file] = path.slice(FOUNDATIONS_FOLDER.length + 1).split('/');
-  return file === CONFIGURATION_FILE && path === `${FOUNDATIONS_FOLDER}/${folder}/${file}`;
+  return (
+    file !== undefined &&
+    CONFIGURATION_FILES.has(file) &&
+    path === `${FOUNDATIONS_FOLDER}/${folder}/${file}`
+  );
 }
 
 function isSource(path: string): boolean {

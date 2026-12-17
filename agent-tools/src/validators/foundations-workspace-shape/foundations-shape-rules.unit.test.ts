@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { LIMITS as THE_LIMITS } from './foundations-scope.js';
 import { checkShape } from './foundations-shape-rules.js';
 
 const LAYERS = { names: ['lower', 'upper'] };
@@ -34,6 +35,10 @@ function refused(...paths: readonly string[]): readonly string[] {
 }
 
 const LIMIT = 'foundations-folder-at-its-limit';
+
+/** How a file at a package's root that is not its own is mended. */
+const ROOT_FILES =
+  "A package's root holds package.json, README.md, eslint.config.ts, tsconfig.json, tsconfig.build.json, vitest.config.ts and stryker.config.json, and no other file. Move any other into the folder it belongs to, or give a tool its options in package.json.";
 const INTERFACE = 'foundations-interface-file';
 const PLACE = 'foundations-where-an-element-sits';
 
@@ -54,8 +59,8 @@ describe('checkShape, the limits', () => {
     { of: 'files', limit: 3, names: ['1.md', '2.md', '3.md', '4.md'] },
     { of: 'folders', limit: 3, names: ['1/a.md', '2/a.md', '3/a.md', '4/a.md'] },
   ])('refuses one over the limit of $of, and passes a folder at it', ({ of, limit, names }) => {
-    const paths = names.map((name) => `proofs/${name}`);
-    const over = `./proofs ${LIMIT}: holds ${String(limit + 1)} ${of}; the limit is ${String(limit)}.`;
+    const paths = names.map((name) => `proofs/x/${name}`);
+    const over = `./proofs/x ${LIMIT}: holds ${String(limit + 1)} ${of}; the limit is ${String(limit)}.`;
     expect(refused(...paths)).toStrictEqual([over]);
     expect(refused(...paths.slice(1))).toStrictEqual([]);
   });
@@ -63,26 +68,38 @@ describe('checkShape, the limits', () => {
   it.each(['3.d.ts', '3.mts', '3.cts', '3.tsx', '3.d.mts', '3.unit.test.ts'])(
     'counts %s as a TypeScript file',
     (file) => {
-      expect(refused('proofs/1.ts', 'proofs/2.ts', `proofs/${file}`)).toStrictEqual([
-        `./proofs ${LIMIT}: holds 3 TypeScript files; the limit is 2.`,
+      expect(refused('proofs/x/1.ts', 'proofs/x/2.ts', `proofs/x/${file}`)).toStrictEqual([
+        `./proofs/x ${LIMIT}: holds 3 TypeScript files; the limit is 2.`,
       ]);
     },
   );
 
   it.each(['3.js', '3.ts.md', 'ts'])('does not count %s as a TypeScript file', (file) => {
-    expect(refused('proofs/1.ts', 'proofs/2.ts', `proofs/${file}`)).toStrictEqual([]);
+    expect(refused('proofs/x/1.ts', 'proofs/x/2.ts', `proofs/x/${file}`)).toStrictEqual([]);
+  });
+
+  it.each([
+    { where: 'an element', folder: './lower/a', prefix: 'lower/a/' },
+    { where: 'a folder far down in proofs', folder: './proofs/a/b/c', prefix: 'proofs/a/b/c/' },
+  ])('holds $where to the limit of files', ({ folder, prefix }) => {
+    const names = ['index.ts', 'index.unit.test.ts', '1.md', '2.md'];
+    expect(refused(...names.map((name) => prefix + name))).toStrictEqual([
+      `${folder} ${LIMIT}: holds 4 files; the limit is 3.`,
+    ]);
   });
 
   it.each([
     { where: 'the folder of the foundations', folder: '.', prefix: '' },
     { where: 'the root of a layer', folder: './lower', prefix: 'lower/' },
     { where: 'the root of test-support', folder: './test-support', prefix: 'test-support/' },
-    { where: 'a folder the list does not name', folder: './other', prefix: 'other/' },
     { where: 'a folder far down in proofs', folder: './proofs/a/b/c', prefix: 'proofs/a/b/c/' },
-  ])('holds $where to the limits', ({ folder, prefix }) => {
-    expect(refused(...['1.md', '2.md', '3.md', '4.md'].map((name) => prefix + name))).toStrictEqual(
-      [`${folder} ${LIMIT}: holds 4 files; the limit is 3.`],
-    );
+  ])('holds $where to the limit of folders', ({ folder, prefix }) => {
+    const paths = ['d/a/b.md', 'e/a/b.md', 'f/a/b.md', 'g/a/b.md'].map((path) => prefix + path);
+    expect(
+      check(...paths).filter(({ path }) => path === folder.replace('.', 'packages/foundations')),
+    ).toStrictEqual([
+      expect.objectContaining({ rule: LIMIT, what: 'holds 4 folders; the limit is 3.' }),
+    ]);
   });
 
   it('holds an element and a part to the limits', () => {
@@ -102,6 +119,50 @@ describe('checkShape, the limits', () => {
       { path: `packages/foundations-x/${name}`, mode: '100644' },
     ]);
     expect(checkShape(LAYERS, LIMITS, entries)).toStrictEqual([]);
+  });
+});
+
+/** An element of the lower layer holding its interface, its test, and the files given. */
+function anElementWith(...files: readonly string[]) {
+  return checkShape(
+    LAYERS,
+    THE_LIMITS,
+    tracked(...unit('lower/a'), ...files.map((file) => `lower/a/${file}`)),
+  );
+}
+
+describe('checkShape, with the limits the validator holds the foundations to', () => {
+  it('passes an element of five TypeScript files, and refuses one of six', () => {
+    expect(anElementWith('b.ts', 'c.ts', 'd.ts')).toStrictEqual([]);
+    expect(anElementWith('b.ts', 'c.ts', 'd.ts', 'e.ts')).toStrictEqual([
+      expect.objectContaining({
+        path: 'packages/foundations/lower/a',
+        what: 'holds 6 TypeScript files; the limit is 5.',
+      }),
+    ]);
+  });
+
+  it('passes an element of seven files, and refuses one of eight', () => {
+    expect(anElementWith('b.md', 'c.md', 'd.md', 'e.md', 'f.md')).toStrictEqual([]);
+    expect(anElementWith('b.md', 'c.md', 'd.md', 'e.md', 'f.md', 'g.md')).toStrictEqual([
+      expect.objectContaining({
+        path: 'packages/foundations/lower/a',
+        what: 'holds 8 files; the limit is 7.',
+      }),
+    ]);
+  });
+
+  it('passes a layer of seven elements, and refuses one of eight', () => {
+    const elements = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].flatMap((name) =>
+      unit(`lower/${name}`),
+    );
+    expect(checkShape(LAYERS, THE_LIMITS, tracked(...elements.slice(2)))).toStrictEqual([]);
+    expect(checkShape(LAYERS, THE_LIMITS, tracked(...elements))).toStrictEqual([
+      expect.objectContaining({
+        path: 'packages/foundations/lower',
+        what: 'holds 8 folders; the limit is 7.',
+      }),
+    ]);
   });
 });
 
@@ -151,7 +212,7 @@ describe('checkShape, how far down a folder goes', () => {
   });
 
   it('asks nothing of the folders of proofs but the limits', () => {
-    expect(refused('proofs/a/b/c/d/e.ts', 'proofs/f.ts')).toStrictEqual([]);
+    expect(refused('proofs/a/b/c/d/e.ts', 'proofs/a/f.ts')).toStrictEqual([]);
   });
 });
 
@@ -180,7 +241,7 @@ describe('checkShape, the interface', () => {
           rule: INTERFACE,
           path: 'packages/foundations/lower/a',
           what: 'holds a second index file.',
-          cure: 'Every element and every part has exactly one interface file, index.ts, and a test beside it that enters through it.',
+          cure: 'Every element and every part has exactly one interface file, index.ts, and beside it a test file, whose name ends .test.ts.',
         },
       ]);
     },
@@ -205,42 +266,56 @@ describe('checkShape, the interface', () => {
     '.config.ts',
     'tsup.config.ts',
     'a.config.ts',
-  ])("refuses %s at a package's root", (file) => {
+    'a.js',
+    'a.cjs',
+    'a.json',
+    '.npmrc',
+    'tsconfig.other.json',
+  ])("refuses %s at a package's root, which holds its own files alone", (file) => {
     expect(check(`lower/${file}`)).toStrictEqual([
       {
-        rule: INTERFACE,
+        rule: LIMIT,
         path: `packages/foundations/lower/${file}`,
-        what: "is a TypeScript file at a package's root that configures none of its tools.",
-        cure: "A package's root holds folders, and of TypeScript only eslint.config.ts and vitest.config.ts. Put the file in the element it belongs to.",
+        what: "is a file a package's root does not hold.",
+        cure: ROOT_FILES,
       },
     ]);
   });
 
-  it('passes configuration at the root of a package', () => {
-    expect(
-      refused('lower/vitest.config.ts', 'lower/eslint.config.ts', 'lower/package.json'),
-    ).toStrictEqual([]);
-  });
+  it.each(['lower', 'upper', 'test-support', 'proofs'])(
+    'passes every file the root of %s may hold',
+    (folder) => {
+      const files = [
+        'package.json',
+        'README.md',
+        'eslint.config.ts',
+        'tsconfig.json',
+        'tsconfig.build.json',
+        'vitest.config.ts',
+        'stryker.config.json',
+      ];
+      const limits = { typescriptFiles: 0, files: 0, folders: 1 };
+      const entries = tracked(...files.map((file) => `${folder}/${file}`));
+      expect(checkShape(LAYERS, limits, entries)).toStrictEqual([]);
+    },
+  );
 });
 
 describe('checkShape, JavaScript', () => {
-  it.each(['lower/a.js', 'lower/a.cjs', 'lower/a/index.js', 'lower/a/p/a.mjs', 'upper/c/a/a.jsx'])(
-    'refuses %s',
-    (file) => {
-      const element = file.startsWith('lower') ? 'lower/a' : 'upper/c/a';
-      expect(check(...unit(element), ...unit(`${element}/p`), file)).toStrictEqual([
-        {
-          rule: INTERFACE,
-          path: `packages/foundations/${file}`,
-          what: 'is JavaScript, which no type check and no interface holds.',
-          cure: 'Write it in TypeScript.',
-        },
-      ]);
-    },
-  );
+  it.each(['lower/a/index.js', 'lower/a/p/a.mjs', 'upper/c/a/a.jsx'])('refuses %s', (file) => {
+    const element = file.startsWith('lower') ? 'lower/a' : 'upper/c/a';
+    expect(check(...unit(element), ...unit(`${element}/p`), file)).toStrictEqual([
+      {
+        rule: INTERFACE,
+        path: `packages/foundations/${file}`,
+        what: 'is JavaScript, which no type check and no interface holds.',
+        cure: 'Write it in TypeScript.',
+      },
+    ]);
+  });
 
   it('passes it in proofs, whose fixtures may need it, and passes JSON', () => {
-    expect(refused('proofs/a/b.mjs', 'lower/a.json', ...unit('lower/a'))).toStrictEqual([]);
+    expect(refused('proofs/a/b.mjs', 'lower/a/a.json', ...unit('lower/a'))).toStrictEqual([]);
   });
 });
 
@@ -254,7 +329,10 @@ describe('checkShape, the folders that tools write', () => {
 
   it('takes node_modules in an element for no part, and dist there for one', () => {
     expect(refused(...unit('lower/a'), 'lower/a/node_modules/b.js')).toStrictEqual([]);
-    expect(refused(...unit('lower/a'), 'lower/a/dist/b.ts')).toHaveLength(2);
+    expect(refused(...unit('lower/a'), 'lower/a/dist/b.ts')).toStrictEqual([
+      `./lower/a/dist ${INTERFACE}: holds no index.ts.`,
+      `./lower/a/dist ${INTERFACE}: holds no test file.`,
+    ]);
   });
 });
 
@@ -292,14 +370,43 @@ describe('checkShape, the root of a package over its limit', () => {
     ]);
   });
 
-  it.each(['lower', 'proofs'])('says which files the root of %s holds', (folder) => {
-    const files = ['1.json', '2.json', '3.json', '4.json'].map((file) => `${folder}/${file}`);
-    expect(check(...files)).toStrictEqual([
+  it.each(['lower', 'proofs', 'other'])(
+    'judges the files at the root of %s by name, each once',
+    (folder) => {
+      const files = ['1.json', 'package.json', '2.ts'].map((file) => `${folder}/${file}`);
+      expect(check(...files)).toStrictEqual(
+        ['1.json', '2.ts'].map((file) => ({
+          rule: LIMIT,
+          path: `packages/foundations/${folder}/${file}`,
+          what: "is a file a package's root does not hold.",
+          cure: ROOT_FILES,
+        })),
+      );
+    },
+  );
+
+  it('caps the packages of the foundations, which no folder divides', () => {
+    const packages = ['lower', 'upper', 'test-support', 'proofs'].map(
+      (folder) => `${folder}/package.json`,
+    );
+    expect(check(...packages)).toStrictEqual([
       {
         rule: LIMIT,
-        path: `packages/foundations/${folder}`,
-        what: 'holds 4 files; the limit is 3.',
-        cure: "A package's root holds package.json, README.md, eslint.config.ts, tsconfig.json, tsconfig.build.json, vitest.config.ts and stryker.config.json, and no other file. Move any other into the folder it belongs to, or give a tool its options in package.json.",
+        path: 'packages/foundations',
+        what: 'holds 4 folders; the limit is 3.',
+        cure: 'The foundations hold seven packages at most: their layers, test-support and proofs, so five layers at most. A package cannot be nested to make room. Build the work in a layer there is.',
+      },
+    ]);
+  });
+
+  it('caps the capabilities of the top layer, which are divided once', () => {
+    const faces = ['a', 'b', 'c', 'd'].flatMap((name) => unit(`upper/${name}/face`));
+    expect(check(...faces)).toStrictEqual([
+      {
+        rule: LIMIT,
+        path: 'packages/foundations/upper',
+        what: 'holds 4 folders; the limit is 3.',
+        cure: 'The top layer holds seven capabilities at most, each a folder of public faces, and a capability is not divided again. Offer the face from a capability there is.',
       },
     ]);
   });

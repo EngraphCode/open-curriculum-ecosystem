@@ -23,6 +23,7 @@ import { type FolderLimits } from './foundations-folder-limits.js';
 import { checkOneConfiguration } from './foundations-one-configuration.js';
 import { checkOverrides } from './foundations-overrides.js';
 import { checkPackages } from './foundations-package-rules.js';
+import { checkPipeline } from './foundations-pipeline.js';
 import { checkRegistered } from './foundations-registration-rule.js';
 import { checkLinks, checkTrackedAsFiles } from './foundations-read-whole.js';
 import { checkShape } from './foundations-shape-rules.js';
@@ -61,7 +62,7 @@ export interface FoundationsTexts {
   readonly readme: string | undefined;
   /** Every tracked `package.json`. */
   readonly manifests: readonly ScanFile[];
-  /** The lint configuration at the root of each package that has one. */
+  /** The lint, test and mutation configurations at the root of each package that has them. */
   readonly configurations: readonly ScanFile[];
   /** The sources whose links to the README are read. */
   readonly sources: readonly ScanFile[];
@@ -101,10 +102,11 @@ export function checkFoundations(
     ...checkTrackedAsFiles(entries),
     ...checkManifests(layers.value, tools, manifests),
     ...checkToolsRestOnNoFoundation(tools, manifests),
-    ...checkOverrides(texts.workspace, tools),
+    ...checkOverrides(texts.workspace, tools, entries),
     ...checkPackages(layers.value, entries, manifests),
     ...checkRegistered(layers.value, entries, texts.workspace),
     ...checkOneConfiguration(layers.value, entries, manifests, configurations),
+    ...checkPipeline(layers.value, entries, manifests, configurations),
     ...checkShape(layers.value, limits, entries),
     ...checkExports(layers.value, entries, manifests),
   ];

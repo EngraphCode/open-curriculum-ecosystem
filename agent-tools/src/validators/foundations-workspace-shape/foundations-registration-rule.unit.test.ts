@@ -1,6 +1,7 @@
 /**
  * Proves the source of `foundations-registration-rule.ts`, over workspace files
- * each case writes: which packages an entry covers, and which it leaves out.
+ * each case writes: which packages an entry covers, which it leaves out, and
+ * that a file whose entries cannot be read is answered once.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -78,11 +79,26 @@ describe('checkRegistered', () => {
     ]);
   });
 
-  it.each(['packages: [', 'overrides: {}', 'packages: []'])(
-    'refuses every package under a file that gives no entries: %s',
-    (workspace) => {
-      expect(checkRegistered(LAYERS, tracked('lower/package.json'), workspace)).toStrictEqual(
-        UNREGISTERED,
+  it.each([
+    { workspace: 'packages: [', reason: 'pnpm-workspace.yaml is not YAML: ' },
+    { workspace: 'overrides: {}', reason: 'pnpm-workspace.yaml declares no workspace packages: ' },
+    { workspace: 'packages: []', reason: 'pnpm-workspace.yaml declares no workspace packages: ' },
+  ])(
+    'answers a file whose entries cannot be read, $workspace, once and with the reason',
+    ({ workspace, reason }) => {
+      const findings = checkRegistered(LAYERS, tracked('lower/package.json'), workspace);
+      expect(findings.map(({ rule, path, cure }) => ({ rule, path, cure }))).toStrictEqual([
+        {
+          rule: 'foundations-read-whole',
+          path: 'pnpm-workspace.yaml',
+          cure: 'Mend the file so that its packages are a list of folders.',
+        },
+      ]);
+      expect(findings.map(({ what }) => what).join('')).toMatch(
+        new RegExp(
+          `^has packages that could not be read, so no package could be checked for them\\. ${reason}[^\n]+\\.$`,
+          'u',
+        ),
       );
     },
   );

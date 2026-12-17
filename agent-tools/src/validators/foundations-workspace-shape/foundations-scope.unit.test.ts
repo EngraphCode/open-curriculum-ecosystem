@@ -5,12 +5,14 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { gatherTexts, isRead, LIMITS } from './foundations-scope.js';
+import { gatherTexts, isRead } from './foundations-scope.js';
 
 const LIST = 'packages/foundations/layers.json';
 const README = 'packages/foundations/README.md';
 const WORKSPACE = 'pnpm-workspace.yaml';
 const CONFIGURATION = 'packages/foundations/lower/eslint.config.ts';
+const TEST_CONFIGURATION = 'packages/foundations/lower/vitest.config.ts';
+const MUTATION_CONFIGURATION = 'packages/foundations/lower/stryker.config.json';
 const VALIDATOR = 'agent-tools/src/validators/foundations-workspace-shape/a-policy.ts';
 const PLUGIN = 'packages/core/oak-eslint/src/configs/a-config.ts';
 const CRUISER = '.dependency-cruiser.mjs';
@@ -22,6 +24,8 @@ const READ = [
   'package.json',
   'packages/core/a/package.json',
   CONFIGURATION,
+  TEST_CONFIGURATION,
+  MUTATION_CONFIGURATION,
   VALIDATOR,
   PLUGIN,
   CRUISER,
@@ -36,7 +40,9 @@ const NOT_READ = [
   'packages/core/another/eslint.config.ts',
   'packages/foundations/eslint.config.ts',
   'packages/foundations/lower/a/eslint.config.ts',
-  'packages/foundations/lower/vitest.config.ts',
+  'packages/foundations/vitest.config.ts',
+  'packages/foundations/lower/a/stryker.config.json',
+  'packages/foundations/lower/tsconfig.json',
   'agent-tools/src/validators/foundations-workspace-shape/a-policy.unit.test.ts',
   'agent-tools/src/validators/code-owner-names/a-policy.ts',
   'packages/core/oak-eslint/README.md',
@@ -52,12 +58,6 @@ function files(paths: readonly string[]) {
 function entries(paths: readonly string[]) {
   return paths.map((path) => ({ path, mode: '100644' }));
 }
-
-describe('LIMITS', () => {
-  it('are the numbers the README states', () => {
-    expect(LIMITS).toStrictEqual({ typescriptFiles: 5, files: 7, folders: 7 });
-  });
-});
 
 describe('isRead', () => {
   it.each(READ)('reads %s', (path) => {
@@ -79,7 +79,7 @@ describe('gatherTexts', () => {
         readme: README,
         workspace: WORKSPACE,
         manifests: files(['package.json', 'packages/core/a/package.json']),
-        configurations: files([CONFIGURATION]),
+        configurations: files([CONFIGURATION, TEST_CONFIGURATION, MUTATION_CONFIGURATION]),
         sources: files([VALIDATOR, PLUGIN, CRUISER]),
         entries: tracked,
       },
