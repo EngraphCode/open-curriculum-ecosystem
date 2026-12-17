@@ -6,10 +6,11 @@
  * leave them, and the folders inside each package, over what git tracks.
  *
  * It reads the list of layers, the foundations' README, every `package.json` of
- * the repository, the overrides and the packages of the workspace file, the lint
- * configuration of each package, and the source of the tools whose refusals link
- * to the README. It reads no import, so one that goes by a path is not its to
- * see.
+ * the repository, the overrides, extensions, settings and packages of the
+ * workspace file, the lint, test and mutation configurations at each package's
+ * root, and the source of the tools whose refusals link to the README; and it
+ * lists every path git tracks. It reads no import: dependency-cruiser refuses
+ * one that goes by a path.
  *
  * It runs in the root `repo-validators:check`, which `pnpm check` runs at the
  * push hook and CI runs in its static checks.
