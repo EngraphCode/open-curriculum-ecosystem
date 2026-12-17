@@ -5068,12 +5068,11 @@ consolidating seat has not reproduced any of them.
   tip, and neither had an open thread.
 - **Expected**: the owner's bound on a fold, ten minutes from the ready-mark (his words of
   2026-10-10 are in the `coordination-fold` skill, which calls a longer fold a finding).
-- **Candidate cure**: not chosen. Two questions for the seat that takes it: whether a pull
-  request with no code needs the unit-test and build jobs, and what the quiet window protects
-  on a pull request where no review is owed. The registering seat read neither the workflow's
-  change-scope rules nor the merge tool's source.
-- **Target surface**: the CI workflow's change-scope; `merge-bot merge`.
-- **Status**: open (two folds measured).
+- **Candidate cure**: Markdown-only pull requests run only the Markdown gates (PR 433, ADR-121
+  2026-12-17 row). What the quiet window of `merge-bot merge` protects on a pull request where
+  no review is owed is not yet answered.
+- **Target surface**: `merge-bot merge`.
+- **Status**: open; only the merge-bot merge quiet-window half remains.
 - **Owner direction status**: the bound is the owner's; the cure is unsolicited.
 
 ### F-315 — the worktree guard refuses a search whose pattern is the word for shell evaluation (2026-11-30)

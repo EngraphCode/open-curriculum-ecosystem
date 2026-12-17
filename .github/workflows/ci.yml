@@ -31,8 +31,8 @@ name: CI
 #         knip-depcruise — needs build: unused-code + dependency-direction checks
 #         browser-tests  — needs build: e2e, ui, a11y, widget suites (Playwright)
 # On a Markdown-only pull request every job under `change-scope` skips, so only
-# secret-scan, install, static-checks and change-scope run. Pushes to `main`
-# run every job.
+# secret-scan, install, static-checks and change-scope run, then the
+# run-quality-gates fan-in. Pushes to `main` run every job.
 
 on:
   push:
@@ -300,8 +300,8 @@ jobs:
     # failed or cancelled compute job would skip this one and the "no verdict"
     # fallback below could never publish — the missing-status class this signal
     # exists to remove. A skipped compute job is the exception: it skips only
-    # on a Markdown-only pull request (or when `change-scope` failed, which
-    # blocks the fan-in on its own), and then this job skips too. Then the
+    # on a Markdown-only pull request (or when install or change-scope did not
+    # succeed, which blocks the fan-in on its own), and then this job skips too. Then the
     # repository test: a PR whose head lives in
     # another repository carries a read-only token regardless of the
     # permissions block, so skipping structurally beats a misleading failure
@@ -346,9 +346,9 @@ jobs:
               sleep 5
             fi
           done
-          # A publish that never lands must be visible: this job is outside the
-          # required fan-in, so its red row surfaces the failure without
-          # blocking merge, where a green row would hide the absent status.
+          # A publish that never lands must be visible: run-quality-gates needs
+          # this job, so a failed publish blocks the merge rather than hiding
+          # behind a green row.
           echo "::error::Schema drift status not published after 3 attempts." >&2
           exit 1
 

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { isMarkdownOnlyChange, parseChangedPaths } from './ci-markdown-only.js';
 
 describe('isMarkdownOnlyChange', () => {
-  it('is true when every changed path is a Markdown file under .agent or the root docs folder', () => {
+  it('is true when every changed path is a Markdown file', () => {
     expect(
       isMarkdownOnlyChange([
         '.agent/memory/active/field-notes.md',
@@ -18,8 +18,7 @@ describe('isMarkdownOnlyChange', () => {
     expect(isMarkdownOnlyChange(['linkedin/post.md'])).toBe(true);
     expect(isMarkdownOnlyChange(['.claude/rules/read-agent-md.md'])).toBe(true);
     expect(isMarkdownOnlyChange(['docs/a.md', 'apps/oak-search-cli/README.md'])).toBe(true);
-    expect(isMarkdownOnlyChange(['packages/sdks/oak-curriculum-sdk/docs/api/index.md'])).toBe(true);
-    expect(isMarkdownOnlyChange(['apps/site/.agent/notes.md'])).toBe(true);
+    expect(isMarkdownOnlyChange(['.github/PULL_REQUEST_TEMPLATE.md'])).toBe(true);
     expect(isMarkdownOnlyChange(['docs.md', '.agent.md', 'docs-archive/a.md'])).toBe(true);
   });
 

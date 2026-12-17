@@ -41,7 +41,9 @@ The five surfaces are:
 Each surface has a defined purpose and a specific set of checks. The
 governing principle is: **pre-push and CI run the same check set**, so a
 CI-only failure is immediately diagnostic — it indicates an environmental
-or configuration issue, never a missing check.
+or configuration issue, never a missing check. The one exception is a
+Markdown-only pull request: CI runs only the Markdown gate set (see the CI
+bullet below), and pre-push still runs everything.
 
 ### Coverage matrix
 
@@ -83,14 +85,8 @@ or configuration issue, never a missing check.
   (`schema-drift (advisory)`); pre-push runs it under `|| true`, and in CI the
   `schema-drift` / `schema-drift-status` pair never fails on its verdict, so the
   `run-quality-gates` fan-in that needs both blocks only on a broken job and no
-  PR or push check depends on the upstream fetch (ADR-161's boundary holds: a stale cache is a signal to refresh, never
-  a merge gate). Two consequences are recorded rather than solved here: the
-  check-CI parity validator's premise that every `ci.yml` job gates merge is
-  no longer literally true (it collects every `run:` scalar without a job
-  filter; no false pass exists today because the drift check is not a `check`
-  leg), and PR-watch tooling that treats any red or pending row as blocking
-  will read a red advisory row the same way. Both are named follow-ups on the
-  landing pull request.
+  PR or push check depends on the upstream fetch (ADR-161's boundary holds: a
+  stale cache is a signal to refresh, never a merge gate).
 
 - **Pre-commit catches what it cheaply can; it excludes only the genuinely
   expensive or network-bound surfaces** (secret scanning and the heavier
@@ -278,7 +274,7 @@ type-check lint test test:e2e test:ui`), then `depcruise`,
   downstream jobs install offline), `static-checks` (`format-check:root`,
   `markdownlint-check:root`, `lint:runtime-only`, `lint:shell` after the pinned
   shellcheck install (§Pinned system binaries), `subagents:check`, `portability:check`,
-  `repo-validators:check`, `skills:check`, `encoding:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
+  `repo-validators:check`, `docs-validators:check`, `skills:check`, `encoding:check`), `build` (`sdk-codegen` + `build`, warms the Turbo
   remote cache), `unit-tests` (`type-check`, `lint`, `test`), `knip-depcruise`
   (`knip:gate`, `depcruise`),
   `browser-tests` (the Playwright suites, with the browser download cached and
@@ -298,8 +294,8 @@ type-check lint test test:e2e test:ui`), then `depcruise`,
   and `unit-tests`, `knip-depcruise`, `browser-tests` and `schema-drift-status`
   skip with them. The fan-in accepts each of those skips by the job's name and
   only under that verdict. Pushes to `main`, and any pull request with one path
-  that is not Markdown, run every gate. Pre-push is unchanged: it runs the whole
-  set on every push, a Markdown-only one included.
+  that is not Markdown, run every gate. Pre-push runs the whole set on every
+  push, a Markdown-only one included.
 - `pnpm check` runs the broadest verify-only set after a clean rebuild.
 - `pnpm check:docs` runs root Prettier and Markdownlint checks plus the
   documentation-specific reference-direction, machine-local-path, internal-link,
