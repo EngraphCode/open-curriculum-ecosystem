@@ -336,6 +336,14 @@ A mutation score, where one is ever measured, is evidence, never a gate (owner
 doctrine 2026-08-05); promotion to a gate is a separate owner decision with its
 own evidence.
 
+In the packages of `packages/foundations` the rule is the reverse. That is the
+owner's decision of 14 December 2026, for these packages alone. There the
+mutation run is a gate: a surviving mutant fails it, and the compiler runs as a
+checker, so that a mutant the compiler refuses is counted as refused and never
+as caught by a test. Coverage is a gate at 100% of statements, branches,
+functions and lines. A foundations element is small enough for its mutation run
+to be quick, which the rule for general code could not assume.
+
 ## Validators: the fewest processes, never a change to the code, never a build
 
 The owner's words of 2026-09-29, verbatim: "tests are FORBIDDEN to create real IO and child
