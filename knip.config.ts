@@ -9,11 +9,6 @@ const config: KnipConfig = {
     // mcp-conformance baselines catch vendor drift by name (novel or vanished
     // check ids fail loudly).
     '@mcpjam/cli',
-    // Stryker mutation testing: core and vitest-runner are now referenced by
-    // packages/core/type-helpers/stryker.config.mjs (knip's stryker plugin
-    // resolves them), so only the checker — installed for future typed
-    // mutation runs, referenced by no config yet — still needs the ignore.
-    '@stryker-mutator/typescript-checker',
     // ESLint ecosystem: consumed transitively via typescript-eslint flat config
     '@typescript-eslint/eslint-plugin',
     'eslint-config-prettier',
@@ -115,6 +110,7 @@ const config: KnipConfig = {
         'src/hook-policy/pre-tool-use-dispatch.ts',
         'src/repo-check/repo-check.ts',
         'src/gate-slot/gate-slot.ts',
+        'src/foundations-proof/cli.ts',
         'src/commit-advisories/check-commit-message.ts',
         'src/commit-advisories/check-commit-skill-advisories.ts',
         'src/workspace-census/cli.ts',
@@ -296,6 +292,11 @@ const config: KnipConfig = {
     },
     'packages/core/type-helpers': {
       project: ['src/**/*.{ts,css}'],
+    },
+    'packages/foundations/parts': {
+      // Each element's interface is what the package offers, by its `exports`.
+      entry: ['*/index.ts'],
+      project: ['*/**/*.{ts,css}'],
     },
     'packages/design/oak-design-system': {
       // The consumable surface stays analysed (owner ruling 2026-07-19:
