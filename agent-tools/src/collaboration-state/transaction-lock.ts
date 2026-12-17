@@ -23,7 +23,7 @@ export interface TransactionLockHost {
 }
 
 /** Acquires the transaction lock of one file and returns its release. */
-export type FileTransactionLockAcquirer = (input: {
+type FileTransactionLockAcquirer = (input: {
   readonly filePath: string;
   readonly staleMs: number;
   readonly attempts: number;
