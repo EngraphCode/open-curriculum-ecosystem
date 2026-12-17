@@ -13,7 +13,7 @@ impact_areas:
   - served-surface
 tickets: []
 depends_on: []
-last_updated: 2026-11-19
+last_updated: 2026-12-17
 ---
 
 # Reunify the OCE forks
@@ -41,11 +41,10 @@ back to being a plain mirror of Oak: one line of development again.
   fork gets no secrets and two of Oak's required checks (SonarCloud and Vercel) need them.
 - **Oak's checks on the draft are the preparation list.** Fixes land on `engraph` and reach the
   draft by merging `engraph` into its branch.
-- **After the merge** the fork's default branch becomes its mirror of Oak's `main`, the carrier
-  workflow's variable is unset, and the mirror workflow keeps it current. That workflow stays in the
-  tree: scheduled workflows run only from the default branch, and on Oak its job is skipped.
-  `engraph` is retired once it is an ancestor of Oak's `main`, and Oak's workflow triggers drop
-  their `engraph` entries.
+- **After the merge** the fork's `upstream` branch, named by `UPSTREAM_MIRROR_BRANCH`, is its
+  mirror of Oak's `main`, the carrier is off, and the mirror workflow keeps the mirror current. That
+  workflow stays in the tree: scheduled workflows run only from the default branch, and on Oak its
+  job is skipped. Oak's workflow triggers carry no `engraph` entry.
 
 ## Acceptance criteria
 
@@ -56,7 +55,7 @@ back to being a plain mirror of Oak: one line of development again.
 3. Oak's release after the merge deploys the MCP service and it stays healthy. Proof:
    `owner-held`, the deployment and its error reports, read by a seat at the owner's word and
    recorded in the thread record.
-4. The fork's default branch is its mirror, equal to Oak's `main`, with the carrier off. Proof:
+4. The fork's mirror branch equals Oak's `main`, with the carrier off. Proof:
    `owner-held`, the fork's settings and variables read through the API by a seat at the owner's
    word and recorded in the thread record.
 
@@ -82,35 +81,22 @@ back to being a plain mirror of Oak: one line of development again.
    merged on 2026-11-18 as `dae303661`; GitHub records the merge by another Oak account.
 5. Watch Oak's release and the deployed service. Done: v1.187.0 was released on 2026-11-18 at
    13:23Z and the deployed service answered healthy; criteria 1 to 3 are met.
-6. Return the fork to a mirror, in this order. Each step is the owner's or a seat's at the owner's
-   word; the fork's settings were read through the API on 2026-11-12.
-   1. Prove `engraph`'s tip is an ancestor of Oak's `main` (criterion 1) and that the mirror
-      workflow has fast-forwarded the fork's `main` to Oak's `main`.
-   2. Stop the carrier first. Delete the fork's `UPSTREAM_CARRIER_ENABLED` variable, or set it to
-      `false`, wait for any carrier run already started to finish (the variable is read only when
-      a run starts), then close every open carrier pull request and delete every
-      `automation/upstream-carrier-*` branch, with or without a pull request.
-      `UPSTREAM_MIRROR_ENABLED` stays `true`.
-   3. Retarget the fork's ruleset "integration branches" from the default branch to
-      `refs/heads/engraph`. It follows the default branch and requires a pull request, so if the
-      default moved first it would land on `main` and block the mirror workflow's direct
-      fast-forward. The ruleset "mirror branch: fast-forward only" already covers `main`.
-   4. Switch the fork's default branch to `main`.
-   5. Not done, by the owner's decision of 2026-11-20: "leave the engraph branch on the engraph
-      fork". The fork keeps `engraph` and the "integration branches" ruleset that covers it.
-   6. One Oak pull request, as Oak's bot, drops `engraph` from the triggers in `ci.yml`,
-      `codeql.yml` and `dependency-review.yml`. The carrier and mirror workflows stay in the tree:
-      each job is gated on its variable and exits on a repository that is not a fork.
-   7. Each local checkout is re-pointed on the owner's word: its remotes, its default branch and
-      the commit identity it uses. Those bindings belong in the operator profile.
-
-   State at 2026-11-19: steps 1 to 4 were done on 2026-11-18 at the owner's word, with one
-   difference from step 2 (no carrier pull request or branch was open to close). Step 7 is done
-   for the owner's primary checkout.
-
-   State at 2026-11-20: step 6 is done (oaknational#1034). Step 5 is closed by the owner's
-   decision recorded in it, so `engraph` and its ruleset remain on the fork by intent and
-   criterion 4 is met with that difference.
+6. The fork after the merge. `engraph`'s tip is an ancestor of Oak's `main` (criterion 1).
+   - The fork's default branch is `main`, where its pull requests merge. The ruleset
+     "integration branches" covers `main` and `engraph`, and requires a pull request and the
+     `run-quality-gates` check.
+   - The fork's mirror of Oak's `main` is its `upstream` branch, named by the repository variable
+     `UPSTREAM_MIRROR_BRANCH`. `UPSTREAM_MIRROR_ENABLED` is `true`, so the mirror workflow keeps
+     it current, and the ruleset "mirror branch: fast-forward only" covers `refs/heads/upstream`.
+   - The carrier is off: `UPSTREAM_CARRIER_ENABLED` is `false`.
+   - The Release workflow is disabled on the fork.
+   - `engraph` stays on the fork, by the owner's decision of 2026-11-20: "leave the engraph branch
+     on the engraph fork".
+   - Oak's `ci.yml`, `codeql.yml` and `dependency-review.yml` carry no `engraph` trigger
+     (oaknational#1034). The carrier and mirror workflows stay in the tree: each job is gated on
+     its variable and exits on a repository that is not a fork.
+   - Each local checkout is re-pointed on the owner's word: its remotes, its default branch and
+     the commit identity it uses. Those bindings belong in the operator profile.
 
 ## Fork-only values that must not reach Oak
 
@@ -125,7 +111,7 @@ and it reads the two live configuration files only, because this record names th
   connected assistants to the first two. It is removed on `engraph`. The second check when reporting ready:
   `git grep -n "Engraph OCE programme" reunify-oce-forks -- README.md VISION.md CONTRIBUTING.md`
   finds nothing.
-- **Committed, and removed by todo 6 step 6:** the `[main, engraph]` branch filters in
+- **Committed, and removed by oaknational#1034:** the `[main, engraph]` branch filters in
   `.github/workflows/ci.yml`, `codeql.yml` and `dependency-review.yml`. They are inert on Oak,
   which has no `engraph` branch.
 - **Committed, and correct for Oak:** `.sonarlint/connectedMode.json` and the

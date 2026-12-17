@@ -14,7 +14,7 @@ tickets: []
 depends_on:
   - plan: upstream-mirror-workflow
     kind: beneficial
-last_updated: 2026-10-02
+last_updated: 2026-12-17
 ---
 
 # Upstream carrier workflow
@@ -49,7 +49,7 @@ carrier just the same.
 | --- | --- | --- |
 | 1 | Where the file lives | `.github/workflows/upstream-carrier.yml` on the default branch, for the same `schedule` reason as the mirror. |
 | 2 | Off by default | Job-level `if: vars.UPSTREAM_CARRIER_ENABLED == 'true'`. An unset variable evaluates to the empty string, so a copy inherited by upstream at the merge-back runs a skipped job per slot: zero minutes, no write, no notification, the token step never executed. The residual is the skipped-run row in upstream's Actions tab, named for the owner at the merge-back with the mirror's. |
-| 3 | No identity in the tree | The default branch from `GET /repos/{owner}/{repo}` (`default_branch`); the mirror branch derived from the same record as `parent.default_branch` (the mirror is by construction the fork's branch of that name; no variable, per the mirror node's decision 3); a repository with `fork=false` exits zero with a notice. The parent's name is read from the same record for the receipt only. The carrier prefix is `automation/upstream-carrier-` and the marker is `<!-- upstream-carrier -->`: neither names an organisation or a product (the previous producer's `engraph-oce-upstream-sync` marker and `automation/oce-upstream-sync-` prefix carried estate identity, ADR-231). |
+| 3 | No identity in the tree | The default branch from `GET /repos/{owner}/{repo}` (`default_branch`); the parent's default branch from the same record (`parent.default_branch`). The mirror branch is the branch the repository variable `UPSTREAM_MIRROR_BRANCH` names; unset or empty, the fork's branch of `parent.default_branch`. It is read through the compare step's `env:`, resolved once, checked as a branch name, refused when it equals the default branch, and every later step reads it from that step's outputs. A repository with `fork=false` exits zero with a notice. The parent's name is read from the same record for the receipt only. The carrier prefix is `automation/upstream-carrier-` and the marker is `<!-- upstream-carrier -->`: neither names an organisation or a product (the previous producer's `engraph-oce-upstream-sync` marker and `automation/oce-upstream-sync-` prefix carried estate identity, ADR-231). |
 | 4 | The compare | `GET /repos/{owner}/{repo}/compare/{default}...{mirror}` (both branches of this repository; verified live 2026-09-10: `diverged`, `ahead_by 49`, `behind_by 698` with the default branch 698 ahead and the mirror 49 ahead). A carrier is due when `ahead_by > 0` — status `ahead` or `diverged`; `identical` or `behind` means the mirror is already integrated. The merge base is `.merge_base_commit.sha`; the default tip `.base_commit.sha`; the mirror tip from `GET /repos/{owner}/{repo}/branches/{mirror}` → `.commit.sha`. |
 | 5 | The duplicate guard | `GET /repos/{owner}/{repo}/pulls?state=open&base={default}&per_page=100`, every page (`--paginate --slurp`, piped to `jq` because `gh api` refuses `--slurp` beside `--jq`, the filter applied across the flattened pages; amended 2026-09-20), filtered to heads in THIS repository (`.head.repo.full_name == env.GITHUB_REPOSITORY`, read from the runner environment inside the jq program because `gh api` carries no `--arg` flag, so a fork-of-the-fork's branch cannot suppress the carrier) matching `^automation/.*upstream` — which also matches the previous producer's prefix, so a race with the Codex task (should it wake with its credit) is harmless. One match → a `::notice` naming it and how far the mirror has moved since, exit 0; never a second carrier, never a moved head. Amended 2026-09-20: more than one match fails the run by number and writes nothing; one match whose head is behind the mirror's tip is reported in the notice and left for the seat that takes it up (§Amendment below). |
 | 6 | The writes | Two, both as the bot app: `POST /repos/{owner}/{repo}/git/refs` with `ref=refs/heads/automation/upstream-carrier-{mirrorTip}` and `sha={mirrorTip}` (docs read 2026-09-10; 201, 422 on a name already taken); then `POST /repos/{owner}/{repo}/pulls` with `title`, `head`, `base`, `body`, `draft=true` (the owner's draft's call). |
@@ -60,197 +60,9 @@ carrier just the same.
 | 10 | Schedule and concurrency | `30 0,6,12,18 * * 1-5` — thirty minutes after the mirror's slots, so a mirror move in the same slot is carried in the same slot; `workflow_dispatch` retained; concurrency group `upstream-carrier`, `cancel-in-progress: false`. |
 | 11 | Formatting and validators | As the mirror: Prettier formats the file; `validate-check-ci-parity` is unaffected. |
 
-### The file (authored verbatim by todo 1)
+### The file
 
-```yaml
-name: Upstream carrier
-
-# Opens one draft carrier pull request into this repository's default branch
-# at the mirror branch's tip whenever the mirror carries commits the default
-# branch lacks and no carrier is open. It never merges, moves or duplicates a
-# carrier: the integration is a seat's work on the carrier, and so is replacing
-# a carrier the mirror has moved past (the cross-fork guide's step 1: the seat
-# taking it up closes it on its record and dispatches this workflow). This
-# workflow closes and deletes nothing, so it can never act on a carrier a seat
-# is taking up. Off by default:
-# the job runs only where the repository variable UPSTREAM_CARRIER_ENABLED is
-# the string 'true', so a copy inherited by the parent at a merge-back is
-# inert there. No repository, organisation or branch is named here: the
-# default branch and the mirror branch (this repository's branch of the
-# parent's default name) are read from the API at run time.
-#
-# The compare reports from the HEAD side (the mirror): `ahead` or `diverged`
-# with ahead_by > 0 means the mirror carries commits the default branch lacks.
-
-on:
-  schedule:
-    # Thirty minutes after the mirror workflow's slots, UTC, Monday to Friday.
-    - cron: '30 0,6,12,18 * * 1-5'
-  workflow_dispatch:
-
-concurrency:
-  group: upstream-carrier
-  cancel-in-progress: false
-
-permissions: {}
-
-jobs:
-  carrier:
-    name: Open one draft carrier from the mirror branch into the default branch
-    if: vars.UPSTREAM_CARRIER_ENABLED == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    env:
-      CARRIER_PREFIX: automation/upstream-carrier-
-      CARRIER_MARKER: '<!-- upstream-carrier -->'
-    steps:
-      # The bot app's installation token: the run's own token cannot open a
-      # pull request here, and a pull request opened by the app is authored
-      # by the estate's bot identity.
-      - name: Mint the bot app token
-        id: app-token
-        uses: actions/create-github-app-token@1b10c78c7865c340bc4f6099eb2f838309f1e8c3 # v3.1.1
-        with:
-          client-id: ${{ secrets.UPSTREAM_CARRIER_APP_CLIENT_ID }}
-          private-key: ${{ secrets.UPSTREAM_CARRIER_APP_PRIVATE_KEY }}
-          # Only what this run writes with: a reference (contents) and a pull
-          # request with its comment (pull-requests). The installation may hold
-          # more; the token does not.
-          permission-contents: write
-          permission-pull-requests: write
-
-      - name: Compare the default branch with the mirror branch
-        id: compare
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: |
-          set -euo pipefail
-          repo="$(gh api "repos/${GITHUB_REPOSITORY}")"
-          if [ "$(jq -r '.fork' <<<"$repo")" != "true" ]; then
-            echo "::notice title=Not a fork::${GITHUB_REPOSITORY} has no parent; nothing to carry."
-            echo "mirror_ahead_by=0" >>"$GITHUB_OUTPUT"
-            exit 0
-          fi
-          default_branch="$(jq -r '.default_branch' <<<"$repo")"
-          parent="$(jq -r '.parent.full_name' <<<"$repo")"
-          # The mirror is this repository's branch of the parent's default name.
-          MIRROR_BRANCH="$(jq -r '.parent.default_branch' <<<"$repo")"
-          comparison="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${default_branch}...${MIRROR_BRANCH}")"
-          mirror_tip="$(gh api "repos/${GITHUB_REPOSITORY}/branches/${MIRROR_BRANCH}" --jq '.commit.sha')"
-          {
-            echo "default_branch=${default_branch}"
-            echo "mirror_branch=${MIRROR_BRANCH}"
-            echo "parent=${parent}"
-            echo "status=$(jq -r '.status' <<<"$comparison")"
-            echo "mirror_ahead_by=$(jq -r '.ahead_by' <<<"$comparison")"
-            echo "default_ahead_by=$(jq -r '.behind_by' <<<"$comparison")"
-            echo "merge_base=$(jq -r '.merge_base_commit.sha' <<<"$comparison")"
-            echo "default_tip=$(jq -r '.base_commit.sha' <<<"$comparison")"
-            echo "mirror_tip=${mirror_tip}"
-          } >>"$GITHUB_OUTPUT"
-          echo "compare ${default_branch}...${MIRROR_BRANCH} => $(jq -r '.status' <<<"$comparison") (mirror ahead by $(jq -r '.ahead_by' <<<"$comparison"))"
-
-      - name: Report when the mirror is already integrated
-        if: steps.compare.outputs.mirror_ahead_by == '0'
-        env:
-          MIRROR_BRANCH: ${{ steps.compare.outputs.mirror_branch }}
-        run: |
-          echo "Nothing to carry: ${MIRROR_BRANCH} holds no commit the default branch lacks."
-
-      - name: Find an open carrier
-        id: existing
-        if: steps.compare.outputs.mirror_ahead_by != '0'
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          DEFAULT_BRANCH: ${{ steps.compare.outputs.default_branch }}
-          MIRROR_AHEAD_BY: ${{ steps.compare.outputs.mirror_ahead_by }}
-          MIRROR_TIP: ${{ steps.compare.outputs.mirror_tip }}
-        run: |
-          set -euo pipefail
-          # Every page: --paginate alone would run a --jq program once per page,
-          # and gh refuses --slurp beside --jq, so the pages are gathered into one
-          # array and the filter runs in jq over them flat.
-          carriers="$(gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/pulls?state=open&base=${DEFAULT_BRANCH}&per_page=100" \
-            | jq '[.[][] | select(.head.repo.full_name == env.GITHUB_REPOSITORY and (.head.ref | test("^automation/.*upstream"))) | {number, head_sha: .head.sha}]')"
-          count="$(jq 'length' <<<"$carriers")"
-          if [ "$count" = "0" ]; then
-            echo "number=" >>"$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [ "$count" != "1" ]; then
-            echo "::error title=More than one open carrier::$(jq -r '[.[].number] | map("#" + tostring) | join(", ")' <<<"$carriers") are all open carriers; the guide calls a second carrier a defect to close on the record. Nothing is written."
-            exit 1
-          fi
-          number="$(jq -r '.[0].number' <<<"$carriers")"
-          head_sha="$(jq -r '.[0].head_sha' <<<"$carriers")"
-          echo "number=${number}" >>"$GITHUB_OUTPUT"
-          # Reported, never acted on, and never judged: a head that differs
-          # from the mirror's tip is a stale unworked carrier or a seat's own
-          # commits, and only the seat reading the carrier can tell which.
-          if [ "$head_sha" = "$MIRROR_TIP" ]; then
-            echo "::notice title=Carrier already open::PR #${number} is the open carrier at the mirror's tip ${MIRROR_TIP:0:7}; the mirror is ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch."
-          else
-            echo "::notice title=Carrier already open::PR #${number} is the open carrier with head ${head_sha:0:7}; the mirror's tip is now ${MIRROR_TIP:0:7}, ${MIRROR_AHEAD_BY} commit(s) ahead of the default branch. This workflow leaves it either way: a seat's commits move the head too, and only an unworked carrier is ever replaced, by the seat that takes it up (cross-fork guide, step 1)."
-          fi
-
-      - name: Cut the carrier branch and open the draft pull request
-        if: >-
-          steps.compare.outputs.mirror_ahead_by != '0'
-          && steps.existing.outputs.number == ''
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          DEFAULT_BRANCH: ${{ steps.compare.outputs.default_branch }}
-          MIRROR_BRANCH: ${{ steps.compare.outputs.mirror_branch }}
-          DEFAULT_TIP: ${{ steps.compare.outputs.default_tip }}
-          MIRROR_TIP: ${{ steps.compare.outputs.mirror_tip }}
-          MERGE_BASE: ${{ steps.compare.outputs.merge_base }}
-          MIRROR_AHEAD_BY: ${{ steps.compare.outputs.mirror_ahead_by }}
-          DEFAULT_AHEAD_BY: ${{ steps.compare.outputs.default_ahead_by }}
-          PARENT: ${{ steps.compare.outputs.parent }}
-        run: |
-          set -euo pipefail
-          branch="${CARRIER_PREFIX}${MIRROR_TIP}"
-          # Idempotent: a branch left by an earlier run whose pull-request step
-          # failed is reused, so the workflow self-heals instead of answering
-          # 422 on the same name at every later slot.
-          if existing_sha="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/${branch}" --jq '.object.sha' 2>/dev/null)"; then
-            if [ "$existing_sha" != "$MIRROR_TIP" ]; then
-              echo "::error title=Carrier branch at the wrong commit::${branch} exists at ${existing_sha}, not ${MIRROR_TIP}. Delete or move it by hand; this run writes nothing."
-              exit 1
-            fi
-            echo "Reusing ${branch} at ${MIRROR_TIP}."
-          else
-            gh api --method POST "repos/${GITHUB_REPOSITORY}/git/refs" \
-              -f "ref=refs/heads/${branch}" -f "sha=${MIRROR_TIP}" --jq '.ref'
-          fi
-
-          body="$(printf '%s\n' \
-            "${CARRIER_MARKER}" \
-            "" \
-            "## Receipt" \
-            "" \
-            "- Parent: ${PARENT}" \
-            "- Mirror: \`${MIRROR_BRANCH}\` at \`${MIRROR_TIP}\`" \
-            "- Default branch: \`${DEFAULT_BRANCH}\` at \`${DEFAULT_TIP}\`" \
-            "- Merge base: \`${MERGE_BASE}\`" \
-            "- Exclusive counts: mirror ahead by ${MIRROR_AHEAD_BY}, default branch ahead by ${DEFAULT_AHEAD_BY}" \
-            "- Producer: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" \
-            "" \
-            "The head is the mirror's tip exactly, upstream's snapshot. A seat integrates it under the" \
-            "cross-fork-integration guide: a two-parent merge of the default branch into this branch at" \
-            "the slot word, the generated surfaces regenerated, the premise sweep recorded here, then the" \
-            "review round and the front door. Merge by merge commit only; never squash or rebase, so the" \
-            "snapshot stays in the default branch's ancestry. At pickup, read the mirror's tip: where it has" \
-            "moved past this head and no seat has worked this carrier, the seat replaces it by the guide's" \
-            "step 1. This workflow opens the carrier and does nothing else: it never merges, moves," \
-            "closes or duplicates it.")"
-
-          number="$(gh api --method POST "repos/${GITHUB_REPOSITORY}/pulls" \
-            -f "title=chore(upstream): carry the mirror at ${MIRROR_TIP:0:7} into ${DEFAULT_BRANCH}" \
-            -f "head=${branch}" -f "base=${DEFAULT_BRANCH}" -f "body=${body}" -F draft=true --jq '.number')"
-          echo "::notice title=Draft carrier opened::PR #${number} at ${branch} (mirror ahead by ${MIRROR_AHEAD_BY})."
-```
+The shipped file is [`.github/workflows/upstream-carrier.yml`](../../../.github/workflows/upstream-carrier.yml).
 
 ## Acceptance criteria (each with a proof)
 
@@ -326,7 +138,7 @@ Assumptions-expert subagent review, 2026-09-10 (verdict at review time NOT YET, 
 | --- | --- |
 | No failure-semantics decision; the ref/pull-request pair was not idempotent (an orphan branch would wedge every later run at that tip) | Cured: decision 9a and the reuse-or-create ref step; a branch at the wrong commit fails loud for a human. |
 | An expression interpolated into a `run:` string in the "Find an open carrier" step | Cured: moved to that step's `env:` (the estate's own convention; CodeQL's remedy shape). |
-| `UPSTREAM_MIRROR_BRANCH` with no second instance | Cured: derived from `parent.default_branch`; a non-fork exits zero with a notice. |
+| The mirror branch's name | `UPSTREAM_MIRROR_BRANCH` names the mirror where set, with `parent.default_branch` as the fallback, resolved as the mirror workflow resolves it (the mirror node's decision 3); a non-fork exits zero with a notice. |
 | The duplicate guard matched `head.ref` only, so a fork-of-the-fork's branch name could suppress the carrier | Cured: the guard also requires `.head.repo.full_name == $repo`. |
 | Decision 2 said less than the mirror's about the merge-back residual | Cured: the same sentence. |
 | The gate (the private key's custody) | Confirmed legitimate; unchanged. |

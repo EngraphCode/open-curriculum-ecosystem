@@ -84,10 +84,16 @@ name is judged by the proof it belongs to, never by adding a case:
 
 Two names run through the whole procedure and are derived once, never
 assumed equal: `<fork-default>` (this repository's default branch, read from
-the repository service — `engraph` on this line) and `<upstream-default>`
+the repository service — `main` on this line) and `<upstream-default>`
 (the parent's default branch, read the same way — `main` for this line's
 upstream). Every fetch of upstream names the second; every merge target,
-carrier merge and landing proof names the first.
+carrier merge and landing proof names the first. The mirror is a third
+branch of the fork, `<mirror>`: the branch the repository variable
+`UPSTREAM_MIRROR_BRANCH` names, or, where that variable is unset or empty,
+the fork's branch of `<upstream-default>`'s name. The mirror and carrier
+workflows resolve it the same way at run time; a seat reads the variable
+(`gh variable get UPSTREAM_MIRROR_BRANCH --repo <fork>`) rather than assuming
+either.
 
 ## The procedure
 
