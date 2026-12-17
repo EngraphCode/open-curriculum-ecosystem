@@ -25,7 +25,7 @@ export interface FolderLimits {
 export type Standing = 'tier' | 'top-layer-root' | 'package-root' | 'inside';
 
 /** A TypeScript file, a test and a declaration file among them. */
-export const TYPESCRIPT_FILE = /\.[cm]?tsx?$/u;
+const TYPESCRIPT_FILE = /\.[cm]?tsx?$/u;
 
 /** The files a package's root may hold, and no other. */
 const ROOT_FILES: ReadonlySet<string> = new Set([
