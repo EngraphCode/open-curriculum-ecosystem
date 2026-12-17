@@ -11,8 +11,10 @@ name: Upstream carrier
 # the job runs only where the repository variable UPSTREAM_CARRIER_ENABLED is
 # the string 'true', so a copy inherited by the parent at a merge-back is
 # inert there. No repository, organisation or branch is named here: the
-# default branch and the mirror branch (this repository's branch of the
-# parent's default name) are read from the API at run time.
+# default branch is read from the API at run time, and the mirror branch is
+# the branch the repository variable UPSTREAM_MIRROR_BRANCH names, or, where
+# that variable is unset or empty, this repository's branch of the parent's
+# default name, as the mirror workflow resolves it.
 #
 # The compare reports from the HEAD side (the mirror): `ahead` or `diverged`
 # with ahead_by > 0 means the mirror carries commits the default branch lacks.
@@ -59,6 +61,7 @@ jobs:
         id: compare
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          CONFIGURED_MIRROR_BRANCH: ${{ vars.UPSTREAM_MIRROR_BRANCH }}
         run: |
           set -euo pipefail
           repo="$(gh api "repos/${GITHUB_REPOSITORY}")"
@@ -69,8 +72,11 @@ jobs:
           fi
           default_branch="$(jq -r '.default_branch' <<<"$repo")"
           parent="$(jq -r '.parent.full_name' <<<"$repo")"
-          # The mirror is this repository's branch of the parent's default name.
-          MIRROR_BRANCH="$(jq -r '.parent.default_branch' <<<"$repo")"
+          # The mirror is the branch UPSTREAM_MIRROR_BRANCH names; unset or
+          # empty, this repository's branch of the parent's default name, as
+          # the mirror workflow resolves it.
+          parent_branch="$(jq -r '.parent.default_branch' <<<"$repo")"
+          MIRROR_BRANCH="${CONFIGURED_MIRROR_BRANCH:-$parent_branch}"
           comparison="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${default_branch}...${MIRROR_BRANCH}")"
           mirror_tip="$(gh api "repos/${GITHUB_REPOSITORY}/branches/${MIRROR_BRANCH}" --jq '.commit.sha')"
           {
