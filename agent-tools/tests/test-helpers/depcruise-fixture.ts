@@ -9,7 +9,15 @@
  * the filesystem work and the cruise invocation.
  */
 
-import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -22,6 +30,8 @@ import { parseLayers } from '../../src/validators/foundations-workspace-shape/fo
 export interface DepcruiseFixture {
   readonly dir: string;
   readonly writeFile: (relative: string, content: string) => void;
+  /** Link `relative` to the folder `target`, both in the fixture, as pnpm links a workspace. */
+  readonly linkFolder: (relative: string, target: string) => void;
   readonly remove: () => void;
 }
 
@@ -36,6 +46,11 @@ export function makeDepcruiseFixture(prefix: string): DepcruiseFixture {
       const target = path.join(dir, relative);
       mkdirSync(path.dirname(target), { recursive: true });
       writeFileSync(target, content);
+    },
+    linkFolder: (relative, target) => {
+      const link = path.join(dir, relative);
+      mkdirSync(path.dirname(link), { recursive: true });
+      symlinkSync(path.relative(path.dirname(link), path.join(dir, target)), link, 'dir');
     },
     remove: () => {
       rmSync(dir, { recursive: true, force: true });
@@ -62,7 +77,7 @@ export interface FixtureViolation {
 }
 
 /**
- * Cruise `scanDir` inside the fixture against the REAL repo config's
+ * Cruise `scanDirs` inside the fixture against the REAL repo config's
  * named forbidden rules under the REAL enforcement options (only
  * tsConfig/progress/reporterOptions dropped — they reference repo-root
  * files and terminal state, not enforcement semantics), anchored via
@@ -73,7 +88,7 @@ export async function cruiseFixture(input: {
   readonly repoRoot: string;
   readonly fixtureDir: string;
   readonly ruleNames: readonly string[];
-  readonly scanDir: string;
+  readonly scanDirs: readonly string[];
 }): Promise<readonly FixtureViolation[]> {
   const real = await extractDepcruiseConfig(path.join(input.repoRoot, '.dependency-cruiser.mjs'));
   const names = new Set(input.ruleNames);
@@ -86,7 +101,7 @@ export async function cruiseFixture(input: {
   delete enforcementOptions.tsConfig;
   delete enforcementOptions.progress;
   delete enforcementOptions.reporterOptions;
-  const result = await cruise([input.scanDir], {
+  const result = await cruise([...input.scanDirs], {
     ...enforcementOptions,
     ruleSet: {
       forbidden: (real.forbidden ?? []).filter((rule) => names.has(rule.name ?? '')),

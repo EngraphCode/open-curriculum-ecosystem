@@ -39,7 +39,14 @@ A new layer is a new name at its place in the list and a new package. It renames
 
 ## When the gate refuses an import
 
-The validator reads manifests and no import: it sees what a package is given by name. An import that goes by a path shows in no manifest. dependency-cruiser refuses one that enters the foundations from outside, and one from a layer into another is for the review of a pull request. A layer may list the packages of layers earlier in the list. It may not list its own, or one later.
+The validator reads manifests and no import: it sees what a package is given by name. A layer may list the packages of layers earlier in the list. It may not list its own, or one later.
+
+An import that goes by a path shows in no manifest, so dependency-cruiser holds imports, in two rules of the root [`.dependency-cruiser.mjs`](../../.dependency-cruiser.mjs):
+
+- `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
+- `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
+
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
