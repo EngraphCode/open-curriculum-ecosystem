@@ -87,7 +87,7 @@ Rules & relationships:
 
 | Importer        | foundations | core | foundation libs | adapter libs | sdks                                                                                         | design | apps | agent-tools                                    | agent-graphs | Constraint                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | --------------- | ----------- | ---- | --------------- | ------------ | -------------------------------------------------------------------------------------------- | ------ | ---- | ---------------------------------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| foundations     | —           | no   | no              | no           | no                                                                                           | no     | no   | no                                             | no           | Source imports nothing of the monorepo and no external package. Development tooling is listed in each manifest's `devDependencies`                                                                                                                                                                                                                                                                                                                                 |
+| foundations     | —           | no   | no              | no           | no                                                                                           | no     | no   | no                                             | no           | Source imports nothing of the monorepo outside `packages/foundations` and no external package. Development tooling is listed in each manifest's `devDependencies`                                                                                                                                                                                                                                                                                                  |
 | core            | no          | —    | no              | no           | no                                                                                           | no     | no   | no                                             | no           | No monorepo dependencies outside `core`; external deps must stay minimal and provider-neutral                                                                                                                                                                                                                                                                                                                                                                      |
 | foundation libs | no          | yes  | —               | no           | approved generated subpath exports only (`search-contracts` -> `@oaknational/sdk-codegen/*`) | no     | no   | no                                             | no           | No lib-to-lib back-edges; `search-contracts` is the documented generated-contract exception                                                                                                                                                                                                                                                                                                                                                                        |
 | adapter libs    | no          | yes  | yes             | —            | no                                                                                           | no     | no   | no                                             | no           | No adapter-to-adapter imports                                                                                                                                                                                                                                                                                                                                                                                                                                      |
@@ -221,24 +221,26 @@ tier, its name settled at this landing per ADR-213 §3. Edges:
   is deliberately excluded from the tuple and carries its own structural
   leg; see the directory row above.)_
 
+**Adding a top-level tier** is an upstream-owned admission: the census root constant, the
+two dependency-cruiser regexes, the workspace list and a row in this ADR — and the
+single-level isolation validator does not see a two-level workspace glob (measured
+2026-09-06 on a refuted fork-only tier; the dated narrative lives with that
+measurement's plan record, which cites this ADR).
+
 ### 2026-12-16 amendment (foundations tier, ADR-230)
 
 The Capability Foundations rest on nothing but the language, so they sit beneath
 `core`, and no source file of theirs imports another tier. ADR-230 says the class
 binds the shape of these workspaces and this ADR binds where they sit: this
-amendment is that placement.
+amendment is that placement. `packages/foundations` sits under the existing
+`packages` root, and its workspaces are listed by the glob
+`packages/foundations/*`.
 
 - Every workspace under `packages/foundations/` is private to the tier. No other
   tier imports one, which is the `no` in each row of the `foundations` column.
 - No tool enforces the two directions yet: review holds them. The shared lint
   configuration of the tier, `createFoundationsWorkspaceConfig`, holds the size,
   complexity and clarity of its files, not its imports.
-
-**Adding a top-level tier** is an upstream-owned admission: the census root constant, the
-two dependency-cruiser regexes, the workspace list and a row in this ADR — and the
-single-level isolation validator does not see a two-level workspace glob (measured
-2026-09-06 on a refuted fork-only tier; the dated narrative lives with that
-measurement's plan record, which cites this ADR).
 
 ## Links
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Two proofs that a test task cannot hold, for a built element that does the
- * arithmetic of a binary tree kept in a row: its speed beside the same
- * expressions written by hand, and its answers over every index there is. Run
+ * arithmetic of a binary tree kept in a row: its speed beside the
+ * expressions a caller would write by hand, and its answers over every index there is. Run
  * on demand from the repository root. It reports, and no gate runs it.
  *
  * The element is given by the path of its built file, so this tool imports no

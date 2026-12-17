@@ -32,6 +32,10 @@ const NAMING_SELECTORS = [
   { selector: 'import', format: ['camelCase', 'PascalCase'], ...NO_UNDERSCORES },
 ] as const;
 
+/**
+ * The rules of clarity, each set to refuse: nesting and branching, types and
+ * contracts, names, and one way to say a thing.
+ */
 export const clarityRules = {
   // Nesting and branching
   'max-nested-callbacks': ['error', 2],

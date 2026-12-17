@@ -59,7 +59,7 @@ function computedFamilies(tree: TreeArithmetic, places: readonly number[]): numb
   ]);
 }
 
-it('every place of a tree of 1,024 has the parent and the children its turns name', () => {
+it('every place but the root of a tree of 1,024 has the parent and the children its turns name', () => {
   expect(computedFamilies(REAL, SMALL_TREE)).toEqual(namedFamilies(SMALL_TREE));
 });
 

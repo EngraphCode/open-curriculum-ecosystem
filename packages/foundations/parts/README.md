@@ -1,8 +1,13 @@
 # `@oaknational/foundations-parts`
 
 The smallest parts of the Capability Foundations: elements that rest on the
-language alone. Each is a folder here with one interface, its `index.ts`, and is
-imported by its own name. The package is private to this repository.
+language alone. Each is a folder here with one interface, its `index.ts`, which
+the package exports under the element's own name. No workspace imports one yet.
+The package is private to this repository.
+
+What the Capability Foundations are: [ADR-230](../../../docs/architecture/architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md).
+Where the tier sits: [ADR-041](../../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md).
+The lint that holds these files: [`oak-eslint`](../../core/oak-eslint/README.md#configs).
 
 ## `tree-arithmetic`
 
@@ -35,7 +40,8 @@ child: compare it with the row's length.
 - **Against a second account of the tree.** The tests name each place by the turns
   that lead to it from the root, left or right, and compare the parent and the
   children so named with the arithmetic's. They do it for every place of a small
-  tree and for the places around each larger power of two, up to the largest index.
+  tree but the root and for the places around each larger power of two, up to the
+  largest index.
 - **The tests are shown to catch the likely mistake.** Three faulty versions, each
   with a shift that fails only on large indices, must be told apart from the real
   one.
@@ -46,12 +52,23 @@ child: compare it with the row's length.
     --element packages/foundations/parts/dist/tree-arithmetic/index.js
   ```
 
+- **Speed, as a report.** After a build, the same tool times each function beside
+  the expression a caller would write by hand. It reports, and no gate runs it. It
+  times small indices only: each timed pass takes every index from 1 to 100,000
+  (to 103,000 on the side planted as a control).
+
+  ```bash
+  pnpm --filter @oaknational/agent-tools foundations-proof timing \
+    --element packages/foundations/parts/dist/tree-arithmetic/index.js
+  ```
+
 The element claims no qualification for any particular use: these proofs are what
 there is to judge it by.
 
 ## Changing an element
 
-Two commands hold every element here, in `pnpm check` and in CI:
+Two commands, run from this folder, hold every element here. `pnpm check` and CI
+run both, the second as `pnpm mutate:foundations`:
 
 - `pnpm test` runs the tests and fails if any statement, branch, function or line
   of an element is not covered.

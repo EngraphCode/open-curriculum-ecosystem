@@ -4,8 +4,10 @@ import { foundationsRuleBlocks } from './foundations-rules.js';
 import { lintFixture } from './test-helpers/lint-fixture.js';
 
 /**
- * The rules of clarity, each through the whole configuration of the Capability
- * Foundations: one text the rule refuses, and one beside it that it lets pass.
+ * The rules of clarity, each run through the rule blocks of the Capability
+ * Foundations, less the rules the shared lint helper turns off (those that read
+ * types, and one that looks on disk) and without the workspace's parser options:
+ * one text the rule refuses, and one beside it that it lets pass.
  */
 
 const SOURCE_FILE = 'some-element/index.ts';

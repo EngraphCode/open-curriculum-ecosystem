@@ -882,7 +882,9 @@ The values the shared text above names by parameter, for this host (OCE).
   a separately running system; MCP protocol E2E checks use the MCP client
   SDK; no rendering-proof harness is declared.
 - **P10, the mutation instrument**: Stryker, wired through the root `mutate`
-  turbo task, with a backlog rollout plan.
+  turbo task; `mutate:foundations` gates `packages/foundations` in `pnpm check`
+  and CI, and every other workspace's run is on demand, with a backlog rollout
+  plan.
 - **P11, the systems under test**: the MCP server over stdio or HTTP; a UI
   in the browser. Integration tests include MCP protocol compliance testing
   over in-process calls. An HTTP harness exercises the HTTP/JSON-RPC exchange

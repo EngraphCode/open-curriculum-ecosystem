@@ -1,8 +1,8 @@
 /**
  * How a batch of timings of a Capability Foundations element is judged.
  *
- * The element is timed against the same expression written by hand in the
- * caller. One process can settle at one speed and the next at another, so no
+ * The element is timed against the expression a caller would write by hand in
+ * its place. One process can settle at one speed and the next at another, so no
  * judgement rests on one process: each side's processes are pooled before one
  * side is divided by the other. Each side runs as two identical copies, and how
  * far those copies come apart is the batch's own noise. A difference within the
@@ -13,6 +13,7 @@
 /** The sides of a batch. Each is run from files of its own. */
 export const ARMS = ['element', 'element-copy', 'by-hand', 'by-hand-copy', 'planted'] as const;
 
+/** One side of a batch. */
 export type Arm = (typeof ARMS)[number];
 
 /** One figure a process, in nanoseconds a call, for each side. */
@@ -23,6 +24,7 @@ const SLOW_PROCESS_RATIO = 1.15;
 
 type Verdict = 'cannot-judge' | 'no-difference' | 'element-slower' | 'element-faster';
 
+/** The verdict on one batch, and the figures it rests on. */
 export interface Judgement {
   readonly verdict: Verdict;
   /** How much more the element takes than the expression by hand; 0.01 is one per cent. */
@@ -37,7 +39,9 @@ export interface Judgement {
 
 /**
  * The order in which the sides run in one round. Each round starts one side
- * later, so every side takes every position equally often.
+ * later, so every side takes every position equally often when the number of
+ * rounds, which is the number of processes of each side, is a multiple of the
+ * number of sides.
  *
  * @param round - The round's number, from 0.
  * @returns Every side once.

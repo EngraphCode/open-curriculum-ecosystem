@@ -126,8 +126,9 @@ the first workspace wired this way (2026-08). Stryker generates the mutants
 you did NOT think of — an exhaustive operator sweep (conditionals,
 boundaries, literals, removals) scored as a surviving-mutant report — so it
 audits test adequacy broadly where hand-picked mutants prove named claims
-deeply. To extend coverage: give a workspace its own `stryker.config.mjs`
-plus a `mutate` script, copying fields from the root reference template
+deeply. To extend coverage: give a workspace its own Stryker config
+(`stryker.config.mjs`, or `.json` as `packages/foundations/parts` has) plus a
+`mutate` script, copying fields from the root reference template
 `stryker.config.base.ts` (vitest runner, per-test coverage analysis).
 StrykerJS has no config-extension mechanism and auto-discovers only
 `json|js|mjs|cjs` config filenames, so the `.ts` base can never be the
@@ -137,10 +138,12 @@ code (the axe-verdicts shape) are exactly the Stryker-amenable surface —
 splitting for unit-testability also buys frameworkability. Two boundaries
 keep the modes honest: Stryker judges only what its test runner executes, so
 Playwright-run instruments and cross-process claims stay with hand-picked
-mutants; and the mutation score is evidence, never a gate — no threshold
-gates anything (owner doctrine 2026-08-05, binding, recorded in the canary
-plan and the exemplar config; promotion to a gate is a separate owner
-decision with its own evidence).
+mutants; and outside the Capability Foundations the mutation score is
+evidence, never a gate: no threshold gates any other workspace (owner
+doctrine 2026-08-05, binding, recorded in the canary plan and the exemplar
+config; promotion to a gate is a separate owner decision with its own
+evidence). The workspaces of `packages/foundations` are held to a mutation
+threshold of 100 in `pnpm check` and CI (ADR-121).
 
 ### Specialist Review Findings
 

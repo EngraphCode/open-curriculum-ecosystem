@@ -427,7 +427,7 @@ this way produces cleaner boundaries and simpler classification.
   `overrideToolsListHandler`. The name should explain the removal
   condition.
 - **Build up through scales** - Functions → Modules → Packages
-  (`core`, `libs`, `apps`)
+  (`foundations`, `core`, `libs`, `apps`)
 - **Clear boundaries at each scale** - Define boundaries between
   and within scales CLEARLY with index.ts files
 - **Fail FAST** - Fail fast with helpful error messages, never

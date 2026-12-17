@@ -29,6 +29,11 @@ export const MAX_TREE_INDEX = 4_294_967_294;
  *
  * @param index - A whole number from 1 to {@link MAX_TREE_INDEX}. The root, 0, has no parent.
  * @returns The parent's index.
+ *
+ * @example
+ * ```ts
+ * parentOf(4); // 1
+ * ```
  */
 export function parentOf(index: number): number {
   return (index - 1) >>> 1;
@@ -41,12 +46,19 @@ export function parentOf(index: number): number {
  * there is no such child: compare it with the row's length. It is exact however
  * far past it is, because nothing here narrows it to 32 bits.
  *
- * The index is added to itself, and reads nothing beside it. A two held in a
+ * The index is added to itself, and reads nothing beside it. The foundations'
+ * lint refuses a nameless two (`@typescript-eslint/no-magic-numbers`, in
+ * `packages/core/oak-eslint/src/configs/foundations-rules.ts`). A two held in a
  * module constant is bundled as a module variable, which V8 cannot fold, so
  * every call would multiply by an unknown number and check it for overflow.
  *
  * @param index - A whole number from 0 to {@link MAX_TREE_INDEX}.
  * @returns The left child's index, whether or not the row reaches it.
+ *
+ * @example
+ * ```ts
+ * leftChildOf(1); // 3, and the right child is the next place, 4
+ * ```
  */
 export function leftChildOf(index: number): number {
   return index + index + 1;
@@ -58,6 +70,11 @@ export function leftChildOf(index: number): number {
  *
  * @param length - How many places the row has: a whole number from 0 to 2^32 - 1.
  * @returns The first leaf's index; 0 for a row of no places, and for a row of one.
+ *
+ * @example
+ * ```ts
+ * firstLeafOf(7); // 3: places 0 to 2 have a child, places 3 to 6 have none
+ * ```
  */
 export function firstLeafOf(length: number): number {
   return length >>> 1;

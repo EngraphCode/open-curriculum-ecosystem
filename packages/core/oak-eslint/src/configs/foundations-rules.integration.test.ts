@@ -5,7 +5,8 @@ import { lintFixture } from './test-helpers/lint-fixture.js';
 
 /**
  * What a workspace of the Capability Foundations is held to: the limits on size
- * and complexity, in source and in tests alike; no comment that loosens a rule;
+ * and complexity, in source and in tests alike; no ESLint directive or compiler
+ * comment that loosens a rule;
  * and the refusals the shared test rules give a test file.
  */
 
@@ -106,7 +107,7 @@ const LINT_OFF = ['eslint', 'disable'].join('-');
 const LINT_SET = ['eslint', 'max-lines: "off"'].join(' ');
 const COMPILER_QUIET = ['@ts', 'expect', 'error'].join('-');
 
-describe('a comment loosens nothing', () => {
+describe('neither an ESLint directive nor a compiler comment loosens a rule', () => {
   const tooLong = repeated('run();', 101).join('\n');
 
   it.each([

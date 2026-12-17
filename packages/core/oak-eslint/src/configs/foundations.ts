@@ -5,6 +5,7 @@ import { foundationsRuleBlocks } from './foundations-rules.js';
 
 const PROJECT = './tsconfig.json';
 
+/** What {@link createFoundationsWorkspaceConfig} is told: where the workspace is. */
 export interface CreateFoundationsWorkspaceConfigOptions {
   /** The workspace's root folder, `import.meta.dirname` of its `eslint.config.ts`. */
   readonly dir: string;

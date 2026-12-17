@@ -1,6 +1,8 @@
 /**
  * The programs that run in the child processes, as text. Each stands beside its
- * own copy of the built element, `element.js`.
+ * own copy of the built element, `element.js`. The timed indices are small: a
+ * timed pass takes every index from 1 to 100,000, or to 103,000 on the planted
+ * side.
  */
 import type { Arm } from './judgement.js';
 
@@ -11,6 +13,7 @@ export const SUBJECTS = {
   firstLeafOf: 'index >>> 1',
 } as const;
 
+/** One function of the tree arithmetic, by its name. */
 export type Subject = keyof typeof SUBJECTS;
 
 const CALLS = 100_000;
@@ -22,7 +25,8 @@ const TIMED_ROUNDS = 201;
 /**
  * A program that times one side of one subject and prints nanoseconds a call:
  * the middle one of its timed rounds. Both sides are the same loop, and differ
- * only in what stands where the answer is made. Every answer goes into a sum
+ * only in what stands where the answer is made; the planted side also makes
+ * more calls. Every answer goes into a sum
  * that is printed, so none can be left out.
  *
  * @param subject - The element's function.
@@ -57,8 +61,9 @@ console.log(JSON.stringify({ nanosecondsPerCall: middle / ${String(CALLS)}, kept
 }
 
 /**
- * A program that checks every index and every length the element takes, 2^32 of
- * them, and prints how many answers were wrong. It knows the right answers by
+ * A program that checks each function over its whole domain, 2^32 - 1 indices
+ * for `leftChildOf`, 2^32 - 2 for `parentOf` and 2^32 lengths for `firstLeafOf`,
+ * and prints how many answers were wrong. It knows the right answers by
  * counting through the tree in level order: each place in turn has the next two
  * places as its children.
  */
