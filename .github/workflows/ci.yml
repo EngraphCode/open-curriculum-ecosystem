@@ -3,13 +3,14 @@ name: CI
 # Quality-gate pipeline for PRs targeting main, and pushes to it. Parallel jobs
 # let each gate report independently, while superseded PR runs cancel. A final `run-quality-gates` fan-in job is the single required status
 # check: it fails unless EVERY gate succeeded (so a failed, cancelled, or skipped
-# gate all block, except the two skips the fan-in names as by design), so the
+# gate all block, except the skips the fan-in names as by design), so the
 # branch ruleset and the Release workflow's `workflow_run: [CI]` trigger need no
-# change while every split job is blocking. One of those skips is `browser-tests`
-# on a docs-only pull request, which the `change-scope` job computes from the diff.
-# The one deliberate exception is the advisory `schema-drift` pair below: they
-# sit outside the fan-in by design (a stale schema cache is a signal, never a
-# gate — ADR-121 §Rationale for exclusions), so their rows never block merge.
+# change while every split job is blocking. The by-design skips are the
+# expensive jobs on a Markdown-only pull request, which the `change-scope` job
+# computes from the diff, and `schema-drift-status` where a read-only token
+# cannot write a commit status. The `schema-drift` pair is advisory: its
+# verdict never fails a job (a stale schema cache is a signal, never a gate —
+# ADR-121 §Rationale for exclusions), so only a broken job turns its row red.
 #
 # Caching strategy (avoids a cold-cache network stampede): the `install` job
 # performs the one network install on a changed lockfile and populates the pnpm
@@ -19,15 +20,19 @@ name: CI
 # are version-pinned. Job dependency tiers:
 #   secret-scan        — no pnpm install (gitleaks binary); runs from t=0 in parallel
 #   install            — warms the pnpm store cache
-#     change-scope     — needs install (no build): is this pull request docs-only?
-#     static-checks    — needs install (no build): format, markdown, shell, validators
-#     schema-drift     — needs install (no build): ADVISORY, outside the fan-in
-#       schema-drift-status — needs schema-drift: ADVISORY, publishes the commit status
-#     build            — needs install: warms the Turbo remote cache
-#       unit-tests     — needs build: type-check, lint, unit tests
-#       knip-depcruise — needs build: unused-code + dependency-direction checks
-#       browser-tests  — needs build and change-scope: e2e, ui, a11y, widget suites
-#                        (Playwright); skipped on a docs-only pull request
+#     static-checks    — needs install (no build): format, markdown, shell, validators,
+#                        and the agent-tools unit tests, which read the repository's Markdown
+#     change-scope     — needs install (no build): is this pull request Markdown-only?
+#       schema-drift   — needs change-scope: ADVISORY verdict
+#         schema-drift-status — needs schema-drift: ADVISORY, publishes the commit status
+#       windows-basic  — needs change-scope: native-Windows agent-tools leg
+#       build          — needs change-scope: warms the Turbo remote cache
+#         unit-tests     — needs build: type-check, lint, unit tests
+#         knip-depcruise — needs build: unused-code + dependency-direction checks
+#         browser-tests  — needs build: e2e, ui, a11y, widget suites (Playwright)
+# On a Markdown-only pull request every job under `change-scope` skips, so only
+# secret-scan, install, static-checks and change-scope run, then the
+# run-quality-gates fan-in. Pushes to `main` run every job.
 
 on:
   push:
@@ -112,14 +117,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
 
-  # Whether this pull request is a docs-only change: every changed path a
-  # Markdown file under `.agent` or the root `docs` folder. No browser suite
-  # takes such a file as an input, so `browser-tests` skips for it. The verdict
-  # is computed from the diff, never declared: on a pull request the checkout
-  # is the merge commit, so `HEAD^1..HEAD` is exactly what the pull request
-  # changes against its base. Every other event leaves the output empty, and an
-  # empty output runs every gate. If this job fails, `browser-tests` is skipped
-  # without the output that would excuse it, so `run-quality-gates` blocks.
+  # Whether this pull request is a Markdown-only change: every changed path a
+  # Markdown (`.md`) file, at any depth. Such a pull request runs only the
+  # gates that check Markdown (secret-scan and static-checks), and the jobs
+  # that need this one skip. The verdict is computed from the diff, never
+  # declared: on a pull request the checkout is the merge commit, so
+  # `HEAD^1..HEAD` is exactly what the pull request changes against its base.
+  # Every other event leaves the output empty, and an empty output runs every
+  # gate. If this job fails, the jobs that need it are skipped without the
+  # output that would excuse them, so `run-quality-gates` blocks.
   change-scope:
     name: change-scope
     permissions:
@@ -128,7 +134,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      docs_only: ${{ steps.scope.outputs.docs_only }}
+      markdown_only: ${{ steps.scope.outputs.markdown_only }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -142,10 +148,11 @@ jobs:
         shell: bash
         run: >-
           git diff --name-only -z --no-renames HEAD^1 HEAD
-          | pnpm --filter @oaknational/agent-tools ci-docs-only-check
+          | pnpm --filter @oaknational/agent-tools ci-markdown-only-check
 
-  # Static analysis that needs node_modules but not a build. Runs in parallel
-  # with `build`.
+  # Static analysis that needs node_modules but not the full build. Runs in
+  # parallel with `build`, and is the Markdown gate set: it runs on every pull
+  # request, a Markdown-only one included.
   static-checks:
     name: static-checks
     permissions:
@@ -187,15 +194,26 @@ jobs:
         run: pnpm skills:check
       - name: Validate encoding
         run: pnpm encoding:check
+      # Suites in agent-tools read the repository's own Markdown (the skill
+      # canonicals their adapters are rendered from, and lockstep pins on
+      # skill text), so a Markdown-only change can fail them. The skills and
+      # encoding legs above have built agent-tools, and its dependencies
+      # were built by the install's bootstrap.
+      - name: Unit-test agent-tools
+        run: pnpm --filter @oaknational/agent-tools test
 
   # Warms the Turbo remote cache (sdk-codegen + build) so the build-dependent
-  # jobs below get a FULL TURBO cache hit instead of rebuilding.
+  # jobs below get a FULL TURBO cache hit instead of rebuilding. Skipped on a
+  # Markdown-only pull request, and with it every job that needs it.
   build:
     name: build
     permissions:
       contents: read
       id-token: write
-    needs: install
+    needs:
+      - install
+      - change-scope
+    if: needs.change-scope.outputs.markdown_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -245,13 +263,18 @@ jobs:
   # any permission the workflow can — that is the repository's trust model,
   # not a gap this split can close. Both job rows appear in the PR checks
   # list; the commit status carries the verdict, and the versions are on the
-  # step summary its link opens. Neither job is in
-  # the `run-quality-gates` fan-in: advisory by design.
+  # step summary its link opens. Both are advisory by design: the verdict
+  # never fails a job, so `run-quality-gates`, which needs both, blocks only on
+  # a broken job. Both skip on a Markdown-only pull request, which changes no
+  # schema cache.
   schema-drift:
     name: schema-drift
     permissions:
       contents: read
-    needs: install
+    needs:
+      - install
+      - change-scope
+    if: needs.change-scope.outputs.markdown_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -276,7 +299,10 @@ jobs:
     # `always()` first: a bare condition implies `success()` over `needs`, so a
     # failed or cancelled compute job would skip this one and the "no verdict"
     # fallback below could never publish — the missing-status class this signal
-    # exists to remove. Then the repository test: a PR whose head lives in
+    # exists to remove. A skipped compute job is the exception: it skips only
+    # on a Markdown-only pull request (or when install or change-scope did not
+    # succeed, which blocks the fan-in on its own), and then this job skips too. Then the
+    # repository test: a PR whose head lives in
     # another repository carries a read-only token regardless of the
     # permissions block, so skipping structurally beats a misleading failure
     # notice on every such run (the annotation and step summary still render
@@ -285,7 +311,7 @@ jobs:
     # fork, every one of its own PRs reads `fork: true` and the status would
     # never publish (observed on run 33619051950). Dependabot's own PRs live
     # in this repository but run with a read-only token, so they skip too.
-    if: always() && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: always() && needs.schema-drift.result != 'skipped' && github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     permissions:
       statuses: write
     needs: schema-drift
@@ -320,9 +346,9 @@ jobs:
               sleep 5
             fi
           done
-          # A publish that never lands must be visible: this job is outside the
-          # required fan-in, so its red row surfaces the failure without
-          # blocking merge, where a green row would hide the absent status.
+          # A publish that never lands must be visible: run-quality-gates needs
+          # this job, so a failed publish blocks the merge rather than hiding
+          # behind a green row.
           echo "::error::Schema drift status not published after 3 attempts." >&2
           exit 1
 
@@ -416,13 +442,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    needs:
-      - build
-      - change-scope
-    # A docs-only pull request changes no input of any browser suite, so the
-    # job skips, and `run-quality-gates` accepts that skip only when
-    # `change-scope` said so.
-    if: needs.change-scope.outputs.docs_only != 'true'
+    needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -482,12 +502,15 @@ jobs:
   # resolution for spawned processes. Required since the family's one CI shape
   # (2026-10-05): it is in run-quality-gates' needs list like every job, so a
   # failure here blocks the merge; the step summary and the checks tab carry
-  # the signal the ruling asks for.
+  # the signal the ruling asks for. It skips on a Markdown-only pull request,
+  # whose Markdown the agent-tools suites in `static-checks` have read.
   windows-basic:
     name: windows-basic
     permissions:
       contents: read
       id-token: write
+    needs: change-scope
+    if: needs.change-scope.outputs.markdown_only != 'true'
     runs-on: windows-latest
     timeout-minutes: 30
     env:
@@ -533,13 +556,14 @@ jobs:
   # Single required status check: fans in every job above (the family
   # contract: one required context fed by every job) and fails unless every
   # one succeeded — failed, cancelled, AND skipped results all block (fail-closed,
-  # so adding an `if:` guard to a gate later cannot silently bypass it), with two
-  # named exceptions. `schema-drift-status` skips by its own design on a fork's or
-  # Dependabot's pull request (a read-only token cannot write a commit status),
-  # and `browser-tests` skips on a docs-only pull request (`change-scope`). Each
-  # skipped result is accepted only under exactly its own condition. Reusing
-  # the existing `run-quality-gates` context keeps the branch ruleset unchanged
-  # while each split job blocks merge.
+  # so adding an `if:` guard to a gate later cannot silently bypass it), with
+  # named exceptions, each a skip accepted only under its own condition and
+  # by the job's name. On a Markdown-only pull request (`change-scope`) the
+  # jobs that need `change-scope`, and the jobs that need those, skip.
+  # `schema-drift-status` also skips by its own design on a fork's or
+  # Dependabot's pull request (a read-only token cannot write a commit
+  # status). Reusing the existing `run-quality-gates` context keeps the branch
+  # ruleset unchanged while each split job blocks merge.
   run-quality-gates:
     name: run-quality-gates
     permissions: {}
@@ -559,43 +583,50 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      # Require EVERY gate result to be `success`. This is fail-closed: failure,
-      # cancelled, and skipped all block, and any future GitHub result value is
-      # treated as non-passing without another edit. The expression is read via an
-      # env var so no `${{ }}` value is interpolated into the shell.
+      # Require EVERY gate result to be `success`, read by job name. This is
+      # fail-closed: failure, cancelled, and skipped all block, any future
+      # GitHub result value is treated as non-passing without another edit,
+      # and a `needs` object that cannot be read blocks. The expressions are
+      # read via env vars so no `${{ }}` value is interpolated into the shell.
       - name: Verify every quality gate passed
         env:
-          RESULTS: ${{ join(needs.*.result, ',') }}
-          # The first by-design skip: mirrors the `if` on schema-drift-status, so a
-          # skipped result is accepted only where that job's own condition
-          # excluded it, never because a gate grew an `if:` guard.
-          DRIFT_STATUS_RESULT: ${{ needs.schema-drift-status.result }}
+          NEEDS: ${{ toJSON(needs) }}
+          # The Markdown-only skips: mirrors the `if` on build, schema-drift
+          # and windows-basic, and the jobs whose `needs` those skips carry.
+          # Each name here must be such a job; a skip of any other job, or
+          # of these when the verdict is not true (a failed `change-scope`
+          # included), blocks.
+          MARKDOWN_ONLY: ${{ needs.change-scope.outputs.markdown_only }}
+          MARKDOWN_ONLY_SKIPS: build unit-tests knip-depcruise browser-tests schema-drift schema-drift-status windows-basic
+          # The read-only-token skip: mirrors the repository and actor test
+          # in the `if` on schema-drift-status.
           DRIFT_STATUS_SKIPS_BY_DESIGN: ${{ github.actor == 'dependabot[bot]' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
-          # The second by-design skip: mirrors the `if` on browser-tests. A skip
-          # for any other reason (a failed `build` or `change-scope`) finds
-          # that job's own non-success result in the list and blocks on it.
-          BROWSER_TESTS_RESULT: ${{ needs.browser-tests.result }}
-          DOCS_ONLY: ${{ needs.change-scope.outputs.docs_only }}
+        shell: bash
         run: |
-          echo "Gate results: $RESULTS"
-          skips_allowed=0
-          if [ "$DRIFT_STATUS_RESULT" = "skipped" ] && [ "$DRIFT_STATUS_SKIPS_BY_DESIGN" = "true" ]; then
-            echo "schema-drift-status skipped by design on this pull request (no commit status on a read-only token)."
-            skips_allowed=$((skips_allowed + 1))
+          set -euo pipefail
+          results="$(jq -r 'to_entries[] | "\(.key) \(.value.result)"' <<< "$NEEDS")"
+          if [ -z "$results" ]; then
+            echo "::error::No gate results could be read — blocking merge."
+            exit 1
           fi
-          if [ "$BROWSER_TESTS_RESULT" = "skipped" ] && [ "$DOCS_ONLY" = "true" ]; then
-            echo "browser-tests skipped by design on this docs-only pull request."
-            skips_allowed=$((skips_allowed + 1))
-          fi
-          IFS=',' read -ra results <<< "$RESULTS"
-          for result in "${results[@]}"; do
-            if [ "$result" = "skipped" ] && [ "$skips_allowed" -gt 0 ]; then
-              skips_allowed=$((skips_allowed - 1))
+          blocked=0
+          while read -r job result; do
+            if [ "$result" = "success" ]; then
+              echo "$job: success"
               continue
             fi
-            if [ "$result" != "success" ]; then
-              echo "::error::Quality gate result '$result' is not 'success' — blocking merge."
-              exit 1
+            if [ "$result" = "skipped" ] && [ "$MARKDOWN_ONLY" = "true" ] && [[ " $MARKDOWN_ONLY_SKIPS " == *" $job "* ]]; then
+              echo "$job: skipped by design on this Markdown-only pull request."
+              continue
             fi
-          done
+            if [ "$result" = "skipped" ] && [ "$job" = "schema-drift-status" ] && [ "$DRIFT_STATUS_SKIPS_BY_DESIGN" = "true" ]; then
+              echo "$job: skipped by design on this pull request (no commit status on a read-only token)."
+              continue
+            fi
+            echo "::error::Quality gate $job result '$result' is not 'success' — blocking merge."
+            blocked=1
+          done <<< "$results"
+          if [ "$blocked" -ne 0 ]; then
+            exit 1
+          fi
           echo "All quality gates passed."
