@@ -83,12 +83,18 @@ jobs:
             echo "status=not-a-fork" >>"$GITHUB_OUTPUT"
             exit 0
           fi
+          default_branch="$(jq -r '.default_branch' <<<"$repo")"
           parent="$(jq -r '.parent.full_name' <<<"$repo")"
           parent_branch="$(jq -r '.parent.default_branch' <<<"$repo")"
           # The mirror is the branch UPSTREAM_MIRROR_BRANCH names; unset or
           # empty, this repository's branch of the parent's default name. Every
           # later step reads this one value from this step's outputs.
           MIRROR_BRANCH="${CONFIGURED_MIRROR_BRANCH:-$parent_branch}"
+          git check-ref-format --branch "$MIRROR_BRANCH" >/dev/null || { echo "::error title=Invalid mirror branch::UPSTREAM_MIRROR_BRANCH is not a valid branch name."; exit 1; }
+          if [ "$MIRROR_BRANCH" = "$default_branch" ]; then
+            echo "::error title=Mirror branch is the default branch::${MIRROR_BRANCH} is this repository's default branch, where its pull requests merge; the mirror must be a separate branch. Set UPSTREAM_MIRROR_BRANCH to another branch."
+            exit 1
+          fi
           comparison="$(gh api \
             "repos/${GITHUB_REPOSITORY}/compare/${MIRROR_BRANCH}...${parent%%/*}:${parent##*/}:${parent_branch}")"
           status="$(jq -r '.status' <<<"$comparison")"

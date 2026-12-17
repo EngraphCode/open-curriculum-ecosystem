@@ -77,6 +77,11 @@ jobs:
           # the mirror workflow resolves it.
           parent_branch="$(jq -r '.parent.default_branch' <<<"$repo")"
           MIRROR_BRANCH="${CONFIGURED_MIRROR_BRANCH:-$parent_branch}"
+          git check-ref-format --branch "$MIRROR_BRANCH" >/dev/null || { echo "::error title=Invalid mirror branch::UPSTREAM_MIRROR_BRANCH is not a valid branch name."; exit 1; }
+          if [ "$MIRROR_BRANCH" = "$default_branch" ]; then
+            echo "::error title=Mirror branch is the default branch::${MIRROR_BRANCH} is this repository's default branch, where its pull requests merge; the mirror must be a separate branch. Set UPSTREAM_MIRROR_BRANCH to another branch."
+            exit 1
+          fi
           comparison="$(gh api "repos/${GITHUB_REPOSITORY}/compare/${default_branch}...${MIRROR_BRANCH}")"
           mirror_tip="$(gh api "repos/${GITHUB_REPOSITORY}/branches/${MIRROR_BRANCH}" --jq '.commit.sha')"
           {
