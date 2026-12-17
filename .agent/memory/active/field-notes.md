@@ -1876,3 +1876,53 @@ The owner, 2026-09-21 09:24Z, in an aside he asked not to be given undue weight,
 
 They stood until now only in a coordination channel this branch deletes; they are kept here as his
 words, without a rule's weight.
+
+## 2026-12-17 — what the first element of the Capability Foundations taught
+
+The element is `tree-arithmetic` in `packages/foundations/parts`: three one-line functions. Each
+entry is one instance, from this one element on one laptop, and says whether the next element
+would be built differently for it.
+
+- **A call across a module boundary measured about 5% slower than the expression written in
+  place.** `parentOf` read 5.3% to 5.8% slower in three runs of 30 processes, with noise under
+  0.6%. `leftChildOf`, once its body was the by-hand expression itself (`2 * index + 1`), read
+  4.3% and 5.6%. That the remainder is the call and not the arithmetic is a reading; no compiler
+  output was taken for the final form. Next element: the cost of the boundary is measured once as
+  a baseline, so an element's own arithmetic is told apart from the cost every element pays.
+- **A lint rule shaped the code before anyone asked what the rule was for.** The magic-number
+  rule refused a literal 2, so the two went into a module constant; the bundler emitted a module
+  variable, and the first timing read `leftChildOf` 25.5% to 27.2% slower. It became
+  `index + index + 1` to satisfy the rule, and at the third step the rule was changed to accept a
+  2. Next element: when a rule inherited from the estate bends the code, the rule is questioned
+  first.
+- **Two timings were run without their command lines and commits saved,** and could not afterwards
+  be tied to the code they measured. From the third on, each run's output opens with the clock
+  time, the commit, the Node version, the count of changed files, the built file's hash and the
+  command. Next element: the same header on every proof and timing, from the first run.
+- **A pass line of 5% sat beside a systematic uncertainty of 5%, on a laptop under load.** Two runs
+  in a row put one function either side of the line. The proof tool's own verdict called a 1%
+  difference "slower" where the uncertainty rule calls it no difference, because the tool judges
+  against one draw of noise with no margin. Next element: the criterion states its margin and how
+  many runs decide it before the first run, and the tool's verdict uses the same rule.
+- **A mutation score of 100 rested on three killed mutants.** Six were made and the compiler
+  refused three; the mutation tool has no mutator for shifts, bitwise operators or number
+  literals, which is most of what this element is. The check of every index and the tests'
+  faulty versions carried the proof. Next element: the mutators that apply are listed before the
+  score is read, and what they miss gets a named proof of its own.
+- **The proof of every index had run once, before the code changed.** It was run again at the
+  final commit only because a review asked what its output was tied to. Next element: a proof is
+  re-run at the commit that merges, and its record names the built file's hash.
+- **Three texts said the opposite of the gate.** Two directives and a governance page said a
+  mutation score is never a gate while the branch made it one for this tier. A sentence about
+  where a gate runs is checked against the hook file and the script it calls.
+- **A review's text mend broke a gate.** A suggested glob for knip dropped an extension, knip
+  reported a configuration hint, and the knip gate fails on any hint; the pre-push check caught
+  it. Next time: after a mend to a configuration file, the one gate that reads it is run before
+  the commit.
+- **A script that went on past a failed commit wrote over a record.** Outputs were named by the
+  commit's hash; the commit failed, the hash was the old one, and the earlier proof's output was
+  replaced. It was restored from the session's transcript and marked as restored. Next time: a
+  run script stops at the first failure, and an output's name is taken after the commit is read
+  back.
+- **Tool surprise:** the commit-message check read a body line that began `1:` as a footer and
+  refused the message. Rewrapping the sentence cured it.
