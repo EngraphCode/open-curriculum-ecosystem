@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 
 import { isErrnoCode } from './errno.js';
 
@@ -13,6 +13,8 @@ export interface TransactionLockHost {
   readonly makeDirectory: (path: string) => Promise<void>;
   readonly writeText: (path: string, text: string) => Promise<void>;
   readonly readText: (path: string) => Promise<string>;
+  /** When the path was last modified, in milliseconds since the epoch. */
+  readonly readModifiedTime: (path: string) => Promise<number>;
   /** Removes a directory and its contents; a missing path is not an error. */
   readonly removeTree: (path: string) => Promise<void>;
   readonly wait: (milliseconds: number) => Promise<void>;
@@ -23,7 +25,7 @@ export interface TransactionLockHost {
 }
 
 /** Acquires the transaction lock of one file and returns its release. */
-type FileTransactionLockAcquirer = (input: {
+export type FileTransactionLockAcquirer = (input: {
   readonly filePath: string;
   readonly staleMs: number;
   readonly attempts: number;
@@ -60,6 +62,7 @@ function nodeTransactionLockHost(): TransactionLockHost {
     },
     writeText: (path, text) => writeFile(path, text),
     readText: (path) => readFile(path, 'utf8'),
+    readModifiedTime: async (path) => (await stat(path)).mtimeMs,
     removeTree: (path) => rm(path, { recursive: true, force: true }),
     wait: delay,
     now: () => Date.now(),
@@ -69,8 +72,13 @@ function nodeTransactionLockHost(): TransactionLockHost {
 
 /**
  * Builds a lock acquirer over the given host. The lock is a directory beside
- * the file, created exclusively; a held lock is retried after a short wait,
- * and one older than `staleMs` is removed.
+ * the file, created exclusively, holding an owner record; a held lock is
+ * retried after a short wait, and one older than `staleMs` is removed. A
+ * lock's age is its owner record's `created_at`; a lock with no readable
+ * owner record (its holder failed between creating the directory and writing
+ * the record, or is still writing it) is aged by its directory's last
+ * modification, so it is removed only once it has stood unclaimed for
+ * `staleMs`.
  */
 export function transactionLockAcquirer(host: TransactionLockHost): FileTransactionLockAcquirer {
   return async (input) => {
@@ -99,7 +107,9 @@ export const acquireFileTransactionLock: FileTransactionLockAcquirer =
 /**
  * Creates the lock directory and its owner record. Returns `undefined` when
  * the lock was taken, or the refusal when another holder has it; any other
- * failure is thrown.
+ * failure is thrown. When the owner record cannot be written, the directory
+ * is removed before the write error is thrown, so no lock is left that no
+ * one owns.
  */
 async function tryCreateLock(host: TransactionLockHost, lockDir: string): Promise<unknown> {
   try {
@@ -110,7 +120,20 @@ async function tryCreateLock(host: TransactionLockHost, lockDir: string): Promis
     }
     throw error;
   }
-  await host.writeText(`${lockDir}/owner.json`, `${JSON.stringify(lockMetadata(host), null, 2)}\n`);
+  try {
+    await host.writeText(
+      `${lockDir}/owner.json`,
+      `${JSON.stringify(lockMetadata(host), null, 2)}\n`,
+    );
+  } catch (writeError) {
+    await host.removeTree(lockDir).catch((removeError: unknown) => {
+      throw new AggregateError(
+        [writeError, removeError],
+        `could not write the owner record of ${lockDir}, nor remove it`,
+      );
+    });
+    throw writeError;
+  }
   return undefined;
 }
 
@@ -119,12 +142,34 @@ async function removeStaleLock(
   lockDir: string,
   staleMs: number,
 ): Promise<void> {
-  const metadata = await readLockMetadata(host, lockDir);
-  if (metadata === undefined) {
-    return;
-  }
-  if (host.now() - Date.parse(metadata.created_at) > staleMs) {
+  const createdAt = await readLockCreatedAt(host, lockDir);
+  if (createdAt !== undefined && host.now() - createdAt > staleMs) {
     await host.removeTree(lockDir);
+  }
+}
+
+/**
+ * When the lock was taken: its owner record's `created_at`, or, with no
+ * readable record, its directory's last modification. `undefined` when the
+ * lock directory is gone, or is being removed (the refusal the platform
+ * reads as held: on Windows, `EPERM` from a directory whose removal is
+ * pending), since either way its holder is leaving.
+ */
+async function readLockCreatedAt(
+  host: TransactionLockHost,
+  lockDir: string,
+): Promise<number | undefined> {
+  const metadata = await readLockMetadata(host, lockDir);
+  if (metadata !== undefined) {
+    return Date.parse(metadata.created_at);
+  }
+  try {
+    return await host.readModifiedTime(lockDir);
+  } catch (error) {
+    if (isErrnoCode(error, 'ENOENT') || host.isHeldRefusal(error)) {
+      return undefined;
+    }
+    throw error;
   }
 }
 
