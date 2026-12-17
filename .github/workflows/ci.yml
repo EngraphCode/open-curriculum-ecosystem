@@ -27,7 +27,7 @@ name: CI
 #         schema-drift-status — needs schema-drift: ADVISORY, publishes the commit status
 #       windows-basic  — needs change-scope: native-Windows agent-tools leg
 #       build          — needs change-scope: warms the Turbo remote cache
-#         unit-tests     — needs build: type-check, lint, unit tests
+#         unit-tests     — needs build: type-check, lint, unit tests, foundations mutation tests
 #         knip-depcruise — needs build: unused-code + dependency-direction checks
 #         browser-tests  — needs build: e2e, ui, a11y, widget suites (Playwright)
 # On a Markdown-only pull request every job under `change-scope` skips, so only

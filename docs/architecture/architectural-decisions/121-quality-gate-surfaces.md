@@ -66,7 +66,7 @@ bullet below), and pre-push still runs everything.
 | lint               | Yes        | Yes      | Yes         | Yes (lint)                    |
 | lint:shell         | Yes        | Yes      | Yes         | Yes                           |
 | test               | Yes        | Yes      | Yes         | Yes                           |
-| mutate:foundations | --         | --       | Yes         | Yes                           |
+| mutate:foundations | --         | Yes      | Yes         | Yes                           |
 | test:widget        | --         | --       | Yes         | Yes                           |
 | test:widget:ui     | --         | --       | Yes         | Yes                           |
 | test:widget:a11y   | --         | --       | Yes         | Yes                           |
@@ -102,10 +102,11 @@ bullet below), and pre-push still runs everything.
   them lets those classes slip to pre-push (the failure mode observed when
   tsx-spawned validator entry files reached `main` unregistered in
   `knip.config.ts`, caught only by `pnpm check`).
-- **The hooks exclude `mutate:foundations`.** It runs the mutation tests of
+- **Pre-commit excludes `mutate:foundations`.** It runs the mutation tests of
   `packages/foundations` alone, where a mutant the tests miss fails the gate. It is
-  never cached and takes some seconds whatever a change touches, so `pnpm check`
-  and CI run it, and the hooks, which every commit and push wait for, do not.
+  never cached and takes some seconds whatever a change touches, so the commit
+  hook, which every commit waits for, does not run it. Pre-push runs it within
+  `pnpm check`, and CI runs it in `unit-tests`.
 - **Pre-push and CI exclude test:widget, test:widget:ui, test:widget:a11y,
   and test:a11y**: widget tests and browser accessibility tests are not yet
   promoted to these surfaces. `pnpm check` covers them locally. Promotion
