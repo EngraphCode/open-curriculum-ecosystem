@@ -49,7 +49,7 @@ export default defineConfig({
 `;
 
 /** The whole text of the mutation configuration: a mutant that survives fails the run. */
-export const MUTATION_CONFIGURATION = `{
+const MUTATION_CONFIGURATION = `{
   "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
   "packageManager": "pnpm",
   "plugins": ["@stryker-mutator/vitest-runner", "@stryker-mutator/typescript-checker"],
@@ -65,7 +65,7 @@ export const MUTATION_CONFIGURATION = `{
 `;
 
 /** The whole text of the compiler configuration that type-checks every file. */
-export const TYPE_CONFIGURATION = `{
+const TYPE_CONFIGURATION = `{
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "../../../tsconfig.base.json",
   "compilerOptions": {
@@ -78,7 +78,7 @@ export const TYPE_CONFIGURATION = `{
 `;
 
 /** The whole text of the compiler configuration that emits the declarations of the interfaces. */
-export const BUILD_TYPE_CONFIGURATION = `{
+const BUILD_TYPE_CONFIGURATION = `{
   "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./tsconfig.json",
   "compilerOptions": {
