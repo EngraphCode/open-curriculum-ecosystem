@@ -69,12 +69,15 @@ function said(layers: typeof LAYERS, ...manifests: readonly { path: string; cont
   }));
 }
 
-/** The refusal of a layer that lists a layer other than the one directly below it, if any. */
-function notTheLayerBelow(path: string, name: string, layer: string, below?: string) {
-  const what =
-    below === undefined
-      ? `lists ${name}; ${layer} is the first layer in packages/foundations/layers.json, and lists no layer.`
-      : `lists ${name}; ${layer} may list one layer, ${below}, the layer directly below it in packages/foundations/layers.json.`;
+/** The refusal of the first layer, which lists no layer, for a name it lists. */
+function theFirstLayerListsNone(path: string, name: string, layer: string) {
+  const what = `lists ${name}; ${layer} is the first layer in packages/foundations/layers.json, and lists no layer.`;
+  return { rule: 'foundations-layers-import-one-below', path, what };
+}
+
+/** The refusal of a layer that lists a layer other than `below`, the one directly below it. */
+function mayListOnly(path: string, name: string, layer: string, below: string) {
+  const what = `lists ${name}; ${layer} may list one layer, ${below}, the layer directly below it in packages/foundations/layers.json.`;
   return { rule: 'foundations-layers-import-one-below', path, what };
 }
 
@@ -110,7 +113,7 @@ function listedAs(path: string, name: string, specifier: string) {
 describe('checkManifests, of the manifest of a layer', () => {
   it.each(FIELDS)('refuses a later layer in %s', (name) => {
     expect(said(LAYERS, manifest(PARTS, field(name, '@oaknational/foundations-steps')))).toEqual([
-      notTheLayerBelow(PARTS, '@oaknational/foundations-steps', 'parts'),
+      theFirstLayerListsNone(PARTS, '@oaknational/foundations-steps', 'parts'),
     ]);
   });
 
@@ -122,23 +125,23 @@ describe('checkManifests, of the manifest of a layer', () => {
     );
 
     expect(said(LAYERS, twice)).toEqual([
-      notTheLayerBelow(PARTS, '@oaknational/foundations-steps', 'parts'),
+      theFirstLayerListsNone(PARTS, '@oaknational/foundations-steps', 'parts'),
     ]);
   });
 
   it('refuses the package of the layer itself', () => {
     expect(
       said(LAYERS, manifest(PARTS, field('dependencies', '@oaknational/foundations-parts'))),
-    ).toEqual([notTheLayerBelow(PARTS, '@oaknational/foundations-parts', 'parts')]);
+    ).toEqual([theFirstLayerListsNone(PARTS, '@oaknational/foundations-parts', 'parts')]);
   });
 
   it('refuses the package of the top layer, which has no suffix', () => {
     expect(
       said(LAYERS, manifest(PARTS, field('dependencies', '@oaknational/foundations'))),
-    ).toEqual([notTheLayerBelow(PARTS, '@oaknational/foundations', 'parts')]);
+    ).toEqual([theFirstLayerListsNone(PARTS, '@oaknational/foundations', 'parts')]);
   });
 
-  it('passes an earlier layer for development', () => {
+  it('passes the layer directly below it for development', () => {
     expect(
       said(LAYERS, manifest(STEPS, field('devDependencies', '@oaknational/foundations-parts'))),
     ).toEqual([]);
@@ -151,7 +154,7 @@ describe('checkManifests, of the manifest of a layer', () => {
         manifest(STEPS, field('dependencies', '@oaknational/foundations-between')),
       ),
     ).toEqual([
-      notTheLayerBelow(
+      mayListOnly(
         STEPS,
         '@oaknational/foundations-between',
         'steps',
@@ -164,7 +167,7 @@ describe('checkManifests, of the manifest of a layer', () => {
     expect(
       said(LAYERS, manifest(STEPS, field('dependencies', '@oaknational/foundations-steps'))),
     ).toEqual([
-      notTheLayerBelow(
+      mayListOnly(
         STEPS,
         '@oaknational/foundations-steps',
         'steps',
@@ -194,24 +197,14 @@ describe('checkManifests, of the manifest of a layer', () => {
         ),
       ),
     ).toEqual([
-      notTheLayerBelow(
+      mayListOnly(
         BETWEEN,
         '@oaknational/foundations-parts',
         'between',
         '@oaknational/foundations-steps',
       ),
-      notTheLayerBelow(
-        TOP,
-        '@oaknational/foundations-steps',
-        'top',
-        '@oaknational/foundations-between',
-      ),
-      notTheLayerBelow(
-        TOP,
-        '@oaknational/foundations-parts',
-        'top',
-        '@oaknational/foundations-between',
-      ),
+      mayListOnly(TOP, '@oaknational/foundations-steps', 'top', '@oaknational/foundations-between'),
+      mayListOnly(TOP, '@oaknational/foundations-parts', 'top', '@oaknational/foundations-between'),
     ]);
   });
 
