@@ -8,7 +8,7 @@ A validator holds the layers, and the folders inside them. It runs in `pnpm chec
 
 | Rule                                   | What it refuses                                                                                                                                                           | What it protects                                                                                                    |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `foundations-layers-import-downward`   | A layer that lists its own package, or that of a layer later in the list                                                                                                  | Generality: a part is built only from what is more general than itself, so a lower proof is never repeated above it |
+| `foundations-layers-import-one-below`  | A layer that lists the package of any layer but the one directly below it                                                                                                 | Generality: a part is built only from what is more general than itself, so a lower proof is never repeated above it |
 | `foundations-entered-by-the-top-layer` | A package of the rest of the repository that lists any package of the foundations but the top layer's                                                                     | One way in: what is inside can change without changing any consumer                                                 |
 | `foundations-nothing-leaves`           | A dependency on anything outside the foundations, a development tool that is not on the closed list, and a dependency on `test-support` or `proofs` where none is allowed | Independence: the foundations rest on nothing but the language                                                      |
 
@@ -39,7 +39,7 @@ A new layer is a new name at its place in the list and a new package. It renames
 
 ## When the gate refuses an import
 
-The validator reads manifests and no import: it sees what a package is given by name. A layer may list the packages of layers earlier in the list. It may not list its own, or one later.
+The validator reads manifests and no import: it sees what a package is given by name. A layer may list the package of the layer directly below it in the list, and that of no other layer; the first layer lists none.
 
 An import that goes by a path shows in no manifest, so dependency-cruiser holds imports, in two rules of the root [`.dependency-cruiser.mjs`](../../.dependency-cruiser.mjs):
 
@@ -74,11 +74,11 @@ Nothing inside the foundations imports a public face, since the top layer is las
 
 The foundations rest on nothing but the language. This is what each manifest may list:
 
-| The manifest of    | As a dependency                         | For development alone                                                          |
-| ------------------ | --------------------------------------- | ------------------------------------------------------------------------------ |
-| A layer            | The packages of earlier layers          | Those, `@oaknational/foundations-test-support`, and the tools of every package |
-| `test-support`     | Nothing                                 | The tools of every package, and its own                                        |
-| Any package at all | Never `@oaknational/foundations-proofs` | Never `@oaknational/foundations-proofs`                                        |
+| The manifest of    | As a dependency                            | For development alone                                                                 |
+| ------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------- |
+| A layer            | The package of the layer directly below it | That package, `@oaknational/foundations-test-support`, and the tools of every package |
+| `test-support`     | Nothing                                    | The tools of every package, and its own                                               |
+| Any package at all | Never `@oaknational/foundations-proofs`    | Never `@oaknational/foundations-proofs`                                               |
 
 `proofs` lists the layers it proves. The validator holds its manifest to the last row alone.
 

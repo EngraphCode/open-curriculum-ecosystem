@@ -1,7 +1,8 @@
 /**
  * The rules of the foundations that a manifest can break: a layer is built from
- * the layers earlier in the list and nothing else, the estate enters by the top
- * layer's package, and the tools a package is developed with are a closed list.
+ * the layer directly below it in the list and nothing else, the estate enters by
+ * the top layer's package, and the tools a package is developed with are a
+ * closed list.
  *
  * @remarks
  * These rules read manifests and no import: they see what a package is given by
@@ -26,26 +27,18 @@ import {
   type FoundationsLayers,
   type ManifestKind,
 } from './foundations-layers.js';
+import {
+  LISTS_PROOFS,
+  listedAs,
+  MISPLACED,
+  namedAsAFoundation,
+  notATool,
+  outsideDevelopment,
+  unreadable,
+  type Breach,
+} from './foundations-manifest-breaches.js';
 import { readManifest, type ListedName } from './foundations-manifest-reading.js';
 import { type FoundationsTools } from './foundations-tools.js';
-
-/** What is wrong and how it is mended, before the path at fault is known. */
-type Breach = Omit<Finding, 'path'>;
-
-const MISPLACED: Breach = {
-  rule: 'foundations-packages-are-the-list',
-  what: 'is a manifest that is not at the root of a package of the foundations.',
-  cure:
-    'A package is a folder directly in packages/foundations, with one manifest at its root. ' +
-    'Remove this manifest: what its folder holds is an element, or belongs in a package of its ' +
-    'own that the list names.',
-};
-
-const LISTS_PROOFS: Breach = {
-  rule: 'foundations-nothing-leaves',
-  what: `lists ${PROOFS_PACKAGE}: nothing depends on proofs.`,
-  cure: 'A proof is run by its own task and imported by nothing. Remove the dependency.',
-};
 
 /**
  * Judge every manifest given by the rules of its kind.
@@ -124,7 +117,10 @@ function breachOfListing(
   }
 }
 
-/** What a layer may list: earlier layers; and for development, test-support and the tools too. */
+/**
+ * What a layer may list: the layer directly below it, and nothing of the layers
+ * for the first; and for development, test-support and the tools too.
+ */
 function breachOfLayer(
   layers: FoundationsLayers,
   tools: FoundationsTools,
@@ -133,7 +129,8 @@ function breachOfLayer(
 ): Breach | undefined {
   const place = layers.names.findIndex((each) => packageNameOfLayer(layers, each) === name);
   if (place !== -1) {
-    return place < layers.names.indexOf(layer) ? undefined : notAnEarlierLayer(name, layer);
+    const own = layers.names.indexOf(layer);
+    return place === own - 1 ? undefined : notTheLayerBelow(layers, name, layer, own);
   }
   const isForDevelopment = name === TEST_SUPPORT_PACKAGE || tools.every.includes(name);
   if (isForDevelopment) {
@@ -142,7 +139,7 @@ function breachOfLayer(
   if (!onlyForDevelopment) {
     return {
       rule: 'foundations-nothing-leaves',
-      what: `lists ${name}, and a layer depends on nothing but earlier layers.`,
+      what: `lists ${name}, and a layer depends on nothing but the layer directly below it.`,
       cure:
         'The foundations rest on nothing but the language. Remove the dependency, or build what ' +
         'is needed as an element.',
@@ -185,60 +182,33 @@ function breachOfEstate({ name }: ListedName): Breach | undefined {
   };
 }
 
-function notAnEarlierLayer(name: string, layer: string): Breach {
+/**
+ * The refusal of a layer that lists a layer other than the one directly below it.
+ *
+ * @param layers - The list of layers.
+ * @param name - The package of a layer that the manifest lists.
+ * @param layer - The layer whose manifest it is.
+ * @param own - The place of that layer in the list.
+ */
+function notTheLayerBelow(
+  layers: FoundationsLayers,
+  name: string,
+  layer: string,
+  own: number,
+): Breach {
+  const below = layers.names[own - 1];
   return {
-    rule: 'foundations-layers-import-downward',
-    what: `lists ${name}, which is not a layer earlier in packages/foundations/layers.json than ${layer}.`,
-    cure:
-      'A layer is built only from layers earlier in the list. Step back: divide the importing ' +
-      'element where two things of different generality part, or move what is shared down to the ' +
-      'layer its contract gives.',
-  };
-}
-
-function outsideDevelopment(name: string): Breach {
-  return {
-    rule: 'foundations-nothing-leaves',
-    what: `lists ${name} outside devDependencies.`,
-    cure: 'It is for development alone. Move it to devDependencies.',
-  };
-}
-
-function namedAsAFoundation(name: string): Breach {
-  return {
-    rule: 'foundations-packages-are-the-list',
-    what: `is named ${name}, a name of the foundations, and stands outside packages/foundations.`,
-    cure:
-      'Give the package another name. A package of the foundations is a folder of ' +
-      'packages/foundations.',
-  };
-}
-
-function notATool(name: string): Breach {
-  return {
-    rule: 'foundations-nothing-leaves',
-    what: `lists ${name}, which is not among the tools of the foundations.`,
-    cure:
-      'A package of the foundations is developed with one closed list of tools. Remove the ' +
-      'dependency; a tool joins the list with its reason, in the pull request that first needs it.',
-  };
-}
-
-/** The error's message says which part of the sentence before it is so. */
-function unreadable(error: Error): Breach {
-  return {
-    rule: 'foundations-read-whole',
+    rule: 'foundations-layers-import-one-below',
     what:
-      'is not a JSON object whose dependency fields are objects of strings, so nothing in it ' +
-      `could be checked. ${error.message}.`,
-    cure: 'Mend the file so that it can be read.',
-  };
-}
-
-function listedAs(name: string, specifier: string): Breach {
-  return {
-    rule: 'foundations-read-whole',
-    what: `lists ${name} as ${specifier}, so the package it names could not be checked.`,
-    cure: 'List the package by its own name, with a version or with workspace:*.',
+      below === undefined
+        ? `lists ${name}; ${layer} is the first layer in packages/foundations/layers.json, and lists no layer.`
+        : `lists ${name}; ${layer} may list one layer, ${packageNameOfLayer(layers, below)}, the layer directly below it in packages/foundations/layers.json.`,
+    cure:
+      'A layer imports only from the layer directly below it. Look again at whether the elements ' +
+      'are divided along the right conceptual boundary, whether one can be decomposed further, ' +
+      'and whether each sits at the right layer: one level above the highest thing it imports. ' +
+      'What more than one element needs is pulled out into a lower element. Where that does not ' +
+      'resolve it, stop and bring the finding to the owner. An element that only hands names up ' +
+      'from the layer below is never the mend.',
   };
 }

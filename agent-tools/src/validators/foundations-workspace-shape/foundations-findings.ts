@@ -7,7 +7,7 @@
 
 /** The rules of the foundations, by the name each refusal carries. */
 export type FoundationsRule =
-  | 'foundations-layers-import-downward'
+  | 'foundations-layers-import-one-below'
   | 'foundations-entered-by-the-top-layer'
   | 'foundations-nothing-leaves'
   | 'foundations-folder-at-its-limit'

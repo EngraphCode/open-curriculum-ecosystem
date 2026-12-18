@@ -111,7 +111,7 @@ never measured to loosen a value.
 run as `pnpm --filter @oaknational/agent-tools validate-foundations-workspace-shape`, the last
 leg of the root `repo-validators:check`, which `pnpm check` and CI run; it is an entry in
 `knip.config.ts`. It reads what git tracks, and nothing a build makes. Its rules are
-`foundations-layers-import-downward`, `foundations-entered-by-the-top-layer`,
+`foundations-layers-import-one-below`, `foundations-entered-by-the-top-layer`,
 `foundations-nothing-leaves`, `foundations-packages-are-the-list`,
 `foundations-folder-at-its-limit`, `foundations-interface-file`,
 `foundations-where-an-element-sits`, `foundations-one-configuration` and

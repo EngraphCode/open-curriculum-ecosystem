@@ -18,7 +18,7 @@ const TERMS = {
 /** Each rule, with the link its finding is printed with and the heading that link names. */
 const RULES = [
   {
-    rule: 'foundations-layers-import-downward',
+    rule: 'foundations-layers-import-one-below',
     link: 'packages/foundations/README.md#when-the-gate-refuses-an-import',
     heading: '## When the gate refuses an import',
   },
@@ -190,6 +190,26 @@ describe('checkFoundations', () => {
     expect(checkFoundations(LAWFUL, TERMS)).toStrictEqual([]);
   });
 
+  it('refuses a layer whose manifest lists the layer two below it', () => {
+    const texts: FoundationsTexts = {
+      ...LAWFUL,
+      layers: '["lower", "middle", "upper"]',
+      manifests: [
+        ...LAWFUL.manifests,
+        manifest('packages/foundations/middle/package.json', {
+          dependencies: { '@oaknational/foundations-lower': 'workspace:*' },
+        }),
+      ],
+    };
+
+    expect(checkFoundations(texts, TERMS)).toStrictEqual([
+      expect.objectContaining({
+        rule: 'foundations-layers-import-one-below',
+        path: 'packages/foundations/upper/package.json',
+      }),
+    ]);
+  });
+
   it('finds nothing in a package at every limit, its elements exported and one in parts', () => {
     expect(checkFoundations(A_PACKAGE, TERMS)).toStrictEqual([]);
   });
@@ -260,7 +280,7 @@ describe('checkFoundations', () => {
     {
       policy: 'what manifests list',
       texts: WITH_A_BREACH,
-      finding: { rule: 'foundations-layers-import-downward', path: LOWER },
+      finding: { rule: 'foundations-layers-import-one-below', path: LOWER },
     },
     {
       policy: 'what tools rest on',
@@ -342,7 +362,7 @@ describe('checkFoundations', () => {
     const findings = checkFoundations({ ...WITH_A_BREACH, readme: undefined }, TERMS);
     expect(findings).toStrictEqual([
       { ...NOT_TRACKED, path: README },
-      expect.objectContaining({ rule: 'foundations-layers-import-downward', path: LOWER }),
+      expect.objectContaining({ rule: 'foundations-layers-import-one-below', path: LOWER }),
     ]);
   });
 });
