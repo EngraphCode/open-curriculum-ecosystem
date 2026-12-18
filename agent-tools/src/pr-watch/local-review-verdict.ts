@@ -35,7 +35,9 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  *   nothing to wait for. Where one is configured, or the configuration could
  *   not be read, it holds one quiet window after the pull request was last
  *   marked ready or went green, as a merge with no review does, since an
- *   automatic review can have started and not show yet. A live review run
+ *   automatic review can have started and not show yet; where the checks
+ *   are green and the reading holds no time for it, and no ready event
+ *   falls within the window, no cue is open and it settles. A live review run
  *   holds it, and so does a run surface not read in full, since the missing
  *   run may be a review in progress. So does a review on GitHub that the
  *   reviewer set leaves out (an approval or a change request with an empty

@@ -77,8 +77,10 @@ local reviews the bot posted among them:
     that arrives later is surveyed at the next checkpoint. Where one is
     configured, or the configuration could not be read, it waits one quiet
     window after the pull request was last marked ready or went green
-    (`SETTLING-QUIET-WINDOW`). A requested person is not waited for, as on
-    every merge.
+    (`SETTLING-QUIET-WINDOW`). Where the checks are green and the reading
+    holds no time for it, and no ready event falls within the window, it
+    settles with no wait; a merge with no review reads the same absence as
+    no cue. A requested person is not waited for, as on every merge.
   - Where a reviewer on GitHub shows, its round and the quiet window
     decide. A review the reviewer set leaves out (an empty-bodied approval
     or change request, a comment on a line, a deleted account's review) is

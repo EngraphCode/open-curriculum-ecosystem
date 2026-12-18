@@ -7,9 +7,11 @@ import type { PrStateReading } from './state-types.js';
  * checks going green, whichever is later. An automatic reviewer that starts
  * on such an event shows nothing on the pull request until it reports. A
  * pull request opened ready carries no ready event, so the checks' time is
- * its only cue. A time that cannot be read holds, as an unread time does
- * everywhere in the settlement. One definition, for the merge with no
- * review (`merge-bot/merge-no-review.ts`) and the local review leg
+ * its only cue. A cue whose time does not parse holds. A green time the
+ * reading does not hold (`checksGreenAt` null) is no cue: with no other cue
+ * open, the start cue holds neither the local review leg nor a reason for
+ * merging with no review. One definition, for the merge with no review
+ * (`merge-bot/merge-no-review.ts`) and the local review leg
  * (`local-review-verdict.ts`). Pure.
  *
  * @packageDocumentation
