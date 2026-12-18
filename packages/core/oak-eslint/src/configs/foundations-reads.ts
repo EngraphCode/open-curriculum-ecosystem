@@ -27,8 +27,9 @@ const NOT_FROM_THE_ARGUMENTS =
 
 const FROM_THE_HOST =
   'foundations-nothing-from-the-host: a source file of the foundations reads a name its host ' +
-  "gives it, which is not the language's own. Where a value is wanted, take it as a parameter; " +
-  'where a capability is wanted, build it as an element. ' +
+  "gives it, which is not the language's own. Take a value as a parameter. What only a runtime " +
+  'can do, such as reading a file, the calling application passes in as a parameter to the ' +
+  'top-level capability that needs it; what the language itself can do is built as an element. ' +
   'How: packages/foundations/README.md#nothing-from-the-host';
 
 /**

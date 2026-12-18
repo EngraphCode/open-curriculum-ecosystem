@@ -2,7 +2,7 @@
 
 The Capability Foundations are our own algorithms and data structures, and the parts they are built from. Each part is small, is finished and proved alone, and is composed with others to build something larger. [ADR-230](../../docs/architecture/architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md) is the decision to build and maintain them. How an element is built, what is proved of it and when it is finished is [the method](../../docs/architecture/foundations/building-an-element.md).
 
-This folder holds them in layers. A layer is built only from more general layers, and the lowest rests on nothing but the language. The order keeps each proof worth having: what is proved of a part stays proved in everything built from it, because nothing beneath can come to depend on what is above.
+This folder holds them in layers. Each layer is built from the layer directly below it alone, so the whole is a strict DAG, and the lowest rests on nothing but the language. The order keeps each proof worth having: what is proved of a part stays proved in everything built from it, because nothing beneath can come to depend on what is above.
 
 A validator holds the layers, and the folders inside them. It runs in `pnpm check` and in CI, as `pnpm --filter @oaknational/agent-tools validate-foundations-workspace-shape`. When it refuses something, it prints the name of a rule and a link to the section below that says how the thing is mended. Its rules of packages and folders are in the sections that follow. These are its three rules of the layers:
 
@@ -14,9 +14,9 @@ A validator holds the layers, and the folders inside them. It runs in `pnpm chec
 
 ## The layers and their packages
 
-[`layers.json`](layers.json) names the layers from the bottom up, and is the one place their order is stated. A layer is named for what its elements know. One question places an element: what is the most specific thing its contract names?
+[`layers.json`](layers.json) names the layers from the bottom up, and is the one place their order is stated. A layer is a level. An element sits one level above the highest thing it imports; an element that imports nothing sits one level below what uses it. So the bottom elements of a capability's chain import nothing, by construction, and sit at no fixed layer. The names and descriptions of the layers are a guide to reading them:
 
-| Layer        | The most specific thing an element's contract names                                                 |
+| Layer        | What its elements are about                                                                         |
 | ------------ | --------------------------------------------------------------------------------------------------- |
 | `parts`      | Values, and places among them: what a value is, how it is made, where a place lies, how two compare |
 | `steps`      | An act over values that someone else holds: one path walked, one answer carried further, one fold   |
@@ -46,21 +46,23 @@ An import that goes by a path shows in no manifest, so dependency-cruiser holds 
 - `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
 - `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
 
-The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports and reads: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); so is a name of the language that does not answer from the arguments alone, in a source file (["An answer from the arguments alone"](#an-answer-from-the-arguments-alone)); and so is a Node built-in or a name the host gives, in a source file, and a Node built-in in a test of a layer or of `test-support` (["Nothing from the host"](#nothing-from-the-host)); and a value declared by `declare` (["No value declared without its definition"](#no-value-declared-without-its-definition)). Of what a file imports and reads, review holds what no tool can name: that an element sits in the layer its contract gives; that a public face offers only the names its capability's contract states; a refused name or member reached another way, through another name for its object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a function's `constructor` handed text; and an object literal or a class of many functions, which the count of an interface's names reads as one name.
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports and reads: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); so is a name of the language that does not answer from the arguments alone, in a source file (["An answer from the arguments alone"](#an-answer-from-the-arguments-alone)); and so is a Node built-in or a name the host gives, in a source file, and a Node built-in in a test of a layer or of `test-support` (["Nothing from the host"](#nothing-from-the-host)); and a value declared by `declare` (["No value declared without its definition"](#no-value-declared-without-its-definition)). Of what a file imports and reads, review holds what no tool can name: that an element sits one level above the highest thing it imports; that a public face offers only the names its capability's contract states; a refused name or member reached another way, through another name for its object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a function's `constructor` handed text; and an object literal or a class of many functions, which the count of an interface's names reads as one name.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
-1. **Does the importing element hold two things of different generality?** Divide it where they part.
-2. **Is the target something that more than one element above needs, sitting too high?** It moves down, to the layer its contract gives. If only a part of it is that general, draw that part out and move it alone.
-3. **Is the target a public face?** Then what the importer needs of it is an element below the top layer, and the face goes on composing that element.
+1. **Are the elements divided along the right conceptual boundary?** Divide the importing element where two ideas part.
+2. **Can one of them be decomposed further?** Shared functionality is pulled out into a lower element, which sits one level below what uses it. If only a part of the target is shared, draw that part out alone.
+3. **Is each element at the right layer?** An element sits one level above the highest thing it imports. If the target is a public face, what the importer needs of it is an element below the top layer, and the face goes on composing that element.
+
+Where the three questions do not resolve it, stop and bring the finding to the owner.
 
 Three answers are closed, because each is a way around the layers:
 
-- moving the importing element up, to make its import lawful;
+- an element that only hands the names of the layer below it up to the layer above;
 - a public face that offers a name its capability's contract does not state;
 - an exemption in a rule. The rules have no list of exceptions.
 
-The validator refuses a wrong direction. What review holds is listed above; first among it, that an element sits in the layer its contract gives.
+The validator refuses a layer that lists any layer but the one directly below it. What review holds is listed above; first among it, that an element sits one level above the highest thing it imports.
 
 ## The top layer
 
@@ -210,7 +212,7 @@ A file of the foundations imports by a path in one of two forms, and the lint re
 - a file of its own folder, as `./name.js`;
 - the interface of a folder directly inside its own, as `./name/index.js`.
 
-Everything else is imported by a package's name: an element of a lower layer by its package's name and the element's subpath, and in a test or a tool's configuration a tool the manifest lists. Which names are lawful is held by ["Only what the manifest lists"](#only-what-the-manifest-lists) and, for the layers, by the validator.
+Everything else is imported by a package's name: an element of the layer directly below by its package's name and the element's subpath, and in a test or a tool's configuration a tool the manifest lists. Which names are lawful is held by ["Only what the manifest lists"](#only-what-the-manifest-lists) and, for the layers, by the validator.
 
 So a source file imports no path that climbs out of its folder with `..`, its own folder's `./index.js`, a file inside another folder's interface, or a test file. Nor does it import anything by address: a path from the root, a subpath import that opens with `#`, or a `file:` or `data:` URL. The files at a package's root that configure a tool are held to the same forms. A test imports one file of its folder, `./index.js`, and nothing by address.
 
@@ -220,7 +222,7 @@ When the lint refuses an import, import the interface of the folder that offers 
 
 Within a layer, nothing is more general than anything else. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. The files at a package's root that configure a tool are not held to it: they are no element, and the validator holds them to the text of `parts`' own. `proofs` is held to the forms of a path and not to this rule, since it offers nothing.
 
-When one element needs another, one of the two belongs to another layer. Ask of each what the most specific thing is that its contract names, and place it by the answer. If both name the same thing, look for a smaller complete unit that both could be built from, and draw it out beneath them.
+When one element needs another, one of the two belongs to another layer. Place each one level above the highest thing it imports. Where both need the same thing, pull it out as a lower element that both are built from.
 
 ## Only what the manifest lists
 
@@ -251,7 +253,7 @@ The foundations rest on nothing but the language, so they run unchanged wherever
 - every name Node gives a program beyond the language's own, as the `globals` package lists them (`process`, `setTimeout`, `structuredClone`, `URL`, `TextEncoder`, `Temporal` and the rest), and `import.meta`;
 - `globalThis`, through which every one of those names is reached.
 
-A test of a layer or of `test-support` imports no Node built-in either, by its bare name or with `node:`, since one can read a file, start a process or run text that no import of the element names; a test may read the other names above. The files that configure a tool are not held to any of it, and nor is `proofs`. When the lint refuses one in a source file, ask what is wanted of the host. Where it is a value, take it as a parameter, and let the caller read it. Where it is a capability, build it as an element. In a test, write the values the test needs.
+A test of a layer or of `test-support` imports no Node built-in either, by its bare name or with `node:`, since one can read a file, start a process or run text that no import of the element names; a test may read the other names above. The files that configure a tool are not held to any of it, and nor is `proofs`. When the lint refuses one in a source file, ask what is wanted of the host. Where it is a value, take it as a parameter, and let the caller read it. Where it is something only a runtime can do, such as reading a file, the calling application injects it: it passes it in as a parameter to the top-level capability that needs it. Where it is something the language itself can do, build it as an element. In a test, write the values the test needs.
 
 ## No value declared without its definition
 

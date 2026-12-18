@@ -87,7 +87,7 @@ flowchart TD
   C2 --> A3["Atom 3"]
 ```
 
-Arrows mean “depends on the public contract of.” Shared atoms do not acquire knowledge of their consumers. An upper composition may use any suitable lower capability directly. Empty forwarding layers, forced adjacent-layer hops and a universal root package add no architectural value merely by existing.
+Arrows mean “depends on the public contract of.” Shared atoms do not acquire knowledge of their consumers. Imports occur only from one level below: an upper composition is built from the capabilities of the level directly beneath it, and functionality that more than one composition shares is pulled out into a lower element. A layer whose elements only hand names up, and a universal root package, add no architectural value merely by existing.
 
 Architectural source/package dependencies are acyclic. Components consume Primitives and Components; Subsystems may consume any grade. Peer composition does not itself force a grade change. Each semantic layer names its purpose, prerequisite contracts and additional guarantee; core is not a generic composition layer. Runtime feedback, recursive domain structures and repeated execution can exist without circular module dependencies; they require explicit control/state contracts. Callback injection supplies a declared capability without granting an atom knowledge of the upper application. A callback that must obey hidden application sequencing still represents coupling, despite the absence of an import.
 
