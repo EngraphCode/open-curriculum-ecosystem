@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { foundationsBlocks } from './test-helpers/foundations-fixture.js';
+import { foundationsBlocks, refusals } from './test-helpers/foundations-fixture.js';
 import { lintFixture } from './test-helpers/lint-fixture.js';
 
 /**
@@ -9,22 +9,11 @@ import { lintFixture } from './test-helpers/lint-fixture.js';
  * the package it is in.
  */
 
-const OURS =
-  /(?<name>foundations-[a-z-]+): .* How: packages\/foundations\/README\.md#(?<section>[a-z-]+)$/u;
-
 const OUT_OF_ITS_FOLDER = 'foundations-import-forms > an-import-out-of-its-folder';
 const OWN_PACKAGE = 'foundations-own-package > an-import-of-its-own-package';
 const FROM_THE_HOST = 'foundations-nothing-from-the-host > nothing-from-the-host';
 const NOT_FROM_THE_ARGUMENTS =
   'foundations-answer-from-the-arguments > an-answer-from-the-arguments-alone';
-
-/** Our own refusals of a text, each as its name and the section it links to. */
-function refusals(config: ReturnType<typeof foundationsBlocks>, file: string, code: string) {
-  return lintFixture(config, code, file)
-    .messages.map((message) => OURS.exec(message.message)?.groups)
-    .filter((groups) => groups !== undefined)
-    .map(({ name, section }) => `${name} > ${section}`);
-}
 
 function refusalsOf(folder: string, file: string, specifier: string) {
   return refusals(
@@ -198,8 +187,7 @@ describe('an import that is lawful', () => {
   it.each([
     ['top', 'heap/e/index.ts', './part.js'],
     ['top', 'heap/e/index.ts', './build/index.js'],
-    ['top', 'heap/e/index.ts', '@oaknational/foundations-steps/number-sift'],
-    ['top', 'heap/e/index.ts', '@oaknational/foundations-parts/tree-arithmetic'],
+    ['top', 'heap/e/index.ts', '@oaknational/foundations-structures/number-order'],
     ['steps', 'b/index.unit.test.ts', './index.js'],
     ['steps', 'b/index.unit.test.ts', 'vitest'],
     ['steps', 'b/index.unit.test.ts', '@oaknational/foundations-test-support/seeded'],

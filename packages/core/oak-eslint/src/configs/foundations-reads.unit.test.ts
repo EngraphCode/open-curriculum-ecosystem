@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { LANGUAGE_NAMES_NOT_FROM_THE_ARGUMENTS, NAMES_FROM_THE_HOST } from './foundations-reads.js';
+import { NAMES_FROM_THE_HOST } from './foundations-reads.js';
 
 /**
  * The names from the host that a source file of the foundations may not read
@@ -27,7 +27,12 @@ describe('the names from the host a source file may not read', () => {
   });
 
   it.each([
-    ...LANGUAGE_NAMES_NOT_FROM_THE_ARGUMENTS,
+    'Atomics',
+    'Date',
+    'FinalizationRegistry',
+    'Intl',
+    'SharedArrayBuffer',
+    'WeakRef',
     'Math',
     'Map',
     'Error',
