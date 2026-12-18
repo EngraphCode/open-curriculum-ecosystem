@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-18T08:00:46.756Z",
+  "repo_head": "7b2f8bff4b60c20f208128bb7398c5506601e015",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-build-foundations-element",
+  "canonical_dir": ".agent/skills/domain-craft/capability-foundations/build-foundations-element",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "a378e6825d08bc22b2d19c683f6a5b5084e0f022"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "af488514e63c97bb1694d9a2fb29e5c613b207d0"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "bc29e762f4b1c4af3054370a6b776f95521b5bca"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "6f6d085c029aff6603d78f939ccab9ae37e8b28c"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "claude-haiku-5-5"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "with-without",
+      "runs": 1,
+      "cases": [
+        "case-01",
+        "case-02"
+      ],
+      "ran": [
+        "case-01",
+        "case-02"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "with-without",
+        "--runs",
+        "1",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "5",
+        "--judge-model",
+        "claude-haiku-5-5"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 0.7079968,
+      "claudeVersion": "2.1.352",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "case-01",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1,
+            6
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "with",
+          "run": 1,
+          "assertions": [
+            1,
+            2,
+            3,
+            6
+          ],
+          "graders": [],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "case-02",
+          "arm": "without",
+          "run": 1,
+          "assertions": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "graders": [
+            "expected-outcome"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 8,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

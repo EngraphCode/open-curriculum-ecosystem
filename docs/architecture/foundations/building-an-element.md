@@ -24,6 +24,10 @@ Two texts stand beside it, and it repeats neither:
   owns qualification. An element built by this method claims no qualification:
   its proofs are what there is to judge it by.
 
+The steps a builder follows, each with what shows it done, are the skill
+[`build-foundations-element`](../../../.agent/skills/domain-craft/capability-foundations/build-foundations-element/SKILL-CANONICAL.md);
+this page is the method those steps apply.
+
 Of the stage 0 assurance regime of that account's section 4, this method
 carries the small unit (item 1), tests at the edges of the domain and faults
 seeded by hand (items 2 and 4), the run over the whole domain where it can be

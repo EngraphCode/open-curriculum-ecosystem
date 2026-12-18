@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Add a new element to packages/foundations/parts and take it through to merge.",
+    "should_trigger": true
+  },
+  {
+    "query": "I need to build the next element of the Capability Foundations. Where do I start and what must it pass?",
+    "should_trigger": true
+  },
+  {
+    "query": "Change the domain of a function in an existing foundations element and prove it again.",
+    "should_trigger": true
+  },
+  {
+    "query": "The mutation run of my foundations element exits 0 with only three mutants. Is the element proven?",
+    "should_trigger": true
+  },
+  {
+    "query": "Time my foundations element against the expression written by hand and tell me whether the difference is real.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is this foundations element finished, or is there more to prove before it merges?",
+    "should_trigger": true
+  },
+  {
+    "query": "Write down what this heap component must promise its callers, with its conditions and failure behaviour.",
+    "should_trigger": false
+  },
+  {
+    "query": "The pre-push hook refused my push with a knip finding in apps/. Cure it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Add a date-formatting helper to packages/core and unit test it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Commit these staged changes with a conventional message.",
+    "should_trigger": false
+  },
+  {
+    "query": "Bring every npm dependency in the workspace to its latest version.",
+    "should_trigger": false
+  },
+  {
+    "query": "Open a pull request for this branch and shepherd it to merge.",
+    "should_trigger": false
+  }
+]

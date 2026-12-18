@@ -106,7 +106,7 @@ A skill outside the register is one of three things.
 | Unused | Neither invoked nor read by anything a session loads | `.agent/skills-under-assessment/`, until the owner decides |
 
 On demand: `plan`, `free-play`, `structured-inquiry`, `specification`, `user-value`,
-`update-bulk-download-schema`,
+`update-bulk-download-schema`, `build-foundations-element`,
 `update-upstream-api-spec` and `visual-verification`.
 
 `visual-verification` was written for the front-end workspaces. That work
