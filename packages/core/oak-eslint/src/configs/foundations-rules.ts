@@ -25,6 +25,22 @@ const INTERFACE_NAMES = 10;
 /** The files at a package's root, which configure its tools: it holds no source there. */
 const ROOT_FILES = ['*'];
 
+/**
+ * Holds an import, of a type or of a value, to what the package's own manifest
+ * lists as a dependency, and for development where that is admitted.
+ */
+function listedPackages(devDependencies: boolean): Linter.RuleEntry {
+  return [
+    'error',
+    {
+      devDependencies,
+      optionalDependencies: false,
+      peerDependencies: false,
+      includeTypes: true,
+    },
+  ];
+}
+
 /** No comment quiets the compiler, with a description or without one. */
 const NO_COMPILER_COMMENTS = {
   '@typescript-eslint/ban-ts-comment': [
@@ -85,6 +101,7 @@ export function foundationsRuleBlocks(
         ...clarityRules,
         ...NO_COMPILER_COMMENTS,
         '@oaknational/foundations-no-gate-exemption': 'error',
+        'import-x/no-extraneous-dependencies': listedPackages(true),
         '@oaknational/foundations-no-async': isProofs ? 'off' : 'error',
         '@oaknational/foundations-no-accessor': input.folder.kind === 'layer' ? 'error' : 'off',
       },
@@ -112,6 +129,8 @@ export function foundationsRuleBlocks(
       ignores: [...TEST_FILES, ...ROOT_FILES],
       rules: {
         'no-restricted-imports': ['error', imports.source],
+        // No source imports the two packages that are no layer, so a tool is theirs to use.
+        'import-x/no-extraneous-dependencies': listedPackages(input.folder.kind !== 'layer'),
         ...(isProofs ? {} : hostReadRules),
       },
     },

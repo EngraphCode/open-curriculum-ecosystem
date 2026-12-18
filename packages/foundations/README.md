@@ -46,7 +46,7 @@ An import that goes by a path shows in no manifest, so dependency-cruiser holds 
 - `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
 - `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
 
-The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. So is a development tool that a source file of the foundations imports, as against a test or a tool's configuration. Inside the foundations the lint holds the rest of what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)), and so is a Node built-in in a source file (["Nothing from the host"](#nothing-from-the-host)).
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); and so is a Node built-in in a source file (["Nothing from the host"](#nothing-from-the-host)). Of what a source file imports, review holds one thing, which no tool can name: that a public face offers only the names its capability's contract states.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -220,6 +220,17 @@ When the lint refuses an import, import the interface of the folder that offers 
 Within a layer, nothing is more general than anything else. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. `proofs` is held to neither, since it offers nothing.
 
 When one element needs another, one of the two belongs to another layer. Ask of each what the most specific thing is that its contract names, and place it by the answer. If both name the same thing, look for a smaller complete unit that both could be built from, and draw it out beneath them.
+
+## Only what the manifest lists
+
+A file imports, as a type or as a value, only what its package's manifest lists, as ["Nothing leaves"](#nothing-leaves) allows it to be listed. The lint refuses, as `import-x/no-extraneous-dependencies`:
+
+- in a source file of a layer, a package that the manifest lists for development alone, `test-support` and every tool among them, and a package it does not list;
+- in a test, a tool's configuration, and every file of `test-support` and `proofs`, a package the manifest does not list at all.
+
+A listing as an optional or a peer dependency counts as none. The rule is the import plugin's, not one of this repository's, so its message carries no link here: it names the package, and says where the manifest lists it, if anywhere.
+
+When the lint refuses one in a source file, the source needs what only tests need: move the code that uses it into the test, or into `test-support`. When the package is listed nowhere, either the manifest lacks a tool the closed list allows, which ["Nothing leaves"](#nothing-leaves) says how to add, or the file needs something from outside, which the foundations never import: build it as an element.
 
 ## Nothing from the host
 
