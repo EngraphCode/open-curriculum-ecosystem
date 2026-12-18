@@ -1,4 +1,4 @@
-import { normaliseLogin } from './logins.js';
+import { accountOf, normaliseLogin } from './logins.js';
 import { hasLanded, isSignedSelfReply } from './reviewer-legs.js';
 import type { HarvestedReview } from './reviewer-legs.js';
 import type { RoundRequest } from './round-requests.js';
@@ -14,17 +14,6 @@ import { isVendorErrorReview } from './vendor-error-reviews.js';
  *
  * @packageDocumentation
  */
-
-/**
- * One account under the spellings its surfaces use: `gh pr view` spells an
- * App author `app/<slug>`, and a review by the same App carries the slug,
- * with or without a `[bot]` suffix.
- */
-function accountOf(login: string): string {
-  return normaliseLogin(login)
-    .replace(/^app\//u, '')
-    .replace(/\[bot\]$/u, '');
-}
 
 export interface ExpectedReviewersInput {
   /** The pull request's author, as `gh pr view` spells it. */

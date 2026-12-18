@@ -180,11 +180,11 @@ describe('runMergeBotCli merge', () => {
     });
   });
 
-  it('asks the reading for the pull request alone: the reviewers are read from it', async () => {
+  it("asks the reading for the pull request and the tool's own account: the reviewers are read from it", async () => {
     const run = runMerge({ args: ['--pr', '42'], readings: [settledReading()] });
 
     await run.exit;
-    expect(run.readOptionsSeen[0]).toEqual(['target']);
+    expect(run.readOptionsSeen[0]).toEqual(['target', 'localReviewAccount']);
   });
 
   it('emits the structured outcome with its grounds under --json', async () => {

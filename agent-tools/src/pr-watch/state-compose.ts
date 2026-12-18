@@ -3,6 +3,7 @@ import { allReviews } from './completion-evidence.js';
 import type { ContentLeg } from './content-binding.js';
 import { expectedReviewersOf } from './expected-reviewers.js';
 import { CODEX_CONNECTOR_LOGIN, normaliseLogin } from './logins.js';
+import { readLocalReviews } from './local-reviews.js';
 import { hasLanded } from './reviewer-legs.js';
 import { commentRequests } from './round-requests.js';
 import type { ReviewConfiguration } from './review-configuration.js';
@@ -28,13 +29,17 @@ export interface ComposeReadingInput {
   /** The base branch's automatic-review configuration, read with the reading. */
   readonly reviewConfiguration: ReviewConfiguration;
   readonly readContent: (reviewedOids: readonly string[]) => ContentLeg;
+  /** The tool's own account, whose comments are read as local reviews; null reads none. */
+  readonly localReviewAccount: string | null;
 }
 
 /**
  * Compose the reading. The rounds asked resolve first, then the reviewers the
  * pull request shows (`expected-reviewers.ts`), the review connector among
  * them once it has commented, and the completion comments are read against
- * that set: a comment by any other author reads as no review.
+ * that set: a comment by any other author reads as no review. The local
+ * reviews are read from the tool's own account alone, and the commits they
+ * name are read for content beside the reviews', so a sync binds them too.
  */
 export function composeReading(input: ComposeReadingInput): PrStateReading {
   const roundRequests = [...input.requests, ...commentRequests(input.comments)];
@@ -54,15 +59,22 @@ export function composeReading(input: ComposeReadingInput): PrStateReading {
     reviewers: expectedReviewers,
   });
   const landed = allReviews({ reviews: input.reviews, completionComments }).filter(hasLanded);
+  const localReviews = readLocalReviews({
+    comments: input.comments,
+    commits: input.commits,
+    account: input.localReviewAccount,
+  });
+  const reviewedOids = [...landed, ...localReviews.reviews].map((review) => review.commitOid);
   return {
     ...input.view,
     reviewThreads: input.reviewThreads,
     reviews: input.reviews,
     roundRequests,
     completionComments,
+    localReviews,
     reviewRuns: input.reviewRuns,
     reviewConfiguration: input.reviewConfiguration,
     expectedReviewers,
-    content: input.readContent(landed.map((review) => review.commitOid)),
+    content: input.readContent(reviewedOids),
   };
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { syntheticPatchId, textHasher } from './content-fixture.js';
 import type { GhCommandExecutor } from './gh.js';
+import { localReviewBody } from './local-review-format.js';
 import { readPrStateReading } from './state-gh.js';
 import type { StateViewSeed } from './state-view-fixture.js';
 
@@ -98,11 +99,16 @@ function github(harvests: Harvests, view: StateViewSeed): GhCommandExecutor {
   };
 }
 
-function reading(harvests: Harvests, view: StateViewSeed = OPEN_VIEW) {
+function reading(
+  harvests: Harvests,
+  view: StateViewSeed = OPEN_VIEW,
+  localReviewAccount: string | null = null,
+) {
   return readPrStateReading({
     target: { number: 7, repo: 'acme/widgets' },
     execFileSync: github(harvests, view),
     patchIdOf: textHasher,
+    localReviewAccount,
   });
 }
 
@@ -134,6 +140,31 @@ describe('readPrStateReading — the content leg', () => {
       editor: null,
     };
     expect(reading({ reviews: [], comments: [comment] }).content).toMatchObject({
+      kind: 'read',
+      reviewed: [{ oid: BEFORE_SYNC, content: { kind: 'id', id: BEFORE_PATCH } }],
+    });
+  });
+
+  it("reads the commit a local review names, when told the tool's own account", () => {
+    const local = {
+      id: 'IC_9',
+      url: 'https://github.com/acme/widgets/pull/42#issuecomment-9',
+      author: { __typename: 'Bot', login: 'el-graphael' },
+      body: localReviewBody({
+        reviewer: 'code-expert',
+        commit: BEFORE_SYNC,
+        report: '**Verdict**: APPROVED',
+      }),
+      createdAt: '2026-07-21T12:10:00Z',
+      lastEditedAt: null,
+      editor: null,
+    };
+    const read = reading({ reviews: [], comments: [local] }, OPEN_VIEW, 'el-graphael');
+
+    expect(read.localReviews.reviews.map((review) => review.commitOid)).toStrictEqual([
+      BEFORE_SYNC,
+    ]);
+    expect(read.content).toMatchObject({
       kind: 'read',
       reviewed: [{ oid: BEFORE_SYNC, content: { kind: 'id', id: BEFORE_PATCH } }],
     });

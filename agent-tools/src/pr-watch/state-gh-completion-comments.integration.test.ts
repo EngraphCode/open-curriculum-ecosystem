@@ -111,7 +111,7 @@ function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => s
   ];
 }
 
-const ghSeam = { patchIdOf: textHasher };
+const ghSeam = { patchIdOf: textHasher, localReviewAccount: null };
 const WITH_TIP: Surfaces = { comments: [CODEX_CLEAN_COMMENT], commitPages: [[OLDER, HEAD]] };
 const BOUND_TO_HEAD = {
   id: 'IC_1',
