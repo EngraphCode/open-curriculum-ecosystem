@@ -25,13 +25,16 @@ export const REVIEWS_QUERY = `query($owner: String!, $name: String!, $number: In
  * who made the last edit: the connector's own rewrite of its summary is its
  * report, and anyone else's edit is not (the decision note's 2026-09-28
  * amendment). `url` is how an unavailability declaration names its comment.
+ * The author's `__typename` says whether a GitHub App wrote the comment: a
+ * person may hold a login that reads as an App's slug, and a comment the
+ * merge tool reads as its own local review must be the App's (`local-reviews.ts`).
  */
 export const COMMENTS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
       comments(first: 100, after: $endCursor) {
         pageInfo { hasNextPage endCursor }
-        nodes { id url author { login } editor { login } body createdAt lastEditedAt }
+        nodes { id url author { __typename login } editor { login } body createdAt lastEditedAt }
       }
     }
   }
