@@ -15,6 +15,8 @@ const OURS =
 const OUT_OF_ITS_FOLDER = 'foundations-import-forms > an-import-out-of-its-folder';
 const OWN_PACKAGE = 'foundations-own-package > an-import-of-its-own-package';
 const FROM_THE_HOST = 'foundations-nothing-from-the-host > nothing-from-the-host';
+const NOT_FROM_THE_ARGUMENTS =
+  'foundations-answer-from-the-arguments > an-answer-from-the-arguments-alone';
 
 /** Our own refusals of a text, each as its name and the section it links to. */
 function refusals(config: ReturnType<typeof foundationsBlocks>, file: string, code: string) {
@@ -123,18 +125,10 @@ describe.each(['parts', 'test-support', 'top'])(
     it.each([
       'run(Date.now());',
       'run(new Date());',
-      'run(globalThis.Date);',
       'run(new Intl.DateTimeFormat());',
-      'run(globalThis.Intl);',
       'run(Math.random());',
       'export const chance = Math.random;',
       'const { random } = Math; run(random);',
-      'run(process.env);',
-      'run(globalThis.process);',
-      'run(performance.now());',
-      'run(crypto.randomUUID());',
-      'run(globalThis);',
-      'run(global);',
       'run(size.toLocaleString());',
       'run(day.toLocaleDateString());',
       'run(day.toLocaleTimeString());',
@@ -142,6 +136,25 @@ describe.each(['parts', 'test-support', 'top'])(
       'run(word.toLocaleLowerCase());',
       'run(word.localeCompare(other));',
       'const { localeCompare } = word; run(localeCompare);',
+      'run(new WeakRef(value));',
+      'run(new FinalizationRegistry(run));',
+      'run(Atomics.load(view, 0));',
+      'run(new SharedArrayBuffer(8));',
+    ])('a read whose answer is not made from the arguments is refused: %s', (code) => {
+      expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([
+        NOT_FROM_THE_ARGUMENTS,
+      ]);
+    });
+
+    it.each([
+      'run(globalThis.Date);',
+      'run(globalThis.Intl);',
+      'run(process.env);',
+      'run(globalThis.process);',
+      'run(performance.now());',
+      'run(crypto.randomUUID());',
+      'run(globalThis);',
+      'run(global);',
       'run(structuredClone(value));',
       'run(atob(text));',
       'run(btoa(text));',
@@ -159,12 +172,8 @@ describe.each(['parts', 'test-support', 'top'])(
       'run(fetch);',
       'run(WebAssembly);',
       'run(__dirname);',
-      'run(new WeakRef(value));',
-      'run(new FinalizationRegistry(run));',
-      'run(Atomics.load(view, 0));',
-      'run(new SharedArrayBuffer(8));',
       'run(import.meta.url);',
-    ])('a read is refused: %s', (code) => {
+    ])('a read of what the host gives is refused: %s', (code) => {
       expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([
         FROM_THE_HOST,
       ]);

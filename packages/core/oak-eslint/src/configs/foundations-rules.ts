@@ -13,7 +13,7 @@ import { testRules } from '../test-rules.js';
 import { clarityRules } from './foundations-clarity-rules.js';
 import type { FoundationsFolder } from './foundations-folder.js';
 import { importForms } from './foundations-import-forms.js';
-import { hostReadRules } from './foundations-reads.js';
+import { sourceReadRules } from './foundations-reads.js';
 import { sizeRules } from './foundations-size-rules.js';
 import { strict, STRICT_RESTRICTED_PROPERTIES } from './strict.js';
 
@@ -138,7 +138,7 @@ export function foundationsRuleBlocks(
         'no-restricted-imports': ['error', imports.source],
         // No source imports the two packages that are no layer, so a tool is theirs to use.
         'import-x/no-extraneous-dependencies': listedPackages(input.folder.kind !== 'layer'),
-        ...(isProofs ? {} : hostReadRules),
+        ...(isProofs ? {} : sourceReadRules),
       },
     },
   ];

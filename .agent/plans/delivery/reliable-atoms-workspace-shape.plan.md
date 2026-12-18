@@ -221,11 +221,15 @@ What a file imports and reads, each refusal named by its README section:
   tests, outside `proofs`.
 - `import-x/no-extraneous-dependencies`: only what the manifest lists, and in a source file of a
   layer only what it lists as a dependency.
+- `foundations-answer-from-the-arguments`, in a source file of a layer or of `test-support`: no
+  name of the language whose answer is not made from the arguments alone: not `Date`, `Intl`,
+  `WeakRef`, `FinalizationRegistry`, `Atomics`, `SharedArrayBuffer`, `Math.random` or the
+  locale's members. The mend is to take the value as a parameter.
 - `foundations-nothing-from-the-host`, in a source file of a layer or of `test-support`: no Node
   built-in; no name Node gives beyond the language's own, derived from the `globals` package;
-  no `import.meta`; not `Date`, `Intl`, `globalThis`, `WeakRef`, `FinalizationRegistry`,
-  `Atomics`, `SharedArrayBuffer`, `Math.random` or the locale's members. In a test of a layer
-  or of `test-support`, no Node built-in.
+  no `import.meta` and no `globalThis`. In a test of a layer or of `test-support`, no Node
+  built-in. The mend is to take a value as a parameter, and to build a capability as an
+  element.
 - `foundations-no-declare`: no value declared by `declare`, in every file of every package.
 - `foundations-no-async` and the typed `@typescript-eslint/promise-function-async`: nothing that
   waits or settles later, in every file of a layer and of `test-support`.

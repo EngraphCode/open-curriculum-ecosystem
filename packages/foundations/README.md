@@ -46,7 +46,7 @@ An import that goes by a path shows in no manifest, so dependency-cruiser holds 
 - `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
 - `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
 
-The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); and so is a Node built-in in a source file, and in a test of a layer or of `test-support` (["Nothing from the host"](#nothing-from-the-host)); and a value declared by `declare` (["No value declared without its definition"](#no-value-declared-without-its-definition)). Of what a file imports and reads, review holds what no tool can name: that an element sits in the layer its contract gives; that a public face offers only the names its capability's contract states; a refused name or member reached another way, through another name for its object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a function's `constructor` handed text; and an object literal or a class of many functions, which the count of an interface's names reads as one name.
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports and reads: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); so is a name of the language that does not answer from the arguments alone, in a source file (["An answer from the arguments alone"](#an-answer-from-the-arguments-alone)); and so is a Node built-in or a name the host gives, in a source file, and a Node built-in in a test of a layer or of `test-support` (["Nothing from the host"](#nothing-from-the-host)); and a value declared by `declare` (["No value declared without its definition"](#no-value-declared-without-its-definition)). Of what a file imports and reads, review holds what no tool can name: that an element sits in the layer its contract gives; that a public face offers only the names its capability's contract states; a refused name or member reached another way, through another name for its object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a function's `constructor` handed text; and an object literal or a class of many functions, which the count of an interface's names reads as one name.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -233,17 +233,25 @@ A listing as an optional or a peer dependency counts as none. The rule is the im
 
 When the lint refuses one in a source file, the source needs what only tests need: move the code that uses it into the test, or into `test-support`. When the package is listed nowhere, either the manifest lacks a tool the closed list allows, which ["Nothing leaves"](#nothing-leaves) says how to add, or the file needs something from outside, which the foundations never import: build it as an element.
 
-## Nothing from the host
+## An answer from the arguments alone
 
-An answer made from the clock, the locale, chance or anything else the host holds is not made from the arguments alone, and no test can hold it still. So a source file of a layer or of `test-support` reads only the language's own names, less those that read the clock, the locale, the collector or shared memory. The lint refuses, as `foundations-nothing-from-the-host`:
+An element answers from its arguments alone, so the same call gives the same answer wherever it runs, and a test can hold it still. Some names of the language answer from something else: the clock, the locale, chance, the collector or shared memory. A source file of a layer or of `test-support` reads none of them, and the lint refuses, as `foundations-answer-from-the-arguments`:
 
-- an import of a Node built-in, by its bare name or with `node:`;
-- every name Node gives a program beyond the language's own, as the `globals` package lists them (`process`, `setTimeout`, `structuredClone`, `URL`, `TextEncoder`, `Temporal` and the rest), and `import.meta`;
-- the language's own `Date`, `Intl`, `globalThis`, `WeakRef`, `FinalizationRegistry`, `Atomics` and `SharedArrayBuffer`;
+- `Date`, `Intl`, `WeakRef`, `FinalizationRegistry`, `Atomics` and `SharedArrayBuffer`;
 - `Math.random`;
 - the members `localeCompare`, `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString`, `toLocaleUpperCase` and `toLocaleLowerCase`.
 
-A test of a layer or of `test-support` imports no Node built-in either, by its bare name or with `node:`, since one can read a file, start a process or run text that no import of the element names; a test may read the other names above. The files that configure a tool are not held to any of it, and nor is `proofs`. When the lint refuses one, take the value as a parameter, and let the caller read it; in a test, write the values the test needs.
+A test may read them. The files that configure a tool are not held to this rule, and nor is `proofs`. When the lint refuses one, take the value as a parameter, and let the caller read it.
+
+## Nothing from the host
+
+The foundations rest on nothing but the language, so they run unchanged wherever the language runs. A source file of a layer or of `test-support` uses only the language's own names, and the lint refuses, as `foundations-nothing-from-the-host`:
+
+- an import of a Node built-in, by its bare name or with `node:`;
+- every name Node gives a program beyond the language's own, as the `globals` package lists them (`process`, `setTimeout`, `structuredClone`, `URL`, `TextEncoder`, `Temporal` and the rest), and `import.meta`;
+- `globalThis`, through which every one of those names is reached.
+
+A test of a layer or of `test-support` imports no Node built-in either, by its bare name or with `node:`, since one can read a file, start a process or run text that no import of the element names; a test may read the other names above. The files that configure a tool are not held to any of it, and nor is `proofs`. When the lint refuses one in a source file, ask what is wanted of the host. Where it is a value, take it as a parameter, and let the caller read it. Where it is a capability, build it as an element. In a test, write the values the test needs.
 
 ## No value declared without its definition
 

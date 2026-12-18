@@ -29,9 +29,10 @@ const OWN_PACKAGE =
   'How: packages/foundations/README.md#an-import-of-its-own-package';
 
 const BUILT_IN =
-  'foundations-nothing-from-the-host: a source file of the foundations imports a Node built-in. ' +
-  'The foundations rest on nothing but the language; what reads a file, a clock or a process is ' +
-  'a tool outside them. How: packages/foundations/README.md#nothing-from-the-host';
+  'foundations-nothing-from-the-host: a source file of the foundations imports a Node built-in, ' +
+  "which is not the language's own. Where a value is wanted, take it as a parameter; where a " +
+  'capability is wanted, build it as an element. ' +
+  'How: packages/foundations/README.md#nothing-from-the-host';
 
 const BUILT_IN_IN_A_TEST =
   'foundations-nothing-from-the-host: a test of the foundations imports a Node built-in, which ' +
