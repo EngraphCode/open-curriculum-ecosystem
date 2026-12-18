@@ -1,7 +1,7 @@
 import { REQUEST_A_REVIEW, reviewsByOthers } from './expected-reviewers.js';
 import { BLOCKING_VERDICT } from './local-review-format.js';
 import { boundLocalReviews, localReviewLine, speakingLocalReviews } from './local-review-legs.js';
-import type { RefusedLocalReview } from './local-reviews.js';
+import type { LocalReview, RefusedLocalReview } from './local-reviews.js';
 import { liveRunVerdict } from './live-run-verdict.js';
 import { readingEvidence } from './settlement-evidence.js';
 import { openStartCue } from './start-cue.js';
@@ -15,12 +15,19 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  *
  * - A local review the reading refused (edited, minimised, or misshapen)
  *   is quoted and decides the verdict as UNCLASSIFIED-EVIDENCE, until a
- *   local review that binds the head is posted after it (after its edit,
- *   for an edited one; after its posting, for a minimised one, since GitHub
- *   gives no time for the hiding): what the tool's own account wrote with
- *   the head is never read as silence, and a fresh review of the head is
- *   its cure. A local review of a commit a rewritten history dropped binds
- *   nothing and decides nothing, as a push unbinds any review.
+ *   local review that binds the head is posted after it by the reviewer its
+ *   head names (after its edit, for an edited one; after its posting, for a
+ *   minimised one, since GitHub gives no time for the hiding); where its
+ *   head names no reviewer, any later local review that binds the head
+ *   answers it. What the tool's own account wrote with the head is never
+ *   read as silence, and that reviewer's fresh review of the head is its
+ *   cure. A minimised review of an earlier commit refuses in the same way;
+ *   made visible again, it is read as any review of an earlier commit. The
+ *   reviewer an edited head names is the editor's text, so the rule keeps
+ *   an unrelated review from answering an edit by accident and does not
+ *   stop a deliberate one, which the quoted evidence shows. A local review
+ *   of a commit a rewritten history dropped binds nothing and decides
+ *   nothing, as a push unbinds any review.
  * - Among the local reviews that bind the head (exactly, or by content), the
  *   latest by each reviewer speaks for that reviewer; at the same time, a
  *   change request speaks. A reviewer whose latest bound review states
@@ -52,18 +59,29 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  * @packageDocumentation
  */
 
-/** The refusals no local review bound to the head was posted after. */
+/** Whether a bound review answers a refusal: posted after it, by the reviewer its head names, if it names one. */
+function answers(review: LocalReview, refusal: RefusedLocalReview): boolean {
+  const byItsReviewer = refusal.reviewer === null || review.reviewer === refusal.reviewer;
+  return byItsReviewer && Date.parse(review.reportedAt) > Date.parse(refusal.reportedAt);
+}
+
+/** The refusals no bound local review answers. */
 function decidingRefusals(reading: PrStateReading): RefusedLocalReview[] {
   const bound = boundLocalReviews(reading);
   return reading.localReviews.refused.filter(
-    (refusal) =>
-      !bound.some((review) => Date.parse(review.reportedAt) > Date.parse(refusal.reportedAt)),
+    (refusal) => !bound.some((review) => answers(review, refusal)),
   );
+}
+
+/** A refusal, in words for the evidence, naming what answers it. */
+function refusalLine(refusal: RefusedLocalReview): string {
+  const by = refusal.reviewer === null ? '' : ` by ${refusal.reviewer}`;
+  return `local review comment ${refusal.id} by the merge tool's account refused: ${refusal.precondition} (${refusal.quote}) — a local review of the head${by} posted after it answers it`;
 }
 
 /**
  * The verdict the local reviews decide on any pull request, whoever else
- * reviews it: a refusal no later bound review answers, or a bound change
+ * reviews it: a refusal no later bound review by its reviewer answers, or a bound change
  * request that speaks for its reviewer.
  *
  * @returns the deciding verdict, or `undefined` when they decide nothing
@@ -73,13 +91,7 @@ export function localReviewBlock(reading: PrStateReading): PrVerdict | undefined
   if (refused.length > 0) {
     return {
       state: 'UNCLASSIFIED-EVIDENCE',
-      evidence: [
-        ...refused.map(
-          (refusal) =>
-            `local review comment ${refusal.id} by the merge tool's account refused: ${refusal.precondition} (${refusal.quote}) — a local review of the head posted after it answers it`,
-        ),
-        ...readingEvidence(reading),
-      ],
+      evidence: [...refused.map(refusalLine), ...readingEvidence(reading)],
     };
   }
   const requested = speakingLocalReviews(reading).filter(

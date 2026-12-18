@@ -278,6 +278,7 @@ describe('computePrVerdict over local reviews', () => {
       reportedAt: '2026-07-21T12:30:00Z',
       precondition: 'edited after it was posted',
       quote: '**Reviewer:** `code-expert`',
+      reviewer: 'code-expert',
     };
     const verdict = computePrVerdict(
       settledReading({ localReviews: locals([localReview()], [refused]) }),
@@ -286,22 +287,72 @@ describe('computePrVerdict over local reviews', () => {
 
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
     expect(verdict.evidence[0]).toBe(
-      "local review comment IC_edited by the merge tool's account refused: edited after it was posted (**Reviewer:** `code-expert`) — a local review of the head posted after it answers it",
+      "local review comment IC_edited by the merge tool's account refused: edited after it was posted (**Reviewer:** `code-expert`) — a local review of the head by code-expert posted after it answers it",
     );
   });
 
   it.each<[string, RefusedLocalReview['precondition']]>([
     ['an edited review', 'edited after it was posted'],
     ['a minimised review', 'minimised (hidden) on the pull request'],
-  ])('settles on a local review of the head posted after %s', (_case, precondition) => {
+  ])(
+    'settles on a local review of the head by its reviewer posted after %s',
+    (_case, precondition) => {
+      const refused: RefusedLocalReview = {
+        id: 'IC_old',
+        reportedAt: '2026-07-21T12:00:10Z',
+        precondition,
+        quote: '**Reviewer:** `code-expert`',
+        reviewer: 'code-expert',
+      };
+      const verdict = computePrVerdict(
+        unreviewed({ localReviews: locals([localReview()], [refused]) }),
+        SOON,
+      );
+
+      expect(verdict.state).toBe('SETTLE-READY');
+    },
+  );
+
+  it.each<[string, RefusedLocalReview['precondition']]>([
+    ['a minimised change request', 'minimised (hidden) on the pull request'],
+    ['an edited change request', 'edited after it was posted'],
+    ['a misshapen review', 'does not end with its verdict line'],
+  ])(
+    'keeps refusing on %s that only another reviewer has reviewed the head after',
+    (_case, precondition) => {
+      const refused: RefusedLocalReview = {
+        id: 'IC_hidden',
+        reportedAt: '2026-07-21T12:00:10Z',
+        precondition,
+        quote: '**Reviewer:** `code-expert`',
+        reviewer: 'code-expert',
+      };
+      const verdict = computePrVerdict(
+        unreviewed({
+          localReviews: locals([localReview({ reviewer: 'security-expert' })], [refused]),
+        }),
+        SOON,
+      );
+
+      expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
+      expect(verdict.evidence[0]).toBe(
+        `local review comment IC_hidden by the merge tool's account refused: ${precondition} (**Reviewer:** \`code-expert\`) — a local review of the head by code-expert posted after it answers it`,
+      );
+    },
+  );
+
+  it('settles on any later local review of the head where the refused head names no reviewer', () => {
     const refused: RefusedLocalReview = {
-      id: 'IC_old',
+      id: 'IC_misshapen',
       reportedAt: '2026-07-21T12:00:10Z',
-      precondition,
-      quote: '**Reviewer:** `code-expert`',
+      precondition: 'does not carry the fixed head',
+      quote: '**Reviewer:** `@someone`',
+      reviewer: null,
     };
     const verdict = computePrVerdict(
-      unreviewed({ localReviews: locals([localReview()], [refused]) }),
+      unreviewed({
+        localReviews: locals([localReview({ reviewer: 'security-expert' })], [refused]),
+      }),
       SOON,
     );
 

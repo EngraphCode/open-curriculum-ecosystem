@@ -31,7 +31,7 @@ import type { HarvestedComment } from './state-conversation.js';
  *   on the report, and a program can check only that the report stands as
  *   it was posted;
  * - it is not minimised: a hidden report is not one a reader of the pull
- *   request sees;
+ *   request sees, whatever commit it names;
  * - its head is exactly the fixed form, the reviewer a slug and the commit a
  *   full sha;
  * - its body names exactly one commit, the one its head states (the
@@ -39,6 +39,9 @@ import type { HarvestedComment } from './state-conversation.js';
  *   commit line is refused);
  * - its report ends with its one verdict line from the closed set, and
  *   holds nothing the grammar refuses (`local-review-format.ts`, `verdictOf`).
+ *
+ * A refusal carries the reviewer its head names, where the head is exactly
+ * the fixed form, so that only that reviewer's later review answers it.
  *
  * A review whose commit is not among the pull request's is of a commit a
  * rewritten history dropped: it is read as dropped, and binds nothing, as
@@ -74,6 +77,13 @@ export interface RefusedLocalReview {
   readonly precondition: LocalReviewRefusal;
   /** The comment's reviewer line, bounded and stripped of terminal controls. */
   readonly quote: string;
+  /**
+   * The reviewer the comment's head names, where the head is exactly the
+   * fixed form, else null. Only a later review by this reviewer answers the
+   * refusal; one that names none is answered by any later review
+   * (`local-review-verdict.ts`).
+   */
+  readonly reviewer: string | null;
 }
 
 /** What the reading holds of local reviews. */
@@ -177,12 +187,13 @@ function refusedOf(
   comment: LocalReviewComment,
   precondition: LocalReviewRefusal,
 ): RefusedLocalReview {
-  const reviewerText = comment.body.split('\n')[2] ?? '';
+  const lines = comment.body.split('\n');
   return {
     id: comment.id,
     reportedAt: comment.lastEdit?.at ?? comment.createdAt,
     precondition,
-    quote: sanitiseTerminalLine(reviewerText).slice(0, QUOTE_LENGTH),
+    quote: sanitiseTerminalLine(lines[2] ?? '').slice(0, QUOTE_LENGTH),
+    reviewer: headOf(lines)?.reviewer ?? null,
   };
 }
 

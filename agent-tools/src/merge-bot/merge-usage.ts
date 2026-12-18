@@ -61,7 +61,8 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   accident, not against the poster. A push unbinds it, and one of a commit
   a rewritten history dropped binds nothing. One by the bot that is
   edited, minimised or misshapen refuses (UNCLASSIFIED-EVIDENCE) until a
-  local review of the head is posted after it, and a review on GitHub the
+  local review of the head is posted after it by the reviewer its head
+  names (by any reviewer where it names none), and a review on GitHub the
   reviewer set leaves out (an empty-bodied approval or change request, a
   comment on a line) is never settled over: request a review, and the
   pull request merges as reviewed. What it shows is that the report for

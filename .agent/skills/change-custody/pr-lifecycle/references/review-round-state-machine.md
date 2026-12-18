@@ -510,7 +510,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    new head is reviewed again, and one of a commit a rewritten history
    dropped binds nothing. One by the bot that is edited, minimised or
    misshapen reads UNCLASSIFIED-EVIDENCE until a local review of the head
-   is posted after it, and a review on GitHub the reviewer set leaves out
+   is posted after it by the reviewer its head names (by any reviewer where
+   it names none), and a review on GitHub the reviewer set leaves out
    is never settled over (request a review, and the pull request merges
    as reviewed). It shows that the report for the head exists unaltered,
    not that the reviewer ran. The poster reads the report for anything

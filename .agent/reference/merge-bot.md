@@ -94,8 +94,11 @@ local reviews the bot posted among them:
     review, and one of a commit a rewritten history dropped binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
-    after it. So a minimised change request is answered by any later local
-    review of the head, by any reviewer.
+    after it by the reviewer its head names, or, where its head names
+    none, by any reviewer. A minimised review of an earlier commit refuses
+    the same way, until that reviewer reviews the head or the comment is
+    made visible again. An edited head names whom the editor wrote, so the
+    rule stops an accidental answer to an edit, not a deliberate one.
   - A program can check that the report for the head exists unaltered,
     posted by the bot, not that the reviewer ran. A merge on a local review
     posts nothing; `pr state` reads none, and every verdict it reaches on

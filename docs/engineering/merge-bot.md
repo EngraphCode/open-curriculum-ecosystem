@@ -100,10 +100,17 @@ local reviews the bot posted among them:
     nothing and decides nothing.
   - **Refusals.** One by the bot that is edited, minimised or misshapen
     refuses as `UNCLASSIFIED-EVIDENCE`, quoted, until a local review bound
-    to the head is posted after it (after its edit, for an edited one;
-    after its posting, for a minimised one, since GitHub gives no time for
-    the hiding). So a minimised change request is answered by any local
-    review of the head posted after it, by any reviewer.
+    to the head is posted after it by the reviewer its head names (after
+    its edit, for an edited one; after its posting, for a minimised one,
+    since GitHub gives no time for the hiding); one whose head names no
+    reviewer is answered by any later local review bound to the head. A
+    minimised review of an earlier commit refuses in the same way, and has
+    two cures: that reviewer's fresh local review of the head, or making
+    the comment visible again, after which it is read as any review of an
+    earlier commit. The reviewer an edited head names is the editor's text,
+    so the rule keeps another reviewer's review from answering an edit by
+    accident and does not stop a deliberate edit, which the quoted evidence
+    shows.
   - **What it shows.** A program can check that a report for the head
     exists on the pull request unaltered, posted by the bot; it cannot
     check that the reviewer ran, or what it read. A merge on a local review

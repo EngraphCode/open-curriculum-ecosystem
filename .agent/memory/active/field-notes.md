@@ -2048,3 +2048,11 @@ instance, in the past tense.
   was written; nothing short of the pre-push check said so.
 - **Not done at this checkpoint:** the `skill-use` harvest and the review-cost rows for 436, 437
   and 438. They are owed at the checkpoint that follows 439's merge.
+
+## 2026-12-18 — the second local review round of draft 439
+
+- **A refusal's reviewer had to be parsed from the head again,** because the reader returns the
+  edited and minimised refusals before it parses the head (`local-reviews.ts`, `readOne`). One
+  consequence followed that the first round had not named: a review of an earlier commit, hidden
+  as outdated, now refuses until its reviewer reviews the head or the comment is shown again,
+  where left visible it is simply unbound. Seen in one instance, this round.

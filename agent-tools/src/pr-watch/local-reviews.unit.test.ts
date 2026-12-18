@@ -125,6 +125,7 @@ describe('readLocalReviews', () => {
           reportedAt: '2026-12-18T12:30:00Z',
           precondition: 'edited after it was posted',
           quote: '**Reviewer:** `code-expert`',
+          reviewer: 'code-expert',
         },
       ],
       dropped: [],
@@ -138,7 +139,25 @@ describe('readLocalReviews', () => {
         reportedAt: '2026-12-18T12:00:00Z',
         precondition: 'minimised (hidden) on the pull request',
         quote: '**Reviewer:** `code-expert`',
+        reviewer: 'code-expert',
       },
+    ]);
+  });
+
+  it('refuses a minimised review of an earlier commit, naming its reviewer, and reads it once visible', () => {
+    const body = localReviewBody({ reviewer: 'code-expert', commit: EARLIER, report: REPORT });
+
+    expect(read([comment({ body, minimized: true })]).refused).toStrictEqual([
+      {
+        id: 'IC_1',
+        reportedAt: '2026-12-18T12:00:00Z',
+        precondition: 'minimised (hidden) on the pull request',
+        quote: '**Reviewer:** `code-expert`',
+        reviewer: 'code-expert',
+      },
+    ]);
+    expect(read([comment({ body })]).reviews.map((review) => review.commitOid)).toStrictEqual([
+      EARLIER,
     ]);
   });
 
@@ -197,5 +216,26 @@ describe('readLocalReviews', () => {
     expect(read([comment({ body })]).refused[0]?.precondition).toBe(
       'does not carry the fixed head',
     );
+  });
+
+  it('names no reviewer on a refused comment whose head does not parse, minimised or not', () => {
+    const body = [LOCAL_REVIEW_HEAD, '', reviewerLine('@someone'), COMMIT, '', REPORT].join('\n');
+
+    expect(read([comment({ body }), comment({ body, minimized: true })]).refused).toStrictEqual([
+      {
+        id: 'IC_1',
+        reportedAt: '2026-12-18T12:00:00Z',
+        precondition: 'does not carry the fixed head',
+        quote: '**Reviewer:** `@someone`',
+        reviewer: null,
+      },
+      {
+        id: 'IC_1',
+        reportedAt: '2026-12-18T12:00:00Z',
+        precondition: 'minimised (hidden) on the pull request',
+        quote: '**Reviewer:** `@someone`',
+        reviewer: null,
+      },
+    ]);
   });
 });
