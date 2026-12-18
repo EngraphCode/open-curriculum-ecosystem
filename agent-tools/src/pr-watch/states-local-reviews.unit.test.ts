@@ -99,20 +99,27 @@ describe('computePrVerdict over local reviews', () => {
     expect(verdict.evidence[0]).toContain('was marked ready at 2026-07-21T12:00:50Z');
   });
 
-  it('settles on a local review once one quiet window has passed, where an automatic reviewer is configured', () => {
-    const verdict = computePrVerdict(
-      unreviewed({
-        localReviews: locals([localReview()]),
-        reviewConfiguration: { kind: 'configured', reviewOnPush: true, reviewDraft: false },
-      }),
-      LATE_NOW,
-    );
+  it.each<[string, Partial<PrStateReading>, string]>([
+    ['once one quiet window has passed since green', {}, LATE_NOW],
+    ['with no ready event and no green time', { checksGreenAt: null }, SOON],
+  ])(
+    'settles on a local review %s, where an automatic reviewer is configured',
+    (_case, cue, now) => {
+      const verdict = computePrVerdict(
+        unreviewed({
+          localReviews: locals([localReview()]),
+          reviewConfiguration: { kind: 'configured', reviewOnPush: true, reviewDraft: false },
+          ...cue,
+        }),
+        now,
+      );
 
-    expect(verdict.state).toBe('SETTLE-READY');
-    expect(verdict.evidence[0]).toBe(
-      'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and one quiet window has passed since the pull request was last marked ready or went green',
-    );
-  });
+      expect(verdict.state).toBe('SETTLE-READY');
+      expect(verdict.evidence[0]).toBe(
+        'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and no ready event and no checks going green fall within the last quiet window',
+      );
+    },
+  );
 
   it('settles on a local review of an earlier commit with the same content', () => {
     const verdict = computePrVerdict(

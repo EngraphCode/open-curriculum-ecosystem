@@ -119,7 +119,7 @@ function automaticReviewHold(
   }
   const cue = openStartCue(reading, now);
   if (cue === undefined) {
-    return 'one quiet window has passed since the pull request was last marked ready or went green';
+    return 'no ready event and no checks going green fall within the last quiet window';
   }
   const why =
     configuration.kind === 'configured'
