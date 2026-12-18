@@ -27,7 +27,7 @@ describe('foundationsFolder', () => {
   it.each(['between', 'constructor', ''])('refuses "%s", which the list does not name', (name) => {
     expect(foundationsFolder(name, LAYERS)).toStrictEqual({
       ok: false,
-      reason: expect.stringContaining(`"${name}"`),
+      reason: expect.stringContaining(`"${name}" is no package of the Capability Foundations`),
     });
   });
 
@@ -47,7 +47,9 @@ describe('foundationsFolder', () => {
   ])('refuses a list with %s', (_, text) => {
     expect(foundationsFolder('low', text)).toStrictEqual({
       ok: false,
-      reason: expect.stringContaining('The list of layers'),
+      reason: expect.stringMatching(
+        /^packages\/foundations\/layers\.json (is not JSON|cannot be read)\. .*Correct it: /su,
+      ),
     });
   });
 

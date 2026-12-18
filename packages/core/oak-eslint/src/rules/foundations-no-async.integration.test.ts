@@ -32,14 +32,22 @@ describe('foundations-no-async', () => {
     "value['then'](run);",
     'value[`then`](run);',
     'value?.then(run);',
+    'export type Held = PromiseLike<number>;',
+    'export type Held = Awaited<number>;',
+    'export const next = value.then;',
+    'run(value.catch);',
+    'value.finally(run);',
+    "run(value['catch']);",
+    'const { then } = value; run(then);',
   ])('refuses: %s', (code) => {
     expect(reports(code)).toStrictEqual([REFUSED]);
   });
 
   it.each([
     'export function* load() { yield 1; }',
-    'export const next = value.then;',
     'function then() { run(); } then();',
+    'run(value.thenable);',
+    'export const later = { then: 1 };',
     'for (const item of row) { run(item); }',
     'using held = run(); run(held);',
     'value.next(run);',
@@ -61,5 +69,14 @@ describe('foundations-no-async', () => {
     expect(reports('async function load() { run(); }', 'proofs', 'timing/run.ts')).toStrictEqual(
       [],
     );
+  });
+});
+
+describe('code a string runs as a program', () => {
+  it.each([
+    ['no-eval', 'run(eval(text));'],
+    ['no-new-func', 'run(new Function(text));'],
+  ])('is refused by %s: %s', (rule, code) => {
+    expect(lintFixture(foundationsBlocks('parts'), code, 'a/index.ts').ruleIds).toContain(rule);
   });
 });

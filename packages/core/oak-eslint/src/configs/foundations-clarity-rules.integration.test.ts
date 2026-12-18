@@ -201,3 +201,18 @@ describe('unicorn/filename-case', () => {
     );
   });
 });
+
+describe('the rules of clarity bind tests and tool configuration as they bind source', () => {
+  it.each(
+    [NESTING_CASES[0], CONTRACT_CASES[0], NAME_CASES[0], ONE_WAY_CASES[0]].flatMap(
+      ({ rule, refused }) =>
+        ['some-element/index.unit.test.ts', 'vitest.config.ts'].map((file) => ({
+          rule,
+          refused,
+          file,
+        })),
+    ),
+  )('$rule refuses in $file: $refused', ({ rule, refused, file }) => {
+    expect(rulesBroken(refused, file)).toContain(rule);
+  });
+});

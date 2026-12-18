@@ -102,7 +102,13 @@ export function foundationsRuleBlocks(
         ...NO_COMPILER_COMMENTS,
         '@oaknational/foundations-no-gate-exemption': 'error',
         'import-x/no-extraneous-dependencies': listedPackages(true),
+        'no-eval': 'error',
+        'no-new-func': 'error',
+        '@typescript-eslint/no-implied-eval': 'error',
         '@oaknational/foundations-no-async': isProofs ? 'off' : 'error',
+        '@typescript-eslint/promise-function-async': isProofs
+          ? 'off'
+          : ['error', { allowedPromiseNames: ['PromiseLike'] }],
         '@oaknational/foundations-no-accessor': input.folder.kind === 'layer' ? 'error' : 'off',
       },
     },

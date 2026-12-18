@@ -14,6 +14,13 @@ import { z } from 'zod';
 
 const TOP_LAYER_PACKAGE = '@oaknational/foundations';
 
+/** Where the list of layers is, from the repository's root. */
+export const LAYERS_FILE = 'packages/foundations/layers.json';
+
+/** What the list must be, said wherever it cannot be read. */
+export const LAYERS_CURE =
+  'Correct it: a JSON list of one or more distinct layer names, from the bottom up.';
+
 const NO_LAYER = ['test-support', 'proofs'] as const;
 
 /** The folder of one package of the foundations. */
@@ -49,12 +56,15 @@ function readLayers(text: string): LayersAnswer {
   try {
     value = JSON.parse(text);
   } catch {
-    return { ok: false, reason: 'The list of layers is not JSON.' };
+    return { ok: false, reason: `${LAYERS_FILE} is not JSON. ${LAYERS_CURE}` };
   }
   const layers = layersSchema.safeParse(value);
   return layers.success
     ? { ok: true, names: layers.data }
-    : { ok: false, reason: `The list of layers cannot be read. ${z.prettifyError(layers.error)}` };
+    : {
+        ok: false,
+        reason: `${LAYERS_FILE} cannot be read. ${z.prettifyError(layers.error)} ${LAYERS_CURE}`,
+      };
 }
 
 /**
@@ -73,7 +83,9 @@ export function foundationsFolder(name: string, layersText: string): Foundations
   if (kind === undefined) {
     return {
       ok: false,
-      reason: `"${name}" is no layer of the list, and neither of the packages beside the layers.`,
+      reason:
+        `"${name}" is no package of the Capability Foundations: no layer of ${LAYERS_FILE}, ` +
+        'and neither of the packages beside the layers.',
     };
   }
   const isTop = name === layers.names.at(-1);

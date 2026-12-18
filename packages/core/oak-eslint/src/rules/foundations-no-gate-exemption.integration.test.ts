@@ -48,8 +48,20 @@ describe('foundations-no-gate-exemption', () => {
     expect(reports(comment)).toStrictEqual([REFUSED]);
   });
 
+  it.each(
+    ['istanbul', 'c8', 'v8', 'node:coverage'].flatMap((tool) =>
+      ['start', 'stop'].map((hint) => [tool, hint]),
+    ),
+  )('refuses the range hint of %s, %s, anywhere in a line', (tool, hint) => {
+    expect(reports(`run('${UNCOVERED(tool, hint)}');`)).toStrictEqual([REFUSED]);
+  });
+
   it('refuses a coverage range opened in a string, which the coverage tool reads by line', () => {
     expect(reports(`run('${UNCOVERED('v8', 'start')}');`)).toStrictEqual([REFUSED]);
+  });
+
+  it('refuses a coverage range broken by a lone carriage return, which the coverage tool reads as one line', () => {
+    expect(reports(`/* ${['v8', 'ignore'].join(' ')}\r${'start'} */`)).toStrictEqual([REFUSED]);
   });
 
   it.each([

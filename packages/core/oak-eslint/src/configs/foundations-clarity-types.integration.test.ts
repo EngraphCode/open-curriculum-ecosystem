@@ -14,6 +14,10 @@ const NEIGHBOUR = `${FOUNDATIONS}/parts/an-element/kinds.ts`;
 
 const CONFIG = foundationsBlocks('parts');
 
+/** A script, so its declaration is global: a timer that the host gives, as Node gives one. */
+const HOST = `${FOUNDATIONS}/parts/an-element/host.d.ts`;
+const HOST_TIMER = 'declare function setTimeout(handler: string, ms: number): number;';
+
 function rulesBroken(code: string): readonly (string | null)[] {
   return typedLint({ config: CONFIG, files: { [FILE]: code }, lint: FILE }).map(
     (message) => message.ruleId,
@@ -85,5 +89,61 @@ describe.each(CASES)('$rule', ({ rule, refused, accepted }) => {
 
   it(`accepts: ${accepted}`, () => {
     expect(rulesBroken(accepted)).toStrictEqual([]);
+  });
+});
+
+describe('what can reject and what runs a string, read from their types', () => {
+  it.each([
+    [
+      '@typescript-eslint/promise-function-async',
+      'export type Later = PromiseLike<number>; export declare const held: Later;',
+      "import { held, type Later } from './kinds.js'; export function load(): Later { return held; }",
+    ],
+    [
+      '@typescript-eslint/no-implied-eval',
+      'export declare const held: number;',
+      "export function load(): number { return setTimeout('run()', 1); }",
+    ],
+  ])('refuses by %s', (rule, neighbour, code) => {
+    const messages = typedLint({
+      config: CONFIG,
+      files: { [NEIGHBOUR]: neighbour, [HOST]: HOST_TIMER, [FILE]: code },
+      lint: FILE,
+    });
+
+    expect(messages.map((message) => message.ruleId)).toContain(rule);
+  });
+
+  it('takes a function that returns a value of no promise for what it is', () => {
+    const messages = typedLint({
+      config: CONFIG,
+      files: {
+        [NEIGHBOUR]: 'export declare const held: number;',
+        [FILE]:
+          "import { held } from './kinds.js'; export function load(): number { return held; }",
+      },
+      lint: FILE,
+    });
+
+    expect(messages.map((message) => message.ruleId)).toStrictEqual([]);
+  });
+});
+
+describe('the rules of clarity that read types bind tests and tool configuration', () => {
+  it.each([
+    `${FOUNDATIONS}/parts/an-element/index.unit.test.ts`,
+    `${FOUNDATIONS}/parts/vitest.config.ts`,
+  ])('@typescript-eslint/strict-boolean-expressions refuses in %s', (file) => {
+    const messages = typedLint({
+      config: CONFIG,
+      files: {
+        [file]: 'export function has(size: number | null): number { return size ? 1 : 0; }',
+      },
+      lint: file,
+    });
+
+    expect(messages.map((message) => message.ruleId)).toContain(
+      '@typescript-eslint/strict-boolean-expressions',
+    );
   });
 });

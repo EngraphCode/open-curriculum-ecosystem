@@ -20,6 +20,13 @@ const COVERAGE_HINT =
  */
 const COVERAGE_RANGE = /(?:istanbul|[cv]8|node:coverage)\s+ignore\s+(?:start|stop)(?=\W|$)/u;
 
+/**
+ * Where the coverage tool ends a line: at a line feed, with any carriage return
+ * before it. ESLint's lines also end at a lone carriage return, U+2028 and
+ * U+2029, so a hint is sought in the coverage tool's lines.
+ */
+const TOOL_LINE_BREAK = /\r?\n/u;
+
 /** A comment's text without the star that opens a documentation comment. */
 function bodyOf(value: string): string {
   return value.replace(/^\*/u, '');
@@ -65,18 +72,17 @@ export const foundationsNoGateExemptionRule: RuleWithReappraisingMessages<'exemp
             context.report({ loc: comment.loc, messageId: 'exemptionRefused' });
           }
         }
-        sourceCode.lines.forEach((line, index) => {
-          const number = index + 1;
-          if (!reported.has(number) && COVERAGE_RANGE.test(line)) {
-            context.report({
-              loc: {
-                start: { line: number, column: 0 },
-                end: { line: number, column: line.length },
-              },
-              messageId: 'exemptionRefused',
-            });
+        let start = 0;
+        for (const line of sourceCode.text.split(TOOL_LINE_BREAK)) {
+          const loc = {
+            start: sourceCode.getLocFromIndex(start),
+            end: sourceCode.getLocFromIndex(start + line.length),
+          };
+          if (!reported.has(loc.start.line) && COVERAGE_RANGE.test(line)) {
+            context.report({ loc, messageId: 'exemptionRefused' });
           }
-        });
+          start += line.length + (sourceCode.text.startsWith('\r\n', start + line.length) ? 2 : 1);
+        }
       },
     };
   },

@@ -3,13 +3,17 @@ import { ASTUtils, type TSESTree } from '@typescript-eslint/utils';
 import { createMessage, type RuleWithReappraisingMessages } from '../reappraising-message.js';
 
 /**
- * Refuses what can reject: an async function of any form, `await`, the name
- * `Promise` wherever it is written, and a call of a member named `then`.
+ * Refuses what can reject: an async function of any form, `await`, the names
+ * `Promise`, `PromiseLike` and `Awaited` wherever they are written, and a member
+ * named `then`, `catch` or `finally` wherever it is read.
  *
  * @remarks
  * The foundations answer a failure as a value. A rejection is a second way to
  * fail, which no type declares.
  */
+/** The members through which a promise, or a thing that settles as one, is read. */
+const SETTLING_MEMBERS: ReadonlySet<string> = new Set(['then', 'catch', 'finally']);
+
 export const foundationsNoAsyncRule: RuleWithReappraisingMessages<'asyncRefused'> = {
   meta: {
     type: 'problem',
@@ -46,12 +50,19 @@ export const foundationsNoAsyncRule: RuleWithReappraisingMessages<'asyncRefused'
       "VariableDeclaration[kind='await using']"(node: TSESTree.VariableDeclaration) {
         refuse(node, 'await using');
       },
-      "Identifier[name='Promise']"(node: TSESTree.Identifier) {
-        refuse(node, 'Promise');
+      'Identifier[name=/^(Promise|PromiseLike|Awaited)$/u]'(node: TSESTree.Identifier) {
+        refuse(node, node.name);
       },
-      'CallExpression > MemberExpression.callee'(node: TSESTree.MemberExpression) {
-        if (ASTUtils.getPropertyName(node, context.sourceCode.getScope(node)) === 'then') {
-          refuse(node, 'a call of then');
+      MemberExpression(node) {
+        const name = ASTUtils.getPropertyName(node, context.sourceCode.getScope(node));
+        if (name !== null && SETTLING_MEMBERS.has(name)) {
+          refuse(node, `the member ${name}`);
+        }
+      },
+      'ObjectPattern > Property'(node: TSESTree.Property) {
+        const name = ASTUtils.getPropertyName(node, context.sourceCode.getScope(node));
+        if (name !== null && SETTLING_MEMBERS.has(name)) {
+          refuse(node, `the member ${name}`);
         }
       },
     };

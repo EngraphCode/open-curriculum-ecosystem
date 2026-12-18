@@ -40,6 +40,7 @@ declare var Number: NumberConstructor;
 interface ObjectConstructor { freeze<T>(value: T): Readonly<T> }
 declare var Object: ObjectConstructor;
 interface Promise<T> {}
+interface PromiseLike<T> {}
 interface PromiseConstructor { resolve(): Promise<void> }
 declare var Promise: PromiseConstructor;
 interface IteratorResult<T> { readonly done: boolean; readonly value: T }

@@ -78,12 +78,18 @@ describe('an import that reaches out of its folder', () => {
   });
 
   it('is told apart in a test, which enters through the interface', () => {
-    const inSource = lintFixture(foundationsBlocks('steps'), "import '../c.js';", 'b/index.ts');
-    const inTest = lintFixture(foundationsBlocks('steps'), "import '../c.js';", 'b/b.test.ts');
+    const config = foundationsBlocks('steps');
+    const messages = (file: string) =>
+      lintFixture(config, "import '../c.js';", file).messages.map((report) => report.message);
 
-    expect(inTest.messages.map((report) => report.message)).not.toStrictEqual(
-      inSource.messages.map((report) => report.message),
-    );
+    expect(messages('b/index.ts')).toStrictEqual([
+      expect.stringContaining('foundations-import-forms: this import reaches beside its folder'),
+    ]);
+    expect(messages('b/b.test.ts')).toStrictEqual([
+      expect.stringContaining(
+        'foundations-import-forms: a test enters its folder through ./index.js and names no other file',
+      ),
+    ]);
   });
 });
 
@@ -107,7 +113,7 @@ describe('an import of the file’s own package', () => {
   });
 });
 
-describe.each(['parts', 'test-support'])(
+describe.each(['parts', 'test-support', 'top'])(
   'what comes from outside the language, in %s',
   (folder) => {
     it.each(['node:fs', 'fs', 'fs/promises'])('an import of %s is refused', (specifier) => {
@@ -136,6 +142,28 @@ describe.each(['parts', 'test-support'])(
       'run(word.toLocaleLowerCase());',
       'run(word.localeCompare(other));',
       'const { localeCompare } = word; run(localeCompare);',
+      'run(structuredClone(value));',
+      'run(atob(text));',
+      'run(btoa(text));',
+      'run(new TextEncoder());',
+      'run(new TextDecoder());',
+      'run(new URL(text));',
+      'run(new URLSearchParams(text));',
+      'run(new URLPattern(text));',
+      'run(new DOMException(text));',
+      'run(Temporal.Now);',
+      'setTimeout(run, 1);',
+      'run(queueMicrotask);',
+      'run(Buffer.from(text));',
+      'run(console);',
+      'run(fetch);',
+      'run(WebAssembly);',
+      'run(__dirname);',
+      'run(new WeakRef(value));',
+      'run(new FinalizationRegistry(run));',
+      'run(Atomics.load(view, 0));',
+      'run(new SharedArrayBuffer(8));',
+      'run(import.meta.url);',
     ])('a read is refused: %s', (code) => {
       expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([
         FROM_THE_HOST,
@@ -159,6 +187,7 @@ describe('an import that is lawful', () => {
     ['proofs', 'timing/run.ts', 'node:fs'],
     ['proofs', 'timing/run.ts', 'fs'],
     ['proofs', 'timing/run.ts', '@oaknational/foundations-parts/tree-arithmetic'],
+    ['proofs', 'timing/run.ts', '@oaknational/foundations-proofs/whole-domain'],
   ])('in %s, %s may import %s', (folder, file, specifier) => {
     expect(refusalsOf(folder, file, specifier)).toStrictEqual([]);
   });
@@ -168,6 +197,11 @@ describe('a read that is lawful', () => {
   it.each([
     ['parts', 'a/index.ts', 'export type Moment = Date;'],
     ['parts', 'a/index.ts', 'run(Math.trunc(size));'],
+    ['parts', 'a/index.ts', 'run(Math.max(one, two));'],
+    ['parts', 'a/index.ts', 'run(new Map());'],
+    ['parts', 'a/index.ts', "run(new Error('none'));"],
+    ['parts', 'a/index.ts', 'run(Number.isSafeInteger(size));'],
+    ['parts', 'a/index.ts', 'export function Made(): void { run(new.target); }'],
     ['parts', 'a/index.ts', 'run(word.toUpperCase());'],
     ['parts', 'a/index.ts', 'export function run(process: number): number { return process; }'],
     ['top', 'heap/a/index.ts', 'run(host.performance);'],
@@ -193,11 +227,39 @@ describe('what the strict configuration refuses is refused still', () => {
     expect(lintFixture(foundationsBlocks('parts'), code, 'a/index.ts').ruleIds).toContain(rule);
   });
 
+  it("export * from a module, with the strict configuration's own message", () => {
+    const { messages } = lintFixture(
+      foundationsBlocks('parts'),
+      "export * from './c.js';",
+      'a/index.ts',
+    );
+
+    expect(
+      messages
+        .filter((message) => message.ruleId === 'no-restricted-syntax')
+        .map((message) => message.message),
+    ).toStrictEqual([
+      'Avoid export * from "module" syntax to improve tree shaking. Use named exports instead.',
+    ]);
+  });
+
   it('in a test, an import the shared test rules refuse', () => {
     const code = "import { load } from '@oaknational/x/runtime-config'; load();";
 
     expect(lintFixture(foundationsBlocks('parts'), code, 'a/a.test.ts').ruleIds).toContain(
       'no-restricted-imports',
     );
+  });
+});
+
+describe('the rules of imports that read no file beyond the one linted', () => {
+  it('refuses a namespace import in memory, where only the rules that read the disk are off', () => {
+    const { ruleIds } = lintFixture(
+      foundationsBlocks('steps'),
+      "import * as one from './one.js';\nrun(one);",
+      'b/index.ts',
+    );
+
+    expect(ruleIds).toContain('import-x/no-namespace');
   });
 });

@@ -46,6 +46,7 @@ describe('foundations-interface-names, with a limit of three', () => {
     'export const a = 1, b = 2; export default a;',
     'export function a(x: 1): 1; export function a(x: 2): 2; export function a(x: 3): 3; export function a(x: number) { return x; }',
     'export const A = 1; export type A = 1; export const B = 1; export type B = 1;',
+    "export const a = 1, b = 2, c = 3; export * from './part.js';",
   ])('passes three at most: %s', (code) => {
     expect(lintFixture(LIMIT_OF_THREE, code, 'index.ts').messages).toStrictEqual([]);
   });
@@ -66,7 +67,7 @@ describe('foundations-interface-names, in the foundations', () => {
     expect(reports(foundationsBlocks(folder), namesOffered(10), file)).toStrictEqual([]);
   });
 
-  it('counts no name of an export of everything, which the configuration refuses', () => {
+  it('refuses an export of everything, whose names the rule does not count', () => {
     const { ruleIds } = lintFixture(
       foundationsBlocks('parts'),
       "export * from './part.js';",
