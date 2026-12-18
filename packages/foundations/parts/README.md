@@ -10,6 +10,7 @@ Where the tier sits: [ADR-041](../../../docs/architecture/architectural-decision
 The layers, and the rules the validator holds every package here to:
 [the foundations' README](../README.md).
 The lint that holds these files: [`oak-eslint`](../../core/oak-eslint/README.md#configs).
+How an element is built, and when it is finished: [the method](../../../docs/architecture/foundations/building-an-element.md).
 
 ## `tree-arithmetic`
 

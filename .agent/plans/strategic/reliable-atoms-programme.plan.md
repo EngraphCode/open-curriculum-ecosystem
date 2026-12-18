@@ -98,8 +98,8 @@ Four consequences, each recorded in its durable home:
   class says nothing about WHERE atom workspaces sit in the tree, only
   what shape they have.
 
-  **Dated note (2026-12-16).** ADR-041 binds where they sit. The plan
-  `reliable-atoms-workspace-shape` carries the slice that amends it to `packages/foundations`.
+  **Dated note (2026-12-16).** ADR-041 binds where they sit: its amendment places them under
+  `packages/foundations`. The plan `reliable-atoms-workspace-shape` carries the class's shape.
 
 The class is designed to fit its parameters from its first workspace.
 No workspace outside the class is a reference population for it: an
