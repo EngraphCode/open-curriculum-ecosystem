@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { z } from 'zod';
 
 import { readLocalReviews } from '../pr-watch/local-reviews.js';
 import type { GitExecutor } from './git-executor.js';
@@ -26,6 +27,9 @@ const REPORT_FILE = '/srv/repo/.agent/state/review.md';
 const REPORT = ['## Code Review Summary', '', '**Verdict**: APPROVED', '', 'No findings.'].join(
   '\n',
 );
+/** The comment the verb posts, as GitHub receives it. */
+const postedSchema = z.object({ body: z.string() });
+
 const ARGS = ['local-review', '--pr', '42', '--reviewer', 'code-expert', '--file', REPORT_FILE];
 
 /** git answering `rev-parse` with the commit given. */
@@ -94,9 +98,7 @@ describe('merge-bot pull-request local-review', () => {
 
   it('posts a comment the merge tool reads as a local review of HEAD', async () => {
     const result = await run({});
-    const posted = writes(result.requests)[0]?.body;
-    const body =
-      typeof posted === 'object' && posted !== null && 'body' in posted ? String(posted.body) : '';
+    const { body } = postedSchema.parse(writes(result.requests)[0]?.body);
 
     const read = readLocalReviews({
       comments: [

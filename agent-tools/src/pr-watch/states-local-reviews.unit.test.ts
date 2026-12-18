@@ -157,7 +157,78 @@ describe('computePrVerdict over local reviews', () => {
 
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
     expect(verdict.evidence[0]).toBe(
-      "local review comment IC_edited by the merge tool's account refused: edited after it was posted (**Reviewer:** `code-expert`)",
+      "local review comment IC_edited by the merge tool's account refused: edited after it was posted (**Reviewer:** `code-expert`) — a local review of the head posted after it answers it",
+    );
+  });
+
+  it.each<[string, RefusedLocalReview['precondition']]>([
+    ['an edited review', 'edited after it was posted'],
+    [
+      'a review of a commit a rewritten history dropped',
+      'names a commit that is not in the pull request',
+    ],
+  ])('settles on a local review of the head posted after %s', (_case, precondition) => {
+    const refused: RefusedLocalReview = {
+      id: 'IC_old',
+      reportedAt: '2026-07-21T12:00:10Z',
+      precondition,
+      quote: '**Reviewer:** `code-expert`',
+    };
+    const verdict = computePrVerdict(
+      unreviewed({ localReviews: locals([localReview()], [refused]) }),
+      SOON,
+    );
+
+    expect(verdict.state).toBe('SETTLE-READY');
+  });
+
+  it.each<[string, Partial<PrStateReading>]>([
+    ['a bot with a pending request', { expectedReviewers: [COPILOT], reviewRequests: [COPILOT] }],
+    [
+      'a bot asked for a round',
+      {
+        expectedReviewers: [COPILOT],
+        roundRequests: [{ reviewer: COPILOT, at: '2026-07-21T12:00:20Z' }],
+      },
+    ],
+    ['a connector that has commented', { expectedReviewers: ['chatgpt-codex-connector'] }],
+  ])('does not settle on a local review alone where there is %s', (_who, shown) => {
+    const verdict = computePrVerdict(
+      unreviewed({ localReviews: locals([localReview()]), ...shown }),
+      SOON,
+    );
+
+    expect(verdict.state).not.toBe('SETTLE-READY');
+  });
+
+  it('does not settle over a review on GitHub the reviewer set leaves out', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [
+          {
+            author: 'a-person',
+            state: 'CHANGES_REQUESTED',
+            body: '',
+            commitOid: TIP,
+            submittedAt: '2026-07-21T12:00:50Z',
+          },
+        ],
+      }),
+      SOON,
+    );
+
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
+    expect(verdict.evidence[0]).toContain('by a-person');
+  });
+
+  it('says, where the reading knows no bot identity, that it reads no local review', () => {
+    const verdict = computePrVerdict(unreviewed(), SOON);
+
+    expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(verdict.evidence[0]).toContain('post a local review of the head');
+    expect(verdict.evidence[1]).toBe(
+      'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them',
     );
   });
 

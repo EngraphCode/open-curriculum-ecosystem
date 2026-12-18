@@ -1,6 +1,7 @@
 import { reviewBinds } from './content-binding.js';
+import { reviewsByOthers } from './expected-reviewers.js';
 import { BLOCKING_VERDICT } from './local-review-format.js';
-import type { LocalReview } from './local-reviews.js';
+import type { LocalReview, RefusedLocalReview } from './local-reviews.js';
 import { liveRunVerdict } from './live-run-verdict.js';
 import { readingEvidence } from './settlement-evidence.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
@@ -11,9 +12,12 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  * verdict (`settlement.ts`), so a local review that blocks is never
  * outranked by a settled round.
  *
- * - A local review the reading refused (edited, misshapen) is quoted and
- *   decides the verdict as UNCLASSIFIED-EVIDENCE: what the tool's own
- *   account wrote with the head is never read as silence.
+ * - A local review the reading refused (edited, misshapen, or naming a
+ *   commit a rewritten history dropped) is quoted and decides the verdict
+ *   as UNCLASSIFIED-EVIDENCE, until a local review that binds the head is
+ *   posted after it (after its edit, for an edited one): what the tool's
+ *   own account wrote with the head is never read as silence, and a fresh
+ *   review of the head is its cure.
  * - A local review that binds the head (exactly, or by content) and states
  *   CHANGES REQUESTED blocks the merge as CHANGES-REQUESTED. A push after it
  *   unbinds it, as it unbinds any review.
@@ -22,8 +26,11 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  *   the head settles the pull request with no quiet window: nothing on
  *   GitHub is composing behind a reviewer that ran off it. A live review run
  *   holds it, and so does a run surface not read in full, since the missing
- *   run may be a review in progress. A review that arrives later is surveyed
- *   at the next checkpoint: the measured state decides.
+ *   run may be a review in progress. So does a review on GitHub that the
+ *   reviewer set leaves out (an approval or a change request with an empty
+ *   body, a comment on a line, a review by a deleted account): it is read
+ *   and dealt with, never settled over. A review that arrives later is
+ *   surveyed at the next checkpoint: the measured state decides.
  *
  * What a program can check is that the report for this head exists on the
  * pull request unaltered and was posted by the tool's own account, not that
@@ -40,21 +47,31 @@ function reviewLine(review: LocalReview): string {
   return `local review by ${review.reviewer}: ${review.verdict} on ${review.commitOid.slice(0, 12)} (comment ${review.id})`;
 }
 
+/** The refusals no local review bound to the head was posted after. */
+function decidingRefusals(reading: PrStateReading): RefusedLocalReview[] {
+  const bound = boundLocalReviews(reading);
+  return reading.localReviews.refused.filter(
+    (refusal) =>
+      !bound.some((review) => Date.parse(review.reportedAt) > Date.parse(refusal.reportedAt)),
+  );
+}
+
 /**
  * The verdict the local reviews decide on any pull request, whoever else
- * reviews it: a refusal, or a bound change request.
+ * reviews it: a refusal no later bound review answers, or a bound change
+ * request.
  *
  * @returns the deciding verdict, or `undefined` when they decide nothing
  */
 export function localReviewBlock(reading: PrStateReading): PrVerdict | undefined {
-  const { refused } = reading.localReviews;
+  const refused = decidingRefusals(reading);
   if (refused.length > 0) {
     return {
       state: 'UNCLASSIFIED-EVIDENCE',
       evidence: [
         ...refused.map(
           (refusal) =>
-            `local review comment ${refusal.id} by the merge tool's account refused: ${refusal.precondition} (${refusal.quote})`,
+            `local review comment ${refusal.id} by the merge tool's account refused: ${refusal.precondition} (${refusal.quote}) — a local review of the head posted after it answers it`,
         ),
         ...readingEvidence(reading),
       ],
@@ -92,6 +109,19 @@ function localReviewSettlement(reading: PrStateReading): PrVerdict | undefined {
   if (live !== undefined) {
     return live;
   }
+  const others = [
+    ...new Set(reviewsByOthers(reading.author, reading.reviews).map((r) => r.author)),
+  ];
+  if (others.length > 0) {
+    return {
+      state: 'UNCLASSIFIED-EVIDENCE',
+      evidence: [
+        `a local review binds the head, but the pull request carries a review on GitHub that the reviewer set leaves out, by ${others.join(', ')} (an empty-bodied approval or change request, a comment on a line, or a review by a deleted account): read it and deal with it; a local review does not settle over it`,
+        ...bound.map(reviewLine),
+        ...readingEvidence(reading),
+      ],
+    };
+  }
   if (reading.reviewRuns.kind !== 'read' || reading.reviewRuns.truncated === true) {
     return {
       state: 'SILENT-WAIT-RUNS-UNREADABLE',
@@ -123,7 +153,12 @@ function noReviewVerdict(reading: PrStateReading): PrVerdict {
   return {
     state: 'SILENT-WAIT-NO-REVIEWER',
     evidence: [
-      'no reviewer: no review with a body exists on any commit of this pull request and none is requested or in progress — request one, or give merge-bot merge the reason this change needs none (--no-review-reason-file); a merge refused with a reason given says what stood in its way',
+      'no reviewer: no review with a body exists on any commit of this pull request and none is requested or in progress — request one, post a local review of the head (merge-bot pull-request local-review), or give merge-bot merge the reason this change needs none (--no-review-reason-file); a merge refused with a reason given says what stood in its way',
+      ...(reading.localReviews.account === null
+        ? [
+            'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them',
+          ]
+        : []),
       ...readingEvidence(reading),
     ],
   };

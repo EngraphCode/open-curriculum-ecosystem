@@ -18,6 +18,14 @@ import { SETTLED_HEAD_OID, settledReading } from './test-helpers/pr-state-readin
 const REPO = 'https://api.github.com/repos/acme/widgets';
 const MERGE = `PUT ${REPO}/pulls/42/merge`;
 
+/** The base branch's rules, requiring the one context the reading reports green. */
+const RULES = [
+  {
+    type: 'required_status_checks',
+    parameters: { required_status_checks: [{ context: 'lint' }] },
+  },
+];
+
 /** GitHub for a merge: the repository allows merge commits, and the merge succeeds. */
 function github() {
   return scriptedGithub((request) => {
@@ -26,6 +34,12 @@ function github() {
     }
     if (request.method === 'GET' && request.url === REPO) {
       return { status: 200, body: { allow_merge_commit: true } };
+    }
+    if (request.url === `${REPO}/pulls/42`) {
+      return { status: 200, body: { base: { ref: 'main' } } };
+    }
+    if (request.url.startsWith(`${REPO}/rules/branches/main`)) {
+      return { status: 200, body: /[&?]page=1\b/u.test(request.url) ? RULES : [] };
     }
     return undefined;
   });
@@ -46,9 +60,9 @@ function localReview(overrides: Partial<LocalReview> = {}): LocalReview {
  * Green two minutes before the injected clock (09:00Z), inside any quiet
  * window; no reviewer on GitHub; the local reviews given.
  */
-function reviewedLocally(reviews: readonly LocalReview[]) {
+function reviewedLocally(reviews: readonly LocalReview[], author = 'a-person') {
   return settledReading({
-    author: 'a-person',
+    author,
     expectedReviewers: [],
     reviews: [],
     checksGreenAt: '2026-08-06T08:58:00Z',
@@ -75,6 +89,18 @@ describe('runMergeExecution, a merge on a local review', () => {
       expect(JSON.stringify(outcome)).toContain('local review leg bound to the head');
     },
   );
+
+  it('merges the bot’s own pull request on a local review once its required context is green by name', async () => {
+    const port = github();
+
+    const outcome = await runMergeExecution(
+      makeInput(reviewedLocally([localReview()], 'app/acme-bot'), port.fetchImpl),
+    );
+
+    expect(outcome).toMatchObject({ ok: true, value: { kind: 'merged', sha: 'mergesha1' } });
+    expect(requestLines(port.requests)).toContain(`GET ${REPO}/pulls/42`);
+    expect(requestLines(writes(port.requests))).toStrictEqual([MERGE]);
+  });
 
   it('refuses a reason where a push has unbound the local review, posting and merging nothing', async () => {
     const port = github();
