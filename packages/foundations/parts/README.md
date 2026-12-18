@@ -71,9 +71,11 @@ child: compare it with the row's length.
   ```
 
   Each batch carries a control: a side planted with twice the limit's worth of
-  extra work (10% at ±5%), which reports its time as though it had none. A batch
-  that does not see the control slower beyond the limit judges nothing, and says
-  so. Each side runs in as many processes as `--processes` says, 30 where it is
+  extra work (10% at ±5%), which reports its time as though it had none. The
+  element and the expression by hand each run as two copies, from files of their
+  own. A batch that does not see the control slower beyond the limit, or whose
+  two copies of one side differ by more than the limit, judges nothing, and says
+  why. Each side runs in as many processes as `--processes` says, 30 where it is
   not given: a whole number and a multiple of the five sides, so every side runs
   in every position of a round equally often.
 

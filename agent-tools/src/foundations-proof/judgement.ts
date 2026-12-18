@@ -10,7 +10,9 @@
  * is given. A ratio beyond it, either way, is a difference the machine shows; a
  * ratio within it, the limit included, is no difference this machine can show.
  * No tighter line is drawn: a batch's own scatter cannot narrow what the machine
- * can tell apart. A criterion whose line lies inside the limit cannot be judged
+ * can tell apart. It can widen it: a batch whose side and its own copy differ by
+ * more than the limit has shown the limit too small for itself, and judges
+ * nothing. A criterion whose line lies inside the limit cannot be judged
  * on the machine at all.
  */
 
@@ -61,7 +63,10 @@ interface BatchFigures {
   readonly ratio: number;
   /** The limit the batch was read against. */
   readonly limit: number;
-  /** The wider of the two gaps between a side and its own copy: reported, and judged by nothing. */
+  /**
+   * The wider of the two gaps between a side and its own copy. Beyond the limit,
+   * it shows the limit too small for the batch, which then judges nothing.
+   */
   readonly copyGap: number;
   readonly control: Control;
   /** How many processes of each side ran slow. */
@@ -70,7 +75,8 @@ interface BatchFigures {
 
 /**
  * The verdict on one batch, and the figures it rests on. A batch whose control
- * was not seen judges nothing, and says why.
+ * was not seen, or whose copies differ by more than the limit, judges nothing,
+ * and says why.
  */
 export type Judgement = BatchFigures &
   (
@@ -160,16 +166,30 @@ function countSlow(times: BatchTimes): BatchFigures['slowProcesses'] {
 /** Why a batch whose control was not seen judges nothing. */
 function unseen(control: Control, limit: number): string {
   const planted = `the control, planted ${percent(control.plantedLine)} slower`;
-  const verdict = 'this batch judges nothing';
   if (control.plantedLine <= limit) {
-    return `${planted}, lies inside this machine's limit of ${percent(limit)}, so it cannot be seen: ${verdict}`;
+    return `${planted}, lies inside this machine's limit of ${percent(limit)}, so it cannot be seen`;
   }
-  return `${planted}, measured a ratio of ${String(control.ratio)}, which this machine cannot tell from no difference at its limit of ${percent(limit)}: ${verdict}`;
+  return `${planted}, measured a ratio of ${String(control.ratio)}, which this machine cannot tell from no difference at its limit of ${percent(limit)}`;
+}
+
+/** Why a batch whose copies lie farther apart than the limit judges nothing. */
+function apart(copyGap: number, limit: number): string {
+  return `the two copies of one side differ by ${percent(copyGap)}, more than this machine's stated limit of ${percent(limit)}, so the limit is too small for this batch`;
+}
+
+/** Every cause a batch judges nothing for, the copies first: none where it judges. */
+function causesOfNothing(figures: BatchFigures): readonly string[] {
+  return [
+    ...(figures.copyGap > figures.limit ? [apart(figures.copyGap, figures.limit)] : []),
+    ...(figures.control.seen ? [] : [unseen(figures.control, figures.limit)]),
+  ];
 }
 
 /**
  * Judge one batch against the machine's limit. The control is planted beyond
  * the limit; where the batch does not see it there, the batch judges nothing.
+ * Where a side and its own copy differ by more than the limit, the batch has
+ * shown the limit too small for itself, and judges nothing.
  *
  * @param times - Every side's figures, at least one each, each above zero.
  * @param terms - The machine's limit, and the control's line.
@@ -195,7 +215,8 @@ export function judge(times: BatchTimes, terms: JudgementTerms): Judgement {
     control,
     slowProcesses: countSlow(times),
   };
-  return control.seen
+  const causes = causesOfNothing(figures);
+  return causes.length === 0
     ? { judged: true, verdict: verdictOf(ratio, terms.limit), ...figures }
-    : { judged: false, reason: unseen(control, terms.limit), ...figures };
+    : { judged: false, reason: `${causes.join('; ')}: this batch judges nothing`, ...figures };
 }

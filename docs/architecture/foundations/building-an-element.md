@@ -198,11 +198,13 @@ Speed is decided by evidence: measure, find the cause and show it, then decide.
    result. Every ratio comes to one of three verdicts. The number of
    processes of each side is a multiple of five, the number of sides, so that
    every side runs in every position equally often. Each batch carries a
-   control, planted at twice the limit. A batch that does not see its control
-   judges nothing: the builder records it as unjudged, with the control's
-   measured ratio, and does not run the timing again in search of a verdict for
-   it. One run on a loaded machine cannot be relied on to judge every batch, so
-   one timing runs at a time, with nothing else heavy on the machine.
+   control, planted at twice the limit. A batch that does not see its control,
+   or whose two copies of one side differ by more than the limit, judges
+   nothing: the builder records it as unjudged, with the reason the tool prints
+   and the control's measured ratio, and does not run the timing again in
+   search of a verdict for it. One run on a loaded machine cannot be relied on
+   to judge every batch, so one timing runs at a time, with nothing else heavy
+   on the machine.
 2. **Make figures by program.** A figure reaches a page from the tool's output,
    never from memory
    ([`compute-dont-hope`](../../../.agent/rules/compute-dont-hope.md)). Every

@@ -286,7 +286,8 @@ profile an exception.
   programs alone it holds, beside the expression a caller would write by hand, on a machine the run
   names and with that machine's systematic uncertainty, which it is given and never defaults.
   Each ratio comes to one of three verdicts against that limit; each batch carries a control
-  planted at twice the limit, and a batch that does not see it judges nothing. No gate, hook or
+  planted at twice the limit, and a batch that does not see it, or whose two copies of one side
+  differ by more than the limit, judges nothing. No gate, hook or
   CI job runs a timing. The rule is the README's "How speed is judged".
 
 ### Reader of the ledger below
