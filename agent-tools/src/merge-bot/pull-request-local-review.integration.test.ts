@@ -1,3 +1,4 @@
+import { err } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
@@ -18,8 +19,11 @@ import {
  * answer for HEAD a constant. What is proven: the comment posted is the
  * fixed head stating HEAD's full commit, then the report whole, and it reads
  * back as a local review of that commit; every refusal the report alone
- * decides is made before the mint; and a pull request that is not open, or
- * whose head is not HEAD, refuses with nothing posted.
+ * decides is made before the mint; a machine-local-path policy the reader
+ * cannot read fails the verb before the mint (the reader is injected, so
+ * the policy loader's own catch is not proven here); and a pull request
+ * that is not open, or whose head is not HEAD, refuses with nothing
+ * posted.
  */
 
 const HEAD = 'c'.repeat(40);
@@ -174,6 +178,23 @@ describe('merge-bot pull-request local-review', () => {
 
     expect(result.exit).toBe(1);
     expect(result.err).toContain('cannot read the commit HEAD names');
+    expect(result.requests).toStrictEqual([]);
+  });
+
+  it('fails with exit 1, minting nothing, when the machine-local-path policy cannot be read', async () => {
+    const result = await runPullRequest([...ARGS, '--json'], {
+      files: { [REPORT_FILE]: REPORT },
+      script: github({ state: 'open', sha: HEAD }),
+      mint: MINT_UNREACHED,
+      overrides: {
+        gitExecutor: gitAt(HEAD),
+        machineLocalPatternsImpl: () =>
+          Promise.resolve(err(new Error('cannot read the machine-local-path policy: ENOENT'))),
+      },
+    });
+
+    expect(result.exit).toBe(1);
+    expect(result.err).toContain('cannot read the machine-local-path policy: ENOENT');
     expect(result.requests).toStrictEqual([]);
   });
 
