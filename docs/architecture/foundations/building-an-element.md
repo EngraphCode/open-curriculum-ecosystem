@@ -118,7 +118,7 @@ design.
 | The element is a folder with one interface, in a package of the right layer, entered one way                                                                                                                                                                                                                                                 | The validator of the foundations' shape                                            | `pnpm check`; CI                                                                  | Refuses                                      |
 | No import reaches into the foundations, or across their packages, by a path                                                                                                                                                                                                                                                                  | Two rules of dependency-cruiser                                                    | `pnpm check`; CI                                                                  | Refuses                                      |
 | Its speed beside its comparator                                                                                                                                                                                                                                                                                                              | A timing, judged against the machine's limit                                       | On demand, after a build, on the built file                                       | Reports                                      |
-| It sits in the layer its contract gives; its README and TSDoc say what is so                                                                                                                                                                                                                                                                 | Review                                                                             | The pull request                                                                  | Review                                       |
+| It sits one level above the highest thing it imports; its README and TSDoc say what is so                                                                                                                                                                                                                                                    | Review                                                                             | The pull request                                                                  | Review                                       |
 
 The foundations' README says what each gate refuses, rule by rule. Two rows
 need more than a gate's word:
@@ -247,8 +247,8 @@ wrong place, and a way to pass throws it away.
 2. Say in one sentence what will not hold with what.
 3. Ask what the rule is for, here. A rule taken over from the rest of the
    repository is asked this before it is allowed to change the element.
-4. Divide where ideas part. Most refusals end here: one element was two, or a
-   shared thing belongs in a lower layer.
+4. Divide where ideas part. Most refusals end here: one element was two, or
+   shared functionality is pulled out into a lower element.
 
 A refusal then has one of three ends. The element is mended and the check
 passes. Or the rule is shown not to serve its purpose, and it is changed once,

@@ -7,6 +7,7 @@ import type { TSESLint } from '@typescript-eslint/utils';
 
 import { foundationsFolder, type FoundationsFolder } from '../foundations-folder.js';
 import { foundationsRuleBlocks } from '../foundations-rules.js';
+import { lintFixture } from './lint-fixture.js';
 
 const LAYERS = ['parts', 'steps', 'structures', 'top'];
 
@@ -43,4 +44,20 @@ export function reportsOf(
   return messages
     .filter((message) => message.ruleId === `@oaknational/${rule}`)
     .map(({ line, message }) => ({ line, section: LINK.exec(message)?.groups?.section }));
+}
+
+/** A message of ours: the rule's name at its start, the README section it links to at its end. */
+const OURS =
+  /(?<name>foundations-[a-z-]+): .* How: packages\/foundations\/README\.md#(?<section>[a-z-]+)$/u;
+
+/** Our own refusals of a text, each as its name and the section it links to. */
+export function refusals(
+  config: TSESLint.FlatConfig.ConfigArray,
+  file: string,
+  code: string,
+): readonly string[] {
+  return lintFixture(config, code, file)
+    .messages.map((message) => OURS.exec(message.message)?.groups)
+    .filter((groups) => groups !== undefined)
+    .map(({ name, section }) => `${name} > ${section}`);
 }

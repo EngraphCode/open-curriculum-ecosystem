@@ -40,7 +40,7 @@ export const README_PATH = `${FOUNDATIONS_FOLDER}/README.md`;
  * literal, so the gate finds it when it reads its own source for broken links.
  */
 const LINKS: Readonly<Record<FoundationsRule, string>> = {
-  'foundations-layers-import-downward':
+  'foundations-layers-import-one-below':
     'packages/foundations/README.md#when-the-gate-refuses-an-import',
   'foundations-entered-by-the-top-layer': 'packages/foundations/README.md#the-top-layer',
   'foundations-nothing-leaves': 'packages/foundations/README.md#nothing-leaves',

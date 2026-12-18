@@ -14,8 +14,8 @@ import type { FoundationsFolder } from './foundations-folder.js';
 const OUT_OF_ITS_FOLDER =
   'foundations-import-forms: this import reaches beside its folder, past an interface or into ' +
   'its own parent. Import a file of this folder as ./name.js, the interface of a folder directly ' +
-  'inside it as ./name/index.js, or an element of a lower layer by the subpath of its package. ' +
-  'How: packages/foundations/README.md#an-import-out-of-its-folder';
+  'inside it as ./name/index.js, or an element of the layer directly below by the subpath of ' +
+  'its package. How: packages/foundations/README.md#an-import-out-of-its-folder';
 
 const TEST_PAST_THE_INTERFACE =
   'foundations-import-forms: a test enters its folder through ./index.js and names no other file ' +
@@ -23,15 +23,17 @@ const TEST_PAST_THE_INTERFACE =
   'How: packages/foundations/README.md#an-import-out-of-its-folder';
 
 const OWN_PACKAGE =
-  'foundations-own-package: this file imports its own package. Within a layer nothing is more ' +
-  'general than anything else: if one element needs another, one of them belongs to another ' +
-  'layer. Place each by what its contract names. ' +
+  'foundations-own-package: this file imports its own package. A layer is one level, and an ' +
+  'element imports only from the level directly below: if one element needs another, one of ' +
+  'them belongs to another layer. Place each one level above the highest thing it imports. ' +
   'How: packages/foundations/README.md#an-import-of-its-own-package';
 
 const BUILT_IN =
-  'foundations-nothing-from-the-host: a source file of the foundations imports a Node built-in. ' +
-  'The foundations rest on nothing but the language; what reads a file, a clock or a process is ' +
-  'a tool outside them. How: packages/foundations/README.md#nothing-from-the-host';
+  'foundations-nothing-from-the-host: a source file of the foundations imports a Node built-in, ' +
+  "which is not the language's own. What only a runtime can do, such as reading a file, the " +
+  'calling application passes in as a parameter to the top-level capability that needs it; what ' +
+  'the language itself can do is built as an element. ' +
+  'How: packages/foundations/README.md#nothing-from-the-host';
 
 const BUILT_IN_IN_A_TEST =
   'foundations-nothing-from-the-host: a test of the foundations imports a Node built-in, which ' +

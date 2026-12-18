@@ -6,7 +6,10 @@ Updated: 2026-04-02; 2026-05-11 — `agent-tools/` tier regularised
 (closing the latent ADR-165/168/178 gap); `agent-graphs/` tier added
 as the workspace home for `practice-graph` and future agent-tooling-
 adjacent graph consumers (ADR-173 prerequisite); 2026-12-16 — `packages/foundations/`
-tier added beneath `core` (ADR-230).
+tier added beneath `core` (ADR-230); 2026-12-18 — within the foundations a layer imports
+only from the layer directly below it, an element sits one level above the highest thing
+it imports, and the rule of what a source file reads is two rules, one for the language's
+names whose answer is not made from the arguments and one for every name the host gives.
 
 ## Context
 
@@ -237,8 +240,8 @@ amendment is that placement. `packages/foundations` sits under the existing
 `packages/foundations/*`.
 
 - The layers of the tier are named and ordered once, from the bottom up, in
-  `packages/foundations/layers.json`. A layer is built only from the layers
-  earlier in the list.
+  `packages/foundations/layers.json`. Which layer a layer may import, and where
+  an element sits among them, is the 2026-12-18 amendment below.
 - Another tier enters the foundations by the top layer alone, which is the
   `top layer only` in the `foundations` column: it may list the top layer's
   package, `@oaknational/foundations`, and import a public face by a subpath its
@@ -250,7 +253,8 @@ amendment is that placement. `packages/foundations` sits under the existing
   foundations could not be built before their tools.
 - The repository validator `validate-foundations-workspace-shape`, in
   `pnpm repo-validators:check`, enforces these by the manifests. It refuses a
-  layer that lists its own package or a later layer's, a package of another tier
+  layer that lists the package of a layer it may not import (the 2026-12-18
+  amendment), a package of another tier
   that lists any package of the foundations but the top layer's, a layer or
   `test-support` that lists anything outside the foundations but the closed list
   of development tools in `devDependencies`, and a tool of the foundations that
@@ -271,15 +275,13 @@ amendment is that placement. `packages/foundations` sits under the existing
   rules, to know which package a file is in. A file imports by a path in one of
   two forms, a file of its own folder or the interface of a folder directly
   inside it, and the lint refuses every other path; everything else is imported
-  by a package's name, an element of a lower layer by its package's name and
-  subpath, and in a test or a tool's configuration a tool the manifest lists. So
+  by a package's name, an element of another layer by its package's name and
+  subpath, which layer the 2026-12-18 amendment says, and in a test or a tool's
+  configuration a tool the manifest lists. So
   an import by path out of the tier is refused, and so is an import by address
-  and, outside `proofs`, an import of a file's own package. A source file of a
-  layer or of `test-support` imports no Node built-in and reads only the
-  language's own names, less those that read the clock, the locale, the
-  collector or shared memory: every name Node gives beyond the language, as the
-  `globals` package lists them, `import.meta` and `Math.random` are refused; a
-  test of a layer or of `test-support` imports no Node built-in either. No file
+  and, outside `proofs`, an import of a file's own package. What a source file
+  of a layer or of `test-support` may read is the two rules of the 2026-12-18
+  amendment. A test of a layer or of `test-support` imports no Node built-in. No file
   of the tier declares a value by `declare`. No file of a layer or of
   `test-support` awaits, names a promise or reads `then`, `catch` or `finally`,
   and in no file of the tier are `eval`, `new Function` or a string handed to a
@@ -289,8 +291,8 @@ amendment is that placement. `packages/foundations` sits under the existing
   a property that runs code when read; an `index.ts` offers ten names at most;
   and no comment excuses a line from mutation or coverage.
 - Of what a file of the foundations imports and reads, review holds what no tool
-  can name: that an element sits in the layer its contract gives; that a public
-  face offers only the names of a lower layer its capability's contract states;
+  can name: that an element sits where the 2026-12-18 amendment places it;
+  that a public face offers only the names its capability's contract states;
   a refused name or member reached another way, through another name for its
   object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a
   function's `constructor` handed text; and an object literal or a class of many
@@ -301,6 +303,36 @@ amendment is that placement. `packages/foundations` sits under the existing
   that reaches into the tier is held by review as well.
   [`packages/foundations/README.md`](../../../packages/foundations/README.md)
   states each rule of the tier and how a refusal is mended.
+
+### 2026-12-18 amendment (foundations: one level below; two rules of what a source file reads)
+
+The owner ruled that within the foundations imports occur only from one level below.
+
+- A layer is a level. A layer imports only from the layer directly below it in
+  `packages/foundations/layers.json`, and the first layer imports no layer, so the
+  tier is a strict DAG and what is proved of a lower element stays proved in what is
+  built from it. An element sits one level above the highest thing it imports; an
+  element that imports nothing sits one level below what uses it, so the bottom
+  elements of a capability's chain import nothing and sit at no fixed layer. What
+  more than one element needs is pulled out into a lower element. A layer put into
+  the middle of the list changes which layer the one above it may list.
+- The validator refuses a layer that lists the package of any layer but the one
+  directly below it, as `foundations-layers-import-one-below`. The lint refuses an
+  import of a file's own package, since a layer is one level. Review holds that an
+  element sits one level above the highest thing it imports.
+- What a source file of a layer or of `test-support` reads is two rules.
+  `foundations-answer-from-the-arguments` refuses the language's names whose answer
+  is not made from the arguments alone, so the same call gives the same answer
+  wherever it runs and a test can hold it still.
+  `foundations-nothing-from-the-host` refuses what the host gives a program and the
+  way to it, so the foundations run unchanged wherever the language runs.
+
+[`packages/foundations/README.md`](../../../packages/foundations/README.md) states each
+rule and how a refusal is mended: [the layers](../../../packages/foundations/README.md#the-layers-and-their-packages),
+[a refused import](../../../packages/foundations/README.md#when-the-gate-refuses-an-import),
+[an import of its own package](../../../packages/foundations/README.md#an-import-of-its-own-package),
+[an answer from the arguments alone](../../../packages/foundations/README.md#an-answer-from-the-arguments-alone)
+and [nothing from the host](../../../packages/foundations/README.md#nothing-from-the-host).
 
 ## Links
 

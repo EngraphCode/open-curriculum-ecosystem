@@ -95,7 +95,7 @@ their order is stated: `parts`, `steps`, `structures`, `top`. Each layer is one 
 folder of its name, named `@oaknational/foundations-<layer>`; the top layer's package is
 `@oaknational/foundations`, the one package the rest of the repository may list. Two packages
 are no layer: `test-support`, which only tests import, and `proofs`. A layer lists only the
-packages of layers earlier in the list. The validator, the lint and the dependency-cruiser
+package of the layer directly below it. The validator, the lint and the dependency-cruiser
 configuration each read the list by the same rules, and each refuses `test-support` and
 `proofs` as names in it.
 
@@ -111,7 +111,7 @@ never measured to loosen a value.
 run as `pnpm --filter @oaknational/agent-tools validate-foundations-workspace-shape`, the last
 leg of the root `repo-validators:check`, which `pnpm check` and CI run; it is an entry in
 `knip.config.ts`. It reads what git tracks, and nothing a build makes. Its rules are
-`foundations-layers-import-downward`, `foundations-entered-by-the-top-layer`,
+`foundations-layers-import-one-below`, `foundations-entered-by-the-top-layer`,
 `foundations-nothing-leaves`, `foundations-packages-are-the-list`,
 `foundations-folder-at-its-limit`, `foundations-interface-file`,
 `foundations-where-an-element-sits`, `foundations-one-configuration` and
@@ -213,19 +213,24 @@ What a file imports and reads, each refusal named by its README section:
 
 - `foundations-import-forms`: by a path, a file of its own folder or the interface of a folder
   directly inside it, and no other path; a test imports `./index.js` alone by a path.
-  Everything else is imported by a package's name: an element of a lower layer by its
-  package's name and subpath, and in a test or a tool's configuration a tool the manifest
+  Everything else is imported by a package's name: an element of the layer directly below by
+  its package's name and subpath, and in a test or a tool's configuration a tool the manifest
   lists. Which names are lawful is held by `import-x/no-extraneous-dependencies` and, for the
   layers, by the validator.
 - `foundations-own-package`: no import of a file's own package by its name, in source and in
   tests, outside `proofs`.
 - `import-x/no-extraneous-dependencies`: only what the manifest lists, and in a source file of a
   layer only what it lists as a dependency.
+- `foundations-answer-from-the-arguments`, in a source file of a layer or of `test-support`: no
+  name of the language whose answer is not made from the arguments alone: not `Date`, `Intl`,
+  `WeakRef`, `FinalizationRegistry`, `Atomics`, `SharedArrayBuffer`, `Math.random` or the
+  locale's members. The mend is to take the value as a parameter.
 - `foundations-nothing-from-the-host`, in a source file of a layer or of `test-support`: no Node
   built-in; no name Node gives beyond the language's own, derived from the `globals` package;
-  no `import.meta`; not `Date`, `Intl`, `globalThis`, `WeakRef`, `FinalizationRegistry`,
-  `Atomics`, `SharedArrayBuffer`, `Math.random` or the locale's members. In a test of a layer
-  or of `test-support`, no Node built-in.
+  no `import.meta` and no `globalThis`. In a test of a layer or of `test-support`, no Node
+  built-in. The mend is to take a value as a parameter; what only a runtime can do, such as
+  reading a file, is passed in by the calling application to the top-level capability that
+  needs it; what the language itself can do is built as an element.
 - `foundations-no-declare`: no value declared by `declare`, in every file of every package.
 - `foundations-no-async` and the typed `@typescript-eslint/promise-function-async`: nothing that
   waits or settles later, in every file of a layer and of `test-support`.
