@@ -92,11 +92,15 @@ local reviews the bot posted among them:
     review, and one of a commit a rewritten history dropped binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
-    after it.
+    after it. So a minimised change request is answered by any later local
+    review of the head, by any reviewer.
   - A program can check that the report for the head exists unaltered,
     posted by the bot, not that the reviewer ran. A merge on a local review
-    posts nothing; `pr state` reads none, and every verdict it gives says
-    so.
+    posts nothing; `pr state` reads none, and every verdict it reaches on
+    the reviewers says so. The verdicts it decides before the reviewers are
+    read (`MERGED`, `CLOSED`, `CONFLICT-DIRTY`, `DRAFT`, `ARMED-BEHIND-RED`,
+    `CHECKS-RED`, `CHECKS-RUNNING`, `THREADS-OPEN` and `BEHIND-BASE`) carry
+    no such line.
 - **A review is owed where the change's complexity justifies one**, and
   the merging seat makes that judgement. For a change simple enough to need
   none, `merge-bot merge --pr <n> --no-review-reason-file <path>` posts the

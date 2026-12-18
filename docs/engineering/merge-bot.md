@@ -99,12 +99,17 @@ local reviews the bot posted among them:
     refuses as `UNCLASSIFIED-EVIDENCE`, quoted, until a local review bound
     to the head is posted after it (after its edit, for an edited one;
     after its posting, for a minimised one, since GitHub gives no time for
-    the hiding).
+    the hiding). So a minimised change request is answered by any local
+    review of the head posted after it, by any reviewer.
   - **What it shows.** A program can check that a report for the head
     exists on the pull request unaltered, posted by the bot; it cannot
     check that the reviewer ran, or what it read. A merge on a local review
     posts nothing. `pr state` has no bot identity and reads no local
-    review; every verdict it gives says so in its evidence.
+    review; every verdict it reaches on the reviewers says so in its
+    evidence. The verdicts it decides before the reviewers are read
+    (`MERGED`, `CLOSED`, `CONFLICT-DIRTY`, `DRAFT`, `ARMED-BEHIND-RED`,
+    `CHECKS-RED`, `CHECKS-RUNNING`, `THREADS-OPEN` and `BEHIND-BASE`)
+    carry no such line.
 - **A review is owed where the change's complexity justifies one.** The
   merging seat makes that judgement. For a change simple enough to need no
   review it passes `--no-review-reason-file <path>`: the command posts the
