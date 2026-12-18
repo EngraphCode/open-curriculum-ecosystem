@@ -465,7 +465,9 @@
         "**/*.ts",
         "vitest.config.ts",
         "$TURBO_ROOT$/runtime-only-scripts/**",
-        "$TURBO_ROOT$/.agent/hooks/policy.json"
+        "$TURBO_ROOT$/.agent/hooks/policy.json",
+        "$TURBO_ROOT$/.dependency-cruiser.mjs",
+        "$TURBO_ROOT$/packages/foundations/layers.json"
       ]
     },
     "mutate": {
@@ -500,6 +502,8 @@
         "$TURBO_DEFAULT$",
         "e2e-tests/**/*.ts",
         "vitest.e2e.config.ts",
+        "$TURBO_ROOT$/.dependency-cruiser.mjs",
+        "$TURBO_ROOT$/packages/foundations/layers.json",
         "$TURBO_ROOT$/.codex/hooks/practice-session-identity.mjs",
         "$TURBO_ROOT$/AGENTS.md",
         "$TURBO_ROOT$/.agent/hooks/policy.json",

@@ -91,7 +91,7 @@ Core packages live in `packages/core/` and provide foundational abstractions.
 3. **Add to `pnpm-workspace.yaml`** — the workspace must be listed
 4. **Configure `turbo.json`** — ensure build tasks respect the dependency graph
 5. **Set up ESLint** — import the shared ESLint config from `packages/core/oak-eslint`
-6. **Respect layer boundaries** — core packages must not import from `sdks/` or `apps/`. Import direction: `core → libs → sdks → apps`
+6. **Respect layer boundaries** — core packages must not import from `sdks/` or `apps/`. Import direction: `foundations → core → libs → sdks → apps`
 7. **Write tests** — TDD at all levels
 8. **Add a README** — document the package purpose, API, and usage
 

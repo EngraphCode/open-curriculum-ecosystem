@@ -1,3 +1,40 @@
+import { readFileSync } from 'node:fs';
+
+/** The list of the foundations' layers, from this file's folder, the repository's root. */
+const LAYERS_FILE = 'packages/foundations/layers.json';
+
+/** The name of a layer, as the foundations' validator reads it: also a folder's name, and so safe in a pattern. */
+const LAYER_NAME = /^[a-z][a-z0-9-]*$/u;
+
+/**
+ * The folder of the foundations' top layer: the last name of their list. The
+ * list is read as strictly as the validator reads it, so a list that cannot be
+ * read, or that is not one or more distinct layer names, fails the load and
+ * names the file, and the rules that need it are never absent.
+ *
+ * @returns {string} The folder's name.
+ */
+function topLayerFolder() {
+  let layers;
+  try {
+    layers = JSON.parse(readFileSync(new URL(`./${LAYERS_FILE}`, import.meta.url), 'utf8'));
+  } catch (error) {
+    throw new Error(`${LAYERS_FILE} could not be read as JSON.`, { cause: error });
+  }
+  const isAList =
+    Array.isArray(layers) &&
+    layers.length > 0 &&
+    layers.every((name) => typeof name === 'string' && LAYER_NAME.test(name)) &&
+    new Set(layers).size === layers.length;
+  if (!isAList) {
+    throw new Error(`${LAYERS_FILE} is not a list of one or more distinct layer names.`);
+  }
+  return layers.at(-1);
+}
+
+/** The top layer's build: the one way into the foundations. */
+const TOP_LAYER_BUILD = `^packages/foundations/${topLayerFolder()}/dist/`;
+
 /** @type {import('dependency-cruiser').IConfiguration} */
 export default {
   forbidden: [
@@ -93,7 +130,7 @@ export default {
       name: 'no-core-to-libs',
       severity: 'error',
       comment:
-        'Core packages must not import from libs packages. Dependency direction: core ← libs ← apps.',
+        'Core packages must not import from libs packages. Dependency direction: foundations ← core ← libs ← apps.',
       from: {
         path: '^packages/core/',
       },
@@ -105,7 +142,7 @@ export default {
       name: 'no-core-to-sdks',
       severity: 'error',
       comment:
-        'Core packages must not import from SDK packages. Dependency direction: core ← libs ← apps.',
+        'Core packages must not import from SDK packages. Dependency direction: foundations ← core ← libs ← apps.',
       from: {
         path: '^packages/core/',
       },
@@ -116,7 +153,8 @@ export default {
     {
       name: 'no-core-to-apps',
       severity: 'error',
-      comment: 'Core packages must not import from apps. Dependency direction: core ← libs ← apps.',
+      comment:
+        'Core packages must not import from apps. Dependency direction: foundations ← core ← libs ← apps.',
       from: {
         path: '^packages/core/',
       },
@@ -125,9 +163,56 @@ export default {
       },
     },
     {
+      name: 'foundations-entered-by-the-top-layer',
+      severity: 'error',
+      comment:
+        "The only external interface of the foundations is the top layer's package. Import a " +
+        'public face by its subpath of @oaknational/foundations. An inner package named and not ' +
+        'yet built is refused by its name. How: packages/foundations/README.md#the-top-layer',
+      from: {
+        pathNot: '^packages/foundations/',
+      },
+      to: {
+        path: ['^packages/foundations/', '^@oaknational/foundations-'],
+        pathNot: TOP_LAYER_BUILD,
+      },
+    },
+    {
+      name: 'foundations-entered-by-the-top-layer',
+      severity: 'error',
+      comment:
+        "The only external interface of the foundations is the top layer's package, by its " +
+        "name: a path into the tier, the top layer's build among it, is refused. How: " +
+        'packages/foundations/README.md#the-top-layer',
+      from: {
+        pathNot: '^packages/foundations/',
+      },
+      to: {
+        path: '^packages/foundations/',
+        dependencyTypes: ['local'],
+      },
+    },
+    {
+      name: 'foundations-layers-import-by-name',
+      severity: 'error',
+      comment:
+        'A package of the foundations reaches another by its name, which its manifest lists and ' +
+        'the validator judges, never by a path into it, its build among it. How: ' +
+        'packages/foundations/README.md#when-the-gate-refuses-an-import',
+      from: {
+        path: '^packages/foundations/([^/]+)/',
+      },
+      to: {
+        path: '^packages/foundations/',
+        pathNot: '^packages/foundations/$1/',
+        dependencyTypes: ['local'],
+      },
+    },
+    {
       name: 'no-libs-to-apps',
       severity: 'error',
-      comment: 'Libs packages must not import from apps. Dependency direction: core ← libs ← apps.',
+      comment:
+        'Libs packages must not import from apps. Dependency direction: foundations ← core ← libs ← apps.',
       from: {
         path: '^packages/libs/',
       },

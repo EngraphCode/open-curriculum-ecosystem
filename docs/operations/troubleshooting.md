@@ -121,7 +121,7 @@ than missing env vars.
 1. Apps must not import from other apps
 2. SDKs must not import from apps
 3. Core packages must not import from SDKs or apps
-4. Check that imports flow in the correct direction: core -> libs -> sdks -> apps
+4. Check that imports flow in the correct direction: foundations -> core -> libs -> sdks -> apps
 
 ### Missing Environment Variables
 

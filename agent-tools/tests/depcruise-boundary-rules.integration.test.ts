@@ -3,7 +3,8 @@
  * enforce the workspace-config isolation and ESM rulings (owner rulings
  * 2026-08-09): `workspace-config-containment`,
  * `workspace-config-no-phantom-deps`, `no-commonjs-require`, and
- * `no-dynamic-import`.
+ * `no-dynamic-import`. The foundations' rules are proved by the smoke
+ * `smoke-tests/depcruise-foundations-entry.smoke.ts`.
  *
  * The rules AND the enforcement options under test load BY REFERENCE
  * from the real root `.dependency-cruiser.mjs` — never copied — so this
@@ -107,7 +108,7 @@ beforeAll(async () => {
     repoRoot,
     fixtureDir: fixture.dir,
     ruleNames: RULE_NAMES,
-    scanDir: 'packages',
+    scanDirs: ['packages'],
   });
 });
 

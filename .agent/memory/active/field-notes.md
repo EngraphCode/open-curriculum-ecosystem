@@ -1930,3 +1930,35 @@ would be built differently for it.
   back.
 - **Tool surprise:** the commit-message check read a body line that began `1:` as a footer and
   refused the message. Rewrapping the sentence cured it.
+- **A description, a comment or a record claims only what a named command or source line shows.**
+  A check of the first element's pull request description found eight claims that did not hold,
+  among them a cause stated for a slowdown that no measurement isolated. Next element: each claim
+  is paired with the command or the source line that shows it before it is published, and a claim
+  with no pair is cut.
+
+## 2026-12-17 — the merge bot has no way to record a review made off GitHub
+
+`merge-bot merge` reads the reviews from the pull request and refuses one with no review on
+GitHub. Its one alternative is `--no-review-reason-file <path>`, which its usage text
+(`agent-tools/src/merge-bot/merge-usage.ts`) gives for a change "simple enough to need none".
+A change reviewed by local reviewers, whose findings were mended in named commits, therefore
+merges only by that flag, with a reason saying the review was made off GitHub: the flag's stated
+purpose and that use differ, and the record posted on the pull request reads as a merge with no
+review. Observed once, on the shape gate of the Capability Foundations.
+
+## 2026-12-17 — the collaboration-state transaction lock can remove a live lock
+
+- **Failure.** Stale-lock removal reads a lock's age and then removes the lock directory, with no
+  check that the lock it removes is the one it judged. Two contenders can both judge one lock
+  stale; the first removes it, a third contender then takes the lock, and the second contender's
+  removal deletes the third's live lock. Two writers then hold the same file's transaction at once,
+  and a write can be lost. Where: `agent-tools/src/collaboration-state/transaction-lock.ts:149`
+  (`await host.removeTree(lockDir);` in `removeStaleLock`), as of `a266f917d`. The shape was
+  already there for locks with an owner record; the change that merged at `a266f917d` extended it
+  to locks with no readable owner record whose directory is older than the stale limit.
+- **Cure.** An ownership check at removal: remove a stale lock only if it is still the lock that
+  was judged stale. For example, rename the lock directory to a unique name and check the moved
+  directory's owner record before deleting it, so a lock taken in between is never removed.
+- **Also.** `agent-tools/src/collaboration-state/transaction-lock.ts:67`: the release `rm` has no
+  retry, so on Windows a handle held open in the lock directory can fail a release (now reported
+  as a `TransactionReleaseError` or an `AggregateError`, not lost).

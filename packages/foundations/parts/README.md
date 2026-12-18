@@ -7,6 +7,8 @@ The package is private to this repository.
 
 What the Capability Foundations are: [ADR-230](../../../docs/architecture/architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md).
 Where the tier sits: [ADR-041](../../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md).
+The layers, and the rules the validator holds every package here to:
+[the foundations' README](../README.md).
 The lint that holds these files: [`oak-eslint`](../../core/oak-eslint/README.md#configs).
 
 ## `tree-arithmetic`
