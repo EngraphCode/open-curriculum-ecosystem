@@ -82,10 +82,17 @@ updating all consumers silently breaks their boundary rules.
 | `next`        | Extends `react` with Next.js recommended and core-web-vitals                                           |
 
 `createFoundationsWorkspaceConfig({ dir })` is the whole configuration of a workspace of the
-Capability Foundations: `strict` with smaller limits on size and complexity, rules of clarity, and inline configuration
-turned off. The limits and the rules are in
-[`foundations-rules.ts`](src/configs/foundations-rules.ts) and
-[`foundations-clarity-rules.ts`](src/configs/foundations-clarity-rules.ts).
+Capability Foundations: `strict` with smaller limits on size and complexity, rules of clarity, four of
+them typed, the forms an import may take, no read of the host in source, and inline configuration turned
+off. It reads `packages/foundations/layers.json`, beside the workspace, to know which package it lints.
+Four rules of this plugin are its own: `foundations-no-async`, `foundations-no-accessor`,
+`foundations-interface-names` and `foundations-no-gate-exemption`. The limits and the rules are in
+[`foundations-rules.ts`](src/configs/foundations-rules.ts),
+[`foundations-size-rules.ts`](src/configs/foundations-size-rules.ts),
+[`foundations-clarity-rules.ts`](src/configs/foundations-clarity-rules.ts),
+[`foundations-import-forms.ts`](src/configs/foundations-import-forms.ts) and
+[`foundations-reads.ts`](src/configs/foundations-reads.ts); what each refuses, and how a refusal is
+mended, is in [the foundations' README](../../foundations/README.md).
 
 ### Restricted Type Patterns
 

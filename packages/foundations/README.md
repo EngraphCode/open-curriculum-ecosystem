@@ -46,7 +46,7 @@ An import that goes by a path shows in no manifest, so dependency-cruiser holds 
 - `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
 - `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
 
-The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. So is what a source file of the foundations imports from outside them: a path out of the tier, and a development tool or a Node built-in in a source file, as against a test or a tool's configuration.
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. So is a development tool that a source file of the foundations imports, as against a test or a tool's configuration. Inside the foundations the lint holds the rest of what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)), and so is a Node built-in in a source file (["Nothing from the host"](#nothing-from-the-host)).
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -136,7 +136,7 @@ An element is a folder that offers one thing. It sits at the root of its package
 
 The interface declares what the folder offers, or offers by name what the folder's other files and its parts declare. Whatever is outside the folder imports the interface and no other file of it, so what is inside can change freely.
 
-A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that a file whose name ends `.test.ts` is there, and reads no test's imports: what a test imports is for the review of a pull request.
+A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that a file whose name ends `.test.ts` is there, and the lint refuses in it every path but `./index.js` (["An import out of its folder"](#an-import-out-of-its-folder)).
 
 A package is entered through its `exports`, which names each of its elements by the path of its folder, and nothing else:
 
@@ -202,6 +202,85 @@ The `tsup` block of `package.json` holds the settings `parts` has beside its `en
 The validator does not hold three things here, because no one text can: the `tsup` block's `entry`, which names the package's own interfaces (`exports` is held to the elements, "One interface a folder"); the `clean` script, which runs no gate; and the fields of `package.json` that only describe the package, such as `description`, `keywords` and `repository`.
 
 A new package also needs one thing outside its folder that the validator does not read: its block in the root [`knip.config.ts`](../../knip.config.ts), which makes each element's `index.ts` an entry, as the block of `parts` does. Knip reads the package's `tsconfig.json`, which names no build folder, so it cannot map the `exports` into `dist` back to the elements; without the block the elements are entries only through their tests.
+
+## An import out of its folder
+
+A file of the foundations imports in one of three forms, and the lint refuses every other, as `foundations-import-forms`:
+
+- a file of its own folder, as `./name.js`;
+- the interface of a folder directly inside its own, as `./name/index.js`;
+- an element of a lower layer, by the name of its package and the element's subpath.
+
+So a source file imports no path that climbs out of its folder with `..`, its own folder's `./index.js`, a file inside another folder's interface, or a test file. Nor does it import anything by address: a path from the root, a subpath import that opens with `#`, or a `file:` or `data:` URL. The files at a package's root that configure a tool are held to the same forms. A test imports one file of its folder, `./index.js`, and nothing by address.
+
+When the lint refuses an import, import the interface of the folder that offers what is needed. When that folder stands beside the importer's, or above it, the importer needs something of its own layer or of a higher one: ask the three questions of ["When the gate refuses an import"](#when-the-gate-refuses-an-import).
+
+## An import of its own package
+
+Within a layer, nothing is more general than anything else. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. `proofs` is held to neither, since it offers nothing.
+
+When one element needs another, one of the two belongs to another layer. Ask of each what the most specific thing is that its contract names, and place it by the answer. If both name the same thing, look for a smaller complete unit that both could be built from, and draw it out beneath them.
+
+## Nothing from the host
+
+An answer made from the clock, the locale, chance or the process is not made from the arguments alone, and no test can hold it still. So a source file of a layer or of `test-support` reads nothing of its host, and the lint refuses, as `foundations-nothing-from-the-host`:
+
+- an import of a Node built-in, by its bare name or with `node:`;
+- the names `Date`, `Intl`, `performance`, `crypto`, `process`, `globalThis` and `global`;
+- `Math.random`;
+- the members `localeCompare`, `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString`, `toLocaleUpperCase` and `toLocaleLowerCase`.
+
+Tests and the files that configure a tool are not held to it, and nor is `proofs`, which reads a clock to time an element. Take the value as a parameter, and let the caller read it.
+
+## Nothing that waits
+
+A failure that a caller can meet is a value, in the return type, so nothing in the foundations rejects. The lint refuses, as `foundations-no-async`, an async function of any form, `await`, `for await` and `await using`, the name `Promise` wherever it is written, and a call of a member named `then`. It holds every file of the layers and of `test-support`, tests and tool configuration among them. `proofs` starts processes, so it may wait for one.
+
+When the lint refuses one of these, write the element as plain synchronous code. What must wait belongs to a tool or a library above the foundations: let it wait there, and hand the element the value.
+
+## No property that runs code
+
+Reading a property of a value the foundations made runs no code, so a read cannot throw. The lint refuses, as `foundations-no-accessor`, in every file of a layer:
+
+- a `get` or `set` member, in a class, an object or a type, and an `accessor` field;
+- `defineProperty`, `defineProperties`, `__defineGetter__` and `__defineSetter__`;
+- `Object.create` with a second argument, or read from `Object` without being called there, or unpacked from it in a declaration;
+- the name `Proxy`.
+
+`test-support` may watch the reads of a row, which needs a `Proxy`, and no source imports it; `proofs` is not held either. When the lint refuses one of these, compute the value once and store it as a data property, or offer a function that is called by name.
+
+## An interface with many names
+
+An interface offers ten names at most, types among them. The lint counts the distinct names each `index.ts` exports, as `foundations-interface-names`. The overloads of a function are one name, and so are a value and a type that share one.
+
+An interface that offers many names holds more than one idea. Step back and ask where the ideas part:
+
+- Where the element holds two ideas, divide it into two elements.
+- Where its names share something smaller than any of them, draw that out as a complete unit in a lower layer, and build the element from it.
+
+Moving names to a second file that the interface exports again changes nothing: they are counted where they are offered.
+
+## What the types say
+
+Four rules of the lint read types, and hold a file to what its types say:
+
+- A `switch` over a closed set of names covers every one of them, or has a `default` (`@typescript-eslint/switch-exhaustiveness-check`).
+- A condition is a boolean. A value that may be absent is compared with `undefined` or `null`, so that 0 and the empty string are never taken for absence (`@typescript-eslint/strict-boolean-expressions`).
+- A condition that can only go one way is refused. A read by index may find nothing, and the types say so, so the test for `undefined` after one stays (`@typescript-eslint/no-unnecessary-condition`).
+- A private field that is never written again is `readonly` (`@typescript-eslint/prefer-readonly`).
+
+A report names the rule and the line. Write the line as the rule asks.
+
+## No comment excuses a line
+
+Every line of the foundations meets the coverage gate and the mutation gate whole. A comment that a tool reads to excuse a line from either would pass the gate and leave the line unproved, so the lint refuses one in every file of every package, as `foundations-no-gate-exemption`:
+
+- Stryker's directives, `Stryker disable` and `Stryker restore`, at the head of a comment;
+- the coverage tool's hints, `ignore` after `v8`, `c8`, `istanbul` or `node:coverage`, then `if`, `else`, `next` or `file` at the head of a comment, and `start` or `stop` anywhere in a line, since the tool reads those two in code and strings as well.
+
+A comment that names the tools in prose is lawful. ESLint's own comments change no rule here, since inline configuration is off ("One configuration for every package"), and a comment that quiets the compiler is refused, with a reason or without.
+
+When the lint refuses one, remove it and write the test that kills the mutant or reaches the line. Code that no test can reach is code no caller reaches: remove it.
 
 ## What the checker reads
 

@@ -38,11 +38,29 @@ const TYPED_RULES_OFF = {
   'sonarjs/no-selector-parameter': 'off',
   'sonarjs/regex-complexity': 'off',
   'sonarjs/no-misleading-array-reverse': 'off',
-  // Not a typed rule: it resolves the fixture's path against the package on
-  // disk to find the test framework, which an in-memory fixture path cannot
-  // satisfy.
-  'sonarjs/prefer-specific-assertions': 'off',
+  '@typescript-eslint/no-unnecessary-condition': 'off',
+  '@typescript-eslint/prefer-readonly': 'off',
+  '@typescript-eslint/strict-boolean-expressions': 'off',
+  '@typescript-eslint/switch-exhaustiveness-check': 'off',
 } as const;
+
+const READS_THE_DISK = ['import-x/', 'sonarjs/prefer-specific-assertions'];
+
+/**
+ * Turns off the rules of a config that look for files on the disk, where a
+ * fixture's path is not: every rule of `import-x`, and
+ * `sonarjs/prefer-specific-assertions`, which looks for the test framework beside
+ * the file. So a fixture that passes says nothing of these rules.
+ *
+ * @param base - The config under test.
+ * @returns A block that turns each such rule of it off.
+ */
+export function diskRulesOff(base: TSESLint.FlatConfig.ConfigArray): TSESLint.FlatConfig.Config {
+  const names = base
+    .flatMap((block) => Object.keys(block.rules ?? {}))
+    .filter((name) => READS_THE_DISK.some((start) => name.startsWith(start)));
+  return { rules: Object.fromEntries(names.map((name) => [name, 'off'])) };
+}
 
 export const TYPED_RULES_OVERRIDE: TSESLint.FlatConfig.Config = {
   rules: TYPED_RULES_OFF,
@@ -58,7 +76,11 @@ export function lintFixture(
   code: string,
   filename: string,
 ): LintResult {
-  const config: TSESLint.FlatConfig.ConfigArray = [...base, TYPED_RULES_OVERRIDE];
+  const config: TSESLint.FlatConfig.ConfigArray = [
+    ...base,
+    TYPED_RULES_OVERRIDE,
+    diskRulesOff(base),
+  ];
   const messages = linter.verify(code, config, {
     filename,
   });
