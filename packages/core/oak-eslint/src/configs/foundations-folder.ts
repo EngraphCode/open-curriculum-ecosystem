@@ -23,6 +23,9 @@ export const LAYERS_CURE =
 
 const NO_LAYER = ['test-support', 'proofs'] as const;
 
+/** The same names, as any name is asked of them. */
+const NO_LAYER_NAMES: ReadonlySet<string> = new Set(NO_LAYER);
+
 /** The folder of one package of the foundations. */
 export interface FoundationsFolder {
   /** A layer's name, `test-support` or `proofs`. */
@@ -42,7 +45,7 @@ const layersSchema = z
     z
       .string()
       .regex(/^[a-z][a-z0-9-]*$/u, 'a layer is lower-case letters, digits and hyphens')
-      .refine((name) => !NO_LAYER.some((other) => other === name), 'it is a package and no layer'),
+      .refine((name) => !NO_LAYER_NAMES.has(name), 'it is a package and no layer'),
   )
   .nonempty('it names no layer')
   .refine((names) => new Set(names).size === names.length, 'a layer is there twice');

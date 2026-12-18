@@ -3,7 +3,12 @@ import { ASTUtils, type TSESTree } from '@typescript-eslint/utils';
 import { createMessage, type RuleWithReappraisingMessages } from '../reappraising-message.js';
 
 /** The members that make a property by other means than writing it. */
-const DEFINERS = ['defineProperty', 'defineProperties', '__defineGetter__', '__defineSetter__'];
+const DEFINERS: ReadonlySet<string> = new Set([
+  'defineProperty',
+  'defineProperties',
+  '__defineGetter__',
+  '__defineSetter__',
+]);
 
 const CREATE = 'Object.create with a second argument, or not called where it is named,';
 
@@ -63,7 +68,7 @@ export const foundationsNoAccessorRule: RuleWithReappraisingMessages<'accessorRe
     };
     const refuseDefiner = (node: TSESTree.MemberExpression | TSESTree.Property): void => {
       const name = ASTUtils.getPropertyName(node, context.sourceCode.getScope(node));
-      if (name !== null && DEFINERS.includes(name)) {
+      if (name !== null && DEFINERS.has(name)) {
         refuse(node, name);
       }
     };
