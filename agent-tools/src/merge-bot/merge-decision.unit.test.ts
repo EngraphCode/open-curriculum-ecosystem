@@ -194,6 +194,8 @@ describe('verdictAwaitsSettlement', () => {
     'ARMED-BEHIND-RED': false,
     'QUOTA-SKIPPED': false,
     'SETTLED-NO-REVIEW': false,
+    // A local review asking for changes resolves by a push that answers it, never by time.
+    'CHANGES-REQUESTED': false,
     // A refused near-miss resolves by an operator act (a re-request), never by time.
     'UNCLASSIFIED-EVIDENCE': false,
     MERGED: false,

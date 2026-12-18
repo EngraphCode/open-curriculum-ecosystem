@@ -18,6 +18,7 @@ import {
 import type { CompletionRefusal } from './completion-evidence.js';
 import { bindingNote, reviewBinds } from './content-binding.js';
 import { liveRunVerdict } from './live-run-verdict.js';
+import { localReviewBlock, noReviewerVerdict } from './local-review-verdict.js';
 import { liveRunReviewers, unmappedLiveRunEvidence } from './run-evidence.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
 import { isSkipMarker } from './skip-markers.js';
@@ -155,27 +156,14 @@ function skippedRoundVerdict(
   return undefined;
 }
 
-// A pull request nobody has reviewed and nobody is asked to review never
-// settles on its own: a review is requested, or the merge command is given
-// the caller's reason for none (`merge-bot/merge-no-review.ts`). The
-// set names who holds a round, so it can be empty while a review the set
-// leaves out exists (`expected-reviewers.ts`, `reviewsByOthers`); the merge
-// command checks for those before a reason stands in, and says what it found.
-function noReviewVerdict(reading: PrStateReading): PrVerdict {
-  return {
-    state: 'SILENT-WAIT-NO-REVIEWER',
-    evidence: [
-      'no reviewer: no review with a body exists on any commit of this pull request and none is requested or in progress — request one, or give merge-bot merge the reason this change needs none (--no-review-reason-file); a merge refused with a reason given says what stood in its way',
-      ...readingEvidence(reading),
-    ],
-  };
-}
-
 /** Resolve the reviewer-leg half of the verdict for an otherwise-green PR. */
 export function reviewerLegVerdict(reading: PrStateReading, now: string): PrVerdict {
+  const local = localReviewBlock(reading);
+  if (local !== undefined) {
+    return local;
+  }
   if (reading.expectedReviewers.length === 0) {
-    // A run in flight before anyone has reviewed is the first review in progress.
-    return liveRunVerdict(reading, []) ?? noReviewVerdict(reading);
+    return noReviewerVerdict(reading);
   }
   const legs = computeReviewerLegs({
     headRefOid: reading.headRefOid,
