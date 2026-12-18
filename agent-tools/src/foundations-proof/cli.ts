@@ -27,8 +27,14 @@ import { z } from 'zod';
 
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 import { ARMS, judge, orderOfRound } from './judgement.js';
-import type { Arm, Judgement } from './judgement.js';
-import { PLANTED_LINE, SUBJECTS, timingProgram, WHOLE_DOMAIN_PROGRAM } from './programs.js';
+import type { Arm, Judgement, JudgementTerms } from './judgement.js';
+import {
+  plantedCalls,
+  plantedLineOf,
+  SUBJECTS,
+  timingProgram,
+  WHOLE_DOMAIN_PROGRAM,
+} from './programs.js';
 import type { Subject } from './programs.js';
 import { compareRuns, parseUncertainty, readRun } from './runs.js';
 import type { ComparedBatch, Run } from './runs.js';
@@ -75,7 +81,7 @@ function runBatch(
   folder: string,
   flags: readonly string[],
   processes: number,
-  limit: number,
+  terms: JudgementTerms,
 ): Judgement {
   const times: Record<Arm, number[]> = {
     element: [],
@@ -91,21 +97,24 @@ function runBatch(
     }
   }
   writeLine(JSON.stringify({ times }));
-  return judge(times, { limit, plantedLine: PLANTED_LINE });
+  return judge(times, terms);
 }
 
-function placeArms(element: string, folder: string, subject: Subject): void {
+function placeArms(element: string, folder: string, subject: Subject, planted: number): void {
   for (const arm of ARMS) {
-    place(element, path.join(folder, arm), timingProgram(subject, arm));
+    place(element, path.join(folder, arm), timingProgram(subject, arm, planted));
   }
 }
 
+/** Time every subject in every mode, with the control planted at twice the machine's limit. */
 function runTiming(element: string, root: string, processes: number, limit: number): void {
+  const planted = plantedCalls(limit);
+  const terms = { limit, plantedLine: plantedLineOf(planted) };
   for (const mode of NODE_MODES) {
     for (const subject of typeSafeKeys(SUBJECTS)) {
       const folder = path.join(root, mode.name.replaceAll(' ', '-'), subject);
-      placeArms(element, folder, subject);
-      const judgement = runBatch(folder, mode.flags, processes, limit);
+      placeArms(element, folder, subject, planted);
+      const judgement = runBatch(folder, mode.flags, processes, terms);
       writeLine(JSON.stringify({ subject, mode: mode.name, processes, ...judgement }));
     }
   }

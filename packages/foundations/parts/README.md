@@ -69,11 +69,10 @@ child: compare it with the row's length.
     --machine <name> --uncertainty 0.05
   ```
 
-  A side planted as a control does 3% more work than the expression by hand and
-  reports its time as though it did not. Its line lies within a limit of 5%, so
-  on that machine the run says the control cannot be judged; on a machine whose
-  limit is below 3%, the control is judged like any other ratio. Two saved runs
-  of one machine are set side by side with
+  Each batch carries a control: a side planted with twice the limit's worth of
+  extra work (10% at ±5%), which reports its time as though it had none. A batch
+  that does not see the control slower beyond the limit judges nothing, and says
+  so. Two saved runs of one machine are set side by side with
   `foundations-proof compare <run> <run>`, which refuses runs of two machines.
 
 The element claims no qualification for any particular use: these proofs are what

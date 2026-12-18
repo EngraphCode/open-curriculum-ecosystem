@@ -125,7 +125,8 @@ const BatchLine = z.object({
   subject: z.string(),
   mode: z.string(),
   ratio: z.number(),
-  verdict: z.string(),
+  /** A batch whose control was not seen has no verdict: it judged nothing. */
+  verdict: z.string().default('nothing-judged'),
 });
 
 function parseLine(line: string): Result<unknown, string> {

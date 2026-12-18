@@ -48,20 +48,35 @@ export interface JudgementTerms {
   readonly plantedLine: number;
 }
 
-/** The verdict on one batch, and the figures it rests on. */
-export interface Judgement {
-  readonly verdict: Verdict;
+/** The control: its planted size, its measured ratio, and whether the run saw it beyond the limit. */
+export interface Control {
+  readonly plantedLine: number;
+  readonly ratio: number;
+  readonly seen: boolean;
+}
+
+/** The figures a batch reports, judged or not. */
+interface BatchFigures {
   /** The element's time over the expression's by hand, each side pooled. */
   readonly ratio: number;
-  /** The limit the verdict was read against. */
+  /** The limit the batch was read against. */
   readonly limit: number;
   /** The wider of the two gaps between a side and its own copy: reported, and judged by nothing. */
   readonly copyGap: number;
-  /** The planted side, judged as a criterion of its own line. */
-  readonly control: CriterionAnswer;
+  readonly control: Control;
   /** How many processes of each side ran slow. */
   readonly slowProcesses: Readonly<Record<Arm, number>>;
 }
+
+/**
+ * The verdict on one batch, and the figures it rests on. A batch whose control
+ * was not seen judges nothing, and says why.
+ */
+export type Judgement = BatchFigures &
+  (
+    | { readonly judged: true; readonly verdict: Verdict }
+    | { readonly judged: false; readonly reason: string }
+  );
 
 /**
  * The order in which the sides run in one round. Each round starts one side
@@ -130,7 +145,7 @@ function gapBetweenCopies(one: readonly number[], other: readonly number[]): num
   return Math.max(first, second) / Math.min(first, second) - 1;
 }
 
-function countSlow(times: BatchTimes): Judgement['slowProcesses'] {
+function countSlow(times: BatchTimes): BatchFigures['slowProcesses'] {
   const limit = Math.min(...ARMS.flatMap((arm) => times[arm])) * SLOW_PROCESS_RATIO;
   const slowOf = (arm: Arm): number => times[arm].filter((figure) => figure > limit).length;
   return {
@@ -142,25 +157,45 @@ function countSlow(times: BatchTimes): Judgement['slowProcesses'] {
   };
 }
 
+/** Why a batch whose control was not seen judges nothing. */
+function unseen(control: Control, limit: number): string {
+  const planted = `the control, planted ${percent(control.plantedLine)} slower`;
+  const verdict = 'this batch judges nothing';
+  if (control.plantedLine <= limit) {
+    return `${planted}, lies inside this machine's limit of ${percent(limit)}, so it cannot be seen: ${verdict}`;
+  }
+  return `${planted}, measured a ratio of ${String(control.ratio)}, which this machine cannot tell from no difference at its limit of ${percent(limit)}: ${verdict}`;
+}
+
 /**
- * Judge one batch against the machine's limit.
+ * Judge one batch against the machine's limit. The control is planted beyond
+ * the limit; where the batch does not see it there, the batch judges nothing.
  *
  * @param times - Every side's figures, at least one each, each above zero.
- * @param terms - The machine's limit, and the planted side's line.
- * @returns The verdict and the figures it rests on.
+ * @param terms - The machine's limit, and the control's line.
+ * @returns The verdict and the figures it rests on, or why there is no verdict.
  */
 export function judge(times: BatchTimes, terms: JudgementTerms): Judgement {
   const byHand = mean([...times['by-hand'], ...times['by-hand-copy']]);
   const ratio = mean([...times.element, ...times['element-copy']]) / byHand;
-  return {
-    verdict: verdictOf(ratio, terms.limit),
+  const controlRatio = mean(times.planted) / byHand;
+  const answer = judgeCriterion(terms.plantedLine, controlRatio, terms.limit);
+  const control: Control = {
+    plantedLine: terms.plantedLine,
+    ratio: controlRatio,
+    seen: answer.judgeable && answer.verdict === 'slower-beyond-the-limit',
+  };
+  const figures: BatchFigures = {
     ratio,
     limit: terms.limit,
     copyGap: Math.max(
       gapBetweenCopies(times.element, times['element-copy']),
       gapBetweenCopies(times['by-hand'], times['by-hand-copy']),
     ),
-    control: judgeCriterion(terms.plantedLine, mean(times.planted) / byHand, terms.limit),
+    control,
     slowProcesses: countSlow(times),
   };
+  return control.seen
+    ? { judged: true, verdict: verdictOf(ratio, terms.limit), ...figures }
+    : { judged: false, reason: unseen(control, terms.limit), ...figures };
 }

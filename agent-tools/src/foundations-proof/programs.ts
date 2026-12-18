@@ -1,8 +1,8 @@
 /**
  * The programs that run in the child processes, as text. Each stands beside its
  * own copy of the built element, `element.js`. The timed indices are small: a
- * timed pass takes every index from 1 to 100,000, or to 103,000 on the planted
- * side.
+ * timed pass takes every index from 1 to 100,000, and on the planted side as many
+ * more as the run's limit asks for.
  */
 import type { Arm } from './judgement.js';
 
@@ -17,11 +17,34 @@ export const SUBJECTS = {
 export type Subject = keyof typeof SUBJECTS;
 
 const CALLS = 100_000;
-/** The planted side makes 3% more calls, and reports its time as though it had not. */
-const PLANTED_CALLS = 103_000;
 
-/** How much more work the planted side does than the others, as a fraction: its line. */
-export const PLANTED_LINE = (PLANTED_CALLS - CALLS) / CALLS;
+/**
+ * How far beyond the machine's limit the control is planted, as a multiple of the
+ * limit, so that a run that can see what it should see always sees it.
+ */
+const PLANTED_MULTIPLE = 2;
+
+/**
+ * How many calls the planted side makes, given the machine's limit: twice the
+ * limit more than the others, and at least one more, so its line always lies
+ * beyond the limit. It reports its time as though it had made the others' calls.
+ *
+ * @param limit - The machine's systematic uncertainty, as a fraction.
+ * @returns The planted side's number of calls.
+ */
+export function plantedCalls(limit: number): number {
+  return CALLS + Math.max(1, Math.round(CALLS * PLANTED_MULTIPLE * limit));
+}
+
+/**
+ * The control's line: how much more work the planted side does than the others.
+ *
+ * @param calls - The planted side's number of calls.
+ * @returns The extra work as a fraction: 0.1 is ten per cent.
+ */
+export function plantedLineOf(calls: number): number {
+  return (calls - CALLS) / CALLS;
+}
 const WARMING_ROUNDS = 200;
 const TIMED_ROUNDS = 201;
 
@@ -34,9 +57,10 @@ const TIMED_ROUNDS = 201;
  *
  * @param subject - The element's function.
  * @param arm - The side of the batch.
+ * @param planted - How many calls the planted side makes.
  * @returns The text of an ES module.
  */
-export function timingProgram(subject: Subject, arm: Arm): string {
+export function timingProgram(subject: Subject, arm: Arm, planted: number): string {
   const isElement = arm === 'element' || arm === 'element-copy';
   const importLine = isElement ? `import { ${subject} } from './element.js';` : '';
   const answer = isElement ? `${subject}(index)` : SUBJECTS[subject];
@@ -48,7 +72,7 @@ function pass(calls) {
   }
   return sum;
 }
-const calls = ${String(arm === 'planted' ? PLANTED_CALLS : CALLS)};
+const calls = ${String(arm === 'planted' ? planted : CALLS)};
 const times = [];
 let kept = 0;
 for (let round = 0; round < ${String(WARMING_ROUNDS + TIMED_ROUNDS)}; round += 1) {

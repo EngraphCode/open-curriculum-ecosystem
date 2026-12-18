@@ -108,6 +108,25 @@ describe('readRun', () => {
     expect(readRun(text)).toStrictEqual(ok(runOn(MACHINE, 1.5)));
   });
 
+  it('reads a batch that judged nothing as one that judged nothing', () => {
+    const unjudged = JSON.stringify({
+      subject: 'parentOf',
+      mode: 'node as it comes',
+      judged: false,
+      reason: 'the control was not seen',
+      ratio: 1.5,
+    });
+
+    expect(readRun([header, unjudged].join('\n'))).toStrictEqual(
+      ok({
+        machine: MACHINE,
+        batches: [
+          { subject: 'parentOf', mode: 'node as it comes', ratio: 1.5, verdict: 'nothing-judged' },
+        ],
+      }),
+    );
+  });
+
   it('refuses a text that names no machine', () => {
     expect(readRun(batch).ok).toBe(false);
   });

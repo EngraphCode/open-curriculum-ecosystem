@@ -35,6 +35,7 @@ describe('verdictOf', () => {
 describe('judge', () => {
   it('finds no difference between two sides at one speed', () => {
     expect(judge(EVEN, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      judged: true,
       verdict: 'no-difference-this-machine-can-show',
       ratio: 1,
       limit: LIMIT,
@@ -54,17 +55,19 @@ describe('judge', () => {
   it('finds the element slower where its ratio is beyond the limit', () => {
     const slower = { ...EVEN, element: [1.5, 1.5], 'element-copy': [1.5, 1.5] };
 
-    expect(judge(slower, { limit: LIMIT, plantedLine: PLANTED_LINE }).verdict).toBe(
-      'slower-beyond-the-limit',
-    );
+    expect(judge(slower, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      judged: true,
+      verdict: 'slower-beyond-the-limit',
+    });
   });
 
   it('finds the element faster where its ratio is beyond the limit the other way', () => {
     const faster = { ...EVEN, element: [0.5, 0.5], 'element-copy': [0.5, 0.5] };
 
-    expect(judge(faster, { limit: LIMIT, plantedLine: PLANTED_LINE }).verdict).toBe(
-      'faster-beyond-the-limit',
-    );
+    expect(judge(faster, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      judged: true,
+      verdict: 'faster-beyond-the-limit',
+    });
   });
 
   it('pools the processes of a side before it divides', () => {
@@ -80,8 +83,10 @@ describe('judge', () => {
     const unsteady = { ...EVEN, 'element-copy': [1.25, 1.25] };
     const judgement = judge(unsteady, { limit: LIMIT, plantedLine: PLANTED_LINE });
 
-    expect(judgement.copyGap).toBe(0.25);
-    expect(judgement.verdict).toBe('no-difference-this-machine-can-show');
+    expect(judgement).toMatchObject({
+      copyGap: 0.25,
+      verdict: 'no-difference-this-machine-can-show',
+    });
   });
 
   it('judges a ratio beyond the limit a difference, however far a side lies from its copy', () => {
@@ -91,18 +96,49 @@ describe('judge', () => {
     expect(judgement).toMatchObject({ verdict: 'slower-beyond-the-limit', ratio: 1.5, copyGap: 1 });
   });
 
-  it('judges the planted side as a criterion of its own line', () => {
-    expect(judge(EVEN, { limit: LIMIT, plantedLine: PLANTED_LINE }).control).toStrictEqual({
-      judgeable: true,
-      line: PLANTED_LINE,
-      ratio: 1.5,
-      verdict: 'slower-beyond-the-limit',
+  it('reports the planted size of the control, its measured ratio, and that it was seen', () => {
+    expect(judge(EVEN, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      judged: true,
+      control: { plantedLine: PLANTED_LINE, ratio: 1.5, seen: true },
     });
   });
 
-  it('says the planted side cannot be judged where its line lies inside the limit', () => {
-    expect(judge(EVEN, { limit: LIMIT, plantedLine: 0.125 }).control).toMatchObject({
-      judgeable: false,
+  it('judges nothing where the control was not seen beyond the limit, and says so', () => {
+    const blind = { ...EVEN, element: [2, 2], 'element-copy': [2, 2], planted: [1.25, 1.25] };
+
+    expect(judge(blind, { limit: LIMIT, plantedLine: PLANTED_LINE })).toStrictEqual({
+      judged: false,
+      reason:
+        'the control, planted 50% slower, measured a ratio of 1.25, which this machine cannot tell from no difference at its limit of 25%: this batch judges nothing',
+      ratio: 2,
+      limit: LIMIT,
+      copyGap: 0,
+      control: { plantedLine: PLANTED_LINE, ratio: 1.25, seen: false },
+      slowProcesses: {
+        element: 2,
+        'element-copy': 2,
+        'by-hand': 0,
+        'by-hand-copy': 0,
+        planted: 2,
+      },
+    });
+  });
+
+  it('judges nothing where the control was measured faster', () => {
+    const backwards = { ...EVEN, planted: [0.5, 0.5] };
+
+    expect(judge(backwards, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      judged: false,
+      control: { seen: false },
+    });
+  });
+
+  it('judges nothing where the control was planted inside the limit, and says why', () => {
+    expect(judge(EVEN, { limit: LIMIT, plantedLine: 0.125 })).toMatchObject({
+      judged: false,
+      reason:
+        "the control, planted 12.5% slower, lies inside this machine's limit of 25%, so it cannot be seen: this batch judges nothing",
+      control: { plantedLine: 0.125, seen: false },
     });
   });
 
