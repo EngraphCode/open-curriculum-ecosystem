@@ -357,6 +357,9 @@ describe('computePrVerdict over local reviews', () => {
 
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
     expect(verdict.evidence[0]).toContain('by a-person');
+    expect(verdict.evidence[0]).toContain(
+      'request a review, and the pull request merges as reviewed',
+    );
   });
 });
 

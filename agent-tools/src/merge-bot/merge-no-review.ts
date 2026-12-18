@@ -1,6 +1,6 @@
 import { ok, type Result } from '@oaknational/result';
 
-import { reviewsByOthers } from '../pr-watch/expected-reviewers.js';
+import { REQUEST_A_REVIEW, reviewsByOthers } from '../pr-watch/expected-reviewers.js';
 import { printable } from '../pr-watch/printable.js';
 import { openStartCue } from '../pr-watch/start-cue.js';
 import type { PrStateReading, PrVerdict } from '../pr-watch/state-types.js';
@@ -127,11 +127,11 @@ export function noReviewObstacle(reading: PrStateReading, nowIso: string): strin
     return local;
   }
   if (reviewRuns.kind !== 'read' || reviewRuns.truncated === true) {
-    return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_INSTEAD}`;
+    return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_A_REVIEW}`;
   }
   const others = new Set(reviewsByOthers(reading.author, reading.reviews).map((r) => r.author));
   if (others.size > 0) {
-    return `the pull request carries a review by another account (${printable([...others].join(', '))}); ${REQUEST_INSTEAD}`;
+    return `the pull request carries a review by another account (${printable([...others].join(', '))}); ${REQUEST_A_REVIEW}`;
   }
   return tooSoonObstacle(reading, nowIso);
 }
@@ -144,9 +144,6 @@ function localReviewObstacle(reading: PrStateReading): string | undefined {
     ? undefined
     : `the pull request carries a local review (${printable(ids.join(', '))}); post one for the head with merge-bot pull-request local-review, and the pull request merges as reviewed`;
 }
-
-/** The way forward when a reason cannot stand in and time will not change that. */
-const REQUEST_INSTEAD = 'request a review, and the pull request merges as reviewed';
 
 /** The open start cue (`pr-watch/start-cue.ts`), in words for the refusal. */
 function tooSoonObstacle(reading: PrStateReading, nowIso: string): string | undefined {

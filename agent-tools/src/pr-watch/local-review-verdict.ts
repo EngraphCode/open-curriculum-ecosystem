@@ -1,4 +1,4 @@
-import { reviewsByOthers } from './expected-reviewers.js';
+import { REQUEST_A_REVIEW, reviewsByOthers } from './expected-reviewers.js';
 import { BLOCKING_VERDICT } from './local-review-format.js';
 import { boundLocalReviews, localReviewLine, speakingLocalReviews } from './local-review-legs.js';
 import type { RefusedLocalReview } from './local-reviews.js';
@@ -158,7 +158,7 @@ function localReviewSettlement(reading: PrStateReading, now: string): PrVerdict 
     return {
       state: 'UNCLASSIFIED-EVIDENCE',
       evidence: [
-        `a local review binds the head, but the pull request carries a review on GitHub that the reviewer set leaves out, by ${others.join(', ')} (an empty-bodied approval or change request, a comment on a line, or a review by a deleted account): read it and deal with it; a local review does not settle over it`,
+        `a local review binds the head, but the pull request carries a review on GitHub that the reviewer set leaves out, by ${others.join(', ')} (an empty-bodied approval or change request, a comment on a line, or a review by a deleted account): read it and deal with it; a local review does not settle over it; ${REQUEST_A_REVIEW}`,
         ...bound.map(localReviewLine),
         ...readingEvidence(reading),
       ],

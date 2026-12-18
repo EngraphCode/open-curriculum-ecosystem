@@ -73,6 +73,12 @@ export function expectedReviewersOf(input: ExpectedReviewersInput): string[] {
 }
 
 /**
+ * The way out where a review the set leaves out stands on the pull request:
+ * a requested review puts its reviewer in the set, and its round decides.
+ */
+export const REQUEST_A_REVIEW = 'request a review, and the pull request merges as reviewed';
+
+/**
  * Every review that is someone else's word on the pull request. Wider than
  * the reviewer set on purpose. The set names who holds a round, so it leaves
  * out an approval or a change request with an empty body, a comment on a
