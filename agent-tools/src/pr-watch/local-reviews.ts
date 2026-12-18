@@ -35,7 +35,8 @@ import type { HarvestedComment } from './state-conversation.js';
  * - its body names exactly one commit, which is one of the pull request's
  *   (the completion comment's own reading, so a report that quotes a second
  *   commit line is refused);
- * - its report states exactly one verdict from the closed set.
+ * - its report ends with its one verdict line from the closed set, and
+ *   holds nothing the grammar refuses (`local-review-format.ts`, `verdictOf`).
  *
  * Whether the named commit binds the head, exactly or by content, is the
  * verdict's question (`local-review-verdict.ts`). Pure.

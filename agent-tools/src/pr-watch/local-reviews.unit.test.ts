@@ -25,9 +25,10 @@ const REPORT = [
   '## Code Review Summary',
   '',
   '**Scope**: the merge tool',
-  '**Verdict**: APPROVED',
   '',
   'No findings.',
+  '',
+  '**Verdict**: APPROVED',
 ].join('\n');
 
 function comment(overrides: Partial<Parameters<typeof readLocalReviews>[0]['comments'][number]>) {
@@ -122,10 +123,12 @@ describe('readLocalReviews', () => {
   });
 
   it.each([
-    ['states no verdict line', REPORT.replace('**Verdict**: APPROVED\n', '')],
-    ['states more than one verdict line', `${REPORT}\n**Verdict**: APPROVED`],
+    ['does not end with its verdict line', `${REPORT}\n\nThanks.`],
+    ['states a second verdict line', `**Verdict**: CHANGES REQUESTED\n${REPORT}`],
     ['states a verdict outside the closed set', REPORT.replace('APPROVED', 'APPROVED, mostly')],
-    ['names several reviewed commits', `${REPORT}\n\n**Reviewed commit:** \`${EARLIER}\``],
+    ['contains a carriage return', REPORT.replaceAll('\n', '\r\n')],
+    ['contains an HTML comment opener (<!--)', `<!-- hidden -->\n${REPORT}`],
+    ['names several reviewed commits', `**Reviewed commit:** \`${EARLIER}\`\n\n${REPORT}`],
   ])('refuses a report that %s', (precondition, report) => {
     const body = localReviewBody({ reviewer: 'code-expert', commit: HEAD, report });
 

@@ -24,7 +24,7 @@ import {
 
 const HEAD = 'c'.repeat(40);
 const REPORT_FILE = '/srv/repo/.agent/state/review.md';
-const REPORT = ['## Code Review Summary', '', '**Verdict**: APPROVED', '', 'No findings.'].join(
+const REPORT = ['## Code Review Summary', '', 'No findings.', '', '**Verdict**: APPROVED'].join(
   '\n',
 );
 /** The comment the verb posts, as GitHub receives it. */
@@ -122,10 +122,11 @@ describe('merge-bot pull-request local-review', () => {
 
   it.each([
     ['contains an @', `${REPORT}\n\ncc @someone`],
-    ['states no verdict line', 'No findings.'],
-    ['states more than one verdict line', `${REPORT}\n**Verdict**: APPROVED`],
+    ['does not end with its verdict line', 'No findings.'],
+    ['states a second verdict line', `**Verdict**: CHANGES REQUESTED\n${REPORT}`],
     ['states a verdict outside the closed set', REPORT.replace('APPROVED', 'LGTM')],
-    ['would not read back as a review', `${REPORT}\n\n**Reviewed commit:** \`${'d'.repeat(40)}\``],
+    ['contains a carriage return', REPORT.replaceAll('\n', '\r\n')],
+    ['would not read back as a review', `**Reviewed commit:** \`${'d'.repeat(40)}\`\n${REPORT}`],
     ['is empty', '  \n'],
   ])('refuses a report that %s before the mint, posting nothing', async (refusal, report) => {
     const result = await run({ report, mint: MINT_UNREACHED });

@@ -18,9 +18,10 @@
  *
  * The commit line is the completion comment's label
  * (`completion-reports.ts`), so the one reading of a named commit serves
- * both. The report carries one verdict line in the form the estate's
- * code reviewer returns (`**Verdict**: APPROVED`), from the closed set
- * {@link REVIEW_VERDICTS}.
+ * both. The report ends with its one verdict line, in the form the
+ * estate's code reviewer returns (`**Verdict**: APPROVED`), from the closed
+ * set {@link REVIEW_VERDICTS} ({@link verdictOf} is the grammar, for the
+ * verb that posts a report and the reading alike).
  *
  * What a program can check is that such a report, for a named commit,
  * exists on the pull request unaltered and was posted by the tool's own
@@ -57,40 +58,75 @@ function isReviewVerdict(value: string): value is ReviewVerdict {
   return VERDICT_SET.has(value);
 }
 
-/** A line that states a verdict, whatever value it gives. */
-const VERDICT_LINE = /^\s*\*\*Verdict\*\*:(.*)$/u;
+/** The verdict line's opening, from column zero; the value follows it exactly. */
+const VERDICT_OPENING = '**Verdict**: ';
+
+/**
+ * What a report may not contain, each refused by name: a carriage return
+ * (a CRLF report, or a line that ends in one), the Unicode line and
+ * paragraph separators, the zero-width characters, and an HTML comment
+ * opener. Each can hide a line from a reader of the rendered comment, or
+ * make two readers see different lines.
+ */
+const FORBIDDEN = [
+  { text: '\r', refusal: 'contains a carriage return' },
+  { text: '\u2028', refusal: 'contains a line separator (U+2028)' },
+  { text: '\u2029', refusal: 'contains a paragraph separator (U+2029)' },
+  { text: '\u200B', refusal: 'contains a zero-width character (U+200B)' },
+  { text: '\u200C', refusal: 'contains a zero-width character (U+200C)' },
+  { text: '\u200D', refusal: 'contains a zero-width character (U+200D)' },
+  { text: '\u2060', refusal: 'contains a zero-width character (U+2060)' },
+  { text: '\uFEFF', refusal: 'contains a zero-width character (U+FEFF)' },
+  { text: '<!--', refusal: 'contains an HTML comment opener (<!--)' },
+] as const;
 
 /** Why a report names no one verdict from the closed set. */
 export type VerdictRefusal =
-  | 'states no verdict line'
-  | 'states more than one verdict line'
-  | 'states a verdict outside the closed set';
+  | (typeof FORBIDDEN)[number]['refusal']
+  | 'does not end with its verdict line'
+  | 'states a verdict outside the closed set'
+  | 'states a second verdict line';
+
+/** A line other than the verdict line that also states a verdict: the word, then a member of the set. */
+function statesAVerdict(line: string): boolean {
+  const word = /verdict/iu.exec(line);
+  const after = word === null ? '' : line.slice(word.index + word[0].length);
+  return word !== null && REVIEW_VERDICTS.some((verdict) => after.includes(verdict));
+}
 
 /**
- * The one verdict a report states. A report with no verdict line, or with
- * several, names none; so does a line whose value is not exactly one of
- * {@link REVIEW_VERDICTS} (case and surrounding spaces as written, so
- * `APPROVED WITH SUGGESTIONS` is never read as `APPROVED`).
+ * The one verdict a report states. The verdict line is the report's last
+ * non-blank line, `**Verdict**: ` from column zero and then exactly one of
+ * {@link REVIEW_VERDICTS}, nothing after it (so `APPROVED WITH SUGGESTIONS`
+ * is never read as `APPROVED`). Refused by name, in this order: a report
+ * that contains a character or opener {@link FORBIDDEN} names; one whose
+ * last non-blank line is not in the verdict line's form; one whose verdict
+ * line gives a value outside the set; and one with any other line holding
+ * the word "verdict" (in any case) followed on that line by a member of the
+ * set, which is a second verdict, whatever its markup.
  *
  * @param report - The reviewer's report.
  */
 export function verdictOf(
   report: string,
 ): { readonly verdict: ReviewVerdict } | { readonly refused: VerdictRefusal } {
-  const values = report.split('\n').flatMap((line) => {
-    const match = VERDICT_LINE.exec(line);
-    return match?.[1] === undefined ? [] : [match[1].trim()];
-  });
-  const [value, ...more] = values;
-  if (value === undefined) {
-    return { refused: 'states no verdict line' };
+  const forbidden = FORBIDDEN.find(({ text }) => report.includes(text));
+  if (forbidden !== undefined) {
+    return { refused: forbidden.refusal };
   }
-  if (more.length > 0) {
-    return { refused: 'states more than one verdict line' };
+  const lines = report.split('\n');
+  const last = lines.findLastIndex((line) => line.trim() !== '');
+  const line = lines[last] ?? '';
+  if (!line.startsWith(VERDICT_OPENING)) {
+    return { refused: 'does not end with its verdict line' };
   }
-  return isReviewVerdict(value)
-    ? { verdict: value }
-    : { refused: 'states a verdict outside the closed set' };
+  const value = line.slice(VERDICT_OPENING.length);
+  if (!isReviewVerdict(value)) {
+    return { refused: 'states a verdict outside the closed set' };
+  }
+  return lines.some((other, index) => index !== last && statesAVerdict(other))
+    ? { refused: 'states a second verdict line' }
+    : { verdict: value };
 }
 
 /**

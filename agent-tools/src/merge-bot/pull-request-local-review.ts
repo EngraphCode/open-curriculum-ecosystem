@@ -26,7 +26,8 @@ import type { BotIdentity, BotRepository } from './resolve-identity.js';
  * verb runs in, the commit the reviewer read. Everything that can refuse
  * without GitHub is settled before the mint: the report is not empty, names
  * no account (`@` is live on GitHub, and a review bot's trigger phrase asks
- * it for a round), states one verdict line from the closed set, and the
+ * it for a round), ends with its one verdict line from the closed set by
+ * the reading's own grammar (`verdictOf`), and the
  * comment composed from it reads back, by the reading's own parse, as a
  * review of that commit (so a report that quotes a second reviewed-commit
  * line is refused here, not on the pull request). After the mint it reads
@@ -98,7 +99,7 @@ function composeLocalReview(request: LocalReviewRequest, commit: string): Result
   const verdict = verdictOf(request.report);
   if ('refused' in verdict) {
     return err(
-      `${path} ${verdict.refused}; the report states exactly one verdict line, one of ${VERDICT_LINES}`,
+      `${path} ${verdict.refused}; the report ends with its one verdict line, one of ${VERDICT_LINES}, and no other line states a verdict`,
     );
   }
   const body = localReviewBody({ reviewer: request.reviewer, commit, report: request.report });
