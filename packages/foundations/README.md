@@ -128,7 +128,7 @@ a-layer/
     a-tree/
 ```
 
-The package's `exports` then names each element under its division, `./answers/a-result`, and every import of the layer's elements changes with it, in the same pull request.
+The package's `exports` names each element by its name alone, so `./a-result` stays `./a-result`, served now from `./dist/answers/a-result/`, and no import of the layer's elements changes when it is divided.
 
 ## One interface a folder
 
@@ -138,16 +138,18 @@ The interface declares what the folder offers, or offers by name what the folder
 
 A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that a file whose name ends `.test.ts` is there, and the lint refuses in it every path but `./index.js` (["An import out of its folder"](#an-import-out-of-its-folder)).
 
-A package is entered through its `exports`, which names each of its elements by the path of its folder, and nothing else:
+A package is entered through its `exports`, which names each of its elements by its name, and nothing else. The name is the address; the form names the folder the element sits in, at any depth:
 
 ```json
 {
   "./an-element": {
-    "types": "./dist/an-element/index.d.ts",
-    "import": "./dist/an-element/index.js"
+    "types": "./dist/a-division/an-element/index.d.ts",
+    "import": "./dist/a-division/an-element/index.js"
   }
 }
 ```
+
+So no two elements of a package share a name, and the validator refuses a package where two do.
 
 There is no `.` entry: an importer names the element it composes. No other field opens another way in: the validator refuses `main`, `module`, `browser`, `types`, `typings`, `typesVersions`, `bin` and `imports` in the manifest of a package that holds elements, and any of those or `exports` under `publishConfig`. An element joins `exports` when it arrives, and leaves it when it goes.
 
@@ -159,11 +161,11 @@ Everything is written in TypeScript. A JavaScript file is refused, because no ty
 
 ## Where an element sits
 
-In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it. The folder of a capability holds faces, or divisions of them, and no file of its own.
+In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is `@oaknational/foundations/<face>` from its birth, and no later face, and no division of its capability, changes it. The folder of a capability holds faces, or divisions of them, and no file of its own.
 
 In every other package that holds elements, they all sit at the root, or they all sit in divisions. A package with some of each has two ways to look for an element. So it is with a division, at any depth: it holds elements, or it holds divisions, and the validator refuses one that holds both. When a layer is first divided, every element moves ("A folder at its limit", above).
 
-The name of an element, and of the folder that holds it, is part of the specifier an importer writes. So it is lower-case letters, digits and hyphens, and opens with a letter, as a layer's is.
+The name of an element is the specifier an importer writes after the package's name, and the name of a division is part of the path its form names. So each is lower-case letters, digits and hyphens, and opens with a letter, as a layer's is.
 
 ## One configuration for every package
 

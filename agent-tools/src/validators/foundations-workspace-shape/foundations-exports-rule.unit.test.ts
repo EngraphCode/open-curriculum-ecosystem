@@ -1,6 +1,7 @@
 /**
  * Proves the source of `foundations-exports-rule.ts`, over packages each case
- * writes: that the exports are the elements, every one and in one form.
+ * writes: that the exports are the elements, every one by its name and in one
+ * form that names its folder.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -30,9 +31,51 @@ describe('checkExports', () => {
     { folder: 'lower', elements: ['a', 'b'] },
     { folder: 'lower', elements: ['d/a', 'e/b'] },
     { folder: 'upper', elements: ['capability/a'] },
-  ])('passes $folder that exports its elements, $elements', ({ folder, elements }) => {
-    const exports = Object.fromEntries(elements.map((element) => [`./${element}`, built(element)]));
+  ])('passes $folder that exports its elements, $elements, by name', ({ folder, elements }) => {
+    const exports = Object.fromEntries(
+      elements.map((element) => [
+        `./${element.slice(element.lastIndexOf('/') + 1)}`,
+        built(element),
+      ]),
+    );
     expect(check(folder, elements, { exports })).toStrictEqual([]);
+  });
+
+  it.each([
+    { folder: 'lower', element: 'd/a' },
+    { folder: 'lower', element: 'd/e/a' },
+    { folder: 'upper', element: 'capability/a' },
+  ])('refuses $element of $folder exported under its path', ({ folder, element }) => {
+    expect(
+      check(folder, [element], { exports: { [`./${element}`]: built(element) } }),
+    ).toStrictEqual([
+      expect.objectContaining({ what: 'does not export its element ./a.' }),
+      expect.objectContaining({
+        what: `exports ./${element}, which is no element of the package.`,
+      }),
+    ]);
+  });
+
+  it('refuses an element in a division exported in a form that does not name its folder', () => {
+    expect(check('lower', ['d/a'], { exports: A })).toStrictEqual([
+      expect.objectContaining({
+        what: 'exports ./a as other than {"types":"./dist/d/a/index.d.ts","import":"./dist/d/a/index.js"}.',
+      }),
+    ]);
+  });
+
+  it('refuses two elements of one name in a package, once, and says how it is mended', () => {
+    const exports = { './a': built('d/a') };
+    expect(
+      check('lower', ['d/a', 'e/a', 'e/b'], { exports: { ...exports, './b': built('e/b') } }),
+    ).toStrictEqual([
+      {
+        rule: 'foundations-where-an-element-sits',
+        path: 'packages/foundations/lower/package.json',
+        what: 'holds two or more elements named a: d/a, e/a.',
+        cure: 'An element is imported by its name, so no two elements of a package share one. Rename one of them for what it is.',
+      },
+    ]);
   });
 
   it('does not ask for the parts of an element', () => {
@@ -45,7 +88,7 @@ describe('checkExports', () => {
         rule: 'foundations-interface-file',
         path: 'packages/foundations/lower/package.json',
         what: 'does not export its element ./b.',
-        cure: "A package's exports name each of its elements, by the path of its folder, and nothing else. An element joins them when it arrives, and leaves them when it goes.",
+        cure: "A package's exports name each of its elements, by its name, and nothing else. An element joins them when it arrives, and leaves them when it goes.",
       },
     ]);
   });
