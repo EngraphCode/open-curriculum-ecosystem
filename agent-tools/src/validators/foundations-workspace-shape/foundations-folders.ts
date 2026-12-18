@@ -29,10 +29,11 @@ export interface Folder {
 /** Every folder at or under `packages/foundations`, by its path. */
 export type Folders = ReadonlyMap<string, Folder>;
 
-/**
- * What a folder of a package is, by where it stands and what it holds. The last two are places no folder may be.
- */
-type Place = 'element' | 'part' | 'division' | 'folder-in-a-part' | 'division-in-a-division';
+/** What a folder of a package is, by where it stands and what it holds. */
+type Place = 'element' | 'part' | 'division' | 'proof';
+
+/** The folder, directly in a capability of the top layer, of that capability's proof. */
+const PROOF_FOLDER = 'proof';
 
 /**
  * The folders at a package's root that tools write. What is tracked in one is
@@ -121,55 +122,73 @@ export function packageFolders(
 }
 
 /**
- * Whether a package is one that holds elements: a layer's, or `test-support`.
+ * Whether a package is one that holds elements: a layer's.
  *
  * @param kind - Whose package it is.
  * @returns False for `proofs`, and for a folder the list does not name.
  */
 export function holdsElements({ kind }: ManifestKind): boolean {
-  return kind === 'layer' || kind === 'test-support';
+  return kind === 'layer';
 }
 
 /**
- * Say what each folder of a package is. Directly in the package, a folder that
- * holds only folders is a division, and so is one that holds elements and has
- * neither an interface nor a test of its own, whatever file stands beside them.
- * Any other is an element. A folder directly in a division is an element, and
- * one in an element is a part.
+ * Say what each folder of a package is, at any depth. Directly in the package
+ * or in a division, a folder that holds only folders is a division, and so is
+ * one that holds elements and has neither an interface nor a test of its own,
+ * whatever file stands beside them. Any other is an element. Every folder
+ * inside an element, however far down, is a part. In the top layer, a folder
+ * named `proof` directly in a capability is that capability's proof, and the
+ * folders inside it are its parts.
  *
  * @param folders - The folders drawn from what git tracks.
  * @param packagePath - The path of the package.
- * @returns Every element, part and division, and the first folder of each
- * branch that goes further down than these. The folders tools write are none of
- * them.
+ * @param isTop - Whether the package is the top layer's.
+ * @returns Every element, part, division and proof. The folders tools write
+ * are none of them.
  */
-export function placeFolders(folders: Folders, packagePath: string): readonly PlacedFolder[] {
+export function placeFolders(
+  folders: Folders,
+  packagePath: string,
+  isTop: boolean,
+): readonly PlacedFolder[] {
   return foldersIn(folders, packagePath)
     .filter(({ path }) => !WRITTEN_BY_TOOLS.has(nameOf(path)))
     .flatMap((folder) =>
-      isDivision(folders, folder)
-        ? [{ place: 'division' as const, folder }, ...placeInDivision(folders, folder)]
-        : placeElement(folders, folder),
+      isTop && isDivision(folders, folder)
+        ? placeCapability(folders, folder)
+        : placeFolder(folders, folder),
     );
 }
 
-function placeInDivision(folders: Folders, division: Folder): readonly PlacedFolder[] {
-  return foldersIn(folders, division.path).flatMap((folder) =>
-    isDivision(folders, folder)
-      ? [{ place: 'division-in-a-division' as const, folder }]
-      : placeElement(folders, folder),
-  );
+/** A capability of the top layer, its proof, and every folder inside them. */
+function placeCapability(folders: Folders, capability: Folder): readonly PlacedFolder[] {
+  return [
+    { place: 'division', folder: capability },
+    ...foldersIn(folders, capability.path).flatMap((inner) =>
+      nameOf(inner.path) === PROOF_FOLDER
+        ? [{ place: 'proof' as const, folder: inner }, ...partsIn(folders, inner)]
+        : placeFolder(folders, inner),
+    ),
+  ];
 }
 
-function placeElement(folders: Folders, element: Folder): readonly PlacedFolder[] {
-  const parts = foldersIn(folders, element.path);
-  return [
-    { place: 'element', folder: element },
-    ...parts.map((folder) => ({ place: 'part' as const, folder })),
-    ...parts
-      .flatMap(({ path }) => foldersIn(folders, path))
-      .map((folder) => ({ place: 'folder-in-a-part' as const, folder })),
-  ];
+/** A folder where a division or an element may stand, and every folder inside it. */
+function placeFolder(folders: Folders, folder: Folder): readonly PlacedFolder[] {
+  if (isDivision(folders, folder)) {
+    return [
+      { place: 'division', folder },
+      ...foldersIn(folders, folder.path).flatMap((inner) => placeFolder(folders, inner)),
+    ];
+  }
+  return [{ place: 'element', folder }, ...partsIn(folders, folder)];
+}
+
+/** Every folder inside an element or a part, each a part. */
+function partsIn(folders: Folders, { path }: Folder): readonly PlacedFolder[] {
+  return foldersIn(folders, path).flatMap((part) => [
+    { place: 'part' as const, folder: part },
+    ...partsIn(folders, part),
+  ]);
 }
 
 function foldersIn(folders: Folders, path: string): readonly Folder[] {

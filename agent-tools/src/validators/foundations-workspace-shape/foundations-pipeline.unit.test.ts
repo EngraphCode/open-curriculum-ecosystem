@@ -47,7 +47,7 @@ function check(given: Given = {}) {
 const NONE = Object.fromEntries(ONE_TEXTS.map(({ file }) => [file, undefined]));
 
 describe('checkPipeline', () => {
-  it.each(['lower', 'upper', 'test-support'])('passes %s run as every package is', (folder) => {
+  it.each(['lower', 'upper'])('passes %s run as every package is', (folder) => {
     expect(check({ folder })).toStrictEqual([]);
   });
 

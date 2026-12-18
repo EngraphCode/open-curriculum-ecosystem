@@ -65,12 +65,13 @@ function checkPackageShape(
   folders: Folders,
   { folder, kind }: PackageFolder,
 ): readonly Finding[] {
-  const placed = placeFolders(folders, folder.path);
   const isTop = kind.kind === 'layer' && kind.layer === layers.names.at(-1);
+  const placed = placeFolders(folders, folder.path, isTop);
   return [
     ...placed.map((each) => each.folder).flatMap(javaScriptIn),
     ...placed.flatMap(checkName),
     ...placed.flatMap(checkPlacedFolder),
+    ...placed.flatMap((each) => elementsBesideADivisionIn(each, placed)),
     ...(isTop ? facesAtTheRoot(folder, placed) : elementsBesideADivision(folder, placed)),
   ];
 }
@@ -117,29 +118,10 @@ function checkPlacedFolder({ place, folder }: PlacedFolder): readonly Finding[] 
   switch (place) {
     case 'element':
     case 'part':
+    case 'proof':
       return checkInterface(folder);
     case 'division':
       return folder.files.length === 0 ? [] : [filesOfADivision(folder)];
-    case 'folder-in-a-part':
-      return [
-        {
-          rule: 'foundations-folder-at-its-limit',
-          path: folder.path,
-          what: 'is a folder below the one level of parts an element has.',
-          cure: 'A part that needs parts of its own has an interface worth declaring: make it an element.',
-        },
-      ];
-    case 'division-in-a-division':
-      return [
-        {
-          rule: 'foundations-folder-at-its-limit',
-          path: folder.path,
-          what: 'is a division inside a division.',
-          cure:
-            'A package is divided once, and a division holds elements. Move the folders up, each ' +
-            'to the division of its idea.',
-        },
-      ];
     default: {
       const exhaustive: never = place;
       return exhaustive;
@@ -201,6 +183,29 @@ function elementsBesideADivision(
       path: root.path,
       what: 'holds elements at its root and in divisions.',
       cure: 'A divided package holds every element in a division, each named for its idea.',
+    },
+  ];
+}
+
+/** A division holds elements or divisions, at any depth. */
+function elementsBesideADivisionIn(
+  { place, folder }: PlacedFolder,
+  placed: readonly PlacedFolder[],
+): readonly Finding[] {
+  const inner = place === 'division' ? elementsAtTheRoot(folder, placed) : [];
+  const directly = new Set(folder.folders.map((name) => `${folder.path}/${name}`));
+  const holdsADivision = placed.some(
+    (each) => each.place === 'division' && directly.has(each.folder.path),
+  );
+  if (inner.length === 0 || !holdsADivision) {
+    return [];
+  }
+  return [
+    {
+      rule: 'foundations-where-an-element-sits',
+      path: folder.path,
+      what: 'holds elements beside a division.',
+      cure: 'A division holds elements or divisions: move each element into a division of its idea.',
     },
   ];
 }

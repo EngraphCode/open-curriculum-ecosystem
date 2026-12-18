@@ -60,7 +60,6 @@ describe('foundations-no-async', () => {
     ['parts', 'a/index.unit.test.ts'],
     ['parts', 'vitest.config.ts'],
     ['top', 'heap/a/index.ts'],
-    ['test-support', 'seeded/index.ts'],
   ])('is on in %s, %s', (folder, file) => {
     expect(reports('async function load() { run(); }', folder, file)).toStrictEqual([REFUSED]);
   });

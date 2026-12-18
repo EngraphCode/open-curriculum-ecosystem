@@ -1,5 +1,6 @@
 import type { TSESLint } from '@typescript-eslint/utils';
 
+import { foundationsElementAddressRule } from './rules/foundations-element-address.js';
 import { foundationsInterfaceNamesRule } from './rules/foundations-interface-names.js';
 import { foundationsNoAccessorRule } from './rules/foundations-no-accessor.js';
 import { foundationsNoAsyncRule } from './rules/foundations-no-async.js';
@@ -18,6 +19,7 @@ import { noThrowStatementRule } from './rules/no-throw-statement.js';
 import { requireObservabilityEmissionRule } from './rules/require-observability-emission.js';
 
 export const oakRuleModules = {
+  'foundations-element-address': foundationsElementAddressRule,
   'foundations-interface-names': foundationsInterfaceNamesRule,
   'foundations-no-accessor': foundationsNoAccessorRule,
   'foundations-no-async': foundationsNoAsyncRule,
