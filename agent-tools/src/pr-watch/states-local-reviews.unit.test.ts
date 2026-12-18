@@ -248,6 +248,10 @@ describe('computePrVerdict over local reviews', () => {
       'a reviewer approves and requests changes at the same time',
       [localReview({ id: 'IC_1', verdict: 'CHANGES REQUESTED' }), localReview({ id: 'IC_2' })],
     ],
+    [
+      'a reviewer approves and requests changes at the same time, the approval read first',
+      [localReview({ id: 'IC_2' }), localReview({ id: 'IC_1', verdict: 'CHANGES REQUESTED' })],
+    ],
   ])('blocks when %s', (_case, reviews) => {
     const verdict = computePrVerdict(unreviewed({ localReviews: locals(reviews) }), SOON);
 
