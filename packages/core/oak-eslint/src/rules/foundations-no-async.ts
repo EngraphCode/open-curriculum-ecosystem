@@ -2,6 +2,9 @@ import { ASTUtils, type TSESTree } from '@typescript-eslint/utils';
 
 import { createMessage, type RuleWithReappraisingMessages } from '../reappraising-message.js';
 
+/** The members through which a promise, or a thing that settles as one, is read. */
+const SETTLING_MEMBERS: ReadonlySet<string> = new Set(['then', 'catch', 'finally']);
+
 /**
  * Refuses what can reject: an async function of any form, `await`, the names
  * `Promise`, `PromiseLike` and `Awaited` wherever they are written, and a member
@@ -11,9 +14,6 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
  * The foundations answer a failure as a value. A rejection is a second way to
  * fail, which no type declares.
  */
-/** The members through which a promise, or a thing that settles as one, is read. */
-const SETTLING_MEMBERS: ReadonlySet<string> = new Set(['then', 'catch', 'finally']);
-
 export const foundationsNoAsyncRule: RuleWithReappraisingMessages<'asyncRefused'> = {
   meta: {
     type: 'problem',

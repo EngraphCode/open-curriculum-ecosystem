@@ -29,6 +29,11 @@ export type { CreateGraphBaseConfigOptions } from './configs/base.js';
 
 export { createFoundationsWorkspaceConfig } from './configs/foundations.js';
 export type { CreateFoundationsWorkspaceConfigOptions } from './configs/foundations.js';
+export { FOUNDATIONS_LAYER_LISTS } from './configs/foundations-layer-lists.js';
+export type {
+  FoundationsLayerListAnswer,
+  FoundationsLayerListCase,
+} from './configs/foundations-layer-lists.js';
 
 export {
   defineConfigArray,

@@ -172,6 +172,19 @@ describe.each(['parts', 'test-support', 'top'])(
   },
 );
 
+describe.each([
+  ['parts', 'a/index.unit.test.ts'],
+  ['top', 'heap/a/index.unit.test.ts'],
+  ['test-support', 'seeded/index.unit.test.ts'],
+])('what comes from outside the language, in a test of %s', (folder, file) => {
+  it.each(['node:fs', 'fs', 'fs/promises', 'node:vm', 'node:child_process', 'node:module'])(
+    'an import of %s is refused',
+    (specifier) => {
+      expect(refusalsOf(folder, file, specifier)).toStrictEqual([FROM_THE_HOST]);
+    },
+  );
+});
+
 describe('an import that is lawful', () => {
   it.each([
     ['top', 'heap/e/index.ts', './part.js'],
@@ -185,6 +198,8 @@ describe('an import that is lawful', () => {
     ['parts', 'a/index.ts', './filesystem.js'],
     ['parts', 'vitest.config.ts', 'node:fs'],
     ['proofs', 'timing/run.ts', 'node:fs'],
+    ['proofs', 'timing/run.unit.test.ts', 'node:fs'],
+    ['test-support', 'seeded/index.unit.test.ts', 'vitest'],
     ['proofs', 'timing/run.ts', 'fs'],
     ['proofs', 'timing/run.ts', '@oaknational/foundations-parts/tree-arithmetic'],
     ['proofs', 'timing/run.ts', '@oaknational/foundations-proofs/whole-domain'],

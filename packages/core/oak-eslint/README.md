@@ -83,10 +83,12 @@ updating all consumers silently breaks their boundary rules.
 
 `createFoundationsWorkspaceConfig({ dir })` is the whole configuration of a workspace of the
 Capability Foundations: `strict` with smaller limits on size and complexity, rules of clarity, four of
-them typed, the forms an import may take, no read of the host in source, and inline configuration turned
-off. It reads `packages/foundations/layers.json`, beside the workspace, to know which package it lints.
-Four rules of this plugin are its own: `foundations-no-async`, `foundations-no-accessor`,
-`foundations-interface-names` and `foundations-no-gate-exemption`. The limits and the rules are in
+them typed, the forms an import may take, no read of the host in source and no Node built-in in a test,
+and inline configuration turned off. It reads `packages/foundations/layers.json`, beside the workspace, to know which package it lints.
+Five rules of this plugin are its own: `foundations-no-async`, `foundations-no-accessor`,
+`foundations-no-declare`, `foundations-interface-names` and `foundations-no-gate-exemption`.
+`FOUNDATIONS_LAYER_LISTS` is the table of lists of layers that every reader of `layers.json`
+is held to, by its tests. The limits and the rules are in
 [`foundations-rules.ts`](src/configs/foundations-rules.ts),
 [`foundations-size-rules.ts`](src/configs/foundations-size-rules.ts),
 [`foundations-clarity-rules.ts`](src/configs/foundations-clarity-rules.ts),

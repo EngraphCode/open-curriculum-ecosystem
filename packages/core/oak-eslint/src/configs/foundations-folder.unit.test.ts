@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { FOUNDATIONS_LAYER_LISTS } from './foundations-layer-lists.js';
 import { foundationsFolder } from './foundations-folder.js';
 
 /** What a folder of the foundations is, by its name and the list of layers. */
@@ -56,4 +57,23 @@ describe('foundationsFolder', () => {
   it('reads a name with a digit and a hyphen', () => {
     expect(foundationsFolder('a-2', '["a-2"]').ok).toBe(true);
   });
+
+  const ANSWERS = {
+    read: { ok: true },
+    'not-json': {
+      ok: false,
+      reason: expect.stringMatching(/^packages\/foundations\/layers\.json is not JSON\. /u),
+    },
+    'not-a-list': {
+      ok: false,
+      reason: expect.stringMatching(/^packages\/foundations\/layers\.json cannot be read\. /u),
+    },
+  } as const;
+
+  it.each(FOUNDATIONS_LAYER_LISTS)(
+    'gives $text the answer every reader gives: $answer',
+    ({ text, answer }) => {
+      expect(foundationsFolder('test-support', text)).toMatchObject(ANSWERS[answer]);
+    },
+  );
 });

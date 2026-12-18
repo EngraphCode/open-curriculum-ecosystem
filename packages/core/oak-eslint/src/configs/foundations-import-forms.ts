@@ -33,6 +33,12 @@ const BUILT_IN =
   'The foundations rest on nothing but the language; what reads a file, a clock or a process is ' +
   'a tool outside them. How: packages/foundations/README.md#nothing-from-the-host';
 
+const BUILT_IN_IN_A_TEST =
+  'foundations-nothing-from-the-host: a test of the foundations imports a Node built-in, which ' +
+  'can read a file, start a process or run text that no import of the element names. Test the ' +
+  'element through its interface with values the test writes. ' +
+  'How: packages/foundations/README.md#nothing-from-the-host';
+
 interface RestrictedPattern {
   readonly regex: string;
   readonly caseSensitive: true;
@@ -64,6 +70,10 @@ const BY_ADDRESS = '^(?:/|#|file:|data:)';
  */
 export function importForms(folder: FoundationsFolder, builtinModules: readonly string[]) {
   const isProofs = folder.kind === 'proofs';
+  const builtIns = (message: string) => ({
+    paths: isProofs ? [] : builtinModules.map((name) => ({ name, message })),
+    patterns: isProofs ? [] : [refused('^node:', message)],
+  });
   const ownPackage = isProofs ? [] : [refused(`^${folder.packageName}(?:/|$)`, OWN_PACKAGE)];
   const inEveryFileButATest = [
     refused(RELATIVE_IN_SOURCE, OUT_OF_ITS_FOLDER),
@@ -74,19 +84,17 @@ export function importForms(folder: FoundationsFolder, builtinModules: readonly 
   return {
     configuration: { patterns: inEveryFileButATest },
     source: {
-      paths: isProofs ? [] : builtinModules.map((name) => ({ name, message: BUILT_IN })),
-      patterns: [
-        ...inEveryFileButATest,
-        ...ownPackage,
-        ...(isProofs ? [] : [refused('^node:', BUILT_IN)]),
-      ],
+      paths: builtIns(BUILT_IN).paths,
+      patterns: [...inEveryFileButATest, ...ownPackage, ...builtIns(BUILT_IN).patterns],
     },
     test: {
+      paths: builtIns(BUILT_IN_IN_A_TEST).paths,
       patterns: [
         ...testRules['no-restricted-imports'][1].patterns,
         refused(RELATIVE_IN_A_TEST, TEST_PAST_THE_INTERFACE),
         refused(BY_ADDRESS, TEST_PAST_THE_INTERFACE),
         ...ownPackage,
+        ...builtIns(BUILT_IN_IN_A_TEST).patterns,
       ],
     },
   };

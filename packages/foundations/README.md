@@ -25,7 +25,7 @@ A validator holds the layers, and the folders inside them. It runs in `pnpm chec
 
 Each layer is one package, in the folder of its name. The package is named `@oaknational/foundations-` and then the layer's name. The last layer in the list is the top layer, and its package is `@oaknational/foundations` alone. A layer has its package from its first element, so a name in the list can stand for a package that is not here yet. One package is here: `parts`, `@oaknational/foundations-parts`, which holds one element, `tree-arithmetic`. [Its README](parts/README.md) says what the element answers and how it is proved.
 
-Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, holds what proves the others. Each arrives with the first thing it holds.
+Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, is where the rules place what proves the others, and no package lists it. Neither is here yet: each arrives with the first thing it holds. The proofs made on a built element, over its whole domain and of its speed, are made by the tool `foundations-proof`, in [`agent-tools/src/foundations-proof/`](../../agent-tools/src/foundations-proof/).
 
 `packages/foundations` holds `layers.json`, this README and its packages, and no other file: a file here would be in no package, so nothing would lint, type-check or mutate it. A tracked `node_modules` here is refused too, because any package could resolve a name from it that its manifest does not list.
 
@@ -46,7 +46,7 @@ An import that goes by a path shows in no manifest, so dependency-cruiser holds 
 - `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
 - `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
 
-The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); and so is a Node built-in in a source file (["Nothing from the host"](#nothing-from-the-host)). Of what a file imports and reads, review holds what no tool can name: that a public face offers only the names its capability's contract states; a refused member read through another name for its object, as in `const O = Object; O.create(...)` or `const m = Math; m.random()`; an object literal of many functions, which the count of an interface's names reads as one name; and `createRequire` in a test, which loads a module no import names.
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); and so is a Node built-in in a source file, and in a test of a layer or of `test-support` (["Nothing from the host"](#nothing-from-the-host)); and a value declared by `declare` (["No value declared without its definition"](#no-value-declared-without-its-definition)). Of what a file imports and reads, review holds what no tool can name: that an element sits in the layer its contract gives; that a public face offers only the names its capability's contract states; a refused name or member reached another way, through another name for its object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a function's `constructor` handed text; and an object literal or a class of many functions, which the count of an interface's names reads as one name.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -60,7 +60,7 @@ Three answers are closed, because each is a way around the layers:
 - a public face that offers a name its capability's contract does not state;
 - an exemption in a rule. The rules have no list of exceptions.
 
-The validator refuses a wrong direction. Two things are for the review of a pull request: that an element sits in the layer its contract gives, and that a public face offers only the names its capability's contract states.
+The validator refuses a wrong direction. What review holds is listed above; first among it, that an element sits in the layer its contract gives.
 
 ## The top layer
 
@@ -205,11 +205,12 @@ A new package also needs one thing outside its folder that the validator does no
 
 ## An import out of its folder
 
-A file of the foundations imports in one of three forms, and the lint refuses every other, as `foundations-import-forms`:
+A file of the foundations imports by a path in one of two forms, and the lint refuses every other path, as `foundations-import-forms`:
 
 - a file of its own folder, as `./name.js`;
-- the interface of a folder directly inside its own, as `./name/index.js`;
-- an element of a lower layer, by the name of its package and the element's subpath.
+- the interface of a folder directly inside its own, as `./name/index.js`.
+
+Everything else is imported by a package's name: an element of a lower layer by its package's name and the element's subpath, and in a test or a tool's configuration a tool the manifest lists. Which names are lawful is held by ["Only what the manifest lists"](#only-what-the-manifest-lists) and, for the layers, by the validator.
 
 So a source file imports no path that climbs out of its folder with `..`, its own folder's `./index.js`, a file inside another folder's interface, or a test file. Nor does it import anything by address: a path from the root, a subpath import that opens with `#`, or a `file:` or `data:` URL. The files at a package's root that configure a tool are held to the same forms. A test imports one file of its folder, `./index.js`, and nothing by address.
 
@@ -217,7 +218,7 @@ When the lint refuses an import, import the interface of the folder that offers 
 
 ## An import of its own package
 
-Within a layer, nothing is more general than anything else. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. `proofs` is held to neither, since it offers nothing.
+Within a layer, nothing is more general than anything else. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. The files at a package's root that configure a tool are not held to it: they are no element, and the validator holds them to the text of `parts`' own. `proofs` is held to the forms of a path and not to this rule, since it offers nothing.
 
 When one element needs another, one of the two belongs to another layer. Ask of each what the most specific thing is that its contract names, and place it by the answer. If both name the same thing, look for a smaller complete unit that both could be built from, and draw it out beneath them.
 
@@ -242,7 +243,13 @@ An answer made from the clock, the locale, chance or anything else the host hold
 - `Math.random`;
 - the members `localeCompare`, `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString`, `toLocaleUpperCase` and `toLocaleLowerCase`.
 
-Tests and the files that configure a tool are not held to it, and nor is `proofs`, which reads a clock to time an element. When the lint refuses one, take the value as a parameter, and let the caller read it.
+A test of a layer or of `test-support` imports no Node built-in either, by its bare name or with `node:`, since one can read a file, start a process or run text that no import of the element names; a test may read the other names above. The files that configure a tool are not held to any of it, and nor is `proofs`. When the lint refuses one, take the value as a parameter, and let the caller read it; in a test, write the values the test needs.
+
+## No value declared without its definition
+
+A declaration by `declare` says that a value exists which the file does not define. `declare const performance: { now(): number }` would let a file read a name the host gives, and the refusal of ["Nothing from the host"](#nothing-from-the-host) would not see it, since the name is then declared in the file. So the lint refuses, as `foundations-no-declare`, in every file of every package, tests and tool configuration among them, `declare` before a `const`, `let`, `var`, `function`, `class`, `enum`, `namespace` or `module`, and `declare global`. A function's overloads, an interface and a type declare no value, and are lawful.
+
+When the lint refuses one, define the value, or take it as a parameter and let the caller hand it in.
 
 ## Nothing that waits
 
@@ -283,7 +290,7 @@ Four rules of the lint read types, and hold a file to what its types say:
 
 A report names the rule and the line. Write the line as the rule asks.
 
-No text is run as a program, in any file of the foundations: `eval`, `new Function` and a string handed to a timer are refused (`no-eval`, `no-new-func`, and `@typescript-eslint/no-implied-eval`, which reads types). Write the code as code.
+In every file of the foundations, `eval`, `new Function` and a string handed to a timer are refused (`no-eval`, `no-new-func`, and `@typescript-eslint/no-implied-eval`, which reads types). Write the code as code. Text handed to a function's `constructor` is for review ("When the gate refuses an import").
 
 ## No comment excuses a line
 
@@ -306,7 +313,7 @@ Every ratio of one time to another comes to one of three verdicts against that l
 - **slower beyond the limit**, where it is above one by more than the limit;
 - **no difference this machine can show**, where it lies within the limit, the limit included.
 
-The scatter of one batch narrows nothing: a ratio within the limit is no difference, however steady the runs were. A criterion whose line, the difference it asks about, lies within the limit cannot be judged on that machine, and the run says so in place of a verdict.
+The scatter of one batch narrows nothing: a ratio within the limit is no difference, however steady the runs were. A criterion whose line, the difference it asks about, lies within the limit cannot be judged on that machine. The tool takes no criterion's line: the builder reports such a criterion as not judged on that machine.
 
 Every batch carries a control, to show that the run can see a difference it should see. The control does more work than the expression by hand and reports its time as though it did not, by an amount derived from the stated uncertainty: twice the limit, so its line always lies beyond it (10% at ±5%). The batch reports the control's planted size, its measured ratio and whether it was seen, which is to say measured slower beyond the limit. A batch whose control was not seen judges nothing, and says so in place of a verdict.
 

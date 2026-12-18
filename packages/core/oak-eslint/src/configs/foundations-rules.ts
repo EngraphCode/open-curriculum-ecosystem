@@ -101,6 +101,7 @@ export function foundationsRuleBlocks(
         ...clarityRules,
         ...NO_COMPILER_COMMENTS,
         '@oaknational/foundations-no-gate-exemption': 'error',
+        '@oaknational/foundations-no-declare': 'error',
         'import-x/no-extraneous-dependencies': listedPackages(true),
         'no-eval': 'error',
         'no-new-func': 'error',
