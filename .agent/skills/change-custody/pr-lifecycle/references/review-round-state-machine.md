@@ -491,13 +491,38 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    for any single reviewer.
    CRITICAL first-round rule: before anyone has reviewed and with no round
    asked of a bot, the EXPECTED reviewer set is empty, and an empty set
-   never settles: the tool reads SILENT-WAIT-NO-REVIEWER and refuses. A
+   never settles on its own: the tool reads SILENT-WAIT-NO-REVIEWER and
+   refuses. A local review settles it: a reviewer run off GitHub leaves its
+   report with `merge-bot pull-request local-review --pr <n> --reviewer
+   <name> --file <report>`, posted as the bot under a fixed head naming the
+   commit HEAD names where the verb runs, the report ending with its one
+   verdict line. Bound to the head, exactly or by content, unedited and
+   not minimised, it reads SETTLE-READY once no review run is live and the
+   runs were read in full: at once, with no quiet window, where no
+   automatic reviewer is configured on the base branch (nothing to wait
+   for); one quiet window after the pull request was last marked ready or
+   went green where one is configured or the configuration could not be
+   read (SETTLING-QUIET-WINDOW until then). A requested person is not
+   waited for, as on every merge. The latest bound local review by each
+   reviewer speaks for it; a reviewer whose latest reads CHANGES REQUESTED
+   reads CHANGES-REQUESTED and refuses, a block that guards against
+   accident, not against the poster. A push unbinds a local review, so a
+   new head is reviewed again, and one of a commit a rewritten history
+   dropped binds nothing. One by the bot that is edited, minimised or
+   misshapen reads UNCLASSIFIED-EVIDENCE until a local review of the head
+   is posted after it by the reviewer its head names (by any reviewer where
+   it names none), and a review on GitHub the reviewer set leaves out
+   is never settled over (request a review, and the pull request merges
+   as reviewed). It shows that the report for the head exists unaltered,
+   not that the reviewer ran. The poster reads the report for anything
+   private before posting; the verb refuses a machine-local path. A
    review is owed where the change's complexity justifies one, and the
    judgement is the merging seat's: for a change simple enough to need
    none, `merge-bot merge --no-review-reason-file <path>` posts the reason
    on the pull request and merges. Checks, threads and draft state hold as
    before, and the tool refuses, saying why, while anything shows a review
-   exists or can have started unseen: a review by another account (a
+   exists or can have started unseen: a local review, bound to the head or
+   not; a review by another account (a
    notice that no review occurred is not one), a review-run listing not
    read in full, or a pull request marked ready or gone green within the
    last quiet window. A bot
@@ -579,8 +604,9 @@ create` on such a branch exits non-zero with "a pull request for branch …
    reviews other than the pull request's own author. It is read from the
    full review harvest and the request history, never from `latestReviews`.
    An initial tip nobody has reviewed and no bot is reviewing has an empty
-   set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready only on the
-   seat's stated reason for no review (`--no-review-reason-file`).
+   set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready on a local
+   review bound to the head, or on the seat's stated reason for no review
+   (`--no-review-reason-file`).
 4. **Round settled; merge-ready.** A round is SETTLED when every expected
    reviewer leg reads SATISFIED, UNOWED or SKIPPED for the current tip (a
    SKIPPED leg ends the round and lets a watch stop, and the door refuses

@@ -19,7 +19,11 @@ export interface PrStateCliInput {
   readonly args: readonly string[];
   readonly stdout?: Pick<NodeJS.WriteStream, 'write'>;
   readonly stderr?: Pick<NodeJS.WriteStream, 'write'>;
-  /** Reading seam (defaults to the real {@link readPrStateReading}). */
+  /**
+   * Reading seam (defaults to the real {@link readPrStateReading}, told no
+   * local-review account: `pr state` has no bot identity, so it reads no
+   * local review, and its evidence says so).
+   */
   readonly readReading?: (input: ReadReadingInput) => PrStateReading;
   /** Clock seam for the time-bound verdict legs (defaults to the real clock). */
   readonly now?: () => string;
@@ -155,7 +159,9 @@ export function runPrStateCli(input: PrStateCliInput): number {
   const stdout = input.stdout ?? process.stdout;
   const stderr = input.stderr ?? process.stderr;
   const read =
-    input.readReading ?? ((readInput: ReadReadingInput) => readPrStateReading(readInput));
+    input.readReading ??
+    ((readInput: ReadReadingInput) =>
+      readPrStateReading({ ...readInput, localReviewAccount: null }));
   const nowIso = (input.now ?? (() => new Date().toISOString()))();
 
   try {

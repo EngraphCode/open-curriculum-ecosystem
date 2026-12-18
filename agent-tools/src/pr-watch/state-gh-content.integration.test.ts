@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { syntheticPatchId, textHasher } from './content-fixture.js';
 import type { GhCommandExecutor } from './gh.js';
+import { localReviewBody } from './local-review-format.js';
 import { readPrStateReading } from './state-gh.js';
 import type { StateViewSeed } from './state-view-fixture.js';
 
@@ -15,6 +16,8 @@ import type { StateViewSeed } from './state-view-fixture.js';
 
 const HEAD = 'f'.repeat(40);
 const BEFORE_SYNC = 'e'.repeat(40);
+/** A head the view names that the commit listing, read separately, does not yet hold. */
+const PUSHED = 'd'.repeat(40);
 const HEAD_PATCH = syntheticPatchId('1');
 const BEFORE_PATCH = syntheticPatchId('2');
 const CODEX = 'chatgpt-codex-connector';
@@ -42,6 +45,7 @@ function page(connection: string, nodes: readonly unknown[]): string {
 const DIFFS = new Map([
   [`repos/acme/widgets/compare/refs/heads/trunk...${HEAD}`, `${HEAD_PATCH}\n`],
   [`repos/acme/widgets/compare/refs/heads/trunk...${BEFORE_SYNC}`, `${BEFORE_PATCH}\n`],
+  [`repos/acme/widgets/compare/refs/heads/trunk...${PUSHED}`, `${HEAD_PATCH}\n`],
 ]);
 
 interface Harvests {
@@ -98,11 +102,16 @@ function github(harvests: Harvests, view: StateViewSeed): GhCommandExecutor {
   };
 }
 
-function reading(harvests: Harvests, view: StateViewSeed = OPEN_VIEW) {
+function reading(
+  harvests: Harvests,
+  view: StateViewSeed = OPEN_VIEW,
+  localReviewAccount: string | null = null,
+) {
   return readPrStateReading({
     target: { number: 7, repo: 'acme/widgets' },
     execFileSync: github(harvests, view),
     patchIdOf: textHasher,
+    localReviewAccount,
   });
 }
 
@@ -127,16 +136,65 @@ describe('readPrStateReading — the content leg', () => {
     const comment = {
       id: 'IC_1',
       url: 'https://github.com/acme/widgets/pull/42#issuecomment-1',
-      author: { login: CODEX },
+      author: { __typename: 'Bot', login: CODEX },
       body: `Codex Review: Didn't find any major issues.\n\n**Reviewed commit:** \`${BEFORE_SYNC.slice(0, 10)}\`\n`,
       createdAt: '2026-07-21T12:10:00Z',
       lastEditedAt: null,
       editor: null,
+      isMinimized: false,
     };
     expect(reading({ reviews: [], comments: [comment] }).content).toMatchObject({
       kind: 'read',
       reviewed: [{ oid: BEFORE_SYNC, content: { kind: 'id', id: BEFORE_PATCH } }],
     });
+  });
+
+  it("reads the commit a local review names, when told the tool's own account", () => {
+    const local = {
+      id: 'IC_9',
+      url: 'https://github.com/acme/widgets/pull/42#issuecomment-9',
+      author: { __typename: 'Bot', login: 'el-graphael' },
+      body: localReviewBody({
+        reviewer: 'code-expert',
+        commit: BEFORE_SYNC,
+        report: '**Verdict**: APPROVED',
+      }),
+      createdAt: '2026-07-21T12:10:00Z',
+      lastEditedAt: null,
+      editor: null,
+      isMinimized: false,
+    };
+    const read = reading({ reviews: [], comments: [local] }, OPEN_VIEW, 'el-graphael');
+
+    expect(read.localReviews.reviews.map((review) => review.commitOid)).toStrictEqual([
+      BEFORE_SYNC,
+    ]);
+    expect(read.content).toMatchObject({
+      kind: 'read',
+      reviewed: [{ oid: BEFORE_SYNC, content: { kind: 'id', id: BEFORE_PATCH } }],
+    });
+  });
+
+  it('reads a local review of the head as of the pull request where the commit listing lacks the head', () => {
+    const local = {
+      id: 'IC_10',
+      url: 'https://github.com/acme/widgets/pull/42#issuecomment-10',
+      author: { __typename: 'Bot', login: 'el-graphael' },
+      body: localReviewBody({
+        reviewer: 'code-expert',
+        commit: PUSHED,
+        report: '**Verdict**: CHANGES REQUESTED',
+      }),
+      createdAt: '2026-07-21T12:10:00Z',
+      lastEditedAt: null,
+      editor: null,
+      isMinimized: false,
+    };
+    const pushed = { ...OPEN_VIEW, headRefOid: PUSHED };
+    const read = reading({ reviews: [], comments: [local] }, pushed, 'el-graphael');
+
+    expect(read.localReviews.reviews.map((review) => review.commitOid)).toStrictEqual([PUSHED]);
+    expect(read.localReviews.dropped).toStrictEqual([]);
   });
 
   it('reads no content for a pull request that is not open', () => {
@@ -161,11 +219,12 @@ describe('readPrStateReading — the rounds asked of each reviewer', () => {
     const trigger = {
       id: 'IC_2',
       url: 'https://github.com/acme/widgets/pull/42#issuecomment-2',
-      author: { login: 'el-graphael' },
+      author: { __typename: 'Bot', login: 'el-graphael' },
       body: '@codex review',
       createdAt: '2026-07-21T12:30:00Z',
       lastEditedAt: null,
       editor: null,
+      isMinimized: false,
     };
     const read = reading({ reviews: [], comments: [trigger], requests });
     expect(read.roundRequests).toHaveLength(3);

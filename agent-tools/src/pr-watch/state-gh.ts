@@ -46,6 +46,12 @@ export interface ReadPrStateOptions {
   readonly execFileSync?: GhCommandExecutor;
   /** Hashes a diff to its patch-id; git's `patch-id` by default. */
   readonly patchIdOf?: PatchIdOf;
+  /**
+   * The merge tool's own account, whose comments are read as local reviews
+   * (`local-reviews.ts`); null when the caller has no bot identity, and then
+   * no local review is read.
+   */
+  readonly localReviewAccount: string | null;
 }
 
 // `mergeable: UNKNOWN` means GitHub has not computed mergeability yet — a
@@ -181,6 +187,7 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
         // The base branch's configuration, from the view the reading composes from.
         reviewConfiguration: readReviewConfigurationLeg({ run, repo, view: confirm }),
         readContent: contentReaderFor({ run, repo, view: confirm, patchIdOf }),
+        localReviewAccount: options.localReviewAccount,
       });
     }
     view = confirm;

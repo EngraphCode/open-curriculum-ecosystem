@@ -55,6 +55,9 @@ const IDENTITY_CONFIG = JSON.stringify({
   repo: 'acme/widgets',
 });
 
+/** The user-home patterns of the repository's machine-local-path policy, as the verb is given them. */
+const MACHINE_LOCAL_PATTERNS = ['/Users/[A-Za-z0-9_-]+', '/home/[A-Za-z0-9_-]+'];
+
 /** GitHub answering nothing: every request is unscripted, which the double reports loudly. */
 const SILENT_GITHUB: GithubScript = () => undefined;
 
@@ -110,6 +113,8 @@ export async function runPullRequest(
     repoRoot: '/srv/repo',
     runGitImpl: () => 'worktree /srv/repo\n',
     branchArgSeams: options.branchArgSeams ?? { refFormatOracle: () => ok(true) },
+    homeDirectory: '/test-home',
+    machineLocalPatternsImpl: () => Promise.resolve(ok(MACHINE_LOCAL_PATTERNS)),
     ...options.overrides,
   });
   return { exit, out: out.join(''), err: errText.join(''), requests: github.requests };

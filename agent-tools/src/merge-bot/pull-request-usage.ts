@@ -37,6 +37,9 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     stderr names it.
   comment --pr <n> --body-file <path>
     Posts the file as an issue comment on the pull request's conversation.
+    Refuses (exit 3) a file that opens with the local review head (its
+    first non-blank line, after any byte-order mark, trimmed): local-review
+    posts a local review.
   reply --pr <n> --comment <id> --body-file <path>
     Posts the file as a reply on the review thread the review comment <id>
     (a positive integer) belongs to.
@@ -54,12 +57,41 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     is printed).
   close --pr <n> --reason-file <path>
     Posts the file as an issue comment, then closes the pull request.
-    Refuses before either write when it is not open.
+    Refuses before either write when it is not open, or when the file
+    opens with the local review head.
+  local-review --pr <n> --reviewer <name> --file <path>
+    Posts a reviewer's report, from a review run off GitHub, as one comment
+    the merge tool reads as a local review leg: a first line "Local review
+    (agent comment)", the reviewer, "**Reviewed commit:**" with the full sha
+    of the commit HEAD names in this checkout (uncommitted changes are not
+    detected: commit what the reviewer read first), then the report whole.
+    Each run posts one comment; the latest by each reviewer speaks. Bound
+    to the head, it settles a pull request no reviewer on GitHub is asked
+    for or reviewing (merge-bot merge): at once where no automatic
+    reviewer is configured on the base branch, otherwise one quiet window
+    after the pull request was last marked ready or went green. A reviewer
+    whose latest bound review is CHANGES REQUESTED blocks the merge; a push
+    unbinds it. The report ENDS with its one verdict line, from column
+    zero: "**Verdict**: APPROVED", "**Verdict**: APPROVED WITH SUGGESTIONS"
+    or "**Verdict**: CHANGES REQUESTED"; a reviewer whose template ends
+    with a Status line is briefed to end with this line instead.
+    --reviewer is a lowercase slug (code-expert). Refuses (exit 3), posting
+    nothing, naming what it found: an empty report; the home directory,
+    the checkout's absolute root or a machine-local path (named by kind);
+    an @ (write a scoped package or a doc tag without the sign); a carriage
+    return, a Unicode line or paragraph separator, a zero-width character
+    or an HTML comment opener; no verdict line last, or a value outside
+    the set; another line with the word "verdict" and a member of the
+    set; a comment that would not read back as a review of HEAD; a pull
+    request that is not open or whose head is not HEAD. What it shows is
+    that a report for the head exists unaltered, posted by the bot, not
+    that the reviewer ran. Before posting, read the report for anything
+    else private: it is posted whole.
   dispatch-workflow --workflow <file-name>
     Dispatches the workflow at .github/workflows/<file-name> on the
     repository's default branch, under a token minted at the
     workflow-dispatch scope (open mints pull-request-work; comment, reply,
-    resolve, ready, request-review and close mint
+    resolve, ready, request-review, close and local-review mint
     pull-request-conversation).
     Refuses (exit 3) a name that is not a plain *.yml or *.yaml basename.
 
