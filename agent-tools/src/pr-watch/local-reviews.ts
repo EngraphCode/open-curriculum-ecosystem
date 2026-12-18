@@ -34,14 +34,17 @@ import type { HarvestedComment } from './state-conversation.js';
  *   request sees;
  * - its head is exactly the fixed form, the reviewer a slug and the commit a
  *   full sha;
- * - its body names exactly one commit, which is one of the pull request's
- *   (the completion comment's own reading, so a report that quotes a second
+ * - its body names exactly one commit, the one its head states (the
+ *   completion comment's own reading, so a report that quotes a second
  *   commit line is refused);
  * - its report ends with its one verdict line from the closed set, and
  *   holds nothing the grammar refuses (`local-review-format.ts`, `verdictOf`).
  *
- * Whether the named commit binds the head, exactly or by content, is the
- * verdict's question (`local-review-verdict.ts`). Pure.
+ * A review whose commit is not among the pull request's is of a commit a
+ * rewritten history dropped: it is read as dropped, which binds nothing, as
+ * a push unbinds any review, and is never a refusal. Whether a commit of the
+ * pull request binds the head, exactly or by content, is the verdict's
+ * question (`local-review-verdict.ts`). Pure.
  *
  * @packageDocumentation
  */
@@ -83,6 +86,8 @@ export interface LocalReviewReading {
   readonly account: string | null;
   readonly reviews: readonly LocalReview[];
   readonly refused: readonly RefusedLocalReview[];
+  /** Reviews of a commit no longer in the pull request: bound to nothing, and still reviews. */
+  readonly dropped: readonly LocalReview[];
 }
 
 /** A comment as the local-review reader needs it. */
@@ -100,7 +105,12 @@ export interface ReadLocalReviewsInput {
 }
 
 /** No local review read: the reading of a reader told no account. */
-export const NO_LOCAL_REVIEWS: LocalReviewReading = { account: null, reviews: [], refused: [] };
+export const NO_LOCAL_REVIEWS: LocalReviewReading = {
+  account: null,
+  reviews: [],
+  refused: [],
+  dropped: [],
+};
 
 const QUOTE_LENGTH = 120;
 
@@ -123,11 +133,17 @@ function headOf(lines: readonly string[]): { reviewer: string; commit: string } 
     : undefined;
 }
 
+/** A review as read, and whether its commit is still one of the pull request's. */
+interface ReadReview {
+  readonly review: LocalReview;
+  readonly inPullRequest: boolean;
+}
+
 /** One candidate by the tool's account: a review, or the precondition it fails. */
 function readOne(
   comment: LocalReviewComment,
   commits: readonly string[],
-): LocalReview | LocalReviewRefusal {
+): ReadReview | LocalReviewRefusal {
   if (comment.lastEdit !== null) {
     return 'edited after it was posted';
   }
@@ -139,7 +155,11 @@ function readOne(
   if (head === undefined) {
     return 'does not carry the fixed head';
   }
-  const resolved = resolveNamedCommit(comment.body, commits);
+  const inPullRequest = commits.includes(head.commit);
+  const resolved = resolveNamedCommit(
+    comment.body,
+    inPullRequest ? commits : [...commits, head.commit],
+  );
   if ('refused' in resolved) {
     return resolved.refused;
   }
@@ -147,13 +167,14 @@ function readOne(
   if ('refused' in verdict) {
     return verdict.refused;
   }
-  return {
+  const review = {
     id: comment.id,
     reviewer: head.reviewer,
     verdict: verdict.verdict,
     commitOid: resolved.commitId,
     reportedAt: comment.createdAt,
   };
+  return { review, inPullRequest };
 }
 
 function refusedOf(
@@ -182,6 +203,7 @@ export function readLocalReviews(input: ReadLocalReviewsInput): LocalReviewReadi
   }
   const reviews: LocalReview[] = [];
   const refused: RefusedLocalReview[] = [];
+  const dropped: LocalReview[] = [];
   for (const comment of input.comments) {
     if (!isLocalReviewCandidate(comment) || !byAccount(comment, account)) {
       continue;
@@ -190,8 +212,8 @@ export function readLocalReviews(input: ReadLocalReviewsInput): LocalReviewReadi
     if (typeof read === 'string') {
       refused.push(refusedOf(comment, read));
     } else {
-      reviews.push(read);
+      (read.inPullRequest ? reviews : dropped).push(read.review);
     }
   }
-  return { account, reviews, refused };
+  return { account, reviews, refused, dropped };
 }

@@ -93,8 +93,9 @@ function reasonFault(text: string): string | undefined {
  *
  * - a reviewer in the expected set: a review exists or a round is asked;
  * - a local review by the merge tool's account (`local-reviews.ts`), bound
- *   to the head or not, or refused: the pull request has been reviewed off
- *   GitHub, so it is never recorded as unreviewed;
+ *   to the head or not, of a commit a rewritten history dropped, or refused:
+ *   the pull request has been reviewed off GitHub, so it is never recorded
+ *   as unreviewed;
  * - a review-run listing not read in full, which cannot show that no review
  *   is running;
  * - a review by another account that the set leaves out (`reviewsByOthers`):
@@ -141,7 +142,8 @@ export function noReviewObstacle(reading: PrStateReading, nowIso: string): strin
 
 /** A local review on the pull request, in words for the refusal. */
 function localReviewObstacle(reading: PrStateReading): string | undefined {
-  const ids = [...reading.localReviews.reviews, ...reading.localReviews.refused].map((r) => r.id);
+  const { reviews, refused, dropped } = reading.localReviews;
+  const ids = [...reviews, ...refused, ...dropped].map((r) => r.id);
   return ids.length === 0
     ? undefined
     : `the pull request carries a local review (${printable(ids.join(', '))}); post one for the head with merge-bot pull-request local-review, and the pull request merges as reviewed`;

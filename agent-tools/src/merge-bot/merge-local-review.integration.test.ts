@@ -60,13 +60,17 @@ function localReview(overrides: Partial<LocalReview> = {}): LocalReview {
  * Green two minutes before the injected clock (09:00Z), inside any quiet
  * window; no reviewer on GitHub; the local reviews given.
  */
-function reviewedLocally(reviews: readonly LocalReview[], author = 'a-person') {
+function reviewedLocally(
+  reviews: readonly LocalReview[],
+  author = 'a-person',
+  dropped: readonly LocalReview[] = [],
+) {
   return settledReading({
     author,
     expectedReviewers: [],
     reviews: [],
     checksGreenAt: '2026-08-06T08:58:00Z',
-    localReviews: { account: 'acme-bot', reviews, refused: [] },
+    localReviews: { account: 'acme-bot', reviews, refused: [], dropped },
   });
 }
 
@@ -117,6 +121,27 @@ describe('runMergeExecution, a merge on a local review', () => {
       value: { kind: 'refused', verdictState: 'SILENT-WAIT-NO-REVIEWER' },
     });
     expect(JSON.stringify(outcome)).toContain('the pull request carries a local review (IC_local)');
+    expect(writes(port.requests)).toStrictEqual([]);
+  });
+
+  it('refuses a reason where the local review names a commit a rewritten history dropped', async () => {
+    const port = github();
+    const dropped = localReview({ id: 'IC_dropped', commitOid: 'e'.repeat(40) });
+
+    const outcome = await runMergeExecution(
+      makeInput(reviewedLocally([], 'a-person', [dropped]), port.fetchImpl, {
+        noReviewReason: 'Records only.',
+        nowIso: '2026-08-06T10:00:00Z',
+      }),
+    );
+
+    expect(outcome).toMatchObject({
+      ok: true,
+      value: { kind: 'refused', verdictState: 'SILENT-WAIT-NO-REVIEWER' },
+    });
+    expect(JSON.stringify(outcome)).toContain(
+      'the pull request carries a local review (IC_dropped)',
+    );
     expect(writes(port.requests)).toStrictEqual([]);
   });
 

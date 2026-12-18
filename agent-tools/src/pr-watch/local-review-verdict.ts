@@ -12,12 +12,14 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  * verdict (`settlement.ts`), so a local review that blocks is never
  * outranked by a settled round.
  *
- * - A local review the reading refused (edited, misshapen, or naming a
- *   commit a rewritten history dropped) is quoted and decides the verdict
- *   as UNCLASSIFIED-EVIDENCE, until a local review that binds the head is
- *   posted after it (after its edit, for an edited one): what the tool's
- *   own account wrote with the head is never read as silence, and a fresh
- *   review of the head is its cure.
+ * - A local review the reading refused (edited, minimised, or misshapen)
+ *   is quoted and decides the verdict as UNCLASSIFIED-EVIDENCE, until a
+ *   local review that binds the head is posted after it (after its edit,
+ *   for an edited one; after its posting, for a minimised one, since GitHub
+ *   gives no time for the hiding): what the tool's own account wrote with
+ *   the head is never read as silence, and a fresh review of the head is
+ *   its cure. A local review of a commit a rewritten history dropped binds
+ *   nothing and decides nothing, as a push unbinds any review.
  * - A local review that binds the head (exactly, or by content) and states
  *   CHANGES REQUESTED blocks the merge as CHANGES-REQUESTED. A push after it
  *   unbinds it, as it unbinds any review.

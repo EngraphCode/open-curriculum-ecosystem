@@ -65,6 +65,7 @@ describe('readLocalReviews', () => {
         },
       ],
       refused: [],
+      dropped: [],
     });
   });
 
@@ -92,11 +93,17 @@ describe('readLocalReviews', () => {
       account: ACCOUNT,
       reviews: [],
       refused: [],
+      dropped: [],
     });
   });
 
   it('reads nothing when it is told no account', () => {
-    expect(read([comment({})], null)).toStrictEqual({ account: null, reviews: [], refused: [] });
+    expect(read([comment({})], null)).toStrictEqual({
+      account: null,
+      reviews: [],
+      refused: [],
+      dropped: [],
+    });
   });
 
   it("does not read the tool's other comments", () => {
@@ -120,6 +127,7 @@ describe('readLocalReviews', () => {
           quote: '**Reviewer:** `code-expert`',
         },
       ],
+      dropped: [],
     });
   });
 
@@ -149,16 +157,24 @@ describe('readLocalReviews', () => {
     ]);
   });
 
-  it('refuses a local review naming a commit that is not in the pull request', () => {
-    const body = localReviewBody({
-      reviewer: 'code-expert',
-      commit: 'c'.repeat(40),
-      report: REPORT,
-    });
+  it('reads a local review naming a commit a rewritten history dropped as dropped, neither bound nor refused', () => {
+    const dropped = 'c'.repeat(40);
+    const body = localReviewBody({ reviewer: 'code-expert', commit: dropped, report: REPORT });
 
-    expect(read([comment({ body })]).refused[0]?.precondition).toBe(
-      'names a commit that is not in the pull request',
-    );
+    expect(read([comment({ body })])).toStrictEqual({
+      account: ACCOUNT,
+      reviews: [],
+      refused: [],
+      dropped: [
+        {
+          id: 'IC_1',
+          reviewer: 'code-expert',
+          verdict: 'APPROVED',
+          commitOid: dropped,
+          reportedAt: '2026-12-18T12:00:00Z',
+        },
+      ],
+    });
   });
 
   it.each([

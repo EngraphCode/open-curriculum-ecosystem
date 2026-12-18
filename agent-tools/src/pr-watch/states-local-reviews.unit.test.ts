@@ -29,8 +29,9 @@ function localReview(overrides: Partial<LocalReview> = {}): LocalReview {
 function locals(
   reviews: readonly LocalReview[],
   refused: LocalReviewReading['refused'] = [],
+  dropped: LocalReviewReading['dropped'] = [],
 ): LocalReviewReading {
-  return { account: 'el-graphael', reviews, refused };
+  return { account: 'el-graphael', reviews, refused, dropped };
 }
 
 /** No reviewer on GitHub: none requested, asked, commenting or reviewing. */
@@ -163,10 +164,7 @@ describe('computePrVerdict over local reviews', () => {
 
   it.each<[string, RefusedLocalReview['precondition']]>([
     ['an edited review', 'edited after it was posted'],
-    [
-      'a review of a commit a rewritten history dropped',
-      'names a commit that is not in the pull request',
-    ],
+    ['a minimised review', 'minimised (hidden) on the pull request'],
   ])('settles on a local review of the head posted after %s', (_case, precondition) => {
     const refused: RefusedLocalReview = {
       id: 'IC_old',
@@ -181,6 +179,19 @@ describe('computePrVerdict over local reviews', () => {
 
     expect(verdict.state).toBe('SETTLE-READY');
   });
+
+  it.each([
+    ['no one on GitHub reviews', unreviewed, 'SILENT-WAIT-NO-REVIEWER'],
+    ['a settled round on GitHub', settledReading, 'SETTLE-READY'],
+  ])(
+    'reads a local review of a commit a rewritten history dropped as unbound, with %s',
+    (_who, base, state) => {
+      const dropped = localReview({ verdict: 'CHANGES REQUESTED', commitOid: 'd'.repeat(40) });
+      const verdict = computePrVerdict(base({ localReviews: locals([], [], [dropped]) }), LATE_NOW);
+
+      expect(verdict.state).toBe(state);
+    },
+  );
 
   it.each<[string, Partial<PrStateReading>, PrVerdict['state']]>([
     [
