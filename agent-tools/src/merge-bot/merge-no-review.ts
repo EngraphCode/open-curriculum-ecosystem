@@ -89,9 +89,12 @@ function reasonFault(text: string): string | undefined {
 /**
  * What stands in the way of merging this pull request with no review, in
  * words for the refusal; undefined when the reading shows no review and
- * none that can have started unseen. Four things stand in the way:
+ * none that can have started unseen. Five things stand in the way:
  *
  * - a reviewer in the expected set: a review exists or a round is asked;
+ * - a local review by the merge tool's account (`local-reviews.ts`), bound
+ *   to the head or not, or refused: the pull request has been reviewed off
+ *   GitHub, so it is never recorded as unreviewed;
  * - a review-run listing not read in full, which cannot show that no review
  *   is running;
  * - a review by another account that the set leaves out (`reviewsByOthers`):
@@ -122,6 +125,10 @@ export function noReviewObstacle(reading: PrStateReading, nowIso: string): strin
   if (expectedReviewers.length > 0) {
     return `a reviewer exists (${printable(expectedReviewers.join(', '))})`;
   }
+  const local = localReviewObstacle(reading);
+  if (local !== undefined) {
+    return local;
+  }
   if (reviewRuns.kind !== 'read' || reviewRuns.truncated === true) {
     return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_INSTEAD}`;
   }
@@ -130,6 +137,14 @@ export function noReviewObstacle(reading: PrStateReading, nowIso: string): strin
     return `the pull request carries a review by another account (${printable([...others].join(', '))}); ${REQUEST_INSTEAD}`;
   }
   return tooSoonObstacle(reading, nowIso);
+}
+
+/** A local review on the pull request, in words for the refusal. */
+function localReviewObstacle(reading: PrStateReading): string | undefined {
+  const ids = [...reading.localReviews.reviews, ...reading.localReviews.refused].map((r) => r.id);
+  return ids.length === 0
+    ? undefined
+    : `the pull request carries a local review (${printable(ids.join(', '))}); post one for the head with merge-bot pull-request local-review, and the pull request merges as reviewed`;
 }
 
 /** Whether one quiet window has not yet passed; an unreadable time (NaN) holds. */
