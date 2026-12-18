@@ -272,13 +272,20 @@ amendment is that placement. `packages/foundations` sits under the existing
   folder, the interface of a folder directly inside it, or an element of a lower
   layer by its package's name; so an import by path out of the tier is refused,
   and so is an import by address and an import of a file's own package. A source
-  file imports no Node built-in and reads nothing of its host: not the clock, the
-  locale, chance or the process. A file imports only what its package's manifest
-  lists, and a source file of a layer only what it lists as a dependency, so a
+  file imports no Node built-in and reads only the language's own names, less
+  those that read the clock, the locale, the collector or shared memory: every
+  name Node gives beyond the language, `import.meta` and `Math.random` are
+  refused. No file of a layer or of `test-support` awaits, names a promise or
+  reads `then`, `catch` or `finally`, and no file of the tier runs text as a
+  program. A file imports only what its package's manifest lists, and a source file of a layer only what it lists as a dependency, so a
   development tool imported from source is refused.
-- Of what a source file of the foundations imports, review holds one thing, which
-  no tool can name: that a public face offers only the names of a lower layer its
-  capability's contract states. Outside the tier, review holds an import through a
+- Of what a file of the foundations imports and reads, review holds what no tool
+  can name: that a public face offers only the names of a lower layer its
+  capability's contract states; a refused member read through another name for
+  its object, as in `const O = Object; O.create(...)` or
+  `const m = Math; m.random()`; an object literal of many functions, which the
+  count of an interface's names reads as one name; and `createRequire` in a
+  test, which loads a module no import names. Outside the tier, review holds an import through a
   `tsconfig` `paths` alias in a consuming workspace; and dependency-cruiser
   cruises the folders the workspace globs open, so a file at the repository's
   root, or in a folder outside them, that reaches into the tier is held by review

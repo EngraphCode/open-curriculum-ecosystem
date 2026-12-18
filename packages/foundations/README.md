@@ -46,7 +46,7 @@ An import that goes by a path shows in no manifest, so dependency-cruiser holds 
 - `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
 - `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
 
-The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); and so is a Node built-in in a source file (["Nothing from the host"](#nothing-from-the-host)). Of what a source file imports, review holds one thing, which no tool can name: that a public face offers only the names its capability's contract states.
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); and so is a Node built-in in a source file (["Nothing from the host"](#nothing-from-the-host)). Of what a file imports and reads, review holds what no tool can name: that a public face offers only the names its capability's contract states; a refused member read through another name for its object, as in `const O = Object; O.create(...)` or `const m = Math; m.random()`; an object literal of many functions, which the count of an interface's names reads as one name; and `createRequire` in a test, which loads a module no import names.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -234,18 +234,19 @@ When the lint refuses one in a source file, the source needs what only tests nee
 
 ## Nothing from the host
 
-An answer made from the clock, the locale, chance or the process is not made from the arguments alone, and no test can hold it still. So a source file of a layer or of `test-support` reads nothing of its host, and the lint refuses, as `foundations-nothing-from-the-host`:
+An answer made from the clock, the locale, chance or anything else the host holds is not made from the arguments alone, and no test can hold it still. So a source file of a layer or of `test-support` reads only the language's own names, less those that read the clock, the locale, the collector or shared memory. The lint refuses, as `foundations-nothing-from-the-host`:
 
 - an import of a Node built-in, by its bare name or with `node:`;
-- the names `Date`, `Intl`, `performance`, `crypto`, `process`, `globalThis` and `global`;
+- every name Node gives a program beyond the language's own, as the `globals` package lists them (`process`, `setTimeout`, `structuredClone`, `URL`, `TextEncoder`, `Temporal` and the rest), and `import.meta`;
+- the language's own `Date`, `Intl`, `globalThis`, `WeakRef`, `FinalizationRegistry`, `Atomics` and `SharedArrayBuffer`;
 - `Math.random`;
 - the members `localeCompare`, `toLocaleString`, `toLocaleDateString`, `toLocaleTimeString`, `toLocaleUpperCase` and `toLocaleLowerCase`.
 
-Tests and the files that configure a tool are not held to it, and nor is `proofs`, which reads a clock to time an element. Take the value as a parameter, and let the caller read it.
+Tests and the files that configure a tool are not held to it, and nor is `proofs`, which reads a clock to time an element. When the lint refuses one, take the value as a parameter, and let the caller read it.
 
 ## Nothing that waits
 
-A failure that a caller can meet is a value, in the return type, so nothing in the foundations rejects. The lint refuses, as `foundations-no-async`, an async function of any form, `await`, `for await` and `await using`, the name `Promise` wherever it is written, and a call of a member named `then`. It holds every file of the layers and of `test-support`, tests and tool configuration among them. `proofs` starts processes, so it may wait for one.
+A failure that a caller can meet is a value, in the return type, so nothing in the foundations rejects. The lint refuses, as `foundations-no-async`, an async function of any form, `await`, `for await` and `await using`, the names `Promise`, `PromiseLike` and `Awaited` wherever they are written, and a member named `then`, `catch` or `finally` wherever it is read. A function that returns a promise under another name is refused by `@typescript-eslint/promise-function-async`, which reads its type. Both hold every file of the layers and of `test-support`, tests and tool configuration among them. `proofs` starts processes, so it may wait for one.
 
 When the lint refuses one of these, write the element as plain synchronous code. What must wait belongs to a tool or a library above the foundations: let it wait there, and hand the element the value.
 
@@ -275,12 +276,14 @@ Moving names to a second file that the interface exports again changes nothing: 
 
 Four rules of the lint read types, and hold a file to what its types say:
 
-- A `switch` over a closed set of names covers every one of them, or has a `default` (`@typescript-eslint/switch-exhaustiveness-check`).
+- A `switch` over a closed set of names has a case for every one of them; a `default` does not stand in for one (`@typescript-eslint/switch-exhaustiveness-check`).
 - A condition is a boolean. A value that may be absent is compared with `undefined` or `null`, so that 0 and the empty string are never taken for absence (`@typescript-eslint/strict-boolean-expressions`).
 - A condition that can only go one way is refused. A read by index may find nothing, and the types say so, so the test for `undefined` after one stays (`@typescript-eslint/no-unnecessary-condition`).
 - A private field that is never written again is `readonly` (`@typescript-eslint/prefer-readonly`).
 
 A report names the rule and the line. Write the line as the rule asks.
+
+No text is run as a program, in any file of the foundations: `eval`, `new Function` and a string handed to a timer are refused (`no-eval`, `no-new-func`, and `@typescript-eslint/no-implied-eval`, which reads types). Write the code as code.
 
 ## No comment excuses a line
 
