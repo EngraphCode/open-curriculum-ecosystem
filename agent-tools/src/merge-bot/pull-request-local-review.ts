@@ -12,6 +12,7 @@ import { printable } from '../pr-watch/printable.js';
 import type { GitCommandResult, GitExecutor } from './git-executor.js';
 import { restJson } from './github-rest.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
+import { machineLocalFault, type MachineLocalPaths } from './local-review-privacy.js';
 import type { Prepared } from './pull-request-prepared.js';
 import { postIssueComment, refused, type Outcome } from './pull-request-github.js';
 import { resolveGitContext } from './push-git.js';
@@ -24,7 +25,8 @@ import type { BotIdentity, BotRepository } from './resolve-identity.js';
  *
  * The commit the comment states is the one HEAD names in the checkout the
  * verb runs in, the commit the reviewer read. Everything that can refuse
- * without GitHub is settled before the mint: the report is not empty, names
+ * without GitHub is settled before the mint: the report is not empty, holds
+ * no machine-local path, names
  * no account (`@` is live on GitHub, and a review bot's trigger phrase asks
  * it for a round), ends with its one verdict line from the closed set by
  * the reading's own grammar (`verdictOf`), and the
@@ -34,9 +36,11 @@ import type { BotIdentity, BotRepository } from './resolve-identity.js';
  * the pull request and refuses, posting nothing, when it is not open or its
  * head is not that commit.
  *
- * What the poster owes and no program checks: the report is read for
- * anything private to another repository before it is posted, since it
- * goes on the pull request whole.
+ * The report goes on the pull request whole, so reading it for anything
+ * private before it is posted is the poster's duty. The verb refuses the
+ * one class of it a program can see: a machine-local path (the home
+ * directory, the checkout's absolute root, or a path the repository's
+ * machine-local-path policy names; `local-review-privacy.ts`).
  */
 
 /** What the verb needs: the pull request, the reviewer, the report's path and text, and HEAD. */
@@ -86,10 +90,20 @@ function headOf(read: GitCommandResult): Result<string, string> {
 }
 
 /** The comment's body, or the refusal naming what the report lacks. */
-function composeLocalReview(request: LocalReviewRequest, commit: string): Result<string, string> {
+function composeLocalReview(
+  request: LocalReviewRequest,
+  commit: string,
+  paths: MachineLocalPaths,
+): Result<string, string> {
   const path = `--file ${printable(request.file)}`;
   if (request.report.trim() === '') {
     return err(`${path} is empty; the report is posted whole, so nothing would be posted`);
+  }
+  const machineLocal = machineLocalFault(request.report, paths);
+  if (machineLocal !== undefined) {
+    return err(
+      `${path} contains ${machineLocal}: the report is posted whole on the pull request; write a path relative to the checkout, or ~ for the home directory`,
+    );
   }
   if (request.report.includes('@')) {
     return err(
@@ -177,19 +191,21 @@ async function postLocalReview(
  * composed; the write then reads the pull request and posts.
  *
  * @param request - The pull request, the reviewer, and the report as read.
- * @param identity - The bot, whose repository the pull request is in.
+ * @param context - The bot, whose repository the pull request is in, and the
+ *   machine-local paths the report may not contain (`local-review-privacy.ts`).
  * @param headCommit - git's answer naming HEAD's commit.
  */
 export async function localReviewPrepared(
   request: LocalReviewRequest,
-  identity: BotIdentity,
+  context: { readonly identity: BotIdentity; readonly paths: MachineLocalPaths },
   headCommit: HeadCommitRead,
 ): Promise<Prepared> {
+  const { identity, paths } = context;
   const commit = headOf(await headCommit());
   if (!commit.ok) {
     return { kind: 'failed', exit: 1, message: commit.error };
   }
-  const body = composeLocalReview(request, commit.value);
+  const body = composeLocalReview(request, commit.value, paths);
   if (!body.ok) {
     return { kind: 'refused', reason: body.error };
   }

@@ -1,3 +1,4 @@
+import type { Result } from '@oaknational/result';
 import { typeSafeHasOwn } from '@oaknational/type-helpers';
 
 import type { BranchArgSeams } from './branch-arg.js';
@@ -13,6 +14,7 @@ import {
   replyToReviewComment,
 } from './pull-request-github.js';
 import { resolveCloneStatements, type CloneStatements } from './clone-statements.js';
+import type { MachineLocalPaths } from './local-review-privacy.js';
 import { openLabelledPullRequest } from './pull-request-open-labels.js';
 import {
   headCommitIn,
@@ -62,6 +64,8 @@ export interface PullRequestActionInput {
   readonly branchArgSeams?: BranchArgSeams;
   /** The `local-review` verb's read of HEAD's commit; defaults to the git binary in the working directory. */
   readonly headCommit?: HeadCommitRead;
+  /** The `local-review` verb's machine-local paths, read when it runs (`local-review-machine.ts`). */
+  readonly machineLocalPaths: () => Promise<Result<MachineLocalPaths, Error>>;
   readonly stdout: Pick<NodeJS.WriteStream, 'write'>;
   readonly stderr: Pick<NodeJS.WriteStream, 'write'>;
 }
@@ -142,6 +146,28 @@ async function bodiedPrepared(
   return { kind: 'ready', identity, write };
 }
 
+/** The `local-review` verb's report and machine-local paths read, then prepared. */
+async function localReviewFrom(
+  request: Extract<PullRequestRequest, { verb: 'local-review' }>,
+  identity: BotIdentity,
+  input: PullRequestActionInput,
+): Promise<Prepared> {
+  const report = await readBody(request.file, input.readFileImpl);
+  if (!report.ok) {
+    return { kind: 'failed', exit: 1, message: report.error.message };
+  }
+  const paths = await input.machineLocalPaths();
+  if (!paths.ok) {
+    return { kind: 'failed', exit: 1, message: paths.error.message };
+  }
+  const headCommit = input.headCommit ?? headCommitIn({}, process.cwd());
+  return localReviewPrepared(
+    { ...request, report: report.value },
+    { identity, paths: paths.value },
+    headCommit,
+  );
+}
+
 /** Identity and the verb's own precondition — all of it BEFORE the mint. */
 async function prepare(
   request: PullRequestRequest,
@@ -158,14 +184,7 @@ async function prepare(
     return { kind: 'ready', identity: identity.value, write: bareWrite(request, identity.value) };
   }
   if (request.verb === 'local-review') {
-    const report = await readBody(request.file, input.readFileImpl);
-    return report.ok
-      ? localReviewPrepared(
-          { ...request, report: report.value },
-          identity.value,
-          input.headCommit ?? headCommitIn({}, process.cwd()),
-        )
-      : { kind: 'failed', exit: 1, message: report.error.message };
+    return localReviewFrom(request, identity.value, input);
   }
   return bodiedPrepared(request, identity.value, input);
 }

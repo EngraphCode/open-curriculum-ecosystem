@@ -11,6 +11,7 @@ import { MINT_TOKEN_USAGE, runMintTokenAction } from './mint-token-cli.js';
 import { PULL_REQUEST_USAGE } from './pull-request-usage.js';
 import { runPullRequestAction, type PullRequestActionInput } from './pull-request-cli.js';
 import { headCommitIn } from './pull-request-local-review.js';
+import { machineLocalPathsFor, type MachineLocalSeams } from './local-review-machine.js';
 import { PUSH_USAGE } from './push-args.js';
 import { runPushAction, type PushActionInput } from './push-cli.js';
 import { RETIRE_USAGE } from './retire-args.js';
@@ -103,6 +104,9 @@ export interface MergeBotCliInput {
   readonly retireGitPort?: RetireGitPort;
   /** Push, retire and pull-request seam: the `--branch` check's oracle. */
   readonly branchArgSeams?: BranchArgSeams;
+  /** The `local-review` verb's machine-local paths: the home directory and the policy's patterns. */
+  readonly homeDirectory?: string;
+  readonly machineLocalPatternsImpl?: NonNullable<MachineLocalSeams['machineLocalPatternsImpl']>;
 }
 
 const USAGE = `${MINT_TOKEN_USAGE}
@@ -192,6 +196,10 @@ function pullRequestActionInputFrom(input: MergeBotCliInput): PullRequestActionI
     readFileImpl: input.readFileImpl,
     branchArgSeams: input.branchArgSeams,
     headCommit: headCommitIn(input, input.repoRoot ?? process.cwd()),
+    machineLocalPaths: machineLocalPathsFor({
+      ...input,
+      checkoutRoot: input.repoRoot ?? process.cwd(),
+    }),
     stdout: input.stdout,
     stderr: input.stderr,
   };

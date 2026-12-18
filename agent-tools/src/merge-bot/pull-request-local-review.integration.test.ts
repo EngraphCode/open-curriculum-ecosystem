@@ -129,6 +129,12 @@ describe('merge-bot pull-request local-review', () => {
     ['contains a carriage return', REPORT.replaceAll('\n', '\r\n')],
     ['would not read back as a review', `**Reviewed commit:** \`${'d'.repeat(40)}\`\n${REPORT}`],
     ['is empty', '  \n'],
+    ['contains the home directory', `See /test-home/notes.md.\n\n${REPORT}`],
+    ["contains the checkout's absolute root", `See /srv/repo/src/a.ts.\n\n${REPORT}`],
+    [
+      'contains a user-home or machine-temp path',
+      `See ${['', 'home', 'someone'].join('/')}/a.ts.\n\n${REPORT}`,
+    ],
   ])('refuses a report that %s before the mint, posting nothing', async (refusal, report) => {
     const result = await run({ report, mint: MINT_UNREACHED });
 
@@ -136,6 +142,15 @@ describe('merge-bot pull-request local-review', () => {
     expect(JSON.parse(result.out)).toMatchObject({ kind: 'refused' });
     expect(result.err).toContain(refusal);
     expect(result.requests).toStrictEqual([]);
+  });
+
+  it('names the kind of a machine-local path in a report, and not the path', async () => {
+    const result = await run({
+      report: `See /test-home/notes.md.\n\n${REPORT}`,
+      mint: MINT_UNREACHED,
+    });
+
+    expect(result.err).not.toContain('/test-home');
   });
 
   it.each([
