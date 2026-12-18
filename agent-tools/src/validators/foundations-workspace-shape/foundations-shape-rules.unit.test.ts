@@ -166,32 +166,45 @@ describe('checkShape, with the limits the validator holds the foundations to', (
 });
 
 describe('checkShape, how far down a folder goes', () => {
-  it.each(['lower/a', 'upper/capability/a'])(
-    'passes an element at %s with a part, and refuses a folder in the part, once',
+  it.each(['lower/a', 'lower/d/a', 'upper/capability/a'])(
+    'passes an element at %s whose parts hold parts, to any depth',
     (element) => {
-      const lawful = [...unit(element), ...unit(`${element}/p`)];
-      expect(refused(...lawful)).toStrictEqual([]);
-      expect(check(...lawful, ...unit(`${element}/p/q`), `${element}/p/q/r/a.md`)).toStrictEqual([
-        {
-          rule: LIMIT,
-          path: `packages/foundations/${element}/p/q`,
-          what: 'is a folder below the one level of parts an element has.',
-          cure: 'A part that needs parts of its own has an interface worth declaring: make it an element.',
-        },
+      const parts = ['p', 'p/q', 'p/q/r', 'p/s'].flatMap((part) => unit(`${element}/${part}`));
+      expect(refused(...unit(element), ...parts)).toStrictEqual([]);
+    },
+  );
+
+  it.each(['lower/a', 'upper/capability/a'])(
+    'refuses a part of an element at %s, at any depth, with no interface or no test',
+    (element) => {
+      const parts = ['p', 'p/q'].flatMap((part) => unit(`${element}/${part}`));
+      const deep = `${element}/p/q/r`;
+      expect(refused(...unit(element), ...parts, `${deep}/a.ts`)).toStrictEqual([
+        `./${deep} ${INTERFACE}: holds no index.ts.`,
+        `./${deep} ${INTERFACE}: holds no test file.`,
       ]);
     },
   );
 
-  it('refuses a division inside a division, once', () => {
-    expect(check(...unit('lower/d/e/a'))).toStrictEqual([
-      {
-        rule: LIMIT,
-        path: 'packages/foundations/lower/d/e',
-        what: 'is a division inside a division.',
-        cure: 'A package is divided once, and a division holds elements. Move the folders up, each to the division of its idea.',
-      },
-    ]);
-  });
+  it.each(['lower/d/e', 'lower/d/e/f', 'upper/capability/d', 'upper/capability/d/e'])(
+    'passes a division in a division, its elements at %s',
+    (division) => {
+      expect(refused(...unit(`${division}/a`), ...unit(`${division}/b`))).toStrictEqual([]);
+    },
+  );
+
+  it.each(['lower/d', 'upper/capability'])(
+    'refuses %s, which holds elements beside a division, and passes each alone',
+    (division) => {
+      const beside = [...unit(`${division}/a`), ...unit(`${division}/b`)];
+      const divided = [...unit(`${division}/e/a`), ...unit(`${division}/e/b`)];
+      expect(refused(...beside)).toStrictEqual([]);
+      expect(refused(...divided)).toStrictEqual([]);
+      expect(refused(...beside, ...divided)).toStrictEqual([
+        `./${division} ${PLACE}: holds elements beside a division.`,
+      ]);
+    },
+  );
 
   it.each([
     { layer: 'lower', file: 'README.md' },
@@ -398,14 +411,14 @@ describe('checkShape, the root of a package over its limit', () => {
     ]);
   });
 
-  it('caps the capabilities of the top layer, which are divided once', () => {
+  it('caps the capabilities of the top layer', () => {
     const faces = ['a', 'b', 'c', 'd'].flatMap((name) => unit(`upper/${name}/face`));
     expect(check(...faces)).toStrictEqual([
       {
         rule: LIMIT,
         path: 'packages/foundations/upper',
         what: 'holds 4 folders; the limit is 3.',
-        cure: 'The top layer holds seven capabilities at most, each a folder of public faces, and a capability is not divided again. Offer the face from a capability there is.',
+        cure: 'The top layer holds seven capabilities at most, each a folder of public faces. Offer the face from a capability there is.',
       },
     ]);
   });

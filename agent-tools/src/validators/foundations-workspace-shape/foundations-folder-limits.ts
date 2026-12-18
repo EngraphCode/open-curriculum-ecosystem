@@ -53,10 +53,10 @@ const LAYERS_CAPPED =
   'The foundations hold seven packages at most: their layers and proofs, so six layers at ' +
   'most. A package cannot be nested to make room. Build the work in a layer there is.';
 
-/** The top layer is divided once, into capabilities, so the count is a cap. */
+/** Each folder at the top layer's root is a capability, so the count is a cap. */
 const CAPABILITIES_CAPPED =
-  'The top layer holds seven capabilities at most, each a folder of public faces, and a ' +
-  'capability is not divided again. Offer the face from a capability there is.';
+  'The top layer holds seven capabilities at most, each a folder of public faces. Offer the ' +
+  'face from a capability there is.';
 
 /**
  * Judge what one folder holds directly. At a package's root the files are

@@ -97,7 +97,7 @@ A folder holds at most five TypeScript files, seven files of any kind, and seven
 
 The root of a package is full from its birth. It holds `package.json`, `README.md`, `eslint.config.ts`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts` and `stryker.config.json`, and no other file: the validator judges the files at a package's root by these names. What else a tool needs goes in `package.json`, as the options of `tsup` do, and everything else belongs in a folder. A package's root holds seven folders at most, as any folder does.
 
-Two counts are caps, because the folder they count cannot be divided. `packages/foundations` holds seven packages at most, `proofs` among them, so the foundations have six layers at most: a package is never nested. The top layer holds seven capabilities at most, because a capability is not divided again. Work beyond either cap is built in a layer, or offered by a capability, there is.
+Two counts are caps. `packages/foundations` holds seven packages at most, `proofs` among them, so the foundations have six layers at most: a package is never nested. The top layer holds seven capabilities at most, and each folder at its root is a capability. Work beyond either cap is built in a layer, or offered by a capability, there is.
 
 Any other folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
 
@@ -115,9 +115,9 @@ an-element/
     index.unit.test.ts
 ```
 
-Nothing that imports the element changes, because its `index.ts` goes on offering the same names. A part holds files and no folder: a part that needs parts of its own has an interface worth declaring, so it is an element.
+Nothing that imports the element changes, because its `index.ts` goes on offering the same names. A part holds files, and parts of its own where its ideas part again, at any depth; every part has its `index.ts` and its test.
 
-**A layer is divided into folders of elements.** Such a folder is a division, and holds elements and no file of its own. A layer holds seven elements at its root. The eighth brings the first division: every element moves into a folder named for the idea it shares with the others there.
+**A layer is divided into folders of elements.** Such a folder is a division. It holds elements, or divisions where its ideas part again, at any depth, and no file of its own. A layer holds seven elements at its root. The eighth brings the first division: every element moves into a folder named for the idea it shares with the others there.
 
 ```text
 a-layer/
@@ -132,7 +132,7 @@ The package's `exports` then names each element under its division, `./answers/a
 
 ## One interface a folder
 
-An element is a folder that offers one thing. It sits at the root of its package, or one folder down where the package is divided, and it may be divided into parts, each a folder of its own. Every element and every part has exactly one interface file, `index.ts`, and beside it at least one test file, whose name ends `.test.ts`.
+An element is a folder that offers one thing. It sits at the root of its package, or in a division where the package is divided, and it may be divided into parts, each a folder of its own. Every element and every part has exactly one interface file, `index.ts`, and beside it at least one test file, whose name ends `.test.ts`.
 
 The interface declares what the folder offers, or offers by name what the folder's other files and its parts declare. Whatever is outside the folder imports the interface and no other file of it, so what is inside can change freely.
 
@@ -159,9 +159,9 @@ Everything is written in TypeScript. A JavaScript file is refused, because no ty
 
 ## Where an element sits
 
-In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it. The folder of a capability holds faces and no file of its own.
+In the top layer, a public face sits in the folder of the capability it is the face of, and never at the package's root. Its specifier is then `@oaknational/foundations/<capability>/<face>` from its birth, and no later face changes it. The folder of a capability holds faces, or divisions of them, and no file of its own.
 
-In every other package that holds elements, they all sit at the root, or they all sit in divisions. A package with some of each has two ways to look for an element. When a layer is first divided, every element moves ("A folder at its limit", above).
+In every other package that holds elements, they all sit at the root, or they all sit in divisions. A package with some of each has two ways to look for an element. So it is with a division, at any depth: it holds elements, or it holds divisions, and the validator refuses one that holds both. When a layer is first divided, every element moves ("A folder at its limit", above).
 
 The name of an element, and of the folder that holds it, is part of the specifier an importer writes. So it is lower-case letters, digits and hyphens, and opens with a letter, as a layer's is.
 
