@@ -2,7 +2,7 @@ import { sanitiseTerminalLine } from '../core/terminal-output.js';
 import { resolveNamedCommit, type CommitRefusal } from './completion-reports.js';
 import {
   commitNamedBy,
-  LOCAL_REVIEW_HEAD,
+  opensAsLocalReview,
   reviewerNamedBy,
   verdictOf,
   type ReviewVerdict,
@@ -114,10 +114,6 @@ export const NO_LOCAL_REVIEWS: LocalReviewReading = {
 
 const QUOTE_LENGTH = 120;
 
-function isLocalReviewCandidate(comment: LocalReviewComment): boolean {
-  return comment.body.split('\n')[0] === LOCAL_REVIEW_HEAD;
-}
-
 function byAccount(comment: LocalReviewComment, account: string): boolean {
   return comment.authorIsBot && accountOf(comment.author) === accountOf(account);
 }
@@ -205,7 +201,7 @@ export function readLocalReviews(input: ReadLocalReviewsInput): LocalReviewReadi
   const refused: RefusedLocalReview[] = [];
   const dropped: LocalReview[] = [];
   for (const comment of input.comments) {
-    if (!isLocalReviewCandidate(comment) || !byAccount(comment, account)) {
+    if (!opensAsLocalReview(comment.body) || !byAccount(comment, account)) {
       continue;
     }
     const read = readOne(comment, input.commits);

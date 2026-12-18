@@ -1,13 +1,10 @@
-import { readFile } from 'node:fs/promises';
-
-import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeHasOwn } from '@oaknational/type-helpers';
 
 import type { BranchArgSeams } from './branch-arg.js';
 import { realFetch } from './github-fetch.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
-import { printable } from '../pr-watch/printable.js';
 import { parsePullRequestArgs } from './pull-request-args.js';
+import { bodyRefusal, readBody } from './pull-request-body.js';
 import { bareWrite, isBareRequest } from './pull-request-bare-writes.js';
 import { dispatchWorkflow, workflowFile } from './pull-request-dispatch.js';
 import {
@@ -45,7 +42,8 @@ import type { TokenScopeName } from './token-scopes.js';
  * map: 0 done, 1 operational failure, 2 usage, 3 typed refusal.
  *
  * Everything that can refuse without GitHub is settled BEFORE the mint — the
- * identity, the body file and its emptiness, the workflow file's shape — so
+ * identity, the body file and what refuses it (`pull-request-body.ts`), the
+ * workflow file's shape — so
  * a refusal never mints a token it will not use. One token, minted at the
  * scope the verb needs and no wider, then carries the one verb's calls and
  * is dropped with the process.
@@ -84,24 +82,6 @@ function asksForHelp(rest: readonly string[]): boolean {
   );
 }
 
-/** The file a request sends, read whole; a failure names the path. */
-async function readBody(
-  path: string,
-  readFileImpl: PullRequestActionInput['readFileImpl'],
-): Promise<Result<string, Error>> {
-  const read = readFileImpl ?? ((file: string) => readFile(file, 'utf8'));
-  try {
-    return ok(await read(path));
-  } catch (error) {
-    return err(
-      new Error(
-        `cannot read ${printable(path)}: ${error instanceof Error ? error.message : String(error)}`,
-        { cause: error },
-      ),
-    );
-  }
-}
-
 /** The write for a verb that sends a body, the body read and non-empty. */
 function bodiedWrite(
   request: BodiedRequest,
@@ -135,7 +115,7 @@ function dispatchPrepared(workflow: string, identity: BotIdentity): Prepared {
     : { kind: 'refused', reason: file.error.message };
 }
 
-/** The body file read and non-empty, for a verb that sends one. */
+/** The body file read and sendable (`pull-request-body.ts`), for a verb that sends one. */
 async function bodiedPrepared(
   request: BodiedRequest,
   identity: BotIdentity,
@@ -149,11 +129,10 @@ async function bodiedPrepared(
   if (!body.ok) {
     return { kind: 'failed', exit: 1, message: body.error.message };
   }
-  if (body.value.trim() === '') {
-    return {
-      kind: 'refused',
-      reason: `${file.flag} ${printable(file.path)} is empty; the file is sent verbatim, so nothing would be posted`,
-    };
+  const conversationComment = request.verb === 'comment' || request.verb === 'close';
+  const refusal = bodyRefusal(file, body.value, conversationComment);
+  if (refusal !== undefined) {
+    return { kind: 'refused', reason: refusal };
   }
   const clone = resolveCloneStatements(input.identityInput);
   if (!clone.ok) {

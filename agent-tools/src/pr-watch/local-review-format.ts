@@ -36,6 +36,11 @@ import { REVIEWED_COMMIT_LABEL } from './completion-reports.js';
 /** The comment's first line, exactly. */
 export const LOCAL_REVIEW_HEAD = '**Local review (agent comment)**';
 
+/** Whether a body opens as a local review: its first line is the head, exactly. */
+export function opensAsLocalReview(body: string): boolean {
+  return body.split('\n')[0] === LOCAL_REVIEW_HEAD;
+}
+
 /**
  * The closed set of a reviewer's verdicts, as the estate's code reviewer
  * states them. Only {@link BLOCKING_VERDICT} holds a merge.

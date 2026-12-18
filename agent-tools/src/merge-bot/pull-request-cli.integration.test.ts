@@ -119,6 +119,25 @@ describe('merge-bot pull-request, front door', () => {
     expect(run.requests).toHaveLength(0);
   });
 
+  it.each([
+    { args: COMMENT, flag: '--body-file' },
+    { args: ['close', '--pr', '42', '--reason-file', BODY_FILE], flag: '--reason-file' },
+  ])(
+    'refuses a $flag that opens as a local review with exit 3, minting nothing, naming the verb to use',
+    async ({ args, flag }) => {
+      const run = await runPullRequest([...args, '--json'], {
+        mint: MINT_UNREACHED,
+        files: { [BODY_FILE]: '**Local review (agent comment)**\n\nNo findings.\n' },
+      });
+
+      expect(run.exit).toBe(3);
+      expect(JSON.parse(run.out)).toMatchObject({ kind: 'refused' });
+      expect(run.out).toContain(`${flag} ${BODY_FILE} opens with the local review head`);
+      expect(run.out).toContain('merge-bot pull-request local-review');
+      expect(run.requests).toHaveLength(0);
+    },
+  );
+
   it('comments as the bot: mints once, carries the minted token, sends the file verbatim', async () => {
     const run = await runPullRequest(COMMENT, { script: CONVERSATION_SCRIPT });
 
