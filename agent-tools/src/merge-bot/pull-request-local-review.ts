@@ -24,7 +24,8 @@ import type { BotIdentity, BotRepository } from './resolve-identity.js';
  * a local review leg (`pr-watch/local-review-format.ts`).
  *
  * The commit the comment states is the one HEAD names in the checkout the
- * verb runs in, the commit the reviewer read. Everything that can refuse
+ * verb runs in; uncommitted changes in the working tree are not detected,
+ * so what the reviewer read is committed first. Everything that can refuse
  * without GitHub is settled before the mint: the report is not empty, holds
  * no machine-local path, names
  * no account (`@` is live on GitHub, and a review bot's trigger phrase asks

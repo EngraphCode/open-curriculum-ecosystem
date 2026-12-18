@@ -41,8 +41,8 @@ import type { HarvestedComment } from './state-conversation.js';
  *   holds nothing the grammar refuses (`local-review-format.ts`, `verdictOf`).
  *
  * A review whose commit is not among the pull request's is of a commit a
- * rewritten history dropped: it is read as dropped, which binds nothing, as
- * a push unbinds any review, and is never a refusal. Whether a commit of the
+ * rewritten history dropped: it is read as dropped, and binds nothing, as
+ * a push unbinds any review. Whether a commit of the
  * pull request binds the head, exactly or by content, is the verdict's
  * question (`local-review-verdict.ts`). Pure.
  *

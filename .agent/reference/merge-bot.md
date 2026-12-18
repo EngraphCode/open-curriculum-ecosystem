@@ -231,8 +231,8 @@ permissions investigation.
 `pull-request-work` is wider than PR create/edit needs: only merge, push and
 update-branch need `contents`/`workflows`. The conversation writes (comments,
 review replies, thread resolution, the ready mark, the close, a local
-review) are `pull-request-conversation`, `pull_requests: write` alone, since 2026-10-29:
-the MCP-391 split, made at the review of `merge-bot pull-request` and proved
+review) are `pull-request-conversation`, `pull_requests: write` alone,
+since 2026-10-29: the MCP-391 split, made at the review of `merge-bot pull-request` and proved
 on that command's own pull request, the GraphQL mutations included. Read
 `pull-request-work` as honest for the span as named.
 

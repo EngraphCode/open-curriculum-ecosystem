@@ -83,9 +83,9 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   comment on a line among them (a notice that no review occurred is not
   one); and a pull request marked ready, or gone green, within the last
   ${QUIET_WINDOW_MS / 60_000} minutes, since an automatic reviewer starts on such an
-  event and shows nothing until it reports. Another account's draft and a comment
-  saying a review is under way cannot be seen and do not hold the merge.
-  The text is posted verbatim, so a
+  event and shows nothing until it reports. Another account's draft and a
+  comment saying a review is under way cannot be seen and do not hold the
+  merge. The text is posted verbatim, so a
   reason containing an @ refuses (an @name notifies a person or asks a
   review bot for a round). A second attempt posts the reason again. A
   review can still arrive between the reading and the merge call, as on
