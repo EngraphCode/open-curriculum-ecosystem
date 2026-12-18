@@ -1,5 +1,5 @@
 /**
- * The machine a timing run is made on, and what may be done with two runs.
+ * What a timing run is given, what it writes, and what may be done with two runs.
  *
  * Every run names its machine and carries that machine's systematic
  * uncertainty, an estimate the run is given and never defaults. Figures from
@@ -8,6 +8,9 @@
  */
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
+
+import { ARMS } from './judgement.js';
+import type { Judgement, Verdict } from './judgement.js';
 
 /** The machine a run was made on: the name and the estimate it was given, and what it read of the host. */
 export interface Machine {
@@ -21,29 +24,71 @@ export interface Machine {
   readonly memoryBytes: number;
 }
 
-/** One batch of a run, as far as a comparison reads it. */
-interface RunBatch {
-  readonly subject: string;
-  readonly mode: string;
-  readonly ratio: number;
-  readonly verdict: string;
+/** What a timing run's first line says: what was run, at which commit, with which Node, on which machine. */
+export interface RunHeader {
+  readonly command: readonly string[];
+  readonly commit: string;
+  readonly uncommittedChanges: boolean;
+  readonly node: string;
+  readonly machine: Machine;
 }
 
-/** A timing run, as far as a comparison reads it. */
+/** What a batch came to: a verdict, or why it judged nothing. */
+type Outcome =
+  | { readonly judged: true; readonly verdict: Verdict }
+  | { readonly judged: false; readonly reason: string };
+
+/** A batch's ratio, and what it came to. */
+type BatchFigures = { readonly ratio: number } & Outcome;
+
+/** One batch of a run, as a comparison reads it. */
+export type RunBatch = BatchKey & BatchFigures;
+
+/** A timing run, as a comparison reads it. */
 export interface Run {
-  readonly machine: Machine;
+  readonly header: RunHeader;
   readonly batches: readonly RunBatch[];
 }
 
-/** One batch of two runs of one machine, side by side. */
-export interface ComparedBatch {
+/** Which batch: its subject and the way Node was run. */
+interface BatchKey {
   readonly subject: string;
   readonly mode: string;
-  readonly first: Pick<RunBatch, 'ratio' | 'verdict'>;
-  readonly second: Pick<RunBatch, 'ratio' | 'verdict'>;
+}
+
+/** One batch of two runs of one machine, side by side. */
+interface ComparedBatch extends BatchKey {
+  readonly first: BatchFigures;
+  readonly second: BatchFigures;
+}
+
+/** Two runs of one machine set side by side, with what each holds that the other does not. */
+interface Comparison {
+  readonly first: RunHeader;
+  readonly second: RunHeader;
+  readonly paired: readonly ComparedBatch[];
+  readonly onlyInFirst: readonly BatchKey[];
+  readonly onlyInSecond: readonly BatchKey[];
+}
+
+/** What a timing run is told: its machine, that machine's uncertainty, and the processes of each side. */
+interface TimingTerms {
+  readonly machine: string;
+  readonly uncertainty: number;
+  readonly processes: number;
+}
+
+/** What the command line gives a timing run, as text. */
+interface GivenTerms {
+  readonly machine: string | undefined;
+  readonly uncertainty: string | undefined;
+  readonly processes: string | undefined;
 }
 
 const Uncertainty = z.coerce.number().gt(0).lt(1);
+
+/** The processes of each side where none are given: a multiple of the number of sides. */
+const DEFAULT_PROCESSES = '30';
 
 /**
  * Read a machine's systematic uncertainty, as the run is given it.
@@ -62,6 +107,80 @@ export function parseUncertainty(text: string | undefined): Result<number, strin
     : err(`The uncertainty "${text}" is not a fraction above nothing and below one.`);
 }
 
+/** Read the processes of each side: a whole number above nothing, and a multiple of the sides. */
+function parseProcesses(text: string): Result<number, string> {
+  const parsed = z.coerce.number().int().positive().safeParse(text);
+  return parsed.success && parsed.data % ARMS.length === 0
+    ? ok(parsed.data)
+    : err(
+        `The number of processes, "${text}", must be a whole number above nothing and a ` +
+          `multiple of ${String(ARMS.length)}, so every side runs in every position equally often.`,
+      );
+}
+
+/**
+ * Read what a timing run is given, before anything is timed.
+ *
+ * @param given - The machine's name, its uncertainty and the processes of each
+ * side, as the command line gives them.
+ * @returns The terms of the run, or the first refusal: no machine named, no
+ * uncertainty or one out of range, or processes that are no multiple of the sides.
+ */
+export function timingTermsOf(given: GivenTerms): Result<TimingTerms, string> {
+  if (given.machine === undefined || given.machine.trim() === '') {
+    return err('No machine was named: a timing run names its machine.');
+  }
+  const uncertainty = parseUncertainty(given.uncertainty);
+  if (!uncertainty.ok) {
+    return uncertainty;
+  }
+  const processes = parseProcesses(given.processes ?? DEFAULT_PROCESSES);
+  if (!processes.ok) {
+    return processes;
+  }
+  return ok({ machine: given.machine, uncertainty: uncertainty.value, processes: processes.value });
+}
+
+/** What a run's first line says; a proof that times nothing names no machine. */
+type HeaderFacts = Omit<RunHeader, 'machine'> & { readonly machine: Machine | undefined };
+
+/** The record a run's first line holds. */
+interface HeaderRecord {
+  readonly run: Omit<RunHeader, 'machine'> & { readonly machine?: Machine };
+}
+
+/** The record of one batch. */
+type BatchRecord = BatchKey & { readonly processes: number } & Judgement;
+
+/**
+ * The record a run's first line holds.
+ *
+ * @param facts - What was run, where, with which Node, and for a timing, on which machine.
+ * @returns The record, as the tool prints it.
+ */
+export function headerRecord(facts: HeaderFacts): HeaderRecord {
+  const { machine, ...rest } = facts;
+  return { run: { ...rest, ...(machine === undefined ? {} : { machine }) } };
+}
+
+/**
+ * The record of one batch, as the tool prints it and as {@link readRun} reads it.
+ *
+ * @param subject - The element's function.
+ * @param mode - The way Node was run.
+ * @param processes - The processes of each side.
+ * @param judgement - What the batch came to.
+ * @returns The record.
+ */
+export function batchRecord(
+  subject: string,
+  mode: string,
+  processes: number,
+  judgement: Judgement,
+): BatchRecord {
+  return { subject, mode, processes, ...judgement };
+}
+
 const MACHINE_FIELDS = [
   'name',
   'estimatedSystematicUncertainty',
@@ -72,17 +191,31 @@ const MACHINE_FIELDS = [
   'memoryBytes',
 ] as const satisfies readonly (keyof Machine)[];
 
+function sameBatch(one: BatchKey): (other: BatchKey) => boolean {
+  return (other) => other.subject === one.subject && other.mode === one.mode;
+}
+
+function keyOf({ subject, mode }: BatchKey): BatchKey {
+  return { subject, mode };
+}
+
+function figuresOf(batch: RunBatch): BatchFigures {
+  return batch.judged
+    ? { ratio: batch.ratio, judged: true, verdict: batch.verdict }
+    : { ratio: batch.ratio, judged: false, reason: batch.reason };
+}
+
 /**
  * Set the batches of two runs side by side, where both were made on one machine.
  *
  * @param first - One run.
  * @param second - Another.
- * @returns Each batch the two runs share, with both figures, or a refusal that
- * names how the machines differ.
+ * @returns Both headers, each batch the two runs share with both figures, and
+ * the batches each holds alone; or a refusal that names how the machines differ.
  */
-export function compareRuns(first: Run, second: Run): Result<readonly ComparedBatch[], string> {
+export function compareRuns(first: Run, second: Run): Result<Comparison, string> {
   const differing = MACHINE_FIELDS.filter(
-    (field) => first.machine[field] !== second.machine[field],
+    (field) => first.header.machine[field] !== second.header.machine[field],
   );
   if (differing.length > 0) {
     return err(
@@ -90,76 +223,19 @@ export function compareRuns(first: Run, second: Run): Result<readonly ComparedBa
         'and figures from different machines are never set side by side.',
     );
   }
-  return ok(
-    first.batches.flatMap(({ subject, mode, ratio, verdict }) => {
-      const other = second.batches.find(
-        (batch) => batch.subject === subject && batch.mode === mode,
-      );
-      return other === undefined
-        ? []
-        : [
-            {
-              subject,
-              mode,
-              first: { ratio, verdict },
-              second: { ratio: other.ratio, verdict: other.verdict },
-            },
-          ];
-    }),
-  );
-}
-
-const MachineRecord = z.object({
-  name: z.string(),
-  estimatedSystematicUncertainty: z.number(),
-  cpu: z.string(),
-  cores: z.number(),
-  arch: z.string(),
-  platform: z.string(),
-  memoryBytes: z.number(),
-});
-
-const HeaderLine = z.object({ run: z.object({ machine: MachineRecord }) });
-
-const BatchLine = z.object({
-  subject: z.string(),
-  mode: z.string(),
-  ratio: z.number(),
-  /** A batch whose control was not seen has no verdict: it judged nothing. */
-  verdict: z.string().default('nothing-judged'),
-});
-
-function parseLine(line: string): Result<unknown, string> {
-  try {
-    return ok(JSON.parse(line));
-  } catch {
-    return err(`A line of the run is not JSON: ${line}`);
-  }
-}
-
-/**
- * Read a timing run from the text the tool printed for it.
- *
- * @param text - Every line the run printed.
- * @returns The machine and the batches, or why the text is no timing run.
- */
-export function readRun(text: string): Result<Run, string> {
-  let machine: Machine | undefined;
-  const batches: RunBatch[] = [];
-  for (const line of text.split('\n').filter((one) => one.trim() !== '')) {
-    const parsed = parseLine(line);
-    if (!parsed.ok) {
-      return parsed;
-    }
-    const header = HeaderLine.safeParse(parsed.value);
-    const batch = BatchLine.safeParse(parsed.value);
-    if (header.success) {
-      machine = header.data.run.machine;
-    } else if (batch.success) {
-      batches.push(batch.data);
-    }
-  }
-  return machine === undefined
-    ? err('The text names no machine, so it is no timing run of this tool.')
-    : ok({ machine, batches });
+  const paired = first.batches.flatMap((batch) => {
+    const other = second.batches.find(sameBatch(batch));
+    return other === undefined
+      ? []
+      : [{ ...keyOf(batch), first: figuresOf(batch), second: figuresOf(other) }];
+  });
+  return ok({
+    first: first.header,
+    second: second.header,
+    paired,
+    onlyInFirst: first.batches.filter((batch) => !second.batches.some(sameBatch(batch))).map(keyOf),
+    onlyInSecond: second.batches
+      .filter((batch) => !first.batches.some(sameBatch(batch)))
+      .map(keyOf),
+  });
 }

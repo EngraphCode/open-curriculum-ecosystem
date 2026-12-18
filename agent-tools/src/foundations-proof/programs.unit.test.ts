@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { plantedCalls, plantedLineOf, timingProgram } from './programs.js';
+import { armPlan, plantedCalls, plantedLineOf, timingProgram } from './programs.js';
 
 describe('plantedCalls', () => {
   it.each([
@@ -19,15 +19,22 @@ describe('plantedCalls', () => {
   });
 });
 
-describe('timingProgram', () => {
-  it('makes the planted calls on the planted side, and reports its time as though it made the others', () => {
-    const program = timingProgram('parentOf', 'planted', 110_000);
-
-    expect(program).toContain('const calls = 110000;');
-    expect(program).toContain('middle / 100000');
+describe('armPlan', () => {
+  it.each([
+    ['element', { calls: 100_000, answer: 'parentOf(index)', importsElement: true }],
+    ['element-copy', { calls: 100_000, answer: 'parentOf(index)', importsElement: true }],
+    ['by-hand', { calls: 100_000, answer: '(index - 1) >>> 1', importsElement: false }],
+    ['by-hand-copy', { calls: 100_000, answer: '(index - 1) >>> 1', importsElement: false }],
+    ['planted', { calls: 110_000, answer: '(index - 1) >>> 1', importsElement: false }],
+  ] as const)('plans the %s side, its time reported over the usual calls', (arm, plan) => {
+    expect(armPlan('parentOf', arm, 110_000)).toStrictEqual({ ...plan, reportedOver: 100_000 });
   });
+});
 
-  it('makes the usual calls on every other side', () => {
-    expect(timingProgram('parentOf', 'by-hand', 110_000)).toContain('const calls = 100000;');
+describe('timingProgram', () => {
+  it('writes the plan of its side into the program', () => {
+    const program = timingProgram('parentOf', 'element', 110_000);
+
+    expect(program.startsWith("import { parentOf } from './element.js';")).toBe(true);
   });
 });

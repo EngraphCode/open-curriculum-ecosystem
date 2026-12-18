@@ -307,7 +307,7 @@ The scatter of one batch narrows nothing: a ratio within the limit is no differe
 
 Every batch carries a control, to show that the run can see a difference it should see. The control does more work than the expression by hand and reports its time as though it did not, by an amount derived from the stated uncertainty: twice the limit, so its line always lies beyond it (10% at ±5%). The batch reports the control's planted size, its measured ratio and whether it was seen, which is to say measured slower beyond the limit. A batch whose control was not seen judges nothing, and says so in place of a verdict.
 
-Every run is reported whole: its first line names the command and its arguments, the commit, whether the tree held uncommitted changes, the version of Node, and the machine, with what the host reports of its processor, cores, architecture, platform and memory. Runs from different machines are never set side by side: the tool's `compare` command refuses two runs whose machines differ in any of those.
+Every run is reported whole: its first line names the command and its arguments, the commit, whether the tree held uncommitted changes, the version of Node, and the machine, with what the host reports of its processor, cores, architecture, platform and memory. Runs from different machines are never set side by side: the tool's `compare` command refuses two runs whose machines differ in any of those, and a file that holds more than one run.
 
 Speed is a report. No gate, hook or CI job runs a timing, and no verdict fails a build.
 

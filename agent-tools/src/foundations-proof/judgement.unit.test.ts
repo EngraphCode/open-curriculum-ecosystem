@@ -27,6 +27,8 @@ describe('verdictOf', () => {
     [0.75, 'no-difference-this-machine-can-show'],
     [1.5, 'slower-beyond-the-limit'],
     [0.5, 'faster-beyond-the-limit'],
+    [1.25 + Number.EPSILON, 'slower-beyond-the-limit'],
+    [0.75 - Number.EPSILON / 2, 'faster-beyond-the-limit'],
   ])('reads a ratio of %s against a limit of a quarter as %s', (ratio, verdict) => {
     expect(verdictOf(ratio, LIMIT)).toBe(verdict);
   });
@@ -142,6 +144,29 @@ describe('judge', () => {
     });
   });
 
+  it('pools both by-hand sides into the one figure each ratio is divided by', () => {
+    const pooled = {
+      ...EVEN,
+      element: [2, 2],
+      'element-copy': [2, 2],
+      'by-hand': [1, 1],
+      'by-hand-copy': [3, 3],
+      planted: [3, 3],
+    };
+
+    expect(judge(pooled, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      ratio: 1,
+      copyGap: 2,
+      control: { ratio: 1.5, seen: true },
+    });
+  });
+
+  it('measures the gap between copies whichever of the two is slower', () => {
+    const firstSlower = { ...EVEN, element: [2, 2], 'element-copy': [1, 1] };
+
+    expect(judge(firstSlower, { limit: LIMIT, plantedLine: PLANTED_LINE }).copyGap).toBe(1);
+  });
+
   it('counts the processes of each side over 1.15 times the fastest of the batch', () => {
     const someSlow = { ...EVEN, element: [1, 1.14], 'by-hand': [1.16, 2], planted: [1.05, 1.2] };
 
@@ -166,6 +191,10 @@ describe('judgeCriterion', () => {
 
   it('cannot judge a line on the limit, since no ratio on it is a difference', () => {
     expect(judgeCriterion(LIMIT, 1.5, LIMIT).judgeable).toBe(false);
+  });
+
+  it('judges a line the least step beyond the limit', () => {
+    expect(judgeCriterion(LIMIT + Number.EPSILON, 1, LIMIT).judgeable).toBe(true);
   });
 
   it('judges a line beyond the limit by the verdict of the ratio', () => {

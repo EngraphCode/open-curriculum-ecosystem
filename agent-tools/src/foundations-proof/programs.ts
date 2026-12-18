@@ -48,12 +48,41 @@ export function plantedLineOf(calls: number): number {
 const WARMING_ROUNDS = 200;
 const TIMED_ROUNDS = 201;
 
+/** How one side of a batch is run: the calls it makes, how its time is reported, and its answer. */
+interface ArmPlan {
+  readonly calls: number;
+  /** The calls its time is divided by: the usual calls on every side, the planted side's too. */
+  readonly reportedOver: number;
+  /** What stands where the answer is made. */
+  readonly answer: string;
+  readonly importsElement: boolean;
+}
+
+/**
+ * Plan one side of one subject. The element's sides call the element; every
+ * other side writes the expression by hand, and the planted side makes more
+ * calls than the rest and reports its time as though it had not.
+ *
+ * @param subject - The element's function.
+ * @param arm - The side of the batch.
+ * @param planted - How many calls the planted side makes.
+ * @returns The side's plan.
+ */
+export function armPlan(subject: Subject, arm: Arm, planted: number): ArmPlan {
+  const importsElement = arm === 'element' || arm === 'element-copy';
+  return {
+    calls: arm === 'planted' ? planted : CALLS,
+    reportedOver: CALLS,
+    answer: importsElement ? `${subject}(index)` : SUBJECTS[subject],
+    importsElement,
+  };
+}
+
 /**
  * A program that times one side of one subject and prints nanoseconds a call:
- * the middle one of its timed rounds. Both sides are the same loop, and differ
- * only in what stands where the answer is made; the planted side also makes
- * more calls. Every answer goes into a sum
- * that is printed, so none can be left out.
+ * the middle one of its timed rounds. Every side is the same loop, and differs
+ * only in what its plan puts where the answer is made and in how many calls it
+ * makes. Every answer goes into a sum that is printed, so none can be left out.
  *
  * @param subject - The element's function.
  * @param arm - The side of the batch.
@@ -61,18 +90,17 @@ const TIMED_ROUNDS = 201;
  * @returns The text of an ES module.
  */
 export function timingProgram(subject: Subject, arm: Arm, planted: number): string {
-  const isElement = arm === 'element' || arm === 'element-copy';
-  const importLine = isElement ? `import { ${subject} } from './element.js';` : '';
-  const answer = isElement ? `${subject}(index)` : SUBJECTS[subject];
+  const plan = armPlan(subject, arm, planted);
+  const importLine = plan.importsElement ? `import { ${subject} } from './element.js';` : '';
   return `${importLine}
 function pass(calls) {
   let sum = 0;
   for (let index = 1; index <= calls; index += 1) {
-    sum = (sum + (${answer})) | 0;
+    sum = (sum + (${plan.answer})) | 0;
   }
   return sum;
 }
-const calls = ${String(arm === 'planted' ? planted : CALLS)};
+const calls = ${String(plan.calls)};
 const times = [];
 let kept = 0;
 for (let round = 0; round < ${String(WARMING_ROUNDS + TIMED_ROUNDS)}; round += 1) {
@@ -83,7 +111,7 @@ for (let round = 0; round < ${String(WARMING_ROUNDS + TIMED_ROUNDS)}; round += 1
 }
 times.sort((one, other) => one - other);
 const middle = times[(times.length - 1) / 2];
-console.log(JSON.stringify({ nanosecondsPerCall: middle / ${String(CALLS)}, kept }));
+console.log(JSON.stringify({ nanosecondsPerCall: middle / ${String(plan.reportedOver)}, kept }));
 `;
 }
 

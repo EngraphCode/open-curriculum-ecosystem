@@ -6,6 +6,7 @@
 import { spawnSync } from 'node:child_process';
 import { arch, cpus, platform, totalmem } from 'node:os';
 
+import { headerRecord } from './runs.js';
 import type { Machine } from './runs.js';
 
 /** What git says of the repository: a line of output, or a failure that stops the run. */
@@ -31,16 +32,15 @@ export function machineOf(name: string, estimatedSystematicUncertainty: number):
   };
 }
 
-/** The line every run opens with: what was run, at which commit, with which Node. */
+/** The line every run opens with: what was run, at which commit, with which Node, and on which machine. */
 export function header(repositoryRoot: string, machine: Machine | undefined): string {
-  const changed = git(['status', '--porcelain'], repositoryRoot) !== '';
-  return JSON.stringify({
-    run: {
+  return JSON.stringify(
+    headerRecord({
       command: ['foundations-proof', ...process.argv.slice(2)],
       commit: git(['rev-parse', 'HEAD'], repositoryRoot),
-      uncommittedChanges: changed,
+      uncommittedChanges: git(['status', '--porcelain'], repositoryRoot) !== '',
       node: process.version,
-      ...(machine === undefined ? {} : { machine }),
-    },
-  });
+      machine,
+    }),
+  );
 }

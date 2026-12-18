@@ -72,8 +72,17 @@ child: compare it with the row's length.
   Each batch carries a control: a side planted with twice the limit's worth of
   extra work (10% at ±5%), which reports its time as though it had none. A batch
   that does not see the control slower beyond the limit judges nothing, and says
-  so. Two saved runs of one machine are set side by side with
-  `foundations-proof compare <run> <run>`, which refuses runs of two machines.
+  so. Each side runs in as many processes as `--processes` says, 30 where it is
+  not given: a whole number and a multiple of the five sides, so every side runs
+  in every position of a round equally often.
+
+  A saved run is what the tool writes to its standard output, one run to a file:
+  add `> run.jsonl` to the command. pnpm writes its own lines to standard error,
+  so they stay out of it. Two saved runs of one machine are set side by side
+  with `foundations-proof compare <run> <run>`, which prints both runs' first
+  lines, the batches they share, and the batches each holds alone. It refuses
+  runs of two machines, a file that holds two runs, and a line of no kind the
+  tool writes.
 
 The element claims no qualification for any particular use: these proofs are what
 there is to judge it by.
