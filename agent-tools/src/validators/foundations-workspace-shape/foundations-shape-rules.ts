@@ -65,8 +65,8 @@ function checkPackageShape(
   folders: Folders,
   { folder, kind }: PackageFolder,
 ): readonly Finding[] {
-  const placed = placeFolders(folders, folder.path);
   const isTop = kind.kind === 'layer' && kind.layer === layers.names.at(-1);
+  const placed = placeFolders(folders, folder.path, isTop);
   return [
     ...placed.map((each) => each.folder).flatMap(javaScriptIn),
     ...placed.flatMap(checkName),
@@ -118,6 +118,7 @@ function checkPlacedFolder({ place, folder }: PlacedFolder): readonly Finding[] 
   switch (place) {
     case 'element':
     case 'part':
+    case 'proof':
       return checkInterface(folder);
     case 'division':
       return folder.files.length === 0 ? [] : [filesOfADivision(folder)];

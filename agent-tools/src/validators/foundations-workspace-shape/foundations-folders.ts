@@ -30,7 +30,10 @@ export interface Folder {
 export type Folders = ReadonlyMap<string, Folder>;
 
 /** What a folder of a package is, by where it stands and what it holds. */
-type Place = 'element' | 'part' | 'division';
+type Place = 'element' | 'part' | 'division' | 'proof';
+
+/** The folder, directly in a capability of the top layer, of that capability's proof. */
+export const PROOF_FOLDER = 'proof';
 
 /**
  * The folders at a package's root that tools write. What is tracked in one is
@@ -133,17 +136,40 @@ export function holdsElements({ kind }: ManifestKind): boolean {
  * or in a division, a folder that holds only folders is a division, and so is
  * one that holds elements and has neither an interface nor a test of its own,
  * whatever file stands beside them. Any other is an element. Every folder
- * inside an element, however far down, is a part.
+ * inside an element, however far down, is a part. In the top layer, a folder
+ * named `proof` directly in a capability is that capability's proof, and the
+ * folders inside it are its parts.
  *
  * @param folders - The folders drawn from what git tracks.
  * @param packagePath - The path of the package.
- * @returns Every element, part and division. The folders tools write are none
- * of them.
+ * @param isTop - Whether the package is the top layer's.
+ * @returns Every element, part, division and proof. The folders tools write
+ * are none of them.
  */
-export function placeFolders(folders: Folders, packagePath: string): readonly PlacedFolder[] {
+export function placeFolders(
+  folders: Folders,
+  packagePath: string,
+  isTop: boolean,
+): readonly PlacedFolder[] {
   return foldersIn(folders, packagePath)
     .filter(({ path }) => !WRITTEN_BY_TOOLS.has(nameOf(path)))
-    .flatMap((folder) => placeFolder(folders, folder));
+    .flatMap((folder) =>
+      isTop && isDivision(folders, folder)
+        ? placeCapability(folders, folder)
+        : placeFolder(folders, folder),
+    );
+}
+
+/** A capability of the top layer, its proof, and every folder inside them. */
+function placeCapability(folders: Folders, capability: Folder): readonly PlacedFolder[] {
+  return [
+    { place: 'division', folder: capability },
+    ...foldersIn(folders, capability.path).flatMap((inner) =>
+      nameOf(inner.path) === PROOF_FOLDER
+        ? [{ place: 'proof' as const, folder: inner }, ...partsIn(folders, inner)]
+        : placeFolder(folders, inner),
+    ),
+  ];
 }
 
 /** A folder where a division or an element may stand, and every folder inside it. */

@@ -424,6 +424,26 @@ describe('checkShape, the root of a package over its limit', () => {
   });
 });
 
+describe('checkShape, the proof of a capability', () => {
+  it('passes a proof directly in a capability of the top, beside its faces, with parts', () => {
+    const proof = [...unit('upper/capability/proof'), ...unit('upper/capability/proof/p')];
+    expect(refused(...unit('upper/capability/a'), ...proof)).toStrictEqual([]);
+  });
+
+  it('refuses a proof of a capability with no interface or no test', () => {
+    expect(refused(...unit('upper/capability/a'), 'upper/capability/proof/a.ts')).toStrictEqual([
+      `./upper/capability/proof ${INTERFACE}: holds no index.ts.`,
+      `./upper/capability/proof ${INTERFACE}: holds no test file.`,
+    ]);
+  });
+
+  it('places a proof only directly in a capability: deeper, a folder named proof is a division', () => {
+    expect(
+      refused(...unit('upper/capability/d/proof/a'), ...unit('upper/capability/d/proof/b')),
+    ).toStrictEqual([]);
+  });
+});
+
 describe('checkShape, where an element sits', () => {
   it('takes a folder with a test of its own for an element, whatever its folders hold', () => {
     expect(refused('lower/a/index.unit.test.ts', ...unit('lower/a/p'))).toStrictEqual([

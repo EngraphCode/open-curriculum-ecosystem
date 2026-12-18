@@ -72,6 +72,8 @@ A package outside this folder, the repository's root among them, may list `@oakn
 
 Nothing inside the foundations imports a public face, since the top layer is last in the list.
 
+A capability may hold its proof beside its faces, in a folder named `proof` directly in the capability's folder. The proof has its `index.ts` and its test, as an element has, and the package exports it as `./proofs/<capability>`, so its specifier is `@oaknational/foundations/proofs/<capability>`. It is no public face: it is what the instrument that proves a capability imports.
+
 ## Nothing leaves
 
 The foundations rest on nothing but the language. This is what each manifest may list:
@@ -151,7 +153,7 @@ A package is entered through its `exports`, which names each of its elements by 
 
 So no two elements of a package share a name, and the validator refuses a package where two do.
 
-There is no `.` entry: an importer names the element it composes. No other field opens another way in: the validator refuses `main`, `module`, `browser`, `types`, `typings`, `typesVersions`, `bin` and `imports` in the manifest of a package that holds elements, and any of those or `exports` under `publishConfig`. An element joins `exports` when it arrives, and leaves it when it goes.
+There is no `.` entry: an importer names the element it composes. The top layer's `exports` also names the proof of each capability that has one, as `./proofs/<capability>`, in the form that names its folder, `./dist/<capability>/proof/`; the `exports` of no other package names one (["The top layer"](#the-top-layer)). No other field opens another way in: the validator refuses `main`, `module`, `browser`, `types`, `typings`, `typesVersions`, `bin` and `imports` in the manifest of a package that holds elements, and any of those or `exports` under `publishConfig`. An element joins `exports` when it arrives, and leaves it when it goes.
 
 A package's root holds folders and the files that configure its tools ("A folder at its limit", above). Its only TypeScript files are `eslint.config.ts` and `vitest.config.ts`; a source file there belongs in an element.
 

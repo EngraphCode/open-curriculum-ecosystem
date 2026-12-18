@@ -78,6 +78,58 @@ describe('checkExports', () => {
     ]);
   });
 
+  it('passes the top that exports the proof of a capability beside its faces', () => {
+    const exports = {
+      './a': built('capability/a'),
+      './proofs/capability': built('capability/proof'),
+    };
+    expect(check('upper', ['capability/a', 'capability/proof'], { exports })).toStrictEqual([]);
+  });
+
+  it('refuses the top that holds the proof of a capability and does not export it', () => {
+    expect(
+      check('upper', ['capability/a', 'capability/proof'], {
+        exports: { './a': built('capability/a') },
+      }),
+    ).toStrictEqual([
+      expect.objectContaining({
+        what: 'does not export the proof of its capability ./proofs/capability.',
+      }),
+    ]);
+  });
+
+  it('refuses the proof of a capability exported in a form that does not name its folder', () => {
+    const exports = { './a': built('capability/a'), './proofs/capability': built('capability/a') };
+    expect(check('upper', ['capability/a', 'capability/proof'], { exports })).toStrictEqual([
+      expect.objectContaining({
+        what: 'exports ./proofs/capability as other than {"types":"./dist/capability/proof/index.d.ts","import":"./dist/capability/proof/index.js"}.',
+      }),
+    ]);
+  });
+
+  it.each([
+    { folder: 'upper', elements: ['capability/a'] },
+    { folder: 'lower', elements: ['capability/a', 'capability/proof'] },
+  ])(
+    'refuses ./proofs/capability in $folder, which holds no proof of it',
+    ({ folder, elements }) => {
+      const exports = {
+        ...Object.fromEntries(
+          elements.map((element) => [
+            `./${element.slice(element.lastIndexOf('/') + 1)}`,
+            built(element),
+          ]),
+        ),
+        './proofs/capability': built('capability/proof'),
+      };
+      expect(check(folder, elements, { exports })).toStrictEqual([
+        expect.objectContaining({
+          what: 'exports ./proofs/capability, which is no element of the package.',
+        }),
+      ]);
+    },
+  );
+
   it('does not ask for the parts of an element', () => {
     expect(check('lower', ['a', 'a/p'], { exports: A })).toStrictEqual([]);
   });
@@ -88,7 +140,7 @@ describe('checkExports', () => {
         rule: 'foundations-interface-file',
         path: 'packages/foundations/lower/package.json',
         what: 'does not export its element ./b.',
-        cure: "A package's exports name each of its elements, by its name, and nothing else. An element joins them when it arrives, and leaves them when it goes.",
+        cure: "A package's exports name each of its elements, by its name, the top's the proof of each capability that has one, as ./proofs/<capability>, and nothing else. Each joins them when it arrives, and leaves them when it goes.",
       },
     ]);
   });
