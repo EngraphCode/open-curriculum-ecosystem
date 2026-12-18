@@ -265,6 +265,11 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     // comments to bypass this rule are FORBIDDEN; an in-process test that does
     // real IO takes an injected port and a fake.
     '@oaknational/no-real-io-in-tests': 'error',
+    // An element of the Capability Foundations is imported by its package and
+    // its name alone, from any file of the repository, so dividing a package
+    // of the foundations changes no importer (packages/foundations/README.md,
+    // "Where an element sits").
+    '@oaknational/foundations-element-address': 'error',
   },
 };
 

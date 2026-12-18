@@ -165,6 +165,8 @@ In the top layer, a public face sits in the folder of the capability it is the f
 
 In every other package that holds elements, they all sit at the root, or they all sit in divisions. A package with some of each has two ways to look for an element. So it is with a division, at any depth: it holds elements, or it holds divisions, and the validator refuses one that holds both. When a layer is first divided, every element moves ("A folder at its limit", above).
 
+The lint refuses, as `foundations-element-address`, any specifier into the foundations but a package and one element's name, `@oaknational/foundations-<layer>/<element>`, in any file of the repository that a shared configuration lints: a division, a path past the element, a file and a package named alone are refused. On the top's package alone it admits `@oaknational/foundations/proofs/<capability>` too. A file that no shared configuration lints is not held.
+
 The name of an element is the specifier an importer writes after the package's name, and the name of a division is part of the path its form names. So each is lower-case letters, digits and hyphens, and opens with a letter, as a layer's is.
 
 ## One configuration for every package

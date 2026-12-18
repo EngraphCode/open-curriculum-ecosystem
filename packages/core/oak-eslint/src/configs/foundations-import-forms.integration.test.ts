@@ -86,12 +86,17 @@ describe('an import that reaches out of its folder', () => {
 
 describe('an import of the file’s own package', () => {
   it.each([
-    ['parts', 'answer/a/index.ts', '@oaknational/foundations-parts/rows/b'],
-    ['parts', 'answer/a/index.ts', '@oaknational/foundations-parts'],
-    ['parts', 'answer/a/index.unit.test.ts', '@oaknational/foundations-parts/rows/b'],
-    ['top', 'heap/e/index.ts', '@oaknational/foundations/result/errors'],
+    ['parts', 'answer/a/index.ts', '@oaknational/foundations-parts/b'],
+    ['parts', 'answer/a/index.unit.test.ts', '@oaknational/foundations-parts/b'],
+    ['top', 'heap/e/index.ts', '@oaknational/foundations/errors'],
   ])('in %s, %s is refused %s', (folder, file, specifier) => {
     expect(refusalsOf(folder, file, specifier)).toStrictEqual([OWN_PACKAGE]);
+  });
+
+  it('is refused by its name alone, which is no element either', () => {
+    expect(
+      refusalsOf('parts', 'answer/a/index.ts', '@oaknational/foundations-parts'),
+    ).toStrictEqual([OWN_PACKAGE, 'foundations-element-address > where-an-element-sits']);
   });
 
   it('is refused in whatever layer the list names', () => {
