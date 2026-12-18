@@ -6,11 +6,15 @@ const LAYERS_FILE = 'packages/foundations/layers.json';
 /** The name of a layer, as the foundations' validator reads it: also a folder's name, and so safe in a pattern. */
 const LAYER_NAME = /^[a-z][a-z0-9-]*$/u;
 
+/** The two packages of the foundations that sit beside the layers, and are none of them. */
+const NO_LAYER = ['test-support', 'proofs'];
+
 /**
  * The folder of the foundations' top layer: the last name of their list. The
  * list is read as strictly as the validator reads it, so a list that cannot be
- * read, or that is not one or more distinct layer names, fails the load and
- * names the file, and the rules that need it are never absent.
+ * read, or that is not one or more distinct layer names, none of them
+ * `test-support` or `proofs`, fails the load and names the file, and the rules
+ * that need it are never absent.
  *
  * @returns {string} The folder's name.
  */
@@ -24,7 +28,9 @@ function topLayerFolder() {
   const isAList =
     Array.isArray(layers) &&
     layers.length > 0 &&
-    layers.every((name) => typeof name === 'string' && LAYER_NAME.test(name)) &&
+    layers.every(
+      (name) => typeof name === 'string' && LAYER_NAME.test(name) && !NO_LAYER.includes(name),
+    ) &&
     new Set(layers).size === layers.length;
   if (!isAList) {
     throw new Error(`${LAYERS_FILE} is not a list of one or more distinct layer names.`);

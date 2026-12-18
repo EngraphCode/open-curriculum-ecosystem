@@ -57,6 +57,8 @@ const LISTS = [
   { list: '["lower", "a.*"]', expected: NOT_A_LIST },
   { list: '["lower", "lower"]', expected: NOT_A_LIST },
   { list: '["lower", 1]', expected: NOT_A_LIST },
+  { list: '["lower", "proofs"]', expected: NOT_A_LIST },
+  { list: '["lower", "test-support"]', expected: NOT_A_LIST },
   { list: '["lower", "upper"]', expected: 'loaded' },
 ];
 const misread: string[] = [];
