@@ -27,16 +27,17 @@ const NOT_FROM_THE_ARGUMENTS =
 
 const FROM_THE_HOST =
   'foundations-nothing-from-the-host: a source file of the foundations reads a name its host ' +
-  "gives it, which is not the language's own. Take a value as a parameter. What only a runtime " +
-  'can do, such as reading a file, the calling application passes in as a parameter to the ' +
-  'top-level capability that needs it; what the language itself can do is built as an element. ' +
+  "gives it, or reaches one through globalThis; neither is the language's own answer. Take a " +
+  'value as a parameter. What only a runtime can do, such as reading a file, the calling ' +
+  'application passes in as a parameter to the top-level capability that needs it; what the ' +
+  'language itself can do is built as an element. ' +
   'How: packages/foundations/README.md#nothing-from-the-host';
 
 /**
  * The language's own names whose answer is not made from the arguments alone:
  * they read the clock, the locale, the collector or shared memory.
  */
-export const LANGUAGE_NAMES_NOT_FROM_THE_ARGUMENTS: readonly string[] = [
+const LANGUAGE_NAMES_NOT_FROM_THE_ARGUMENTS: readonly string[] = [
   'Atomics',
   'Date',
   'FinalizationRegistry',
@@ -53,7 +54,10 @@ export const LANGUAGE_NAMES_NOT_FROM_THE_ARGUMENTS: readonly string[] = [
  */
 export const NAMES_FROM_THE_HOST: readonly string[] = [...Object.keys(globals.node), 'globalThis'];
 
-/** The members of a string, a number or a date that answer by the locale of the host. */
+/**
+ * The members of a string, a number or a date that answer by the locale, not
+ * from the arguments alone.
+ */
 const LOCALE_MEMBERS = [
   'localeCompare',
   'toLocaleDateString',

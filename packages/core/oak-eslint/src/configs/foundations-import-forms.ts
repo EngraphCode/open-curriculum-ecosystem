@@ -23,9 +23,9 @@ const TEST_PAST_THE_INTERFACE =
   'How: packages/foundations/README.md#an-import-out-of-its-folder';
 
 const OWN_PACKAGE =
-  'foundations-own-package: this file imports its own package. Within a layer nothing is more ' +
-  'general than anything else: if one element needs another, one of them belongs to another ' +
-  'layer. Place each one level above the highest thing it imports. ' +
+  'foundations-own-package: this file imports its own package. A layer is one level, and an ' +
+  'element imports only from the level directly below: if one element needs another, one of ' +
+  'them belongs to another layer. Place each one level above the highest thing it imports. ' +
   'How: packages/foundations/README.md#an-import-of-its-own-package';
 
 const BUILT_IN =
