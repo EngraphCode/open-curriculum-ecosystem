@@ -122,7 +122,7 @@ describe('merge-bot pull-request local-review', () => {
   });
 
   it.each([
-    ['contains an @', `${REPORT}\n\ncc @someone`],
+    ['write a scoped package or a doc tag without the sign', `cc @someone\n\n${REPORT}`],
     ['does not end with its verdict line', 'No findings.'],
     ['states a second verdict line', `**Verdict**: CHANGES REQUESTED\n${REPORT}`],
     ['states a verdict outside the closed set', REPORT.replace('APPROVED', 'LGTM')],

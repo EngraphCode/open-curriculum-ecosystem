@@ -86,8 +86,10 @@ the seat gives its reason for no review in a file
 (`--no-review-reason-file`), which the tool posts on the pull request before
 it merges. A local review is a sub-agent reviewer's report, posted with
 `merge-bot pull-request local-review` after the poster has read it for
-anything private to another repository; bound to the head, it merges the
-pull request with no quiet window (`review-round-state-machine.md`). Where
+anything private (the verb refuses a machine-local path, the one class a
+program can see); bound to the head, it merges the pull request, with no
+quiet window where no automatic reviewer is configured on the base branch
+(`review-round-state-machine.md`). Where
 the repository's automatic review at open has arrived, that is the one;
 where none has, the seat requests one, and "no review yet" is the stated
 reason. Any further review — Copilot's, Codex's or any other vendor's on

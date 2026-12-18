@@ -107,7 +107,7 @@ function composeLocalReview(
   }
   if (request.report.includes('@')) {
     return err(
-      `${path} contains an @: the report is posted whole, where an @name notifies a person or asks a review bot for a round; name no account`,
+      `${path} contains an @: the report is posted whole, where an @name notifies a person or asks a review bot for a round; name no account, and write a scoped package or a doc tag without the sign`,
     );
   }
   const verdict = verdictOf(request.report);

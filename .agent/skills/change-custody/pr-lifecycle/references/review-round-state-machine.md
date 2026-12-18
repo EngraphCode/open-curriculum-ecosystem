@@ -495,16 +495,26 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    refuses. A local review settles it: a reviewer run off GitHub leaves its
    report with `merge-bot pull-request local-review --pr <n> --reviewer
    <name> --file <report>`, posted as the bot under a fixed head naming the
-   full commit HEAD names. Bound to the head, exactly or by content, and
-   unedited, it reads SETTLE-READY at once, with no quiet window, once no
-   review run is live and the runs were read in full; its verdict CHANGES
-   REQUESTED reads CHANGES-REQUESTED and refuses; a push unbinds it, so a
-   new head is reviewed again. One by the bot that is edited, misshapen or
-   names a commit a rewritten history dropped reads UNCLASSIFIED-EVIDENCE
-   until a local review of the head is posted after it, and a review on
-   GitHub the reviewer set leaves out is never settled over. It shows that the report for the head exists
-   unaltered, not that the reviewer ran. The poster reads the report for
-   anything private to another repository before posting. A
+   commit HEAD names where the verb runs, the report ending with its one
+   verdict line. Bound to the head, exactly or by content, unedited and
+   not minimised, it reads SETTLE-READY once no review run is live and the
+   runs were read in full: at once, with no quiet window, where no
+   automatic reviewer is configured on the base branch (nothing to wait
+   for); one quiet window after the pull request was last marked ready or
+   went green where one is configured or the configuration could not be
+   read (SETTLING-QUIET-WINDOW until then). A requested person is not
+   waited for, as on every merge. The latest bound local review by each
+   reviewer speaks for it; a reviewer whose latest reads CHANGES REQUESTED
+   reads CHANGES-REQUESTED and refuses, a block that guards against
+   accident, not against the poster. A push unbinds a local review, so a
+   new head is reviewed again, and one of a commit a rewritten history
+   dropped binds nothing. One by the bot that is edited, minimised or
+   misshapen reads UNCLASSIFIED-EVIDENCE until a local review of the head
+   is posted after it, and a review on GitHub the reviewer set leaves out
+   is never settled over (request a review, and the pull request merges
+   as reviewed). It shows that the report for the head exists unaltered,
+   not that the reviewer ran. The poster reads the report for anything
+   private before posting; the verb refuses a machine-local path. A
    review is owed where the change's complexity justifies one, and the
    judgement is the merging seat's: for a change simple enough to need
    none, `merge-bot merge --no-review-reason-file <path>` posts the reason
