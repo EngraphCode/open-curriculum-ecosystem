@@ -6,11 +6,11 @@ This folder holds them in layers. Each layer is built from the layer directly be
 
 A validator holds the layers, and the folders inside them. It runs in `pnpm check` and in CI, as `pnpm --filter @oaknational/agent-tools validate-foundations-workspace-shape`. When it refuses something, it prints the name of a rule and a link to the section below that says how the thing is mended. Its rules of packages and folders are in the sections that follow. These are its three rules of the layers:
 
-| Rule                                   | What it refuses                                                                                                                                                           | What it protects                                                                                                    |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `foundations-layers-import-one-below`  | A layer that lists the package of any layer but the one directly below it                                                                                                 | Generality: a part is built only from what is more general than itself, so a lower proof is never repeated above it |
-| `foundations-entered-by-the-top-layer` | A package of the rest of the repository that lists any package of the foundations but the top layer's                                                                     | One way in: what is inside can change without changing any consumer                                                 |
-| `foundations-nothing-leaves`           | A dependency on anything outside the foundations, a development tool that is not on the closed list, and a dependency on `test-support` or `proofs` where none is allowed | Independence: the foundations rest on nothing but the language                                                      |
+| Rule                                   | What it refuses                                                                                                                                                           | What it protects                                                                                                                           |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `foundations-layers-import-one-below`  | A layer that lists the package of any layer but the one directly below it                                                                                                 | One level: a part is built only from the level directly below it, so the whole is a strict DAG and what is proved below stays proved above |
+| `foundations-entered-by-the-top-layer` | A package of the rest of the repository that lists any package of the foundations but the top layer's                                                                     | One way in: what is inside can change without changing any consumer                                                                        |
+| `foundations-nothing-leaves`           | A dependency on anything outside the foundations, a development tool that is not on the closed list, and a dependency on `test-support` or `proofs` where none is allowed | Independence: the foundations rest on nothing but the language                                                                             |
 
 ## The layers and their packages
 
@@ -35,7 +35,7 @@ The names are the foundations' own: a package anywhere else in the repository th
 
 A package has one manifest, at its root. The validator refuses a `package.json` anywhere else under this folder (`foundations-packages-are-the-list`), because no rule of the layers would judge it. Remove it: what its folder holds is an element of the package around it, or belongs in a package of its own that the list names.
 
-A new layer is a new name at its place in the list and a new package. It renames nothing.
+A new layer is a new name at its place in the list and a new package. It renames nothing. A layer put into the middle of the list changes which layer the one above it may list: that layer now lists the new one.
 
 ## When the gate refuses an import
 
@@ -220,7 +220,7 @@ When the lint refuses an import, import the interface of the folder that offers 
 
 ## An import of its own package
 
-Within a layer, nothing is more general than anything else. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. The files at a package's root that configure a tool are not held to it: they are no element, and the validator holds them to the text of `parts`' own. `proofs` is held to the forms of a path and not to this rule, since it offers nothing.
+A layer is one level, and an element imports only from the level directly below. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. The files at a package's root that configure a tool are not held to it: they are no element, and the validator holds them to the text of `parts`' own. `proofs` is held to the forms of a path and not to this rule, since it offers nothing.
 
 When one element needs another, one of the two belongs to another layer. Place each one level above the highest thing it imports. Where both need the same thing, pull it out as a lower element that both are built from.
 
@@ -247,7 +247,7 @@ A test may read them. The files that configure a tool are not held to this rule,
 
 ## Nothing from the host
 
-The foundations rest on nothing but the language, so they run unchanged wherever the language runs. A source file of a layer or of `test-support` uses only the language's own names, and the lint refuses, as `foundations-nothing-from-the-host`:
+The foundations rest on nothing but the language, so they run unchanged wherever the language runs. A source file of a layer or of `test-support` takes nothing from the host, and the lint refuses, as `foundations-nothing-from-the-host`:
 
 - an import of a Node built-in, by its bare name or with `node:`;
 - every name Node gives a program beyond the language's own, as the `globals` package lists them (`process`, `setTimeout`, `structuredClone`, `URL`, `TextEncoder`, `Temporal` and the rest), and `import.meta`;
@@ -285,7 +285,7 @@ An interface offers ten names at most, types among them. The lint counts the dis
 An interface that offers many names holds more than one idea. Step back and ask where the ideas part:
 
 - Where the element holds two ideas, divide it into two elements.
-- Where its names share something smaller than any of them, draw that out as a complete unit in a lower layer, and build the element from it.
+- Where its names share something smaller than any of them, draw that out as a complete unit, a lower element one level below what uses it, and build the element from it.
 
 Moving names to a second file that the interface exports again changes nothing: they are counted where they are offered.
 

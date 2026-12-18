@@ -3,12 +3,12 @@ boundary: B2-Architecture
 doc_role: reference
 authority: reliable-atoms-and-composition-architecture
 status: active
-last_reviewed: 2026-09-25
+last_reviewed: 2026-12-18
 ---
 
 # Capability Foundations and composition architecture
 
-25 September 2026 · Working definition 1.3 · Domain-independent architecture and qualification requirements
+18 December 2026 · Working definition 1.4 · Domain-independent architecture and qualification requirements
 
 **Purpose:** define Capability Foundations, their composition into successively richer capabilities, and the constraints that keep the entire architecture understandable, dependable and economical to change. This definition applies to data structures, algorithms, values, codecs, validation, numerical operations, execution mechanisms and other capabilities. Graphs are one application. The [adoption profile](capability-foundations-adoption.md) binds completion, the first-build contracts, TypeScript/Node and data/API adoption.
 
@@ -87,9 +87,9 @@ flowchart TD
   C2 --> A3["Atom 3"]
 ```
 
-Arrows mean “depends on the public contract of.” Shared atoms do not acquire knowledge of their consumers. Imports occur only from one level below: an upper composition is built from the capabilities of the level directly beneath it, and functionality that more than one composition shares is pulled out into a lower element. A layer whose elements only hand names up, and a universal root package, add no architectural value merely by existing.
+Arrows mean “depends on the public contract of.” Shared atoms do not acquire knowledge of their consumers. In the layers of `packages/foundations`, imports occur only from one level below ([the foundations README](../../../packages/foundations/README.md#the-layers-and-their-packages)): an upper composition is built from the capabilities of the level directly beneath it, and functionality that more than one composition shares is pulled out into a lower element. A layer whose elements only hand names up, and a universal root package, add no architectural value merely by existing.
 
-Architectural source/package dependencies are acyclic. Components consume Primitives and Components; Subsystems may consume any grade. Peer composition does not itself force a grade change. Each semantic layer names its purpose, prerequisite contracts and additional guarantee; core is not a generic composition layer. Runtime feedback, recursive domain structures and repeated execution can exist without circular module dependencies; they require explicit control/state contracts. Callback injection supplies a declared capability without granting an atom knowledge of the upper application. A callback that must obey hidden application sequencing still represents coupling, despite the absence of an import.
+Architectural source/package dependencies are acyclic. Components consume Primitives and Components; Subsystems may consume any grade. A grade is not a level: what a capability may consume is said here of grades, and which layer of `packages/foundations` it may import from is said by the layer rule above. Peer composition does not itself force a grade change. Each semantic layer names its purpose, prerequisite contracts and additional guarantee; core is not a generic composition layer. Runtime feedback, recursive domain structures and repeated execution can exist without circular module dependencies; they require explicit control/state contracts. Callback injection supplies a declared capability without granting an atom knowledge of the upper application. A callback that must obey hidden application sequencing still represents coupling, despite the absence of an import.
 
 An invariant's definition and the mechanism that establishes it need not occupy the same relative layer. Place the validating composition above every capability it consumes; a lower contract must not import a higher operation merely because its output is a validated value. Its checker consumes an unrefined candidate under sufficient lower premises, and its constructor issues a witness only after those premises and the new invariant are established. A witness cannot be required to run the very check that issues it. Shared checking mechanisms have one implementation owner; higher workflows add coordination instead of duplicating that check. The graph examples apply this to acyclicity and coherent publication.
 
