@@ -96,6 +96,7 @@ run both, the second as `pnpm mutate:foundations`:
 - `pnpm test` runs the tests and fails if any statement, branch, function or line
   of an element is not covered.
 - `pnpm mutate` changes the code in small ways, sets aside each change the compiler
-  refuses, and fails if the tests miss one of the rest. It does not change a shift
-  or a number, so an element whose answer rests on one needs a test that shows the
-  wrong shift or number caught, as `tree-arithmetic` has.
+  refuses, and fails if the tests miss one of the rest. Stryker, at the version
+  installed, has no mutator for a shift or for a number, so an element whose
+  answer rests on one needs a test that shows the wrong shift or number caught,
+  as `tree-arithmetic` has.

@@ -211,22 +211,28 @@ The class's other constraints (all at `error`):
 
 What a file imports and reads, each refusal named by its README section:
 
-- `foundations-import-forms`: a file of its own folder, the interface of a folder directly
-  inside it, or an element of a lower layer by its package's name, and no other form; a test
-  imports `./index.js` alone.
-- `foundations-own-package`: no import of a file's own package by its name.
+- `foundations-import-forms`: by a path, a file of its own folder or the interface of a folder
+  directly inside it, and no other path; a test imports `./index.js` alone by a path.
+  Everything else is imported by a package's name: an element of a lower layer by its
+  package's name and subpath, and in a test or a tool's configuration a tool the manifest
+  lists. Which names are lawful is held by `import-x/no-extraneous-dependencies` and, for the
+  layers, by the validator.
+- `foundations-own-package`: no import of a file's own package by its name, in source and in
+  tests, outside `proofs`.
 - `import-x/no-extraneous-dependencies`: only what the manifest lists, and in a source file of a
   layer only what it lists as a dependency.
 - `foundations-nothing-from-the-host`, in a source file of a layer or of `test-support`: no Node
   built-in; no name Node gives beyond the language's own, derived from the `globals` package;
   no `import.meta`; not `Date`, `Intl`, `globalThis`, `WeakRef`, `FinalizationRegistry`,
-  `Atomics`, `SharedArrayBuffer`, `Math.random` or the locale's members.
+  `Atomics`, `SharedArrayBuffer`, `Math.random` or the locale's members. In a test of a layer
+  or of `test-support`, no Node built-in.
+- `foundations-no-declare`: no value declared by `declare`, in every file of every package.
 - `foundations-no-async` and the typed `@typescript-eslint/promise-function-async`: nothing that
   waits or settles later, in every file of a layer and of `test-support`.
 - `foundations-no-accessor`: no getter, setter, `defineProperty` or `Proxy`, in every file of a
   layer.
-- `no-eval`, `no-new-func` and the typed `@typescript-eslint/no-implied-eval`: no text run as a
-  program, in every file.
+- `no-eval`, `no-new-func` and the typed `@typescript-eslint/no-implied-eval`: no `eval`, no
+  `new Function` and no string handed to a timer, in every file.
 - `foundations-interface-names`: an `index.ts` offers ten names at most.
 - `foundations-no-gate-exemption`: no comment that excuses a line from mutation or coverage, in
   every file of every package.
@@ -270,13 +276,14 @@ profile an exception.
 - Mutation: each class workspace's `stryker.config.json` mutates every source file, uses the
   compiler as a checker, and sets `thresholds.break` to 100, so a surviving mutant fails the
   run. `pnpm mutate:foundations` runs it for every class workspace, in `pnpm check` and in CI.
-  The lint refuses a comment that would excuse a line from mutation or coverage. The estate's
-  report-only mutation posture is unchanged outside the class.
+  The lint refuses a comment that would excuse a line from mutation or coverage. Outside the
+  class the estate's mutation runs report and do not gate.
 - Public surface: bar element 8's grab-bag fence takes an initial value for
   the class of at most 10 exported names per interface file, held by the lint rule
   `foundations-interface-names`.
-- Speed: a report, by one protocol, and never a gate. `foundations-proof timing` times an
-  element's built file beside the expression a caller would write by hand, on a machine the run
+- Speed: a report, by one protocol, and never a gate. `foundations-proof timing`, in
+  `agent-tools/src/foundations-proof/`, times the built file of `tree-arithmetic`, whose
+  programs alone it holds, beside the expression a caller would write by hand, on a machine the run
   names and with that machine's systematic uncertainty, which it is given and never defaults.
   Each ratio comes to one of three verdicts against that limit; each batch carries a control
   planted at twice the limit, and a batch that does not see it judges nothing. No gate, hook or

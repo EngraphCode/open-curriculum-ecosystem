@@ -24,23 +24,39 @@ Two texts stand beside it, and it repeats neither:
   owns qualification. An element built by this method claims no qualification:
   its proofs are what there is to judge it by.
 
+Of the stage 0 assurance regime of that account's section 4, this method
+carries the small unit (item 1), tests at the edges of the domain and faults
+seeded by hand (items 2 and 4), the run over the whole domain where it can be
+enumerated (item 3), a README and TSDoc that state the contract (item 5),
+tests of what a caller sees, through the interface (item 6), and boundary
+controls (item 7). The tier holds three of them more strictly, by gates: the
+size of a unit and a folder, the boundaries, and mutation, where any mutant that
+survives fails the run, so no written disposition passes. It differs on one:
+an element beneath the top layer states its domain and checks nothing, and a
+value from outside is refused at its public face, where the regime has every
+unit reject an input outside its domain. Not built: TSDoc examples run as
+tests, a misuse register, and tests against the packed package installed
+outside the repository.
+
 ## The words
 
 The foundations' README defines an element, a part, an interface, a layer and
 a public face. This page adds:
 
-| Word          | Meaning                                                                                                                                     |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stated domain | The inputs an element beneath the top layer says it takes. It checks nothing when it runs, and says what it does with an input outside them |
-| Criterion     | One thing the element must be shown to do or to be, written so that a proof of it can fail                                                  |
-| Check         | Anything that runs before the code is used, reads the work and reports what it finds                                                        |
-| Proof         | A check that can fail: a type, a test, a lint rule, a mutation run, a run over a whole domain, a timing                                     |
-| Gate          | A proof that refuses: a commit, a push or a merge does not pass without it                                                                  |
-| Report        | A proof that no gate runs. It is owed by the builder at the commit that merges                                                              |
-| Named proof   | A proof written for one element, of what the common gates do not see in it                                                                  |
-| Comparator    | What an element's speed is measured beside: for a one-line part, the expression a caller would write in its place                           |
-| Limit         | A machine's systematic uncertainty: how far two timings of the same work can differ there for reasons no batch of runs averages away        |
-| Line          | The difference a criterion of speed asks about, as a fraction of the comparator's time                                                      |
+| Word                | Meaning                                                                                                                                     |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Stated domain       | The inputs an element beneath the top layer says it takes. It checks nothing when it runs, and says what it does with an input outside them |
+| Criterion           | One thing the element must be shown to do or to be, written so that a proof of it can fail                                                  |
+| Check               | Anything that runs before the code is used, reads the work and reports what it finds                                                        |
+| Proof               | A check whose result can go against the element: a type, a test, a lint rule, a mutation run, a run over a whole domain, a timing           |
+| Gate                | A proof that refuses: a commit, a push or a merge does not pass without it                                                                  |
+| Report              | A proof that no gate runs. It is owed by the builder at the head commit of the pull request                                                 |
+| Named proof         | A proof written for one element, of what the common gates do not see in it                                                                  |
+| Comparator          | What an element's speed is measured beside: for a one-line part, the expression a caller would write in its place                           |
+| Limit               | A machine's systematic uncertainty: how far two timings of the same work can differ there for reasons no batch of runs averages away        |
+| Line                | The difference a criterion of speed asks about, as a fraction of the comparator's time                                                      |
+| Owner               | The repository's owner                                                                                                                      |
+| Owner of the design | Whoever wrote the capability's design and answers for its contract                                                                          |
 
 An element beneath the top layer trusts its caller. A value from outside is
 looked at once, by the public face of its capability
@@ -63,10 +79,10 @@ all three.
 
 How they are written:
 
-- **Before the code, and committed.** The criteria are in the element's section
-  of its package's README, in a commit that comes before the first commit of the
-  element's code. The criterion of speed is committed before the first timing.
-  A criterion written after a result is fitted to it.
+- **Before the code.** The criteria are written in the element's section of
+  its package's README before the element's code is written. `tree-arithmetic`
+  came before this method and states its domain and answers there, with no
+  criterion of speed.
 - **One promise a sentence.** For each name the element offers: its domain, its
   answer, and what it does outside the domain. Each sentence names a behaviour
   that a caller could rely on and that a test could fail on.
@@ -75,9 +91,10 @@ How they are written:
   an element's work can be counted the count carries the criterion of
   efficiency, held by the element's own tests, and a timing guards what
   counting cannot see.
-- **The criterion of speed says five things**: the comparator; the line; the
-  machine that judges it, with that machine's limit; how many batches decide
-  it; and what is done with a result that neither passes nor fails. The line is
+- **The criterion of speed says four things**: the comparator; the line; the
+  machine that judges it, with that machine's limit; and what is done with a
+  result that neither passes nor fails. The tool runs a fixed set of batches,
+  one for each function it times in each of two ways of running Node. The line is
   never set inside the limit of the machine that judges it, because that
   machine cannot tell such a difference from none
   (["How speed is judged"](../../../packages/foundations/README.md#how-speed-is-judged)).
@@ -89,32 +106,39 @@ design.
 
 ## What is proved of every element, and by what
 
-| What is proved                                                                                                                                                                                                                                                                   | By what                                                                            | Where it runs                                                                     | Refuses or reports                           |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
-| Each promise of the criteria holds at the edges of its domain, and agrees with a second account of the same thing                                                                                                                                                                | Unit tests through `index.ts`                                                      | `pnpm test` in the package; `pnpm check`; CI                                      | Refuses                                      |
-| No statement, branch, function or line of the element is untested                                                                                                                                                                                                                | Coverage at 100%, from the same run                                                | The same                                                                          | Refuses                                      |
-| The tests would notice a change to the code                                                                                                                                                                                                                                      | The mutation run, with the compiler as a checker: a mutant the tests miss fails it | `pnpm mutate` in the package; `pnpm mutate:foundations` in `pnpm check` and in CI | Refuses                                      |
-| The tests would notice a change the mutation tool does not make                                                                                                                                                                                                                  | Faulty versions written by hand, which the tests must tell from the real one       | In the unit tests                                                                 | Refuses, with the tests                      |
-| Every answer is right, where the domain can be run whole                                                                                                                                                                                                                         | A run over every input, against a right answer reached by another route            | On demand, after a build, on the built file                                       | Reports; it exits non-zero on a wrong answer |
-| The interface says what is relied on                                                                                                                                                                                                                                             | The compiler, at the strictness of the tier                                        | `pnpm type-check` in the package; `pnpm check`; CI                                | Refuses                                      |
-| What a compiler cannot state: size and clarity; what a file imports; no name the host supplies and nothing that reads the clock, the locale or chance; nothing that waits or settles later; no property that runs code; no text run as a program; no comment that excuses a line | The lint, in one configuration for every package                                   | `pnpm lint` in the package; the commit hook; `pnpm check`; CI                     | Refuses                                      |
-| The element is a folder with one interface, in a package of the right layer, entered one way                                                                                                                                                                                     | The validator of the foundations' shape                                            | `pnpm check`; CI                                                                  | Refuses                                      |
-| No import reaches into the foundations, or across their packages, by a path                                                                                                                                                                                                      | Two rules of dependency-cruiser                                                    | `pnpm check`; CI                                                                  | Refuses                                      |
-| Its speed beside its comparator                                                                                                                                                                                                                                                  | A timing, judged against the machine's limit                                       | On demand, after a build, on the built file                                       | Reports                                      |
-| It sits in the layer its contract gives; its README and TSDoc say what is so                                                                                                                                                                                                     | Review                                                                             | The pull request                                                                  | Review                                       |
+| What is proved                                                                                                                                                                                                                                                                                                                               | By what                                                                            | Where it runs                                                                     | Refuses or reports                           |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------- |
+| Each promise of the criteria holds at the edges of its domain, and agrees with a second account of the same thing                                                                                                                                                                                                                            | Unit tests through `index.ts`                                                      | `pnpm test` in the package; `pnpm check`; CI                                      | Refuses                                      |
+| No statement, branch, function or line of the element is untested                                                                                                                                                                                                                                                                            | Coverage at 100%, from the same run                                                | The same                                                                          | Refuses                                      |
+| The tests would notice a change to the code                                                                                                                                                                                                                                                                                                  | The mutation run, with the compiler as a checker: a mutant the tests miss fails it | `pnpm mutate` in the package; `pnpm mutate:foundations` in `pnpm check` and in CI | Refuses                                      |
+| The tests would notice a change the mutation tool does not make                                                                                                                                                                                                                                                                              | Faulty versions written by hand, which the tests must tell from the real one       | In the unit tests                                                                 | Refuses, with the tests                      |
+| Every answer is right, where the domain can be run whole                                                                                                                                                                                                                                                                                     | A run over every input, against a right answer reached by another route            | On demand, after a build, on the built file                                       | Reports; it exits non-zero on a wrong answer |
+| The interface says what is relied on                                                                                                                                                                                                                                                                                                         | The compiler, at the strictness of the tier                                        | `pnpm type-check` in the package; `pnpm check`; CI                                | Refuses                                      |
+| What a compiler cannot state: size and clarity; what a file imports; no name the host supplies and nothing that reads the clock, the locale or chance; nothing that waits or settles later; no property that runs code; no text run as a program; no value declared by `declare`; no Node built-in in a test; no comment that excuses a line | The lint, in one configuration for every package                                   | `pnpm lint` in the package; the commit hook; `pnpm check`; CI                     | Refuses                                      |
+| The element is a folder with one interface, in a package of the right layer, entered one way                                                                                                                                                                                                                                                 | The validator of the foundations' shape                                            | `pnpm check`; CI                                                                  | Refuses                                      |
+| No import reaches into the foundations, or across their packages, by a path                                                                                                                                                                                                                                                                  | Two rules of dependency-cruiser                                                    | `pnpm check`; CI                                                                  | Refuses                                      |
+| Its speed beside its comparator                                                                                                                                                                                                                                                                                                              | A timing, judged against the machine's limit                                       | On demand, after a build, on the built file                                       | Reports                                      |
+| It sits in the layer its contract gives; its README and TSDoc say what is so                                                                                                                                                                                                                                                                 | Review                                                                             | The pull request                                                                  | Review                                       |
 
 The foundations' README says what each gate refuses, rule by rule. Two rows
 need more than a gate's word:
 
 - **The mutation run proves less than its score says.** The score counts the
-  mutants the tool made. It makes none for a shift or for a number, so an
+  mutants the tool made. Stryker, at the version installed, has no mutator for
+  a shift or for a number, so an
   element whose answers rest on one has a score that is silent about most of
   it. Before the score is read, count the mutants made, killed and refused by
   the compiler, name the kinds of token the answers rest on that the tool does
   not change, and give each a faulty version written by hand.
 - **A report is owed, though no gate asks for it.** The run over the whole
-  domain and the timing are run by the builder, at the commit that merges, on
-  the built file, with the output saved.
+  domain and the timing are run by the builder, at the head commit of the pull
+  request, on the built file, and each run's saved output goes in the pull
+  request's description.
+
+The tool that makes both reports is `foundations-proof`, in
+`agent-tools/src/foundations-proof/`. It holds the programs of `tree-arithmetic`
+alone (`programs.ts`). A new element's comparator and its whole-domain program
+are added there, with their tests, in the pull request that adds the element.
 
 ## What makes a proof worth relying on
 
@@ -135,8 +159,8 @@ need more than a gate's word:
 - **Tests prove the rules that were written; reading proves the rules that
   were claimed.** What a README says of an element is read against the code,
   sentence by sentence, because no test fails for a claim nobody coded.
-- **A proof is of the code at one commit.** It is run again at the commit that
-  merges, and its saved output names that commit.
+- **A proof is of the code at one commit.** It is run again at the head commit
+  of the pull request, and its saved output names that commit.
 - **A claim is paired before it is published.** Each sentence a README, a
   comment, a commit message or a pull request's description says of the
   element stands beside the command or the source line that shows it, and a
@@ -148,15 +172,15 @@ need more than a gate's word:
 A gate that refuses is not asking for a number. It is saying something about
 the element.
 
-| The refusal                               | What it says                                                                                                                                                          | Closed answers                                                                         |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| A mutant survived                         | The criteria do not fix this behaviour, or no test looks at it. Decide which, and mend that                                                                           | Excusing the mutant; a narrowed mutation configuration; a test written only to kill it |
-| A line or a branch is not covered         | It is untested, or no caller can reach it and it should not be there                                                                                                  | A test made only to touch it; an exclusion                                             |
-| A limit of size or complexity is exceeded | Look again at whether this is one idea                                                                                                                                | Cutting at the limit; trimming documentation to fit                                    |
-| A folder is at its limit                  | It holds more than one idea: ["A folder at its limit"](../../../packages/foundations/README.md#a-folder-at-its-limit)                                                 | Files moved into a folder to bring a count down                                        |
-| An interface offers many names            | It holds more than one idea: ["An interface with many names"](../../../packages/foundations/README.md#an-interface-with-many-names)                                   | Names moved to a second file that the interface exports again                          |
-| An import is refused                      | An element holds two things, or sits in the wrong layer: ["When the gate refuses an import"](../../../packages/foundations/README.md#when-the-gate-refuses-an-import) | The three closed answers of that section                                               |
-| A timing reads slower beyond the limit    | The design has a cost. Find its cause, by the method below                                                                                                            | A looser line; a type, a gate or a check at a public face removed                      |
+| The refusal                               | What it says                                                                                                                                                                                                                                   | Closed answers                                                                         |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| A mutant survived                         | The criteria do not fix this behaviour, or no test looks at it. Decide which, and mend that. An equivalent mutant is mended in the code, so that the change is no longer equivalent or cannot be made; no written disposition passes this gate | Excusing the mutant; a narrowed mutation configuration; a test written only to kill it |
+| A line or a branch is not covered         | It is untested, or no caller can reach it and it should not be there                                                                                                                                                                           | A test made only to touch it; an exclusion                                             |
+| A limit of size or complexity is exceeded | Look again at whether this is one idea                                                                                                                                                                                                         | Cutting at the limit; trimming documentation to fit                                    |
+| A folder is at its limit                  | It holds more than one idea: ["A folder at its limit"](../../../packages/foundations/README.md#a-folder-at-its-limit)                                                                                                                          | Files moved into a folder to bring a count down                                        |
+| An interface offers many names            | It holds more than one idea: ["An interface with many names"](../../../packages/foundations/README.md#an-interface-with-many-names)                                                                                                            | Names moved to a second file that the interface exports again                          |
+| An import is refused                      | An element holds two things, or sits in the wrong layer: ["When the gate refuses an import"](../../../packages/foundations/README.md#when-the-gate-refuses-an-import)                                                                          | The three closed answers of that section                                               |
+| A timing reads slower beyond the limit    | The design has a cost. Find its cause, by the method below                                                                                                                                                                                     | A looser line; a type, a gate or a check at a public face removed                      |
 
 No check is disabled and no line is excused
 ([`never-disable-checks`](../../../.agent/rules/never-disable-checks.md);
@@ -170,7 +194,8 @@ Speed is decided by evidence: measure, find the cause and show it, then decide.
    the rule of
    ["How speed is judged"](../../../packages/foundations/README.md#how-speed-is-judged):
    the run is given the machine's name and its limit, neither of which the tool
-   defaults, and every ratio comes to one of three verdicts. The number of
+   defaults: the limit is given by whoever runs the timing, and stated with the
+   result. Every ratio comes to one of three verdicts. The number of
    processes of each side is a multiple of five, the number of sides, so that
    every side runs in every position equally often. Each batch carries a
    control, planted at twice the limit. A batch that does not see its control
@@ -238,18 +263,20 @@ design and does not decide it alone.
 **An element is finished when its acceptance criteria are proven by gates that
 run, it is documented, and it is merged.** In full:
 
-- every gate of the table above passes at the commit that merges;
+- every gate of the table above passes at the head commit of the pull request;
 - the reports no gate runs, the run over the whole domain where there is one
-  and the timing, are made at that commit and their outputs kept;
+  and the timing, are made at that commit and their outputs are in the pull
+  request's description;
 - a cost beyond the criterion's line has its cause shown, or has been answered
   by the owner;
 - the element's section of its package's README says what it answers and for
   which inputs, how it is proved, what it trusts its caller for, and what it
   does not claim.
 
-An element is finished before anything that imports it is begun. The merge
-holds that: the default branch holds finished elements only, so whatever is
-built next rests on proofs it does not repeat.
+An element is finished before anything that imports it is begun, so whatever
+is built next rests on proofs it does not repeat. The merge holds the gates.
+That the reports were made and a cost answered is held by review of the pull
+request.
 
 **A capability is finished when real code is met by it**: code outside the
 foundations does, through the capability's public face, what it did before by
