@@ -358,7 +358,9 @@ describe('computePrVerdict over local reviews', () => {
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
     expect(verdict.evidence[0]).toContain('by a-person');
   });
+});
 
+describe('computePrVerdict where the reading knows no bot identity', () => {
   it('says, where the reading knows no bot identity, that it reads no local review', () => {
     const verdict = computePrVerdict(unreviewed(), SOON);
 
@@ -367,6 +369,32 @@ describe('computePrVerdict over local reviews', () => {
     expect(verdict.evidence[1]).toBe(
       'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them',
     );
+  });
+
+  it.each([
+    ['a settled round', settledReading(), LATE_NOW, 'SETTLE-READY'],
+    [
+      'a round in its quiet window',
+      settledReading(),
+      '2026-07-21T12:06:00Z',
+      'SETTLING-QUIET-WINDOW',
+    ],
+  ])(
+    'says on %s, where the reading knows no bot identity, that it reads no local review',
+    (_case, reading, now, state) => {
+      const verdict = computePrVerdict(reading, now);
+
+      expect(verdict.state).toBe(state);
+      expect(verdict.evidence).toContain(
+        'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them',
+      );
+    },
+  );
+
+  it('says nothing of unread local reviews where the reading knows the bot identity', () => {
+    const verdict = computePrVerdict(settledReading({ localReviews: locals([]) }), LATE_NOW);
+
+    expect(verdict.evidence.join('\n')).not.toContain('local reviews are not read here');
   });
 
   it('reads the expected reviewers as before when the reading holds no local review', () => {

@@ -203,11 +203,6 @@ function noReviewVerdict(reading: PrStateReading): PrVerdict {
     state: 'SILENT-WAIT-NO-REVIEWER',
     evidence: [
       'no reviewer: no review with a body exists on any commit of this pull request and none is requested or in progress — request one, post a local review of the head (merge-bot pull-request local-review), or give merge-bot merge the reason this change needs none (--no-review-reason-file); a merge refused with a reason given says what stood in its way',
-      ...(reading.localReviews.account === null
-        ? [
-            'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them',
-          ]
-        : []),
       ...readingEvidence(reading),
     ],
   };
