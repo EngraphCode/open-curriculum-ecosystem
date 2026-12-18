@@ -99,6 +99,23 @@ describe('computePrVerdict over local reviews', () => {
     expect(verdict.evidence[0]).toContain('was marked ready at 2026-07-21T12:00:50Z');
   });
 
+  it('holds a local review on a ready event whose time cannot be read, and says so', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviewConfiguration: { kind: 'configured', reviewOnPush: false, reviewDraft: false },
+        checksGreenAt: null,
+        roundRequests: [{ reviewer: 'chatgpt-codex-connector', at: 'not a time', implied: true }],
+      }),
+      SOON,
+    );
+
+    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
+    expect(verdict.evidence[0]).toBe(
+      'a local review binds the head, but an automatic reviewer is configured on the base branch: an automatic review can have started and not show yet; the pull request was marked ready at not a time, so the local review settles it after a time that could not be read',
+    );
+  });
+
   it.each<[string, Partial<PrStateReading>, string, string]>([
     [
       'once one quiet window has passed since green',
@@ -198,7 +215,9 @@ describe('computePrVerdict over local reviews', () => {
 
     expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
   });
+});
 
+describe('computePrVerdict over local reviews that block or are refused', () => {
   it.each([
     ['no one on GitHub reviews', unreviewed],
     ['a settled round on GitHub', settledReading],
@@ -368,7 +387,9 @@ describe('computePrVerdict over local reviews', () => {
 
     expect(verdict.state).toBe('SETTLE-READY');
   });
+});
 
+describe('computePrVerdict over local reviews that do not settle', () => {
   it.each([
     ['no one on GitHub reviews', unreviewed, 'SILENT-WAIT-NO-REVIEWER'],
     ['a settled round on GitHub', settledReading, 'SETTLE-READY'],
