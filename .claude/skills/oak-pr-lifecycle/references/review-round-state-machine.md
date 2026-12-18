@@ -499,7 +499,10 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    unedited, it reads SETTLE-READY at once, with no quiet window, once no
    review run is live and the runs were read in full; its verdict CHANGES
    REQUESTED reads CHANGES-REQUESTED and refuses; a push unbinds it, so a
-   new head is reviewed again. It shows that the report for the head exists
+   new head is reviewed again. One by the bot that is edited, misshapen or
+   names a commit a rewritten history dropped reads UNCLASSIFIED-EVIDENCE
+   until a local review of the head is posted after it, and a review on
+   GitHub the reviewer set leaves out is never settled over. It shows that the report for the head exists
    unaltered, not that the reviewer ran. The poster reads the report for
    anything private to another repository before posting. A
    review is owed where the change's complexity justifies one, and the

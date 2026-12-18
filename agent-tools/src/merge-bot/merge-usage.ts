@@ -51,8 +51,11 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   request no reviewer on GitHub is asked for or reviewing at once, with no
   quiet window, once no review run is live and the runs were read in
   full; its verdict CHANGES REQUESTED refuses (CHANGES-REQUESTED); a push
-  unbinds it; one by the bot that is edited or misshapen refuses
-  (UNCLASSIFIED-EVIDENCE). What it shows is that the report for the head
+  unbinds it; one by the bot that is edited, misshapen or names a commit
+  a rewritten history dropped refuses (UNCLASSIFIED-EVIDENCE) until a
+  local review of the head is posted after it; and a review on GitHub
+  the reviewer set leaves out (an empty-bodied approval or change
+  request, a comment on a line) is never settled over. What it shows is that the report for the head
   exists unaltered, not that the reviewer ran. A merge on one posts
   nothing.
   With no review the command refuses and says so. A review is owed where

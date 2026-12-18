@@ -74,15 +74,21 @@ local reviews the bot posted among them:
   is live and the run listing was read in full: nothing on GitHub is
   composing behind a reviewer that ran off it, and a review that arrives
   later is surveyed at the next checkpoint. Where a reviewer on GitHub
-  shows, its round and the quiet window decide as before. A bound report
+  shows, its round and the quiet window decide. A review the reviewer set
+  leaves out (an approval or a change request with an empty body, a
+  comment on a line, a review by a deleted account) is never settled
+  over: it refuses as `UNCLASSIFIED-EVIDENCE` until it is dealt with. A
+  bound report
   whose verdict is `CHANGES REQUESTED` refuses as `CHANGES-REQUESTED`, on
   any pull request; a push after it unbinds it, as it unbinds any review.
-  One by the bot that is edited or misshapen refuses as
-  `UNCLASSIFIED-EVIDENCE`, quoted. What a program can check is that a
+  One by the bot that is edited, misshapen, or names a commit a rewritten
+  history dropped refuses as `UNCLASSIFIED-EVIDENCE`, quoted, until a
+  local review bound to the head is posted after it (after its edit, for
+  an edited one). What a program can check is that a
   report for the head exists on the pull request unaltered, posted by the
   bot; it cannot check that the reviewer ran, or what it read. A merge on
-  a local review posts nothing. `pr state` has no bot identity and reads
-  no local review.
+  a local review posts nothing. `pr state` has no bot identity, reads no
+  local review, and says so in its evidence.
 - **A review is owed where the change's complexity justifies one.** The
   merging seat makes that judgement. For a change simple enough to need no
   review it passes `--no-review-reason-file <path>`: the command posts the
