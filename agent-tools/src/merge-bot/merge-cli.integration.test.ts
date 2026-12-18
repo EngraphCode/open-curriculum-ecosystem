@@ -109,15 +109,15 @@ function runMerge(input: {
   out: () => string;
   errText: () => string;
   sleeps: number[];
-  /** The option names each reading was asked with. */
-  readOptionsSeen: string[][];
+  /** The options each reading was asked with. */
+  readOptionsSeen: Parameters<NonNullable<MergeBotCliInput['readReadingImpl']>>[0][];
   urls: string[];
   bodies: { url: string; body: string }[];
 } {
   const out = capture();
   const errSink = capture();
   const sleeps: number[] = [];
-  const readOptionsSeen: string[][] = [];
+  const readOptionsSeen: Parameters<NonNullable<MergeBotCliInput['readReadingImpl']>>[0][] = [];
   const { fetchImpl, urls, bodies } = input.fetch ?? mergeFetch();
   const readings = [...input.readings];
   const exit = runMergeBotCli({
@@ -133,7 +133,7 @@ function runMerge(input: {
     runGitImpl: () => 'worktree /repo\n',
     nowEpochSeconds: () => 1_800_000_000,
     readReadingImpl: (options) => {
-      readOptionsSeen.push(Object.keys(options));
+      readOptionsSeen.push(options);
       const next = readings.length > 1 ? readings.shift() : readings[0];
       return ok(next ?? input.readings[0]);
     },
@@ -184,7 +184,10 @@ describe('runMergeBotCli merge', () => {
     const run = runMerge({ args: ['--pr', '42'], readings: [settledReading()] });
 
     await run.exit;
-    expect(run.readOptionsSeen[0]).toEqual(['target', 'localReviewAccount']);
+    expect(run.readOptionsSeen[0]).toStrictEqual({
+      target: { number: 42, repo: 'acme/widgets' },
+      localReviewAccount: 'jimbot-oakington-iii',
+    });
   });
 
   it('emits the structured outcome with its grounds under --json', async () => {
