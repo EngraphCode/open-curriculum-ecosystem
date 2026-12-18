@@ -646,8 +646,9 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   text. `merge-bot pull-request --help` is the contract.
 - Every body or reason file is read from disk and sent verbatim; an empty
   file refuses (exit 3) before anything is minted, and so does a `comment`
-  body or a `close` reason whose first line is the local review head,
-  naming `local-review`.
+  body or a `close` reason that opens with the local review head (its
+  first non-blank line, after any byte-order mark, trimmed), naming
+  `local-review`.
 - `open` writes a DRAFT from the branch into the repository's default
   branch, read from GitHub. It refuses (exit 3, writing nothing) when the
   remote does not hold the branch, when an open pull request already has

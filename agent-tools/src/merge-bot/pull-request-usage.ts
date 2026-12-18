@@ -37,8 +37,9 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     stderr names it.
   comment --pr <n> --body-file <path>
     Posts the file as an issue comment on the pull request's conversation.
-    Refuses (exit 3) a file whose first line is the local review head:
-    local-review posts a local review.
+    Refuses (exit 3) a file that opens with the local review head (its
+    first non-blank line, after any byte-order mark, trimmed): local-review
+    posts a local review.
   reply --pr <n> --comment <id> --body-file <path>
     Posts the file as a reply on the review thread the review comment <id>
     (a positive integer) belongs to.
@@ -56,8 +57,8 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     is printed).
   close --pr <n> --reason-file <path>
     Posts the file as an issue comment, then closes the pull request.
-    Refuses before either write when it is not open, or when the file's
-    first line is the local review head.
+    Refuses before either write when it is not open, or when the file
+    opens with the local review head.
   local-review --pr <n> --reviewer <name> --file <path>
     Posts a reviewer's report, from a review run off GitHub, as one comment
     the merge tool reads as a local review leg: a first line "Local review

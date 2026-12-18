@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { opensAsLocalReview } from '../pr-watch/local-review-format.js';
+import { LOCAL_REVIEW_HEAD } from '../pr-watch/local-review-format.js';
 import { printable } from '../pr-watch/printable.js';
 
 /**
@@ -11,7 +11,8 @@ import { printable } from '../pr-watch/printable.js';
  * would post nothing. A comment or a close reason that opens with the local
  * review head would be read as a local review (`pr-watch/local-reviews.ts`)
  * without the checks the `local-review` verb makes, so the verb that posts
- * one is named instead.
+ * one is named instead. The head is looked for as the first non-blank line,
+ * after any byte-order mark, trimmed: a looser form than the reader's.
  */
 
 /** The file a verb sends: the flag that named it, and its path. */
@@ -60,7 +61,23 @@ export function bodyRefusal(
   if (body.trim() === '') {
     return `${named} is empty; the file is sent verbatim, so nothing would be posted`;
   }
-  return conversationComment && opensAsLocalReview(body)
+  return conversationComment && opensAsLocalReviewLoosely(body)
     ? `${named} opens with the local review head; a local review is posted with merge-bot pull-request local-review, which checks the report and states the commit reviewed`
     : undefined;
+}
+
+/**
+ * Whether a body opens with the local review head on a form looser than
+ * the reader's own (`opensAsLocalReview`): a leading byte-order mark and
+ * blank lines dropped, and the first line trimmed. A body that differs from
+ * the head only so is refused, so the refusal never rests on the exact
+ * bytes the reader happens to compare.
+ */
+function opensAsLocalReviewLoosely(body: string): boolean {
+  const first = body
+    .replace(/^\uFEFF/u, '')
+    .split('\n')
+    .map((line) => line.trim())
+    .find((line) => line !== '');
+  return first === LOCAL_REVIEW_HEAD;
 }
