@@ -6,11 +6,11 @@ This folder holds them in layers. Each layer is built from the layer directly be
 
 A validator holds the layers, and the folders inside them. It runs in `pnpm check` and in CI, as `pnpm --filter @oaknational/agent-tools validate-foundations-workspace-shape`. When it refuses something, it prints the name of a rule and a link to the section below that says how the thing is mended. Its rules of packages and folders are in the sections that follow. These are its three rules of the layers:
 
-| Rule                                   | What it refuses                                                                                                                                                           | What it protects                                                                                                                           |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `foundations-layers-import-one-below`  | A layer that lists the package of any layer but the one directly below it                                                                                                 | One level: a part is built only from the level directly below it, so the whole is a strict DAG and what is proved below stays proved above |
-| `foundations-entered-by-the-top-layer` | A package of the rest of the repository that lists any package of the foundations but the top layer's                                                                     | One way in: what is inside can change without changing any consumer                                                                        |
-| `foundations-nothing-leaves`           | A dependency on anything outside the foundations, a development tool that is not on the closed list, and a dependency on `test-support` or `proofs` where none is allowed | Independence: the foundations rest on nothing but the language                                                                             |
+| Rule                                   | What it refuses                                                                                                                   | What it protects                                                                                                                           |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `foundations-layers-import-one-below`  | A layer that lists the package of any layer but the one directly below it                                                         | One level: a part is built only from the level directly below it, so the whole is a strict DAG and what is proved below stays proved above |
+| `foundations-entered-by-the-top-layer` | A package of the rest of the repository that lists any package of the foundations but the top layer's                             | One way in: what is inside can change without changing any consumer                                                                        |
+| `foundations-nothing-leaves`           | A dependency on anything outside the foundations, a development tool that is not on the closed list, and a dependency on `proofs` | Independence: the foundations rest on nothing but the language                                                                             |
 
 ## The layers and their packages
 
@@ -25,11 +25,11 @@ A validator holds the layers, and the folders inside them. It runs in `pnpm chec
 
 Each layer is one package, in the folder of its name. The package is named `@oaknational/foundations-` and then the layer's name. The last layer in the list is the top layer, and its package is `@oaknational/foundations` alone. A layer has its package from its first element, so a name in the list can stand for a package that is not here yet. One package is here: `parts`, `@oaknational/foundations-parts`, which holds one element, `tree-arithmetic`. [Its README](parts/README.md) says what the element answers and how it is proved.
 
-Two packages are no layer. `@oaknational/foundations-test-support`, in `test-support`, holds what only tests import. `@oaknational/foundations-proofs`, in `proofs`, is where the rules place what proves the others, and no package lists it. Neither is here yet: each arrives with the first thing it holds. The proofs made on a built element, over its whole domain and of its speed, are made by the tool `foundations-proof`, in [`agent-tools/src/foundations-proof/`](../../agent-tools/src/foundations-proof/).
+One package is no layer. `@oaknational/foundations-proofs`, in `proofs`, is where the rules place what proves the others, and no package lists it. It is not here yet: it arrives with the first thing it holds. The proofs made on a built element, over its whole domain and of its speed, are made by the tool `foundations-proof`, in [`agent-tools/src/foundations-proof/`](../../agent-tools/src/foundations-proof/).
 
 `packages/foundations` holds `layers.json`, this README and its packages, and no other file: a file here would be in no package, so nothing would lint, type-check or mutate it. A tracked `node_modules` here is refused too, because any package could resolve a name from it that its manifest does not list.
 
-Every folder of `packages/foundations` is a package: a layer's, `test-support` or `proofs`. It is registered under `packages` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml), because nothing builds, lints or tests a folder that file leaves out, and no other check would say so. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
+Every folder of `packages/foundations` is a package: a layer's, or `proofs`. It is registered under `packages` in [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml), because nothing builds, lints or tests a folder that file leaves out, and no other check would say so. Its manifest gives its name, which is its folder's as above, and its class, `"workspaceClass": "capability-foundations"`. [ADR-041](../../docs/architecture/architectural-decisions/041-workspace-structure-option-a.md) places the class's workspaces under `packages/foundations`; the validator holds that placement and the declaration to each other, so a package here that does not state the class is refused, and so is a manifest anywhere else that states it.
 
 The names are the foundations' own: a package anywhere else in the repository that takes one is refused.
 
@@ -46,7 +46,7 @@ An import that goes by a path shows in no manifest, so dependency-cruiser holds 
 - `foundations-entered-by-the-top-layer` refuses an import from outside the foundations of anything in them but the top layer's build, an import of a name `@oaknational/foundations-` and then anything that is not built, and an import by a path into them, the top layer's build among it. The top layer's package is entered by its name.
 - `foundations-layers-import-by-name` refuses an import by a path from one package of the foundations into another, its build among it. A package reaches another by its name, which its manifest lists and the validator judges.
 
-The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports and reads: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); so is a name of the language that does not answer from the arguments alone, in a source file (["An answer from the arguments alone"](#an-answer-from-the-arguments-alone)); and so is a Node built-in or a name the host gives, in a source file, and a Node built-in in a test of a layer or of `test-support` (["Nothing from the host"](#nothing-from-the-host)); and a value declared by `declare` (["No value declared without its definition"](#no-value-declared-without-its-definition)). Of what a file imports and reads, review holds what no tool can name: that an element sits one level above the highest thing it imports; that a public face offers only the names its capability's contract states; a refused name or member reached another way, through another name for its object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a function's `constructor` handed text; and an object literal or a class of many functions, which the count of an interface's names reads as one name.
+The cruise reads the folders the workspace globs of `pnpm-workspace.yaml` open (`agent-tools`, `apps`, `demos` and `packages`). A file at the repository's root, or in a folder outside those, is not cruised, and an import of the foundations from one is for the review of a pull request. So is an import through a `paths` alias of a consuming workspace's `tsconfig`, which neither tool reads. Inside the foundations the lint holds what a file imports and reads: a path out of its folder, the tier's included, is refused (["An import out of its folder"](#an-import-out-of-its-folder)); so is a package its manifest does not list, and a development tool in a source file of a layer (["Only what the manifest lists"](#only-what-the-manifest-lists)); so is a name of the language that does not answer from the arguments alone, in a source file (["An answer from the arguments alone"](#an-answer-from-the-arguments-alone)); and so is a Node built-in or a name the host gives, in a source file, and a Node built-in in a test of a layer (["Nothing from the host"](#nothing-from-the-host)); and a value declared by `declare` (["No value declared without its definition"](#no-value-declared-without-its-definition)). Of what a file imports and reads, review holds what no tool can name: that an element sits one level above the highest thing it imports; that a public face offers only the names its capability's contract states; a refused name or member reached another way, through another name for its object (`const m = Math; m.random()`), by a computed key (`Math[key]`), or by a function's `constructor` handed text; and an object literal or a class of many functions, which the count of an interface's names reads as one name.
 
 A refusal is a signal to step back and look at the design. Ask three questions of the import refused:
 
@@ -76,20 +76,18 @@ Nothing inside the foundations imports a public face, since the top layer is las
 
 The foundations rest on nothing but the language. This is what each manifest may list:
 
-| The manifest of    | As a dependency                            | For development alone                                                                 |
-| ------------------ | ------------------------------------------ | ------------------------------------------------------------------------------------- |
-| A layer            | The package of the layer directly below it | That package, `@oaknational/foundations-test-support`, and the tools of every package |
-| `test-support`     | Nothing                                    | The tools of every package, and its own                                               |
-| Any package at all | Never `@oaknational/foundations-proofs`    | Never `@oaknational/foundations-proofs`                                               |
+| The manifest of    | As a dependency                            | For development alone                        |
+| ------------------ | ------------------------------------------ | -------------------------------------------- |
+| A layer            | The package of the layer directly below it | That package, and the tools of every package |
+| Any package at all | Never `@oaknational/foundations-proofs`    | Never `@oaknational/foundations-proofs`      |
 
 `proofs` lists the layers it proves. The validator holds its manifest to the last row alone.
 
-- **A tool is listed outside `devDependencies`.** Move it there: it is for development alone, as `test-support` is.
+- **A tool is listed outside `devDependencies`.** Move it there: it is for development alone.
 - **A layer needs something from outside.** Remove the dependency, or build what is needed as an element.
-- **`test-support` needs something from a layer.** It depends on no layer. The test that uses the helper hands it the values it needs.
 - **Something needs `proofs`.** A proof is run by its own task and imported by nothing.
 
-**The tools are one closed list**, the constant `TOOLS` of [`foundations-scope.ts`](../../agent-tools/src/validators/foundations-workspace-shape/foundations-scope.ts): what lints, compiles, builds, tests and mutates a package, each a name some package lists. A tool joins it with its reason, in the pull request that first needs it; `test-support` has no tool of its own until it arrives.
+**The tools are one closed list**, the constant `TOOLS` of [`foundations-scope.ts`](../../agent-tools/src/validators/foundations-workspace-shape/foundations-scope.ts): what lints, compiles, builds, tests and mutates a package, each a name some package lists. A tool joins it with its reason, in the pull request that first needs it.
 
 **No tool rests on a foundation.** Some of the tools are packages of this repository. If one of them came to depend on a foundation, itself or through a package it lists, the foundation could not be built before its tool, nor the tool before the foundation. So the validator follows what those packages list, and refuses a tool that reaches a package of the foundations. The message gives the chain of names that leads there. Remove the dependency from the tool.
 
@@ -99,7 +97,7 @@ A folder holds at most five TypeScript files, seven files of any kind, and seven
 
 The root of a package is full from its birth. It holds `package.json`, `README.md`, `eslint.config.ts`, `tsconfig.json`, `tsconfig.build.json`, `vitest.config.ts` and `stryker.config.json`, and no other file: the validator judges the files at a package's root by these names. What else a tool needs goes in `package.json`, as the options of `tsup` do, and everything else belongs in a folder. A package's root holds seven folders at most, as any folder does.
 
-Two counts are caps, because the folder they count cannot be divided. `packages/foundations` holds seven packages at most, `test-support` and `proofs` among them, so the foundations have five layers at most: a package is never nested. The top layer holds seven capabilities at most, because a capability is not divided again. Work beyond either cap is built in a layer, or offered by a capability, there is.
+Two counts are caps, because the folder they count cannot be divided. `packages/foundations` holds seven packages at most, `proofs` among them, so the foundations have six layers at most: a package is never nested. The top layer holds seven capabilities at most, because a capability is not divided again. Work beyond either cap is built in a layer, or offered by a capability, there is.
 
 Any other folder at its limit that needs one thing more holds more than one idea. Divide along conceptual boundaries. Each boundary is a folder, and each folder has one strictly defined interface. So find where the ideas part, name each for what it is, and give each its folder. Files moved into a folder to bring a count down leave the ideas where they were.
 
@@ -220,7 +218,7 @@ When the lint refuses an import, import the interface of the folder that offers 
 
 ## An import of its own package
 
-A layer is one level, and an element imports only from the level directly below. So no element imports another element of its own layer, and no part of `test-support` imports another part. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. The files at a package's root that configure a tool are not held to it: they are no element, and the validator holds them to the text of `parts`' own. `proofs` is held to the forms of a path and not to this rule, since it offers nothing.
+A layer is one level, and an element imports only from the level directly below. So no element imports another element of its own layer. The lint refuses an import of a file's own package by its name, in source and in tests, as `foundations-own-package`; with ["An import out of its folder"](#an-import-out-of-its-folder), that closes every way one element reaches another. The files at a package's root that configure a tool are not held to it: they are no element, and the validator holds them to the text of `parts`' own. `proofs` is held to the forms of a path and not to this rule, since it offers nothing.
 
 When one element needs another, one of the two belongs to another layer. Place each one level above the highest thing it imports. Where both need the same thing, pull it out as a lower element that both are built from.
 
@@ -228,16 +226,16 @@ When one element needs another, one of the two belongs to another layer. Place e
 
 A file imports, as a type or as a value, only what its package's manifest lists, as ["Nothing leaves"](#nothing-leaves) allows it to be listed. The lint refuses, as `import-x/no-extraneous-dependencies`:
 
-- in a source file of a layer, a package that the manifest lists for development alone, `test-support` and every tool among them, and a package it does not list;
-- in a test, a tool's configuration, and every file of `test-support` and `proofs`, a package the manifest does not list at all.
+- in a source file of a layer, a package that the manifest lists for development alone, every tool among them, and a package it does not list;
+- in a test, a tool's configuration, and every file of `proofs`, a package the manifest does not list at all.
 
 A listing as an optional or a peer dependency counts as none. The rule is the import plugin's, not one of this repository's, so its message carries no link here: it names the package, and says where the manifest lists it, if anywhere.
 
-When the lint refuses one in a source file, the source needs what only tests need: move the code that uses it into the test, or into `test-support`. When the package is listed nowhere, either the manifest lacks a tool the closed list allows, which ["Nothing leaves"](#nothing-leaves) says how to add, or the file needs something from outside, which the foundations never import: build it as an element.
+When the lint refuses one in a source file, the source needs what only tests need: move the code that uses it into the test. When the package is listed nowhere, either the manifest lacks a tool the closed list allows, which ["Nothing leaves"](#nothing-leaves) says how to add, or the file needs something from outside, which the foundations never import: build it as an element.
 
 ## An answer from the arguments alone
 
-An element answers from its arguments alone, so the same call gives the same answer wherever it runs, and a test can hold it still. Some names of the language answer from something else: the clock, the locale, chance, the collector or shared memory. A source file of a layer or of `test-support` reads none of them, and the lint refuses, as `foundations-answer-from-the-arguments`:
+An element answers from its arguments alone, so the same call gives the same answer wherever it runs, and a test can hold it still. Some names of the language answer from something else: the clock, the locale, chance, the collector or shared memory. A source file of a layer reads none of them, and the lint refuses, as `foundations-answer-from-the-arguments`:
 
 - `Date`, `Intl`, `WeakRef`, `FinalizationRegistry`, `Atomics` and `SharedArrayBuffer`;
 - `Math.random`;
@@ -247,13 +245,13 @@ A test may read them. The files that configure a tool are not held to this rule,
 
 ## Nothing from the host
 
-The foundations rest on nothing but the language, so they run unchanged wherever the language runs. A source file of a layer or of `test-support` takes nothing from the host, and the lint refuses, as `foundations-nothing-from-the-host`:
+The foundations rest on nothing but the language, so they run unchanged wherever the language runs. A source file of a layer takes nothing from the host, and the lint refuses, as `foundations-nothing-from-the-host`:
 
 - an import of a Node built-in, by its bare name or with `node:`;
 - every name Node gives a program beyond the language's own, as the `globals` package lists them (`process`, `setTimeout`, `structuredClone`, `URL`, `TextEncoder`, `Temporal` and the rest), and `import.meta`;
 - `globalThis`, through which every one of those names is reached.
 
-A test of a layer or of `test-support` imports no Node built-in either, by its bare name or with `node:`, since one can read a file, start a process or run text that no import of the element names; a test may read the other names above. The files that configure a tool are not held to any of it, and nor is `proofs`. When the lint refuses one in a source file, ask what is wanted of the host. Where it is a value, take it as a parameter, and let the caller read it. Where it is something only a runtime can do, such as reading a file, the calling application injects it: it passes it in as a parameter to the top-level capability that needs it. Where it is something the language itself can do, build it as an element. In a test, write the values the test needs.
+A test of a layer imports no Node built-in either, by its bare name or with `node:`, since one can read a file, start a process or run text that no import of the element names; a test may read the other names above. The files that configure a tool are not held to any of it, and nor is `proofs`. When the lint refuses one in a source file, ask what is wanted of the host. Where it is a value, take it as a parameter, and let the caller read it. Where it is something only a runtime can do, such as reading a file, the calling application injects it: it passes it in as a parameter to the top-level capability that needs it. Where it is something the language itself can do, build it as an element. In a test, write the values the test needs.
 
 ## No value declared without its definition
 
@@ -263,7 +261,7 @@ When the lint refuses one, define the value, or take it as a parameter and let t
 
 ## Nothing that waits
 
-A failure that a caller can meet is a value, in the return type, so nothing in the foundations rejects. The lint refuses, as `foundations-no-async`, an async function of any form, `await`, `for await` and `await using`, the names `Promise`, `PromiseLike` and `Awaited` wherever they are written, and a member named `then`, `catch` or `finally` wherever it is read. A function that returns a promise under another name is refused by `@typescript-eslint/promise-function-async`, which reads its type. Both hold every file of the layers and of `test-support`, tests and tool configuration among them. `proofs` starts processes, so it may wait for one.
+A failure that a caller can meet is a value, in the return type, so nothing in the foundations rejects. The lint refuses, as `foundations-no-async`, an async function of any form, `await`, `for await` and `await using`, the names `Promise`, `PromiseLike` and `Awaited` wherever they are written, and a member named `then`, `catch` or `finally` wherever it is read. A function that returns a promise under another name is refused by `@typescript-eslint/promise-function-async`, which reads its type. Both hold every file of the layers, tests and tool configuration among them. `proofs` starts processes, so it may wait for one.
 
 When the lint refuses one of these, write the element as plain synchronous code. What must wait belongs to a tool or a library above the foundations: let it wait there, and hand the element the value.
 
@@ -276,7 +274,7 @@ Reading a property of a value the foundations made runs no code, so a read canno
 - `Object.create` with a second argument, or read from `Object` without being called there, or unpacked from it in a declaration;
 - the name `Proxy`.
 
-`test-support` may watch the reads of a row, which needs a `Proxy`, and no source imports it; `proofs` is not held either. When the lint refuses one of these, compute the value once and store it as a data property, or offer a function that is called by name.
+`proofs` is not held to it. When the lint refuses one of these, compute the value once and store it as a data property, or offer a function that is called by name.
 
 ## An interface with many names
 

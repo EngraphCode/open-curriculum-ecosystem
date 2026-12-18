@@ -121,13 +121,13 @@ export function packageFolders(
 }
 
 /**
- * Whether a package is one that holds elements: a layer's, or `test-support`.
+ * Whether a package is one that holds elements: a layer's.
  *
  * @param kind - Whose package it is.
  * @returns False for `proofs`, and for a folder the list does not name.
  */
 export function holdsElements({ kind }: ManifestKind): boolean {
-  return kind === 'layer' || kind === 'test-support';
+  return kind === 'layer';
 }
 
 /**

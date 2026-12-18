@@ -50,8 +50,8 @@ const CLEAR_THE_ROOT =
 
 /** Every folder here is a package, and a package is never nested, so the count is a cap. */
 const LAYERS_CAPPED =
-  'The foundations hold seven packages at most: their layers, test-support and proofs, so five ' +
-  'layers at most. A package cannot be nested to make room. Build the work in a layer there is.';
+  'The foundations hold seven packages at most: their layers and proofs, so six layers at ' +
+  'most. A package cannot be nested to make room. Build the work in a layer there is.';
 
 /** The top layer is divided once, into capabilities, so the count is a cap. */
 const CAPABILITIES_CAPPED =

@@ -30,7 +30,6 @@ describe('checkExports', () => {
     { folder: 'lower', elements: ['a', 'b'] },
     { folder: 'lower', elements: ['d/a', 'e/b'] },
     { folder: 'upper', elements: ['capability/a'] },
-    { folder: 'test-support', elements: ['a'] },
   ])('passes $folder that exports its elements, $elements', ({ folder, elements }) => {
     const exports = Object.fromEntries(elements.map((element) => [`./${element}`, built(element)]));
     expect(check(folder, elements, { exports })).toStrictEqual([]);

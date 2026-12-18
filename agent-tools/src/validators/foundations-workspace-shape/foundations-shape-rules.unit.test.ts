@@ -91,7 +91,6 @@ describe('checkShape, the limits', () => {
   it.each([
     { where: 'the folder of the foundations', folder: '.', prefix: '' },
     { where: 'the root of a layer', folder: './lower', prefix: 'lower/' },
-    { where: 'the root of test-support', folder: './test-support', prefix: 'test-support/' },
     { where: 'a folder far down in proofs', folder: './proofs/a/b/c', prefix: 'proofs/a/b/c/' },
   ])('holds $where to the limit of folders', ({ folder, prefix }) => {
     const paths = ['d/a/b.md', 'e/a/b.md', 'f/a/b.md', 'g/a/b.md'].map((path) => prefix + path);
@@ -167,7 +166,7 @@ describe('checkShape, with the limits the validator holds the foundations to', (
 });
 
 describe('checkShape, how far down a folder goes', () => {
-  it.each(['lower/a', 'upper/capability/a', 'test-support/a'])(
+  it.each(['lower/a', 'upper/capability/a'])(
     'passes an element at %s with a part, and refuses a folder in the part, once',
     (element) => {
       const lawful = [...unit(element), ...unit(`${element}/p`)];
@@ -197,7 +196,6 @@ describe('checkShape, how far down a folder goes', () => {
   it.each([
     { layer: 'lower', file: 'README.md' },
     { layer: 'upper', file: 'README.md' },
-    { layer: 'test-support', file: 'shared.ts' },
   ])('refuses a division of $layer that holds $file, and for that alone', ({ layer, file }) => {
     expect(
       check(`${layer}/d/${file}`, ...unit(`${layer}/d/a`), ...unit(`${layer}/d/b`)),
@@ -217,7 +215,7 @@ describe('checkShape, how far down a folder goes', () => {
 });
 
 describe('checkShape, the interface', () => {
-  it.each(['lower/a', 'lower/d/a', 'upper/capability/a', 'test-support/a'])(
+  it.each(['lower/a', 'lower/d/a', 'upper/capability/a'])(
     'refuses an element at %s, and a part of it, without its interface or its test',
     (element) => {
       const part = `${element}/p`;
@@ -282,23 +280,20 @@ describe('checkShape, the interface', () => {
     ]);
   });
 
-  it.each(['lower', 'upper', 'test-support', 'proofs'])(
-    'passes every file the root of %s may hold',
-    (folder) => {
-      const files = [
-        'package.json',
-        'README.md',
-        'eslint.config.ts',
-        'tsconfig.json',
-        'tsconfig.build.json',
-        'vitest.config.ts',
-        'stryker.config.json',
-      ];
-      const limits = { typescriptFiles: 0, files: 0, folders: 1 };
-      const entries = tracked(...files.map((file) => `${folder}/${file}`));
-      expect(checkShape(LAYERS, limits, entries)).toStrictEqual([]);
-    },
-  );
+  it.each(['lower', 'upper', 'proofs'])('passes every file the root of %s may hold', (folder) => {
+    const files = [
+      'package.json',
+      'README.md',
+      'eslint.config.ts',
+      'tsconfig.json',
+      'tsconfig.build.json',
+      'vitest.config.ts',
+      'stryker.config.json',
+    ];
+    const limits = { typescriptFiles: 0, files: 0, folders: 1 };
+    const entries = tracked(...files.map((file) => `${folder}/${file}`));
+    expect(checkShape(LAYERS, limits, entries)).toStrictEqual([]);
+  });
 });
 
 describe('checkShape, JavaScript', () => {
@@ -390,7 +385,7 @@ describe('checkShape, the root of a package over its limit', () => {
   );
 
   it('caps the packages of the foundations, which no folder divides', () => {
-    const packages = ['lower', 'upper', 'test-support', 'proofs'].map(
+    const packages = ['lower', 'upper', 'proofs', 'other'].map(
       (folder) => `${folder}/package.json`,
     );
     expect(check(...packages)).toStrictEqual([
@@ -398,7 +393,7 @@ describe('checkShape, the root of a package over its limit', () => {
         rule: LIMIT,
         path: 'packages/foundations',
         what: 'holds 4 folders; the limit is 3.',
-        cure: 'The foundations hold seven packages at most: their layers, test-support and proofs, so five layers at most. A package cannot be nested to make room. Build the work in a layer there is.',
+        cure: 'The foundations hold seven packages at most: their layers and proofs, so six layers at most. A package cannot be nested to make room. Build the work in a layer there is.',
       },
     ]);
   });
@@ -430,16 +425,14 @@ describe('checkShape, where an element sits', () => {
     ]);
   });
 
-  it.each(['lower', 'test-support'])(
-    'refuses elements of %s at its root beside a division, at the package, and passes each alone',
-    (folder) => {
-      const atTheRoot = [...unit(`${folder}/a`), ...unit(`${folder}/b`)];
-      const divided = [...unit(`${folder}/d/a`), ...unit(`${folder}/d/b`)];
-      expect(refused(...atTheRoot)).toStrictEqual([]);
-      expect(refused(...divided)).toStrictEqual([]);
-      expect(refused(...atTheRoot, ...divided)).toStrictEqual([
-        `./${folder} ${PLACE}: holds elements at its root and in divisions.`,
-      ]);
-    },
-  );
+  it('refuses elements of a layer at its root beside a division, at the package, and passes each alone', () => {
+    const folder = 'lower';
+    const atTheRoot = [...unit(`${folder}/a`), ...unit(`${folder}/b`)];
+    const divided = [...unit(`${folder}/d/a`), ...unit(`${folder}/d/b`)];
+    expect(refused(...atTheRoot)).toStrictEqual([]);
+    expect(refused(...divided)).toStrictEqual([]);
+    expect(refused(...atTheRoot, ...divided)).toStrictEqual([
+      `./${folder} ${PLACE}: holds elements at its root and in divisions.`,
+    ]);
+  });
 });

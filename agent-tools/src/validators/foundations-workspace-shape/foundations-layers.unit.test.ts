@@ -32,7 +32,6 @@ describe('parseLayers', () => {
     { refused: 'a name that opens with a hyphen', text: '["-a"]', says: '"-a" is not the name' },
     { refused: 'an empty name', text: '[""]', says: '"" is not the name' },
     { refused: 'a name twice', text: '["a", "b", "a"]', says: '"a" is there twice' },
-    { refused: 'test-support', text: '["test-support"]', says: '"test-support" is the name of a' },
     { refused: 'proofs', text: '["a", "proofs"]', says: '"proofs" is the name of a' },
   ])('refuses $refused, and says so', ({ text, says }) => {
     expect(unwrapErr(parseLayers(text)).message).toContain(says);
@@ -77,7 +76,10 @@ describe('packageNameOfLayer', () => {
 describe('kindOfManifest', () => {
   it.each([
     { path: 'packages/foundations/parts/package.json', kind: { kind: 'layer', layer: 'parts' } },
-    { path: 'packages/foundations/test-support/package.json', kind: { kind: 'test-support' } },
+    {
+      path: 'packages/foundations/test-support/package.json',
+      kind: { kind: 'unlisted-folder', folder: 'test-support' },
+    },
     { path: 'packages/foundations/proofs/package.json', kind: { kind: 'proofs' } },
     {
       path: 'packages/foundations/constructor/package.json',

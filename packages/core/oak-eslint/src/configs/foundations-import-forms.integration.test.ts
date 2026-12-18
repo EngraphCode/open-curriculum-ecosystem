@@ -90,8 +90,6 @@ describe('an import of the file’s own package', () => {
     ['parts', 'answer/a/index.ts', '@oaknational/foundations-parts'],
     ['parts', 'answer/a/index.unit.test.ts', '@oaknational/foundations-parts/rows/b'],
     ['top', 'heap/e/index.ts', '@oaknational/foundations/result/errors'],
-    ['test-support', 'seeded/index.ts', '@oaknational/foundations-test-support/operations'],
-    ['test-support', 'seeded/index.unit.test.ts', '@oaknational/foundations-test-support/rows'],
   ])('in %s, %s is refused %s', (folder, file, specifier) => {
     expect(refusalsOf(folder, file, specifier)).toStrictEqual([OWN_PACKAGE]);
   });
@@ -104,76 +102,70 @@ describe('an import of the file’s own package', () => {
   });
 });
 
-describe.each(['parts', 'test-support', 'top'])(
-  'what comes from outside the language, in %s',
-  (folder) => {
-    it.each(['node:fs', 'fs', 'fs/promises'])('an import of %s is refused', (specifier) => {
-      expect(refusalsOf(folder, 'a/index.ts', specifier)).toStrictEqual([FROM_THE_HOST]);
-    });
+describe.each(['parts', 'top'])('what comes from outside the language, in %s', (folder) => {
+  it.each(['node:fs', 'fs', 'fs/promises'])('an import of %s is refused', (specifier) => {
+    expect(refusalsOf(folder, 'a/index.ts', specifier)).toStrictEqual([FROM_THE_HOST]);
+  });
 
-    it.each([
-      'run(Date.now());',
-      'run(new Date());',
-      'run(new Intl.DateTimeFormat());',
-      'run(Math.random());',
-      'export const chance = Math.random;',
-      'const { random } = Math; run(random);',
-      'run(size.toLocaleString());',
-      'run(day.toLocaleDateString());',
-      'run(day.toLocaleTimeString());',
-      'run(word.toLocaleUpperCase());',
-      'run(word.toLocaleLowerCase());',
-      'run(word.localeCompare(other));',
-      'const { localeCompare } = word; run(localeCompare);',
-      'run(new WeakRef(value));',
-      'run(new FinalizationRegistry(run));',
-      'run(Atomics.load(view, 0));',
-      'run(new SharedArrayBuffer(8));',
-    ])('a read whose answer is not made from the arguments is refused: %s', (code) => {
-      expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([
-        NOT_FROM_THE_ARGUMENTS,
-      ]);
-    });
+  it.each([
+    'run(Date.now());',
+    'run(new Date());',
+    'run(new Intl.DateTimeFormat());',
+    'run(Math.random());',
+    'export const chance = Math.random;',
+    'const { random } = Math; run(random);',
+    'run(size.toLocaleString());',
+    'run(day.toLocaleDateString());',
+    'run(day.toLocaleTimeString());',
+    'run(word.toLocaleUpperCase());',
+    'run(word.toLocaleLowerCase());',
+    'run(word.localeCompare(other));',
+    'const { localeCompare } = word; run(localeCompare);',
+    'run(new WeakRef(value));',
+    'run(new FinalizationRegistry(run));',
+    'run(Atomics.load(view, 0));',
+    'run(new SharedArrayBuffer(8));',
+  ])('a read whose answer is not made from the arguments is refused: %s', (code) => {
+    expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([
+      NOT_FROM_THE_ARGUMENTS,
+    ]);
+  });
 
-    it.each([
-      'run(globalThis.Date);',
-      'run(globalThis.Intl);',
-      'run(process.env);',
-      'run(globalThis.process);',
-      'run(performance.now());',
-      'run(crypto.randomUUID());',
-      'run(globalThis);',
-      'run(global);',
-      'run(structuredClone(value));',
-      'run(atob(text));',
-      'run(btoa(text));',
-      'run(new TextEncoder());',
-      'run(new TextDecoder());',
-      'run(new URL(text));',
-      'run(new URLSearchParams(text));',
-      'run(new URLPattern(text));',
-      'run(new DOMException(text));',
-      'run(Temporal.Now);',
-      'setTimeout(run, 1);',
-      'run(queueMicrotask);',
-      'run(Buffer.from(text));',
-      'run(console);',
-      'run(fetch);',
-      'run(WebAssembly);',
-      'run(__dirname);',
-      'run(import.meta.url);',
-    ])('a read of what the host gives is refused: %s', (code) => {
-      expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([
-        FROM_THE_HOST,
-      ]);
-    });
-  },
-);
+  it.each([
+    'run(globalThis.Date);',
+    'run(globalThis.Intl);',
+    'run(process.env);',
+    'run(globalThis.process);',
+    'run(performance.now());',
+    'run(crypto.randomUUID());',
+    'run(globalThis);',
+    'run(global);',
+    'run(structuredClone(value));',
+    'run(atob(text));',
+    'run(btoa(text));',
+    'run(new TextEncoder());',
+    'run(new TextDecoder());',
+    'run(new URL(text));',
+    'run(new URLSearchParams(text));',
+    'run(new URLPattern(text));',
+    'run(new DOMException(text));',
+    'run(Temporal.Now);',
+    'setTimeout(run, 1);',
+    'run(queueMicrotask);',
+    'run(Buffer.from(text));',
+    'run(console);',
+    'run(fetch);',
+    'run(WebAssembly);',
+    'run(__dirname);',
+    'run(import.meta.url);',
+  ])('a read of what the host gives is refused: %s', (code) => {
+    expect(refusals(foundationsBlocks(folder), 'a/index.ts', code)).toStrictEqual([FROM_THE_HOST]);
+  });
+});
 
 describe.each([
   ['parts', 'a/index.unit.test.ts'],
   ['top', 'heap/a/index.unit.test.ts'],
-  ['test-support', 'seeded/index.unit.test.ts'],
 ])('what comes from outside the language, in a test of %s', (folder, file) => {
   it.each(['node:fs', 'fs', 'fs/promises', 'node:vm', 'node:child_process', 'node:module'])(
     'an import of %s is refused',
@@ -190,13 +182,11 @@ describe('an import that is lawful', () => {
     ['top', 'heap/e/index.ts', '@oaknational/foundations-structures/number-order'],
     ['steps', 'b/index.unit.test.ts', './index.js'],
     ['steps', 'b/index.unit.test.ts', 'vitest'],
-    ['steps', 'b/index.unit.test.ts', '@oaknational/foundations-test-support/seeded'],
     ['parts', 'a/index.ts', '@oaknational/foundations-parts-extra/x'],
     ['parts', 'a/index.ts', './filesystem.js'],
     ['parts', 'vitest.config.ts', 'node:fs'],
     ['proofs', 'timing/run.ts', 'node:fs'],
     ['proofs', 'timing/run.unit.test.ts', 'node:fs'],
-    ['test-support', 'seeded/index.unit.test.ts', 'vitest'],
     ['proofs', 'timing/run.ts', 'fs'],
     ['proofs', 'timing/run.ts', '@oaknational/foundations-parts/tree-arithmetic'],
     ['proofs', 'timing/run.ts', '@oaknational/foundations-proofs/whole-domain'],

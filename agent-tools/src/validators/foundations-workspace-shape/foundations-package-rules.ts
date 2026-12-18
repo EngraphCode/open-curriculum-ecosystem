@@ -28,7 +28,6 @@ import {
   kindOfManifest,
   packageNameOfLayer,
   PROOFS_PACKAGE,
-  TEST_SUPPORT_PACKAGE,
   type FoundationsLayers,
   type ManifestKind,
 } from './foundations-layers.js';
@@ -121,8 +120,6 @@ function packageNameOf(layers: FoundationsLayers, kind: ManifestKind): string | 
   switch (kind.kind) {
     case 'layer':
       return packageNameOfLayer(layers, kind.layer);
-    case 'test-support':
-      return TEST_SUPPORT_PACKAGE;
     case 'proofs':
       return PROOFS_PACKAGE;
     case 'unlisted-folder':

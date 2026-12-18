@@ -12,7 +12,6 @@ describe('foundationsFolder', () => {
     ['low', 'layer', false, '@oaknational/foundations-low'],
     ['middle', 'layer', false, '@oaknational/foundations-middle'],
     ['high', 'layer', true, '@oaknational/foundations'],
-    ['test-support', 'test-support', false, '@oaknational/foundations-test-support'],
     ['proofs', 'proofs', false, '@oaknational/foundations-proofs'],
   ])('reads %s', (name, kind, isTop, packageName) => {
     expect(foundationsFolder(name, LAYERS)).toStrictEqual({
@@ -25,12 +24,15 @@ describe('foundationsFolder', () => {
     expect(foundationsFolder('constructor', '["constructor"]').ok).toBe(true);
   });
 
-  it.each(['between', 'constructor', ''])('refuses "%s", which the list does not name', (name) => {
-    expect(foundationsFolder(name, LAYERS)).toStrictEqual({
-      ok: false,
-      reason: expect.stringContaining(`"${name}" is no package of the Capability Foundations`),
-    });
-  });
+  it.each(['between', 'constructor', 'test-support', ''])(
+    'refuses "%s", which the list does not name',
+    (name) => {
+      expect(foundationsFolder(name, LAYERS)).toStrictEqual({
+        ok: false,
+        reason: expect.stringContaining(`"${name}" is no package of the Capability Foundations`),
+      });
+    },
+  );
 
   it.each([
     ['text that is not JSON', '["low"'],
@@ -43,7 +45,6 @@ describe('foundationsFolder', () => {
     ['a hyphen that opens a name', '["low", "-a"]'],
     ['an empty name', '["low", ""]'],
     ['a name twice', '["low", "low"]'],
-    ['test-support as a layer', '["low", "test-support"]'],
     ['proofs as a layer', '["low", "proofs"]'],
   ])('refuses a list with %s', (_, text) => {
     expect(foundationsFolder('low', text)).toStrictEqual({
@@ -73,7 +74,7 @@ describe('foundationsFolder', () => {
   it.each(FOUNDATIONS_LAYER_LISTS)(
     'gives $text the answer every reader gives: $answer',
     ({ text, answer }) => {
-      expect(foundationsFolder('test-support', text)).toMatchObject(ANSWERS[answer]);
+      expect(foundationsFolder('proofs', text)).toMatchObject(ANSWERS[answer]);
     },
   );
 });
