@@ -690,6 +690,14 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   - **Privacy.** The report goes on the pull request whole. Reading it for
     anything private before posting is the poster's duty; the verb refuses
     the one class of it a program can see, a machine-local path.
+  - **Limits of the path check.** The home directory and the checkout's
+    root are looked for only where they begin with a forward slash, so the
+    two direct checks hold on POSIX systems alone; the tool's hosts are
+    POSIX, and no run on Windows is known. The root is the working
+    directory as the process reads it, which the `agent-tools` package
+    script sets to the checkout's root (`agent-tools/package.json`); that is
+    the physical path, so a report holding a symlinked form of the root or
+    of the home directory passes the two direct checks.
 - `dispatch-workflow` dispatches `.github/workflows/<file-name>` on the
   repository's default branch, read from GitHub, under a token minted at the
   `workflow-dispatch` scope rather than `pull-request-work`: a dispatch
