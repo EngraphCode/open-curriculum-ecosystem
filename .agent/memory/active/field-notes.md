@@ -1962,3 +1962,37 @@ review. Observed once, on the shape gate of the Capability Foundations.
 - **Also.** `agent-tools/src/collaboration-state/transaction-lock.ts:67`: the release `rm` has no
   retry, so on Windows a handle held open in the lock directory can fail a release (now reported
   as a `TransactionReleaseError` or an `AggregateError`, not lost).
+
+## 2026-12-18 — what the lint and the timing tool of the Capability Foundations taught
+
+Each entry is one instance, from the branch that gave the foundations their lint and their
+timing rule.
+
+- **A hand-written list of refused names let most of the host through.** Deriving the list from
+  the package that defines the host's globals closed it: `HOST_GLOBALS` in
+  `packages/core/oak-eslint/src/configs/foundations-reads.ts` is the `node` set of `globals`,
+  with a test that names members it must hold and leave (`foundations-reads.unit.test.ts`).
+- **A guard at a composition root is proved only by a check that goes through that root.** Tests
+  of the pure parts beside a command's entry or a configuration's factory proved neither; the
+  smokes `agent-tools/smoke-tests/foundations-proof-cli.smoke.ts` and
+  `foundations-eslint-config.smoke.ts` run the command and build the configuration as a
+  workspace does.
+- **A test that echoes a rule's options proves the options, not the refusal.** The test that
+  restated the options of `import-x/no-extraneous-dependencies` said nothing of what ESLint did
+  with them against a manifest; it was removed, and the smoke `foundations-eslint-config.smoke.ts`
+  lints planted packages against real manifests, and failed when a development tool was made
+  lawful in a layer's source.
+- **A planted control must lie beyond the limit of what the machine can tell apart, or it can
+  never be seen,** so it is derived from the stated uncertainty: `plantedCalls` in
+  `agent-tools/src/foundations-proof/programs.ts` plants it at twice the limit.
+- **The stated uncertainty is a rule for the machine at rest.** In the timing tool's first
+  reading, at `1f35e8f4d`, on a loaded laptop (the system's load averages read 3.99, 5.61 and 6.90
+  at its start), one batch of six measured its control, planted 10% slower, at 4.3%: that batch's
+  error was larger than the ±5% the run was told. One reading under load exceeded the stated
+  limit, and the batch judged nothing, as `judge` in `agent-tools/src/foundations-proof/judgement.ts`
+  provides.
+- **Reviewers who ran nothing found, by reading the installed tools' sources, cases that the lint
+  plugin's 890 passing tests did not.** Each finding was confirmed by a failing test before it
+  was mended; one did not reproduce: a run saved by the README's command holds no line of pnpm's,
+  which writes its own to standard error (`packages/foundations/parts/README.md`, "Speed, as a
+  report").
