@@ -99,12 +99,22 @@ describe('computePrVerdict over local reviews', () => {
     expect(verdict.evidence[0]).toContain('was marked ready at 2026-07-21T12:00:50Z');
   });
 
-  it.each<[string, Partial<PrStateReading>, string]>([
-    ['once one quiet window has passed since green', {}, LATE_NOW],
-    ['with no ready event and no green time', { checksGreenAt: null }, SOON],
+  it.each<[string, Partial<PrStateReading>, string, string]>([
+    [
+      'once one quiet window has passed since green',
+      {},
+      LATE_NOW,
+      'no ready event and no checks going green fall within the last quiet window',
+    ],
+    [
+      'with no ready event and no green time',
+      { checksGreenAt: null },
+      SOON,
+      'the reading holds no time for the checks going green, and no ready event falls within the last quiet window',
+    ],
   ])(
     'settles on a local review %s, where an automatic reviewer is configured',
-    (_case, cue, now) => {
+    (_case, cue, now, why) => {
       const verdict = computePrVerdict(
         unreviewed({
           localReviews: locals([localReview()]),
@@ -116,7 +126,7 @@ describe('computePrVerdict over local reviews', () => {
 
       expect(verdict.state).toBe('SETTLE-READY');
       expect(verdict.evidence[0]).toBe(
-        'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and no ready event and no checks going green fall within the last quiet window',
+        `local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and ${why}`,
       );
     },
   );

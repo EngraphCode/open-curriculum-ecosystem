@@ -133,7 +133,9 @@ function automaticReviewHold(
   }
   const cue = openStartCue(reading, now);
   if (cue === undefined) {
-    return 'no ready event and no checks going green fall within the last quiet window';
+    return reading.checksGreenAt === null
+      ? 'the reading holds no time for the checks going green, and no ready event falls within the last quiet window'
+      : 'no ready event and no checks going green fall within the last quiet window';
   }
   const why =
     configuration.kind === 'configured'
