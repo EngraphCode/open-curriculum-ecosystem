@@ -1,7 +1,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
-import { localReviewBody, verdictOf } from '../pr-watch/local-review-format.js';
+import { localReviewBody, REVIEW_VERDICTS, verdictOf } from '../pr-watch/local-review-format.js';
 import { readLocalReviews } from '../pr-watch/local-reviews.js';
 import { printable } from '../pr-watch/printable.js';
 import type { GitCommandResult, GitExecutor } from './git-executor.js';
@@ -66,6 +66,9 @@ const headSchema = z.object({
   head: z.object({ sha: z.string().min(1) }),
 });
 
+/** The verdict lines a report may state, for the refusal that names them. */
+const VERDICT_LINES = REVIEW_VERDICTS.map((verdict) => `"**Verdict**: ${verdict}"`).join(', ');
+
 /** A full object name: SHA-1 (40 hex digits) or SHA-256 (64). */
 const OBJECT_NAME = /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/u;
 
@@ -93,7 +96,7 @@ function composeLocalReview(request: LocalReviewRequest, commit: string): Result
   const verdict = verdictOf(request.report);
   if ('refused' in verdict) {
     return err(
-      `${path} ${verdict.refused}; the report states exactly one line "**Verdict**: APPROVED", "**Verdict**: APPROVED WITH SUGGESTIONS" or "**Verdict**: CHANGES REQUESTED"`,
+      `${path} ${verdict.refused}; the report states exactly one verdict line, one of ${VERDICT_LINES}`,
     );
   }
   const body = localReviewBody({ reviewer: request.reviewer, commit, report: request.report });

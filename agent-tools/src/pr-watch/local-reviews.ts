@@ -53,7 +53,7 @@ export interface LocalReview {
 }
 
 /** Why a comment by the tool's account with the head is not read as a review. */
-export type LocalReviewRefusal =
+type LocalReviewRefusal =
   'edited after it was posted' | 'does not carry the fixed head' | CommitRefusal | VerdictRefusal;
 
 /** A refused local review: named and quoted, never silent. */
