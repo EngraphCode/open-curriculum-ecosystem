@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { LocalReview } from '../pr-watch/local-reviews.js';
+import type { PrStateReading } from '../pr-watch/state-types.js';
 import { runMergeExecution } from './merge.js';
 import { requestLines, scriptedGithub, writes } from './test-helpers/github-fetch-double.js';
 import { makeInput } from './test-helpers/merge-execution-input.js';
@@ -70,6 +71,7 @@ function reviewedLocally(
     expectedReviewers: [],
     reviews: [],
     checksGreenAt: '2026-08-06T08:58:00Z',
+    reviewConfiguration: { kind: 'absent' },
     localReviews: { account: 'acme-bot', reviews, refused: [], dropped },
   });
 }
@@ -142,6 +144,24 @@ describe('runMergeExecution, a merge on a local review', () => {
     expect(JSON.stringify(outcome)).toContain(
       'the pull request carries a local review (IC_dropped)',
     );
+    expect(writes(port.requests)).toStrictEqual([]);
+  });
+
+  it('waits one quiet window after green on a local review where an automatic reviewer is configured', async () => {
+    const port = github();
+    const configured: PrStateReading['reviewConfiguration'] = {
+      kind: 'configured',
+      reviewOnPush: true,
+      reviewDraft: false,
+    };
+    const reading = { ...reviewedLocally([localReview()]), reviewConfiguration: configured };
+
+    const outcome = await runMergeExecution(makeInput(reading, port.fetchImpl));
+
+    expect(outcome).toMatchObject({
+      ok: true,
+      value: { kind: 'refused', verdictState: 'SETTLING-QUIET-WINDOW', awaitsSettlement: true },
+    });
     expect(writes(port.requests)).toStrictEqual([]);
   });
 

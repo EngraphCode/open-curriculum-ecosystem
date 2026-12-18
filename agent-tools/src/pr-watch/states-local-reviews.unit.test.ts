@@ -34,9 +34,17 @@ function locals(
   return { account: 'el-graphael', reviews, refused, dropped };
 }
 
-/** No reviewer on GitHub: none requested, asked, commenting or reviewing. */
+/**
+ * No reviewer on GitHub: none requested, asked, commenting or reviewing, and
+ * no automatic reviewer configured on the base branch.
+ */
 function unreviewed(overrides: Partial<PrStateReading> = {}): PrStateReading {
-  return settledReading({ expectedReviewers: [], reviews: [], ...overrides });
+  return settledReading({
+    expectedReviewers: [],
+    reviews: [],
+    reviewConfiguration: { kind: 'absent' },
+    ...overrides,
+  });
 }
 
 describe('computePrVerdict over local reviews', () => {
@@ -44,9 +52,65 @@ describe('computePrVerdict over local reviews', () => {
     const verdict = computePrVerdict(unreviewed({ localReviews: locals([localReview()]) }), SOON);
 
     expect(verdict.state).toBe('SETTLE-READY');
-    expect(verdict.evidence[0]).toContain('local review leg bound to the head');
+    expect(verdict.evidence[0]).toBe(
+      'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and no automatic reviewer is configured on the base branch — no quiet window',
+    );
     expect(verdict.evidence).toContain(
       'local review by code-expert: APPROVED on aaaaaaaaaaaa (comment IC_local)',
+    );
+  });
+
+  it.each<[string, PrStateReading['reviewConfiguration'], string]>([
+    [
+      'an automatic reviewer is configured on the base branch',
+      { kind: 'configured', reviewOnPush: true, reviewDraft: false },
+      'an automatic reviewer is configured on the base branch',
+    ],
+    [
+      'the base branch review configuration could not be read',
+      { kind: 'unread', reason: 'rules not readable' },
+      "the base branch's review configuration could not be read",
+    ],
+  ])('holds a local review one quiet window after green where %s', (_case, config, words) => {
+    const verdict = computePrVerdict(
+      unreviewed({ localReviews: locals([localReview()]), reviewConfiguration: config }),
+      SOON,
+    );
+
+    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
+    expect(verdict.evidence[0]).toBe(
+      `a local review binds the head, but ${words}: an automatic review can have started and not show yet; the pull request went green at 2026-07-21T12:00:00Z, so the local review settles it after 2026-07-21T12:10:00.000Z`,
+    );
+  });
+
+  it('holds a local review one quiet window after the pull request was marked ready', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviewConfiguration: { kind: 'configured', reviewOnPush: false, reviewDraft: false },
+        roundRequests: [
+          { reviewer: 'chatgpt-codex-connector', at: '2026-07-21T12:00:50Z', implied: true },
+        ],
+      }),
+      '2026-07-21T12:10:30Z',
+    );
+
+    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
+    expect(verdict.evidence[0]).toContain('was marked ready at 2026-07-21T12:00:50Z');
+  });
+
+  it('settles on a local review once one quiet window has passed, where an automatic reviewer is configured', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviewConfiguration: { kind: 'configured', reviewOnPush: true, reviewDraft: false },
+      }),
+      LATE_NOW,
+    );
+
+    expect(verdict.state).toBe('SETTLE-READY');
+    expect(verdict.evidence[0]).toBe(
+      'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and one quiet window has passed since the pull request was last marked ready or went green',
     );
   });
 

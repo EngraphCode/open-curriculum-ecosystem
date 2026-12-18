@@ -163,7 +163,7 @@ export function reviewerLegVerdict(reading: PrStateReading, now: string): PrVerd
     return local;
   }
   if (reading.expectedReviewers.length === 0) {
-    return noReviewerVerdict(reading);
+    return noReviewerVerdict(reading, now);
   }
   const legs = computeReviewerLegs({
     headRefOid: reading.headRefOid,
