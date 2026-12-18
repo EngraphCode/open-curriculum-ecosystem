@@ -24,6 +24,17 @@ import { oakPlugin } from '../plugin.js';
  * avoided so the rule never fires outside its intended scope.
  */
 /**
+ * The entry of `no-restricted-syntax` that refuses `export * from`. A
+ * configuration that sets the rule again restates it, since a later entry of a
+ * rule replaces an earlier one whole.
+ */
+export const EXPORT_ALL_REFUSED = {
+  selector: 'ExportAllDeclaration',
+  message:
+    'Avoid export * from "module" syntax to improve tree shaking. Use named exports instead.',
+};
+
+/**
  * Restricted types shared between recommended and strict configs.
  *
  * Strict config spreads this and adds FORBIDDEN-prefixed overrides
@@ -209,14 +220,7 @@ const recommendedBase: TSESLint.FlatConfig.ConfigArray = defineConfig(
       'tsdoc/syntax': 'error',
 
       // Prevent export *
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector: 'ExportAllDeclaration',
-          message:
-            'Avoid export * from "module" syntax to improve tree shaking. Use named exports instead.',
-        },
-      ],
+      'no-restricted-syntax': ['error', EXPORT_ALL_REFUSED],
     },
   },
 );

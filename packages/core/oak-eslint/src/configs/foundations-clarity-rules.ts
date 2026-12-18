@@ -1,7 +1,7 @@
 /**
  * The rules of clarity for the workspaces of the Capability Foundations: how
  * a name is written, how many ways there are to say one thing, and how far
- * control flow nests. None of them reads types.
+ * control flow nests, and what the types say. The last four read types.
  *
  * @remarks
  * `recommended` already sets six rules of the same kind
@@ -34,7 +34,7 @@ const NAMING_SELECTORS = [
 
 /**
  * The rules of clarity, each set to refuse: nesting and branching, types and
- * contracts, names, and one way to say a thing.
+ * contracts, names, one way to say a thing, and what the types say.
  */
 export const clarityRules = {
   // Nesting and branching
@@ -69,4 +69,9 @@ export const clarityRules = {
   'unicorn/no-static-only-class': 'error',
   'unicorn/no-unreadable-array-destructuring': 'error',
   'unicorn/no-unreadable-iife': 'error',
+  // What the types say
+  '@typescript-eslint/no-unnecessary-condition': 'error',
+  '@typescript-eslint/prefer-readonly': 'error',
+  '@typescript-eslint/strict-boolean-expressions': 'error',
+  '@typescript-eslint/switch-exhaustiveness-check': 'error',
 } as const satisfies Linter.RulesRecord;

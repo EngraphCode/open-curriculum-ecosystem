@@ -888,7 +888,8 @@ checkout" is the tripwire to re-ground, not a licence.
 
 Use the conventional monorepo topology documented in the
 [architecture overview][architecture]. Architectural boundaries are
-enforced by custom ESLint rules.
+held by the lint's boundary rules, dependency-cruiser and the
+repository validators, the foundations' shape among them.
 
 [architecture]: ../../docs/architecture/README.md
 

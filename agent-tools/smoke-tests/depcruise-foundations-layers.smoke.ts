@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { FOUNDATIONS_LAYER_LISTS } from '@oaknational/eslint-plugin-standards';
 import extractDepcruiseConfig from 'dependency-cruiser/config-utl/extract-depcruise-config';
 
 /**
@@ -14,9 +15,12 @@ import extractDepcruiseConfig from 'dependency-cruiser/config-utl/extract-depcru
  * load with a message that names the list, and a lawful list loads. It writes
  * files, so it is a smoke and not an in-process test.
  *
+ * The lists are the one table every reader of the list is held to,
+ * `FOUNDATIONS_LAYER_LISTS` of the lint plugin, and a missing list.
+ *
  * What this smoke does not prove, and where it is proven instead: what the
- * rules refuse (`depcruise-foundations-entry.smoke.ts`); the validator's own
- * reading of the list (`parseLayers`'s cells).
+ * rules refuse (`depcruise-foundations-entry.smoke.ts`); the validator's and
+ * the lint's own readings of the list (their tests read the same table).
  */
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
 const repoRoot = path.resolve(smokeDir, '..', '..');
@@ -48,16 +52,13 @@ async function loadBeside(list: string | undefined): Promise<string> {
 const NOT_READ = 'packages/foundations/layers.json could not be read as JSON.';
 const NOT_A_LIST =
   'packages/foundations/layers.json is not a list of one or more distinct layer names.';
+const EXPECTED = { read: 'loaded', 'not-json': NOT_READ, 'not-a-list': NOT_A_LIST } as const;
 const LISTS = [
   { list: undefined, expected: NOT_READ },
-  { list: '[', expected: NOT_READ },
-  { list: '{}', expected: NOT_A_LIST },
-  { list: '[]', expected: NOT_A_LIST },
-  { list: '["lower", "Upper"]', expected: NOT_A_LIST },
-  { list: '["lower", "a.*"]', expected: NOT_A_LIST },
-  { list: '["lower", "lower"]', expected: NOT_A_LIST },
-  { list: '["lower", 1]', expected: NOT_A_LIST },
-  { list: '["lower", "upper"]', expected: 'loaded' },
+  ...FOUNDATIONS_LAYER_LISTS.map(({ text, answer }) => ({
+    list: text,
+    expected: EXPECTED[answer],
+  })),
 ];
 const misread: string[] = [];
 for (const { list, expected } of LISTS) {

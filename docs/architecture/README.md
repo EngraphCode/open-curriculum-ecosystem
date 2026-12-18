@@ -123,7 +123,7 @@ Six stable, ADR-backed properties make this repository what it is. Each links to
   - `packages/foundations/` – the Capability Foundations ([ADR-230](./architectural-decisions/230-own-built-algorithm-and-data-structure-foundations.md)), the tier beneath `core`
   - `packages/core/` – foundational shared code and provider-neutral primitives (result/env/observability/eslint/openapi adapter)
   - `packages/libs/` – shared runtime libraries; the foundation/adapter tier membership is enumerated in [ADR-041](architectural-decisions/041-workspace-structure-option-a.md), the single source for it (this line stopped restating the list after drifting four packages behind it)
-- Boundaries enforced by custom ESLint rules in `packages/core/oak-eslint`
+- Boundaries held by the lint's boundary rules in `packages/core/oak-eslint`, dependency-cruiser and the repository validators
 - Provider composition is app-local (logger/clock/storage/search retrieval), then injected into server/tool layers
 - Apps load runtime config at entry boundaries and inject dependencies (DI) into servers and tools
 - A universal MCP translation layer (generated in the SDK) normalises tool inputs/outputs so the canonical Streamable HTTP transport (`/mcp`) — and any future stdio entry point generalised from it — share the same schema-derived contract

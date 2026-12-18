@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { foundationsRuleBlocks } from './foundations-rules.js';
+import { foundationsBlocks } from './test-helpers/foundations-fixture.js';
 import { lintFixture } from './test-helpers/lint-fixture.js';
 
 /**
@@ -12,7 +12,7 @@ import { lintFixture } from './test-helpers/lint-fixture.js';
 
 const SOURCE_FILE = 'some-element/index.ts';
 const TEST_FILE = 'some-element/index.unit.test.ts';
-const CONFIG = foundationsRuleBlocks();
+const CONFIG = foundationsBlocks('parts');
 
 function rulesBroken(code: string, filename: string): readonly string[] {
   return lintFixture(CONFIG, code, filename).ruleIds;

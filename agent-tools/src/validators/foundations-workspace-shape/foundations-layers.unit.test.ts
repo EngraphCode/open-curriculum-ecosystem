@@ -3,6 +3,7 @@
  * which texts are read as a list of layers, the name of a layer's package, and
  * whose manifest a path is.
  */
+import { FOUNDATIONS_LAYER_LISTS } from '@oaknational/eslint-plugin-standards';
 import { ok, unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
@@ -36,6 +37,27 @@ describe('parseLayers', () => {
   ])('refuses $refused, and says so', ({ text, says }) => {
     expect(unwrapErr(parseLayers(text)).message).toContain(says);
   });
+
+  it.each(FOUNDATIONS_LAYER_LISTS.filter(({ answer }) => answer === 'read'))(
+    'reads $text, as every reader of the list does',
+    ({ text }) => {
+      expect(parseLayers(text).ok).toBe(true);
+    },
+  );
+
+  it.each(FOUNDATIONS_LAYER_LISTS.filter(({ answer }) => answer === 'not-json'))(
+    'refuses $text as no JSON, as every reader of the list does',
+    ({ text }) => {
+      expect(unwrapErr(parseLayers(text)).message).toContain('not valid JSON');
+    },
+  );
+
+  it.each(FOUNDATIONS_LAYER_LISTS.filter(({ answer }) => answer === 'not-a-list'))(
+    'refuses $text as no list of layers, as every reader of the list does',
+    ({ text }) => {
+      expect(unwrapErr(parseLayers(text)).message).not.toContain('not valid JSON');
+    },
+  );
 });
 
 describe('packageNameOfLayer', () => {

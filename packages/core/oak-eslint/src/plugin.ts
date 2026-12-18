@@ -1,5 +1,10 @@
 import type { TSESLint } from '@typescript-eslint/utils';
 
+import { foundationsInterfaceNamesRule } from './rules/foundations-interface-names.js';
+import { foundationsNoAccessorRule } from './rules/foundations-no-accessor.js';
+import { foundationsNoAsyncRule } from './rules/foundations-no-async.js';
+import { foundationsNoDeclareRule } from './rules/foundations-no-declare.js';
+import { foundationsNoGateExemptionRule } from './rules/foundations-no-gate-exemption.js';
 import { noAgentSubstrateAccessRule } from './rules/no-agent-substrate-access.js';
 import { noConditionalTestsRule } from './rules/no-conditional-tests.js';
 import { noDynamicImportRule } from './rules/no-dynamic-import.js';
@@ -13,6 +18,11 @@ import { noThrowStatementRule } from './rules/no-throw-statement.js';
 import { requireObservabilityEmissionRule } from './rules/require-observability-emission.js';
 
 export const oakRuleModules = {
+  'foundations-interface-names': foundationsInterfaceNamesRule,
+  'foundations-no-accessor': foundationsNoAccessorRule,
+  'foundations-no-async': foundationsNoAsyncRule,
+  'foundations-no-declare': foundationsNoDeclareRule,
+  'foundations-no-gate-exemption': foundationsNoGateExemptionRule,
   'no-agent-substrate-access': noAgentSubstrateAccessRule,
   'no-conditional-tests': noConditionalTestsRule,
   'no-dynamic-import': noDynamicImportRule,

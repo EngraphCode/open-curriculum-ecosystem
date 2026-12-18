@@ -10,6 +10,7 @@ Where the tier sits: [ADR-041](../../../docs/architecture/architectural-decision
 The layers, and the rules the validator holds every package here to:
 [the foundations' README](../README.md).
 The lint that holds these files: [`oak-eslint`](../../core/oak-eslint/README.md#configs).
+How an element is built, and when it is finished: [the method](../../../docs/architecture/foundations/building-an-element.md).
 
 ## `tree-arithmetic`
 
@@ -55,14 +56,36 @@ child: compare it with the row's length.
   ```
 
 - **Speed, as a report.** After a build, the same tool times each function beside
-  the expression a caller would write by hand. It reports, and no gate runs it. It
-  times small indices only: each timed pass takes every index from 1 to 100,000
-  (to 103,000 on the side planted as a control).
+  the expression a caller would write by hand, and judges each ratio by the
+  rule in ["How speed is judged"](../README.md#how-speed-is-judged): faster or
+  slower beyond the machine's limit, or no difference this machine can show. It
+  reports, and no gate runs it. It times small indices only: each timed pass
+  takes every index from 1 to 100,000. A run names its machine and is given
+  that machine's systematic uncertainty, an estimate made for the machine; the
+  example gives ±5%.
 
   ```bash
   pnpm --filter @oaknational/agent-tools foundations-proof timing \
-    --element packages/foundations/parts/dist/tree-arithmetic/index.js
+    --element packages/foundations/parts/dist/tree-arithmetic/index.js \
+    --machine <name> --uncertainty 0.05
   ```
+
+  Each batch carries a control: a side planted with twice the limit's worth of
+  extra work (10% at ±5%), which reports its time as though it had none. The
+  element and the expression by hand each run as two copies, from files of their
+  own. A batch that does not see the control slower beyond the limit, or whose
+  two copies of one side differ by more than the limit, judges nothing, and says
+  why. Each side runs in as many processes as `--processes` says, 30 where it is
+  not given: a whole number and a multiple of the five sides, so every side runs
+  in every position of a round equally often.
+
+  A saved run is what the tool writes to its standard output, one run to a file:
+  add `> run.jsonl` to the command. pnpm writes its own lines to standard error,
+  so they stay out of it. Two saved runs of one machine are set side by side
+  with `foundations-proof compare <run> <run>`, which prints both runs' first
+  lines, the batches they share, and the batches each holds alone. It refuses
+  runs of two machines, a file that holds two runs, and a line of no kind the
+  tool writes.
 
 The element claims no qualification for any particular use: these proofs are what
 there is to judge it by.
@@ -75,6 +98,7 @@ run both, the second as `pnpm mutate:foundations`:
 - `pnpm test` runs the tests and fails if any statement, branch, function or line
   of an element is not covered.
 - `pnpm mutate` changes the code in small ways, sets aside each change the compiler
-  refuses, and fails if the tests miss one of the rest. It does not change a shift
-  or a number, so an element whose answer rests on one needs a test that shows the
-  wrong shift or number caught, as `tree-arithmetic` has.
+  refuses, and fails if the tests miss one of the rest. Stryker, at the version
+  installed, has no mutator for a shift or for a number, so an element whose
+  answer rests on one needs a test that shows the wrong shift or number caught,
+  as `tree-arithmetic` has.
