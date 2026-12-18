@@ -22,7 +22,7 @@ export interface Machine {
 }
 
 /** One batch of a run, as far as a comparison reads it. */
-export interface RunBatch {
+interface RunBatch {
   readonly subject: string;
   readonly mode: string;
   readonly ratio: number;
