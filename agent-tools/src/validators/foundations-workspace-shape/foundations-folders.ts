@@ -33,7 +33,7 @@ export type Folders = ReadonlyMap<string, Folder>;
 type Place = 'element' | 'part' | 'division' | 'proof';
 
 /** The folder, directly in a capability of the top layer, of that capability's proof. */
-export const PROOF_FOLDER = 'proof';
+const PROOF_FOLDER = 'proof';
 
 /**
  * The folders at a package's root that tools write. What is tracked in one is
