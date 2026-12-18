@@ -20,9 +20,13 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  *   the head is never read as silence, and a fresh review of the head is
  *   its cure. A local review of a commit a rewritten history dropped binds
  *   nothing and decides nothing, as a push unbinds any review.
- * - A local review that binds the head (exactly, or by content) and states
- *   CHANGES REQUESTED blocks the merge as CHANGES-REQUESTED. A push after it
- *   unbinds it, as it unbinds any review.
+ * - Among the local reviews that bind the head (exactly, or by content), the
+ *   latest by each reviewer speaks for that reviewer; at the same time, a
+ *   change request speaks. A reviewer whose latest bound review states
+ *   CHANGES REQUESTED blocks the merge as CHANGES-REQUESTED, and any one
+ *   reviewer blocking blocks it. A push after it unbinds it, as it unbinds
+ *   any review. A block guards against accident, not against the poster:
+ *   whoever holds the bot's credentials can post a later review.
  * - With no reviewer shown on the pull request (no bot requested or asked
  *   for a round, no connector comment, no review), a local review that binds
  *   the head settles the pull request with no quiet window: nothing on
@@ -45,6 +49,24 @@ function boundLocalReviews(reading: PrStateReading): LocalReview[] {
   return reading.localReviews.reviews.filter((review) => reviewBinds(review, reading));
 }
 
+/** Whether one review speaks after another by the same reviewer; at the same time, a change request does. */
+function speaksAfter(review: LocalReview, other: LocalReview): boolean {
+  const order = Date.parse(review.reportedAt) - Date.parse(other.reportedAt);
+  return order > 0 || (order === 0 && review.verdict === BLOCKING_VERDICT);
+}
+
+/** The latest bound local review by each reviewer: the one that speaks for that reviewer. */
+function speakingLocalReviews(reading: PrStateReading): LocalReview[] {
+  const latest = new Map<string, LocalReview>();
+  for (const review of boundLocalReviews(reading)) {
+    const held = latest.get(review.reviewer);
+    if (held === undefined || speaksAfter(review, held)) {
+      latest.set(review.reviewer, review);
+    }
+  }
+  return [...latest.values()];
+}
+
 function reviewLine(review: LocalReview): string {
   return `local review by ${review.reviewer}: ${review.verdict} on ${review.commitOid.slice(0, 12)} (comment ${review.id})`;
 }
@@ -61,7 +83,7 @@ function decidingRefusals(reading: PrStateReading): RefusedLocalReview[] {
 /**
  * The verdict the local reviews decide on any pull request, whoever else
  * reviews it: a refusal no later bound review answers, or a bound change
- * request.
+ * request that speaks for its reviewer.
  *
  * @returns the deciding verdict, or `undefined` when they decide nothing
  */
@@ -79,14 +101,16 @@ export function localReviewBlock(reading: PrStateReading): PrVerdict | undefined
       ],
     };
   }
-  const requested = boundLocalReviews(reading).filter(
+  const requested = speakingLocalReviews(reading).filter(
     (review) => review.verdict === BLOCKING_VERDICT,
   );
   if (requested.length > 0) {
     return {
       state: 'CHANGES-REQUESTED',
       evidence: [
-        ...requested.map((review) => `${reviewLine(review)} — it binds the head`),
+        ...requested.map(
+          (review) => `${reviewLine(review)} — the latest by ${review.reviewer} bound to the head`,
+        ),
         ...readingEvidence(reading),
       ],
     };
@@ -103,7 +127,7 @@ export function localReviewBlock(reading: PrStateReading): PrVerdict | undefined
  *   may be; `undefined` when no local review binds the head
  */
 function localReviewSettlement(reading: PrStateReading): PrVerdict | undefined {
-  const bound = boundLocalReviews(reading);
+  const bound = speakingLocalReviews(reading);
   if (bound.length === 0) {
     return undefined;
   }

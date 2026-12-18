@@ -129,7 +129,60 @@ describe('computePrVerdict over local reviews', () => {
 
     expect(verdict.state).toBe('CHANGES-REQUESTED');
     expect(verdict.evidence[0]).toBe(
-      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_local) — it binds the head',
+      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_local) — the latest by code-expert bound to the head',
+    );
+  });
+
+  it('lets a reviewer that requested changes and then approved the same head settle it', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([
+          localReview({ id: 'IC_1', verdict: 'CHANGES REQUESTED' }),
+          localReview({ id: 'IC_2', reportedAt: '2026-07-21T12:00:45Z' }),
+        ]),
+      }),
+      SOON,
+    );
+
+    expect(verdict.state).toBe('SETTLE-READY');
+    expect(verdict.evidence).toContain(
+      'local review by code-expert: APPROVED on aaaaaaaaaaaa (comment IC_2)',
+    );
+  });
+
+  it.each<[string, readonly LocalReview[]]>([
+    [
+      'one reviewer requests changes and another approves',
+      [
+        localReview({ id: 'IC_1', verdict: 'CHANGES REQUESTED' }),
+        localReview({
+          id: 'IC_2',
+          reviewer: 'security-expert',
+          reportedAt: '2026-07-21T12:00:45Z',
+        }),
+      ],
+    ],
+    [
+      'a reviewer approves and then requests changes',
+      [
+        localReview({ id: 'IC_2' }),
+        localReview({
+          id: 'IC_1',
+          verdict: 'CHANGES REQUESTED',
+          reportedAt: '2026-07-21T12:00:45Z',
+        }),
+      ],
+    ],
+    [
+      'a reviewer approves and requests changes at the same time',
+      [localReview({ id: 'IC_1', verdict: 'CHANGES REQUESTED' }), localReview({ id: 'IC_2' })],
+    ],
+  ])('blocks when %s', (_case, reviews) => {
+    const verdict = computePrVerdict(unreviewed({ localReviews: locals(reviews) }), SOON);
+
+    expect(verdict.state).toBe('CHANGES-REQUESTED');
+    expect(verdict.evidence[0]).toBe(
+      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_1) — the latest by code-expert bound to the head',
     );
   });
 
