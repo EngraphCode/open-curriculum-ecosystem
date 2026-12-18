@@ -45,7 +45,8 @@ always, the VERDICTED tip's sha pinned in the call (a moved tip answers
 409), refusing by verdict name on everything else with exit 3. The one
 other merge is of a pull request nobody has reviewed, on the seat's stated
 reason (below). The command
-takes no reviewer list. It reads the reviews from the pull request:
+takes no reviewer list. It reads the reviews from the pull request, the
+local reviews the bot posted among them:
 
 - **A review in progress is waited for.** A running review check holds the
   checks; a live agent run, or a round asked of a bot reviewer, holds that
@@ -57,6 +58,31 @@ takes no reviewer list. It reads the reviews from the pull request:
   request whose author dispositioned findings carries its own) are not
   reviews, and none anchors the quiet window. With no review the verdict is
   `SILENT-WAIT-NO-REVIEWER` and the command refuses.
+- **A local review is a review.** A reviewer run off GitHub (a sub-agent
+  reviewer in the seat's own session) leaves its report with
+  `merge-bot pull-request local-review` (below), which posts it as the
+  bot under a fixed head naming the reviewer and the full commit the
+  reviewer read. The command reads such a comment as a review leg by the
+  rules that bind a completion comment, held tighter: the bot's own App
+  wrote it (the author's type is `Bot` and its login the bot's slug; the
+  same head under any other account is not read), it was never edited,
+  it names exactly one commit of the pull request, and its report states
+  exactly one verdict line from the closed set. Bound to the head,
+  exactly or by content, it settles a pull request on which no bot is
+  requested or asked for a round, no connector has commented and no
+  review exists, at once and with no quiet window, once no review run
+  is live and the run listing was read in full: nothing on GitHub is
+  composing behind a reviewer that ran off it, and a review that arrives
+  later is surveyed at the next checkpoint. Where a reviewer on GitHub
+  shows, its round and the quiet window decide as before. A bound report
+  whose verdict is `CHANGES REQUESTED` refuses as `CHANGES-REQUESTED`, on
+  any pull request; a push after it unbinds it, as it unbinds any review.
+  One by the bot that is edited or misshapen refuses as
+  `UNCLASSIFIED-EVIDENCE`, quoted. What a program can check is that a
+  report for the head exists on the pull request unaltered, posted by the
+  bot; it cannot check that the reviewer ran, or what it read. A merge on
+  a local review posts nothing. `pr state` has no bot identity and reads
+  no local review.
 - **A review is owed where the change's complexity justifies one.** The
   merging seat makes that judgement. For a change simple enough to need no
   review it passes `--no-review-reason-file <path>`: the command posts the
@@ -64,7 +90,9 @@ takes no reviewer list. It reads the reviews from the pull request:
   stands in for the missing review alone. Red checks, open threads, a draft
   or a review in progress refuse as they do without it. So does anything
   that shows a review exists or can have started unseen, and a refusal with
-  a reason given says which: a reviewer who owes a round; a review-run
+  a reason given says which: a reviewer who owes a round; a local review,
+  bound to the head or not (post one for the head and the pull request
+  merges as reviewed); a review-run
   listing that could not be read in full; a review by another account,
   among them the kinds the reviewer set leaves out (an approval or a change
   request with an empty body, a comment on a line), though not a notice
@@ -571,6 +599,7 @@ pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
 pnpm agent-tools merge-bot pull-request ready --pr <n>
 pnpm agent-tools merge-bot pull-request request-review --pr <n>
 pnpm agent-tools merge-bot pull-request close --pr <n> --reason-file <path>
+pnpm agent-tools merge-bot pull-request local-review --pr <n> --reviewer <name> --file <path>
 pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 ```
 
@@ -591,6 +620,20 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   and refuse as a typed value before writing: a thread on another pull
   request or already resolved; a pull request that is not an open draft; a
   pull request that is not open.
+- `local-review` posts a reviewer's report as one comment under the fixed
+  head the merge command reads as a local review: a first line
+  `**Local review (agent comment)**`, the reviewer, a line
+  `**Reviewed commit:**` with the full sha HEAD names in the checkout the
+  verb runs in, then the report whole. `--reviewer` is a lowercase slug
+  (`code-expert`). The report states exactly one line
+  `**Verdict**: APPROVED`, `**Verdict**: APPROVED WITH SUGGESTIONS` or
+  `**Verdict**: CHANGES REQUESTED`, the code reviewer's form. Before the
+  mint it refuses (exit 3) a report with no such line, with more than one,
+  with an `@`, or that would not read back by the command's own reading as
+  a review of HEAD; after it, a pull request that is not open or whose head
+  is not HEAD, posting nothing. The poster reads the report for anything
+  private to another repository before posting: it goes on the pull
+  request whole, and no check reads for that.
 - `dispatch-workflow` dispatches `.github/workflows/<file-name>` on the
   repository's default branch, read from GitHub, under a token minted at the
   `workflow-dispatch` scope rather than `pull-request-work`: a dispatch

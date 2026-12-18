@@ -81,9 +81,13 @@ merged on 2026-09-21).
 where its complexity justifies one (the owner, 2026-11-22: "only one review
 is mandatory, and only then if the complexity of the PR justifies it,
 further reviews are strictly on a value basis"). `merge-bot merge` refuses
-a pull request nobody has reviewed unless the seat gives its reason for no
-review in a file (`--no-review-reason-file`), which the tool posts on the
-pull request before it merges. Where
+a pull request nobody has reviewed unless a local review binds its head, or
+the seat gives its reason for no review in a file
+(`--no-review-reason-file`), which the tool posts on the pull request before
+it merges. A local review is a sub-agent reviewer's report, posted with
+`merge-bot pull-request local-review` after the poster has read it for
+anything private to another repository; bound to the head, it merges the
+pull request with no quiet window (`review-round-state-machine.md`). Where
 the repository's automatic review at open has arrived, that is the one;
 where none has, the seat requests one, and "no review yet" is the stated
 reason. Any further review — Copilot's, Codex's or any other vendor's on

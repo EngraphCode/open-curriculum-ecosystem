@@ -45,6 +45,16 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   agent run, a round asked of a bot reviewer; a request of a person is not
   waited for), one review of any commit of the pull request must exist (a
   skip notice is not a review), and every review thread must be resolved.
+  A local review counts as one: a reviewer's report posted by the bot with
+  merge-bot pull-request local-review, unedited, naming the commit it
+  read. Bound to the head (exactly, or by content), it settles a pull
+  request no reviewer on GitHub is asked for or reviewing at once, with no
+  quiet window, once no review run is live and the runs were read in
+  full; its verdict CHANGES REQUESTED refuses (CHANGES-REQUESTED); a push
+  unbinds it; one by the bot that is edited or misshapen refuses
+  (UNCLASSIFIED-EVIDENCE). What it shows is that the report for the head
+  exists unaltered, not that the reviewer ran. A merge on one posts
+  nothing.
   With no review the command refuses and says so. A review is owed where
   the change's complexity justifies one: request one, or, when the change
   is simple enough to need none, pass --no-review-reason-file <path>. The
@@ -54,7 +64,9 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   checks, open threads, a draft or a review in progress refuse as before.
   So does anything that shows a review exists or can have started unseen,
   and a refusal with a reason given says which: a reviewer who owes a
-  round; a review-run listing not read in full; a review by another
+  round; a local review, bound to the head or not (post one for the
+  head, and the pull request merges as reviewed); a review-run listing
+  not read in full; a review by another
   account, an approval or a change request with an empty body and a
   comment on a line among them (a notice that no review occurred is not
   one); and a pull request marked ready, or gone green, within the last
