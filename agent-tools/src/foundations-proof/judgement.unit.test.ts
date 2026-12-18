@@ -1,81 +1,143 @@
 import { describe, expect, it } from 'vitest';
 
-import { ARMS, judge, orderOfRound } from './judgement.js';
+import { ARMS, judge, judgeCriterion, orderOfRound, verdictOf } from './judgement.js';
 import type { BatchTimes } from './judgement.js';
 
-/** Both sides at one speed, their copies one per cent apart, and 5% planted. */
+/**
+ * The limit in these cases is a quarter, and every ratio is one a binary
+ * fraction states exactly, so a case on the limit is on it.
+ */
+const LIMIT = 0.25;
+
+/** Both sides at one speed, and the planted side half as slow again. */
 const EVEN: BatchTimes = {
   element: [1, 1],
-  'element-copy': [1.01, 1.01],
+  'element-copy': [1, 1],
   'by-hand': [1, 1],
-  'by-hand-copy': [1.01, 1.01],
-  planted: [1.055, 1.055],
+  'by-hand-copy': [1, 1],
+  planted: [1.5, 1.5],
 };
+
+const PLANTED_LINE = 0.5;
+
+describe('verdictOf', () => {
+  it.each([
+    [1, 'no-difference-this-machine-can-show'],
+    [1.25, 'no-difference-this-machine-can-show'],
+    [0.75, 'no-difference-this-machine-can-show'],
+    [1.5, 'slower-beyond-the-limit'],
+    [0.5, 'faster-beyond-the-limit'],
+  ])('reads a ratio of %s against a limit of a quarter as %s', (ratio, verdict) => {
+    expect(verdictOf(ratio, LIMIT)).toBe(verdict);
+  });
+});
 
 describe('judge', () => {
   it('finds no difference between two sides at one speed', () => {
-    expect(judge(EVEN)).toMatchObject({ verdict: 'no-difference', difference: 0 });
+    expect(judge(EVEN, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      verdict: 'no-difference-this-machine-can-show',
+      ratio: 1,
+      limit: LIMIT,
+    });
   });
 
-  it('finds no difference where the gap is within the gap between a side and its copy', () => {
-    const withinNoise = { ...EVEN, element: [1.01, 1.01], 'element-copy': [1.015, 1.015] };
+  it('calls a difference inside the limit no difference, however steady the copies are', () => {
+    const steady = { ...EVEN, element: [1.125, 1.125], 'element-copy': [1.125, 1.125] };
 
-    expect(judge(withinNoise).verdict).toBe('no-difference');
+    expect(judge(steady, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      verdict: 'no-difference-this-machine-can-show',
+      ratio: 1.125,
+      copyGap: 0,
+    });
   });
 
-  it('finds the element slower where the gap is wider than that', () => {
-    const slower = { ...EVEN, element: [1.04, 1.04], 'element-copy': [1.04, 1.04] };
+  it('finds the element slower where its ratio is beyond the limit', () => {
+    const slower = { ...EVEN, element: [1.5, 1.5], 'element-copy': [1.5, 1.5] };
 
-    expect(judge(slower).verdict).toBe('element-slower');
+    expect(judge(slower, { limit: LIMIT, plantedLine: PLANTED_LINE }).verdict).toBe(
+      'slower-beyond-the-limit',
+    );
   });
 
-  it('finds the element faster where the gap is wider than that, the other way', () => {
-    const faster = { ...EVEN, element: [0.96, 0.96], 'element-copy': [0.96, 0.96] };
+  it('finds the element faster where its ratio is beyond the limit the other way', () => {
+    const faster = { ...EVEN, element: [0.5, 0.5], 'element-copy': [0.5, 0.5] };
 
-    expect(judge(faster).verdict).toBe('element-faster');
-  });
-
-  it('takes the noise from whichever side is the less steady', () => {
-    const unsteadyByHand = { ...EVEN, 'element-copy': [1, 1], 'by-hand-copy': [1.02, 1.02] };
-    const unsteadyElement = { ...EVEN, 'element-copy': [0.98, 0.98], 'by-hand-copy': [1, 1] };
-
-    expect(judge(unsteadyByHand).noise).toBeCloseTo(0.02, 10);
-    expect(judge(unsteadyElement).noise).toBeCloseTo(1 / 0.98 - 1, 10);
-  });
-
-  it('cannot judge a batch that does not see the planted difference', () => {
-    const blind = { ...EVEN, planted: [1.01, 1.01] };
-
-    expect(judge(blind).verdict).toBe('cannot-judge');
-  });
-
-  it('cannot judge such a batch even where the two sides are far apart', () => {
-    const blind = { ...EVEN, element: [2, 2], 'element-copy': [2, 2], planted: [1, 1] };
-
-    expect(judge(blind).verdict).toBe('cannot-judge');
+    expect(judge(faster, { limit: LIMIT, plantedLine: PLANTED_LINE }).verdict).toBe(
+      'faster-beyond-the-limit',
+    );
   });
 
   it('pools the processes of a side before it divides', () => {
-    const oneSlowProcess = {
-      ...EVEN,
-      element: [1, 3],
-      'element-copy': [1, 3],
-      'by-hand': [1, 1],
-      'by-hand-copy': [1, 1],
-    };
+    const oneSlowProcess = { ...EVEN, element: [1, 3], 'element-copy': [1, 1] };
 
-    expect(judge(oneSlowProcess)).toMatchObject({ verdict: 'element-slower', difference: 1 });
+    expect(judge(oneSlowProcess, { limit: LIMIT, plantedLine: PLANTED_LINE })).toMatchObject({
+      verdict: 'slower-beyond-the-limit',
+      ratio: 1.5,
+    });
+  });
+
+  it('reports the gap between a side and its copy, and judges nothing by it', () => {
+    const unsteady = { ...EVEN, 'element-copy': [1.25, 1.25] };
+    const judgement = judge(unsteady, { limit: LIMIT, plantedLine: PLANTED_LINE });
+
+    expect(judgement.copyGap).toBe(0.25);
+    expect(judgement.verdict).toBe('no-difference-this-machine-can-show');
+  });
+
+  it('judges a ratio beyond the limit a difference, however far a side lies from its copy', () => {
+    const scattered = { ...EVEN, element: [1, 1], 'element-copy': [2, 2] };
+    const judgement = judge(scattered, { limit: LIMIT, plantedLine: PLANTED_LINE });
+
+    expect(judgement).toMatchObject({ verdict: 'slower-beyond-the-limit', ratio: 1.5, copyGap: 1 });
+  });
+
+  it('judges the planted side as a criterion of its own line', () => {
+    expect(judge(EVEN, { limit: LIMIT, plantedLine: PLANTED_LINE }).control).toStrictEqual({
+      judgeable: true,
+      line: PLANTED_LINE,
+      ratio: 1.5,
+      verdict: 'slower-beyond-the-limit',
+    });
+  });
+
+  it('says the planted side cannot be judged where its line lies inside the limit', () => {
+    expect(judge(EVEN, { limit: LIMIT, plantedLine: 0.125 }).control).toMatchObject({
+      judgeable: false,
+    });
   });
 
   it('counts the processes of each side over 1.15 times the fastest of the batch', () => {
     const someSlow = { ...EVEN, element: [1, 1.14], 'by-hand': [1.16, 2], planted: [1.05, 1.2] };
 
-    expect(judge(someSlow).slowProcesses).toEqual({
+    expect(judge(someSlow, { limit: LIMIT, plantedLine: PLANTED_LINE }).slowProcesses).toEqual({
       element: 0,
       'element-copy': 0,
       'by-hand': 2,
       'by-hand-copy': 0,
       planted: 1,
+    });
+  });
+});
+
+describe('judgeCriterion', () => {
+  it('cannot judge a line inside the limit, and says why', () => {
+    expect(judgeCriterion(0.125, 1.125, LIMIT)).toStrictEqual({
+      judgeable: false,
+      line: 0.125,
+      reason: "the line, 12.5%, lies inside this machine's limit of 25%: it cannot be judged here",
+    });
+  });
+
+  it('cannot judge a line on the limit, since no ratio on it is a difference', () => {
+    expect(judgeCriterion(LIMIT, 1.5, LIMIT).judgeable).toBe(false);
+  });
+
+  it('judges a line beyond the limit by the verdict of the ratio', () => {
+    expect(judgeCriterion(0.5, 1.25, LIMIT)).toStrictEqual({
+      judgeable: true,
+      line: 0.5,
+      ratio: 1.25,
+      verdict: 'no-difference-this-machine-can-show',
     });
   });
 });

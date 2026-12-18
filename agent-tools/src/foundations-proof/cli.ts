@@ -5,16 +5,22 @@
  * expressions a caller would write by hand, and its answers over every index there is. Run
  * on demand from the repository root. It reports, and no gate runs it.
  *
+ * Every run opens with a line that names its command, its commit and, for a
+ * timing, its machine with that machine's systematic uncertainty, which the run
+ * must be given. A third command sets two saved timing runs side by side, and
+ * refuses two whose machines differ.
+ *
  * The element is given by the path of its built file, so this tool imports no
  * part of the foundations. It copies and runs that file, so it takes none from
  * outside their folder.
  */
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 
+import type { Result } from '@oaknational/result';
 import { assertPathWithinBase } from '@oaknational/safe-path';
 import { typeSafeKeys } from '@oaknational/type-helpers';
 import { z } from 'zod';
@@ -22,11 +28,17 @@ import { z } from 'zod';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 import { ARMS, judge, orderOfRound } from './judgement.js';
 import type { Arm, Judgement } from './judgement.js';
-import { SUBJECTS, timingProgram, WHOLE_DOMAIN_PROGRAM } from './programs.js';
+import { PLANTED_LINE, SUBJECTS, timingProgram, WHOLE_DOMAIN_PROGRAM } from './programs.js';
 import type { Subject } from './programs.js';
+import { compareRuns, parseUncertainty, readRun } from './runs.js';
+import type { ComparedBatch, Run } from './runs.js';
+import { header, machineOf } from './run-header.js';
 
-const USAGE =
-  'Usage: foundations-proof timing|whole-domain --element <built file> [--processes 30]';
+const USAGE = [
+  'Usage: foundations-proof timing --element <built file> --machine <name> --uncertainty <fraction> [--processes 30]',
+  '       foundations-proof whole-domain --element <built file>',
+  '       foundations-proof compare <saved timing run> <saved timing run>',
+].join('\n');
 
 /** The one folder an element is taken from, whose files this tool copies and runs. */
 const FOUNDATIONS_FOLDER = 'packages/foundations';
@@ -59,7 +71,12 @@ function figureOf(file: string, flags: readonly string[]): unknown {
   return JSON.parse(child.stdout);
 }
 
-function runBatch(folder: string, flags: readonly string[], processes: number): Judgement {
+function runBatch(
+  folder: string,
+  flags: readonly string[],
+  processes: number,
+  limit: number,
+): Judgement {
   const times: Record<Arm, number[]> = {
     element: [],
     'element-copy': [],
@@ -74,7 +91,7 @@ function runBatch(folder: string, flags: readonly string[], processes: number): 
     }
   }
   writeLine(JSON.stringify({ times }));
-  return judge(times);
+  return judge(times, { limit, plantedLine: PLANTED_LINE });
 }
 
 function placeArms(element: string, folder: string, subject: Subject): void {
@@ -83,12 +100,12 @@ function placeArms(element: string, folder: string, subject: Subject): void {
   }
 }
 
-function runTiming(element: string, root: string, processes: number): void {
+function runTiming(element: string, root: string, processes: number, limit: number): void {
   for (const mode of NODE_MODES) {
     for (const subject of typeSafeKeys(SUBJECTS)) {
       const folder = path.join(root, mode.name.replaceAll(' ', '-'), subject);
       placeArms(element, folder, subject);
-      const judgement = runBatch(folder, mode.flags, processes);
+      const judgement = runBatch(folder, mode.flags, processes, limit);
       writeLine(JSON.stringify({ subject, mode: mode.name, processes, ...judgement }));
     }
   }
@@ -102,30 +119,118 @@ function runWholeDomain(element: string, root: string): void {
   }
 }
 
-function main(): void {
-  const { positionals, values } = parseArgs({
-    allowPositionals: true,
-    options: { element: { type: 'string' }, processes: { type: 'string', default: '30' } },
-  });
-  const [command] = positionals;
-  if (values.element === undefined || (command !== 'timing' && command !== 'whole-domain')) {
-    writeErrorLine(USAGE);
-    process.exitCode = 2;
+/** Write a refusal, and end the run with its code. */
+function refuse(message: string, code: number): void {
+  writeErrorLine(message);
+  process.exitCode = code;
+}
+
+/** Read a saved timing run, from the repository's root. */
+function readSaved(repositoryRoot: string, file: string): Result<Run, string> {
+  return readRun(readFileSync(path.resolve(repositoryRoot, file), 'utf8'));
+}
+
+/** Two saved runs side by side, or the first refusal of either. */
+function compareSaved(
+  first: Result<Run, string>,
+  second: Result<Run, string>,
+): Result<readonly ComparedBatch[], string> {
+  if (!first.ok) {
+    return first;
+  }
+  return second.ok ? compareRuns(first.value, second.value) : second;
+}
+
+/** Set two saved timing runs side by side, or say why they cannot be. */
+function runCompare(repositoryRoot: string, files: readonly string[]): void {
+  const [firstFile, secondFile, ...extra] = files;
+  if (firstFile === undefined || secondFile === undefined || extra.length > 0) {
+    refuse(USAGE, 2);
     return;
   }
-  const repositoryRoot = process.cwd();
+  const compared = compareSaved(
+    readSaved(repositoryRoot, firstFile),
+    readSaved(repositoryRoot, secondFile),
+  );
+  if (!compared.ok) {
+    refuse(compared.error, 1);
+    return;
+  }
+  writeLine(JSON.stringify({ compared: files }));
+  for (const batch of compared.value) {
+    writeLine(JSON.stringify(batch));
+  }
+}
+
+/** What the command line gives a run. */
+interface Given {
+  readonly element: string;
+  readonly processes: string;
+  readonly machine: string | undefined;
+  readonly uncertainty: string | undefined;
+}
+
+/** Time the element, once the run is given its machine and that machine's uncertainty. */
+function startTiming(repositoryRoot: string, element: string, given: Given): void {
+  const uncertainty = parseUncertainty(given.uncertainty);
+  if (!uncertainty.ok) {
+    refuse(`${uncertainty.error}\n${USAGE}`, 2);
+    return;
+  }
+  if (given.machine === undefined || given.machine.trim() === '') {
+    refuse(`No machine was named: a timing run names its machine.\n${USAGE}`, 2);
+    return;
+  }
+  const processes = z.coerce.number().int().positive().parse(given.processes);
+  const root = mkdtempSync(path.join(tmpdir(), 'foundations-proof-'));
+  writeLine(header(repositoryRoot, machineOf(given.machine, uncertainty.value)));
+  writeLine(JSON.stringify({ root }));
+  runTiming(element, root, processes, uncertainty.value);
+}
+
+/** Run a proof of the element the command line names. */
+function startProof(
+  repositoryRoot: string,
+  command: string | undefined,
+  values: Partial<Given>,
+): void {
+  if (values.element === undefined || (command !== 'timing' && command !== 'whole-domain')) {
+    refuse(USAGE, 2);
+    return;
+  }
   const element = assertPathWithinBase(
     path.resolve(repositoryRoot, values.element),
     path.join(repositoryRoot, FOUNDATIONS_FOLDER),
   );
-  const processes = z.coerce.number().int().positive().parse(values.processes);
-  const root = mkdtempSync(path.join(tmpdir(), 'foundations-proof-'));
-  writeLine(JSON.stringify({ node: process.version, platform: process.platform, root }));
-  if (command === 'timing') {
-    runTiming(element, root, processes);
-  } else {
-    runWholeDomain(element, root);
+  if (command === 'whole-domain') {
+    writeLine(header(repositoryRoot, undefined));
+    runWholeDomain(element, mkdtempSync(path.join(tmpdir(), 'foundations-proof-')));
+    return;
   }
+  startTiming(repositoryRoot, element, {
+    element,
+    processes: values.processes ?? '30',
+    machine: values.machine,
+    uncertainty: values.uncertainty,
+  });
+}
+
+function main(): void {
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: {
+      element: { type: 'string' },
+      processes: { type: 'string', default: '30' },
+      machine: { type: 'string' },
+      uncertainty: { type: 'string' },
+    },
+  });
+  const [command, ...rest] = positionals;
+  if (command === 'compare') {
+    runCompare(process.cwd(), rest);
+    return;
+  }
+  startProof(process.cwd(), command, values);
 }
 
 main();

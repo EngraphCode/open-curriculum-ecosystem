@@ -282,6 +282,22 @@ A comment that names the tools in prose is lawful. ESLint's own comments change 
 
 When the lint refuses one, remove it and write the test that kills the mutant or reaches the line. Code that no test can reach is code no caller reaches: remove it.
 
+## How speed is judged
+
+A claim about an element's speed is a measurement on one machine, and every machine has a systematic uncertainty: how far two timings of the same work can differ there for reasons no batch of runs averages away. So a timing run is given two things and defaults neither: the machine's name, and that machine's uncertainty as a fraction. The figure is an estimate made for the machine, and the run carries it as one.
+
+Every ratio of one time to another comes to one of three verdicts against that limit:
+
+- **faster beyond the limit**, where the ratio is below one by more than the limit;
+- **slower beyond the limit**, where it is above one by more than the limit;
+- **no difference this machine can show**, where it lies within the limit, the limit included.
+
+The scatter of one batch narrows nothing: a ratio within the limit is no difference, however steady the runs were. A criterion whose line, the difference it asks about, lies within the limit cannot be judged on that machine, and the run says so in place of a verdict.
+
+Every run is reported whole: its first line names the command and its arguments, the commit, whether the tree held uncommitted changes, the version of Node, and the machine, with what the host reports of its processor, cores, architecture, platform and memory. Runs from different machines are never set side by side: the tool's `compare` command refuses two runs whose machines differ in any of those.
+
+Speed is a report. No gate, hook or CI job runs a timing, and no verdict fails a build.
+
 ## What the checker reads
 
 The validator reads what git tracks, as it is written, and nothing that a build makes. It must be able to read all of it, or a breach could hide in what it could not read. `foundations-read-whole` refuses:

@@ -55,14 +55,26 @@ child: compare it with the row's length.
   ```
 
 - **Speed, as a report.** After a build, the same tool times each function beside
-  the expression a caller would write by hand. It reports, and no gate runs it. It
-  times small indices only: each timed pass takes every index from 1 to 100,000
-  (to 103,000 on the side planted as a control).
+  the expression a caller would write by hand, and judges each ratio by the
+  rule in ["How speed is judged"](../README.md#how-speed-is-judged): faster or
+  slower beyond the machine's limit, or no difference this machine can show. It
+  reports, and no gate runs it. It times small indices only: each timed pass
+  takes every index from 1 to 100,000. A run names its machine and is given
+  that machine's systematic uncertainty, an estimate made for the machine; the
+  example gives ±5%.
 
   ```bash
   pnpm --filter @oaknational/agent-tools foundations-proof timing \
-    --element packages/foundations/parts/dist/tree-arithmetic/index.js
+    --element packages/foundations/parts/dist/tree-arithmetic/index.js \
+    --machine <name> --uncertainty 0.05
   ```
+
+  A side planted as a control does 3% more work than the expression by hand and
+  reports its time as though it did not. Its line lies within a limit of 5%, so
+  on that machine the run says the control cannot be judged; on a machine whose
+  limit is below 3%, the control is judged like any other ratio. Two saved runs
+  of one machine are set side by side with
+  `foundations-proof compare <run> <run>`, which refuses runs of two machines.
 
 The element claims no qualification for any particular use: these proofs are what
 there is to judge it by.

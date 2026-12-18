@@ -19,6 +19,9 @@ export type Subject = keyof typeof SUBJECTS;
 const CALLS = 100_000;
 /** The planted side makes 3% more calls, and reports its time as though it had not. */
 const PLANTED_CALLS = 103_000;
+
+/** How much more work the planted side does than the others, as a fraction: its line. */
+export const PLANTED_LINE = (PLANTED_CALLS - CALLS) / CALLS;
 const WARMING_ROUNDS = 200;
 const TIMED_ROUNDS = 201;
 

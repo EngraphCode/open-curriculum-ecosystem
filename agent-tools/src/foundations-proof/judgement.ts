@@ -4,10 +4,14 @@
  * The element is timed against the expression a caller would write by hand in
  * its place. One process can settle at one speed and the next at another, so no
  * judgement rests on one process: each side's processes are pooled before one
- * side is divided by the other. Each side runs as two identical copies, and how
- * far those copies come apart is the batch's own noise. A difference within the
- * noise is no difference. A side with a known amount of extra work runs in the
- * same batch: a batch that cannot see it can judge nothing.
+ * side is divided by the other.
+ *
+ * The line is the machine's own systematic uncertainty, the limit, which the run
+ * is given. A ratio beyond it, either way, is a difference the machine shows; a
+ * ratio within it, the limit included, is no difference this machine can show.
+ * No tighter line is drawn: a batch's own scatter cannot narrow what the machine
+ * can tell apart. A criterion whose line lies inside the limit cannot be judged
+ * on the machine at all.
  */
 
 /** The sides of a batch. Each is run from files of its own. */
@@ -22,17 +26,39 @@ export type BatchTimes = Readonly<Record<Arm, readonly number[]>>;
 /** A process this many times slower than the batch's fastest is counted as slow. */
 const SLOW_PROCESS_RATIO = 1.15;
 
-type Verdict = 'cannot-judge' | 'no-difference' | 'element-slower' | 'element-faster';
+/** The three things a ratio can say on a machine. */
+export type Verdict =
+  'faster-beyond-the-limit' | 'slower-beyond-the-limit' | 'no-difference-this-machine-can-show';
+
+/** What a criterion comes to on a machine: a verdict on its ratio, or why there is none. */
+export type CriterionAnswer =
+  | {
+      readonly judgeable: true;
+      readonly line: number;
+      readonly ratio: number;
+      readonly verdict: Verdict;
+    }
+  | { readonly judgeable: false; readonly line: number; readonly reason: string };
+
+/** What a batch is judged against. */
+export interface JudgementTerms {
+  /** The machine's systematic uncertainty, as a fraction: 0.05 is five per cent. */
+  readonly limit: number;
+  /** How much more work the planted side does than the expression by hand, as a fraction. */
+  readonly plantedLine: number;
+}
 
 /** The verdict on one batch, and the figures it rests on. */
 export interface Judgement {
   readonly verdict: Verdict;
-  /** How much more the element takes than the expression by hand; 0.01 is one per cent. */
-  readonly difference: number;
-  /** The wider of the two gaps between a side and its own copy. */
-  readonly noise: number;
-  /** How much more the side with extra work takes than the expression by hand. */
-  readonly plantedDifference: number;
+  /** The element's time over the expression's by hand, each side pooled. */
+  readonly ratio: number;
+  /** The limit the verdict was read against. */
+  readonly limit: number;
+  /** The wider of the two gaps between a side and its own copy: reported, and judged by nothing. */
+  readonly copyGap: number;
+  /** The planted side, judged as a criterion of its own line. */
+  readonly control: CriterionAnswer;
   /** How many processes of each side ran slow. */
   readonly slowProcesses: Readonly<Record<Arm, number>>;
 }
@@ -51,6 +77,49 @@ export function orderOfRound(round: number): readonly Arm[] {
   return [...ARMS.slice(start), ...ARMS.slice(0, start)];
 }
 
+/**
+ * Read a ratio against a machine's limit.
+ *
+ * @param ratio - One time over another.
+ * @param limit - The machine's systematic uncertainty, as a fraction.
+ * @returns Slower or faster where the ratio lies beyond the limit, and no
+ * difference this machine can show where it lies within it, the limit included.
+ */
+export function verdictOf(ratio: number, limit: number): Verdict {
+  if (ratio > 1 + limit) {
+    return 'slower-beyond-the-limit';
+  }
+  if (ratio < 1 - limit) {
+    return 'faster-beyond-the-limit';
+  }
+  return 'no-difference-this-machine-can-show';
+}
+
+function percent(fraction: number): string {
+  return `${String(fraction * 100)}%`;
+}
+
+/**
+ * Judge a criterion: a difference of a stated size, the line, that a ratio is
+ * to show or not.
+ *
+ * @param line - The criterion's difference, as a fraction.
+ * @param ratio - The ratio measured.
+ * @param limit - The machine's systematic uncertainty, as a fraction.
+ * @returns The ratio's verdict, or, where the line lies inside the limit or on
+ * it, that the criterion cannot be judged on this machine.
+ */
+export function judgeCriterion(line: number, ratio: number, limit: number): CriterionAnswer {
+  if (line <= limit) {
+    return {
+      judgeable: false,
+      line,
+      reason: `the line, ${percent(line)}, lies inside this machine's limit of ${percent(limit)}: it cannot be judged here`,
+    };
+  }
+  return { judgeable: true, line, ratio, verdict: verdictOf(ratio, limit) };
+}
+
 function mean(figures: readonly number[]): number {
   return figures.reduce((sum, figure) => sum + figure, 0) / figures.length;
 }
@@ -59,16 +128,6 @@ function mean(figures: readonly number[]): number {
 function gapBetweenCopies(one: readonly number[], other: readonly number[]): number {
   const [first, second] = [mean(one), mean(other)];
   return Math.max(first, second) / Math.min(first, second) - 1;
-}
-
-function verdictOf(difference: number, noise: number, plantedDifference: number): Verdict {
-  if (plantedDifference <= noise) {
-    return 'cannot-judge';
-  }
-  if (Math.abs(difference) <= noise) {
-    return 'no-difference';
-  }
-  return difference > 0 ? 'element-slower' : 'element-faster';
 }
 
 function countSlow(times: BatchTimes): Judgement['slowProcesses'] {
@@ -84,24 +143,24 @@ function countSlow(times: BatchTimes): Judgement['slowProcesses'] {
 }
 
 /**
- * Judge one batch.
+ * Judge one batch against the machine's limit.
  *
  * @param times - Every side's figures, at least one each, each above zero.
+ * @param terms - The machine's limit, and the planted side's line.
  * @returns The verdict and the figures it rests on.
  */
-export function judge(times: BatchTimes): Judgement {
+export function judge(times: BatchTimes, terms: JudgementTerms): Judgement {
   const byHand = mean([...times['by-hand'], ...times['by-hand-copy']]);
-  const difference = mean([...times.element, ...times['element-copy']]) / byHand - 1;
-  const plantedDifference = mean(times.planted) / byHand - 1;
-  const noise = Math.max(
-    gapBetweenCopies(times.element, times['element-copy']),
-    gapBetweenCopies(times['by-hand'], times['by-hand-copy']),
-  );
+  const ratio = mean([...times.element, ...times['element-copy']]) / byHand;
   return {
-    verdict: verdictOf(difference, noise, plantedDifference),
-    difference,
-    noise,
-    plantedDifference,
+    verdict: verdictOf(ratio, terms.limit),
+    ratio,
+    limit: terms.limit,
+    copyGap: Math.max(
+      gapBetweenCopies(times.element, times['element-copy']),
+      gapBetweenCopies(times['by-hand'], times['by-hand-copy']),
+    ),
+    control: judgeCriterion(terms.plantedLine, mean(times.planted) / byHand, terms.limit),
     slowProcesses: countSlow(times),
   };
 }
