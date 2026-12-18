@@ -13,7 +13,7 @@ import type { PrStateReading } from './state-types.js';
  */
 
 /** The notice a reading told no bot identity carries: it read no local review. */
-export const LOCAL_REVIEWS_UNREAD =
+const LOCAL_REVIEWS_UNREAD =
   'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them';
 
 /** The local reviews' notice, the configuration and the run surface, on every reviewer-leg verdict. */
