@@ -16,6 +16,8 @@ import type { StateViewSeed } from './state-view-fixture.js';
 
 const HEAD = 'f'.repeat(40);
 const BEFORE_SYNC = 'e'.repeat(40);
+/** A head the view names that the commit listing, read separately, does not yet hold. */
+const PUSHED = 'd'.repeat(40);
 const HEAD_PATCH = syntheticPatchId('1');
 const BEFORE_PATCH = syntheticPatchId('2');
 const CODEX = 'chatgpt-codex-connector';
@@ -43,6 +45,7 @@ function page(connection: string, nodes: readonly unknown[]): string {
 const DIFFS = new Map([
   [`repos/acme/widgets/compare/refs/heads/trunk...${HEAD}`, `${HEAD_PATCH}\n`],
   [`repos/acme/widgets/compare/refs/heads/trunk...${BEFORE_SYNC}`, `${BEFORE_PATCH}\n`],
+  [`repos/acme/widgets/compare/refs/heads/trunk...${PUSHED}`, `${HEAD_PATCH}\n`],
 ]);
 
 interface Harvests {
@@ -170,6 +173,28 @@ describe('readPrStateReading — the content leg', () => {
       kind: 'read',
       reviewed: [{ oid: BEFORE_SYNC, content: { kind: 'id', id: BEFORE_PATCH } }],
     });
+  });
+
+  it('reads a local review of the head as of the pull request where the commit listing lacks the head', () => {
+    const local = {
+      id: 'IC_10',
+      url: 'https://github.com/acme/widgets/pull/42#issuecomment-10',
+      author: { __typename: 'Bot', login: 'el-graphael' },
+      body: localReviewBody({
+        reviewer: 'code-expert',
+        commit: PUSHED,
+        report: '**Verdict**: CHANGES REQUESTED',
+      }),
+      createdAt: '2026-07-21T12:10:00Z',
+      lastEditedAt: null,
+      editor: null,
+      isMinimized: false,
+    };
+    const pushed = { ...OPEN_VIEW, headRefOid: PUSHED };
+    const read = reading({ reviews: [], comments: [local] }, pushed, 'el-graphael');
+
+    expect(read.localReviews.reviews.map((review) => review.commitOid)).toStrictEqual([PUSHED]);
+    expect(read.localReviews.dropped).toStrictEqual([]);
   });
 
   it('reads no content for a pull request that is not open', () => {

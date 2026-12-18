@@ -62,6 +62,7 @@ export function composeReading(input: ComposeReadingInput): PrStateReading {
   const localReviews = readLocalReviews({
     comments: input.comments,
     commits: input.commits,
+    headRefOid: input.view.headRefOid,
     account: input.localReviewAccount,
   });
   const reviewedOids = [...landed, ...localReviews.reviews].map((review) => review.commitOid);

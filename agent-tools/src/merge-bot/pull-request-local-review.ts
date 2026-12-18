@@ -131,6 +131,7 @@ function composeLocalReview(
       },
     ],
     commits: [commit],
+    headRefOid: commit,
     account: 'self',
   });
   const [refusal] = read.refused;

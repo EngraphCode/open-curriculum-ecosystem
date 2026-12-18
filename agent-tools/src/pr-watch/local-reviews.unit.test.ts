@@ -48,7 +48,7 @@ function read(
   comments: Parameters<typeof readLocalReviews>[0]['comments'],
   account: string | null = ACCOUNT,
 ) {
-  return readLocalReviews({ comments, commits: [EARLIER, HEAD], account });
+  return readLocalReviews({ comments, commits: [EARLIER, HEAD], headRefOid: HEAD, account });
 }
 
 describe('readLocalReviews', () => {
@@ -194,6 +194,18 @@ describe('readLocalReviews', () => {
         },
       ],
     });
+  });
+
+  it('reads a local review of the head as bound to the pull request where the commit listing lacks the head', () => {
+    const read = readLocalReviews({
+      comments: [comment({})],
+      commits: [EARLIER],
+      headRefOid: HEAD,
+      account: ACCOUNT,
+    });
+
+    expect(read.reviews.map((review) => review.commitOid)).toStrictEqual([HEAD]);
+    expect(read.dropped).toStrictEqual([]);
   });
 
   it.each([

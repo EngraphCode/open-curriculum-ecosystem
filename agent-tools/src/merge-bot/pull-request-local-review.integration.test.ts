@@ -113,6 +113,7 @@ describe('merge-bot pull-request local-review', () => {
         },
       ],
       commits: [HEAD],
+      headRefOid: HEAD,
       account: 'jimbot-oakington-iii',
     });
 

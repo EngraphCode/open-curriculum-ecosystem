@@ -43,9 +43,10 @@ import type { HarvestedComment } from './state-conversation.js';
  * A refusal carries the reviewer its head names, where the head is exactly
  * the fixed form, so that only that reviewer's later review answers it.
  *
- * A review whose commit is not among the pull request's is of a commit a
- * rewritten history dropped: it is read as dropped, and binds nothing, as
- * a push unbinds any review. Whether a commit of the
+ * A review whose commit is neither the head nor among the pull request's
+ * listed commits is of a commit a rewritten history dropped: it is read as
+ * dropped, and binds nothing, as a push unbinds any review. A review of
+ * the head is never read as dropped, whatever the listing holds. Whether a commit of the
  * pull request binds the head, exactly or by content, is the verdict's
  * question (`local-review-verdict.ts`). Pure.
  *
@@ -110,6 +111,12 @@ export interface ReadLocalReviewsInput {
   readonly comments: readonly LocalReviewComment[];
   /** Full SHAs of the pull request's commits. */
   readonly commits: readonly string[];
+  /**
+   * The pull request's head, from its view. The commit listing is read
+   * apart from the view, so a push between the two reads can leave the
+   * head out of it; the head is always a commit of the pull request.
+   */
+  readonly headRefOid: string;
   /** The tool's own account, or null when the reader knows none. */
   readonly account: string | null;
 }
@@ -200,14 +207,16 @@ function refusedOf(
 /**
  * Read the local reviews among a pull request's comments.
  *
- * @param input - The comments, the pull request's commits, and the tool's
- *   own account (null reads nothing).
+ * @param input - The comments, the pull request's commits and head, and
+ *   the tool's own account (null reads nothing).
  */
 export function readLocalReviews(input: ReadLocalReviewsInput): LocalReviewReading {
   const { account } = input;
   if (account === null) {
     return NO_LOCAL_REVIEWS;
   }
+  const { commits, headRefOid } = input;
+  const ofPullRequest = commits.includes(headRefOid) ? commits : [...commits, headRefOid];
   const reviews: LocalReview[] = [];
   const refused: RefusedLocalReview[] = [];
   const dropped: LocalReview[] = [];
@@ -215,7 +224,7 @@ export function readLocalReviews(input: ReadLocalReviewsInput): LocalReviewReadi
     if (!opensAsLocalReview(comment.body) || !byAccount(comment, account)) {
       continue;
     }
-    const read = readOne(comment, input.commits);
+    const read = readOne(comment, ofPullRequest);
     if (typeof read === 'string') {
       refused.push(refusedOf(comment, read));
     } else {
