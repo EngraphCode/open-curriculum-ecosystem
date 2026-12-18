@@ -55,11 +55,28 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
   close --pr <n> --reason-file <path>
     Posts the file as an issue comment, then closes the pull request.
     Refuses before either write when it is not open.
+  local-review --pr <n> --reviewer <name> --file <path>
+    Posts a reviewer's report, from a review run off GitHub, as one comment
+    the merge tool reads as a local review leg: a first line "Local review
+    (agent comment)", the reviewer, "**Reviewed commit:**" with the full sha
+    HEAD names in this checkout, then the report whole. Posted for the head
+    it binds, it settles a pull request no reviewer on GitHub is asked for
+    or reviewing with no quiet window (merge-bot merge), and a report whose
+    verdict is CHANGES REQUESTED blocks the merge; a push unbinds it. The
+    report states exactly one line "**Verdict**: APPROVED", "**Verdict**:
+    APPROVED WITH SUGGESTIONS" or "**Verdict**: CHANGES REQUESTED".
+    --reviewer is a lowercase slug (code-expert). Refuses (exit 3), posting
+    nothing: a report with no such verdict line, more than one, or an @;
+    one that would not read back as a review of HEAD; a pull request that
+    is not open or whose head is not HEAD. What it shows is that a report
+    for the head exists unaltered, posted by the bot, not that the
+    reviewer ran. Before posting, read the report for anything private to
+    another repository: it is posted whole, and no check reads for that.
   dispatch-workflow --workflow <file-name>
     Dispatches the workflow at .github/workflows/<file-name> on the
     repository's default branch, under a token minted at the
     workflow-dispatch scope (open mints pull-request-work; comment, reply,
-    resolve, ready, request-review and close mint
+    resolve, ready, request-review, close and local-review mint
     pull-request-conversation).
     Refuses (exit 3) a name that is not a plain *.yml or *.yaml basename.
 

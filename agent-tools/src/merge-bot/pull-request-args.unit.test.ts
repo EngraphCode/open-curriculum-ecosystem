@@ -6,7 +6,7 @@ import { failureMessage } from './test-helpers/result-failure.js';
 import { ok } from '@oaknational/result';
 
 /**
- * The `merge-bot pull-request` argv contract: a closed grammar of eight verbs,
+ * The `merge-bot pull-request` argv contract: a closed grammar of nine verbs,
  * each with its own closed flag set. Pure parsing over an injected ref-format
  * oracle (a constant answer), so no git binary is asked. What is proven: each
  * verb's full flag line parses to its typed request; every other shape — an
@@ -52,6 +52,10 @@ describe('parsePullRequestArgs', () => {
     {
       argv: ['comment', '--pr', '42', '--body-file', 'b.md', '--json'],
       request: { verb: 'comment', pr: 42, bodyFile: 'b.md', json: true },
+    },
+    {
+      argv: ['local-review', '--pr', '42', '--reviewer', 'code-expert', '--file', 'r.md'],
+      request: { verb: 'local-review', pr: 42, reviewer: 'code-expert', file: 'r.md', json: false },
     },
     {
       argv: ['reply', '--pr', '42', '--comment', '9001', '--body-file', 'b.md'],

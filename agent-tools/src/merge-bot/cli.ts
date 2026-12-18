@@ -10,6 +10,7 @@ import { mintForConfig, type MintSeams } from './mint-for-config.js';
 import { MINT_TOKEN_USAGE, runMintTokenAction } from './mint-token-cli.js';
 import { PULL_REQUEST_USAGE } from './pull-request-usage.js';
 import { runPullRequestAction, type PullRequestActionInput } from './pull-request-cli.js';
+import { headCommitIn } from './pull-request-local-review.js';
 import { PUSH_USAGE } from './push-args.js';
 import { runPushAction, type PushActionInput } from './push-cli.js';
 import { RETIRE_USAGE } from './retire-args.js';
@@ -190,6 +191,7 @@ function pullRequestActionInputFrom(input: MergeBotCliInput): PullRequestActionI
     fetchImpl: input.fetchImpl,
     readFileImpl: input.readFileImpl,
     branchArgSeams: input.branchArgSeams,
+    headCommit: headCommitIn(input, input.repoRoot ?? process.cwd()),
     stdout: input.stdout,
     stderr: input.stderr,
   };

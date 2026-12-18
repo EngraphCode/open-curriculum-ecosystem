@@ -18,10 +18,12 @@ import {
 import { resolveCloneStatements, type CloneStatements } from './clone-statements.js';
 import { openLabelledPullRequest } from './pull-request-open-labels.js';
 import {
-  exitCodeFor,
-  writePullRequestOutcome,
-  type PullRequestOutcome,
-} from './pull-request-report.js';
+  headCommitIn,
+  localReviewPrepared,
+  type HeadCommitRead,
+} from './pull-request-local-review.js';
+import type { Prepared, Write } from './pull-request-prepared.js';
+import { exitCodeFor, writePullRequestOutcome } from './pull-request-report.js';
 import { VALUE_FLAGS, type PullRequestRequest } from './pull-request-request.js';
 import { PULL_REQUEST_USAGE } from './pull-request-usage.js';
 import type { PushMint } from './push-mint.js';
@@ -60,21 +62,11 @@ export interface PullRequestActionInput {
   readonly readFileImpl?: (path: string) => Promise<string>;
   /** The `--branch` check's seams (`branch-arg.ts`); its oracle defaults to asking the git binary. */
   readonly branchArgSeams?: BranchArgSeams;
+  /** The `local-review` verb's read of HEAD's commit; defaults to the git binary in the working directory. */
+  readonly headCommit?: HeadCommitRead;
   readonly stdout: Pick<NodeJS.WriteStream, 'write'>;
   readonly stderr: Pick<NodeJS.WriteStream, 'write'>;
 }
-
-/** The verb's write, given the token minted for it. */
-type Write = (
-  token: string,
-  fetchImpl: GithubApiFetch,
-) => Promise<Result<PullRequestOutcome, Error>>;
-
-/** Everything settled before a token is minted: the identity and the write, or what stops the run. */
-type Prepared =
-  | { readonly kind: 'ready'; readonly identity: BotIdentity; readonly write: Write }
-  | { readonly kind: 'failed'; readonly exit: number; readonly message: string }
-  | { readonly kind: 'refused'; readonly reason: string };
 
 /** The verbs that send a file, and the request shapes that name it. */
 type BodiedRequest = Extract<PullRequestRequest, { bodyFile: string } | { reasonFile: string }>;
@@ -185,6 +177,16 @@ async function prepare(
   }
   if (isBareRequest(request)) {
     return { kind: 'ready', identity: identity.value, write: bareWrite(request, identity.value) };
+  }
+  if (request.verb === 'local-review') {
+    const report = await readBody(request.file, input.readFileImpl);
+    return report.ok
+      ? localReviewPrepared(
+          { ...request, report: report.value },
+          identity.value,
+          input.headCommit ?? headCommitIn({}, process.cwd()),
+        )
+      : { kind: 'failed', exit: 1, message: report.error.message };
   }
   return bodiedPrepared(request, identity.value, input);
 }
