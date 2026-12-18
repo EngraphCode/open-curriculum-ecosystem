@@ -39,6 +39,7 @@ function comment(overrides: Partial<Parameters<typeof readLocalReviews>[0]['comm
     body: localReviewBody({ reviewer: 'code-expert', commit: HEAD, report: REPORT }),
     createdAt: '2026-12-18T12:00:00Z',
     lastEdit: null,
+    minimized: false,
     ...overrides,
   };
 }
@@ -120,6 +121,17 @@ describe('readLocalReviews', () => {
         },
       ],
     });
+  });
+
+  it('refuses a local review minimised (hidden) on the pull request', () => {
+    expect(read([comment({ minimized: true })]).refused).toStrictEqual([
+      {
+        id: 'IC_1',
+        reportedAt: '2026-12-18T12:00:00Z',
+        precondition: 'minimised (hidden) on the pull request',
+        quote: '**Reviewer:** `code-expert`',
+      },
+    ]);
   });
 
   it.each([

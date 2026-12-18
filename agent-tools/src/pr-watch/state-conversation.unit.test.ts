@@ -20,6 +20,7 @@ interface CommentNode {
   readonly createdAt: string;
   readonly lastEditedAt: string | null | undefined;
   readonly editor: { readonly login: string } | null | undefined;
+  readonly isMinimized: boolean | undefined;
 }
 
 const CODEX_NODE: CommentNode = {
@@ -30,6 +31,7 @@ const CODEX_NODE: CommentNode = {
   createdAt: '2026-09-20T20:02:19Z',
   lastEditedAt: null,
   editor: null,
+  isMinimized: false,
 };
 
 function commentsPage(nodes: readonly CommentNode[]): unknown {
@@ -66,6 +68,7 @@ describe('parseCommentsHarvest', () => {
         body: CODEX_NODE.body,
         createdAt: '2026-09-20T19:46:32Z',
         lastEdit: null,
+        minimized: false,
       },
       {
         id: 'IC_kwDORdPTys8AAAABVt01ww',
@@ -75,6 +78,7 @@ describe('parseCommentsHarvest', () => {
         body: CODEX_NODE.body,
         createdAt: '2026-09-20T20:02:19Z',
         lastEdit: null,
+        minimized: false,
       },
     ]);
   });
@@ -119,6 +123,12 @@ describe('parseCommentsHarvest', () => {
     });
   });
 
+  it('reads whether a comment is minimised (hidden) on the pull request', () => {
+    const parsed = parseCommentsHarvest([commentsPage([{ ...CODEX_NODE, isMinimized: true }])]);
+
+    expect(parsed[0]?.minimized).toBe(true);
+  });
+
   it('reads no comments from a harvest of one empty page', () => {
     expect(parseCommentsHarvest([commentsPage([])])).toStrictEqual([]);
   });
@@ -130,6 +140,11 @@ describe('parseCommentsHarvest', () => {
       'a node without its edit timestamp',
       [commentsPage([{ ...CODEX_NODE, lastEditedAt: undefined }])],
       /lastEditedAt/u,
+    ],
+    [
+      'a node without its minimised flag',
+      [commentsPage([{ ...CODEX_NODE, isMinimized: undefined }])],
+      /isMinimized/u,
     ],
     [
       'a node whose author carries no type',

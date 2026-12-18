@@ -28,6 +28,7 @@ const CODEX_CLEAN_COMMENT = {
   createdAt: '2026-07-21T12:10:00Z',
   lastEditedAt: null,
   editor: null,
+  isMinimized: false,
 };
 
 interface Surfaces {

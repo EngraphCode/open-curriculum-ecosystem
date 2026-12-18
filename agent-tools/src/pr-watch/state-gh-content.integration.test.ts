@@ -138,6 +138,7 @@ describe('readPrStateReading — the content leg', () => {
       createdAt: '2026-07-21T12:10:00Z',
       lastEditedAt: null,
       editor: null,
+      isMinimized: false,
     };
     expect(reading({ reviews: [], comments: [comment] }).content).toMatchObject({
       kind: 'read',
@@ -158,6 +159,7 @@ describe('readPrStateReading — the content leg', () => {
       createdAt: '2026-07-21T12:10:00Z',
       lastEditedAt: null,
       editor: null,
+      isMinimized: false,
     };
     const read = reading({ reviews: [], comments: [local] }, OPEN_VIEW, 'el-graphael');
 
@@ -197,6 +199,7 @@ describe('readPrStateReading — the rounds asked of each reviewer', () => {
       createdAt: '2026-07-21T12:30:00Z',
       lastEditedAt: null,
       editor: null,
+      isMinimized: false,
     };
     const read = reading({ reviews: [], comments: [trigger], requests });
     expect(read.roundRequests).toHaveLength(3);

@@ -39,6 +39,7 @@ const commentNodeSchema = z.object({
   createdAt: z.iso.datetime(),
   lastEditedAt: z.string().nullable(),
   editor: z.object({ login: z.string() }).nullable(),
+  isMinimized: z.boolean(),
 });
 
 // One page of a paginated connection as `gh api graphql --paginate --slurp`
@@ -80,6 +81,8 @@ const commitsPagesSchema = z
 export type HarvestedComment = CompletionComment & {
   readonly url: string;
   readonly authorIsBot: boolean;
+  /** Whether the comment is minimised (hidden) on the pull request. */
+  readonly minimized: boolean;
 };
 
 /**
@@ -104,6 +107,7 @@ export function parseCommentsHarvest(raw: unknown): HarvestedComment[] {
         node.lastEditedAt === null
           ? null
           : { at: node.lastEditedAt, by: node.editor?.login ?? 'unknown' },
+      minimized: node.isMinimized,
     }));
 }
 

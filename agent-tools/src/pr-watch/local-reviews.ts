@@ -30,6 +30,8 @@ import type { HarvestedComment } from './state-conversation.js';
  * - it is unedited: the tool never edits one, so any edit is another hand
  *   on the report, and a program can check only that the report stands as
  *   it was posted;
+ * - it is not minimised: a hidden report is not one a reader of the pull
+ *   request sees;
  * - its head is exactly the fixed form, the reviewer a slug and the commit a
  *   full sha;
  * - its body names exactly one commit, which is one of the pull request's
@@ -56,7 +58,11 @@ export interface LocalReview {
 
 /** Why a comment by the tool's account with the head is not read as a review. */
 type LocalReviewRefusal =
-  'edited after it was posted' | 'does not carry the fixed head' | CommitRefusal | VerdictRefusal;
+  | 'edited after it was posted'
+  | 'minimised (hidden) on the pull request'
+  | 'does not carry the fixed head'
+  | CommitRefusal
+  | VerdictRefusal;
 
 /** A refused local review: named and quoted, never silent. */
 export interface RefusedLocalReview {
@@ -82,7 +88,7 @@ export interface LocalReviewReading {
 /** A comment as the local-review reader needs it. */
 type LocalReviewComment = Pick<
   HarvestedComment,
-  'id' | 'author' | 'authorIsBot' | 'body' | 'createdAt' | 'lastEdit'
+  'id' | 'author' | 'authorIsBot' | 'body' | 'createdAt' | 'lastEdit' | 'minimized'
 >;
 
 export interface ReadLocalReviewsInput {
@@ -124,6 +130,9 @@ function readOne(
 ): LocalReview | LocalReviewRefusal {
   if (comment.lastEdit !== null) {
     return 'edited after it was posted';
+  }
+  if (comment.minimized) {
+    return 'minimised (hidden) on the pull request';
   }
   const lines = comment.body.split('\n');
   const head = headOf(lines);

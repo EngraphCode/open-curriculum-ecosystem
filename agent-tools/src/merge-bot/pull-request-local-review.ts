@@ -105,7 +105,15 @@ function composeLocalReview(request: LocalReviewRequest, commit: string): Result
   const body = localReviewBody({ reviewer: request.reviewer, commit, report: request.report });
   const read = readLocalReviews({
     comments: [
-      { id: 'composed', author: 'self', authorIsBot: true, body, createdAt: '', lastEdit: null },
+      {
+        id: 'composed',
+        author: 'self',
+        authorIsBot: true,
+        body,
+        createdAt: '',
+        lastEdit: null,
+        minimized: false,
+      },
     ],
     commits: [commit],
     account: 'self',

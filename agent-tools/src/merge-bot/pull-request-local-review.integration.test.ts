@@ -109,6 +109,7 @@ describe('merge-bot pull-request local-review', () => {
           body,
           createdAt: '',
           lastEdit: null,
+          minimized: false,
         },
       ],
       commits: [HEAD],
