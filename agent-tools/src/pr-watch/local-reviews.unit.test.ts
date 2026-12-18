@@ -155,6 +155,10 @@ describe('readLocalReviews', () => {
       'a short commit',
       [LOCAL_REVIEW_HEAD, '', REVIEWER, reviewedCommitLine(HEAD.slice(0, 10)), ''],
     ],
+    [
+      'a 64-digit object name',
+      [LOCAL_REVIEW_HEAD, '', REVIEWER, reviewedCommitLine('a'.repeat(64)), ''],
+    ],
     ['no blank line under the head', [LOCAL_REVIEW_HEAD, REVIEWER, COMMIT, '']],
   ])('refuses a head with %s', (_what, head) => {
     const body = [...head, REPORT].join('\n');

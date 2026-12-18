@@ -4,7 +4,7 @@ import { syntheticPatchId } from './content-fixture.js';
 import type { LocalReview, LocalReviewReading, RefusedLocalReview } from './local-reviews.js';
 import { computePrVerdict } from './states.js';
 import { COPILOT, LATE_NOW, OLD_TIP, settledReading, TIP } from './state-reading-fixture.js';
-import type { PrStateReading } from './state-types.js';
+import type { PrStateReading, PrVerdict } from './state-types.js';
 
 /**
  * The `pr state` verdict over a pull request's local reviews: each test
@@ -182,23 +182,32 @@ describe('computePrVerdict over local reviews', () => {
     expect(verdict.state).toBe('SETTLE-READY');
   });
 
-  it.each<[string, Partial<PrStateReading>]>([
-    ['a bot with a pending request', { expectedReviewers: [COPILOT], reviewRequests: [COPILOT] }],
+  it.each<[string, Partial<PrStateReading>, PrVerdict['state']]>([
+    [
+      'a bot with a pending request',
+      { expectedReviewers: [COPILOT], reviewRequests: [COPILOT] },
+      'SILENT-WAIT-RUN-DEAD',
+    ],
     [
       'a bot asked for a round',
       {
         expectedReviewers: [COPILOT],
         roundRequests: [{ reviewer: COPILOT, at: '2026-07-21T12:00:20Z' }],
       },
+      'SILENT-WAIT-NO-REVIEWER',
     ],
-    ['a connector that has commented', { expectedReviewers: ['chatgpt-codex-connector'] }],
-  ])('does not settle on a local review alone where there is %s', (_who, shown) => {
+    [
+      'a connector that has commented',
+      { expectedReviewers: ['chatgpt-codex-connector'] },
+      'SILENT-WAIT-NO-REVIEWER',
+    ],
+  ])('does not settle on a local review alone where there is %s', (_who, shown, state) => {
     const verdict = computePrVerdict(
       unreviewed({ localReviews: locals([localReview()]), ...shown }),
       SOON,
     );
 
-    expect(verdict.state).not.toBe('SETTLE-READY');
+    expect(verdict.state).toBe(state);
   });
 
   it('does not settle over a review on GitHub the reviewer set leaves out', () => {

@@ -1,8 +1,9 @@
 import { sanitiseTerminalLine } from '../core/terminal-output.js';
 import { resolveNamedCommit, type CommitRefusal } from './completion-reports.js';
 import {
-  isReviewerName,
+  commitNamedBy,
   LOCAL_REVIEW_HEAD,
+  reviewerNamedBy,
   verdictOf,
   type ReviewVerdict,
   type VerdictRefusal,
@@ -96,12 +97,6 @@ export const NO_LOCAL_REVIEWS: LocalReviewReading = { account: null, reviews: []
 
 const QUOTE_LENGTH = 120;
 
-/** The reviewer line's name, when the line is exactly that form with a slug in it. */
-const REVIEWER_LINE = /^\*\*Reviewer:\*\* `([^`]*)`$/u;
-
-/** The commit line, when it names a full SHA-1 or SHA-256 object name. */
-const COMMIT_LINE = /^\*\*Reviewed commit:\*\* `([0-9a-f]{40}(?:[0-9a-f]{24})?)`$/u;
-
 function isLocalReviewCandidate(comment: LocalReviewComment): boolean {
   return comment.body.split('\n')[0] === LOCAL_REVIEW_HEAD;
 }
@@ -110,18 +105,13 @@ function byAccount(comment: LocalReviewComment, account: string): boolean {
   return comment.authorIsBot && accountOf(comment.author) === accountOf(account);
 }
 
-/** The value a head line names, when the line is exactly its form. */
-function named(pattern: RegExp, line: string | undefined): string | undefined {
-  return pattern.exec(line ?? '')?.[1];
-}
-
 /** The reviewer and commit the head names, when the head is exactly the fixed form. */
 function headOf(lines: readonly string[]): { reviewer: string; commit: string } | undefined {
   const [, blank, reviewerText, commitText, gap] = lines;
-  const reviewer = named(REVIEWER_LINE, reviewerText);
-  const commit = named(COMMIT_LINE, commitText);
+  const reviewer = reviewerNamedBy(reviewerText);
+  const commit = commitNamedBy(commitText);
   const framed = blank === '' && gap === '';
-  return framed && reviewer !== undefined && commit !== undefined && isReviewerName(reviewer)
+  return framed && reviewer !== undefined && commit !== undefined
     ? { reviewer, commit }
     : undefined;
 }
@@ -139,9 +129,9 @@ function readOne(
   if (head === undefined) {
     return 'does not carry the fixed head';
   }
-  const named = resolveNamedCommit(comment.body, commits);
-  if ('refused' in named) {
-    return named.refused;
+  const resolved = resolveNamedCommit(comment.body, commits);
+  if ('refused' in resolved) {
+    return resolved.refused;
   }
   const verdict = verdictOf(lines.slice(5).join('\n'));
   if ('refused' in verdict) {
@@ -151,7 +141,7 @@ function readOne(
     id: comment.id,
     reviewer: head.reviewer,
     verdict: verdict.verdict,
-    commitOid: named.commitId,
+    commitOid: resolved.commitId,
     reportedAt: comment.createdAt,
   };
 }

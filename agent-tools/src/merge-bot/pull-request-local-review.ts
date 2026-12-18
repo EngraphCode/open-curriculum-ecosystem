@@ -1,7 +1,12 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
-import { localReviewBody, REVIEW_VERDICTS, verdictOf } from '../pr-watch/local-review-format.js';
+import {
+  isFullCommit,
+  localReviewBody,
+  REVIEW_VERDICTS,
+  verdictOf,
+} from '../pr-watch/local-review-format.js';
 import { readLocalReviews } from '../pr-watch/local-reviews.js';
 import { printable } from '../pr-watch/printable.js';
 import type { GitCommandResult, GitExecutor } from './git-executor.js';
@@ -69,13 +74,10 @@ const headSchema = z.object({
 /** The verdict lines a report may state, for the refusal that names them. */
 const VERDICT_LINES = REVIEW_VERDICTS.map((verdict) => `"**Verdict**: ${verdict}"`).join(', ');
 
-/** A full object name: SHA-1 (40 hex digits) or SHA-256 (64). */
-const OBJECT_NAME = /^[0-9a-f]{40}(?:[0-9a-f]{24})?$/u;
-
 /** The commit HEAD names, or the failure naming what git answered. */
 function headOf(read: GitCommandResult): Result<string, string> {
   const name = read.stdout.trim();
-  return read.status === 0 && OBJECT_NAME.test(name)
+  return read.status === 0 && isFullCommit(name)
     ? ok(name)
     : err(
         `cannot read the commit HEAD names (git rev-parse exited ${String(read.status)}: ${printable(read.stderr.trim())}); run the verb in the checkout of the commit reviewed`,

@@ -29,6 +29,9 @@
  * @packageDocumentation
  */
 
+import { escapeRegExp } from '../core/escape-reg-exp.js';
+import { REVIEWED_COMMIT_LABEL } from './completion-reports.js';
+
 /** The comment's first line, exactly. */
 export const LOCAL_REVIEW_HEAD = '**Local review (agent comment)**';
 
@@ -102,14 +105,45 @@ export function isReviewerName(name: string): boolean {
   return REVIEWER_NAME.test(name);
 }
 
+/** The label of the head's reviewer line. */
+const REVIEWER_LABEL = '**Reviewer:**';
+
+/** A full commit name, as git prints a SHA-1 object name: forty lowercase hex digits. */
+const FULL_COMMIT = /^[0-9a-f]{40}$/u;
+
+/** Whether a value is a full commit name the head may state. */
+export function isFullCommit(value: string): boolean {
+  return FULL_COMMIT.test(value);
+}
+
 /** The reviewer line for a name. */
 export function reviewerLine(reviewer: string): string {
-  return `**Reviewer:** \`${reviewer}\``;
+  return `${REVIEWER_LABEL} \`${reviewer}\``;
 }
 
 /** The commit line for a full sha: the completion comment's label. */
 export function reviewedCommitLine(commit: string): string {
-  return `**Reviewed commit:** \`${commit}\``;
+  return `${REVIEWED_COMMIT_LABEL} \`${commit}\``;
+}
+
+/** A head line's pattern: the label, a space, one inline-code value, and nothing else. */
+function headLine(label: string): RegExp {
+  return new RegExp(`^${escapeRegExp(label)} \`([^\`]*)\`$`, 'u');
+}
+
+const REVIEWER_LINE = headLine(REVIEWER_LABEL);
+const REVIEWED_COMMIT_LINE = headLine(REVIEWED_COMMIT_LABEL);
+
+/** The reviewer a line names, when it is exactly a reviewer line with a slug in it. */
+export function reviewerNamedBy(line: string | undefined): string | undefined {
+  const value = REVIEWER_LINE.exec(line ?? '')?.[1];
+  return value !== undefined && isReviewerName(value) ? value : undefined;
+}
+
+/** The commit a line names, when it is exactly a commit line with a full sha in it. */
+export function commitNamedBy(line: string | undefined): string | undefined {
+  const value = REVIEWED_COMMIT_LINE.exec(line ?? '')?.[1];
+  return value !== undefined && isFullCommit(value) ? value : undefined;
 }
 
 /** What a local review comment carries. */
