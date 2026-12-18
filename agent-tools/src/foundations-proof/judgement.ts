@@ -49,7 +49,7 @@ export interface JudgementTerms {
 }
 
 /** The control: its planted size, its measured ratio, and whether the run saw it beyond the limit. */
-export interface Control {
+interface Control {
   readonly plantedLine: number;
   readonly ratio: number;
   readonly seen: boolean;
