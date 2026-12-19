@@ -77,19 +77,19 @@ export interface PrStateReading extends BindingHead {
   readonly checksGreenAt: string | null;
   readonly reviewThreads: ReviewThreadsSummary;
   readonly autoMergeArmed: boolean;
-  /** Bot logins with an outstanding review request; a request of a person or a team is not waited for. */
+  /** Bot and person logins with an outstanding review request; a team's request names no one and is set aside. */
   readonly reviewRequests: readonly string[];
   /**
-   * Every round asked of a reviewer, and when: the review-request and
-   * ready-for-review events and the `@codex review` comments
+   * Every round asked of a reviewer, and when: the review-request events
+   * and the `@codex review` comments
    * (`round-requests.ts`). A review bound by content waits for a round asked
    * after it.
    */
   readonly roundRequests: readonly RoundRequest[];
   /**
    * The reviewers the pull request shows (`expected-reviewers.ts`): the bots
-   * a round is asked of and the authors of its real reviews. Empty when
-   * nobody has reviewed and no bot is reviewing.
+   * and people a round is asked of and the authors of its real reviews.
+   * Empty when nobody has reviewed and nobody is asked to review.
    */
   readonly expectedReviewers: readonly string[];
   /** The FULL paginated review harvest — never the latestReviews pointer. */

@@ -7,9 +7,9 @@ import { commentRequests, parseRequestsHarvest, roundAwaiter } from './round-req
 /**
  * The rounds asked of each reviewer, read from the pull request's history
  * because GitHub's pending `reviewRequests` never lists a bot and a Codex
- * round is asked by a comment: review-request events, ready-for-review
- * events and `@codex review` comments. A review bound only by content waits
- * for a round asked of its reviewer at or after it landed.
+ * round is asked by a comment: review-request events, of a bot or a person,
+ * and `@codex review` comments. A review bound only by content waits for a
+ * round asked of its reviewer at or after it landed.
  */
 
 const COPILOT = 'copilot-pull-request-reviewer';
@@ -46,20 +46,24 @@ describe('parseRequestsHarvest', () => {
     ]);
   });
 
-  it('reads a ready-for-review event as a round the Codex connector takes unasked, marked as implied', () => {
-    const rounds = parseRequestsHarvest([
-      page([{ __typename: 'ReadyForReviewEvent', createdAt: '2026-07-21T11:45:00Z' }]),
-    ]);
-    expect(rounds).toEqual([
-      { reviewer: CODEX_CONNECTOR_LOGIN, at: '2026-07-21T11:45:00Z', implied: true },
-    ]);
-  });
-
-  it('parses a request of a person, a team, a mannequin or a deleted account, and asks no round by it', () => {
-    // A review in progress is a bot's: a request of a person is not waited for.
+  it('reads a request of a person as a round asked of them, as a request of a bot is', () => {
     const rounds = parseRequestsHarvest([
       page([
         requested({ __typename: 'User', login: 'a-person' }),
+        requested({ __typename: 'Bot', login: COPILOT }, '2026-07-21T11:41:00Z'),
+      ]),
+    ]);
+    expect(rounds).toEqual([
+      { reviewer: 'a-person', at: '2026-07-21T11:40:00Z' },
+      { reviewer: COPILOT, at: '2026-07-21T11:41:00Z' },
+    ]);
+  });
+
+  it('parses a request of a team, a mannequin or a deleted account, and asks no round by it', () => {
+    // A team names no one, a mannequin is an imported placeholder that never
+    // reviews, and null is a deleted account.
+    const rounds = parseRequestsHarvest([
+      page([
         requested({ __typename: 'Team', slug: 'maintainers' }),
         requested({ __typename: 'Mannequin', login: 'imported' }),
         requested(null),

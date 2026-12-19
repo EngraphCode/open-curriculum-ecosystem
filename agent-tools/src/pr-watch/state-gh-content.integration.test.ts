@@ -156,7 +156,11 @@ describe('readPrStateReading — the rounds asked of each reviewer', () => {
         createdAt: '2026-07-21T12:20:00Z',
         requestedReviewer: { __typename: 'Bot', login: COPILOT },
       },
-      { __typename: 'ReadyForReviewEvent', createdAt: '2026-07-21T11:00:00Z' },
+      {
+        __typename: 'ReviewRequestedEvent',
+        createdAt: '2026-07-21T11:00:00Z',
+        requestedReviewer: { __typename: 'User', login: 'a-person' },
+      },
     ];
     const trigger = {
       id: 'IC_2',
@@ -172,12 +176,27 @@ describe('readPrStateReading — the rounds asked of each reviewer', () => {
     expect(read.roundRequests).toEqual(
       expect.arrayContaining([
         { reviewer: COPILOT, at: '2026-07-21T12:20:00Z' },
-        { reviewer: CODEX, at: '2026-07-21T11:00:00Z', implied: true },
+        { reviewer: 'a-person', at: '2026-07-21T11:00:00Z' },
         { reviewer: CODEX, at: '2026-07-21T12:30:00Z' },
       ]),
     );
-    // Both bots are asked, so both are reviewers the reading waits for.
-    expect(read.expectedReviewers).toEqual([COPILOT, CODEX]);
+    // A bot, a person and the connector are asked, so each is a reviewer the reading waits for.
+    expect(read.expectedReviewers).toEqual([COPILOT, 'a-person', CODEX]);
+  });
+
+  it('asks the history for review-request events alone', () => {
+    const queries: string[] = [];
+    const answer = github({ reviews: [], comments: [] }, OPEN_VIEW);
+    readPrStateReading({
+      target: { number: 7, repo: 'acme/widgets' },
+      execFileSync: (file, args, options) => {
+        queries.push(...args.filter((arg) => arg.includes('timelineItems(')));
+        return answer(file, args, options);
+      },
+      patchIdOf: textHasher,
+    });
+    expect(queries).toHaveLength(1);
+    expect(queries[0]).toContain('itemTypes: [REVIEW_REQUESTED_EVENT]');
   });
 
   it('fails the reading when the request events cannot be read, never reading no round', () => {

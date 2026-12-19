@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { CODEX_CONNECTOR_LOGIN } from '../pr-watch/logins.js';
-import type { RoundRequest } from '../pr-watch/round-requests.js';
 import { runMergeExecution } from './merge.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { makeInput } from './test-helpers/merge-execution-input.js';
@@ -26,21 +24,6 @@ const BEFORE_NOW = '2026-08-06T08:30:00Z';
 /** Green on everything, reviewed by nobody, nobody asked. */
 const unreviewed = (): ReturnType<typeof settledReading> =>
   settledReading({ author: 'a-person', expectedReviewers: [], reviews: [] });
-
-/** The same pull request, marked ready at the time given: the event the Codex connector takes as its cue. */
-const round = (at: string): RoundRequest => ({
-  reviewer: CODEX_CONNECTOR_LOGIN,
-  at,
-  implied: true,
-});
-
-const markedReadyAt = (at: string): ReturnType<typeof settledReading> =>
-  settledReading({
-    author: 'a-person',
-    expectedReviewers: [],
-    reviews: [],
-    roundRequests: [{ reviewer: CODEX_CONNECTOR_LOGIN, at, implied: true }],
-  });
 
 const COMMENT = 'POST /issues/42/comments';
 const MERGE = 'PUT /pulls/42/merge';
@@ -362,65 +345,7 @@ describe('runMergeExecution, a merge with no review', () => {
     expect(outcome).toMatchObject({ ok: true, value: { kind: 'merged' } });
   });
 
-  it('refuses within one quiet window of the pull request being marked ready: an automatic review can have started and not show yet', async () => {
-    const github = recordingFetch();
-
-    const outcome = await runMergeExecution(
-      makeInput(markedReadyAt('2026-08-06T08:55:00Z'), github.fetchImpl, {
-        noReviewReason: REASON,
-      }),
-    );
-
-    expect(refusedOn(outcome)).toBe('SILENT-WAIT-NO-REVIEWER');
-    expect(JSON.stringify(outcome)).toContain('marked ready at 2026-08-06T08:55:00Z');
-    expect(JSON.stringify(outcome)).toContain('2026-08-06T09:05:00.000Z');
-    expect(github.lines).not.toContain(COMMENT);
-    expect(github.lines).not.toContain(MERGE);
-  });
-
-  it('merges once a quiet window has passed since the pull request was marked ready', async () => {
-    const github = recordingFetch();
-
-    const outcome = await runMergeExecution(
-      makeInput(markedReadyAt('2026-08-06T08:40:00Z'), github.fetchImpl, {
-        noReviewReason: REASON,
-      }),
-    );
-
-    expect(outcome).toMatchObject({ ok: true, value: { kind: 'merged' } });
-  });
-
-  it.each([
-    { at: '2026-08-06T08:50:00Z', outcome: 'refuses at exactly one quiet window', merged: false },
-    { at: '2026-08-06T08:49:59Z', outcome: 'merges one second past it', merged: true },
-  ])('$outcome since the pull request was marked ready', async ({ at, merged }) => {
-    const github = recordingFetch();
-
-    await runMergeExecution(
-      makeInput(markedReadyAt(at), github.fetchImpl, { noReviewReason: REASON }),
-    );
-
-    expect(github.lines.includes(MERGE)).toBe(merged);
-  });
-
-  it('holds on the latest of several ready events, whatever their order', async () => {
-    const github = recordingFetch();
-    const reading = settledReading({
-      author: 'a-person',
-      expectedReviewers: [],
-      reviews: [],
-      roundRequests: [round('2026-08-06T08:57:00Z'), round('2026-08-06T08:20:00Z')],
-    });
-
-    const outcome = await runMergeExecution(
-      makeInput(reading, github.fetchImpl, { noReviewReason: REASON }),
-    );
-
-    expect(JSON.stringify(outcome)).toContain('marked ready at 2026-08-06T08:57:00Z');
-    expect(github.lines).not.toContain(MERGE);
-  });
-
-  it('refuses within one quiet window of the checks going green: a pull request opened ready has no ready event', async () => {
+  it('refuses within one quiet window of the checks going green', async () => {
     const github = recordingFetch();
     const reading = settledReading({
       author: 'a-person',
@@ -439,10 +364,14 @@ describe('runMergeExecution, a merge with no review', () => {
 
   it('holds when a cue’s time cannot be read', async () => {
     const github = recordingFetch();
+    const reading = settledReading({
+      author: 'a-person',
+      expectedReviewers: [],
+      reviews: [],
+      checksGreenAt: 'not-a-time',
+    });
 
-    await runMergeExecution(
-      makeInput(markedReadyAt('not-a-time'), github.fetchImpl, { noReviewReason: REASON }),
-    );
+    await runMergeExecution(makeInput(reading, github.fetchImpl, { noReviewReason: REASON }));
 
     expect(github.lines).not.toContain(MERGE);
   });

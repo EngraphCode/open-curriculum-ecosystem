@@ -52,7 +52,7 @@ const reviewRequestSchema = z
   })
   .transform((value) => ({
     identity: value.login ?? value.slug ?? value.name ?? 'unknown',
-    bot: value.__typename === 'Bot',
+    reviewer: value.__typename === 'Bot' || value.__typename === 'User',
   }));
 
 const stateViewSchema = z.object({
@@ -83,13 +83,13 @@ const stateViewSchema = z.object({
     .loose()
     .nullish()
     .transform((value) => value !== null && value !== undefined),
-  // A pending request of a person or a team is validated and then set aside:
-  // it is not waited for.
+  // A pending request of a person or a bot is kept: each owes the review
+  // asked of it. A team's is validated and then set aside: it names no one.
   reviewRequests: z
     .array(reviewRequestSchema)
     .nullish()
     .transform((value) =>
-      (value ?? []).filter((request) => request.bot).map((request) => request.identity),
+      (value ?? []).filter((request) => request.reviewer).map((request) => request.identity),
     ),
 });
 
@@ -112,7 +112,7 @@ export interface ParsedStateView {
   readonly namedChecks: readonly NamedCheck[];
   readonly checksGreenAt: string | null;
   readonly autoMergeArmed: boolean;
-  /** The bots GitHub lists a pending review request of. */
+  /** The bots and people GitHub lists a pending review request of. */
   readonly reviewRequests: readonly string[];
 }
 

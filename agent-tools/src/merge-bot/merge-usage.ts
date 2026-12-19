@@ -42,8 +42,7 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   notReported list is empty wherever the rules were not read.
   The reviews are read from the pull request, and the command is told
   none: a review in progress is waited for (a running review check, a live
-  agent run, a round asked of a bot reviewer; a request of a person is not
-  waited for), one review of any commit of the pull request must exist (a
+  agent run, a round asked of a bot or a person), one review of any commit of the pull request must exist (a
   skip notice is not a review), and every review thread must be resolved.
   With no review the command refuses and says so. A review is owed where
   the change's complexity justifies one: request one, or, when the change
@@ -57,9 +56,8 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   round; a review-run listing not read in full; a review by another
   account, an approval or a change request with an empty body and a
   comment on a line among them (a notice that no review occurred is not
-  one); and a pull request marked ready, or gone green, within the last
-  ${QUIET_WINDOW_MS / 60_000} minutes, since an automatic reviewer starts on such an event and
-  shows nothing until it reports. Another account's draft and a comment
+  one); and a pull request gone green within the last
+  ${QUIET_WINDOW_MS / 60_000} minutes. Another account's draft and a comment
   saying a review is under way cannot be seen and do not hold the merge.
   The text is posted verbatim, so a
   reason containing an @ refuses (an @name notifies a person or asks a

@@ -1,8 +1,7 @@
 /**
  * The reviewer identities `pr state` compares and names: the one login
- * comparison, and the Codex connector's login, which a comment trigger and a
- * ready-for-review event are attributed to, since neither names a reviewer
- * of its own.
+ * comparison, and the Codex connector's login, which a comment trigger is
+ * attributed to, since it names no reviewer of its own.
  */
 
 // GitHub logins are case-insensitive; compare through one casing so a login

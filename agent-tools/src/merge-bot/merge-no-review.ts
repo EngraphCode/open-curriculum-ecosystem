@@ -3,7 +3,6 @@ import { ok, type Result } from '@oaknational/result';
 import { reviewsByOthers } from '../pr-watch/expected-reviewers.js';
 import { printable } from '../pr-watch/printable.js';
 import { QUIET_WINDOW_MS } from '../pr-watch/reviewer-legs.js';
-import type { RoundRequest } from '../pr-watch/round-requests.js';
 import type { PrStateReading, PrVerdict } from '../pr-watch/state-types.js';
 import type { MergeDecision } from './merge-decision.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
@@ -97,11 +96,8 @@ function reasonFault(text: string): string | undefined {
  * - a review by another account that the set leaves out (`reviewsByOthers`):
  *   an approval or a change request with an empty body, a comment on a
  *   line, a review by a deleted account;
- * - one quiet window not yet passed since the pull request was last marked
- *   ready or its checks went green, whichever is later. An automatic
- *   reviewer starts on such an event and the pull request shows nothing of
- *   it until it reports. A pull request opened ready carries no ready
- *   event, so the checks' time is its only cue.
+ * - one quiet window not yet passed since the pull request's checks went
+ *   green.
  *
  * What the reading cannot show, and so does not hold the merge: another
  * account's draft (GitHub shows a draft to its author alone), a comment in
@@ -110,9 +106,9 @@ function reasonFault(text: string): string | undefined {
  * read. A review or a request can still arrive between the reading and the
  * merge call, as on every merge by the command: the merge call is pinned to
  * the commit, not to the reviews, and no second reading makes GitHub's
- * separate calls one. A pending request of a person does not hold the pull
- * request back, which is the command's rule for every merge; the record
- * says "not reviewed" and never "nobody was asked".
+ * separate calls one. A pending request of a person or a bot makes that
+ * reviewer one of the expected set, so it holds the merge; the record says
+ * "not reviewed" and never "nobody was asked".
  *
  * @param reading - The pull request as read.
  * @param nowIso - The clock the merge runs on.
@@ -141,22 +137,15 @@ function withinWindow(elapsedMs: number): boolean {
 const REQUEST_INSTEAD = 'request a review, and the pull request merges as reviewed';
 
 /**
- * The latest cue an automatic reviewer starts on (a ready-for-review event,
- * the checks going green), while one quiet window has not passed since it.
+ * The checks going green, while one quiet window has not passed since it.
  * A time that cannot be read holds, as an unread time does everywhere in the
  * settlement.
  */
 function tooSoonObstacle(reading: PrStateReading, nowIso: string): string | undefined {
-  const ready = reading.roundRequests
-    .filter((round: RoundRequest) => round.implied === true)
-    .map((round) => ({ at: round.at, what: 'was marked ready' }));
   const green =
     reading.checksGreenAt === null ? [] : [{ at: reading.checksGreenAt, what: 'went green' }];
   const now = Date.parse(nowIso);
-  const cue = [...ready, ...green]
-    .filter(({ at }) => withinWindow(now - Date.parse(at)))
-    .sort((left, right) => left.at.localeCompare(right.at))
-    .at(-1);
+  const cue = green.findLast(({ at }) => withinWindow(now - Date.parse(at)));
   if (cue === undefined) {
     return undefined;
   }

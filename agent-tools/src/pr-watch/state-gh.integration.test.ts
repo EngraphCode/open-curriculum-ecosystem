@@ -429,16 +429,16 @@ describe('readPrStateReading', () => {
     });
   });
 
-  it('reads the reviewers from the pull request: the author of its review, and not the person a request is pending of', () => {
+  it('reads the reviewers from the pull request: the person a request is pending of, and the author of its review', () => {
     // The view lists a pending request of a person; the harvest carries one
-    // bot's review. A request of a person is not a review in progress.
+    // bot's review. The person owes the review asked of them.
     const reading = readPrStateReading({
       target: { number: 461 },
       ...ghSeam,
       execFileSync: makeExecutor({}, []),
     });
-    expect(reading.expectedReviewers).toEqual(['copilot-pull-request-reviewer']);
-    expect(reading.reviewRequests).toEqual([]);
+    expect(reading.expectedReviewers).toEqual(['a-person', 'copilot-pull-request-reviewer']);
+    expect(reading.reviewRequests).toEqual(['a-person']);
   });
 
   it('degrades the runs leg to a typed unavailable when gh agent-task fails', () => {

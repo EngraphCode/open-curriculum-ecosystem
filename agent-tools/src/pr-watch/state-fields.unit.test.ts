@@ -88,8 +88,8 @@ describe('parseStateView', () => {
     ).toBe(true);
   });
 
-  it('keeps the pending request of a bot and sets aside those of a person and a team', () => {
-    // A review in progress is a bot's; a request of a person is not waited for.
+  it("keeps the pending requests of a person and a bot, and sets aside a team's", () => {
+    // A team names no one; a person and a bot each owe the review asked of them.
     const parsed = parseStateView({
       ...stateViewFixture(),
       reviewRequests: [
@@ -98,7 +98,7 @@ describe('parseStateView', () => {
         { __typename: 'Bot', login: 'a-review-bot' },
       ],
     });
-    expect(parsed.reviewRequests).toEqual(['a-review-bot']);
+    expect(parsed.reviewRequests).toEqual(['a-person', 'a-review-bot']);
   });
 
   it('still refuses a request with no identity, of whatever kind', () => {
