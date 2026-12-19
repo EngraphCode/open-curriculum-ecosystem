@@ -393,7 +393,7 @@ describe('runMergeExecution, a merge with no review', () => {
         reviewRequests: ['a-colleague'],
       }),
       verdict: 'WAITING-REVIEW-REQUESTED',
-      names: 'a-colleague',
+      says: 'a reviewer exists (a-colleague)',
     },
     {
       holds: 'a round asked of Codex is unanswered',
@@ -404,7 +404,7 @@ describe('runMergeExecution, a merge with no review', () => {
         roundRequests: [{ reviewer: CODEX, at: POSTED_AT }],
       }),
       verdict: 'WAITING-REVIEW-REQUESTED',
-      names: CODEX,
+      says: `a reviewer exists (${CODEX})`,
     },
     {
       holds: 'Copilot’s review check is running on the tip',
@@ -420,10 +420,21 @@ describe('runMergeExecution, a merge with no review', () => {
         checksGreenAt: null,
       }),
       verdict: 'CHECKS-RUNNING',
-      names: COPILOT,
+      says: `a review is under way (${COPILOT})`,
     },
     {
-      holds: 'Codex’s summary row reads running',
+      holds: 'a review requested of a team is pending',
+      reading: settledReading({
+        author: 'a-person',
+        expectedReviewers: [],
+        reviews: [],
+        teamRequests: ['platform-team'],
+      }),
+      verdict: 'WAITING-REVIEW-REQUESTED',
+      says: 'a review is requested of the team platform-team',
+    },
+    {
+      holds: 'Codex has commented with its summary row running, which makes it a reviewer',
       reading: settledReading({
         author: 'a-person',
         expectedReviewers: [CODEX],
@@ -431,11 +442,11 @@ describe('runMergeExecution, a merge with no review', () => {
         completionComments: { reviews: [], refused: [CODEX_ROW_RUNNING], notices: [] },
       }),
       verdict: 'WAITING-REVIEW-RUN-LIVE',
-      names: CODEX,
+      says: `a reviewer exists (${CODEX})`,
     },
   ])(
-    'refuses with a reason given while $holds, and names that reviewer',
-    async ({ reading, verdict, names }) => {
+    'refuses with a reason given while $holds, and says what stood in the way',
+    async ({ reading, verdict, says }) => {
       const github = recordingFetch();
 
       const outcome = await runMergeExecution(
@@ -443,8 +454,7 @@ describe('runMergeExecution, a merge with no review', () => {
       );
 
       expect(refusedOn(outcome)).toBe(verdict);
-      expect(JSON.stringify(outcome)).toContain('cannot stand in for a review');
-      expect(JSON.stringify(outcome)).toContain(names);
+      expect(JSON.stringify(outcome)).toContain(`cannot stand in for a review: ${says}`);
       expect(github.lines).not.toContain(COMMENT);
       expect(github.lines).not.toContain(MERGE);
     },

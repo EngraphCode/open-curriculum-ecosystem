@@ -127,7 +127,37 @@ describe('parseStateView', () => {
       ],
     });
     expect(parsed.reviewRequests).toEqual(['a-person', 'a-review-bot']);
+    expect(parsed.teamRequests).toEqual(['platform-team']);
   });
+
+  it('reads a pending request naming Copilot under any of its logins as the one Copilot reviewer', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      reviewRequests: [{ __typename: 'Bot', login: 'Copilot' }],
+    });
+    expect(parsed.reviewRequests).toEqual(['copilot-pull-request-reviewer']);
+  });
+
+  it.each(['0001-01-01T00:00:00Z', 'not a time'])(
+    'reads a completed check run whose completion time is %s as having none',
+    (completedAt) => {
+      const parsed = parseStateView({
+        ...stateViewFixture(),
+        statusCheckRollup: [
+          {
+            __typename: 'CheckRun',
+            name: 'copilot-pull-request-reviewer',
+            status: 'COMPLETED',
+            conclusion: 'SUCCESS',
+            completedAt,
+          },
+        ],
+      });
+      expect(parsed.namedChecks).toEqual([
+        { name: 'copilot-pull-request-reviewer', bucket: 'passed', completedAt: null },
+      ]);
+    },
+  );
 
   it('still refuses a request with no identity, of whatever kind', () => {
     expect(() =>
@@ -168,6 +198,24 @@ function reviewsPage(nodes: readonly unknown[]): unknown {
 }
 
 describe('parseReviewsHarvest', () => {
+  it.each(['Copilot', 'copilot-pull-request-reviewer[bot]'])(
+    'reads a review by Copilot as %s as a review by the one Copilot reviewer',
+    (login) => {
+      const [review] = parseReviewsHarvest([
+        reviewsPage([
+          {
+            author: { login },
+            state: 'COMMENTED',
+            body: 'Reviewed.',
+            submittedAt: '2026-07-21T12:00:00Z',
+            commit: { oid: 'f'.repeat(40) },
+          },
+        ]),
+      ]);
+      expect(review?.author).toBe('copilot-pull-request-reviewer');
+    },
+  );
+
   it('flattens all pages and normalises null author/commit/submittedAt', () => {
     const reviews = parseReviewsHarvest([
       reviewsPage([

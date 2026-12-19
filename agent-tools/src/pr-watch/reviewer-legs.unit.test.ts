@@ -1,11 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { mostBlockingLeg } from './most-blocking-leg.js';
-import { computeReviewerLegs, isSignedSelfReply } from './reviewer-legs.js';
-import type { HarvestedReview } from './reviewer-legs.js';
-import { NO_CONTENT, type ContentLeg } from './content-binding.js';
+import { computeReviewerLegs } from './reviewer-legs.js';
 import type { RoundRequest } from './round-requests.js';
 import type { NamedCheck } from './state-types.js';
+import { base, OLD, review, T0 } from './test-helpers/reviewer-leg-fixtures.js';
 
 /**
  * Per-(reviewer, tip) leg computation per the pr-lifecycle SKILL's review-round
@@ -15,35 +14,6 @@ import type { NamedCheck } from './state-types.js';
  * completes late). A leg is OWED only while a review requested of its
  * reviewer is unfinished, as the pull request shows it.
  */
-
-const TIP = 'a'.repeat(40);
-const OLD = 'b'.repeat(40);
-const T0 = '2026-07-21T12:00:00Z';
-
-function review(overrides: Partial<HarvestedReview>): HarvestedReview {
-  return {
-    author: 'copilot-pull-request-reviewer',
-    state: 'COMMENTED',
-    body: 'Reviewed.',
-    commitOid: TIP,
-    submittedAt: T0,
-    ...overrides,
-  };
-}
-
-const base: {
-  headRefOid: string;
-  content: ContentLeg;
-  roundRequests: readonly RoundRequest[];
-  namedChecks: readonly NamedCheck[];
-  notices: readonly { author: string; reportedAt: string }[];
-} = {
-  headRefOid: TIP,
-  content: NO_CONTENT,
-  roundRequests: [],
-  namedChecks: [],
-  notices: [],
-};
 
 describe('computeReviewerLegs', () => {
   it('SATISFIED when ANY harvested review by the reviewer binds the tip', () => {
@@ -263,43 +233,6 @@ describe('computeReviewerLegs — empty-bodied reviews (the thread-reply artefac
   });
 });
 
-// The signature's canonical parenthesised field is the BARE session_id_prefix
-// (the join key, pr-lifecycle SKILL); the detector additionally tolerates the
-// MCP-145 visual-disambiguator token because a seat may paste its rendered
-// identity. The asymmetry drives every row below: a false POSITIVE silently
-// excludes a real reviewer at both consumers (body-tally evidence, and the
-// expected-reviewer set — the load-bearing one), so the prefix arm stays
-// exactly six lowercase hex — the ratified rows with non-hex, uppercase, or
-// hyphen-bearing prefixes are DELIBERATE non-matches (their cost is one
-// extra expected reviewer and one evidence line).
-describe('isSignedSelfReply', () => {
-  it('accepts the canonical bare-prefix signature', () => {
-    expect(isSignedSelfReply('Fixed at source.\n\n— Moth mends Dreamscape (92e9d6)')).toBe(true);
-  });
-
-  it('accepts a token-form signature (prefix-idTail pasted from a rendered surface)', () => {
-    expect(isSignedSelfReply('Fixed at source.\n\n— Moth mends Dreamscape (92e9d6-9c1)')).toBe(
-      true,
-    );
-  });
-
-  it('accepts an uppercase id tail in a token signature (ratified 22e835-DDA row)', () => {
-    expect(isSignedSelfReply('Cured.\n\n— Uplifted Wheeling Sky (22e835-DDA)')).toBe(true);
-  });
-
-  it('rejects lookalike last lines in the safe direction', () => {
-    // Non-hex prefix (ratified antigr row), uppercase prefix (ratified 22E835
-    // row), hyphen-bearing override prefix, human prose, and a signature line
-    // without the em-dash opener — none may read as a self-reply, because a
-    // false positive drops a real review from the round.
-    expect(isSignedSelfReply('— Antigravity seat (antigr-33e)')).toBe(false);
-    expect(isSignedSelfReply('— Loud Seat (22E835-675)')).toBe(false);
-    expect(isSignedSelfReply('— Operator seat (override-prefix-265)')).toBe(false);
-    expect(isSignedSelfReply('— see the note above (line 42)')).toBe(false);
-    expect(isSignedSelfReply('Moth mends Dreamscape (92e9d6)')).toBe(false);
-  });
-});
-
 describe('computeReviewerLegs — a later tip, for a reviewer whose review of an earlier commit is in', () => {
   const earlier = review({ commitOid: OLD, submittedAt: '2026-07-21T11:00:00Z' });
 
@@ -433,35 +366,35 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
   );
 });
 
+const COPILOT = 'copilot-pull-request-reviewer';
+const ASKED = '2026-07-21T12:00:00Z';
+const asked: readonly RoundRequest[] = [{ reviewer: COPILOT, at: ASKED }];
+
+function copilotCheck(bucket: NamedCheck['bucket'], completedAt: string | null): NamedCheck {
+  return { name: COPILOT, bucket, completedAt };
+}
+
+function legOf(overrides: Partial<Parameters<typeof computeReviewerLegs>[0]>) {
+  return computeReviewerLegs({
+    ...base,
+    expectedReviewers: [COPILOT],
+    reviews: [],
+    reviewRequests: [],
+    roundRequests: asked,
+    ...overrides,
+  })[0];
+}
+
 // A leg with no review bound to the tip is OWED while a review requested of
 // its reviewer is unfinished, and reads unanswered once the pull request shows
-// the request ended: no time passing ends one.
+// the request ended.
 describe('computeReviewerLegs — a request ends when the pull request shows it ended', () => {
-  const COPILOT = 'copilot-pull-request-reviewer';
-  const ASKED = '2026-07-21T12:00:00Z';
-  const asked: readonly RoundRequest[] = [{ reviewer: COPILOT, at: ASKED }];
-
-  function copilotCheck(completedAt: string | null): NamedCheck {
-    return { name: COPILOT, bucket: completedAt === null ? 'pending' : 'passed', completedAt };
-  }
-
-  function legOf(overrides: Partial<Parameters<typeof computeReviewerLegs>[0]>) {
-    return computeReviewerLegs({
-      ...base,
-      expectedReviewers: [COPILOT],
-      reviews: [],
-      reviewRequests: [],
-      roundRequests: asked,
-      ...overrides,
-    })[0];
-  }
-
   it('OWED while requested and Copilot’s check has not yet reported on the tip', () => {
     expect(legOf({})?.state).toBe('OWED');
   });
 
   it('OWED while requested and Copilot’s check is queued or running on the tip', () => {
-    expect(legOf({ namedChecks: [copilotCheck(null)] })?.state).toBe('OWED');
+    expect(legOf({ namedChecks: [copilotCheck('pending', null)] })?.state).toBe('OWED');
   });
 
   it('OWED while a person’s request is pending: a person has no run, and only their review ends it', () => {
@@ -471,14 +404,14 @@ describe('computeReviewerLegs — a request ends when the pull request shows it 
       reviews: [],
       reviewRequests: ['a-person'],
       roundRequests: [{ reviewer: 'a-person', at: ASKED }],
-      namedChecks: [copilotCheck('2026-07-21T12:30:00Z')],
+      namedChecks: [copilotCheck('passed', '2026-07-21T12:30:00Z')],
     })[0];
     expect(leg?.state).toBe('OWED');
     expect(leg?.detail).toContain('a review requested of a-person');
   });
 
   it('unanswered once Copilot’s check completed after the request with no review bound to the tip', () => {
-    const leg = legOf({ namedChecks: [copilotCheck('2026-07-21T12:04:00Z')] });
+    const leg = legOf({ namedChecks: [copilotCheck('passed', '2026-07-21T12:04:00Z')] });
     expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
     expect(leg?.detail).toContain('request a review again');
   });
@@ -507,7 +440,9 @@ describe('computeReviewerLegs — a request ends when the pull request shows it 
   });
 
   it('a check that completed before the request ends nothing', () => {
-    expect(legOf({ namedChecks: [copilotCheck('2026-07-21T11:59:00Z')] })?.state).toBe('OWED');
+    expect(legOf({ namedChecks: [copilotCheck('passed', '2026-07-21T11:59:00Z')] })?.state).toBe(
+      'OWED',
+    );
   });
 
   it('a notice that landed before the request ends nothing', () => {
@@ -515,15 +450,9 @@ describe('computeReviewerLegs — a request ends when the pull request shows it 
     expect(leg?.state).toBe('OWED');
   });
 
-  it('a run that completed on an earlier tip ends nothing: the tip’s own check is queued', () => {
-    // The rollup carries the tip's checks alone, so the earlier tip's completed
-    // run is not among them; the tip's run is queued.
-    expect(legOf({ namedChecks: [copilotCheck(null)] })?.state).toBe('OWED');
-  });
-
   it('SATISFIED when the check completed and a substantive review binds the tip', () => {
     const leg = legOf({
-      namedChecks: [copilotCheck('2026-07-21T12:04:00Z')],
+      namedChecks: [copilotCheck('passed', '2026-07-21T12:04:00Z')],
       reviews: [review({ submittedAt: '2026-07-21T12:03:50Z' })],
     });
     expect(leg?.state).toBe('SATISFIED');
@@ -531,9 +460,15 @@ describe('computeReviewerLegs — a request ends when the pull request shows it 
 
   it('another reviewer’s check ends nothing', () => {
     const leg = legOf({
-      namedChecks: [{ name: 'CI / static-checks', completedAt: '2026-07-21T12:04:00Z' }],
+      namedChecks: [
+        { name: 'CI / static-checks', bucket: 'passed', completedAt: '2026-07-21T12:04:00Z' },
+      ],
     });
     expect(leg?.state).toBe('OWED');
+  });
+
+  it('a check that has passed with no completion time ends nothing', () => {
+    expect(legOf({ namedChecks: [copilotCheck('passed', null)] })?.state).toBe('OWED');
   });
 
   it.each([
@@ -541,10 +476,9 @@ describe('computeReviewerLegs — a request ends when the pull request shows it 
       'the request',
       {
         roundRequests: [{ reviewer: COPILOT, at: 'not a time' }],
-        namedChecks: [copilotCheck('2026-07-21T12:04:00Z')],
+        namedChecks: [copilotCheck('passed', '2026-07-21T12:04:00Z')],
       },
     ],
-    ['the check', { namedChecks: [copilotCheck('not a time')] }],
     ['the notice', { notices: [{ author: COPILOT, reportedAt: 'not a time' }] }],
     [
       'the review',
@@ -556,5 +490,55 @@ describe('computeReviewerLegs — a request ends when the pull request shows it 
     ],
   ])('a time that cannot be parsed on %s holds the leg OWED', (_case, overrides) => {
     expect(legOf(overrides)?.state).toBe('OWED');
+  });
+});
+
+// A review or notice in the request's second answers it; a check run must
+// complete after the request to end it. A request made again is unfinished
+// until something after it ends it.
+describe('computeReviewerLegs — the request’s own second, and a request made again', () => {
+  it('a check that completed in the same second as the request does not end it', () => {
+    expect(legOf({ namedChecks: [copilotCheck('passed', ASKED)] })?.state).toBe('OWED');
+  });
+
+  it('a review landed in the same second as the request answers it', () => {
+    const leg = legOf({
+      reviews: [review({ body: 'Code review skipped — service unavailable.', submittedAt: ASKED })],
+    });
+    expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
+  });
+
+  it('a review of an earlier commit landed in the same second as the request stands: the leg is not owed', () => {
+    expect(legOf({ reviews: [review({ commitOid: OLD, submittedAt: ASKED })] })?.state).toBe(
+      'UNOWED',
+    );
+  });
+
+  it('a notice landed in the same second as the request answers it', () => {
+    const leg = legOf({ notices: [{ author: COPILOT, reportedAt: ASKED }] });
+    expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
+  });
+
+  it('a request made again reads OWED while the check completed between the two requests', () => {
+    const leg = legOf({
+      roundRequests: [
+        { reviewer: COPILOT, at: ASKED },
+        { reviewer: COPILOT, at: '2026-07-21T12:10:00Z' },
+      ],
+      namedChecks: [copilotCheck('passed', '2026-07-21T12:04:00Z')],
+    });
+    expect(leg?.state).toBe('OWED');
+    expect(leg?.detail).toContain('2026-07-21T12:10:00Z');
+  });
+
+  it('a request made again reads unanswered once the check completed after both requests', () => {
+    const leg = legOf({
+      roundRequests: [
+        { reviewer: COPILOT, at: ASKED },
+        { reviewer: COPILOT, at: '2026-07-21T12:10:00Z' },
+      ],
+      namedChecks: [copilotCheck('passed', '2026-07-21T12:15:00Z')],
+    });
+    expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
   });
 });

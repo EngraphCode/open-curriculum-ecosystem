@@ -14,8 +14,8 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  * Two states extend the plan's enumeration, each typed honesty over a lie:
  * `CLOSED` (a closed-unmerged PR gets a refusal, never a mis-mapped healthy
  * verdict) and `BEHIND-BASE` (a stale base never reads settled — the
- * founding BEHIND-stall class). No verdict reads the clock: each is read
- * from what the pull request shows.
+ * founding BEHIND-stall class). Each verdict is read from what the pull
+ * request shows.
  */
 
 function failedCheckNames(reading: PrStateReading): string[] {

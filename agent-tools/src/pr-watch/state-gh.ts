@@ -12,13 +12,14 @@ import {
   COMMENTS_QUERY,
   COMMITS_QUERY,
   harvestArgs,
+  PENDING_REQUESTS_QUERY,
   REQUESTS_QUERY,
   REVIEWS_QUERY,
 } from './harvests.js';
 import { parseReviewThreadPages } from './review-threads.js';
 import { readReviewConfigurationLeg } from './review-configuration-leg.js';
 import { readReviewRunsLeg } from './review-runs.js';
-import { parseRequestsHarvest } from './round-requests.js';
+import { parseCodeOwnerRequestsHarvest, parseRequestsHarvest } from './round-requests.js';
 import { composeReading } from './state-compose.js';
 import { parseCommentsHarvest, parseCommitsHarvest } from './state-conversation.js';
 import { parseReviewsHarvest, parseStateView, PR_STATE_VIEW_JSON_FIELDS } from './state-fields.js';
@@ -114,7 +115,7 @@ function readReviews(input: HarvestTarget) {
   });
 }
 
-// The other three full-history harvests the reading composes from.
+// The other full-history harvests the reading composes from.
 function readHarvests(input: HarvestTarget) {
   return {
     comments: readHarvest({
@@ -134,6 +135,12 @@ function readHarvests(input: HarvestTarget) {
       query: REQUESTS_QUERY,
       label: 'review requests',
       parse: parseRequestsHarvest,
+    }),
+    codeOwnerRequests: readHarvest({
+      ...input,
+      query: PENDING_REQUESTS_QUERY,
+      label: 'pending review requests',
+      parse: parseCodeOwnerRequestsHarvest,
     }),
   };
 }
@@ -171,7 +178,7 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
         'api graphql reviewThreads',
       ),
     );
-    const { comments, commits, requests } = readHarvests({ run, prNumber, repo });
+    const harvests = readHarvests({ run, prNumber, repo });
     const reviewRuns = readReviewRunsLeg({ run, prNumber: number, prUrl: view.url });
     // The confirm read closes the race window; on a match it is also the
     // freshest same-tip snapshot, so the reading composes from it.
@@ -184,9 +191,7 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
       const reviews = readReviews({ run, prNumber, repo });
       return composeReading({
         view: confirm,
-        comments,
-        commits,
-        requests,
+        ...harvests,
         reviewThreads,
         reviews,
         reviewRuns,

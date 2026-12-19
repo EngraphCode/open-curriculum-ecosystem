@@ -1,10 +1,9 @@
 import { ok, type Result } from '@oaknational/result';
-import { typeSafeValues } from '@oaknational/type-helpers';
 
 import { reviewsByOthers } from '../pr-watch/expected-reviewers.js';
 import { REVIEW_CHECK_BY_REVIEWER } from '../pr-watch/logins.js';
 import { printable } from '../pr-watch/printable.js';
-import { hasLiveReviewRun, liveRunReviewers } from '../pr-watch/run-evidence.js';
+import { hasLiveReviewRun, liveRunReviewers, runsReadInFull } from '../pr-watch/run-evidence.js';
 import type { PrStateReading, PrVerdict } from '../pr-watch/state-types.js';
 import type { MergeDecision } from './merge-decision.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
@@ -90,10 +89,11 @@ function reasonFault(text: string): string | undefined {
 /**
  * What stands in the way of merging this pull request with no review, in
  * words for the refusal; undefined when the pull request shows no review and
- * none requested or under way. Four things stand in the way:
+ * none requested or under way. Five things stand in the way:
  *
  * - a reviewer in the expected set: a review exists, or one is requested of
  *   a bot or a person and unfinished;
+ * - a review requested of a team and pending, which names no reviewer;
  * - a review-run listing not read in full, which cannot show that no review
  *   is running;
  * - a review under way: a review run live, a reviewer's review check queued
@@ -115,11 +115,14 @@ function reasonFault(text: string): string | undefined {
  * @param reading - The pull request as read.
  */
 export function noReviewObstacle(reading: PrStateReading): string | undefined {
-  const { expectedReviewers, reviewRuns } = reading;
+  const { expectedReviewers, teamRequests } = reading;
   if (expectedReviewers.length > 0) {
     return `a reviewer exists (${printable(expectedReviewers.join(', '))})`;
   }
-  if (reviewRuns.kind !== 'read' || reviewRuns.truncated === true) {
+  if (teamRequests.length > 0) {
+    return `a review is requested of the team ${printable(teamRequests.join(', '))}`;
+  }
+  if (!runsReadInFull(reading)) {
     return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_INSTEAD}`;
   }
   const underWay = reviewsUnderWay(reading);
@@ -134,7 +137,7 @@ export function noReviewObstacle(reading: PrStateReading): string | undefined {
 }
 
 /** The review checks by name: a reviewer's run reports on the tip under these. */
-const REVIEW_CHECKS: ReadonlySet<string> = new Set(typeSafeValues(REVIEW_CHECK_BY_REVIEWER));
+const REVIEW_CHECKS: ReadonlySet<string> = new Set(REVIEW_CHECK_BY_REVIEWER.values());
 
 /**
  * What the pull request shows of a review under way, each named once: a

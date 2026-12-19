@@ -1,4 +1,4 @@
-import { isSignedSelfReply } from '../pr-watch/reviewer-legs.js';
+import { isSignedSelfReply } from '../pr-watch/signed-self-reply.js';
 import {
   batchApplies,
   declaredRestatement,

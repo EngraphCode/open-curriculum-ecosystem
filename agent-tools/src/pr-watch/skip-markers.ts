@@ -24,7 +24,13 @@ const QUOTA_PATTERN = /spend limit|overage|quota/iu;
 // every one: linear over a body of any size (the analyser's S8786 finding).
 const QUOTED_SPAN = /"[^"\n]*"|“[^“”\n]*”|`[^`\n]*`/gu;
 
-function unquoted(body: string): string {
+/**
+ * The body with every double-quoted, curly-quoted and code span on one line
+ * replaced by a space: what the body says outside quotation.
+ *
+ * @param body - The text to read.
+ */
+export function unquoted(body: string): string {
   return body.replaceAll(QUOTED_SPAN, ' ');
 }
 

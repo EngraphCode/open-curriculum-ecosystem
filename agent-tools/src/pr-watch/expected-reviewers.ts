@@ -1,5 +1,6 @@
 import { normaliseLogin } from './logins.js';
-import { hasLanded, isSignedSelfReply } from './reviewer-legs.js';
+import { hasLanded } from './reviewer-legs.js';
+import { isSignedSelfReply } from './signed-self-reply.js';
 import type { HarvestedReview } from './reviewer-legs.js';
 import type { RoundRequest } from './round-requests.js';
 import { isSkipMarker } from './skip-markers.js';

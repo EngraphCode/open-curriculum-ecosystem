@@ -13,6 +13,15 @@ export function runsEvidence(reading: PrStateReading): string[] {
   return reading.reviewRuns.note === undefined ? [] : [reading.reviewRuns.note];
 }
 
+/**
+ * Whether the review runs were read in full: listed, with no list window
+ * filled and no live run's view unread. Only then can the reading show that
+ * no review run is in flight.
+ */
+export function runsReadInFull(reading: PrStateReading): boolean {
+  return reading.reviewRuns.kind === 'read' && reading.reviewRuns.truncated !== true;
+}
+
 /** Whether a review run scoped to the pull request is in flight. */
 export function hasLiveReviewRun(reading: PrStateReading): boolean {
   return (
@@ -33,7 +42,7 @@ export function hasLiveReviewRun(reading: PrStateReading): boolean {
 export function liveRunReviewers(reading: PrStateReading): readonly string[] {
   const agentTask = hasLiveReviewRun(reading) ? reading.reviewRequests : [];
   const checking = reading.expectedReviewers.filter(
-    (reviewer) => reviewCheckOf(reviewer, reading.namedChecks)?.completedAt === null,
+    (reviewer) => reviewCheckOf(reviewer, reading.namedChecks)?.bucket === 'pending',
   );
   const summarising = reading.completionComments.refused
     .filter((comment) => comment.precondition === 'names a code review still running')

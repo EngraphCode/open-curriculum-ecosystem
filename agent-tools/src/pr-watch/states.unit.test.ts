@@ -363,12 +363,57 @@ describe('computePrVerdict — run liveness per reviewer', () => {
     expect(verdict.state).toBe('SETTLED-NO-REVIEW');
   });
 
-  it('an unavailable runs leg degrades typed, named in evidence', () => {
+  it('a settled round whose review runs could not be read is not ready: a review in progress cannot be ruled out', () => {
     const verdict = computePrVerdict(
       settledReading({ reviewRuns: { kind: 'unavailable', reason: 'gh agent-task missing' } }),
     );
-    expect(verdict.state).toBe('SETTLE-READY');
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
     expect(verdict.evidence.join('\n')).toContain('review-run liveness unavailable');
+    expect(verdict.evidence.join('\n')).toContain('not read in full');
+  });
+
+  it('a settled round whose review-run list is truncated is not ready: a review in progress cannot be ruled out', () => {
+    const verdict = computePrVerdict(
+      settledReading({
+        reviewRuns: {
+          kind: 'read',
+          runs: [],
+          truncated: true,
+          note: 'agent-task list truncated at 100 — older runs unobserved',
+        },
+      }),
+    );
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
+    expect(verdict.evidence.join('\n')).toContain('not read in full');
+  });
+
+  it('WAITING-REVIEW-REQUESTED, not a live run, when Copilot’s check has passed with no completion time', () => {
+    const verdict = computePrVerdict(
+      settledReading({
+        reviews: [],
+        roundRequests: [{ reviewer: COPILOT, at: '2026-07-21T12:00:00Z' }],
+        namedChecks: [
+          ...settledReading().namedChecks,
+          { name: COPILOT, bucket: 'passed', completedAt: null },
+        ],
+        checks: { total: 4, passed: 4, failed: 0, pending: 0 },
+      }),
+    );
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
+  });
+
+  it('WAITING-REVIEW-REQUESTED while a review requested of a team is pending, and the team is no reviewer leg', () => {
+    const verdict = computePrVerdict(settledReading({ teamRequests: ['platform-team'] }));
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
+    expect(verdict.evidence).toContain('a review requested of the team platform-team is pending');
+    expect(verdict.evidence.join('\n')).not.toContain('platform-team: ');
+  });
+
+  it('WAITING-REVIEW-REQUESTED while a team is asked and nobody has reviewed', () => {
+    const verdict = computePrVerdict(
+      settledReading({ expectedReviewers: [], reviews: [], teamRequests: ['platform-team'] }),
+    );
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
   });
 });
 

@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { blockingRank, completionInstantOf, latestRunPerCheck } from './check-rollup.js';
 import { classifyCheck, type ChecksSummary } from './index.js';
+import { reviewerLogin } from './logins.js';
 import type { HarvestedReview } from './reviewer-legs.js';
 import type { NamedCheck } from './state-types.js';
 
@@ -38,8 +39,7 @@ const namedRollupItemSchema = z
 // `name` as a fallback). An entry with NO identity field is misshapen external
 // input and fails loud at the boundary (strict-validation-at-boundary):
 // transforming it to 'unknown' would mint a real reviewer identifier that
-// drives leg verdicts. The kind travels with the identity: only a bot's
-// pending request is a review in progress.
+// drives leg verdicts. A bot's or a person's request makes a reviewer; a team's does not.
 const reviewRequestSchema = z
   .object({
     __typename: z.string().optional(),
@@ -51,10 +51,15 @@ const reviewRequestSchema = z
   .refine((value) => (value.login ?? value.slug ?? value.name) !== undefined, {
     error: 'review request carries no User/Team identity field (login/slug/name)',
   })
-  .transform((value) => ({
-    identity: value.login ?? value.slug ?? value.name ?? 'unknown',
-    reviewer: value.__typename === 'Bot' || value.__typename === 'User',
-  }));
+  .transform((value) => {
+    const reviewer = value.__typename === 'Bot' || value.__typename === 'User';
+    const identity = value.login ?? value.slug ?? value.name ?? 'unknown';
+    return {
+      identity: reviewer ? reviewerLogin(identity) : identity,
+      reviewer,
+      team: value.__typename === 'Team',
+    };
+  });
 
 const stateViewSchema = z.object({
   number: z.number(),
@@ -84,14 +89,11 @@ const stateViewSchema = z.object({
     .loose()
     .nullish()
     .transform((value) => value !== null && value !== undefined),
-  // A pending request of a person or a bot is kept: each owes the review
-  // asked of it. A team's is validated and then set aside: it names no one.
+  // A team's pending request names no one, so it is kept apart from a person's or a bot's.
   reviewRequests: z
     .array(reviewRequestSchema)
     .nullish()
-    .transform((value) =>
-      (value ?? []).filter((request) => request.reviewer).map((request) => request.identity),
-    ),
+    .transform((value) => value ?? []),
 });
 
 /** The exact `--json` field set the `pr state` gh call requests: the fields the view schema parses. */
@@ -115,6 +117,8 @@ export interface ParsedStateView {
   readonly autoMergeArmed: boolean;
   /** The bots and people GitHub lists a pending review request of. */
   readonly reviewRequests: readonly string[];
+  /** The teams GitHub lists a pending review request of, by slug. */
+  readonly teamRequests: readonly string[];
 }
 
 type NamedRollupItem = z.infer<typeof namedRollupItemSchema>;
@@ -184,7 +188,8 @@ export function parseStateView(raw: unknown): ParsedStateView {
     namedChecks,
     checksGreenAt: checksGreenAt(liveChecks, checks),
     autoMergeArmed: parsed.autoMergeRequest,
-    reviewRequests: parsed.reviewRequests,
+    reviewRequests: parsed.reviewRequests.filter((r) => r.reviewer).map((r) => r.identity),
+    teamRequests: parsed.reviewRequests.filter((r) => r.team).map((r) => r.identity),
   };
 }
 
@@ -236,7 +241,7 @@ export function parseReviewsHarvest(raw: unknown): HarvestedReview[] {
     .parse(raw)
     .flatMap((page) => page.data.repository.pullRequest.reviews.nodes)
     .map((node) => ({
-      author: node.author,
+      author: reviewerLogin(node.author),
       state: node.state,
       body: node.body,
       commitOid: node.commit,

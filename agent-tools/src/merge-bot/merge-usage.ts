@@ -52,13 +52,13 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   checks, open threads and a draft refuse with it. So does anything that
   shows a review exists, is requested or is under way, and a refusal with a
   reason given says which: a reviewer in the pull request's reviewer set (a
-  review by a bot or a person, or a request of either that is unfinished);
-  a review-run listing not read in full; a review under way (a live agent
+  bot or a person asked or reviewing); a review requested of a team; a
+  review-run listing not read in full; a review under way (a live agent
   run, a reviewer's review check queued or running on the tip, a summary
   whose Code Review row reads running); a review by another account, an
   approval or a change request with an empty body and a comment on a line
   among them (a notice that no review occurred is not one). With nothing
-  requested and nothing under way the reason merges at once. Another
+  requested and nothing under way the reason merges. Another
   account's draft and a comment saying a review is under way cannot be seen
   and do not hold the merge.
   The text is posted verbatim, so a

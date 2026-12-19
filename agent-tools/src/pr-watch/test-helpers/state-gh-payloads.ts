@@ -87,6 +87,7 @@ const GRAPHQL_ANSWERS: readonly (readonly [string, () => string])[] = [
   ['reviewThreads', threadsPayload],
   ['comments(', () => emptyConnection('comments')],
   ['timelineItems(', () => emptyConnection('timelineItems')],
+  ['reviewRequests(', () => emptyConnection('reviewRequests')],
   ['commits(', commitsPayload],
 ];
 

@@ -26,6 +26,7 @@ function reading(overrides: Partial<PrStateReading> = {}): PrStateReading {
     reviewThreads: { total: 0, unresolved: 0 },
     autoMergeArmed: true,
     reviewRequests: [],
+    teamRequests: [],
     roundRequests: [],
     expectedReviewers: ['copilot-pull-request-reviewer'],
     reviews: [],

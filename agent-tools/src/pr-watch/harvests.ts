@@ -50,19 +50,36 @@ export const COMMITS_QUERY = `query($owner: String!, $name: String!, $number: In
 }`;
 
 /**
- * The review-request events in full (GitHub's pending `reviewRequests` never
- * lists a bot): the rounds a review bound by content waits for
- * (`round-requests.ts`).
+ * The review-request events and their removals in full (GitHub's pending
+ * `reviewRequests` never lists a bot): the rounds a review bound by content
+ * waits for, less those removed (`round-requests.ts`).
  */
 export const REQUESTS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
-      timelineItems(itemTypes: [REVIEW_REQUESTED_EVENT], first: 100, after: $endCursor) {
+      timelineItems(itemTypes: [REVIEW_REQUESTED_EVENT, REVIEW_REQUEST_REMOVED_EVENT], first: 100, after: $endCursor) {
         pageInfo { hasNextPage endCursor }
         nodes {
           __typename
           ... on ReviewRequestedEvent { createdAt requestedReviewer { __typename ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { slug } } }
+          ... on ReviewRequestRemovedEvent { createdAt requestedReviewer { __typename ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { slug } } }
         }
+      }
+    }
+  }
+}`;
+
+/**
+ * The pending review requests with their code-owner mark (`gh pr view`
+ * carries no mark): a request GitHub made because the code-owners file names
+ * the reviewer is not a round (`round-requests.ts`).
+ */
+export const PENDING_REQUESTS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      reviewRequests(first: 100, after: $endCursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { asCodeOwner requestedReviewer { __typename ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { slug } } }
       }
     }
   }

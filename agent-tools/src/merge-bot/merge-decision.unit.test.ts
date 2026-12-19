@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
+import { NO_CONTENT } from '../pr-watch/content-binding.js';
+import { composeReading } from '../pr-watch/state-compose.js';
 import { PR_VERDICT_STATES, type PrStateReading, type PrVerdict } from '../pr-watch/state-types.js';
 import { computePrVerdict } from '../pr-watch/states.js';
 import {
@@ -8,7 +10,7 @@ import {
   verdictAwaitsSettlement,
 } from './merge-decision.js';
 import { noReviewObstacle } from './merge-no-review.js';
-import { settledReading } from './test-helpers/pr-state-reading.js';
+import { SETTLED_HEAD_OID, settledReading } from './test-helpers/pr-state-reading.js';
 
 /**
  * The verdict→action mapping is the heart of `merge-bot merge`: it acts on
@@ -222,6 +224,69 @@ describe('no merge while a requested review is unfinished', () => {
 
     expect(outcome.verdict).toBe('WAITING-REVIEW-REQUESTED');
     expect(outcome.decision).toMatchObject({ kind: 'refuse', awaitsSettlement: true });
+  });
+
+  it('merges once the request of a person is answered by their approval with no body', () => {
+    const outcome = decideWithReason(
+      settledReading({
+        author: 'a-person',
+        expectedReviewers: ['a-colleague'],
+        reviews: [
+          {
+            author: 'a-colleague',
+            state: 'APPROVED',
+            body: '',
+            commitOid: SETTLED_HEAD_OID,
+            submittedAt: '2026-08-06T08:40:00Z',
+          },
+        ],
+        roundRequests: [{ reviewer: 'a-colleague', at: '2026-08-06T08:30:00Z', person: true }],
+      }),
+    );
+
+    expect(outcome.verdict).toBe('SETTLE-READY');
+    expect(outcome.decision).toEqual({ kind: 'merge', withoutReview: false });
+  });
+
+  it('refuses while a review requested of a team is pending', () => {
+    const outcome = decideWithReason(
+      settledReading({
+        author: 'a-person',
+        expectedReviewers: [],
+        reviews: [],
+        teamRequests: ['platform-team'],
+      }),
+    );
+
+    expect(outcome.verdict).toBe('WAITING-REVIEW-REQUESTED');
+    expect(outcome.decision).toMatchObject({ kind: 'refuse', awaitsSettlement: true });
+  });
+
+  it('a code-owner request holds nothing', () => {
+    // GitHub asked the owner because the code-owners file names them; the
+    // seat asked nobody, so nothing is requested and the reason stands in.
+    const green = settledReading({ author: 'a-person', reviews: [] });
+    const reading = composeReading({
+      view: { ...green, reviewRequests: ['the-owner'], teamRequests: [] },
+      comments: [],
+      commits: [SETTLED_HEAD_OID],
+      requests: [{ reviewer: 'the-owner', at: '2026-08-06T08:01:00Z', person: true }],
+      codeOwnerRequests: ['the-owner'],
+      reviewThreads: green.reviewThreads,
+      reviews: [],
+      reviewRuns: green.reviewRuns,
+      reviewConfiguration: green.reviewConfiguration,
+      readContent: () => NO_CONTENT,
+    });
+
+    const outcome = decideWithReason(reading);
+
+    expect(outcome.verdict).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(outcome.decision).toEqual({
+      kind: 'merge',
+      withoutReview: true,
+      reason: 'Records only: one date in one plan.',
+    });
   });
 
   it('refuses while a review run is live', () => {

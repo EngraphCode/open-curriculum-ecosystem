@@ -108,6 +108,7 @@ function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => s
     ['commits(', () => commitsPages(surfaces.commitPages)],
     ['reviews(', () => emptyPage('reviews')],
     ['timelineItems(', () => emptyPage('timelineItems')],
+    ['reviewRequests(', () => emptyPage('reviewRequests')],
   ];
 }
 

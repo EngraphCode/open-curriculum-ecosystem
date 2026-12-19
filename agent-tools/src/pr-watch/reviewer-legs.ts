@@ -22,6 +22,7 @@ import {
   type TipCheck,
 } from './request-ends.js';
 import { roundAwaiter, type RoundRequest } from './round-requests.js';
+import { answers, hasBody, legKind, serves, type LegKind } from './leg-answers.js';
 import { isScopeDeclaredSkip, isSkipMarker } from './skip-markers.js';
 import { isVendorErrorReview, vendorErrorNote } from './vendor-error-reviews.js';
 
@@ -76,41 +77,11 @@ export function hasLanded(review: HarvestedReview): boolean {
   return review.state !== 'PENDING';
 }
 
-// Signed self-authored disposition replies posted through the shared owner
-// credential carry the PDR-027 identity-tuple signature ("— <name> (<hex6>)")
-// on their FINAL line; they are not review evidence and must not pollute the
-// expected-reviewer set. The check is two linear probes, not one ambiguous
-// regex (S8786 backtracking).
-// The canonical parenthesised field is the BARE session_id_prefix (the join
-// key — pr-lifecycle SKILL); the optional `-hex3` arm additionally tolerates
-// the MCP-145 display token a seat may paste from a rendered surface (the id
-// tail can be uppercase: stored ids are lowercase but externally-parsed
-// blocks are rendered verbatim). The prefix arm deliberately stays exactly
-// six lowercase hex and is NEVER widened toward the schema-unbounded prefix
-// domain: a false POSITIVE here is silently destructive — it removes the
-// reply from body-tally evidence (settlement.ts) and, most dangerously,
-// drops its author from the expected-reviewer set (expected-reviewers.ts),
-// which can settle a round without a real reviewer — while a false NEGATIVE
-// costs one extra expected reviewer and one wrong body-tally evidence line —
-// so the ratified non-hex, uppercase-prefix, and hyphen-bearing-prefix rows
-// (the 2a token table in tests/collaboration-state/visual-disambiguator.unit.test.ts) are
-// deliberate non-matches, and this stays a predicate, never an extractor
-// (the token is non-injective; no decode of it can be correct). Reviewer-leg
-// SATISFACTION is deliberately unfiltered: a signed self-reply by an
-// expected reviewer still satisfies that leg — the exclusion binds only the
-// body tally and the expected set.
-const SIGNATURE_SUFFIX = /\([0-9a-f]{6}(?:-[0-9a-fA-F]{3})?\)$/u;
-
-export function isSignedSelfReply(body: string): boolean {
-  const lastLine = (body.trimEnd().split('\n').at(-1) ?? '').trim();
-  return lastLine.startsWith('—') && SIGNATURE_SUFFIX.test(lastLine);
-}
-
 /**
  * A tip no review is in progress on, for a reviewer whose review is already
  * in: the reviewer has reviewed an earlier commit of this pull request, and
  * no round is asked of them since that review: not a pending request GitHub
- * lists, and not a round asked at or after the standing review landed, read
+ * lists, and not a round asked after the standing review landed, read
  * from the pull request's history (`round-requests.ts`), since this estate's
  * pending-request surface never lists a bot. The leg then settles as UNOWED:
  * one review of any commit meets the rule that a pull request is reviewed,
@@ -124,13 +95,15 @@ export function isSignedSelfReply(body: string): boolean {
  */
 function unowedOnLaterTip(
   input: ComputeReviewerLegsInput,
-  reviewer: string,
+  leg: LegReading,
   tipBound: readonly HarvestedReview[],
-  awaits: (review: { readonly submittedAt: string }) => boolean,
 ): ReviewerLeg | undefined {
-  // An empty-bodied review bound to the tip is a thread reply's artefact and
-  // says nothing about the tip; any other body is the reviewer's word on it.
-  if (tipBound.some(hasBody)) {
+  const { reviewer, kind, awaits } = leg;
+  // On a bot's leg an empty-bodied review bound to the tip is a thread
+  // reply's artefact and says nothing about the tip; any other body is the
+  // reviewer's word on it. On a person's leg, a review that serves it would
+  // have satisfied it, and what is left is the agent's signed reply.
+  if (kind === 'bot' && tipBound.some(hasBody)) {
     return undefined;
   }
   const standing = input.reviews
@@ -138,7 +111,7 @@ function unowedOnLaterTip(
       (review) =>
         normaliseLogin(review.author) === normaliseLogin(reviewer) &&
         hasLanded(review) &&
-        isSubstantive(review) &&
+        serves(kind, review) &&
         !isVendorErrorReview(review.body) &&
         review.commitOid !== '',
     )
@@ -154,15 +127,10 @@ function unowedOnLaterTip(
   };
 }
 
-// An EMPTY body says nothing, so it satisfies no leg: the API creates a review
-// with an empty body under the REPLIER's identity for every thread reply. The
-// pr-lifecycle SKILL item 3 carries the rule and its recorded instances.
-function isSubstantive(review: HarvestedReview): boolean {
-  return hasBody(review) && !isSkipMarker(review.body);
-}
-
-function hasBody(review: HarvestedReview): boolean {
-  return review.body.trim() !== '';
+interface LegReading {
+  readonly reviewer: string;
+  readonly kind: LegKind;
+  readonly awaits: ReturnType<typeof roundAwaiter>;
 }
 
 // Discarded evidence is COUNTED: a predicate over a filtered set says how many
@@ -179,12 +147,17 @@ function legFor(input: ComputeReviewerLegsInput, reviewer: string): ReviewerLeg 
   const own = input.reviews.filter(
     (review) => normaliseLogin(review.author) === normaliseLogin(reviewer) && hasLanded(review),
   );
-  const awaits = roundAwaiter(reviewer, input.reviewRequests, input.roundRequests);
+  const leg: LegReading = {
+    reviewer,
+    kind: legKind(reviewer, input.roundRequests),
+    awaits: roundAwaiter(reviewer, input.reviewRequests, input.roundRequests),
+  };
   const bound = own.filter((review) => reviewBinds(review, input));
-  const tipBound = standingReviews(bound, input, awaits);
-  const note = emptyBodyNote(tipBound) + vendorErrorNote(tipBound.map((review) => review.body));
+  const tipBound = standingReviews(bound, input, leg.awaits);
+  const empties = leg.kind === 'bot' ? emptyBodyNote(tipBound) : '';
+  const note = empties + vendorErrorNote(tipBound.map((review) => review.body));
   const reviewed = tipBound.filter((review) => !isVendorErrorReview(review.body));
-  const substantive = reviewed.filter(isSubstantive);
+  const substantive = reviewed.filter((review) => serves(leg.kind, review));
   if (substantive.length > 0) {
     const detail = `substantive review binds current tip${bindingNote(substantive, input)}${note}`;
     return { reviewer, state: 'SATISFIED', detail };
@@ -198,11 +171,11 @@ function legFor(input: ComputeReviewerLegsInput, reviewer: string): ReviewerLeg 
       detail: `tip-bound quota/skip marker (scope-declared; owner ruling 2026-07-21)${bindingNote(quota, input)}${note}`,
     };
   }
-  const unowed = unowedOnLaterTip(input, reviewer, tipBound, awaits);
+  const unowed = unowedOnLaterTip(input, leg, tipBound);
   if (unowed !== undefined) {
     return unowed;
   }
-  return unservedLeg({ input, reviewer, reviewed, own, awaits, note });
+  return unservedLeg({ input, leg, reviewed, own, note });
 }
 
 /**
@@ -210,17 +183,18 @@ function legFor(input: ComputeReviewerLegsInput, reviewer: string): ReviewerLeg 
  * reviewer is unfinished (`request-ends.ts`), else SKIPPED as unanswered: a
  * review is to be requested again.
  */
-function unservedLeg(leg: {
+function unservedLeg(unserved: {
   readonly input: ComputeReviewerLegsInput;
-  readonly reviewer: string;
+  readonly leg: LegReading;
   readonly reviewed: readonly HarvestedReview[];
   readonly own: readonly HarvestedReview[];
-  readonly awaits: ReturnType<typeof roundAwaiter>;
   readonly note: string;
 }): ReviewerLeg {
-  const { input, reviewer, reviewed, own, awaits, note } = leg;
+  const { input, leg, reviewed, own, note } = unserved;
+  const { reviewer, kind, awaits } = leg;
   const unbound = unboundNote(own.filter(hasBody), input, awaits);
-  const unfinished = unfinishedRequest({ ...input, reviewer, answers: own.filter(hasBody) });
+  const answered = own.filter((review) => answers(kind, review));
+  const unfinished = unfinishedRequest({ ...input, reviewer, answers: answered });
   if (unfinished !== undefined) {
     const detail = `no substantive review binds the current tip; ${requestNote(reviewer, unfinished)}`;
     return { reviewer, state: 'OWED', detail: `${detail}${unbound}${note}` };

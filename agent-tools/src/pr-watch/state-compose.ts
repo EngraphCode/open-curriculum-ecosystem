@@ -22,6 +22,11 @@ export interface ComposeReadingInput {
   readonly comments: readonly HarvestedComment[];
   readonly commits: readonly string[];
   readonly requests: PrStateReading['roundRequests'];
+  /**
+   * The reviewers GitHub has a pending request of because the code-owners
+   * file names them (`round-requests.ts`): no round, and they hold nothing.
+   */
+  readonly codeOwnerRequests: readonly string[];
   readonly reviewThreads: PrStateReading['reviewThreads'];
   readonly reviews: PrStateReading['reviews'];
   readonly reviewRuns: PrStateReading['reviewRuns'];
@@ -31,19 +36,33 @@ export interface ComposeReadingInput {
 }
 
 /**
- * Compose the reading. The rounds asked resolve first, then the reviewers the
+ * Compose the reading. A pending request GitHub made for a code owner is set
+ * aside first, from the pending lists and from the rounds read in the
+ * history: it is not a round, and it holds nothing. Once answered or removed
+ * it is not pending, and that reviewer's review is read as any other. The
+ * rounds asked resolve next, then the reviewers the
  * pull request shows (`expected-reviewers.ts`), the review connector among
  * them once it has commented, and the completion comments are read against
  * that set: a comment by any other author reads as no review.
  */
 export function composeReading(input: ComposeReadingInput): PrStateReading {
-  const roundRequests = [...input.requests, ...commentRequests(input.comments)];
+  const codeOwners = new Set(input.codeOwnerRequests.map((login) => normaliseLogin(login)));
+  const asked = (login: string): boolean => !codeOwners.has(normaliseLogin(login));
+  const view = {
+    ...input.view,
+    reviewRequests: input.view.reviewRequests.filter(asked),
+    teamRequests: input.view.teamRequests.filter(asked),
+  };
+  const roundRequests = [
+    ...input.requests.filter((request) => asked(request.reviewer)),
+    ...commentRequests(input.comments),
+  ];
   const connectorCommented = input.comments.some(
     (comment) => normaliseLogin(comment.author) === CODEX_CONNECTOR_LOGIN,
   );
   const expectedReviewers = expectedReviewersOf({
-    author: input.view.author,
-    pending: input.view.reviewRequests,
+    author: view.author,
+    pending: view.reviewRequests,
     rounds: roundRequests,
     connectors: connectorCommented ? [CODEX_CONNECTOR_LOGIN] : [],
     reviews: input.reviews,
@@ -55,7 +74,7 @@ export function composeReading(input: ComposeReadingInput): PrStateReading {
   });
   const landed = allReviews({ reviews: input.reviews, completionComments }).filter(hasLanded);
   return {
-    ...input.view,
+    ...view,
     reviewThreads: input.reviewThreads,
     reviews: input.reviews,
     roundRequests,

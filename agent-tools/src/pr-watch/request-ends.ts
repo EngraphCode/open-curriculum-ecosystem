@@ -1,24 +1,26 @@
+import type { CheckBucket } from './index.js';
 import { normaliseLogin, REVIEW_CHECK_BY_REVIEWER } from './logins.js';
 import type { RoundRequest } from './round-requests.js';
 
 /**
  * Whether a review requested of a reviewer is unfinished, read from what the
- * pull request shows and never from time passing. A request is a pending
- * request GitHub lists (cleared when the review lands), or a round asked in
- * the pull request's history (`round-requests.ts`). A round ends when the
- * reviewer posts at or after it (a review or completion comment with a body,
- * an error review or skip marker among them), when the reviewer's vendor
- * posts a notice about its own service at or after it, or when the
- * reviewer's review check on the tip completes after it. A person's request
- * has no check and ends only with their review. A time that cannot be
- * parsed ends nothing. Pure.
+ * pull request shows. A request is a pending request GitHub lists (cleared
+ * when the review lands), or a round asked in the pull request's history
+ * (`round-requests.ts`). A round ends when the reviewer answers at or after
+ * it (for a bot, a review or completion comment with a body, an error review
+ * or skip marker among them; for a person, any landed review but a signed
+ * self-reply), when the reviewer's vendor posts a notice about its own
+ * service at or after it, or when the reviewer's review check on the tip
+ * completes after it. A person's request has no check and ends only with
+ * their review. A time that cannot be parsed ends nothing. Pure.
  *
  * @packageDocumentation
  */
 
-/** One check on the tip, by name, with when it completed (null while it runs). */
+/** One check on the tip, by name: its bucket, and when it completed (null when no instant is read). */
 export interface TipCheck {
   readonly name: string;
+  readonly bucket: CheckBucket;
   readonly completedAt: string | null;
 }
 
@@ -34,7 +36,7 @@ export interface RequestEndsInput {
   readonly reviewRequests: readonly string[];
   /** Every round asked of any reviewer, from the pull request's history. */
   readonly roundRequests: readonly RoundRequest[];
-  /** The reviewer's landed reviews and completion comments that carry a body. */
+  /** The reviewer's landed reviews and completion comments that answer a request (`reviewer-legs.ts`). */
   readonly answers: readonly { readonly submittedAt: string }[];
   readonly namedChecks: readonly TipCheck[];
   readonly notices: readonly NoticeTime[];
@@ -56,7 +58,7 @@ export function reviewCheckOf(
   reviewer: string,
   namedChecks: readonly TipCheck[],
 ): TipCheck | undefined {
-  const name = REVIEW_CHECK_BY_REVIEWER[normaliseLogin(reviewer)];
+  const name = REVIEW_CHECK_BY_REVIEWER.get(normaliseLogin(reviewer));
   return name === undefined ? undefined : namedChecks.find((check) => check.name === name);
 }
 
@@ -64,7 +66,9 @@ function instant(iso: string): number {
   return Date.parse(iso);
 }
 
-// A posting at or after the round answers it; a check run must complete after it.
+// A posting at or after the round, in its second included, answers it; a
+// check run must complete after it, so one completing in the request's second
+// ends nothing.
 function roundEnded(input: RequestEndsInput, at: string): boolean {
   const asked = instant(at);
   if (Number.isNaN(asked)) {

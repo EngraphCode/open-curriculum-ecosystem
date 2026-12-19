@@ -35,6 +35,7 @@ export function settledReading(overrides: Partial<PrStateReading> = {}): PrState
     reviewThreads: { total: 4, unresolved: 0 },
     autoMergeArmed: false,
     reviewRequests: [],
+    teamRequests: [],
     roundRequests: [],
     expectedReviewers: [COPILOT],
     reviews: [

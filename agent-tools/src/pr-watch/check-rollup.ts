@@ -119,9 +119,9 @@ function moreBlocking<T>(incumbent: T | undefined, candidate: T, rank: (item: T)
 }
 
 // Completion anchor for full-tie survivors. The survivor's completion
-// feeds checksGreenAt, so on a start-and-rank tie the LATER completion is
-// the conservative survivor (a green moment is never reported earlier than
-// the last twin's).
+// feeds checksGreenAt, which the reading carries and `pr state --json`
+// prints, so on a start-and-rank tie the LATER completion is the survivor (a
+// green moment is never reported earlier than the last twin's).
 function completionAnchorOf(item: RollupCheckShape): number {
   const raw = item.completedAt ?? item.startedAt ?? null;
   if (raw === null || raw === undefined) {

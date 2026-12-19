@@ -17,10 +17,11 @@ export interface NamedCheck {
   readonly name: string;
   readonly bucket: CheckBucket;
   /**
-   * When the check run completed; null while it is queued or running, and
-   * for a status context, which carries no completion time. A reviewer's own
-   * review check completing after a round asked of it ends that round
-   * (`reviewer-legs.ts`).
+   * When the check run completed: null while it is queued or running, for a
+   * status context, which carries no completion time, and for a time that is
+   * the zero time or cannot be parsed. A reviewer's own review check
+   * completing after a round asked of it ends that round
+   * (`request-ends.ts`); the check is live while its bucket is `pending`.
    */
   readonly completedAt: string | null;
 }
@@ -84,8 +85,13 @@ export interface PrStateReading extends BindingHead {
   readonly checksGreenAt: string | null;
   readonly reviewThreads: ReviewThreadsSummary;
   readonly autoMergeArmed: boolean;
-  /** Bot and person logins with an outstanding review request; a team's request names no one and is set aside. */
+  /** Bot and person logins with an outstanding review request. */
   readonly reviewRequests: readonly string[];
+  /**
+   * The teams with an outstanding review request, by slug. A team names no
+   * one, so it is no reviewer leg; its request still holds the round.
+   */
+  readonly teamRequests: readonly string[];
   /**
    * Every round asked of a reviewer, and when: the review-request events
    * and the `@codex review` comments

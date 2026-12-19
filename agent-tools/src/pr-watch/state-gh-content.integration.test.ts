@@ -48,24 +48,34 @@ interface Harvests {
   readonly reviews: readonly unknown[];
   readonly comments: readonly unknown[];
   readonly requests?: readonly unknown[];
+  readonly pending?: readonly unknown[];
+}
+
+// Each harvest query, by the connection it reads, and the page it is answered with.
+function harvestAnswers(harvests: Harvests): readonly (readonly [string, () => string])[] {
+  return [
+    [
+      'reviewThreads',
+      () =>
+        JSON.stringify([
+          {
+            data: { repository: { pullRequest: { reviewThreads: { totalCount: 0, nodes: [] } } } },
+          },
+        ]),
+    ],
+    ['comments(', () => page('comments', harvests.comments)],
+    [
+      'commits(',
+      () => page('commits', [{ commit: { oid: BEFORE_SYNC } }, { commit: { oid: HEAD } }]),
+    ],
+    ['reviewRequests(', () => page('reviewRequests', harvests.pending ?? [])],
+    ['timelineItems(', () => page('timelineItems', harvests.requests ?? [])],
+    ['reviews(', () => page('reviews', harvests.reviews)],
+  ];
 }
 
 function harvestFor(query: string, harvests: Harvests): string | undefined {
-  if (query.includes('reviewThreads')) {
-    return JSON.stringify([
-      { data: { repository: { pullRequest: { reviewThreads: { totalCount: 0, nodes: [] } } } } },
-    ]);
-  }
-  if (query.includes('comments(')) {
-    return page('comments', harvests.comments);
-  }
-  if (query.includes('commits(')) {
-    return page('commits', [{ commit: { oid: BEFORE_SYNC } }, { commit: { oid: HEAD } }]);
-  }
-  if (query.includes('timelineItems(')) {
-    return page('timelineItems', harvests.requests ?? []);
-  }
-  return query.includes('reviews(') ? page('reviews', harvests.reviews) : undefined;
+  return harvestAnswers(harvests).find(([marker]) => query.includes(marker))?.[1]();
 }
 
 /** The fake's answer to a REST call: the compare endpoint's diff when asked for in diff media type, nothing otherwise. */
@@ -176,7 +186,7 @@ describe('readPrStateReading — the rounds asked of each reviewer', () => {
     expect(read.roundRequests).toEqual(
       expect.arrayContaining([
         { reviewer: COPILOT, at: '2026-07-21T12:20:00Z' },
-        { reviewer: 'a-person', at: '2026-07-21T11:00:00Z' },
+        { reviewer: 'a-person', at: '2026-07-21T11:00:00Z', person: true },
         { reviewer: CODEX, at: '2026-07-21T12:30:00Z' },
       ]),
     );
@@ -184,19 +194,33 @@ describe('readPrStateReading — the rounds asked of each reviewer', () => {
     expect(read.expectedReviewers).toEqual([COPILOT, 'a-person', CODEX]);
   });
 
-  it('asks the history for review-request events alone', () => {
-    const queries: string[] = [];
-    const answer = github({ reviews: [], comments: [] }, OPEN_VIEW);
-    readPrStateReading({
-      target: { number: 7, repo: 'acme/widgets' },
-      execFileSync: (file, args, options) => {
-        queries.push(...args.filter((arg) => arg.includes('timelineItems(')));
-        return answer(file, args, options);
+  it('reads no round from a ready-for-review event: the harvest refuses it', () => {
+    const ready = [{ __typename: 'ReadyForReviewEvent', createdAt: '2026-07-21T11:40:00Z' }];
+    expect(() => reading({ reviews: [], comments: [], requests: ready })).toThrow(
+      /review requests harvest failed/,
+    );
+  });
+
+  it('reads a pending code-owner request of the owner, with nothing else requested, as nothing requested', () => {
+    const owner = { __typename: 'User', login: 'the-owner' };
+    const read = reading(
+      {
+        reviews: [],
+        comments: [],
+        requests: [
+          {
+            __typename: 'ReviewRequestedEvent',
+            createdAt: '2026-07-21T11:40:01Z',
+            requestedReviewer: owner,
+          },
+        ],
+        pending: [{ asCodeOwner: true, requestedReviewer: owner }],
       },
-      patchIdOf: textHasher,
-    });
-    expect(queries).toHaveLength(1);
-    expect(queries[0]).toContain('itemTypes: [REVIEW_REQUESTED_EVENT]');
+      { ...OPEN_VIEW, reviewRequests: [owner] },
+    );
+    expect(read.reviewRequests).toEqual([]);
+    expect(read.roundRequests).toEqual([]);
+    expect(read.expectedReviewers).toEqual([]);
   });
 
   it('fails the reading when the request events cannot be read, never reading no round', () => {

@@ -1,4 +1,5 @@
-import { computeReviewerLegs, hasLanded, isSignedSelfReply } from './reviewer-legs.js';
+import { computeReviewerLegs, hasLanded } from './reviewer-legs.js';
+import { isSignedSelfReply } from './signed-self-reply.js';
 import type { ReviewerLeg } from './reviewer-legs.js';
 import { mostBlockingLeg } from './most-blocking-leg.js';
 import type { BlockingLegVerdict } from './most-blocking-leg.js';
@@ -12,7 +13,7 @@ import {
 } from './completion-evidence.js';
 import type { CompletionRefusal } from './completion-evidence.js';
 import { bindingNote, reviewBinds } from './content-binding.js';
-import { liveRunVerdict } from './live-run-verdict.js';
+import { liveRunVerdict, teamRequestVerdict, unreadRunsVerdict } from './live-run-verdict.js';
 import { liveRunReviewers } from './run-evidence.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
@@ -22,7 +23,8 @@ import { isVendorErrorReview } from './vendor-error-reviews.js';
  * 3–4): per-expected-reviewer legs over BOTH transports of a reviewer's
  * result (the review object and the completion comment), the most-blocking
  * OWED leg, and the settled path: a round whose every leg is settled, with no
- * requested review unfinished and no review run live, is ready at once.
+ * requested review unfinished, no review run live and the review runs read
+ * in full, is ready.
  */
 
 function legLine(leg: ReviewerLeg): string {
@@ -120,11 +122,16 @@ function noReviewVerdict(reading: PrStateReading): PrVerdict {
   };
 }
 
+/** What holds a round with no leg owed: a live review run, then a team's pending request. */
+function heldVerdict(reading: PrStateReading, legs: readonly ReviewerLeg[]): PrVerdict | undefined {
+  return liveRunVerdict(reading, legs) ?? teamRequestVerdict(reading, legs);
+}
+
 /** Resolve the reviewer-leg half of the verdict for an otherwise-green PR. */
 export function reviewerLegVerdict(reading: PrStateReading): PrVerdict {
   if (reading.expectedReviewers.length === 0) {
     // A run in flight before anyone has reviewed is the first review in progress.
-    return liveRunVerdict(reading, []) ?? noReviewVerdict(reading);
+    return heldVerdict(reading, []) ?? noReviewVerdict(reading);
   }
   const legs = computeReviewerLegs({
     headRefOid: reading.headRefOid,
@@ -146,7 +153,11 @@ export function reviewerLegVerdict(reading: PrStateReading): PrVerdict {
     return unclassifiedVerdict(reading, legs, refusals);
   }
   if (blocking.kind === 'settled') {
-    return liveRunVerdict(reading, legs) ?? settledVerdict({ reading, legs });
+    return (
+      heldVerdict(reading, legs) ??
+      unreadRunsVerdict(reading, legs) ??
+      settledVerdict({ reading, legs })
+    );
   }
   return blockedVerdict({ reading, legs, blocking, refusals });
 }
