@@ -1,0 +1,6 @@
+{
+  "frontier": { "claude": "fable", "codex": "gpt-6.3-astra" },
+  "strong": { "claude": "opus", "codex": "gpt-6.2-sol" },
+  "medium": { "claude": "sonnet", "codex": "gpt-6.1-terra" },
+  "light": { "claude": "haiku", "codex": "gpt-6-luna" }
+}

@@ -893,3 +893,19 @@ owner-ratified text changes on the owner's word).
 2. **Owner-only decisions in an owner-absent pause.** "In an owner-absent pause, owner-only
    decisions go on the record with a push notification, and the blocking card is raised at the
    owner's first message in the Director's session." Attaches to §The routing contract.
+
+## Amendment (2026-12-19) — A coordinator with no file-editing tools starts Implementers as subagents
+
+The owner, 2026-12-19, chose on a decision card to amend this record so that a coordinator may
+start Implementers as subagents. The owner's ruling of 2026-12-14 bounds what those subagents may
+do: "Subagents of a Coordinator are not permitted further subagents, this is so that you and I
+retain visibility of what is happening".
+
+What it adds to clause 1 of the 2026-07-06 amendment: a coordinator role whose tool list grants
+no tool that edits a file, the coordination role template
+(`.agent/sub-agents/templates/coordinator.md`), may start Implementers as subagents (its
+`implementer`, `planner` and `builder`) as well as read-only reviewers, each for one briefed job.
+Its subagents start no agent, so it starts every review they call for. The bar on implementer
+sub-agents stands for a Director that holds file tools, the case clause 1's worked failure
+records. The template keeps the guard that failure called for: it starts no working agent to do
+what a lane's seat owns, and routes a lane to the seat that holds it.
