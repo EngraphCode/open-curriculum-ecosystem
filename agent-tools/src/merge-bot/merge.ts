@@ -53,7 +53,6 @@ export interface MergeExecutionInput {
   /** The bot's app slug: the only author the records door admits (`app/<slug>`). */
   readonly appSlug: string;
   readonly prNumber: number;
-  readonly nowIso: string;
   /** The caller's reason for merging with no review, when it gives one (`merge-no-review.ts`). */
   readonly noReviewReason: string | undefined;
   readonly seams: MergeExecutionSeams;
@@ -182,7 +181,7 @@ async function gateAndMerge(context: {
   const { input, reading, token } = context;
   const fetchImpl = input.seams.fetchImpl ?? realFetch();
   const target = { identity: input.identity, prNumber: input.prNumber };
-  const obstacle = noReviewObstacle(reading, input.nowIso);
+  const obstacle = noReviewObstacle(reading);
   const resolved = await resolveVerdict({
     reading,
     appSlug: input.appSlug,

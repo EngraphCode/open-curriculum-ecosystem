@@ -191,7 +191,7 @@ async function pollUntilActionable(context: {
   // Bounded despite the open loop head: continuing requires poll < maxPolls
   // (enforced by retryLabel), and every other branch returns.
   for (let poll = 1; ; poll += 1) {
-    // ONE clock read per poll, serving both the deadline and the verdict.
+    // ONE clock read per poll, for the deadline.
     const at = nowIso();
     // The parse-time budget counts only SLEEP; this is the wall clock, and it
     // gates the round BEFORE a merge call can be fired inside it — on EVERY
@@ -206,7 +206,6 @@ async function pollUntilActionable(context: {
       identity: context.identity,
       appSlug: context.appSlug,
       prNumber: parsed.prNumber,
-      nowIso: at,
       noReviewReason: context.noReviewReason,
       seams,
     });

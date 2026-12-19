@@ -72,12 +72,13 @@ export interface MergeDecisionInput {
   readonly noReviewReason: string | undefined;
   /**
    * What stands in the way of merging with no review, in words for the
-   * refusal, or undefined when the reading shows no review and none that can
-   * have started unseen (`merge-no-review.ts`, `noReviewObstacle`). The
+   * refusal, or undefined when the reading shows no review and none
+   * requested or under way (`merge-no-review.ts`, `noReviewObstacle`). The
    * verdict's state name cannot say this by itself: `SILENT-WAIT-NO-REVIEWER`
-   * is also what a pull request reads when it HAS reviewers and one of them
-   * owes a round nobody has requested (`pr-watch/most-blocking-leg.ts`), and
-   * a reason must never merge past a review that exists or is on its way.
+   * reads an empty reviewer set, and the set leaves out a review by another
+   * account and a review-run listing not read in full
+   * (`pr-watch/expected-reviewers.ts`, `reviewsByOthers`). A reason never
+   * merges past a review that exists, is requested or is under way.
    */
   readonly noReviewObstacle: string | undefined;
 }

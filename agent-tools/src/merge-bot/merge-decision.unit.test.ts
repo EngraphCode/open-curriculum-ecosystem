@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { PR_VERDICT_STATES, type PrVerdict } from '../pr-watch/state-types.js';
-import { decideMergeAction, verdictAwaitsSettlement } from './merge-decision.js';
+import { PR_VERDICT_STATES, type PrStateReading, type PrVerdict } from '../pr-watch/state-types.js';
+import { computePrVerdict } from '../pr-watch/states.js';
+import {
+  decideMergeAction,
+  type MergeDecision,
+  verdictAwaitsSettlement,
+} from './merge-decision.js';
+import { noReviewObstacle } from './merge-no-review.js';
+import { settledReading } from './test-helpers/pr-state-reading.js';
 
 /**
  * The verdict→action mapping is the heart of `merge-bot merge`: it acts on
@@ -168,6 +175,73 @@ describe('decideMergeAction', () => {
     expect(decision).toMatchObject({ kind: 'refuse', awaitsSettlement: false });
     expect(JSON.stringify(decision)).toContain('merge commits');
     expect(JSON.stringify(decision)).not.toContain('squash instead');
+  });
+});
+
+/** The door's decision on a reading, with the caller's reason for no review given. */
+function decideWithReason(reading: PrStateReading): {
+  readonly verdict: PrVerdict['state'];
+  readonly decision: MergeDecision;
+} {
+  const verdict = computePrVerdict(reading);
+  return {
+    verdict: verdict.state,
+    decision: decideMergeAction({
+      verdict,
+      allowMergeCommit: true,
+      noReviewReason: 'Records only: one date in one plan.',
+      noReviewObstacle: noReviewObstacle(reading),
+    }),
+  };
+}
+
+describe('no merge while a requested review is unfinished', () => {
+  it('refuses while a round asked of a bot is unanswered', () => {
+    const outcome = decideWithReason(
+      settledReading({
+        author: 'a-person',
+        expectedReviewers: ['chatgpt-codex-connector'],
+        reviews: [],
+        roundRequests: [{ reviewer: 'chatgpt-codex-connector', at: '2026-08-06T08:30:00Z' }],
+      }),
+    );
+
+    expect(outcome.verdict).toBe('WAITING-REVIEW-REQUESTED');
+    expect(outcome.decision).toMatchObject({ kind: 'refuse', awaitsSettlement: true });
+  });
+
+  it('refuses while a review requested of a person is unfinished', () => {
+    const outcome = decideWithReason(
+      settledReading({
+        author: 'a-person',
+        expectedReviewers: ['a-colleague'],
+        reviews: [],
+        reviewRequests: ['a-colleague'],
+      }),
+    );
+
+    expect(outcome.verdict).toBe('WAITING-REVIEW-REQUESTED');
+    expect(outcome.decision).toMatchObject({ kind: 'refuse', awaitsSettlement: true });
+  });
+
+  it('refuses while a review run is live', () => {
+    const outcome = decideWithReason(
+      settledReading({
+        author: 'a-person',
+        expectedReviewers: [],
+        reviews: [],
+        reviewRuns: {
+          kind: 'read',
+          runs: [
+            { id: 'r1', name: 'review', createdAt: '2026-08-06T08:59:00Z', completedAt: null },
+          ],
+        },
+      }),
+    );
+
+    expect(outcome.verdict).toBe('WAITING-REVIEW-RUN-LIVE');
+    expect(outcome.decision).toMatchObject({ kind: 'refuse', awaitsSettlement: true });
+    expect(JSON.stringify(outcome.decision)).toContain('cannot stand in for a review');
   });
 });
 

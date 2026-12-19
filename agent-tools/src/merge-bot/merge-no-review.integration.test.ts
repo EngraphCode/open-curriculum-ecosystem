@@ -12,14 +12,26 @@ import { failureMessage } from './test-helpers/result-failure.js';
  * the pull request BEFORE the merge call, a failed post stops the merge,
  * the merged outcome says the merge had no review, and a pull request that
  * has a review is merged as reviewed with nothing posted. The reason stands
- * in only where the reading shows no review and none that can have started
- * unseen, and a refusal says what stood in the way.
+ * in only where the pull request shows no review and none requested or under
+ * way, and a refusal says what stood in the way.
  */
 
 const REASON = 'Records only: one date in one plan.';
 
-/** A time before the injected clock (2026-08-06T09:00:00Z). */
-const BEFORE_NOW = '2026-08-06T08:30:00Z';
+/** When a review, a request or a summary in these readings was posted. */
+const POSTED_AT = '2026-08-06T08:30:00Z';
+
+const COPILOT = 'copilot-pull-request-reviewer';
+const CODEX = 'chatgpt-codex-connector';
+
+/** Codex's summary comment whose Code Review row reads running. */
+const CODEX_ROW_RUNNING = {
+  id: 'IC_summary',
+  author: CODEX,
+  reportedAt: POSTED_AT,
+  precondition: 'names a code review still running',
+  quote: '📝 **Code Review** | **Running** | `abc123d`',
+} as const;
 
 /** Green on everything, reviewed by nobody, nobody asked. */
 const unreviewed = (): ReturnType<typeof settledReading> =>
@@ -305,7 +317,7 @@ describe('runMergeExecution, a merge with no review', () => {
     'refuses when the reviewer set is empty and the pull request still carries $what',
     async ({ author, state, body }) => {
       const github = recordingFetch();
-      const review = { author, state, body, commitOid: 'c0ffee', submittedAt: BEFORE_NOW };
+      const review = { author, state, body, commitOid: 'c0ffee', submittedAt: POSTED_AT };
       const reading = settledReading({
         author: 'a-person',
         expectedReviewers: [],
@@ -330,7 +342,7 @@ describe('runMergeExecution, a merge with no review', () => {
       state: 'COMMENTED',
       body: 'Code review skipped: your organization has no extra usage available.',
       commitOid: 'c0ffee',
-      submittedAt: BEFORE_NOW,
+      submittedAt: POSTED_AT,
     };
     const reading = settledReading({
       author: 'a-person',
@@ -345,43 +357,11 @@ describe('runMergeExecution, a merge with no review', () => {
     expect(outcome).toMatchObject({ ok: true, value: { kind: 'merged' } });
   });
 
-  it('refuses within one quiet window of the checks going green', async () => {
-    const github = recordingFetch();
-    const reading = settledReading({
-      author: 'a-person',
-      expectedReviewers: [],
-      reviews: [],
-      checksGreenAt: '2026-08-06T08:59:30Z',
-    });
-
-    const outcome = await runMergeExecution(
-      makeInput(reading, github.fetchImpl, { noReviewReason: REASON }),
-    );
-
-    expect(JSON.stringify(outcome)).toContain('went green at 2026-08-06T08:59:30Z');
-    expect(github.lines).not.toContain(MERGE);
-  });
-
-  it('holds when a cue’s time cannot be read', async () => {
-    const github = recordingFetch();
-    const reading = settledReading({
-      author: 'a-person',
-      expectedReviewers: [],
-      reviews: [],
-      checksGreenAt: 'not-a-time',
-    });
-
-    await runMergeExecution(makeInput(reading, github.fetchImpl, { noReviewReason: REASON }));
-
-    expect(github.lines).not.toContain(MERGE);
-  });
-
   it('says why the reason cannot stand in when a reviewer exists', async () => {
     const github = recordingFetch();
     const reading = settledReading({
       author: 'a-person',
       expectedReviewers: ['copilot-pull-request-reviewer', 'claude'],
-      checksGreenAt: '2026-08-06T08:58:00Z',
     });
 
     const outcome = await runMergeExecution(
@@ -391,6 +371,84 @@ describe('runMergeExecution, a merge with no review', () => {
     expect(JSON.stringify(outcome)).toContain('cannot stand in for a review');
     expect(JSON.stringify(outcome)).toContain('copilot-pull-request-reviewer, claude');
   });
+
+  it('merges at once when nothing is requested and nothing is under way', async () => {
+    const github = recordingFetch();
+
+    const outcome = await runMergeExecution(
+      makeInput(unreviewed(), github.fetchImpl, { noReviewReason: REASON }),
+    );
+
+    expect(outcome).toMatchObject({ ok: true, value: { kind: 'merged' } });
+    expect(github.lines.indexOf(COMMENT)).toBeLessThan(github.lines.indexOf(MERGE));
+  });
+
+  it.each([
+    {
+      holds: 'a review requested of a person is unfinished',
+      reading: settledReading({
+        author: 'a-person',
+        expectedReviewers: ['a-colleague'],
+        reviews: [],
+        reviewRequests: ['a-colleague'],
+      }),
+      verdict: 'WAITING-REVIEW-REQUESTED',
+      names: 'a-colleague',
+    },
+    {
+      holds: 'a round asked of Codex is unanswered',
+      reading: settledReading({
+        author: 'a-person',
+        expectedReviewers: [CODEX],
+        reviews: [],
+        roundRequests: [{ reviewer: CODEX, at: POSTED_AT }],
+      }),
+      verdict: 'WAITING-REVIEW-REQUESTED',
+      names: CODEX,
+    },
+    {
+      holds: 'Copilot’s review check is running on the tip',
+      reading: settledReading({
+        author: 'a-person',
+        expectedReviewers: [],
+        reviews: [],
+        namedChecks: [
+          { name: 'lint', bucket: 'passed', completedAt: POSTED_AT },
+          { name: COPILOT, bucket: 'pending', completedAt: null },
+        ],
+        checks: { total: 2, passed: 1, failed: 0, pending: 1 },
+        checksGreenAt: null,
+      }),
+      verdict: 'CHECKS-RUNNING',
+      names: COPILOT,
+    },
+    {
+      holds: 'Codex’s summary row reads running',
+      reading: settledReading({
+        author: 'a-person',
+        expectedReviewers: [CODEX],
+        reviews: [],
+        completionComments: { reviews: [], refused: [CODEX_ROW_RUNNING], notices: [] },
+      }),
+      verdict: 'WAITING-REVIEW-RUN-LIVE',
+      names: CODEX,
+    },
+  ])(
+    'refuses with a reason given while $holds, and names that reviewer',
+    async ({ reading, verdict, names }) => {
+      const github = recordingFetch();
+
+      const outcome = await runMergeExecution(
+        makeInput(reading, github.fetchImpl, { noReviewReason: REASON }),
+      );
+
+      expect(refusedOn(outcome)).toBe(verdict);
+      expect(JSON.stringify(outcome)).toContain('cannot stand in for a review');
+      expect(JSON.stringify(outcome)).toContain(names);
+      expect(github.lines).not.toContain(COMMENT);
+      expect(github.lines).not.toContain(MERGE);
+    },
+  );
 
   it('merges a reviewed pull request as reviewed, posting nothing, when a reason is also given', async () => {
     const github = recordingFetch();

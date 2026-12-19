@@ -70,12 +70,6 @@ export interface ComputeReviewerLegsInput extends BindingHead {
   readonly notices: readonly NoticeTime[];
 }
 
-/**
- * Ten minutes: how long `merge-bot merge --no-review-reason-file` holds after
- * a pull request is marked ready or its checks go green (`merge-no-review.ts`).
- */
-export const QUIET_WINDOW_MS = 10 * 60 * 1000;
-
 // A PENDING (draft, unsubmitted) review has not landed: it must neither
 // satisfy a leg nor act as a skip marker.
 export function hasLanded(review: HarvestedReview): boolean {

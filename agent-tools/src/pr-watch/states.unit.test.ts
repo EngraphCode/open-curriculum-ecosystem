@@ -325,6 +325,29 @@ describe('computePrVerdict — run liveness per reviewer', () => {
     expect(verdict.state).toBe('WAITING-REVIEW-RUN-LIVE');
   });
 
+  it('WAITING-REVIEW-RUN-LIVE while Codex’s summary row reads running with no round asked of it', () => {
+    const verdict = computePrVerdict(
+      settledReading({
+        expectedReviewers: [COPILOT, CODEX],
+        completionComments: {
+          reviews: [],
+          refused: [
+            {
+              id: 'IC_summary',
+              author: CODEX,
+              reportedAt: '2026-07-21T12:06:30Z',
+              precondition: 'names a code review still running',
+              quote: '📝 **Code Review** | **Running** | `aaaaaaa`',
+            },
+          ],
+          notices: [],
+        },
+      }),
+    );
+    expect(verdict.state).toBe('WAITING-REVIEW-RUN-LIVE');
+    expect(verdict.evidence).toContain(`a review run of ${CODEX} is live`);
+  });
+
   it('SETTLED-NO-REVIEW once Copilot’s check completed after the request with no review of the tip', () => {
     const verdict = computePrVerdict(
       settledReading({
