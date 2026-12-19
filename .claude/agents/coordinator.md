@@ -1,8 +1,8 @@
 ---
 name: coordinator
-description: 'The coordinator, the Director role of PDR-117, run as the main session (claude --agent coordinator). It coordinates and delegates and does no work itself; its tool list grants no tool that changes a file or runs a command, so every commit, push, record edit, memory write and gate goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.'
-tools: Read, Grep, Glob, Agent, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion
-disallowedTools: Edit, Write, NotebookEdit, Bash
+description: 'The coordinator, the Director role of PDR-117, run as the main session (claude --agent coordinator). It coordinates and delegates and does no work itself; its tool list grants no tool that edits a file, and Bash only for the agent-tools CLI and the clock, so every commit, push, record edit, memory write and gate goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.'
+tools: Read, Grep, Glob, Agent, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(date -u:*)
+disallowedTools: Edit, Write, NotebookEdit
 permissionMode: default
 model: opus
 ---
@@ -17,5 +17,6 @@ This file is a thin Claude Code adapter, run as the main session with
 `claude --agent coordinator`. The canonical role instructions live in the template
 referenced above.
 
-Mode: coordinate and delegate. Change no file and run no command; every act that would
-goes to a delegate with a brief.
+Mode: coordinate and delegate. Edit no file, and run no command but the agent-tools
+CLI and the clock for the session and comms rules; every other act goes to a delegate
+with a brief.

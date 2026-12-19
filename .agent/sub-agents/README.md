@@ -108,7 +108,7 @@ triggers and paths), carry the invocation policy:
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of PDR-117,
   run as the main session with `claude --agent coordinator`, its tool list granting no tool that
-  changes a file or runs a command), and the delegates it starts, each only with a brief, for one
+  edits a file, and Bash only for the agent-tools CLI and the clock), and the delegates it starts, each only with a brief, for one
   job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
@@ -148,6 +148,6 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
-- [ ] A coordination role (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that changes a file or runs a command, and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
+- [ ] A coordination role (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that edits a file and grants Bash only in its narrow form (the agent-tools CLI and the clock), and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
 - [ ] A role that must not read its template declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Components remain leaf nodes and templates remain the composition layer.
