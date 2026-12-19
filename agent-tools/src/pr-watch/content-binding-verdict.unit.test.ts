@@ -4,7 +4,6 @@ import type { ContentLeg } from './content-binding.js';
 import type { HarvestedReview } from './reviewer-legs.js';
 import { COPILOT, OLD_TIP, TIP } from './state-reading-fixture.js';
 import {
-  AFTER_THE_WINDOW,
   beforeTheSync,
   CODEX,
   completionComment,
@@ -56,8 +55,7 @@ describe('computePrVerdict — reviews bound by content', () => {
     'reads the review as one of an earlier commit, owing nothing on the tip, when %s',
     (_why, content) => {
       const verdict = verdictOf({ reviews: [beforeTheSync], content });
-      // No review binds the tip, so the quiet window runs from checks green.
-      expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
+      expect(verdict.state).toBe('SETTLE-READY');
       expect(legLine(verdict, COPILOT)).toBe(
         `${COPILOT}: UNOWED — not owed on this tip: reviewed an earlier commit of this pull request (${OLD_TIP.slice(0, 9)}) and no round is asked of it since; request a review when one of this tip is wanted`,
       );
@@ -133,8 +131,7 @@ describe('computePrVerdict — reviews bound by content', () => {
       ...beforeTheSync,
       body: 'Review skipped: the spend limit was reached.',
     };
-    // A skip notice anchors no quiet window, so the window runs from checks green.
-    const verdict = verdictOf({ reviews: [marker], content: synced(PATCH) }, AFTER_THE_WINDOW);
+    const verdict = verdictOf({ reviews: [marker], content: synced(PATCH) });
     expect(verdict.state).toBe('QUOTA-SKIPPED');
     expect(namesTheInference(legLine(verdict, COPILOT))).toBe(true);
   });
@@ -177,7 +174,7 @@ describe('computePrVerdict — completion comments bound by content', () => {
     );
   });
 
-  it('never refuses a skip marker bound by content as naming a stale commit, while its leg waits', () => {
+  it('never refuses a skip marker bound by content as naming a stale commit, while its leg is unanswered', () => {
     const marker = completionComment(
       'IC_2',
       '**Reviewed commit:** `bbbbbbbbbb` — unable to review',
@@ -185,7 +182,7 @@ describe('computePrVerdict — completion comments bound by content', () => {
     const bound = verdictWithComment(marker, synced(PATCH));
     expect(
       legLine(bound, CODEX).startsWith(
-        `${CODEX}: OWED — tip-bound skip marker with unevaluable scope`,
+        `${CODEX}: SKIPPED — no substantive review of this tip and none is requested`,
       ),
     ).toBe(true);
     expect(refusalLinesOf(bound, 'IC_2')).toStrictEqual([]);

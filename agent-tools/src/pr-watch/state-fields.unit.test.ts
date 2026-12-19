@@ -16,11 +16,39 @@ describe('parseStateView', () => {
   it('carries per-check verdicts BY NAME (CheckRun name, StatusContext context)', () => {
     const parsed = parseStateView(stateViewFixture());
     expect(parsed.namedChecks).toEqual([
-      { name: 'secret-scan', bucket: 'passed' },
-      { name: 'run-quality-gates', bucket: 'passed' },
-      { name: 'legacy/status', bucket: 'passed' },
+      { name: 'secret-scan', bucket: 'passed', completedAt: '2026-07-21T10:33:35Z' },
+      { name: 'run-quality-gates', bucket: 'passed', completedAt: '2026-07-21T10:41:02Z' },
+      { name: 'legacy/status', bucket: 'passed', completedAt: null },
     ]);
     expect(parsed.checks).toEqual({ total: 3, passed: 3, failed: 0, pending: 0 });
+  });
+
+  it('keeps each check run’s completion time, and none while it is queued or running', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [
+        {
+          __typename: 'CheckRun',
+          name: 'copilot-pull-request-reviewer',
+          status: 'COMPLETED',
+          conclusion: 'SUCCESS',
+          completedAt: '2026-11-13T12:15:36Z',
+        },
+        { __typename: 'CheckRun', name: 'queued', status: 'QUEUED', conclusion: null },
+        {
+          __typename: 'CheckRun',
+          name: 'running',
+          status: 'IN_PROGRESS',
+          conclusion: null,
+          completedAt: '0001-01-01T00:00:00Z',
+        },
+      ],
+    });
+    expect(parsed.namedChecks.map(({ name, completedAt }) => ({ name, completedAt }))).toEqual([
+      { name: 'copilot-pull-request-reviewer', completedAt: '2026-11-13T12:15:36Z' },
+      { name: 'queued', completedAt: null },
+      { name: 'running', completedAt: null },
+    ]);
   });
 
   it('anchors checksGreenAt on the LATEST completion when every green item is anchored, null otherwise', () => {
@@ -58,8 +86,8 @@ describe('parseStateView', () => {
   it('a green item with NO timestamp makes checksGreenAt null — a partial anchor can pre-date the all-green moment (r4 regression)', () => {
     // The default fixture's `legacy/status` context is green with neither
     // completedAt nor startedAt: a max over PRESENT timestamps would anchor
-    // settlement at 10:41:02Z while the unanchored item's green moment is
-    // unknown, letting reviewer timeout/settlement fire off a wrong time.
+    // the green moment at 10:41:02Z while the unanchored item's green moment
+    // is unknown, so a time read from it would be wrong.
     expect(parseStateView(stateViewFixture()).checksGreenAt).toBeNull();
   });
 
@@ -88,8 +116,8 @@ describe('parseStateView', () => {
     ).toBe(true);
   });
 
-  it('keeps the pending request of a bot and sets aside those of a person and a team', () => {
-    // A review in progress is a bot's; a request of a person is not waited for.
+  it("keeps the pending requests of a person and a bot, and sets aside a team's", () => {
+    // A team names no one; a person and a bot each owe the review asked of them.
     const parsed = parseStateView({
       ...stateViewFixture(),
       reviewRequests: [
@@ -98,8 +126,38 @@ describe('parseStateView', () => {
         { __typename: 'Bot', login: 'a-review-bot' },
       ],
     });
-    expect(parsed.reviewRequests).toEqual(['a-review-bot']);
+    expect(parsed.reviewRequests).toEqual(['a-person', 'a-review-bot']);
+    expect(parsed.teamRequests).toEqual(['platform-team']);
   });
+
+  it('reads a pending request naming Copilot under any of its logins as the one Copilot reviewer', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      reviewRequests: [{ __typename: 'Bot', login: 'Copilot' }],
+    });
+    expect(parsed.reviewRequests).toEqual(['copilot-pull-request-reviewer']);
+  });
+
+  it.each(['0001-01-01T00:00:00Z', 'not a time'])(
+    'reads a completed check run whose completion time is %s as having none',
+    (completedAt) => {
+      const parsed = parseStateView({
+        ...stateViewFixture(),
+        statusCheckRollup: [
+          {
+            __typename: 'CheckRun',
+            name: 'copilot-pull-request-reviewer',
+            status: 'COMPLETED',
+            conclusion: 'SUCCESS',
+            completedAt,
+          },
+        ],
+      });
+      expect(parsed.namedChecks).toEqual([
+        { name: 'copilot-pull-request-reviewer', bucket: 'passed', completedAt: null },
+      ]);
+    },
+  );
 
   it('still refuses a request with no identity, of whatever kind', () => {
     expect(() =>
@@ -140,6 +198,24 @@ function reviewsPage(nodes: readonly unknown[]): unknown {
 }
 
 describe('parseReviewsHarvest', () => {
+  it.each(['Copilot', 'copilot-pull-request-reviewer[bot]'])(
+    'reads a review by Copilot as %s as a review by the one Copilot reviewer',
+    (login) => {
+      const [review] = parseReviewsHarvest([
+        reviewsPage([
+          {
+            author: { login },
+            state: 'COMMENTED',
+            body: 'Reviewed.',
+            submittedAt: '2026-07-21T12:00:00Z',
+            commit: { oid: 'f'.repeat(40) },
+          },
+        ]),
+      ]);
+      expect(review?.author).toBe('copilot-pull-request-reviewer');
+    },
+  );
+
   it('flattens all pages and normalises null author/commit/submittedAt', () => {
     const reviews = parseReviewsHarvest([
       reviewsPage([

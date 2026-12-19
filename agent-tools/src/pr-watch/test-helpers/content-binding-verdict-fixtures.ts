@@ -17,9 +17,6 @@ import { computePrVerdict } from '../states.js';
 export const CODEX = 'chatgpt-codex-connector';
 export const PATCH = syntheticPatchId('1');
 export const OTHER_PATCH = syntheticPatchId('f');
-// Checks went green on the sync merge at 12:00Z; the reviews came before it.
-const FIRST_GREEN = '2026-07-21T12:01:00Z';
-
 /** The content leg of a sync: the head carries PATCH, the reviewed commit the given patch. */
 export function synced(reviewedPatch: PatchId): ContentLeg {
   return {
@@ -38,12 +35,9 @@ export const beforeTheSync: HarvestedReview = {
   submittedAt: '2026-07-21T11:30:00Z',
 };
 
-/** One quiet window and more after checks went green on the sync merge. */
-export const AFTER_THE_WINDOW = '2026-07-21T12:11:00Z';
-
-/** The verdict over the settled reading with the given overrides, at first green unless told a later time. */
-export function verdictOf(overrides: Partial<PrStateReading>, now = FIRST_GREEN): PrVerdict {
-  return computePrVerdict(settledReading(overrides), now);
+/** The verdict over the settled reading with the given overrides. */
+export function verdictOf(overrides: Partial<PrStateReading>): PrVerdict {
+  return computePrVerdict(settledReading(overrides));
 }
 
 /** The reviewer's leg line: its state, then its detail. */

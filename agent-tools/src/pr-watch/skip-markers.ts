@@ -2,9 +2,9 @@
  * Skip-marker classification (SKILL: substantive reviews vs SKIPPED markers).
  * A skip phrase alone declares NO REVIEW OCCURRED — such a body must never
  * read SATISFIED. Only a marker whose scope is evaluable (a quota/billing
- * declaration, per the owner ruling 2026-07-21) settles the leg as SKIPPED
- * immediately; an unevaluable marker ("service unavailable") falls through
- * to the checks-green timeout arm instead.
+ * declaration, per the owner ruling 2026-07-21) settles the leg as a quota
+ * skip; an unevaluable marker ("service unavailable") answers a round asked
+ * of its reviewer and satisfies nothing, so the leg reads unanswered.
  *
  * The phrase is looked for outside quotation: a double-quoted span or a
  * code span on one line is a reviewer reporting what was said, so a finding
@@ -24,7 +24,13 @@ const QUOTA_PATTERN = /spend limit|overage|quota/iu;
 // every one: linear over a body of any size (the analyser's S8786 finding).
 const QUOTED_SPAN = /"[^"\n]*"|“[^“”\n]*”|`[^`\n]*`/gu;
 
-function unquoted(body: string): string {
+/**
+ * The body with every double-quoted, curly-quoted and code span on one line
+ * replaced by a space: what the body says outside quotation.
+ *
+ * @param body - The text to read.
+ */
+export function unquoted(body: string): string {
   return body.replaceAll(QUOTED_SPAN, ' ');
 }
 

@@ -13,8 +13,6 @@ import type { PrStateReading } from './state-types.js';
 export const TIP = 'a'.repeat(40);
 export const OLD_TIP = 'b'.repeat(40);
 export const COPILOT = 'copilot-pull-request-reviewer';
-/** A now safely past every fixture timestamp's quiet window. */
-export const LATE_NOW = '2026-07-21T13:00:00Z';
 
 export function settledReading(overrides: Partial<PrStateReading> = {}): PrStateReading {
   return {
@@ -29,14 +27,15 @@ export function settledReading(overrides: Partial<PrStateReading> = {}): PrState
     baseRefName: 'main',
     checks: { total: 3, passed: 3, failed: 0, pending: 0 },
     namedChecks: [
-      { name: 'secret-scan', bucket: 'passed' },
-      { name: 'SonarCloud Code Analysis', bucket: 'passed' },
-      { name: 'CI / static-checks', bucket: 'passed' },
+      { name: 'secret-scan', bucket: 'passed', completedAt: null },
+      { name: 'SonarCloud Code Analysis', bucket: 'passed', completedAt: null },
+      { name: 'CI / static-checks', bucket: 'passed', completedAt: null },
     ],
     checksGreenAt: '2026-07-21T12:00:00Z',
     reviewThreads: { total: 4, unresolved: 0 },
     autoMergeArmed: false,
     reviewRequests: [],
+    teamRequests: [],
     roundRequests: [],
     expectedReviewers: [COPILOT],
     reviews: [

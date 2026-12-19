@@ -1,4 +1,3 @@
-import { QUIET_WINDOW_MS } from '../pr-watch/reviewer-legs.js';
 import { SETTLEMENT_WAIT_STATES } from './merge-decision.js';
 
 /**
@@ -42,8 +41,7 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   notReported list is empty wherever the rules were not read.
   The reviews are read from the pull request, and the command is told
   none: a review in progress is waited for (a running review check, a live
-  agent run, a round asked of a bot reviewer; a request of a person is not
-  waited for), one review of any commit of the pull request must exist (a
+  agent run, a round asked of a bot or a person), one review of any commit of the pull request must exist (a
   skip notice is not a review), and every review thread must be resolved.
   With no review the command refuses and says so. A review is owed where
   the change's complexity justifies one: request one, or, when the change
@@ -51,16 +49,18 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   file's text is posted on the pull request as the record, before the
   merge call; an empty file refuses, and a reason that cannot be posted
   stops the merge. The reason stands in for the missing review ALONE: red
-  checks, open threads, a draft or a review in progress refuse as before.
-  So does anything that shows a review exists or can have started unseen,
-  and a refusal with a reason given says which: a reviewer who owes a
-  round; a review-run listing not read in full; a review by another
-  account, an approval or a change request with an empty body and a
-  comment on a line among them (a notice that no review occurred is not
-  one); and a pull request marked ready, or gone green, within the last
-  ${QUIET_WINDOW_MS / 60_000} minutes, since an automatic reviewer starts on such an event and
-  shows nothing until it reports. Another account's draft and a comment
-  saying a review is under way cannot be seen and do not hold the merge.
+  checks, open threads and a draft refuse with it. So does anything that
+  shows a review exists, is requested or is under way, and a refusal with a
+  reason given says which: a reviewer in the pull request's reviewer set (a
+  bot or a person asked or reviewing); a review requested of a team; a
+  review-run listing not read in full; a review under way (a live agent
+  run, a reviewer's review check queued or running on the tip, a summary
+  whose Code Review row reads running); a review by another account, an
+  approval or a change request with an empty body and a comment on a line
+  among them (a notice that no review occurred is not one). With nothing
+  requested and nothing under way the reason merges. Another
+  account's draft and a comment saying a review is under way cannot be seen
+  and do not hold the merge.
   The text is posted verbatim, so a
   reason containing an @ refuses (an @name notifies a person or asks a
   review bot for a round). A second attempt posts the reason again. A

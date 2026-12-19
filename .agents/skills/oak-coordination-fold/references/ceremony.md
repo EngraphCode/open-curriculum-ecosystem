@@ -73,8 +73,10 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    request does: every reported check green, required by the default
    branch's rules or not; every status context those rules require green by
    name, read from the rules at run time; zero unresolved review threads;
-   MERGEABLE; one review of any commit of the pull request; no review in
-   progress; the quiet window elapsed. A fold that nobody has reviewed is
+   MERGEABLE; one review of any commit of the pull request; no requested
+   review unfinished (the merge boundary's first condition,
+   [`pr-lifecycle`](../../../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)
+   item 5). A fold that nobody has reviewed is
    refused, and the seat requests one review
    ([`pr-lifecycle`](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md)
    Phase 2's review request policy); where the host's configuration reviews

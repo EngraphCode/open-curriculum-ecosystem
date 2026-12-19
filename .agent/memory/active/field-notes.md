@@ -875,7 +875,7 @@ Observations from authoring one delivery node, `start-right-improvement`. One us
   power via the gh cli, we still need to use the merge tools, this just gives us more
   options for e.g. subscribing to a PR".
 - **The same wait was run as a shell loop twice in one session.** After the owner's
-  correction the seat ran `merge-bot merge` in the foreground through a quiet window and
+  correction the seat ran `merge-bot merge` in the foreground while it polled and
   met its poll budget. The third wait went under a Monitor and merged. The correction was
   recorded and still not applied at the next instance of the same act; the act is
   "anything that polls", not "the watch".
@@ -1209,8 +1209,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
   owner his approval had been dismissed, which was true (dismissed at 16:23:59Z), and that it
   needed renewing, which was wrong: the ruleset
-  required no approval and no code-owner review for that path, and the holds were the open
-  Copilot thread and merge-bot's quiet window. Read the ruleset's requirement for the changed
+  required no approval and no code-owner review for that path, and the hold was the open
+  Copilot thread. Read the ruleset's requirement for the changed
   path before saying what blocks (the owner's "check the reason, always").
 - **1225: Copilot's thread was right.** The record claimed the merge tool does not read review
   activity; `merge-no-review.ts` and `live-run-verdict.ts` show it does. A defect claim is

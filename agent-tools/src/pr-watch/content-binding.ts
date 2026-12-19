@@ -84,9 +84,10 @@ const UNBOUND: Binding = { kind: 'unbound' };
 /**
  * How a review binds a head. An empty commit oid never binds: the full
  * harvest keeps historical reviews, and a wildcard would let an old review
- * without a commit satisfy every later push. The conservative wait this
- * creates is bounded by the checks-green timeout leg. Why a review is
- * unbound is in the content leg itself, which the reading carries.
+ * without a commit satisfy every later push; such a review answers a round
+ * asked of its reviewer, so the leg reads unanswered and a review is asked
+ * again. Why a review is unbound is in the content leg itself, which the
+ * reading carries.
  *
  * @param review - the review, by the commit it names
  * @param headRefOid - the pull request's head commit

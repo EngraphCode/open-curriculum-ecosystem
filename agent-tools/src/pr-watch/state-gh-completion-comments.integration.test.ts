@@ -108,6 +108,7 @@ function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => s
     ['commits(', () => commitsPages(surfaces.commitPages)],
     ['reviews(', () => emptyPage('reviews')],
     ['timelineItems(', () => emptyPage('timelineItems')],
+    ['reviewRequests(', () => emptyPage('reviewRequests')],
   ];
 }
 
@@ -237,7 +238,11 @@ describe('readPrStateReading — the completion-comment transport', () => {
       target: { number: 461 },
       ...ghSeam,
       execFileSync: executor(
-        { ...WITH_TIP, comments: [{ ...CODEX_CLEAN_COMMENT, author: { login: 'a-person' } }] },
+        {
+          ...WITH_TIP,
+          comments: [{ ...CODEX_CLEAN_COMMENT, author: { login: 'a-person' } }],
+          reviewRequests: [],
+        },
         [],
       ),
     });

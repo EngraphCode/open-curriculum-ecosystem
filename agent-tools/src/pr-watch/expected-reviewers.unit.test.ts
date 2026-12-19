@@ -3,11 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { expectedReviewersOf, reviewsByOthers } from './expected-reviewers.js';
 import { CODEX_CONNECTOR_LOGIN } from './logins.js';
 import type { HarvestedReview } from './reviewer-legs.js';
-import type { RoundRequest } from './round-requests.js';
 
 /**
- * The reviewers a pull request shows, over literal inputs: the bots a round
- * is asked of, and the authors of landed reviews that say a review occurred.
+ * The reviewers a pull request shows, over literal inputs: the bots and
+ * people a review is asked of, and the authors of landed reviews that say a review occurred.
  * Nothing declares the set. Beside it, every review that is someone else's
  * word on the pull request, which the set is narrower than.
  */
@@ -70,21 +69,18 @@ describe('expectedReviewersOf', () => {
     ).toEqual([COPILOT]);
   });
 
-  it('leaves out the Codex connector when its only round is the one a ready-for-review event implies', () => {
-    // On an estate without the connector that round is never answered.
-    const implied: RoundRequest = {
-      reviewer: CODEX_CONNECTOR_LOGIN,
-      at: '2026-07-21T11:45:00Z',
-      implied: true,
-    };
-    expect(expectedReviewersOf({ ...NONE, rounds: [implied], reviews: [] })).toEqual([]);
+  it('reads a person asked for a review that has not answered as a reviewer, as a bot is', () => {
     expect(
       expectedReviewersOf({
         ...NONE,
-        rounds: [implied, { reviewer: CODEX_CONNECTOR_LOGIN, at: '2026-07-21T11:50:00Z' }],
+        pending: ['a-person'],
+        rounds: [
+          { reviewer: 'a-person', at: '2026-07-21T11:40:00Z' },
+          { reviewer: 'second-person', at: '2026-07-21T11:41:00Z' },
+        ],
         reviews: [],
       }),
-    ).toEqual([CODEX_CONNECTOR_LOGIN]);
+    ).toEqual(['a-person', 'second-person']);
   });
 
   it('reads a connector that has commented on the pull request as a reviewer: its comment is how it reports', () => {

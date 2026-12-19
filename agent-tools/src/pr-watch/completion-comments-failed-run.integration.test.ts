@@ -4,6 +4,7 @@ import { readCompletionComments } from './completion-comments.js';
 import type { CompletionComment } from './completion-comments.js';
 import { NO_CONTENT } from './content-binding.js';
 import { computeReviewerLegs } from './reviewer-legs.js';
+import type { RoundRequest } from './round-requests.js';
 import { COPILOT, settledReading } from './state-reading-fixture.js';
 import { computePrVerdict } from './states.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
@@ -79,9 +80,10 @@ const COPILOT_REVIEW = {
   commitOid: HEAD,
   submittedAt: '2026-10-27T15:00:13Z',
 };
-const CHECKS_GREEN_AT = '2026-10-27T15:10:00Z';
-const INSIDE_THE_WINDOW = '2026-10-27T15:15:00Z';
-const AFTER_THE_WINDOW = '2026-10-27T16:00:00Z';
+/** A `@codex review` round asked at a time, as the comments harvest reads it. */
+function askedAt(at: string): readonly RoundRequest[] {
+  return [{ reviewer: CODEX, at }];
+}
 
 const reading = readCompletionComments({
   comments: [SUMMARY, NOTICE],
@@ -89,29 +91,28 @@ const reading = readCompletionComments({
   reviewers: [COPILOT, CODEX],
 });
 
-function legsAt(now: string) {
+function legsAsked(roundRequests: readonly RoundRequest[]) {
   return computeReviewerLegs({
     headRefOid: HEAD,
     content: NO_CONTENT,
     expectedReviewers: [CODEX],
     reviews: reading.reviews,
     reviewRequests: [],
-    roundRequests: [],
-    checksGreenAt: CHECKS_GREEN_AT,
-    now,
+    roundRequests,
+    namedChecks: [],
+    notices: reading.notices,
   });
 }
 
-function verdictAt(now: string) {
+function verdictAsked(roundRequests: readonly RoundRequest[]) {
   return computePrVerdict(
     settledReading({
       headRefOid: HEAD,
       expectedReviewers: [COPILOT, CODEX],
       reviews: [COPILOT_REVIEW],
       completionComments: reading,
-      checksGreenAt: CHECKS_GREEN_AT,
+      roundRequests,
     }),
-    now,
   );
 }
 
@@ -151,34 +152,46 @@ describe('the reader over the failed run', () => {
 });
 
 describe('the Codex leg over the failed run alone', () => {
-  it('is OWED inside the checks-green window, counting the error review it ignored', () => {
-    expect(legsAt(INSIDE_THE_WINDOW)).toStrictEqual([
+  it('reads unanswered when no round is asked of Codex, counting the error review it ignored', () => {
+    expect(legsAsked([])).toStrictEqual([
       {
         reviewer: CODEX,
-        state: 'OWED',
-        detail: `no substantive review binds the current tip${ERROR_NOTE}`,
+        state: 'SKIPPED',
+        skipReason: 'unanswered',
+        detail: `no substantive review of this tip and none is requested; request a review${ERROR_NOTE}`,
       },
     ]);
   });
 
-  it('is SKIPPED by the timeout arm once the window elapses, never SATISFIED', () => {
-    expect(legsAt(AFTER_THE_WINDOW)).toStrictEqual([
+  it('reads unanswered when the failed row landed after the round asked: the failed run ends it', () => {
+    expect(legsAsked(askedAt('2026-10-27T15:05:00Z'))).toStrictEqual([
       {
         reviewer: CODEX,
         state: 'SKIPPED',
-        skipReason: 'timeout',
-        detail: `timeout: no substantive tip-bound review one quiet window after checks green (${CHECKS_GREEN_AT})${ERROR_NOTE}`,
+        skipReason: 'unanswered',
+        detail: `the review requested ended with no substantive review of this tip; request a review again${ERROR_NOTE}`,
       },
     ]);
+  });
+
+  it('reads unanswered when only the usage notice landed after the round asked: the notice ends it', () => {
+    expect(legsAsked(askedAt('2026-10-27T15:05:58Z'))[0]).toMatchObject({
+      state: 'SKIPPED',
+      skipReason: 'unanswered',
+    });
+  });
+
+  it('is OWED while a round asked after the failed row and the notice is unfinished', () => {
+    expect(legsAsked(askedAt('2026-10-27T15:07:00Z'))[0]?.state).toBe('OWED');
   });
 });
 
 describe('the verdict over the failed run and the notice', () => {
-  it('waits on the Codex leg inside the window, printing the failed run and the notice beside the blocking leg', () => {
-    const verdict = verdictAt(INSIDE_THE_WINDOW);
+  it('waits on a round asked of Codex after its failed run, printing the failed run and the notice beside the blocking leg', () => {
+    const verdict = verdictAsked(askedAt('2026-10-27T15:07:00Z'));
 
-    expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
-    expect(verdict.evidence).toContain(`most blocking reviewer leg: ${CODEX}`);
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
+    expect(verdict.evidence).toContain(`a review requested of ${CODEX} is unfinished`);
     expect(verdict.evidence).toContain(
       `${CODEX}: completion comment ${SUMMARY.id} at ${FAILED_AT} read as the vendor's failed run on the tip; "${FAILED_QUOTE}" (transport: completion-comment)`,
     );
@@ -187,13 +200,13 @@ describe('the verdict over the failed run and the notice', () => {
     );
   });
 
-  it('settles NO-REVIEW after the window, never UNCLASSIFIED-EVIDENCE: the failed run is the vendor’s answer', () => {
-    const verdict = verdictAt(AFTER_THE_WINDOW);
+  it('settles NO-REVIEW once the failed run ended the round, never UNCLASSIFIED-EVIDENCE: the failed run is the vendor’s answer', () => {
+    const verdict = verdictAsked(askedAt('2026-10-27T15:05:00Z'));
 
     expect(verdict.state).toBe('SETTLED-NO-REVIEW');
     expect(verdict.evidence.join('\n')).not.toContain('refused');
     expect(verdict.evidence).toContain(
-      `${CODEX}: SKIPPED — timeout: no substantive tip-bound review one quiet window after checks green (${CHECKS_GREEN_AT})${ERROR_NOTE}`,
+      `${CODEX}: SKIPPED — the review requested ended with no substantive review of this tip; request a review again${ERROR_NOTE}`,
     );
     expect(verdict.evidence.join('\n')).toContain(
       `${CODEX}: vendor notice at 2026-10-27T15:06:00Z`,

@@ -17,4 +17,4 @@ export function readingEvidence(reading: PrStateReading): string[] {
 }
 
 /** The first line of a SETTLE-READY verdict. */
-export const SETTLED_LEAD = 'every expected reviewer leg settled; quiet window elapsed';
+export const SETTLED_LEAD = 'every expected reviewer leg settled; no requested review unfinished';
