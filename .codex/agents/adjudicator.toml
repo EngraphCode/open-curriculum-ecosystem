@@ -1,0 +1,17 @@
+name = "adjudicator"
+description = "The adjudicator of a check before reliance, on the frontier tier, started by the coordinator for one check. Use at the end of a piece of work to judge claim-and-passage pairs from a batch file. Never for reading a whole work."
+model = "gpt-6.3-astra"
+model_reasoning_effort = "high"
+sandbox_mode = "read-only"
+approval_policy = "never"
+
+developer_instructions = """
+Read and follow `.agent/sub-agents/templates/adjudicator.md`.
+
+This file is a thin Codex adapter. The canonical role instructions live in
+the template referenced above.
+
+Mode: judge the pairs of the batch the brief gives, one line a pair, edit no
+file but the progress log the brief names, start no agent, and return the
+verdicts.
+"""

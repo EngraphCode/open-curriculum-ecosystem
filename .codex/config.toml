@@ -29,6 +29,10 @@ default_tools_approval_mode = "writes"
 description = "Accessibility specialist for both read-only review and active-workflow planning around WCAG 2.2 AA, WAI-ARIA, keyboard interaction, colour contrast, and focus management in UI-shipping workspaces."
 config_file = "agents/accessibility-expert.toml"
 
+[agents."adjudicator"]
+description = "The adjudicator of a check before reliance, on the frontier tier, started by the coordinator for one check. Use at the end of a piece of work to judge claim-and-passage pairs from a batch file. Never for reading a whole work."
+config_file = "agents/adjudicator.toml"
+
 [agents."architecture-expert-barney"]
 description = "Simplification-first architecture reviewer — boundary and dependency mapping."
 config_file = "agents/architecture-expert-barney.toml"
@@ -48,6 +52,10 @@ config_file = "agents/architecture-expert-wilma.toml"
 [agents."assumptions-expert"]
 description = "Meta-level plan specialist for both read-only review and active-workflow planning support, focused on proportionality, assumption validity, and blocking legitimacy."
 config_file = "agents/assumptions-expert.toml"
+
+[agents."builder"]
+description = "An Implementer (PDR-117) on the strong tier that builds exploratory code, started by the coordinator for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer."
+config_file = "agents/builder.toml"
 
 [agents."clerk-expert"]
 description = "Clerk specialist for both read-only review and active-workflow planning around middleware, token verification, OAuth proxy, PRM, @clerk/mcp-tools, and Clerk SDK usage."
@@ -105,6 +113,10 @@ config_file = "agents/elasticsearch-expert.toml"
 description = "Ground truth query designer for semantic search evaluation."
 config_file = "agents/ground-truth-designer.toml"
 
+[agents."implementer"]
+description = "An Implementer (PDR-117) on the strong tier, started by the coordinator for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator."
+config_file = "agents/implementer.toml"
+
 [agents."mcp-expert"]
 description = "MCP protocol specification and implementation expert for both read-only review and active-workflow planning."
 config_file = "agents/mcp-expert.toml"
@@ -112,6 +124,10 @@ config_file = "agents/mcp-expert.toml"
 [agents."onboarding-expert"]
 description = "Onboarding documentation quality reviewer."
 config_file = "agents/onboarding-expert.toml"
+
+[agents."planner"]
+description = "An Implementer (PDR-117) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, leaves them uncommitted, and hands back the worktree's path and the files it wrote; the coordinator organises the commit, push and pull request. Use when the coordinator gives a planning job to an agent rather than doing it itself. Not for volume reading, records work, commits or pull requests, which go to implementer."
+config_file = "agents/planner.toml"
 
 [agents."prose-expert"]
 description = "Prose craft and Oak editorial-voice reviewer for universal writing clarity and scoped outward-copy voice."
