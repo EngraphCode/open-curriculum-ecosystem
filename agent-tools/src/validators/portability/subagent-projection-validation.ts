@@ -14,10 +14,12 @@
  * unreadable template or surface entry, a templates directory that is absent, unreadable or
  * empty, a regular file there that is not a template, a symlink or special entry on any
  * surface, a name two declarations render, a pointer tail with a backtick, a declared value
- * the Codex form cannot carry verbatim, a registry with no file (there is no head to keep) and
- * a foreign line in the registry's tail. The two adapter directories and the registry's
- * tail are wholly generated outputs, so a regular file on the directories that no
- * declaration renders is stale and `--fix` removes it, and the tail is rewritten whole.
+ * the Codex form cannot carry verbatim, a registry with no file (there is no head to keep),
+ * a foreign line in the registry's tail, and a capability map (`capabilities.json`, which
+ * gives a declared capability tier its model on each platform) absent, unreadable or
+ * invalid. The two adapter directories and the registry's tail are wholly generated
+ * outputs, so a regular file on the directories that no declaration renders is stale and
+ * `--fix` removes it, and the tail is rewritten whole.
  * Every read is LF-normalised by the port and the rendered adapters are LF.
  *
  * @packageDocumentation
@@ -27,6 +29,11 @@ import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import {
+  CAPABILITIES_PATH,
+  parseCapabilities,
+  type CapabilityModels,
+} from '../../subagent-declarations/capabilities.js';
 import { readSubagentDeclaration } from '../../subagent-declarations/read-subagent-declaration.js';
 import {
   CODEX_REGISTRY_PATH,
@@ -71,11 +78,19 @@ export async function validateSubagentProjections(
   if (canonical.issues.length > 0) {
     return { issues: canonical.issues, templateCount, written: [], removed: [] };
   }
+  const capabilities = await readCapabilities(projectionFs);
+  if (!capabilities.ok) {
+    return { issues: [capabilities.error], templateCount, written: [], removed: [] };
+  }
   const surfaces = await readSurfaces(projectionFs);
   if (!surfaces.ok) {
     return { issues: [surfaces.error], templateCount, written: [], removed: [] };
   }
-  const expected = renderExpected(canonical.declarations, surfaces.value.registryHead);
+  const expected = renderExpected(
+    canonical.declarations,
+    capabilities.value,
+    surfaces.value.registryHead,
+  );
   if (!expected.ok) {
     return { issues: [expected.error], templateCount, written: [], removed: [] };
   }
@@ -94,9 +109,10 @@ export async function validateSubagentProjections(
 /** The adapters and the registry the declarations render, the registry after its kept head. */
 function renderExpected(
   declarations: readonly SubagentDeclaration[],
+  capabilities: CapabilityModels,
   registryHead: string,
 ): Result<readonly Projection[], string> {
-  const adapters = renderSubagentAdapters(declarations);
+  const adapters = renderSubagentAdapters(declarations, capabilities);
   if (!adapters.ok) {
     return adapters;
   }
@@ -159,6 +175,24 @@ async function readOneDeclaration(
     );
   }
   return ok(head.value.declaration);
+}
+
+/** The capability map: present, read and parsed, or the refusal naming it. */
+async function readCapabilities(
+  projectionFs: RuleProjectionFs,
+): Promise<Result<CapabilityModels, string>> {
+  const read = await projectionFs.readEntry(CAPABILITIES_PATH);
+  if (read.kind === 'absent') {
+    return err(
+      `${CAPABILITIES_PATH}: no capability map, so no capability renders a model; ${REFUSING}`,
+    );
+  }
+  const text = textOf(CAPABILITIES_PATH, read, SUBAGENT_SUBJECT);
+  if (!text.ok) {
+    return text;
+  }
+  const parsed = parseCapabilities(text.value);
+  return parsed.ok ? parsed : err(`${parsed.error}; ${REFUSING}`);
 }
 
 /** What the surfaces hold: every adapter file and the registry, and the registry's kept head. */

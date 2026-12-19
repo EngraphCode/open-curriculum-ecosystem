@@ -54,6 +54,63 @@ describe('parseSubagentDeclaration', () => {
     });
   });
 
+  it('reads a capability tier on a role and on a variant', () => {
+    expect(
+      parseSubagentDeclaration('alpha', { description: 'Alpha.', capability: 'strong' }),
+    ).toStrictEqual({
+      ok: true,
+      value: { kind: 'role', name: 'alpha', description: 'Alpha.', capability: 'strong' },
+    });
+    const variant = {
+      name: 'cricket-high',
+      platforms: ['claude'],
+      description: 'High.',
+      capability: 'light',
+    };
+    expect(parseSubagentDeclaration('cricket', { variants: [variant] })).toStrictEqual({
+      ok: true,
+      value: { kind: 'fan-out', name: 'cricket', variants: [variant] },
+    });
+  });
+
+  it('refuses a capability outside the four tiers, naming the path', () => {
+    expect(
+      unwrapErr(parseSubagentDeclaration('alpha', { description: 'Alpha.', capability: 'best' })),
+    ).toMatch(/^alpha: capability: /u);
+  });
+
+  it('refuses a capability beside a platform model, on a role and on a variant, naming the model', () => {
+    const both =
+      'names a capability, which sets the model on every platform (.agent/sub-agents/capabilities.json), and a platform model; declare one or the other';
+    expect(
+      parseSubagentDeclaration('alpha', {
+        description: 'Alpha.',
+        capability: 'strong',
+        claude: { model: 'opus' },
+      }),
+    ).toStrictEqual({ ok: false, error: `alpha: claude.model: ${both}` });
+    expect(
+      parseSubagentDeclaration('alpha', {
+        description: 'Alpha.',
+        capability: 'strong',
+        codex: { model: 'gpt-x' },
+      }),
+    ).toStrictEqual({ ok: false, error: `alpha: codex.model: ${both}` });
+    expect(
+      parseSubagentDeclaration('cricket', {
+        variants: [
+          {
+            name: 'cricket-high',
+            platforms: ['claude'],
+            description: 'High.',
+            capability: 'medium',
+            claude: { model: 'sonnet' },
+          },
+        ],
+      }),
+    ).toStrictEqual({ ok: false, error: `cricket: variants.0.claude.model: ${both}` });
+  });
+
   it('refuses a key outside the shape, naming the template and the path', () => {
     expect(
       parseSubagentDeclaration('alpha', { description: 'Alpha.', claude: { colour: 'purple' } }),

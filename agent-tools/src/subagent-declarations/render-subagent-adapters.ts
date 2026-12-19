@@ -36,6 +36,7 @@ import {
   type SubagentSurface,
 } from './adapter-spec.js';
 import { CLAUDE_DEFAULTS } from './adapter-defaults.js';
+import type { CapabilityModels } from './capabilities.js';
 import { ZERO_TOOLS, type ClaudeFields } from './claude-fields.js';
 import type { SubagentPlatform } from './declaration-scalars.js';
 import { renderCodexAdapter } from './render-codex-adapter.js';
@@ -163,6 +164,23 @@ function pointerTailIssue(
     : undefined;
 }
 
+/**
+ * The spec with its capability resolved: each platform's model is the one the capability
+ * map gives its tier. The schema refuses a capability beside a platform model, so nothing
+ * declared is overwritten; a spec without a capability is returned as it is.
+ */
+function withCapabilityModels(spec: AdapterSpec, capabilities: CapabilityModels): AdapterSpec {
+  if (spec.capability === undefined) {
+    return spec;
+  }
+  const models = capabilities[spec.capability];
+  return {
+    ...spec,
+    claude: { ...spec.claude, model: models.claude },
+    codex: { ...spec.codex, model: models.codex },
+  };
+}
+
 /** The first adapter name two specs share, in name order; `--fix` would write its path twice. */
 function duplicateName(specs: readonly AdapterSpec[]): string | undefined {
   const seen = new Set<string>();
@@ -181,16 +199,19 @@ function duplicateName(specs: readonly AdapterSpec[]): string | undefined {
  * in name order, a fan-out's variants in their declared order, then surface order.
  *
  * @param declarations - The templates' declarations, in any order.
+ * @param capabilities - The capability map, which gives a declared tier's model per platform.
  * @returns The adapters, or the first refusal (a name two declarations render, a pointer
  * tail with a backtick, a Claude body naming a System prompt block the spec does not carry,
  * or a value the Codex form cannot carry).
  */
 export function renderSubagentAdapters(
   declarations: readonly SubagentDeclaration[],
+  capabilities: CapabilityModels,
 ): Result<readonly SubagentProjection[], string> {
   const specs = [...declarations]
     .sort((left, right) => left.name.localeCompare(right.name))
-    .flatMap(specsOf);
+    .flatMap(specsOf)
+    .map((spec) => withCapabilityModels(spec, capabilities));
   const duplicate = duplicateName(specs);
   if (duplicate !== undefined) {
     return err(

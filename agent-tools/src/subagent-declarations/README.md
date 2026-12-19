@@ -15,6 +15,10 @@ the renderers; the validator leg and its drift check live in `validators/portabi
   block and the combinations it refuses (`tools: none`, `body: system-prompt`);
   [`declaration-scalars.ts`](declaration-scalars.ts) the platform enum, the one-line scalar
   and the prose fields; [`template-name.ts`](template-name.ts) the name a path can carry.
+- [`capabilities.ts`](capabilities.ts) — the four capability tiers a declaration may name in
+  place of a platform model (`frontier`, `strong`, `medium`, `light`), and the strict parser of
+  `.agent/sub-agents/capabilities.json`, which gives each tier its model on each platform; the
+  renderer writes a declared tier's model on every adapter the declaration renders.
 - [`read-subagent-declaration.ts`](read-subagent-declaration.ts) reads the block at a
   template's head as YAML, sharing only the fence line with
   [`../rule-declarations/frontmatter-lines.ts`](../rule-declarations/frontmatter-lines.ts);

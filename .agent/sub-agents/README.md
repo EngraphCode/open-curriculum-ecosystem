@@ -51,6 +51,16 @@ codex:
 ---
 ```
 
+A role or a variant may name a `capability` in place of a platform `model`: one of
+`frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
+then carries the model that `.agent/sub-agents/capabilities.json` gives that tier on its
+platform. The file maps every tier on every platform and nothing else; when a platform's
+model for a tier changes, that one entry changes and `pnpm portability:fix` re-renders every
+adapter that names the tier. A declaration names a capability or a platform
+model, never both: the schema refuses a `claude.model` or `codex.model` beside a
+`capability`, naming the model. A declaration with no `capability` renders exactly as its
+other fields say.
+
 A role whose Claude adapter must not spend turns reading its template (a workflow role
 dispatched with its full task, such as the corpus-analysis stages) declares
 `claude.body: system-prompt`: the Claude adapter's body is then the template's System prompt
