@@ -77,11 +77,8 @@ describe('computePrVerdict — a later tip owes a reviewer nothing once their ea
   });
 
   it('the same tip under an unread configuration owes nothing either: the configuration is evidence and decides no leg', () => {
-    const verdict = computePrVerdict(
-      settledReading({ reviews: [earlierTipReview], checksGreenAt: '2026-07-21T12:55:00Z' }),
-      LATE_NOW,
-    );
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
+    const verdict = computePrVerdict(settledReading({ reviews: [earlierTipReview] }), LATE_NOW);
+    expect(verdict.state).toBe('SETTLE-READY');
     const evidence = verdict.evidence.join('\n');
     expect(evidence).toContain(`${COPILOT}: UNOWED`);
     expect(evidence).toContain('review configuration unread');

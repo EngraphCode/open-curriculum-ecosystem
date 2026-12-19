@@ -13,7 +13,7 @@ import type { PrStateReading } from './state-types.js';
 export const TIP = 'a'.repeat(40);
 export const OLD_TIP = 'b'.repeat(40);
 export const COPILOT = 'copilot-pull-request-reviewer';
-/** A now safely past every fixture timestamp's quiet window. */
+/** A now after every fixture timestamp. */
 export const LATE_NOW = '2026-07-21T13:00:00Z';
 
 export function settledReading(overrides: Partial<PrStateReading> = {}): PrStateReading {

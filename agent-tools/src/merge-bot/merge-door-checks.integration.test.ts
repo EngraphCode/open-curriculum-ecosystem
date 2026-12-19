@@ -19,7 +19,7 @@ const GREEN_REQUIRED = {
   checks: { total: 2, passed: 2, failed: 0, pending: 0 },
 } as const;
 
-/** The bot's own pull request settled: a review stands, the quiet window has elapsed, the required contexts are green by name. */
+/** The bot's own pull request settled: a review stands and the required contexts are green by name. */
 const botSettledReading = (): PrStateReading =>
   settledReading({ author: 'app/acme-bot', ...GREEN_REQUIRED });
 

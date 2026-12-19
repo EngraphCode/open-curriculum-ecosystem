@@ -1,9 +1,4 @@
-import {
-  computeReviewerLegs,
-  hasLanded,
-  isSignedSelfReply,
-  QUIET_WINDOW_MS,
-} from './reviewer-legs.js';
+import { computeReviewerLegs, hasLanded, isSignedSelfReply } from './reviewer-legs.js';
 import type { ReviewerLeg } from './reviewer-legs.js';
 import { mostBlockingLeg } from './most-blocking-leg.js';
 import type { BlockingLegVerdict } from './most-blocking-leg.js';
@@ -20,49 +15,18 @@ import { bindingNote, reviewBinds } from './content-binding.js';
 import { liveRunVerdict } from './live-run-verdict.js';
 import { liveRunReviewers, unmappedLiveRunEvidence } from './run-evidence.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
-import { isSkipMarker } from './skip-markers.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
 
 /**
  * The reviewer-leg and settlement half of the `pr state` verdict (SKILL items
  * 3–4): per-expected-reviewer legs over BOTH transports of a reviewer's
  * result (the review object and the completion comment), the most-blocking
- * OWED leg, and the settled path with its quiet window (more than 10 minutes
- * since the latest tip-bound review — declaring SETTLE-READY inside the
- * window recreates the bot-round-still-composing hole).
+ * OWED leg, and the settled path: a round whose every leg is settled, with no
+ * requested review unfinished and no review run live, is ready at once.
  */
 
 function legLine(leg: ReviewerLeg): string {
   return `${leg.reviewer}: ${leg.state} — ${leg.detail}`;
-}
-
-// SKILL item 4: the quiet window anchors on the latest LANDED review binding
-// the tip — excluding PENDING drafts, signed self-authored replies, and EMPTY
-// bodies. The window is a proxy for "a reviewer may still be composing", so it
-// must measure REVIEWER activity; an empty-bodied review is the thread-reply
-// artefact (the API creates one per reply under the replier's identity), and
-// anchoring on it measures the seat's own dispositioning instead (worked
-// instance 2026-09-15, #147: the anchor sat on the seat's own empty-bodied
-// reply seven minutes after the round's last real review, which no signature
-// could catch); nor is a vendor error review activity. With no
-// tip-bound review (every leg SKIPPED or UNOWED), it anchors on checks-green.
-function quietWindowAnchor(reading: PrStateReading): string | null {
-  const tipBound = allReviews(reading)
-    .filter((review) => reviewBinds(review, reading))
-    .filter((review) => review.state !== 'PENDING' && !isSignedSelfReply(review.body))
-    .filter((review) => review.body.trim() !== '' && !isVendorErrorReview(review.body))
-    // A skip notice says no review occurred: nobody is composing behind it.
-    .filter((review) => !isSkipMarker(review.body));
-  // An eligible review whose submittedAt gh omitted could be NEWER than
-  // every timestamped one — anchoring past it would settle inside its
-  // window, so the anchor is unknowable (null routes to the held-open path).
-  if (tipBound.some((review) => review.submittedAt === '')) {
-    return null;
-  }
-  const tipBoundTimes = tipBound
-    .map((review) => review.submittedAt)
-    .sort((left, right) => left.localeCompare(right));
-  return tipBoundTimes.at(-1) ?? reading.checksGreenAt;
 }
 
 // SKILL item 2: findings count from BOTH harvest surfaces — review threads
@@ -89,9 +53,8 @@ function bodyTallyEvidence(reading: PrStateReading): string[] {
 function settledVerdict(input: {
   readonly reading: PrStateReading;
   readonly legs: readonly ReviewerLeg[];
-  readonly now: string;
 }): PrVerdict {
-  const { reading, legs, now } = input;
+  const { reading, legs } = input;
   const shared = [
     ...legs.map((leg) => legLine(leg)),
     ...transportEvidence(reading),
@@ -99,23 +62,6 @@ function settledVerdict(input: {
     ...bodyTallyEvidence(reading),
     ...readingEvidence(reading),
   ];
-  const anchor = quietWindowAnchor(reading);
-  const anchorMs = anchor === null ? Number.NaN : Date.parse(anchor);
-  // A missing or unparseable anchor holds the window OPEN (conservative
-  // direction): settlement without a provable quiet window is the
-  // bot-round-still-composing hole again.
-  if (Number.isNaN(anchorMs)) {
-    return {
-      state: 'SETTLING-QUIET-WINDOW',
-      evidence: ['no parseable quiet-window anchor — window held open conservatively', ...shared],
-    };
-  }
-  if (Date.parse(now) - anchorMs <= QUIET_WINDOW_MS) {
-    return {
-      state: 'SETTLING-QUIET-WINDOW',
-      evidence: [`quiet window open until more than 10 min after ${anchor}`, ...shared],
-    };
-  }
   const skipped = skippedRoundVerdict(legs, shared);
   if (skipped !== undefined) {
     return skipped;
@@ -205,7 +151,7 @@ export function reviewerLegVerdict(reading: PrStateReading, now: string): PrVerd
     return unclassifiedVerdict(reading, legs, refusals);
   }
   if (blocking.kind === 'settled') {
-    return liveRunVerdict(reading, legs) ?? settledVerdict({ reading, legs, now });
+    return liveRunVerdict(reading, legs) ?? settledVerdict({ reading, legs });
   }
   return blockedVerdict({ reading, legs, blocking, refusals });
 }

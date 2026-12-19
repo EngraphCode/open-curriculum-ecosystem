@@ -54,7 +54,6 @@ function jsonBodyOf(call: { url: string; init?: RequestInit } | undefined): unkn
 
 describe('runMergeExecution', () => {
   it('merges a settled tip with the merge-commit method and the verdicted sha in the body', async () => {
-    // Quiet window: reading time 08:05, now 09:00 — comfortably elapsed.
     const { fetchImpl, calls } = makeFetchPort({});
 
     const outcome = await runMergeExecution(makeInput(makeReading(), fetchImpl));

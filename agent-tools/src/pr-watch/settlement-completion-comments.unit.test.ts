@@ -97,25 +97,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
     expect(verdict.evidence.join('\n')).not.toContain('refused');
   });
 
-  it('a tip-bound completion comment anchors the quiet window as a review object does', () => {
-    const verdict = computePrVerdict(
-      settledReading({
-        ...both,
-        completionComments: {
-          reviews: [codexClean(TIP, '2026-07-21T12:55:00Z')],
-          refused: [],
-          notices: [],
-        },
-      }),
-      LATE_NOW,
-    );
-
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
-    expect(verdict.evidence).toContain(
-      'quiet window open until more than 10 min after 2026-07-21T12:55:00Z',
-    );
-  });
-
   it('a completion comment naming an earlier commit is that reviewer’s review of an earlier commit: the leg owes nothing and nothing is refused', () => {
     const verdict = computePrVerdict(
       settledReading({

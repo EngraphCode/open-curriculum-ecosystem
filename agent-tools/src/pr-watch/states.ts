@@ -11,13 +11,9 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  * canonical); per-check verdicts travel BY NAME, never positionally (the
  * #437 cure — fixtures in `states.unit.test.ts`).
  *
- * Four states extend the plan's 11-state enumeration, each typed honesty
+ * Three states extend the plan's 11-state enumeration, each typed honesty
  * over a lie: `CLOSED` (a closed-unmerged PR gets a refusal, never a
- * mis-mapped healthy verdict), `SETTLING-QUIET-WINDOW` (all legs settled but
- * the more-than-10-minute async-lag window since the latest tip-bound review
- * has not elapsed — SKILL item 4; declaring SETTLE-READY inside the window
- * recreates the bot-round-still-composing hole),
- * `SILENT-WAIT-RUNS-UNREADABLE` (an unreadable or truncated run surface
+ * mis-mapped healthy verdict), `SILENT-WAIT-RUNS-UNREADABLE` (an unreadable or truncated run surface
  * never asserts deadness), and `BEHIND-BASE` (a stale base never reads
  * settled — the founding BEHIND-stall class).
  */
@@ -115,11 +111,11 @@ const checksAndThreadsRules: readonly VerdictRule[] = [
 /**
  * Resolve the compound reading to its single verdict, most-blocking first:
  * terminal states, then conflict, then the armed/checks/threads ladder, then
- * the per-reviewer legs, the quiet window, and settlement.
+ * the per-reviewer legs, and settlement.
  *
  * @param reading - the compound reading from the gh seam
- * @param nowIso - injected clock; the timeout and quiet-window legs are
- *   time-bound (SKILL items 3–4)
+ * @param nowIso - injected clock; the timeout leg is time-bound (SKILL
+ *   item 3)
  */
 export function computePrVerdict(reading: PrStateReading, nowIso: string): PrVerdict {
   for (const rule of [...terminalRules, ...checksAndThreadsRules]) {

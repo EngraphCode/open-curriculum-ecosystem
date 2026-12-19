@@ -8,8 +8,8 @@ import { computePrVerdict } from './states.js';
  * The D1 verdict function: one closed, typed verdict per compound reading,
  * executing the pr-lifecycle SKILL review-round state machine. Every
  * silent-wait class from the 2026-07-20/21 net-to-zero drive has a regression
- * fixture, plus the r2 classes: per-reviewer legs (never collapsed), the more-than-10
- * min quiet window, and the latestReviews backwards-pointer.
+ * fixture, plus the r2 classes: per-reviewer legs (never collapsed) and the
+ * latestReviews backwards-pointer.
  */
 
 /** A locale ordering of state names, so two listings compare independent of declaration order. */
@@ -20,7 +20,6 @@ describe('PR_VERDICT_STATES', () => {
     expect([...PR_VERDICT_STATES].sort(byLocale)).toEqual(
       [
         'SETTLE-READY',
-        'SETTLING-QUIET-WINDOW',
         'DRAFT',
         'WAITING-REVIEW-RUN-LIVE',
         'SILENT-WAIT-NO-REVIEWER',
@@ -216,7 +215,7 @@ describe('computePrVerdict — per-reviewer legs (the collapsed-legs r2 class)',
     expect(verdict.state).toBe('SETTLE-READY');
   });
 
-  it('a review of an earlier commit, with no round asked since, meets the rule: the leg owes nothing and the round settles through its quiet window', () => {
+  it('a review of an earlier commit, with no round asked since, meets the rule: the leg owes nothing and the round settles', () => {
     const verdict = computePrVerdict(
       settledReading({
         checksGreenAt: '2026-07-21T12:56:00Z',
@@ -232,7 +231,7 @@ describe('computePrVerdict — per-reviewer legs (the collapsed-legs r2 class)',
       }),
       '2026-07-21T13:00:00Z',
     );
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
+    expect(verdict.state).toBe('SETTLE-READY');
     expect(verdict.evidence.join('\n')).toContain(`${COPILOT}: UNOWED`);
   });
 
@@ -275,35 +274,6 @@ describe('computePrVerdict — empty-bodied reviews never settle a round (the th
       LATE_NOW,
     );
     expect(verdict.state).toBe('SETTLED-NO-REVIEW');
-  });
-
-  it('an empty review never ANCHORS the quiet window — the window measures reviewer activity, not the seat’s own replies', () => {
-    // Worked instance 2026-09-15 (#147): the anchor excluded PENDING drafts
-    // and SIGNED self-replies, but an empty body is neither — so the window
-    // anchored on the seat's own thread reply at 15:44:32Z, seven minutes
-    // after the round's last real review.
-    const verdict = computePrVerdict(
-      settledReading({
-        reviews: [
-          {
-            author: COPILOT,
-            state: 'COMMENTED',
-            body: 'Reviewed 2 of 2 files.',
-            commitOid: TIP,
-            submittedAt: '2026-07-21T12:05:00Z',
-          },
-          {
-            author: 'el-graphael',
-            state: 'COMMENTED',
-            body: '',
-            commitOid: TIP,
-            submittedAt: '2026-07-21T12:58:00Z',
-          },
-        ],
-      }),
-      '2026-07-21T13:00:00Z',
-    );
-    expect(verdict.state).toBe('SETTLE-READY');
   });
 });
 
@@ -407,40 +377,11 @@ describe('computePrVerdict — base currency and vacuous sets', () => {
     );
     expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
   });
-
-  it('a missing quiet-window anchor holds the window open, never silently settles', () => {
-    const verdict = computePrVerdict(
-      settledReading({
-        checksGreenAt: null,
-        reviews: [
-          {
-            author: COPILOT,
-            state: 'COMMENTED',
-            body: 'Reviewed.',
-            commitOid: TIP,
-            submittedAt: '',
-          },
-        ],
-      }),
-      LATE_NOW,
-    );
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
-    expect(verdict.evidence.join('\n')).toContain('no parseable quiet-window anchor');
-  });
 });
 
-describe('computePrVerdict — quiet window and settlement (SKILL item 4)', () => {
-  it('withholds SETTLE-READY inside the >10 min window since the latest tip-bound review', () => {
-    const verdict = computePrVerdict(
-      settledReading(),
-      // 4 minutes after the fixture's 12:05 review — window still open.
-      '2026-07-21T12:09:00Z',
-    );
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
-  });
-
-  it('reports SETTLE-READY once the window elapses', () => {
-    expect(computePrVerdict(settledReading(), '2026-07-21T12:16:00Z').state).toBe('SETTLE-READY');
+describe('computePrVerdict — settlement (SKILL item 4)', () => {
+  it("reads SETTLE-READY at once: a settled round is ready when now is the latest review's submission time", () => {
+    expect(computePrVerdict(settledReading(), '2026-07-21T12:05:00Z').state).toBe('SETTLE-READY');
   });
 
   it('a settled round with a quota-skipped leg reads QUOTA-SKIPPED (owner ruling: skipped, not satisfied)', () => {
@@ -463,68 +404,6 @@ describe('computePrVerdict — quiet window and settlement (SKILL item 4)', () =
     expect(verdict.state).toBe('QUOTA-SKIPPED');
     expect(verdict.evidence.join('\n')).toContain('claude: SKIPPED');
   });
-
-  it('a skip notice never re-opens the quiet window: it says no review occurred, so nobody is composing', () => {
-    const verdict = computePrVerdict(
-      settledReading({
-        reviews: [
-          ...settledReading().reviews,
-          {
-            author: 'another-review-bot',
-            state: 'COMMENTED',
-            body: 'Code review skipped: your organization has no extra usage available.',
-            commitOid: TIP,
-            submittedAt: '2026-07-21T12:58:00Z',
-          },
-        ],
-      }),
-      // 4 minutes after the skip notice but more than 10 after the real 12:05 review.
-      '2026-07-21T13:02:00Z',
-    );
-    expect(verdict.state).toBe('SETTLE-READY');
-  });
-
-  it('a signed self-authored reply never re-opens the quiet window (SKILL anchoring exclusion)', () => {
-    const verdict = computePrVerdict(
-      settledReading({
-        reviews: [
-          ...settledReading().reviews,
-          {
-            author: 'a-person',
-            state: 'COMMENTED',
-            body: 'Fixed at source in abc1234.\n\n— Moth mends Dreamscape (92e9d6)',
-            commitOid: TIP,
-            submittedAt: '2026-07-21T12:58:00Z',
-          },
-        ],
-      }),
-      // 4 minutes after the self-reply but >10 after the real 12:05 review.
-      '2026-07-21T13:02:00Z',
-    );
-    expect(verdict.state).toBe('SETTLE-READY');
-  });
-
-  it('a token-signed self-reply never re-opens the quiet window either', () => {
-    // Same anchoring exclusion, signature carrying the MCP-145 display token
-    // (prefix-idTail) instead of the bare prefix — a seat pasting its rendered
-    // identity must not turn its own disposition reply into a round anchor.
-    const verdict = computePrVerdict(
-      settledReading({
-        reviews: [
-          ...settledReading().reviews,
-          {
-            author: 'a-person',
-            state: 'COMMENTED',
-            body: 'Fixed at source in abc1234.\n\n— Moth mends Dreamscape (92e9d6-9c1)',
-            commitOid: TIP,
-            submittedAt: '2026-07-21T12:58:00Z',
-          },
-        ],
-      }),
-      '2026-07-21T13:02:00Z',
-    );
-    expect(verdict.state).toBe('SETTLE-READY');
-  });
 });
 
 describe('computePrVerdict — round-6 classes (2026-07-21)', () => {
@@ -539,32 +418,7 @@ describe('computePrVerdict — round-6 classes (2026-07-21)', () => {
 });
 
 describe('computePrVerdict — round-4 residual classes (2026-07-21)', () => {
-  it('an empty-submittedAt tip-bound review holds the quiet window open, never inherits the checks anchor', () => {
-    // A landed review whose submittedAt gh omits could be NEWER than every
-    // timestamped one; falling through to the (older) checks-green anchor
-    // would read SETTLE-READY inside the un-provable window.
-    const verdict = computePrVerdict(
-      settledReading({
-        reviews: [
-          ...settledReading().reviews,
-          {
-            author: COPILOT,
-            state: 'COMMENTED',
-            body: 'Round n summary.',
-            commitOid: TIP,
-            submittedAt: '',
-          },
-        ],
-      }),
-      LATE_NOW,
-    );
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
-  });
-
-  it("an EMPTY review with no submittedAt neither anchors nor holds open the quiet window: the round settles on the real review's time (#149 round two)", () => {
-    // Literal-input case: the empties exclusion runs first, so a thread-reply
-    // artefact whose timestamp gh omitted neither anchors the window nor
-    // holds it open — the round settles on the real review's own time.
+  it('an EMPTY review with no submittedAt is named as ignored and the round settles (#149 round two)', () => {
     const verdict = computePrVerdict(
       settledReading({
         reviews: [

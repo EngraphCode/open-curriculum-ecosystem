@@ -569,8 +569,8 @@ describe('parseStateView: a check run with a conclusion is finished', () => {
 describe('full-tie survivor: the later completion anchors checksGreenAt', () => {
   // GitHub timestamps are second-granular: two green twins can tie on
   // startedAt AND rank. The survivor's completion feeds checksGreenAt,
-  // which waives owed-review quiet windows — an array-order-dependent
-  // survivor could report the green moment early and waive prematurely.
+  // from which an owed review leg times out — an array-order-dependent
+  // survivor could report the green moment early and time out prematurely.
   it('two green runs tying on start resolve to the later completion in either order', () => {
     const earlyDone = {
       __typename: 'CheckRun',

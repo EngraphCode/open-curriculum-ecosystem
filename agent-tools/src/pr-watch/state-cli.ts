@@ -172,7 +172,7 @@ function usage(): string {
     '',
     'Resolves the pr-lifecycle compound read (checks BY NAME, review threads, auto-merge',
     'intent, per-reviewer legs over the FULL review harvest, agent-task review-run',
-    'liveness, the >10 min quiet window) to ONE verdict from a closed state set:',
+    'liveness) to ONE verdict from a closed state set:',
     // Derived, never transcribed: the set changes as a reviewed contract
     // change and this text must not drift behind it.
     `${PR_VERDICT_STATES.join(' | ')}.`,
