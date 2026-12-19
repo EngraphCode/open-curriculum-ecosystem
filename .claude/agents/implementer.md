@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: 'An Implementer (PDR-117) on the strong tier, started by the coordinator for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.'
+description: 'Only when started by the coordinator with a brief. An Implementer (PDR-117) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.'
 disallowedTools: Agent, Workflow
 permissionMode: default
 model: opus

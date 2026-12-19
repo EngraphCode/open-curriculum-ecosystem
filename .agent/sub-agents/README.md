@@ -107,11 +107,18 @@ triggers and paths), carry the invocation policy:
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of PDR-117,
-  run as the main session with `claude --agent coordinator`, its tools unable to change a file
-  or run a command), and the Implementers it starts, each for one briefed job and none able to
-  start an agent: `implementer` (volume work), `planner` (a plan, left uncommitted), `builder`
-  (exploratory building) and `adjudicator` (a check before reliance on claim-and-passage
-  pairs). Each names a `capability` tier; the adjudicator's is `frontier`, the others' `strong`.
+  run as the main session with `claude --agent coordinator`, its tool list granting no tool that
+  changes a file or runs a command), and the delegates it starts, each only with a brief, for one
+  job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
+  requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
+  building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
+  (a review, critique, counterfactual exploration, step back or plan review). Each names a
+  `capability` tier: the adjudicator's and the reviewer's are `frontier`, the others' `strong`.
+  On Codex, where the coordinator is not rendered, the main session that starts a delegate gives
+  it the brief, and a subagent runs in its parent session's sandbox and approval settings
+  (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
+  2026-12-19): the main session is started workspace-write for `implementer`, `planner` and
+  `builder` to write.
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
@@ -141,6 +148,6 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
-- [ ] A coordination role (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that changes a file or runs a command, and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
+- [ ] A coordination role (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that changes a file or runs a command, and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
 - [ ] A role that must not read its template declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Components remain leaf nodes and templates remain the composition layer.

@@ -1,6 +1,6 @@
 ---
 name: builder
-description: 'An Implementer (PDR-117) on the strong tier that builds exploratory code, started by the coordinator for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer.'
+description: 'Only when started by the coordinator with a brief. An Implementer (PDR-117) on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer.'
 disallowedTools: Agent, Workflow
 permissionMode: default
 model: opus

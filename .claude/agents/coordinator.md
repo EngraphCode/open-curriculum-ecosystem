@@ -1,6 +1,6 @@
 ---
 name: coordinator
-description: 'The coordinator, the Director role of PDR-117, run as the main session (claude --agent coordinator). It coordinates and delegates and does no work itself; its tools cannot change a file or run a command, so every commit, push, record edit, memory write and gate goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.'
+description: 'The coordinator, the Director role of PDR-117, run as the main session (claude --agent coordinator). It coordinates and delegates and does no work itself; its tool list grants no tool that changes a file or runs a command, so every commit, push, record edit, memory write and gate goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.'
 tools: Read, Grep, Glob, Agent, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion
 disallowedTools: Edit, Write, NotebookEdit, Bash
 permissionMode: default
