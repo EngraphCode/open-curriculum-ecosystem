@@ -1996,3 +1996,59 @@ timing rule.
   was mended; one did not reproduce: a run saved by the README's command holds no line of pnpm's,
   which writes its own to standard error (`packages/foundations/parts/README.md`, "Speed, as a
   report").
+
+## 2026-12-19 — what the review fixes to the coordination roles taught
+
+Each entry is one instance, from the branch that added the capability tiers and the coordination
+roles (`.agent/sub-agents/templates/coordinator.md` and its delegates).
+
+### Surprise: a Codex adapter's sandbox line is inert
+
+- **Expected**: a Codex custom agent file's `sandbox_mode` sets the sandbox of the subagent it
+  defines, so a `workspace-write` delegate needed a declaration field for it.
+- **Actual**: Codex's subagents page
+  (<https://learn.chatgpt.com/docs/agent-configuration/subagents>, read 2026-12-19) says
+  subagents "inherit the parent turn's current sandbox and approval settings", and lists
+  `sandbox_mode` with `approval_policy`, `model_provider` and `mcp_servers` as settings that
+  "don't override the parent configuration when placed in a custom agent file". The
+  `sandbox_mode = "read-only"` line every rendered Codex adapter carries
+  (`agent-tools/src/subagent-declarations/render-codex-adapter.ts`) has no effect.
+- **Why expectation failed**: the field was read from the adapter's shape, not from the vendor's
+  page; the page was opened only to check a quote.
+- **Behaviour change**: before building a declaration field for a vendor setting, read the
+  vendor's page for whether the setting takes effect where it is written
+  (`.agent/rules/verify-vendor-call-shapes-at-plan-author-time.md`). The templates now say a
+  Codex delegate runs in its parent session's sandbox, so the main session is started
+  `workspace-write` for the roles that write.
+
+### Surprise: every template must carry the sub-agent identity line
+
+- **Expected**: a main-session role (the coordinator) could drop the sub-agent identity line in
+  favour of the session identity rule.
+- **Actual**: `pnpm subagents:check` requires every template under `.agent/sub-agents/templates/`
+  to carry the exact line that reads and applies
+  `.agent/sub-agents/components/behaviours/subagent-identity.md`
+  (`agent-tools/src/validators/subagents/validate-subagents.ts`, `REQUIRED_IDENTITY_LINE`); the
+  validator has no notion of a role run as the main session.
+- **Why expectation failed**: the templates directory was taken to hold the roles; the validator
+  takes it to hold sub-agents.
+- **Behaviour change**: run `pnpm subagents:check` after every template edit, before reporting
+  it done. The coordinator keeps the line and adds its registration under
+  `.agent/rules/register-identity-on-thread-join.md` after it.
+
+### What worked: a narrow Bash grant, and the supported Node
+
+- **A narrow Bash grant names each script, never the CLI's prefix.** `Bash(pnpm agent-tools:*)`
+  would also admit `agent-tools:codex-exec` (which starts a Codex agent),
+  `agent-tools:claude-agent-ops`, the build, the tests and the gate slot (the root
+  `package.json` scripts). The coordinator's session and comms rules need only
+  `pnpm agent-tools:agent-identity`, `pnpm agent-tools:collaboration-state` (also under
+  `timeout 3600`, the watcher's one-line form) and `date -u`, so those are the patterns granted.
+  The rules' commands outside them (the watcher's `cd`/`set --`/`exec` script, the heartbeat's
+  `while`/`sleep` loop, and a comms body needing `--body-file`) are listed as known limits in the
+  template; whether a `Bash(<pattern>)` entry in a main session's `tools` field confines Bash is
+  untested.
+- **This container's default Node (22) fails two zstd tests that pass on the supported Node.**
+  `agent-tools/src/skill-use/zstd-text.integration.test.ts` fails on Node 22.23.5 and passes on
+  26.15.1 (`engines.node` is `24.x || 26.x`); gates here run with `/opt/node26/bin` first on
+  `PATH`.
