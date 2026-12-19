@@ -23,9 +23,8 @@ import { landed, sameLogin, skipOnly } from './settlement.js';
  * expected reviewer (at least one is declared; an empty set settles nothing)
  * has a LANDED, SUBSTANTIVE review bound to it — a skip marker ("unable to
  * review") satisfies no leg. A head bound by none is superseded, a head an
- * expected reviewer still owes is unsettled. Timeout and skip settlement need
- * the check-run history a recording does not yet carry, so this builder reads
- * SATISFIED-or-OWED only.
+ * expected reviewer still owes is unsettled. A recording carries no review
+ * requests or check runs, so this builder reads SATISFIED-or-OWED only.
  *
  * THE INVARIANT every case here samples: nothing the recording does not prove
  * settles or counts. An unproven settlement input (no declared reviewer, a
@@ -69,6 +68,8 @@ export interface Tally {
 
 type Disposition = BarMarker | 'manual' | 'undispositioned';
 
+// A thread's disposition is its last signed reply; failing one, the latest
+// signed `thread <id>` line that collapsed a body item onto it.
 function threadDisposition(
   thread: Thread,
   review: Review | undefined,

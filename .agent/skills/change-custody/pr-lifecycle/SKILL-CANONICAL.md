@@ -177,8 +177,9 @@ Each phase and the review-round state machine is a reference file. Read the one 
 - Tight `gh` polling loops in place of the budgeted watcher.
 - A merge fired between "zero unresolved verified" and a composing bot
   round binding to the tip (PR #390, 2026-07-16) — NARROWED, not
-  eliminated, by the state machine's reviewer-leg states and round-owed
-  gate (items 3–4): the explicit merge stays a check-then-act step, so
+  eliminated, by the state machine's reviewer-leg states (item 3) and the
+  merge boundary's first condition (item 5: no merge while a requested
+  review is unfinished): the explicit merge stays a check-then-act step, so
   Phase 8's post-merge harvest remains an obligatory recovery, never
   optional.
 - Eight fix-rounds shepherded one-by-one with no per-round tally, so

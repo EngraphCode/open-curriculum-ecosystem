@@ -23,6 +23,3 @@ export const skipOnly = (review: Pick<Review, 'author' | 'body'>): boolean =>
 // GitHub logins are case-insensitive (the reviewer-leg comparison does the same).
 export const sameLogin = (left: string, right: string): boolean =>
   left.toLowerCase() === right.toLowerCase();
-
-// A thread's disposition is its last signed reply; failing one, the latest
-// signed `thread <id>` line that collapsed a body item onto it.

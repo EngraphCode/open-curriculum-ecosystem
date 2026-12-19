@@ -68,9 +68,9 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after every push to a
   to the PR is a measured guard and blocks settlement; a run's ABSENCE is
   never inferred from it (it never carried a review run), so an
   unavailable or truncated surface is named on the settled verdict and
-  does not block. A request never served is ended by the checks-green
-  timeout arm (item 3): a wait on a review nothing on the pull request shows is the
-  silent-wait class, not patience.
+  does not block. A request ends as item 3's UNANSWERED leg says, on what
+  the pull request shows: the reviewer's review, completion comment or
+  notice, or its review check completing after the request.
 - **Own the convergence loop — never hand it to the owner** (owner
   corrections, 2026-07-07 #317 and 2026-07-08 #324 — two seats re-derived
   the same blind spot in one sitting; scheduled nap-probes FEEL like
