@@ -1,7 +1,7 @@
 import { typeSafeKeys } from '@oaknational/type-helpers';
 import { z } from 'zod';
 
-import { blockingRank, latestRunPerCheck } from './check-rollup.js';
+import { blockingRank, completionInstantOf, latestRunPerCheck } from './check-rollup.js';
 import { classifyCheck, type ChecksSummary } from './index.js';
 import type { HarvestedReview } from './reviewer-legs.js';
 import type { NamedCheck } from './state-types.js';
@@ -18,7 +18,8 @@ import type { NamedCheck } from './state-types.js';
 
 // Superset of the pr-watch rollup schema: D1 additionally carries the check's
 // NAME (CheckRun `name`, StatusContext `context`) — the #437 cure — and the
-// CheckRun `completedAt` that anchors the checks-green timeout leg.
+// CheckRun `completedAt`: when a reviewer's review check ended, and the
+// checks-green time.
 const namedRollupItemSchema = z
   .object({
     __typename: z.string(),
@@ -136,8 +137,7 @@ function summarise(namedChecks: readonly NamedCheck[]): ChecksSummary {
 // time; StatusContext has no completion timestamp). Null when the rollup is
 // not green — or when ANY green item carries no timestamp: a max over the
 // PRESENT timestamps can pre-date the unanchored item's green moment, so a
-// partial anchor is unknown, not "latest known". A null anchor keeps the
-// timeout leg conservatively un-fireable rather than firing off a wrong time.
+// partial anchor is unknown, not "latest known".
 function checksGreenAt(items: readonly NamedRollupItem[], summary: ChecksSummary): string | null {
   if (summary.total === 0 || summary.failed > 0 || summary.pending > 0) {
     return null;
@@ -163,10 +163,12 @@ export function parseStateView(raw: unknown): ParsedStateView {
   const liveChecks = latestRunPerCheck(parsed.statusCheckRollup, (item) =>
     blockingRank(classifyCheck(item)),
   );
-  const namedChecks = liveChecks.map((item) => ({
-    name: checkName(item),
-    bucket: classifyCheck(item),
-  }));
+  const namedChecks = liveChecks.map((item) => {
+    const bucket = classifyCheck(item);
+    // None while queued or running; a status context carries no completion time.
+    const completedAt = bucket === 'pending' ? null : completionInstantOf(item.completedAt);
+    return { name: checkName(item), bucket, completedAt };
+  });
   const checks = summarise(namedChecks);
   return {
     number: parsed.number,

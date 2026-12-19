@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { textHasher } from './content-fixture.js';
 import { graphqlPayload, HEAD, PR_URL, viewPayload } from './test-helpers/state-gh-payloads.js';
+import { REVIEWS_QUERY } from './harvests.js';
 import { readPrStateReading } from './state-gh.js';
 import type { GhCommandExecutor } from './gh.js';
 
@@ -281,7 +282,7 @@ describe('readPrStateReading', () => {
     });
   });
 
-  it('a LIVE run with a partial mapping (number, no URL) withholds deadness, never reads unrelated', () => {
+  it('a LIVE run with a partial mapping (number, no URL) marks the runs unobserved, never reads unrelated', () => {
     // The vendor pairs the fields; a half-mapped live view is an unknown
     // shape, so the run is unobserved (truncated) rather than counted as an
     // observed run for another PR — the latter would let an outstanding
@@ -332,7 +333,7 @@ describe('readPrStateReading', () => {
     });
   });
 
-  it('an unreadable COMPLETED run is named on the note but never withholds deadness', () => {
+  it('an unreadable COMPLETED run is named on the note but never marks the runs unobserved', () => {
     // The list already says the run finished, so its view gap cannot hide a
     // live run: no `truncated`, the note still names the gap and its cause.
     const reading = readPrStateReading({
@@ -590,5 +591,23 @@ describe('readPrStateReading — tip consistency (r4 regression)', () => {
         execFileSync: movingTipExecutor([HEAD, NEW_HEAD, 'd'.repeat(40)], calls),
       }),
     ).toThrow(/head moved during the compound read/);
+  });
+});
+
+// A review check that completes with no review bound to the tip ends the
+// round asked of its reviewer. The check's end is read from the view the
+// reading composes from, so the review harvest must be read after it: a
+// review posted just before the check completed is then always seen.
+describe('readPrStateReading — read order', () => {
+  it('reads the review harvest after the view whose check rollup the reading carries', () => {
+    const calls: string[][] = [];
+    readPrStateReading({
+      target: { number: 461 },
+      ...ghSeam,
+      execFileSync: makeExecutor({}, calls),
+    });
+    const lastView = calls.findLastIndex((args) => args[0] === 'pr');
+    const reviewsHarvest = calls.findLastIndex((args) => args.includes(`query=${REVIEWS_QUERY}`));
+    expect(reviewsHarvest).toBeGreaterThan(lastView);
   });
 });

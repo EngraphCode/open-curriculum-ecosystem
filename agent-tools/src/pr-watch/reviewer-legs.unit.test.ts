@@ -5,13 +5,15 @@ import { computeReviewerLegs, isSignedSelfReply } from './reviewer-legs.js';
 import type { HarvestedReview } from './reviewer-legs.js';
 import { NO_CONTENT, type ContentLeg } from './content-binding.js';
 import type { RoundRequest } from './round-requests.js';
+import type { NamedCheck } from './state-types.js';
 
 /**
  * Per-(reviewer, tip) leg computation per the pr-lifecycle SKILL's review-round
- * state machine item 3: SATISFIED / SKIPPED (marker or timeout) / OWED, with
- * the expected reviewer set as a DECLARED input, evaluated against the FULL
- * review harvest (never the per-author latestReviews pointer, which can move
- * backwards when an older-tip job completes late).
+ * state machine item 3: SATISFIED / SKIPPED (quota marker, or unanswered) /
+ * OWED, evaluated against the FULL review harvest (never the per-author
+ * latestReviews pointer, which can move backwards when an older-tip job
+ * completes late). A leg is OWED only while a review requested of its
+ * reviewer is unfinished, as the pull request shows it.
  */
 
 const TIP = 'a'.repeat(40);
@@ -32,13 +34,15 @@ function review(overrides: Partial<HarvestedReview>): HarvestedReview {
 const base: {
   headRefOid: string;
   content: ContentLeg;
-  checksGreenAt: string | null;
   roundRequests: readonly RoundRequest[];
+  namedChecks: readonly NamedCheck[];
+  notices: readonly { author: string; reportedAt: string }[];
 } = {
   headRefOid: TIP,
   content: NO_CONTENT,
-  checksGreenAt: '2026-07-21T11:50:00Z',
   roundRequests: [],
+  namedChecks: [],
+  notices: [],
 };
 
 describe('computeReviewerLegs', () => {
@@ -53,7 +57,6 @@ describe('computeReviewerLegs', () => {
         review({ commitOid: OLD, submittedAt: '2026-07-21T12:05:00Z' }),
       ],
       reviewRequests: [],
-      now: '2026-07-21T12:06:00Z',
     });
     expect(legs).toEqual([
       {
@@ -75,16 +78,14 @@ describe('computeReviewerLegs', () => {
         }),
       ],
       reviewRequests: [],
-      now: '2026-07-21T12:06:00Z',
     });
     expect(legs[0]).toMatchObject({ reviewer: 'claude', state: 'SKIPPED', skipReason: 'quota' });
     expect(legs[0]?.detail).toContain('quota');
   });
 
-  it('an OLD-tip quota marker does not skip the current tip (unscoped-marker discipline)', () => {
+  it('an OLD-tip quota marker is no quota skip of the current tip (unscoped-marker discipline)', () => {
     const legs = computeReviewerLegs({
       ...base,
-      checksGreenAt: '2026-07-21T12:05:00Z',
       expectedReviewers: ['claude'],
       reviews: [
         review({
@@ -94,55 +95,16 @@ describe('computeReviewerLegs', () => {
         }),
       ],
       reviewRequests: [],
-      now: '2026-07-21T12:06:00Z',
     });
-    expect(legs[0]?.state).toBe('OWED');
-  });
-
-  it('SKIPPED via timeout: checks green >10 min with no tip-bound review', () => {
-    const legs = computeReviewerLegs({
-      ...base,
-      checksGreenAt: '2026-07-21T11:50:00Z',
-      expectedReviewers: ['claude'],
-      reviews: [],
-      reviewRequests: [],
-      now: '2026-07-21T12:01:00Z',
-    });
-    // skipReason travels STRUCTURALLY — settlement classifies on it, never on
-    // the prose detail (security D1, 2026-08-06).
-    expect(legs[0]).toMatchObject({ reviewer: 'claude', state: 'SKIPPED', skipReason: 'timeout' });
-    expect(legs[0]?.detail).toContain('timeout');
-  });
-
-  it('OWED inside the checks-green window (no premature timeout), and OWED when checks not yet green', () => {
-    const inWindow = computeReviewerLegs({
-      ...base,
-      checksGreenAt: '2026-07-21T11:55:00Z',
-      expectedReviewers: ['claude'],
-      reviews: [],
-      reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
-    });
-    expect(inWindow[0]?.state).toBe('OWED');
-    const noGreen = computeReviewerLegs({
-      ...base,
-      checksGreenAt: null,
-      expectedReviewers: ['claude'],
-      reviews: [],
-      reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
-    });
-    expect(noGreen[0]?.state).toBe('OWED');
+    expect(legs[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
   });
 
   it('evaluates each expected reviewer independently (the collapsed-legs regression)', () => {
     const legs = computeReviewerLegs({
       ...base,
-      checksGreenAt: '2026-07-21T11:56:00Z',
       expectedReviewers: ['copilot-pull-request-reviewer', 'claude'],
       reviews: [review({})],
-      reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
+      reviewRequests: ['claude'],
     });
     expect(legs.map((leg) => `${leg.reviewer}:${leg.state}`)).toEqual([
       'copilot-pull-request-reviewer:SATISFIED',
@@ -154,47 +116,26 @@ describe('computeReviewerLegs', () => {
 describe('mostBlockingLeg', () => {
   const owedClaude = { reviewer: 'claude', state: 'OWED' as const, detail: '' };
 
-  it('a dead requested leg outranks another reviewer’s live run (per-reviewer, not PR-wide)', () => {
+  it('a requested review with no run seen outranks another reviewer’s live run (per-reviewer, not PR-wide)', () => {
     const verdict = mostBlockingLeg({
       legs: [{ reviewer: 'copilot-pull-request-reviewer', state: 'OWED', detail: '' }, owedClaude],
-      reviewRequests: ['copilot-pull-request-reviewer', 'claude'],
       liveRunReviewers: ['copilot-pull-request-reviewer'],
-      runsReadable: true,
     });
-    expect(verdict).toMatchObject({ kind: 'SILENT-WAIT-RUN-DEAD', reviewer: 'claude' });
+    expect(verdict).toMatchObject({ kind: 'WAITING-REVIEW-REQUESTED', reviewer: 'claude' });
   });
 
-  it('an owed unrequested leg reads SILENT-WAIT-NO-REVIEWER', () => {
-    expect(
-      mostBlockingLeg({
-        legs: [owedClaude],
-        reviewRequests: [],
-        liveRunReviewers: [],
-        runsReadable: true,
-      }),
-    ).toMatchObject({ kind: 'SILENT-WAIT-NO-REVIEWER', reviewer: 'claude' });
+  it('an owed leg whose reviewer has a live run reads WAITING-REVIEW-RUN-LIVE', () => {
+    expect(mostBlockingLeg({ legs: [owedClaude], liveRunReviewers: ['claude'] })).toMatchObject({
+      kind: 'WAITING-REVIEW-RUN-LIVE',
+      reviewer: 'claude',
+    });
   });
 
-  it('a requested leg with a live run reads WAITING-REVIEW-RUN-LIVE', () => {
-    expect(
-      mostBlockingLeg({
-        legs: [owedClaude],
-        reviewRequests: ['claude'],
-        liveRunReviewers: ['claude'],
-        runsReadable: true,
-      }),
-    ).toMatchObject({ kind: 'WAITING-REVIEW-RUN-LIVE', reviewer: 'claude' });
-  });
-
-  it('an unreadable run surface never asserts deadness (typed uncertainty)', () => {
-    expect(
-      mostBlockingLeg({
-        legs: [owedClaude],
-        reviewRequests: ['claude'],
-        liveRunReviewers: [],
-        runsReadable: false,
-      }),
-    ).toMatchObject({ kind: 'SILENT-WAIT-RUNS-UNREADABLE', reviewer: 'claude' });
+  it('an owed leg with no run seen reads WAITING-REVIEW-REQUESTED', () => {
+    expect(mostBlockingLeg({ legs: [owedClaude], liveRunReviewers: [] })).toMatchObject({
+      kind: 'WAITING-REVIEW-REQUESTED',
+      reviewer: 'claude',
+    });
   });
 
   it('matches reviewer logins case-insensitively (GitHub logins are)', () => {
@@ -203,27 +144,23 @@ describe('mostBlockingLeg', () => {
       expectedReviewers: ['A-PERSON'],
       reviews: [review({ author: 'a-person' })],
       reviewRequests: [],
-      now: '2026-07-21T12:06:00Z',
     });
     expect(legs[0]?.state).toBe('SATISFIED');
     expect(
       mostBlockingLeg({
         legs: [{ reviewer: 'A-PERSON', state: 'OWED', detail: '' }],
-        reviewRequests: ['a-person'],
-        liveRunReviewers: [],
-        runsReadable: true,
+        liveRunReviewers: ['a-person'],
       }),
-    ).toMatchObject({ kind: 'SILENT-WAIT-RUN-DEAD' });
+    ).toMatchObject({ kind: 'WAITING-REVIEW-RUN-LIVE' });
   });
 
-  it('a PENDING (unsubmitted) review neither satisfies nor skips a leg', () => {
+  it('a PENDING (unsubmitted) review neither satisfies a leg nor answers its request', () => {
     const legs = computeReviewerLegs({
       ...base,
-      checksGreenAt: '2026-07-21T11:56:00Z',
       expectedReviewers: ['copilot-pull-request-reviewer'],
-      reviews: [review({ state: 'PENDING', submittedAt: '' })],
+      reviews: [review({ state: 'PENDING', submittedAt: '2026-07-21T12:30:00Z' })],
       reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
+      roundRequests: [{ reviewer: 'copilot-pull-request-reviewer', at: T0 }],
     });
     expect(legs[0]?.state).toBe('OWED');
   });
@@ -232,56 +169,36 @@ describe('mostBlockingLeg', () => {
     expect(
       mostBlockingLeg({
         legs: [{ reviewer: 'claude', state: 'SKIPPED', skipReason: 'quota', detail: 'quota' }],
-        reviewRequests: [],
         liveRunReviewers: [],
-        runsReadable: true,
       }),
     ).toEqual({ kind: 'settled' });
   });
 });
 
 describe('computeReviewerLegs — explicit non-quota skip markers (r5 regression)', () => {
-  it('an explicit skip marker WITHOUT a scope declaration never reads SATISFIED — it awaits the timeout', () => {
+  it('an explicit skip marker WITHOUT a scope declaration never reads SATISFIED — the leg reads unanswered', () => {
     // "Code review skipped — service unavailable" declares that NO review
     // occurred, but carries no evaluable scope (quota/billing) phrase: it is
     // not a substantive review (SATISFIED would be a lie) and not a
-    // scope-declared SKIPPED; the leg falls through to the timeout arm.
+    // scope-declared quota skip; with no request unfinished, it reads unanswered.
     const legs = computeReviewerLegs({
       ...base,
-      checksGreenAt: '2026-07-21T11:56:00Z',
       expectedReviewers: ['copilot-pull-request-reviewer'],
       reviews: [review({ body: 'Code review skipped — service unavailable.' })],
       reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
     });
-    expect(legs[0]?.state).toBe('OWED');
-    expect(legs[0]?.detail).toContain('skip marker');
-  });
-
-  it('an unevaluable skip marker resolves SKIPPED via the timeout once the window elapses', () => {
-    const legs = computeReviewerLegs({
-      ...base,
-      checksGreenAt: '2026-07-21T11:40:00Z',
-      expectedReviewers: ['copilot-pull-request-reviewer'],
-      reviews: [review({ body: 'Code review skipped — service unavailable.' })],
-      reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
-    });
-    expect(legs[0]?.state).toBe('SKIPPED');
-    expect(legs[0]?.detail).toContain('timeout');
+    expect(legs[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
   });
 
   it('a scope-declared quota marker still reads SKIPPED immediately, and a substantive review still wins', () => {
     const legs = computeReviewerLegs({
       ...base,
-      checksGreenAt: '2026-07-21T11:56:00Z',
       expectedReviewers: ['copilot-pull-request-reviewer', 'claude'],
       reviews: [
         review({ body: 'Reviewed 2 of 2 files.' }),
         review({ author: 'claude', body: '⚠️ Code review skipped — overage spend limit reached.' }),
       ],
       reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
     });
     expect(legs[0]?.state).toBe('SATISFIED');
     expect(legs[1]?.state).toBe('SKIPPED');
@@ -293,23 +210,31 @@ describe('computeReviewerLegs — explicit non-quota skip markers (r5 regression
 // dispositioned findings carries tip-bound empty reviews of its own. Such a
 // review says NOTHING — it is the reply's artefact, not a round — so it can
 // neither satisfy a leg (SATISFIED would assert a review that never happened)
-// nor mask the timeout arm. Recorded instances: #142's tip 92018c1f1 (seven
+// nor answer a request. Recorded instances: #142's tip 92018c1f1 (seven
 // empties beside Copilot's markers, 2026-09-12) and #147's tip 15de4bc69
 // (seven, 2026-09-15). The empties are COUNTED in the detail rather than
 // dropped silently: a reader must see what the instrument discarded.
 describe('computeReviewerLegs — empty-bodied reviews (the thread-reply artefact)', () => {
-  it('a tip-bound landed review with an EMPTY body never satisfies a leg, and the detail counts the empties', () => {
+  it('tip-bound landed reviews with EMPTY bodies alone read unanswered, never SATISFIED, and the detail counts them', () => {
     const legs = computeReviewerLegs({
       ...base,
-      checksGreenAt: '2026-07-21T11:56:00Z',
       expectedReviewers: ['copilot-pull-request-reviewer'],
       reviews: [review({ body: '' }), review({ body: '   \n  ' })],
       reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
+    });
+    expect(legs[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
+    expect(legs[0]?.detail).toContain('2 tip-bound empty-bodied reviews ignored');
+  });
+
+  it('an empty-bodied review after a request does not answer it: the leg stays OWED', () => {
+    const legs = computeReviewerLegs({
+      ...base,
+      expectedReviewers: ['copilot-pull-request-reviewer'],
+      reviews: [review({ body: '', submittedAt: '2026-07-21T12:10:00Z' })],
+      reviewRequests: [],
+      roundRequests: [{ reviewer: 'copilot-pull-request-reviewer', at: T0 }],
     });
     expect(legs[0]?.state).toBe('OWED');
-    expect(legs[0]?.detail).toContain('2');
-    expect(legs[0]?.detail).toContain('empty');
   });
 
   it('a substantive review beside the empties still satisfies the leg, and the detail counts them', () => {
@@ -318,7 +243,6 @@ describe('computeReviewerLegs — empty-bodied reviews (the thread-reply artefac
       expectedReviewers: ['copilot-pull-request-reviewer'],
       reviews: [review({ body: '' }), review({ body: 'Reviewed 2 of 2 files.' })],
       reviewRequests: [],
-      now: '2026-07-21T12:06:00Z',
     });
     expect(legs[0]?.state).toBe('SATISFIED');
     expect(legs[0]?.detail).toContain('1 tip-bound empty-bodied review ignored');
@@ -333,23 +257,9 @@ describe('computeReviewerLegs — empty-bodied reviews (the thread-reply artefac
         review({ author: 'claude', body: '⚠️ Code review skipped — overage spend limit reached.' }),
       ],
       reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
     });
     expect(legs[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'quota' });
     expect(legs[0]?.detail).toContain('1 tip-bound empty-bodied review ignored');
-  });
-
-  it('empties alone resolve via the timeout arm once the window elapses, never SATISFIED', () => {
-    const legs = computeReviewerLegs({
-      ...base,
-      checksGreenAt: '2026-07-21T11:40:00Z',
-      expectedReviewers: ['copilot-pull-request-reviewer'],
-      reviews: [review({ body: '' })],
-      reviewRequests: [],
-      now: '2026-07-21T12:00:00Z',
-    });
-    expect(legs[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'timeout' });
-    expect(legs[0]?.detail).toContain('empty');
   });
 });
 
@@ -357,12 +267,11 @@ describe('computeReviewerLegs — empty-bodied reviews (the thread-reply artefac
 // (the join key, pr-lifecycle SKILL); the detector additionally tolerates the
 // MCP-145 visual-disambiguator token because a seat may paste its rendered
 // identity. The asymmetry drives every row below: a false POSITIVE silently
-// excludes a real reviewer at all three consumers (quiet-window anchoring,
-// body-tally evidence, and the defaulted expected-reviewer set — the
-// load-bearing one), so the prefix arm stays exactly six lowercase hex —
-// the ratified rows with
-// non-hex, uppercase, or hyphen-bearing prefixes are DELIBERATE non-matches
-// (their cost is only a bounded wait via the timeout arm).
+// excludes a real reviewer at both consumers (body-tally evidence, and the
+// expected-reviewer set — the load-bearing one), so the prefix arm stays
+// exactly six lowercase hex — the ratified rows with non-hex, uppercase, or
+// hyphen-bearing prefixes are DELIBERATE non-matches (their cost is one
+// extra expected reviewer and one evidence line).
 describe('isSignedSelfReply', () => {
   it('accepts the canonical bare-prefix signature', () => {
     expect(isSignedSelfReply('Fixed at source.\n\n— Moth mends Dreamscape (92e9d6)')).toBe(true);
@@ -400,12 +309,9 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       expectedReviewers: ['copilot-pull-request-reviewer'],
       reviews: [earlier],
       reviewRequests: [],
-      now: T0,
     });
     expect(legs[0]?.state).toBe('UNOWED');
-    expect(
-      mostBlockingLeg({ legs, reviewRequests: [], liveRunReviewers: [], runsReadable: true }),
-    ).toEqual({ kind: 'settled' });
+    expect(mostBlockingLeg({ legs, liveRunReviewers: [] })).toEqual({ kind: 'settled' });
   });
 
   it('OWED while a request is outstanding on the tip: a hand-made request makes the leg owed again', () => {
@@ -414,7 +320,6 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       expectedReviewers: ['copilot-pull-request-reviewer'],
       reviews: [earlier],
       reviewRequests: ['copilot-pull-request-reviewer'],
-      now: T0,
     });
     expect(legs[0]?.state).toBe('OWED');
   });
@@ -426,7 +331,6 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       reviews: [earlier],
       reviewRequests: [],
       roundRequests: [{ reviewer: 'copilot-pull-request-reviewer', at: '2026-07-21T11:30:00Z' }],
-      now: T0,
     });
     expect(legs[0]?.state).toBe('OWED');
   });
@@ -438,20 +342,8 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       reviews: [earlier],
       reviewRequests: [],
       roundRequests: [{ reviewer: 'copilot-pull-request-reviewer', at: '2026-07-21T10:30:00Z' }],
-      now: T0,
     });
     expect(legs[0]?.state).toBe('UNOWED');
-  });
-
-  it('OWED before the vendor has reviewed any tip: the configured first review is awaited, never raced', () => {
-    const legs = computeReviewerLegs({
-      ...base,
-      expectedReviewers: ['copilot-pull-request-reviewer'],
-      reviews: [],
-      reviewRequests: [],
-      now: T0,
-    });
-    expect(legs[0]?.state).toBe('OWED');
   });
 
   it('still owes nothing when the reviewer’s only word on the tip is an empty-bodied thread reply', () => {
@@ -462,7 +354,6 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       expectedReviewers: ['copilot-pull-request-reviewer'],
       reviews: [earlier, review({ body: '', submittedAt: '2026-07-21T11:58:00Z' })],
       reviewRequests: [],
-      now: T0,
     });
     expect(legs[0]?.state).toBe('UNOWED');
   });
@@ -473,7 +364,6 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       expectedReviewers: ['copilot-pull-request-reviewer', 'chatgpt-codex-connector'],
       reviews: [earlier, review({ author: 'chatgpt-codex-connector', commitOid: OLD })],
       reviewRequests: [],
-      now: T0,
     });
     expect(legs.map((leg) => leg.state)).toEqual(['UNOWED', 'UNOWED']);
   });
@@ -484,7 +374,6 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       expectedReviewers: ['claude'],
       reviews: [review({ author: 'claude', commitOid: OLD, submittedAt: '2026-07-21T11:00:00Z' })],
       reviewRequests: [],
-      now: T0,
     });
     expect(settled[0]?.state).toBe('UNOWED');
 
@@ -493,7 +382,6 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       expectedReviewers: ['claude'],
       reviews: [review({ author: 'claude', commitOid: OLD, submittedAt: '2026-07-21T11:00:00Z' })],
       reviewRequests: [],
-      now: T0,
     });
     expect(unread[0]?.state).toBe('UNOWED');
 
@@ -502,36 +390,25 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
       expectedReviewers: ['claude'],
       reviews: [review({ author: 'claude', commitOid: OLD, submittedAt: '2026-07-21T11:00:00Z' })],
       reviewRequests: ['claude'],
-      now: T0,
     });
     expect(asked[0]?.state).toBe('OWED');
   });
 
-  it('a failed review of this tip is never UNOWED: a tip-bound unevaluable marker keeps the leg OWED and the timeout arm ends it', () => {
+  it('a failed review of this tip is never UNOWED: the leg reads unanswered, so the round is not merge-eligible', () => {
     // The seat requested a review by hand; the vendor answered on the tip with a
     // body that is neither a review nor a scope-declared skip, and the request
-    // cleared when it posted. The configuration's silence must not read that as
-    // nothing asked.
+    // cleared when it posted.
     const bounce = review({
       body: 'Copilot encountered an error and was unable to review this pull request: service unavailable',
       submittedAt: '2026-07-21T11:55:00Z',
     });
-    const inside = computeReviewerLegs({
+    const legs = computeReviewerLegs({
       ...base,
       expectedReviewers: ['copilot-pull-request-reviewer'],
       reviews: [earlier, bounce],
       reviewRequests: [],
-      now: T0,
     });
-    expect(inside[0]?.state).toBe('OWED');
-    const past = computeReviewerLegs({
-      ...base,
-      expectedReviewers: ['copilot-pull-request-reviewer'],
-      reviews: [earlier, bounce],
-      reviewRequests: [],
-      now: '2026-07-21T12:30:00Z',
-    });
-    expect(past[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'timeout' });
+    expect(legs[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
   });
 
   it.each([
@@ -550,9 +427,134 @@ describe('computeReviewerLegs — a later tip, for a reviewer whose review of an
         expectedReviewers: ['copilot-pull-request-reviewer'],
         reviews: [earlierBody],
         reviewRequests: [],
-        now: T0,
       });
-      expect(legs[0]?.state).toBe('OWED');
+      expect(legs[0]).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
     },
   );
+});
+
+// A leg with no review bound to the tip is OWED while a review requested of
+// its reviewer is unfinished, and reads unanswered once the pull request shows
+// the request ended: no time passing ends one.
+describe('computeReviewerLegs — a request ends when the pull request shows it ended', () => {
+  const COPILOT = 'copilot-pull-request-reviewer';
+  const ASKED = '2026-07-21T12:00:00Z';
+  const asked: readonly RoundRequest[] = [{ reviewer: COPILOT, at: ASKED }];
+
+  function copilotCheck(completedAt: string | null): NamedCheck {
+    return { name: COPILOT, bucket: completedAt === null ? 'pending' : 'passed', completedAt };
+  }
+
+  function legOf(overrides: Partial<Parameters<typeof computeReviewerLegs>[0]>) {
+    return computeReviewerLegs({
+      ...base,
+      expectedReviewers: [COPILOT],
+      reviews: [],
+      reviewRequests: [],
+      roundRequests: asked,
+      ...overrides,
+    })[0];
+  }
+
+  it('OWED while requested and Copilot’s check has not yet reported on the tip', () => {
+    expect(legOf({})?.state).toBe('OWED');
+  });
+
+  it('OWED while requested and Copilot’s check is queued or running on the tip', () => {
+    expect(legOf({ namedChecks: [copilotCheck(null)] })?.state).toBe('OWED');
+  });
+
+  it('OWED while a person’s request is pending: a person has no run, and only their review ends it', () => {
+    const leg = computeReviewerLegs({
+      ...base,
+      expectedReviewers: ['a-person'],
+      reviews: [],
+      reviewRequests: ['a-person'],
+      roundRequests: [{ reviewer: 'a-person', at: ASKED }],
+      namedChecks: [copilotCheck('2026-07-21T12:30:00Z')],
+    })[0];
+    expect(leg?.state).toBe('OWED');
+    expect(leg?.detail).toContain('a review requested of a-person');
+  });
+
+  it('unanswered once Copilot’s check completed after the request with no review bound to the tip', () => {
+    const leg = legOf({ namedChecks: [copilotCheck('2026-07-21T12:04:00Z')] });
+    expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
+    expect(leg?.detail).toContain('request a review again');
+  });
+
+  it('unanswered once a vendor error review landed after the request', () => {
+    const leg = legOf({
+      reviews: [
+        review({
+          body: 'Copilot encountered an error and was unable to review this pull request.',
+          submittedAt: '2026-07-21T12:03:00Z',
+        }),
+      ],
+    });
+    expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
+  });
+
+  it('unanswered once the reviewer’s usage notice landed after the request', () => {
+    const leg = legOf({ notices: [{ author: COPILOT, reportedAt: '2026-07-21T12:01:00Z' }] });
+    expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
+  });
+
+  it('unanswered when nothing of the reviewer is requested', () => {
+    const leg = legOf({ roundRequests: [] });
+    expect(leg).toMatchObject({ state: 'SKIPPED', skipReason: 'unanswered' });
+    expect(leg?.detail).toContain('request a review');
+  });
+
+  it('a check that completed before the request ends nothing', () => {
+    expect(legOf({ namedChecks: [copilotCheck('2026-07-21T11:59:00Z')] })?.state).toBe('OWED');
+  });
+
+  it('a notice that landed before the request ends nothing', () => {
+    const leg = legOf({ notices: [{ author: COPILOT, reportedAt: '2026-07-21T11:59:00Z' }] });
+    expect(leg?.state).toBe('OWED');
+  });
+
+  it('a run that completed on an earlier tip ends nothing: the tip’s own check is queued', () => {
+    // The rollup carries the tip's checks alone, so the earlier tip's completed
+    // run is not among them; the tip's run is queued.
+    expect(legOf({ namedChecks: [copilotCheck(null)] })?.state).toBe('OWED');
+  });
+
+  it('SATISFIED when the check completed and a substantive review binds the tip', () => {
+    const leg = legOf({
+      namedChecks: [copilotCheck('2026-07-21T12:04:00Z')],
+      reviews: [review({ submittedAt: '2026-07-21T12:03:50Z' })],
+    });
+    expect(leg?.state).toBe('SATISFIED');
+  });
+
+  it('another reviewer’s check ends nothing', () => {
+    const leg = legOf({
+      namedChecks: [{ name: 'CI / static-checks', completedAt: '2026-07-21T12:04:00Z' }],
+    });
+    expect(leg?.state).toBe('OWED');
+  });
+
+  it.each([
+    [
+      'the request',
+      {
+        roundRequests: [{ reviewer: COPILOT, at: 'not a time' }],
+        namedChecks: [copilotCheck('2026-07-21T12:04:00Z')],
+      },
+    ],
+    ['the check', { namedChecks: [copilotCheck('not a time')] }],
+    ['the notice', { notices: [{ author: COPILOT, reportedAt: 'not a time' }] }],
+    [
+      'the review',
+      {
+        reviews: [
+          review({ body: 'Code review skipped — service unavailable.', submittedAt: 'not a time' }),
+        ],
+      },
+    ],
+  ])('a time that cannot be parsed on %s holds the leg OWED', (_case, overrides) => {
+    expect(legOf(overrides)?.state).toBe('OWED');
+  });
 });

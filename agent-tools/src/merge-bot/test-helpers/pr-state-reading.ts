@@ -25,7 +25,7 @@ export function settledReading(overrides: Partial<PrStateReading> = {}): PrState
     headRefOid: SETTLED_HEAD_OID,
     baseRefName: 'main',
     checks: { total: 3, passed: 3, failed: 0, pending: 0 },
-    namedChecks: [{ name: 'lint', bucket: 'passed' }],
+    namedChecks: [{ name: 'lint', bucket: 'passed', completedAt: null }],
     checksGreenAt: '2026-08-06T08:00:00Z',
     reviewThreads: { total: 1, unresolved: 0 },
     autoMergeArmed: false,

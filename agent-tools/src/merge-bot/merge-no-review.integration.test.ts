@@ -129,13 +129,13 @@ describe('runMergeExecution, a merge with no review', () => {
 
   it.each([
     {
-      holds: 'a second reviewer owes a round nobody has requested',
+      holds: 'a review requested of a second reviewer is unfinished',
       reading: settledReading({
         author: 'a-person',
         expectedReviewers: ['copilot-pull-request-reviewer', 'claude'],
-        checksGreenAt: '2026-08-06T08:58:00Z',
+        reviewRequests: ['claude'],
       }),
-      verdict: 'SILENT-WAIT-NO-REVIEWER',
+      verdict: 'WAITING-REVIEW-REQUESTED',
     },
     {
       holds: 'a review run is in flight before anybody has reviewed',
@@ -159,7 +159,7 @@ describe('runMergeExecution, a merge with no review', () => {
         expectedReviewers: [],
         reviews: [],
         checks: { total: 3, passed: 2, failed: 1, pending: 0 },
-        namedChecks: [{ name: 'lint', bucket: 'failed' }],
+        namedChecks: [{ name: 'lint', bucket: 'failed', completedAt: null }],
         checksGreenAt: null,
       }),
       verdict: 'CHECKS-RED',
@@ -200,7 +200,7 @@ describe('runMergeExecution, a merge with no review', () => {
         author: 'app/acme-bot',
         expectedReviewers: [],
         reviews: [],
-        namedChecks: [{ name: 'CodeQL', bucket: 'passed' }],
+        namedChecks: [{ name: 'CodeQL', bucket: 'passed', completedAt: null }],
         checks: { total: 1, passed: 1, failed: 0, pending: 0 },
       }),
       verdict: 'CHECKS-RUNNING',
@@ -225,14 +225,14 @@ describe('runMergeExecution, a merge with no review', () => {
     const reading = settledReading({
       author: 'app/acme-bot',
       expectedReviewers: ['copilot-pull-request-reviewer', 'claude'],
-      checksGreenAt: '2026-08-06T08:58:00Z',
+      reviewRequests: ['claude'],
     });
 
     const outcome = await runMergeExecution(
       makeInput(reading, github.fetchImpl, { noReviewReason: REASON }),
     );
 
-    expect(refusedOn(outcome)).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(refusedOn(outcome)).toBe('WAITING-REVIEW-REQUESTED');
     expect(github.lines).not.toContain('GET /rules/branches/main');
   });
 
@@ -253,8 +253,8 @@ describe('runMergeExecution, a merge with no review', () => {
       expectedReviewers: [],
       reviews: [],
       namedChecks: [
-        { name: 'run-quality-gates', bucket: 'passed' },
-        { name: 'CodeQL', bucket: 'passed' },
+        { name: 'run-quality-gates', bucket: 'passed', completedAt: null },
+        { name: 'CodeQL', bucket: 'passed', completedAt: null },
       ],
       checks: { total: 2, passed: 2, failed: 0, pending: 0 },
     });

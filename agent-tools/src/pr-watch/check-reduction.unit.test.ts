@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { parseStateView } from './state-fields.js';
 import { stateViewFixture } from './state-view-fixture.js';
+import type { NamedCheck } from './state-types.js';
 
 /** Two same-named `build` runs completing in the same second with the given conclusions. */
 const tiedBuildRuns = (first: string, second: string): readonly Record<string, unknown>[] => [
@@ -22,6 +23,12 @@ const tiedBuildRuns = (first: string, second: string): readonly Record<string, u
     completedAt: '2026-08-13T21:17:17Z',
   },
 ];
+
+/** The per-check verdicts by name: what the reduction decides. */
+const verdictsByName = (
+  checks: readonly NamedCheck[],
+): readonly Pick<NamedCheck, 'name' | 'bucket'>[] =>
+  checks.map(({ name, bucket }) => ({ name, bucket }));
 
 describe('parseStateView: latest run per check name', () => {
   // GitHub evaluates a check BY NAME through its latest run on the head
@@ -72,7 +79,7 @@ describe('parseStateView: latest run per check name', () => {
         },
       ],
     });
-    expect(parsed.namedChecks).toEqual([
+    expect(verdictsByName(parsed.namedChecks)).toEqual([
       { name: 'run-quality-gates', bucket: 'passed' },
       { name: 'browser-tests', bucket: 'passed' },
     ]);
@@ -87,7 +94,7 @@ describe('parseStateView: latest run per check name', () => {
       tiedBuildRuns('FAILURE', 'SUCCESS'),
     ]) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'build', bucket: 'failed' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'build', bucket: 'failed' }]);
     }
   });
 
@@ -114,7 +121,9 @@ describe('parseStateView: latest run per check name', () => {
       [undated, dated],
     ]) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'unit-tests', bucket: 'failed' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([
+        { name: 'unit-tests', bucket: 'failed' },
+      ]);
     }
   });
 
@@ -138,7 +147,7 @@ describe('parseStateView: latest run per check name', () => {
       [red, green],
     ]) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'lint', bucket: 'failed' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'lint', bucket: 'failed' }]);
     }
   });
 
@@ -159,7 +168,7 @@ describe('parseStateView: latest run per check name', () => {
         },
       ],
     });
-    expect(parsed.namedChecks).toEqual([
+    expect(verdictsByName(parsed.namedChecks)).toEqual([
       { name: 'deploy', bucket: 'failed' },
       { name: 'deploy', bucket: 'passed' },
     ]);
@@ -188,7 +197,7 @@ describe('parseStateView: latest run per check name', () => {
         },
       ],
     });
-    expect(parsed.namedChecks).toEqual([{ name: 'unit-tests', bucket: 'failed' }]);
+    expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'unit-tests', bucket: 'failed' }]);
   });
 
   it('an unparseable timestamp is undated — a garbage-dated failure survives a valid-dated success in either order', () => {
@@ -213,7 +222,7 @@ describe('parseStateView: latest run per check name', () => {
       [dated, garbage],
     ]) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'install', bucket: 'failed' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'install', bucket: 'failed' }]);
     }
   });
 
@@ -238,7 +247,7 @@ describe('parseStateView: latest run per check name', () => {
       [queued, done],
     ]) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'build', bucket: 'pending' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'build', bucket: 'pending' }]);
     }
   });
 
@@ -316,7 +325,7 @@ describe('parseStateView: latest run per check name', () => {
         },
       ],
     });
-    expect(parsed.namedChecks).toEqual([{ name: 'unit-tests', bucket: 'pending' }]);
+    expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'unit-tests', bucket: 'pending' }]);
   });
 
   it('a newer failure supersedes an older success — the dangerous direction stays red', () => {
@@ -341,7 +350,7 @@ describe('parseStateView: latest run per check name', () => {
         },
       ],
     });
-    expect(parsed.namedChecks).toEqual([{ name: 'secret-scan', bucket: 'failed' }]);
+    expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'secret-scan', bucket: 'failed' }]);
     expect(parsed.checksGreenAt).toBeNull();
   });
 
@@ -368,7 +377,9 @@ describe('parseStateView: latest run per check name', () => {
         },
       ],
     });
-    expect(parsed.namedChecks).toEqual([{ name: 'static-checks', bucket: 'failed' }]);
+    expect(verdictsByName(parsed.namedChecks)).toEqual([
+      { name: 'static-checks', bucket: 'failed' },
+    ]);
   });
 
   it('superseded residue no longer nulls checksGreenAt', () => {
@@ -424,7 +435,7 @@ describe('parseStateView: latest run per check name', () => {
       [fastGreen, slowCancelled],
     ]) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'build', bucket: 'passed' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'build', bucket: 'passed' }]);
     }
   });
 
@@ -463,7 +474,9 @@ describe('parseStateView: latest run per check name', () => {
     ];
     for (const rollup of arrangements) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'deploy-check', bucket: 'pending' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([
+        { name: 'deploy-check', bucket: 'pending' },
+      ]);
     }
   });
 
@@ -515,7 +528,9 @@ describe('parseStateView: a check run with a conclusion is finished', () => {
       ...stateViewFixture(),
       statusCheckRollup: [concluded('SUCCESS')],
     });
-    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'passed' }]);
+    expect(verdictsByName(parsed.namedChecks)).toEqual([
+      { name: 'schema-drift-status', bucket: 'passed' },
+    ]);
     expect(parsed.checks).toEqual({ total: 1, passed: 1, failed: 0, pending: 0 });
     expect(parsed.checksGreenAt).toBe('2026-12-01T15:20:06Z');
   });
@@ -525,7 +540,9 @@ describe('parseStateView: a check run with a conclusion is finished', () => {
       ...stateViewFixture(),
       statusCheckRollup: [concluded('FAILURE')],
     });
-    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'failed' }]);
+    expect(verdictsByName(parsed.namedChecks)).toEqual([
+      { name: 'schema-drift-status', bucket: 'failed' },
+    ]);
     expect(parsed.checks).toEqual({ total: 1, passed: 0, failed: 1, pending: 0 });
   });
 
@@ -547,7 +564,7 @@ describe('parseStateView: a check run with a conclusion is finished', () => {
         ...stateViewFixture(),
         statusCheckRollup: [sibling, { ...concluded('SUCCESS'), completedAt }],
       });
-      expect(parsed.namedChecks).toEqual([
+      expect(verdictsByName(parsed.namedChecks)).toEqual([
         { name: 'build', bucket: 'passed' },
         { name: 'schema-drift-status', bucket: 'pending' },
       ]);
@@ -560,7 +577,9 @@ describe('parseStateView: a check run with a conclusion is finished', () => {
       ...stateViewFixture(),
       statusCheckRollup: [concluded(null)],
     });
-    expect(parsed.namedChecks).toEqual([{ name: 'schema-drift-status', bucket: 'pending' }]);
+    expect(verdictsByName(parsed.namedChecks)).toEqual([
+      { name: 'schema-drift-status', bucket: 'pending' },
+    ]);
     expect(parsed.checks).toEqual({ total: 1, passed: 0, failed: 0, pending: 1 });
     expect(parsed.checksGreenAt).toBeNull();
   });
@@ -595,7 +614,7 @@ describe('full-tie survivor: the later completion anchors checksGreenAt', () => 
       [lateDone, earlyDone],
     ]) {
       const parsed = parseStateView({ ...stateViewFixture(), statusCheckRollup: rollup });
-      expect(parsed.namedChecks).toEqual([{ name: 'build', bucket: 'passed' }]);
+      expect(verdictsByName(parsed.namedChecks)).toEqual([{ name: 'build', bucket: 'passed' }]);
       expect(parsed.checksGreenAt).toBe('2026-08-13T21:26:30Z');
     }
   });

@@ -37,8 +37,9 @@ export type MergeDecision =
     };
 
 /**
- * The verdicts a bounded poll may legitimately outwait: each resolves by
- * time alone — checks finishing, a live review run completing. Every other verdict needs an operator act or is
+ * The verdicts a bounded poll may legitimately outwait: each resolves with
+ * no act of the caller's — checks finishing, a live review run completing,
+ * a requested review landing. Every other verdict needs an operator act or is
  * terminal, so polling on it would burn the budget silently; the decision
  * marks a refusal as awaiting settlement only when the verdict is one of
  * these AND nothing else refused, and the CLI polls on that mark alone.
@@ -48,6 +49,7 @@ export type MergeDecision =
 export const SETTLEMENT_WAIT_STATES = [
   'CHECKS-RUNNING',
   'WAITING-REVIEW-RUN-LIVE',
+  'WAITING-REVIEW-REQUESTED',
 ] as const satisfies readonly PrVerdict['state'][];
 
 /** Widened at the declaration, so membership needs no assertion. */

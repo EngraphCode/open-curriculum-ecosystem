@@ -12,20 +12,17 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
 
 /**
  * A review run in flight for the pull request holds a round whose legs are
- * otherwise settled: a run carries no reviewer identity, so one that maps to
- * no pending request backs no leg, and a review in progress is waited for
- * whoever it is by. A leg the timeout arm has ended is the exception: that
- * round reads SETTLED-NO-REVIEW, which refuses, so a watch can end.
+ * otherwise settled, whatever the legs read: a run carries no reviewer
+ * identity, so one that maps to no pending request backs no leg, and a
+ * review in progress is waited for whoever it is by.
  *
- * @returns the waiting verdict, or `undefined` when no run is live or a leg
- *   has timed out
+ * @returns the waiting verdict, or `undefined` when no run is live
  */
 export function liveRunVerdict(
   reading: PrStateReading,
   legs: readonly ReviewerLeg[],
 ): PrVerdict | undefined {
-  const timedOut = legs.some((leg) => leg.state === 'SKIPPED' && leg.skipReason === 'timeout');
-  if (!hasLiveReviewRun(reading) || timedOut) {
+  if (!hasLiveReviewRun(reading)) {
     return undefined;
   }
   return {

@@ -74,13 +74,21 @@ function instantOf(raw: string | null | undefined): number | null {
 }
 
 /**
+ * A completion time as written when it is a real instant, else null: `gh`
+ * writes an absent time as the zero time, and a time that cannot be parsed
+ * says no instant.
+ */
+export function completionInstantOf(raw: string | null | undefined): string | null {
+  return instantOf(raw) === null ? null : (raw ?? null);
+}
+
+/**
  * Whether a check run has finished. A COMPLETED status says so. GitHub can
  * also leave the status unfinished on a run that has concluded, and such a
  * run counts as finished only when its completion time is a real instant no
  * earlier than its start: with no completion time nothing but the conclusion
  * says the run ended, and a green run would anchor the checks-green time on
- * no instant (the zero time, or an earlier sibling's time), which could fire
- * a review timeout early.
+ * no instant (the zero time, or an earlier sibling's time).
  */
 export function checkRunFinished(item: RollupCheckShape & { readonly status?: string }): boolean {
   if (item.status === 'COMPLETED') {
@@ -111,9 +119,9 @@ function moreBlocking<T>(incumbent: T | undefined, candidate: T, rank: (item: T)
 }
 
 // Completion anchor for full-tie survivors. The survivor's completion
-// feeds checksGreenAt, from which an owed review leg times out — so on a
-// start-and-rank tie the LATER completion is the conservative survivor
-// (a green moment is never reported earlier than the last twin's).
+// feeds checksGreenAt, so on a start-and-rank tie the LATER completion is
+// the conservative survivor (a green moment is never reported earlier than
+// the last twin's).
 function completionAnchorOf(item: RollupCheckShape): number {
   const raw = item.completedAt ?? item.startedAt ?? null;
   if (raw === null || raw === undefined) {

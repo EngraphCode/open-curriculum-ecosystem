@@ -97,19 +97,26 @@ function readHarvest<Parsed>(input: {
   }
 }
 
-// The four full-history harvests the reading composes from.
-function readHarvests(input: {
+interface HarvestTarget {
   readonly run: GhCommandExecutor;
   readonly prNumber: string;
   readonly repo: string | undefined;
-}) {
+}
+
+// The full review harvest, read after the view the reading composes from
+// (`readPrStateReading`).
+function readReviews(input: HarvestTarget) {
+  return readHarvest({
+    ...input,
+    query: REVIEWS_QUERY,
+    label: 'reviews',
+    parse: parseReviewsHarvest,
+  });
+}
+
+// The other three full-history harvests the reading composes from.
+function readHarvests(input: HarvestTarget) {
   return {
-    reviews: readHarvest({
-      ...input,
-      query: REVIEWS_QUERY,
-      label: 'reviews',
-      parse: parseReviewsHarvest,
-    }),
     comments: readHarvest({
       ...input,
       query: COMMENTS_QUERY,
@@ -164,12 +171,17 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
         'api graphql reviewThreads',
       ),
     );
-    const { reviews, comments, commits, requests } = readHarvests({ run, prNumber, repo });
+    const { comments, commits, requests } = readHarvests({ run, prNumber, repo });
     const reviewRuns = readReviewRunsLeg({ run, prNumber: number, prUrl: view.url });
     // The confirm read closes the race window; on a match it is also the
     // freshest same-tip snapshot, so the reading composes from it.
     const confirm = readMergeabilityComputedView({ run, viewArgs, prNumber });
     if (confirm.headRefOid === view.headRefOid) {
+      // Read after the view whose check rollup the reading carries: a review
+      // check seen completed there ends the round asked of its reviewer, so
+      // a review posted before the check completed must be in the harvest
+      // the legs read, or the round would read ended with nothing bound.
+      const reviews = readReviews({ run, prNumber, repo });
       return composeReading({
         view: confirm,
         comments,

@@ -16,11 +16,39 @@ describe('parseStateView', () => {
   it('carries per-check verdicts BY NAME (CheckRun name, StatusContext context)', () => {
     const parsed = parseStateView(stateViewFixture());
     expect(parsed.namedChecks).toEqual([
-      { name: 'secret-scan', bucket: 'passed' },
-      { name: 'run-quality-gates', bucket: 'passed' },
-      { name: 'legacy/status', bucket: 'passed' },
+      { name: 'secret-scan', bucket: 'passed', completedAt: '2026-07-21T10:33:35Z' },
+      { name: 'run-quality-gates', bucket: 'passed', completedAt: '2026-07-21T10:41:02Z' },
+      { name: 'legacy/status', bucket: 'passed', completedAt: null },
     ]);
     expect(parsed.checks).toEqual({ total: 3, passed: 3, failed: 0, pending: 0 });
+  });
+
+  it('keeps each check run’s completion time, and none while it is queued or running', () => {
+    const parsed = parseStateView({
+      ...stateViewFixture(),
+      statusCheckRollup: [
+        {
+          __typename: 'CheckRun',
+          name: 'copilot-pull-request-reviewer',
+          status: 'COMPLETED',
+          conclusion: 'SUCCESS',
+          completedAt: '2026-11-13T12:15:36Z',
+        },
+        { __typename: 'CheckRun', name: 'queued', status: 'QUEUED', conclusion: null },
+        {
+          __typename: 'CheckRun',
+          name: 'running',
+          status: 'IN_PROGRESS',
+          conclusion: null,
+          completedAt: '0001-01-01T00:00:00Z',
+        },
+      ],
+    });
+    expect(parsed.namedChecks.map(({ name, completedAt }) => ({ name, completedAt }))).toEqual([
+      { name: 'copilot-pull-request-reviewer', completedAt: '2026-11-13T12:15:36Z' },
+      { name: 'queued', completedAt: null },
+      { name: 'running', completedAt: null },
+    ]);
   });
 
   it('anchors checksGreenAt on the LATEST completion when every green item is anchored, null otherwise', () => {
@@ -58,8 +86,8 @@ describe('parseStateView', () => {
   it('a green item with NO timestamp makes checksGreenAt null — a partial anchor can pre-date the all-green moment (r4 regression)', () => {
     // The default fixture's `legacy/status` context is green with neither
     // completedAt nor startedAt: a max over PRESENT timestamps would anchor
-    // settlement at 10:41:02Z while the unanchored item's green moment is
-    // unknown, letting reviewer timeout/settlement fire off a wrong time.
+    // the green moment at 10:41:02Z while the unanchored item's green moment
+    // is unknown, so a time read from it would be wrong.
     expect(parseStateView(stateViewFixture()).checksGreenAt).toBeNull();
   });
 

@@ -13,7 +13,7 @@ import {
 import type { CompletionRefusal } from './completion-evidence.js';
 import { bindingNote, reviewBinds } from './content-binding.js';
 import { liveRunVerdict } from './live-run-verdict.js';
-import { liveRunReviewers, unmappedLiveRunEvidence } from './run-evidence.js';
+import { liveRunReviewers } from './run-evidence.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
 
@@ -72,9 +72,9 @@ function settledVerdict(input: {
 /**
  * A settled round carrying SKIPPED legs is classified STRUCTURALLY on the
  * skip reason: quota skips take the owner-ruled QUOTA-SKIPPED state, and
- * timeout skips take SETTLED-NO-REVIEW — the timeout arm exists so a WATCH
- * can end rather than hang forever, and must never launder "nobody reviewed"
- * into merge-eligibility (security D1, 2026-08-06).
+ * unanswered legs take SETTLED-NO-REVIEW — a watch ends on it, and it never
+ * launders "nobody reviewed" into merge-eligibility (security D1,
+ * 2026-08-06); a review is requested again.
  */
 function skippedRoundVerdict(
   legs: readonly ReviewerLeg[],
@@ -89,11 +89,14 @@ function skippedRoundVerdict(
       ],
     };
   }
-  if (legs.some((leg) => leg.state === 'SKIPPED' && leg.skipReason === 'timeout')) {
+  const unanswered = legs
+    .filter((leg) => leg.state === 'SKIPPED' && leg.skipReason === 'unanswered')
+    .map((leg) => leg.reviewer);
+  if (unanswered.length > 0) {
     return {
       state: 'SETTLED-NO-REVIEW',
       evidence: [
-        'round settled by TIMEOUT — an expected reviewer never reviewed this tip; not merge-eligible for a code-class pull request',
+        `round settled with no review of this tip: ${unanswered.join(', ')} did not review this tip — request a review again; not merge-eligible for a code-class pull request`,
         ...shared,
       ],
     };
@@ -118,7 +121,7 @@ function noReviewVerdict(reading: PrStateReading): PrVerdict {
 }
 
 /** Resolve the reviewer-leg half of the verdict for an otherwise-green PR. */
-export function reviewerLegVerdict(reading: PrStateReading, now: string): PrVerdict {
+export function reviewerLegVerdict(reading: PrStateReading): PrVerdict {
   if (reading.expectedReviewers.length === 0) {
     // A run in flight before anyone has reviewed is the first review in progress.
     return liveRunVerdict(reading, []) ?? noReviewVerdict(reading);
@@ -130,18 +133,10 @@ export function reviewerLegVerdict(reading: PrStateReading, now: string): PrVerd
     reviews: allReviews(reading),
     reviewRequests: reading.reviewRequests,
     roundRequests: reading.roundRequests,
-    checksGreenAt: reading.checksGreenAt,
-    now,
+    namedChecks: reading.namedChecks,
+    notices: reading.completionComments.notices,
   });
-  const blocking = mostBlockingLeg({
-    legs,
-    reviewRequests: reading.reviewRequests,
-    liveRunReviewers: liveRunReviewers(reading),
-    // A truncated list cannot support deadness: the missing run may be the
-    // very one that fell off the window (presence stays evidence via
-    // liveRunReviewers above).
-    runsReadable: reading.reviewRuns.kind === 'read' && reading.reviewRuns.truncated !== true,
-  });
+  const blocking = mostBlockingLeg({ legs, liveRunReviewers: liveRunReviewers(reading) });
   // An expected reviewer's comment that fails a precondition, on a leg the
   // tip has not answered, is a near-miss the verdict quotes rather than
   // reading as silence. It decides the verdict when the round is otherwise
@@ -180,15 +175,19 @@ function blockedVerdict(input: {
   readonly refusals: readonly CompletionRefusal[];
 }): PrVerdict {
   const { reading, legs, blocking, refusals } = input;
+  const lead =
+    blocking.kind === 'WAITING-REVIEW-REQUESTED'
+      ? `a review requested of ${blocking.reviewer} is unfinished`
+      : `a review run of ${blocking.reviewer} is live`;
   return {
     state: blocking.kind,
     evidence: [
       `most blocking reviewer leg: ${blocking.reviewer}`,
+      lead,
       ...legs.filter((leg) => leg.state === 'OWED').map((leg) => legLine(leg)),
       ...transportEvidence(reading),
       ...noticeEvidence(reading),
       ...refusals.map((refusal) => refusal.line),
-      ...unmappedLiveRunEvidence(reading, blocking.kind),
       ...readingEvidence(reading),
     ],
   };

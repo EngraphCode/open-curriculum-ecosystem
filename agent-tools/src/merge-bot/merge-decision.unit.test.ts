@@ -172,8 +172,9 @@ describe('decideMergeAction', () => {
 });
 
 describe('verdictAwaitsSettlement', () => {
-  // The CLOSED partition of the verdict set: exactly two verdicts resolve
-  // by waiting (checks finishing, a live review run completing). Everything else needs an operator act or is terminal,
+  // The CLOSED partition of the verdict set: exactly three verdicts resolve
+  // by waiting (checks finishing, a live review run completing, a requested
+  // review landing). Everything else needs an operator act or is terminal,
   // so polling on it would burn the budget silently. The `satisfies` record
   // is the compile-time anchor: a verdict state added later fails TYPE-CHECK
   // here until it is deliberately classified (test-review D-1 cure — the
@@ -182,9 +183,8 @@ describe('verdictAwaitsSettlement', () => {
     'SETTLE-READY': false,
     DRAFT: false,
     'WAITING-REVIEW-RUN-LIVE': true,
+    'WAITING-REVIEW-REQUESTED': true,
     'SILENT-WAIT-NO-REVIEWER': false,
-    'SILENT-WAIT-RUN-DEAD': false,
-    'SILENT-WAIT-RUNS-UNREADABLE': false,
     'CHECKS-RUNNING': true,
     'CHECKS-RED': false,
     'THREADS-OPEN': false,

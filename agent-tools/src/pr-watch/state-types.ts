@@ -16,6 +16,13 @@ import type { RoundRequest } from './round-requests.js';
 export interface NamedCheck {
   readonly name: string;
   readonly bucket: CheckBucket;
+  /**
+   * When the check run completed; null while it is queued or running, and
+   * for a status context, which carries no completion time. A reviewer's own
+   * review check completing after a round asked of it ends that round
+   * (`reviewer-legs.ts`).
+   */
+  readonly completedAt: string | null;
 }
 
 /** One `gh agent-task` review run scoped to the PR; `completedAt` null = in flight. */
@@ -37,7 +44,7 @@ export type ReviewRunsLeg =
       /**
        * True when a run may have gone unobserved: the vendor list filled its
        * window (older runs unobserved), or a LIVE run's view could not be
-       * read. Run-ABSENCE conclusions (deadness) are then unsupported; run
+       * read. That no review is running cannot then be concluded; run
        * PRESENCE (mapped live runs) remains evidence.
        */
       readonly truncated?: boolean;
@@ -99,9 +106,9 @@ export interface PrStateReading extends BindingHead {
    * reviewer's completion comments, each read as a review bound to the one
    * commit it names (a failed run's as an error review) or refused by name,
    * and the vendor's notices about its own service, which the evidence
-   * prints (`completion-comments.ts`). The legs read both transports; a
-   * refusal is quoted in the verdict when that reviewer's leg is OWED or
-   * timed out.
+   * prints (`completion-comments.ts`). The legs read both transports, and
+   * a notice ends a round asked of its author before it; a refusal is
+   * quoted in the verdict when that reviewer's leg is OWED or unanswered.
    */
   readonly completionComments: CompletionCommentReading;
   readonly reviewRuns: ReviewRunsLeg;
@@ -120,9 +127,8 @@ export const PR_VERDICT_STATES = [
   'SETTLE-READY',
   'DRAFT',
   'WAITING-REVIEW-RUN-LIVE',
+  'WAITING-REVIEW-REQUESTED',
   'SILENT-WAIT-NO-REVIEWER',
-  'SILENT-WAIT-RUN-DEAD',
-  'SILENT-WAIT-RUNS-UNREADABLE',
   'CHECKS-RUNNING',
   'CHECKS-RED',
   'THREADS-OPEN',

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { computePrVerdict } from './states.js';
-import { COPILOT, LATE_NOW, OLD_TIP, settledReading } from './state-reading-fixture.js';
+import { COPILOT, OLD_TIP, settledReading } from './state-reading-fixture.js';
 
 /**
  * The `pr state` surface of a later tip whose reviewer has reviewed an
@@ -27,7 +27,6 @@ describe('computePrVerdict — a later tip owes a reviewer nothing once their ea
   it('a later tip settles with the UNOWED leg, and the configuration read is in the evidence', () => {
     const verdict = computePrVerdict(
       settledReading({ reviews: [earlierTipReview], reviewConfiguration: NO_REVIEW_ON_PUSH }),
-      LATE_NOW,
     );
     expect(verdict.state).toBe('SETTLE-READY');
     const evidence = verdict.evidence.join('\n');
@@ -52,7 +51,6 @@ describe('computePrVerdict — a later tip owes a reviewer nothing once their ea
             ],
           },
         }),
-        LATE_NOW,
       );
       expect(verdict.state).toBe('WAITING-REVIEW-RUN-LIVE');
       expect(verdict.evidence.join('\n')).toContain('a review run is live');
@@ -71,13 +69,12 @@ describe('computePrVerdict — a later tip owes a reviewer nothing once their ea
           ],
         },
       }),
-      LATE_NOW,
     );
     expect(verdict.state).toBe('WAITING-REVIEW-RUN-LIVE');
   });
 
   it('the same tip under an unread configuration owes nothing either: the configuration is evidence and decides no leg', () => {
-    const verdict = computePrVerdict(settledReading({ reviews: [earlierTipReview] }), LATE_NOW);
+    const verdict = computePrVerdict(settledReading({ reviews: [earlierTipReview] }));
     expect(verdict.state).toBe('SETTLE-READY');
     const evidence = verdict.evidence.join('\n');
     expect(evidence).toContain(`${COPILOT}: UNOWED`);

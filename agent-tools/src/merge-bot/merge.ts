@@ -186,7 +186,6 @@ async function gateAndMerge(context: {
   const resolved = await resolveVerdict({
     reading,
     appSlug: input.appSlug,
-    nowIso: input.nowIso,
     mayMergeUnreviewed: input.noReviewReason !== undefined && obstacle === undefined,
     fetchImpl,
     token,

@@ -13,8 +13,8 @@ import { settledReading } from './test-helpers/pr-state-reading.js';
 
 const GREEN_REQUIRED = {
   namedChecks: [
-    { name: 'run-quality-gates', bucket: 'passed' },
-    { name: 'CodeQL', bucket: 'passed' },
+    { name: 'run-quality-gates', bucket: 'passed', completedAt: null },
+    { name: 'CodeQL', bucket: 'passed', completedAt: null },
   ],
   checks: { total: 2, passed: 2, failed: 0, pending: 0 },
 } as const;
@@ -27,7 +27,7 @@ const botSettledReading = (): PrStateReading =>
 const botSettledUnreportedReading = (): PrStateReading =>
   settledReading({
     author: 'app/acme-bot',
-    namedChecks: [{ name: 'CodeQL', bucket: 'passed' }],
+    namedChecks: [{ name: 'CodeQL', bucket: 'passed', completedAt: null }],
     checks: { total: 1, passed: 1, failed: 0, pending: 0 },
   });
 
@@ -46,7 +46,10 @@ const botReviewCheckPendingReading = (): PrStateReading =>
   settledReading({
     author: 'app/acme-bot',
     checksGreenAt: null,
-    namedChecks: [...GREEN_REQUIRED.namedChecks, { name: 'a-review-bot', bucket: 'pending' }],
+    namedChecks: [
+      ...GREEN_REQUIRED.namedChecks,
+      { name: 'a-review-bot', bucket: 'pending', completedAt: null },
+    ],
     checks: { total: 3, passed: 2, failed: 0, pending: 1 },
   });
 

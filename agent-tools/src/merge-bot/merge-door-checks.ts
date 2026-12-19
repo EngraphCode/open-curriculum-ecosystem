@@ -41,7 +41,7 @@ export function withUnreportedRequired(
   const notReported = [...new Set(required)].filter((name) => !reported.has(name));
   const namedChecks: readonly NamedCheck[] = [
     ...reading.namedChecks,
-    ...notReported.map((name): NamedCheck => ({ name, bucket: 'pending' })),
+    ...notReported.map((name): NamedCheck => ({ name, bucket: 'pending', completedAt: null })),
   ];
   const count = (bucket: NamedCheck['bucket']): number =>
     namedChecks.filter((check) => check.bucket === bucket).length;
@@ -63,7 +63,6 @@ export function withUnreportedRequired(
 interface ResolveInput {
   readonly reading: PrStateReading;
   readonly appSlug: string;
-  readonly nowIso: string;
   /**
    * The caller gave a reason for a merge with no review AND the reading
    * shows a pull request nobody has reviewed or is reviewing
@@ -113,7 +112,7 @@ export interface ResolvedVerdict {
  * failure.
  */
 export async function resolveVerdict(input: ResolveInput): Promise<Result<ResolvedVerdict, Error>> {
-  const verdict = computePrVerdict(input.reading, input.nowIso);
+  const verdict = computePrVerdict(input.reading);
   // Each name once: two workflows may report a job under one name.
   const pending = [
     ...new Set(
@@ -136,7 +135,7 @@ export async function resolveVerdict(input: ResolveInput): Promise<Result<Resolv
   if (proved.notReported.length === 0) {
     return ok({ verdict, outstandingChecks: { pending, notReported: [] } });
   }
-  const recomputed = computePrVerdict(proved.reading, input.nowIso);
+  const recomputed = computePrVerdict(proved.reading);
   const note =
     `${proved.notReported.length} required context(s) the tip has not reported, pending by ` +
     `construction (${proved.notReported.join(', ')}); required contexts ${required.value.join(', ')}`;

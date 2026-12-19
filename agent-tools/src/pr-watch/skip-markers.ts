@@ -2,9 +2,9 @@
  * Skip-marker classification (SKILL: substantive reviews vs SKIPPED markers).
  * A skip phrase alone declares NO REVIEW OCCURRED — such a body must never
  * read SATISFIED. Only a marker whose scope is evaluable (a quota/billing
- * declaration, per the owner ruling 2026-07-21) settles the leg as SKIPPED
- * immediately; an unevaluable marker ("service unavailable") falls through
- * to the checks-green timeout arm instead.
+ * declaration, per the owner ruling 2026-07-21) settles the leg as a quota
+ * skip; an unevaluable marker ("service unavailable") answers a round asked
+ * of its reviewer and satisfies nothing, so the leg reads unanswered.
  *
  * The phrase is looked for outside quotation: a double-quoted span or a
  * code span on one line is a reviewer reporting what was said, so a finding

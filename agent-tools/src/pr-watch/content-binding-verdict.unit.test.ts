@@ -174,7 +174,7 @@ describe('computePrVerdict — completion comments bound by content', () => {
     );
   });
 
-  it('never refuses a skip marker bound by content as naming a stale commit, while its leg waits', () => {
+  it('never refuses a skip marker bound by content as naming a stale commit, while its leg is unanswered', () => {
     const marker = completionComment(
       'IC_2',
       '**Reviewed commit:** `bbbbbbbbbb` — unable to review',
@@ -182,7 +182,7 @@ describe('computePrVerdict — completion comments bound by content', () => {
     const bound = verdictWithComment(marker, synced(PATCH));
     expect(
       legLine(bound, CODEX).startsWith(
-        `${CODEX}: OWED — tip-bound skip marker with unevaluable scope`,
+        `${CODEX}: SKIPPED — no substantive review of this tip and none is requested`,
       ),
     ).toBe(true);
     expect(refusalLinesOf(bound, 'IC_2')).toStrictEqual([]);

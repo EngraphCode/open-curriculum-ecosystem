@@ -11,11 +11,11 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  * canonical); per-check verdicts travel BY NAME, never positionally (the
  * #437 cure — fixtures in `states.unit.test.ts`).
  *
- * Three states extend the plan's 11-state enumeration, each typed honesty
- * over a lie: `CLOSED` (a closed-unmerged PR gets a refusal, never a
- * mis-mapped healthy verdict), `SILENT-WAIT-RUNS-UNREADABLE` (an unreadable or truncated run surface
- * never asserts deadness), and `BEHIND-BASE` (a stale base never reads
- * settled — the founding BEHIND-stall class).
+ * Two states extend the plan's enumeration, each typed honesty over a lie:
+ * `CLOSED` (a closed-unmerged PR gets a refusal, never a mis-mapped healthy
+ * verdict) and `BEHIND-BASE` (a stale base never reads settled — the
+ * founding BEHIND-stall class). No verdict reads the clock: each is read
+ * from what the pull request shows.
  */
 
 function failedCheckNames(reading: PrStateReading): string[] {
@@ -114,15 +114,13 @@ const checksAndThreadsRules: readonly VerdictRule[] = [
  * the per-reviewer legs, and settlement.
  *
  * @param reading - the compound reading from the gh seam
- * @param nowIso - injected clock; the timeout leg is time-bound (SKILL
- *   item 3)
  */
-export function computePrVerdict(reading: PrStateReading, nowIso: string): PrVerdict {
+export function computePrVerdict(reading: PrStateReading): PrVerdict {
   for (const rule of [...terminalRules, ...checksAndThreadsRules]) {
     const verdict = rule(reading);
     if (verdict !== undefined) {
       return verdict;
     }
   }
-  return reviewerLegVerdict(reading, nowIso);
+  return reviewerLegVerdict(reading);
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CompletionCommentReview, RefusedCompletionComment } from './completion-comments.js';
-import { COPILOT, LATE_NOW, OLD_TIP, settledReading, TIP } from './state-reading-fixture.js';
+import { COPILOT, OLD_TIP, settledReading, TIP } from './state-reading-fixture.js';
 import { computePrVerdict } from './states.js';
 
 /**
@@ -52,7 +52,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
         ...both,
         completionComments: { reviews: [codexClean(TIP)], refused: [], notices: [] },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -70,7 +69,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
         ...both,
         completionComments: { reviews: [codexClean(TIP)], refused: [], notices: [] },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.evidence.join('\n')).not.toContain(`tip-bound review body present: ${CODEX}`);
@@ -89,7 +87,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
           notices: [],
         },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -103,7 +100,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
         ...both,
         completionComments: { reviews: [codexClean(OLD_TIP)], refused: [], notices: [] },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -118,7 +114,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
         ...both,
         completionComments: { reviews: [], refused: [EDITED], notices: [] },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
@@ -143,14 +138,13 @@ describe('computePrVerdict — the completion-comment transport', () => {
         ],
         completionComments: { reviews: [codexClean(OLD_TIP)], refused: [], notices: [] },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
     expect(verdict.evidence.join('\n')).not.toContain('refused');
   });
 
-  it('a refused comment never outranks a LIVE run before the timeout arm: the result being composed is awaited, the refusal stays in evidence', () => {
+  it('a refused comment never outranks a LIVE run: the result being composed is awaited, the refusal stays in evidence', () => {
     const verdict = computePrVerdict(
       settledReading({
         ...both,
@@ -168,7 +162,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
           ],
         },
       }),
-      '2026-07-21T12:05:00Z',
     );
 
     expect(verdict.state).toBe('WAITING-REVIEW-RUN-LIVE');
@@ -177,33 +170,7 @@ describe('computePrVerdict — the completion-comment transport', () => {
     );
   });
 
-  it('an outwaited live run with a refused comment refuses by the comment, not by the timeout: the near-miss is what the reader needs', () => {
-    const verdict = computePrVerdict(
-      settledReading({
-        ...both,
-        reviewRequests: [CODEX],
-        completionComments: { reviews: [codexClean(OLD_TIP)], refused: [], notices: [] },
-        reviewRuns: {
-          kind: 'read',
-          runs: [
-            {
-              id: 'run-1',
-              name: 'codex review',
-              createdAt: '2026-07-21T12:01:00Z',
-              completedAt: null,
-            },
-          ],
-        },
-      }),
-      LATE_NOW,
-    );
-
-    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
-    expect(verdict.evidence.join('\n')).toContain(`${CODEX}: SKIPPED — timeout`);
-    expect(verdict.evidence.join('\n')).toContain('refused — names commit bbbbbbbbbb');
-  });
-
-  it('a refusal on the BLOCKING reviewer, with no live run and before the timeout arm, decides the verdict', () => {
+  it('a refusal on the BLOCKING reviewer, with no live run, decides the verdict', () => {
     const verdict = computePrVerdict(
       settledReading({
         ...both,
@@ -212,13 +179,12 @@ describe('computePrVerdict — the completion-comment transport', () => {
         completionComments: { reviews: [codexClean(OLD_TIP)], refused: [], notices: [] },
         reviewRuns: { kind: 'unavailable', reason: 'gh agent-task missing' },
       }),
-      '2026-07-21T12:05:00Z',
     );
 
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
     expect(verdict.evidence.join('\n')).toContain('refused — names commit bbbbbbbbbb');
     expect(verdict.evidence.join('\n')).toContain(`${CODEX}: OWED`);
-    expect(verdict.evidence.join('\n')).toContain(`${COPILOT}: OWED`);
+    expect(verdict.evidence.join('\n')).toContain(`${COPILOT}: SKIPPED`);
     expect(verdict.evidence).toContain('review-run liveness unavailable: gh agent-task missing');
   });
 
@@ -235,12 +201,12 @@ describe('computePrVerdict — the completion-comment transport', () => {
             submittedAt: '2026-07-21T12:06:00Z',
           },
         ],
+        reviewRequests: [COPILOT],
         completionComments: { reviews: [codexClean(OLD_TIP)], refused: [], notices: [] },
       }),
-      '2026-07-21T12:05:00Z',
     );
 
-    expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
     expect(verdict.evidence.join('\n')).not.toContain('refused');
   });
 
@@ -252,11 +218,10 @@ describe('computePrVerdict — the completion-comment transport', () => {
         reviewRequests: [COPILOT],
         completionComments: { reviews: [codexClean(OLD_TIP)], refused: [], notices: [] },
       }),
-      '2026-07-21T12:05:00Z',
     );
 
-    expect(verdict.state).toBe('SILENT-WAIT-RUN-DEAD');
-    expect(verdict.evidence).toContain(`most blocking reviewer leg: ${COPILOT}`);
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
+    expect(verdict.evidence).toContain(`a review requested of ${COPILOT} is unfinished`);
     expect(verdict.evidence.join('\n')).not.toContain('refused');
   });
 
@@ -265,12 +230,12 @@ describe('computePrVerdict — the completion-comment transport', () => {
       settledReading({
         ...both,
         reviews: [],
+        reviewRequests: [COPILOT],
         completionComments: { reviews: [codexClean(TIP)], refused: [], notices: [] },
       }),
-      '2026-07-21T12:05:00Z',
     );
 
-    expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
     expect(verdict.evidence).toContain(
       `${CODEX}: completion comment IC_1 at 2026-07-21T12:10:00Z read as a review of the tip (transport: completion-comment)`,
     );
@@ -296,7 +261,6 @@ describe('computePrVerdict — the completion-comment transport', () => {
           notices: [],
         },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('QUOTA-SKIPPED');
@@ -322,7 +286,6 @@ describe("computePrVerdict — the vendor's notice", () => {
         ...both,
         completionComments: { reviews: [codexClean(TIP)], refused: [], notices: [NOTICE] },
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -334,12 +297,12 @@ describe("computePrVerdict — the vendor's notice", () => {
       settledReading({
         ...both,
         reviews: [],
+        reviewRequests: [COPILOT],
         completionComments: { reviews: [], refused: [], notices: [NOTICE] },
       }),
-      '2026-07-21T12:05:00Z',
     );
 
-    expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(verdict.state).toBe('WAITING-REVIEW-REQUESTED');
     expect(verdict.evidence).toContain(NOTICE_LINE);
     expect(verdict.evidence.join('\n')).not.toContain('refused');
   });
