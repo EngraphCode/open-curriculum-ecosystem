@@ -11,7 +11,8 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
-import { line, type SubagentPlatform } from './declaration-scalars.js';
+import type { SubagentPlatform } from './declaration-scalars.js';
+import { firstZodIssue } from './zod-issue.js';
 
 /** The four tiers, most capable first. */
 const CAPABILITY_TIERS = ['frontier', 'strong', 'medium', 'light'] as const;
@@ -24,9 +25,15 @@ export const capability = z.enum(CAPABILITY_TIERS);
 /** The capability map, repo-relative. */
 export const CAPABILITIES_PATH = '.agent/sub-agents/capabilities.json';
 
+// A model name as the platforms spell one: the renderers write it raw into YAML and quoted
+// into TOML, so a character either form would need escaped, or read otherwise, is refused.
+const model = z
+  .string()
+  .regex(/^[\w.:-]+$/u, 'a model name: letters, digits and the characters . _ : - only');
+
 // One model per platform the estate renders; `CapabilityModels` is keyed by the platform enum,
 // so a platform added there fails to compile here until this shape names it.
-const platformModels = z.object({ claude: line, codex: line }).strict();
+const platformModels = z.object({ claude: model, codex: model }).strict();
 
 const capabilityMap = z
   .object({
@@ -60,13 +67,5 @@ export function parseCapabilities(text: string): Result<CapabilityModels, string
   const parsed = capabilityMap.safeParse(value);
   return parsed.success
     ? ok(parsed.data)
-    : err(`${CAPABILITIES_PATH}: ${firstIssue(parsed.error)}`);
-}
-
-/** The schema's first issue with its path, so the offending key is findable. */
-function firstIssue(error: z.ZodError): string {
-  const issue = error.issues[0];
-  const where = issue?.path.join('.') ?? '';
-  const wherePrefix = where === '' ? '' : `${where}: `;
-  return `${wherePrefix}${issue?.message ?? 'invalid map'}`;
+    : err(`${CAPABILITIES_PATH}: ${firstZodIssue(parsed.error, 'invalid map')}`);
 }

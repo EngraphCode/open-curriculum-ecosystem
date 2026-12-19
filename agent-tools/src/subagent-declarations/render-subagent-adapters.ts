@@ -45,8 +45,10 @@ import {
   STANDARD_CLOSINGS,
   systemPromptClosing,
 } from './standard-adapter-body.js';
-import type { SubagentDeclaration } from './subagent-declaration.js';
+import { capabilityModelIssue, type SubagentDeclaration } from './subagent-declaration.js';
 import { yamlQuoted, yamlScalar } from './yaml-scalar.js';
+
+const REFUSING_ADAPTERS = 'refusing to render the sub-agent adapters';
 
 /** One rendered adapter: its repo-relative path and its full text. */
 export interface SubagentProjection {
@@ -165,20 +167,27 @@ function pointerTailIssue(
 }
 
 /**
- * The spec with its capability resolved: each platform's model is the one the capability
- * map gives its tier. The schema refuses a capability beside a platform model, so nothing
- * declared is overwritten; a spec without a capability is returned as it is.
+ * The spec with each platform's model the one the capability map gives its tier, or as it is
+ * without a tier; a tier beside a platform model is refused, as the schema refuses it, since a
+ * declaration built in code never passed the schema.
  */
-function withCapabilityModels(spec: AdapterSpec, capabilities: CapabilityModels): AdapterSpec {
+function withCapabilityModels(
+  spec: AdapterSpec,
+  capabilities: CapabilityModels,
+): Result<AdapterSpec, string> {
   if (spec.capability === undefined) {
-    return spec;
+    return ok(spec);
+  }
+  const issue = capabilityModelIssue('', spec);
+  if (issue !== undefined) {
+    return err(`${spec.name}: ${issue}; ${REFUSING_ADAPTERS}`);
   }
   const models = capabilities[spec.capability];
-  return {
+  return ok({
     ...spec,
     claude: { ...spec.claude, model: models.claude },
     codex: { ...spec.codex, model: models.codex },
-  };
+  });
 }
 
 /** The first adapter name two specs share, in name order; `--fix` would write its path twice. */
@@ -200,7 +209,7 @@ function duplicateName(specs: readonly AdapterSpec[]): string | undefined {
  *
  * @param declarations - The templates' declarations, in any order.
  * @param capabilities - The capability map, which gives a declared tier's model per platform.
- * @returns The adapters, or the first refusal (a name two declarations render, a pointer
+ * @returns The adapters, or the first refusal (a capability beside a platform model, a name two declarations render, a pointer
  * tail with a backtick, a Claude body naming a System prompt block the spec does not carry,
  * or a value the Codex form cannot carry).
  */
@@ -208,14 +217,21 @@ export function renderSubagentAdapters(
   declarations: readonly SubagentDeclaration[],
   capabilities: CapabilityModels,
 ): Result<readonly SubagentProjection[], string> {
-  const specs = [...declarations]
+  const specs: AdapterSpec[] = [];
+  const declared = [...declarations]
     .sort((left, right) => left.name.localeCompare(right.name))
-    .flatMap(specsOf)
-    .map((spec) => withCapabilityModels(spec, capabilities));
+    .flatMap(specsOf);
+  for (const spec of declared) {
+    const resolved = withCapabilityModels(spec, capabilities);
+    if (!resolved.ok) {
+      return resolved;
+    }
+    specs.push(resolved.value);
+  }
   const duplicate = duplicateName(specs);
   if (duplicate !== undefined) {
     return err(
-      `${duplicate}: rendered by more than one declaration (a role and a fan-out variant, or two fan-outs); refusing to render the sub-agent adapters`,
+      `${duplicate}: rendered by more than one declaration (a role and a fan-out variant, or two fan-outs); ${REFUSING_ADAPTERS}`,
     );
   }
   const projections: SubagentProjection[] = [];

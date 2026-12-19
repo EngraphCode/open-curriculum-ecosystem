@@ -109,6 +109,19 @@ describe('parseSubagentDeclaration', () => {
         ],
       }),
     ).toStrictEqual({ ok: false, error: `cricket: variants.0.claude.model: ${both}` });
+    expect(
+      parseSubagentDeclaration('cricket', {
+        variants: [
+          {
+            name: 'cricket-high',
+            platforms: ['codex'],
+            description: 'High.',
+            capability: 'medium',
+            codex: { model: 'gpt-x' },
+          },
+        ],
+      }),
+    ).toStrictEqual({ ok: false, error: `cricket: variants.0.codex.model: ${both}` });
   });
 
   it('refuses a key outside the shape, naming the template and the path', () => {

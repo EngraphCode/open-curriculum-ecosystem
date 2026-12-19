@@ -16,8 +16,8 @@
  * surface, a name two declarations render, a pointer tail with a backtick, a declared value
  * the Codex form cannot carry verbatim, a registry with no file (there is no head to keep),
  * a foreign line in the registry's tail, and a capability map (`capabilities.json`, which
- * gives a declared capability tier its model on each platform) absent, unreadable or
- * invalid. The two adapter directories and the registry's tail are wholly generated
+ * gives a declared capability tier its model on each platform) absent, unreadable, not a
+ * regular file or invalid. The two adapter directories and the registry's tail are wholly generated
  * outputs, so a regular file on the directories that no declaration renders is stale and
  * `--fix` removes it, and the tail is rewritten whole.
  * Every read is LF-normalised by the port and the rendered adapters are LF.
@@ -185,6 +185,11 @@ async function readCapabilities(
   if (read.kind === 'absent') {
     return err(
       `${CAPABILITIES_PATH}: no capability map, so no capability renders a model; ${REFUSING}`,
+    );
+  }
+  if (read.kind === 'foreign') {
+    return err(
+      `${CAPABILITIES_PATH}: not a regular file; the capability map is read only from a regular file; ${REFUSING}`,
     );
   }
   const text = textOf(CAPABILITIES_PATH, read, SUBAGENT_SUBJECT);

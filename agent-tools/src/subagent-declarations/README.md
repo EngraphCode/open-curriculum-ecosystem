@@ -18,7 +18,12 @@ the renderers; the validator leg and its drift check live in `validators/portabi
 - [`capabilities.ts`](capabilities.ts) — the four capability tiers a declaration may name in
   place of a platform model (`frontier`, `strong`, `medium`, `light`), and the strict parser of
   `.agent/sub-agents/capabilities.json`, which gives each tier its model on each platform; the
-  renderer writes a declared tier's model on every adapter the declaration renders.
+  renderer writes a declared tier's model on every adapter the declaration renders. The
+  generator reads the map on every run, whether or not a declaration names a tier, so an estate
+  that adopts these declarations keeps a `capabilities.json` that maps every tier on every
+  platform; without it `pnpm portability:check` and `pnpm portability:fix` refuse.
+- [`zod-issue.ts`](zod-issue.ts) — the wording of a schema refusal: its first issue with the
+  dotted path of the offending key, shared by the map's parser and the declaration's.
 - [`read-subagent-declaration.ts`](read-subagent-declaration.ts) reads the block at a
   template's head as YAML, sharing only the fence line with
   [`../rule-declarations/frontmatter-lines.ts`](../rule-declarations/frontmatter-lines.ts);

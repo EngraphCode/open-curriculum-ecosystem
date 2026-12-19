@@ -259,6 +259,15 @@ describe('renderSubagentAdapters', () => {
     expect(voter.get('.codex/agents/voter.toml')).toContain('model = "gpt-frontier"\n');
   });
 
+  it('refuses a spec naming a capability beside a platform model, which the schema refuses but a declaration built in code can carry, and renders nothing', () => {
+    const both: RoleDeclaration = { ...ALPHA, capability: 'strong', codex: { model: 'gpt-x' } };
+    expect(renderSubagentAdapters([both], CAPABILITIES)).toStrictEqual({
+      ok: false,
+      error:
+        'alpha: codex.model: names a capability, which sets the model on every platform (.agent/sub-agents/capabilities.json), and a platform model; declare one or the other; refusing to render the sub-agent adapters',
+    });
+  });
+
   it('quotes a description as the formatter keeps it: single quotes with the apostrophe doubled when a double quote is present, else double quotes for an apostrophe, else single', () => {
     expect(claudeDescriptionLine('Plain.')).toBe("description: 'Plain.'");
     expect(claudeDescriptionLine('Says "hi".')).toBe(`description: 'Says "hi".'`);

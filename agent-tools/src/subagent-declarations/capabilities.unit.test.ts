@@ -16,6 +16,8 @@ const MAP = {
   light: { claude: 'haiku', codex: 'gpt-light' },
 };
 
+const MODEL_NAME = 'a model name: letters, digits and the characters . _ : - only';
+
 const refusalFor = (value: unknown): string => unwrapErr(parseCapabilities(JSON.stringify(value)));
 
 describe('parseCapabilities', () => {
@@ -55,7 +57,21 @@ describe('parseCapabilities', () => {
       /^\.agent\/sub-agents\/capabilities\.json: medium\.claude: /u,
     );
     expect(refusalFor({ ...MAP, medium: { ...MAP.medium, codex: 'a\nb' } })).toBe(
-      '.agent/sub-agents/capabilities.json: medium.codex: one line',
+      `.agent/sub-agents/capabilities.json: medium.codex: ${MODEL_NAME}`,
     );
+  });
+
+  it('refuses a model carrying a character outside a model name, naming the tier and platform', () => {
+    expect(refusalFor({ ...MAP, strong: { ...MAP.strong, claude: 'opus 4' } })).toBe(
+      `.agent/sub-agents/capabilities.json: strong.claude: ${MODEL_NAME}`,
+    );
+    expect(refusalFor({ ...MAP, light: { ...MAP.light, codex: 'gpt"x' } })).toBe(
+      `.agent/sub-agents/capabilities.json: light.codex: ${MODEL_NAME}`,
+    );
+    expect(
+      parseCapabilities(
+        JSON.stringify({ ...MAP, light: { claude: 'claude-haiku-4.5', codex: 'org:gpt_6' } }),
+      ).ok,
+    ).toBe(true);
   });
 });

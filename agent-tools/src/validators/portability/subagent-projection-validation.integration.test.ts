@@ -302,9 +302,22 @@ describe('validateSubagentProjections', () => {
       new Map(),
       new Map([[CAPABILITIES, { kind: 'unreadable', cause: 'EIO' }]]),
     );
-    expect((await validateSubagentProjections(true, unreadable)).issues).toEqual([
-      `${CAPABILITIES}: unreadable (EIO); ${REFUSING}`,
+    const unread = await validateSubagentProjections(true, unreadable);
+    expect(unread.issues).toEqual([`${CAPABILITIES}: unreadable (EIO); ${REFUSING}`]);
+    expect(unread.written).toEqual([]);
+    expect(unread.removed).toEqual([]);
+
+    const foreign = fakeProjectionRepo(
+      bareRepo().files,
+      new Map(),
+      new Map([[CAPABILITIES, { kind: 'foreign' }]]),
+    );
+    const notFile = await validateSubagentProjections(true, foreign);
+    expect(notFile.issues).toEqual([
+      `${CAPABILITIES}: not a regular file; the capability map is read only from a regular file; ${REFUSING}`,
     ]);
+    expect(notFile.written).toEqual([]);
+    expect(notFile.removed).toEqual([]);
 
     const broken = bareRepo();
     broken.files.set(CAPABILITIES, '{}');

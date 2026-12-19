@@ -33,6 +33,7 @@ import {
   prose,
   type SubagentPlatform,
 } from './declaration-scalars.js';
+import { firstZodIssue } from './zod-issue.js';
 
 /**
  * Codex adapter fields; absent means the estate's default. A description here replaces the
@@ -153,7 +154,7 @@ export function parseSubagentDeclaration(
     typeof frontmatter === 'object' && frontmatter !== null && 'variants' in frontmatter;
   const parsed = (isFanOut ? fanOutSchema : roleSchema).safeParse(frontmatter);
   if (!parsed.success) {
-    return err(`${name}: ${shapeRefusal(parsed.error)}`);
+    return err(`${name}: ${firstZodIssue(parsed.error, 'invalid declaration')}`);
   }
   const issue = bindingIssue(name, parsed.data);
   if (issue !== undefined) {
@@ -163,14 +164,6 @@ export function parseSubagentDeclaration(
     return ok({ kind: 'fan-out', name, variants: parsed.data.variants });
   }
   return ok({ kind: 'role', name, ...parsed.data });
-}
-
-/** The schema's first issue with its path, so the offending key is findable. */
-function shapeRefusal(error: z.ZodError): string {
-  const issue = error.issues[0];
-  const where = issue?.path.join('.') ?? '';
-  const wherePrefix = where === '' ? '' : `${where}: `;
-  return `${wherePrefix}${issue?.message ?? 'invalid declaration'}`;
 }
 
 /** A variant name declared twice, naming the second by its index; a generator keyed by name could carry only one. */
@@ -189,10 +182,10 @@ function duplicateVariantIssue(
 }
 
 /** What a capability beside a platform model breaks: the model would have two sources. */
-const CAPABILITY_AND_MODEL = `names a capability, which sets the model on every platform (${CAPABILITIES_PATH}), and a platform model; declare one or the other`;
+export const CAPABILITY_AND_MODEL = `names a capability, which sets the model on every platform (${CAPABILITIES_PATH}), and a platform model; declare one or the other`;
 
 /** The path of the platform model a declaration naming a capability also declares, if any. */
-function capabilityModelIssue(
+export function capabilityModelIssue(
   where: string,
   declared: {
     readonly capability?: Capability;
