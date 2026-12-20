@@ -118,7 +118,7 @@ intent."
 merged:
 [authority-transition capability proposals](../../reports/agentic-engineering/authority-transition-capability-proposals-and-experimental-design-2026-08-02.md)
 (explicitly non-doctrine; acceptance and rejection equally valid
-outcomes). Adjacent live practice: PDR-117 (Director/Implementer),
+outcomes). Adjacent live practice: `practice-roles.md` (the roles),
 PDR-133 (liveness classes), the owner-directs-through-director
 routing, and today's counterpoint episode (designation external,
 authority carried by the record, not the seat).
