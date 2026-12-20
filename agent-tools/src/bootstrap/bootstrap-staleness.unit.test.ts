@@ -131,19 +131,22 @@ describe('workspaceDepDistIsStale', () => {
     expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
   });
 
-  it('is stale when only a build-config input changed (the warm-pull build-config case)', () => {
-    const io = fakeIo({
-      fileMtimes: {
-        [DIST_JS]: 150,
-        [DIST_DTS]: 150,
-        [SRC_INDEX]: 100,
-        [path.join(DEP_DIR, 'tsup.config.ts')]: 200,
-      },
-      dirEntries: { [SRC_DIR]: [file('index.ts')] },
-    });
+  it.each(['package.json', 'tsup.config.ts', 'tsconfig.build.json'])(
+    'is stale when only %s changed (the warm-pull build-config case)',
+    (input) => {
+      const io = fakeIo({
+        fileMtimes: {
+          [DIST_JS]: 150,
+          [DIST_DTS]: 150,
+          [SRC_INDEX]: 100,
+          [path.join(DEP_DIR, input)]: 200,
+        },
+        dirEntries: { [SRC_DIR]: [file('index.ts')] },
+      });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(true);
-  });
+      expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(true);
+    },
+  );
 
   it('skips when the build-config inputs are older than the built dist', () => {
     const io = fakeIo({
@@ -151,6 +154,7 @@ describe('workspaceDepDistIsStale', () => {
         [DIST_JS]: 150,
         [DIST_DTS]: 150,
         [SRC_INDEX]: 100,
+        [path.join(DEP_DIR, 'package.json')]: 95,
         [path.join(DEP_DIR, 'tsup.config.ts')]: 90,
         [path.join(DEP_DIR, 'tsconfig.build.json')]: 80,
       },
