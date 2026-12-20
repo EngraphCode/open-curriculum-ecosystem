@@ -37,8 +37,8 @@ Read the one for the point you are at, in full, before acting at that point.
 
 | Read | When |
 | --- | --- |
-| [`references/choosing-the-mode.md`](../../../.agent/skills/start-right/references/choosing-the-mode.md) | At step 4 of the reading order, with the claims reference and before recording a claim, at every start: the solo test and its three reads, what a solo seat does and does not do, and the two team modes |
-| [`references/commitments.md`](../../../.agent/skills/start-right/references/commitments.md) | After the reading order and before the first edit, at every start: the landing target and finish condition, the `/rename` suggestion, the work shape, session priority and the guiding questions |
+| [`references/choosing-the-mode.md`](../../../.agent/skills/start-right/references/choosing-the-mode.md) | At step 4 of the reading order, with the claims reference, before recording a claim: the solo test and its three reads, what a solo seat does and does not do, and the two team modes |
+| [`references/commitments.md`](../../../.agent/skills/start-right/references/commitments.md) | After the reading order, before the first edit: the landing target and finish condition, the `/rename` suggestion, the work shape, session priority and the guiding questions |
 | [`references/operator-profile.md`](../../../.agent/skills/start-right/references/operator-profile.md) | At step 3 of the reading order, after the knowledge-loop surfaces: pulling, checking and reading the operator profile, and what its absence means |
 | [`references/claims-and-identity.md`](../../../.agent/skills/start-right/references/claims-and-identity.md) | At step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state: reading the queue, registering active areas, deriving the identity and running the preflight |
 | [`references/human-and-host.md`](../../../.agent/skills/start-right/references/human-and-host.md) | After step 6 of the reading order: resolving the collaborating human, and reading host health correctly for the platform |
@@ -50,7 +50,8 @@ Read the one for the point you are at, in full, before acting at that point.
 | [`references/team-bootstrap.md`](../../../.agent/skills/start-right/references/team-bootstrap.md) | When a team is expected or another live seat is observable, before any source claim: the ordered first moves, the team-start report, and the singleton-lane and cycle-overlap rules |
 | [`references/two-seat-mode.md`](../../../.agent/skills/start-right/references/two-seat-mode.md) | When the team has exactly two active participants: what drops, what is kept and the state line |
 | [`references/inherited-tree.md`](../../../.agent/skills/start-right/references/inherited-tree.md) | When any team-start report names a working tree that is not clean, or a solo seat inherits one: electing one gate-runner, running the gates, the gate-state report and acting on it |
-| [`references/team-responsibilities.md`](../../../.agent/skills/start-right/references/team-responsibilities.md) | When a team chooses or changes who does what: naming the pressure, the team route, the marshal, coordinator, Director and Implementer roles |
+| [`references/team-responsibilities.md`](../../../.agent/skills/start-right/references/team-responsibilities.md) | When a team chooses or changes who does what: the pressure, the team route and the session-local responsibilities |
+| [`references/director-craft.md`](../../../.agent/skills/start-right/references/director-craft.md) | When you hold the Director role, before you route: its method |
 | [`references/team-cadence.md`](../../../.agent/skills/start-right/references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes: the trace to leave, the 120-second sweep and progress report, and dissolving a role |
 | [`references/closeout.md`](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session, solo or in a team: who runs `checkpoint` and `graduate`, the final heartbeat, claim disposition and the team-member closeout |
 | [`references/handoffs.md`](../../../.agent/skills/start-right/references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands: the five steps, and the two moments |
@@ -78,11 +79,9 @@ though the work inside it was right.
 ### 1. Durable directives
 
 Read and internalise. **This foundation-directive reading is the
-necessary precondition for Family-A Class A.1 (per PDR-029
-§Decision; A.1 is single-layer post-2026-04-21 Session 5
-reclassification — foundation-directive grounding is background
-grounding, not an installed tripwire layer; the installed layer
-is the plan-body first-principles-check rule).**
+necessary precondition for Family-A Class A.1 (PDR-029 §Decision):
+background grounding, not an installed tripwire layer; the installed
+layer is the plan-body first-principles-check rule.**
 
 1. @.agent/directives/AGENT.md — operational entry point and index
 2. @RULES_INDEX.md — canonical list of always-applied `.agent/rules/*.md`

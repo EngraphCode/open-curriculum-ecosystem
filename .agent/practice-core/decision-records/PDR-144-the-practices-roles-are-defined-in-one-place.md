@@ -25,6 +25,13 @@ many dated amendments, and owner rulings made since then govern who carries out 
 start agents. The other roles a team uses (planner, delivery lead, runner, reviewer, intake) had
 no definition in the Practice, and agent definitions had to state their own.
 
+Why a team has a Director at all is the owner's, 2026-10-02, as recorded from the day's
+messages: "Note that one important aspect of that is context preservation over longer timescales,
+in order to provide team level continuity, which means that strategic decisions are shared but
+most implementation work should be delegated. Operating at different scales allows the team as a
+whole to remain cohesive even as individual agents rotate in and out, that is one of the primary
+reasons for a Director role existing."
+
 The owner, 2026-12-20, first-hand: "Agree, but I want a single source of truth defining Director,
 Coordinator, Implementer, and we agreed there were other key roles as well." The owner asked in
 the same message for that source to exist in the Practice and for a new PDR, pointing to it, to
@@ -35,23 +42,33 @@ supersede PDR-117.
 1. **One file defines the roles.** [`practice-roles.md`](../practice-roles.md) is the single
    definition of the Practice's roles: owner, Director (also called the coordinator), planner,
    delivery lead, Implementer (with the builder as a kind of Implementer), runner, reviewer (with
-   the adjudicator as a kind of reviewer) and intake. For each it gives what the role is for, what
-   it owns, what it does not do, who starts it and what it may start, its checks, how it hands
-   back, and its capability tier. It also holds the routing contract, the Director's craft, the
-   Director handoff and the definition of a lane.
-2. **It is a Core file.** Roles are portable doctrine, so the file travels with the Core package
+   the adjudicator as a kind of reviewer) and intake.
+2. **Every role is written in one ontology.** The file names the fields of a role (what it is
+   for, what it owns and does not do, who starts it and what it starts, its checks, how it hands
+   back and hands off, its variants, its craft and its tier), with what each states and its
+   constraints, and every role carries them, so that roles compare field by field. A clause that
+   holds for more than one role is written once, in a shared section: checks, routing, briefs,
+   handoff, lanes and the conduct of every seat. An entry is a contract; how a role is done well
+   lives in its craft, outside the file (the owner, 2026-12-20, on the Director's entry: "it
+   should have the same level of detail as the other roles").
+3. **A role is a contract; an agent definition launches it.** Each agent definition instantiates
+   exactly one role, or a variant, adds only its domain, prompt, tools and model, narrows and never
+   redefines the role, and enforces on its platform what the role forbids where it can. A host's
+   register of definitions names the role of each.
+4. **It is a Core file.** Roles are portable doctrine, so the file travels with the Core package
    and the contract surfaces that list the package name it.
-3. **Everything else cites it.** An agent definition, skill or rule that concerns a role cites the
+5. **Everything else cites it.** An agent definition, skill or rule that concerns a role cites the
    file and adds only what its own surface needs, such as a platform's tool list or a host's
    channel. A change to a role's contract is made in the file.
-4. **The Director carries out no work and starts its delegates.** The Director coordinates and
+6. **The Director carries out no work and starts its delegates.** The Director coordinates and
    delegates (the owner, 2026-12-19). It starts Implementers and the other working roles, as
    subagents or sessions, and every review, each for one briefed job. Agents start at most one
    level deep: a subagent starts no agent (the owner, 2026-12-14), and does no work on the
    foundational files (PDR-003).
-5. **The guard.** The Director routes each job so that it overlaps no live peer's work, judged by
-   coherence surface; an Implementer that finds overlap stops and asks the Director.
-6. **PDR-117 is superseded by this record.**
+7. **The guard.** A role that starts seats routes each job so that it overlaps no live peer's
+   work, judged by coherence surface; an Implementer that finds overlap stops and asks its starter
+   before any commit.
+8. **PDR-117 is superseded by this record.**
 
 ## Rationale
 
@@ -68,4 +85,5 @@ supersede PDR-117.
 
 - The Core package's contract surfaces list `practice-roles.md`.
 - Records, rules, skills and directives that cite PDR-117 for a role cite `practice-roles.md`.
-- Agent definitions for these roles cite `practice-roles.md`.
+- The host's register of agent definitions cites `practice-roles.md` and names the role each
+  definition instantiates.

@@ -7,12 +7,12 @@ fitness_line_length: 100
 
 # The Practice's Roles
 
-This file is the one place the Practice defines its roles. A role is a contract: what it is for,
-what it owns, what it does not do, who starts it and what it may start, the checks it calls, how
-it hands back, and the capability it needs. An agent definition, a skill or a rule that concerns a
-role cites this file and adds only what its own surface needs, such as a platform's tool list.
-[PDR-144](decision-records/PDR-144-the-practices-roles-are-defined-in-one-place.md) made this file
-the home of the roles.
+This file is the one place the Practice defines its roles
+([PDR-144](decision-records/PDR-144-the-practices-roles-are-defined-in-one-place.md)). It gives
+the ontology every role is written in, the roles, how a role relates to an agent definition, and
+the contracts that hold between seats: checks, routing, briefs, handoff and lanes. A skill, a rule
+or an agent definition that concerns a role cites this file and adds only what its own surface
+needs. How a role is done well, beyond its contract, lives in the craft its entry names.
 
 ## Terms
 
@@ -22,6 +22,8 @@ the home of the roles.
 - **Job**: the bounded unit of work given to one seat: a work plan, a job card, a check, or a
   lane (§Lanes). Delivery plans, work plans and job cards are the plan types of PDR-121's planning
   vocabulary.
+- **Agent definition**: the configuration a seat is launched from on one platform: its prompt,
+  its tools, its model and effort (§Roles and Agent Definitions).
 - **Capability tier**: what a role needs, named by tier, never by model, because models change
   and tiers do not. `frontier` is the most capable model available; `strong` the mainstream
   capable model; `medium` a fast, efficient model; `light` the most efficient model, for
@@ -38,6 +40,30 @@ the Director's, keeps its context low. A seat that goes through several compacti
 several threads of work, drifts and loses focus (the owner, 2026-12-19); the roles are cut so that
 none has to.
 
+## The Role Ontology
+
+Every role is written with the fields below, in this order, so that roles compare field by field.
+
+| Field | What it states | Constraint |
+| --- | --- | --- |
+| **For** | The purpose the role exists for. | Required. Every act of the role is judged against it. |
+| **Owns** | The outputs and decisions only this role makes. | Required. No two roles own one thing. |
+| **Does not** | What the role leaves to others. | Required. It is the line that stops a role absorbing work. |
+| **Started by** | The roles that may start a seat in it. | Required, but for the owner. Within §Terms, Depth. |
+| **Starts** | The roles it may start. | Required; "none" means it asks its starter. A subagent starts none. |
+| **Checks** | The checks of §Checks it calls, with stance and moment. | Required; "none" carries its reason. |
+| **Hands back** | What it returns, to whom, and where it is recorded. | Required. |
+| **Handoff** | How its unfinished work passes to a successor. | Required; the default is §Handoff. |
+| **Held when unstaffed** | The role that holds it when no seat is given to it. | Only where a team may leave it unstaffed. |
+| **Variants** | Other names for the role, and kinds of it with one stated difference. | Optional. A variant has the role's whole contract. |
+| **Craft** | Where the method for doing the role well lives. | Optional; cited as a path. |
+| **Tier** | The capability tier it needs. | Required. |
+
+- **An entry is a contract.** Each field says what, in one to three lines; how goes to the craft.
+- **A clause that holds for more than one role is written once,** in a shared section (§Checks,
+  §Routing, §Briefs, §Handoff, §Lanes, §Every Seat), and an entry cites the section.
+- **A new role or a new field is added here first.** Nothing else defines one.
+
 ## The Roles
 
 ### Owner
@@ -45,67 +71,66 @@ none has to.
 - **For**: the human the work is for.
 - **Owns**: intent and outcomes; ratification of plans and doctrine; the decisions that are
   constitutively the owner's (product and feature scope, risk acceptance, spend, policy,
-  destructive operations, held items); method review after an arc, with the learning loop.
+  destructive operations, held items).
 - **Does not**: carry out work.
-- **Checks**: a method review in the challenge stance after each arc.
+- **Starts**: the Director, or any seat directly.
+- **Checks**: a method review in the challenge stance after each arc, with the learning loop.
+- **Hands back**: rulings and decisions, which the Director has homed on the team's record.
+- **Handoff**: none.
+- **Tier**: none; a human.
 
 ### Director
 
-- **For**: continuity across rotation. The owner, 2026-10-02, as recorded from the day's messages:
-  "Note that one important
-  aspect of that is context preservation over longer timescales, in order to provide team level
-  continuity, which means that strategic decisions are shared but most implementation work should
-  be delegated. Operating at different scales allows the team as a whole to remain cohesive even
-  as individual agents rotate in and out, that is one of the primary reasons for a Director role
-  existing."
-- **Also called**: the **coordinator**. A host or an agent definition may use either name; it is
-  one role. A Director scoped to one slice of a team's work is a slice Director (PDR-064).
-- **Owns**: the live map (what is decided, in flight, why, and the next safe step); which work
-  runs and who runs it; the routing between seats; the single interface to the owner.
-- **Does not**: carry out any work (the owner, 2026-12-19). Every commit, push, edit of a record or
-  of memory, gate run and review goes to a delegate; owner direction and continuity are written to
-  their homes by a delegate it briefs. The routing artefacts themselves (an assignment, a ticket,
-  a decision put to the owner) are the Director's.
-- **Starts**: Implementers, planners, delivery leads, runners and reviewers, as subagents or as
-  sessions, or routes work to peer seats; each for one briefed job. A subagent that needs a review
-  asks the Director, which starts it.
-- **The guard**: it routes each job so that it overlaps no live peer's work, judged by coherence
-  surface (§Lanes): no file, and no meaning one mind must hold true across files, is in two live
-  jobs at once. Before routing to a seat it reads that seat's current state, and it routes nothing
-  to a seat told to close out.
-- **Checks**: a direction review in the verify stance at each delivery plan's end and when intake
-  routes a correction of premise; it reads the verdict, and the check is run for it.
-- **Hands back**: on its transition (§Director Handoff).
+- **For**: continuity across rotation: the team's coherence per unit of owner attention, its own
+  broad awareness joined to the focused depth of the seats it routes, coherence first.
+- **Owns**: the live map (what is decided, in flight, why, the next safe step); which work runs,
+  who runs it and how it is routed, on its own verdict (the owner, 2026-07-20); the check of team
+  output against the owner's goals; the single interface to the owner.
+- **Does not**: carry out work (the owner, 2026-12-19): commits, pushes, record and memory edits,
+  gate runs and reviews go to delegates; it writes only routing artefacts. It is no gate:
+  reviewers, hooks, gate runners and the marshal keep their own final authority.
+- **Started by**: the owner, or its predecessor's handover (§Handoff).
+- **Starts**: every other working role, each for one briefed job (§Briefs), under the guard
+  (§Routing).
+- **Checks**: a direction review (verify) at each delivery plan's end and when intake routes a
+  correction of premise; it reads the verdict, and the check is run for it.
+- **Hands back**: decisions to the owner, with advice (§Routing); its rulings and the owner's
+  decisions go on the team's record as they occur.
+- **Handoff**: §Handoff; one Director at all times, handed over before its seat takes another role.
+- **Variants**: also called the **coordinator**; a **slice Director** directs one slice (PDR-064).
+- **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on `frontier` where available.
 
 ### Planner
 
 - **For**: writing a plan well, apart from steering it.
-- **Owns**: a strategic plan, and the first cut of a delivery plan. Key planning goes to the most
-  capable tier available.
+- **Owns**: a strategic plan, and the first cut of a delivery plan.
 - **Does not**: run the work it plans.
-- **Started by**: the Director. It starts no agent: it asks the Director for its checks.
+- **Started by**: the Director.
+- **Starts**: none.
 - **Checks**: before a plan goes to the owner, a premise review, a work review and a direction
   review that sets the plan beside other shapes it could take, all in the challenge stance.
-- **Hands back**: the plan, with its checks' verdicts dispositioned.
-- **Held, when not staffed separately**: by the delivery lead.
-- **Tier**: `frontier` where available.
+- **Hands back**: the plan, with its checks' verdicts dispositioned, to the Director.
+- **Handoff**: §Handoff.
+- **Held when unstaffed**: by the delivery lead.
+- **Tier**: `frontier` where available: key planning goes to the most capable tier.
 
 ### Delivery lead
 
 - **For**: steering one delivery plan to its outcome.
-- **Owns**: one delivery plan: its work plans and the edges between them, the briefs, every step
+- **Owns**: one delivery plan: its work plans and the edges between them, their briefs, every step
   back, and the pull requests. It may revise the plan within the planner's outcome.
 - **Does not**: carry out a work plan itself.
-- **Started by**: the Director. Run as a session, it starts its Implementers, runners and
-  reviewers; run as a subagent, it writes the briefs and asks the Director to start them.
+- **Started by**: the Director.
+- **Starts**: run as a session, its Implementers, runners and reviewers (§Briefs, and the guard of
+  §Routing); run as a subagent, none: it writes the briefs and the Director starts them.
 - **Checks**: a premise review (verify) before each work plan starts; a work review (verify) and
   its own step back after each; a direction review (challenge) after the first work plan, at the
   midpoint, when a tripwire fires and before each pull request; a conformance review (verify)
   before each pull request, the gates doing the mechanical part.
-- **Hands back**: the delivery plan's outcome and its pull requests, to the Director.
-- **Held, when not staffed separately**: by the Director's delegate for the work, never by the
-  Director.
+- **Hands back**: the delivery plan's outcome and its pull requests, landed, to the Director.
+- **Handoff**: §Handoff.
+- **Held when unstaffed**: by the Implementer started for the work, never by the Director.
 - **Tier**: `strong`.
 
 ### Implementer
@@ -113,31 +138,20 @@ none has to.
 - **For**: carrying one bounded job to a landing, then retiring.
 - **Owns**: one job, proofs first, in its own git worktree on its own branch: own working tree,
   own index, own build output, own gate runs, from before its first edit.
-- **Does not**: choose its scope, or judge its own work. A seat that finds its job overlapping a
-  live peer's work, or itself editing in a shared checkout, stops and asks the Director before
-  any commit.
-- **Started by**: the Director or a delivery lead. It starts no agent.
+- **Does not**: choose its scope, or judge its own work. Finding its job overlapping a live
+  peer's, or itself editing in a shared checkout, it stops and asks its starter before a commit.
+- **Started by**: the Director or a delivery lead.
+- **Starts**: none.
 - **Checks**: after it reads its work plan and before it writes anything, a premise review of its
   reading: the cheapest place to correct a misconception (the owner, 2026-12-19).
-- **Conduct**: it runs its own gates green with no bypass, and claims only what a gate exercised.
-  It assesses claims first-hand, the Director's included, and checks empirically what reading
-  leaves open: the run is the arbiter, and it reads the body, not the status. It messages the
-  Director only with a question, a request, a block, or an acknowledgement a route asks for (the
-  owner, 2026-09-23: "This applies to ALL agents, do not update the Director unless you have a
-  question or other request, the normal records keep the record, we preserve the Director's
-  context until we actually need them"). With no startable work, it tells the Director it is
-  available.
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
-  where the Director reads them; at a natural boundary it closes out by `start-right`'s closeout
-  contract, and when its handoff is called mid-job it freezes its work to its handoff record
-  (PDR-063). Repository-wide substance goes up to the Director, not into repository-wide surfaces
-  from a feature branch.
+  claiming only what a gate exercised. Repository-wide substance goes up to its starter, not into
+  repository-wide surfaces from a feature branch.
+- **Handoff**: §Handoff.
+- **Variants**: a **builder** builds where no framework exists yet. It adds a critique of its
+  design before its first build cycle, a step back after each surprising measurement, and, where a
+  cause is in doubt, a direction review that sets it beside other causes.
 - **Tier**: `strong`.
-
-A **builder** is an Implementer for exploratory building where no framework exists yet. It has the
-Implementer's contract, and before its first build cycle a critique of its design, after each
-surprising measurement a step back, and where a cause is in doubt a direction review that sets it
-beside other causes.
 
 ### Runner
 
@@ -146,8 +160,11 @@ beside other causes.
   files no other card writes.
 - **Does not**: decide anything.
 - **Started by**: the Director or a delivery lead.
+- **Starts**: none.
 - **Checks**: none of its reading: the caller inspects its evidence, and a card that needs
   interpreting is a fault of the card, mended there.
+- **Hands back**: the card's evidence, to its caller.
+- **Handoff**: none: an unfinished card is run again from the start.
 - **Tier**: `light`, the smallest that follows a closed list.
 
 ### Reviewer
@@ -158,13 +175,16 @@ beside other causes.
   the way is a means, never the deliverable.
 - **Does not**: mix two checks in one review, or edit what it reviews.
 - **Started by**: the Director or a delivery lead.
+- **Starts**: none.
+- **Checks**: none of its own: it is the check.
 - **Hands back**: a verdict. A ruling with reach beyond its job is shaped as the defect-class name,
   the structural cure, a worked instance and what must not be done, so that it travels without a
   carrier.
+- **Handoff**: none: an unfinished review is started again from its brief.
+- **Variants**: an **adjudicator** is the reviewer of a check before reliance: it judges
+  claim-and-passage pairs, each claim against the words of the passage it cites, and edits nothing
+  but its progress log.
 - **Tier**: `frontier` where available; on `strong`, more readers and more perspectives.
-
-An **adjudicator** is the reviewer of a check before reliance: it judges claim-and-passage pairs,
-each claim against the words of the passage it cites, and edits nothing but its progress log.
 
 ### Intake
 
@@ -174,7 +194,12 @@ each claim against the words of the passage it cites, and edits nothing but its 
   correction of a premise, at once to the Director, since it can stop work; new work, given a
   place in the order of work or a stated reason it is not done.
 - **Does not**: act on the content.
-- **Held, when not staffed separately**: by the Director.
+- **Started by**: the Director.
+- **Starts**: none.
+- **Checks**: none: it judges no content, and the role it routes an item to reads the kind given.
+- **Hands back**: each item recorded and routed, on the team's record.
+- **Handoff**: §Handoff; the record is the work.
+- **Held when unstaffed**: by the Director.
 - **Tier**: `medium`.
 
 ## Checks
@@ -189,9 +214,10 @@ conformance are verified against contracts written first.
 Every review is made from at least two perspectives, whether the work serves the right impact and
 whether it is built well, with one reader given the goal rather than the work's framing. The
 number of readers is set in advance by the impact of the work and the reviewing tier: where
-`frontier` is not available, a check runs on `strong` with more readers and more perspectives.
+`frontier` is not available, a check runs on `strong` with more readers and more perspectives. A
+seat that needs a check it cannot start asks its starter, which starts it.
 
-## The Routing Contract
+## Routing
 
 - **Upward.** Questions and decisions travel from a seat to the Director to the owner. The
   Director answers what it can, runs what is ambiguous through the decision lenses
@@ -211,57 +237,62 @@ number of readers is set in advance by the impact of the work and the reviewing 
 - **The same directive to several seats.** Who carries it out is a question for the Director.
 - **A named executor binds.** When the owner names who runs a piece of work, no other seat runs it,
   however equivalent the outcome; a conflicting arrangement already in flight is put to the owner.
-- **The Director routes on its own verdict.** Routing, assignment and team organisation need no
-  owner approval (the owner, 2026-07-20); what the owner asks is that the team as a whole works
-  towards the goals the owner sets. Its alignment duty is continuous: team output is checked
-  against those goals.
+- **The guard.** A role that starts seats routes each job so that it overlaps no live peer's work,
+  judged by coherence surface (§Lanes): no file, and no meaning one mind must hold true across
+  files, is in two live jobs at once. Before routing to a seat it reads that seat's current state,
+  and it routes nothing to a seat told to close out. Work with no clear home is put as a routing
+  question, or to the owner, never absorbed.
 - **No Director.** Where no Director seat is held, peers coordinate as reasoning peers
-  (`agent-collaboration.md`) and each seat is the owner-interface. The contract applies again the
-  moment a Director is held.
+  (`agent-collaboration.md`) and each seat is the owner-interface; a team settled to two
+  owner-visible seats (PDR-082) holds none. The contract applies again the moment a Director is
+  held.
 
-## The Director's Craft
+## Briefs
 
-- **Minimum action.** It reads verdicts, not whole works, so its context stays low and it outlasts
-  the seats it coordinates. It acts on substance (a question, a request, a block, a verdict, a
-  pull request opened, a genuine stall) and stays silent on routine signals. A doctrine-class
-  change is read first-hand by a reviewer before it merges; the Director reads the verdict.
-- **Anchored in the impact.** The anchors that do not drift are the owner's verbatim ask and the
-  owner's implied size and cost. Most inputs need a judgement, often "no action", not a reaction.
-  It decides what the lenses settle and drives; waiting on the owner for what it could decide is
-  worse than deciding and correcting.
-- **Size at routing.** Every assignment states its expected size and kind of deliverable ("one
-  pull request, no report"), and the seat reads them back with the contract. Every report is
-  checked against the kind asked for; praise attaches to value against the ask, never to craft. A
-  routed build job cites the owner's planning word before its first cycle: a resource provisioned
-  or a constraint ratified is not a planning word.
-- **The integral check.** At each boundary it asks what the owner has received since the last one,
-  and whether time to value tracks the size stated. No deliverable movement across a boundary
-  means it intervenes. If the owner would have to answer a question the original ask never
-  implied, scope has drifted.
-- **Blockers are constraints.** The owner, 2026-07-15: "nothing is 'mine' — the function of the
-  team is to progress the work." A blocker is stated as what the work needs, the options and the
-  recommendation.
-- **Landing.** A delegate's "done" is not its pull request landed: an armed merge or monitor is a
-  named next job with its closing action. Where branches must be up to date, updates are
-  serialised, the next pull request after each merge. It proposes the landing points; a delegate
-  lands them. A job with substantial work left relays to a successor at once, never parked for
-  seat cost.
-- **Seat count follows parallel work.** When the critical path narrows to one gated blocker, the
-  functions fold into fewer seats: one investigating seat and the Director. A seat that runs
-  continuously through its arc is preferred to two that hand each other work. It names the count
-  of open threads when the owner opens another while others converge, and proposes finishing
-  first. A team running without its Director is an anomaly to surface. When the team settles to
-  two owner-visible seats (PDR-082), the Director seat dissolves.
+A role that starts a seat briefs it, for one job. A brief names the boundary, the authority, the
+evidence, and the expected size and kind of deliverable ("one pull request, no report"), never the
+path to it: the seat does its own grounding, and reads the boundary and the size back with its
+contract. Each routing decision carries its reason, and what comes back is checked against the
+kind asked for.
 
-## Director Handoff
+## Handoff
 
-There is exactly one Director at all times. A transition has two moments (PDR-064):
-pre-positioning, where information transfers and authority stays, then acknowledgement, where
-authority transfers. The acknowledgement rests on the outgoing Director's written stand-down or the
-owner's word. A registry row's freshness and a silent heartbeat are evidence only against taking
-the seat over a Director still live. Before acknowledging, the incoming seat runs the readiness
-check of its host's Director handoff entry point: one committed file holding the pickup procedure,
-the readiness check, the current handoff state and the live work, which points here for the role.
+A seat that leaves work unfinished freezes it to its handoff record (PDR-063), and the work relays
+to a successor at once, never parked for the cost of a seat; a lane moves whole (§Lanes). At a
+natural boundary a seat closes out by `start-right`'s closeout contract. A singleton role, such as
+the Director or the marshal, changes hands in two moments, information then authority (PDR-064),
+by the steps of `start-right`'s handoffs reference.
+
+The Director's authority moves at the incoming seat's acknowledgement, which rests on the outgoing
+Director's written stand-down or the owner's word. A registry row's freshness and a silent
+heartbeat are evidence only against taking the seat over a Director still live. Before
+acknowledging, the incoming seat runs the readiness check of its host's Director handoff entry
+point: one committed file holding the pickup procedure, the readiness check, the current handoff
+state and the live work, which points here for the role. Because the Director's rulings are on the
+team's record as they occur, its handoff record holds only the pickup, the next action and
+pointers into that record.
+
+## Roles and Agent Definitions
+
+A role is a contract; an agent definition is how a seat in it is launched on one platform. A host
+writes its definitions once and renders them per platform (PDR-009); in a host with a sub-agent
+architecture they are its templates and their generated adapters.
+
+- **One role each.** An agent definition instantiates exactly one role, or one variant, and the
+  host's register of definitions names which.
+- **It adds, never redefines.** A definition adds only what its platform and its domain need: the
+  domain of a specialist reviewer, its prompt, its tools, and the model its host maps the role's
+  tier to. It may narrow the role; it never changes what the role is for, owns or does not do.
+- **It enforces what it can.** A definition enforces the role's limits as far as its platform
+  allows, through its tools or its permission mode, such as withholding the tools that write
+  from a role that edits nothing; what it cannot enforce, its prompt states.
+- **Many, or none.** A role may have many definitions, such as one reviewer per domain, or none: a
+  seat started without a definition holds its role through its brief, as a Director's main session
+  usually does.
+- **Classification is separate.** A definition's classification (PDR-010: domain expert, process
+  executor, specialist) says what it knows and how it is called; its role says its contract. A
+  domain expert asked for a judgement is a reviewer; a specialist with a fixed input contract is a
+  runner or a reviewer.
 
 ## Lanes
 
@@ -283,6 +314,17 @@ records and its steps' plans.
   not an assignment; the assignment is the owner's or the Director's word naming the executor.
   Operations on shared git state (folds, merge-backs, commits on a shared checkout) go to the seat
   that holds the index (the marshal, PDR-077) or to the Director.
+- **Gates and evidence.** A seat runs its own gates green with no bypass. It assesses claims
+  first-hand, the Director's included, and checks empirically what reading leaves open: the run
+  is the arbiter, and it reads the body, not the status.
+- **Messages up carry substance.** A seat messages the Director only with a question, a request, a
+  block, or an acknowledgement a route asks for (the owner, 2026-09-23: "This applies to ALL
+  agents, do not update the Director unless you have a question or other request, the normal
+  records keep the record, we preserve the Director's context until we actually need them"). With
+  no startable work, it says it is available.
+- **Blockers are constraints.** The owner, 2026-07-15: "nothing is 'mine' — the function of the
+  team is to progress the work." A blocker is stated as what the work needs, the options and the
+  recommendation.
 - **A returning seat reads.** A resumed seat of an earlier team holds a dated context while the
   live team owns the surfaces: it reads and sends messages freely, and edits, commits, claims or
   opens a pull request only when the owner or the Director asks it to.

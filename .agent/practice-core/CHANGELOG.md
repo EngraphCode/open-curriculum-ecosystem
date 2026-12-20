@@ -9,8 +9,10 @@ Practice Core package.
 - **The change.** `practice-roles.md` joins the Core package. It defines every role once: owner,
   Director (also called the coordinator), planner, delivery lead, Implementer and builder,
   runner, reviewer and adjudicator, and intake, each with what it is for, owns, does not do,
-  starts, checks and hands back, and its capability tier; with the routing contract, the
-  Director's craft, the Director handoff and lanes. PDR-144 records the decision and supersedes
+  starts, checks, hands back and hands off, and its capability tier, all written in one role
+  ontology; with shared sections on checks, routing, briefs, handoff, lanes and every seat, and
+  the relationship between a role and an agent definition. The Director's method moves to
+  `start-right`'s Director craft reference. PDR-144 records the decision and supersedes
   PDR-117. `index.md`, `README.md`, `practice.md`, `practice-lineage.md`,
   `practice-verification.md`, `practice-bootstrap.md` and PDR-007 name the file; PDR-064,
   PDR-121 and PDR-127 point to it.
