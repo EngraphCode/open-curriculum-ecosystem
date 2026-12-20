@@ -57,7 +57,7 @@ identifiers. It does NOT apply to:
 
 - The Practice's own canonical layout: `.agent/skills/`,
   `.agent/rules/`, `.agent/memory/`, `.agent/state/`,
-  `.agent/practice-core/`. `.agent/` IS the Practice's canonical
+  `.agent/sub-agents/`, `.agent/practice-core/`. `.agent/` IS the Practice's canonical
   home; references to the Practice's own surface are not host
   leakage.
 - External http(s) citations to durable third-party material:

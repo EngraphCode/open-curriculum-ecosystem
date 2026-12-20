@@ -11,8 +11,8 @@ in a three-layer structure that keeps prompts simple, DRY, and maintainable.
 3. Consumer prompt files (for example `.claude/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Claude Code and Codex, as each template's declaration admits; §Declarations below). An inline-prompt template (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
 
 The roles these definitions instantiate are defined in [`roles.md`](roles.md), a member of the
-Practice Core package kept here beside them. [`roles-and-agents.md`](roles-and-agents.md) gives
-the one answer to how a role relates to an agent definition, and the steps for changing either.
+Practice Core package kept here beside them. [`roles-and-agents.md`](roles-and-agents.md) says
+where the one answer to how a role relates to an agent definition is, and the steps for changing either.
 
 ### Components Structure
 

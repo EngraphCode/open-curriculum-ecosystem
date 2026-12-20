@@ -288,9 +288,10 @@ pointers into that record.
 A role is a contract; an agent definition is how a seat in that role is started. The role,
 defined in this file, says what the seat is for, what it owns and does not do, who starts it,
 what it checks and hands back, and the tier it needs. The definition is written once by the host
-(in a host with a sub-agent architecture, one template, with any variants its declaration renders)
-and generated as an adapter for each platform (PDR-009). It instantiates one role and adds only
-its domain, its prompt, its tools, and the model its host gives the role's tier. A role may have
+(in a host with a sub-agent architecture, one template, whose declaration may render it as several
+adapters) and generated for each platform (PDR-009). It instantiates one role and adds only its
+domain, its prompt, its tools, and the model it runs on, by default the one its host gives the
+role's tier. A role may have
 many definitions or none, and a definition's name need not be its role's: the host's register
 says which definition holds which role.
 
@@ -298,8 +299,9 @@ says which definition holds which role.
   (the builder of the Implementer, the adjudicator of the Reviewer), and the host's register of
   definitions names which.
 - **It adds, never redefines.** A definition adds only what its platform and its domain need: the
-  domain of a specialist reviewer, its prompt, its tools, and the model its host maps the role's
-  tier to. It may narrow the role; it never changes what the role is for, owns or does not do.
+  domain of a specialist reviewer, its prompt, its tools, and its model, by default the one its
+  host maps the role's tier to. It may narrow the role; it never changes what the role is for,
+  owns or does not do.
 - **It enforces what it can.** A definition enforces the role's limits as far as its platform
   allows, through its tools or its permission mode, such as withholding the tools that write
   from a role that edits nothing; what it cannot enforce, its prompt states.

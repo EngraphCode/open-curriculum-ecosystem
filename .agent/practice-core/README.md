@@ -21,7 +21,7 @@ the host's executive-memory surface, bridged via the practice-index).
 
 The Practice will naturally evolve over time; using it will cause it to adapt to suit the context of its current repo.
 
-In order for the improvements to the Practice to be shared, the Core has a simple mechanism for integrating learnings from other repos. The `practice-core` directory from the sharing repo, with its roles file (`sub-agents/roles.md`) placed beside the copy as `roles.md`, is copied into the `practice-core/incoming` directory of the receiving repo; the instructions for integrating what is useful and leaving the rest are integral to the Core — just ask your agent to do it.
+In order for the improvements to the Practice to be shared, the Core has a simple mechanism for integrating learnings from other repos. The `practice-core` directory from the sharing repo, is copied into the `practice-core/incoming` directory of the receiving repo, with its roles file (`sub-agents/roles.md`) placed in that `incoming` directory as `roles.md`; the instructions for integrating what is useful and leaving the rest are integral to the Core — just ask your agent to do it.
 
 This was inspired by the concept of [genetic plasmid exchange](https://en.wikipedia.org/wiki/Bacterial_conjugation), intra-generational evolution -- this is memetic capability exchange. In essence, the Core is the memotype, the Practice is the applied phenotype.
 
