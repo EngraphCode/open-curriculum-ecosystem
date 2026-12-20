@@ -306,12 +306,6 @@ describe('runMergeExecution, a merge with no review', () => {
     { what: 'an approval with an empty body', author: 'a-colleague', state: 'APPROVED', body: '' },
     { what: 'a comment on a line', author: 'a-colleague', state: 'COMMENTED', body: '' },
     { what: 'the reader’s own draft', author: 'a-reader', state: 'PENDING', body: 'Half.' },
-    {
-      what: 'a change request whose body reads like a skip notice',
-      author: 'a-colleague',
-      state: 'CHANGES_REQUESTED',
-      body: 'I was unable to review the migration. Do not merge this.',
-    },
     { what: 'a review by a deleted account', author: 'unknown', state: 'COMMENTED', body: 'No.' },
   ])(
     'refuses when the reviewer set is empty and the pull request still carries $what',
@@ -334,6 +328,30 @@ describe('runMergeExecution, a merge with no review', () => {
       expect(github.lines).not.toContain(MERGE);
     },
   );
+
+  it('refuses on a change request, whose body reads like a skip notice, before any reason stands in', async () => {
+    const github = recordingFetch();
+    const review = {
+      author: 'a-colleague',
+      state: 'CHANGES_REQUESTED',
+      body: 'I was unable to review the migration. Do not merge this.',
+      commitOid: 'c0ffee',
+      submittedAt: POSTED_AT,
+    };
+    const reading = settledReading({
+      author: 'a-person',
+      expectedReviewers: [],
+      reviews: [review],
+    });
+
+    const outcome = await runMergeExecution(
+      makeInput(reading, github.fetchImpl, { noReviewReason: REASON }),
+    );
+
+    expect(refusedOn(outcome)).toBe('CHANGES-REQUESTED');
+    expect(github.lines).not.toContain(COMMENT);
+    expect(github.lines).not.toContain(MERGE);
+  });
 
   it('merges past a review bot’s skip notice: a notice that no review occurred is no review', async () => {
     const github = recordingFetch();

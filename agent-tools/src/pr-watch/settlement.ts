@@ -1,3 +1,4 @@
+import { changeRequestVerdict } from './change-requests.js';
 import { computeReviewerLegs, hasLanded } from './reviewer-legs.js';
 import { isSignedSelfReply } from './signed-self-reply.js';
 import type { ReviewerLeg } from './reviewer-legs.js';
@@ -129,6 +130,10 @@ function heldVerdict(reading: PrStateReading, legs: readonly ReviewerLeg[]): PrV
 
 /** Resolve the reviewer-leg half of the verdict for an otherwise-green PR. */
 export function reviewerLegVerdict(reading: PrStateReading): PrVerdict {
+  const changes = changeRequestVerdict(reading);
+  if (changes !== undefined) {
+    return changes;
+  }
   if (reading.expectedReviewers.length === 0) {
     // A run in flight before anyone has reviewed is the first review in progress.
     return heldVerdict(reading, []) ?? noReviewVerdict(reading);

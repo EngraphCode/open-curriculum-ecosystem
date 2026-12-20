@@ -29,6 +29,7 @@ describe('PR_VERDICT_STATES', () => {
         'CHECKS-RUNNING',
         'CHECKS-RED',
         'THREADS-OPEN',
+        'CHANGES-REQUESTED',
         'BEHIND-BASE',
         'ARMED-BEHIND-RED',
         'QUOTA-SKIPPED',

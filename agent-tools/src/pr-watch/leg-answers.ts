@@ -21,12 +21,6 @@ interface LegReview extends WordReview {
   readonly authorKind?: ReviewAuthorKind;
 }
 
-/** A review as the change-request reading reads it: its state, and when it landed. */
-interface Decided {
-  readonly state: string;
-  readonly submittedAt: string;
-}
-
 /** Whose leg it is. */
 export type LegKind = ReviewAuthorKind;
 
@@ -104,19 +98,4 @@ export function answers(leg: LegContext, review: LegReview): boolean {
     return review.state === 'DISMISSED' || isPersonsWord(review, leg.viewer);
   }
   return leg.kind === 'bot' && hasBody(review);
-}
-
-/**
- * Whether a change request of the reviewer's stands: their latest approval
- * or change request is a change request. A comment review leaves it
- * standing, and a dismissed one reads `DISMISSED`, so it drops out.
- *
- * @param reviews - The reviewer's landed reviews.
- */
-export function changeRequestStands(reviews: readonly Decided[]): boolean {
-  const decided = reviews
-    .filter((review) => review.state === 'APPROVED' || review.state === 'CHANGES_REQUESTED')
-    .toSorted((left, right) => left.submittedAt.localeCompare(right.submittedAt))
-    .at(-1);
-  return decided?.state === 'CHANGES_REQUESTED';
 }

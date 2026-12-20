@@ -44,19 +44,13 @@ describe('computeReviewerLegs — a review requested of a person', () => {
     expect(leg?.state).toBe('OWED');
   });
 
-  it('a change request of theirs holds the leg OWED until they approve', () => {
+  it('a change request of theirs answers the request: the leg is SATISFIED and the hold is the verdict’s', () => {
+    // A standing change request holds the merge as its own verdict,
+    // CHANGES-REQUESTED (`change-requests.ts`), whether or not it was requested.
     const leg = personLeg([
       review({ author: PERSON, state: 'CHANGES_REQUESTED', body: '', submittedAt: LATER }),
     ]);
-    expect(leg?.state).toBe('OWED');
-  });
-
-  it('a change request stands through a later comment review of theirs', () => {
-    const leg = personLeg([
-      review({ author: PERSON, state: 'CHANGES_REQUESTED', body: 'Fix x.', submittedAt: LATER }),
-      review({ author: PERSON, body: 'One more note.', submittedAt: '2026-07-21T12:20:00Z' }),
-    ]);
-    expect(leg?.state).toBe('OWED');
+    expect(leg?.state).toBe('SATISFIED');
   });
 
   it('a later approval ends the change request and satisfies the leg', () => {

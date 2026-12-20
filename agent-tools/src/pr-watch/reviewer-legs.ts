@@ -23,14 +23,7 @@ import {
 } from './request-ends.js';
 import type { HarvestedReview } from './review-harvest.js';
 import { roundAwaiter, type RoundRequest } from './round-requests.js';
-import {
-  answers,
-  changeRequestStands,
-  hasBody,
-  legKind,
-  serves,
-  type LegKind,
-} from './leg-answers.js';
+import { answers, hasBody, legKind, serves, type LegKind } from './leg-answers.js';
 import { isScopeDeclaredSkip, isSkipMarker } from './skip-markers.js';
 import { isVendorErrorReview, vendorErrorNote } from './vendor-error-reviews.js';
 
@@ -162,13 +155,6 @@ function legFor(input: ComputeReviewerLegsInput, reviewer: string): ReviewerLeg 
     kind: legKind(reviewer, { requests: input.roundRequests, reviews: input.reviews }),
     awaits: roundAwaiter(reviewer, input.reviewRequests, input.roundRequests),
   };
-  if (leg.kind === 'person' && changeRequestStands(own)) {
-    return {
-      reviewer,
-      state: 'OWED',
-      detail: 'a change request of theirs stands; it ends with their approval or its dismissal',
-    };
-  }
   const bound = own.filter((review) => reviewBinds(review, input));
   const tipBound = standingReviews(bound, leg.awaits);
   const empties = leg.kind === 'bot' ? emptyBodyNote(tipBound) : '';
