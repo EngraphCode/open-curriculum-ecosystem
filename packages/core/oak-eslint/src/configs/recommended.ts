@@ -270,6 +270,10 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     // of the foundations changes no importer (packages/foundations/README.md,
     // "Where an element sits").
     '@oaknational/foundations-element-address': 'error',
+    // The proof entry of a capability is imported by the instrument that
+    // proves it, in agent-tools/src/foundations-proof/, and by no other file
+    // (packages/foundations/README.md, "The top layer").
+    '@oaknational/foundations-proof-entry': 'error',
   },
 };
 

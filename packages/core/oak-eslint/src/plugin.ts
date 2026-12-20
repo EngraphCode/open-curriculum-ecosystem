@@ -6,6 +6,7 @@ import { foundationsNoAccessorRule } from './rules/foundations-no-accessor.js';
 import { foundationsNoAsyncRule } from './rules/foundations-no-async.js';
 import { foundationsNoDeclareRule } from './rules/foundations-no-declare.js';
 import { foundationsNoGateExemptionRule } from './rules/foundations-no-gate-exemption.js';
+import { foundationsProofEntryRule } from './rules/foundations-proof-entry.js';
 import { noAgentSubstrateAccessRule } from './rules/no-agent-substrate-access.js';
 import { noConditionalTestsRule } from './rules/no-conditional-tests.js';
 import { noDynamicImportRule } from './rules/no-dynamic-import.js';
@@ -25,6 +26,7 @@ export const oakRuleModules = {
   'foundations-no-async': foundationsNoAsyncRule,
   'foundations-no-declare': foundationsNoDeclareRule,
   'foundations-no-gate-exemption': foundationsNoGateExemptionRule,
+  'foundations-proof-entry': foundationsProofEntryRule,
   'no-agent-substrate-access': noAgentSubstrateAccessRule,
   'no-conditional-tests': noConditionalTestsRule,
   'no-dynamic-import': noDynamicImportRule,

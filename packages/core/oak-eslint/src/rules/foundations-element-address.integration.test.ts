@@ -50,6 +50,10 @@ describe('foundations-element-address', () => {
     "import '@oaknational/foundations-parts/d/a';",
     "export { a } from '@oaknational/foundations-parts/d/a';",
     "export * as a from '@oaknational/foundations-parts/d/a';",
+    "type A = typeof import('@oaknational/foundations-parts/d/a');",
+    "import a = require('@oaknational/foundations-parts/d/a');",
+    "const a = require('@oaknational/foundations-parts/d/a');",
+    "const a = import('@oaknational/foundations-parts/d/a');",
   ])('refuses the form %s', (code) => {
     expect(reports(code)).toStrictEqual([REFUSED]);
   });

@@ -72,7 +72,7 @@ A package outside this folder, the repository's root among them, may list `@oakn
 
 Nothing inside the foundations imports a public face, since the top layer is last in the list.
 
-A capability may hold its proof beside its faces, in a folder named `proof` directly in the capability's folder. The proof has its `index.ts` and its test, as an element has, and the package exports it as `./proofs/<capability>`, so its specifier is `@oaknational/foundations/proofs/<capability>`. It is no public face: it is what the instrument that proves a capability imports.
+A capability may hold its proof beside its faces, in a folder named `proof` directly in the capability's folder. The proof has its `index.ts` and its test, as an element has, and the package exports it as `./proofs/<capability>`, so its specifier is `@oaknational/foundations/proofs/<capability>`. It is no public face, and not the package `proofs` ("Nothing leaves", below): it is what the instrument that proves a capability imports, and nothing else does. The lint refuses, as `foundations-proof-entry`, a specifier into `@oaknational/foundations/proofs/` in any file of the repository that a shared configuration lints, but those of [`agent-tools/src/foundations-proof/`](../../agent-tools/src/foundations-proof/). When the lint refuses one, import the capability by its public face, `@oaknational/foundations/<face>`, and leave its proof to the instrument.
 
 ## Nothing leaves
 
