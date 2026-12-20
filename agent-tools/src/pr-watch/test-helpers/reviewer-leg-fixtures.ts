@@ -10,7 +10,7 @@ import type { NamedCheck } from '../state-types.js';
  * overrides at call sites.
  */
 
-export const TIP = 'a'.repeat(40);
+const TIP = 'a'.repeat(40);
 export const OLD = 'b'.repeat(40);
 export const T0 = '2026-07-21T12:00:00Z';
 
