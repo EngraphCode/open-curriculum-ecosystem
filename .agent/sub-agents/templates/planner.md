@@ -111,8 +111,9 @@ written in the plan; the plan itself; and the framing you chose beside at least 
 of the same problem, with what each would make the plan do differently, on a page beside the plan.
 Where the plan makes claims about its sources, write each beside the passage it rests on, as
 numbered pairs at the path the brief names, for an `adjudicator`. You start no agent: ask the
-coordinator in your report for each check, and when the verdicts reach you, disposition each in
-the plan before you hand it back (`.agent/sub-agents/roles.md` §Checks). Your step
+coordinator in your report for each check, runner or Cricket suite (`.agent/sub-agents/roles.md`
+§Terms, Who starts an agent), and when the verdicts reach you, disposition each in the plan before
+you hand it back (§Checks). Your step
 backs are your own: at the estimate's tripwire, and whenever the plan grows past what the brief
 asked for, say in your log what the plan is for and whether its next page still serves that.
 

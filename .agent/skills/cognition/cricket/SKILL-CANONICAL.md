@@ -31,7 +31,8 @@ work inside the seat's own frame).
 Invoking the `cricket` skill by its platform adapter name (the host's skill prefix, then
 `cricket`) asks the current seat to run the whole panel for its platform. The invoker
 builds the frame from live context and starts immediately; missing information is labelled
-`MISSING`, not silently invented.
+`MISSING`, not silently invented. Any session may run the panel; a subagent, which starts no
+agent, asks its starter (`.agent/sub-agents/roles.md` §Terms, Who starts an agent).
 
 ## When to call the panel
 
@@ -66,8 +67,7 @@ Do not call Cricket when:
 - the redirection is already known and actionable — act on it;
 - the supplied frame is identical to one already adjudicated — recover the prior result instead
   of re-asking;
-- a one-shot reviewer is considering recursively reviewing itself. A subagent starts no agent
-  (`.agent/sub-agents/roles.md` §Terms, Depth): one that needs a panel asks its starter.
+- a one-shot reviewer is considering recursively reviewing itself.
 
 ## Stable roles and platform panels
 

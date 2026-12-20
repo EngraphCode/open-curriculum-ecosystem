@@ -4,18 +4,21 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
-## [open-curriculum-ecosystem] 2026-12-20 — who starts the checks of a seat's own work
+## [open-curriculum-ecosystem] 2026-12-20 — who starts an agent
 
-- **The change.** `roles.md` §Checks says who starts the checks of a seat's own work: a Planner
-  or Implementer run as a session starts the specialist reviewers its host's roster names and the
-  conscience check; the checks its role's **Checks** names are started by its starter; a seat run
-  as a subagent starts none; a workflow a session runs starts its own stages. The Reviewer's and the Runner's **Started by**, and the
-  Planner's and the Implementer's **Starts**, cite it.
-- **Why.** The roles said only the Director or a delivery lead starts a reviewer or a runner,
-  while the roster has the seat that made a change start its reviewers, and workflows start their
-  stages. The text now states the practice, which keeps §Terms, Depth: only a session starts.
-- **What a receiving repo does.** Adopt the text; where its roster or workflows start reviews or
-  stages differently, align them with §Checks.
+- **The change.** `roles.md` §Terms says who starts an agent. On one computer the Director starts
+  every working seat and every check, so that it sees them, and a seat there that wants one asks it;
+  any session may start a Cricket suite or a runner for a job card, a subagent by asking its
+  starter; a session with no Director on its computer starts what it wants itself; the Director, or
+  a session with none, runs a workflow, whose stages are runners and reviewers. The **Starts**
+  fields of the Planner, Delivery lead, Implementer, Reviewer and Intake, and the **Started by**
+  fields of the Implementer, Runner and Reviewer, cite it; §Checks points to it.
+- **Why.** The owner, 2026-12-20, on keeping agents visible: an agent that wants a reviewer
+  passes the request to the coordinator, "That way we only have two layers of agents and the
+  coordinator can see everything. Everyone is allowed to start job card agents"; and "Cricket
+  suites may also be started by anyone".
+- **What a receiving repo does.** Adopt the text; where its roster, skills or workflows start
+  agents otherwise, align them with §Checks.
 
 ## [open-curriculum-ecosystem] 2026-12-20 — the roles move beside the agent definitions
 

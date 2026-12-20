@@ -115,13 +115,15 @@ triggers and paths), carry the invocation policy:
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its tool list granting no tool that
-  edits a file, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it starts (a delivery lead may start all but the planner), each only with a brief, for one
-  job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
+  edits a file, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it starts, each only with a brief, for one
+  job, and none able, as a subagent, to start an agent: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise, work, direction or conformance review, in either stance). Each names a
   `capability` tier: the adjudicator's is `frontier`, the others' `strong`, and a brief may start
-  a reviewer on `frontier`.
+  a reviewer on `frontier`. Where no coordinator runs on the computer, a session starts what it
+  wants (`roles.md` §Terms, Who starts an agent); a seat holding a delegate role as a session is
+  started with its brief, not from the subagent definition, which withholds `Agent`.
   On Codex the coordinator is built too, and holds every limit in prose, since Codex enforces
   none of them; there the session that starts a delegate gives it the brief, and a subagent runs in its parent session's sandbox and approval
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read

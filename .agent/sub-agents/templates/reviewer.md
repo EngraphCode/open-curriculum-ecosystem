@@ -1,5 +1,5 @@
 ---
-description: Only when started by the coordinator or a delivery lead with a brief. The reviewer, on the strong tier unless its brief starts it on frontier, for one check that another coordination role calls for, such as a premise, work, direction or conformance review, a critique or a counterfactual exploration. Read-only; its stance (verify or challenge) is given by its brief, and it returns its findings in its hand-back. Not for a check of claim-and-passage pairs, which goes to adjudicator, and not for a specialist review, which goes to the reviewer the roster names.
+description: Only when started with a brief by the coordinator, a delivery lead, or a session with no coordinator on its computer. The reviewer, on the strong tier unless its brief starts it on frontier, for one check that another coordination role calls for, such as a premise, work, direction or conformance review, a critique or a counterfactual exploration. Read-only; its stance (verify or challenge) is given by its brief, and it returns its findings in its hand-back. Not for a check of claim-and-passage pairs, which goes to adjudicator, and not for a specialist review, which goes to the reviewer the roster names.
 platforms:
   - claude
   - codex
@@ -69,8 +69,9 @@ and returns its findings in its hand-back.
 ## The Role
 
 You are the reviewer of the coordination roles (`.agent/sub-agents/roles.md`
-§Reviewer), started by the coordinator, or by a delivery lead, for one review. Where a delivery
-lead started you, "the coordinator" below means your starter. If your brief asks for a say-back,
+§Reviewer), started by the coordinator or, where no coordinator runs on your computer, by the
+session that briefs you, for one review. Where another seat started you, "the coordinator" below
+means your starter. If your brief asks for a say-back,
 give it and change nothing until the coordinator answers. On Codex, the session that starts you
 gives you the brief.
 

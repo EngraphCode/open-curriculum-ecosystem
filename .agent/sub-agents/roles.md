@@ -33,6 +33,14 @@ needs. How a role is done well, beyond its contract, lives in the craft its entr
   none (the owner, 2026-12-14: "Subagents of a Coordinator are not permitted further subagents,
   this is so that you and I retain visibility of what is happening"). A subagent does no work on
   the Practice's foundational files (PDR-003); that work is done by a session.
+- **Who starts an agent.** On one computer the Director starts every working seat and every check,
+  the owner's own starts apart, so that it sees them: a seat there that wants one asks the Director.
+  Any session may start a Cricket suite (`cricket`), or a runner for a job card; a subagent, which
+  starts none, asks its starter. A session with no Director on its computer, such as a thread of a
+  cloud project, starts what it wants itself; a seat's brief says whether a Director runs on its
+  computer. A workflow, a scripted fleet whose stages are agents, starts its stages as runners and
+  reviewers, so the Director, or a session with no Director on its computer, runs it, even when
+  every stage is a runner. A runner with no definition is started with its card as its whole brief.
 
 ## The Governing Principle
 
@@ -107,9 +115,11 @@ Every role is written with the fields below, in this order, so that roles compar
 - **For**: writing a plan well, apart from steering it.
 - **Owns**: a strategic plan, and the first cut of a delivery plan.
 - **Does not**: run the work it plans.
-- **Started by**: the Director.
-- **Starts**: run as a session, the specialist and conscience checks of its own work (§Checks); run
-  as a subagent, none.
+- **Started by**: the Director; with no Director on its computer, any session (§Terms, Who starts
+  an agent).
+- **Starts**: as a subagent, none: it asks its starter. As a session, Cricket suites and runners
+  for job cards, and with no Director on its computer the checks it wants (§Terms, Who starts an
+  agent).
 - **Checks**: before a plan goes to the owner, a premise review, a work review and a direction
   review that sets the plan beside other shapes it could take, all in the challenge stance.
 - **Hands back**: the plan, with its checks' verdicts dispositioned, to the Director.
@@ -125,8 +135,10 @@ Every role is written with the fields below, in this order, so that roles compar
   back, and the pull requests. It may revise the plan within the planner's outcome.
 - **Does not**: carry out a work plan itself.
 - **Started by**: the Director.
-- **Starts**: run as a session, its Implementers, runners and reviewers (§Briefs, and the guard of
-  §Routing); run as a subagent, none: it writes the briefs and the Director starts them.
+- **Starts**: as a subagent, none: it asks its starter. As a session, Cricket suites and runners
+  for job cards. Its Implementers and reviewers
+  it briefs, and the Director on its computer starts them; with no Director there, it starts them
+  (§Briefs, §Terms, Who starts an agent, and the guard of §Routing).
 - **Checks**: a premise review (verify) before each work plan starts; a work review (verify) and
   its own step back after each; a direction review (challenge) after the first work plan, at the
   midpoint, when a tripwire fires and before each pull request; a conformance review (verify)
@@ -143,9 +155,11 @@ Every role is written with the fields below, in this order, so that roles compar
   own index, own build output, own gate runs, from before its first edit.
 - **Does not**: choose its scope, or judge its own work. Finding its job overlapping a live
   peer's, or itself editing in a shared checkout, it stops and asks its starter before a commit.
-- **Started by**: the Director or a delivery lead.
-- **Starts**: run as a session, the specialist and conscience checks of its own work (§Checks); run
-  as a subagent, none.
+- **Started by**: the Director; with no Director on its computer, any session (§Terms, Who starts
+  an agent).
+- **Starts**: as a subagent, none: it asks its starter. As a session, Cricket suites and runners
+  for job cards, and with no Director on its computer the checks it wants (§Terms, Who starts an
+  agent).
 - **Checks**: after it reads its work plan and before it writes anything, a premise review of its
   reading: the cheapest place to correct a misconception (the owner, 2026-12-19).
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
@@ -163,8 +177,7 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Owns**: one job card, which leaves no room for interpretation. Cards that write are given
   files no other card writes.
 - **Does not**: decide anything.
-- **Started by**: the Director or a delivery lead; a workflow's stage by the session that runs the
-  workflow (§Checks).
+- **Started by**: any role (§Terms, Who starts an agent).
 - **Starts**: none.
 - **Checks**: none of its reading: the caller inspects its evidence, and a card that needs
   interpreting is a fault of the card, mended there.
@@ -179,10 +192,10 @@ Every role is written with the fields below, in this order, so that roles compar
   line anchors. A review job stays the review of its object: a fleet, a record or a report made on
   the way is a means, never the deliverable.
 - **Does not**: mix two checks in one review, or edit what it reviews.
-- **Started by**: the Director or a delivery lead; a specialist or conscience check also by a
-  Planner or Implementer run as a session, on its own work, and a workflow's stage by the session
-  that runs it (§Checks).
-- **Starts**: none.
+- **Started by**: the Director; with no Director on the computer, the session that wants the
+  check; a Cricket suite, any role (§Terms, Who starts an agent).
+- **Starts**: as a subagent, none: it asks its starter; as a session, Cricket suites and runners
+  for job cards (§Terms, Who starts an agent).
 - **Checks**: none of its own: it is the check.
 - **Hands back**: a verdict. A ruling with reach beyond its job is shaped as the defect-class name,
   the structural cure, a worked instance and what must not be done, so that it travels without a
@@ -204,7 +217,8 @@ Every role is written with the fields below, in this order, so that roles compar
   place in the order of work or a stated reason it is not done.
 - **Does not**: act on the content.
 - **Started by**: the Director.
-- **Starts**: none.
+- **Starts**: as a subagent, none: it asks its starter; as a session, Cricket suites and runners
+  for job cards (§Terms, Who starts an agent).
 - **Checks**: none: it judges no content, and the role it routes an item to reads the kind given.
 - **Hands back**: each item recorded and routed, on the team's record.
 - **Handoff**: §Handoff; the record is the work.
@@ -231,15 +245,8 @@ goal in its setter's words rather than the work's framing. The host's table of r
 advance, sets how many readers a set has by the impact of the work and the tier of its readers: the
 weaker the tier, the more readers; an added reader takes a perspective not yet in the set while one
 is left. Where a host keeps no table, a set has those three. A premise review of a seat's reading or
-say-back is one `goal` reader. A seat that needs a check it cannot start asks its starter.
-
-**Specialist and conscience checks of a seat's own work.** A Planner or Implementer run as a session
-starts, on its own work, the specialist reviewers its host's roster names for what it changed, in
-the order the roster gives, and the conscience check (`cricket`) at the boundaries that skill names;
-each is a Reviewer seat. The checks its role's **Checks** names are started by its starter, and a
-seat run as a subagent starts none (§Terms, Depth). A session may run a workflow that starts its
-own stages, each a runner or a reviewer that starts none; that is no further level of depth, and
-the session answers for what they return.
+say-back is one `goal` reader. A seat that wants a check asks for it as §Terms, Who starts an agent,
+says.
 
 ## Routing
 

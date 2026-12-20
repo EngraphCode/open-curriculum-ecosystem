@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: 'Only when started by the coordinator or a delivery lead with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.'
+description: 'Only when started with a brief by the coordinator, a delivery lead, or a session with no coordinator on its computer. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so its starter and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.'
 disallowedTools: Agent, Workflow
 permissionMode: default
 model: opus
