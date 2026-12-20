@@ -1,0 +1,130 @@
+# Roles and Agent Definitions: The Answer and the Processes
+
+Guidance, to become a skill when the owner judges it refined. It says where the one answer to
+"how do roles relate to subagent definitions?" is, how this host realises it, and the steps for
+changing either. The rules live in [`roles.md`](roles.md); this page adds only what this host
+needs and does not restate them.
+
+## The Answer
+
+Give the paragraph under the heading of [`roles.md` §Roles and Agent Definitions](roles.md#roles-and-agent-definitions),
+before its bullets, word for word. It is the one answer; change it there and nowhere else.
+
+In this host the terms of that answer name these things:
+
+- **An agent definition** is one template in [`templates/`](templates/), opening with its
+  declaration. Its Claude and Codex adapters are generated from it, so a template whose
+  declaration renders variants (the four architecture lenses, the cricket levels) is still one
+  definition, with an adapter for each variant.
+- **The register**, [`README.md` §Roles](README.md#roles), says which role each template holds.
+  Names differ: the Director's definition is `coordinator`, and every domain specialist of the
+  roster (`code-expert`, `security-expert` and the rest) is a Reviewer definition, as `reviewer`
+  is.
+- **The tier.** The coordination templates (`coordinator`, `planner`, `implementer`, `builder`,
+  `reviewer`, `adjudicator`) name their role's tier as a `capability`, which
+  [`capabilities.json`](capabilities.json) maps to a model per platform. The other templates name
+  a platform `model` or none, which inherits the starting session's; [`README.md`
+  §Declarations](README.md#declarations) allows either.
+- **Components** in [`components/`](components/) are what a template reads and does not own: a
+  persona is bound when the definition is written, as one of its variants; a perspective is bound
+  when a brief starts the `reviewer`.
+
+## Where Each Thing Lives
+
+| Thing                                    | Home                                                         | Edited by hand    |
+| ---------------------------------------- | ------------------------------------------------------------ | ----------------- |
+| The roles, checks, routing, briefs       | [`roles.md`](roles.md), a member of the Core package         | yes, by a session |
+| This guidance                            | this page                                                    | yes               |
+| Which definition holds which role        | [`README.md` §Roles](README.md#roles), the register          | yes               |
+| Which reviewers exist, and when each runs | [`README.md` §Roster](README.md#roster), with the two below | yes               |
+| The agent definitions                    | [`templates/`](templates/), one file each, with its declaration | yes            |
+| Personas, perspectives and other parts   | [`components/`](components/), leaf files                     | yes               |
+| Tier to model, per platform              | [`capabilities.json`](capabilities.json)                     | yes               |
+| Retired definitions and old role prompts | [`archive/`](archive/)                                       | not maintained    |
+
+Kept outside this folder, each because where it lives is what makes it work:
+
+| Thing                                         | Home                                                    | Why there                                         |
+| --------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------- |
+| Claude and Codex adapters                     | `.claude/agents/`, `.codex/agents/`, `.codex/config.toml` | each platform loads agents from its own folder; generated, never edited |
+| The roster table and invocation triggers      | `.agent/rules/invoke-code-experts.md`                   | rules load from the rules folder on every platform |
+| The host's reviewer catalogue                 | `.agent/memory/executive/invoke-code-experts.md`        | executive memory, looked up when taking a governed action |
+| The Director's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
+| The declaration schema and the generator      | `agent-tools/src/subagent-declarations/`                | code, run by `portability:fix` and checked by `portability:check` |
+| PDR-144, which put the roles in one file      | `.agent/practice-core/decision-records/`                | the Core's decision records stay together         |
+| The Director's handoff entry point            | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Director     |
+| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-director.md` | rules load from the rules folder on every platform |
+| Which paths are Core, for the gates           | `agent-tools/src/core/practice-core-paths.ts`           | code, read by the portability gates               |
+| The write-time doctrine blocks                | `.agent/hooks/policy.json`                              | read by the write hook                            |
+
+## The Processes
+
+Each change ends with `pnpm portability:fix`, then `pnpm portability:check` and
+`pnpm --filter ./agent-tools validate-subagents` passing, the checklist of
+[`README.md`](README.md#template-consistency-checklist) read through (with `pnpm docs-validators:check`
+passing after a change to `roles.md`), and the reviews
+`.agent/rules/invoke-code-experts.md` names: `subagent-architect` for a template, and
+`docs-adr-expert` with `onboarding-expert` for a change to `roles.md` or another significant
+Practice change.
+
+### Start an Agent for a Job
+
+1. Name the job, then the role whose **For** fits it in `roles.md`. Check that role's
+   **Started by**, and §Routing, allow you to start it.
+2. Find that role's definition in the register. For a judgement in one domain, choose the
+   domain specialist the roster names for it; for a general review, the `reviewer` with a
+   perspective. A role with no definition is started as a session or subagent with its brief
+   alone.
+3. Write the brief as `roles.md` §Briefs says. For a `reviewer`, the brief names its perspective
+   and its stance (verify or challenge), and gives only what the perspective's **Given** lists.
+   The reviewer runs on `strong` unless it is started on `frontier`, by passing that tier's model
+   in the call that starts it (`roles.md` §Reviewer; the coordinator template's §Checks).
+
+### Add or Change a Role
+
+1. `roles.md` is edited by a session, never a subagent: `roles.md` §Terms (Depth) keeps the
+   Practice's foundational files from subagents (PDR-003). Under a Director, that is an
+   Implementer started as a session. The role is written in the ontology's fields, and the change
+   is the owner's to ratify (`roles.md` §Owner).
+2. Add an entry to the Core `CHANGELOG.md`, which records the changes to the Core files. A change
+   to what PDR-144 decides, that the roles are defined in one file, is made by amending PDR-144.
+3. Update the register, then every template that instantiates the role, so none contradicts it.
+   A new role needs a template only where seats in it are started as agents; otherwise its brief
+   is enough.
+
+### Add or Change an Agent Definition
+
+1. Write or edit the template under `templates/`, opening with its declaration.
+2. Add or correct its line in the register and in the README §Roster. For a reviewer, add its
+   line to the catalogue in `.agent/memory/executive/invoke-code-experts.md`, and, where both
+   Practice instances carry its brief (a general-layer reviewer), a row with its trigger to the
+   roster table in `.agent/rules/invoke-code-experts.md`.
+3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
+
+### Size a Review
+
+1. This host keeps no table of review sizes, so a review set of work has the three perspectives
+   `roles.md` §Checks names (`impact`, `built`, `goal`), a plain fix apart.
+
+### Add a Perspective
+
+1. Write it under `components/perspectives/` in the four fields (Question, Standpoint, Given,
+   Aimed at), and list it in that folder's README.
+2. No new definition is needed: the `reviewer` reads any perspective its brief names.
+
+### Change Which Model a Tier Uses
+
+1. Change the one entry in `capabilities.json`; every adapter whose template names that tier as a
+   `capability` re-renders. A template that names a `model` does not move.
+
+### Change a Role's Tier
+
+1. The owner decides it. Change the role's **Tier** in `roles.md` as "Add or Change a Role"
+   says, then the `capability` of each template that instantiates it, and the tier wherever a
+   template's description or the README names it.
+
+### Retire a Definition
+
+1. Move the template to `archive/`, and remove its line from every place step 2 of "Add or Change
+   an Agent Definition" adds one, and every other reference to it in live guidance. `portability:check` reports its adapters as stale until
+   `portability:fix` is run.

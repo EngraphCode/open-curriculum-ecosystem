@@ -8,7 +8,7 @@ pdr_kind: governance
 **Date**: 2026-05-25
 **Adopted**: 2026-06-15
 **Related**:
-[`practice-roles.md`](../practice-roles.md)
+`.agent/sub-agents/roles.md`
 (the roles; at n=2 the Director seat dissolves, as defined there);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (agent identity tuple — still required at n=2);

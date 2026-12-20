@@ -17,7 +17,7 @@ Follow `.agent/directives/AGENT.md` and `.agent/directives/principles.md`. That 
 
 ## The Practice Core Package
 
-The Practice Core is a **bounded package of files plus required directories** that travels between repos as a whole. The contract is the set of surfaces and their roles, not a file count (the count grows by explicit decision, per PDR-007).
+The Practice Core is a **bounded package of files plus required directories** that travels between repos as a whole. The contract is the set of surfaces and their roles, not a file count (the count grows by explicit decision, per PDR-007). One member is kept outside this folder: the roles, at `.agent/sub-agents/roles.md`, beside the agent definitions that instantiate them (PDR-144). It travels with the package at that path and is held to the same boundary contract.
 
 | Surface                                              | Role                                                                     |
 | ---------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -25,7 +25,7 @@ The Practice Core is a **bounded package of files plus required directories** th
 | [practice-lineage.md](practice-lineage.md)           | Evolution record: provenance, exchange & merge mechanism, branching & transplanting (the **lineage**) |
 | [practice-bootstrap.md](practice-bootstrap.md)       | Blueprint: annotated templates for every artefact type (the **how**)     |
 | [practice-verification.md](practice-verification.md) | Verification: checklist, health check, operational estate                |
-| [practice-roles.md](practice-roles.md)               | The roles: Director, Implementer and the rest, each defined once         |
+| `.agent/sub-agents/roles.md`               | The roles: Director, Implementer and the rest, each defined once         |
 | [README.md](README.md)                               | Entry point for humans: context and hydration how-to                     |
 | [index.md](index.md)                                 | Entry point for agents: operational orientation (this file)              |
 | [CHANGELOG.md](CHANGELOG.md)                         | What changed: repo-tagged summaries for plasmid integration              |
@@ -52,8 +52,8 @@ practice-index bridges portable concepts to each host's local artefacts.
 
 |                | Portable (travels)               | Local (stays)                  |
 | -------------- | -------------------------------- | ------------------------------ |
-| **Files**      | The nine Practice Core files     | `.agent/practice-index.md`     |
-| **Links**      | Only to each other + the bridge  | To the repo's actual artefacts |
+| **Files**      | The nine Practice Core files, the roles file among them | `.agent/practice-index.md`     |
+| **Links**      | Only to each other + the bridge (the roles file is named as code text, not linked) | To the repo's actual artefacts |
 | **Created by** | Origin repo or prior propagation | Hydration step 8               |
 
 ## The Practice Box
@@ -80,7 +80,7 @@ If `.agent/directives/AGENT.md` does not yet exist, you are hydrating the Practi
 
 **The key first step is to understand the repo.** Before creating any Practice artefacts, survey the existing repository: its intent, language(s), test framework, linter, formatter, package manager, build system, established norms, and existing quality standards. The Practice enables excellence; it does not replace what has already been achieved. Only once you understand the local ecosystem should you begin adapting the Practice to it.
 
-If the Practice Core files have been placed somewhere other than `.agent/practice-core/` (e.g. the repo root, a random directory), move them to `.agent/practice-core/` first -- create the directory and an `incoming/.gitkeep` within it if needed.
+If the Practice Core files have been placed somewhere other than `.agent/practice-core/` (e.g. the repo root, a random directory), move them to `.agent/practice-core/` first -- create the directory and an `incoming/.gitkeep` within it if needed -- and move the roles file, `roles.md` (in an older package, `practice-roles.md`), to `.agent/sub-agents/roles.md`.
 
 Then follow the genesis scenarios in [practice-lineage.md](practice-lineage.md) § How the Practice Arrives in a New Repo. The templates in [practice-bootstrap.md](practice-bootstrap.md) provide artefact specifications -- adapt ALL templates to local tooling and conventions. The templates use TypeScript/Node.js as concrete examples; substitute your ecosystem's equivalents. As part of hydration, create `.agent/practice-index.md` -- the bridge file that carries navigable links to the local repo's artefacts (see the template in [practice-bootstrap.md](practice-bootstrap.md)). See the Bootstrap Checklist in [practice-bootstrap.md](practice-bootstrap.md) for validation.
 

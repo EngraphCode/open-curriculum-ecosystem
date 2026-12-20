@@ -13,7 +13,7 @@ pdr_kind: governance
 (layered knowledge processing);
 [PDR-067](PDR-067-surface-classification-for-fitness-response.md)
 (surface classification for fitness-response routing);
-[`practice-roles.md`](../practice-roles.md)
+`.agent/sub-agents/roles.md`
 (the Director's broad awareness kept apart from the seats' focused work);
 `practice-index.md` (host adoption and
 implementation bridge).
@@ -129,7 +129,7 @@ amendments:
 Those amendments are separate cycles. This PDR is the principle layer;
 the downstream Core edits are canon-surface integration.
 
-The Director's definition in `practice-roles.md` keeps broad awareness
+The Director's definition in `.agent/sub-agents/roles.md` keeps broad awareness
 apart from focused work; this PDR names curation as first-class
 Practice-substrate output.
 

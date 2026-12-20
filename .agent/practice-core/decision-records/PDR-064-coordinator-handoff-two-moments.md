@@ -20,7 +20,7 @@ with Moment 1 interleaved; step 7 is the receiver's Moment 2;
 amended 2026-09-25 — the intersection starts on the owner's call,
 never on a context reading, per PDR-063)
 **Related**:
-[`practice-roles.md`](../practice-roles.md)
+`.agent/sub-agents/roles.md`
 (the roles; the coordinator handed over here is the Director defined there);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (threads, sessions, identity — coordinator identity travels
@@ -403,7 +403,7 @@ next command) and the three standing owner words that bind the day", and "Moment
 directed GO after that demonstration, or on the owner's word, whichever first" (the Director seat of
 2026-09-09, OCE comms event 67c04dd2; one instance, recorded with its decider on 2026-10-01). The
 same event's abrupt-unavailability clause is superseded by the Director handoff of
-[`practice-roles.md`](../practice-roles.md) (a takeover rests on a written stand-down) and is not
+`.agent/sub-agents/roles.md` (a takeover rests on a written stand-down) and is not
 carried.
 
 ## Rationale

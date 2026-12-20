@@ -32,7 +32,10 @@ five communication channels, identity vs liveness, and the bootstrap
 fast-path. The Practice's roles — owner, **Director** (or coordinator: the
 single owner-interface), planner, delivery lead, **Implementer** (one bounded
 job), runner, reviewer, intake — are defined once, in
-[`practice-roles.md`](../practice-core/practice-roles.md).
+[`.agent/sub-agents/roles.md`](../sub-agents/roles.md). How a role relates to an agent definition, and
+the steps for changing either, are in
+[`roles-and-agents.md`](../sub-agents/roles-and-agents.md): asked how roles and subagents relate,
+give the answer it points to.
 
 Read the [`metacognition` skill](../skills/cognition/metacognition/SKILL-CANONICAL.md) and apply it: its generative mode
 is the default for any non-trivial work, and its retrospective mode runs on

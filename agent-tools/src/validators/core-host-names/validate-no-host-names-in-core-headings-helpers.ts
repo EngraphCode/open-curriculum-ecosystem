@@ -34,18 +34,16 @@
  * @packageDocumentation
  */
 
+import { isPracticeCorePath, PRACTICE_CORE_PREFIX } from '../../core/practice-core-paths.js';
 import { type ScanFile } from '../../core/tracked-file-scan.js';
 
 import { atxHeadings } from './markdown-headings.js';
 
-/** The Core's directory, with its trailing separator. */
-const CORE_PREFIX = '.agent/practice-core/';
-
 /** The changelog: its entry tags name the Core's hosts, and its headings are not scanned. */
-export const CHANGELOG_PATH = `${CORE_PREFIX}CHANGELOG.md`;
+export const CHANGELOG_PATH = `${PRACTICE_CORE_PREFIX}CHANGELOG.md`;
 
 /** The provenance file whose `repo:` fields name every repository in the chain. */
-export const PROVENANCE_PATH = `${CORE_PREFIX}provenance.yml`;
+export const PROVENANCE_PATH = `${PRACTICE_CORE_PREFIX}provenance.yml`;
 
 /** The field of a `repo:` line of the provenance file; its value follows and is read in code. */
 const PROVENANCE_REPO_FIELD = /^\s*(?:-\s*)?repo:/u;
@@ -71,7 +69,7 @@ export interface HostNameHeadingHit {
 /** True when a repo-relative path is a Core markdown document the gate reads. */
 export function isScannedCorePath(relativePath: string): boolean {
   return (
-    relativePath.startsWith(CORE_PREFIX) &&
+    isPracticeCorePath(relativePath) &&
     relativePath.endsWith('.md') &&
     relativePath !== CHANGELOG_PATH
   );

@@ -1,7 +1,7 @@
 # Start right: the Director's craft
 
 Part of [the `start-right` skill](../SKILL.md). Read this when you hold the Director
-role, after its contract in [`practice-roles.md`](../../../../.agent/practice-core/practice-roles.md) and
+role, after its contract in [`.agent/sub-agents/roles.md`](../../../../.agent/sub-agents/roles.md) and
 before you route. The contract says what the Director owns and does not do; this says how the role
 is done well.
 

@@ -1,3 +1,4 @@
+import { isPracticeCorePath } from '../core/practice-core-paths.js';
 import type { FitnessResult } from './evaluate.js';
 import { formatFitnessResult } from './format.js';
 import { ZONE_RANK, type FitnessContentRole } from './model.js';
@@ -54,7 +55,7 @@ export function categorizeFitnessFile(
   if (contentRole === 'drainable-buffer') {
     return 'drainable-buffer';
   }
-  if (filename.startsWith('.agent/practice-core/')) {
+  if (isPracticeCorePath(filename)) {
     return 'practice-core';
   }
   if (filename.startsWith('.agent/directives/')) {

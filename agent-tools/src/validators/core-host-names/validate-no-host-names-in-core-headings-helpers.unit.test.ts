@@ -39,6 +39,8 @@ describe('isScannedCorePath', () => {
   it('reads Core markdown documents and nothing else', () => {
     expect(isScannedCorePath('.agent/practice-core/decision-records/PDR-008-x.md')).toBe(true);
     expect(isScannedCorePath('.agent/practice-core/practice.md')).toBe(true);
+    expect(isScannedCorePath('.agent/sub-agents/roles.md')).toBe(true);
+    expect(isScannedCorePath('.agent/sub-agents/README.md')).toBe(false);
     expect(isScannedCorePath('.agent/practice-core/provenance.yml')).toBe(false);
     expect(isScannedCorePath('.agent/rules/some-rule.md')).toBe(false);
     expect(isScannedCorePath('docs/architecture/decision-records/023-x.md')).toBe(false);

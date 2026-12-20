@@ -1,5 +1,5 @@
 name = "planner"
-description = "Only when started with a brief. A planner (practice-roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent. Not for volume reading, records work, pushes or pull requests, which go to implementer."
+description = "Only when started with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent. Not for volume reading, records work, pushes or pull requests, which go to implementer."
 model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"

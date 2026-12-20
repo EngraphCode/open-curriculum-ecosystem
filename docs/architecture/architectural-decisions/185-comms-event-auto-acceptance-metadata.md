@@ -8,7 +8,7 @@ substrate; tags classify event substance);
 [ADR-184](184-comms-event-sync-kind-and-urgency-field.md) (interaction
 shape and response-priority axes; auto-acceptance composes with both);
 PDR-064 (coordinator handoff two moments);
-`practice-roles.md` (the Director's value is the team's coherence per unit
+`.agent/sub-agents/roles.md` (the Director's value is the team's coherence per unit
 of owner attention).
 
 ## Context

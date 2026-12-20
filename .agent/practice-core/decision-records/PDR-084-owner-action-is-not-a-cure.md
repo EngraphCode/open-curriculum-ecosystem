@@ -13,7 +13,7 @@ pdr_kind: governance
 [PDR-054](PDR-054-asymmetric-cure-discipline.md)
 (cures must address the structural cause, not the most visible
 symptom);
-[`practice-roles.md`](../practice-roles.md)
+`.agent/sub-agents/roles.md`
 (the Director routes without becoming the gate for ordinary work, and
 spends owner attention only on what is the owner's);
 [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md)

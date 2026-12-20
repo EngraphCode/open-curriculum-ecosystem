@@ -6,7 +6,7 @@ pdr_kind: governance
 
 **Status**: Accepted
 **Date**: 2026-07-14
-**Related**: [`practice-roles.md`](../practice-roles.md) (the Director
+**Related**: `.agent/sub-agents/roles.md` (the Director
 and Implementer roles — this PDR governs the shared git surface those roles
 operate against); PDR-094 (`PDR-094-comms-corpus-preservation-and-retention.md`)
 (comms events are untracked-by-design — this PDR's clause 3 is the

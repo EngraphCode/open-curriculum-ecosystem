@@ -4,7 +4,7 @@ A perspective is what one reader of a review looks at. Each is a leaf component 
 `reviewer` template reads when its brief names it. Unlike the architecture lenses of
 `components/personas/`, which are bound as variants with adapters of their own, a perspective is
 bound at run time by the brief, so one `reviewer` definition, on whichever tier the brief starts it,
-serves every perspective. `.agent/practice-core/practice-roles.md` §Checks says how many readers a
+serves every perspective. `.agent/sub-agents/roles.md` §Checks says how many readers a
 review has and which perspectives they take; this folder says what each perspective is.
 
 Every perspective states, in this order:

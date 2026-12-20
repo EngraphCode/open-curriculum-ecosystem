@@ -1,16 +1,18 @@
 ---
 classification: situational
-description: "Editing anything under .agent/practice-core/ (trinity, PDRs, CHANGELOG, incoming): the Core is portable by construction — no host-repo paths (docs/, src/, packages/), no adapter paths (../../skills/), no ADR identifiers, no commit SHAs, no host-context sections; the single permitted outgoing link is the bridge index .agent/practice-index.md. Core-to-Core cross-references and durable external citations (RFCs, vendor specs) stay allowed. Record host adoption in the bridge index and host ADR surface instead. Failure shape: a PDR citing its adopting ADR, dangling in a given Practice repo."
+description: "Editing anything under .agent/practice-core/ (trinity, PDRs, CHANGELOG, incoming) or the roles file .agent/sub-agents/roles.md: the Core is portable by construction — no host-repo paths (docs/, src/, packages/), no adapter paths (../../skills/), no ADR identifiers, no commit SHAs, no host-context sections; the single permitted outgoing link is the bridge index .agent/practice-index.md. Core-to-Core cross-references and durable external citations (RFCs, vendor specs) stay allowed. Record host adoption in the bridge index and host ADR surface instead. Failure shape: a PDR citing its adopting ADR, dangling in a given Practice repo."
 trigger: surface:practice-core
 globs:
   - .agent/practice-core/**
+  - .agent/sub-agents/roles.md
 ---
 
 # Practice-Core Portability Is by Construction
 
 Anything under `.agent/practice-core/` (the trinity, entry points,
-CHANGELOG, provenance, `decision-records/`, `incoming/`) MUST be
-repo-independent. The Practice-Core package is portable by
+CHANGELOG, provenance, `decision-records/`, `incoming/`), and the
+Core's one member kept outside that folder, the roles at
+`.agent/sub-agents/roles.md`, MUST be repo-independent. The Practice-Core package is portable by
 construction — host repos adopt it, the Core does not depend on any
 host.
 
@@ -23,7 +25,8 @@ Practice repo. This rule is that axis's strictest form.
 
 ## The Rule
 
-Files under `.agent/practice-core/` MUST NOT contain:
+Files under `.agent/practice-core/`, and `.agent/sub-agents/roles.md`,
+MUST NOT contain:
 
 - Host-repo internal paths: `docs/...`, `src/...`, `packages/...`,
   `apps/...`, `agent-tools/...`, `e2e-tests/...`, or any other
@@ -54,7 +57,7 @@ identifiers. It does NOT apply to:
 
 - The Practice's own canonical layout: `.agent/skills/`,
   `.agent/rules/`, `.agent/memory/`, `.agent/state/`,
-  `.agent/practice-core/`. `.agent/` IS the Practice's canonical
+  `.agent/sub-agents/`, `.agent/practice-core/`. `.agent/` IS the Practice's canonical
   home; references to the Practice's own surface are not host
   leakage.
 - External http(s) citations to durable third-party material:
@@ -93,10 +96,11 @@ Core into the host is a future portability defect.
 The Edit/Write hook (`.agent/hooks/policy.json`) applies the
 related moving-targets prohibition at write-time.
 
-Three gates in `docs-validators:check` enforce parts of this rule:
+Three gates in `docs-validators:check` enforce parts of this rule. Each reads the Core as
+`agent-tools/src/core/practice-core-paths.ts` defines it: the Core folder and the roles file.
 
 - `validate-core-adr-citations` enforces the ADR-identifier clause. It
-  refuses an ADR identifier written anywhere under `practice-core/`:
+  refuses an ADR identifier written anywhere in the Core:
   `ADR`, a hyphen, dash or space, then digits, in any letter case. Each
   finding prints its `path:line:column` and the citation as written.
   The cure names the concept the ADR records in place of the number and

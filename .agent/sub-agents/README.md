@@ -1,12 +1,18 @@
 # Sub-agent Prompt Architecture
 
-This directory uses a three-layer structure to keep prompts simple, DRY, and maintainable.
+This directory holds everything about the Practice's roles and the agent definitions that
+instantiate them: the roles themselves, the guidance on how the two relate, and the definitions,
+in a three-layer structure that keeps prompts simple, DRY, and maintainable.
 
 ## Layers
 
 1. `components/` - small, reusable prompt building blocks.
 2. `templates/` - assembled workflows composed from components.
 3. Consumer prompt files (for example `.claude/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Claude Code and Codex, as each template's declaration admits; §Declarations below). An inline-prompt template (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
+
+The roles these definitions instantiate are defined in [`roles.md`](roles.md), a member of the
+Practice Core package kept here beside them. [`roles-and-agents.md`](roles-and-agents.md) says
+where the one answer to how a role relates to an agent definition is, and the steps for changing either.
 
 ### Components Structure
 
@@ -108,14 +114,14 @@ triggers and paths), carry the invocation policy:
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of
-  `.agent/practice-core/practice-roles.md`, run as the main session with `claude --agent coordinator`, its tool list granting no tool that
+  `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its tool list granting no tool that
   edits a file, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it starts (a delivery lead may start all but the planner), each only with a brief, for one
   job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise, work, direction or conformance review, in either stance). Each names a
-  `capability` tier: the adjudicator's is `frontier`, the others' `strong`, the reviewer's by the
-  owner's word of 2026-12-20, and a brief may start a reviewer on `frontier`.
+  `capability` tier: the adjudicator's is `frontier`, the others' `strong`, and a brief may start
+  a reviewer on `frontier`.
   On Codex the coordinator is built too, and holds every limit in prose, since Codex enforces
   none of them; there the session that starts a delegate gives it the brief, and a subagent runs in its parent session's sandbox and approval
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
@@ -125,14 +131,14 @@ triggers and paths), carry the invocation policy:
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
   `-fred`, `-wilma`); `archive/agent-architect.md` is the superseded predecessor of
-  `subagent-architect`.
+  `subagent-architect`, and `archive/role-architectural-typescript-champion.md` a 2025 reviewer
+  prompt written before the roles were defined, whose "role" is an older sense of the word.
 
 ## Roles
 
 Each template is an agent definition, and instantiates exactly one role of
-`.agent/practice-core/practice-roles.md` (§Roles and Agent Definitions): the role is the
-contract, and the template adds only its domain, prompt, tools and model. This list is this
-host's register of which role each instantiates:
+[`roles.md`](roles.md) (§Roles and Agent Definitions says what a template adds). This list is
+this host's register of which role each instantiates:
 
 - **Director**: `coordinator`.
 - **Planner**: `planner`.

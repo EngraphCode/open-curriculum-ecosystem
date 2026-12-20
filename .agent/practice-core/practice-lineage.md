@@ -27,7 +27,7 @@ It is deliberately **not** two things it once accreted:
 
 When propagating the Practice to another repo, copy the full Core package — the trinity
 (`practice.md`, this file, `practice-bootstrap.md`), the verification companion
-(`practice-verification.md`), the roles (`practice-roles.md`), the entry points (`README.md`,
+(`practice-verification.md`), the roles (`.agent/sub-agents/roles.md`), the entry points (`README.md`,
 `index.md`), the changelog (`CHANGELOG.md`), the provenance file (`provenance.yml`), and the
 `decision-records/` directory that travels with the Core per
 [PDR-007](decision-records/PDR-007-promoting-pdrs-and-patterns-to-first-class-core.md). The package
@@ -169,7 +169,9 @@ exchange layering.
 
 Every repo with a Practice has a canonical location for incoming material:
 **`.agent/practice-core/incoming/`** (the Practice Box). This directory is normally empty (with a
-`.gitkeep`). When Practice Core files arrive from another repo, they are placed here, and checked at
+`.gitkeep`). When Practice Core files arrive from another repo, they are placed here, the roles file
+among them as `roles.md` (whose home is `.agent/sub-agents/roles.md`: what is integrated from it
+goes there, not into the Core folder), and checked at
 two points: **session start** (via `start-right`, alerting the user) and **consolidation**
 (via `graduate`, performing the full integration flow below).
 

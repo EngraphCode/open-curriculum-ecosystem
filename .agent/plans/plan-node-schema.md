@@ -130,7 +130,7 @@ list.
 
 One **step of a lane**, never the lane itself. The lane — the unit of
 work one seat holds, bounded by its coherence surface plus the intent
-that spans it — is defined in `practice-roles.md` §Lanes; a
+that spans it — is defined in `.agent/sub-agents/roles.md` §Lanes; a
 lane spans one or more delivery plans and tickets, which project it
 onto the plan estate and the schedule. The body carries (PDR-018:
 narrative in the body, never frontmatter):
