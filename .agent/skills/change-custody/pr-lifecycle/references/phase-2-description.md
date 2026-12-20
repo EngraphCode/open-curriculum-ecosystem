@@ -88,7 +88,9 @@ assessment of the change's risk, and where a review can be made locally it
 is made locally and posted on the pull request as the seat's own leg (the
 owner, 2026-12-19: "There is no automatic requirement for a review, GitHub
 reviews are requested based on an assessment of risk, and where a review
-can happen locally instead it is carried out locally"). A vendor's review —
+can happen locally instead it is carried out locally"). The tool does not
+count a local review as a leg, so after one the seat merges with
+`--no-review-reason-file`, naming the posted review. A vendor's review —
 Copilot's, Codex's or any other's on the pull request — is requested only
 for a stated reason, never automatically; the owner's words of 2026-10-27: "only request co-pilot
 reviews or other agent reviews when you have a good reason, don't do it

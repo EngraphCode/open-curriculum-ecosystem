@@ -451,7 +451,7 @@ describe('computePrVerdict — base currency and vacuous sets', () => {
 });
 
 describe('computePrVerdict — settlement (SKILL item 4)', () => {
-  it('reads SETTLE-READY at once: a settled round is ready the moment its last review lands', () => {
+  it('reads SETTLE-READY when every leg is settled', () => {
     expect(computePrVerdict(settledReading()).state).toBe('SETTLE-READY');
   });
 

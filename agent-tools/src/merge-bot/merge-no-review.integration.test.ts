@@ -372,7 +372,7 @@ describe('runMergeExecution, a merge with no review', () => {
     expect(JSON.stringify(outcome)).toContain('copilot-pull-request-reviewer, claude');
   });
 
-  it('merges at once when nothing is requested and nothing is under way', async () => {
+  it('merges when nothing is requested and nothing is under way', async () => {
     const github = recordingFetch();
 
     const outcome = await runMergeExecution(

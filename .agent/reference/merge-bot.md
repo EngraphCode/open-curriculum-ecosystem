@@ -62,8 +62,8 @@ takes no reviewer list. It reads the reviews from the pull request:
   the merging seat makes that judgement. For a change simple enough to need
   none, `merge-bot merge --pr <n> --no-review-reason-file <path>` posts the
   file's text on the pull request as the record and then merges. The reason
-  stands in for the missing review alone. Checks, threads and draft state
-  refuse as before. So does anything that shows a review exists, is
+  stands in for the missing review alone. Red checks, open threads and a
+  draft refuse as they do without it. So does anything that shows a review exists, is
   requested or is under way, and a refusal with a reason given says which:
   a reviewer in the set (a review landed, or one requested of a bot or a
   person and unfinished); a review requested of a team and pending; a

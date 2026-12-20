@@ -578,8 +578,9 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    request shows (`expected-reviewers.ts`), so the subagent leg is the
    MERGING SEAT's own recomputation — the posted review and its dispositions
    named on the landing premises, the same seat-side check item 5 names for
-   the tally state. With no review the door refuses, and the seat requests
-   one; a machine-checked subagent-leg input is the named
+   the tally state. With no review the door refuses; the seat requests a
+   review where its assessment of risk calls for one, and otherwise merges
+   with `--no-review-reason-file`; a machine-checked subagent-leg input is the named
    follow-up on the agent-tools-watch-commands node. **A reviewer silent
    on EVERY pull request at once is that
    vendor's availability, never a pull-request shape**: read its own
