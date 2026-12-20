@@ -4,7 +4,7 @@ import { gitDiffStat } from './git.js';
 import { readLiveHarvest, type LiveHarvest } from './harvest.js';
 import { measureRounds, reviewedHeadsMissingFromList, type DiffStat } from './measure.js';
 
-/** The repository's automatic reviewers — the declared expected set when `--expect` is absent. */
+/** The reviewers the cost gate prices when `--expect` is absent. */
 const DEFAULT_EXPECTED_REVIEWERS = ['copilot-pull-request-reviewer', 'chatgpt-codex-connector'];
 
 export interface PricingInput {

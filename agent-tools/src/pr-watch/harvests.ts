@@ -6,13 +6,22 @@
  * named commit prefix cannot be read against a bounded list.
  */
 
-/** The full `reviews` connection: the reviewer-leg source, never `latestReviews`. */
+/**
+ * The full `reviews` connection: the reviewer-leg source, never `latestReviews`.
+ * Each review carries its author's account type and association, and its
+ * first hundred line comments, by whether each replies to another (a thread
+ * reply's review has one); the page carries the login the reading runs as.
+ */
 export const REVIEWS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+  viewer { login }
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
       reviews(first: 100, after: $endCursor) {
         pageInfo { hasNextPage endCursor }
-        nodes { author { login } state body submittedAt commit { oid } }
+        nodes {
+          id author { __typename login } authorAssociation state body submittedAt commit { oid }
+          comments(first: 100) { nodes { replyTo { id } } }
+        }
       }
     }
   }
@@ -25,13 +34,18 @@ export const REVIEWS_QUERY = `query($owner: String!, $name: String!, $number: In
  * who made the last edit: the connector's own rewrite of its summary is its
  * report, and anyone else's edit is not (the decision note's 2026-09-28
  * amendment). `url` is how an unavailability declaration names its comment.
+ * The author's `__typename` says whether a GitHub App wrote the comment: a
+ * person may hold a login that reads as an App's slug, and a comment the
+ * merge tool reads as its own local review must be the App's (`local-reviews.ts`).
+ * `isMinimized` says whether the comment is hidden on the pull request: a
+ * hidden local review is refused by name, as an edited one is.
  */
 export const COMMENTS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
       comments(first: 100, after: $endCursor) {
         pageInfo { hasNextPage endCursor }
-        nodes { id url author { login } editor { login } body createdAt lastEditedAt }
+        nodes { id url author { __typename login } editor { login } body createdAt lastEditedAt isMinimized }
       }
     }
   }
@@ -50,20 +64,38 @@ export const COMMITS_QUERY = `query($owner: String!, $name: String!, $number: In
 }`;
 
 /**
- * The request events in full: each review request (GitHub's pending
- * `reviewRequests` never lists a bot) and each ready-for-review event, the
- * rounds a review bound by content waits for (`round-requests.ts`).
+ * The review-request events and their removals in full (GitHub's pending
+ * `reviewRequests` never lists a bot): the rounds a review bound by content
+ * waits for, less those removed (`round-requests.ts`); and the dismissals,
+ * each with the state of the review it dismissed.
  */
 export const REQUESTS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     pullRequest(number: $number) {
-      timelineItems(itemTypes: [REVIEW_REQUESTED_EVENT, READY_FOR_REVIEW_EVENT], first: 100, after: $endCursor) {
+      timelineItems(itemTypes: [REVIEW_REQUESTED_EVENT, REVIEW_REQUEST_REMOVED_EVENT, REVIEW_DISMISSED_EVENT], first: 100, after: $endCursor) {
         pageInfo { hasNextPage endCursor }
         nodes {
           __typename
           ... on ReviewRequestedEvent { createdAt requestedReviewer { __typename ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { slug } } }
-          ... on ReadyForReviewEvent { createdAt }
+          ... on ReviewRequestRemovedEvent { createdAt requestedReviewer { __typename ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { slug } } }
+          ... on ReviewDismissedEvent { createdAt previousReviewState review { id } }
         }
+      }
+    }
+  }
+}`;
+
+/**
+ * The pending review requests with their code-owner mark (`gh pr view`
+ * carries no mark): a request GitHub made because the code-owners file names
+ * the reviewer is not a round (`round-requests.ts`).
+ */
+export const PENDING_REQUESTS_QUERY = `query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      reviewRequests(first: 100, after: $endCursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes { asCodeOwner requestedReviewer { __typename ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { slug } } }
       }
     }
   }

@@ -1,9 +1,9 @@
 import { ok, type Result } from '@oaknational/result';
 
-import { reviewsByOthers } from '../pr-watch/expected-reviewers.js';
+import { REQUEST_A_REVIEW, reviewsByOthers } from '../pr-watch/expected-reviewers.js';
+import { REVIEW_CHECK_BY_REVIEWER } from '../pr-watch/logins.js';
 import { printable } from '../pr-watch/printable.js';
-import { QUIET_WINDOW_MS } from '../pr-watch/reviewer-legs.js';
-import type { RoundRequest } from '../pr-watch/round-requests.js';
+import { hasLiveReviewRun, liveRunReviewers, runsReadInFull } from '../pr-watch/run-evidence.js';
 import type { PrStateReading, PrVerdict } from '../pr-watch/state-types.js';
 import type { MergeDecision } from './merge-decision.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
@@ -88,83 +88,85 @@ function reasonFault(text: string): string | undefined {
 
 /**
  * What stands in the way of merging this pull request with no review, in
- * words for the refusal; undefined when the reading shows no review and
- * none that can have started unseen. Four things stand in the way:
+ * words for the refusal; undefined when the pull request shows no review and
+ * none requested or under way. Six things stand in the way:
  *
- * - a reviewer in the expected set: a review exists or a round is asked;
+ * - a reviewer in the expected set: a review exists, or one is requested of
+ *   a bot or a person and unfinished;
+ * - a local review by the merge tool's account (`local-reviews.ts`), bound
+ *   to the head or not, of a commit a rewritten history dropped, or refused:
+ *   the pull request has been reviewed off GitHub, so it is never recorded
+ *   as unreviewed;
+ * - a review requested of a team and pending, which names no reviewer;
  * - a review-run listing not read in full, which cannot show that no review
  *   is running;
+ * - a review under way: a review run live, a reviewer's review check queued
+ *   or running on the tip, or a summary comment whose Code Review row reads
+ *   running;
  * - a review by another account that the set leaves out (`reviewsByOthers`):
  *   an approval or a change request with an empty body, a comment on a
- *   line, a review by a deleted account;
- * - one quiet window not yet passed since the pull request was last marked
- *   ready or its checks went green, whichever is later. An automatic
- *   reviewer starts on such an event and the pull request shows nothing of
- *   it until it reports. A pull request opened ready carries no ready
- *   event, so the checks' time is its only cue.
+ *   line, a review by a deleted account.
  *
- * What the reading cannot show, and so does not hold the merge: another
- * account's draft (GitHub shows a draft to its author alone), a comment in
- * the conversation that says a review is under way, and a reviewer slower
- * than the window. The reading is what the pull request showed when it was
- * read. A review or a request can still arrive between the reading and the
- * merge call, as on every merge by the command: the merge call is pinned to
- * the commit, not to the reviews, and no second reading makes GitHub's
- * separate calls one. A pending request of a person does not hold the pull
- * request back, which is the command's rule for every merge; the record
- * says "not reviewed" and never "nobody was asked".
+ * What the pull request does not show does not hold the merge: another
+ * account's draft (GitHub shows a draft to its author alone) and a comment
+ * in the conversation that says a review is under way. The reading is what
+ * the pull request showed when it was read. A review or a request can still
+ * arrive between the reading and the merge call, as on every merge by the
+ * command: the merge call is pinned to the commit, not to the reviews, and
+ * no second reading makes GitHub's separate calls one. The record says "not
+ * reviewed" and never "nobody was asked".
  *
  * @param reading - The pull request as read.
- * @param nowIso - The clock the merge runs on.
  */
-export function noReviewObstacle(reading: PrStateReading, nowIso: string): string | undefined {
-  const { expectedReviewers, reviewRuns } = reading;
+export function noReviewObstacle(reading: PrStateReading): string | undefined {
+  const { expectedReviewers, teamRequests } = reading;
   if (expectedReviewers.length > 0) {
     return `a reviewer exists (${printable(expectedReviewers.join(', '))})`;
   }
-  if (reviewRuns.kind !== 'read' || reviewRuns.truncated === true) {
-    return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_INSTEAD}`;
+  const local = localReviewObstacle(reading);
+  if (local !== undefined) {
+    return local;
+  }
+  if (teamRequests.length > 0) {
+    return `a review is requested of the team ${printable(teamRequests.join(', '))}`;
+  }
+  if (!runsReadInFull(reading)) {
+    return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_A_REVIEW}`;
+  }
+  const underWay = reviewsUnderWay(reading);
+  if (underWay.length > 0) {
+    return `a review is under way (${printable(underWay.join(', '))})`;
   }
   const others = new Set(reviewsByOthers(reading.author, reading.reviews).map((r) => r.author));
   if (others.size > 0) {
-    return `the pull request carries a review by another account (${printable([...others].join(', '))}); ${REQUEST_INSTEAD}`;
+    return `the pull request carries a review by another account (${printable([...others].join(', '))}); ${REQUEST_A_REVIEW}`;
   }
-  return tooSoonObstacle(reading, nowIso);
+  return undefined;
 }
 
-/** Whether one quiet window has not yet passed; an unreadable time (NaN) holds. */
-function withinWindow(elapsedMs: number): boolean {
-  return Number.isNaN(elapsedMs) || elapsedMs <= QUIET_WINDOW_MS;
+/** A local review on the pull request, in words for the refusal. */
+function localReviewObstacle(reading: PrStateReading): string | undefined {
+  const { reviews, refused, dropped } = reading.localReviews;
+  const ids = [...reviews, ...refused, ...dropped].map((r) => r.id);
+  return ids.length === 0
+    ? undefined
+    : `the pull request carries a local review (${printable(ids.join(', '))}); post one for the head with merge-bot pull-request local-review, and the pull request merges as reviewed`;
 }
 
-/** The way forward when a reason cannot stand in and time will not change that. */
-const REQUEST_INSTEAD = 'request a review, and the pull request merges as reviewed';
+/** The review checks by name: a reviewer's run reports on the tip under these. */
+const REVIEW_CHECKS: ReadonlySet<string> = new Set(REVIEW_CHECK_BY_REVIEWER.values());
 
 /**
- * The latest cue an automatic reviewer starts on (a ready-for-review event,
- * the checks going green), while one quiet window has not passed since it.
- * A time that cannot be read holds, as an unread time does everywhere in the
- * settlement.
+ * What the pull request shows of a review under way, each named once: a
+ * review run live, a review check queued or running on the tip, a reviewer
+ * whose run is seen live (`liveRunReviewers`).
  */
-function tooSoonObstacle(reading: PrStateReading, nowIso: string): string | undefined {
-  const ready = reading.roundRequests
-    .filter((round: RoundRequest) => round.implied === true)
-    .map((round) => ({ at: round.at, what: 'was marked ready' }));
-  const green =
-    reading.checksGreenAt === null ? [] : [{ at: reading.checksGreenAt, what: 'went green' }];
-  const now = Date.parse(nowIso);
-  const cue = [...ready, ...green]
-    .filter(({ at }) => withinWindow(now - Date.parse(at)))
-    .sort((left, right) => left.at.localeCompare(right.at))
-    .at(-1);
-  if (cue === undefined) {
-    return undefined;
-  }
-  const passes = Date.parse(cue.at) + QUIET_WINDOW_MS;
-  const after = Number.isNaN(passes)
-    ? 'a time that could not be read'
-    : new Date(passes).toISOString();
-  return `the pull request ${cue.what} at ${printable(cue.at)}: an automatic review can have started and not show yet, so a reason stands in only after ${after}`;
+function reviewsUnderWay(reading: PrStateReading): readonly string[] {
+  const runs = hasLiveReviewRun(reading) ? ['a review run is live'] : [];
+  const checks = reading.namedChecks
+    .filter((check) => REVIEW_CHECKS.has(check.name) && check.bucket === 'pending')
+    .map((check) => check.name);
+  return [...new Set([...runs, ...checks, ...liveRunReviewers(reading)])];
 }
 
 /** The comment's text for a reason. */

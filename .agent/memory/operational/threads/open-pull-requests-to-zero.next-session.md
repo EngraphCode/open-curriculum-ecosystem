@@ -1723,8 +1723,7 @@ inside a rule name).
   worktree removed. Copilot's third round, on the cure push, gave one finding, declined on
   the thread: a refusal that only time resolves is terminal, so a run begun while checks
   are pending exits 3 and the caller runs the command again after the time the refusal
-  names. A follow-up, not started: a refusal class the poll loop may outwait when a readable
-  quiet window is the only thing in the way.
+  names.
 - **oaknational#1066 merged** (`fc46095dc` is `main` after it): the foundation page's section
   on unattended work. Copilot was asked once at open, in the bot's name, with no act by the
   seat. Its one finding was upheld: the page gave as universal three things that hold on an
@@ -1933,9 +1932,8 @@ it; the hand-on entry of the earlier seat is the order of work they answer.
   with `mint-token --scope pull-request-work` and a `PATCH` of the pull request. This seat
   answered by comment on #1068 and did not use that route. The typed verb is not started.
 - **How the tooling behaved, for a seat's timing.** A push through the hook took three to six
-  minutes; CI took eight to fourteen, once twenty-five with one job slow to start; the merge
-  door then waits a quiet window of about four minutes. One pull request from push to merge
-  was fifteen to thirty minutes. `merge-bot merge` exits at once when GitHub has not yet
+  minutes; CI took eight to fourteen, once twenty-five with one job slow to start. One pull
+  request from push to merge was fifteen to thirty minutes. `merge-bot merge` exits at once when GitHub has not yet
   computed mergeability for a new tip, and waits as usual on a second run a minute later.
   Run through `pnpm`, a typed refusal (exit 3) is reported by the wrapper as exit 1; the
   refusal's own line is the reading. The session's background-task monitor ends at thirty

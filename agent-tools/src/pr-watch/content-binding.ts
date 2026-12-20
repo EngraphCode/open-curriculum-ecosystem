@@ -84,9 +84,10 @@ const UNBOUND: Binding = { kind: 'unbound' };
 /**
  * How a review binds a head. An empty commit oid never binds: the full
  * harvest keeps historical reviews, and a wildcard would let an old review
- * without a commit satisfy every later push. The conservative wait this
- * creates is bounded by the checks-green timeout leg. Why a review is
- * unbound is in the content leg itself, which the reading carries.
+ * without a commit satisfy every later push; such a review answers a round
+ * asked of its reviewer, so the leg reads unanswered and a review is asked
+ * again. Why a review is unbound is in the content leg itself, which the
+ * reading carries.
  *
  * @param review - the review, by the commit it names
  * @param headRefOid - the pull request's head commit
@@ -140,22 +141,20 @@ export function bindingNote(reviews: readonly Reviewed[], head: BindingHead): st
 }
 
 /**
- * The reviews that stand for the head: those binding it exactly, and those
- * binding it by content unless a round was asked of their reviewer after
- * them, since a request asks for a fresh review and a review of earlier
- * content does not stand in for it.
+ * The reviews that stand for the head: those binding it, exactly or by
+ * content, unless a round was asked of their reviewer after them, since a
+ * request asks for a fresh review and a review made before it, of this
+ * commit or of earlier content, does not stand in for it.
  *
  * @param reviews - the reviewer's reviews that bind the head
- * @param head - the head and its content
  * @param awaitsRound - whether a round asked of the reviewer holds a review
  *   (`round-requests.ts` `roundAwaiter`)
  */
 export function standingReviews<Review extends Reviewed>(
   reviews: readonly Review[],
-  head: BindingHead,
   awaitsRound: (review: Review) => boolean,
 ): readonly Review[] {
-  return reviews.filter((review) => review.commitOid === head.headRefOid || !awaitsRound(review));
+  return reviews.filter((review) => !awaitsRound(review));
 }
 
 /**

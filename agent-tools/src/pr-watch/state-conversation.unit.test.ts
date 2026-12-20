@@ -15,21 +15,23 @@ const HEAD = 'f'.repeat(40);
 interface CommentNode {
   readonly id: string;
   readonly url: string | undefined;
-  readonly author: { readonly login: string } | null;
+  readonly author: { readonly __typename?: string; readonly login: string } | null;
   readonly body: string;
   readonly createdAt: string;
   readonly lastEditedAt: string | null | undefined;
   readonly editor: { readonly login: string } | null | undefined;
+  readonly isMinimized: boolean | undefined;
 }
 
 const CODEX_NODE: CommentNode = {
   id: 'IC_kwDORdPTys8AAAABVt01ww',
   url: 'https://github.com/acme/widgets/pull/42#issuecomment-2',
-  author: { login: 'chatgpt-codex-connector' },
+  author: { __typename: 'Bot', login: 'chatgpt-codex-connector' },
   body: "Codex Review: Didn't find any major issues. :rocket:\n\n**Reviewed commit:** `7a9cd61414`\n",
   createdAt: '2026-09-20T20:02:19Z',
   lastEditedAt: null,
   editor: null,
+  isMinimized: false,
 };
 
 function commentsPage(nodes: readonly CommentNode[]): unknown {
@@ -62,17 +64,21 @@ describe('parseCommentsHarvest', () => {
         id: 'IC_1',
         url: 'https://github.com/acme/widgets/pull/42#issuecomment-1',
         author: 'chatgpt-codex-connector',
+        authorIsBot: true,
         body: CODEX_NODE.body,
         createdAt: '2026-09-20T19:46:32Z',
         lastEdit: null,
+        minimized: false,
       },
       {
         id: 'IC_kwDORdPTys8AAAABVt01ww',
         url: 'https://github.com/acme/widgets/pull/42#issuecomment-2',
         author: 'chatgpt-codex-connector',
+        authorIsBot: true,
         body: CODEX_NODE.body,
         createdAt: '2026-09-20T20:02:19Z',
         lastEdit: null,
+        minimized: false,
       },
     ]);
   });
@@ -99,10 +105,28 @@ describe('parseCommentsHarvest', () => {
     expect(parsed[0]?.lastEdit).toStrictEqual({ at: '2026-09-20T20:05:00Z', by: 'unknown' });
   });
 
-  it("names a deleted account's comment as by 'unknown'", () => {
+  it("names a deleted account's comment as by 'unknown', and by no App", () => {
     const parsed = parseCommentsHarvest([commentsPage([{ ...CODEX_NODE, author: null }])]);
 
-    expect(parsed[0]?.author).toBe('unknown');
+    expect(parsed[0]).toMatchObject({ author: 'unknown', authorIsBot: false });
+  });
+
+  it('tells a GitHub App apart from a person whose login reads as its slug', () => {
+    const person = {
+      ...CODEX_NODE,
+      author: { __typename: 'User', login: 'chatgpt-codex-connector' },
+    };
+
+    expect(parseCommentsHarvest([commentsPage([person])])[0]).toMatchObject({
+      author: 'chatgpt-codex-connector',
+      authorIsBot: false,
+    });
+  });
+
+  it('reads whether a comment is minimised (hidden) on the pull request', () => {
+    const parsed = parseCommentsHarvest([commentsPage([{ ...CODEX_NODE, isMinimized: true }])]);
+
+    expect(parsed[0]?.minimized).toBe(true);
   });
 
   it('reads no comments from a harvest of one empty page', () => {
@@ -116,6 +140,16 @@ describe('parseCommentsHarvest', () => {
       'a node without its edit timestamp',
       [commentsPage([{ ...CODEX_NODE, lastEditedAt: undefined }])],
       /lastEditedAt/u,
+    ],
+    [
+      'a node without its minimised flag',
+      [commentsPage([{ ...CODEX_NODE, isMinimized: undefined }])],
+      /isMinimized/u,
+    ],
+    [
+      'a node whose author carries no type',
+      [commentsPage([{ ...CODEX_NODE, author: { login: 'chatgpt-codex-connector' } }])],
+      /__typename/u,
     ],
     [
       'a node without its editor',

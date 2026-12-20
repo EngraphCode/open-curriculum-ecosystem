@@ -2,7 +2,8 @@ import { quoteOf, type CompletionCommentReview } from './completion-comments.js'
 import { bindingNote, reviewBinds } from './content-binding.js';
 import { normaliseLogin } from './logins.js';
 import type { BlockingLegVerdict } from './most-blocking-leg.js';
-import type { HarvestedReview, ReviewerLeg } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
+import type { ReviewerLeg } from './reviewer-legs.js';
 import type { PrStateReading } from './state-types.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
 
@@ -14,7 +15,7 @@ import { isVendorErrorReview } from './vendor-error-reviews.js';
  * row), one line per vendor notice, and the refusals — an expected
  * reviewer's comment that fails a precondition, or names a commit that does
  * not bind the tip (exactly or by content), while that reviewer's leg is
- * OWED or timed out (`landing-instruments-read-the-evidence`, slice 1;
+ * OWED or unanswered (`landing-instruments-read-the-evidence`, slice 1;
  * decision note 2026-09-16, amended 2026-10-27: a near-miss never reads as
  * silence, and a vendor's failed run is its answer).
  */
@@ -56,11 +57,11 @@ export interface CompletionRefusal {
   readonly line: string;
 }
 
-// A leg the tip has not answered: OWED, or timed out. A SATISFIED leg's other
-// comments, whatever their date, are past rounds, and a tip-bound quota
+// A leg the tip has not answered: OWED, or unanswered. A SATISFIED leg's
+// other comments, whatever their date, are past rounds, and a tip-bound quota
 // marker is that reviewer's later word — neither is a near-miss.
-function unanswered(leg: ReviewerLeg): boolean {
-  return leg.state === 'OWED' || (leg.state === 'SKIPPED' && leg.skipReason === 'timeout');
+function tipUnanswered(leg: ReviewerLeg): boolean {
+  return leg.state === 'OWED' || (leg.state === 'SKIPPED' && leg.skipReason === 'unanswered');
 }
 
 /**
@@ -71,7 +72,7 @@ export function completionRefusals(
   reading: PrStateReading,
   legs: readonly ReviewerLeg[],
 ): CompletionRefusal[] {
-  const open = new Set(legs.filter(unanswered).map((leg) => normaliseLogin(leg.reviewer)));
+  const open = new Set(legs.filter(tipUnanswered).map((leg) => normaliseLogin(leg.reviewer)));
   const { reviews, refused } = reading.completionComments;
   const stale = reviews
     .filter((review) => !reviewBinds(review, reading))

@@ -63,27 +63,13 @@ on a pull request runs under the Monitor tool, never a shell sleep loop (the own
 
 ### Raise these with the owner first
 
-Put these four points to the owner before anything else in this section.
+Put these three points to the owner before anything else in this section.
 
-1. **The merge tool's quiet window.** `merge-bot merge` reads review activity: it waits while a
-   review run is live and refuses when it cannot read the runs
-   (`agent-tools/src/merge-bot/merge-no-review.ts`, `agent-tools/src/pr-watch/live-run-verdict.ts`).
-   Separately, it holds a merge with no review for one quiet window of ten minutes after the
-   pull request was last marked ready or its checks went green, on a fixed timer that finding no
-   live run does not end. On pull
-   request 1224 (2026-12-11) every check was green, no thread was open, no review was running
-   and the owner had approved, and the door still held. The owner's words that day: "there is
-   no good reason not to merge, no reviews are running and that can and must be measured from
-   the page"; "waiting for the sake of waiting is literally a waste of time"; "we just said
-   that the timer is a bad mechanism, stop waiting on it"; and, of noting the defect again,
-   "it's been added many times". The cure is a change to the merge tool (replace the residual
-   timer with the review activity it already measures), one bounded pull request. The next session puts it to the
-   owner to do or decline; it is not to be noted again. Who will do it: nobody yet.
-2. **Check the reason for a blocked merge.** The owner also said that day: "merging is blocked
+1. **Check the reason for a blocked merge.** The owner said on 2026-12-11 (pull request 1224): "merging is blocked
    for a reason, check the reason, always check the reason". A seat that sees a blocked merge
    reads the reason from the page and the ruleset before reporting anything; the seat had
    first guessed at a GitHub fault from four failed API reads.
-3. **No checkpoint ran.** The session of 2026-12-09 to 2026-12-11 (Lichen spins Canopy,
+2. **No checkpoint ran.** The session of 2026-12-09 to 2026-12-11 (Lichen spins Canopy,
    157846) ran no checkpoint: the owner's instruction to stop, then to land only this handoff,
    superseded it. Unwritten as a result:
    - review-cost ledger rows for pull requests 1212 (after merge), 1213, 1214, 1217, 1221,
@@ -94,7 +80,7 @@ Put these four points to the owner before anything else in this section.
    - the formation letter.
 
    Who will do them: nobody; the owner decides whether they are wanted.
-4. **A subagent cannot hold a wait on a pull request.** Twice on 2026-12-11 the harness
+3. **A subagent cannot hold a wait on a pull request.** Twice on 2026-12-11 the harness
    returned a subagent while checks were running. The wait and the merge stay with the
    coordinating seat; subagents do bounded acts and return.
 
@@ -244,7 +230,7 @@ one builder's report, unchecked (EF:6-7). Skill path = `.agent/skills/<dir>/SKIL
   - C: over the template's "what counts" measure; T:536-537; SRI:157-163.
 - **pr-lifecycle** (`change-custody/pr-lifecycle`). The 17 fixes are applied (SWS:163-167,
   211-213; five stale phrases absent [v]).
-  - E: text and merge tool differ on quota skip, posted subagent review and quiet window; "to
+  - E: text and merge tool differ on quota skip and posted subagent review; "to
     be ticketed", unticketed; T:93-96, 227-230; CR:47-53. Recorded, no todo seen, in
     `command-guards-and-merge-review-reading`:145-149 and `agent-tools-watch-commands`:240.
   - B: merged on a tip no reviewer read; four dates; F:390-392, 719-723, 1055-1059;
@@ -757,10 +743,10 @@ Inherited as written; nothing in the tree recomputes them.
   plan's todos; the owner's ruling that rule adapters carry text is in the design node.
 - After the plan's todos, at the owner's order of work: the two compositions as drafts (no
   adapter projection, no merge door, evals that show every member's text was read).
-- Three places where `merge-bot merge` does not do what an owner ruling says are left as they
+- Two places where `merge-bot merge` does not do what an owner ruling says are left as they
   are in the skill's text and are to be ticketed: a quota-skipped round (ruled settled, the
-  door refuses), a posted subagent review where vendors are unavailable (ruled to serve, the
-  door takes none), and the ten-minute quiet window (ruled replaceable by measured state).
+  door refuses), and a posted subagent review where vendors are unavailable (ruled to serve,
+  the door takes none).
 - Read with full-text adapters, `text not read` should fall to zero for a skill whose method
   is in its own file and stops telling skills apart; what a pass reads then is the effect
   judgements in the field notes, and which reference file was opened, which the log does not

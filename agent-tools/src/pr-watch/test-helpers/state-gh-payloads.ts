@@ -59,12 +59,16 @@ function reviewsPayload(): string {
   return JSON.stringify([
     {
       data: {
+        viewer: { login: 'the-owner' },
         repository: {
           pullRequest: {
             reviews: {
               nodes: [
                 {
-                  author: { login: 'copilot-pull-request-reviewer' },
+                  id: 'PRR_1',
+                  author: { __typename: 'Bot', login: 'copilot-pull-request-reviewer' },
+                  authorAssociation: 'NONE',
+                  comments: { nodes: [] },
                   state: 'COMMENTED',
                   body: 'Reviewed.',
                   submittedAt: '2026-07-21T12:00:00Z',
@@ -80,13 +84,23 @@ function reviewsPayload(): string {
 }
 
 const emptyConnection = (connection: string): string =>
-  JSON.stringify([{ data: { repository: { pullRequest: { [connection]: { nodes: [] } } } } }]);
+  JSON.stringify([
+    {
+      data: {
+        viewer: { login: 'the-owner' },
+        repository: { pullRequest: { [connection]: { nodes: [] } } },
+      },
+    },
+  ]);
 
-// Each harvest query, by the connection it reads; any other query reads reviews.
+// Each harvest query, by the connection it reads. The reviews query reads
+// each review's comments too, so it is matched first.
 const GRAPHQL_ANSWERS: readonly (readonly [string, () => string])[] = [
+  ['reviews(', reviewsPayload],
   ['reviewThreads', threadsPayload],
   ['comments(', () => emptyConnection('comments')],
   ['timelineItems(', () => emptyConnection('timelineItems')],
+  ['reviewRequests(', () => emptyConnection('reviewRequests')],
   ['commits(', commitsPayload],
 ];
 
