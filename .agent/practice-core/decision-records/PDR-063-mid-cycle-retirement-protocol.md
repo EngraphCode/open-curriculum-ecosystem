@@ -11,6 +11,8 @@ amended 2026-09-25 — context readings never stop a seat, owner word;
 the owner starts every handoff)
 **Date**: 2026-05-22
 **Related**:
+[`practice-roles.md`](../practice-roles.md)
+(the roles whose seats this protocol retires);
 [PDR-026](PDR-026-per-session-landing-commitment.md)
 (per-session landing commitment — extends the
 landing-vs-no-landing dichotomy to landing-via-handoff);

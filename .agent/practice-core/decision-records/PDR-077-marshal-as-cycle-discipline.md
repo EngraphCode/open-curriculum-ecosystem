@@ -23,13 +23,10 @@ pre-positioning + active-acknowledgement shape for role transitions, with
 [PDR-066](PDR-066-comms-events-as-failure-mode-channel.md)
 (comms-events as real-time channel — Commit Marshal cycle-boundary broadcasts
 flow into the same stream);
-[PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md)
-(Director value model — the Commit Marshal's existence preserves Director
-context for routing decisions; the role-separation is a context-allocation
-principle);
-[PDR-075](PDR-075-director-substrate-writing-discipline.md)
-(Director substrate-writing discipline — Commit Marshal cycle landings
-emit substrate events into the same stream the Director writes into);
+[`practice-roles.md`](../practice-roles.md)
+(the Director's definition — the Commit Marshal's existence preserves
+Director context for routing decisions; Commit Marshal cycle landings go
+on the same team record the Director's rulings go on);
 the host repository's auto-acceptance metadata decision
 (comms-event auto-acceptance metadata — composes with this PDR's
 empirical-cure observation: throughput improves on multiple axes at once,
@@ -214,7 +211,7 @@ the cure emerges only when the role's existence allows other
 disciplines to operate within their proper bounds:
 
 - The Director's context budget is preserved for routing decisions
-  and substrate-writing (per PDR-074 and PDR-075). Without a
+  and its rulings on the record (`practice-roles.md`). Without a
   separable marshal, every commit competes with routing context for
   the Director's bounded budget.
 - The comms-event auto-acceptance metadata discipline (per the host's auto-acceptance metadata decision,
@@ -222,7 +219,7 @@ disciplines to operate within their proper bounds:
   mechanical events. Without auto-acceptance, the marshal would need
   to re-derive ratification for every mechanical event, undoing the
   context-budget gain from role separation.
-- The substrate-writing discipline (PDR-075) preserves substantive
+- The Director's rulings on the record (`practice-roles.md`) preserve substantive
   ratification on the comms-stream as the canonical truth. Without
   substrate-writing, the marshal would lack the ratification context
   needed to commit without re-deriving from scratch.
@@ -270,7 +267,7 @@ causal-attribution analysis.
   (marshal-request, tree-green broadcast, role-transition events).
 - Cycle-boundary events add substrate volume to the comms-stream; this
   is the price paid for the substrate-as-canonical-truth discipline
-  per PDR-075.
+  per `practice-roles.md`.
 - An additional possible failure mode: marshal-orphaned-claims when
   the marshal retires before consuming the queue. The handoff record
   combined with the auto-rebalance protocol cures this; see

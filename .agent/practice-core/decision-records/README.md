@@ -206,11 +206,11 @@ Practice-Core concept ↔ ADR map):
 | [PDR-068](PDR-068-pipeline-back-pressure-as-structural-cure-signal.md) | Pipeline Back-Pressure as Structural-Cure Signal | Proposed |
 | [PDR-069](PDR-069-doctrine-first-vs-first-principles-diversity.md) | Doctrine-First and First-Principles Reasoning Are Cognitive-Approach Diversity | Draft |
 | [PDR-070](PDR-070-moment-of-decision-heuristic-consolidation.md) | Moment-of-Decision Heuristic Consolidation | Draft |
-| [PDR-071](PDR-071-coordinator-allocates-without-gating.md) | Coordinator Allocates Without Gating | Proposed |
+| [PDR-071](PDR-071-coordinator-allocates-without-gating.md) | Coordinator Allocates Without Gating | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-072](PDR-072-knowledge-curation-as-autonomic-learning.md) | Knowledge Curation as Autonomic Learning | Proposed |
 | [PDR-073](PDR-073-recursion-as-method-is-practice-core-mind-shape.md) | Recursion as Method Is Practice Core's Mind-Shape | Proposed |
-| [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md) | Director Value Is Mind-Coherence-Per-Owner-Attention | Candidate |
-| [PDR-075](PDR-075-director-substrate-writing-discipline.md) | Director Substrate-Writing Discipline During The Role Authority Window | Proposed |
+| [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md) | Director Value Is Mind-Coherence-Per-Owner-Attention | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
+| [PDR-075](PDR-075-director-substrate-writing-discipline.md) | Director Substrate-Writing Discipline During The Role Authority Window | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-076](PDR-076-agent-identity-tuple-and-body-file-frontmatter.md) | Agent Identity Tuple and Body-File Frontmatter (SPLIT stub) | Superseded |
 | [PDR-076a](PDR-076a-agent-identity-tuple-name-and-uuid.md) | Agent Identity Tuple `(name, UUID id)` | Accepted |
 | [PDR-076b](PDR-076b-body-file-frontmatter-contract.md) | Body-File Frontmatter Contract | Accepted |
@@ -220,7 +220,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md) | Coordination-Event Absorption Is Signal-Driven | Accepted |
 | [PDR-081](PDR-081-curator-role-and-substrate-care-lane.md) | Curator Role and Substrate-Care Lane | Proposed |
 | [PDR-082](PDR-082-n2-collaboration-mode.md) | n=2 Collaboration Mode | Adopted (amended 2026-09-24) |
-| [PDR-083](PDR-083-director-pure-direction-only-boundary.md) | Director Pure-Direction-Only Boundary | Accepted |
+| [PDR-083](PDR-083-director-pure-direction-only-boundary.md) | Director Pure-Direction-Only Boundary | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-084](PDR-084-owner-action-is-not-a-cure.md) | Owner Action Is Not a Cure | Accepted |
 | [PDR-085](PDR-085-definition-of-delivery.md) | Definition of Delivery | Accepted |
 | [PDR-087](PDR-087-tdd-as-design.md) | TDD as Design — Tests Describe System States | Accepted |

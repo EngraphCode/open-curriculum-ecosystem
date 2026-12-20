@@ -13,9 +13,11 @@ Practice Core package.
   ontology; with shared sections on checks, routing, briefs, handoff, lanes and every seat, and
   the relationship between a role and an agent definition. The Director's method moves to
   `start-right`'s Director craft reference. PDR-144 records the decision and supersedes
-  PDR-117. `index.md`, `README.md`, `practice.md`, `practice-lineage.md`,
-  `practice-verification.md`, `practice-bootstrap.md` and PDR-007 name the file; PDR-064,
-  PDR-121 and PDR-127 point to it.
+  PDR-071, PDR-074, PDR-075, PDR-083 and PDR-117, whose live clauses the file now holds.
+  `index.md`, `README.md`, `practice.md`, `practice-lineage.md`, `practice-verification.md`,
+  `practice-bootstrap.md` and PDR-007 name the file; PDR-064, PDR-121 and PDR-127 point to it,
+  and PDR-015, PDR-063, PDR-064, PDR-072, PDR-073, PDR-077, PDR-078, PDR-081, PDR-082 and
+  PDR-084 cite it for the roles they name.
 - **Why.** The owner's direction of 2026-12-20: one source of truth for the roles, in the
   Practice.
 - **What a receiving repository does:** take the file with the package, and have its agent

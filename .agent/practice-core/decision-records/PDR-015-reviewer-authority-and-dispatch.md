@@ -16,6 +16,8 @@ where their findings are cheapest to act on. Underlying authority
 precedence, layer-routing, widening-is-wrong, and review-intent
 substance unchanged.)
 **Related**:
+[`practice-roles.md`](../practice-roles.md)
+(the roles; a reviewer is defined there);
 [PDR-007](PDR-007-promoting-pdrs-and-patterns-to-first-class-core.md)
 (new Core contract);
 [PDR-010](PDR-010-domain-specialist-capability-pattern.md)

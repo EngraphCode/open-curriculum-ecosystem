@@ -6,7 +6,11 @@ pdr_kind: governance
 
 **Status**: Accepted (owner-directed, 2026-12-20)
 **Date**: 2026-12-20
-**Supersedes**: [PDR-117](PDR-117-director-and-implementer-roles.md)
+**Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
+[PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),
+[PDR-075](PDR-075-director-substrate-writing-discipline.md),
+[PDR-083](PDR-083-director-pure-direction-only-boundary.md) and
+[PDR-117](PDR-117-director-and-implementer-roles.md)
 **Related**:
 [PDR-003](PDR-003-sub-agent-protection-of-foundational-practice-docs.md)
 (a subagent does no work on the foundational files);
@@ -20,10 +24,11 @@ hands over);
 ## Context
 
 Agents in a team need to know, for the seat they hold, what it owns, what it leaves to others,
-whom it may start and how it hands back. The Director and the Implementer had a definition with
-many dated amendments, and owner rulings made since then govern who carries out work and who may
-start agents. The other roles a team uses (planner, delivery lead, runner, reviewer, intake) had
-no definition in the Practice, and agent definitions had to state their own.
+whom it may start and how it hands back. The Director and the Implementer had definitions spread
+across several records, one with many dated amendments, and owner rulings made since then govern
+who carries out work and who may start agents. The other roles a team uses (planner, delivery
+lead, runner, reviewer, intake) had no definition in the Practice, and agent definitions had to
+state their own.
 
 Why a team has a Director at all is the owner's, 2026-10-02, as recorded from the day's
 messages: "Note that one important aspect of that is context preservation over longer timescales,
@@ -35,7 +40,8 @@ reasons for a Director role existing."
 The owner, 2026-12-20, first-hand: "Agree, but I want a single source of truth defining Director,
 Coordinator, Implementer, and we agreed there were other key roles as well." The owner asked in
 the same message for that source to exist in the Practice and for a new PDR, pointing to it, to
-supersede PDR-117.
+supersede PDR-117. The same day the owner chose that it supersede the other records that defined
+the Director as well.
 
 ## Decision
 
@@ -68,7 +74,8 @@ supersede PDR-117.
 7. **The guard.** A role that starts seats routes each job so that it overlaps no live peer's
    work, judged by coherence surface; an Implementer that finds overlap stops and asks its starter
    before any commit.
-8. **PDR-117 is superseded by this record.**
+8. **PDR-071, PDR-074, PDR-075, PDR-083 and PDR-117 are superseded by this record**, each a
+   definition of the Director or the Implementer that `practice-roles.md` now holds.
 
 ## Rationale
 
@@ -84,6 +91,7 @@ supersede PDR-117.
 ## Consequences
 
 - The Core package's contract surfaces list `practice-roles.md`.
-- Records, rules, skills and directives that cite PDR-117 for a role cite `practice-roles.md`.
+- Records, rules, skills and directives that cite a superseded record for a role cite
+  `practice-roles.md`.
 - The host's register of agent definitions cites `practice-roles.md` and names the role each
   definition instantiates.

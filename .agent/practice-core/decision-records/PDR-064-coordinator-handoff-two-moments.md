@@ -20,6 +20,8 @@ with Moment 1 interleaved; step 7 is the receiver's Moment 2;
 amended 2026-09-25 — the intersection starts on the owner's call,
 never on a context reading, per PDR-063)
 **Related**:
+[`practice-roles.md`](../practice-roles.md)
+(the roles; the coordinator handed over here is the Director defined there);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (threads, sessions, identity — coordinator identity travels
 through the same identity tuple as any other agent);
