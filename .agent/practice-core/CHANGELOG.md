@@ -4,6 +4,22 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-20 — who starts an agent
+
+- **The change.** `roles.md` §Terms says who starts an agent. On one computer the Director
+  starts every working seat and every check, so that it sees them, and a seat there that wants one
+  asks it. Any seat may start a Cricket suite or a runner for a job card: under §Terms, Depth, a
+  subagent may start those, which start none, so no agent runs more than three layers deep. A
+  session with no Director on its computer starts what it wants itself; the Director, or a session
+  with none, runs a workflow. The role fields and the delegate templates follow; the delegates
+  hold the Agent tool for runners and Cricket suites only, a limit their prompts state.
+- **Why.** The owner, 2026-12-20, on keeping agents visible: an agent that wants a reviewer
+  passes the request to the coordinator, "That way we only have two layers of agents and the
+  coordinator can see everything. Everyone is allowed to start job card agents"; and "Cricket
+  suites may also be started by anyone".
+- **What a receiving repo does.** Adopt the text; where its roster, skills or workflows start
+  agents otherwise, align them with §Checks.
+
 ## [open-curriculum-ecosystem] 2026-12-20 — the roles move beside the agent definitions
 
 - **The change.** `practice-roles.md` moves out of this folder to `.agent/sub-agents/roles.md`,

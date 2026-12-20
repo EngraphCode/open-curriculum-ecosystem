@@ -10,7 +10,10 @@ Operationalises the [sub-agent architecture](../sub-agents/README.md) — layere
 After non-trivial changes, invoke specialist experts. `code-expert`
 is the gateway reviewer: triage what changed, choose the
 specialists and review depth needed, capture findings explicitly, and act on
-them before considering the work complete.
+them before considering the work complete. A seat with a Director on its computer
+asks the Director to start them, the cricket panel apart, which any seat may
+run; a session with none starts them itself (`.agent/sub-agents/roles.md` §Terms,
+Who starts an agent).
 Pull-request (vendor) reviews — Copilot's, Codex's — are a different instrument,
 requested under the pr-lifecycle skill's review request policy for a stated reason,
 never automatically; this rule governs the estate's own reviewers (the owner,

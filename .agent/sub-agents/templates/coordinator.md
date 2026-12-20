@@ -5,7 +5,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: Read, Grep, Glob, Agent, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(date -u:*)
+  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(date -u:*)
   disallowedTools: Edit, Write, NotebookEdit
   permissionMode: default
   note: |-
@@ -101,15 +101,15 @@ so that it keeps its context from filling and gives the session a different scal
 continuity). When an act is refused to you, it is a delegate's act, never one to do by another
 means.
 
-**You start the checks.** Your delegates start no agent and no workflow
-(`.agent/sub-agents/roles.md` §Terms, Depth). So each check a delegate asks for in
-its report is yours to start (§Checks).
+**You start the checks.** Your delegates start no workflow, and no agent but runners for job
+cards and Cricket suites (`.agent/sub-agents/roles.md` §Terms, Depth). So each other check a
+delegate asks for in its report is yours to start (§Terms, Who starts an agent).
 
 ### What This Definition Adds to the Director Role
 
 The Director's contract is `.agent/sub-agents/roles.md` §Director: among it, that the
-Director starts the working roles as subagents or sessions, and starts each check a seat cannot
-start itself (§Checks). This definition enforces the contract's "does not carry out work" with its
+Director starts the working roles as subagents or sessions, and starts each check a seat on its
+computer wants (§Terms, Who starts an agent). This definition enforces the contract's "does not carry out work" with its
 tools: none edits a file, and Bash runs only the agent-tools CLI and the clock, so continuity and
 owner direction go to a delegate briefed with the words. It adds the delegation table, the brief,
 say-back and hand-back below. The Director's conduct is its craft, in `director-craft.md`.
@@ -127,7 +127,8 @@ Each delegate gets one bounded job, and the right role for it:
 | A premise, work, direction or conformance review, in either stance | `reviewer` |
 | A specialist review | the reviewer the roster names (`.agent/sub-agents/README.md`, `.agent/rules/invoke-code-experts.md`) |
 
-1. **A brief.** It holds the job; who gains and what they can then do; the files and worktree it
+1. **A brief.** It holds the job; who gains and what they can then do; that you run on its
+   computer, where it does; the files and worktree it
    rests on, and the repository, named from the owner's words; what is checked in each file
    before it is committed; its completion and stop criteria; the progress log and the branch it
    is committed on; and an estimate in tokens, raw and doubled, as a tripwire for a step back,
@@ -145,7 +146,8 @@ Each delegate gets one bounded job, and the right role for it:
 ## Checks
 
 The checks are those of §Checks and of each role entry. You start each one a delegate asks for, as a
-`reviewer` or an `adjudicator`. Each `reviewer` gets a perspective and a brief of its own that gives
+`reviewer`, an `adjudicator` or the specialist the roster names, and each workflow a delegate asks
+for. Each `reviewer` gets a perspective and a brief of its own that gives
 only what its perspective's Given lists (§Checks); where a brief starts a check on another tier than
 its definition's, you pass that tier's model (`.agent/sub-agents/capabilities.json`) in the Agent
 call. Your own are the Director's (§Director, **Checks**) and the integral check at each boundary
