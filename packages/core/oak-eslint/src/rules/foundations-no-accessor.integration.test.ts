@@ -78,10 +78,10 @@ describe('foundations-no-accessor', () => {
     expect(reports(GETTER, folder, file)).toStrictEqual([REFUSED]);
   });
 
-  it.each([
-    ['test-support', 'seeded/index.ts'],
-    ['proofs', 'timing/run.ts'],
-  ])('is off in %s, which no source imports', (folder, file) => {
-    expect(reports(GETTER, folder, file)).toStrictEqual([]);
-  });
+  it.each([['proofs', 'timing/run.ts']])(
+    'is off in %s, which no source imports',
+    (folder, file) => {
+      expect(reports(GETTER, folder, file)).toStrictEqual([]);
+    },
+  );
 });

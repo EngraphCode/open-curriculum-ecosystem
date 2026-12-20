@@ -11,11 +11,11 @@
  */
 import { existsSync, readdirSync, statSync } from 'node:fs';
 
-import { type WorkspaceDepDirEntry, type WorkspaceDepFsIo } from './bootstrap-helpers.js';
+import { type WorkspaceDepDirEntry, type WorkspaceDepFsIo } from './bootstrap-staleness.js';
 
 /**
  * The real-filesystem `WorkspaceDepFsIo`. `statMtimeMs` returns `'missing'` for
- * an absent file — the result value IS the absence contract — so a missing dist
+ * an absent path — the result value IS the absence contract — so a missing dist
  * artifact drives a rebuild rather than throwing during install.
  *
  * Unlike `watcher-staleness-io.ts` (which distinguishes ENOENT from other errno

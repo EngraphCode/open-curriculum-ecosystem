@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 import { checkToolsRestOnNoFoundation } from './foundations-tools.js';
 
-const TOOLS = { every: ['a-tool'], testSupport: ['a-helper-tool'] };
+const TOOLS = { every: ['a-tool'] };
 
 const FIELDS = [
   'dependencies',
@@ -67,12 +67,6 @@ describe('checkToolsRestOnNoFoundation', () => {
   it('refuses a tool that lists a package inside the foundations', () => {
     expect(said(workspace('a-tool', [`${FOUNDATION}-parts`]))).toEqual([
       rests(TOOL_PATH, `a-tool > ${FOUNDATION}-parts`),
-    ]);
-  });
-
-  it('refuses a tool of test-support alone as it does any other', () => {
-    expect(said(workspace('a-helper-tool', [FOUNDATION]))).toEqual([
-      rests('packages/core/a-helper-tool/package.json', `a-helper-tool > ${FOUNDATION}`),
     ]);
   });
 

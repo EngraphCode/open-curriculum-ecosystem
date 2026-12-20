@@ -71,7 +71,7 @@ function refusal(path: string, what: string) {
 }
 
 describe('checkOneConfiguration', () => {
-  it.each(['lower', 'upper', 'test-support', 'proofs'])(
+  it.each(['lower', 'upper', 'proofs'])(
     'passes %s with the one text and script, and refuses it without the text',
     (folder) => {
       expect(check({ folder })).toStrictEqual([]);

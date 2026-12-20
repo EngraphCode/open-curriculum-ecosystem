@@ -51,8 +51,6 @@ describe('foundations-no-declare', () => {
     ['parts', 'a/index.unit.test.ts'],
     ['parts', 'vitest.config.ts'],
     ['top', 'heap/a/index.ts'],
-    ['test-support', 'seeded/index.ts'],
-    ['test-support', 'seeded/index.unit.test.ts'],
     ['proofs', 'timing/run.ts'],
     ['proofs', 'timing/run.unit.test.ts'],
   ])('is on in %s, %s', (folder, file) => {
