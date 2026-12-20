@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { syntheticPatchId } from './content-fixture.js';
 import type { LocalReview, LocalReviewReading, RefusedLocalReview } from './local-reviews.js';
 import { computePrVerdict } from './states.js';
-import { COPILOT, LATE_NOW, OLD_TIP, settledReading, TIP } from './state-reading-fixture.js';
+import { COPILOT, OLD_TIP, settledReading, TIP } from './state-reading-fixture.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
 
 /**
@@ -11,9 +11,6 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  * states the reading (who reviewed on GitHub, the local reviews the tool's
  * account posted, the run surface) and the verdict it must give.
  */
-
-/** Just after the fixture's checks went green: inside any quiet window. */
-const SOON = '2026-07-21T12:01:00Z';
 
 function localReview(overrides: Partial<LocalReview> = {}): LocalReview {
   return {
@@ -48,102 +45,26 @@ function unreviewed(overrides: Partial<PrStateReading> = {}): PrStateReading {
 }
 
 describe('computePrVerdict over local reviews', () => {
-  it('settles a pull request no one on GitHub reviews on a local review bound to the head, with no quiet window', () => {
-    const verdict = computePrVerdict(unreviewed({ localReviews: locals([localReview()]) }), SOON);
-
-    expect(verdict.state).toBe('SETTLE-READY');
-    expect(verdict.evidence[0]).toBe(
-      'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and no automatic reviewer is configured on the base branch — no quiet window',
-    );
-    expect(verdict.evidence).toContain(
-      'local review by code-expert: APPROVED on aaaaaaaaaaaa (comment IC_local)',
-    );
-  });
-
-  it.each<[string, PrStateReading['reviewConfiguration'], string]>([
+  it.each<[string, PrStateReading['reviewConfiguration']]>([
+    ['no automatic reviewer is configured', { kind: 'absent' }],
     [
-      'an automatic reviewer is configured on the base branch',
+      'an automatic reviewer is configured',
       { kind: 'configured', reviewOnPush: true, reviewDraft: false },
-      'an automatic reviewer is configured on the base branch',
     ],
-    [
-      'the base branch review configuration could not be read',
-      { kind: 'unread', reason: 'rules not readable' },
-      "the base branch's review configuration could not be read",
-    ],
-  ])('holds a local review one quiet window after green where %s', (_case, config, words) => {
-    const verdict = computePrVerdict(
-      unreviewed({ localReviews: locals([localReview()]), reviewConfiguration: config }),
-      SOON,
-    );
-
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
-    expect(verdict.evidence[0]).toBe(
-      `a local review binds the head, but ${words}: an automatic review can have started and not show yet; the pull request went green at 2026-07-21T12:00:00Z, so the local review settles it after 2026-07-21T12:10:00.000Z`,
-    );
-  });
-
-  it('holds a local review one quiet window after the pull request was marked ready', () => {
-    const verdict = computePrVerdict(
-      unreviewed({
-        localReviews: locals([localReview()]),
-        reviewConfiguration: { kind: 'configured', reviewOnPush: false, reviewDraft: false },
-        roundRequests: [
-          { reviewer: 'chatgpt-codex-connector', at: '2026-07-21T12:00:50Z', implied: true },
-        ],
-      }),
-      '2026-07-21T12:10:30Z',
-    );
-
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
-    expect(verdict.evidence[0]).toContain('was marked ready at 2026-07-21T12:00:50Z');
-  });
-
-  it('holds a local review on a ready event whose time cannot be read, and says so', () => {
-    const verdict = computePrVerdict(
-      unreviewed({
-        localReviews: locals([localReview()]),
-        reviewConfiguration: { kind: 'configured', reviewOnPush: false, reviewDraft: false },
-        checksGreenAt: null,
-        roundRequests: [{ reviewer: 'chatgpt-codex-connector', at: 'not a time', implied: true }],
-      }),
-      SOON,
-    );
-
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
-    expect(verdict.evidence[0]).toBe(
-      'a local review binds the head, but an automatic reviewer is configured on the base branch: an automatic review can have started and not show yet; the pull request was marked ready at not a time, so the local review settles it after a time that could not be read',
-    );
-  });
-
-  it.each<[string, Partial<PrStateReading>, string, string]>([
-    [
-      'once one quiet window has passed since green',
-      {},
-      LATE_NOW,
-      'no ready event and no checks going green fall within the last quiet window',
-    ],
-    [
-      'with no ready event and no green time',
-      { checksGreenAt: null },
-      SOON,
-      'the reading holds no time for the checks going green, and no ready event falls within the last quiet window',
-    ],
+    ['the configuration could not be read', { kind: 'unread', reason: 'rules not readable' }],
   ])(
-    'settles on a local review %s, where an automatic reviewer is configured',
-    (_case, cue, now, why) => {
+    'settles a pull request no one on GitHub reviews on a local review bound to the head, at once, where %s',
+    (_case, config) => {
       const verdict = computePrVerdict(
-        unreviewed({
-          localReviews: locals([localReview()]),
-          reviewConfiguration: { kind: 'configured', reviewOnPush: true, reviewDraft: false },
-          ...cue,
-        }),
-        now,
+        unreviewed({ localReviews: locals([localReview()]), reviewConfiguration: config }),
       );
 
       expect(verdict.state).toBe('SETTLE-READY');
       expect(verdict.evidence[0]).toBe(
-        `local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and ${why}`,
+        'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, and no review run is live',
+      );
+      expect(verdict.evidence).toContain(
+        'local review by code-expert: APPROVED on aaaaaaaaaaaa (comment IC_local)',
       );
     },
   );
@@ -158,7 +79,6 @@ describe('computePrVerdict over local reviews', () => {
           reviewed: [{ oid: OLD_TIP, content: { kind: 'id', id: syntheticPatchId('1') } }],
         },
       }),
-      SOON,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -167,7 +87,6 @@ describe('computePrVerdict over local reviews', () => {
   it('does not settle on a local review a push has unbound', () => {
     const verdict = computePrVerdict(
       unreviewed({ localReviews: locals([localReview({ commitOid: OLD_TIP })]) }),
-      SOON,
     );
 
     expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
@@ -189,7 +108,6 @@ describe('computePrVerdict over local reviews', () => {
           ],
         },
       }),
-      SOON,
     );
 
     expect(verdict.state).toBe('WAITING-REVIEW-RUN-LIVE');
@@ -201,19 +119,9 @@ describe('computePrVerdict over local reviews', () => {
   ])('does not settle on a local review while the run surface is %s', (_how, reviewRuns) => {
     const verdict = computePrVerdict(
       unreviewed({ localReviews: locals([localReview()]), reviewRuns }),
-      SOON,
     );
 
-    expect(verdict.state).toBe('SILENT-WAIT-RUNS-UNREADABLE');
-  });
-
-  it('keeps the quiet window where a reviewer on GitHub has reviewed', () => {
-    const verdict = computePrVerdict(
-      settledReading({ localReviews: locals([localReview()]) }),
-      '2026-07-21T12:06:00Z',
-    );
-
-    expect(verdict.state).toBe('SETTLING-QUIET-WINDOW');
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
   });
 });
 
@@ -224,7 +132,6 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
   ])('blocks on a bound local review that requests changes, with %s', (_who, base) => {
     const verdict = computePrVerdict(
       base({ localReviews: locals([localReview({ verdict: 'CHANGES REQUESTED' })]) }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('CHANGES-REQUESTED');
@@ -241,7 +148,6 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
           localReview({ id: 'IC_2', reportedAt: '2026-07-21T12:00:45Z' }),
         ]),
       }),
-      SOON,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -282,7 +188,7 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
       [localReview({ id: 'IC_2' }), localReview({ id: 'IC_1', verdict: 'CHANGES REQUESTED' })],
     ],
   ])('blocks when %s', (_case, reviews) => {
-    const verdict = computePrVerdict(unreviewed({ localReviews: locals(reviews) }), SOON);
+    const verdict = computePrVerdict(unreviewed({ localReviews: locals(reviews) }));
 
     expect(verdict.state).toBe('CHANGES-REQUESTED');
     expect(verdict.evidence[0]).toBe(
@@ -295,7 +201,6 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
       settledReading({
         localReviews: locals([localReview({ verdict: 'CHANGES REQUESTED', commitOid: OLD_TIP })]),
       }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -311,7 +216,6 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
     };
     const verdict = computePrVerdict(
       settledReading({ localReviews: locals([localReview()], [refused]) }),
-      LATE_NOW,
     );
 
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
@@ -335,7 +239,6 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
       };
       const verdict = computePrVerdict(
         unreviewed({ localReviews: locals([localReview()], [refused]) }),
-        SOON,
       );
 
       expect(verdict.state).toBe('SETTLE-READY');
@@ -360,7 +263,6 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
         unreviewed({
           localReviews: locals([localReview({ reviewer: 'security-expert' })], [refused]),
         }),
-        SOON,
       );
 
       expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
@@ -382,7 +284,6 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
       unreviewed({
         localReviews: locals([localReview({ reviewer: 'security-expert' })], [refused]),
       }),
-      SOON,
     );
 
     expect(verdict.state).toBe('SETTLE-READY');
@@ -397,7 +298,7 @@ describe('computePrVerdict over local reviews that do not settle', () => {
     'reads a local review of a commit a rewritten history dropped as unbound, with %s',
     (_who, base, state) => {
       const dropped = localReview({ verdict: 'CHANGES REQUESTED', commitOid: 'd'.repeat(40) });
-      const verdict = computePrVerdict(base({ localReviews: locals([], [], [dropped]) }), LATE_NOW);
+      const verdict = computePrVerdict(base({ localReviews: locals([], [], [dropped]) }));
 
       expect(verdict.state).toBe(state);
     },
@@ -407,7 +308,7 @@ describe('computePrVerdict over local reviews that do not settle', () => {
     [
       'a bot with a pending request',
       { expectedReviewers: [COPILOT], reviewRequests: [COPILOT] },
-      'SILENT-WAIT-RUN-DEAD',
+      'WAITING-REVIEW-REQUESTED',
     ],
     [
       'a bot asked for a round',
@@ -415,17 +316,16 @@ describe('computePrVerdict over local reviews that do not settle', () => {
         expectedReviewers: [COPILOT],
         roundRequests: [{ reviewer: COPILOT, at: '2026-07-21T12:00:20Z' }],
       },
-      'SILENT-WAIT-NO-REVIEWER',
+      'WAITING-REVIEW-REQUESTED',
     ],
     [
       'a connector that has commented',
       { expectedReviewers: ['chatgpt-codex-connector'] },
-      'SILENT-WAIT-NO-REVIEWER',
+      'SETTLED-NO-REVIEW',
     ],
   ])('does not settle on a local review alone where there is %s', (_who, shown, state) => {
     const verdict = computePrVerdict(
       unreviewed({ localReviews: locals([localReview()]), ...shown }),
-      SOON,
     );
 
     expect(verdict.state).toBe(state);
@@ -438,14 +338,13 @@ describe('computePrVerdict over local reviews that do not settle', () => {
         reviews: [
           {
             author: 'a-person',
-            state: 'CHANGES_REQUESTED',
+            state: 'COMMENTED',
             body: '',
             commitOid: TIP,
             submittedAt: '2026-07-21T12:00:50Z',
           },
         ],
       }),
-      SOON,
     );
 
     expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
@@ -458,7 +357,7 @@ describe('computePrVerdict over local reviews that do not settle', () => {
 
 describe('computePrVerdict where the reading knows no bot identity', () => {
   it('says, where the reading knows no bot identity, that it reads no local review', () => {
-    const verdict = computePrVerdict(unreviewed(), SOON);
+    const verdict = computePrVerdict(unreviewed());
 
     expect(verdict.state).toBe('SILENT-WAIT-NO-REVIEWER');
     expect(verdict.evidence[0]).toContain('post a local review of the head');
@@ -467,35 +366,24 @@ describe('computePrVerdict where the reading knows no bot identity', () => {
     );
   });
 
-  it.each([
-    ['a settled round', settledReading(), LATE_NOW, 'SETTLE-READY'],
-    [
-      'a round in its quiet window',
-      settledReading(),
-      '2026-07-21T12:06:00Z',
-      'SETTLING-QUIET-WINDOW',
-    ],
-  ])(
-    'says on %s, where the reading knows no bot identity, that it reads no local review',
-    (_case, reading, now, state) => {
-      const verdict = computePrVerdict(reading, now);
+  it('says on a settled round, where the reading knows no bot identity, that it reads no local review', () => {
+    const verdict = computePrVerdict(settledReading());
 
-      expect(verdict.state).toBe(state);
-      expect(verdict.evidence).toContain(
-        'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them',
-      );
-    },
-  );
+    expect(verdict.state).toBe('SETTLE-READY');
+    expect(verdict.evidence).toContain(
+      'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them',
+    );
+  });
 
   it('says nothing of unread local reviews where the reading knows the bot identity', () => {
-    const verdict = computePrVerdict(settledReading({ localReviews: locals([]) }), LATE_NOW);
+    const verdict = computePrVerdict(settledReading({ localReviews: locals([]) }));
 
     expect(verdict.evidence.join('\n')).not.toContain('local reviews are not read here');
   });
 
   it('reads the expected reviewers as before when the reading holds no local review', () => {
-    expect(computePrVerdict(settledReading(), LATE_NOW).state).toBe('SETTLE-READY');
-    expect(computePrVerdict(unreviewed(), LATE_NOW).state).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(computePrVerdict(settledReading()).state).toBe('SETTLE-READY');
+    expect(computePrVerdict(unreviewed()).state).toBe('SILENT-WAIT-NO-REVIEWER');
     expect(settledReading().expectedReviewers).toStrictEqual([COPILOT]);
   });
 });

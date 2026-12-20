@@ -1,3 +1,4 @@
+import { setAsideLine } from './code-owner-requests.js';
 import { reviewConfigurationEvidence } from './review-configuration.js';
 import { runsEvidence } from './run-evidence.js';
 import type { PrStateReading } from './state-types.js';
@@ -16,14 +17,18 @@ import type { PrStateReading } from './state-types.js';
 const LOCAL_REVIEWS_UNREAD =
   'local reviews are not read here (no bot identity is known to this reading); merge-bot merge reads them';
 
-/** The local reviews' notice, the configuration and the run surface, on every reviewer-leg verdict. */
+/**
+ * The local reviews' notice, the requests set aside, the configuration and
+ * the run surface, on every reviewer-leg verdict.
+ */
 export function readingEvidence(reading: PrStateReading): string[] {
   return [
     ...(reading.localReviews.account === null ? [LOCAL_REVIEWS_UNREAD] : []),
+    ...reading.setAsideRequests.map(setAsideLine),
     reviewConfigurationEvidence(reading.reviewConfiguration),
     ...runsEvidence(reading),
   ];
 }
 
 /** The first line of a SETTLE-READY verdict. */
-export const SETTLED_LEAD = 'every expected reviewer leg settled; quiet window elapsed';
+export const SETTLED_LEAD = 'every expected reviewer leg settled; no requested review unfinished';

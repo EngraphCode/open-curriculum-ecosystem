@@ -10,8 +10,8 @@ import { SETTLED_HEAD_OID, settledReading } from './test-helpers/pr-state-readin
 /**
  * The merge door over a pull request whose review is a local one, over
  * injected ports (no process, no network). What is proven: a local review
- * bound to the head merges the pull request as reviewed, with no quiet
- * window and nothing posted, whether or not a reason for no review is
+ * bound to the head merges the pull request as reviewed at once, with
+ * nothing posted, whether or not a reason for no review is
  * given; a reason never stands in where a local review exists; and a bound
  * local review that requests changes refuses the merge.
  */
@@ -58,8 +58,8 @@ function localReview(overrides: Partial<LocalReview> = {}): LocalReview {
 }
 
 /**
- * Green two minutes before the injected clock (09:00Z), inside any quiet
- * window; no reviewer on GitHub; the local reviews given.
+ * Green two minutes before the injected clock (09:00Z); no reviewer on
+ * GitHub; the local reviews given.
  */
 function reviewedLocally(
   reviews: readonly LocalReview[],
@@ -114,7 +114,6 @@ describe('runMergeExecution, a merge on a local review', () => {
     const outcome = await runMergeExecution(
       makeInput(reviewedLocally([localReview({ commitOid: 'f'.repeat(40) })]), port.fetchImpl, {
         noReviewReason: 'Records only.',
-        nowIso: '2026-08-06T10:00:00Z',
       }),
     );
 
@@ -133,7 +132,6 @@ describe('runMergeExecution, a merge on a local review', () => {
     const outcome = await runMergeExecution(
       makeInput(reviewedLocally([], 'a-person', [dropped]), port.fetchImpl, {
         noReviewReason: 'Records only.',
-        nowIso: '2026-08-06T10:00:00Z',
       }),
     );
 
@@ -147,7 +145,7 @@ describe('runMergeExecution, a merge on a local review', () => {
     expect(writes(port.requests)).toStrictEqual([]);
   });
 
-  it('waits one quiet window after green on a local review where an automatic reviewer is configured', async () => {
+  it('merges on a local review at once where an automatic reviewer is configured: nothing shows a review under way', async () => {
     const port = github();
     const configured: PrStateReading['reviewConfiguration'] = {
       kind: 'configured',
@@ -158,11 +156,8 @@ describe('runMergeExecution, a merge on a local review', () => {
 
     const outcome = await runMergeExecution(makeInput(reading, port.fetchImpl));
 
-    expect(outcome).toMatchObject({
-      ok: true,
-      value: { kind: 'refused', verdictState: 'SETTLING-QUIET-WINDOW', awaitsSettlement: true },
-    });
-    expect(writes(port.requests)).toStrictEqual([]);
+    expect(outcome).toMatchObject({ ok: true, value: { kind: 'merged', sha: 'mergesha1' } });
+    expect(requestLines(writes(port.requests))).toStrictEqual([MERGE]);
   });
 
   it('refuses a pull request whose bound local review requests changes', async () => {

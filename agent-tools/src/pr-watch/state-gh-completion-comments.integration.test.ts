@@ -59,7 +59,12 @@ function viewPayload(surfaces: Surfaces): string {
 
 function emptyPage(connection: string): string {
   return JSON.stringify([
-    { data: { repository: { pullRequest: { [connection]: { totalCount: 0, nodes: [] } } } } },
+    {
+      data: {
+        viewer: { login: 'the-owner' },
+        repository: { pullRequest: { [connection]: { totalCount: 0, nodes: [] } } },
+      },
+    },
   ]);
 }
 
@@ -97,7 +102,9 @@ function executor(surfaces: Surfaces, calls: string[][]): GhCommandExecutor {
 
 // Each harvest query, by the connection it reads, and the page it is answered with.
 function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => string])[] {
+  // The reviews query reads each review's comments too, so it is matched first.
   return [
+    ['reviews(', () => emptyPage('reviews')],
     ['reviewThreads', () => emptyPage('reviewThreads')],
     [
       'comments(',
@@ -107,8 +114,8 @@ function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => s
         ]),
     ],
     ['commits(', () => commitsPages(surfaces.commitPages)],
-    ['reviews(', () => emptyPage('reviews')],
     ['timelineItems(', () => emptyPage('timelineItems')],
+    ['reviewRequests(', () => emptyPage('reviewRequests')],
   ];
 }
 
@@ -241,6 +248,7 @@ describe('readPrStateReading — the completion-comment transport', () => {
         {
           ...WITH_TIP,
           comments: [{ ...CODEX_CLEAN_COMMENT, author: { __typename: 'User', login: 'a-person' } }],
+          reviewRequests: [],
         },
         [],
       ),

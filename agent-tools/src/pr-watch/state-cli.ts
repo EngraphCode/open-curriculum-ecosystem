@@ -25,8 +25,6 @@ export interface PrStateCliInput {
    * local review, and its evidence says so).
    */
   readonly readReading?: (input: ReadReadingInput) => PrStateReading;
-  /** Clock seam for the time-bound verdict legs (defaults to the real clock). */
-  readonly now?: () => string;
 }
 
 interface ParsedStateArgs {
@@ -112,20 +110,19 @@ function parseStateArgs(args: readonly string[]): ParsedStateArgs {
   };
 }
 
-function renderVerdictLines(reading: PrStateReading, nowIso: string): string {
-  const verdict = computePrVerdict(reading, nowIso);
+function renderVerdictLines(reading: PrStateReading): string {
+  const verdict = computePrVerdict(reading);
   const evidence = verdict.evidence.map((line) => `  - ${line}`);
   return [`PR #${reading.number} ${verdict.state}`, ...evidence, ''].join('\n');
 }
 
-function renderJson(reading: PrStateReading, nowIso: string): string {
-  return `${JSON.stringify({ verdict: computePrVerdict(reading, nowIso), reading }, null, 2)}\n`;
+function renderJson(reading: PrStateReading): string {
+  return `${JSON.stringify({ verdict: computePrVerdict(reading), reading }, null, 2)}\n`;
 }
 
 interface ActionInput {
   readonly stdout: Pick<NodeJS.WriteStream, 'write'>;
   readonly read: (readInput: ReadReadingInput) => PrStateReading;
-  readonly nowIso: string;
 }
 
 function runStateAction(input: ActionInput & { readonly rest: readonly string[] }): number {
@@ -136,9 +133,7 @@ function runStateAction(input: ActionInput & { readonly rest: readonly string[] 
   }
   const target = parsePrTarget(parsed.pr, parsed.repo);
   const reading = input.read({ target });
-  input.stdout.write(
-    parsed.json ? renderJson(reading, input.nowIso) : renderVerdictLines(reading, input.nowIso),
-  );
+  input.stdout.write(parsed.json ? renderJson(reading) : renderVerdictLines(reading));
   return 0;
 }
 
@@ -162,10 +157,9 @@ export function runPrStateCli(input: PrStateCliInput): number {
     input.readReading ??
     ((readInput: ReadReadingInput) =>
       readPrStateReading({ ...readInput, localReviewAccount: null }));
-  const nowIso = (input.now ?? (() => new Date().toISOString()))();
 
   try {
-    return dispatchPrAction({ args: input.args, stdout, read, nowIso });
+    return dispatchPrAction({ args: input.args, stdout, read });
   } catch (error) {
     stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     return 2;
@@ -178,7 +172,7 @@ function usage(): string {
     '',
     'Resolves the pr-lifecycle compound read (checks BY NAME, review threads, auto-merge',
     'intent, per-reviewer legs over the FULL review harvest, agent-task review-run',
-    'liveness, the >10 min quiet window) to ONE verdict from a closed state set:',
+    'liveness) to ONE verdict from a closed state set:',
     // Derived, never transcribed: the set changes as a reviewed contract
     // change and this text must not drift behind it.
     `${PR_VERDICT_STATES.join(' | ')}.`,

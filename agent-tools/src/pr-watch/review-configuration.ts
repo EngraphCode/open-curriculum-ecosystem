@@ -7,14 +7,11 @@ import { parseWithSchema } from '../core/schema-parse.js';
  * The repository's automatic-review configuration, read from the base
  * branch's rules (`GET /repos/{owner}/{repo}/rules/branches/{branch}`, the
  * `copilot_code_review` rule): what the rulesets say the vendor reviews on
- * its own. It has two consumers: the evidence line below, printed with
- * every reviewer-leg verdict; and the local review leg, which settles at
- * once only where the rules were read and carry no such rule, and
- * otherwise waits one quiet window after the pull request's start cue
- * (`local-review-verdict.ts`). No reviewer's leg is decided from it: the
- * legs are computed from the pull request's own history, its reviews and
- * the rounds asked (`reviewer-legs.ts`), so a review the configuration
- * brings is seen when its request appears there.
+ * its own. The reading is evidence and nothing more: its one consumer is
+ * the evidence line below, printed with every reviewer-leg verdict. No leg
+ * is decided from it. The legs are computed from the pull request's own
+ * history, its reviews and the rounds asked (`reviewer-legs.ts`), so a
+ * review the configuration brings is seen when its request appears there.
  *
  * The source read is the repository's: its rulesets, which the rules API
  * exposes. Two things that also decide whether a review follows a push are

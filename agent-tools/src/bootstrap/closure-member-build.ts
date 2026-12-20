@@ -17,11 +17,8 @@ import path from 'node:path';
 import { writeLine, writeErrorLine } from '../core/terminal-output.js';
 
 import { productionWorkspaceDepFsIo } from './bootstrap-helpers-io.js';
-import {
-  binPathFromManifest,
-  interpretSpawnOutcome,
-  workspaceDepDistIsStale,
-} from './bootstrap-helpers.js';
+import { binPathFromManifest, interpretSpawnOutcome } from './bootstrap-helpers.js';
+import { workspaceDepDistIsStale } from './bootstrap-staleness.js';
 import { missingDistArtifacts } from './dist-witnesses.js';
 import { type InstallTimeDep } from './install-time-closure.js';
 
@@ -32,6 +29,13 @@ import { type InstallTimeDep } from './install-time-closure.js';
  * that declares anything else, rather than building it wrongly.
  */
 export const BUILD_RECIPE = 'tsup && tsc --emitDeclarationOnly --project tsconfig.build.json';
+
+/**
+ * The repo-relative compiler options every member's `tsconfig.json` extends
+ * directly. A member that extends another file leaves that file unwatched, so
+ * such a member needs its `extends` chain followed instead.
+ */
+const SHARED_COMPILER_OPTIONS = 'tsconfig.base.json';
 
 /** Run one build step under the current node binary, exiting loudly on failure. */
 function runStep(label: string, binPath: string, args: readonly string[], cwd: string): void {
@@ -65,7 +69,11 @@ export function buildWorkspaceDep(dep: InstallTimeDep, repoRoot: string, tscBin:
   const depRelDir = dep.dir;
   const depDir = path.join(repoRoot, depRelDir);
   const depName = path.basename(depRelDir);
-  if (!workspaceDepDistIsStale(depDir, dep.distArtifacts, productionWorkspaceDepFsIo)) {
+  const upstreamInputs = [SHARED_COMPILER_OPTIONS, ...dep.upstreamArtifacts].map((input) =>
+    path.join(repoRoot, input),
+  );
+  const build = { depDir, distArtifacts: dep.distArtifacts, upstreamInputs };
+  if (!workspaceDepDistIsStale(build, productionWorkspaceDepFsIo)) {
     return;
   }
   runStep(`tsup (${depName})`, resolveTsupBin(depDir, depRelDir), [], depDir);

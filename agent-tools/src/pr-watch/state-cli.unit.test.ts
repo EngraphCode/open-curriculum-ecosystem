@@ -9,7 +9,6 @@ import type { PrStateReading } from './state-types.js';
 /** CLI tests for `pr state` with an injected reading and clock — no gh. */
 
 const TIP = 'a'.repeat(40);
-const NOW = '2026-07-21T13:00:00Z';
 
 function reading(overrides: Partial<PrStateReading> = {}): PrStateReading {
   return {
@@ -23,12 +22,15 @@ function reading(overrides: Partial<PrStateReading> = {}): PrStateReading {
     headRefOid: TIP,
     baseRefName: 'main',
     checks: { total: 1, passed: 0, failed: 1, pending: 0 },
-    namedChecks: [{ name: 'SonarCloud Code Analysis', bucket: 'failed' }],
+    namedChecks: [{ name: 'SonarCloud Code Analysis', bucket: 'failed', completedAt: null }],
     checksGreenAt: null,
     reviewThreads: { total: 0, unresolved: 0 },
     autoMergeArmed: true,
+    viewer: 'the-owner',
     reviewRequests: [],
+    teamRequests: [],
     roundRequests: [],
+    setAsideRequests: [],
     expectedReviewers: ['copilot-pull-request-reviewer'],
     reviews: [],
     completionComments: { reviews: [], refused: [], notices: [] },
@@ -58,7 +60,6 @@ function run(
     args,
     stdout,
     stderr,
-    now: () => NOW,
     readReading: (readInput) => {
       input.capture?.push(readInput);
       return input.reading ?? reading();
@@ -133,7 +134,6 @@ describe('runPrStateCli', () => {
       args: ['state', '461'],
       stdout,
       stderr,
-      now: () => NOW,
       readReading: () => {
         throw new Error('gh pr view returned non-JSON output');
       },

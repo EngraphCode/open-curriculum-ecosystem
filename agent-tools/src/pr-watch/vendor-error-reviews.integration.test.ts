@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { NO_CONTENT } from './content-binding.js';
-import { computeReviewerLegs, type HarvestedReview } from './reviewer-legs.js';
-import { COPILOT, LATE_NOW, settledReading, TIP } from './state-reading-fixture.js';
+import type { HarvestedReview } from './review-harvest.js';
+import { computeReviewerLegs } from './reviewer-legs.js';
+import type { RoundRequest } from './round-requests.js';
+import { COPILOT, settledReading, TIP } from './state-reading-fixture.js';
 import { computePrVerdict } from './states.js';
 
 /**
@@ -26,16 +28,20 @@ function review(overrides: Partial<HarvestedReview>): HarvestedReview {
   };
 }
 
-function legsOver(reviews: readonly HarvestedReview[], checksGreenAt: string) {
+function legsOver(
+  reviews: readonly HarvestedReview[],
+  roundRequests: readonly RoundRequest[] = [],
+) {
   return computeReviewerLegs({
     headRefOid: TIP,
     content: NO_CONTENT,
-    checksGreenAt,
-    roundRequests: [],
+    viewer: 'the-owner',
+    roundRequests,
     expectedReviewers: [COPILOT],
     reviews,
     reviewRequests: [],
-    now: '2026-07-21T12:10:00Z',
+    namedChecks: [],
+    notices: [],
   });
 }
 
@@ -46,25 +52,23 @@ describe('computeReviewerLegs over a vendor error review', () => {
   it.each(['COMMENTED', 'APPROVED', 'CHANGES_REQUESTED'])(
     'an error review under %s satisfies no leg, and the detail counts it',
     (state) => {
-      expect(legsOver([review({ state })], '2026-07-21T12:04:00Z')).toStrictEqual([
+      expect(legsOver([review({ state })])).toStrictEqual([
         {
           reviewer: COPILOT,
-          state: 'OWED',
-          detail: `no substantive review binds the current tip${ONE_ERROR_NOTE}`,
+          state: 'SKIPPED',
+          skipReason: 'unanswered',
+          detail: `no substantive review of this tip and none is requested; request a review${ONE_ERROR_NOTE}`,
         },
       ]);
     },
   );
 
   it('two error reviews and then a content review satisfy the leg, as on the recorded pull request', () => {
-    const legs = legsOver(
-      [
-        review({ submittedAt: '2026-07-21T12:01:00Z' }),
-        review({ submittedAt: '2026-07-21T12:03:00Z' }),
-        review({ body: 'Reviewed 2 of 2 files.', submittedAt: '2026-07-21T12:05:00Z' }),
-      ],
-      '2026-07-21T12:00:00Z',
-    );
+    const legs = legsOver([
+      review({ submittedAt: '2026-07-21T12:01:00Z' }),
+      review({ submittedAt: '2026-07-21T12:03:00Z' }),
+      review({ body: 'Reviewed 2 of 2 files.', submittedAt: '2026-07-21T12:05:00Z' }),
+    ]);
     expect(legs).toStrictEqual([
       {
         reviewer: COPILOT,
@@ -85,39 +89,34 @@ describe('computeReviewerLegs over a vendor error review', () => {
       `The vendor posted "${COPILOT_ERROR}" on the old tip.`,
     ],
   ])('%s is a review, and satisfies the leg', (_name, body) => {
-    expect(legsOver([review({ body })], '2026-07-21T12:04:00Z')).toStrictEqual([
+    expect(legsOver([review({ body })])).toStrictEqual([
       { reviewer: COPILOT, state: 'SATISFIED', detail: 'substantive review binds current tip' },
     ]);
   });
 
-  it('an error review alone resolves through the timeout arm, never SATISFIED', () => {
-    expect(legsOver([review({})], '2026-07-21T11:40:00Z')).toStrictEqual([
+  it('an error review that landed after the request ends it: the leg reads unanswered, never SATISFIED', () => {
+    expect(
+      legsOver([review({})], [{ reviewer: COPILOT, at: '2026-07-21T12:00:00Z' }]),
+    ).toStrictEqual([
       {
         reviewer: COPILOT,
         state: 'SKIPPED',
-        skipReason: 'timeout',
-        detail: `timeout: no substantive tip-bound review one quiet window after checks green (2026-07-21T11:40:00Z)${ONE_ERROR_NOTE}`,
+        skipReason: 'unanswered',
+        detail: `the review requested ended with no substantive review of this tip; request a review again${ONE_ERROR_NOTE}`,
       },
     ]);
   });
-});
 
-describe('the quiet window over a vendor error review', () => {
-  it('an error review after the last real review does not restart the window', () => {
-    const reading = settledReading({
-      reviews: [
-        review({ body: 'Reviewed 2 of 2 files.', submittedAt: '2026-07-21T12:05:00Z' }),
-        review({ submittedAt: '2026-07-21T12:20:00Z' }),
-      ],
-    });
-
-    expect(computePrVerdict(reading, '2026-07-21T12:25:00Z').state).toBe('SETTLE-READY');
+  it('an error review that landed before the request ends nothing: the leg is OWED', () => {
+    expect(
+      legsOver([review({})], [{ reviewer: COPILOT, at: '2026-07-21T12:06:00Z' }])[0]?.state,
+    ).toBe('OWED');
   });
 });
 
 describe('computePrVerdict over a tip whose only review is a vendor error review', () => {
   it('settles NO-REVIEW, with no body to tally', () => {
-    const verdict = computePrVerdict(settledReading({ reviews: [review({})] }), LATE_NOW);
+    const verdict = computePrVerdict(settledReading({ reviews: [review({})] }));
 
     expect(verdict.state).toBe('SETTLED-NO-REVIEW');
     expect(

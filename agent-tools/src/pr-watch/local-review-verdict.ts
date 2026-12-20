@@ -2,9 +2,8 @@ import { REQUEST_A_REVIEW, reviewsByOthers } from './expected-reviewers.js';
 import { BLOCKING_VERDICT } from './local-review-format.js';
 import { boundLocalReviews, localReviewLine, speakingLocalReviews } from './local-review-legs.js';
 import type { LocalReview, RefusedLocalReview } from './local-reviews.js';
-import { liveRunVerdict } from './live-run-verdict.js';
+import { runsReadInFull } from './run-evidence.js';
 import { readingEvidence } from './settlement-evidence.js';
-import { openStartCue } from './start-cue.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
 
 /**
@@ -35,16 +34,9 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  *   reviewer blocking blocks it. A push after it unbinds it, as it unbinds
  *   any review. A block guards against accident, not against the poster:
  *   whoever holds the bot's credentials can post a later review.
- * - With no reviewer shown on the pull request (no bot requested or asked
- *   for a round, no connector comment, no review), a local review that binds
- *   the head settles the pull request. With no automatic reviewer configured
- *   on the base branch it settles at once, with no quiet window: there is
- *   nothing to wait for. Where one is configured, or the configuration could
- *   not be read, it holds one quiet window after the pull request was last
- *   marked ready or went green, as a merge with no review does, since an
- *   automatic review can have started and not show yet; where the checks
- *   are green and the reading holds no time for it, and no ready event
- *   falls within the window, no cue is open and it settles. A live review run
+ * - With no reviewer shown on the pull request (no bot or person requested
+ *   or asked for a round, no connector comment, no review), a local review
+ *   that binds the head settles the pull request. A live review run
  *   holds it, and so does a run surface not read in full, since the missing
  *   run may be a review in progress. So does a review on GitHub that the
  *   reviewer set leaves out (an approval or a change request with an empty
@@ -113,59 +105,17 @@ export function localReviewBlock(reading: PrStateReading): PrVerdict | undefined
 }
 
 /**
- * Whether an automatic reviewer can have started and not show yet. With no
- * automatic reviewer configured on the base branch (the configuration read,
- * and absent) there is nothing to wait for. Where one is configured, or the
- * configuration could not be read, the local review holds one quiet window
- * after the pull request was last marked ready or went green
- * (`start-cue.ts`), as a merge with no review does.
- *
- * @returns the waiting verdict's state and lead, or the words that say why
- *   the settlement need not wait
- */
-function automaticReviewHold(
-  reading: PrStateReading,
-  now: string,
-): Pick<PrVerdict, 'state' | 'evidence'> | string {
-  const configuration = reading.reviewConfiguration;
-  if (configuration.kind === 'absent') {
-    return 'no automatic reviewer is configured on the base branch — no quiet window';
-  }
-  const cue = openStartCue(reading, now);
-  if (cue === undefined) {
-    return reading.checksGreenAt === null
-      ? 'the reading holds no time for the checks going green, and no ready event falls within the last quiet window'
-      : 'no ready event and no checks going green fall within the last quiet window';
-  }
-  const why =
-    configuration.kind === 'configured'
-      ? 'an automatic reviewer is configured on the base branch'
-      : "the base branch's review configuration could not be read";
-  return {
-    state: 'SETTLING-QUIET-WINDOW',
-    evidence: [
-      `a local review binds the head, but ${why}: an automatic review can have started and not show yet; the pull request ${cue.what} at ${cue.at}, so the local review settles it after ${cue.passesAt ?? 'a time that could not be read'}`,
-    ],
-  };
-}
-
-/**
  * The verdict of a pull request no reviewer on GitHub shows, settled on its
  * local reviews.
  *
- * @returns SETTLE-READY when a local review binds the head, no review run
- *   is live or unread, and no automatic reviewer can have started unseen;
- *   the waiting verdict when one may be; `undefined` when no local review
- *   binds the head
+ * @returns SETTLE-READY when a local review binds the head and no review
+ *   run is live or unread; the holding verdict when one is; `undefined` when
+ *   no local review binds the head
  */
-function localReviewSettlement(reading: PrStateReading, now: string): PrVerdict | undefined {
+function localReviewSettlement(reading: PrStateReading): PrVerdict | undefined {
   const bound = speakingLocalReviews(reading);
   if (bound.length === 0) {
     return undefined;
-  }
-  const live = liveRunVerdict(reading, []);
-  if (live !== undefined) {
-    return live;
   }
   const others = [
     ...new Set(reviewsByOthers(reading.author, reading.reviews).map((r) => r.author)),
@@ -180,27 +130,20 @@ function localReviewSettlement(reading: PrStateReading, now: string): PrVerdict 
       ],
     };
   }
-  if (reading.reviewRuns.kind !== 'read' || reading.reviewRuns.truncated === true) {
+  if (!runsReadInFull(reading)) {
     return {
-      state: 'SILENT-WAIT-RUNS-UNREADABLE',
+      state: 'UNCLASSIFIED-EVIDENCE',
       evidence: [
-        'a local review binds the head, but the review runs were not read in full: a review in progress cannot be ruled out',
+        'a local review binds the head, but the review runs were not read in full, so a review in progress cannot be ruled out — read the pull request again',
         ...bound.map(localReviewLine),
         ...readingEvidence(reading),
       ],
     };
   }
-  const automatic = automaticReviewHold(reading, now);
-  if (typeof automatic !== 'string') {
-    return {
-      ...automatic,
-      evidence: [...automatic.evidence, ...bound.map(localReviewLine), ...readingEvidence(reading)],
-    };
-  }
   return {
     state: 'SETTLE-READY',
     evidence: [
-      `local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, no review run is live, and ${automatic}`,
+      'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, and no review run is live',
       ...bound.map(localReviewLine),
       'a local review shows that a report for this head exists unaltered, posted by the merge tool; it cannot show that the reviewer ran',
       ...readingEvidence(reading),
@@ -225,12 +168,10 @@ function noReviewVerdict(reading: PrStateReading): PrVerdict {
 }
 
 /**
- * The verdict of a pull request no reviewer on GitHub shows: settled on a
- * local review that binds the head; else a run in flight before anyone has
- * reviewed, which is the first review in progress; else no review.
+ * The verdict of a pull request no reviewer on GitHub shows and no review run
+ * or team request holds (`settlement.ts`): settled on a local review that
+ * binds the head; else no review.
  */
-export function noReviewerVerdict(reading: PrStateReading, now: string): PrVerdict {
-  return (
-    localReviewSettlement(reading, now) ?? liveRunVerdict(reading, []) ?? noReviewVerdict(reading)
-  );
+export function noReviewerVerdict(reading: PrStateReading): PrVerdict {
+  return localReviewSettlement(reading) ?? noReviewVerdict(reading);
 }

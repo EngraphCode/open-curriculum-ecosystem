@@ -73,8 +73,8 @@ name: preview-serves
 # publish success — before the status becomes REQUIRED, publication
 # must move behind a trust boundary a PR branch cannot rewrite (a
 # default-branch-run publisher or a dedicated App), with the probe kept
-# unprivileged. Until then CODEOWNERS review of workflow changes is the
-# compensating control.
+# unprivileged. The status this workflow publishes is not a required
+# check, so a success a pull request publishes for itself gates no merge.
 
 on:
   deployment_status:

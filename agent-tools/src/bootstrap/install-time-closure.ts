@@ -53,6 +53,12 @@ export interface InstallTimeDep {
   readonly name: string;
   /** Paths under `dist/` that the package's entry points name. */
   readonly distArtifacts: readonly string[];
+  /**
+   * Repo-relative paths of the `dist/` witnesses of every member this one
+   * declares as a workspace dependency: built output its own build reads, so a
+   * rebuild of that member makes this one stale.
+   */
+  readonly upstreamArtifacts: readonly string[];
 }
 
 /** The derivation's outcome: the members in build order, or the refusal. */
@@ -88,7 +94,7 @@ interface IndexedPackage extends GraphNode {
  *   ],
  *   { rootDir: 'agent-tools', buildRecipe: recipe },
  * );
- * // { ok: true, value: [{ dir: 'core/result', name: '@x/result', distArtifacts: ['index.js'] }] }
+ * // { ok: true, value: [{ dir: 'core/result', name: '@x/result', distArtifacts: ['index.js'], upstreamArtifacts: [] }] }
  * ```
  */
 export function installTimeClosure(
@@ -122,9 +128,25 @@ export function installTimeClosure(
     ok: true,
     value: order.value.flatMap((name) => {
       const member = members.value.get(name);
-      return member === undefined ? [] : [member];
+      const workspaceDeps = indexed.value.get(name)?.workspaceDeps ?? [];
+      return member === undefined
+        ? []
+        : [{ ...member, upstreamArtifacts: witnessesOf(workspaceDeps, members.value) }];
     }),
   };
+}
+
+/** The repo-relative `dist/` witnesses of those of `names` that are closure members. */
+function witnessesOf(
+  names: readonly string[],
+  members: ReadonlyMap<string, InstallTimeDep>,
+): readonly string[] {
+  return names.flatMap((name) => {
+    const member = members.get(name);
+    return member === undefined
+      ? []
+      : member.distArtifacts.map((artifact) => `${member.dir}/dist/${artifact}`);
+  });
 }
 
 /** Validate every manifest and index the packages by name, refusing an unreadable or duplicate one. */
@@ -204,5 +226,8 @@ function memberFor(
         `${declared}, not "${buildRecipe}"; the bootstrap can only run that recipe`,
     };
   }
-  return { ok: true, value: { dir: entry.dir, name: entry.name, distArtifacts: artifacts } };
+  return {
+    ok: true,
+    value: { dir: entry.dir, name: entry.name, distArtifacts: artifacts, upstreamArtifacts: [] },
+  };
 }

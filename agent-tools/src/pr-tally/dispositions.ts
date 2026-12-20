@@ -1,4 +1,4 @@
-import { isSignedSelfReply } from '../pr-watch/reviewer-legs.js';
+import { isSignedSelfReply } from '../pr-watch/signed-self-reply.js';
 import { parseDispositionLine } from './disposition-line.js';
 import type { DispositionLine } from './disposition-line.js';
 import type { BodyFinding } from './findings.js';

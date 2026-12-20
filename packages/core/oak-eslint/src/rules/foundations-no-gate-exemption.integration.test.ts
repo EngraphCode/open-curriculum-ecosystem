@@ -80,7 +80,6 @@ describe('foundations-no-gate-exemption', () => {
     ['parts', 'a/index.unit.test.ts'],
     ['parts', 'vitest.config.ts'],
     ['top', 'heap/a/index.ts'],
-    ['test-support', 'seeded/index.ts'],
     ['proofs', 'timing/run.ts'],
   ])('is on in %s, %s', (folder, file) => {
     expect(reports(`// ${MUTANTS_OFF} all`, folder, file)).toStrictEqual([REFUSED]);

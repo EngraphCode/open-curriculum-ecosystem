@@ -59,8 +59,40 @@ describe('installTimeClosure membership', () => {
           dir: 'core/config',
           name: '@x/config',
           distArtifacts: ['tsup.base.d.ts', 'tsup.base.js', 'vitest.base.js', 'fallback.js'],
+          upstreamArtifacts: [],
         },
-        { dir: 'core/result', name: '@x/result', distArtifacts: ['index.d.ts', 'index.js'] },
+        {
+          dir: 'core/result',
+          name: '@x/result',
+          distArtifacts: ['index.d.ts', 'index.js'],
+          upstreamArtifacts: [],
+        },
+      ],
+    });
+  });
+
+  it('names, for each member, the dist witnesses of the members it depends on', () => {
+    const verdict = closure([
+      root({ dependencies: ws('@x/result') }),
+      pkg('core/config', '@x/config', { exports: { './tsup': './dist/tsup.base.js' } }),
+      pkg('core/result', '@x/result', { devDependencies: ws('@x/config') }),
+    ]);
+
+    expect(verdict).toStrictEqual({
+      ok: true,
+      value: [
+        {
+          dir: 'core/config',
+          name: '@x/config',
+          distArtifacts: ['tsup.base.js'],
+          upstreamArtifacts: [],
+        },
+        {
+          dir: 'core/result',
+          name: '@x/result',
+          distArtifacts: ['index.d.ts', 'index.js'],
+          upstreamArtifacts: ['core/config/dist/tsup.base.js'],
+        },
       ],
     });
   });
@@ -127,7 +159,14 @@ describe('installTimeClosure membership', () => {
 
     expect(verdict).toStrictEqual({
       ok: true,
-      value: [{ dir: 'sdks/sdk', name: '@x/sdk', distArtifacts: ['index.js', 'index.d.ts'] }],
+      value: [
+        {
+          dir: 'sdks/sdk',
+          name: '@x/sdk',
+          distArtifacts: ['index.js', 'index.d.ts'],
+          upstreamArtifacts: [],
+        },
+      ],
     });
   });
 
@@ -145,7 +184,9 @@ describe('installTimeClosure membership', () => {
 
     expect(verdict).toStrictEqual({
       ok: true,
-      value: [{ dir: 'core/mixed', name: '@x/mixed', distArtifacts: ['index.js'] }],
+      value: [
+        { dir: 'core/mixed', name: '@x/mixed', distArtifacts: ['index.js'], upstreamArtifacts: [] },
+      ],
     });
   });
 

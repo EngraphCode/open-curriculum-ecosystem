@@ -31,7 +31,7 @@ const TOKEN = 'sekrit-installation-token';
 function runningChecksReading(): PrStateReading {
   return settledReading({
     checks: { total: 3, passed: 2, failed: 0, pending: 1 },
-    namedChecks: [{ name: 'e2e', bucket: 'pending' }],
+    namedChecks: [{ name: 'e2e', bucket: 'pending', completedAt: null }],
     checksGreenAt: null,
   });
 }
@@ -202,7 +202,7 @@ describe('runMergeBotCli merge', () => {
   it('refuses a non-wait verdict immediately: exit 3, verdict named, no sleep', async () => {
     const red = settledReading({
       checks: { total: 3, passed: 2, failed: 1, pending: 0 },
-      namedChecks: [{ name: 'lint', bucket: 'failed' }],
+      namedChecks: [{ name: 'lint', bucket: 'failed', completedAt: null }],
       checksGreenAt: null,
     });
     const run = runMerge({ args: [...PR_ARGS], readings: [red] });
@@ -557,7 +557,7 @@ function mergeFetchWithRules(): ReturnType<typeof mergeFetch> {
 function botReported(names: readonly string[]): PrStateReading {
   return settledReading({
     author: BOT_AUTHOR,
-    namedChecks: names.map((name) => ({ name, bucket: 'passed' })),
+    namedChecks: names.map((name) => ({ name, bucket: 'passed', completedAt: null })),
     checks: { total: names.length, passed: names.length, failed: 0, pending: 0 },
   });
 }
@@ -617,7 +617,7 @@ describe('runMergeBotCli merge — the poll line names the checks it waits on', 
   it('prints a check name without the control characters it carries', async () => {
     const colouredName = settledReading({
       checks: { total: 2, passed: 1, failed: 0, pending: 1 },
-      namedChecks: [{ name: '\u001B[31me2e\u0007', bucket: 'pending' }],
+      namedChecks: [{ name: '\u001B[31me2e\u0007', bucket: 'pending', completedAt: null }],
       checksGreenAt: null,
     });
     const run = runMerge({ args: [...PR_ARGS], readings: [colouredName, settledReading()] });
@@ -630,8 +630,8 @@ describe('runMergeBotCli merge — the poll line names the checks it waits on', 
     const twice = settledReading({
       checks: { total: 2, passed: 0, failed: 0, pending: 2 },
       namedChecks: [
-        { name: 'build', bucket: 'pending' },
-        { name: 'build', bucket: 'pending' },
+        { name: 'build', bucket: 'pending', completedAt: null },
+        { name: 'build', bucket: 'pending', completedAt: null },
       ],
       checksGreenAt: null,
     });

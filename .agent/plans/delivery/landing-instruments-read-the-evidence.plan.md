@@ -167,8 +167,8 @@ intake declared at open where the changeset carries prose (PDR-140 clause 3). Pi
 `## Review dispositions` first — empty at authoring.
 
 1. **The evidence type and the completion source.** The typed reading, the two questions, the
-   empty-body clause, the `UNCLASSIFIED` refusal; the quiet-window anchor excludes empty
-   bodies and signed self-replies alike. The empty-body clause and the anchor landed in #149;
+   empty-body clause, the `UNCLASSIFIED` refusal; an empty body and a signed self-reply
+   satisfy no leg alike. The empty-body clause landed in #149;
    #147 landed on premises without waiting.
 2. **The comment-shaped round.** The harvest normaliser (author is a declared reviewer, the
    findings' blob URLs name one commit in the pull request's commits), consumed by the tally
@@ -297,8 +297,8 @@ not observe produces a request and then a review, instead of a stall that reache
 Falsifier for the evidence type: a landing where the door reads `SATISFIED` from a completion
 comment whose commit the vendor did not in fact review — the vendor's own statement would
 then be unreliable evidence, and the leg needs the review object after all. Falsifier for the
-act: a request that produces no review within a quiet window on a vendor the configuration
-lists, twice — the request would then be ceremony, and the leg belongs on the timeout arm.
+act: a request of a vendor the configuration lists that ends with no review of the tip,
+twice — the request would then be ceremony.
 
 ## Review dispositions
 

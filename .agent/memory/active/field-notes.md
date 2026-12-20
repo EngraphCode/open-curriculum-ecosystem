@@ -875,7 +875,7 @@ Observations from authoring one delivery node, `start-right-improvement`. One us
   power via the gh cli, we still need to use the merge tools, this just gives us more
   options for e.g. subscribing to a PR".
 - **The same wait was run as a shell loop twice in one session.** After the owner's
-  correction the seat ran `merge-bot merge` in the foreground through a quiet window and
+  correction the seat ran `merge-bot merge` in the foreground while it polled and
   met its poll budget. The third wait went under a Monitor and merged. The correction was
   recorded and still not applied at the next instance of the same act; the act is
   "anything that polls", not "the watch".
@@ -1209,8 +1209,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
   owner his approval had been dismissed, which was true (dismissed at 16:23:59Z), and that it
   needed renewing, which was wrong: the ruleset
-  required no approval and no code-owner review for that path, and the holds were the open
-  Copilot thread and merge-bot's quiet window. Read the ruleset's requirement for the changed
+  required no approval and no code-owner review for that path, and the hold was the open
+  Copilot thread. Read the ruleset's requirement for the changed
   path before saying what blocks (the owner's "check the reason, always").
 - **1225: Copilot's thread was right.** The record claimed the merge tool does not read review
   activity; `merge-no-review.ts` and `live-run-verdict.ts` show it does. A defect claim is
@@ -2033,11 +2033,6 @@ instance, in the past tense.
 - **A skill was written, evaluated at cost and pushed before the architecture it records was
   agreed.** It was then parked. The owner: skills "exist to record the agreed architectures and
   approaches and mechanisms, we can't write the skills until we have those".
-- **The merge tool refused a merged-as-reviewed pull request for a quiet window meant for a
-  reviewer on GitHub, four times across two pull requests,** where the reviews had been made by
-  local reviewers. That cost is what draft 439 removes. The pre-push check took about five
-  minutes at each push (five pushes for 434; start and end times are in each run's output), so a
-  mend pushed alone costs a full check.
 - **Tool feedback, the checkpoint skill:** `checkpoint` step 2 says the checkpoint's records go
   to the day-stamped coordination branch. No coordination branch was live, and the seat took that
   as a reason to put the field notes off. The owner: "field notes do not need a coordination

@@ -166,7 +166,7 @@ function leadsToTheFoundations(specifier: string): boolean {
  */
 function replacesATool({ name, specifier }: Override, tools: FoundationsTools): boolean {
   const overriddenName = withoutVersion(name);
-  const isTool = tools.every.includes(overriddenName) || tools.testSupport.includes(overriddenName);
+  const isTool = tools.every.includes(overriddenName);
   return isTool && !isVersionOrRange(specifier) && !specifier.startsWith('$');
 }
 
