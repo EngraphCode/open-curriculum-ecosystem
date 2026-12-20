@@ -4,7 +4,7 @@ import type { ContentLeg } from './content-binding.js';
 import { expectedReviewersOf } from './expected-reviewers.js';
 import { CODEX_CONNECTOR_LOGIN, normaliseLogin } from './logins.js';
 import { hasLanded } from './reviewer-legs.js';
-import { commentRequests } from './round-requests.js';
+import { commentRequests, type RoundRequest } from './round-requests.js';
 import type { ReviewConfiguration } from './review-configuration.js';
 import type { HarvestedComment } from './state-conversation.js';
 import type { ParsedStateView } from './state-fields.js';
@@ -36,9 +36,30 @@ export interface ComposeReadingInput {
 }
 
 /**
+ * The rounds read in the history, less the request GitHub made for each
+ * pending code owner: the first request of that reviewer standing in the
+ * history. A request after it is a seat's, a round that holds.
+ */
+function withoutCodeOwnerRequests(
+  requests: readonly RoundRequest[],
+  codeOwners: ReadonlySet<string>,
+): RoundRequest[] {
+  const setAside = new Set<string>();
+  return requests.filter((request) => {
+    const login = normaliseLogin(request.reviewer);
+    if (!codeOwners.has(login) || setAside.has(login)) {
+      return true;
+    }
+    setAside.add(login);
+    return false;
+  });
+}
+
+/**
  * Compose the reading. A pending request GitHub made for a code owner is set
  * aside first, from the pending lists and from the rounds read in the
- * history: it is not a round, and it holds nothing. Once answered or removed
+ * history: it is not a round, and it holds nothing. A seat's request of the
+ * same reviewer after it is a round. Once answered or removed
  * it is not pending, and that reviewer's review is read as any other. The
  * rounds asked resolve next, then the reviewers the
  * pull request shows (`expected-reviewers.ts`), the review connector among
@@ -54,7 +75,7 @@ export function composeReading(input: ComposeReadingInput): PrStateReading {
     teamRequests: input.view.teamRequests.filter(asked),
   };
   const roundRequests = [
-    ...input.requests.filter((request) => asked(request.reviewer)),
+    ...withoutCodeOwnerRequests(input.requests, codeOwners),
     ...commentRequests(input.comments),
   ];
   const connectorCommented = input.comments.some(

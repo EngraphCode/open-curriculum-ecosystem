@@ -25,13 +25,47 @@ describe('computeReviewerLegs — a review requested of a person', () => {
     })[0];
   }
 
-  it.each(['APPROVED', 'CHANGES_REQUESTED', 'COMMENTED'])(
-    'a %s review with no body ends the request and satisfies the leg',
-    (state) => {
-      const leg = personLeg([review({ author: PERSON, state, body: '', submittedAt: LATER })]);
-      expect(leg?.state).toBe('SATISFIED');
-    },
-  );
+  it('an approval with no body ends the request and satisfies the leg', () => {
+    const leg = personLeg([
+      review({ author: PERSON, state: 'APPROVED', body: '', submittedAt: LATER }),
+    ]);
+    expect(leg?.state).toBe('SATISFIED');
+  });
+
+  it('a comment review with a body ends the request and satisfies the leg', () => {
+    const leg = personLeg([review({ author: PERSON, body: 'Looks right.', submittedAt: LATER })]);
+    expect(leg?.state).toBe('SATISFIED');
+  });
+
+  it('an empty comment review under their login is a thread reply’s artefact: the leg stays OWED', () => {
+    // A reply to a review thread creates an empty COMMENTED review under the
+    // replier's login, and an agent replies under the owner's credential.
+    const leg = personLeg([review({ author: PERSON, body: '', submittedAt: LATER })]);
+    expect(leg?.state).toBe('OWED');
+  });
+
+  it('a change request of theirs holds the leg OWED until they approve', () => {
+    const leg = personLeg([
+      review({ author: PERSON, state: 'CHANGES_REQUESTED', body: '', submittedAt: LATER }),
+    ]);
+    expect(leg?.state).toBe('OWED');
+  });
+
+  it('a change request stands through a later comment review of theirs', () => {
+    const leg = personLeg([
+      review({ author: PERSON, state: 'CHANGES_REQUESTED', body: 'Fix x.', submittedAt: LATER }),
+      review({ author: PERSON, body: 'One more note.', submittedAt: '2026-07-21T12:20:00Z' }),
+    ]);
+    expect(leg?.state).toBe('OWED');
+  });
+
+  it('a later approval ends the change request and satisfies the leg', () => {
+    const leg = personLeg([
+      review({ author: PERSON, state: 'CHANGES_REQUESTED', body: 'Fix x.', submittedAt: LATER }),
+      review({ author: PERSON, state: 'APPROVED', body: '', submittedAt: '2026-07-21T12:20:00Z' }),
+    ]);
+    expect(leg?.state).toBe('SATISFIED');
+  });
 
   it('a PENDING review of theirs has not landed: the leg stays OWED', () => {
     const leg = personLeg([

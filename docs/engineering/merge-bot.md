@@ -54,7 +54,9 @@ takes no reviewer list. It reads the reviews from the pull request:
   requested of a bot or a person and unfinished, holds that reviewer's leg;
   a review requested of a team holds the round while it is pending. A
   request GitHub makes because the code-owners file names the reviewer
-  holds nothing.
+  holds nothing; a seat's request of that reviewer after it holds. A
+  person's change request holds their leg until they approve or it is
+  dismissed.
 - **One review of any commit of the pull request exists.** A reviewer who
   reviewed an earlier commit owes nothing on a later tip until a round is
   asked of them. A skip notice, a vendor's failed-run body and an

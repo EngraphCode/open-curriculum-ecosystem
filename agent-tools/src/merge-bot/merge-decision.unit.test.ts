@@ -289,6 +289,31 @@ describe('no merge while a requested review is unfinished', () => {
     });
   });
 
+  it('a review a seat asked of a code owner holds, though GitHub also asked them as code owner', () => {
+    // GitHub's code-owner request is the first request of the owner; the
+    // seat's request after it is a round, and holds until the owner answers.
+    const green = settledReading({ author: 'a-person', reviews: [] });
+    const reading = composeReading({
+      view: { ...green, reviewRequests: ['the-owner'], teamRequests: [] },
+      comments: [],
+      commits: [SETTLED_HEAD_OID],
+      requests: [
+        { reviewer: 'the-owner', at: '2026-08-06T08:01:00Z', person: true },
+        { reviewer: 'the-owner', at: '2026-08-06T08:20:00Z', person: true },
+      ],
+      codeOwnerRequests: ['the-owner'],
+      reviewThreads: green.reviewThreads,
+      reviews: [],
+      reviewRuns: green.reviewRuns,
+      reviewConfiguration: green.reviewConfiguration,
+      readContent: () => NO_CONTENT,
+    });
+
+    const outcome = decideWithReason(reading);
+
+    expect(outcome.decision.kind).toBe('refuse');
+  });
+
   it('refuses while a review run is live', () => {
     const outcome = decideWithReason(
       settledReading({

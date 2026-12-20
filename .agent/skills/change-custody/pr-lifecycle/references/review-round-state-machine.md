@@ -378,11 +378,16 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    can hide this when overlapping review jobs complete out of order — an
    older-tip review landing after a current-tip one makes the author's
    "latest" point backwards, leaving the leg falsely OWED). A person's leg
-   is one a review-request event names a person for: any landed review of
-   theirs serves it, a body or none (an approval, a change request, line
-   comments alone), except the agent's signed self-reply, which the shared
-   owner credential posts under a person's login and which is the agent's
-   word, not that person's review (OCE's
+   is one a review-request event names a person for: an approval of
+   theirs, with a body or none, or a comment review with a body, serves it.
+   An empty comment review does not: a reply to a review thread creates
+   one under the replier's login, so a review of line comments alone needs
+   a body or an approval to count. The agent's signed self-reply does not
+   either: the shared owner credential posts it under a person's login,
+   and it is the agent's word, not that person's review. While a change
+   request of theirs stands (their latest approval or change request is a
+   change request; a dismissed one drops out), the leg is OWED: it ends
+   with their approval or the request's dismissal (OCE's
    `agent-tools/src/pr-watch/leg-answers.ts`). Copilot's login forms
    (`Copilot`, `copilot-pull-request-reviewer`,
    `copilot-pull-request-reviewer[bot]`) name one reviewer, so a request
@@ -496,7 +501,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    (Copilot's `copilot-pull-request-reviewer`) has not completed after it;
    a check completing in the request's second ends nothing. A bot answers
    with a review or completion comment that carries a body; a person
-   answers with any landed review but the agent's signed self-reply. A
+   answers with an approval, a change request, or a comment review with a
+   body, and never with the agent's signed self-reply. A
    person's request has no check and ends only with their review, and a
    time that cannot be read ends nothing (OCE's
    `agent-tools/src/pr-watch/request-ends.ts`). The leg's detail says
@@ -618,7 +624,9 @@ create` on such a branch exits non-zero with "a pull request for branch …
    names the reviewer (`asCodeOwner` on the pull request's pending
    `reviewRequests`) is no round asked: while it is pending it is no leg
    and holds nothing, and once it is answered that reviewer's review reads
-   as any other (OCE's `agent-tools/src/pr-watch/state-compose.ts`).
+   as any other. GitHub's request is the first of that reviewer standing in
+   the history; a seat's request of the same reviewer after it is a round,
+   and holds (OCE's `agent-tools/src/pr-watch/state-compose.ts`).
    An initial tip nobody has reviewed and nobody is asked to review has an
    empty set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready only on the
    seat's stated reason for no review (`--no-review-reason-file`).
