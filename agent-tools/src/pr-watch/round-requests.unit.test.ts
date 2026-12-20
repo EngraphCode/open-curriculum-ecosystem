@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CompletionComment } from './completion-comments.js';
+import { parseDismissalsHarvest } from './dismissals.js';
 import { CODEX_CONNECTOR_LOGIN } from './logins.js';
 import {
   commentRequests,
@@ -31,6 +32,36 @@ function requested(requestedReviewer: unknown, createdAt = '2026-07-21T11:40:00Z
 function removed(requestedReviewer: unknown, createdAt: string): unknown {
   return { __typename: 'ReviewRequestRemovedEvent', createdAt, requestedReviewer };
 }
+
+function dismissed(reviewId: string | null, previousReviewState: string): unknown {
+  return {
+    __typename: 'ReviewDismissedEvent',
+    createdAt: '2026-07-21T11:50:00Z',
+    previousReviewState,
+    review: reviewId === null ? null : { id: reviewId },
+  };
+}
+
+describe('parseDismissalsHarvest', () => {
+  it('reads each dismissal as the review it dismissed and that review’s state before it', () => {
+    expect(
+      parseDismissalsHarvest([
+        page([
+          requested({ __typename: 'User', login: 'a-person' }),
+          dismissed('PRR_1', 'CHANGES_REQUESTED'),
+        ]),
+        page([dismissed('PRR_2', 'APPROVED'), dismissed(null, 'APPROVED')]),
+      ]),
+    ).toEqual([
+      { reviewId: 'PRR_1', previousState: 'CHANGES_REQUESTED' },
+      { reviewId: 'PRR_2', previousState: 'APPROVED' },
+    ]);
+  });
+
+  it('leaves dismissals out of the rounds asked', () => {
+    expect(parseRequestsHarvest([page([dismissed('PRR_1', 'APPROVED')])])).toEqual([]);
+  });
+});
 
 function comment(overrides: Partial<CompletionComment>): CompletionComment {
   return {

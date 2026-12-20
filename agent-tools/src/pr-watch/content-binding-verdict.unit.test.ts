@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { ContentLeg } from './content-binding.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
 import { COPILOT, OLD_TIP, TIP } from './state-reading-fixture.js';
 import {
   beforeTheSync,

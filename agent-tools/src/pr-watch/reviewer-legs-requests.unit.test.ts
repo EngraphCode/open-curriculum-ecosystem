@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { expectedReviewersOf } from './expected-reviewers.js';
 import { computeReviewerLegs } from './reviewer-legs.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
 import { parseRequestsHarvest } from './round-requests.js';
 import { base, OLD, review } from './test-helpers/reviewer-leg-fixtures.js';
 
@@ -118,6 +118,7 @@ describe('computeReviewerLegs — the reviewer a request and a review name', () 
       pending: [],
       rounds: roundRequests,
       connectors: [],
+      viewer: 'the-owner',
       reviews,
     });
     const legs = computeReviewerLegs({
@@ -176,6 +177,7 @@ describe('computeReviewerLegs — the reviewer a request and a review name', () 
         pending: [],
         rounds: roundRequests,
         connectors: [],
+        viewer: 'the-owner',
         reviews: [],
       }),
     ).toEqual([]);

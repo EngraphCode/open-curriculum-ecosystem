@@ -4,6 +4,7 @@ import type { ContentLeg } from './content-binding.js';
 import { expectedReviewersOf } from './expected-reviewers.js';
 import { CODEX_CONNECTOR_LOGIN, normaliseLogin } from './logins.js';
 import { hasLanded } from './reviewer-legs.js';
+import type { Dismissal } from './dismissals.js';
 import { commentRequests, type RoundRequest } from './round-requests.js';
 import type { ReviewConfiguration } from './review-configuration.js';
 import type { HarvestedComment } from './state-conversation.js';
@@ -29,6 +30,10 @@ export interface ComposeReadingInput {
   readonly codeOwnerRequests: readonly string[];
   readonly reviewThreads: PrStateReading['reviewThreads'];
   readonly reviews: PrStateReading['reviews'];
+  /** The login the reviews were read as (`state-fields.ts`). */
+  readonly viewer: string;
+  /** Each review dismissed, with its state before (`round-requests.ts`). */
+  readonly dismissals: readonly Dismissal[];
   readonly reviewRuns: PrStateReading['reviewRuns'];
   /** The base branch's automatic-review configuration, read with the reading. */
   readonly reviewConfiguration: ReviewConfiguration;
@@ -66,7 +71,24 @@ function withoutCodeOwnerRequests(
  * them once it has commented, and the completion comments are read against
  * that set: a comment by any other author reads as no review.
  */
+/** Each dismissed review with the state the timeline says it had before its dismissal. */
+function withDismissals(
+  reviews: PrStateReading['reviews'],
+  dismissals: readonly Dismissal[],
+): PrStateReading['reviews'] {
+  const before = new Map(
+    dismissals.map((dismissal) => [dismissal.reviewId, dismissal.previousState]),
+  );
+  return reviews.map((review) => {
+    const previous = review.id === undefined ? undefined : before.get(review.id);
+    return review.state === 'DISMISSED' && previous !== undefined
+      ? { ...review, dismissedFrom: previous }
+      : review;
+  });
+}
+
 export function composeReading(input: ComposeReadingInput): PrStateReading {
+  const reviews = withDismissals(input.reviews, input.dismissals);
   const codeOwners = new Set(input.codeOwnerRequests.map((login) => normaliseLogin(login)));
   const asked = (login: string): boolean => !codeOwners.has(normaliseLogin(login));
   const view = {
@@ -86,18 +108,20 @@ export function composeReading(input: ComposeReadingInput): PrStateReading {
     pending: view.reviewRequests,
     rounds: roundRequests,
     connectors: connectorCommented ? [CODEX_CONNECTOR_LOGIN] : [],
-    reviews: input.reviews,
+    reviews,
+    viewer: input.viewer,
   });
   const completionComments = readCompletionComments({
     comments: input.comments,
     commits: input.commits,
     reviewers: expectedReviewers,
   });
-  const landed = allReviews({ reviews: input.reviews, completionComments }).filter(hasLanded);
+  const landed = allReviews({ reviews, completionComments }).filter(hasLanded);
   return {
     ...view,
     reviewThreads: input.reviewThreads,
-    reviews: input.reviews,
+    reviews,
+    viewer: input.viewer,
     roundRequests,
     completionComments,
     reviewRuns: input.reviewRuns,

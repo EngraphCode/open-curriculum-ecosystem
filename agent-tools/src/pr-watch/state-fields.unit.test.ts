@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseAgentTaskList, parseAgentTaskView } from './agent-task-fields.js';
-import { parseReviewsHarvest, parseStateView } from './state-fields.js';
+import { parseReviewsHarvest } from './review-harvest.js';
+import { parseStateView } from './state-fields.js';
 import { stateViewFixture } from './state-view-fixture.js';
 
 /**
@@ -192,71 +193,110 @@ describe('parseStateView', () => {
   });
 });
 
-/** One GraphQL reviews page carrying the given nodes. */
+/** One GraphQL reviews page carrying the given nodes, read as `a-viewer`. */
 function reviewsPage(nodes: readonly unknown[]): unknown {
-  return { data: { repository: { pullRequest: { reviews: { nodes } } } } };
+  return {
+    data: { viewer: { login: 'a-viewer' }, repository: { pullRequest: { reviews: { nodes } } } },
+  };
+}
+
+/** One review node as the harvest query reads it, with overrides. */
+function reviewNode(overrides: Record<string, unknown> = {}): Record<string, unknown> {
+  return {
+    id: 'PRR_1',
+    author: { __typename: 'Bot', login: 'copilot-pull-request-reviewer' },
+    authorAssociation: 'NONE',
+    state: 'COMMENTED',
+    body: 'Reviewed.',
+    submittedAt: '2026-07-21T12:00:00Z',
+    commit: { oid: 'f'.repeat(40) },
+    comments: { nodes: [] },
+    ...overrides,
+  };
 }
 
 describe('parseReviewsHarvest', () => {
   it.each(['Copilot', 'copilot-pull-request-reviewer[bot]'])(
     'reads a review by Copilot as %s as a review by the one Copilot reviewer',
     (login) => {
-      const [review] = parseReviewsHarvest([
-        reviewsPage([
-          {
-            author: { login },
-            state: 'COMMENTED',
-            body: 'Reviewed.',
-            submittedAt: '2026-07-21T12:00:00Z',
-            commit: { oid: 'f'.repeat(40) },
-          },
-        ]),
+      const { reviews } = parseReviewsHarvest([
+        reviewsPage([reviewNode({ author: { __typename: 'Bot', login } })]),
       ]);
-      expect(review?.author).toBe('copilot-pull-request-reviewer');
+      expect(reviews[0]?.author).toBe('copilot-pull-request-reviewer');
     },
   );
 
   it('flattens all pages and normalises null author/commit/submittedAt', () => {
-    const reviews = parseReviewsHarvest([
+    const { reviews } = parseReviewsHarvest([
+      reviewsPage([reviewNode()]),
       reviewsPage([
-        {
-          author: { login: 'copilot-pull-request-reviewer' },
-          state: 'COMMENTED',
-          body: 'Reviewed.',
-          submittedAt: '2026-07-21T12:00:00Z',
-          commit: { oid: 'f'.repeat(40) },
-        },
-      ]),
-      reviewsPage([
-        {
+        reviewNode({
+          id: 'PRR_2',
           author: null,
-          state: 'COMMENTED',
           body: 'Deleted account review.',
           submittedAt: null,
           commit: null,
-        },
+        }),
       ]),
     ]);
     expect(reviews).toEqual([
       {
+        id: 'PRR_1',
         author: 'copilot-pull-request-reviewer',
+        authorKind: 'bot',
+        association: 'NONE',
         state: 'COMMENTED',
         body: 'Reviewed.',
         submittedAt: '2026-07-21T12:00:00Z',
         commitOid: 'f'.repeat(40),
+        opensThread: false,
       },
       {
+        id: 'PRR_2',
         author: 'unknown',
+        authorKind: 'other',
+        association: 'NONE',
         state: 'COMMENTED',
         body: 'Deleted account review.',
         submittedAt: '',
         commitOid: '',
+        opensThread: false,
       },
     ]);
   });
 
+  it('reads a person by their account type, and any other type as neither person nor bot', () => {
+    const { reviews } = parseReviewsHarvest([
+      reviewsPage([
+        reviewNode({ author: { __typename: 'User', login: 'a-person' } }),
+        reviewNode({ author: { __typename: 'Organization', login: 'an-org' } }),
+      ]),
+    ]);
+    expect(reviews.map((review) => review.authorKind)).toEqual(['person', 'other']);
+  });
+
+  it('reads whether a review opens a thread: a line comment that replies to none', () => {
+    const { reviews } = parseReviewsHarvest([
+      reviewsPage([
+        reviewNode({ comments: { nodes: [{ replyTo: { id: 'PRRC_0' } }] } }),
+        reviewNode({ comments: { nodes: [{ replyTo: { id: 'PRRC_0' } }, { replyTo: null }] } }),
+      ]),
+    ]);
+    expect(reviews.map((review) => review.opensThread)).toEqual([false, true]);
+  });
+
+  it('carries the login the reading runs as', () => {
+    expect(parseReviewsHarvest([reviewsPage([])]).viewer).toBe('a-viewer');
+  });
+
   it('fails loud on an empty page array (a silent zero is the defect)', () => {
     expect(() => parseReviewsHarvest([])).toThrow();
+  });
+
+  it('fails loud on a review node without its account type', () => {
+    expect(() =>
+      parseReviewsHarvest([reviewsPage([reviewNode({ author: { login: 'a-person' } })])]),
+    ).toThrow();
   });
 });
 

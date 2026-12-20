@@ -2,7 +2,8 @@ import { quoteOf, type CompletionCommentReview } from './completion-comments.js'
 import { bindingNote, reviewBinds } from './content-binding.js';
 import { normaliseLogin } from './logins.js';
 import type { BlockingLegVerdict } from './most-blocking-leg.js';
-import type { HarvestedReview, ReviewerLeg } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
+import type { ReviewerLeg } from './reviewer-legs.js';
 import type { PrStateReading } from './state-types.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
 

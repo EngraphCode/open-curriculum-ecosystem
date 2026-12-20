@@ -1,5 +1,5 @@
 import { NO_CONTENT, type ContentLeg } from '../content-binding.js';
-import type { HarvestedReview } from '../reviewer-legs.js';
+import type { HarvestedReview } from '../review-harvest.js';
 import type { RoundRequest } from '../round-requests.js';
 import type { NamedCheck } from '../state-types.js';
 

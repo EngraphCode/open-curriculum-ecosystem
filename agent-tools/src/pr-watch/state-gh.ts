@@ -19,10 +19,12 @@ import {
 import { parseReviewThreadPages } from './review-threads.js';
 import { readReviewConfigurationLeg } from './review-configuration-leg.js';
 import { readReviewRunsLeg } from './review-runs.js';
+import { parseDismissalsHarvest } from './dismissals.js';
 import { parseCodeOwnerRequestsHarvest, parseRequestsHarvest } from './round-requests.js';
 import { composeReading } from './state-compose.js';
 import { parseCommentsHarvest, parseCommitsHarvest } from './state-conversation.js';
-import { parseReviewsHarvest, parseStateView, PR_STATE_VIEW_JSON_FIELDS } from './state-fields.js';
+import { parseReviewsHarvest } from './review-harvest.js';
+import { parseStateView, PR_STATE_VIEW_JSON_FIELDS } from './state-fields.js';
 import type { PrStateReading } from './state-types.js';
 
 /**
@@ -130,11 +132,14 @@ function readHarvests(input: HarvestTarget) {
       label: 'commits',
       parse: parseCommitsHarvest,
     }),
-    requests: readHarvest({
+    ...readHarvest({
       ...input,
       query: REQUESTS_QUERY,
       label: 'review requests',
-      parse: parseRequestsHarvest,
+      parse: (raw) => ({
+        requests: parseRequestsHarvest(raw),
+        dismissals: parseDismissalsHarvest(raw),
+      }),
     }),
     codeOwnerRequests: readHarvest({
       ...input,
@@ -188,12 +193,13 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
       // check seen completed there ends the round asked of its reviewer, so
       // a review posted before the check completed must be in the harvest
       // the legs read, or the round would read ended with nothing bound.
-      const reviews = readReviews({ run, prNumber, repo });
+      const { reviews, viewer } = readReviews({ run, prNumber, repo });
       return composeReading({
         view: confirm,
         ...harvests,
         reviewThreads,
         reviews,
+        viewer,
         reviewRuns,
         // The base branch's configuration, from the view the reading composes from.
         reviewConfiguration: readReviewConfigurationLeg({ run, repo, view: confirm }),

@@ -4,7 +4,6 @@ import { z } from 'zod';
 import { blockingRank, completionInstantOf, latestRunPerCheck } from './check-rollup.js';
 import { classifyCheck, type ChecksSummary } from './index.js';
 import { reviewerLogin } from './logins.js';
-import type { HarvestedReview } from './reviewer-legs.js';
 import type { NamedCheck } from './state-types.js';
 
 /**
@@ -198,53 +197,3 @@ export const authorLogin = z
   .object({ login: z.string() })
   .nullish()
   .transform((value) => value?.login ?? 'unknown');
-
-// One page of the paginated `reviews` connection as `gh api graphql --paginate
-// --slurp` returns it. The FULL harvest is the reviewer-leg source (SKILL item
-// 3); a bounded `reviews(last:N)` read is the recorded wrong shape.
-const reviewsPageSchema = z.object({
-  data: z.object({
-    repository: z.object({
-      pullRequest: z.object({
-        reviews: z.object({
-          nodes: z.array(
-            z.object({
-              author: authorLogin,
-              state: z.string(),
-              body: z.string(),
-              submittedAt: z
-                .string()
-                .nullish()
-                .transform((value) => value ?? ''),
-              commit: z
-                .object({ oid: z.string() })
-                .nullish()
-                .transform((value) => value?.oid ?? ''),
-            }),
-          ),
-        }),
-      }),
-    }),
-  }),
-});
-
-const reviewsPagesSchema = z.array(reviewsPageSchema).min(1);
-
-/**
- * Parse the slurped multi-page `reviews` harvest into {@link HarvestedReview}s.
- *
- * @throws a ZodError when the input is not the expected slurped page-array
- *   shape (never a silent empty — an empty harvest must be a real empty page).
- */
-export function parseReviewsHarvest(raw: unknown): HarvestedReview[] {
-  return reviewsPagesSchema
-    .parse(raw)
-    .flatMap((page) => page.data.repository.pullRequest.reviews.nodes)
-    .map((node) => ({
-      author: reviewerLogin(node.author),
-      state: node.state,
-      body: node.body,
-      commitOid: node.commit,
-      submittedAt: node.submittedAt,
-    }));
-}

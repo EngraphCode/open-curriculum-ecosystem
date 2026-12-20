@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { NO_CONTENT } from './content-binding.js';
-import { computeReviewerLegs, type HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
+import { computeReviewerLegs } from './reviewer-legs.js';
 import type { RoundRequest } from './round-requests.js';
 import { COPILOT, settledReading, TIP } from './state-reading-fixture.js';
 import { computePrVerdict } from './states.js';

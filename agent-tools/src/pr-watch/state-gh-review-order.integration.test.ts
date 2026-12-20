@@ -20,7 +20,11 @@ const REQUESTED_AT = '2026-07-21T12:11:41Z';
 const COMPLETED_AT = '2026-07-21T12:15:36Z';
 
 function connection(name: string, nodes: readonly unknown[]): string {
-  return JSON.stringify([{ data: { repository: { pullRequest: { [name]: { nodes } } } } }]);
+  return JSON.stringify([
+    {
+      data: { viewer: { login: 'the-owner' }, repository: { pullRequest: { [name]: { nodes } } } },
+    },
+  ]);
 }
 
 function copilotCheck(done: boolean): unknown {
@@ -60,7 +64,10 @@ const REQUESTED = connection('timelineItems', [
 
 const REVIEWED = connection('reviews', [
   {
-    author: { login: COPILOT },
+    id: 'PRR_1',
+    author: { __typename: 'Bot', login: COPILOT },
+    authorAssociation: 'NONE',
+    comments: { nodes: [] },
     state: 'COMMENTED',
     body: 'Reviewed 2 of 2 files.',
     submittedAt: COMPLETED_AT,

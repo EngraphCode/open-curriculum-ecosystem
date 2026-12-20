@@ -28,6 +28,7 @@ export function settledReading(overrides: Partial<PrStateReading> = {}): PrState
     checksGreenAt: '2026-08-06T08:00:00Z',
     reviewThreads: { total: 1, unresolved: 0 },
     autoMergeArmed: false,
+    viewer: 'the-owner',
     reviewRequests: [],
     teamRequests: [],
     roundRequests: [],

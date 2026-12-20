@@ -21,6 +21,7 @@ import {
   type NoticeTime,
   type TipCheck,
 } from './request-ends.js';
+import type { HarvestedReview } from './review-harvest.js';
 import { roundAwaiter, type RoundRequest } from './round-requests.js';
 import {
   answers,
@@ -32,17 +33,6 @@ import {
 } from './leg-answers.js';
 import { isScopeDeclaredSkip, isSkipMarker } from './skip-markers.js';
 import { isVendorErrorReview, vendorErrorNote } from './vendor-error-reviews.js';
-
-/** One review from the full paginated harvest (`reviews` connection). */
-export interface HarvestedReview {
-  readonly author: string;
-  /** `APPROVED` | `CHANGES_REQUESTED` | `COMMENTED` | `DISMISSED` | … */
-  readonly state: string;
-  readonly body: string;
-  /** Empty when gh omits the reviewed commit. */
-  readonly commitOid: string;
-  readonly submittedAt: string;
-}
 
 /**
  * One expected reviewer's leg for the current tip. A SKIPPED leg carries its

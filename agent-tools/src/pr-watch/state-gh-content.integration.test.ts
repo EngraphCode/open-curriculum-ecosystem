@@ -36,7 +36,14 @@ const OPEN_VIEW: StateViewSeed = {
 };
 
 function page(connection: string, nodes: readonly unknown[]): string {
-  return JSON.stringify([{ data: { repository: { pullRequest: { [connection]: { nodes } } } } }]);
+  return JSON.stringify([
+    {
+      data: {
+        viewer: { login: 'the-owner' },
+        repository: { pullRequest: { [connection]: { nodes } } },
+      },
+    },
+  ]);
 }
 
 const DIFFS = new Map([
@@ -53,7 +60,9 @@ interface Harvests {
 
 // Each harvest query, by the connection it reads, and the page it is answered with.
 function harvestAnswers(harvests: Harvests): readonly (readonly [string, () => string])[] {
+  // The reviews query reads each review's comments too, so it is matched first.
   return [
+    ['reviews(', () => page('reviews', harvests.reviews)],
     [
       'reviewThreads',
       () =>
@@ -70,7 +79,6 @@ function harvestAnswers(harvests: Harvests): readonly (readonly [string, () => s
     ],
     ['reviewRequests(', () => page('reviewRequests', harvests.pending ?? [])],
     ['timelineItems(', () => page('timelineItems', harvests.requests ?? [])],
-    ['reviews(', () => page('reviews', harvests.reviews)],
   ];
 }
 
@@ -118,7 +126,10 @@ function reading(harvests: Harvests, view: StateViewSeed = OPEN_VIEW) {
 
 describe('readPrStateReading — the content leg', () => {
   const review = {
-    author: { login: COPILOT },
+    id: 'PRR_1',
+    author: { __typename: 'Bot', login: COPILOT },
+    authorAssociation: 'NONE',
+    comments: { nodes: [] },
     state: 'COMMENTED',
     body: 'Reviewed.',
     submittedAt: '2026-07-21T12:00:00Z',

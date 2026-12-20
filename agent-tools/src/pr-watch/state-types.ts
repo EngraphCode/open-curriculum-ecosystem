@@ -3,7 +3,7 @@ import type { CompletionCommentReading } from './completion-comments.js';
 import type { BindingHead } from './content-binding.js';
 import type { CheckBucket, ChecksSummary } from './index.js';
 import type { ReviewThreadsSummary } from './review-threads.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
 import type { RoundRequest } from './round-requests.js';
 
 /**
@@ -107,6 +107,12 @@ export interface PrStateReading extends BindingHead {
   readonly expectedReviewers: readonly string[];
   /** The FULL paginated review harvest — never the latestReviews pointer. */
   readonly reviews: readonly HarvestedReview[];
+  /**
+   * The login the reading runs as: the shared credential seats post under,
+   * whose reviews count as that person's word only by verdict
+   * (`person-word.ts`).
+   */
+  readonly viewer: string;
   /**
    * The second transport of a reviewer's reported result: an expected
    * reviewer's completion comments, each read as a review bound to the one

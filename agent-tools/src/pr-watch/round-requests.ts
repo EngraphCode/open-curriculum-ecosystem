@@ -42,11 +42,25 @@ const requestedReviewerSchema = z
   ])
   .nullable();
 
-const timelineNodeSchema = z.object({
+const requestNodeSchema = z.object({
   __typename: z.enum(['ReviewRequestedEvent', 'ReviewRequestRemovedEvent']),
   createdAt: z.iso.datetime(),
   requestedReviewer: requestedReviewerSchema,
 });
+
+// A dismissal names the review it dismissed (null when that review is gone)
+// and the state it had before.
+const dismissalNodeSchema = z.object({
+  __typename: z.literal('ReviewDismissedEvent'),
+  createdAt: z.iso.datetime(),
+  previousReviewState: z.string(),
+  review: z.object({ id: z.string() }).nullable(),
+});
+
+const timelineNodeSchema = z.discriminatedUnion('__typename', [
+  requestNodeSchema,
+  dismissalNodeSchema,
+]);
 
 // One page of the slurped `timelineItems` harvest; a slurped harvest is never
 // empty (an empty connection is one page with no nodes).
@@ -64,7 +78,19 @@ const requestsPagesSchema = z
   )
   .min(1);
 
-type TimelineNode = z.infer<typeof timelineNodeSchema>;
+type TimelineNode = z.infer<typeof requestNodeSchema>;
+
+/**
+ * The slurped timeline harvest's nodes in the connection's order: request
+ * events, their removals, and dismissals.
+ *
+ * @throws a ZodError when the input is not the expected slurped page-array shape.
+ */
+export function parseTimelineNodes(raw: unknown): z.infer<typeof timelineNodeSchema>[] {
+  return requestsPagesSchema
+    .parse(raw)
+    .flatMap((page) => page.data.repository.pullRequest.timelineItems.nodes);
+}
 
 function roundOf(node: TimelineNode): RoundRequest[] {
   // A round is asked of a bot or a person: each owes the review asked of it.
@@ -90,11 +116,12 @@ function roundOf(node: TimelineNode): RoundRequest[] {
  *   shape: a request missed would let the door merge while its run composes.
  */
 export function parseRequestsHarvest(raw: unknown): RoundRequest[] {
-  const nodes = requestsPagesSchema
-    .parse(raw)
-    .flatMap((page) => page.data.repository.pullRequest.timelineItems.nodes);
+  const nodes = parseTimelineNodes(raw);
   let rounds: RoundRequest[] = [];
   for (const node of nodes) {
+    if (node.__typename === 'ReviewDismissedEvent') {
+      continue;
+    }
     if (node.__typename === 'ReviewRequestedEvent') {
       rounds = [...rounds, ...roundOf(node)];
     } else if (node.__typename === 'ReviewRequestRemovedEvent') {

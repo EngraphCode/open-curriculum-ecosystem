@@ -1,7 +1,7 @@
 import type { CompletionCommentReview } from '../completion-comments.js';
 import type { ContentLeg, PatchId } from '../content-binding.js';
 import { syntheticPatchId } from '../content-fixture.js';
-import type { HarvestedReview } from '../reviewer-legs.js';
+import type { HarvestedReview } from '../review-harvest.js';
 import { COPILOT, OLD_TIP, settledReading, TIP } from '../state-reading-fixture.js';
 import type { PrStateReading, PrVerdict } from '../state-types.js';
 import { computePrVerdict } from '../states.js';

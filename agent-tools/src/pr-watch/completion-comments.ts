@@ -39,7 +39,7 @@ import { sanitiseTerminalLine } from '../core/terminal-output.js';
 import { resolveNamedCommit, type CommitRefusal } from './completion-reports.js';
 import { codeReviewRowQuote, type CodeReviewReport } from './completion-summary.js';
 import { normaliseLogin } from './logins.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
 import { isVendorNotice } from './vendor-notices.js';
 

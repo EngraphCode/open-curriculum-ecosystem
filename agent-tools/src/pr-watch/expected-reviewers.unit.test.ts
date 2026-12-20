@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { expectedReviewersOf, reviewsByOthers } from './expected-reviewers.js';
 import { CODEX_CONNECTOR_LOGIN } from './logins.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
 
 /**
  * The reviewers a pull request shows, over literal inputs: the bots and
@@ -13,7 +13,13 @@ import type { HarvestedReview } from './reviewer-legs.js';
 
 const TIP = 'a'.repeat(40);
 const COPILOT = 'copilot-pull-request-reviewer';
-const NONE = { author: 'app/a-merge-bot', pending: [], rounds: [], connectors: [] };
+const NONE = {
+  author: 'app/a-merge-bot',
+  pending: [],
+  rounds: [],
+  connectors: [],
+  viewer: 'the-owner',
+};
 
 function review(author: string, body: string, state = 'COMMENTED'): HarvestedReview {
   return { author, state, body, commitOid: TIP, submittedAt: '2026-07-21T12:00:00Z' };

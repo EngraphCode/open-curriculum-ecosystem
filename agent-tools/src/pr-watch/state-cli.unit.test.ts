@@ -25,6 +25,7 @@ function reading(overrides: Partial<PrStateReading> = {}): PrStateReading {
     checksGreenAt: null,
     reviewThreads: { total: 0, unresolved: 0 },
     autoMergeArmed: true,
+    viewer: 'the-owner',
     reviewRequests: [],
     teamRequests: [],
     roundRequests: [],

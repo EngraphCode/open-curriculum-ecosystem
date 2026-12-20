@@ -1,7 +1,7 @@
 import { normaliseLogin } from './logins.js';
 import { hasLanded } from './reviewer-legs.js';
 import { isSignedSelfReply } from './signed-self-reply.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
 import type { RoundRequest } from './round-requests.js';
 import { isSkipMarker } from './skip-markers.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
@@ -42,6 +42,8 @@ export interface ExpectedReviewersInput {
   readonly connectors: readonly string[];
   /** The full review harvest. */
   readonly reviews: readonly HarvestedReview[];
+  /** The login the reading runs as: the shared credential (`person-word.ts`). */
+  readonly viewer: string;
 }
 
 /**
