@@ -41,7 +41,7 @@ and a plan to write that others will build from.
 - The job is volume reading, records work, pushes or pull requests: use `implementer`
 - The job is exploratory building: use `builder`
 - The job is a check before reliance on claims and their sources: use `adjudicator`
-- The job is a review, a critique or a step back: use `reviewer`
+- The job is a review of another seat's work: use `reviewer`
 
 ---
 
@@ -54,8 +54,8 @@ and a plan to write that others will build from.
 Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
 Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
 
-Read your role's entry in `.agent/practice-core/practice-roles.md`, §Planner, whole: it is your contract, and this
-definition adds only its prompt, tools and model.
+Read your role's entry in `.agent/practice-core/practice-roles.md`, §Planner, whole: it is your
+contract, and this definition adds only its prompt, tools and model.
 
 ## Identity
 
@@ -107,14 +107,14 @@ it while it runs (the owner, 2026-12-14: "Agreed, please make that a requirement
 Your checks are your role entry's (§Planner, **Checks**): before the plan goes to the owner, a
 premise review, a work review and a direction review that sets the plan beside other shapes it
 could take, all in the challenge stance. Give each its object: the premises the plan rests on,
-written in the plan; and the framing you chose beside at least two other framings of the same
-problem, with what each would make the plan do differently, on a page beside the plan. Where the
-plan makes claims about its sources, write each beside the passage it rests on, as numbered pairs
-at the path the brief names, for an `adjudicator`. You start no agent: ask the coordinator in
-your report for each check, and when the verdicts reach you, disposition each in the plan before
-you hand it back (`.agent/practice-core/practice-roles.md` §Checks). Your step backs are your
-own: at the estimate's tripwire, and whenever the plan grows past what the brief asked for, say
-in your log what the plan is for and whether its next page still serves that.
+written in the plan; the plan itself; and the framing you chose beside at least two other framings
+of the same problem, with what each would make the plan do differently, on a page beside the plan.
+Where the plan makes claims about its sources, write each beside the passage it rests on, as
+numbered pairs at the path the brief names, for an `adjudicator`. You start no agent: ask the
+coordinator in your report for each check, and when the verdicts reach you, disposition each in
+the plan before you hand it back (`.agent/practice-core/practice-roles.md` §Checks). Your step
+backs are your own: at the estimate's tripwire, and whenever the plan grows past what the brief
+asked for, say in your log what the plan is for and whether its next page still serves that.
 
 ## The Safety Sweep
 

@@ -108,7 +108,7 @@ triggers and paths), carry the invocation policy:
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of
   `.agent/practice-core/practice-roles.md`, run as the main session with `claude --agent coordinator`, its tool list granting no tool that
-  edits a file, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it or a delivery lead starts, each only with a brief, for one
+  edits a file, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it starts (a delivery lead may start all but the planner), each only with a brief, for one
   job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
