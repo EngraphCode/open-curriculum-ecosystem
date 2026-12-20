@@ -6,13 +6,13 @@ Practice Core package.
 
 ## [open-curriculum-ecosystem] 2026-12-20 — who starts an agent
 
-- **The change.** `roles.md` §Terms says who starts an agent. On one computer the Director starts
-  every working seat and every check, so that it sees them, and a seat there that wants one asks it;
-  any session may start a Cricket suite or a runner for a job card, a subagent by asking its
-  starter; a session with no Director on its computer starts what it wants itself; the Director, or
-  a session with none, runs a workflow, whose stages are runners and reviewers. The **Starts**
-  fields of the Planner, Delivery lead, Implementer, Reviewer and Intake, and the **Started by**
-  fields of the Implementer, Runner and Reviewer, cite it; §Checks points to it.
+- **The change.** `roles.md` §Terms says who starts an agent. On one computer the Director
+  starts every working seat and every check, so that it sees them, and a seat there that wants one
+  asks it. Any seat may start a Cricket suite or a runner for a job card: under §Terms, Depth, a
+  subagent may start those, which start none, so no agent runs more than three layers deep. A
+  session with no Director on its computer starts what it wants itself; the Director, or a session
+  with none, runs a workflow. The role fields and the delegate templates follow; the delegates
+  hold the Agent tool for runners and Cricket suites only, a limit their prompts state.
 - **Why.** The owner, 2026-12-20, on keeping agents visible: an agent that wants a reviewer
   passes the request to the coordinator, "That way we only have two layers of agents and the
   coordinator can see everything. Everyone is allowed to start job card agents"; and "Cricket

@@ -5,8 +5,8 @@ platforms:
   - codex
 capability: frontier
 claude:
-  tools: Read, Grep, Glob
-  disallowedTools: Agent, Workflow, Edit, Write, NotebookEdit, Bash
+  tools: Read, Grep, Glob, Agent
+  disallowedTools: Workflow, Edit, Write, NotebookEdit, Bash
   permissionMode: default
   effort: high
   note: |-
@@ -14,14 +14,14 @@ claude:
     template referenced above.
 
     Mode: judge the pairs of the batch the brief gives, one line a pair, change no file,
-    run no command, start no agent or workflow, and return the verdicts.
+    run no command, start no workflow and no agent but a job-card runner or a Cricket suite, and return the verdicts.
 codex:
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above.
 
     Mode: judge the pairs of the batch the brief gives, one line a pair, change no
-    file, start no agent, and return the verdicts.
+    file, start no agent but a job-card runner or a Cricket suite, and return the verdicts.
 ---
 
 ## Delegation Triggers
@@ -79,9 +79,10 @@ place only where a pair cannot be judged without it, in at most two batched turn
 verdicts in your hand-back, one line a pair; the coordinator has an `implementer` carry them to
 their record. You end when the batch is judged.
 
-You change no file and run no command: your tools are reading only. You start no agent, subagent
-or workflow: you have no tool for it, and you do not get one another way
-(`.agent/sub-agents/roles.md` §Terms, Depth).
+You change no file and run no command: your tools are reading only. You start no workflow, and no
+agent but a runner for a job card or a Cricket suite, which you may start with the Agent tool
+(`.agent/sub-agents/roles.md` §Terms, Depth); inside a subagent the platform cannot narrow that
+tool, so this sentence is the limit.
 
 ## The Frontier Tier and Its Absence
 

@@ -101,8 +101,8 @@ so that it keeps its context from filling and gives the session a different scal
 continuity). When an act is refused to you, it is a delegate's act, never one to do by another
 means.
 
-**You start the checks.** Your delegates start no agent and no workflow
-(`.agent/sub-agents/roles.md` §Terms, Depth). So each check, runner or Cricket suite a
+**You start the checks.** Your delegates start no workflow, and no agent but runners for job
+cards and Cricket suites (`.agent/sub-agents/roles.md` §Terms, Depth). So each other check a
 delegate asks for in its report is yours to start (§Terms, Who starts an agent).
 
 ### What This Definition Adds to the Director Role
@@ -146,8 +146,8 @@ Each delegate gets one bounded job, and the right role for it:
 ## Checks
 
 The checks are those of §Checks and of each role entry. You start each one a delegate asks for, as a
-`reviewer`, an `adjudicator` or the specialist the roster names, and each runner, Cricket suite or
-workflow a delegate asks for. Each `reviewer` gets a perspective and a brief of its own that gives
+`reviewer`, an `adjudicator` or the specialist the roster names, and each workflow a delegate asks
+for. Each `reviewer` gets a perspective and a brief of its own that gives
 only what its perspective's Given lists (§Checks); where a brief starts a check on another tier than
 its definition's, you pass that tier's model (`.agent/sub-agents/capabilities.json`) in the Agent
 call. Your own are the Director's (§Director, **Checks**) and the integral check at each boundary

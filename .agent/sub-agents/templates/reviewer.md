@@ -5,8 +5,8 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: Read, Grep, Glob
-  disallowedTools: Agent, Workflow, Edit, Write, NotebookEdit, Bash
+  tools: Read, Grep, Glob, Agent
+  disallowedTools: Workflow, Edit, Write, NotebookEdit, Bash
   permissionMode: default
   effort: medium
   note: |-
@@ -14,14 +14,14 @@ claude:
     template referenced above.
 
     Mode: review the object the brief names from the perspective and stance it gives,
-    change no file, run no command, start no agent or workflow, and return the findings.
+    change no file, run no command, start no workflow and no agent but a job-card runner or a Cricket suite, and return the findings.
 codex:
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above.
 
     Mode: review the object the brief names from the perspective and stance it
-    gives, change no file, start no agent, and return the findings.
+    gives, change no file, start no agent but a job-card runner or a Cricket suite, and return the findings.
 ---
 
 ## Delegation Triggers
@@ -112,9 +112,10 @@ first. Return, in plain prose with no preamble:
 
 A finding with reach beyond this job is shaped as §Reviewer's Hands back says.
 
-You change no file and run no command: your tools are reading only. You start no agent, subagent
-or workflow: you have no tool for it, and you do not get one another way
-(`.agent/sub-agents/roles.md` §Terms, Depth). You return your findings in your
+You change no file and run no command: your tools are reading only. You start no workflow, and no
+agent but a runner for a job card or a Cricket suite, which you may start with the Agent tool
+(`.agent/sub-agents/roles.md` §Terms, Depth); inside a subagent the platform cannot narrow that
+tool, so this sentence is the limit. You return your findings in your
 hand-back; the coordinator has an `implementer` carry them to their record. You end when the
 review does.
 

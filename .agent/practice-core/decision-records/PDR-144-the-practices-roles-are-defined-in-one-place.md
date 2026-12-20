@@ -71,9 +71,9 @@ the Director as well.
    channel. A change to a role's contract is made in the file.
 6. **The Director carries out no work and starts its delegates.** The Director coordinates and
    delegates (the owner, 2026-12-19). It starts Implementers and the other working roles, as
-   subagents or sessions, and every review, each for one briefed job. Agents start at most one
-   level deep: a subagent starts no agent (the owner, 2026-12-14), and does no work on the
-   foundational files (PDR-003).
+   subagents or sessions, and every review, each for one briefed job. A subagent starts
+   only runners for job cards and Cricket suites, which start none (the owner, 2026-12-20), and
+   does no work on the foundational files (PDR-003).
 7. **The guard.** A role that starts seats routes each job so that it overlaps no live peer's
    work, judged by coherence surface; an Implementer that finds overlap stops and asks its starter
    before any commit.
