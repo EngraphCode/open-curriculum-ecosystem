@@ -21,6 +21,8 @@ export interface RoundRequest {
   readonly at: string;
   /** True when the request names a person: any landed review of theirs answers it. */
   readonly person?: boolean;
+  /** True when a removal of the same reviewer comes before it in the timeline. */
+  readonly afterRemoval?: boolean;
 }
 
 /** A top-level comment as the comments harvest reads it: who, what, and when. */
@@ -33,7 +35,7 @@ interface TriggerComment {
 // A request names a User, a Bot or a Mannequin by `login`, a Team by `slug`,
 // and a deleted account by null. Any other shape fails the harvest: a request
 // dropped at the boundary would let a review bound by content stand.
-const requestedReviewerSchema = z
+export const requestedReviewerSchema = z
   .discriminatedUnion('__typename', [
     z.object({ __typename: z.literal('User'), login: z.string() }),
     z.object({ __typename: z.literal('Bot'), login: z.string() }),
@@ -118,59 +120,25 @@ function roundOf(node: TimelineNode): RoundRequest[] {
 export function parseRequestsHarvest(raw: unknown): RoundRequest[] {
   const nodes = parseTimelineNodes(raw);
   let rounds: RoundRequest[] = [];
+  const removed = new Set<string>();
   for (const node of nodes) {
     if (node.__typename === 'ReviewDismissedEvent') {
       continue;
     }
     if (node.__typename === 'ReviewRequestedEvent') {
-      rounds = [...rounds, ...roundOf(node)];
+      const asked = roundOf(node).map((request) =>
+        removed.has(normaliseLogin(request.reviewer))
+          ? { ...request, afterRemoval: true }
+          : request,
+      );
+      rounds = [...rounds, ...asked];
     } else if (node.__typename === 'ReviewRequestRemovedEvent') {
       const ended = new Set(roundOf(node).map((removal) => normaliseLogin(removal.reviewer)));
+      ended.forEach((login) => removed.add(login));
       rounds = rounds.filter((request) => !ended.has(normaliseLogin(request.reviewer)));
     }
   }
   return rounds;
-}
-
-const pendingPagesSchema = z
-  .array(
-    z.object({
-      data: z.object({
-        repository: z.object({
-          pullRequest: z.object({
-            reviewRequests: z.object({
-              nodes: z.array(
-                z.object({ asCodeOwner: z.boolean(), requestedReviewer: requestedReviewerSchema }),
-              ),
-            }),
-          }),
-        }),
-      }),
-    }),
-  )
-  .min(1);
-
-/**
- * Parse the slurped multi-page pending-requests harvest into the reviewers
- * GitHub asked because the code-owners file names them: a person or a bot by
- * login, a team by slug. Such a request is not a round, and holds nothing
- * while it is pending; a request a seat makes is one.
- *
- * @throws a ZodError when the input is not the expected slurped page-array
- *   shape: a code-owner mark missed would read GitHub's request as a seat's.
- */
-export function parseCodeOwnerRequestsHarvest(raw: unknown): string[] {
-  return pendingPagesSchema
-    .parse(raw)
-    .flatMap((page) => page.data.repository.pullRequest.reviewRequests.nodes)
-    .filter((node) => node.asCodeOwner)
-    .flatMap((node) => {
-      const named = node.requestedReviewer;
-      if (named === null) {
-        return [];
-      }
-      return [named.__typename === 'Team' ? named.slug : reviewerLogin(named.login)];
-    });
 }
 
 // A mention outside quotation asks a round. A mention on a quoted line, in a

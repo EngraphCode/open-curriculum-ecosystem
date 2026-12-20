@@ -38,6 +38,7 @@ export function settledReading(overrides: Partial<PrStateReading> = {}): PrState
     reviewRequests: [],
     teamRequests: [],
     roundRequests: [],
+    setAsideRequests: [],
     expectedReviewers: [COPILOT],
     reviews: [
       {

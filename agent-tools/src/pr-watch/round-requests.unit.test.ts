@@ -1,14 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CompletionComment } from './completion-comments.js';
+import { parseCodeOwnerRequestsHarvest } from './code-owner-requests.js';
 import { parseDismissalsHarvest } from './dismissals.js';
 import { CODEX_CONNECTOR_LOGIN } from './logins.js';
-import {
-  commentRequests,
-  parseCodeOwnerRequestsHarvest,
-  parseRequestsHarvest,
-  roundAwaiter,
-} from './round-requests.js';
+import { commentRequests, parseRequestsHarvest, roundAwaiter } from './round-requests.js';
 
 /**
  * The rounds asked of each reviewer, read from the pull request's history
@@ -139,7 +135,7 @@ describe('parseRequestsHarvest', () => {
         requested({ __typename: 'Bot', login: COPILOT }, '2026-07-21T11:50:00Z'),
       ]),
     ]);
-    expect(rounds).toEqual([{ reviewer: COPILOT, at: '2026-07-21T11:50:00Z' }]);
+    expect(rounds).toEqual([{ reviewer: COPILOT, at: '2026-07-21T11:50:00Z', afterRemoval: true }]);
   });
 
   it('keeps a request made again in the same second as the removal before it: the timeline order says which came first', () => {
@@ -151,7 +147,7 @@ describe('parseRequestsHarvest', () => {
         requested({ __typename: 'Bot', login: COPILOT }, at),
       ]),
     ]);
-    expect(rounds).toEqual([{ reviewer: COPILOT, at }]);
+    expect(rounds).toEqual([{ reviewer: COPILOT, at, afterRemoval: true }]);
   });
 
   it('parses a request of a team, a mannequin or a deleted account, and asks no round by it', () => {

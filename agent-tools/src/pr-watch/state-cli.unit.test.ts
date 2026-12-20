@@ -29,6 +29,7 @@ function reading(overrides: Partial<PrStateReading> = {}): PrStateReading {
     reviewRequests: [],
     teamRequests: [],
     roundRequests: [],
+    setAsideRequests: [],
     expectedReviewers: ['copilot-pull-request-reviewer'],
     reviews: [],
     completionComments: { reviews: [], refused: [], notices: [] },

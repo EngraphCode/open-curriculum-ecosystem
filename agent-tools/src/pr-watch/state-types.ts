@@ -99,6 +99,8 @@ export interface PrStateReading extends BindingHead {
    * after it.
    */
   readonly roundRequests: readonly RoundRequest[];
+  /** The requests set aside as GitHub's code-owner requests (`code-owner-requests.ts`). */
+  readonly setAsideRequests: readonly RoundRequest[];
   /**
    * The reviewers the pull request shows (`expected-reviewers.ts`): the bots
    * and people a round is asked of and the authors of its real reviews.

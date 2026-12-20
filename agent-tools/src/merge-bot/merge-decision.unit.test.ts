@@ -284,6 +284,7 @@ describe('no merge while a requested review is unfinished', () => {
     const outcome = decideWithReason(reading);
 
     expect(outcome.verdict).toBe('SILENT-WAIT-NO-REVIEWER');
+    expect(computePrVerdict(reading).evidence.join('\n')).toContain('request set aside: the-owner');
     expect(outcome.decision).toEqual({
       kind: 'merge',
       withoutReview: true,
@@ -291,17 +292,17 @@ describe('no merge while a requested review is unfinished', () => {
     });
   });
 
-  it('a review a seat asked of a code owner holds, though GitHub also asked them as code owner', () => {
-    // GitHub's code-owner request is the first request of the owner; the
-    // seat's request after it is a round, and holds until the owner answers.
+  it('a review a seat asked of a code owner, by removing the request and requesting again, holds', () => {
+    // GitHub keeps one pending request per reviewer, marked a code owner's;
+    // a request that follows a removal of the owner is the seat's, a round
+    // that holds until the owner answers.
     const green = settledReading({ author: 'a-person', reviews: [] });
     const reading = composeReading({
       view: { ...green, reviewRequests: ['the-owner'], teamRequests: [] },
       comments: [],
       commits: [SETTLED_HEAD_OID],
       requests: [
-        { reviewer: 'the-owner', at: '2026-08-06T08:01:00Z', person: true },
-        { reviewer: 'the-owner', at: '2026-08-06T08:20:00Z', person: true },
+        { reviewer: 'the-owner', at: '2026-08-06T08:20:00Z', person: true, afterRemoval: true },
       ],
       codeOwnerRequests: ['the-owner'],
       reviewThreads: green.reviewThreads,
