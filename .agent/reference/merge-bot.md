@@ -47,9 +47,21 @@ other merge is of a pull request nobody has reviewed, on the seat's stated
 reason (below). The command
 takes no reviewer list. It reads the reviews from the pull request:
 
-- **A review in progress is waited for.** A running review check holds the
-  checks; a live agent run, or a round asked of a bot reviewer, holds that
-  bot's leg. A pending request of a person is not waited for.
+- **A requested review in progress is waited for.** A running review
+  check holds the checks; a live agent run, or a review requested of a bot
+  or a person and unfinished, holds that reviewer's leg; a review requested
+  of a team holds the round while it is pending. A request GitHub makes
+  because the code-owners file names the reviewer holds nothing; a seat
+  that asks that reviewer removes the request and requests again, and that
+  request holds. A person's word answers their request: an approval, a
+  change request, or a comment review the agent did not write; a thread
+  reply is none. A dismissed review answers its request and stands for no
+  review.
+- **No merge while a change request stands.** A change request holds the
+  merge, as CHANGES-REQUESTED, until its reviewer approves; a bot's or a
+  deleted account's also ends with its dismissal. Only a person who owns,
+  belongs to or collaborates on the repository, a bot or a deleted account
+  holds the merge so.
 - **One review of any commit of the pull request exists.** A reviewer who
   reviewed an earlier commit owes nothing on a later tip until a round is
   asked of them. A skip notice, a vendor's failed-run body and an
@@ -60,30 +72,32 @@ takes no reviewer list. It reads the reviews from the pull request:
   the merging seat makes that judgement. For a change simple enough to need
   none, `merge-bot merge --pr <n> --no-review-reason-file <path>` posts the
   file's text on the pull request as the record and then merges. The reason
-  stands in for the missing review alone. Checks, threads, draft state and a
-  review in progress refuse as before. So does anything that shows a review
-  exists or can have started unseen, and a refusal with a reason given says
-  which: a reviewer who owes a round; a review-run listing not read in
-  full; a review by another account, an empty-bodied approval and a comment
-  on a line among them, though not a notice that no review occurred; and a
-  pull request marked ready, or gone green, within the last quiet window,
-  since an automatic reviewer starts on such an event and shows nothing
-  until it reports. Another account's draft and a comment saying a review
+  stands in for the missing review alone. Red checks, open threads and a
+  draft refuse as they do without it. So does anything that shows a review exists, is
+  requested or is under way, and a refusal with a reason given says which:
+  a reviewer in the set (a review landed, or one requested of a bot or a
+  person and unfinished); a review requested of a team and pending; a
+  review-run listing not read in full; a review run live, a reviewer's
+  review check pending (queued or running) on the tip, or a summary comment
+  whose Code Review row reads running; a review by another account, an
+  empty-bodied approval and a comment on a line among them, though not a
+  notice that no review occurred. With nothing requested and nothing under
+  way it merges. The rule this holds is the merge
+  boundary's first condition, no merge while a requested review is
+  unfinished (the pr-lifecycle skill's review-round state machine, item 5).
+  Another account's draft and a comment saying a review
   is under way cannot be seen and do not hold the merge. An empty file
   refuses, and so does a reason containing an `@`; a reason that cannot be
   posted stops the merge. A review can still arrive between the reading and
   the merge call, as on every merge: the call is pinned to the commit, not
-  to the reviews. Where the repository reviews every pull request
-  automatically at open, the reviewer set is empty only when that review
-  was never asked, and this path is the way out then; once a round is
-  asked, or a connector has commented, the reason no longer applies and a
-  review is requested. Reviews after the
+  to the reviews. Once a review is requested, or a connector has commented,
+  the reason does not apply and the review is waited for. Reviews after the
   first are requested on their value, never by default.
 - **Every review is dealt with.** Every review thread is resolved, and the
   merging seat reads and dispositions a review body's findings before it
   calls the command.
 
-A bot asked for a round that never answers reads `SETTLED-NO-REVIEW`, which
+A bot whose round ended with no review of the tip reads `SETTLED-NO-REVIEW`, which
 refuses, until a round is asked again and answered. `merge-bot merge --help`
 carries the tool's own contract and the verdict names.
 
@@ -379,12 +393,12 @@ request's timeline. Where no review was ever asked of a simple change,
 `--no-review-reason-file` merges it without one. Read the timeline
 after any request: silence from the
 request call is not a registered request. The request, once registered, is
-what the settlement reads as the round in flight: it is visible only on
-the GraphQL `reviewRequests` connection (gh's `pr view --json
-reviewRequests` and the REST endpoint omit Bot requests), which is why
-`pr state` reads requests there and why an expected reviewer with an
-outstanding request reads `WAITING-REVIEW-RUN-LIVE` until the review lands
-or the checks-green timeout arm ends the leg.
+what the settlement reads as the round in flight: GitHub's pending-request
+lists never show a Bot request, so `pr state` reads the request from the
+pull request's history, and an expected reviewer with an outstanding
+request reads `WAITING-REVIEW-REQUESTED` until the request ends: the
+review lands, the vendor posts its notice, or the reviewer's review check
+on the tip completes after the request.
 
 **At most one review request per settlement push, and only for a stated reason.** A review round is spent by a
 request, and on a repository without an on-push review ruleset every

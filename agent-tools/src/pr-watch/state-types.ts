@@ -3,7 +3,7 @@ import type { CompletionCommentReading } from './completion-comments.js';
 import type { BindingHead } from './content-binding.js';
 import type { CheckBucket, ChecksSummary } from './index.js';
 import type { ReviewThreadsSummary } from './review-threads.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import type { HarvestedReview } from './review-harvest.js';
 import type { RoundRequest } from './round-requests.js';
 
 /**
@@ -16,6 +16,14 @@ import type { RoundRequest } from './round-requests.js';
 export interface NamedCheck {
   readonly name: string;
   readonly bucket: CheckBucket;
+  /**
+   * When the check run completed: null while it is queued or running, for a
+   * status context, which carries no completion time, and for a time that is
+   * the zero time or cannot be parsed. A reviewer's own review check
+   * completing after a round asked of it ends that round
+   * (`request-ends.ts`); the check is live while its bucket is `pending`.
+   */
+  readonly completedAt: string | null;
 }
 
 /** One `gh agent-task` review run scoped to the PR; `completedAt` null = in flight. */
@@ -37,7 +45,7 @@ export type ReviewRunsLeg =
       /**
        * True when a run may have gone unobserved: the vendor list filled its
        * window (older runs unobserved), or a LIVE run's view could not be
-       * read. Run-ABSENCE conclusions (deadness) are then unsupported; run
+       * read. That no review is running cannot then be concluded; run
        * PRESENCE (mapped live runs) remains evidence.
        */
       readonly truncated?: boolean;
@@ -77,31 +85,44 @@ export interface PrStateReading extends BindingHead {
   readonly checksGreenAt: string | null;
   readonly reviewThreads: ReviewThreadsSummary;
   readonly autoMergeArmed: boolean;
-  /** Bot logins with an outstanding review request; a request of a person or a team is not waited for. */
+  /** Bot and person logins with an outstanding review request. */
   readonly reviewRequests: readonly string[];
   /**
-   * Every round asked of a reviewer, and when: the review-request and
-   * ready-for-review events and the `@codex review` comments
+   * The teams with an outstanding review request, by slug. A team names no
+   * one, so it is no reviewer leg; its request still holds the round.
+   */
+  readonly teamRequests: readonly string[];
+  /**
+   * Every round asked of a reviewer, and when: the review-request events
+   * and the `@codex review` comments
    * (`round-requests.ts`). A review bound by content waits for a round asked
    * after it.
    */
   readonly roundRequests: readonly RoundRequest[];
+  /** The requests set aside as GitHub's code-owner requests (`code-owner-requests.ts`). */
+  readonly setAsideRequests: readonly RoundRequest[];
   /**
    * The reviewers the pull request shows (`expected-reviewers.ts`): the bots
-   * a round is asked of and the authors of its real reviews. Empty when
-   * nobody has reviewed and no bot is reviewing.
+   * and people a round is asked of and the authors of its real reviews.
+   * Empty when nobody has reviewed and nobody is asked to review.
    */
   readonly expectedReviewers: readonly string[];
   /** The FULL paginated review harvest — never the latestReviews pointer. */
   readonly reviews: readonly HarvestedReview[];
   /**
+   * The login the reading runs as: the shared credential seats post under,
+   * whose reviews count as that person's word only by verdict
+   * (`person-word.ts`).
+   */
+  readonly viewer: string;
+  /**
    * The second transport of a reviewer's reported result: an expected
    * reviewer's completion comments, each read as a review bound to the one
    * commit it names (a failed run's as an error review) or refused by name,
    * and the vendor's notices about its own service, which the evidence
-   * prints (`completion-comments.ts`). The legs read both transports; a
-   * refusal is quoted in the verdict when that reviewer's leg is OWED or
-   * timed out.
+   * prints (`completion-comments.ts`). The legs read both transports, and
+   * a notice ends a round asked of its author before it; a refusal is
+   * quoted in the verdict when that reviewer's leg is OWED or unanswered.
    */
   readonly completionComments: CompletionCommentReading;
   readonly reviewRuns: ReviewRunsLeg;
@@ -118,15 +139,14 @@ export interface PrStateReading extends BindingHead {
 /** The closed verdict set. Adding a state is a reviewed contract change. */
 export const PR_VERDICT_STATES = [
   'SETTLE-READY',
-  'SETTLING-QUIET-WINDOW',
   'DRAFT',
   'WAITING-REVIEW-RUN-LIVE',
+  'WAITING-REVIEW-REQUESTED',
   'SILENT-WAIT-NO-REVIEWER',
-  'SILENT-WAIT-RUN-DEAD',
-  'SILENT-WAIT-RUNS-UNREADABLE',
   'CHECKS-RUNNING',
   'CHECKS-RED',
   'THREADS-OPEN',
+  'CHANGES-REQUESTED',
   'BEHIND-BASE',
   'ARMED-BEHIND-RED',
   'QUOTA-SKIPPED',

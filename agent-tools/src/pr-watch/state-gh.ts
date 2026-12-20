@@ -12,16 +12,20 @@ import {
   COMMENTS_QUERY,
   COMMITS_QUERY,
   harvestArgs,
+  PENDING_REQUESTS_QUERY,
   REQUESTS_QUERY,
   REVIEWS_QUERY,
 } from './harvests.js';
 import { parseReviewThreadPages } from './review-threads.js';
 import { readReviewConfigurationLeg } from './review-configuration-leg.js';
 import { readReviewRunsLeg } from './review-runs.js';
+import { parseDismissalsHarvest } from './dismissals.js';
+import { parseCodeOwnerRequestsHarvest } from './code-owner-requests.js';
 import { parseRequestsHarvest } from './round-requests.js';
 import { composeReading } from './state-compose.js';
 import { parseCommentsHarvest, parseCommitsHarvest } from './state-conversation.js';
-import { parseReviewsHarvest, parseStateView, PR_STATE_VIEW_JSON_FIELDS } from './state-fields.js';
+import { parseReviewsHarvest } from './review-harvest.js';
+import { parseStateView, PR_STATE_VIEW_JSON_FIELDS } from './state-fields.js';
 import type { PrStateReading } from './state-types.js';
 
 /**
@@ -97,19 +101,26 @@ function readHarvest<Parsed>(input: {
   }
 }
 
-// The four full-history harvests the reading composes from.
-function readHarvests(input: {
+interface HarvestTarget {
   readonly run: GhCommandExecutor;
   readonly prNumber: string;
   readonly repo: string | undefined;
-}) {
+}
+
+// The full review harvest, read after the view the reading composes from
+// (`readPrStateReading`).
+function readReviews(input: HarvestTarget) {
+  return readHarvest({
+    ...input,
+    query: REVIEWS_QUERY,
+    label: 'reviews',
+    parse: parseReviewsHarvest,
+  });
+}
+
+// The other full-history harvests the reading composes from.
+function readHarvests(input: HarvestTarget) {
   return {
-    reviews: readHarvest({
-      ...input,
-      query: REVIEWS_QUERY,
-      label: 'reviews',
-      parse: parseReviewsHarvest,
-    }),
     comments: readHarvest({
       ...input,
       query: COMMENTS_QUERY,
@@ -122,11 +133,20 @@ function readHarvests(input: {
       label: 'commits',
       parse: parseCommitsHarvest,
     }),
-    requests: readHarvest({
+    ...readHarvest({
       ...input,
       query: REQUESTS_QUERY,
       label: 'review requests',
-      parse: parseRequestsHarvest,
+      parse: (raw) => ({
+        requests: parseRequestsHarvest(raw),
+        dismissals: parseDismissalsHarvest(raw),
+      }),
+    }),
+    codeOwnerRequests: readHarvest({
+      ...input,
+      query: PENDING_REQUESTS_QUERY,
+      label: 'pending review requests',
+      parse: parseCodeOwnerRequestsHarvest,
     }),
   };
 }
@@ -164,19 +184,23 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
         'api graphql reviewThreads',
       ),
     );
-    const { reviews, comments, commits, requests } = readHarvests({ run, prNumber, repo });
+    const harvests = readHarvests({ run, prNumber, repo });
     const reviewRuns = readReviewRunsLeg({ run, prNumber: number, prUrl: view.url });
     // The confirm read closes the race window; on a match it is also the
     // freshest same-tip snapshot, so the reading composes from it.
     const confirm = readMergeabilityComputedView({ run, viewArgs, prNumber });
     if (confirm.headRefOid === view.headRefOid) {
+      // Read after the view whose check rollup the reading carries: a review
+      // check seen completed there ends the round asked of its reviewer, so
+      // a review posted before the check completed must be in the harvest
+      // the legs read, or the round would read ended with nothing bound.
+      const { reviews, viewer } = readReviews({ run, prNumber, repo });
       return composeReading({
         view: confirm,
-        comments,
-        commits,
-        requests,
+        ...harvests,
         reviewThreads,
         reviews,
+        viewer,
         reviewRuns,
         // The base branch's configuration, from the view the reading composes from.
         reviewConfiguration: readReviewConfigurationLeg({ run, repo, view: confirm }),

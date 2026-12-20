@@ -1,3 +1,4 @@
+import { setAsideLine } from './code-owner-requests.js';
 import { reviewConfigurationEvidence } from './review-configuration.js';
 import { runsEvidence } from './run-evidence.js';
 import type { PrStateReading } from './state-types.js';
@@ -11,10 +12,14 @@ import type { PrStateReading } from './state-types.js';
  * @packageDocumentation
  */
 
-/** The configuration and the run surface, on every reviewer-leg verdict. */
+/** The requests set aside, the configuration and the run surface, on every reviewer-leg verdict. */
 export function readingEvidence(reading: PrStateReading): string[] {
-  return [reviewConfigurationEvidence(reading.reviewConfiguration), ...runsEvidence(reading)];
+  return [
+    ...reading.setAsideRequests.map(setAsideLine),
+    reviewConfigurationEvidence(reading.reviewConfiguration),
+    ...runsEvidence(reading),
+  ];
 }
 
 /** The first line of a SETTLE-READY verdict. */
-export const SETTLED_LEAD = 'every expected reviewer leg settled; quiet window elapsed';
+export const SETTLED_LEAD = 'every expected reviewer leg settled; no requested review unfinished';

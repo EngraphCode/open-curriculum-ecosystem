@@ -47,42 +47,52 @@ other merge is of a pull request nobody has reviewed, on the seat's stated
 reason (below). The command
 takes no reviewer list. It reads the reviews from the pull request:
 
-- **A review in progress is waited for.** A running review check holds the
-  checks; a live agent run, or a round asked of a bot reviewer, holds that
-  bot's leg. A pending request of a person is not waited for.
+- **No merge while a requested review is unfinished** (the merge
+  boundary's first condition, item 5 of the pr-lifecycle skill's
+  [review-round state machine](../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)).
+  A running review check holds the checks; a live agent run, or a review
+  requested of a bot or a person and unfinished, holds that reviewer's leg;
+  a review requested of a team holds the round while it is pending. A
+  request GitHub makes because the code-owners file names the reviewer
+  holds nothing; a seat that asks that reviewer removes the request and
+  requests again, and that request holds. A person's word answers their
+  request: an approval, a change request, or a comment review the agent
+  did not write; a thread reply is none. A dismissed review answers its
+  request and stands for no review.
+- **No merge while a change request stands.** A change request holds the
+  merge, as CHANGES-REQUESTED, until its reviewer approves; a bot's or a
+  deleted account's also ends with its dismissal. Only a person who owns,
+  belongs to or collaborates on the repository, a bot or a deleted account
+  holds the merge so.
 - **One review of any commit of the pull request exists.** A reviewer who
   reviewed an earlier commit owes nothing on a later tip until a round is
   asked of them. A skip notice, a vendor's failed-run body and an
   empty-bodied review (the API creates one per thread reply, so a pull
   request whose author dispositioned findings carries its own) are not
-  reviews, and none anchors the quiet window. With no review the verdict is
+  reviews. With no review the verdict is
   `SILENT-WAIT-NO-REVIEWER` and the command refuses.
 - **A review is owed where the change's complexity justifies one.** The
   merging seat makes that judgement. For a change simple enough to need no
   review it passes `--no-review-reason-file <path>`: the command posts the
   file's text on the pull request as the record, then merges. The reason
-  stands in for the missing review alone. Red checks, open threads, a draft
-  or a review in progress refuse as they do without it. So does anything
-  that shows a review exists or can have started unseen, and a refusal with
-  a reason given says which: a reviewer who owes a round; a review-run
-  listing that could not be read in full; a review by another account,
-  among them the kinds the reviewer set leaves out (an approval or a change
-  request with an empty body, a comment on a line), though not a notice
-  that no review occurred; and a pull request marked ready, or whose checks
-  went green, within the last quiet window, because an automatic reviewer
-  starts on such an event and the pull request shows nothing of it until it
-  reports. Two things the command cannot see do not hold the merge: another
+  stands in for the missing review alone. Red checks, open threads and a
+  draft refuse as they do without it. So does anything that shows a review
+  exists, is requested or is under way, and a refusal with a reason given
+  says which: a reviewer in the set (a review landed, or one requested of a
+  bot or a person and unfinished); a review requested of a team and
+  pending; a review-run listing that could not be read in full; a review
+  run live, a reviewer's review check pending (queued or running) on the
+  tip, or a summary comment whose Code Review row reads running; a review by another account, among them the kinds the reviewer
+  set leaves out (an approval or a change request with an empty body, a
+  comment on a line), though not a notice that no review occurred. With
+  nothing requested and nothing under way it merges. Two things the command cannot see do not hold the merge: another
   account's draft, which GitHub shows to its author alone, and a comment
   that says a review is under way. An empty file refuses, and so does a reason
   containing an `@`, which would notify a person or ask a review bot for a
   round; a reason that cannot be posted stops the merge. The record says
-  the pull request has not been reviewed; a pending request of a person
-  does not hold it, as for every merge. A review can still arrive between
+  the pull request has not been reviewed. A review can still arrive between
   the reading and the merge call, as on every merge by the command: the
-  call is pinned to the commit, not to the reviews. Where a repository
-  reviews every pull request automatically when it opens, the reviewer set
-  is empty only when that review was never asked, and this path is the way
-  out when it does not come.
+  call is pinned to the commit, not to the reviews.
 - **Every review is dealt with.** Every review thread is resolved, and the
   merging seat reads and dispositions a review body's findings before it
   calls the command.
@@ -104,7 +114,7 @@ review, which satisfies no leg and is counted in the leg's detail. The
 connector's usage-limits comment is a vendor notice the evidence prints;
 neither is a refusal.
 
-A bot asked for a round that never answers reads `SETTLED-NO-REVIEW`, which
+A bot whose round ended with no review of the tip reads `SETTLED-NO-REVIEW`, which
 refuses, until a round is asked again and answered. `merge-bot merge --help`
 carries the tool's own contract and the verdict names.
 
@@ -115,7 +125,7 @@ NOT apply ruleset bypass grants — yet the bot's code-owner-gate bypass IS
 honoured at the REST layer. So at genuinely-settled the command merges via
 `PUT /repos/{owner}/{repo}/pulls/{n}/merge` (merge-commit method, never
 squash), recomputing the whole settlement verdict — checks, threads,
-per-reviewer legs, quiet window — inside the same invocation, because a
+per-reviewer legs, requested reviews — inside the same invocation, because a
 bot review can land in the seconds between (caught twice in forty
 minutes, #570/#574).
 

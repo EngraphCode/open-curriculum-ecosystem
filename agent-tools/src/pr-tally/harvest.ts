@@ -90,7 +90,7 @@ type RecordedHarvestShape = z.infer<typeof recordedHarvestSchema>;
 /** One comment on a review thread, its author flattened to a login (`''` when GitHub omits it). */
 interface HarvestedThreadComment {
   readonly databaseId: number;
-  /** The id of the review record GitHub created for this comment; a signed reply's review is excluded from anchoring. */
+  /** The id of the review record GitHub created for this comment, which ties the thread to its review. */
   readonly reviewId: string | null;
   readonly author: string;
   readonly createdAt: string;
