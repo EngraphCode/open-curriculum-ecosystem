@@ -132,9 +132,9 @@ intervention trains the next seat to stage one.
   form a surviving escalation takes when it does reach the owner.
 - [`owner-attention-at-action-moments.md`](owner-attention-at-action-moments.md)
   — owner attention is spent at sanction moments, not session mechanics.
-- PDR-117 (Director/Implementer roles) — owns the single-owner-interface
-  contract; PDR-117 is the doctrine home for the upward-escalation clause
-  encoding this rule.
+- [`practice-roles.md`](../practice-core/practice-roles.md) — the roles,
+  the single owner-interface and its §Routing, whose upward clause this
+  rule encodes.
 
 ## A Routing Contract to a Quiet Director Gets One Ping After One Cadence
 
