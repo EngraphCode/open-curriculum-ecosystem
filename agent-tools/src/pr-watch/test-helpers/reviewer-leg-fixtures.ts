@@ -31,10 +31,12 @@ export const base: {
   roundRequests: readonly RoundRequest[];
   namedChecks: readonly NamedCheck[];
   notices: readonly { author: string; reportedAt: string }[];
+  viewer: string;
 } = {
   headRefOid: TIP,
   content: NO_CONTENT,
   roundRequests: [],
   namedChecks: [],
   notices: [],
+  viewer: 'the-owner',
 };

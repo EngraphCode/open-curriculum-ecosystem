@@ -1,4 +1,5 @@
 import { normaliseLogin } from './logins.js';
+import { isPersonsWord } from './person-word.js';
 import { hasLanded } from './reviewer-legs.js';
 import { isSignedSelfReply } from './signed-self-reply.js';
 import type { HarvestedReview } from './review-harvest.js';
@@ -55,15 +56,9 @@ export interface ExpectedReviewersInput {
  */
 export function expectedReviewersOf(input: ExpectedReviewersInput): string[] {
   const asked = input.rounds.map((round) => round.reviewer);
-  // The agent's own signed disposition replies (shared-credential reviews),
-  // the EMPTY-bodied review a thread reply creates under the replier's
-  // identity, unsubmitted drafts and deleted-account 'unknown' authors are
-  // not reviews; nor is a skip notice or a vendor's failed-run body, which
-  // says that no review occurred.
+  // Deleted-account 'unknown' authors are no reviewers.
   const authors = input.reviews
-    .filter((review) => hasLanded(review) && !isSignedSelfReply(review.body))
-    .filter((review) => review.body.trim() !== '')
-    .filter((review) => !isSkipMarker(review.body) && !isVendorErrorReview(review.body))
+    .filter((review) => saysAReviewOccurred(review, input.viewer))
     .map((review) => review.author)
     .filter((author) => author !== 'unknown')
     // A review is by someone other than the author: what the author writes
@@ -78,6 +73,22 @@ export function expectedReviewersOf(input: ExpectedReviewersInput): string[] {
     seen.add(key);
     return true;
   });
+}
+
+// A person's review says so when it is their word (`person-word.ts`); any
+// other review when it has landed with a body that is neither the agent's
+// signed reply, a skip notice nor a vendor's failed-run notice.
+function saysAReviewOccurred(review: HarvestedReview, viewer: string): boolean {
+  if (review.authorKind === 'person') {
+    return isPersonsWord(review, viewer);
+  }
+  return (
+    hasLanded(review) &&
+    !isSignedSelfReply(review.body) &&
+    review.body.trim() !== '' &&
+    !isSkipMarker(review.body) &&
+    !isVendorErrorReview(review.body)
+  );
 }
 
 /**

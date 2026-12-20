@@ -95,6 +95,7 @@ function legsAsked(roundRequests: readonly RoundRequest[]) {
   return computeReviewerLegs({
     headRefOid: HEAD,
     content: NO_CONTENT,
+    viewer: 'the-owner',
     expectedReviewers: [CODEX],
     reviews: reading.reviews,
     reviewRequests: [],

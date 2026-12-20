@@ -142,6 +142,7 @@ export function reviewerLegVerdict(reading: PrStateReading): PrVerdict {
     roundRequests: reading.roundRequests,
     namedChecks: reading.namedChecks,
     notices: reading.completionComments.notices,
+    viewer: reading.viewer,
   });
   const blocking = mostBlockingLeg({ legs, liveRunReviewers: liveRunReviewers(reading) });
   // An expected reviewer's comment that fails a precondition, on a leg the

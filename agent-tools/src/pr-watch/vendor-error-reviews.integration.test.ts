@@ -35,6 +35,7 @@ function legsOver(
   return computeReviewerLegs({
     headRefOid: TIP,
     content: NO_CONTENT,
+    viewer: 'the-owner',
     roundRequests,
     expectedReviewers: [COPILOT],
     reviews,

@@ -120,6 +120,7 @@ describe('readPrStateReading — a review and its check completing together', ()
       roundRequests: reading.roundRequests,
       namedChecks: reading.namedChecks,
       notices: reading.completionComments.notices,
+      viewer: reading.viewer,
     });
     expect(legs.map((leg) => `${leg.reviewer}:${leg.state}`)).toEqual([`${COPILOT}:SATISFIED`]);
   });

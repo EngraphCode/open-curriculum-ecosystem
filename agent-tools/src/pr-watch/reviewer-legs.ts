@@ -66,6 +66,8 @@ export interface ComputeReviewerLegsInput extends BindingHead {
   readonly namedChecks: readonly TipCheck[];
   /** The vendors' notices about their own service: a notice ends a round asked of its author before it. */
   readonly notices: readonly NoticeTime[];
+  /** The login the reading runs as: the shared credential (`person-word.ts`). */
+  readonly viewer: string;
 }
 
 // A PENDING (draft, unsubmitted) review has not landed: it must neither
@@ -108,7 +110,7 @@ function unowedOnLaterTip(
       (review) =>
         normaliseLogin(review.author) === normaliseLogin(reviewer) &&
         hasLanded(review) &&
-        serves(kind, review) &&
+        serves({ kind, viewer: input.viewer }, review) &&
         !isVendorErrorReview(review.body) &&
         review.commitOid !== '',
     )
@@ -146,7 +148,7 @@ function legFor(input: ComputeReviewerLegsInput, reviewer: string): ReviewerLeg 
   );
   const leg: LegReading = {
     reviewer,
-    kind: legKind(reviewer, input.roundRequests),
+    kind: legKind(reviewer, { requests: input.roundRequests, reviews: input.reviews }),
     awaits: roundAwaiter(reviewer, input.reviewRequests, input.roundRequests),
   };
   if (leg.kind === 'person' && changeRequestStands(own)) {
@@ -161,7 +163,9 @@ function legFor(input: ComputeReviewerLegsInput, reviewer: string): ReviewerLeg 
   const empties = leg.kind === 'bot' ? emptyBodyNote(tipBound) : '';
   const note = empties + vendorErrorNote(tipBound.map((review) => review.body));
   const reviewed = tipBound.filter((review) => !isVendorErrorReview(review.body));
-  const substantive = reviewed.filter((review) => serves(leg.kind, review));
+  const substantive = reviewed.filter((review) =>
+    serves({ kind: leg.kind, viewer: input.viewer }, review),
+  );
   if (substantive.length > 0) {
     const detail = `substantive review binds current tip${bindingNote(substantive, input)}${note}`;
     return { reviewer, state: 'SATISFIED', detail };
@@ -197,7 +201,7 @@ function unservedLeg(unserved: {
   const { input, leg, reviewed, own, note } = unserved;
   const { reviewer, kind, awaits } = leg;
   const unbound = unboundNote(own.filter(hasBody), input, awaits);
-  const answered = own.filter((review) => answers(kind, review));
+  const answered = own.filter((review) => answers({ kind, viewer: input.viewer }, review));
   const unfinished = unfinishedRequest({ ...input, reviewer, answers: answered });
   if (unfinished !== undefined) {
     const detail = `no substantive review binds the current tip; ${requestNote(reviewer, unfinished)}`;

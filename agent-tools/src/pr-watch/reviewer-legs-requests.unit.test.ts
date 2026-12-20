@@ -67,6 +67,67 @@ describe('computeReviewerLegs — a review requested of a person', () => {
     expect(leg?.state).toBe('SATISFIED');
   });
 
+  it('a review of line comments that open a thread ends the request and satisfies the leg', () => {
+    const leg = personLeg([
+      review({ author: PERSON, body: '', opensThread: true, submittedAt: LATER }),
+    ]);
+    expect(leg?.state).toBe('SATISFIED');
+  });
+
+  it('under the shared credential an unsigned comment is no answer: the leg stays OWED', () => {
+    const leg = computeReviewerLegs({
+      ...base,
+      viewer: PERSON,
+      expectedReviewers: [PERSON],
+      reviews: [review({ author: PERSON, body: 'Done.', opensThread: true, submittedAt: LATER })],
+      reviewRequests: [],
+      roundRequests: [{ reviewer: PERSON, at: ASKED, person: true }],
+    })[0];
+    expect(leg?.state).toBe('OWED');
+  });
+
+  it('under the shared credential an approval is that person’s answer', () => {
+    const leg = computeReviewerLegs({
+      ...base,
+      viewer: PERSON,
+      expectedReviewers: [PERSON],
+      reviews: [review({ author: PERSON, state: 'APPROVED', body: '', submittedAt: LATER })],
+      reviewRequests: [],
+      roundRequests: [{ reviewer: PERSON, at: ASKED, person: true }],
+    })[0];
+    expect(leg?.state).toBe('SATISFIED');
+  });
+
+  it('a person never asked is read as a person by their account: an empty approval satisfies', () => {
+    const leg = computeReviewerLegs({
+      ...base,
+      expectedReviewers: [PERSON],
+      reviews: [
+        review({
+          author: PERSON,
+          authorKind: 'person',
+          state: 'APPROVED',
+          body: '',
+          submittedAt: LATER,
+        }),
+      ],
+      reviewRequests: [],
+      roundRequests: [],
+    })[0];
+    expect(leg?.state).toBe('SATISFIED');
+  });
+
+  it('a review by an account that is neither person nor bot serves no leg', () => {
+    const leg = computeReviewerLegs({
+      ...base,
+      expectedReviewers: ['an-org'],
+      reviews: [review({ author: 'an-org', authorKind: 'other', body: 'Reviewed.' })],
+      reviewRequests: [],
+      roundRequests: [],
+    })[0];
+    expect(leg?.state).toBe('SKIPPED');
+  });
+
   it('a PENDING review of theirs has not landed: the leg stays OWED', () => {
     const leg = personLeg([
       review({ author: PERSON, state: 'PENDING', body: '', submittedAt: LATER }),

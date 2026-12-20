@@ -206,3 +206,23 @@ describe('reviewsByOthers', () => {
     expect(reviewsByOthers(NONE.author, [notOne])).toEqual([]);
   });
 });
+
+function person(overrides: Partial<HarvestedReview>): HarvestedReview {
+  return { ...review('a-person', ''), authorKind: 'person', ...overrides };
+}
+
+describe('expectedReviewersOf — a person’s word puts them in the set', () => {
+  it.each([
+    ['an approval with no body', person({ state: 'APPROVED' }), ['a-person']],
+    ['a change request with no body', person({ state: 'CHANGES_REQUESTED' }), ['a-person']],
+    ['line comments that open a thread', person({ opensThread: true }), ['a-person']],
+    ['a thread reply', person({}), []],
+    [
+      'an unsigned comment under the shared credential',
+      person({ author: 'the-owner', body: 'Done.' }),
+      [],
+    ],
+  ])('%s', (_name, given, expected) => {
+    expect(expectedReviewersOf({ ...NONE, reviews: [given] })).toEqual(expected);
+  });
+});
