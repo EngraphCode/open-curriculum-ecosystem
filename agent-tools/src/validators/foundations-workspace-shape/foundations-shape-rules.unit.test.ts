@@ -241,6 +241,20 @@ describe('checkShape, the interface', () => {
     },
   );
 
+  it('passes an element whose only test is an integration test', () => {
+    expect(check('lower/a/index.ts', 'lower/a/index.integration.test.ts')).toStrictEqual([]);
+  });
+
+  it.each(['index.test.ts', 'index.e2e.test.ts'])(
+    'refuses an element whose only test, %s, the test configuration does not run',
+    (test) => {
+      expect(refused('lower/a/index.ts', `lower/a/${test}`)).toStrictEqual([
+        `./lower/a/${test} ${INTERFACE}: is a test the test configuration does not run.`,
+        `./lower/a ${INTERFACE}: holds no test file.`,
+      ]);
+    },
+  );
+
   it.each(['index.mts', 'index.cts', 'index.tsx', 'index.d.ts'])(
     'refuses a second index file, %s',
     (file) => {
@@ -252,7 +266,7 @@ describe('checkShape, the interface', () => {
           rule: INTERFACE,
           path: 'packages/foundations/lower/a',
           what: 'holds a second index file.',
-          cure: 'Every element and every part has exactly one interface file, index.ts, and beside it a test file, whose name ends .test.ts.',
+          cure: 'Every element and every part has exactly one interface file, index.ts, and beside it a test file, whose name ends .unit.test.ts or .integration.test.ts.',
         },
       ]);
     },
@@ -307,6 +321,23 @@ describe('checkShape, the interface', () => {
     const entries = tracked(...files.map((file) => `${folder}/${file}`));
     expect(checkShape(LAYERS, limits, entries)).toStrictEqual([]);
   });
+});
+
+describe('checkShape, a test the configuration does not run', () => {
+  it.each(['a.test.ts', 'a.e2e.test.ts', 'p/a.test.ts'])(
+    'refuses %s beside an element and its test',
+    (file) => {
+      const paths = tracked(...unit('lower/a'), ...unit('lower/a/p'), `lower/a/${file}`);
+      expect(checkShape(LAYERS, THE_LIMITS, paths)).toStrictEqual([
+        {
+          rule: INTERFACE,
+          path: `packages/foundations/lower/a/${file}`,
+          what: 'is a test the test configuration does not run.',
+          cure: 'Name a test so that it ends .unit.test.ts or .integration.test.ts.',
+        },
+      ]);
+    },
+  );
 });
 
 describe('checkShape, JavaScript', () => {

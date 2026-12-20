@@ -14,6 +14,7 @@ import { type TrackedEntry } from '../../core/tracked-entries.js';
 import { type Finding } from './foundations-findings.js';
 import { checkLimits, type FolderLimits, type Standing } from './foundations-folder-limits.js';
 import {
+  ANY_TEST_FILE,
   holdsElements,
   INTERFACE_FILE,
   nameOf,
@@ -69,6 +70,7 @@ function checkPackageShape(
   const placed = placeFolders(folders, folder.path, isTop);
   return [
     ...placed.map((each) => each.folder).flatMap(javaScriptIn),
+    ...placed.map((each) => each.folder).flatMap(unrunTestsIn),
     ...placed.flatMap(checkName),
     ...placed.flatMap(checkPlacedFolder),
     ...placed.flatMap((each) => elementsBesideADivisionIn(each, placed)),
@@ -96,6 +98,18 @@ function javaScriptIn({ path, files }: Folder): readonly Finding[] {
       path: `${path}/${file}`,
       what: 'is JavaScript, which no type check and no interface holds.',
       cure: 'Write it in TypeScript.',
+    }));
+}
+
+/** A test that the test configuration does not run proves nothing, and reads as if it did. */
+function unrunTestsIn({ path, files }: Folder): readonly Finding[] {
+  return files
+    .filter((file) => ANY_TEST_FILE.test(file) && !TEST_FILE.test(file))
+    .map((file) => ({
+      rule: 'foundations-interface-file',
+      path: `${path}/${file}`,
+      what: 'is a test the test configuration does not run.',
+      cure: 'Name a test so that it ends .unit.test.ts or .integration.test.ts.',
     }));
 }
 
@@ -154,7 +168,7 @@ function checkInterface({ path, files }: Folder): readonly Finding[] {
       what: `holds ${what}.`,
       cure:
         'Every element and every part has exactly one interface file, index.ts, and beside it ' +
-        'a test file, whose name ends .test.ts.',
+        'a test file, whose name ends .unit.test.ts or .integration.test.ts.',
     }));
 }
 

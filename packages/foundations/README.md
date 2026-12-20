@@ -134,11 +134,11 @@ The package's `exports` names each element by its name alone, so `./a-result` st
 
 ## One interface a folder
 
-An element is a folder that offers one thing. It sits at the root of its package, or in a division where the package is divided, and it may be divided into parts, each a folder of its own. Every element and every part has exactly one interface file, `index.ts`, and beside it at least one test file, whose name ends `.test.ts`.
+An element is a folder that offers one thing. It sits at the root of its package, or in a division where the package is divided, and it may be divided into parts, each a folder of its own. Every element and every part has exactly one interface file, `index.ts`, and beside it at least one test file, whose name ends `.unit.test.ts` or `.integration.test.ts`: the two names the test configuration runs. The validator refuses a file whose name ends `.test.ts` under any other name, since no run would read it.
 
 The interface declares what the folder offers, or offers by name what the folder's other files and its parts declare. Whatever is outside the folder imports the interface and no other file of it, so what is inside can change freely.
 
-A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that a file whose name ends `.test.ts` is there, and the lint refuses in it every path but `./index.js` (["An import out of its folder"](#an-import-out-of-its-folder)).
+A test enters through the interface too: it imports `./index.js`, and no other file of its folder. Code that a test cannot reach that way is code no caller can reach. The validator sees that such a file is there, and the lint refuses in it every path but `./index.js` (["An import out of its folder"](#an-import-out-of-its-folder)).
 
 A package is entered through its `exports`, which names each of its elements by its name, and nothing else. The name is the address; the form names the folder the element sits in, at any depth:
 

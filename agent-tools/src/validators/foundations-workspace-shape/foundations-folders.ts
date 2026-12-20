@@ -54,8 +54,11 @@ export const INSTALLED = 'node_modules';
 /** The interface file of an element or a part. */
 export const INTERFACE_FILE = 'index.ts';
 
-/** A test file of an element or a part. */
-export const TEST_FILE = /\.test\.ts$/u;
+/** A file a reader takes for a test, whether or not the test configuration runs it. */
+export const ANY_TEST_FILE = /\.test\.ts$/u;
+
+/** A test file of an element or a part: a name the test configuration runs. */
+export const TEST_FILE = /\.(?:unit|integration)\.test\.ts$/u;
 
 /** A folder of a package, and what it is there. */
 export interface PlacedFolder {
@@ -202,7 +205,7 @@ function isDivision(folders: Folders, { path, files }: Folder): boolean {
   if (files.length === 0) {
     return true;
   }
-  const isAUnit = files.includes(INTERFACE_FILE) || files.some((file) => TEST_FILE.test(file));
+  const isAUnit = files.includes(INTERFACE_FILE) || files.some((file) => ANY_TEST_FILE.test(file));
   return !isAUnit && foldersIn(folders, path).some((inner) => inner.files.includes(INTERFACE_FILE));
 }
 
