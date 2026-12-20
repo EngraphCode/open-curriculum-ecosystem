@@ -8,15 +8,22 @@ Practice Core package.
 
 - **The change.** `practice-roles.md` §Checks defines a perspective (a question, a standpoint, what
   the reader is given and withheld, and the faults it is aimed at), written once as a component the
-  reviewer binds when a brief names it, and makes every review read from at least three: the right
-  impact, built well, and the goal. The Reviewer's tier is `strong`, or `frontier` where a brief
-  starts it there, with the adjudicator on `frontier` where available; the Director's and the
-  planner's checks run at the Reviewer's tier.
+  reviewer reads when a brief names it. Each reader of a review takes a different perspective and a
+  brief that gives only what its perspective lists; a review set of work, a plain fix apart, covers
+  at least `impact`, `built` and `goal`. The Reviewer's tier is `strong` by default, or `frontier`
+  where a brief starts it there; the adjudicator stays on `frontier` where available, with several
+  `strong` adjudicators from different framings where not. The reviewer runs at medium effort, the
+  effort at which the project's measured readers ran on Claude, and the same on Codex for parity.
 - **Why.** The owner's direction of 2026-12-20: "Make Opus the default reviewer. Make perspectives
-  a component in the reviewer." Readers given the same brief had shared its frame and missed
-  framing faults that readers given another brief caught.
-- **What a receiving repository does:** write its perspectives as components its reviewer binds,
-  and map its reviewer to its `strong` tier.
+  a component in the reviewer." In the project's reviews, readers given one brief shared its frame
+  and missed framing faults that readers given another brief caught; in two replayed reviews, nine
+  strong readers matched seven frontier readers at about 0.6 of the cost; and per high-impact
+  finding a goal reader on the frontier tier cost about twice one on the strong tier. The owner's
+  test of five strong readers from different perspectives against two
+  frontier readers comes next.
+- **What a receiving repository does:** write its perspectives as components its reviewer reads, give
+  each reader a brief holding only what its perspective lists, keep a table of reviews that sets
+  readers by impact and tier, and set its reviewer's capability to `strong`.
 
 ## [open-curriculum-ecosystem] 2026-12-20 — the roles, defined in one Core file
 

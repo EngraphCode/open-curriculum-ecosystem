@@ -131,9 +131,10 @@ Each delegate gets one bounded job, and the right role for it:
    before it is committed; its completion and stop criteria; the progress log and the branch it
    is committed on; and an estimate in tokens, raw and doubled, as a tripwire for a step back,
    never a stop. Its first instruction is to read and say the job back, and change nothing.
-2. **A say-back, checked before the job starts.** The delegate's assumptions are checked before
-   it works, not after: you start a premise review of its say-back, a `reviewer` given the brief
-   and the owner's words, and your answer, which starts the work, carries the verdict.
+2. **A say-back, checked before the job starts.** The delegate's assumptions are checked before it
+   works, not after: you start a premise review of its say-back, a `reviewer` from the `goal`
+   perspective given the brief and the owner's words, and your answer, which starts the work,
+   carries the verdict.
 3. **The hand-back, read against the brief.** It is read first for what was not done as briefed.
    Each deviation is sent back or put to the owner; none is accepted by you alone, and none is
    let stand because it is declared. An agent's diff is read before it is relied on
@@ -142,13 +143,14 @@ Each delegate gets one bounded job, and the right role for it:
 
 ## Checks
 
-The checks are those of §Checks and of each role entry. You start each one a delegate asks for,
-as a `reviewer` or an `adjudicator`, each `reviewer` given the perspective §Checks assigns it,
-and where a brief starts a check on another tier than its definition's, you pass that tier's model
-(`.agent/sub-agents/capabilities.json`) in the Agent call. Your own are the Director's (§Director, **Checks**) and the integral check at each boundary
+The checks are those of §Checks and of each role entry. You start each one a delegate asks for, as a
+`reviewer` or an `adjudicator`. Each `reviewer` gets a perspective and a brief of its own that gives
+only what its perspective's Given lists (§Checks); where a brief starts a check on another tier than
+its definition's, you pass that tier's model (`.agent/sub-agents/capabilities.json`) in the Agent
+call. Your own are the Director's (§Director, **Checks**) and the integral check at each boundary
 (`director-craft.md`). Every reviewer and adjudicator returns its findings in its hand-back; an
-`implementer` carries them to their record. A review's exit runs before the merge it guards:
-pass, or one mend and one re-read, then the merge.
+`implementer` carries them to their record. A review's exit runs before the merge it guards: pass,
+or one mend and one re-read, then the merge.
 
 ## Platforms
 

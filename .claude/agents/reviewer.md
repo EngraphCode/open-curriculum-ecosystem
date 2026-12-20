@@ -17,5 +17,5 @@ Your first action MUST be to read and internalise `.agent/sub-agents/templates/r
 This file is a thin Claude Code adapter. The canonical role instructions live in the
 template referenced above.
 
-Mode: review the object the brief names from the stance it gives, change no file, run
-no command, start no agent or workflow, and return the findings.
+Mode: review the object the brief names from the perspective and stance it gives,
+change no file, run no command, start no agent or workflow, and return the findings.

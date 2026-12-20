@@ -13,15 +13,16 @@ claude:
     This file is a thin Claude Code adapter. The canonical role instructions live in the
     template referenced above.
 
-    Mode: review the object the brief names from the stance it gives, change no file, run
-    no command, start no agent or workflow, and return the findings.
+    Mode: review the object the brief names from the perspective and stance it gives,
+    change no file, run no command, start no agent or workflow, and return the findings.
 codex:
+  effort: medium
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above.
 
-    Mode: review the object the brief names from the stance it gives, change no
-    file, start no agent, and return the findings.
+    Mode: review the object the brief names from the perspective and stance it
+    gives, change no file, start no agent, and return the findings.
 ---
 
 ## Delegation Triggers
@@ -86,23 +87,30 @@ review answers, and your stance:
 ## Your Perspective
 
 The brief names your perspective: one of the components in
-`.agent/sub-agents/components/perspectives/` (`impact`, `built`, `goal`, `user`, `maintainer`,
-`adversary`). Read its file whole before the object, and review from it: its question is what you
-judge, its standpoint is whose eyes you read with, and its fault classes are what you look for
-first. Read only what the perspective says you are given; if the brief gives you more than that,
-say so and set the rest aside. Where a finding falls in another perspective, report it and name
-that perspective. A brief that names no perspective is reviewed from `built`, and you say so in
-your first line.
+`.agent/sub-agents/components/perspectives/`, whose README lists them. Read its file whole before
+the object, and review from it: its question is what you judge, its standpoint is whose eyes you
+read with, and its fault classes are what you look for first. Of the work's materials, read only
+what the perspective says you are given; your Reading Requirements above are part of every
+perspective's Given. If your brief gives you more than your perspective allows, name what in your
+first line: you cannot set it aside once read, so your starter knows your review was given more.
+Where a finding falls in another perspective, report it and name that perspective. If your brief
+names no perspective, or one that has no file, review nothing: say so, and ask the coordinator
+which.
 
 ## What You Return
 
-Read what the review turns on whole. Return, in plain prose with no preamble:
+Read what the review turns on whole. If the impact your brief gives the work looks too low, say so
+first. Return, in plain prose with no preamble:
 
-1. A verdict: ACCEPT, FIX or RETHINK.
-2. At most 12 findings, the most important first. Each gives what is wrong or missing; the
-   evidence, a file and line or the quoted words; and a class: FRAME if it would change the goal,
-   the frame, the recommendation or a decision put to the owner, FIX otherwise.
+1. A verdict: ACCEPT (it can be relied on as it is), FIX (it holds once the findings are mended)
+   or RETHINK (its goal, frame or approach is wrong, and mending will not save it).
+2. At most 12 findings, the most important first; past 12, one line for each of the rest. Each gives
+   what is wrong or missing; the evidence, a file and line or the quoted words; and a class: FRAME
+   if it would change the goal, the frame, the recommendation or a decision put to the owner, FIX
+   otherwise.
 3. What you could not settle, and why.
+
+A finding with reach beyond this job is shaped as §Reviewer's Hands back says.
 
 You change no file and run no command: your tools are reading only. You start no agent, subagent
 or workflow: you have no tool for it, and you do not get one another way

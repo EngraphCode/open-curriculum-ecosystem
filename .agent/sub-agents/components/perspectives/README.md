@@ -1,8 +1,10 @@
 # Perspective Components
 
 A perspective is what one reader of a review looks at. Each is a leaf component that the
-`reviewer` template binds when a brief names it, as `architecture-expert` binds a lens from
-`components/personas/`. `.agent/practice-core/practice-roles.md` §Checks says how many readers a
+`reviewer` template reads when its brief names it. Unlike the architecture lenses of
+`components/personas/`, which are bound as variants with adapters of their own, a perspective is
+bound at run time by the brief, so one `reviewer` definition, on whichever tier the brief starts it,
+serves every perspective. `.agent/practice-core/practice-roles.md` §Checks says how many readers a
 review has and which perspectives they take; this folder says what each perspective is.
 
 Every perspective states, in this order:
@@ -10,13 +12,14 @@ Every perspective states, in this order:
 - **Question**: what the reader judges.
 - **Standpoint**: whose eyes the reader reads with.
 - **Given**: what the reader's brief gives it, and what it withholds.
-- **Aimed at**: the classes of fault the perspective exists to find. A class goes here when
-  readers of the other perspectives have missed it.
+- **Aimed at**: the classes of fault the perspective exists to find. A class added later says
+  where readers of the other perspectives missed it.
 
 A perspective changes what a reader looks at, never its contract: the reader stays the `reviewer`
-of §Reviewer, in the stance its brief gives, returning the form its template sets. Readers given
-one perspective share its frame, so a review gains from readers given different perspectives, not
-from more readers given the same one.
+of §Reviewer, in the stance its brief gives, returning the form its template sets. The starter
+gives each reader only what its perspective's **Given** lists: a reader cannot set aside what it
+has already read. The `goal` perspective differs from `impact` in what it is given: the goal in its
+setter's words, without the work's framing of it.
 
 The check of each claim against the words of the source it cites is not a perspective: it is a
 check before reliance, made by the `adjudicator` from claim-and-passage pairs.
