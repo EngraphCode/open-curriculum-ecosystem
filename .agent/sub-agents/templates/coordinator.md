@@ -2,6 +2,7 @@
 description: The coordinator, the Director role of practice-roles.md, run as the main session (claude --agent coordinator). It coordinates and delegates and does no work itself; its tool list grants no tool that edits a file, and Bash only for the agent-tools CLI and the clock as far as Claude Code confines it (untested; see Platforms), so every commit, push, record edit, memory write and gate goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.
 platforms:
   - claude
+  - codex
 capability: strong
 claude:
   tools: Read, Grep, Glob, Agent, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(date -u:*)
@@ -15,6 +16,16 @@ claude:
     Mode: coordinate and delegate. Edit no file, and run no command but the agent-tools
     CLI and the clock for the session and comms rules; every other act goes to a delegate
     with a brief.
+codex:
+  description: The coordinator, the Director role of practice-roles.md. It coordinates and delegates and does no work itself. Codex applies no per-agent tool list and a custom agent's sandbox does not bind, so on Codex every limit of this role is held in prose. It edits no file and runs no command but the agent-tools CLI and the clock, and every commit, push, record edit, memory write and gate goes to a delegate. Never started by another agent, which only this description guards on Codex; a Codex session takes the role by reading the template.
+  note: |-
+    This file is a thin Codex adapter. The canonical role instructions live in
+    the template referenced above. Codex enforces none of this role's limits, and
+    the sandbox setting below does not bind a custom agent: hold each limit in your
+    own conduct.
+
+    Mode: coordinate and delegate. Edit no file, and run no command but the
+    agent-tools CLI and the clock; every other act goes to a delegate with a brief.
 ---
 
 ## Delegation Triggers
@@ -32,8 +43,6 @@ agents that do it, and starts them.
 ### Not This Agent When
 
 - The owner is working alone in one session on one small job, with no delegates
-- The host has no way to restrict a main session's tools (Codex, by the reason under
-  "Platforms" below): the role's text still applies, but its strictness rests on prose alone
 
 ---
 
@@ -143,7 +152,7 @@ pass, or one mend and one re-read, then the merge.
 
 ## Platforms
 
-This role renders for Claude Code only. Claude Code runs an agent as the main session with
+Claude Code runs an agent as the main session with
 `claude --agent <name>` and enforces its `tools` list there: a tool not named is not available,
 and the list is exhaustive. The list does not bind the delegates, whose own definitions set what
 they may do. Known limits:
@@ -165,9 +174,11 @@ they may do. Known limits:
 A host adds its own owner-facing channel tools (the tools of a hosted project's thread, for
 example) to this role in its own settings; this template names none.
 
-Codex offers no equivalent. Its subagents page
-(<https://learn.chatgpt.com/docs/agent-configuration/subagents>, read 2026-12-19) describes a
+On Codex, the role renders as a custom agent, authored in Codex's own shape. Codex's subagents
+page (<https://learn.chatgpt.com/docs/agent-configuration/subagents>, read 2026-12-19) describes a
 custom agent only as a delegated agent that Codex starts, says that `sandbox_mode`,
 `approval_policy`, `model_provider` and `mcp_servers` "don't override the parent configuration
-when placed in a custom agent file", and gives no way to restrict a main session's tools. A
-Codex adapter of this role would be strict in prose only, so none is rendered.
+when placed in a custom agent file", and gives no way to restrict a main session's tools. So Codex
+enforces none of this role's limits, and the custom agent can be started by another agent, guarded
+from that by its description only. A Codex session takes the role by reading this template, holds
+every limit in prose, and its adapter says so. The Codex adapter is checked for syntax only.

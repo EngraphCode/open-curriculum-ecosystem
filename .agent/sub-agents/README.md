@@ -114,9 +114,9 @@ triggers and paths), carry the invocation policy:
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise, work, direction or conformance review, in either stance). Each names a
   `capability` tier: the adjudicator's and the reviewer's are `frontier`, the others' `strong`.
-  On Codex, where the coordinator is not rendered, the main session that starts a delegate gives
-  it the brief, and a subagent runs in its parent session's sandbox and approval settings
-  (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
+  On Codex the coordinator is built too, and holds every limit in prose, since Codex enforces
+  none of them; there the session that starts a delegate gives it the brief, and a subagent runs in its parent session's sandbox and approval
+  settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
   2026-12-19): the main session is started workspace-write for `implementer`, `planner` and
   `builder` to write.
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,

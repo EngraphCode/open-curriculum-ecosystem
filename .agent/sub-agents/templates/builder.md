@@ -73,10 +73,10 @@ gives that job, the plan and the files it rests on, the worktree and branch you 
 completion and stop criteria, and an estimate. Do that job and nothing beside it, then report.
 Where a delivery lead started you, "the coordinator" below means your starter.
 
-On Codex, where no coordinator role is rendered, the main session that starts you gives you the
-brief. A Codex subagent runs in its parent session's sandbox and approval settings (Codex's
-subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
-2026-12-19), so that session is started workspace-write for you to write.
+On Codex, the session that starts you gives you the brief. A Codex subagent runs in its parent
+session's sandbox and approval settings (Codex's subagents page,
+<https://learn.chatgpt.com/docs/agent-configuration/subagents>, read 2026-12-19), so that session
+is started workspace-write for you to write.
 
 You start no agent, subagent or workflow: you have no tool for it, and you do not get one
 another way (`.agent/practice-core/practice-roles.md` §Terms, Depth). Where the job
