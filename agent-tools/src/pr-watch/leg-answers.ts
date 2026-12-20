@@ -76,12 +76,15 @@ function isSubstantive(review: { readonly body: string }): boolean {
 
 /**
  * Whether a landed review serves the leg: it satisfies the leg when bound to
- * the tip.
+ * the tip. A dismissed review serves no leg.
  *
  * @param leg - Whose leg it is, and the login the reading runs as.
  * @param review - A landed review by the leg's reviewer.
  */
 export function serves(leg: LegContext, review: LegReview): boolean {
+  if (review.state === 'DISMISSED') {
+    return false;
+  }
   if (leg.kind === 'person') {
     return isPersonsWord(review, leg.viewer);
   }
@@ -89,14 +92,16 @@ export function serves(leg: LegContext, review: LegReview): boolean {
 }
 
 /**
- * Whether a landed review answers a request of the leg's reviewer.
+ * Whether a landed review answers a request of the leg's reviewer. A
+ * person's dismissed review answered the request it landed on: only an
+ * approval or a change request can be dismissed.
  *
  * @param leg - Whose leg it is, and the login the reading runs as.
  * @param review - A landed review by the leg's reviewer.
  */
 export function answers(leg: LegContext, review: LegReview): boolean {
   if (leg.kind === 'person') {
-    return isPersonsWord(review, leg.viewer);
+    return review.state === 'DISMISSED' || isPersonsWord(review, leg.viewer);
   }
   return leg.kind === 'bot' && hasBody(review);
 }

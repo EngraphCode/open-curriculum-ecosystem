@@ -105,10 +105,12 @@ function unowedOnLaterTip(
   if (kind === 'bot' && tipBound.some(hasBody)) {
     return undefined;
   }
-  const standing = input.reviews
+  const own = input.reviews.filter(
+    (review) => normaliseLogin(review.author) === normaliseLogin(reviewer),
+  );
+  const standing = own
     .filter(
       (review) =>
-        normaliseLogin(review.author) === normaliseLogin(reviewer) &&
         hasLanded(review) &&
         serves({ kind, viewer: input.viewer }, review) &&
         !isVendorErrorReview(review.body) &&
@@ -116,7 +118,7 @@ function unowedOnLaterTip(
     )
     .sort((left, right) => left.submittedAt.localeCompare(right.submittedAt))
     .at(-1);
-  if (standing === undefined || awaits(standing)) {
+  if (standing === undefined || awaits(standing) || dismissedSince(own, standing)) {
     return undefined;
   }
   return {
@@ -124,6 +126,15 @@ function unowedOnLaterTip(
     state: 'UNOWED',
     detail: `not owed on this tip: reviewed an earlier commit of this pull request (${standing.commitOid.slice(0, 9)}) and no round is asked of it since; request a review when one of this tip is wanted`,
   };
+}
+
+// A review of theirs dismissed after the standing one withdraws what they
+// said: the leg owes a review again.
+function dismissedSince(own: readonly HarvestedReview[], standing: HarvestedReview): boolean {
+  return own.some(
+    (review) =>
+      review.state === 'DISMISSED' && review.submittedAt.localeCompare(standing.submittedAt) > 0,
+  );
 }
 
 interface LegReading {

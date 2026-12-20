@@ -75,12 +75,14 @@ export function expectedReviewersOf(input: ExpectedReviewersInput): string[] {
   });
 }
 
-// A person's review says so when it is their word (`person-word.ts`); any
+// A person's review says so when it is their word (`person-word.ts`) or was
+// before it was dismissed: its author stays a reviewer, whose leg it no
+// longer serves (`leg-answers.ts`). Any
 // other review when it has landed with a body that is neither the agent's
 // signed reply, a skip notice nor a vendor's failed-run notice.
 function saysAReviewOccurred(review: HarvestedReview, viewer: string): boolean {
   if (review.authorKind === 'person') {
-    return isPersonsWord(review, viewer);
+    return review.state === 'DISMISSED' || isPersonsWord(review, viewer);
   }
   return (
     hasLanded(review) &&

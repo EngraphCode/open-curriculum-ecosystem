@@ -159,6 +159,10 @@ describe('reviewsByOthers', () => {
     ],
     ['a review by a deleted account', review('unknown', 'This is wrong.')],
     [
+      'a dismissed review, which keeps the no-review door shut',
+      review('a-colleague', '', 'DISMISSED'),
+    ],
+    [
       'a change request whose body reads like a skip notice',
       review(
         'a-colleague',
