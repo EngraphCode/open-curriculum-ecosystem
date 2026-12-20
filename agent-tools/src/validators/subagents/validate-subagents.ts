@@ -6,6 +6,12 @@ import path from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
 import { resolveRepoRoot } from '../../core/repo-root.js';
+import { readSubagentDeclaration } from '../../subagent-declarations/read-subagent-declaration.js';
+
+import {
+  type AgentDefinition,
+  getAgentDefinitionListingIssues,
+} from './agent-definition-listings.js';
 
 import { frontmatterName, validateFrontmatter } from './frontmatter-schema.js';
 import {
@@ -21,6 +27,8 @@ const repoRoot = resolveRepoRoot(import.meta.url);
 const CLAUDE_WRAPPER_DIR = '.claude/agents';
 const CODEX_ADAPTER_DIR = '.codex/agents';
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
+const SUBAGENT_README_PATH = '.agent/sub-agents/README.md';
+const EXECUTIVE_CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
 const IDENTITY_COMPONENT_PATH = '.agent/sub-agents/components/behaviours/subagent-identity.md';
 
 const REQUIRED_IDENTITY_LINE = `Read and apply \`${IDENTITY_COMPONENT_PATH}\`.`;
@@ -145,8 +153,21 @@ for (const codexAdapterFile of codexAdapterFiles) {
   }
 }
 
+const agentDefinitions: AgentDefinition[] = [];
+
 for (const templateFile of templateFiles) {
   const content = await readText(templateFile);
+  const templateName = path.basename(templateFile, '.md');
+  const head = readSubagentDeclaration(templateName, content);
+  if (head.ok) {
+    const variants =
+      head.value.kind === 'declared' && head.value.declaration.kind === 'fan-out'
+        ? head.value.declaration.variants.map((variant) => variant.name)
+        : [];
+    agentDefinitions.push({ name: templateName, variants });
+  } else {
+    addIssue(`${templateFile}: ${head.error}`);
+  }
 
   if (
     !content.includes(
@@ -163,6 +184,14 @@ for (const templateFile of templateFiles) {
   }
 }
 
+for (const issue of getAgentDefinitionListingIssues({
+  definitions: agentDefinitions,
+  readme: await readText(SUBAGENT_README_PATH),
+  catalogue: await readText(EXECUTIVE_CATALOGUE_PATH),
+})) {
+  addIssue(issue);
+}
+
 if (issues.length > 0) {
   process.stderr.write(
     `Sub-agent standards validation failed (${issues.length} issue${issues.length === 1 ? '' : 's'}):\n`,
@@ -174,5 +203,5 @@ if (issues.length > 0) {
 }
 
 process.stdout.write(
-  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant.\n`,
+  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant, and the register, the roster and the executive catalogue name every agent definition.\n`,
 );
