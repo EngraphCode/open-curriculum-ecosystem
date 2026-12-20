@@ -45,7 +45,7 @@ The Practice travels as a package in `.agent/practice-core/`:
 | `practice-lineage.md`      | Agents   | Evolution record: provenance, exchange & merge, branching & transplanting (the **lineage**) |
 | `practice-bootstrap.md`    | Agents   | Blueprint: annotated templates for every artefact type (the **how**)                        |
 | `practice-verification.md` | Agents   | Verification checklist for hydration and operational fitness                                |
-| `practice-roles.md`        | Agents   | The Practice's roles, defined once: each role, the routing between seats, the Director      |
+| `roles.md`        | Agents   | The Practice's roles, defined once: each role, the routing between seats, the Director      |
 | `README.md`                | Humans   | Entry point: context and hydration how-to                                                   |
 | `index.md`                 | Agents   | Operational orientation and cold-start instructions                                         |
 | `CHANGELOG.md`             | Both     | Evolution log for Practice Core changes                                                     |

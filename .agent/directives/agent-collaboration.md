@@ -104,7 +104,7 @@ direction for claim adoption, buffer-drain ownership, and any
 
 Agents collaborate as reasoning peers. Where a Director (also called the
 coordinator) is held, its role and the routing between seats are defined in
-[`practice-roles.md`](../practice-core/practice-roles.md); where none is held,
+[`roles.md`](../sub-agents/roles.md); where none is held,
 peers coordinate with each other and each seat is the owner-interface.
 
 **For design and decision work, peer-pair sidebars beat hub-and-spoke.** The

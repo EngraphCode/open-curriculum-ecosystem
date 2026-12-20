@@ -18,7 +18,7 @@ second consumer, and maintaining the concept-maturity board (PDR-134
 (layered knowledge processing);
 [PDR-067](PDR-067-surface-classification-for-fitness-response.md)
 (surface classification for fitness-response routing);
-[`practice-roles.md`](../practice-roles.md)
+`.agent/sub-agents/roles.md`
 (the Practice's roles; the curator is a session-local responsibility
 beside them);
 [PDR-072](PDR-072-knowledge-curation-as-autonomic-learning.md)

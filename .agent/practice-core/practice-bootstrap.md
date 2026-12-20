@@ -12,7 +12,7 @@ This file completes the plasmid trinity. `practice.md` is the **what**,
 `practice-lineage.md` the **evolution record** (how the Practice branches,
 merges, and transplants across repos), and this file the **how**: annotated
 templates for every artefact type. Five companion files travel with the
-trinity: `practice-roles.md`, `README.md`, `index.md`, `CHANGELOG.md`, and `provenance.yml`.
+trinity: `.agent/sub-agents/roles.md`, `README.md`, `index.md`, `CHANGELOG.md`, and `provenance.yml`.
 Templates use `{placeholders}` for project-specific content. The Practice uses
 a **canonical-first artefact model**: substantive content lives in `.agent/`,
 and thin platform adapters point back to it. Examples below are scaffolding —

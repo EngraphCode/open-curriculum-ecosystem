@@ -9,4 +9,4 @@ pdr_kind: governance
 **Superseded**: 2026-12-20
 
 The Director, the Implementer and the Practice's other roles are defined in
-[`practice-roles.md`](../practice-roles.md), by the decision recorded in PDR-144.
+`.agent/sub-agents/roles.md`, by the decision recorded in PDR-144.

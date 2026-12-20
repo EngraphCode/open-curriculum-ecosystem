@@ -9,7 +9,7 @@ claims without PDR-063's five steps, which start only on the owner's call)
 **Date**: 2026-05-24
 **Adopted**: 2026-05-25
 **Related**:
-[`practice-roles.md`](../practice-roles.md)
+`.agent/sub-agents/roles.md`
 (the roles whose seats the heartbeat reports on);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (threads, sessions, and agent identity — the heartbeat subject

@@ -4,6 +4,20 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-20 — the roles move beside the agent definitions
+
+- **The change.** `practice-roles.md` moves out of this folder to `.agent/sub-agents/roles.md`,
+  beside the agent definitions that instantiate its roles, and is named `roles.md`. It stays a
+  member of the Core package, the one member kept outside this folder, travels at that path and
+  is held to the Core's boundary contract. The package lists in `README.md`, `index.md`,
+  `practice.md`, `practice-lineage.md`, `practice-bootstrap.md` and `practice-verification.md`,
+  and PDR-144, say so; every Core reference to it is code-formatted text.
+- **Why.** The owner's decision of 2026-12-20, that everything related to roles and subagents is
+  brought into one place, `.agent/sub-agents/`.
+- **What a receiving repo does.** Move its `practice-roles.md` to `sub-agents/roles.md` under its
+  agent-artefact surface, repoint every reference to it, and extend its Core-portability check to
+  that file.
+
 ## [open-curriculum-ecosystem] 2026-12-20 — perspectives as components; the reviewer on `strong`
 
 - **The change.** `practice-roles.md` §Checks defines a perspective (a question, a standpoint, what

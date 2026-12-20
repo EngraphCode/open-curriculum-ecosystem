@@ -4,13 +4,15 @@ description: "Editing anything under .agent/practice-core/ (trinity, PDRs, CHANG
 trigger: surface:practice-core
 globs:
   - .agent/practice-core/**
+  - .agent/sub-agents/roles.md
 ---
 
 # Practice-Core Portability Is by Construction
 
 Anything under `.agent/practice-core/` (the trinity, entry points,
-CHANGELOG, provenance, `decision-records/`, `incoming/`) MUST be
-repo-independent. The Practice-Core package is portable by
+CHANGELOG, provenance, `decision-records/`, `incoming/`), and the
+Core's one member kept outside that folder, the roles at
+`.agent/sub-agents/roles.md`, MUST be repo-independent. The Practice-Core package is portable by
 construction — host repos adopt it, the Core does not depend on any
 host.
 
@@ -23,7 +25,8 @@ Practice repo. This rule is that axis's strictest form.
 
 ## The Rule
 
-Files under `.agent/practice-core/` MUST NOT contain:
+Files under `.agent/practice-core/`, and `.agent/sub-agents/roles.md`,
+MUST NOT contain:
 
 - Host-repo internal paths: `docs/...`, `src/...`, `packages/...`,
   `apps/...`, `agent-tools/...`, `e2e-tests/...`, or any other

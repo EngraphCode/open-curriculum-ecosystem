@@ -57,7 +57,7 @@ The owner-directed composite design (in-session word, 2026-08-13 evening,
 Director session e98f17: "go with your recommendations, make sure knowledge
 is conserved at all times, and properly homed"):
 
-- **Split by job.** The brief keeps role doctrine (`practice-roles.md` pointer). The
+- **Split by job.** The brief keeps role doctrine (`roles.md` pointer). The
   snapshot keeps ONLY what cannot be derived from live surfaces (owner
   gates, posture words, board pointers) and points at everything that can
   (claims registry, comms, plans, thread records) — a stored map is a
@@ -137,7 +137,7 @@ inherited board and assumptions register A1–A15.
 
 ## Out of scope
 
-- Rewriting the Director brief's role doctrine — `practice-roles.md` owns it; the brief
+- Rewriting the Director brief's role doctrine — `roles.md` owns it; the brief
   only gains the thread-record pointer.
 - Re-litigating rulings already verified homed — the ledger records them;
   their homes govern.

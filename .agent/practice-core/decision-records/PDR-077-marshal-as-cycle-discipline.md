@@ -23,7 +23,7 @@ pre-positioning + active-acknowledgement shape for role transitions, with
 [PDR-066](PDR-066-comms-events-as-failure-mode-channel.md)
 (comms-events as real-time channel — Commit Marshal cycle-boundary broadcasts
 flow into the same stream);
-[`practice-roles.md`](../practice-roles.md)
+`.agent/sub-agents/roles.md`
 (the Director's definition — the Commit Marshal's existence preserves
 Director context for routing decisions; Commit Marshal cycle landings go
 on the same team record the Director's rulings go on);
@@ -211,7 +211,7 @@ the cure emerges only when the role's existence allows other
 disciplines to operate within their proper bounds:
 
 - The Director's context budget is preserved for routing decisions
-  and its rulings on the record (`practice-roles.md`). Without a
+  and its rulings on the record (`.agent/sub-agents/roles.md`). Without a
   separable marshal, every commit competes with routing context for
   the Director's bounded budget.
 - The comms-event auto-acceptance metadata discipline (per the host's auto-acceptance metadata decision,
@@ -219,7 +219,7 @@ disciplines to operate within their proper bounds:
   mechanical events. Without auto-acceptance, the marshal would need
   to re-derive ratification for every mechanical event, undoing the
   context-budget gain from role separation.
-- The Director's rulings on the record (`practice-roles.md`) preserve substantive
+- The Director's rulings on the record (`.agent/sub-agents/roles.md`) preserve substantive
   ratification on the comms-stream as the canonical truth. Without
   substrate-writing, the marshal would lack the ratification context
   needed to commit without re-deriving from scratch.
@@ -267,7 +267,7 @@ causal-attribution analysis.
   (marshal-request, tree-green broadcast, role-transition events).
 - Cycle-boundary events add substrate volume to the comms-stream; this
   is the price paid for the substrate-as-canonical-truth discipline
-  per `practice-roles.md`.
+  per `.agent/sub-agents/roles.md`.
 - An additional possible failure mode: marshal-orphaned-claims when
   the marshal retires before consuming the queue. The handoff record
   combined with the auto-rebalance protocol cures this; see

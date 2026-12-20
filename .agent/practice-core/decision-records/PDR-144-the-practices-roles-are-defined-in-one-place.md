@@ -45,10 +45,12 @@ the Director as well.
 
 ## Decision
 
-1. **One file defines the roles.** [`practice-roles.md`](../practice-roles.md) is the single
+1. **One file defines the roles.** `.agent/sub-agents/roles.md` is the single
    definition of the Practice's roles: owner, Director (also called the coordinator), planner,
    delivery lead, Implementer (with the builder as a kind of Implementer), runner, reviewer (with
-   the adjudicator as a kind of reviewer) and intake.
+   the adjudicator as a kind of reviewer) and intake. It sits with the agent definitions that
+   instantiate the roles, under `.agent/sub-agents/`, and travels as a member of the Core package
+   at that path (the owner, 2026-12-20).
 2. **Every role is written in one ontology.** The file names the fields of a role (what it is
    for, what it owns and does not do, who starts it and what it starts, its checks, how it hands
    back and hands off, its variants, its craft and its tier), with what each states and its
@@ -75,7 +77,7 @@ the Director as well.
    work, judged by coherence surface; an Implementer that finds overlap stops and asks its starter
    before any commit.
 8. **PDR-071, PDR-074, PDR-075, PDR-083 and PDR-117 are superseded by this record**, each a
-   definition of the Director or the Implementer that `practice-roles.md` now holds.
+   definition of the Director or the Implementer that `.agent/sub-agents/roles.md` now holds.
 
 ## Rationale
 
@@ -90,8 +92,8 @@ the Director as well.
 
 ## Consequences
 
-- The Core package's contract surfaces list `practice-roles.md`.
+- The Core package's contract surfaces list `.agent/sub-agents/roles.md`.
 - Records, rules, skills and directives that cite a superseded record for a role cite
-  `practice-roles.md`.
-- The host's register of agent definitions cites `practice-roles.md` and names the role each
+  `.agent/sub-agents/roles.md`.
+- The host's register of agent definitions cites `.agent/sub-agents/roles.md` and names the role each
   definition instantiates.

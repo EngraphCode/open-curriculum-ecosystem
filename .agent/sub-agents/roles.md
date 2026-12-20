@@ -8,7 +8,7 @@ fitness_line_length: 100
 # The Practice's Roles
 
 This file is the one place the Practice defines its roles
-([PDR-144](decision-records/PDR-144-the-practices-roles-are-defined-in-one-place.md)). It gives
+([PDR-144](../practice-core/decision-records/PDR-144-the-practices-roles-are-defined-in-one-place.md)). It gives
 the ontology every role is written in, the roles, how a role relates to an agent definition, and
 the contracts that hold between seats: checks, routing, briefs, handoff and lanes. A skill, a rule
 or an agent definition that concerns a role cites this file and adds only what its own surface

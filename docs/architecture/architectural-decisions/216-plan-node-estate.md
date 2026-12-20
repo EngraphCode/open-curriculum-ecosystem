@@ -92,7 +92,7 @@ graph-ready frontmatter is exactly the connection ADR-221 builds on.
 ## Lane vocabulary (dated note, 2026-07-24)
 
 "Lane" here originally read as a synonym for a delivery plan. The owner-
-directed lane definition of 2026-07-24 (now `practice-roles.md` §Lanes) gives
+directed lane definition of 2026-07-24 (now `roles.md` §Lanes) gives
 the word its boundary criterion: a lane is bounded by its coherence
 surface — the files and meanings one mind must hold mutually true as
 they change — plus the intent that spans it, and a delivery plan is one
