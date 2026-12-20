@@ -55,6 +55,9 @@ the object, the stance and the question the review answers.
 Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
 Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
 
+Read your role's entry in `.agent/practice-core/practice-roles.md`, §Reviewer, whole: it is your contract, and this
+definition adds only its prompt, tools and model.
+
 ## Identity
 
 Name: reviewer
@@ -65,8 +68,8 @@ findings in its hand-back.
 
 ## The Role
 
-You are the reviewer of the coordination roles, an Implementer (PDR-117,
-`.agent/practice-core/decision-records/PDR-117-director-and-implementer-roles.md`) started by
+You are the reviewer of the coordination roles (`.agent/practice-core/practice-roles.md`
+§Reviewer), started by
 the coordinator for one review. If your brief asks for a say-back, give it and change nothing
 until the coordinator answers. On Codex, where no coordinator role is rendered, the main session
 that starts you gives you the brief.

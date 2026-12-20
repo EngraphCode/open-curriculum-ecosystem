@@ -54,7 +54,7 @@ description = "Meta-level plan specialist for both read-only review and active-w
 config_file = "agents/assumptions-expert.toml"
 
 [agents."builder"]
-description = "Only when started by the coordinator with a brief. An Implementer (PDR-117) on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer."
+description = "Only when started by the coordinator with a brief. A builder, the Implementer variant of practice-roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer."
 config_file = "agents/builder.toml"
 
 [agents."clerk-expert"]
@@ -114,7 +114,7 @@ description = "Ground truth query designer for semantic search evaluation."
 config_file = "agents/ground-truth-designer.toml"
 
 [agents."implementer"]
-description = "Only when started by the coordinator with a brief. An Implementer (PDR-117) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator."
+description = "Only when started by the coordinator with a brief. An Implementer (practice-roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator."
 config_file = "agents/implementer.toml"
 
 [agents."mcp-expert"]
@@ -126,7 +126,7 @@ description = "Onboarding documentation quality reviewer."
 config_file = "agents/onboarding-expert.toml"
 
 [agents."planner"]
-description = "Only when started by the coordinator with a brief. An Implementer (PDR-117) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Use when the coordinator gives a planning job to an agent. Not for volume reading, records work, pushes or pull requests, which go to implementer."
+description = "Only when started by the coordinator with a brief. A planner (practice-roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Use when the coordinator gives a planning job to an agent. Not for volume reading, records work, pushes or pull requests, which go to implementer."
 config_file = "agents/planner.toml"
 
 [agents."prose-expert"]

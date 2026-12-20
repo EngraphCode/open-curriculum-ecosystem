@@ -106,8 +106,8 @@ triggers and paths), carry the invocation policy:
   (the `cricket-judgement-low`, `-medium` and `-high` variants), `cricket-procedure`
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
-- The coordination roles, the same in every instance: `coordinator` (the Director of PDR-117,
-  run as the main session with `claude --agent coordinator`, its tool list granting no tool that
+- The coordination roles, the same in every instance: `coordinator` (the Director of
+  `.agent/practice-core/practice-roles.md`, run as the main session with `claude --agent coordinator`, its tool list granting no tool that
   edits a file, and Bash only for the agent-tools CLI and the clock), and the delegates it starts, each only with a brief, for one
   job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
@@ -132,7 +132,11 @@ Each template is an agent definition, and instantiates exactly one role of
 contract, and the template adds only its domain, prompt, tools and model. This list is this
 host's register of which role each instantiates:
 
-- **Reviewer**, one judgement on its caller's work, in review or before action: every
+- **Director**: `coordinator`.
+- **Planner**: `planner`.
+- **Implementer**: `implementer`, and `builder` as its builder variant.
+- **Reviewer**, one judgement on its caller's work, in review or before action: `reviewer`,
+  and `adjudicator` as its adjudicator variant; every
   general reviewer and domain specialist of the Roster (`accessibility-expert`,
   `architecture-expert` and its four variants, `assumptions-expert`, `clerk-expert`,
   `code-expert`, `config-expert`, `design-system-expert`, `docs-adr-expert`,
@@ -144,8 +148,8 @@ host's register of which role each instantiates:
 - **Runner**, one closed card exactly: the corpus-analysis stages `corpus-mapper` and
   `corpus-reducer`.
 
-No template here instantiates the Director, planner, delivery lead, Implementer or intake: a
-seat in those roles is a session, or a subagent started with a brief.
+No template here instantiates the delivery lead or intake: a seat in those roles is a session,
+or a subagent started with a brief.
 
 ## Dependency Rules
 
