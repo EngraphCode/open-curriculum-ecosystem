@@ -13,7 +13,8 @@ Practice Core package.
   at least `impact`, `built` and `goal`. The Reviewer's tier is `strong` by default, or `frontier`
   where a brief starts it there; the adjudicator stays on `frontier` where available, with several
   `strong` adjudicators from different framings where not. The reviewer runs at medium effort, the
-  effort at which the project's measured readers ran on Claude, and the same on Codex for parity.
+  effort at which the project's measured readers ran on Claude. Codex keeps `high`, which its
+  validator requires of every agent without an effort in its name.
 - **Why.** The owner's direction of 2026-12-20: "Make Opus the default reviewer. Make perspectives
   a component in the reviewer." In the project's reviews, readers given one brief shared its frame
   and missed framing faults that readers given another brief caught; in two replayed reviews, nine

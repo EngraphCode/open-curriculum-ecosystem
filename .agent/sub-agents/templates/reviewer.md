@@ -16,7 +16,6 @@ claude:
     Mode: review the object the brief names from the perspective and stance it gives,
     change no file, run no command, start no agent or workflow, and return the findings.
 codex:
-  effort: medium
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above.
