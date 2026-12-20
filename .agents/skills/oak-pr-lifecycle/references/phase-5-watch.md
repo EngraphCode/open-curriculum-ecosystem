@@ -74,9 +74,9 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when waiting on check
   harvest remains the authoritative read for which threads and what they say.
 - **Know the designed hole of any watch that ends before MERGED/CLOSED.**
   pr-watch ends on ALL-GREEN and `gh pr checks --watch` ends when the checks
-  complete, but comments post asynchronously up to ~10 minutes after a push,
-  so such an exit opens an unguarded window exactly when a bot round may still
-  be composing. **The mandated shape is a SUPERVISED watch**: one that
+  complete, while a requested review round can still be running (its request
+  unfinished, its run live), so such an exit leaves that round's result
+  unwatched. **The mandated shape is a SUPERVISED watch**: one that
   terminates ONLY on MERGED/CLOSED — the compound loop above does so by
   construction; the earlier shape re-armed a shorter watch on EVERY exit and
   recomputed the compound state at each re-arm (proven live end-to-end on PR

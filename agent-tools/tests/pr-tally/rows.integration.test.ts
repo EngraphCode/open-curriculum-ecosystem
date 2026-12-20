@@ -192,23 +192,6 @@ describe('buildRows — one row per settled head, in branch order, counts from r
     expect(row?.raised).toBe(1);
   });
 
-  it('holds a head unsettled inside the quiet window when a clock is supplied', () => {
-    const harvest = parseRecordedHarvest(pr138);
-    const head = harvest.commits.at(-1)?.oid ?? '';
-    const latest = harvest.reviews
-      .filter((candidate) => candidate.commitOid === head)
-      .map((candidate) => Date.parse(candidate.submittedAt))
-      .reduce((max, value) => Math.max(max, value), 0);
-    const inside = new Date(latest + 5 * 60 * 1000).toISOString();
-    const after = new Date(latest + 11 * 60 * 1000).toISOString();
-    const settledAt = (now: string) =>
-      buildRows({ harvest, expectedReviewers: EXPECTED, now }).rows.some(
-        (row) => row.head === head,
-      );
-    expect(settledAt(inside)).toBe(false);
-    expect(settledAt(after)).toBe(true);
-  });
-
   it('binds a one-line disposition to a Codex body item by review and heading when the item has no anchor', () => {
     const harvest = parseRecordedHarvest(pr138);
     const head = firstHead(harvest);
@@ -314,45 +297,6 @@ describe('buildRows — one row per settled head, in branch order, counts from r
       expectedReviewers: ['Copilot-Pull-Request-Reviewer', 'CHATGPT-codex-connector'],
     });
     expect(tally.rows).toHaveLength(7);
-  });
-
-  it('never anchors the quiet window on the review record a signed reply created', () => {
-    const harvest = parseRecordedHarvest(pr138);
-    const head = harvest.commits.at(-1)?.oid ?? '';
-    const reviewerLatest = harvest.reviews
-      .filter((candidate) => candidate.commitOid === head && candidate.author !== 'el-graphael')
-      .map((candidate) => Date.parse(candidate.submittedAt))
-      .reduce((max, value) => Math.max(max, value), 0);
-    const replyReview = review({
-      id: 'PRR_reply',
-      author: 'el-graphael',
-      commitOid: head,
-      submittedAt: new Date(reviewerLatest + 30 * 60 * 1000).toISOString(),
-    });
-    const thread = harvest.reviewThreads.find((candidate) => candidate.reviewCommitOid === head);
-    expect(thread, 'fixture has no thread on the final head').toBeDefined();
-    const signedReply = {
-      databaseId: 2,
-      reviewId: 'PRR_reply',
-      author: 'el-graphael',
-      createdAt: replyReview.submittedAt,
-      body: `**Below-bar** — no.${SIGNATURE}`,
-    };
-    const withReply = {
-      ...harvest,
-      reviews: [...harvest.reviews, replyReview],
-      reviewThreads: harvest.reviewThreads.map((candidate) =>
-        candidate.id === thread?.id
-          ? { ...candidate, comments: [...candidate.comments, signedReply] }
-          : candidate,
-      ),
-    };
-    const now = new Date(reviewerLatest + 35 * 60 * 1000).toISOString();
-    expect(
-      buildRows({ harvest: withReply, expectedReviewers: EXPECTED, now }).rows.some(
-        (row) => row.head === head,
-      ),
-    ).toBe(true);
   });
 
   it('accepts a recording whose PENDING draft carries a null submission time', () => {

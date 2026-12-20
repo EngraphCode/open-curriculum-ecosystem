@@ -936,7 +936,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   authors the clone states in `laneAuthors`, or by default git's `user.name` and the clone's
   own bot. A login is compared as GitHub reports it, so an app's carries `[bot]`; the open
   prints the count it found, and a zero where work is open means a login that matches nothing
-  (2026-11-23). Its merge holds a quiet window and can outrun a 300-second tool timeout; the
+  (2026-11-23). Its merge polls while checks run or a requested review is unfinished, and can
+  outrun a 300-second tool timeout; the
   merge then completes in the background (2026-11-16; 2026-11-18).
 - **The review-cost gate reads its decision file relative to the pushing worktree**, and a line
   there starts with the bare pull request number, no `#` (2026-11-12).

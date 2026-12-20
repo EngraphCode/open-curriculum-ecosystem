@@ -21,8 +21,9 @@ review-round state machine's recomputed full gate (item 5)**, any
 genuinely required review landed (the author-dependent leg below) included (owner
 correction, 2026-07-16, PR #390: the merge raced a composing Copilot round,
 which then posted five findings onto merged code). OWED = do not merge,
-regardless of green checks and zero unresolved threads; the SKIPPED timeout
-(state machine item 3) bounds the watch, never the merge. **After any arming of an auto-merge
+regardless of green checks and zero unresolved threads (item 5's first
+condition: no merge while a requested review is unfinished); a SKIPPED leg
+(state machine item 3) ends the watch, never opens the merge. **After any arming of an auto-merge
 intent, verify the checks are green-or-progressing (PDR-132): an armed
 intent behind a red check is invisible-stuck — nothing progresses it and
 nothing alerts (live instance 2026-07-20: an armed docs PR sat ~2h behind a
@@ -78,8 +79,8 @@ posted, then fired within the minute — fully auditable). Then:
   never inferred: on 2026-12-11 a seat told the owner his dismissed approval needed renewing,
   where the ruleset required no approval for the changed path and GitHub's hold was the open
   review thread (1225), and a seat gave three causes for 1229's `BLOCKED` without reading any of
-  them from the page. Merge-bot's quiet window is merge-bot's own hold, read from its output,
-  never reported as a cause of `BLOCKED`. Prediction: a
+  them from the page. A hold of `merge-bot merge` (item 5's first condition) is merge-bot's own,
+  read from its output, never reported as a cause of `BLOCKED`. Prediction: a
   reported cause of `BLOCKED` names the requirement it was read from;
   falsifier: one reported cause the ruleset does not hold. Every readiness read in this phase — the
   declaration-instant recompute, the "why isn't it merging" diagnosis — queries

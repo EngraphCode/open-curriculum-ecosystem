@@ -37,9 +37,9 @@ export type MergeDecision =
     };
 
 /**
- * The verdicts a bounded poll may legitimately outwait: each resolves by
- * time alone — checks finishing, a live review run completing, the quiet
- * window elapsing. Every other verdict needs an operator act or is
+ * The verdicts a bounded poll may legitimately outwait: each resolves with
+ * no act of the caller's — checks finishing, a live review run completing,
+ * a requested review landing. Every other verdict needs an operator act or is
  * terminal, so polling on it would burn the budget silently; the decision
  * marks a refusal as awaiting settlement only when the verdict is one of
  * these AND nothing else refused, and the CLI polls on that mark alone.
@@ -47,9 +47,9 @@ export type MergeDecision =
  * never be transcribed by hand.
  */
 export const SETTLEMENT_WAIT_STATES = [
-  'SETTLING-QUIET-WINDOW',
   'CHECKS-RUNNING',
   'WAITING-REVIEW-RUN-LIVE',
+  'WAITING-REVIEW-REQUESTED',
 ] as const satisfies readonly PrVerdict['state'][];
 
 /** Widened at the declaration, so membership needs no assertion. */
@@ -72,12 +72,13 @@ export interface MergeDecisionInput {
   readonly noReviewReason: string | undefined;
   /**
    * What stands in the way of merging with no review, in words for the
-   * refusal, or undefined when the reading shows no review and none that can
-   * have started unseen (`merge-no-review.ts`, `noReviewObstacle`). The
+   * refusal, or undefined when the reading shows no review and none
+   * requested or under way (`merge-no-review.ts`, `noReviewObstacle`). The
    * verdict's state name cannot say this by itself: `SILENT-WAIT-NO-REVIEWER`
-   * is also what a pull request reads when it HAS reviewers and one of them
-   * owes a round nobody has requested (`pr-watch/most-blocking-leg.ts`), and
-   * a reason must never merge past a review that exists or is on its way.
+   * reads an empty reviewer set, and the set leaves out a review by another
+   * account and a review-run listing not read in full
+   * (`pr-watch/expected-reviewers.ts`, `reviewsByOthers`). A reason never
+   * merges past a review that exists, is requested or is under way.
    */
   readonly noReviewObstacle: string | undefined;
 }

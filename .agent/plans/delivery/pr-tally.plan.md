@@ -64,17 +64,12 @@ skill.
   existing pr-watch settlement code already draws.
 - **The tally**: one row per SETTLED round, in commit order on the branch, never arrival
   order. A head's round is settled when every expected
-  reviewer leg reads SATISFIED or SKIPPED for the head under the skill's reviewer-leg
-  states — SATISFIED by a review bound to the head, SKIPPED by a tip-scoped skip marker or
-  by the checks-green timeout, OWED otherwise — and no newer review arrived within the
-  quiet window (anchored on the checks-green window when every leg settled via SKIPPED —
-  the command harvests each head's check-run completion times and the next push time, so
-  a timeout settlement on a superseded head is recomputed from persisted history, never
-  guessed); a round settled through a SKIPPED leg is a row like any other, so a timed-out
-  reviewer never suppresses a row or delays the four-round arm; a head superseded before
-  either is listed as unsettled and never counted toward the step-back. The invariant:
-  every row rests on a recomputed proof — the reviewer-leg predicate over the harvested
-  reviews, or a recomputable timeout — and a head with neither is unsettled; the seat's
+  reviewer has a landed, substantive review bound to the head (SATISFIED under the skill's
+  reviewer-leg states); a recorded harvest carries no review requests or check runs, so a
+  head an expected reviewer has not reviewed reads OWED and unsettled, and a head
+  superseded before it settles is listed as unsettled and never counted toward the
+  step-back. The invariant: every row rests on a recomputed proof — the reviewer-leg
+  predicate over the harvested reviews — and a head without it is unsettled; the seat's
   signed settle mark (the tally comment naming the head, or a reply naming the round
   settled) is persisted evidence the command records and cross-checks against that
   recomputation, never a settlement by itself, and the only supersession of the predicate
@@ -89,10 +84,8 @@ skill.
   rationale); the count reads
   the bar marker, never the disposition type, because a below-bar finding and a
   build-changing one can both be routed to a home — and the seat's own signed replies and
-  comments are excluded from the raised count AND from the newer-review test that anchors
-  the quiet window (under the shared credential a disposition reply registers as a review
-  on the head; the canonical state machine excludes signed self-replies from anchoring, so
-  a reply landing before the next push never unsettles the head). The invariant: the
+  comments are excluded from the raised count AND from the reviews that settle a head
+  (under the shared credential a disposition reply registers as a review on the head). The invariant: the
   command derives no count from prose; every count reads a recorded field, and a finding
   without the marker is surfaced as "manual tally required" like an unmarked body. The
   marker is in the intake contract (pr-lifecycle §Response pricing, the disposition format),
@@ -130,14 +123,12 @@ skill.
 5. The fixtures cover a head superseded mid-review (no row), a body-only finding with its
    PR-comment disposition, two distinct findings at one anchor (two), a body without
    markers (surfaced as manual, not counted), a suppressed Copilot block carrying several
-   findings (each counted), a round settled by a SKIPPED leg through a tip-scoped marker
-   and one through the checks-green timeout (both rows present), and a first tip with a
-   configured reviewer still OWED (no settled row, never terminal success), a reviewer
-   enabled after open (historical rows unchanged), a timeout-settled round on a superseded
-   head (row present, recomputed from harvested history), a signed disposition without a
-   bar marker (surfaced as manual, not counted), and a seat's signed disposition reply
-   landing after the bot review and before the next push (the head's row present, the
-   window unmoved); the rows and the verdict match.
+   findings (each counted), a head whose only review is a skip marker (no row: a marker
+   satisfies no leg), a first tip with a configured reviewer still OWED (no settled row,
+   never terminal success), a reviewer enabled after open (historical rows unchanged), a
+   signed disposition without a bar marker (surfaced as manual, not counted), and a seat's
+   signed disposition reply landing after the bot review and before the next push (the
+   head's row present); the rows and the verdict match.
    The mechanism above states the invariants; a case these rounds did not name is a
    fixture the implementer adds at pickup, never a mechanism edit. Proof: `repo-safe` —
    unit tests over the tally builder and the classifier, no IO.
@@ -151,9 +142,9 @@ skill.
    `settlement.ts` (which reviews settle a head), `rows.ts` (rows per settled head in branch
    order) and `verdict.ts` (the predicate with epochs), each with its unit tests and the
    integration suites over the recorded corpora; the conforming
-   fixtures #136 and #138 recorded with the widened query. Not yet read from a recording: check-run
-   history, so SKIPPED and timeout settlement (criterion 5's skip and timeout cases) wait for the
-   command (todo 2) to harvest it; the ledger's signature question is answered by not widening the
+   fixtures #136 and #138 recorded with the widened query. A recording carries no review requests
+   or check runs, so a head settles once each expected reviewer's substantive review is bound to
+   it (`rows.ts`); the ledger's signature question is answered by not widening the
    predicate — the #135 corpus reads as undispositioned, truthfully.
 2. **The command and the validation script** — criterion 3 and the `--json` shape; one PR.
 3. **The practice half** — the skill step (criterion 4) and the disposition format: the bar

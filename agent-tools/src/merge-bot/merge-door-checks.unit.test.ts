@@ -23,7 +23,7 @@ describe('withUnreportedRequired', () => {
   it('reads a required context the tip has not reported as pending', () => {
     const proved = withUnreportedRequired(
       settledReading({
-        namedChecks: [{ name: 'CodeQL', bucket: 'passed' }],
+        namedChecks: [{ name: 'CodeQL', bucket: 'passed', completedAt: null }],
         checks: { total: 1, passed: 1, failed: 0, pending: 0 },
       }),
       ['run-quality-gates', 'CodeQL'],
@@ -31,8 +31,8 @@ describe('withUnreportedRequired', () => {
 
     expect(proved.notReported).toStrictEqual(['run-quality-gates']);
     expect(proved.reading.namedChecks).toStrictEqual([
-      { name: 'CodeQL', bucket: 'passed' },
-      { name: 'run-quality-gates', bucket: 'pending' },
+      { name: 'CodeQL', bucket: 'passed', completedAt: null },
+      { name: 'run-quality-gates', bucket: 'pending', completedAt: null },
     ]);
     expect(proved.reading.checks).toStrictEqual({ total: 2, passed: 1, failed: 0, pending: 1 });
   });
@@ -50,9 +50,9 @@ describe('withUnreportedRequired', () => {
   it('keeps every reported check, pending and failed ones of any name among them', () => {
     const reading = settledReading({
       namedChecks: [
-        { name: 'run-quality-gates', bucket: 'passed' },
-        { name: 'secret-scan', bucket: 'failed' },
-        { name: 'a-review-bot', bucket: 'pending' },
+        { name: 'run-quality-gates', bucket: 'passed', completedAt: null },
+        { name: 'secret-scan', bucket: 'failed', completedAt: null },
+        { name: 'a-review-bot', bucket: 'pending', completedAt: null },
       ],
       checks: { total: 3, passed: 1, failed: 1, pending: 1 },
     });

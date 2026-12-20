@@ -1,6 +1,7 @@
 import { err, map, ok, type Result } from '@oaknational/result';
 import { typeSafeHasOwn } from '@oaknational/type-helpers';
 
+import { isReviewerName } from '../pr-watch/local-review-format.js';
 import { printable } from '../pr-watch/printable.js';
 import type { BranchArgSeams } from './branch-arg.js';
 import {
@@ -20,7 +21,7 @@ import {
 } from './pull-request-request.js';
 
 /**
- * The argv contract for `merge-bot pull-request`: a closed grammar of eight
+ * The argv contract for `merge-bot pull-request`: a closed grammar of nine
  * verbs, each with its own closed flag set (`pull-request-request.ts`),
  * parsed to a typed request. The flag walk and the value grammars are
  * `pull-request-flags.ts`; this file assembles each verb's request. Nothing
@@ -99,7 +100,29 @@ const replyRequest: ExistingBuilder = (pr, collected) => {
   }));
 };
 
-/** Every verb's builder: the two that name no pull request, and the six that do. */
+/** The `local-review` request: the reviewer a slug, the report's path non-blank. */
+const localReviewRequest: ExistingBuilder = (pr, collected) => {
+  const reviewer = nonBlank(collected, '--reviewer');
+  if (!reviewer.ok) {
+    return reviewer;
+  }
+  if (!isReviewerName(reviewer.value)) {
+    return err(
+      usageError(
+        `--reviewer must be a lowercase slug such as code-expert, got "${printable(reviewer.value)}"`,
+      ),
+    );
+  }
+  return map(nonBlank(collected, '--file'), (file) => ({
+    verb: 'local-review',
+    pr,
+    reviewer: reviewer.value,
+    file,
+    json: collected.json,
+  }));
+};
+
+/** Every verb's builder: the two that name no pull request, and the seven that do. */
 const REQUESTS: Readonly<Record<PullRequestVerb, Builder>> = {
   open: openRequest,
   'dispatch-workflow': dispatchRequest,
@@ -112,6 +135,7 @@ const REQUESTS: Readonly<Record<PullRequestVerb, Builder>> = {
     })),
   ),
   reply: withPr(replyRequest),
+  'local-review': withPr(localReviewRequest),
   resolve: withPr((pr, collected) =>
     map(nodeId(collected, '--thread'), (thread) => ({
       verb: 'resolve',

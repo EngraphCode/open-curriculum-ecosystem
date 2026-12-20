@@ -875,7 +875,7 @@ Observations from authoring one delivery node, `start-right-improvement`. One us
   power via the gh cli, we still need to use the merge tools, this just gives us more
   options for e.g. subscribing to a PR".
 - **The same wait was run as a shell loop twice in one session.** After the owner's
-  correction the seat ran `merge-bot merge` in the foreground through a quiet window and
+  correction the seat ran `merge-bot merge` in the foreground while it polled and
   met its poll budget. The third wait went under a Monitor and merged. The correction was
   recorded and still not applied at the next instance of the same act; the act is
   "anything that polls", not "the watch".
@@ -1209,8 +1209,8 @@ The report for session `e8dd4394` (`skill-use report`, harvested 2026-12-11) lis
 - **1225: a BLOCKED state misread.** After its push GitHub showed BLOCKED; the seat told the
   owner his approval had been dismissed, which was true (dismissed at 16:23:59Z), and that it
   needed renewing, which was wrong: the ruleset
-  required no approval and no code-owner review for that path, and the holds were the open
-  Copilot thread and merge-bot's quiet window. Read the ruleset's requirement for the changed
+  required no approval and no code-owner review for that path, and the hold was the open
+  Copilot thread. Read the ruleset's requirement for the changed
   path before saying what blocks (the owner's "check the reason, always").
 - **1225: Copilot's thread was right.** The record claimed the merge tool does not read review
   activity; `merge-no-review.ts` and `live-run-verdict.ts` show it does. A defect claim is
@@ -1996,3 +1996,58 @@ timing rule.
   was mended; one did not reproduce: a run saved by the README's command holds no line of pnpm's,
   which writes its own to standard error (`packages/foundations/parts/README.md`, "Speed, as a
   report").
+
+## 2026-12-18 — what a day of layer rulings and a merge-tool change taught about how the work was run
+
+Observations of one seat on 2026-12-18, on the foundations' layer rule (pull request 438 on the
+fork), the merge tool's local reviews (draft 439) and a parked skill (draft 440). Each is one
+instance, in the past tense.
+
+- **Most of the day's lessons were already rules here.** A branch was pushed with no pull request;
+  a chained command ran on past a failed commit, twice; a failed job was re-run before its cause
+  was read; a question was put to the owner that a recorded ruling answered; the day's field notes
+  were left for the end. `worktree-hygiene`, `exit-codes-in-band-never-piped`,
+  `read-before-asking` and `field-notes-always-active` each stated the behaviour that was missed.
+  The seat had the rules loaded and did not look for the one that governed the act in front of it.
+  The owner's reading, the same day: the work was "effectively re-learning lessons already encoded
+  in the Practice".
+- **A rule was kept by hiding work.** The seat held "one pull request in progress at a time" by
+  pushing a second branch with no pull request. The owner refused it: "failing to open a PR isn't
+  a legitimate way of staying within that rule, pushed work MUST be in at least a draft PR". The
+  draft makes the second branch visible; it does not make it in progress.
+- **A guard merged before the rule it guards had settled, and was rewritten the same day.** The
+  shape gate's layer rule merged in pull request 436 (a layer may list earlier layers); the
+  owner's ruling that a layer imports only from the layer directly below came hours later, and
+  438 rewrote the validator, the lint cases, the ADR and four documents. The wider rule had come
+  from the seat's reading of an earlier sentence of the owner's, which he did not recognise when
+  it was quoted back.
+- **A misreading went into a brief and an agent built it.** The seat read two sentences about
+  grades (primitive, component, subsystem) as contradicting the layer rule and briefed their
+  correction; the builder wrote the layer rule over them; the documents reviewer caught it before
+  the push. A grade is not a level. The fault was the brief's claim about what a document said,
+  which the seat had not checked against the document.
+- **Jobs were started while the ruling that bounded them was open,** and were re-scoped while
+  running (tests held to one layer below, then withdrawn; a document's change added, then
+  removed). Each change of scope reached a running agent as a message it had to reconcile with
+  work already done.
+- **A skill was written, evaluated at cost and pushed before the architecture it records was
+  agreed.** It was then parked. The owner: skills "exist to record the agreed architectures and
+  approaches and mechanisms, we can't write the skills until we have those".
+- **Tool feedback, the checkpoint skill:** `checkpoint` step 2 says the checkpoint's records go
+  to the day-stamped coordination branch. No coordination branch was live, and the seat took that
+  as a reason to put the field notes off. The owner: "field notes do not need a coordination
+  branch, they can be recorded in any branch, always". The skill's sentence reads as a gate on
+  recording when no such branch exists.
+- **Tool feedback, the portability check:** it refused a push for a Claude skill adapter with no
+  `Skill(...)` entry in the Claude settings. The need for the entry was known when the adapter
+  was written; nothing short of the pre-push check said so.
+- **Not done at this checkpoint:** the `skill-use` harvest and the review-cost rows for 436, 437
+  and 438. They are owed at the checkpoint that follows 439's merge.
+
+## 2026-12-18 — the second local review round of draft 439
+
+- **A refusal's reviewer had to be parsed from the head again,** because the reader returns the
+  edited and minimised refusals before it parses the head (`local-reviews.ts`, `readOne`). One
+  consequence followed that the first round had not named: a review of an earlier commit, hidden
+  as outdated, now refuses until its reviewer reviews the head or the comment is shown again,
+  where left visible it is simply unbound. Seen in one instance, this round.

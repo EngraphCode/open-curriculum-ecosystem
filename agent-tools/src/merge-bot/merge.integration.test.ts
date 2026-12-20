@@ -54,7 +54,6 @@ function jsonBodyOf(call: { url: string; init?: RequestInit } | undefined): unkn
 
 describe('runMergeExecution', () => {
   it('merges a settled tip with the merge-commit method and the verdicted sha in the body', async () => {
-    // Quiet window: reading time 08:05, now 09:00 — comfortably elapsed.
     const { fetchImpl, calls } = makeFetchPort({});
 
     const outcome = await runMergeExecution(makeInput(makeReading(), fetchImpl));
@@ -78,7 +77,7 @@ describe('runMergeExecution', () => {
     const { fetchImpl, calls } = makeFetchPort({});
     const reading = makeReading({
       checks: { total: 3, passed: 2, failed: 1, pending: 0 },
-      namedChecks: [{ name: 'lint', bucket: 'failed' }],
+      namedChecks: [{ name: 'lint', bucket: 'failed', completedAt: null }],
       checksGreenAt: null,
     });
 
@@ -411,8 +410,8 @@ describe('runMergeExecution — a pull request nobody has reviewed', () => {
       expectedReviewers: [],
       reviews: [],
       namedChecks: [
-        { name: 'run-quality-gates', bucket: 'passed' },
-        { name: 'CodeQL', bucket: 'passed' },
+        { name: 'run-quality-gates', bucket: 'passed', completedAt: null },
+        { name: 'CodeQL', bucket: 'passed', completedAt: null },
       ],
       checks: { total: 2, passed: 2, failed: 0, pending: 0 },
     });
@@ -470,11 +469,8 @@ describe('runMergeExecution — what is owed is read from the review configurati
 
   it('a request made by hand on that tip makes the leg owed again: the round is in flight, never merged', async () => {
     const { fetchImpl, calls } = makeFetchPort({});
-    // Checks green five minutes ago: inside the checks-green window, so the
-    // request is the round in flight, not a leg the timeout ended.
     const requested = makeReading({
       ...reviewedAnEarlierTip,
-      checksGreenAt: '2026-08-06T08:55:00Z',
       reviewRequests: ['copilot-pull-request-reviewer'],
     });
 
@@ -484,9 +480,7 @@ describe('runMergeExecution — what is owed is read from the review configurati
     if (outcome.ok) {
       expect(outcome.value.kind).toBe('refused');
       if (outcome.value.kind === 'refused') {
-        // This estate reads a request with no live run observed as a dead run; the
-        // point here is that the leg reads OWED again and nothing merges.
-        expect(outcome.value.verdictState).toBe('SILENT-WAIT-RUN-DEAD');
+        expect(outcome.value.verdictState).toBe('WAITING-REVIEW-REQUESTED');
         // The leg itself reads OWED (the request made it so), not UNOWED held by the round.
         expect(outcome.value.evidence.join('\n')).toContain('copilot-pull-request-reviewer: OWED');
       }
