@@ -11,7 +11,7 @@ import { LIMITS } from './foundations-scope.js';
 
 /** The tools are the test's own; the limits are those the validator holds the foundations to. */
 const TERMS = {
-  tools: { every: ['a-tool'], testSupport: ['a-helper-tool'] },
+  tools: { every: ['a-tool'] },
   limits: LIMITS,
 };
 
@@ -96,9 +96,6 @@ const LAWFUL: FoundationsTexts = {
     manifest(LOWER, { devDependencies: { 'a-tool': 'workspace:*' } }),
     manifest('packages/foundations/upper/package.json', {
       dependencies: { '@oaknational/foundations-lower': 'workspace:*' },
-    }),
-    manifest('packages/foundations/test-support/package.json', {
-      devDependencies: { 'a-helper-tool': '1.0.0' },
     }),
     manifest('packages/foundations/proofs/package.json', {
       dependencies: { '@oaknational/foundations-lower': 'workspace:*' },
@@ -312,6 +309,16 @@ describe('checkFoundations', () => {
     expect(checkFoundations(texts, TERMS)).toStrictEqual([expect.objectContaining(finding)]);
   });
 
+  it('refuses a folder named test-support as one the list does not name', () => {
+    expect(checkFoundations(withMore('test-support/package.json'), TERMS)).toStrictEqual([
+      expect.objectContaining({
+        rule: 'foundations-packages-are-the-list',
+        path: 'packages/foundations/test-support',
+        what: 'is a folder that packages/foundations/layers.json does not name.',
+      }),
+    ]);
+  });
+
   it('refuses a breach of the policy over what is tracked, and the file it leaves in packages/foundations', () => {
     const entries = [{ path: 'packages/foundations/lower', mode: '120000' }];
     expect(checkFoundations({ ...LAWFUL, entries }, TERMS)).toStrictEqual([
@@ -332,10 +339,7 @@ describe('checkFoundations', () => {
       }),
     ]);
     expect(
-      checkFoundations(
-        { ...LAWFUL, workspace },
-        { tools: { every: [], testSupport: [] }, limits: LIMITS },
-      ),
+      checkFoundations({ ...LAWFUL, workspace }, { tools: { every: [] }, limits: LIMITS }),
     ).toEqual(
       expect.not.arrayContaining([expect.objectContaining({ path: 'pnpm-workspace.yaml' })]),
     );

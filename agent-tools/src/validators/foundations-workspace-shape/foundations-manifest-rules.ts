@@ -22,7 +22,6 @@ import {
   kindOfManifest,
   packageNameOfLayer,
   PROOFS_PACKAGE,
-  TEST_SUPPORT_PACKAGE,
   TOP_LAYER_PACKAGE,
   type FoundationsLayers,
   type ManifestKind,
@@ -101,8 +100,6 @@ function breachOfListing(
   switch (kind.kind) {
     case 'layer':
       return breachOfLayer(layers, tools, kind.layer, listed);
-    case 'test-support':
-      return breachOfTestSupport(tools, listed);
     case 'estate':
       return breachOfEstate(listed);
     // These are held to the rule above alone.
@@ -119,7 +116,7 @@ function breachOfListing(
 
 /**
  * What a layer may list: the layer directly below it, and nothing of the layers
- * for the first; and for development, test-support and the tools too.
+ * for the first; and for development, the tools too.
  */
 function breachOfLayer(
   layers: FoundationsLayers,
@@ -132,8 +129,7 @@ function breachOfLayer(
     const own = layers.names.indexOf(layer);
     return place === own - 1 ? undefined : notTheLayerBelow(layers, name, layer, own);
   }
-  const isForDevelopment = name === TEST_SUPPORT_PACKAGE || tools.every.includes(name);
-  if (isForDevelopment) {
+  if (tools.every.includes(name)) {
     return onlyForDevelopment ? undefined : outsideDevelopment(name);
   }
   if (!onlyForDevelopment) {
@@ -146,25 +142,6 @@ function breachOfLayer(
     };
   }
   return notATool(name);
-}
-
-/** What `test-support` may list: the tools, its own among them, for development alone. */
-function breachOfTestSupport(
-  tools: FoundationsTools,
-  { name, onlyForDevelopment }: ListedName,
-): Breach | undefined {
-  if (isFoundationsName(name)) {
-    return {
-      rule: 'foundations-nothing-leaves',
-      what: `lists ${name}: test-support depends on no layer.`,
-      cure: 'Have the test hand the helper the values it needs.',
-    };
-  }
-  const isTool = tools.every.includes(name) || tools.testSupport.includes(name);
-  if (!isTool) {
-    return notATool(name);
-  }
-  return onlyForDevelopment ? undefined : outsideDevelopment(name);
 }
 
 /** What the estate may list of the foundations: the top layer's package. */

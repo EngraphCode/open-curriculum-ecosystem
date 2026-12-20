@@ -25,8 +25,7 @@ import { type FoundationsTools } from './foundations-tools.js';
 /**
  * What the packages of the foundations may list for development: the closed
  * list, each name one that a package lists. A tool joins it with its reason, in
- * the pull request that first needs it; `test-support` has no tool of its own
- * until it arrives.
+ * the pull request that first needs it.
  */
 export const TOOLS: FoundationsTools = {
   every: [
@@ -41,7 +40,6 @@ export const TOOLS: FoundationsTools = {
     '@stryker-mutator/typescript-checker',
     '@types/node',
   ],
-  testSupport: [],
 };
 
 /** The most a folder of the foundations holds. A folder that needs more is divided, and these stay. */

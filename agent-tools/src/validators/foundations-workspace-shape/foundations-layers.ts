@@ -24,14 +24,8 @@ export const TOP_LAYER_PACKAGE = '@oaknational/foundations';
 /** What the name of every other package of the foundations begins with. */
 const INNER_PACKAGE_PREFIX = `${TOP_LAYER_PACKAGE}-`;
 
-/** The folder of the package that holds what only tests import. */
-const TEST_SUPPORT_FOLDER = 'test-support';
-
 /** The folder of the package that holds what proves the others. */
 const PROOFS_FOLDER = 'proofs';
-
-/** The package that holds what only tests import. */
-export const TEST_SUPPORT_PACKAGE = `${INNER_PACKAGE_PREFIX}${TEST_SUPPORT_FOLDER}`;
 
 /** The package that holds what proves the others. */
 export const PROOFS_PACKAGE = `${INNER_PACKAGE_PREFIX}${PROOFS_FOLDER}`;
@@ -48,12 +42,13 @@ export interface FoundationsLayers {
 /** Whose manifest a `package.json` is, by where it stands. */
 export type ManifestKind =
   | { readonly kind: 'layer'; readonly layer: string }
-  | { readonly kind: 'test-support' | 'proofs' | 'misplaced' | 'estate' }
+  | { readonly kind: 'proofs' | 'misplaced' | 'estate' }
   | { readonly kind: 'unlisted-folder'; readonly folder: string };
 
 /**
  * Read a list of layers: a JSON array of one or more distinct names, each the
- * name of a folder, and none of them the folder of a package that is no layer.
+ * name of a folder, and none of them `proofs`, the folder of the package that is
+ * no layer.
  *
  * @param text - The text of the list.
  * @returns The layers in the list's order, or an error that says which of
@@ -101,7 +96,7 @@ function parseLayerName(entry: unknown, before: readonly string[]): Result<strin
       ),
     );
   }
-  if (entry === TEST_SUPPORT_FOLDER || entry === PROOFS_FOLDER) {
+  if (entry === PROOFS_FOLDER) {
     return err(new Error(`${written} is the name of a package that is no layer`));
   }
   return before.includes(entry) ? err(new Error(`${written} is there twice`)) : ok(entry);
@@ -151,8 +146,8 @@ export function kindOfManifest(layers: FoundationsLayers, path: string): Manifes
   if (layers.names.includes(folder)) {
     return { kind: 'layer', layer: folder };
   }
-  if (folder === TEST_SUPPORT_FOLDER || folder === PROOFS_FOLDER) {
-    return { kind: folder };
+  if (folder === PROOFS_FOLDER) {
+    return { kind: 'proofs' };
   }
   return { kind: 'unlisted-folder', folder };
 }
