@@ -420,7 +420,7 @@ graph LR
 | Location                                                                   | What lives there                                                                                                                                                |
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.agent/directives/`                                                       | Principles, rules, and operational directives                                                                                                                   |
-| `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
+| `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, roles, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
 | `.agent/plans/`                                                            | Work planning — active, paused, archived, research, and optional supporting templates                                                                           |
 | `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
 | `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, advisory commit queue, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
@@ -472,8 +472,8 @@ The Practice is not confined to a single repo. The portable part travels
 as the **Practice Core package**: a bounded set of files plus required
 directories in `.agent/practice-core/`. The contract comprises the
 plasmid trinity (this file, practice-lineage, practice-bootstrap),
-the verification companion, two entry points (README for humans, index
-for agents), the changelog, the provenance file, and two required
+the verification companion, the roles (`practice-roles.md`), two entry
+points (README for humans, index for agents), the changelog, the provenance file, and two required
 directories: `decision-records/` (portable Practice-governance decisions
 as PDRs, including universal patterns recorded with `pdr_kind: pattern`)
 and `incoming/` (the Practice Box).

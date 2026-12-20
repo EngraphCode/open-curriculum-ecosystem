@@ -400,8 +400,9 @@ directed event to me with the board recomputed first-hand (each open PR: head, s
 next command) and the three standing owner words that bind the day", and "Moment 2 fires on my
 directed GO after that demonstration, or on the owner's word, whichever first" (the Director seat of
 2026-09-09, OCE comms event 67c04dd2; one instance, recorded with its decider on 2026-10-01). The
-same event's abrupt-unavailability clause is superseded by PDR-117's amendment of 2026-09-17 (a
-takeover rests on a written stand-down, never on freshness) and is not carried.
+same event's abrupt-unavailability clause is superseded by the Director handoff of
+[`practice-roles.md`](../practice-roles.md) (a takeover rests on a written stand-down) and is not
+carried.
 
 ## Rationale
 
