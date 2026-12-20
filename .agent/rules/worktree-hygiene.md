@@ -111,7 +111,7 @@ fired because neither branch read as a worktree lane at push time.
 A worktree owns one bounded lane — one coherent change set heading to one PR — not a
 grab-bag. Keep the live worktree count to the lanes actually in flight; a worktree with
 no active lane is a candidate for retirement, not a parking space. (For the role shape
-that owns a lane in its own worktree, see PDR-117.)
+that owns a lane in its own worktree, see `practice-roles.md`.)
 
 ### 3. A worktree is a temporary means, not a home — the lifecycle
 
@@ -449,13 +449,13 @@ safe, job done.'"*
 Worktree hygiene is a per-session, agent-general discipline that fires at structural
 moments (worktree creation, PR-ready, retirement, estate audit), so it belongs in the
 always-applied rule tier (`new-rule-vs-pdr-clause` classifier #1). No existing PDR owns
-it: PDR-117 owns the Director/Implementer roles (an Implementer works one lane in its
+it: `practice-roles.md` defines the roles (an Implementer works one lane in its
 own worktree) but not the worktree lifecycle discipline, which applies to any agent
 holding a worktree.
 
 ## Related surfaces
 
-- [PDR-117 (Director and Implementer roles)](../practice-core/decision-records/PDR-117-director-and-implementer-roles.md)
+- [`practice-roles.md` (the Practice's roles)](../practice-core/practice-roles.md)
   — the Implementer owns one bounded lane in its own worktree.
 - [`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) — destructive
   removal is gated and content-verified; deletion never removes unpreserved work.

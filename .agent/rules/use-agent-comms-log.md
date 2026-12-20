@@ -131,14 +131,14 @@ announce intent per the write-minimum in item 3 below.
    prose or a few bullets); sign with the PDR-027 identity row per §Identity
    below.
 
-4. **Coordinator vs worker** — workers follow 1–3. An agent claiming the
-   coordinator role uses the same checkpoints but **also** posts
+4. **Marshal vs worker** — workers follow 1–3. An agent holding the
+   commit-chain responsibility uses the same checkpoints but **also** posts
    bounded-deadline comms and ordering signals (commit-queue intents, pause/resume
    notes) as defined in [`agent-collaboration.md`](../directives/agent-collaboration.md)
-   §Coordinator Role; workers respond once when addressed, then resume unless a
+   §Peers and the Director; workers respond once when addressed, then resume unless a
    deadline pause applies.
 
-   During selective pauses, owner or coordinator unblock hints apply only to
+   During selective pauses, owner, Director or marshal unblock hints apply only to
    the named audience. A paused agent may resume only when the hint names them,
    names all paused agents, or explicitly says the signal is general. If scope
    is ambiguous, stay paused and ask whether the unblock applies to you instead

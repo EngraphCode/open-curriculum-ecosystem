@@ -29,10 +29,10 @@ onboarding, and archive discipline. For agent-to-agent collaboration, also
 apply the [agent-collaboration directive](./agent-collaboration.md):
 knowledge and communication (not mechanical refusals), peer dialogue,
 five communication channels, identity vs liveness, and the bootstrap
-fast-path. In a coordinated multi-agent session the two first-class seats —
-**Director** (minimum-action awareness carrier and single owner-interface)
-and **Implementer** (ephemeral, owns one bounded lane) — are defined by
-[PDR-117](../practice-core/decision-records/PDR-117-director-and-implementer-roles.md).
+fast-path. The Practice's roles — owner, **Director** (or coordinator: the
+single owner-interface), planner, delivery lead, **Implementer** (one bounded
+job), runner, reviewer, intake — are defined once, in
+[`practice-roles.md`](../practice-core/practice-roles.md).
 
 Read the [`metacognition` skill](../skills/cognition/metacognition/SKILL-CANONICAL.md) and apply it: its generative mode
 is the default for any non-trivial work, and its retrospective mode runs on
