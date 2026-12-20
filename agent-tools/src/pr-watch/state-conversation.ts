@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 import type { CompletionComment } from './completion-comments.js';
-import { authorLogin } from './state-fields.js';
 
 /**
  * Boundary parsers for the conversation legs of `pr state`, each harvested
@@ -17,19 +16,30 @@ import { authorLogin } from './state-fields.js';
  * 2026-09-20 (that pull request's description records them).
  */
 
-// A deleted account's comment is by 'unknown' (state-fields.ts), a login this
-// tool never declares, so it reads as no review unless an operator declares
-// that literal. `lastEditedAt` and `editor` are null until the comment is
-// edited; an edit whose editor is null (a deleted account) is by 'unknown',
-// as a deleted account's comment is.
+// A deleted account's comment is by 'unknown', as a deleted account's review
+// is (review-harvest.ts), a login this tool never declares, so it reads as no
+// review unless an operator declares that literal. The author's GraphQL type
+// says whether a GitHub App wrote it; a deleted account is no App.
+// `lastEditedAt` and `editor` are null until the comment is edited; an edit
+// whose editor is null (a deleted account) is by 'unknown', as a deleted
+// account's comment is.
+const commentAuthor = z
+  .object({ __typename: z.string(), login: z.string() })
+  .nullish()
+  .transform((value) => ({
+    login: value?.login ?? 'unknown',
+    isBot: value?.__typename === 'Bot',
+  }));
+
 const commentNodeSchema = z.object({
   id: z.string(),
   url: z.string(),
-  author: authorLogin,
+  author: commentAuthor,
   body: z.string(),
   createdAt: z.iso.datetime(),
   lastEditedAt: z.string().nullable(),
   editor: z.object({ login: z.string() }).nullable(),
+  isMinimized: z.boolean(),
 });
 
 // One page of a paginated connection as `gh api graphql --paginate --slurp`
@@ -63,8 +73,17 @@ const commitsPagesSchema = z
   )
   .min(1);
 
-/** A top-level comment: a completion-comment candidate, and the url a declaration names it by. */
-export type HarvestedComment = CompletionComment & { readonly url: string };
+/**
+ * A top-level comment: a completion-comment candidate, the url a declaration
+ * names it by, and whether its author is a GitHub App (the GraphQL type
+ * `Bot`), which a login alone cannot show.
+ */
+export type HarvestedComment = CompletionComment & {
+  readonly url: string;
+  readonly authorIsBot: boolean;
+  /** Whether the comment is minimised (hidden) on the pull request. */
+  readonly minimized: boolean;
+};
 
 /**
  * Parse the slurped multi-page `comments` harvest into completion-comment
@@ -80,13 +99,15 @@ export function parseCommentsHarvest(raw: unknown): HarvestedComment[] {
     .map((node) => ({
       id: node.id,
       url: node.url,
-      author: node.author,
+      author: node.author.login,
+      authorIsBot: node.author.isBot,
       body: node.body,
       createdAt: node.createdAt,
       lastEdit:
         node.lastEditedAt === null
           ? null
           : { at: node.lastEditedAt, by: node.editor?.login ?? 'unknown' },
+      minimized: node.isMinimized,
     }));
 }
 

@@ -1,13 +1,11 @@
-import { readFile } from 'node:fs/promises';
-
-import { err, ok, type Result } from '@oaknational/result';
+import type { Result } from '@oaknational/result';
 import { typeSafeHasOwn } from '@oaknational/type-helpers';
 
 import type { BranchArgSeams } from './branch-arg.js';
 import { realFetch } from './github-fetch.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
-import { printable } from '../pr-watch/printable.js';
 import { parsePullRequestArgs } from './pull-request-args.js';
+import { bodyRefusal, readBody } from './pull-request-body.js';
 import { bareWrite, isBareRequest } from './pull-request-bare-writes.js';
 import { dispatchWorkflow, workflowFile } from './pull-request-dispatch.js';
 import {
@@ -16,12 +14,15 @@ import {
   replyToReviewComment,
 } from './pull-request-github.js';
 import { resolveCloneStatements, type CloneStatements } from './clone-statements.js';
+import type { MachineLocalPaths } from './local-review-privacy.js';
 import { openLabelledPullRequest } from './pull-request-open-labels.js';
 import {
-  exitCodeFor,
-  writePullRequestOutcome,
-  type PullRequestOutcome,
-} from './pull-request-report.js';
+  headCommitIn,
+  localReviewPrepared,
+  type HeadCommitRead,
+} from './pull-request-local-review.js';
+import type { Prepared, Write } from './pull-request-prepared.js';
+import { exitCodeFor, writePullRequestOutcome } from './pull-request-report.js';
 import { VALUE_FLAGS, type PullRequestRequest } from './pull-request-request.js';
 import { PULL_REQUEST_USAGE } from './pull-request-usage.js';
 import type { PushMint } from './push-mint.js';
@@ -43,7 +44,8 @@ import type { TokenScopeName } from './token-scopes.js';
  * map: 0 done, 1 operational failure, 2 usage, 3 typed refusal.
  *
  * Everything that can refuse without GitHub is settled BEFORE the mint — the
- * identity, the body file and its emptiness, the workflow file's shape — so
+ * identity, the body file and what refuses it (`pull-request-body.ts`), the
+ * workflow file's shape — so
  * a refusal never mints a token it will not use. One token, minted at the
  * scope the verb needs and no wider, then carries the one verb's calls and
  * is dropped with the process.
@@ -60,21 +62,13 @@ export interface PullRequestActionInput {
   readonly readFileImpl?: (path: string) => Promise<string>;
   /** The `--branch` check's seams (`branch-arg.ts`); its oracle defaults to asking the git binary. */
   readonly branchArgSeams?: BranchArgSeams;
+  /** The `local-review` verb's read of HEAD's commit; defaults to the git binary in the working directory. */
+  readonly headCommit?: HeadCommitRead;
+  /** The `local-review` verb's machine-local paths, read when it runs (`local-review-machine.ts`). */
+  readonly machineLocalPaths: () => Promise<Result<MachineLocalPaths, Error>>;
   readonly stdout: Pick<NodeJS.WriteStream, 'write'>;
   readonly stderr: Pick<NodeJS.WriteStream, 'write'>;
 }
-
-/** The verb's write, given the token minted for it. */
-type Write = (
-  token: string,
-  fetchImpl: GithubApiFetch,
-) => Promise<Result<PullRequestOutcome, Error>>;
-
-/** Everything settled before a token is minted: the identity and the write, or what stops the run. */
-type Prepared =
-  | { readonly kind: 'ready'; readonly identity: BotIdentity; readonly write: Write }
-  | { readonly kind: 'failed'; readonly exit: number; readonly message: string }
-  | { readonly kind: 'refused'; readonly reason: string };
 
 /** The verbs that send a file, and the request shapes that name it. */
 type BodiedRequest = Extract<PullRequestRequest, { bodyFile: string } | { reasonFile: string }>;
@@ -90,24 +84,6 @@ function asksForHelp(rest: readonly string[]): boolean {
     isHelpFlag(first) ||
     (first !== undefined && typeSafeHasOwn(VALUE_FLAGS, first) && isHelpFlag(second))
   );
-}
-
-/** The file a request sends, read whole; a failure names the path. */
-async function readBody(
-  path: string,
-  readFileImpl: PullRequestActionInput['readFileImpl'],
-): Promise<Result<string, Error>> {
-  const read = readFileImpl ?? ((file: string) => readFile(file, 'utf8'));
-  try {
-    return ok(await read(path));
-  } catch (error) {
-    return err(
-      new Error(
-        `cannot read ${printable(path)}: ${error instanceof Error ? error.message : String(error)}`,
-        { cause: error },
-      ),
-    );
-  }
 }
 
 /** The write for a verb that sends a body, the body read and non-empty. */
@@ -143,7 +119,7 @@ function dispatchPrepared(workflow: string, identity: BotIdentity): Prepared {
     : { kind: 'refused', reason: file.error.message };
 }
 
-/** The body file read and non-empty, for a verb that sends one. */
+/** The body file read and sendable (`pull-request-body.ts`), for a verb that sends one. */
 async function bodiedPrepared(
   request: BodiedRequest,
   identity: BotIdentity,
@@ -157,11 +133,10 @@ async function bodiedPrepared(
   if (!body.ok) {
     return { kind: 'failed', exit: 1, message: body.error.message };
   }
-  if (body.value.trim() === '') {
-    return {
-      kind: 'refused',
-      reason: `${file.flag} ${printable(file.path)} is empty; the file is sent verbatim, so nothing would be posted`,
-    };
+  const conversationComment = request.verb === 'comment' || request.verb === 'close';
+  const refusal = bodyRefusal(file, body.value, conversationComment);
+  if (refusal !== undefined) {
+    return { kind: 'refused', reason: refusal };
   }
   const clone = resolveCloneStatements(input.identityInput);
   if (!clone.ok) {
@@ -169,6 +144,28 @@ async function bodiedPrepared(
   }
   const write = bodiedWrite(request, identity, body.value, clone.value);
   return { kind: 'ready', identity, write };
+}
+
+/** The `local-review` verb's report and machine-local paths read, then prepared. */
+async function localReviewFrom(
+  request: Extract<PullRequestRequest, { verb: 'local-review' }>,
+  identity: BotIdentity,
+  input: PullRequestActionInput,
+): Promise<Prepared> {
+  const report = await readBody(request.file, input.readFileImpl);
+  if (!report.ok) {
+    return { kind: 'failed', exit: 1, message: report.error.message };
+  }
+  const paths = await input.machineLocalPaths();
+  if (!paths.ok) {
+    return { kind: 'failed', exit: 1, message: paths.error.message };
+  }
+  const headCommit = input.headCommit ?? headCommitIn({}, process.cwd());
+  return localReviewPrepared(
+    { ...request, report: report.value },
+    { identity, paths: paths.value },
+    headCommit,
+  );
 }
 
 /** Identity and the verb's own precondition — all of it BEFORE the mint. */
@@ -185,6 +182,9 @@ async function prepare(
   }
   if (isBareRequest(request)) {
     return { kind: 'ready', identity: identity.value, write: bareWrite(request, identity.value) };
+  }
+  if (request.verb === 'local-review') {
+    return localReviewFrom(request, identity.value, input);
   }
   return bodiedPrepared(request, identity.value, input);
 }

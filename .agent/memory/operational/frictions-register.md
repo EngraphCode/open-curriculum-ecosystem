@@ -2379,10 +2379,9 @@ commit SHA and the closing plan reference.
   and the leg degrades to a typed `unavailable` (the verdict evidence
   carries `review-run liveness unavailable: … expected number, received
   null`), so WAITING-REVIEW-RUN-LIVE is unreachable. With the runs
-  unreadable the most-blocking leg reads SILENT-WAIT-RUNS-UNREADABLE for a
-  reviewer that was requested and SILENT-WAIT-NO-REVIEWER for one that was
-  not (the docs-only class requests none — the state these instances saw);
-  the tool polls neither, so the seat retries by hand.
+  unreadable these instances read SILENT-WAIT-NO-REVIEWER (the docs-only
+  class requests no reviewer), which the tool does not poll, so the seat
+  retried by hand.
 - **Expected**: the view parser tolerates null `pullRequestNumber` /
   `pullRequestUrl` (a run not yet bound to a pull request is a live run, not
   an unreadable surface), so a running reviewer reaches the wait-class
@@ -2405,9 +2404,8 @@ commit SHA and the closing plan reference.
 - **Expected**: the landing chain's docs-only class (pr-lifecycle item 5)
   expects no Copilot leg by repository configuration; on other classes the
   expected set still comes from that configuration, so after an update
-  merge the chain requests the configured review explicitly, or the
-  quiet-window timeout settles the leg as the settlement contract provides
-  — a merge-only tip never removes a configured reviewer from the set.
+  merge the chain requests the configured review explicitly — a merge-only
+  tip never removes a configured reviewer from the set.
 - **Route**: pr-lifecycle worked instance.
 
 ### F-168 — `merge-bot merge`'s 45-minute poll budget outlives a 10-minute background-shell bound
@@ -5059,8 +5057,8 @@ consolidating seat has not reproduced any of them.
 
 - **Source**: `coordination fold-clock` for the folds of pull requests 1103 and 1111; each
   line is in that fold's row of the review-cost ledger.
-- **Surface**: the required checks on a pull request that changes only prose, and the quiet
-  window of `merge-bot merge`.
+- **Surface**: the required checks on a pull request that changes only prose, and the hold
+  of `merge-bot merge` after a settled round.
 - **Observed**: 1103: checks green 10.8 minutes after the ready-mark, merged at 21.3. 1111:
   checks green at 11.1, merged at 22.1. On 1111 the merge command's poll lines read
   CHECKS-RUNNING until the checks were green, `unit-tests` the last to finish, and
@@ -5068,11 +5066,15 @@ consolidating seat has not reproduced any of them.
   tip, and neither had an open thread.
 - **Expected**: the owner's bound on a fold, ten minutes from the ready-mark (his words of
   2026-10-10 are in the `coordination-fold` skill, which calls a longer fold a finding).
-- **Candidate cure**: Markdown-only pull requests run only the Markdown gates (PR 433, ADR-121
-  2026-12-17 row). What the quiet window of `merge-bot merge` protects on a pull request where
-  no review is owed is not yet answered.
+- **Cure**: Markdown-only pull requests run only the Markdown gates (PR 433, ADR-121
+  2026-12-17 row). `merge-bot merge` reads only what the pull request shows: a settled round
+  reads SETTLE-READY at once, and a merge on a no-review reason with nothing requested and
+  nothing under way merges at once (the fork's pull request 445,
+  <https://github.com/EngraphCode/open-curriculum-ecosystem/pull/445>).
 - **Target surface**: `merge-bot merge`.
-- **Status**: open; only the merge-bot merge quiet-window half remains.
+- **Status**: closed 2026-12-19: the window is gone from the code and the live texts, by the
+  fork's pull request 445
+  (<https://github.com/EngraphCode/open-curriculum-ecosystem/pull/445>).
 - **Owner direction status**: the bound is the owner's; the cure is unsolicited.
 
 ### F-315 — the worktree guard refuses a search whose pattern is the word for shell evaluation (2026-11-30)

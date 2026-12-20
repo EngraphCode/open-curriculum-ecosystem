@@ -129,7 +129,7 @@ function gapNotes(listed: number, unobserved: readonly UnreadableRun[]): string[
 
 interface UnreadableRun {
   readonly id: string;
-  /** From the list read: a live run's gap withholds deadness; a completed run's does not. */
+  /** From the list read: a live run's gap withholds the reading that no review is running; a completed run's does not. */
   readonly live: boolean;
   readonly reason: string;
 }

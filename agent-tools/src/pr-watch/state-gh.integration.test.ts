@@ -81,7 +81,7 @@ function movingTipExecutor(oids: readonly string[], calls: string[][]): GhComman
   };
 }
 
-const ghSeam = { patchIdOf: textHasher };
+const ghSeam = { patchIdOf: textHasher, localReviewAccount: null };
 
 describe('readPrStateReading', () => {
   it('composes view, threads, the full reviews harvest, and PR-scoped runs into one reading', () => {
@@ -281,7 +281,7 @@ describe('readPrStateReading', () => {
     });
   });
 
-  it('a LIVE run with a partial mapping (number, no URL) withholds deadness, never reads unrelated', () => {
+  it('a LIVE run with a partial mapping (number, no URL) marks the runs unobserved, never reads unrelated', () => {
     // The vendor pairs the fields; a half-mapped live view is an unknown
     // shape, so the run is unobserved (truncated) rather than counted as an
     // observed run for another PR — the latter would let an outstanding
@@ -332,7 +332,7 @@ describe('readPrStateReading', () => {
     });
   });
 
-  it('an unreadable COMPLETED run is named on the note but never withholds deadness', () => {
+  it('an unreadable COMPLETED run is named on the note but never marks the runs unobserved', () => {
     // The list already says the run finished, so its view gap cannot hide a
     // live run: no `truncated`, the note still names the gap and its cause.
     const reading = readPrStateReading({
@@ -429,16 +429,16 @@ describe('readPrStateReading', () => {
     });
   });
 
-  it('reads the reviewers from the pull request: the author of its review, and not the person a request is pending of', () => {
+  it('reads the reviewers from the pull request: the person a request is pending of, and the author of its review', () => {
     // The view lists a pending request of a person; the harvest carries one
-    // bot's review. A request of a person is not a review in progress.
+    // bot's review. The person owes the review asked of them.
     const reading = readPrStateReading({
       target: { number: 461 },
       ...ghSeam,
       execFileSync: makeExecutor({}, []),
     });
-    expect(reading.expectedReviewers).toEqual(['copilot-pull-request-reviewer']);
-    expect(reading.reviewRequests).toEqual([]);
+    expect(reading.expectedReviewers).toEqual(['a-person', 'copilot-pull-request-reviewer']);
+    expect(reading.reviewRequests).toEqual(['a-person']);
   });
 
   it('degrades the runs leg to a typed unavailable when gh agent-task fails', () => {

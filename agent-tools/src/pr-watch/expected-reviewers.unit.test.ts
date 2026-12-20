@@ -2,19 +2,24 @@ import { describe, expect, it } from 'vitest';
 
 import { expectedReviewersOf, reviewsByOthers } from './expected-reviewers.js';
 import { CODEX_CONNECTOR_LOGIN } from './logins.js';
-import type { HarvestedReview } from './reviewer-legs.js';
-import type { RoundRequest } from './round-requests.js';
+import type { HarvestedReview } from './review-harvest.js';
 
 /**
- * The reviewers a pull request shows, over literal inputs: the bots a round
- * is asked of, and the authors of landed reviews that say a review occurred.
+ * The reviewers a pull request shows, over literal inputs: the bots and
+ * people a review is asked of, and the authors of landed reviews that say a review occurred.
  * Nothing declares the set. Beside it, every review that is someone else's
  * word on the pull request, which the set is narrower than.
  */
 
 const TIP = 'a'.repeat(40);
 const COPILOT = 'copilot-pull-request-reviewer';
-const NONE = { author: 'app/a-merge-bot', pending: [], rounds: [], connectors: [] };
+const NONE = {
+  author: 'app/a-merge-bot',
+  pending: [],
+  rounds: [],
+  connectors: [],
+  viewer: 'the-owner',
+};
 
 function review(author: string, body: string, state = 'COMMENTED'): HarvestedReview {
   return { author, state, body, commitOid: TIP, submittedAt: '2026-07-21T12:00:00Z' };
@@ -70,21 +75,18 @@ describe('expectedReviewersOf', () => {
     ).toEqual([COPILOT]);
   });
 
-  it('leaves out the Codex connector when its only round is the one a ready-for-review event implies', () => {
-    // On an estate without the connector that round is never answered.
-    const implied: RoundRequest = {
-      reviewer: CODEX_CONNECTOR_LOGIN,
-      at: '2026-07-21T11:45:00Z',
-      implied: true,
-    };
-    expect(expectedReviewersOf({ ...NONE, rounds: [implied], reviews: [] })).toEqual([]);
+  it('reads a person asked for a review that has not answered as a reviewer, as a bot is', () => {
     expect(
       expectedReviewersOf({
         ...NONE,
-        rounds: [implied, { reviewer: CODEX_CONNECTOR_LOGIN, at: '2026-07-21T11:50:00Z' }],
+        pending: ['a-person'],
+        rounds: [
+          { reviewer: 'a-person', at: '2026-07-21T11:40:00Z' },
+          { reviewer: 'second-person', at: '2026-07-21T11:41:00Z' },
+        ],
         reviews: [],
       }),
-    ).toEqual([CODEX_CONNECTOR_LOGIN]);
+    ).toEqual(['a-person', 'second-person']);
   });
 
   it('reads a connector that has commented on the pull request as a reviewer: its comment is how it reports', () => {
@@ -157,6 +159,10 @@ describe('reviewsByOthers', () => {
     ],
     ['a review by a deleted account', review('unknown', 'This is wrong.')],
     [
+      'a dismissed review, which keeps the no-review door shut',
+      review('a-colleague', '', 'DISMISSED'),
+    ],
+    [
       'a change request whose body reads like a skip notice',
       review(
         'a-colleague',
@@ -202,5 +208,25 @@ describe('reviewsByOthers', () => {
     ],
   ])('leaves out what is nobody’s review: %s', (_what, notOne) => {
     expect(reviewsByOthers(NONE.author, [notOne])).toEqual([]);
+  });
+});
+
+function person(overrides: Partial<HarvestedReview>): HarvestedReview {
+  return { ...review('a-person', ''), authorKind: 'person', ...overrides };
+}
+
+describe('expectedReviewersOf — a person’s word puts them in the set', () => {
+  it.each([
+    ['an approval with no body', person({ state: 'APPROVED' }), ['a-person']],
+    ['a change request with no body', person({ state: 'CHANGES_REQUESTED' }), ['a-person']],
+    ['line comments that open a thread', person({ opensThread: true }), ['a-person']],
+    ['a thread reply', person({}), []],
+    [
+      'an unsigned comment under the shared credential',
+      person({ author: 'the-owner', body: 'Done.' }),
+      [],
+    ],
+  ])('%s', (_name, given, expected) => {
+    expect(expectedReviewersOf({ ...NONE, reviews: [given] })).toEqual(expected);
   });
 });

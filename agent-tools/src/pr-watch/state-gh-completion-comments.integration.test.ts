@@ -23,11 +23,12 @@ const CODEX_BODY = `Codex Review: Didn't find any major issues.\n\n**Reviewed co
 const CODEX_CLEAN_COMMENT = {
   id: 'IC_1',
   url: 'https://github.com/acme/widgets/pull/461#issuecomment-1',
-  author: { login: CODEX },
+  author: { __typename: 'Bot', login: CODEX },
   body: CODEX_BODY,
   createdAt: '2026-07-21T12:10:00Z',
   lastEditedAt: null,
   editor: null,
+  isMinimized: false,
 };
 
 interface Surfaces {
@@ -58,7 +59,12 @@ function viewPayload(surfaces: Surfaces): string {
 
 function emptyPage(connection: string): string {
   return JSON.stringify([
-    { data: { repository: { pullRequest: { [connection]: { totalCount: 0, nodes: [] } } } } },
+    {
+      data: {
+        viewer: { login: 'the-owner' },
+        repository: { pullRequest: { [connection]: { totalCount: 0, nodes: [] } } },
+      },
+    },
   ]);
 }
 
@@ -96,7 +102,9 @@ function executor(surfaces: Surfaces, calls: string[][]): GhCommandExecutor {
 
 // Each harvest query, by the connection it reads, and the page it is answered with.
 function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => string])[] {
+  // The reviews query reads each review's comments too, so it is matched first.
   return [
+    ['reviews(', () => emptyPage('reviews')],
     ['reviewThreads', () => emptyPage('reviewThreads')],
     [
       'comments(',
@@ -106,12 +114,12 @@ function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => s
         ]),
     ],
     ['commits(', () => commitsPages(surfaces.commitPages)],
-    ['reviews(', () => emptyPage('reviews')],
     ['timelineItems(', () => emptyPage('timelineItems')],
+    ['reviewRequests(', () => emptyPage('reviewRequests')],
   ];
 }
 
-const ghSeam = { patchIdOf: textHasher };
+const ghSeam = { patchIdOf: textHasher, localReviewAccount: null };
 const WITH_TIP: Surfaces = { comments: [CODEX_CLEAN_COMMENT], commitPages: [[OLDER, HEAD]] };
 const BOUND_TO_HEAD = {
   id: 'IC_1',
@@ -237,7 +245,11 @@ describe('readPrStateReading — the completion-comment transport', () => {
       target: { number: 461 },
       ...ghSeam,
       execFileSync: executor(
-        { ...WITH_TIP, comments: [{ ...CODEX_CLEAN_COMMENT, author: { login: 'a-person' } }] },
+        {
+          ...WITH_TIP,
+          comments: [{ ...CODEX_CLEAN_COMMENT, author: { __typename: 'User', login: 'a-person' } }],
+          reviewRequests: [],
+        },
         [],
       ),
     });
