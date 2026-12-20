@@ -23,11 +23,12 @@ const CODEX_BODY = `Codex Review: Didn't find any major issues.\n\n**Reviewed co
 const CODEX_CLEAN_COMMENT = {
   id: 'IC_1',
   url: 'https://github.com/acme/widgets/pull/461#issuecomment-1',
-  author: { login: CODEX },
+  author: { __typename: 'Bot', login: CODEX },
   body: CODEX_BODY,
   createdAt: '2026-07-21T12:10:00Z',
   lastEditedAt: null,
   editor: null,
+  isMinimized: false,
 };
 
 interface Surfaces {
@@ -118,7 +119,7 @@ function harvestAnswers(surfaces: Surfaces): readonly (readonly [string, () => s
   ];
 }
 
-const ghSeam = { patchIdOf: textHasher };
+const ghSeam = { patchIdOf: textHasher, localReviewAccount: null };
 const WITH_TIP: Surfaces = { comments: [CODEX_CLEAN_COMMENT], commitPages: [[OLDER, HEAD]] };
 const BOUND_TO_HEAD = {
   id: 'IC_1',
@@ -246,7 +247,7 @@ describe('readPrStateReading — the completion-comment transport', () => {
       execFileSync: executor(
         {
           ...WITH_TIP,
-          comments: [{ ...CODEX_CLEAN_COMMENT, author: { login: 'a-person' } }],
+          comments: [{ ...CODEX_CLEAN_COMMENT, author: { __typename: 'User', login: 'a-person' } }],
           reviewRequests: [],
         },
         [],

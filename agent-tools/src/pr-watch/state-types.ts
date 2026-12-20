@@ -1,5 +1,6 @@
 import type { ReviewConfiguration } from './review-configuration.js';
 import type { CompletionCommentReading } from './completion-comments.js';
+import type { LocalReviewReading } from './local-reviews.js';
 import type { BindingHead } from './content-binding.js';
 import type { CheckBucket, ChecksSummary } from './index.js';
 import type { ReviewThreadsSummary } from './review-threads.js';
@@ -125,6 +126,13 @@ export interface PrStateReading extends BindingHead {
    * quoted in the verdict when that reviewer's leg is OWED or unanswered.
    */
   readonly completionComments: CompletionCommentReading;
+  /**
+   * The local reviews the merge tool posted for reviewers that ran off
+   * GitHub, read only from the tool's own account (`local-reviews.ts`):
+   * each a review bound to the one commit it names, or refused by name.
+   * The reading of a reader told no account holds none.
+   */
+  readonly localReviews: LocalReviewReading;
   readonly reviewRuns: ReviewRunsLeg;
   /**
    * The base branch's automatic-review configuration (the `copilot_code_review`

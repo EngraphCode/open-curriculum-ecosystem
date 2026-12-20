@@ -532,21 +532,41 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    `watcher-stops-after-three-quiet-periods`, and the seat asks again or
    reports.
    CRITICAL first-round rule: before anyone has reviewed and with no round
-   asked of a bot or a person, the EXPECTED reviewer set is empty, and an empty set
-   never settles: the tool reads SILENT-WAIT-NO-REVIEWER and refuses. A
+   asked of a bot or a person, the EXPECTED reviewer set is empty, and an
+   empty set never settles on its own: the tool reads SILENT-WAIT-NO-REVIEWER
+   and refuses. A local review settles it: a reviewer run off GitHub leaves its
+   report with `merge-bot pull-request local-review --pr <n> --reviewer
+   <name> --file <report>`, posted as the bot under a fixed head naming the
+   commit HEAD names where the verb runs, the report ending with its one
+   verdict line. Bound to the head, exactly or by content, unedited and
+   not minimised, it reads SETTLE-READY once no review run is live, no team
+   is asked and the runs were read in full. The latest bound local review by each
+   reviewer speaks for it; a reviewer whose latest reads CHANGES REQUESTED
+   reads CHANGES-REQUESTED and refuses, a block that guards against
+   accident, not against the poster. A push unbinds a local review, so a
+   new head is reviewed again, and one of a commit a rewritten history
+   dropped binds nothing. One by the bot that is edited, minimised or
+   misshapen reads UNCLASSIFIED-EVIDENCE until a local review of the head
+   is posted after it by the reviewer its head names (by any reviewer where
+   it names none), and a review on GitHub the reviewer set leaves out
+   is never settled over (request a review, and the pull request merges
+   as reviewed). It shows that the report for the head exists unaltered,
+   not that the reviewer ran. The poster reads the report for anything
+   private before posting; the verb refuses a machine-local path. A
    review is owed where the change's complexity justifies one, and the
    judgement is the merging seat's: for a change simple enough to need
    none, `merge-bot merge --no-review-reason-file <path>` posts the reason
    on the pull request and merges. Checks, threads and draft state hold as
    before, and the tool refuses, saying why, while a review exists, is
    requested or is under way: a reviewer in the expected set (a review
-   landed, or one requested of a bot or a person and unfinished), a review
-   requested of a team and pending, a review-run listing not read in full,
-   a review run live, a reviewer's review check on the tip whose bucket
-   reads pending (queued or running), a summary comment whose Code Review
-   row reads running, or a review by another account (a notice that no
-   review occurred is not one). With nothing requested and nothing under
-   way it merges (OCE's `agent-tools/src/merge-bot/merge-no-review.ts`).
+   landed, or one requested of a bot or a person and unfinished), a local
+   review, bound to the head or not, a review requested of a team and
+   pending, a review-run listing not read in full, a review run live, a
+   reviewer's review check on the tip whose bucket reads pending (queued or
+   running), a summary comment whose Code Review row reads running, or a
+   review by another account (a notice that no review occurred is not
+   one). With nothing requested and nothing under way it merges (OCE's
+   `agent-tools/src/merge-bot/merge-no-review.ts`).
    A reviewer joins the set when a review is requested of them or their
    review lands, and is OWED from the request until the request ends (the
    UNANSWERED leg above says what ends it). PDR-140's loop discipline
@@ -638,11 +658,13 @@ create` on such a branch exits non-zero with "a pull request for branch …
    named in the verdict's evidence (OCE's
    `agent-tools/src/pr-watch/code-owner-requests.ts`).
    An initial tip nobody has reviewed and nobody is asked to review has an
-   empty set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready only on the
-   seat's stated reason for no review (`--no-review-reason-file`).
+   empty set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready on a
+   local review bound to the head, or on the seat's stated reason for no
+   review (`--no-review-reason-file`).
    A change request holds the merge until its reviewer withdraws it, and
    reads CHANGES-REQUESTED before every other review verdict, the empty set
-   included; it is no wait, and the door refuses it. A reviewer's opinion
+   included; it is no wait, and the door refuses it. A bound local review
+   that requests changes holds beside it, read next. A reviewer's opinion
    is their latest review whose state, or state before a dismissal, is an
    approval or a change request. A person withdraws a change request only
    by their own later approval, since anyone holding the shared credential

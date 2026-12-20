@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { runPrStateCli } from './state-cli.js';
 import type { ReadReadingInput } from './state-cli.js';
 import { NO_CONTENT } from './content-binding.js';
+import { NO_LOCAL_REVIEWS } from './local-reviews.js';
 import type { PrStateReading } from './state-types.js';
 
 /** CLI tests for `pr state` with an injected reading and clock — no gh. */
@@ -33,6 +34,7 @@ function reading(overrides: Partial<PrStateReading> = {}): PrStateReading {
     expectedReviewers: ['copilot-pull-request-reviewer'],
     reviews: [],
     completionComments: { reviews: [], refused: [], notices: [] },
+    localReviews: NO_LOCAL_REVIEWS,
     reviewRuns: { kind: 'read', runs: [] },
     reviewConfiguration: { kind: 'unread', reason: 'the test reading declares none' },
     content: NO_CONTENT,

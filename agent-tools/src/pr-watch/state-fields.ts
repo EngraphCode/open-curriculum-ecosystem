@@ -191,9 +191,3 @@ export function parseStateView(raw: unknown): ParsedStateView {
     teamRequests: parsed.reviewRequests.filter((r) => r.team).map((r) => r.identity),
   };
 }
-
-/** A GraphQL author, or null for a deleted account, as a login ('unknown' when null). */
-export const authorLogin = z
-  .object({ login: z.string() })
-  .nullish()
-  .transform((value) => value?.login ?? 'unknown');

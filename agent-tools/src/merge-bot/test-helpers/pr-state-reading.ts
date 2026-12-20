@@ -1,4 +1,5 @@
 import { NO_CONTENT } from '../../pr-watch/content-binding.js';
+import { NO_LOCAL_REVIEWS } from '../../pr-watch/local-reviews.js';
 import type { PrStateReading } from '../../pr-watch/state-types.js';
 
 /**
@@ -44,6 +45,7 @@ export function settledReading(overrides: Partial<PrStateReading> = {}): PrState
       },
     ],
     completionComments: { reviews: [], refused: [], notices: [] },
+    localReviews: NO_LOCAL_REVIEWS,
     reviewRuns: { kind: 'read', runs: [] },
     reviewConfiguration: { kind: 'unread', reason: 'the test reading declares none' },
     content: NO_CONTENT,

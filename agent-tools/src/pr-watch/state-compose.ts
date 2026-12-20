@@ -3,6 +3,7 @@ import { allReviews } from './completion-evidence.js';
 import type { ContentLeg } from './content-binding.js';
 import { expectedReviewersOf } from './expected-reviewers.js';
 import { CODEX_CONNECTOR_LOGIN, normaliseLogin } from './logins.js';
+import { readLocalReviews } from './local-reviews.js';
 import { hasLanded } from './reviewer-legs.js';
 import type { Dismissal } from './dismissals.js';
 import { withoutCodeOwnerRequests } from './code-owner-requests.js';
@@ -39,6 +40,8 @@ export interface ComposeReadingInput {
   /** The base branch's automatic-review configuration, read with the reading. */
   readonly reviewConfiguration: ReviewConfiguration;
   readonly readContent: (reviewedOids: readonly string[]) => ContentLeg;
+  /** The tool's own account, whose comments are read as local reviews; null reads none. */
+  readonly localReviewAccount: string | null;
 }
 
 /** Each dismissed review with the state the timeline says it had before its dismissal. */
@@ -67,7 +70,9 @@ function withDismissals(
  * rounds asked resolve next, then the reviewers the
  * pull request shows (`expected-reviewers.ts`), the review connector among
  * them once it has commented, and the completion comments are read against
- * that set: a comment by any other author reads as no review.
+ * that set: a comment by any other author reads as no review. The local
+ * reviews are read from the tool's own account alone, and the commits they
+ * name are read for content beside the reviews', so a sync binds them too.
  */
 export function composeReading(input: ComposeReadingInput): PrStateReading {
   const reviews = withDismissals(input.reviews, input.dismissals);
@@ -97,6 +102,13 @@ export function composeReading(input: ComposeReadingInput): PrStateReading {
     reviewers: expectedReviewers,
   });
   const landed = allReviews({ reviews, completionComments }).filter(hasLanded);
+  const localReviews = readLocalReviews({
+    comments: input.comments,
+    commits: input.commits,
+    headRefOid: input.view.headRefOid,
+    account: input.localReviewAccount,
+  });
+  const reviewedOids = [...landed, ...localReviews.reviews].map((review) => review.commitOid);
   return {
     ...view,
     reviewThreads: input.reviewThreads,
@@ -105,9 +117,10 @@ export function composeReading(input: ComposeReadingInput): PrStateReading {
     roundRequests,
     setAsideRequests: codeOwnerReading.setAside,
     completionComments,
+    localReviews,
     reviewRuns: input.reviewRuns,
     reviewConfiguration: input.reviewConfiguration,
     expectedReviewers,
-    content: input.readContent(landed.map((review) => review.commitOid)),
+    content: input.readContent(reviewedOids),
   };
 }

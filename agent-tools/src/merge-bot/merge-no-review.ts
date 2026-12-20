@@ -1,6 +1,6 @@
 import { ok, type Result } from '@oaknational/result';
 
-import { reviewsByOthers } from '../pr-watch/expected-reviewers.js';
+import { REQUEST_A_REVIEW, reviewsByOthers } from '../pr-watch/expected-reviewers.js';
 import { REVIEW_CHECK_BY_REVIEWER } from '../pr-watch/logins.js';
 import { printable } from '../pr-watch/printable.js';
 import { hasLiveReviewRun, liveRunReviewers, runsReadInFull } from '../pr-watch/run-evidence.js';
@@ -89,10 +89,14 @@ function reasonFault(text: string): string | undefined {
 /**
  * What stands in the way of merging this pull request with no review, in
  * words for the refusal; undefined when the pull request shows no review and
- * none requested or under way. Five things stand in the way:
+ * none requested or under way. Six things stand in the way:
  *
  * - a reviewer in the expected set: a review exists, or one is requested of
  *   a bot or a person and unfinished;
+ * - a local review by the merge tool's account (`local-reviews.ts`), bound
+ *   to the head or not, of a commit a rewritten history dropped, or refused:
+ *   the pull request has been reviewed off GitHub, so it is never recorded
+ *   as unreviewed;
  * - a review requested of a team and pending, which names no reviewer;
  * - a review-run listing not read in full, which cannot show that no review
  *   is running;
@@ -119,11 +123,15 @@ export function noReviewObstacle(reading: PrStateReading): string | undefined {
   if (expectedReviewers.length > 0) {
     return `a reviewer exists (${printable(expectedReviewers.join(', '))})`;
   }
+  const local = localReviewObstacle(reading);
+  if (local !== undefined) {
+    return local;
+  }
   if (teamRequests.length > 0) {
     return `a review is requested of the team ${printable(teamRequests.join(', '))}`;
   }
   if (!runsReadInFull(reading)) {
-    return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_INSTEAD}`;
+    return `the review runs were not read in full, so a review in progress cannot be ruled out; ${REQUEST_A_REVIEW}`;
   }
   const underWay = reviewsUnderWay(reading);
   if (underWay.length > 0) {
@@ -131,9 +139,18 @@ export function noReviewObstacle(reading: PrStateReading): string | undefined {
   }
   const others = new Set(reviewsByOthers(reading.author, reading.reviews).map((r) => r.author));
   if (others.size > 0) {
-    return `the pull request carries a review by another account (${printable([...others].join(', '))}); ${REQUEST_INSTEAD}`;
+    return `the pull request carries a review by another account (${printable([...others].join(', '))}); ${REQUEST_A_REVIEW}`;
   }
   return undefined;
+}
+
+/** A local review on the pull request, in words for the refusal. */
+function localReviewObstacle(reading: PrStateReading): string | undefined {
+  const { reviews, refused, dropped } = reading.localReviews;
+  const ids = [...reviews, ...refused, ...dropped].map((r) => r.id);
+  return ids.length === 0
+    ? undefined
+    : `the pull request carries a local review (${printable(ids.join(', '))}); post one for the head with merge-bot pull-request local-review, and the pull request merges as reviewed`;
 }
 
 /** The review checks by name: a reviewer's run reports on the tip under these. */
@@ -151,9 +168,6 @@ function reviewsUnderWay(reading: PrStateReading): readonly string[] {
     .map((check) => check.name);
   return [...new Set([...runs, ...checks, ...liveRunReviewers(reading)])];
 }
-
-/** The way forward when a reason cannot stand in while nothing is under way. */
-const REQUEST_INSTEAD = 'request a review, and the pull request merges as reviewed';
 
 /** The comment's text for a reason. */
 function noReviewComment(reason: string): string {

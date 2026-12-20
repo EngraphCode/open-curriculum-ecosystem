@@ -15,6 +15,7 @@ import {
 import type { CompletionRefusal } from './completion-evidence.js';
 import { bindingNote, reviewBinds } from './content-binding.js';
 import { liveRunVerdict, teamRequestVerdict, unreadRunsVerdict } from './live-run-verdict.js';
+import { localReviewBlock, noReviewerVerdict } from './local-review-verdict.js';
 import { liveRunReviewers } from './run-evidence.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
 import { isVendorErrorReview } from './vendor-error-reviews.js';
@@ -107,36 +108,48 @@ function skippedRoundVerdict(
   return undefined;
 }
 
-// A pull request nobody has reviewed and nobody is asked to review never
-// settles on its own: a review is requested, or the merge command is given
-// the caller's reason for none (`merge-bot/merge-no-review.ts`). The
-// set names who holds a round, so it can be empty while a review the set
-// leaves out exists (`expected-reviewers.ts`, `reviewsByOthers`); the merge
-// command checks for those before a reason stands in, and says what it found.
-function noReviewVerdict(reading: PrStateReading): PrVerdict {
-  return {
-    state: 'SILENT-WAIT-NO-REVIEWER',
-    evidence: [
-      'no reviewer: no review with a body exists on any commit of this pull request and none is requested or in progress — request one, or give merge-bot merge the reason this change needs none (--no-review-reason-file); a merge refused with a reason given says what stood in its way',
-      ...readingEvidence(reading),
-    ],
-  };
-}
-
 /** What holds a round with no leg owed: a live review run, then a team's pending request. */
 function heldVerdict(reading: PrStateReading, legs: readonly ReviewerLeg[]): PrVerdict | undefined {
   return liveRunVerdict(reading, legs) ?? teamRequestVerdict(reading, legs);
 }
 
+/**
+ * A reviewer's change request decides first; a local review's block standing
+ * with it is named beside it, so clearing one does not reveal the other late.
+ */
+function changeBlock(
+  changes: PrVerdict | undefined,
+  local: PrVerdict | undefined,
+): PrVerdict | undefined {
+  if (changes === undefined || local?.state !== 'CHANGES-REQUESTED') {
+    return changes ?? local;
+  }
+  const [lead = '', ...rest] = changes.evidence;
+  const [localLead = '', ...localRest] = local.evidence;
+  return {
+    state: changes.state,
+    evidence: [...new Set([lead, localLead, ...rest, ...localRest])],
+  };
+}
+
+/**
+ * What decides before any leg is read: a change request, a reviewer's or a
+ * local review's; then, with no reviewer expected, a run in flight or a team
+ * asked (the first review in progress), otherwise the local reviews.
+ */
+function verdictBeforeLegs(reading: PrStateReading): PrVerdict | undefined {
+  const block = changeBlock(changeRequestVerdict(reading), localReviewBlock(reading));
+  if (block !== undefined || reading.expectedReviewers.length > 0) {
+    return block;
+  }
+  return heldVerdict(reading, []) ?? noReviewerVerdict(reading);
+}
+
 /** Resolve the reviewer-leg half of the verdict for an otherwise-green PR. */
 export function reviewerLegVerdict(reading: PrStateReading): PrVerdict {
-  const changes = changeRequestVerdict(reading);
-  if (changes !== undefined) {
-    return changes;
-  }
-  if (reading.expectedReviewers.length === 0) {
-    // A run in flight before anyone has reviewed is the first review in progress.
-    return heldVerdict(reading, []) ?? noReviewVerdict(reading);
+  const before = verdictBeforeLegs(reading);
+  if (before !== undefined) {
+    return before;
   }
   const legs = computeReviewerLegs({
     headRefOid: reading.headRefOid,

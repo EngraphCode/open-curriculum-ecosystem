@@ -279,6 +279,7 @@ describe('no merge while a requested review is unfinished', () => {
       reviewRuns: green.reviewRuns,
       reviewConfiguration: green.reviewConfiguration,
       readContent: () => NO_CONTENT,
+      localReviewAccount: null,
     });
 
     const outcome = decideWithReason(reading);
@@ -312,6 +313,7 @@ describe('no merge while a requested review is unfinished', () => {
       reviewRuns: green.reviewRuns,
       reviewConfiguration: green.reviewConfiguration,
       readContent: () => NO_CONTENT,
+      localReviewAccount: null,
     });
 
     const outcome = decideWithReason(reading);
@@ -361,7 +363,7 @@ describe('verdictAwaitsSettlement', () => {
     'ARMED-BEHIND-RED': false,
     'QUOTA-SKIPPED': false,
     'SETTLED-NO-REVIEW': false,
-    // A reviewer's change request ends by their act, never by time.
+    // A change request, a reviewer's or a local review's, ends by an act, never by time.
     'CHANGES-REQUESTED': false,
     // A refused near-miss resolves by an operator act (a re-request), never by time.
     'UNCLASSIFIED-EVIDENCE': false,

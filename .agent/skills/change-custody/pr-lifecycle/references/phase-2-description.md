@@ -81,18 +81,21 @@ merged on 2026-09-21).
 where its complexity justifies one (the owner, 2026-11-22: "only one review
 is mandatory, and only then if the complexity of the PR justifies it,
 further reviews are strictly on a value basis"). `merge-bot merge` refuses
-a pull request nobody has reviewed unless the seat gives its reason for no
-review in a file (`--no-review-reason-file`), which the tool posts on the
-pull request before it merges. A GitHub review is requested on an
-assessment of the change's risk, and where a review can be made locally it
-is made locally and posted on the pull request as the seat's own leg (the
-owner, 2026-12-19: "There is no automatic requirement for a review, GitHub
-reviews are requested based on an assessment of risk, and where a review
-can happen locally instead it is carried out locally"). The tool does not
-count a local review as a leg, so after one the seat merges with
-`--no-review-reason-file`, naming the posted review. A vendor's review —
-Copilot's, Codex's or any other's on the pull request — is requested only
-for a stated reason, never automatically; the owner's words of 2026-10-27: "only request co-pilot
+a pull request nobody has reviewed unless a local review binds its head, or
+the seat gives its reason for no review in a file
+(`--no-review-reason-file`), which the tool posts on the pull request before
+it merges. A GitHub review is requested on an assessment of the change's
+risk, and where a review can be made locally it is made locally (the owner,
+2026-12-19: "There is no automatic requirement for a review, GitHub reviews
+are requested based on an assessment of risk, and where a review can happen
+locally instead it is carried out locally"). A local review is a sub-agent
+reviewer's report, posted with `merge-bot pull-request local-review` after
+the poster has read it for anything private (the verb refuses a
+machine-local path, the one class a program can see); bound to the head, it
+merges a pull request no reviewer on GitHub is asked for or reviewing
+(`review-round-state-machine.md`). A vendor's
+review — Copilot's, Codex's or any other's on the pull request — is
+requested only for a stated reason, never automatically; the owner's words of 2026-10-27: "only request co-pilot
 reviews or other agent reviews when you have a good reason, don't do it
 automatically, they are expensive." The policy binds
 pull-request reviewers only: the estate's own sub-agent reviewers

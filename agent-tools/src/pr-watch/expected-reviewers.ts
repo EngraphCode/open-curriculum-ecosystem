@@ -1,4 +1,4 @@
-import { normaliseLogin } from './logins.js';
+import { accountOf, normaliseLogin } from './logins.js';
 import { isPersonsWord } from './person-word.js';
 import { hasLanded } from './reviewer-legs.js';
 import { isSignedSelfReply } from './signed-self-reply.js';
@@ -16,17 +16,6 @@ import { isVendorErrorReview } from './vendor-error-reviews.js';
  *
  * @packageDocumentation
  */
-
-/**
- * One account under the spellings its surfaces use: `gh pr view` spells an
- * App author `app/<slug>`, and a review by the same App carries the slug,
- * with or without a `[bot]` suffix.
- */
-function accountOf(login: string): string {
-  return normaliseLogin(login)
-    .replace(/^app\//u, '')
-    .replace(/\[bot\]$/u, '');
-}
 
 export interface ExpectedReviewersInput {
   /** The pull request's author, as `gh pr view` spells it. */
@@ -92,6 +81,12 @@ function saysAReviewOccurred(review: HarvestedReview, viewer: string): boolean {
     !isVendorErrorReview(review.body)
   );
 }
+
+/**
+ * The way out where a review the set leaves out stands on the pull request:
+ * a requested review puts its reviewer in the set, and its round decides.
+ */
+export const REQUEST_A_REVIEW = 'request a review, and the pull request merges as reviewed';
 
 /**
  * Every review that is someone else's word on the pull request. Wider than

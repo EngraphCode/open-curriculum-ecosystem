@@ -34,6 +34,19 @@ export function normaliseLogin(login: string): string {
   return reviewerLogin(login).toLowerCase();
 }
 
+/**
+ * One account under the spellings its surfaces use: `gh pr view` spells an
+ * App author `app/<slug>`, and a review or comment by the same App carries
+ * the slug, with or without a `[bot]` suffix. A person whose login is the
+ * App's slug reads as the same account here; a reader that must tell them
+ * apart reads the author's type as well (`state-conversation.ts`).
+ */
+export function accountOf(login: string): string {
+  return normaliseLogin(login)
+    .replace(/^app\//u, '')
+    .replace(/\[bot\]$/u, '');
+}
+
 /** The Codex connector's login, as the GraphQL harvests carry it. */
 export const CODEX_CONNECTOR_LOGIN = 'chatgpt-codex-connector';
 

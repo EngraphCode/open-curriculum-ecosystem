@@ -101,7 +101,8 @@ export async function runMergeExecution(
     return target;
   }
   const readReading = input.seams.readReading ?? defaultReadReading(input.seams.baseEnv);
-  const reading = readReading({ target: target.value });
+  // The bot's own comments are read as local reviews: the account is the app's.
+  const reading = readReading({ target: target.value, localReviewAccount: input.appSlug });
   if (!reading.ok) {
     return reading;
   }

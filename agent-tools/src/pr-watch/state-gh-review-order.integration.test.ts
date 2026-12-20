@@ -110,6 +110,7 @@ describe('readPrStateReading — a review and its check completing together', ()
       target: { number: 461 },
       patchIdOf: textHasher,
       execFileSync: completingExecutor(),
+      localReviewAccount: null,
     });
     const legs = computeReviewerLegs({
       headRefOid: reading.headRefOid,
