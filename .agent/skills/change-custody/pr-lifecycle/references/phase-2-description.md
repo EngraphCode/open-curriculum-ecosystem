@@ -83,20 +83,20 @@ is mandatory, and only then if the complexity of the PR justifies it,
 further reviews are strictly on a value basis"). `merge-bot merge` refuses
 a pull request nobody has reviewed unless the seat gives its reason for no
 review in a file (`--no-review-reason-file`), which the tool posts on the
-pull request before it merges. Where
-the repository's automatic review at open has arrived, that is the one;
-where none has, the seat requests one, and "no review yet" is the stated
-reason. Any further review — Copilot's, Codex's or any other vendor's on
-the pull request — is requested only for a stated reason, never
-automatically; the owner's words of 2026-10-27: "only request co-pilot
+pull request before it merges. A GitHub review is requested on an
+assessment of the change's risk, and where a review can be made locally it
+is made locally and posted on the pull request as the seat's own leg (the
+owner, 2026-12-19: "There is no automatic requirement for a review, GitHub
+reviews are requested based on an assessment of risk, and where a review
+can happen locally instead it is carried out locally"). A vendor's review —
+Copilot's, Codex's or any other's on the pull request — is requested only
+for a stated reason, never automatically; the owner's words of 2026-10-27: "only request co-pilot
 reviews or other agent reviews when you have a good reason, don't do it
 automatically, they are expensive." The policy binds
 pull-request reviewers only: the estate's own sub-agent reviewers
 (`code-expert` and the roster the `invoke-code-experts` rule names) are a
 different instrument under that rule's own terms (the owner, 2026-10-28:
-"there is a difference between subagents and PR reviewers"). The repository's own
-automatic review at open arrives unasked and is harvested like any other.
-After that, a reason is a diff the seat cannot account for first-hand: a
+"there is a difference between subagents and PR reviewers"). A reason is a diff the seat cannot account for first-hand: a
 vendor fact asserted unread, a boundary or parser the seat did not test
 red-then-green, seat-written doctrine whose premises were not checked
 first-hand (every vendor round on such doctrine found a true defect,

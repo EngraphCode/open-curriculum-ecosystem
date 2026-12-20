@@ -49,7 +49,9 @@ takes no reviewer list. It reads the reviews from the pull request:
 
 - **A requested review in progress is waited for.** A running review
   check holds the checks; a live agent run, or a review requested of a bot
-  or a person and unfinished, holds that reviewer's leg.
+  or a person and unfinished, holds that reviewer's leg; a review requested
+  of a team holds the round while it is pending. A request GitHub makes
+  because the code-owners file names the reviewer holds nothing.
 - **One review of any commit of the pull request exists.** A reviewer who
   reviewed an earlier commit owes nothing on a later tip until a round is
   asked of them. A skip notice, a vendor's failed-run body and an
@@ -64,12 +66,13 @@ takes no reviewer list. It reads the reviews from the pull request:
   refuse as before. So does anything that shows a review exists, is
   requested or is under way, and a refusal with a reason given says which:
   a reviewer in the set (a review landed, or one requested of a bot or a
-  person and unfinished); a review-run listing not read in full; a review
-  run live, a reviewer's review check queued or running on the tip, or a
-  summary comment whose Code Review row reads running; a review by another
-  account, an empty-bodied approval and a comment on a line among them,
-  though not a notice that no review occurred. With nothing requested and
-  nothing under way it merges at once. The rule this holds is the merge
+  person and unfinished); a review requested of a team and pending; a
+  review-run listing not read in full; a review run live, a reviewer's
+  review check pending (queued or running) on the tip, or a summary comment
+  whose Code Review row reads running; a review by another account, an
+  empty-bodied approval and a comment on a line among them, though not a
+  notice that no review occurred. With nothing requested and nothing under
+  way it merges. The rule this holds is the merge
   boundary's first condition, no merge while a requested review is
   unfinished (the pr-lifecycle skill's review-round state machine, item 5).
   Another account's draft and a comment saying a review
@@ -84,7 +87,7 @@ takes no reviewer list. It reads the reviews from the pull request:
   merging seat reads and dispositions a review body's findings before it
   calls the command.
 
-A bot asked for a round that never answers reads `SETTLED-NO-REVIEW`, which
+A bot whose round ended with no review of the tip reads `SETTLED-NO-REVIEW`, which
 refuses, until a round is asked again and answered. `merge-bot merge --help`
 carries the tool's own contract and the verdict names.
 
@@ -380,13 +383,12 @@ request's timeline. Where no review was ever asked of a simple change,
 `--no-review-reason-file` merges it without one. Read the timeline
 after any request: silence from the
 request call is not a registered request. The request, once registered, is
-what the settlement reads as the round in flight: it is visible only on
-the GraphQL `reviewRequests` connection (gh's `pr view --json
-reviewRequests` and the REST endpoint omit Bot requests), which is why
-`pr state` reads requests there and why an expected reviewer with an
-outstanding request reads `WAITING-REVIEW-REQUESTED` until the request ends:
-the review lands, the vendor posts its notice, or the reviewer's review
-check on the tip completes after the request.
+what the settlement reads as the round in flight: GitHub's pending-request
+lists never show a Bot request, so `pr state` reads the request from the
+pull request's history, and an expected reviewer with an outstanding
+request reads `WAITING-REVIEW-REQUESTED` until the request ends: the
+review lands, the vendor posts its notice, or the reviewer's review check
+on the tip completes after the request.
 
 **At most one review request per settlement push, and only for a stated reason.** A review round is spent by a
 request, and on a repository without an on-push review ruleset every

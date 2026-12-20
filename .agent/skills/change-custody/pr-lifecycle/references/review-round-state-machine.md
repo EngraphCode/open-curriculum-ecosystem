@@ -372,12 +372,22 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    in round 3's cure).
 3. **Reviewer-leg states**, computed per (reviewer, tip): **SATISFIED** —
    ANY harvested review by the reviewer binds to the current tip AND
-   carries a SUBSTANTIVE body: non-empty after trimming, and not a skip
-   marker (the
+   serves the leg. On a bot's leg it carries a SUBSTANTIVE body: non-empty
+   after trimming, and not a skip marker (the
    Phase 3 harvest is the source; the compound read's `latestReviews` alone
    can hide this when overlapping review jobs complete out of order — an
    older-tip review landing after a current-tip one makes the author's
-   "latest" point backwards, leaving the leg falsely OWED). A review BINDS the tip exactly (it names the tip
+   "latest" point backwards, leaving the leg falsely OWED). A person's leg
+   is one a review-request event names a person for: any landed review of
+   theirs serves it, a body or none (an approval, a change request, line
+   comments alone), except the agent's signed self-reply, which the shared
+   owner credential posts under a person's login and which is the agent's
+   word, not that person's review (OCE's
+   `agent-tools/src/pr-watch/leg-answers.ts`). Copilot's login forms
+   (`Copilot`, `copilot-pull-request-reviewer`,
+   `copilot-pull-request-reviewer[bot]`) name one reviewer, so a request
+   under one form and a review under another are one leg (OCE's
+   `agent-tools/src/pr-watch/logins.ts`). A review BINDS the tip exactly (it names the tip
    commit) or by content: the commit it names carries the same patch as the
    tip against its merge base with the base branch as read now (`git
    patch-id --verbatim` of each commit's diff from GitHub's compare
@@ -386,11 +396,14 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    a hunk's context lines changes the patch. `pr state` names the inference
    in the leg's evidence, and a commit whose content it cannot read binds
    exactly or not at all. A review bound only by content does not stand in
-   for a round requested of its reviewer at or after it: a pending request,
-   a review-request event of a bot or a person, or an `@codex review`
-   comment (GitHub's pending requests never list a bot, so `pr state` reads
-   the rounds from the pull request's history). The leg waits for that
-   round. The door does not wait for a run nothing on the pull request shows, such as Codex's
+   for a round requested of its reviewer after it landed (a review landed
+   in the request's second answers it): a pending request, a review-request
+   event of a bot or a person that no removal of the same reviewer at or
+   after it has ended (`ReviewRequestRemovedEvent`), or an `@codex review`
+   comment outside quotation (on a quoted line, in a fenced block, or in a
+   quoted or code span it asks nothing). GitHub's pending requests never
+   list a bot, so `pr state` reads the rounds from the pull request's
+   history. The leg waits for that round. The door does not wait for a run nothing on the pull request shows, such as Codex's
    own review of a push: a result it lands after the merge is a post-merge
    finding, fixed forward. The limit is a decision: a base change outside
    the patch that alters what the pull request's code does still binds,
@@ -470,15 +483,20 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    door (round-6 correction + pair fold, 2026-07-16: `latestReviews`
    retains each author's latest body, so an unscoped early marker would
    otherwise satisfy SKIPPED for every later tip forever). The UNANSWERED
-   leg: no substantive review binds the tip, and no review requested of the
-   reviewer is unfinished. A request is unfinished while GitHub lists it
-   pending, or while it was asked in the pull request's history (a
-   review-request event of a bot or a person, or an `@codex review`
-   comment) and since then neither the reviewer's review, completion
-   comment or vendor notice has landed at or after it nor the reviewer's
-   review check on the tip (Copilot's `copilot-pull-request-reviewer`) has
-   completed after it. A person's request has no check and ends only with
-   their review, and a time that cannot be read ends nothing (OCE's
+   leg: no review that serves the leg binds the tip, and no review
+   requested of the reviewer is unfinished. A request is unfinished while
+   GitHub lists it pending, or while it was asked in the pull request's
+   history (a review-request event of a bot or a person that no removal of
+   the same reviewer has ended, or an `@codex review` comment) and nothing
+   has answered it since: no answer of the reviewer's has landed at or
+   after it, in its second included, no notice of the reviewer's vendor has
+   landed at or after it, and the reviewer's review check on the tip
+   (Copilot's `copilot-pull-request-reviewer`) has not completed after it;
+   a check completing in the request's second ends nothing. A bot answers
+   with a review or completion comment that carries a body; a person
+   answers with any landed review but the agent's signed self-reply. A
+   person's request has no check and ends only with their review, and a
+   time that cannot be read ends nothing (OCE's
    `agent-tools/src/pr-watch/request-ends.ts`). The leg's detail says
    whether a review was requested and ended with nothing on the tip, or
    none is requested; its one cure is a review requested again. A
@@ -500,7 +518,7 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    `watcher-stops-after-three-quiet-periods`, and the seat asks again or
    reports.
    CRITICAL first-round rule: before anyone has reviewed and with no round
-   asked of a bot, the EXPECTED reviewer set is empty, and an empty set
+   asked of a bot or a person, the EXPECTED reviewer set is empty, and an empty set
    never settles: the tool reads SILENT-WAIT-NO-REVIEWER and refuses. A
    review is owed where the change's complexity justifies one, and the
    judgement is the merging seat's: for a change simple enough to need
@@ -508,12 +526,13 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    on the pull request and merges. Checks, threads and draft state hold as
    before, and the tool refuses, saying why, while a review exists, is
    requested or is under way: a reviewer in the expected set (a review
-   landed, or one requested of a bot or a person and unfinished), a
-   review-run listing not read in full, a review run live, a reviewer's
-   review check queued or running on the tip, a summary comment whose Code
-   Review row reads running, or a review by another account (a notice that
-   no review occurred is not one). With nothing requested and nothing under
-   way it merges at once (OCE's `agent-tools/src/merge-bot/merge-no-review.ts`).
+   landed, or one requested of a bot or a person and unfinished), a review
+   requested of a team and pending, a review-run listing not read in full,
+   a review run live, a reviewer's review check on the tip whose bucket
+   reads pending (queued or running), a summary comment whose Code Review
+   row reads running, or a review by another account (a notice that no
+   review occurred is not one). With nothing requested and nothing under
+   way it merges (OCE's `agent-tools/src/merge-bot/merge-no-review.ts`).
    A reviewer joins the set when a review is requested of them or their
    review lands, and is OWED from the request until the request ends (the
    UNANSWERED leg above says what ends it). PDR-140's loop discipline
@@ -590,32 +609,37 @@ create` on such a branch exits non-zero with "a pull request for branch …
    review is requested of, a review connector that has commented, and the authors of real
    reviews other than the pull request's own author. It is read from the
    full review harvest and the request history, never from `latestReviews`.
-   An initial tip nobody has reviewed and no bot is reviewing has an empty
-   set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready only on the
+   A review requested of a team names no reviewer and is no leg; while it
+   is pending it holds the round (WAITING-REVIEW-REQUESTED) and the
+   no-review reason. A request GitHub makes because the code-owners file
+   names the reviewer (`asCodeOwner` on the pull request's pending
+   `reviewRequests`) is no round asked: while it is pending it is no leg
+   and holds nothing, and once it is answered that reviewer's review reads
+   as any other (OCE's `agent-tools/src/pr-watch/state-compose.ts`).
+   An initial tip nobody has reviewed and nobody is asked to review has an
+   empty set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready only on the
    seat's stated reason for no review (`--no-review-reason-file`).
 4. **Round settled; merge-ready.** A round is SETTLED when every expected
    reviewer leg reads SATISFIED, UNOWED or SKIPPED for the current tip (a
    SKIPPED leg ends the round and lets a watch stop, and the door refuses
    it: the door merges only where every leg reads SATISFIED or UNOWED) AND the
    round's boundary reads closed from MEASURED state: no expected reviewer
-   has an outstanding review request, and no live review run mapped to the
-   PR is observed. The run leg's contract, exactly: an OBSERVED live run
-   mapped to the PR is a measured guard and blocks settlement; an
-   unavailable or truncated run surface is named on the settled verdict and
-   does not block. The asymmetry is measured: `gh agent-task` lists
-   coding-agent sessions and never carried a review round, so the review
-   round's own signal is the request, read on every compound read, and
-   blocking on an optional gh extension being installed and readable (a CI
-   host has none) would be the SETTLED-NO-REVIEW deadlock in another coat
-   (Director's verdict on #65, 2026-09-14) (round-3 correction, 2026-07-16: without the skip clause a
+   has an outstanding review request, no review requested of a team is
+   pending, and no live review run mapped to the PR is observed. The run
+   leg's contract, exactly: an OBSERVED live run mapped to the PR blocks
+   settlement, and a settled round whose run list was not read in full
+   (the listing unavailable, a list window filled, or a live run's view
+   unread) reads UNCLASSIFIED-EVIDENCE, since it cannot show that no
+   review is in progress; its cure is a fresh read (OCE's
+   `agent-tools/src/pr-watch/live-run-verdict.ts`) (round-3 correction, 2026-07-16: without the skip clause a
    reviewer whose request ended unanswered stays bound to an older commit and the settled state
    is unreachable). After a pure sync, a leg SATISFIED before it stays
    SATISFIED by content, and the synced tip settles at its first green once
    the round reads closed, by intent. A pure sync opens no round: the tally
    (item 2), the round budget and both step-back arms bucket a review by the
    commit it names, never by content binding, so its findings count once,
-   in their own round. A settled round reads SETTLE-READY at once; no
-   verdict reads a clock. What the round is read from: the platform clears
+   in their own round. A settled round reads SETTLE-READY. What the round
+   is read from: the platform clears
    the request when the review lands, the compound read brackets its thread read with a review harvest
    on each side that must agree, re-reading on a landing (so a review seen
    landed has its threads on the read, and one not yet landed shows as its
@@ -629,12 +653,12 @@ create` on such a branch exits non-zero with "a pull request for branch …
    push — the pre-triage "zero new findings" reading recreated the
    cycle PDR-140 retires).
 5. **The merge boundary.** The first condition: **No merge while a
-   requested review is unfinished.** A requested review is unfinished
-   while its request is pending, or while it was asked and neither its
-   review or notice has landed nor its run has ended (item 3's UNANSWERED
-   leg); a review run live on the tip is one under way. The rule covers a
-   review requested of a person as well as of a bot, and holds in every
-   shape below, the seat's no-review reason included. OCE's
+   requested review is unfinished.** A request of a reviewer is
+   unfinished as item 3's UNANSWERED leg says, and a request of a team
+   while it is pending; a review run live on the tip is one under way. The
+   rule covers a review requested of a person as well as of a bot, and a
+   request GitHub makes for a code owner is no review requested (item 3).
+   It holds in every shape below, the seat's no-review reason included. OCE's
    `agent-tools/src/merge-bot/merge-decision.unit.test.ts` holds it, in the
    describe block "no merge while a requested review is unfinished".
    Merging takes exactly three sanctioned shapes,
@@ -657,8 +681,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
    (`.agent/reference/merge-bot.md` records what it depends on and what
    was observed): the timeline shows `review_requested Copilot` in the
    bot's name within seconds. Verify on the
-   timeline or the GraphQL `reviewRequests` connection, since gh's
-   requested-reviewers list never shows a Bot request, and never through
+   timeline, where `pr state` reads it (item 3), since GitHub's
+   pending-request lists never show a Bot request, and never through
    the draft/ready toggle, which fires nothing on a pull request already
    undrafted once. After a push, read `pr state` on the new tip: a leg it
    reads SATISFIED, exactly or by content (state machine item 3), needs

@@ -155,7 +155,7 @@ Each phase and the review-round state machine is a reference file. Read the one 
 | Read | When |
 | --- | --- |
 | [`references/phase-1-before-opening.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md) | Before a pull request is opened |
-| [`references/phase-2-description.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md) | When opening a pull request, and whenever its title or description is written or changed. It also holds how the automatic review at open is harvested and how a cure is checked before its commit |
+| [`references/phase-2-description.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md) | When opening a pull request, and whenever its title or description is written or changed. It also holds the review request policy and how a cure is checked before its commit |
 | [`references/phase-3-harvest.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-3-harvest.md) | Each time review feedback is read, which includes after every push and before any statement that a pull request is ready |
 | [`references/phase-4-triage.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md) | When deciding what to do with each finding. The form a disposition reply takes is in the state machine file |
 | [`references/phase-5-watch.md`](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-5-watch.md) | When waiting on checks or reviewers |

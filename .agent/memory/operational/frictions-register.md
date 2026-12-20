@@ -5069,11 +5069,12 @@ consolidating seat has not reproduced any of them.
 - **Cure**: Markdown-only pull requests run only the Markdown gates (PR 433, ADR-121
   2026-12-17 row). `merge-bot merge` reads only what the pull request shows: a settled round
   reads SETTLE-READY at once, and a merge on a no-review reason with nothing requested and
-  nothing under way merges at once (the fork's branch `claude/project-thread-ycxwi0`,
-  commits `bfe4e53a` to `00826be5` and the prose commit after them).
+  nothing under way merges at once (the fork's pull request 445,
+  <https://github.com/EngraphCode/open-curriculum-ecosystem/pull/445>).
 - **Target surface**: `merge-bot merge`.
 - **Status**: closed 2026-12-19: the window is gone from the code and the live texts, by the
-  work on the fork's branch `claude/project-thread-ycxwi0`.
+  fork's pull request 445
+  (<https://github.com/EngraphCode/open-curriculum-ecosystem/pull/445>).
 - **Owner direction status**: the bound is the owner's; the cure is unsolicited.
 
 ### F-315 — the worktree guard refuses a search whose pattern is the word for shell evaluation (2026-11-30)

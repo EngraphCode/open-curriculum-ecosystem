@@ -44,8 +44,9 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after every push to a
   them since, item 3) needs no request
   and settles, so request it only when a review of that tip is wanted, and
   once a request is made the merge is not attempted until the request is read
-  back on the `reviewRequests` surface: a request not yet registered reads as
-  nothing asked, and the leg reads UNOWED in that minute. The request is
+  back on the pull request's timeline, where `pr state` reads it: a request
+  not yet registered reads as nothing asked, and the leg reads UNOWED in that
+  minute. The request is
   CONDITIONAL on the tip the front door will verdict: Copilot reviews
   the first push and any tip it is requested on, so a request made for a stated
   reason is made on that tip — a request on an intermediate
@@ -55,20 +56,16 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this after every push to a
   shepherd for every open PR: threads with no owner are the same disease.
   The sweep's third leg is **review-round liveness**: the outstanding
   review request is the measured signal that a round is in flight. It is
-  read from the GraphQL `reviewRequests` connection, the one surface that
-  lists a Bot request (gh's `pr view --json reviewRequests` and the REST
-  endpoint beneath it omit Bot requests, so a Copilot review in progress
-  read as "nobody requested" until 2026-09-13, PR #60), and the platform
-  clears it when the review lands. `gh agent-task list` enumerates
+  read from the pull request's history, as state machine item 3 says: a
+  review-request event of a bot or a person, or an `@codex review` comment,
+  since GitHub's pending-request lists never show a Bot request. `gh agent-task list` enumerates
   coding-agent sessions (`--json id,name,createdAt,completedAt`;
   `completedAt` null = in flight) and `gh agent-task view <session-id>
   --json` maps a run to its PR (the list JSON carries no PR number; the
   PR-number positional is interactive-only — vendor shapes verified
   2026-07-21). Its contract is item 4's: an OBSERVED live session mapped
-  to the PR is a measured guard and blocks settlement; a run's ABSENCE is
-  never inferred from it (it never carried a review run), so an
-  unavailable or truncated surface is named on the settled verdict and
-  does not block. A request ends as item 3's UNANSWERED leg says, on what
+  to the PR blocks settlement, and a settled round whose run list was not
+  read in full reads UNCLASSIFIED-EVIDENCE. A request ends as item 3's UNANSWERED leg says, on what
   the pull request shows: the reviewer's review, completion comment or
   notice, or its review check completing after the request.
 - **Own the convergence loop — never hand it to the owner** (owner

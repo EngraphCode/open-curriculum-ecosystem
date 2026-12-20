@@ -51,7 +51,10 @@ takes no reviewer list. It reads the reviews from the pull request:
   boundary's first condition, item 5 of the pr-lifecycle skill's
   [review-round state machine](../../.agent/skills/change-custody/pr-lifecycle/references/review-round-state-machine.md)).
   A running review check holds the checks; a live agent run, or a review
-  requested of a bot or a person and unfinished, holds that reviewer's leg.
+  requested of a bot or a person and unfinished, holds that reviewer's leg;
+  a review requested of a team holds the round while it is pending. A
+  request GitHub makes because the code-owners file names the reviewer
+  holds nothing.
 - **One review of any commit of the pull request exists.** A reviewer who
   reviewed an earlier commit owes nothing on a later tip until a round is
   asked of them. A skip notice, a vendor's failed-run body and an
@@ -67,13 +70,13 @@ takes no reviewer list. It reads the reviews from the pull request:
   draft refuse as they do without it. So does anything that shows a review
   exists, is requested or is under way, and a refusal with a reason given
   says which: a reviewer in the set (a review landed, or one requested of a
-  bot or a person and unfinished); a review-run listing that could not be
-  read in full; a review run live, a reviewer's review check queued or
-  running on the tip, or a summary comment whose Code Review row reads
-  running; a review by another account, among them the kinds the reviewer
+  bot or a person and unfinished); a review requested of a team and
+  pending; a review-run listing that could not be read in full; a review
+  run live, a reviewer's review check pending (queued or running) on the
+  tip, or a summary comment whose Code Review row reads running; a review by another account, among them the kinds the reviewer
   set leaves out (an approval or a change request with an empty body, a
   comment on a line), though not a notice that no review occurred. With
-  nothing requested and nothing under way it merges at once. Two things the command cannot see do not hold the merge: another
+  nothing requested and nothing under way it merges. Two things the command cannot see do not hold the merge: another
   account's draft, which GitHub shows to its author alone, and a comment
   that says a review is under way. An empty file refuses, and so does a reason
   containing an `@`, which would notify a person or ask a review bot for a
@@ -102,7 +105,7 @@ review, which satisfies no leg and is counted in the leg's detail. The
 connector's usage-limits comment is a vendor notice the evidence prints;
 neither is a refusal.
 
-A bot asked for a round that never answers reads `SETTLED-NO-REVIEW`, which
+A bot whose round ended with no review of the tip reads `SETTLED-NO-REVIEW`, which
 refuses, until a round is asked again and answered. `merge-bot merge --help`
 carries the tool's own contract and the verdict names.
 
