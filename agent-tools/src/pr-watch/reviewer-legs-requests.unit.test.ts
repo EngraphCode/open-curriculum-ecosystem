@@ -6,10 +6,10 @@ import type { HarvestedReview } from './review-harvest.js';
 import { parseRequestsHarvest } from './round-requests.js';
 import { base, OLD, review } from './test-helpers/reviewer-leg-fixtures.js';
 
-// A review requested of a person ends with any review of theirs that has
-// landed: an approval or a change request with no body, or a review made of
-// line comments alone, is their answer. A bot's review answers only with a
-// body.
+// A review requested of a person ends with their word: an approval or a
+// change request with a body or none, a comment review the agent did not
+// write, or a review whose line comment opens a thread. A bot's review
+// answers only with a body.
 describe('computeReviewerLegs — a review requested of a person', () => {
   const PERSON = 'a-colleague';
   const ASKED = '2026-07-21T12:00:00Z';

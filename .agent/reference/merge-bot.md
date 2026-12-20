@@ -51,9 +51,17 @@ takes no reviewer list. It reads the reviews from the pull request:
   check holds the checks; a live agent run, or a review requested of a bot
   or a person and unfinished, holds that reviewer's leg; a review requested
   of a team holds the round while it is pending. A request GitHub makes
-  because the code-owners file names the reviewer holds nothing; a seat's
-  request of that reviewer after it holds. A person's change request holds
-  their leg until they approve or it is dismissed.
+  because the code-owners file names the reviewer holds nothing; a seat
+  that asks that reviewer removes the request and requests again, and that
+  request holds. A person's word answers their request: an approval, a
+  change request, or a comment review the agent did not write; a thread
+  reply is none. A dismissed review answers its request and stands for no
+  review.
+- **No merge while a change request stands.** A change request holds the
+  merge, as CHANGES-REQUESTED, until its reviewer approves; a bot's or a
+  deleted account's also ends with its dismissal. Only a person who owns,
+  belongs to or collaborates on the repository, a bot or a deleted account
+  holds the merge so.
 - **One review of any commit of the pull request exists.** A reviewer who
   reviewed an earlier commit owes nothing on a later tip until a round is
   asked of them. A skip notice, a vendor's failed-run body and an

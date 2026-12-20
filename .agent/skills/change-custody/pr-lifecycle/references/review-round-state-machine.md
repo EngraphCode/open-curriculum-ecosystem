@@ -377,18 +377,24 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    Phase 3 harvest is the source; the compound read's `latestReviews` alone
    can hide this when overlapping review jobs complete out of order — an
    older-tip review landing after a current-tip one makes the author's
-   "latest" point backwards, leaving the leg falsely OWED). A person's leg
-   is one a review-request event names a person for: an approval of
-   theirs, with a body or none, or a comment review with a body, serves it.
-   An empty comment review does not: a reply to a review thread creates
-   one under the replier's login, so a review of line comments alone needs
-   a body or an approval to count. The agent's signed self-reply does not
-   either: the shared owner credential posts it under a person's login,
-   and it is the agent's word, not that person's review. While a change
-   request of theirs stands (their latest approval or change request is a
-   change request; a dismissed one drops out), the leg is OWED: it ends
-   with their approval or the request's dismissal (OCE's
-   `agent-tools/src/pr-watch/leg-answers.ts`). Copilot's login forms
+   "latest" point backwards, leaving the leg falsely OWED). Whose leg it
+   is follows the reviewer's account type: a `User` is a person, a `Bot` a
+   bot, and any other account (a deleted one, an organisation) serves no
+   leg; with no review to read it from, the request's own type decides. A
+   person's word serves their leg: an approval or a change request, with a
+   body or none; a comment review whose body is not the agent's signed
+   self-reply; or an empty comment review with a line comment that opens a
+   thread. A reply in a thread is no word: GitHub files it as an empty
+   comment review under the replier's login. The shared owner credential
+   (the login the reading runs as) speaks only by a verdict: a comment
+   review under it is the agent's, and an approval under it whose body is
+   signed is the agent's too. An agent never approves, requests changes,
+   dismisses a review or resolves a person's thread under the shared
+   credential. A dismissed review serves no leg and stands for no review
+   of its commit; it ends the request it answered, and its author stays in
+   the expected set (OCE's `agent-tools/src/pr-watch/person-word.ts` and
+   `leg-answers.ts`). A change request is no leg's business: it is the
+   verdict's (item 4's CHANGES-REQUESTED). Copilot's login forms
    (`Copilot`, `copilot-pull-request-reviewer`,
    `copilot-pull-request-reviewer[bot]`) name one reviewer, so a request
    under one form and a review under another are one leg (OCE's
@@ -501,8 +507,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    (Copilot's `copilot-pull-request-reviewer`) has not completed after it;
    a check completing in the request's second ends nothing. A bot answers
    with a review or completion comment that carries a body; a person
-   answers with an approval, a change request, or a comment review with a
-   body, and never with the agent's signed self-reply. A
+   answers with their word (above) or a review of theirs that is later
+   dismissed. A
    person's request has no check and ends only with their review, and a
    time that cannot be read ends nothing (OCE's
    `agent-tools/src/pr-watch/request-ends.ts`). The leg's detail says
@@ -624,12 +630,29 @@ create` on such a branch exits non-zero with "a pull request for branch …
    names the reviewer (`asCodeOwner` on the pull request's pending
    `reviewRequests`) is no round asked: while it is pending it is no leg
    and holds nothing, and once it is answered that reviewer's review reads
-   as any other. GitHub's request is the first of that reviewer standing in
-   the history; a seat's request of the same reviewer after it is a round,
-   and holds (OCE's `agent-tools/src/pr-watch/state-compose.ts`).
+   as any other. GitHub keeps one pending request per reviewer, and it is
+   the reviewer's latest request event, so that event is set aside unless
+   it follows a removal of the same reviewer, read in timeline order. To
+   ask a code owner already asked, a seat removes the request and requests
+   again; that request is a round, and holds. Each request set aside is
+   named in the verdict's evidence (OCE's
+   `agent-tools/src/pr-watch/code-owner-requests.ts`).
    An initial tip nobody has reviewed and nobody is asked to review has an
    empty set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready only on the
    seat's stated reason for no review (`--no-review-reason-file`).
+   A change request holds the merge until its reviewer withdraws it, and
+   reads CHANGES-REQUESTED before every other review verdict, the empty set
+   included; it is no wait, and the door refuses it. A reviewer's opinion
+   is their latest review whose state, or state before a dismissal, is an
+   approval or a change request. A person withdraws a change request only
+   by their own later approval, since anyone holding the shared credential
+   can dismiss; a bot's or a deleted account's also ends with its
+   dismissal; a dismissed approval brings back no earlier change request.
+   It holds whoever made it, requested or not, on any commit, when its
+   author is a bot, a deleted account, or a person who owns, belongs to or
+   collaborates on the repository, as GitHub's own review decision counts;
+   anyone else's is named in the evidence and holds nothing (OCE's
+   `agent-tools/src/pr-watch/change-requests.ts`).
 4. **Round settled; merge-ready.** A round is SETTLED when every expected
    reviewer leg reads SATISFIED, UNOWED or SKIPPED for the current tip (a
    SKIPPED leg ends the round and lets a watch stop, and the door refuses

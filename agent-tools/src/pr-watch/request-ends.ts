@@ -8,8 +8,8 @@ import type { RoundRequest } from './round-requests.js';
  * when the review lands), or a round asked in the pull request's history
  * (`round-requests.ts`). A round ends when the reviewer answers at or after
  * it (for a bot, a review or completion comment with a body, an error review
- * or skip marker among them; for a person, any landed review but a signed
- * self-reply), when the reviewer's vendor posts a notice about its own
+ * or skip marker among them; for a person, their word or a review of theirs
+ * later dismissed, `leg-answers.ts`), when the reviewer's vendor posts a notice about its own
  * service at or after it, or when the reviewer's review check on the tip
  * completes after it. A person's request has no check and ends only with
  * their review. A time that cannot be parsed ends nothing. Pure.
