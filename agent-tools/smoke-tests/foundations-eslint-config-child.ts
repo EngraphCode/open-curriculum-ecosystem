@@ -115,10 +115,10 @@ const EXPECTED: readonly (readonly [string, string, readonly string[]])[] = [
  * This process lints each file twice, once from its package and once from the
  * root. Where `CI` is set, typescript-eslint infers a single run, counts every
  * parse of a file, and parses a file it has seen before as an ESLint fix pass:
- * from a program with no compiler settings, whose type checker the rules read
- * (in TypeScript 6.0.3 it throws on `expect(value).toBe(1)` under
- * `@typescript-eslint/no-floating-promises`). So the inference is turned off
- * here, and each lint reads its package's own program, as a lint run does.
+ * from a program with no compiler settings, whose type checker throws on
+ * `expect(value).toBe(1)` under `@typescript-eslint/no-floating-promises`. So
+ * the inference is turned off here, and each lint reads its package's own
+ * program: the program a lint run reads, parsing each file once.
  */
 async function rulesOn(
   root: string,
