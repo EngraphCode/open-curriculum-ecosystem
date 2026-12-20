@@ -109,14 +109,29 @@ const EXPECTED: readonly (readonly [string, string, readonly string[]])[] = [
   ['proofs', 'timing/run.ts', []],
 ];
 
-/** The rules that report on one file, linted under its package's whole configuration. */
+/**
+ * The rules that report on one file, linted under its package's whole configuration.
+ *
+ * This process lints each file twice, once from its package and once from the
+ * root. Where `CI` is set, typescript-eslint infers a single run, counts every
+ * parse of a file, and parses a file it has seen before as an ESLint fix pass:
+ * from a program with no compiler settings, whose type checker the rules read
+ * (in TypeScript 6.0.3 it throws on `expect(value).toBe(1)` under
+ * `@typescript-eslint/no-floating-promises`). So the inference is turned off
+ * here, and each lint reads its package's own program, as a lint run does.
+ */
 async function rulesOn(
   root: string,
   [folder, file]: readonly [string, string],
   cwd: string,
 ): Promise<readonly string[]> {
   const dir = path.join(root, 'packages/foundations', folder);
-  const eslint = new ESLint({ cwd });
+  const eslint = new ESLint({
+    cwd,
+    overrideConfig: {
+      languageOptions: { parserOptions: { disallowAutomaticSingleRunInference: true } },
+    },
+  });
   const [result] = await eslint.lintFiles([path.join(dir, file)]);
   return (result?.messages ?? []).map((message) => message.ruleId ?? `fatal: ${message.message}`);
 }
