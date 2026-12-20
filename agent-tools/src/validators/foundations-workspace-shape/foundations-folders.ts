@@ -54,8 +54,10 @@ export const INSTALLED = 'node_modules';
 /** The interface file of an element or a part. */
 export const INTERFACE_FILE = 'index.ts';
 
-/** A file a reader takes for a test, whether or not the test configuration runs it. */
-export const ANY_TEST_FILE = /\.test\.ts$/u;
+/** Whether a reader takes a file for a test, whether or not the test configuration runs it. */
+export function isAnyTest(file: string): boolean {
+  return file.endsWith('.test.ts');
+}
 
 /** A test file of an element or a part: a name the test configuration runs. */
 export const TEST_FILE = /\.(?:unit|integration)\.test\.ts$/u;
@@ -205,7 +207,7 @@ function isDivision(folders: Folders, { path, files }: Folder): boolean {
   if (files.length === 0) {
     return true;
   }
-  const isAUnit = files.includes(INTERFACE_FILE) || files.some((file) => ANY_TEST_FILE.test(file));
+  const isAUnit = files.includes(INTERFACE_FILE) || files.some(isAnyTest);
   return !isAUnit && foldersIn(folders, path).some((inner) => inner.files.includes(INTERFACE_FILE));
 }
 

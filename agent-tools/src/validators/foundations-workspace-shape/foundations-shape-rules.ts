@@ -14,9 +14,9 @@ import { type TrackedEntry } from '../../core/tracked-entries.js';
 import { type Finding } from './foundations-findings.js';
 import { checkLimits, type FolderLimits, type Standing } from './foundations-folder-limits.js';
 import {
-  ANY_TEST_FILE,
   holdsElements,
   INTERFACE_FILE,
+  isAnyTest,
   nameOf,
   packageFolders,
   placeFolders,
@@ -104,7 +104,7 @@ function javaScriptIn({ path, files }: Folder): readonly Finding[] {
 /** A test that the test configuration does not run proves nothing, and reads as if it did. */
 function unrunTestsIn({ path, files }: Folder): readonly Finding[] {
   return files
-    .filter((file) => ANY_TEST_FILE.test(file) && !TEST_FILE.test(file))
+    .filter((file) => isAnyTest(file) && !TEST_FILE.test(file))
     .map((file) => ({
       rule: 'foundations-interface-file',
       path: `${path}/${file}`,
