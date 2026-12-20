@@ -6,7 +6,7 @@ pdr_kind: governance
 
 **Status**: Accepted
 **Date**: 2026-07-14
-**Related**: [PDR-117](PDR-117-director-and-implementer-roles.md) (Director
+**Related**: [`practice-roles.md`](../practice-roles.md) (the Director
 and Implementer roles — this PDR governs the shared git surface those roles
 operate against); PDR-094 (`PDR-094-comms-corpus-preservation-and-retention.md`)
 (comms events are untracked-by-design — this PDR's clause 3 is the
@@ -31,7 +31,7 @@ primary checkout (a fragile, single-point-of-failure working tree that
 every team member's session depended on staying intact) or leaked into
 product PRs as an unrelated rider.
 
-The owner ratified a three-clause protocol during the first PDR-117 Director
+The owner ratified a three-clause protocol during the first Director
 seat's team session (2026-07-14), across three live rulings issued within
 one sitting, to give coordination state its own disposable landing surface
 without weakening the product airlock. The protocol existed only as
@@ -119,7 +119,7 @@ clause 3's safety argument does not hold at the observed volume).
 ## Source
 
 Graduates a chain of owner rulings issued in one team session (2026-07-14,
-first PDR-117 Director seat): a founding ruling establishing the
+the first Director seat): a founding ruling establishing the
 scope/reconciliation/comms-events shape, a first amendment proposing a
 daily reconciliation cadence, and a final amendment replacing that cadence
 with the event-driven paired ritual — the 30-minute fallback and the

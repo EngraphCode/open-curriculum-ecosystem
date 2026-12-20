@@ -62,7 +62,7 @@ describe('checkRegistered', () => {
     expect(check('packages/foundations/*', '!packages/foundations/upper')).toStrictEqual([]);
   });
 
-  it('holds test-support and proofs to it, and leaves other folders to their own rules', () => {
+  it('holds proofs to it, and leaves other folders to their own rules', () => {
     const entries = tracked(
       'test-support/package.json',
       'proofs/package.json',
@@ -73,10 +73,7 @@ describe('checkRegistered', () => {
     const paths = checkRegistered(LAYERS, entries, 'packages: [agent-tools]').map(
       ({ path }) => path,
     );
-    expect(paths).toStrictEqual([
-      'packages/foundations/test-support',
-      'packages/foundations/proofs',
-    ]);
+    expect(paths).toStrictEqual(['packages/foundations/proofs']);
   });
 
   it.each([

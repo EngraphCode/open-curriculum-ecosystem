@@ -58,14 +58,15 @@ dated worked instance:
    (2026-08-07 wrap; the 2026-08-06 archived-while-live misread is the
    same class from the other side).
 3. **The vacant-seat anomaly erases its own evidence.** The estate's
-   doctrine names the absent damping seat as a signal to surface
-   (PDR-117, 2026-08-05 amendment). That alarm is the conjunction
+   doctrine names a team running without its Director as an anomaly to
+   surface (`practice-roles.md`, seat count). That alarm is the conjunction
    seat-held ∧ holder-dead; under the conflated model the stale claim
    fades or is swept, and the alarm condition reads as a quiet day.
 
-The doctrine already states the distinction — PDR-117's takeover clause:
-"registry-freshness ≠ comms-liveness — the two measure different
-things" — but the data model never followed it.
+The doctrine already states the distinction — the Director handoff of
+`practice-roles.md`: takeover rests on a written stand-down or the owner's
+word, and a registry row's freshness and a silent heartbeat are evidence only
+against taking the seat over a Director still live — but the data model never followed it.
 
 ## Mechanism
 

@@ -26,7 +26,7 @@ topology for memory-file reconciliation):
    — its safety rests entirely on the sole-agent window plus the first-hand
    staged-set verification below. **Claim scope is per working tree**: the
    bare `git:index/head` label names the primary/shared checkout's index;
-   an agent committing from its own worktree (PDR-117) claims
+   an agent committing from its own worktree (`practice-roles.md`) claims
    `git:index/head@<worktree-name>` instead, and this merge path's
    sole-agent precondition reads only SAME-TREE claims plus the queue —
    a peer's worktree gate run neither blocks nor is blocked by a

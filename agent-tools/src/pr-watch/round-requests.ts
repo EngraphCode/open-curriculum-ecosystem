@@ -1,30 +1,28 @@
 import { z } from 'zod';
 
-import { CODEX_CONNECTOR_LOGIN, normaliseLogin } from './logins.js';
+import { CODEX_CONNECTOR_LOGIN, normaliseLogin, reviewerLogin } from './logins.js';
+import { unquoted } from './skip-markers.js';
 
 /**
- * The rounds asked of each reviewer, for the hold on reviews bound by
- * content (`content-binding.ts` `standingReviews`). GitHub's pending
+ * The rounds asked of each reviewer, for the hold on reviews that bind the
+ * head (`content-binding.ts` `standingReviews`). GitHub's pending
  * `reviewRequests` lists a request of a user or a team, never of a bot, and
  * a Codex round is asked by a comment, so the rounds are read from the pull
- * request's history instead: every review-request event that names a bot (the
- * Copilot request among them), every ready-for-review event (the Codex
- * connector reviews a pull request marked ready), and every `@codex review`
- * comment. A review
- * bound only by content stands for the head unless a round was asked of its
- * reviewer at or after it landed.
+ * request's history instead: every review-request event that names a bot or
+ * a person (the Copilot request among them), less those a later removal of the
+ * same reviewer ended, and every `@codex review` comment.
+ * A review that binds the head stands for it unless a round was asked of
+ * its reviewer after it landed.
  */
 
 /** A round asked of a reviewer, and when. */
 export interface RoundRequest {
   readonly reviewer: string;
   readonly at: string;
-  /**
-   * The round was not asked by anyone: a ready-for-review event, which the
-   * Codex connector takes as its cue where it is installed. It holds that
-   * connector's earlier review as any round does, and makes nobody a reviewer.
-   */
-  readonly implied?: true;
+  /** True when the request names a person: any landed review of theirs answers it. */
+  readonly person?: boolean;
+  /** True when a removal of the same reviewer comes before it in the timeline. */
+  readonly afterRemoval?: boolean;
 }
 
 /** A top-level comment as the comments harvest reads it: who, what, and when. */
@@ -37,7 +35,7 @@ interface TriggerComment {
 // A request names a User, a Bot or a Mannequin by `login`, a Team by `slug`,
 // and a deleted account by null. Any other shape fails the harvest: a request
 // dropped at the boundary would let a review bound by content stand.
-const requestedReviewerSchema = z
+export const requestedReviewerSchema = z
   .discriminatedUnion('__typename', [
     z.object({ __typename: z.literal('User'), login: z.string() }),
     z.object({ __typename: z.literal('Bot'), login: z.string() }),
@@ -46,13 +44,24 @@ const requestedReviewerSchema = z
   ])
   .nullable();
 
+const requestNodeSchema = z.object({
+  __typename: z.enum(['ReviewRequestedEvent', 'ReviewRequestRemovedEvent']),
+  createdAt: z.iso.datetime(),
+  requestedReviewer: requestedReviewerSchema,
+});
+
+// A dismissal names the review it dismissed (null when that review is gone)
+// and the state it had before.
+const dismissalNodeSchema = z.object({
+  __typename: z.literal('ReviewDismissedEvent'),
+  createdAt: z.iso.datetime(),
+  previousReviewState: z.string(),
+  review: z.object({ id: z.string() }).nullable(),
+});
+
 const timelineNodeSchema = z.discriminatedUnion('__typename', [
-  z.object({
-    __typename: z.literal('ReviewRequestedEvent'),
-    createdAt: z.iso.datetime(),
-    requestedReviewer: requestedReviewerSchema,
-  }),
-  z.object({ __typename: z.literal('ReadyForReviewEvent'), createdAt: z.iso.datetime() }),
+  requestNodeSchema,
+  dismissalNodeSchema,
 ]);
 
 // One page of the slurped `timelineItems` harvest; a slurped harvest is never
@@ -71,36 +80,88 @@ const requestsPagesSchema = z
   )
   .min(1);
 
-function roundOf(node: z.infer<typeof timelineNodeSchema>): RoundRequest[] {
-  if (node.__typename === 'ReadyForReviewEvent') {
-    return [{ reviewer: CODEX_CONNECTOR_LOGIN, at: node.createdAt, implied: true }];
+type TimelineNode = z.infer<typeof requestNodeSchema>;
+
+/**
+ * The slurped timeline harvest's nodes in the connection's order: request
+ * events, their removals, and dismissals.
+ *
+ * @throws a ZodError when the input is not the expected slurped page-array shape.
+ */
+export function parseTimelineNodes(raw: unknown): z.infer<typeof timelineNodeSchema>[] {
+  return requestsPagesSchema
+    .parse(raw)
+    .flatMap((page) => page.data.repository.pullRequest.timelineItems.nodes);
+}
+
+function roundOf(node: TimelineNode): RoundRequest[] {
+  // A round is asked of a bot or a person: each owes the review asked of it.
+  // A team names no one, a mannequin is an imported placeholder that never
+  // reviews, and null is a deleted account.
+  const named = node.requestedReviewer;
+  if (named?.__typename === 'Bot') {
+    return [{ reviewer: reviewerLogin(named.login), at: node.createdAt }];
   }
-  // A round is asked of a bot: a review in progress is a bot's, and a request
-  // of a person is not waited for (a repository's code owners can be requested
-  // on every pull request). A team names no one, a mannequin is an imported
-  // placeholder that never reviews, and null is a deleted account.
-  const reviewer = node.requestedReviewer;
-  return reviewer?.__typename === 'Bot' ? [{ reviewer: reviewer.login, at: node.createdAt }] : [];
+  return named?.__typename === 'User'
+    ? [{ reviewer: reviewerLogin(named.login), at: node.createdAt, person: true }]
+    : [];
 }
 
 /**
- * Parse the slurped multi-page request-events harvest into the rounds asked,
- * in the connection's order.
+ * Parse the slurped multi-page request-events harvest into the rounds asked
+ * and not removed, in the connection's order. The connection is the pull
+ * request's timeline, oldest first, so a removal ends the requests of its
+ * reviewer that come before it, and a request made after it stands, even in
+ * the same second: the order, not the timestamp, says which came first.
  *
  * @throws a ZodError when the input is not the expected slurped page-array
  *   shape: a request missed would let the door merge while its run composes.
  */
 export function parseRequestsHarvest(raw: unknown): RoundRequest[] {
-  return requestsPagesSchema
-    .parse(raw)
-    .flatMap((page) => page.data.repository.pullRequest.timelineItems.nodes)
-    .flatMap(roundOf);
+  const nodes = parseTimelineNodes(raw);
+  let rounds: RoundRequest[] = [];
+  const removed = new Set<string>();
+  for (const node of nodes) {
+    if (node.__typename === 'ReviewDismissedEvent') {
+      continue;
+    }
+    if (node.__typename === 'ReviewRequestedEvent') {
+      const asked = roundOf(node).map((request) =>
+        removed.has(normaliseLogin(request.reviewer))
+          ? { ...request, afterRemoval: true }
+          : request,
+      );
+      rounds = [...rounds, ...asked];
+    } else if (node.__typename === 'ReviewRequestRemovedEvent') {
+      const ended = new Set(roundOf(node).map((removal) => normaliseLogin(removal.reviewer)));
+      ended.forEach((login) => removed.add(login));
+      rounds = rounds.filter((request) => !ended.has(normaliseLogin(request.reviewer)));
+    }
+  }
+  return rounds;
 }
 
-// A mention anywhere in a comment asks a round: a request missed lets the door
-// merge while the run composes, and a false one costs only a wait. The
-// connector's own comments quote its trigger, so they are never read as one.
+// A mention outside quotation asks a round. A mention on a quoted line, in a
+// fenced code block, or in a quoted or code span on one line reports what
+// was said and asks nothing; the connector's own comments quote its trigger,
+// so they are never read as one.
 const CODEX_TRIGGER = /(?:^|\s)@codex\s+review\b/iu;
+const FENCE = /^\s*(?:```|~~~)/u;
+const QUOTED_LINE = /^\s*>/u;
+
+/** The comment's text outside quoted lines and fenced code blocks, with quoted and code spans removed. */
+function outsideQuotation(body: string): string {
+  const kept: string[] = [];
+  let fenced = false;
+  for (const line of body.split('\n')) {
+    if (FENCE.test(line)) {
+      fenced = !fenced;
+    } else if (!fenced && !QUOTED_LINE.test(line)) {
+      kept.push(line);
+    }
+  }
+  return unquoted(kept.join('\n'));
+}
 
 /**
  * The Codex rounds asked by comment: each `@codex review` comment not by the
@@ -113,15 +174,17 @@ export function commentRequests(comments: readonly TriggerComment[]): RoundReque
     .filter(
       (comment) =>
         normaliseLogin(comment.author) !== CODEX_CONNECTOR_LOGIN &&
-        CODEX_TRIGGER.test(comment.body),
+        CODEX_TRIGGER.test(outsideQuotation(comment.body)),
     )
     .map((comment) => ({ reviewer: CODEX_CONNECTOR_LOGIN, at: comment.createdAt }));
 }
 
 /**
  * Whether a review by `reviewer` waits for a round asked of it: a pending
- * request GitHub lists, or a round asked at or after the review landed. A
- * review with no landing time waits for any round asked of its reviewer.
+ * request GitHub lists, or a round asked after the review landed. A review
+ * that landed in the same second as the round answers it
+ * (`request-ends.ts`), so it stands. A review with no landing time waits for
+ * any round asked of its reviewer.
  *
  * @param reviewer - the reviewer whose reviews are judged
  * @param pending - the logins GitHub lists a pending request of
@@ -142,6 +205,6 @@ export function roundAwaiter(
   // A landing or an asking time that cannot be read holds the review for that round.
   return (review) => {
     const landed = Date.parse(review.submittedAt);
-    return asked.some((at) => Number.isNaN(landed) || Number.isNaN(at) || landed <= at);
+    return asked.some((at) => Number.isNaN(landed) || Number.isNaN(at) || landed < at);
   };
 }

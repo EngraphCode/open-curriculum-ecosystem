@@ -27,9 +27,9 @@ It is deliberately **not** two things it once accreted:
 
 When propagating the Practice to another repo, copy the full Core package — the trinity
 (`practice.md`, this file, `practice-bootstrap.md`), the verification companion
-(`practice-verification.md`), the entry points (`README.md`, `index.md`), the changelog
-(`CHANGELOG.md`), the provenance file (`provenance.yml`), and the `decision-records/` directory
-that travels with the Core per
+(`practice-verification.md`), the roles (`practice-roles.md`), the entry points (`README.md`,
+`index.md`), the changelog (`CHANGELOG.md`), the provenance file (`provenance.yml`), and the
+`decision-records/` directory that travels with the Core per
 [PDR-007](decision-records/PDR-007-promoting-pdrs-and-patterns-to-first-class-core.md). The package
 contract and the self-containment rule (no host ADR numbers, paths, entity names, or SHAs in Core
 content) are specified in [practice.md §Plasmid Exchange](practice.md#plasmid-exchange); this file

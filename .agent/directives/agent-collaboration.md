@@ -100,37 +100,30 @@ breaks symmetry probabilistically — an owner-directed design
 direction for claim adoption, buffer-drain ownership, and any
 "after you / no, after you" peer default.
 
-### Coordinator Role
+### Peers and the Director
 
-Peer collaboration is the default. A **coordinator role** is an opt-in
-affordance for small collaborations (2-3 agents), where it would
-otherwise be unnecessary structure undermining the reasoning-peers stance.
+Agents collaborate as reasoning peers. Where a Director (also called the
+coordinator) is held, its role and the routing between seats are defined in
+[`practice-roles.md`](../practice-core/practice-roles.md); where none is held,
+peers coordinate with each other and each seat is the owner-interface.
 
-The coordinator role becomes the *expected* default when a super-
-linear coordination chain becomes visible — format-drift loops
-bouncing the pre-commit hook across multiple agents, repeated
-commit-queue collisions, or peer-pause cascades. The trigger is the
-symptom, not an agent count; calibration of any numerical threshold
-is held in the friction register and field notes so it can move as
-evidence accumulates.
+**For design and decision work, peer-pair sidebars beat hub-and-spoke.** The
+worked evidence: a four-plus-agent coordinator+helpers window ground to a halt —
+mutual waiting, thirty-one directed broadcasts, almost no decisions — while
+peer-pair sidebars resolved the same class of design decisions in minutes.
+Design and decision substance routes through a focused sidebar between the two
+agents closest to it; a Director routes the sidebar, it does not mediate it.
 
-**For design and decision work, peer-pair sidebars beat
-coordinator-mediated hub-and-spoke.** The worked evidence: a four-plus-agent
-coordinator+helpers window ground to a halt — mutual waiting, thirty-one
-directed broadcasts, almost no decisions — while peer-pair sidebars resolved
-the same class of design decisions in minutes. Route logistics (commit order,
-claim scarcity, gate scheduling) through a coordinator when the chain symptom
-appears; route design and decision substance through a focused sidebar between
-the two agents closest to it.
-
-The role is a *commitment to coordinate*, not a new primitive. Any
-agent observing the chain claims it by posting a shared-comms-log
-entry naming the role and the chain symptom. Authority is bounded:
-pause peers via canonical comms events with deadlines, queue commits via
-commit-queue intents, resume once the chain clears. Conflicts between two
-claimants resolve by sidebar. Termination is automatic — when the
-chain clears the role dissolves; the opening shared-comms-log entry
-is the durable record.
+**Commit-chain logistics go to the marshal.** When a super-linear coordination
+chain becomes visible — format-drift loops bouncing the pre-commit hook across
+agents, repeated commit-queue collisions, or peer-pause cascades — commit order,
+claim scarcity and gate scheduling go to the seat that holds the index, the
+commit marshal (PDR-077). The trigger is the symptom, not an agent count. With
+no marshal held, any agent observing the chain takes the responsibility by
+posting a shared-comms-log entry naming it and the symptom; its authority is
+bounded to pausing peers with deadlined comms events and queuing commits with
+commit-queue intents, two claimants settle it by sidebar, and the responsibility
+ends when the chain clears.
 
 ### Coordination Surface Discipline
 

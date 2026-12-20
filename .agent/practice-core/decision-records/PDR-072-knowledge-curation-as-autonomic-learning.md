@@ -13,8 +13,8 @@ pdr_kind: governance
 (layered knowledge processing);
 [PDR-067](PDR-067-surface-classification-for-fitness-response.md)
 (surface classification for fitness-response routing);
-[PDR-071](PDR-071-coordinator-allocates-without-gating.md)
-(mode separation as a structural property);
+[`practice-roles.md`](../practice-roles.md)
+(the Director's broad awareness kept apart from the seats' focused work);
 `practice-index.md` (host adoption and
 implementation bridge).
 
@@ -129,9 +129,9 @@ amendments:
 Those amendments are separate cycles. This PDR is the principle layer;
 the downstream Core edits are canon-surface integration.
 
-This PDR is part of the same structural-property cluster as PDR-071:
-PDR-071 names mode separation, and this PDR names curation as
-first-class Practice-substrate output.
+The Director's definition in `practice-roles.md` keeps broad awareness
+apart from focused work; this PDR names curation as first-class
+Practice-substrate output.
 
 ## Consequences
 

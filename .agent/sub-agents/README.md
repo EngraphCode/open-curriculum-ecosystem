@@ -6,7 +6,7 @@ This directory uses a three-layer structure to keep prompts simple, DRY, and mai
 
 1. `components/` - small, reusable prompt building blocks.
 2. `templates/` - assembled workflows composed from components.
-3. Consumer prompt files (for example `.claude/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Claude Code and Codex, as each template's declaration admits; §Declarations below). An inline-prompt role (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
+3. Consumer prompt files (for example `.claude/agents/*.md`) - thin adapters that load templates, generated for the platforms the host renders (Claude Code and Codex, as each template's declaration admits; §Declarations below). An inline-prompt template (PDR-009; its template has a `## System prompt` section) has a Claude adapter that carries that block verbatim instead; the generator copies it.
 
 ### Components Structure
 
@@ -23,17 +23,17 @@ A sub-agent is one authored file: the template, opening with a frontmatter decla
 refuses a hand edit ("drifted from the template's declaration") or a missing declaration.
 
 Every template carries a frontmatter declaration: the one source for its adapters on every
-platform. A role declares its `description` and, per platform (`claude`, `codex`), only what
+platform. A template declares its `description` and, per platform (`claude`, `codex`), only what
 deviates from the standard adapter body: a Claude `tools` list off the
 default (`inherit` when the adapter carries none), `disallowedTools`, `permissionMode`, `color`,
 `model`, `effort`, `maxTurns`; a Codex `model` or `effort`; a Codex
-`description` where the role's own states what only Claude enforces (it
-also heads the role's registry block); a `note` where the closing prose is not the platform's
+`description` where the template's own states what only Claude enforces (it
+also heads the template's registry block); a `note` where the closing prose is not the platform's
 standard one; a `pointerTail` where the pointer paragraph continues past the template path
 (verbatim, as `cricket-procedure-xhigh` carries ", then execute its procedure exactly."). A
-standard role declares its `description`, its `platforms` and, per platform, only what
+standard template declares its `description`, its `platforms` and, per platform, only what
 deviates. `platforms` is the set of surfaces the adapters render on: an omitted `platforms`
-renders on both surfaces, a standard role names `claude` and `codex`, and a variant names its
+renders on both surfaces, a standard template names `claude` and `codex`, and a variant names its
 own set. A fan-out (the cricket templates, and `architecture-expert`, whose four lenses are
 its variants) declares `variants`, each an adapter in
 its own name with every field, its `title`, its Codex `description` where it differs,
@@ -51,7 +51,7 @@ codex:
 ---
 ```
 
-A role or a variant may name a `capability` in place of a platform `model`: one of
+A template or a variant may name a `capability` in place of a platform `model`: one of
 `frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
 then carries the model that `.agent/sub-agents/capabilities.json` gives that tier on its
 platform. The file maps every tier on every platform and nothing else; when a platform's
@@ -61,21 +61,21 @@ model, never both: the schema refuses a `claude.model` or `codex.model` beside a
 `capability`, naming the model. A declaration with no `capability` renders exactly as its
 other fields say.
 
-A role whose Claude adapter must not spend turns reading its template (a workflow role
+A template whose Claude adapter must not spend turns reading its template (a workflow stage
 dispatched with its full task, such as the corpus-analysis stages) declares
 `claude.body: system-prompt`: the Claude adapter's body is then the template's System prompt
 block (the one blockquote under its `## System prompt` heading, a heading inside a code fence
 not counting), verbatim, followed by a generated comment naming the template, in place of
 the title and pointer. The block is carried whole or refused: a quote that a non-blank line
 runs on from, or a second quote in the section, refuses the template. The block's one
-home is the template; the generator copies it. Such an adapter is the role's own prompt,
+home is the template; the generator copies it. Such an adapter is the template's own prompt,
 not the reviewer pointer, so no default is filled: it declares its whole capability envelope,
 `tools` included, and carries no `pointerTail` or `note`. `tools: none` is the zero-tool
 adapter, rendered as the null-value `tools:` field (the one Claude spelling that grants no
 tools; `tools: []` and an absent field grant every tool); it stands alone, carries no
 `disallowedTools`, and requires the System prompt body, since a zero-tool agent cannot read
 the template a pointer names. Its Codex adapter keeps the pointer, and declares
-its own `description` where the role's names the Claude envelope.
+its own `description` where the template's names the Claude envelope.
 A fan-out variant is never zero-tool: its body is the pointer to its shared template. The
 schema refuses each broken combination by name.
 
@@ -102,7 +102,7 @@ triggers and paths), carry the invocation policy:
   `docs-adr-expert`, `onboarding-expert`, `prose-expert`, `react-component-expert`,
   `release-readiness-expert`, `security-expert`, `subagent-architect`, `test-expert` and
   `type-expert`.
-- The conscience checks and workflow roles, the same in every instance: `cricket-judgement`
+- The conscience checks and workflow stages, the same in every instance: `cricket-judgement`
   (the `cricket-judgement-low`, `-medium` and `-high` variants), `cricket-procedure`
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
@@ -124,6 +124,28 @@ triggers and paths), carry the invocation policy:
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
   `-fred`, `-wilma`); `archive/agent-architect.md` is the superseded predecessor of
   `subagent-architect`.
+
+## Roles
+
+Each template is an agent definition, and instantiates exactly one role of
+`.agent/practice-core/practice-roles.md` (§Roles and Agent Definitions): the role is the
+contract, and the template adds only its domain, prompt, tools and model. This list is this
+host's register of which role each instantiates:
+
+- **Reviewer**, one judgement on its caller's work, in review or before action: every
+  general reviewer and domain specialist of the Roster (`accessibility-expert`,
+  `architecture-expert` and its four variants, `assumptions-expert`, `clerk-expert`,
+  `code-expert`, `config-expert`, `design-system-expert`, `docs-adr-expert`,
+  `elasticsearch-expert`, `ground-truth-designer`, `mcp-expert`, `onboarding-expert`,
+  `prose-expert`, `react-component-expert`, `release-readiness-expert`, `security-expert`,
+  `sentry-expert`, `subagent-architect`, `test-expert`, `type-expert`); the conscience checks
+  `cricket-judgement` and `cricket-procedure`, as direction reviews; and the corpus-analysis
+  judges `corpus-voter` and `corpus-meta`.
+- **Runner**, one closed card exactly: the corpus-analysis stages `corpus-mapper` and
+  `corpus-reducer`.
+
+No template here instantiates the Director, planner, delivery lead, Implementer or intake: a
+seat in those roles is a session, or a subagent started with a brief.
 
 ## Dependency Rules
 
@@ -148,6 +170,6 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
-- [ ] A coordination role (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that edits a file and grants Bash only in its narrow form (the agent-tools CLI and the clock), and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
-- [ ] A role that must not read its template declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
+- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that edits a file and grants Bash only in its narrow form (the agent-tools CLI and the clock), and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
+- [ ] A template whose Claude adapter must not read it declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Components remain leaf nodes and templates remain the composition layer.

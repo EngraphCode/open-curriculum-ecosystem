@@ -40,6 +40,5 @@ export const FOUNDATIONS_LAYER_LISTS: readonly FoundationsLayerListCase[] = [
   { text: '["parts", "-a"]', answer: 'not-a-list' },
   { text: '["parts", ""]', answer: 'not-a-list' },
   { text: '["parts", "steps", "parts"]', answer: 'not-a-list' },
-  { text: '["parts", "test-support"]', answer: 'not-a-list' },
   { text: '["parts", "proofs"]', answer: 'not-a-list' },
 ];

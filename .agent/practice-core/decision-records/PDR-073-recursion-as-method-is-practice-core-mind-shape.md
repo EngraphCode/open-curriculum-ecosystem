@@ -16,9 +16,9 @@ structural property of);
 [PDR-056](PDR-056-inter-agent-collaboration-protocol.md)
 (inter-agent collaboration — the real-time exchange substrate this
 PDR names as recursion-at-the-team-scale);
-[PDR-071](PDR-071-coordinator-allocates-without-gating.md)
-(structural-property cluster anchor: mode separation as recursion
-between broad and focused awareness);
+[`practice-roles.md`](../practice-roles.md)
+(the Director's broad awareness and the seats' focused work, which
+recurse through the team's record);
 [PDR-072](PDR-072-knowledge-curation-as-autonomic-learning.md)
 (sibling cluster member: curation as substrate learning about itself);
 `practice-index.md` (host adoption and

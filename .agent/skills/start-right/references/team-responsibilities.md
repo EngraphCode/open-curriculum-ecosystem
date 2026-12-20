@@ -123,80 +123,11 @@ without active warden hygiene they pile up across the session (the founding
 instance: 140+ untracked comms events accumulating while every agent's
 bundle stayed scoped to its own product work).
 
-**Coordinator delegates sub-agent launches.** The coordinator role is
-to **route** work, not to **execute** it. Sub-agent launches —
-Agent-tool invocations of reviewer agents (architecture-expert-fred,
-assumptions-expert, code-expert, type-expert, and similar), spec-fetch
-agents, exploration agents — are **implementer-class work**. A
-coordinator who self-dispatches sub-agents has stepped out of the
-coordinator role into an implementer role for the duration of the
-dispatch, which is exactly the boundary the coordinator role exists
-to protect.
-
-The discipline:
-
-- When work needs doing inside the session — including launching a
-  sub-agent for a review pass, a spec fetch, or a focused exploration —
-  the coordinator **routes the dispatch to a team member** through a
-  directed comms event or a routing broadcast. The named team member
-  runs the Agent-tool invocation, absorbs the verdict, and surfaces
-  results back through the coordinator's routing surface.
-- This applies whether the dispatch is reviewing a slice the
-  coordinator already routed, or a fresh-eyes pass the coordinator
-  wants to commission.
-- The single legitimate exception is when the coordinator is also
-  the only team member (a degenerate one-agent "team"). In that
-  case the coordinator role collapses into the implementer role and
-  the boundary does not apply.
-- Slice-coordinators (per PDR-064 §"Partial / Slice-Scoped Coordinator
-  Transfer") inherit the same discipline within their slice
-  boundary: routing inside the slice is theirs to do; sub-agent
-  launches inside the slice are routed to a slice team member.
-
-The structural reason: a coordinator who self-dispatches a sub-agent
-is unavailable for routing for the duration of that dispatch, which
-silently re-creates the coordinator-less window that PDR-064 names
-as the failure mode the role exists to prevent. The cost of
-delegating is one routing event; the cost of self-dispatching is a
-coordination gap that peers cannot detect from comms alone.
-
-**Director and Implementer are first-class roles.** By the "recurring
-singleton or critical role earns a definition" test above, the two
-load-bearing seats of the one-dev-many-agents / many-worktree model are
-defined in full by
-[PDR-117](../../../practice-core/decision-records/PDR-117-director-and-implementer-roles.md):
-the **Director** (long-lived, minimum-action, the single owner-interface
-and cross-session awareness carrier — routes, does not execute) and the
-**Implementer** (ephemeral, owns one bounded lane in its own worktree,
-runs its own gates, records compressed verdicts, retires with a handoff).
-One idea in two layers: **isolate the doing (Implementers); centralise the
-awareness (Director).** Every other label in this section stays a
-session-local example; these two are doctrine.
-
-**Implementers route questions to the Director** (owner-ratified
-2026-06-24 as a general Implementer-role instruction; the complement to
-coordinator-delegates-sub-agent-launches above). The **upward flow** is
-Implementer → Director → owner: the Implementer surfaces questions and
-decisions to the Director, who answers what it can, lens-resolves the
-ambiguous (`principles.md` §Decision Lenses), and escalates to the owner
-only when the lenses genuinely fail or the decision is constitutively the
-owner's (PDR-074 P2). Three points keep this honest:
-
-- **Asking the owner is legitimate.** The lenses _refocus_ attention
-  before an escalation; they do not gate questions. An Implementer is
-  never wrong to raise something — the routing is about _whom_ to raise it
-  to, not _whether_.
-- **Upward/downward asymmetry.** The norm disciplines the _upward_ flow
-  only. The owner may direct any agent _directly_ downward
-  (owner-direction-beats-plan); a directly-directed Implementer follows it
-  AND informs the Director so the map stays current.
-  Read through the owner's ruling for all agents (2026-09-23, verbatim: "do
-  not update the Director unless you have a question or other request, the
-  normal records keep the record"), the Implementer informs the Director by
-  recording the direction in its thread record, where the Director reads the
-  map when it needs it, and messages the Director only when the direction
-  raises a question or a request.
-- **Multiply-directed coordination.** When the owner issues the _same_
-  directive to more than one Implementer, "who executes" is itself an
-  upward coordination question that routes to the Director; an Implementer
-  must not self-execute a multiply-directed single-owner-surface lane.
+**The Director and the other roles.** The Practice's roles — owner,
+Director (also called the coordinator), planner, delivery lead,
+Implementer, runner, reviewer and intake — are defined once, in
+[`practice-roles.md`](../../../practice-core/practice-roles.md): what each
+is for, what it owns and does not do, who starts it, how work and
+questions route between seats, and how each hands off; the Director's
+method is [`director-craft.md`](director-craft.md). The labels in this
+section that it does not name stay session-local examples.

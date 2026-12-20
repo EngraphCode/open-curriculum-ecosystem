@@ -90,7 +90,7 @@ coerce design out of a helper with ever-more-detailed briefs — emergent
 shape comes from collision between comparable-authority minds, not
 delegation (worked evidence:
 [`agent-collaboration.md`](../../directives/agent-collaboration.md)
-§Coordinator Role).
+§Peers and the Director).
 
 ## Read-Only Support Assignments
 

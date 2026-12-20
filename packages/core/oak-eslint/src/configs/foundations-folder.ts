@@ -6,7 +6,7 @@
  * The validator of the foundations reads the list by the same rules, and so
  * does the root dependency-cruiser configuration: a JSON array of one or more
  * distinct names, each lower-case letters, digits and hyphens opening with a
- * letter, and neither `test-support` nor `proofs`. They are stated again here
+ * letter, and none of them `proofs`. They are stated again here
  * because this plugin cannot import the validator: the validator's workspace
  * lists this plugin.
  */
@@ -21,14 +21,14 @@ export const LAYERS_FILE = 'packages/foundations/layers.json';
 export const LAYERS_CURE =
   'Correct it: a JSON list of one or more distinct layer names, from the bottom up.';
 
-const NO_LAYER = ['test-support', 'proofs'] as const;
+const NO_LAYER = ['proofs'] as const;
 
 /** The same names, as any name is asked of them. */
 const NO_LAYER_NAMES: ReadonlySet<string> = new Set(NO_LAYER);
 
 /** The folder of one package of the foundations. */
 export interface FoundationsFolder {
-  /** A layer's name, `test-support` or `proofs`. */
+  /** A layer's name, or `proofs`. */
   readonly name: string;
   readonly kind: 'layer' | (typeof NO_LAYER)[number];
   /** Whether it is the last layer of the list, where the public faces are. */
@@ -88,7 +88,7 @@ export function foundationsFolder(name: string, layersText: string): Foundations
       ok: false,
       reason:
         `"${name}" is no package of the Capability Foundations: no layer of ${LAYERS_FILE}, ` +
-        'and neither of the packages beside the layers.',
+        'and not proofs, the package beside the layers.',
     };
   }
   const isTop = name === layers.names.at(-1);

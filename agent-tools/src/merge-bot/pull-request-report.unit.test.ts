@@ -57,6 +57,16 @@ const DONE: readonly { readonly outcome: PullRequestOutcome; readonly names: str
   { outcome: { kind: 'review-requested', pr: 42, reviewer: 'copilot' }, names: '#42 of copilot' },
   { outcome: { kind: 'closed', pr: 42, commentId: 9003 }, names: '9003' },
   {
+    outcome: {
+      kind: 'local-review-posted',
+      pr: 42,
+      commit: 'c'.repeat(40),
+      commentId: 9004,
+      url: 'https://x/pull/42#l',
+    },
+    names: `#42 on ${'c'.repeat(40)} comment 9004`,
+  },
+  {
     outcome: { kind: 'dispatched', workflow: 'upstream-carrier.yml', ref: 'trunk' },
     names: 'upstream-carrier.yml on trunk',
   },

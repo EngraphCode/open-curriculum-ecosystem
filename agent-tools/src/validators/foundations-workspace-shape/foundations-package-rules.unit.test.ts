@@ -15,7 +15,6 @@ const RULE = 'foundations-packages-are-the-list';
 const PACKAGES = [
   { folder: 'lower', name: '@oaknational/foundations-lower' },
   { folder: 'upper', name: '@oaknational/foundations' },
-  { folder: 'test-support', name: '@oaknational/foundations-test-support' },
   { folder: 'proofs', name: '@oaknational/foundations-proofs' },
 ];
 

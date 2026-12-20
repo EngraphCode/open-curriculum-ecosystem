@@ -1,9 +1,9 @@
 import { typeSafeKeys } from '@oaknational/type-helpers';
 import { z } from 'zod';
 
-import { blockingRank, latestRunPerCheck } from './check-rollup.js';
+import { blockingRank, completionInstantOf, latestRunPerCheck } from './check-rollup.js';
 import { classifyCheck, type ChecksSummary } from './index.js';
-import type { HarvestedReview } from './reviewer-legs.js';
+import { reviewerLogin } from './logins.js';
 import type { NamedCheck } from './state-types.js';
 
 /**
@@ -18,7 +18,8 @@ import type { NamedCheck } from './state-types.js';
 
 // Superset of the pr-watch rollup schema: D1 additionally carries the check's
 // NAME (CheckRun `name`, StatusContext `context`) — the #437 cure — and the
-// CheckRun `completedAt` that anchors the checks-green timeout leg.
+// CheckRun `completedAt`: when a reviewer's review check ended, and the
+// checks-green time.
 const namedRollupItemSchema = z
   .object({
     __typename: z.string(),
@@ -37,8 +38,7 @@ const namedRollupItemSchema = z
 // `name` as a fallback). An entry with NO identity field is misshapen external
 // input and fails loud at the boundary (strict-validation-at-boundary):
 // transforming it to 'unknown' would mint a real reviewer identifier that
-// drives leg verdicts. The kind travels with the identity: only a bot's
-// pending request is a review in progress.
+// drives leg verdicts. A bot's or a person's request makes a reviewer; a team's does not.
 const reviewRequestSchema = z
   .object({
     __typename: z.string().optional(),
@@ -50,10 +50,15 @@ const reviewRequestSchema = z
   .refine((value) => (value.login ?? value.slug ?? value.name) !== undefined, {
     error: 'review request carries no User/Team identity field (login/slug/name)',
   })
-  .transform((value) => ({
-    identity: value.login ?? value.slug ?? value.name ?? 'unknown',
-    bot: value.__typename === 'Bot',
-  }));
+  .transform((value) => {
+    const reviewer = value.__typename === 'Bot' || value.__typename === 'User';
+    const identity = value.login ?? value.slug ?? value.name ?? 'unknown';
+    return {
+      identity: reviewer ? reviewerLogin(identity) : identity,
+      reviewer,
+      team: value.__typename === 'Team',
+    };
+  });
 
 const stateViewSchema = z.object({
   number: z.number(),
@@ -83,14 +88,11 @@ const stateViewSchema = z.object({
     .loose()
     .nullish()
     .transform((value) => value !== null && value !== undefined),
-  // A pending request of a person or a team is validated and then set aside:
-  // it is not waited for.
+  // A team's pending request names no one, so it is kept apart from a person's or a bot's.
   reviewRequests: z
     .array(reviewRequestSchema)
     .nullish()
-    .transform((value) =>
-      (value ?? []).filter((request) => request.bot).map((request) => request.identity),
-    ),
+    .transform((value) => value ?? []),
 });
 
 /** The exact `--json` field set the `pr state` gh call requests: the fields the view schema parses. */
@@ -112,8 +114,10 @@ export interface ParsedStateView {
   readonly namedChecks: readonly NamedCheck[];
   readonly checksGreenAt: string | null;
   readonly autoMergeArmed: boolean;
-  /** The bots GitHub lists a pending review request of. */
+  /** The bots and people GitHub lists a pending review request of. */
   readonly reviewRequests: readonly string[];
+  /** The teams GitHub lists a pending review request of, by slug. */
+  readonly teamRequests: readonly string[];
 }
 
 type NamedRollupItem = z.infer<typeof namedRollupItemSchema>;
@@ -136,8 +140,7 @@ function summarise(namedChecks: readonly NamedCheck[]): ChecksSummary {
 // time; StatusContext has no completion timestamp). Null when the rollup is
 // not green — or when ANY green item carries no timestamp: a max over the
 // PRESENT timestamps can pre-date the unanchored item's green moment, so a
-// partial anchor is unknown, not "latest known". A null anchor keeps the
-// timeout leg conservatively un-fireable rather than firing off a wrong time.
+// partial anchor is unknown, not "latest known".
 function checksGreenAt(items: readonly NamedRollupItem[], summary: ChecksSummary): string | null {
   if (summary.total === 0 || summary.failed > 0 || summary.pending > 0) {
     return null;
@@ -163,10 +166,12 @@ export function parseStateView(raw: unknown): ParsedStateView {
   const liveChecks = latestRunPerCheck(parsed.statusCheckRollup, (item) =>
     blockingRank(classifyCheck(item)),
   );
-  const namedChecks = liveChecks.map((item) => ({
-    name: checkName(item),
-    bucket: classifyCheck(item),
-  }));
+  const namedChecks = liveChecks.map((item) => {
+    const bucket = classifyCheck(item);
+    // None while queued or running; a status context carries no completion time.
+    const completedAt = bucket === 'pending' ? null : completionInstantOf(item.completedAt);
+    return { name: checkName(item), bucket, completedAt };
+  });
   const checks = summarise(namedChecks);
   return {
     number: parsed.number,
@@ -182,62 +187,7 @@ export function parseStateView(raw: unknown): ParsedStateView {
     namedChecks,
     checksGreenAt: checksGreenAt(liveChecks, checks),
     autoMergeArmed: parsed.autoMergeRequest,
-    reviewRequests: parsed.reviewRequests,
+    reviewRequests: parsed.reviewRequests.filter((r) => r.reviewer).map((r) => r.identity),
+    teamRequests: parsed.reviewRequests.filter((r) => r.team).map((r) => r.identity),
   };
-}
-
-/** A GraphQL author, or null for a deleted account, as a login ('unknown' when null). */
-export const authorLogin = z
-  .object({ login: z.string() })
-  .nullish()
-  .transform((value) => value?.login ?? 'unknown');
-
-// One page of the paginated `reviews` connection as `gh api graphql --paginate
-// --slurp` returns it. The FULL harvest is the reviewer-leg source (SKILL item
-// 3); a bounded `reviews(last:N)` read is the recorded wrong shape.
-const reviewsPageSchema = z.object({
-  data: z.object({
-    repository: z.object({
-      pullRequest: z.object({
-        reviews: z.object({
-          nodes: z.array(
-            z.object({
-              author: authorLogin,
-              state: z.string(),
-              body: z.string(),
-              submittedAt: z
-                .string()
-                .nullish()
-                .transform((value) => value ?? ''),
-              commit: z
-                .object({ oid: z.string() })
-                .nullish()
-                .transform((value) => value?.oid ?? ''),
-            }),
-          ),
-        }),
-      }),
-    }),
-  }),
-});
-
-const reviewsPagesSchema = z.array(reviewsPageSchema).min(1);
-
-/**
- * Parse the slurped multi-page `reviews` harvest into {@link HarvestedReview}s.
- *
- * @throws a ZodError when the input is not the expected slurped page-array
- *   shape (never a silent empty — an empty harvest must be a real empty page).
- */
-export function parseReviewsHarvest(raw: unknown): HarvestedReview[] {
-  return reviewsPagesSchema
-    .parse(raw)
-    .flatMap((page) => page.data.repository.pullRequest.reviews.nodes)
-    .map((node) => ({
-      author: node.author,
-      state: node.state,
-      body: node.body,
-      commitOid: node.commit,
-      submittedAt: node.submittedAt,
-    }));
 }

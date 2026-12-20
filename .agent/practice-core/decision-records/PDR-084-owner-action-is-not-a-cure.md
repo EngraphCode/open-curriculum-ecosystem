@@ -13,11 +13,9 @@ pdr_kind: governance
 [PDR-054](PDR-054-asymmetric-cure-discipline.md)
 (cures must address the structural cause, not the most visible
 symptom);
-[PDR-071](PDR-071-coordinator-allocates-without-gating.md)
-(coordination must allocate without turning the coordinator or owner
-into the gate for ordinary work);
-[PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md)
-(autonomy-tend obligation and owner-attention economy);
+[`practice-roles.md`](../practice-roles.md)
+(the Director routes without becoming the gate for ordinary work, and
+spends owner attention only on what is the owner's);
 [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md)
 (coordination events are absorbed when the signal requires it, not
 because ceremony says so).

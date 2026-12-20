@@ -43,8 +43,7 @@ ground. Over time, stable PDRs are expected to integrate into the
 Core as refinements to the plasmid trinity (`practice.md`,
 `practice-lineage.md`, `practice-bootstrap.md`) where their
 substance naturally belongs. A PDR that graduates in this way
-should be marked `Superseded by <Core section>` and retained as
-historical provenance.
+should be marked `Superseded by <Core section>`.
 
 Until that integration path is routinely travelled, the PDR
 directory exists as an explicit, visible surface for Practice
@@ -59,7 +58,9 @@ PDR-NNN-kebab-case-title.md
 ```
 
 Numbers are not reused. Superseded PDRs stay in place with a
-`Superseded by` header; they are not deleted. A PDR that withdraws one
+`Superseded by` header; they are not deleted. A superseded record holds
+its header, its dates and a pointer to where its subject now lives; git
+holds its earlier text. A PDR that withdraws one
 clause of an earlier PDR amends that PDR in the same change: a dated pointer
 at each section that granted the clause, its index row and the changelog. One
 record withdrew another's permission without amending it, the two then
@@ -205,11 +206,11 @@ Practice-Core concept ↔ ADR map):
 | [PDR-068](PDR-068-pipeline-back-pressure-as-structural-cure-signal.md) | Pipeline Back-Pressure as Structural-Cure Signal | Proposed |
 | [PDR-069](PDR-069-doctrine-first-vs-first-principles-diversity.md) | Doctrine-First and First-Principles Reasoning Are Cognitive-Approach Diversity | Draft |
 | [PDR-070](PDR-070-moment-of-decision-heuristic-consolidation.md) | Moment-of-Decision Heuristic Consolidation | Draft |
-| [PDR-071](PDR-071-coordinator-allocates-without-gating.md) | Coordinator Allocates Without Gating | Proposed |
+| [PDR-071](PDR-071-coordinator-allocates-without-gating.md) | Coordinator Allocates Without Gating | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-072](PDR-072-knowledge-curation-as-autonomic-learning.md) | Knowledge Curation as Autonomic Learning | Proposed |
 | [PDR-073](PDR-073-recursion-as-method-is-practice-core-mind-shape.md) | Recursion as Method Is Practice Core's Mind-Shape | Proposed |
-| [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md) | Director Value Is Mind-Coherence-Per-Owner-Attention | Candidate |
-| [PDR-075](PDR-075-director-substrate-writing-discipline.md) | Director Substrate-Writing Discipline During The Role Authority Window | Proposed |
+| [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md) | Director Value Is Mind-Coherence-Per-Owner-Attention | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
+| [PDR-075](PDR-075-director-substrate-writing-discipline.md) | Director Substrate-Writing Discipline During The Role Authority Window | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-076](PDR-076-agent-identity-tuple-and-body-file-frontmatter.md) | Agent Identity Tuple and Body-File Frontmatter (SPLIT stub) | Superseded |
 | [PDR-076a](PDR-076a-agent-identity-tuple-name-and-uuid.md) | Agent Identity Tuple `(name, UUID id)` | Accepted |
 | [PDR-076b](PDR-076b-body-file-frontmatter-contract.md) | Body-File Frontmatter Contract | Accepted |
@@ -219,7 +220,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md) | Coordination-Event Absorption Is Signal-Driven | Accepted |
 | [PDR-081](PDR-081-curator-role-and-substrate-care-lane.md) | Curator Role and Substrate-Care Lane | Proposed |
 | [PDR-082](PDR-082-n2-collaboration-mode.md) | n=2 Collaboration Mode | Adopted (amended 2026-09-24) |
-| [PDR-083](PDR-083-director-pure-direction-only-boundary.md) | Director Pure-Direction-Only Boundary | Accepted |
+| [PDR-083](PDR-083-director-pure-direction-only-boundary.md) | Director Pure-Direction-Only Boundary | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-084](PDR-084-owner-action-is-not-a-cure.md) | Owner Action Is Not a Cure | Accepted |
 | [PDR-085](PDR-085-definition-of-delivery.md) | Definition of Delivery | Accepted |
 | [PDR-087](PDR-087-tdd-as-design.md) | TDD as Design — Tests Describe System States | Accepted |
@@ -251,7 +252,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-114](PDR-114-knowledge-surfaces-are-curated-suggestions-not-control-flow.md) | Knowledge Surfaces Are Curated Suggestions to a Judging Agent, Not Control-Flow | Accepted |
 | [PDR-115](PDR-115-naming-openly-licensed-external-sources.md) | Name Openly-Licensed External Sources Plainly; Keep Proprietary Sources Private | Accepted |
 | [PDR-116](PDR-116-falsifiable-judgment-gate.md) | Falsifiable-Judgment Gate — Anchor a Judgment to Its Source, Not to Taste | Accepted |
-| [PDR-117](PDR-117-director-and-implementer-roles.md) | Director and Implementer Roles (the Two First-Class Seats of the Many-Agent Model) | Proposed |
+| [PDR-117](PDR-117-director-and-implementer-roles.md) | Director and Implementer Roles | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-118](PDR-118-agent-work-state-model.md) | Agent Work-State Model | Accepted |
 | [PDR-119](PDR-119-agent-memory-as-an-event-graph-with-renderers.md) | Agent Memory as an Event Graph with Renderers | Proposed |
 | [PDR-120](PDR-120-runbooks-are-a-content-kind-not-a-surface.md) | Runbooks Are a Content Kind, Delivered Through Existing Surfaces | Accepted |
@@ -278,3 +279,4 @@ Practice-Core concept ↔ ADR map):
 | [PDR-141](PDR-141-operator-profile-in-the-home-directory.md) | The Operator Profile Lives in the Home Directory — the Practice's First Surface Outside a Repository | Accepted (amended 2026-09-14, 2026-09-17, 2026-09-23) |
 | [PDR-142](PDR-142-the-best-of-each-practice.md) | The Best of Each Practice — How the Practice's Instances Are Aligned, Judged and Pruned | Accepted (amended 2026-09-23, 2026-09-25, 2026-10-04) |
 | [PDR-143](PDR-143-the-practice-as-a-standalone-entity.md) | The Practice as a Standalone Entity — What Is Extracted, What Is Installed, and How It Keeps Learning | Accepted (ratified 2026-10-04; amended 2026-10-02, 2026-10-04) |
+| [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) | The Practice's Roles Are Defined in One Place | Accepted |
