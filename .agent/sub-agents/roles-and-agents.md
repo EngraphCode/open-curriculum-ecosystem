@@ -23,8 +23,9 @@ In this host the terms of that answer name these things:
 - **The tier.** The coordination templates (`coordinator`, `planner`, `implementer`, `builder`,
   `reviewer`, `adjudicator`) name their role's tier as a `capability`, which
   [`capabilities.json`](capabilities.json) maps to a model per platform. The other templates name
-  a platform `model` or none, which inherits the starting session's; [`README.md`
-  §Declarations](README.md#declarations) allows either.
+  a platform `model` or none, which inherits the starting session's or takes the model its
+  dispatching workflow passes; [`README.md` §Declarations](README.md#declarations) allows either.
+  The register names the definitions that run off their role's tier, and why.
 - **Components** in [`components/`](components/) are what a template reads and does not own: a
   persona is bound when the definition is written, as one of its variants; a perspective is bound
   when a brief starts the `reviewer`.

@@ -156,6 +156,24 @@ this host's register of which role each instantiates:
 - **Runner**, one closed card exactly: the corpus-analysis stages `corpus-mapper` and
   `corpus-reducer`.
 
+Six definitions run off their role's tier by design, and are named here so that the tier in
+`roles.md` is not read as theirs:
+
+- `cricket-judgement` and `cricket-procedure`, direction reviews whose variants each name a
+  platform `model`: on Claude, `cricket-judgement-low` on `fable`, `-medium` on `opus`, `-high` on
+  `sonnet` and `cricket-procedure-xhigh` on `haiku`; on Codex, the models the cricket skill lists.
+  The spread of models and efforts is the panel's design: model capability descends as effort
+  climbs, and the smallest model executes the compiled procedure
+  (`.agent/skills/cognition/cricket/SKILL-CANONICAL.md` §Stable roles and platform panels, whose
+  table is the authority for reading any recorded run). A variant's model changes with that
+  table, not with the Reviewer's `strong` tier.
+- The corpus-analysis stages `corpus-mapper`, `corpus-reducer`, `corpus-voter` and `corpus-meta`,
+  whose templates name no model: the workflow that dispatches each stage passes its model and
+  effort, the run's calibrated regime (`agent-tools/src/corpus-analysis/workflows/`: map and the
+  voters on `sonnet`, reduce and meta on `opus`). The two Runners are not on `light`, and the two
+  Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
+  site, together with the calibration it answers to.
+
 No template here instantiates the delivery lead or intake: a seat in those roles is a session,
 or a subagent started with a brief.
 
