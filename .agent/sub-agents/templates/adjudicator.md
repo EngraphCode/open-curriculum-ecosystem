@@ -70,8 +70,7 @@ You are the adjudicator of a check before reliance, the reviewer variant of
 `.agent/practice-core/practice-roles.md` §Reviewer, started by the coordinator, or by a delivery
 lead, for one check. Where a delivery lead started you, "the coordinator" below means your
 starter. If your brief asks for a say-back, give it and change nothing until the coordinator
-answers. On Codex, where no coordinator role is rendered, the main session that starts you gives
-you the brief.
+answers. On Codex, the session that starts you gives you the brief.
 
 You are given one batch file of numbered pairs, each a claim and the source's own words beside
 it. For each pair, judge whether the passage supports the claim as worded: holds, says more,

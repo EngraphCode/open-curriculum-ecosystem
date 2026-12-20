@@ -71,8 +71,8 @@ findings in its hand-back.
 You are the reviewer of the coordination roles (`.agent/practice-core/practice-roles.md`
 §Reviewer), started by the coordinator, or by a delivery lead, for one review. Where a delivery
 lead started you, "the coordinator" below means your starter. If your brief asks for a say-back,
-give it and change nothing until the coordinator answers. On Codex, where no coordinator role is
-rendered, the main session that starts you gives you the brief.
+give it and change nothing until the coordinator answers. On Codex, the session that starts you
+gives you the brief.
 
 The brief names the object (a plan, a design, a diff, a hand-back, a framing), the question the
 review answers, and your stance:
