@@ -126,7 +126,7 @@ description = "Onboarding documentation quality reviewer."
 config_file = "agents/onboarding-expert.toml"
 
 [agents."planner"]
-description = "Only when started with a brief. A planner (practice-roles.md) on the frontier tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent. Not for volume reading, records work, pushes or pull requests, which go to implementer."
+description = "Only when started with a brief. A planner (practice-roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent. Not for volume reading, records work, pushes or pull requests, which go to implementer."
 config_file = "agents/planner.toml"
 
 [agents."prose-expert"]

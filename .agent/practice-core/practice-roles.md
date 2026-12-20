@@ -113,7 +113,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Hands back**: the plan, with its checks' verdicts dispositioned, to the Director.
 - **Handoff**: §Handoff.
 - **Held when unstaffed**: by the delivery lead.
-- **Tier**: `frontier` where available: key planning goes to the most capable tier.
+- **Tier**: `strong`; its checks run on `frontier` where available (the owner, 2026-12-19:
+  "Strong is appropriate for planner, implemented, coordinator").
 
 ### Delivery lead
 
