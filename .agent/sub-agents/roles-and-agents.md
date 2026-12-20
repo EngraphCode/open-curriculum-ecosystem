@@ -95,14 +95,15 @@ Practice change.
 ### Add or Change an Agent Definition
 
 1. Write or edit the template under `templates/`, opening with its declaration.
-2. Add or correct its line in the register and in the README §Roster. For a reviewer, add its
-   line to the catalogue in `.agent/memory/executive/invoke-code-experts.md`, and, where both
-   Practice instances carry its brief (a general-layer reviewer), a row with its trigger to the
-   roster table in `.agent/rules/invoke-code-experts.md`. `validate-subagents` refuses a
-   template that the register, the roster or the catalogue leaves out; the catalogue names the
-   coordination roles, the Cricket panel and the corpus-analysis roles by class, and
-   `agent-tools/src/validators/subagents/agent-definition-listings.ts` lists those exclusions
-   by name, so a new one is added there.
+2. Add or correct its line in the register and in the README §Roster. For a reviewer dispatched
+   by trigger (a general reviewer or domain specialist of the Roster), add its line to the
+   catalogue in `.agent/memory/executive/invoke-code-experts.md`, and, where both Practice
+   instances carry its brief (a general-layer reviewer), a row with its trigger to the roster
+   table in `.agent/rules/invoke-code-experts.md`. `validate-subagents` refuses a template that
+   the register, the roster or the catalogue leaves out; the definitions the catalogue does not
+   dispatch by trigger are named in
+   `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets
+   its catalogue line.
 3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
 
 ### Size a Review

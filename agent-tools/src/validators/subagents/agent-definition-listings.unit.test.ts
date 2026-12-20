@@ -19,6 +19,10 @@ const withExcluded = (definitions: readonly AgentDefinition[]): AgentDefinition[
   ...EXCLUDED.map((name) => ({ name, variants: [] })),
 ];
 
+/** A catalogue whose two dispatch sections hold the given text. */
+const catalogue = (text: string): string =>
+  `# Invoke\n\n## Required Reviewer Matrix\n\n${text}\n\n## This host's reviewers and triggers\n\nNone.\n`;
+
 /** A README whose two sections hold the given text and name every catalogue exclusion. */
 const readme = (roster: string, roles: string): string =>
   `# Sub-agents\n\n## Roster\n\n${roster}; ${EXCLUDED_NAMES}\n\n## Roles\n\n${roles}; ${EXCLUDED_NAMES}\n\n## Dependency Rules\n\nNone.\n`;
@@ -51,7 +55,7 @@ describe('getAgentDefinitionListingIssues', () => {
         '`code-expert`, `architecture-expert`, `implementer`',
         '`code-expert`, `architecture-expert`, `implementer`',
       ),
-      catalogue: `\`code-expert\` and \`architecture-expert-fred\``,
+      catalogue: catalogue(`\`code-expert\` and \`architecture-expert-fred\``),
     });
 
     expect(issues).toStrictEqual([]);
@@ -61,7 +65,7 @@ describe('getAgentDefinitionListingIssues', () => {
     const issues = getAgentDefinitionListingIssues({
       definitions: withExcluded([{ name: 'code-expert', variants: [] }]),
       readme: readme('`code-expert`', 'none yet'),
-      catalogue: `\`code-expert\``,
+      catalogue: catalogue(`\`code-expert\``),
     });
 
     expect(issues).toStrictEqual([
@@ -73,7 +77,7 @@ describe('getAgentDefinitionListingIssues', () => {
     const issues = getAgentDefinitionListingIssues({
       definitions: withExcluded([{ name: 'code-expert', variants: [] }]),
       readme: readme('none yet', '`code-expert`'),
-      catalogue: `\`code-expert\``,
+      catalogue: catalogue(`\`code-expert\``),
     });
 
     expect(issues).toStrictEqual([
@@ -85,7 +89,7 @@ describe('getAgentDefinitionListingIssues', () => {
     const issues = getAgentDefinitionListingIssues({
       definitions: withExcluded([{ name: 'sentry-expert', variants: [] }]),
       readme: readme('`sentry-expert`', '`sentry-expert`'),
-      catalogue: '',
+      catalogue: catalogue(''),
     });
 
     expect(issues).toStrictEqual([
@@ -97,7 +101,7 @@ describe('getAgentDefinitionListingIssues', () => {
     const issues = getAgentDefinitionListingIssues({
       definitions: withExcluded([{ name: 'implementer', variants: [] }]),
       readme: readme('`implementer`', '`implementer`'),
-      catalogue: 'no names at all',
+      catalogue: catalogue('no names at all'),
     });
 
     expect(issues).toStrictEqual([]);
@@ -112,7 +116,7 @@ describe('getAgentDefinitionListingIssues', () => {
         },
       ]),
       readme: readme('`architecture-expert-wilma`', '`architecture-expert`'),
-      catalogue: `\`architecture-expert-barney\``,
+      catalogue: catalogue(`\`architecture-expert-barney\``),
     });
 
     expect(issues).toStrictEqual([]);
@@ -121,13 +125,39 @@ describe('getAgentDefinitionListingIssues', () => {
   it('does not count a name that is only a prefix of another backticked name', () => {
     const issues = getAgentDefinitionListingIssues({
       definitions: withExcluded([{ name: 'code-expert', variants: [] }]),
-      readme: readme('`code-expert-extra`', 'code-expert, unquoted'),
-      catalogue: `\`code-expert\``,
+      readme: readme('`code-expert-extra`', '`code-expert`'),
+      catalogue: catalogue(`\`code-expert\``),
     });
 
     expect(issues).toStrictEqual([
       `${README_PATH} §Roster: does not name the agent definition \`code-expert\` (.agent/sub-agents/templates/code-expert.md)`,
+    ]);
+  });
+
+  it('does not count a name written without backticks', () => {
+    const issues = getAgentDefinitionListingIssues({
+      definitions: withExcluded([{ name: 'code-expert', variants: [] }]),
+      readme: readme('`code-expert`', 'code-expert, unquoted'),
+      catalogue: catalogue(`\`code-expert\``),
+    });
+
+    expect(issues).toStrictEqual([
       `${README_PATH} §Roles (the register): does not name the agent definition \`code-expert\` (.agent/sub-agents/templates/code-expert.md)`,
+    ]);
+  });
+
+  it('still asks the register and the roster to name a definition the catalogue covers by class', () => {
+    const roles = EXCLUDED.filter((name) => name !== 'implementer')
+      .map((name) => `\`${name}\``)
+      .join(', ');
+    const issues = getAgentDefinitionListingIssues({
+      definitions: withExcluded([]),
+      readme: `## Roster\n\n${EXCLUDED_NAMES}\n\n## Roles\n\n${roles}\n`,
+      catalogue: catalogue(''),
+    });
+
+    expect(issues).toStrictEqual([
+      `${README_PATH} §Roles (the register): does not name the agent definition \`implementer\` (.agent/sub-agents/templates/implementer.md)`,
     ]);
   });
 
@@ -135,7 +165,7 @@ describe('getAgentDefinitionListingIssues', () => {
     const issues = getAgentDefinitionListingIssues({
       definitions: withExcluded([{ name: 'code-expert', variants: [] }]),
       readme: `${readme('`code-expert`', 'none')}\n\`code-expert\`\n`,
-      catalogue: `\`code-expert\``,
+      catalogue: catalogue(`\`code-expert\``),
     });
 
     expect(issues).toStrictEqual([
@@ -143,18 +173,45 @@ describe('getAgentDefinitionListingIssues', () => {
     ]);
   });
 
-  it('reports a missing section once, in place of every definition it would name', () => {
+  it('does not count a name that appears in the catalogue outside its dispatch sections', () => {
     const issues = getAgentDefinitionListingIssues({
-      definitions: withExcluded([
-        { name: 'code-expert', variants: [] },
-        { name: 'type-expert', variants: [] },
-      ]),
-      readme: `## Roster\n\n\`code-expert\`, \`type-expert\`, ${EXCLUDED_NAMES}\n`,
-      catalogue: `\`code-expert\`, \`type-expert\``,
+      definitions: withExcluded([{ name: 'clerk-expert', variants: [] }]),
+      readme: readme('`clerk-expert`', '`clerk-expert`'),
+      catalogue: `## Worked Examples\n\n\`clerk-expert\`\n\n${catalogue('none')}`,
     });
 
-    expect(issues).toStrictEqual([`${README_PATH}: has no "## Roles" section (the register)`]);
+    expect(issues).toStrictEqual([
+      `${CATALOGUE_PATH} (the executive catalogue): does not name the agent definition \`clerk-expert\` (.agent/sub-agents/templates/clerk-expert.md)`,
+    ]);
   });
+
+  it('reports a catalogue dispatch section that is missing', () => {
+    const issues = getAgentDefinitionListingIssues({
+      definitions: withExcluded([{ name: 'code-expert', variants: [] }]),
+      readme: readme('`code-expert`', '`code-expert`'),
+      catalogue: "## This host's reviewers and triggers\n\n`code-expert`\n",
+    });
+
+    expect(issues).toStrictEqual([
+      `${CATALOGUE_PATH}: has no "## Required Reviewer Matrix" section`,
+    ]);
+  });
+
+  it.each([
+    ['Roster', `## Roles\n\n\`code-expert\`, ${EXCLUDED_NAMES}\n`, ''],
+    ['Roles', `## Roster\n\n\`code-expert\`, ${EXCLUDED_NAMES}\n`, ' (the register)'],
+  ])(
+    'reports a missing %s section once, in place of every definition it would name',
+    (heading, text, note) => {
+      const issues = getAgentDefinitionListingIssues({
+        definitions: withExcluded([{ name: 'code-expert', variants: [] }]),
+        readme: text,
+        catalogue: catalogue(`\`code-expert\``),
+      });
+
+      expect(issues).toStrictEqual([`${README_PATH}: has no "## ${heading}" section${note}`]);
+    },
+  );
 
   it('names a catalogue exclusion that is no longer an agent definition', () => {
     const [first, ...rest] = [...CATALOGUE_EXCLUSIONS];
@@ -164,7 +221,7 @@ describe('getAgentDefinitionListingIssues', () => {
         rest.map((name) => `\`${name}\``).join(' '),
         rest.map((name) => `\`${name}\``).join(' '),
       ),
-      catalogue: '',
+      catalogue: catalogue(''),
     });
 
     expect(issues).toStrictEqual([

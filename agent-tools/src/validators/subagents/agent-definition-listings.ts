@@ -6,11 +6,14 @@
  * §Roster) and, for a reviewer, the executive catalogue
  * (`.agent/memory/executive/invoke-code-experts.md`). This check finds a template one of
  * them leaves out. A definition counts as named where its name, or the name of one of its
- * declared variants, stands in backticks in the list's text.
+ * declared variants, stands in backticks in the list's sections: the README's §Roster and
+ * §Roles, and the catalogue's §Required Reviewer Matrix and §This host's reviewers and
+ * triggers, where its dispatch lines are.
  *
- * The catalogue names the reviewers it routes to; it covers the coordination roles, the
- * Cricket panel and the corpus-analysis roles by class, so those are excluded by name here.
- * The exclusion is fail-closed: a new template is reported until the catalogue names it or
+ * The catalogue holds the reviewers dispatched by trigger: the general reviewers and domain
+ * specialists of the Roster. It covers the Cricket panel and the corpus-analysis roles by
+ * class, and leaves out the coordination roles, which are started by brief; those are
+ * excluded by name here. The exclusion is fail-closed: a new template is reported until the catalogue names it or
  * it is added to {@link CATALOGUE_EXCLUSIONS}, and an exclusion that names no template is
  * reported too.
  *
@@ -19,9 +22,10 @@
 
 const README_PATH = '.agent/sub-agents/README.md';
 const CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
+const CATALOGUE_SECTIONS = ['Required Reviewer Matrix', "This host's reviewers and triggers"];
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
 
-/** The definitions the executive catalogue covers by class, not by name. */
+/** The definitions the executive catalogue does not dispatch by trigger, so need no line there. */
 export const CATALOGUE_EXCLUSIONS: ReadonlySet<string> = new Set([
   'adjudicator',
   'builder',
@@ -101,6 +105,25 @@ const readmeListing = (readme: string, heading: string, note: string): Listing |
   return { label: `${README_PATH} §${heading}${note}`, text, applies: () => true };
 };
 
+/** The catalogue's dispatch sections as one listing, or the issue naming each missing one. */
+const catalogueListing = (catalogue: string): Listing | string => {
+  const sections = CATALOGUE_SECTIONS.map((heading) => ({
+    heading,
+    text: markdownSection(catalogue, heading),
+  }));
+  const missing = sections.filter((section) => section.text === undefined);
+  if (missing.length > 0) {
+    return missing
+      .map((section) => `${CATALOGUE_PATH}: has no "## ${section.heading}" section`)
+      .join('; ');
+  }
+  return {
+    label: `${CATALOGUE_PATH} (the executive catalogue)`,
+    text: sections.map((section) => section.text ?? '').join('\n'),
+    applies: (definition) => !CATALOGUE_EXCLUSIONS.has(definition.name),
+  };
+};
+
 const staleExclusionIssues = (definitions: readonly AgentDefinition[]): string[] => {
   const templateNames = new Set(definitions.map((definition) => definition.name));
   return [...CATALOGUE_EXCLUSIONS]
@@ -126,11 +149,7 @@ export const getAgentDefinitionListingIssues = ({
   const listings: (Listing | string)[] = [
     readmeListing(readme, 'Roster', ''),
     readmeListing(readme, 'Roles', ' (the register)'),
-    {
-      label: `${CATALOGUE_PATH} (the executive catalogue)`,
-      text: catalogue,
-      applies: (definition) => !CATALOGUE_EXCLUSIONS.has(definition.name),
-    },
+    catalogueListing(catalogue),
   ];
   return [
     ...listings.flatMap((listing) =>
