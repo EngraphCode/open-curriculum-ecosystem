@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 
 import { checkOverrides } from './foundations-overrides.js';
 
-const TOOLS = { every: ['a-tool', '@a-scope/a-tool'], testSupport: ['a-helper-tool'] };
+const TOOLS = { every: ['a-tool', '@a-scope/a-tool'] };
 
 /** A workspace file that overrides one name with one specifier. */
 function overriding(name: string, specifier: string): string {
@@ -98,7 +98,7 @@ describe('checkOverrides', () => {
     ['a-tool@^1', 'npm:another@1'],
     ['@a-scope/a-tool', 'link:tools/a-tool'],
     ['@a-scope/a-tool@1', 'https://example.com/a-tool.tgz'],
-    ['a-helper-tool', 'file:tools/a-helper-tool'],
+    ['a-tool', 'file:tools/a-tool'],
   ])('refuses the override of the tool %s with %s', (name, specifier) => {
     expect(check(overriding(name, specifier))).toStrictEqual([
       {

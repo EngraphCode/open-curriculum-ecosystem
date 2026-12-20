@@ -60,7 +60,6 @@ describe('foundations-interface-names, in the foundations', () => {
   it.each([
     ['parts', 'a/index.ts'],
     ['top', 'heap/number-heap/index.ts'],
-    ['test-support', 'seeded/index.ts'],
     ['proofs', 'timing/index.ts'],
   ])('holds an interface to ten names: %s, %s', (folder, file) => {
     expect(reports(foundationsBlocks(folder), namesOffered(11), file)).toStrictEqual([MANY]);

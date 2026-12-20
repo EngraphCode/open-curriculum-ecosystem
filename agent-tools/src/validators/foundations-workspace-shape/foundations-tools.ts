@@ -19,10 +19,8 @@ import { readManifest } from './foundations-manifest-reading.js';
 
 /** The names the packages of the foundations may list for development. */
 export interface FoundationsTools {
-  /** For every layer and for `test-support`. */
+  /** For every package of the foundations. */
   readonly every: readonly string[];
-  /** For `test-support` as well. */
-  readonly testSupport: readonly string[];
 }
 
 /** A workspace of the repository, as the walk reads it. */
@@ -49,7 +47,7 @@ export function checkToolsRestOnNoFoundation(
 ): readonly Finding[] {
   const workspaces = manifests.flatMap(readWorkspace);
   return workspaces
-    .filter(({ name }) => tools.every.includes(name) || tools.testSupport.includes(name))
+    .filter(({ name }) => tools.every.includes(name))
     .flatMap((tool) => {
       const chain = shortestChainToAFoundation(tool, workspaces);
       return chain === undefined ? [] : [restsOnAFoundation(tool.path, chain)];

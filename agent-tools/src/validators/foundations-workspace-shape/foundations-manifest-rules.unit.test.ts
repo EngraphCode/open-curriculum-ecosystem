@@ -12,7 +12,7 @@ import { checkManifests } from './foundations-manifest-rules.js';
 
 const LAYERS = { names: ['parts', 'steps', 'structures', 'top'] };
 const WITH_BETWEEN = { names: ['parts', 'steps', 'between', 'top'] };
-const TOOLS = { every: ['a-tool'], testSupport: ['a-helper-tool'] };
+const TOOLS = { every: ['a-tool'] };
 
 const FIELDS = [
   'dependencies',
@@ -33,13 +33,9 @@ const PARTS = 'packages/foundations/parts/package.json';
 const STEPS = 'packages/foundations/steps/package.json';
 const BETWEEN = 'packages/foundations/between/package.json';
 const TOP = 'packages/foundations/top/package.json';
-const TEST_SUPPORT = 'packages/foundations/test-support/package.json';
 const PROOFS = 'packages/foundations/proofs/package.json';
 const UNLISTED = 'packages/foundations/a-folder-the-list-does-not-name/package.json';
 const CORE_X = 'packages/core/x/package.json';
-
-/** The package of test-support, as a manifest lists it. */
-const HELPERS = '@oaknational/foundations-test-support';
 
 /** What is said of a manifest that cannot be read, before the reason. */
 const UNREADABLE =
@@ -236,68 +232,6 @@ describe('checkManifests, of the manifest of a layer', () => {
     expect(said(LAYERS, manifest(PARTS, ...both))).toEqual([outsideDevelopment(PARTS, 'a-tool')]);
   });
 
-  it('refuses for development a tool of test-support alone', () => {
-    expect(said(LAYERS, manifest(PARTS, field('devDependencies', 'a-helper-tool')))).toEqual([
-      notATool(PARTS, 'a-helper-tool'),
-    ]);
-  });
-
-  it('passes test-support for development', () => {
-    expect(said(LAYERS, manifest(STEPS, field('devDependencies', HELPERS)))).toEqual([]);
-  });
-
-  it.each(FIELDS_NOT_FOR_DEVELOPMENT)('refuses test-support in %s', (name) => {
-    expect(said(LAYERS, manifest(STEPS, field(name, HELPERS)))).toEqual([
-      outsideDevelopment(STEPS, HELPERS),
-    ]);
-  });
-});
-
-describe('checkManifests, of the manifest of test-support', () => {
-  it.each(FIELDS)('refuses a layer in %s', (name) => {
-    const layer = '@oaknational/foundations-structures';
-
-    expect(said(LAYERS, manifest(TEST_SUPPORT, field(name, layer)))).toEqual([
-      nothingLeaves(TEST_SUPPORT, `lists ${layer}: test-support depends on no layer.`),
-    ]);
-  });
-
-  it('refuses the package of the top layer', () => {
-    const layer = '@oaknational/foundations';
-
-    expect(said(LAYERS, manifest(TEST_SUPPORT, field('devDependencies', layer)))).toEqual([
-      nothingLeaves(TEST_SUPPORT, `lists ${layer}: test-support depends on no layer.`),
-    ]);
-  });
-
-  it('passes for development a tool of every package and one of its own, and no other name', () => {
-    const listed = field('devDependencies', 'a-tool', 'a-helper-tool', 'lodash');
-
-    expect(said(LAYERS, manifest(TEST_SUPPORT, listed))).toEqual([
-      notATool(TEST_SUPPORT, 'lodash'),
-    ]);
-  });
-
-  it.each(FIELDS_NOT_FOR_DEVELOPMENT)(
-    'refuses its own tool, and the tool of all, in %s',
-    (name) => {
-      expect(said(LAYERS, manifest(TEST_SUPPORT, field(name, 'a-helper-tool', 'a-tool')))).toEqual([
-        outsideDevelopment(TEST_SUPPORT, 'a-helper-tool'),
-        outsideDevelopment(TEST_SUPPORT, 'a-tool'),
-      ]);
-    },
-  );
-
-  it('refuses for its source what is no tool, and what is a tool of its own in a layer', () => {
-    expect(
-      said(
-        LAYERS,
-        manifest(TEST_SUPPORT, field('dependencies', 'lodash')),
-        manifest(PARTS, field('dependencies', 'a-helper-tool')),
-      ),
-    ).toEqual([notATool(TEST_SUPPORT, 'lodash'), outsideTheLayers(PARTS, 'a-helper-tool')]);
-  });
-
   it('says where a name for development alone belongs', () => {
     expect(
       checkManifests(LAYERS, TOOLS, [manifest(PARTS, field('dependencies', 'a-tool'))]),
@@ -351,7 +285,7 @@ describe('checkManifests, of the name of a manifest of the estate', () => {
 });
 
 describe('checkManifests, of any manifest', () => {
-  it.each([STEPS, CORE_X, TEST_SUPPORT, PROOFS, UNLISTED])('refuses proofs in %s', (path) => {
+  it.each([STEPS, CORE_X, PROOFS, UNLISTED])('refuses proofs in %s', (path) => {
     const listed = field('devDependencies', '@oaknational/foundations-proofs');
 
     expect(said(LAYERS, manifest(path, listed))).toEqual([
@@ -486,7 +420,7 @@ describe('checkManifests, of a specifier', () => {
     expect(said(LAYERS, manifest(CORE_X, listing('x', specifier)))).toEqual([]);
   });
 
-  it.each([PARTS, TEST_SUPPORT, PROOFS, UNLISTED, 'package.json'])('refuses it in %s', (path) => {
+  it.each([PARTS, PROOFS, UNLISTED, 'package.json'])('refuses it in %s', (path) => {
     const alias = listing('a-tool', 'npm:lodash@4', 'devDependencies');
 
     expect(said(LAYERS, manifest(path, alias))).toEqual([listedAs(path, 'a-tool', 'npm:lodash@4')]);
