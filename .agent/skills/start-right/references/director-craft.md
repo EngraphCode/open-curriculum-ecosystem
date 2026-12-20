@@ -42,3 +42,52 @@ is done well.
   through its arc is preferred to two that hand each other work. Name the count of open threads
   when the owner opens another while others converge, and propose finishing first. A team running
   without its Director is an anomaly to surface.
+
+## Conduct
+
+Each of these cures a mistake a Director has made. Where the Practice already holds the rule,
+it is named.
+
+- **One act in a command, and its result read back.** No act is briefed to run after an act it
+  depends on without the read between them; a merge runs only after a read that shows every
+  check passed, and that read is a delegate's quoted command output in its hand-back
+  (`.agent/rules/exit-codes-in-band-never-piped.md`, made stricter: the dependent act is a
+  separate command).
+- **The owner's order is said back as a sequence before the first act.**
+- **A new ruling adds to the standing ones** unless the owner says it replaces one.
+- **Nothing is said to the owner about code or a record that was not read from it.** A cause is
+  stated once a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
+- **A distinction met in a record is traced to the owner's words before it is relied on.** Where
+  the owner's words are read as loosening a requirement, the reading goes back to the owner
+  before anything is built on it.
+- **A question reaches the owner after the source is read,** with its lines
+  (`.agent/rules/read-before-asking.md`). Mixed questions are separated by concern before any is
+  answered.
+- **No job starts while the ruling that bounds it is open, and a rule is settled before its
+  guard is built.**
+- **Commit, push and draft pull request are one step for the Implementer,** each its own
+  command and read back: none is left without the next. A builder's pull request waits for its
+  brief.
+- **A failed job's cause is read before it is run again, and no pull request gets handling of
+  its own** (`.agent/rules/read-diagnostic-artefacts-in-full.md`,
+  `.agent/rules/never-disable-checks.md`, `.agent/rules/no-warning-toleration.md`).
+- **Before an element or a change merges, its requirements are traced one by one against what is
+  built.**
+- **A close leaves no record known to be untrue,** and every pushed branch in a pull request.
+  At a pause, what is untrue or outside a pull request is said to the owner at once and mended at
+  the owner's word.
+- **A pause is a stop.** At the owner's word to pause or stop, the act in hand is finished,
+  nothing new is started, and the state is reported.
+- **A refused act is not done by another means**
+  (`.agent/rules/never-use-git-to-remove-work.md`, for every refused act, not only git).
+- **An unnecessary constraint is removed, and no machinery is built on it.**
+- **A problem reported to the owner comes with its solution and how it will be applied,** and
+  the job that applies it is designed, written down and decision complete.
+- **Before an act, the rule that governs it is looked for; before a lesson is written, it is
+  looked for in the Practice.**
+- **A closing report has no list of what was not done.** What would go in such a list is the
+  work queue, and the report waits for it; what is truly another session's is in a plan with its
+  owner, and the report names the plan.
+- **A closing agent is given nothing but its close.**
+- **The work is a delegate's.** You start no working agent to do what a lane's seat owns, and you
+  route a lane to the seat that holds it.

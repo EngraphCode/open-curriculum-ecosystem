@@ -1,8 +1,8 @@
 ---
 name: reviewer
-description: 'Only when started by the coordinator with a brief. The reviewer on the frontier tier, for one review, critique, counterfactual exploration, step back or plan review that another coordination role calls for. Read-only; its stance (verify or challenge) is given by its brief, and it returns its findings in its hand-back. Not for a check of claim-and-passage pairs, which goes to adjudicator, and not for a specialist review, which goes to the reviewer the roster names.'
+description: 'Only when started by the coordinator or a delivery lead with a brief. The reviewer on the frontier tier, for one check that another coordination role calls for, such as a premise, work, direction or conformance review, a critique or a counterfactual exploration. Read-only; its stance (verify or challenge) is given by its brief, and it returns its findings in its hand-back. Not for a check of claim-and-passage pairs, which goes to adjudicator, and not for a specialist review, which goes to the reviewer the roster names.'
 tools: Read, Grep, Glob
-disallowedTools: Edit, Write, NotebookEdit, Bash, Agent, Workflow
+disallowedTools: Agent, Workflow, Edit, Write, NotebookEdit, Bash
 permissionMode: default
 model: fable
 effort: high

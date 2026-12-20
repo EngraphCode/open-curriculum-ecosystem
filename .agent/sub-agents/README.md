@@ -108,12 +108,12 @@ triggers and paths), carry the invocation policy:
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of
   `.agent/practice-core/practice-roles.md`, run as the main session with `claude --agent coordinator`, its tool list granting no tool that
-  edits a file, and Bash only for the agent-tools CLI and the clock), and the delegates it starts, each only with a brief, for one
+  edits a file, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it or a delivery lead starts, each only with a brief, for one
   job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
-  (a review, critique, counterfactual exploration, step back or plan review). Each names a
-  `capability` tier: the adjudicator's and the reviewer's are `frontier`, the others' `strong`.
+  (a premise, work, direction or conformance review, in either stance). Each names a
+  `capability` tier: the planner's, the adjudicator's and the reviewer's are `frontier`, the others' `strong`.
   On Codex, where the coordinator is not rendered, the main session that starts a delegate gives
   it the brief, and a subagent runs in its parent session's sandbox and approval settings
   (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
