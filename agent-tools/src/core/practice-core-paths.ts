@@ -14,9 +14,7 @@
 export const PRACTICE_CORE_PREFIX = '.agent/practice-core/';
 
 /** The Core members kept outside the Core folder, as repo-relative paths. */
-export const PRACTICE_CORE_OUTSIDE_MEMBERS: ReadonlySet<string> = new Set([
-  '.agent/sub-agents/roles.md',
-]);
+const PRACTICE_CORE_OUTSIDE_MEMBERS: ReadonlySet<string> = new Set(['.agent/sub-agents/roles.md']);
 
 /** True when a repo-relative path is a member of the Practice Core package. */
 export const isPracticeCorePath = (relativePath: string): boolean =>
