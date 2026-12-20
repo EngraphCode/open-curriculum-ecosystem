@@ -82,10 +82,11 @@ local reviews the bot posted among them:
   (`**Verdict**: APPROVED`, `APPROVED WITH SUGGESTIONS` or
   `CHANGES REQUESTED`).
   - Bound to the head, exactly or by content, it settles a pull request
-    with no bot requested or asked for a round, no connector comment and
-    no review, once no review run is live and the runs were read in full.
-    A review that arrives later is surveyed at the next checkpoint. A
-    requested person is not waited for, as on every merge.
+    with no bot or person requested or asked for a round, no team asked,
+    no connector comment and no review, once no review run is live and the
+    runs were read in full. A review that arrives later is surveyed at the
+    next checkpoint. A code-owner request GitHub made on its own is set
+    aside and holds nothing.
   - Where a reviewer on GitHub shows, its round decides. A review the reviewer set leaves out (an empty-bodied approval
     or change request, a comment on a line, a deleted account's review) is
     never settled over and refuses as `UNCLASSIFIED-EVIDENCE`; request a

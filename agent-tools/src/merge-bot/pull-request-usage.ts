@@ -67,7 +67,8 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     detected: commit what the reviewer read first), then the report whole.
     Each run posts one comment; the latest by each reviewer speaks. Bound
     to the head, it settles a pull request no reviewer on GitHub is asked
-    for or reviewing (merge-bot merge), once no review run is live. A reviewer
+    for or reviewing (merge-bot merge), once no review run is live and the
+    runs were read in full. A reviewer
     whose latest bound review is CHANGES REQUESTED blocks the merge; a push
     unbinds it. The report ENDS with its one verdict line, from column
     zero: "**Verdict**: APPROVED", "**Verdict**: APPROVED WITH SUGGESTIONS"

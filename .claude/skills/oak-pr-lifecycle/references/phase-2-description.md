@@ -92,7 +92,8 @@ locally instead it is carried out locally"). A local review is a sub-agent
 reviewer's report, posted with `merge-bot pull-request local-review` after
 the poster has read it for anything private (the verb refuses a
 machine-local path, the one class a program can see); bound to the head, it
-merges the pull request (`review-round-state-machine.md`). A vendor's
+merges a pull request no reviewer on GitHub is asked for or reviewing
+(`review-round-state-machine.md`). A vendor's
 review — Copilot's, Codex's or any other's on the pull request — is
 requested only for a stated reason, never automatically; the owner's words of 2026-10-27: "only request co-pilot
 reviews or other agent reviews when you have a good reason, don't do it

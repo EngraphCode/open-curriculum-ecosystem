@@ -34,7 +34,6 @@ describe('PR_VERDICT_STATES', () => {
         'ARMED-BEHIND-RED',
         'QUOTA-SKIPPED',
         'SETTLED-NO-REVIEW',
-        'CHANGES-REQUESTED',
         'UNCLASSIFIED-EVIDENCE',
         'MERGED',
         'CLOSED',

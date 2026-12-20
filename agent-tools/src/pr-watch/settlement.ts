@@ -114,12 +114,31 @@ function heldVerdict(reading: PrStateReading, legs: readonly ReviewerLeg[]): PrV
 }
 
 /**
+ * A reviewer's change request decides first; a local review's block standing
+ * with it is named beside it, so clearing one does not reveal the other late.
+ */
+function changeBlock(
+  changes: PrVerdict | undefined,
+  local: PrVerdict | undefined,
+): PrVerdict | undefined {
+  if (changes === undefined || local?.state !== 'CHANGES-REQUESTED') {
+    return changes ?? local;
+  }
+  const [lead = '', ...rest] = changes.evidence;
+  const [localLead = '', ...localRest] = local.evidence;
+  return {
+    state: changes.state,
+    evidence: [...new Set([lead, localLead, ...rest, ...localRest])],
+  };
+}
+
+/**
  * What decides before any leg is read: a change request, a reviewer's or a
  * local review's; then, with no reviewer expected, a run in flight or a team
  * asked (the first review in progress), otherwise the local reviews.
  */
 function verdictBeforeLegs(reading: PrStateReading): PrVerdict | undefined {
-  const block = changeRequestVerdict(reading) ?? localReviewBlock(reading);
+  const block = changeBlock(changeRequestVerdict(reading), localReviewBlock(reading));
   if (block !== undefined || reading.expectedReviewers.length > 0) {
     return block;
   }

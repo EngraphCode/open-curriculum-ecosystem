@@ -126,6 +126,29 @@ describe('computePrVerdict over local reviews', () => {
 });
 
 describe('computePrVerdict over local reviews that block or are refused', () => {
+  it("names a bound local change request beside a reviewer's on GitHub", () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        reviews: [
+          {
+            author: 'a-colleague',
+            authorKind: 'person',
+            association: 'COLLABORATOR',
+            state: 'CHANGES_REQUESTED',
+            body: 'Fix the parse.',
+            commitOid: TIP,
+            submittedAt: '2026-08-06T08:50:00Z',
+          },
+        ],
+        localReviews: locals([localReview({ verdict: 'CHANGES REQUESTED' })]),
+      }),
+    );
+
+    expect(verdict.state).toBe('CHANGES-REQUESTED');
+    expect(verdict.evidence[0]).toMatch(/^a change request stands: a-colleague/);
+    expect(verdict.evidence[1]).toMatch(/^local review by code-expert: CHANGES REQUESTED/);
+  });
+
   it.each([
     ['no one on GitHub reviews', unreviewed],
     ['a settled round on GitHub', settledReading],

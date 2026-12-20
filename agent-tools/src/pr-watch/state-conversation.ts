@@ -17,7 +17,7 @@ import type { CompletionComment } from './completion-comments.js';
  */
 
 // A deleted account's comment is by 'unknown', as a deleted account's review
-// is (state-fields.ts), a login this tool never declares, so it reads as no
+// is (review-harvest.ts), a login this tool never declares, so it reads as no
 // review unless an operator declares that literal. The author's GraphQL type
 // says whether a GitHub App wrote it; a deleted account is no App.
 // `lastEditedAt` and `editor` are null until the comment is edited; an edit

@@ -644,6 +644,38 @@ create` on such a branch exits non-zero with "a pull request for branch …
    review is requested of, a review connector that has commented, and the authors of real
    reviews other than the pull request's own author. It is read from the
    full review harvest and the request history, never from `latestReviews`.
+   A review requested of a team names no reviewer and is no leg; while it
+   is pending it holds the round (WAITING-REVIEW-REQUESTED) and the
+   no-review reason. A request GitHub makes because the code-owners file
+   names the reviewer (`asCodeOwner` on the pull request's pending
+   `reviewRequests`) is no round asked: while it is pending it is no leg
+   and holds nothing, and once it is answered that reviewer's review reads
+   as any other. GitHub keeps one pending request per reviewer, and it is
+   the reviewer's latest request event, so that event is set aside unless
+   it follows a removal of the same reviewer, read in timeline order. To
+   ask a code owner already asked, a seat removes the request and requests
+   again; that request is a round, and holds. Each request set aside is
+   named in the verdict's evidence (OCE's
+   `agent-tools/src/pr-watch/code-owner-requests.ts`).
+   An initial tip nobody has reviewed and nobody is asked to review has an
+   empty set, which reads SILENT-WAIT-NO-REVIEWER and is merge-ready on a
+   local review bound to the head, or on the seat's stated reason for no
+   review (`--no-review-reason-file`).
+   A change request holds the merge until its reviewer withdraws it, and
+   reads CHANGES-REQUESTED before every other review verdict, the empty set
+   included; it is no wait, and the door refuses it. A bound local review
+   that requests changes holds beside it, read next. A reviewer's opinion
+   is their latest review whose state, or state before a dismissal, is an
+   approval or a change request. A person withdraws a change request only
+   by their own later approval, since anyone holding the shared credential
+   can dismiss, and a signed approval under the shared credential is the
+   agent's and withdraws nothing; a bot's or a deleted account's also ends with its
+   dismissal; a dismissed approval brings back no earlier change request.
+   It holds whoever made it, requested or not, on any commit, when its
+   author is a bot, a deleted account, or a person who owns, belongs to or
+   collaborates on the repository, as GitHub's own review decision counts;
+   anyone else's is named in the evidence and holds nothing (OCE's
+   `agent-tools/src/pr-watch/change-requests.ts`).
 4. **Round settled; merge-ready.** A round is SETTLED when every expected
    reviewer leg reads SATISFIED, UNOWED or SKIPPED for the current tip (a
    SKIPPED leg ends the round and lets a watch stop, and the door refuses

@@ -84,11 +84,11 @@ local reviews the bot posted among them:
   and is not minimised, it names exactly one commit, and its report ends
   with its one verdict line from the closed set.
   - **Settling.** Bound to the head, exactly or by content, a local review
-    settles a pull request on which no bot is requested or asked for a
-    round, no connector has commented and no review exists, once no
+    settles a pull request on which no bot or person is requested or asked
+    for a round, no team is asked, no connector has commented and no review exists, once no
     review run is live and the run listing was read in full. A review that
-    arrives later is surveyed at the next checkpoint. A requested person
-    is not waited for, as on every merge. Where a reviewer on GitHub shows,
+    arrives later is surveyed at the next checkpoint. A code-owner request
+    GitHub made on its own is set aside and holds nothing. Where a reviewer on GitHub shows,
     its round decides. A review the reviewer set leaves
     out (an approval or a change request with an empty body, a comment on a
     line, a review by a deleted account) is never settled over: it refuses
