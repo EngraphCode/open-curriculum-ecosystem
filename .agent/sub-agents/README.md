@@ -13,6 +13,7 @@ This directory uses a three-layer structure to keep prompts simple, DRY, and mai
 - `components/principles/` - shared principles and guardrails.
 - `components/architecture/` - shared architecture-team guidance: the four lenses and the host's roster (`reviewer-team.md`).
 - `components/personas/` - the four architecture lenses (Barney, Betty, Fred, Wilma), each a leaf component a reviewer binds.
+- `components/perspectives/` - the perspectives of a review, each a leaf component the `reviewer` reads when its brief names it; its README lists them.
 - `components/behaviours/` - shared execution and review behaviour guidance.
   - includes `subagent-identity.md`, which templates must include so each sub-agent declares name, purpose, and a short purpose summary.
 
@@ -113,7 +114,8 @@ triggers and paths), carry the invocation policy:
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise, work, direction or conformance review, in either stance). Each names a
-  `capability` tier: the adjudicator's and the reviewer's are `frontier`, the others' `strong`.
+  `capability` tier: the adjudicator's is `frontier`, the others' `strong`, the reviewer's by the
+  owner's word of 2026-12-20, and a brief may start a reviewer on `frontier`.
   On Codex the coordinator is built too, and holds every limit in prose, since Codex enforces
   none of them; there the session that starts a delegate gives it the brief, and a subagent runs in its parent session's sandbox and approval
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
@@ -176,4 +178,5 @@ Before finalising changes to templates or their declarations:
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
 - [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that edits a file and grants Bash only in its narrow form (the agent-tools CLI and the clock), and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
 - [ ] A template whose Claude adapter must not read it declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
+- [ ] Each perspective under `components/perspectives/` states its Question, Standpoint, Given and Aimed at, and its README lists every one.
 - [ ] Components remain leaf nodes and templates remain the composition layer.

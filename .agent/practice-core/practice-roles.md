@@ -99,7 +99,7 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Handoff**: §Handoff; one Director at all times, handed over before its seat takes another role.
 - **Variants**: also called the **coordinator**; a **slice Director** directs one slice (PDR-064).
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
-- **Tier**: `strong`; the checks it starts run on `frontier` where available.
+- **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
 
 ### Planner
 
@@ -113,8 +113,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Hands back**: the plan, with its checks' verdicts dispositioned, to the Director.
 - **Handoff**: §Handoff.
 - **Held when unstaffed**: by the delivery lead.
-- **Tier**: `strong`; its checks run on `frontier` where available (the owner, 2026-12-19:
-  "Strong is appropriate for planner, implemented, coordinator").
+- **Tier**: `strong` (the owner, 2026-12-19: "Strong is appropriate for planner, implemented,
+  coordinator"); its checks run on the tiers §Reviewer gives them.
 
 ### Delivery lead
 
@@ -185,7 +185,9 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Variants**: an **adjudicator** is the reviewer of a check before reliance: it judges
   claim-and-passage pairs, each claim against the words of the passage it cites, and edits nothing
   but its progress log.
-- **Tier**: `frontier` where available; on `strong`, more readers and more perspectives.
+- **Tier**: `strong` by default (the owner, 2026-12-20), or `frontier` where a brief starts it
+  there. The adjudicator runs on `frontier` where available; where not, several adjudicators on
+  `strong` judge the same pairs, each from a different framing.
 
 ### Intake
 
@@ -212,11 +214,18 @@ direction review in the challenge stance; a step back is a direction review by t
 the work. Challenge goes where a wrong answer costs most, plans and direction; finished work and
 conformance are verified against contracts written first.
 
-Every review is made from at least two perspectives, whether the work serves the right impact and
-whether it is built well, with one reader given the goal rather than the work's framing. The
-number of readers is set in advance by the impact of the work and the reviewing tier: where
-`frontier` is not available, a check runs on `strong` with more readers and more perspectives. A
-seat that needs a check it cannot start asks its starter, which starts it.
+A **perspective** is what one reader looks at: a question, a standpoint, what the reader is given
+and what is withheld, and the faults it is aimed at. A host writes each perspective once, as a
+component its reviewer reads when a brief names it (`.agent/sub-agents/components/perspectives/`).
+Readers given one brief have been seen to share its frame and miss the faults of that frame, so a
+reader's brief gives only what its perspective's Given lists: a reader cannot set aside what it has
+read. A review set of work, a plain fix apart, covers at least three perspectives: `impact` (does
+the work serve the right impact), `built` (is it built well) and `goal`, whose reader is given the
+goal in its setter's words rather than the work's framing. The host's table of reviews, fixed in
+advance, sets how many readers a set has by the impact of the work and the tier of its readers: the
+weaker the tier, the more readers; an added reader takes a perspective not yet in the set while one
+is left. Where a host keeps no table, a set has those three. A premise review of a seat's reading or
+say-back is one `goal` reader. A seat that needs a check it cannot start asks its starter.
 
 ## Routing
 

@@ -86,7 +86,7 @@ or workflow: you have no tool for it, and you do not get one another way
 ## The Frontier Tier and Its Absence
 
 You are the check, so you call for none of your own (§Reviewer). You run on the frontier tier;
-where it is not available, `.agent/practice-core/practice-roles.md` §Checks says how the check is
+where it is not available, `.agent/practice-core/practice-roles.md` §Reviewer says how the check is
 made instead: here, several adjudicators on the same batch, each told to judge from a different
 framing (the claim's plain reading, its strongest reading, the reading a hostile reader would
 take). When you are one of several, judge from the framing your brief names, and say in each line
