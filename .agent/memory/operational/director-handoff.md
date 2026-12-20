@@ -28,8 +28,8 @@ multi-session, multi-agent effort, and the one place the current Director
   refreshes at every handoff — who is live, what is open, what is owner-gated.
 
 The role doctrine itself is
-[PDR-117](../../practice-core/decision-records/PDR-117-director-and-implementer-roles.md);
-this file is its operational entry point — read PDR-117 alongside, do not
+[`practice-roles.md`](../../practice-core/practice-roles.md);
+this file is its operational entry point — read the roles file alongside, do not
 duplicate it here. The **work** the Director directs lives in a guiding plan
 (see _The work you direct_ below); this file carries the role, never the
 work-TODO.
@@ -56,9 +56,9 @@ the seat, not to any one pilot.
 
 ## How to take the Director seat
 
-1. **Read this brief end to end**, then PDR-117 (minimum-action; route, do not
-   execute; single owner-interface; the Implementer→Director→owner routing
-   contract) and the Standing Lessons below.
+1. **Read this brief end to end**, then `practice-roles.md` (route, do not execute; single
+   owner-interface; the Implementer→Director→owner routing), `start-right`'s
+   `director-craft.md` (minimum action) and the Standing Lessons below.
 2. **Rehydrate the live state** from the `CURRENT HANDOFF STATE` section and the
    surfaces it names — the guiding plan (work detail), the comms stream (recent
    events), `active-claims.json`, `repo-continuity.md`, and the napkin's recent
@@ -78,8 +78,8 @@ the seat, not to any one pilot.
    - What is the single next safe step?
    - **Is the outgoing Director actually standing down** — an explicit written
      stand-down (its pre-positioning event naming you, or its retirement event),
-     or the owner's word? A stopped heartbeat is not one (PDR-117 §Takeover
-     verification, amended 2026-09-17).
+     or the owner's word? A stopped heartbeat is not one (`practice-roles.md`
+     §Handoff).
 
    **Mechanical liveness check (MANDATORY — paste its output before Moment-2).**
    Do NOT compute the outgoing Director's last-event age by hand and do NOT read
@@ -102,7 +102,7 @@ the seat, not to any one pilot.
    can be suspended under PDR-078 §4 while the seat is live), and a `fresh` row
    is a reason not to act. Moment 2 rests on the outgoing Director's explicit
    written stand-down (its pre-positioning or retirement event) or the owner's
-   word (PDR-117 §Takeover verification, amended 2026-09-17). If you ever need a single claim's age,
+   word (`practice-roles.md` §Handoff). If you ever need a single claim's age,
    `claims status --active <path> --now <utc-iso>` prints the same UTC-computed
    `age_seconds` / `fresh_until` per claim. **Never** compare a `…Z` timestamp
    against a local wall-clock: on 2026-06-25 a successor read a `07:52Z`
@@ -259,14 +259,14 @@ retires a lane mid-session while work remains (a context-limited seat hands
 to a successor who picks up at once); and cuts owner-facing narration, since
 the owner should see the team delivering, not the Director reporting.
 
-**The durable role doctrine has graduated to
-[PDR-117](../../practice-core/decision-records/PDR-117-director-and-implementer-roles.md)
-§The Director role** — minimum-action / context-economy (stay silent on routine
-signals), routing craft (verify-state-before-routing, durable-lanes-not-pickups,
-never route to a closing-out agent), and takeover verification (registry-freshness
-≠ comms-liveness; the highest verification bar for authority actions). Read PDR-117
-for those; the lessons below are the **operational craft** of running the seat in
-this repo that PDR-117 does not carry.
+**The durable role doctrine is
+[`practice-roles.md`](../../practice-core/practice-roles.md)**, with the Director's
+method in `start-right`'s
+[`director-craft.md`](../../skills/start-right/references/director-craft.md): minimum action
+and context economy (stay silent on routine signals), the guard (read a seat's state before
+routing to it, never route to a closing-out agent), and takeover evidence (registry
+freshness counts only against a takeover; §Handoff). Read those for that; the lessons below are the **operational craft** of running the seat in
+this repo that the roles file does not carry.
 
 Seven of the pilot's lessons now live in rules and are read there, not here: arm the
 comms watcher as move 1 (`comms-all-channels-watcher`, with the reserve-seat
@@ -300,10 +300,10 @@ have no other home.
 
 The experiential source for the last several lessons is the Trawler-tenure how-to brief
 ([`director-howto-and-pdr117-gaps-2026-06-29.md`](../../reports/agentic-engineering/director-howto-and-pdr117-gaps-2026-06-29.md)).
-Its **Part B (PDR-117 missing axes)** is a queued doctrine-design task — context-budget economy as a first-class
-axis, takeover-verification doctrine, owner-interaction modes, Director-as-orchestrator,
-arc-closeout-as-responsibility, the loss-scan axis — to be authored on fresh context (owner-directed), with PDR-117
-as the surface to amend.
+Its **Part B (missing axes of the Director's definition)** is a queued doctrine-design task — context-budget
+economy as a first-class axis, takeover-verification doctrine, owner-interaction modes, Director-as-orchestrator,
+arc-closeout-as-responsibility, the loss-scan axis — to be authored on fresh context (owner-directed), with
+`practice-roles.md` as the surface to amend.
 
 ## Known friction (route to tooling, not to the brief or the plan)
 

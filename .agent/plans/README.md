@@ -14,8 +14,8 @@ few), **delivery** (one step of a lane — short-lived, archived at
 completion), **runbook** (a repeatable procedure). Milestones are not a
 plan type: they live in Linear as named observable states of the
 product, and the strategic layer points at them. Nor is the **lane** a
-plan type: it is the unit of work one seat holds (PDR-117, dated
-amendment 2026-07-24), and it spans one or more delivery plans and
+plan type: it is the unit of work one seat holds (`practice-roles.md`
+§Lanes), and it spans one or more delivery plans and
 tickets — its steps.
 
 **Every plan is born `sketch`** and governs no work until it carries a
