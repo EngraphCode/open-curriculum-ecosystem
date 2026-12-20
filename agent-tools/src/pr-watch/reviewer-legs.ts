@@ -126,7 +126,7 @@ function unowedOnLaterTip(
 function dismissedSince(own: readonly HarvestedReview[], standing: HarvestedReview): boolean {
   return own.some(
     (review) =>
-      review.state === 'DISMISSED' && review.submittedAt.localeCompare(standing.submittedAt) > 0,
+      review.state === 'DISMISSED' && review.submittedAt.localeCompare(standing.submittedAt) >= 0,
   );
 }
 

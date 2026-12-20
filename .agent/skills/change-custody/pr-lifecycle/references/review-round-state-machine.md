@@ -70,7 +70,7 @@ sentence: `Cured in SHA:<sha>` (the `SHA:` prefix and seven to forty
 lowercase hex characters, bare or inside a code span), `Routed to <home>`, or
 `Rejected` with the rationale — the convention for a reader; the raised
 count reads the marker only, so a disposition whose sentence lacks the verb
-is still counted there. On a body-only line a ` · ` closes the item and the
+is still counted there. On a body-only line a `·` closes the item and the
 disposition sentence follows it, as in `· item 1 of 3 · Cured in SHA:<sha>`;
 `pr tally` keys the line by its reference. A reply on a review thread inherits the thread's head and
 anchor from the harvest. A finding that lives only in a review body (a
@@ -393,15 +393,15 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    credential. A dismissed review serves no leg and stands for no review
    of its commit; it ends the request it answered, and its author stays in
    the expected set (OCE's `agent-tools/src/pr-watch/person-word.ts` and
-   `leg-answers.ts`). A change request is no leg's business: it is the
-   verdict's (item 4's CHANGES-REQUESTED). Copilot's login forms
+   `leg-answers.ts`). A change request serves its reviewer's leg and also
+   holds the merge, as its own verdict (CHANGES-REQUESTED, below). Copilot's login forms
    (`Copilot`, `copilot-pull-request-reviewer`,
    `copilot-pull-request-reviewer[bot]`) name one reviewer, so a request
    under one form and a review under another are one leg (OCE's
    `agent-tools/src/pr-watch/logins.ts`). A review BINDS the tip exactly (it names the tip
    commit) or by content: the commit it names carries the same patch as the
    tip against its merge base with the base branch as read now (`git
-   patch-id --verbatim` of each commit's diff from GitHub's compare
+patch-id --verbatim` of each commit's diff from GitHub's compare
    endpoint). A PURE SYNC is a merge of the base that leaves that patch
    unchanged; a clean merge is not always pure, since a base change inside
    a hunk's context lines changes the patch. `pr state` names the inference
@@ -646,7 +646,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
    is their latest review whose state, or state before a dismissal, is an
    approval or a change request. A person withdraws a change request only
    by their own later approval, since anyone holding the shared credential
-   can dismiss; a bot's or a deleted account's also ends with its
+   can dismiss, and a signed approval under the shared credential is the
+   agent's and withdraws nothing; a bot's or a deleted account's also ends with its
    dismissal; a dismissed approval brings back no earlier change request.
    It holds whoever made it, requested or not, on any commit, when its
    author is a bot, a deleted account, or a person who owns, belongs to or

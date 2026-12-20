@@ -59,6 +59,23 @@ describe('computeReviewerLegs — a dismissed review', () => {
     expect(leg?.state).toBe('SKIPPED');
   });
 
+  it('a dismissal in the same second as an earlier comment review rules out UNOWED', () => {
+    const leg = legOf(
+      [
+        review({
+          author: PERSON,
+          authorKind: 'person',
+          body: 'Looks fine.',
+          commitOid: OLD,
+          submittedAt: LATER,
+        }),
+        dismissed({ commitOid: OLD, submittedAt: LATER }),
+      ],
+      false,
+    );
+    expect(leg?.state).toBe('SKIPPED');
+  });
+
   it('a bot’s dismissed review with a body satisfies nothing', () => {
     const leg = computeReviewerLegs({
       ...base,

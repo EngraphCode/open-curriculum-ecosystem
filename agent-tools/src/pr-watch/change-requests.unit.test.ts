@@ -31,8 +31,10 @@ function by(at: string, overrides: Partial<HarvestedReview>): HarvestedReview {
 const CHANGES = { state: 'CHANGES_REQUESTED', body: 'Fix the parse.' };
 const APPROVAL = { state: 'APPROVED' };
 
+const VIEWER = 'the-owner';
+
 function holders(reviews: readonly HarvestedReview[]): string[] {
-  return standingChangeRequests(reviews).holding.map((standing) => standing.author);
+  return standingChangeRequests(reviews, VIEWER).holding.map((standing) => standing.author);
 }
 
 describe('standingChangeRequests', () => {
@@ -52,6 +54,27 @@ describe('standingChangeRequests', () => {
     [
       'a change request then an approval dismissed by a push: no earlier opinion returns',
       [by('10', CHANGES), by('20', { state: 'DISMISSED', dismissedFrom: 'APPROVED' })],
+      [],
+    ],
+    [
+      'a change request under the shared credential, then a signed approval under it: the agent withdraws nothing',
+      [
+        by('10', { ...CHANGES, author: VIEWER, association: 'OWNER' }),
+        by('20', {
+          ...APPROVAL,
+          author: VIEWER,
+          association: 'OWNER',
+          body: 'Done.\n\n— Seat (abc123)',
+        }),
+      ],
+      [VIEWER],
+    ],
+    [
+      'a change request under the shared credential, then an unsigned approval under it',
+      [
+        by('10', { ...CHANGES, author: VIEWER, association: 'OWNER' }),
+        by('20', { ...APPROVAL, author: VIEWER, association: 'OWNER' }),
+      ],
       [],
     ],
     [
@@ -84,7 +107,7 @@ describe('standingChangeRequests', () => {
   });
 
   it('a passer-by’s change request holds nothing, and is named', () => {
-    const read = standingChangeRequests([by('10', { ...CHANGES, association: 'NONE' })]);
+    const read = standingChangeRequests([by('10', { ...CHANGES, association: 'NONE' })], VIEWER);
     expect(read.holding).toEqual([]);
     expect(read.notHolding.map((standing) => standing.author)).toEqual([PERSON]);
   });
