@@ -141,22 +141,20 @@ export function bindingNote(reviews: readonly Reviewed[], head: BindingHead): st
 }
 
 /**
- * The reviews that stand for the head: those binding it exactly, and those
- * binding it by content unless a round was asked of their reviewer after
- * them, since a request asks for a fresh review and a review of earlier
- * content does not stand in for it.
+ * The reviews that stand for the head: those binding it, exactly or by
+ * content, unless a round was asked of their reviewer after them, since a
+ * request asks for a fresh review and a review made before it, of this
+ * commit or of earlier content, does not stand in for it.
  *
  * @param reviews - the reviewer's reviews that bind the head
- * @param head - the head and its content
  * @param awaitsRound - whether a round asked of the reviewer holds a review
  *   (`round-requests.ts` `roundAwaiter`)
  */
 export function standingReviews<Review extends Reviewed>(
   reviews: readonly Review[],
-  head: BindingHead,
   awaitsRound: (review: Review) => boolean,
 ): readonly Review[] {
-  return reviews.filter((review) => review.commitOid === head.headRefOid || !awaitsRound(review));
+  return reviews.filter((review) => !awaitsRound(review));
 }
 
 /**

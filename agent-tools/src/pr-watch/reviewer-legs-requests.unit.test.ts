@@ -147,3 +147,36 @@ describe('computeReviewerLegs — the reviewer a request and a review name', () 
     ).toEqual([]);
   });
 });
+
+// A round asked of a reviewer after their review of the tip asks for a fresh
+// review: the earlier review, of the same commit, does not answer it.
+describe('computeReviewerLegs — a review asked again on the same tip', () => {
+  const PERSON = 'a-colleague';
+  const REVIEWED = '2026-07-21T12:00:00Z';
+  const ASKED_AGAIN = '2026-07-21T12:10:00Z';
+
+  it('a person asked again after reviewing the tip owes a fresh review: the leg is OWED', () => {
+    const leg = computeReviewerLegs({
+      ...base,
+      expectedReviewers: [PERSON],
+      reviews: [review({ author: PERSON, state: 'APPROVED', submittedAt: REVIEWED })],
+      reviewRequests: [PERSON],
+      roundRequests: [{ reviewer: PERSON, at: ASKED_AGAIN, person: true }],
+    })[0];
+    expect(leg?.state).toBe('OWED');
+  });
+
+  it('a review landed after the round asked again satisfies the leg', () => {
+    const leg = computeReviewerLegs({
+      ...base,
+      expectedReviewers: [PERSON],
+      reviews: [
+        review({ author: PERSON, state: 'APPROVED', submittedAt: REVIEWED }),
+        review({ author: PERSON, state: 'APPROVED', submittedAt: '2026-07-21T12:20:00Z' }),
+      ],
+      reviewRequests: [],
+      roundRequests: [{ reviewer: PERSON, at: ASKED_AGAIN, person: true }],
+    })[0];
+    expect(leg?.state).toBe('SATISFIED');
+  });
+});

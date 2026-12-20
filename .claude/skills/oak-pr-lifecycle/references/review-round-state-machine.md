@@ -395,11 +395,13 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    unchanged; a clean merge is not always pure, since a base change inside
    a hunk's context lines changes the patch. `pr state` names the inference
    in the leg's evidence, and a commit whose content it cannot read binds
-   exactly or not at all. A review bound only by content does not stand in
-   for a round requested of its reviewer after it landed (a review landed
-   in the request's second answers it): a pending request, a review-request
-   event of a bot or a person that no removal of the same reviewer at or
-   after it has ended (`ReviewRequestRemovedEvent`), or an `@codex review`
+   exactly or not at all. A review that binds the tip, exactly or by
+   content, does not stand in for a round requested of its reviewer after
+   it landed (a review landed in the request's second answers it): a
+   pending request, a review-request event of a bot or a person that no
+   later removal of the same reviewer has ended
+   (`ReviewRequestRemovedEvent`; the timeline's order says which came
+   first, so a request made again in the removal's second stands), or an `@codex review`
    comment outside quotation (on a quoted line, in a fenced block, or in a
    quoted or code span it asks nothing). GitHub's pending requests never
    list a bot, so `pr state` reads the rounds from the pull request's
@@ -486,8 +488,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    leg: no review that serves the leg binds the tip, and no review
    requested of the reviewer is unfinished. A request is unfinished while
    GitHub lists it pending, or while it was asked in the pull request's
-   history (a review-request event of a bot or a person that no removal of
-   the same reviewer has ended, or an `@codex review` comment) and nothing
+   history (a review-request event of a bot or a person that no later
+   removal of the same reviewer has ended, or an `@codex review` comment) and nothing
    has answered it since: no answer of the reviewer's has landed at or
    after it, in its second included, no notice of the reviewer's vendor has
    landed at or after it, and the reviewer's review check on the tip

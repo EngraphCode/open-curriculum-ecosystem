@@ -77,7 +77,7 @@ describe('parseRequestsHarvest', () => {
     },
   );
 
-  it('ends a request removed at or after it, of the same reviewer, and no other', () => {
+  it('ends a request removed after it, of the same reviewer, and no other', () => {
     const rounds = parseRequestsHarvest([
       page([
         requested({ __typename: 'User', login: 'a-person' }, '2026-07-21T11:40:00Z'),
@@ -109,6 +109,18 @@ describe('parseRequestsHarvest', () => {
       ]),
     ]);
     expect(rounds).toEqual([{ reviewer: COPILOT, at: '2026-07-21T11:50:00Z' }]);
+  });
+
+  it('keeps a request made again in the same second as the removal before it: the timeline order says which came first', () => {
+    const at = '2026-07-21T11:40:00Z';
+    const rounds = parseRequestsHarvest([
+      page([
+        requested({ __typename: 'Bot', login: COPILOT }, '2026-07-21T11:30:00Z'),
+        removed({ __typename: 'Bot', login: COPILOT }, at),
+        requested({ __typename: 'Bot', login: COPILOT }, at),
+      ]),
+    ]);
+    expect(rounds).toEqual([{ reviewer: COPILOT, at }]);
   });
 
   it('parses a request of a team, a mannequin or a deleted account, and asks no round by it', () => {

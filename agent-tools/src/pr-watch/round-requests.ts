@@ -4,15 +4,15 @@ import { CODEX_CONNECTOR_LOGIN, normaliseLogin, reviewerLogin } from './logins.j
 import { unquoted } from './skip-markers.js';
 
 /**
- * The rounds asked of each reviewer, for the hold on reviews bound by
- * content (`content-binding.ts` `standingReviews`). GitHub's pending
+ * The rounds asked of each reviewer, for the hold on reviews that bind the
+ * head (`content-binding.ts` `standingReviews`). GitHub's pending
  * `reviewRequests` lists a request of a user or a team, never of a bot, and
  * a Codex round is asked by a comment, so the rounds are read from the pull
  * request's history instead: every review-request event that names a bot or
- * a person (the Copilot request among them), less those a removal of the
- * same reviewer at or after them ended, and every `@codex review` comment.
- * A review bound only by content stands for the head unless a round was
- * asked of its reviewer after it landed.
+ * a person (the Copilot request among them), less those a later removal of the
+ * same reviewer ended, and every `@codex review` comment.
+ * A review that binds the head stands for it unless a round was asked of
+ * its reviewer after it landed.
  */
 
 /** A round asked of a reviewer, and when. */
@@ -79,19 +79,12 @@ function roundOf(node: TimelineNode): RoundRequest[] {
     : [];
 }
 
-// A removal at or after a request of the same reviewer ends that request.
-function removedBy(removals: readonly RoundRequest[]): (request: RoundRequest) => boolean {
-  return (request) =>
-    removals.some(
-      (removal) =>
-        normaliseLogin(removal.reviewer) === normaliseLogin(request.reviewer) &&
-        Date.parse(removal.at) >= Date.parse(request.at),
-    );
-}
-
 /**
  * Parse the slurped multi-page request-events harvest into the rounds asked
- * and not removed, in the connection's order.
+ * and not removed, in the connection's order. The connection is the pull
+ * request's timeline, oldest first, so a removal ends the requests of its
+ * reviewer that come before it, and a request made after it stands, even in
+ * the same second: the order, not the timestamp, says which came first.
  *
  * @throws a ZodError when the input is not the expected slurped page-array
  *   shape: a request missed would let the door merge while its run composes.
@@ -100,14 +93,16 @@ export function parseRequestsHarvest(raw: unknown): RoundRequest[] {
   const nodes = requestsPagesSchema
     .parse(raw)
     .flatMap((page) => page.data.repository.pullRequest.timelineItems.nodes);
-  const removals = nodes
-    .filter((node) => node.__typename === 'ReviewRequestRemovedEvent')
-    .flatMap(roundOf);
-  const removed = removedBy(removals);
-  return nodes
-    .filter((node) => node.__typename === 'ReviewRequestedEvent')
-    .flatMap(roundOf)
-    .filter((request) => !removed(request));
+  let rounds: RoundRequest[] = [];
+  for (const node of nodes) {
+    if (node.__typename === 'ReviewRequestedEvent') {
+      rounds = [...rounds, ...roundOf(node)];
+    } else if (node.__typename === 'ReviewRequestRemovedEvent') {
+      const ended = new Set(roundOf(node).map((removal) => normaliseLogin(removal.reviewer)));
+      rounds = rounds.filter((request) => !ended.has(normaliseLogin(request.reviewer)));
+    }
+  }
+  return rounds;
 }
 
 const pendingPagesSchema = z

@@ -117,13 +117,14 @@ describe('computePrVerdict — reviews bound by content', () => {
     expect(verdict.state).toBe('SETTLE-READY');
   });
 
-  it('lets a review of the exact head stand under a round asked after it', () => {
+  it('holds a review of the exact head under a round asked after it: the round asks for a fresh review', () => {
     const verdict = verdictOf({
       reviews: [{ ...beforeTheSync, commitOid: TIP }],
       content: synced(PATCH),
       roundRequests: [{ reviewer: COPILOT, at: '2026-07-21T11:40:00Z' }],
     });
-    expect(verdict.state).toBe('SETTLE-READY');
+    expect(legLine(verdict, COPILOT).startsWith(`${COPILOT}: SATISFIED`)).toBe(false);
+    expect(verdict.state).not.toBe('SETTLE-READY');
   });
 
   it('reads a quota marker on the commit before a pure sync as the tip’s, naming the inference', () => {

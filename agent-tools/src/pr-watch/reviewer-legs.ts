@@ -153,7 +153,7 @@ function legFor(input: ComputeReviewerLegsInput, reviewer: string): ReviewerLeg 
     awaits: roundAwaiter(reviewer, input.reviewRequests, input.roundRequests),
   };
   const bound = own.filter((review) => reviewBinds(review, input));
-  const tipBound = standingReviews(bound, input, leg.awaits);
+  const tipBound = standingReviews(bound, leg.awaits);
   const empties = leg.kind === 'bot' ? emptyBodyNote(tipBound) : '';
   const note = empties + vendorErrorNote(tipBound.map((review) => review.body));
   const reviewed = tipBound.filter((review) => !isVendorErrorReview(review.body));
