@@ -227,8 +227,8 @@ conveniences, never the only home.
    when the fold has already run earlier in the branch's landing slot, the wake only verifies
    that the successor branch, its draft PR and the next wake exist.
 7. **A settle watch on the landing-slot holder**: required checks green by name
-   (`run-quality-gates`, `CodeQL`), then a ten-minute quiet window with zero unresolved review
-   threads, then `CLEAN`; it stops loud on every terminal state (closed, head moved, a check
+   (`run-quality-gates`, `CodeQL`), no requested review unfinished (pr-lifecycle's state
+   machine, item 5), zero unresolved review threads, then `CLEAN`; it stops loud on every terminal state (closed, head moved, a check
    failed, threads unresolved, not clean) and never merges — the merge is the seat's own act at
    the recomputed gate (pr-lifecycle §Phase 7).
 

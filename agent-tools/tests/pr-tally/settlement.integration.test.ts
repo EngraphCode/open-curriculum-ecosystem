@@ -42,7 +42,7 @@ const comment = (databaseId: number, body: string, createdAt = '2026-09-13T00:00
 const copilotOneItem = (text: string) =>
   `### 🟡 Changes recommended\n\n<details>\n<summary>Review details</summary>\n\n### Suppressed comments (1)\n\n**docs/a.md:9**\n* ${text}\n\n- **Comments generated:** 0 new\n</details>`;
 
-describe('buildRows — settlement needs a substantive, dated review from a declared reviewer', () => {
+describe('buildRows — settlement needs a substantive review from a declared reviewer', () => {
   it('never settles any head when the expected reviewer set is empty', () => {
     const tally = buildRows({ harvest: parseRecordedHarvest(pr138), expectedReviewers: [] });
     expect(tally.rows).toStrictEqual([]);
@@ -66,23 +66,6 @@ describe('buildRows — settlement needs a substantive, dated review from a decl
       expectedReviewers: EXPECTED,
     }).unsettled.find((candidate) => candidate.head === head);
     expect(row?.owed).toStrictEqual([CODEX]);
-  });
-
-  it('holds a head open when a landed review binding it carries no submission time', () => {
-    const harvest = parseRecordedHarvest(pr138);
-    const head = firstHead(harvest);
-    const undated = review({
-      id: 'PRR_undated',
-      author: COPILOT,
-      commitOid: head,
-      submittedAt: '',
-    });
-    const tally = buildRows({
-      harvest: { ...harvest, reviews: [...harvest.reviews, undated] },
-      expectedReviewers: EXPECTED,
-      now: '2026-09-13T00:00:00Z',
-    });
-    expect(tally.rows.some((row) => row.head === head)).toBe(false);
   });
 
   it('lets the latest signed line for a body item win, as the last thread reply does', () => {
@@ -370,51 +353,6 @@ describe('buildRows — the invariant: nothing the recording does not prove sett
     }).rows.find((candidate) => candidate.head === head);
     expect(row?.manual).toBe(4);
     expect(row?.undispositioned).toBe(1);
-  });
-
-  it('keeps anchoring the quiet window on a review whose opening finding is signed', () => {
-    const harvest = parseRecordedHarvest(pr138);
-    const head = firstHead(harvest);
-    const reviewerLatest = harvest.reviews
-      .filter((candidate) => candidate.commitOid === head && candidate.author !== 'el-graphael')
-      .map((candidate) => Date.parse(candidate.submittedAt))
-      .reduce((max, value) => Math.max(max, value), 0);
-    const peerReview = review({
-      id: 'PRR_peer',
-      author: COPILOT,
-      commitOid: head,
-      submittedAt: new Date(reviewerLatest + 30 * 60 * 1000).toISOString(),
-    });
-    const signedOpening = {
-      id: 'PRRT_peer',
-      isResolved: false,
-      isOutdated: false,
-      path: 'docs/a.md',
-      line: 3,
-      originalLine: 3,
-      reviewId: 'PRR_peer',
-      reviewCommitOid: head,
-      comments: [
-        {
-          databaseId: 8,
-          reviewId: 'PRR_peer',
-          author: COPILOT,
-          createdAt: peerReview.submittedAt,
-          body: `A finding, signed.${SIGNATURE}`,
-        },
-      ],
-    };
-    const now = new Date(reviewerLatest + 35 * 60 * 1000).toISOString();
-    const settled = buildRows({
-      harvest: {
-        ...harvest,
-        reviews: [...harvest.reviews, peerReview],
-        reviewThreads: [...harvest.reviewThreads, signedOpening],
-      },
-      expectedReviewers: EXPECTED,
-      now,
-    }).rows.some((row) => row.head === head);
-    expect(settled).toBe(false);
   });
 
   it('keeps the items of a structured review whose finding quotes the skip phrase', () => {

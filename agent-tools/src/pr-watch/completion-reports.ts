@@ -15,6 +15,7 @@
  * @packageDocumentation
  */
 
+import { escapeRegExp } from '../core/escape-reg-exp.js';
 import {
   isSummary,
   isSummaryRunning,
@@ -35,9 +36,18 @@ export type CommitResolution =
   | { readonly commitId: string; readonly report: CodeReviewReport }
   | { readonly refused: CommitRefusal };
 
-// The result names the commit it read under this label, as an inline-code
+/**
+ * The label a result names the commit it read under: the completion
+ * comment's, and the local review's head line (`local-review-format.ts`).
+ */
+export const REVIEWED_COMMIT_LABEL = '**Reviewed commit:**';
+
+// The result names the commit it read under the label, as an inline-code
 // prefix of at least seven hex characters (ten on every recorded instance).
-const REVIEWED_COMMIT = /\*\*Reviewed commit:\*\* `([0-9a-f]{7,40})`/gu;
+const REVIEWED_COMMIT = new RegExp(
+  `${escapeRegExp(REVIEWED_COMMIT_LABEL)} \`([0-9a-f]{7,40})\``,
+  'gu',
+);
 
 function reportsOf(body: string): readonly CodeReviewReport[] {
   if (isSummary(body)) {

@@ -73,12 +73,14 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    request does: every reported check green, required by the default
    branch's rules or not; every status context those rules require green by
    name, read from the rules at run time; zero unresolved review threads;
-   MERGEABLE; one review of any commit of the pull request; no review in
-   progress; the quiet window elapsed. A fold that nobody has reviewed is
-   refused, and the seat requests one review
+   MERGEABLE; one review of any commit of the pull request; no requested
+   review unfinished (the merge boundary's first condition,
+   [`pr-lifecycle`](../../change-custody/pr-lifecycle/references/review-round-state-machine.md)
+   item 5). A fold that nobody has reviewed is
+   refused, and the seat obtains one review
    ([`pr-lifecycle`](../../change-custody/pr-lifecycle/references/phase-2-description.md)
-   Phase 2's review request policy); where the host's configuration reviews
-   a ready pull request by itself, that review is the one. Each finding is
+   Phase 2's review request policy: a GitHub review on an assessment of
+   risk, a local review where one can be made). Each finding is
    dispositioned before the merge: an over-bar finding cures on the fold, a
    below-bar one is rejected with rationale or routed.
 8. Bot REST merge at the FETCHED full head sha — fetched at merge time,
@@ -161,7 +163,7 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    that merge, the primary's dist and its generated read models run the
    pre-merge contract. Two things reach the primary at different moments: a
    rule, plan or hook command is read from source and arrives with the merge of
-   the default branch (step 4, or a quiet window between folds, which the
+   the default branch (step 4, or a pause between folds, which the
    rotation rule allows), while compiled tooling arrives only with the rebuild
    after it (a `PreCompact` hook registered on the default branch was absent from
    the primary at that day's compaction, 2026-09-25, because the default branch

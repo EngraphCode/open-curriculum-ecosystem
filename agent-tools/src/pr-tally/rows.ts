@@ -1,4 +1,4 @@
-import { isSignedSelfReply } from '../pr-watch/reviewer-legs.js';
+import { isSignedSelfReply } from '../pr-watch/signed-self-reply.js';
 import {
   batchApplies,
   declaredRestatement,
@@ -12,13 +12,7 @@ import type { BodyFinding } from './findings.js';
 import type { RecordedHarvest } from './harvest.js';
 import { readBarMarker } from './markers.js';
 import type { BarMarker } from './markers.js';
-import {
-  landed,
-  quietWindowElapsed,
-  sameLogin,
-  selfReplyReviewIds,
-  skipOnly,
-} from './settlement.js';
+import { landed, sameLogin, skipOnly } from './settlement.js';
 
 /**
  * The tally rows the pr-lifecycle state machine's item 2 specifies: one row
@@ -28,19 +22,15 @@ import {
  * seat's signed dispositions — never from prose. A head is settled when every
  * expected reviewer (at least one is declared; an empty set settles nothing)
  * has a LANDED, SUBSTANTIVE review bound to it — a skip marker ("unable to
- * review") satisfies no leg — and the quiet window after the latest such
- * review has elapsed: the seat's own reply-created review records never
- * anchor that window, and a landed review with no submission time makes the
- * anchor unknowable, holding the head open as `pr-watch` does. A head bound
- * by none is superseded, a head an expected reviewer still owes is unsettled.
- * Timeout and skip settlement need the check-run history a recording does not
- * yet carry, so this builder reads SATISFIED-or-OWED only.
+ * review") satisfies no leg. A head bound by none is superseded, a head an
+ * expected reviewer still owes is unsettled. A recording carries no review
+ * requests or check runs, so this builder reads SATISFIED-or-OWED only.
  *
  * THE INVARIANT every case here samples: nothing the recording does not prove
  * settles or counts. An unproven settlement input (no declared reviewer, a
- * skip marker, a missing submission time) reads unsettled; an unreadable
- * disposition (no marker, a marked line with no reference, a batched comment)
- * reads manual; a citation is never a head. A case these rounds did not name
+ * skip marker) reads unsettled; an unreadable disposition (no marker, a marked
+ * line with no reference, a batched comment) reads manual; a citation is never
+ * a head. A case these rounds did not name
  * is a fixture at pickup, never a mechanism edit.
  */
 
@@ -65,8 +55,6 @@ export interface BuildRowsInput {
   readonly harvest: RecordedHarvest;
   /** The declared expected reviewer set — never inferred from who reviewed. */
   readonly expectedReviewers: readonly string[];
-  /** The evaluation clock (ISO). Absent for a recording of a closed pull request; present on a live read. */
-  readonly now?: string;
 }
 
 export interface Tally {
@@ -74,12 +62,14 @@ export interface Tally {
   readonly heads: readonly string[];
   /** Settled heads, in branch order. */
   readonly rows: readonly TallyRow[];
-  /** Heads with no settled round (superseded, owed, or inside the quiet window), in branch order, with their counts so far. */
+  /** Heads with no settled round (superseded or owed), in branch order, with their counts so far. */
   readonly unsettled: readonly TallyRow[];
 }
 
 type Disposition = BarMarker | 'manual' | 'undispositioned';
 
+// A thread's disposition is its last signed reply; failing one, the latest
+// signed `thread <id>` line that collapsed a body item onto it.
 function threadDisposition(
   thread: Thread,
   review: Review | undefined,
@@ -180,24 +170,18 @@ function findingsFor(
   return { dispositions: [...threadDispositions, ...bodyItems], manualBodies };
 }
 
-function rowFor(
-  head: string,
-  input: BuildRowsInput,
-  dispositions: BodyDispositions,
-  selfReviews: ReadonlySet<string>,
-): TallyRow {
-  const { harvest, expectedReviewers, now } = input;
+function rowFor(head: string, input: BuildRowsInput, dispositions: BodyDispositions): TallyRow {
+  const { harvest, expectedReviewers } = input;
   const bound = harvest.reviews.filter((review) => review.commitOid === head && landed(review));
   const reviewers = expectedReviewers.filter((login) =>
     bound.some((review) => sameLogin(review.author, login) && !skipOnly(review)),
   );
   const owed = expectedReviewers.filter((login) => !reviewers.includes(login));
-  const anchoring = bound.filter((review) => !selfReviews.has(review.id));
   const found = findingsFor(head, harvest, bound, dispositions);
   const counts = tallyDispositions(found.dispositions);
   return {
     head,
-    settled: reviewers.length > 0 && owed.length === 0 && quietWindowElapsed(anchoring, now),
+    settled: reviewers.length > 0 && owed.length === 0,
     reviewers,
     owed,
     raised: found.dispositions.length,
@@ -209,10 +193,7 @@ function rowFor(
 /** Build the tally from a recorded harvest: every head in branch order, split into settled rows and unsettled heads. */
 export function buildRows(input: BuildRowsInput): Tally {
   const dispositions = readBodyDispositions(input.harvest);
-  const selfReviews = selfReplyReviewIds(input.harvest);
-  const rows = input.harvest.commits.map((commit) =>
-    rowFor(commit.oid, input, dispositions, selfReviews),
-  );
+  const rows = input.harvest.commits.map((commit) => rowFor(commit.oid, input, dispositions));
   return {
     heads: input.harvest.commits.map((commit) => commit.oid),
     rows: rows.filter((row) => row.settled),

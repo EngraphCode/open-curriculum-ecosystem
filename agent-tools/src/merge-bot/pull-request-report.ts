@@ -38,6 +38,14 @@ export type PullRequestOutcome =
   | { readonly kind: 'ready'; readonly pr: number }
   | { readonly kind: 'review-requested'; readonly pr: number; readonly reviewer: 'copilot' }
   | { readonly kind: 'closed'; readonly pr: number; readonly commentId: number }
+  | {
+      readonly kind: 'local-review-posted';
+      readonly pr: number;
+      /** The full sha the comment states: the pull request's head when it was posted. */
+      readonly commit: string;
+      readonly commentId: number;
+      readonly url: string;
+    }
   | { readonly kind: 'dispatched'; readonly workflow: string; readonly ref: string }
   | { readonly kind: 'refused'; readonly reason: string };
 
@@ -52,27 +60,34 @@ function labelsSuffix(labels: readonly string[]): string {
   return labels.length === 0 ? '' : ` labels: ${labels.join(', ')}`;
 }
 
+/** A write that landed. */
+type Landed = Exclude<PullRequestOutcome, { kind: 'refused' }>;
+
+/** The operator's line for each kind of write that landed. */
+const DONE_LINES: {
+  readonly [K in Landed['kind']]: (outcome: Extract<Landed, { kind: K }>) => string;
+} = {
+  opened: (outcome) =>
+    `opened: draft pull request #${String(outcome.number)} ${outcome.url}${labelsSuffix(outcome.labels)} lanes already open: ${String(outcome.laneCount)}`,
+  commented: (outcome) =>
+    `commented: #${String(outcome.pr)} comment ${String(outcome.commentId)} ${outcome.url}`,
+  replied: (outcome) =>
+    `replied: #${String(outcome.pr)} comment ${String(outcome.commentId)} ${outcome.url}`,
+  resolved: (outcome) => `resolved: #${String(outcome.pr)} thread ${outcome.thread}`,
+  ready: (outcome) => `ready: #${String(outcome.pr)} is ready for review`,
+  'review-requested': (outcome) =>
+    `review-requested: #${String(outcome.pr)} of ${outcome.reviewer}`,
+  closed: (outcome) =>
+    `closed: #${String(outcome.pr)}, reason posted as comment ${String(outcome.commentId)}`,
+  'local-review-posted': (outcome) =>
+    `local-review-posted: #${String(outcome.pr)} on ${outcome.commit} comment ${String(outcome.commentId)} ${outcome.url}`,
+  dispatched: (outcome) => `dispatched: ${outcome.workflow} on ${outcome.ref}`,
+};
+
 /** The operator's line for a write that landed. */
-function doneLine(outcome: Exclude<PullRequestOutcome, { kind: 'refused' }>): string {
-  if (outcome.kind === 'opened') {
-    return `opened: draft pull request #${String(outcome.number)} ${outcome.url}${labelsSuffix(outcome.labels)} lanes already open: ${String(outcome.laneCount)}`;
-  }
-  if (outcome.kind === 'commented' || outcome.kind === 'replied') {
-    return `${outcome.kind}: #${String(outcome.pr)} comment ${String(outcome.commentId)} ${outcome.url}`;
-  }
-  if (outcome.kind === 'resolved') {
-    return `resolved: #${String(outcome.pr)} thread ${outcome.thread}`;
-  }
-  if (outcome.kind === 'ready') {
-    return `ready: #${String(outcome.pr)} is ready for review`;
-  }
-  if (outcome.kind === 'review-requested') {
-    return `review-requested: #${String(outcome.pr)} of ${outcome.reviewer}`;
-  }
-  if (outcome.kind === 'dispatched') {
-    return `dispatched: ${outcome.workflow} on ${outcome.ref}`;
-  }
-  return `closed: #${String(outcome.pr)}, reason posted as comment ${String(outcome.commentId)}`;
+function doneLine<K extends Landed['kind']>(outcome: Extract<Landed, { kind: K }>): string {
+  const line: (landed: Extract<Landed, { kind: K }>) => string = DONE_LINES[outcome.kind];
+  return line(outcome);
 }
 
 /** Render the outcome: exactly the object on stdout under `--json`; otherwise a done line to stdout, a refusal to stderr. */
