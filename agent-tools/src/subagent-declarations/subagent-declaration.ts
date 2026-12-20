@@ -182,7 +182,7 @@ function duplicateVariantIssue(
 }
 
 /** What a capability beside a platform model breaks: the model would have two sources. */
-export const CAPABILITY_AND_MODEL = `names a capability, which sets the model on every platform (${CAPABILITIES_PATH}), and a platform model; declare one or the other`;
+const CAPABILITY_AND_MODEL = `names a capability, which sets the model on every platform (${CAPABILITIES_PATH}), and a platform model; declare one or the other`;
 
 /** The path of the platform model a declaration naming a capability also declares, if any. */
 export function capabilityModelIssue(
