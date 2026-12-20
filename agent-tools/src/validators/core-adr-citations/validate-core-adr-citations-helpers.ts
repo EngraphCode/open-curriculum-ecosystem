@@ -24,10 +24,8 @@
  * @packageDocumentation
  */
 
+import { isPracticeCorePath } from '../../core/practice-core-paths.js';
 import { type ScanFile } from '../../core/tracked-file-scan.js';
-
-/** The Core's directory, with its trailing separator. */
-const CORE_PREFIX = '.agent/practice-core/';
 
 /** The citation pattern the module TSDoc describes, compiled per line with the `giu` flags. */
 const ADR_CITATION_SOURCE = String.raw`(?<![\p{L}\p{N}])ADR[-\u2010-\u2015\u00A0 ]\d+(?![\p{L}\p{N}])`;
@@ -44,7 +42,7 @@ export interface AdrCitation {
 
 /** True when a repo-relative path is inside the Core. */
 export function isCorePath(relativePath: string): boolean {
-  return relativePath.startsWith(CORE_PREFIX);
+  return isPracticeCorePath(relativePath);
 }
 
 /** Every ADR citation in a document, in reading order. */

@@ -8,7 +8,7 @@ fitness_line_length: 100
 # The Practice's Roles
 
 This file is the one place the Practice defines its roles
-([PDR-144](../practice-core/decision-records/PDR-144-the-practices-roles-are-defined-in-one-place.md)). It gives
+(PDR-144). It gives
 the ontology every role is written in, the roles, how a role relates to an agent definition, and
 the contracts that hold between seats: checks, routing, briefs, handoff and lanes. A skill, a rule
 or an agent definition that concerns a role cites this file and adds only what its own surface
@@ -22,8 +22,9 @@ needs. How a role is done well, beyond its contract, lives in the craft its entr
 - **Job**: the bounded unit of work given to one seat: a work plan, a job card, a check, or a
   lane (§Lanes). Delivery plans, work plans and job cards are the plan types of PDR-121's planning
   vocabulary.
-- **Agent definition**: the configuration a seat is launched from on one platform: its prompt,
-  its tools, its model and effort (§Roles and Agent Definitions).
+- **Agent definition**: the configuration a seat in one role is started from: its prompt, its
+  tools, and the model and effort its host gives the role's tier; written once by the host and
+  rendered for each platform (§Roles and Agent Definitions).
 - **Capability tier**: what a role needs, named by tier, never by model, because models change
   and tiers do not. `frontier` is the most capable model available; `strong` the mainstream
   capable model; `medium` a fast, efficient model; `light` the most efficient model, for
@@ -284,12 +285,18 @@ pointers into that record.
 
 ## Roles and Agent Definitions
 
-A role is a contract; an agent definition is how a seat in it is launched on one platform. A host
-writes its definitions once and renders them per platform (PDR-009); in a host with a sub-agent
-architecture they are its templates and their generated adapters.
+A role is a contract; an agent definition is how a seat in that role is started. The role,
+defined in this file, says what the seat is for, what it owns and does not do, who starts it,
+what it checks and hands back, and the tier it needs. The definition is written once by the host
+(in a host with a sub-agent architecture, one template, with any variants its declaration renders)
+and generated as an adapter for each platform (PDR-009). It instantiates one role and adds only
+its domain, its prompt, its tools, and the model its host gives the role's tier. A role may have
+many definitions or none, and a definition's name need not be its role's: the host's register
+says which definition holds which role.
 
-- **One role each.** An agent definition instantiates exactly one role, or one variant, and the
-  host's register of definitions names which.
+- **One role each.** An agent definition instantiates exactly one role, or one variant of a role
+  (the builder of the Implementer, the adjudicator of the Reviewer), and the host's register of
+  definitions names which.
 - **It adds, never redefines.** A definition adds only what its platform and its domain need: the
   domain of a specialist reviewer, its prompt, its tools, and the model its host maps the role's
   tier to. It may narrow the role; it never changes what the role is for, owns or does not do.

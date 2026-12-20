@@ -11,7 +11,10 @@ Practice Core package.
   member of the Core package, the one member kept outside this folder, travels at that path and
   is held to the Core's boundary contract. The package lists in `README.md`, `index.md`,
   `practice.md`, `practice-lineage.md`, `practice-bootstrap.md` and `practice-verification.md`,
-  and PDR-144, say so; every Core reference to it is code-formatted text.
+  and PDR-144, say so; every Core reference to it is code-formatted text. The Practice Box carries
+  it as `incoming/roles.md`. The gates that hold the Core to its portability rule read the Core as
+  one module defines it, the folder and the roles file, and the write-time doctrine blocks scope
+  the file with the Core.
 - **Why.** The owner's decision of 2026-12-20, that everything related to roles and subagents is
   brought into one place, `.agent/sub-agents/`.
 - **What a receiving repo does.** Move its `practice-roles.md` to `sub-agents/roles.md` under its

@@ -54,6 +54,7 @@ describe('categorizeFitnessFile', () => {
     expect(categorizeFitnessFile('.agent/practice-core/practice.md', 'reference')).toBe(
       'practice-core',
     );
+    expect(categorizeFitnessFile('.agent/sub-agents/roles.md', 'reference')).toBe('practice-core');
     expect(categorizeFitnessFile('.agent/directives/principles.md', 'reference')).toBe(
       'repo-doctrine',
     );

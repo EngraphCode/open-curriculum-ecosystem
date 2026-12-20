@@ -193,7 +193,7 @@ owner is at the keyboard.
    `.agent/state/README.md`. A resident agent reads and writes the shared stream, not a
    worktree-local decoy.
 6. **The Director/principal seat resides in the principal checkout.**
-   Residency binds lane implementers (`roles.md`): isolate the doing in
+   Residency binds lane implementers (`.agent/sub-agents/roles.md`): isolate the doing in
    worktrees, centralise the awareness in the principal. A principal
    seat reaching into a worktree for a read uses `git -C <worktree>`
    and absolute paths — reads may roam; residency is declared.
@@ -316,7 +316,7 @@ from its operate-from-a-worktree clause.
 
 - [`worktree-hygiene`](worktree-hygiene.md) — lane lifecycle; clause 8
   operating mechanics.
-- [`roles.md`](../sub-agents/roles.md)
+- [`.agent/sub-agents/roles.md`](../sub-agents/roles.md)
   — the Director/Implementer split residency binds to.
 - [`.agent/state/README.md`](../state/README.md) — the coordination home
   residency never re-homes.

@@ -248,6 +248,7 @@
           ],
           "include_paths": [
             ".agent/practice-core/",
+            ".agent/sub-agents/roles.md",
             ".agent/plans/",
             "docs/architecture/",
             "docs/governance/",
@@ -278,6 +279,7 @@
           ],
           "include_paths": [
             ".agent/practice-core/",
+            ".agent/sub-agents/roles.md",
             ".agent/plans/",
             ".agent/reports/",
             ".agent/memory/operational/",
@@ -308,6 +310,7 @@
           ],
           "include_paths": [
             ".agent/practice-core/",
+            ".agent/sub-agents/roles.md",
             ".agent/rules/",
             ".agent/memory/active/patterns/",
             "principles.md",
@@ -344,6 +347,7 @@
           ],
           "include_paths": [
             ".agent/practice-core/",
+            ".agent/sub-agents/roles.md",
             ".agent/plans/",
             ".agent/reports/",
             ".agent/memory/operational/",
@@ -376,6 +380,7 @@
           ],
           "include_paths": [
             ".agent/practice-core/",
+            ".agent/sub-agents/roles.md",
             ".agent/plans/",
             "docs/architecture/",
             "docs/governance/",

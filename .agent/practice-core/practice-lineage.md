@@ -169,7 +169,9 @@ exchange layering.
 
 Every repo with a Practice has a canonical location for incoming material:
 **`.agent/practice-core/incoming/`** (the Practice Box). This directory is normally empty (with a
-`.gitkeep`). When Practice Core files arrive from another repo, they are placed here, and checked at
+`.gitkeep`). When Practice Core files arrive from another repo, they are placed here, the roles file
+among them as `roles.md` (it lives at `.agent/sub-agents/roles.md`, and integration puts it back
+there), and checked at
 two points: **session start** (via `start-right`, alerting the user) and **consolidation**
 (via `graduate`, performing the full integration flow below).
 

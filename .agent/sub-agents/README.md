@@ -1,6 +1,8 @@
 # Sub-agent Prompt Architecture
 
-This directory uses a three-layer structure to keep prompts simple, DRY, and maintainable.
+This directory holds everything about the Practice's roles and the agent definitions that
+instantiate them: the roles themselves, the guidance on how the two relate, and the definitions,
+in a three-layer structure that keeps prompts simple, DRY, and maintainable.
 
 ## Layers
 
@@ -118,8 +120,8 @@ triggers and paths), carry the invocation policy:
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise, work, direction or conformance review, in either stance). Each names a
-  `capability` tier: the adjudicator's is `frontier`, the others' `strong`, the reviewer's by the
-  owner's word of 2026-12-20, and a brief may start a reviewer on `frontier`.
+  `capability` tier: the adjudicator's is `frontier`, the others' `strong`, and a brief may start
+  a reviewer on `frontier`.
   On Codex the coordinator is built too, and holds every limit in prose, since Codex enforces
   none of them; there the session that starts a delegate gives it the brief, and a subagent runs in its parent session's sandbox and approval
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
@@ -129,14 +131,14 @@ triggers and paths), carry the invocation policy:
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
   `-fred`, `-wilma`); `archive/agent-architect.md` is the superseded predecessor of
-  `subagent-architect`.
+  `subagent-architect`, and `archive/role-architectural-typescript-champion.md` a 2025 reviewer
+  prompt written before the roles were defined, whose "role" is an older sense of the word.
 
 ## Roles
 
 Each template is an agent definition, and instantiates exactly one role of
-`.agent/sub-agents/roles.md` (§Roles and Agent Definitions): the role is the
-contract, and the template adds only its domain, prompt, tools and model. This list is this
-host's register of which role each instantiates:
+[`roles.md`](roles.md) (§Roles and Agent Definitions says what a template adds). This list is
+this host's register of which role each instantiates:
 
 - **Director**: `coordinator`.
 - **Planner**: `planner`.

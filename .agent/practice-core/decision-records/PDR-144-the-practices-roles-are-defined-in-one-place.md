@@ -4,7 +4,8 @@ pdr_kind: governance
 
 # PDR-144: The Practice's Roles Are Defined in One Place
 
-**Status**: Accepted (owner-directed, 2026-12-20)
+**Status**: Accepted (owner-directed, 2026-12-20); amended 2026-12-20 — the file moves to
+`.agent/sub-agents/`, beside the agent definitions, and stays a Core member
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),

@@ -28,7 +28,7 @@ multi-session, multi-agent effort, and the one place the current Director
   refreshes at every handoff — who is live, what is open, what is owner-gated.
 
 The role doctrine itself is
-[`roles.md`](../../sub-agents/roles.md);
+[`.agent/sub-agents/roles.md`](../../sub-agents/roles.md);
 this file is its operational entry point — read the roles file alongside, do not
 duplicate it here. The **work** the Director directs lives in a guiding plan
 (see _The work you direct_ below); this file carries the role, never the
@@ -56,7 +56,7 @@ the seat, not to any one pilot.
 
 ## How to take the Director seat
 
-1. **Read this brief end to end**, then `roles.md` (route, do not execute; single
+1. **Read this brief end to end**, then `.agent/sub-agents/roles.md` (route, do not execute; single
    owner-interface; the Implementer→Director→owner routing), `start-right`'s
    `director-craft.md` (minimum action) and the Standing Lessons below.
 2. **Rehydrate the live state** from the `CURRENT HANDOFF STATE` section and the
@@ -78,7 +78,7 @@ the seat, not to any one pilot.
    - What is the single next safe step?
    - **Is the outgoing Director actually standing down** — an explicit written
      stand-down (its pre-positioning event naming you, or its retirement event),
-     or the owner's word? A stopped heartbeat is not one (`roles.md`
+     or the owner's word? A stopped heartbeat is not one (`.agent/sub-agents/roles.md`
      §Handoff).
 
    **Mechanical liveness check (MANDATORY — paste its output before Moment-2).**
@@ -102,7 +102,7 @@ the seat, not to any one pilot.
    can be suspended under PDR-078 §4 while the seat is live), and a `fresh` row
    is a reason not to act. Moment 2 rests on the outgoing Director's explicit
    written stand-down (its pre-positioning or retirement event) or the owner's
-   word (`roles.md` §Handoff). If you ever need a single claim's age,
+   word (`.agent/sub-agents/roles.md` §Handoff). If you ever need a single claim's age,
    `claims status --active <path> --now <utc-iso>` prints the same UTC-computed
    `age_seconds` / `fresh_until` per claim. **Never** compare a `…Z` timestamp
    against a local wall-clock: on 2026-06-25 a successor read a `07:52Z`
@@ -260,7 +260,7 @@ to a successor who picks up at once); and cuts owner-facing narration, since
 the owner should see the team delivering, not the Director reporting.
 
 **The durable role doctrine is
-[`roles.md`](../../sub-agents/roles.md)**, with the Director's
+[`.agent/sub-agents/roles.md`](../../sub-agents/roles.md)**, with the Director's
 method in `start-right`'s
 [`director-craft.md`](../../skills/start-right/references/director-craft.md): minimum action
 and context economy (stay silent on routine signals), the guard (read a seat's state before
@@ -303,7 +303,7 @@ The experiential source for the last several lessons is the Trawler-tenure how-t
 Its **Part B (missing axes of the Director's definition)** is a queued doctrine-design task — context-budget
 economy as a first-class axis, takeover-verification doctrine, owner-interaction modes, Director-as-orchestrator,
 arc-closeout-as-responsibility, the loss-scan axis — to be authored on fresh context (owner-directed), with
-`roles.md` as the surface to amend.
+`.agent/sub-agents/roles.md` as the surface to amend.
 
 ## Known friction (route to tooling, not to the brief or the plan)
 

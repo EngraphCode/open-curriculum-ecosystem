@@ -132,7 +132,7 @@ intervention trains the next seat to stage one.
   form a surviving escalation takes when it does reach the owner.
 - [`owner-attention-at-action-moments.md`](owner-attention-at-action-moments.md)
   — owner attention is spent at sanction moments, not session mechanics.
-- [`roles.md`](../sub-agents/roles.md) — the roles,
+- [`.agent/sub-agents/roles.md`](../sub-agents/roles.md) — the roles,
   the single owner-interface and its §Routing, whose upward clause this
   rule encodes.
 

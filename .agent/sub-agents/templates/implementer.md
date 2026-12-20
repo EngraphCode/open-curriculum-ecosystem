@@ -1,5 +1,5 @@
 ---
-description: Only when started by the coordinator or a delivery lead with a brief. An Implementer (roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.
+description: Only when started by the coordinator or a delivery lead with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.
 platforms:
   - claude
   - codex
@@ -16,7 +16,7 @@ claude:
     Mode: do the one job the brief gives, keep the progress log it names, start no agent
     or workflow, and report.
 codex:
-  description: Only when started with a brief. An Implementer (roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no agent. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.
+  description: Only when started with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no agent. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above.

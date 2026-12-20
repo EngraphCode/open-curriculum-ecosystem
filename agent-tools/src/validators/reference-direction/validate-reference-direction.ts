@@ -32,6 +32,7 @@ const repoRoot = resolveRepoRoot(import.meta.url);
 /** Directories whose markdown files are policed as reference *sources*. */
 const POLICED_ROOTS = [
   '.agent/practice-core',
+  '.agent/sub-agents',
   '.agent/rules',
   '.agent/directives',
   'docs/architecture/architectural-decisions',

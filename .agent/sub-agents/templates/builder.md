@@ -1,5 +1,5 @@
 ---
-description: Only when started by the coordinator or a delivery lead with a brief. A builder, the Implementer variant of roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer.
+description: Only when started by the coordinator or a delivery lead with a brief. A builder, the Implementer variant of .agent/sub-agents/roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It cannot start an agent or a workflow, so the coordinator and the owner see everything that runs. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer.
 platforms:
   - claude
   - codex
@@ -16,7 +16,7 @@ claude:
     Mode: build what the brief gives in its worktree and branch, keep the progress log it
     names, start no agent or workflow, and report.
 codex:
-  description: Only when started with a brief. A builder, the Implementer variant of roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It starts no agent. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer.
+  description: Only when started with a brief. A builder, the Implementer variant of .agent/sub-agents/roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It starts no agent. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer.
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above.

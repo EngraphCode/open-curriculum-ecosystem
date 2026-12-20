@@ -38,7 +38,7 @@ stopped at commitlint, leaving `MERGE_HEAD`; the first seat's docs commit
 then landed as a two-parent merge under the docs message — content and
 ancestry correct, attribution unmarked, and no undo attempted because
 the index-reset family is banned. The cure is structural, not a further
-naming discipline: per-seat worktrees for coordination writes (`roles.md`),
+naming discipline: per-seat worktrees for coordination writes (`.agent/sub-agents/roles.md`),
 or the commit-warden singleton owning `git:index/head`.
 
 The worktree route is the standing answer to step 3's wait-or-handoff

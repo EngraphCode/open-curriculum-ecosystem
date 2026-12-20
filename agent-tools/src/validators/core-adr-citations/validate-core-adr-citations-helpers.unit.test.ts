@@ -22,6 +22,11 @@ describe('isCorePath', () => {
     expect(isCorePath('.agent/practice-core/incoming/.gitkeep')).toBe(true);
   });
 
+  it('admits the roles file, the Core member kept beside the agent definitions', () => {
+    expect(isCorePath('.agent/sub-agents/roles.md')).toBe(true);
+    expect(isCorePath('.agent/sub-agents/README.md')).toBe(false);
+  });
+
   it('refuses a file outside the Core, including a look-alike prefix', () => {
     expect(isCorePath('.agent/rules/practice-core-portability.md')).toBe(false);
     expect(isCorePath('.agent/practice-core-archive/x.md')).toBe(false);

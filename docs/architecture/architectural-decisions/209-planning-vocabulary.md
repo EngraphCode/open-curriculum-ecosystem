@@ -41,7 +41,7 @@ are realised in this repo as follows:
 >
 > **Amended 2026-07-24 (lane definition):** the parenthetical above is
 > superseded — a lane is NOT a delivery plan's scope. A lane is bounded
-> by its coherence surface plus the intent that spans it (`roles.md`
+> by its coherence surface plus the intent that spans it (`.agent/sub-agents/roles.md`
 > §Lanes) and spans one or more delivery plans and tickets,
 > which are its steps.
 

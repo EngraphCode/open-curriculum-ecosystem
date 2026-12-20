@@ -15,6 +15,11 @@ describe('classifyLayer', () => {
     );
   });
 
+  it('classifies the roles file, the Core member kept beside the agent definitions, as portable-core', () => {
+    expect(classifyLayer('.agent/sub-agents/roles.md')).toBe('portable-core');
+    expect(classifyLayer('.agent/sub-agents/README.md')).toBe('other');
+  });
+
   it('classifies ADRs, rules, directives, governance as repo-doctrine', () => {
     expect(classifyLayer('docs/architecture/architectural-decisions/150-x.md')).toBe(
       'repo-doctrine',

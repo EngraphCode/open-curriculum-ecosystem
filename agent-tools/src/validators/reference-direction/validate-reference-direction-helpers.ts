@@ -16,6 +16,7 @@
 
 import posix from 'node:path/posix';
 
+import { isPracticeCorePath } from '../../core/practice-core-paths.js';
 import { stripLinkTitle } from '../../core/strip-link-title.js';
 
 import {
@@ -64,8 +65,6 @@ export interface ScanFile {
   readonly content: string;
 }
 
-const PORTABLE_CORE_PREFIX = '.agent/practice-core/';
-
 const REPO_DOCTRINE_PREFIXES = [
   'docs/architecture/architectural-decisions/',
   'docs/design/',
@@ -91,7 +90,7 @@ const HISTORICAL_MARKER = /\(historical references?\)|<!--\s*historical\s*-->/i;
 /** Classify a repo-relative path into its artefact layer. */
 export function classifyLayer(repoRelPath: string): ArtefactLayer {
   const p = repoRelPath.replace(/^\.\//, '');
-  if (p.startsWith(PORTABLE_CORE_PREFIX)) {
+  if (isPracticeCorePath(p)) {
     return 'portable-core';
   }
   if (REPO_DOCTRINE_PREFIXES.some((prefix) => p.startsWith(prefix))) {

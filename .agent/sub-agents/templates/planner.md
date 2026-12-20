@@ -1,5 +1,5 @@
 ---
-description: Only when started by the coordinator with a brief. A planner (roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Use when the coordinator gives a planning job to an agent. Not for volume reading, records work, pushes or pull requests, which go to implementer.
+description: Only when started by the coordinator with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Use when the coordinator gives a planning job to an agent. Not for volume reading, records work, pushes or pull requests, which go to implementer.
 platforms:
   - claude
   - codex
@@ -16,7 +16,7 @@ claude:
     Mode: write the plan as files in the worktree the brief names, commit them on the
     branch it names without pushing, start no agent or workflow, and report the commits.
 codex:
-  description: Only when started with a brief. A planner (roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent. Not for volume reading, records work, pushes or pull requests, which go to implementer.
+  description: Only when started with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent. Not for volume reading, records work, pushes or pull requests, which go to implementer.
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above.

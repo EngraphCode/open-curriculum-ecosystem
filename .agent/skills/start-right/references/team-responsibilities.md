@@ -126,7 +126,7 @@ bundle stayed scoped to its own product work).
 **The Director and the other roles.** The Practice's roles — owner,
 Director (also called the coordinator), planner, delivery lead,
 Implementer, runner, reviewer and intake — are defined once, in
-[`roles.md`](../../../sub-agents/roles.md): what each
+[`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md): what each
 is for, what it owns and does not do, who starts it, how work and
 questions route between seats, and how each hands off; the Director's
 method is [`director-craft.md`](director-craft.md). The labels in this

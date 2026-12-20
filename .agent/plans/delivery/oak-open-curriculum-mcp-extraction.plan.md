@@ -373,7 +373,7 @@ makes the rare ones safe:
   update PR. The junior's escape hatch is a version pin or a rollback, never
   a visit here. This repository commits to that response path as its platform
   contract, which is what all agent tooling staying here is for. Its terms:
-  the Director seat this repository's Practice defines (`roles.md`) is the
+  the Director seat this repository's Practice defines (`.agent/sub-agents/roles.md`) is the
   accountable seat; an issue is acknowledged and classified within one
   working day; a fix that unblocks the product releases within one week or
   the issue goes to the owner; a breaking change in any package the product

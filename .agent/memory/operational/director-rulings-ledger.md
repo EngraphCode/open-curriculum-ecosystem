@@ -57,7 +57,7 @@ missing) · `UNHOMED` (no home; queued S3) · `EXPIRED`/`SUPERSEDED`/`EXECUTED`
 | SPARK-4 | napkin 1541–1551 + code SSOT `current-source…` | 728-vs-717 two-surfaces trap prose home |
 | SPARK-7 | napkin 1556–1559 | CI-drops-webhooks instrument fact (recurring false-transient reads) |
 | SPARK-8 | napkin 1566–1574 + MCP-528 → `seat-register-liveness-separation` plan | scratchpad filename-collision cure as standing practice |
-| 2KINDS | distributed (handoff block conventions + `roles.md`) | the crisp inheritable-vs-recomputed content-class statement lives only in a superseded block |
+| 2KINDS | distributed (handoff block conventions + `.agent/sub-agents/roles.md`) | the crisp inheritable-vs-recomputed content-class statement lives only in a superseded block |
 | C-BRIEF | brief lines 1–262 (handover-artefacts-batched ruling 2026-07-15 and companions) | critic find: brief-embedded rulings never inventoried — first-hand pass owed |
 
 ## Homed (verified first-hand by the fleet; compact — the home is the evidence)

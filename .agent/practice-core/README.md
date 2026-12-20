@@ -3,7 +3,7 @@
 The Practice is a system of principles, guardrails, skills, and a self-teaching knowledge loop -- working together to ensure quality, reverse entropy, and support innovation.
 It is a reusable plain-text framework for agentic-first engineering: agents from major vendors can collaborate, learn, adapt, and preserve useful operational knowledge inside the repo.
 
-This directory is the Practice Core, the self-contained heart of the system. The Core is transferable to other repos, see below. The Core integrates into a specific repo via a stable link to the `practice-index.md` file.
+This directory, with the roles file kept at `.agent/sub-agents/roles.md`, is the Practice Core, the self-contained heart of the system. The Core is transferable to other repos, see below. The Core integrates into a specific repo via a stable link to the `practice-index.md` file.
 
 The Core is a **bounded package of files plus required directories**: the plasmid trinity (practice, lineage, bootstrap), verification, the roles (`.agent/sub-agents/roles.md`, the one member kept outside this folder, beside the agent definitions that instantiate the roles), entry points (this README, index), changelog, provenance, plus two required directories — `decision-records/` (Practice Decision Records — portable governance, including universal patterns recorded as PDRs with `pdr_kind: pattern`) and `incoming/` (the Practice Box). The contract is the **set of surfaces and their roles**, not a file count; growth by explicit decision only.
 
@@ -21,7 +21,7 @@ the host's executive-memory surface, bridged via the practice-index).
 
 The Practice will naturally evolve over time; using it will cause it to adapt to suit the context of its current repo.
 
-In order for the improvements to the Practice to be shared, the Core has a simple mechanism for integrating learnings from other repos. The `practice-core` directory from the sharing repo is copied into the `practice-core/incoming` directory of the receiving repo; the instructions for integrating what is useful and leaving the rest are integral to the Core — just ask your agent to do it.
+In order for the improvements to the Practice to be shared, the Core has a simple mechanism for integrating learnings from other repos. The `practice-core` directory from the sharing repo, with its roles file (`sub-agents/roles.md`) placed beside the copy as `roles.md`, is copied into the `practice-core/incoming` directory of the receiving repo; the instructions for integrating what is useful and leaving the rest are integral to the Core — just ask your agent to do it.
 
 This was inspired by the concept of [genetic plasmid exchange](https://en.wikipedia.org/wiki/Bacterial_conjugation), intra-generational evolution -- this is memetic capability exchange. In essence, the Core is the memotype, the Practice is the applied phenotype.
 

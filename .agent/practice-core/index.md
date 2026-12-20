@@ -53,7 +53,7 @@ practice-index bridges portable concepts to each host's local artefacts.
 |                | Portable (travels)               | Local (stays)                  |
 | -------------- | -------------------------------- | ------------------------------ |
 | **Files**      | The nine Practice Core files, the roles file among them | `.agent/practice-index.md`     |
-| **Links**      | Only to each other + the bridge  | To the repo's actual artefacts |
+| **Links**      | Only to each other + the bridge (the roles file is named as code text, not linked) | To the repo's actual artefacts |
 | **Created by** | Origin repo or prior propagation | Hydration step 8               |
 
 ## The Practice Box
@@ -80,7 +80,7 @@ If `.agent/directives/AGENT.md` does not yet exist, you are hydrating the Practi
 
 **The key first step is to understand the repo.** Before creating any Practice artefacts, survey the existing repository: its intent, language(s), test framework, linter, formatter, package manager, build system, established norms, and existing quality standards. The Practice enables excellence; it does not replace what has already been achieved. Only once you understand the local ecosystem should you begin adapting the Practice to it.
 
-If the Practice Core files have been placed somewhere other than `.agent/practice-core/` (e.g. the repo root, a random directory), move them to `.agent/practice-core/` first -- create the directory and an `incoming/.gitkeep` within it if needed.
+If the Practice Core files have been placed somewhere other than `.agent/practice-core/` (e.g. the repo root, a random directory), move them to `.agent/practice-core/` first -- create the directory and an `incoming/.gitkeep` within it if needed -- and move the roles file, `roles.md` (in an older package, `practice-roles.md`), to `.agent/sub-agents/roles.md`.
 
 Then follow the genesis scenarios in [practice-lineage.md](practice-lineage.md) § How the Practice Arrives in a New Repo. The templates in [practice-bootstrap.md](practice-bootstrap.md) provide artefact specifications -- adapt ALL templates to local tooling and conventions. The templates use TypeScript/Node.js as concrete examples; substitute your ecosystem's equivalents. As part of hydration, create `.agent/practice-index.md` -- the bridge file that carries navigable links to the local repo's artefacts (see the template in [practice-bootstrap.md](practice-bootstrap.md)). See the Bootstrap Checklist in [practice-bootstrap.md](practice-bootstrap.md) for validation.
 
