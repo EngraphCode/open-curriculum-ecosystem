@@ -18,8 +18,9 @@ second consumer, and maintaining the concept-maturity board (PDR-134
 (layered knowledge processing);
 [PDR-067](PDR-067-surface-classification-for-fitness-response.md)
 (surface classification for fitness-response routing);
-[PDR-071](PDR-071-coordinator-allocates-without-gating.md)
-(mode separation as a structural property);
+[`practice-roles.md`](../practice-roles.md)
+(the Practice's roles; the curator is a session-local responsibility
+beside them);
 [PDR-072](PDR-072-knowledge-curation-as-autonomic-learning.md)
 (knowledge curation as autonomic learning; the principle this PDR
 operationalises).
