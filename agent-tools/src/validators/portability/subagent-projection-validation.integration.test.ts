@@ -42,9 +42,18 @@ const REGISTRY_HEAD = 'file_opener = "cursor"\n\n[features]\nmulti_agent = true\
 const REGISTRY_BLOCKS =
   '[agents."alpha"]\ndescription = "Alpha reviews a."\nconfig_file = "agents/alpha.toml"\n';
 
+const CAPABILITIES = '.agent/sub-agents/capabilities.json';
+const CAPABILITY_MAP = JSON.stringify({
+  frontier: { claude: 'fable', codex: 'gpt-frontier' },
+  strong: { claude: 'opus', codex: 'gpt-strong' },
+  medium: { claude: 'sonnet', codex: 'gpt-medium' },
+  light: { claude: 'haiku', codex: 'gpt-light' },
+});
+
 function bareRepo(): ReturnType<typeof fakeProjectionRepo> {
   return fakeProjectionRepo(
     new Map([
+      [CAPABILITIES, CAPABILITY_MAP],
       [`${TEMPLATES}/alpha.md`, ALPHA],
       [`${TEMPLATES}/cricket-judgement.md`, CRICKET],
       [REGISTRY, REGISTRY_HEAD],
@@ -263,6 +272,60 @@ describe('validateSubagentProjections', () => {
     };
     expect(await declaring('  - codex\n')).toEqual(['.codex/agents/beta.toml']);
     expect(await declaring('  - claude\n')).toEqual(['.claude/agents/beta.md']);
+  });
+
+  it("renders a declaration's capability as each adapter's model, read from the capability map", async () => {
+    const repo = bareRepo();
+    repo.files.set(
+      `${TEMPLATES}/beta.md`,
+      '---\ndescription: Beta reviews b.\ncapability: strong\n---\n\n## Delegation Triggers\n',
+    );
+    const fix = await validateSubagentProjections(true, repo);
+    expect(fix.issues).toEqual([]);
+    expect(repo.files.get('.claude/agents/beta.md')).toContain(
+      'permissionMode: plan\nmodel: opus\n',
+    );
+    expect(repo.files.get('.codex/agents/beta.toml')).toContain('model = "gpt-strong"\n');
+  });
+
+  it('refuses, writing nothing, when the capability map is absent, unreadable or does not parse', async () => {
+    const absent = bareRepo();
+    absent.files.delete(CAPABILITIES);
+    const none = await validateSubagentProjections(true, absent);
+    expect(none.issues).toEqual([
+      `${CAPABILITIES}: no capability map, so no capability renders a model; ${REFUSING}`,
+    ]);
+    expect(none.written).toEqual([]);
+
+    const unreadable = fakeProjectionRepo(
+      bareRepo().files,
+      new Map(),
+      new Map([[CAPABILITIES, { kind: 'unreadable', cause: 'EIO' }]]),
+    );
+    const unread = await validateSubagentProjections(true, unreadable);
+    expect(unread.issues).toEqual([`${CAPABILITIES}: unreadable (EIO); ${REFUSING}`]);
+    expect(unread.written).toEqual([]);
+    expect(unread.removed).toEqual([]);
+
+    const foreign = fakeProjectionRepo(
+      bareRepo().files,
+      new Map(),
+      new Map([[CAPABILITIES, { kind: 'foreign' }]]),
+    );
+    const notFile = await validateSubagentProjections(true, foreign);
+    expect(notFile.issues).toEqual([
+      `${CAPABILITIES}: not a regular file; the capability map is read only from a regular file; ${REFUSING}`,
+    ]);
+    expect(notFile.written).toEqual([]);
+    expect(notFile.removed).toEqual([]);
+
+    const broken = bareRepo();
+    broken.files.set(CAPABILITIES, '{}');
+    const refused = await validateSubagentProjections(true, broken);
+    expect(refused.issues).toEqual([
+      `${CAPABILITIES}: frontier: Invalid input: expected object, received undefined; ${REFUSING}`,
+    ]);
+    expect(refused.written).toEqual([]);
   });
 
   it('ends a fix run at a refused mutation, reporting it with what was written before it', async () => {

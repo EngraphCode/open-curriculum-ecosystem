@@ -1,6 +1,7 @@
 import { unwrapErr } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
+import type { CapabilityModels } from './capabilities.js';
 import { renderSubagentAdapters } from './render-subagent-adapters.js';
 import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.js';
 
@@ -10,6 +11,14 @@ import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.
  * role from the defaults it does not deviate from, a variant exactly as declared. The shapes
  * here are synthetic; the estate's own files are the live proof.
  */
+
+/** A synthetic capability map; the estate's own is `.agent/sub-agents/capabilities.json`. */
+const CAPABILITIES: CapabilityModels = {
+  frontier: { claude: 'fable', codex: 'gpt-frontier' },
+  strong: { claude: 'opus', codex: 'gpt-strong' },
+  medium: { claude: 'sonnet', codex: 'gpt-medium' },
+  light: { claude: 'haiku', codex: 'gpt-light' },
+};
 
 const ALPHA: RoleDeclaration = {
   kind: 'role',
@@ -169,7 +178,7 @@ const VOTER_UNREAD: RoleDeclaration = {
 const VOTER: RoleDeclaration = { ...VOTER_UNREAD, systemPrompt: VOTER_PROMPT };
 
 function textsOf(declarations: readonly (RoleDeclaration | FanOutDeclaration)[]) {
-  const rendered = renderSubagentAdapters(declarations);
+  const rendered = renderSubagentAdapters(declarations, CAPABILITIES);
   expect(rendered.ok).toBe(true);
   return new Map(rendered.ok ? rendered.value.map((entry) => [entry.path, entry.text]) : []);
 }
@@ -213,6 +222,52 @@ describe('renderSubagentAdapters', () => {
     expect(texts.get('.claude/agents/cricket-high.md')).toBe(CLAUDE_CRICKET_HIGH);
   });
 
+  it("renders a role's capability as each platform's model from the capability map, in the model's place, every other line as without it", () => {
+    const texts = textsOf([{ ...ALPHA, capability: 'strong' }]);
+    expect(texts.get('.claude/agents/alpha.md')).toBe(
+      CLAUDE_ALPHA.replace('permissionMode: plan\n', 'permissionMode: plan\nmodel: opus\n'),
+    );
+    expect(texts.get('.codex/agents/alpha.toml')).toBe(
+      CODEX_ALPHA.replace(
+        'model_reasoning_effort = "high"\n',
+        'model = "gpt-strong"\nmodel_reasoning_effort = "high"\n',
+      ),
+    );
+  });
+
+  it("renders a variant's capability as the model of each adapter it names, and a System prompt role's beside its declared fields", () => {
+    const light: FanOutDeclaration = {
+      kind: 'fan-out',
+      name: 'cricket',
+      variants: [
+        {
+          name: 'cricket-low',
+          platforms: ['claude', 'codex'],
+          description: 'Fast low-effort check.',
+          capability: 'light',
+          claude: { tools: 'Read', effort: 'low' },
+        },
+      ],
+    };
+    const variant = textsOf([light]);
+    expect(variant.get('.claude/agents/cricket-low.md')).toContain(
+      'tools: Read\nmodel: haiku\neffort: low\n',
+    );
+    expect(variant.get('.codex/agents/cricket-low.toml')).toContain('model = "gpt-light"\n');
+    const voter = textsOf([{ ...VOTER, capability: 'frontier' }]);
+    expect(voter.get('.claude/agents/voter.md')).toContain('tools:\nmodel: fable\nmaxTurns: 4\n');
+    expect(voter.get('.codex/agents/voter.toml')).toContain('model = "gpt-frontier"\n');
+  });
+
+  it('refuses a spec naming a capability beside a platform model, which the schema refuses but a declaration built in code can carry, and renders nothing', () => {
+    const both: RoleDeclaration = { ...ALPHA, capability: 'strong', codex: { model: 'gpt-x' } };
+    expect(renderSubagentAdapters([both], CAPABILITIES)).toStrictEqual({
+      ok: false,
+      error:
+        'alpha: codex.model: names a capability, which sets the model on every platform (.agent/sub-agents/capabilities.json), and a platform model; declare one or the other; refusing to render the sub-agent adapters',
+    });
+  });
+
   it('quotes a description as the formatter keeps it: single quotes with the apostrophe doubled when a double quote is present, else double quotes for an apostrophe, else single', () => {
     expect(claudeDescriptionLine('Plain.')).toBe("description: 'Plain.'");
     expect(claudeDescriptionLine('Says "hi".')).toBe(`description: 'Says "hi".'`);
@@ -233,7 +288,7 @@ describe('renderSubagentAdapters', () => {
   });
 
   it('refuses a Claude body naming the System prompt block when the declaration carries no System prompt text', () => {
-    expect(unwrapErr(renderSubagentAdapters([VOTER_UNREAD]))).toMatch(
+    expect(unwrapErr(renderSubagentAdapters([VOTER_UNREAD], CAPABILITIES))).toMatch(
       /^\.claude\/agents\/voter\.md: /u,
     );
   });
@@ -245,7 +300,9 @@ describe('renderSubagentAdapters', () => {
     expect(codex).not.toContain(ALPHA.description);
     expect(texts.get('.claude/agents/alpha.md')).toContain(ALPHA.description);
     const unsafe: RoleDeclaration = { ...ALPHA, codex: { description: 'Says "hi".' } };
-    expect(unwrapErr(renderSubagentAdapters([unsafe]))).toMatch(/^\.codex\/agents\/alpha\.toml: /u);
+    expect(unwrapErr(renderSubagentAdapters([unsafe], CAPABILITIES))).toMatch(
+      /^\.codex\/agents\/alpha\.toml: /u,
+    );
   });
 
   it('renders a System prompt body with a declared tool list exactly as declared: its tools, its deny list and its turn bound, no permission mode filled', () => {
@@ -279,7 +336,7 @@ describe('renderSubagentAdapters', () => {
 
   it("refuses a pointer tail carrying a backtick, which the reader takes for the path's delimiter, before any projection returns", () => {
     const ticked: RoleDeclaration = { ...ALPHA, claude: { pointerTail: ' see `x`.' } };
-    expect(renderSubagentAdapters([ticked])).toStrictEqual({
+    expect(renderSubagentAdapters([ticked], CAPABILITIES)).toStrictEqual({
       ok: false,
       error:
         ".claude/agents/alpha.md: the pointer tail carries a backtick, which the reader takes for the path's delimiter; refusing to render it",
@@ -288,13 +345,13 @@ describe('renderSubagentAdapters', () => {
 
   it('refuses a Codex instructions block a TOML multi-line basic string cannot carry verbatim: a triple quote or a backslash in the note', () => {
     const tripled: RoleDeclaration = { ...ALPHA, codex: { note: 'Ends with """ here.' } };
-    expect(renderSubagentAdapters([tripled])).toStrictEqual({
+    expect(renderSubagentAdapters([tripled], CAPABILITIES)).toStrictEqual({
       ok: false,
       error:
         '.codex/agents/alpha.toml: the instructions prose carries a backslash, a triple quote or a control character the TOML block cannot carry verbatim; refusing to render it',
     });
     const slashed: RoleDeclaration = { ...ALPHA, codex: { pointerTail: String.raw` \ then.` } };
-    expect(renderSubagentAdapters([slashed]).ok).toBe(false);
+    expect(renderSubagentAdapters([slashed], CAPABILITIES).ok).toBe(false);
   });
 
   it('serialises every Claude field value as a YAML scalar: plain where YAML reads it plain, else quoted by the measured rule (a comment marker, a mapping separator, a leading indicator)', () => {
@@ -317,7 +374,7 @@ describe('renderSubagentAdapters', () => {
 
   it('refuses a name two declarations render (a role and a fan-out variant), so --fix never writes one path twice', () => {
     const clash: RoleDeclaration = { ...ALPHA, name: 'cricket-high' };
-    expect(renderSubagentAdapters([CRICKET, clash])).toStrictEqual({
+    expect(renderSubagentAdapters([CRICKET, clash], CAPABILITIES)).toStrictEqual({
       ok: false,
       error:
         'cricket-high: rendered by more than one declaration (a role and a fan-out variant, or two fan-outs); refusing to render the sub-agent adapters',
@@ -336,12 +393,12 @@ describe('renderSubagentAdapters', () => {
 
   it('refuses a Codex description a TOML basic string cannot carry verbatim, naming the adapter, and renders nothing', () => {
     const quoted: RoleDeclaration = { ...ALPHA, description: 'Alpha says "hi".' };
-    expect(renderSubagentAdapters([quoted])).toStrictEqual({
+    expect(renderSubagentAdapters([quoted], CAPABILITIES)).toStrictEqual({
       ok: false,
       error:
         '.codex/agents/alpha.toml: the description carries a character a TOML basic string cannot carry verbatim (a double quote, a backslash or a control character); refusing to render it',
     });
     const escaped: RoleDeclaration = { ...ALPHA, description: String.raw`Alpha \ slash.` };
-    expect(renderSubagentAdapters([escaped]).ok).toBe(false);
+    expect(renderSubagentAdapters([escaped], CAPABILITIES).ok).toBe(false);
   });
 });

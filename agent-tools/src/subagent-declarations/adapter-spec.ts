@@ -9,6 +9,7 @@
  * @packageDocumentation
  */
 
+import type { Capability } from './capabilities.js';
 import type { ClaudeFields } from './claude-fields.js';
 import { canonicalAdapterTitle } from './standard-adapter-body.js';
 import { SUBAGENT_PLATFORMS, type SubagentPlatform } from './declaration-scalars.js';
@@ -51,6 +52,8 @@ export interface AdapterSpec {
   readonly description: string;
   /** Every platform the declaration names; absent on a role means every surface. */
   readonly platforms: readonly SubagentPlatform[];
+  /** The tier whose model each platform's adapter carries; never beside a platform model. */
+  readonly capability: Capability | undefined;
   readonly claude: ClaudeFields | undefined;
   readonly codex: CodexFields | undefined;
   /** A role fills the estate's defaults; a variant renders only what it declares. */
@@ -72,6 +75,7 @@ function variantSpec(template: string, variant: SubagentVariant): AdapterSpec {
     title: variant.title ?? canonicalAdapterTitle(variant.name),
     description: variant.description,
     platforms: platformsOf(variant.platforms),
+    capability: variant.capability,
     claude: variant.claude,
     codex: variant.codex,
     fillDefaults: false,
@@ -90,6 +94,7 @@ export function specsOf(declaration: SubagentDeclaration): readonly AdapterSpec[
       title: canonicalAdapterTitle(declaration.name),
       description: declaration.description,
       platforms: platformsOf(declaration.platforms),
+      capability: declaration.capability,
       claude: declaration.claude,
       codex: declaration.codex,
       fillDefaults: true,

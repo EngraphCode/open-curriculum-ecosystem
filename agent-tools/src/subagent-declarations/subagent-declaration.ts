@@ -24,6 +24,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
+import { capability, CAPABILITIES_PATH, type Capability } from './capabilities.js';
 import { roleClaudeFields, variantClaudeFields, type ClaudeFields } from './claude-fields.js';
 import {
   SUBAGENT_PLATFORMS,
@@ -32,6 +33,7 @@ import {
   prose,
   type SubagentPlatform,
 } from './declaration-scalars.js';
+import { firstZodIssue } from './zod-issue.js';
 
 /**
  * Codex adapter fields; absent means the estate's default. A description here replaces the
@@ -57,6 +59,8 @@ const variantSchema = z
     description: line,
     /** The adapter heading where it is not the name in title case. */
     title: line.optional(),
+    /** The capability tier that sets the model on every platform, in place of a platform model. */
+    capability: capability.optional(),
     claude: variantClaudeFields.optional(),
     codex: codexFields.optional(),
   })
@@ -66,6 +70,8 @@ const roleSchema = z
   .object({
     description: line,
     platforms: z.array(platform).min(1).optional(),
+    /** The capability tier that sets the model on every platform, in place of a platform model. */
+    capability: capability.optional(),
     claude: roleClaudeFields.optional(),
     codex: codexFields.optional(),
   })
@@ -110,6 +116,8 @@ export interface RoleDeclaration {
   readonly description: string;
   /** The platforms carrying an adapter; every platform when absent. */
   readonly platforms?: readonly SubagentPlatform[];
+  /** The capability tier whose model `capabilities.json` gives each platform's adapter. */
+  readonly capability?: Capability;
   readonly claude?: ClaudeFields;
   readonly codex?: CodexFields;
   /**
@@ -146,7 +154,7 @@ export function parseSubagentDeclaration(
     typeof frontmatter === 'object' && frontmatter !== null && 'variants' in frontmatter;
   const parsed = (isFanOut ? fanOutSchema : roleSchema).safeParse(frontmatter);
   if (!parsed.success) {
-    return err(`${name}: ${shapeRefusal(parsed.error)}`);
+    return err(`${name}: ${firstZodIssue(parsed.error, 'invalid declaration')}`);
   }
   const issue = bindingIssue(name, parsed.data);
   if (issue !== undefined) {
@@ -156,14 +164,6 @@ export function parseSubagentDeclaration(
     return ok({ kind: 'fan-out', name, variants: parsed.data.variants });
   }
   return ok({ kind: 'role', name, ...parsed.data });
-}
-
-/** The schema's first issue with its path, so the offending key is findable. */
-function shapeRefusal(error: z.ZodError): string {
-  const issue = error.issues[0];
-  const where = issue?.path.join('.') ?? '';
-  const wherePrefix = where === '' ? '' : `${where}: `;
-  return `${wherePrefix}${issue?.message ?? 'invalid declaration'}`;
 }
 
 /** A variant name declared twice, naming the second by its index; a generator keyed by name could carry only one. */
@@ -181,13 +181,38 @@ function duplicateVariantIssue(
   return undefined;
 }
 
-/** The first binding the parsed shape breaks: a variant off its template or declared twice, a block off its platforms. */
+/** What a capability beside a platform model breaks: the model would have two sources. */
+const CAPABILITY_AND_MODEL = `names a capability, which sets the model on every platform (${CAPABILITIES_PATH}), and a platform model; declare one or the other`;
+
+/** The path of the platform model a declaration naming a capability also declares, if any. */
+export function capabilityModelIssue(
+  where: string,
+  declared: {
+    readonly capability?: Capability;
+    readonly claude?: { readonly model?: string };
+    readonly codex?: { readonly model?: string };
+  },
+): string | undefined {
+  if (declared.capability === undefined) {
+    return undefined;
+  }
+  const block = BLOCKS.find((platform) => declared[platform]?.model !== undefined);
+  return block === undefined ? undefined : `${where}${block}.model: ${CAPABILITY_AND_MODEL}`;
+}
+
+/** The first binding the parsed shape breaks: a variant off its template or declared twice, a block off its platforms, a capability beside a platform model. */
 function bindingIssue(
   name: string,
   data: z.infer<typeof fanOutSchema> | z.infer<typeof roleSchema>,
 ): string | undefined {
   return 'variants' in data
     ? (duplicateVariantIssue(data.variants) ??
-        data.variants.map((variant) => variantIssue(name, variant)).find(Boolean))
-    : platformIssue(data.platforms, data);
+        data.variants
+          .map(
+            (variant, index) =>
+              variantIssue(name, variant) ??
+              capabilityModelIssue(`variants.${String(index)}.`, variant),
+          )
+          .find(Boolean))
+    : (platformIssue(data.platforms, data) ?? capabilityModelIssue('', data));
 }

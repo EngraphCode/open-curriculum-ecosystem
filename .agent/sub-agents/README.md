@@ -51,6 +51,16 @@ codex:
 ---
 ```
 
+A template or a variant may name a `capability` in place of a platform `model`: one of
+`frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
+then carries the model that `.agent/sub-agents/capabilities.json` gives that tier on its
+platform. The file maps every tier on every platform and nothing else; when a platform's
+model for a tier changes, that one entry changes and `pnpm portability:fix` re-renders every
+adapter that names the tier. A declaration names a capability or a platform
+model, never both: the schema refuses a `claude.model` or `codex.model` beside a
+`capability`, naming the model. A declaration with no `capability` renders exactly as its
+other fields say.
+
 A template whose Claude adapter must not spend turns reading its template (a workflow stage
 dispatched with its full task, such as the corpus-analysis stages) declares
 `claude.body: system-prompt`: the Claude adapter's body is then the template's System prompt
@@ -96,6 +106,19 @@ triggers and paths), carry the invocation policy:
   (the `cricket-judgement-low`, `-medium` and `-high` variants), `cricket-procedure`
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
+- The coordination roles, the same in every instance: `coordinator` (the Director of
+  `.agent/practice-core/practice-roles.md`, run as the main session with `claude --agent coordinator`, its tool list granting no tool that
+  edits a file, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it starts (a delivery lead may start all but the planner), each only with a brief, for one
+  job, and none able to start an agent: `implementer` (volume work, commits, pushes and pull
+  requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
+  building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
+  (a premise, work, direction or conformance review, in either stance). Each names a
+  `capability` tier: the adjudicator's and the reviewer's are `frontier`, the others' `strong`.
+  On Codex, where the coordinator is not rendered, the main session that starts a delegate gives
+  it the brief, and a subagent runs in its parent session's sandbox and approval settings
+  (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read
+  2026-12-19): the main session is started workspace-write for `implementer`, `planner` and
+  `builder` to write.
 - This host's own (OCE): the domain specialists `clerk-expert`, `elasticsearch-expert`,
   `mcp-expert`, `sentry-expert` and `ground-truth-designer`; the four lenses render as the
   `variants` of `architecture-expert.md`'s declaration (`architecture-expert-barney`, `-betty`,
@@ -109,7 +132,11 @@ Each template is an agent definition, and instantiates exactly one role of
 contract, and the template adds only its domain, prompt, tools and model. This list is this
 host's register of which role each instantiates:
 
-- **Reviewer**, one judgement on its caller's work, in review or before action: every
+- **Director**: `coordinator`.
+- **Planner**: `planner`.
+- **Implementer**: `implementer`, and `builder` as its builder variant.
+- **Reviewer**, one judgement on its caller's work, in review or before action: `reviewer`,
+  and `adjudicator` as its adjudicator variant; every
   general reviewer and domain specialist of the Roster (`accessibility-expert`,
   `architecture-expert` and its four variants, `assumptions-expert`, `clerk-expert`,
   `code-expert`, `config-expert`, `design-system-expert`, `docs-adr-expert`,
@@ -121,8 +148,8 @@ host's register of which role each instantiates:
 - **Runner**, one closed card exactly: the corpus-analysis stages `corpus-mapper` and
   `corpus-reducer`.
 
-No template here instantiates the Director, planner, delivery lead, Implementer or intake: a
-seat in those roles is a session, or a subagent started with a brief.
+No template here instantiates the delivery lead or intake: a seat in those roles is a session,
+or a subagent started with a brief.
 
 ## Dependency Rules
 
@@ -147,5 +174,6 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
+- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list names no tool that edits a file and grants Bash only in its narrow form (the agent-tools CLI and the clock), and no delegate role can start an agent (`Agent` and `Workflow` disallowed).
 - [ ] A template whose Claude adapter must not read it declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Components remain leaf nodes and templates remain the composition layer.
