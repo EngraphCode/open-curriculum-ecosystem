@@ -4,6 +4,20 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-20 — perspectives as components; the reviewer on `strong`
+
+- **The change.** `practice-roles.md` §Checks defines a perspective (a question, a standpoint, what
+  the reader is given and withheld, and the faults it is aimed at), written once as a component the
+  reviewer binds when a brief names it, and makes every review read from at least three: the right
+  impact, built well, and the goal. The Reviewer's tier is `strong`, or `frontier` where a brief
+  starts it there, with the adjudicator on `frontier` where available; the Director's and the
+  planner's checks run at the Reviewer's tier.
+- **Why.** The owner's direction of 2026-12-20: "Make Opus the default reviewer. Make perspectives
+  a component in the reviewer." Readers given the same brief had shared its frame and missed
+  framing faults that readers given another brief caught.
+- **What a receiving repository does:** write its perspectives as components its reviewer binds,
+  and map its reviewer to its `strong` tier.
+
 ## [open-curriculum-ecosystem] 2026-12-20 — the roles, defined in one Core file
 
 - **The change.** `practice-roles.md` joins the Core package. It defines every role once: owner,

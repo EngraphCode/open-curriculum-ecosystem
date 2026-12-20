@@ -13,6 +13,7 @@ This directory uses a three-layer structure to keep prompts simple, DRY, and mai
 - `components/principles/` - shared principles and guardrails.
 - `components/architecture/` - shared architecture-team guidance: the four lenses and the host's roster (`reviewer-team.md`).
 - `components/personas/` - the four architecture lenses (Barney, Betty, Fred, Wilma), each a leaf component a reviewer binds.
+- `components/perspectives/` - the perspectives of a review (impact, built, goal, user, maintainer, adversary), each a leaf component the `reviewer` binds when its brief names it.
 - `components/behaviours/` - shared execution and review behaviour guidance.
   - includes `subagent-identity.md`, which templates must include so each sub-agent declares name, purpose, and a short purpose summary.
 
@@ -113,7 +114,8 @@ triggers and paths), carry the invocation policy:
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
   (a premise, work, direction or conformance review, in either stance). Each names a
-  `capability` tier: the adjudicator's and the reviewer's are `frontier`, the others' `strong`.
+  `capability` tier: the adjudicator's is `frontier`, the others' `strong`, the reviewer's by the
+  owner's word of 2026-12-20, and a brief may start a reviewer on `frontier`.
   On Codex the coordinator is built too, and holds every limit in prose, since Codex enforces
   none of them; there the session that starts a delegate gives it the brief, and a subagent runs in its parent session's sandbox and approval
   settings (Codex's subagents page, <https://learn.chatgpt.com/docs/agent-configuration/subagents>, read

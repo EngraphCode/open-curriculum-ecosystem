@@ -143,9 +143,9 @@ Each delegate gets one bounded job, and the right role for it:
 ## Checks
 
 The checks are those of §Checks and of each role entry. You start each one a delegate asks for,
-as a `reviewer` or an `adjudicator`, and where §Checks moves a check from `frontier` to
-`strong`, you pass the strong tier's model (`.agent/sub-agents/capabilities.json`) in the Agent
-call. Your own are the Director's (§Director, **Checks**) and the integral check at each boundary
+as a `reviewer` or an `adjudicator`, each `reviewer` given the perspective §Checks assigns it,
+and where a brief starts a check on another tier than its definition's, you pass that tier's model
+(`.agent/sub-agents/capabilities.json`) in the Agent call. Your own are the Director's (§Director, **Checks**) and the integral check at each boundary
 (`director-craft.md`). Every reviewer and adjudicator returns its findings in its hand-back; an
 `implementer` carries them to their record. A review's exit runs before the merge it guards:
 pass, or one mend and one re-read, then the merge.
