@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-20 — who starts the checks of a seat's own work
+
+- **The change.** `roles.md` §Checks says who starts the checks of a seat's own work: a Planner
+  or Implementer run as a session starts the specialist reviewers its host's roster names and the
+  conscience check; the checks its role's **Checks** names are started by its starter; a seat run
+  as a subagent starts none; a workflow a session runs starts its own stages. The Reviewer's and the Runner's **Started by**, and the
+  Planner's and the Implementer's **Starts**, cite it.
+- **Why.** The roles said only the Director or a delivery lead starts a reviewer or a runner,
+  while the roster has the seat that made a change start its reviewers, and workflows start their
+  stages. The text now states the practice, which keeps §Terms, Depth: only a session starts.
+- **What a receiving repo does.** Adopt the text; where its roster or workflows start reviews or
+  stages differently, align them with §Checks.
+
 ## [open-curriculum-ecosystem] 2026-12-20 — the roles move beside the agent definitions
 
 - **The change.** `practice-roles.md` moves out of this folder to `.agent/sub-agents/roles.md`,

@@ -108,7 +108,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Owns**: a strategic plan, and the first cut of a delivery plan.
 - **Does not**: run the work it plans.
 - **Started by**: the Director.
-- **Starts**: none.
+- **Starts**: run as a session, the specialist and conscience checks of its own work (§Checks); run
+  as a subagent, none.
 - **Checks**: before a plan goes to the owner, a premise review, a work review and a direction
   review that sets the plan beside other shapes it could take, all in the challenge stance.
 - **Hands back**: the plan, with its checks' verdicts dispositioned, to the Director.
@@ -143,7 +144,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Does not**: choose its scope, or judge its own work. Finding its job overlapping a live
   peer's, or itself editing in a shared checkout, it stops and asks its starter before a commit.
 - **Started by**: the Director or a delivery lead.
-- **Starts**: none.
+- **Starts**: run as a session, the specialist and conscience checks of its own work (§Checks); run
+  as a subagent, none.
 - **Checks**: after it reads its work plan and before it writes anything, a premise review of its
   reading: the cheapest place to correct a misconception (the owner, 2026-12-19).
 - **Hands back**: compressed verdicts in the normal records (its thread record, its pull request),
@@ -161,7 +163,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Owns**: one job card, which leaves no room for interpretation. Cards that write are given
   files no other card writes.
 - **Does not**: decide anything.
-- **Started by**: the Director or a delivery lead.
+- **Started by**: the Director or a delivery lead; a workflow's stage by the session that runs the
+  workflow (§Checks).
 - **Starts**: none.
 - **Checks**: none of its reading: the caller inspects its evidence, and a card that needs
   interpreting is a fault of the card, mended there.
@@ -176,7 +179,9 @@ Every role is written with the fields below, in this order, so that roles compar
   line anchors. A review job stays the review of its object: a fleet, a record or a report made on
   the way is a means, never the deliverable.
 - **Does not**: mix two checks in one review, or edit what it reviews.
-- **Started by**: the Director or a delivery lead.
+- **Started by**: the Director or a delivery lead; a specialist or conscience check also by a
+  Planner or Implementer run as a session, on its own work, and a workflow's stage by the session
+  that runs it (§Checks).
 - **Starts**: none.
 - **Checks**: none of its own: it is the check.
 - **Hands back**: a verdict. A ruling with reach beyond its job is shaped as the defect-class name,
@@ -227,6 +232,14 @@ advance, sets how many readers a set has by the impact of the work and the tier 
 weaker the tier, the more readers; an added reader takes a perspective not yet in the set while one
 is left. Where a host keeps no table, a set has those three. A premise review of a seat's reading or
 say-back is one `goal` reader. A seat that needs a check it cannot start asks its starter.
+
+**Specialist and conscience checks of a seat's own work.** A Planner or Implementer run as a session
+starts, on its own work, the specialist reviewers its host's roster names for what it changed, in
+the order the roster gives, and the conscience check (`cricket`) at the boundaries that skill names;
+each is a Reviewer seat. The checks its role's **Checks** names are started by its starter, and a
+seat run as a subagent starts none (§Terms, Depth). A session may run a workflow that starts its
+own stages, each a runner or a reviewer that starts none; that is no further level of depth, and
+the session answers for what they return.
 
 ## Routing
 

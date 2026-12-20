@@ -70,7 +70,10 @@ Practice change.
 ### Start an Agent for a Job
 
 1. Name the job, then the role whose **For** fits it in `roles.md`. Check that role's
-   **Started by**, and §Routing, allow you to start it.
+   **Started by** and §Routing allow you to start it; for a specialist or conscience check of
+   your own work, §Checks. The delegate templates (`implementer`, `planner`, `builder`) are for
+   seats run as subagents and withhold the tools that start an agent; a Planner or Implementer run
+   as a session is started from its brief alone.
 2. Find that role's definition in the register. For a judgement in one domain, choose the
    domain specialist the roster names for it; for a general review, the `reviewer` with a
    perspective. A role with no definition is started as a session or subagent with its brief
