@@ -4,9 +4,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   workspaceDepDistIsStale,
+  type WorkspaceDepBuild,
   type WorkspaceDepDirEntry,
   type WorkspaceDepFsIo,
-} from './bootstrap-helpers.js';
+} from './bootstrap-staleness.js';
 
 /**
  * Describes the bootstrap's rebuild decision. `buildWorkspaceDep` must rebuild a
@@ -31,6 +32,12 @@ const DIST_DTS = path.join(DEP_DIR, 'dist', 'index.d.ts');
 const SRC_INDEX = path.join(SRC_DIR, 'index.ts');
 const SRC_NESTED = path.join(NESTED_DIR, 'unwrapping.ts');
 
+const build = (
+  depDir: string,
+  distArtifacts: readonly string[],
+  upstreamInputs: readonly string[] = [],
+): WorkspaceDepBuild => ({ depDir, distArtifacts, upstreamInputs });
+
 const file = (name: string): WorkspaceDepDirEntry => ({ name, isDirectory: false });
 const dir = (name: string): WorkspaceDepDirEntry => ({ name, isDirectory: true });
 
@@ -54,7 +61,7 @@ function fakeIo(tree: FakeTree): WorkspaceDepFsIo {
 /** A flat dep tree: both dist artifacts and one top-level `src/index.ts`, at the given mtimes. */
 function flatTree(distJsMs: number, distDtsMs: number, srcMs: number): FakeTree {
   return {
-    fileMtimes: { [DIST_JS]: distJsMs, [DIST_DTS]: distDtsMs, [SRC_INDEX]: srcMs },
+    fileMtimes: { [DIST_JS]: distJsMs, [DIST_DTS]: distDtsMs, [SRC_DIR]: 1, [SRC_INDEX]: srcMs },
     dirEntries: { [SRC_DIR]: [file('index.ts')] },
   };
 }
@@ -66,31 +73,31 @@ describe('workspaceDepDistIsStale', () => {
       dirEntries: { [SRC_DIR]: [file('index.ts')] },
     });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(true);
+    expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(true);
   });
 
   it('is not stale when both dist artifacts are newer than every source, so a warm checkout skips', () => {
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, fakeIo(flatTree(200, 200, 100)))).toBe(
-      false,
-    );
+    expect(
+      workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), fakeIo(flatTree(200, 200, 100))),
+    ).toBe(false);
   });
 
   it('is stale when a source file is newer than the built dist (the MCP-472 warm-pull bug)', () => {
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, fakeIo(flatTree(100, 100, 200)))).toBe(
-      true,
-    );
+    expect(
+      workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), fakeIo(flatTree(100, 100, 200))),
+    ).toBe(true);
   });
 
   it('treats an equal mtime as current, so an untouched warm checkout skips', () => {
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, fakeIo(flatTree(150, 150, 150)))).toBe(
-      false,
-    );
+    expect(
+      workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), fakeIo(flatTree(150, 150, 150))),
+    ).toBe(false);
   });
 
   it('rebuilds when any one dist artifact is older than source, even if another is newer', () => {
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, fakeIo(flatTree(300, 100, 150)))).toBe(
-      true,
-    );
+    expect(
+      workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), fakeIo(flatTree(300, 100, 150))),
+    ).toBe(true);
   });
 
   it('recurses into nested src subdirectories to find the newest source', () => {
@@ -102,22 +109,22 @@ describe('workspaceDepDistIsStale', () => {
       },
     });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(true);
+    expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(true);
   });
 
   it('is not stale when src has no files even though dist is present', () => {
     const io = fakeIo({
-      fileMtimes: { [DIST_JS]: 150, [DIST_DTS]: 150 },
+      fileMtimes: { [DIST_JS]: 150, [DIST_DTS]: 150, [SRC_DIR]: 100 },
       dirEntries: { [SRC_DIR]: [] },
     });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
+    expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(false);
   });
 
   it('is not stale when the src directory is absent entirely', () => {
     const io = fakeIo({ fileMtimes: { [DIST_JS]: 150, [DIST_DTS]: 150 }, dirEntries: {} });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
+    expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(false);
   });
 
   it('ignores a listed source file that has since vanished rather than treating it as newest', () => {
@@ -128,10 +135,10 @@ describe('workspaceDepDistIsStale', () => {
       dirEntries: { [SRC_DIR]: [file('index.ts'), file('vanished.ts')] },
     });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
+    expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(false);
   });
 
-  it.each(['package.json', 'tsup.config.ts', 'tsconfig.build.json'])(
+  it.each(['package.json', 'tsconfig.json', 'tsconfig.build.json', 'tsup.config.ts'])(
     'is stale when only %s changed (the warm-pull build-config case)',
     (input) => {
       const io = fakeIo({
@@ -144,9 +151,52 @@ describe('workspaceDepDistIsStale', () => {
         dirEntries: { [SRC_DIR]: [file('index.ts')] },
       });
 
-      expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(true);
+      expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(true);
     },
   );
+
+  it.each([
+    { where: 'src', changedDir: SRC_DIR },
+    { where: 'a folder under src', changedDir: NESTED_DIR },
+  ])('is stale when a source file was deleted from $where since the build', ({ changedDir }) => {
+    const io = fakeIo({
+      fileMtimes: {
+        [DIST_JS]: 150,
+        [DIST_DTS]: 150,
+        [SRC_DIR]: 100,
+        [NESTED_DIR]: 100,
+        [SRC_INDEX]: 100,
+        [changedDir]: 200,
+      },
+      dirEntries: { [SRC_DIR]: [file('index.ts'), dir('nested')], [NESTED_DIR]: [] },
+    });
+
+    expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(true);
+  });
+
+  it.each([
+    { upstreamMs: 200, isStale: true },
+    { upstreamMs: 100, isStale: false },
+  ])(
+    'reads an upstream input, such as a dependency rebuilt in the same install: $upstreamMs',
+    ({ upstreamMs, isStale }) => {
+      const upstream = '/repo/packages/core/workspace-config/dist/tsup.config.base.js';
+      const io = fakeIo({
+        fileMtimes: { ...flatTree(150, 150, 100).fileMtimes, [upstream]: upstreamMs },
+        dirEntries: flatTree(150, 150, 100).dirEntries,
+      });
+
+      expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS, [upstream]), io)).toBe(isStale);
+    },
+  );
+
+  it('passes over an upstream input that is absent', () => {
+    const io = fakeIo(flatTree(150, 150, 100));
+
+    expect(
+      workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS, ['/repo/tsconfig.base.json']), io),
+    ).toBe(false);
+  });
 
   it('skips when the build-config inputs are older than the built dist', () => {
     const io = fakeIo({
@@ -155,13 +205,14 @@ describe('workspaceDepDistIsStale', () => {
         [DIST_DTS]: 150,
         [SRC_INDEX]: 100,
         [path.join(DEP_DIR, 'package.json')]: 95,
+        [path.join(DEP_DIR, 'tsconfig.json')]: 85,
         [path.join(DEP_DIR, 'tsup.config.ts')]: 90,
         [path.join(DEP_DIR, 'tsconfig.build.json')]: 80,
       },
       dirEntries: { [SRC_DIR]: [file('index.ts')] },
     });
 
-    expect(workspaceDepDistIsStale(DEP_DIR, LEAF_ARTIFACTS, io)).toBe(false);
+    expect(workspaceDepDistIsStale(build(DEP_DIR, LEAF_ARTIFACTS), io)).toBe(false);
   });
 
   it('witnesses the dep’s own artifact names, so a no-barrel config package skips when warm', () => {
@@ -180,7 +231,7 @@ describe('workspaceDepDistIsStale', () => {
       dirEntries: { [configSrcDir]: [file('tsup.config.base.ts')] },
     });
 
-    expect(workspaceDepDistIsStale(configDepDir, configArtifacts, io)).toBe(false);
-    expect(workspaceDepDistIsStale(configDepDir, LEAF_ARTIFACTS, io)).toBe(true);
+    expect(workspaceDepDistIsStale(build(configDepDir, configArtifacts), io)).toBe(false);
+    expect(workspaceDepDistIsStale(build(configDepDir, LEAF_ARTIFACTS), io)).toBe(true);
   });
 });
