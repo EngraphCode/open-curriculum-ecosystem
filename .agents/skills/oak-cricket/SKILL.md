@@ -67,8 +67,8 @@ Do not call Cricket when:
 - the redirection is already known and actionable — act on it;
 - the supplied frame is identical to one already adjudicated — recover the prior result instead
   of re-asking;
-- a one-shot reviewer is considering recursively reviewing itself. A long-running, multi-phase
-  subagent uses a focused duo only when its brief explicitly arms that separate convention.
+- a one-shot reviewer is considering recursively reviewing itself. A subagent starts no agent
+  (`.agent/sub-agents/roles.md` §Terms, Depth): one that needs a panel asks its starter.
 
 ## Stable roles and platform panels
 
