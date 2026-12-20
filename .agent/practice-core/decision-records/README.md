@@ -43,8 +43,7 @@ ground. Over time, stable PDRs are expected to integrate into the
 Core as refinements to the plasmid trinity (`practice.md`,
 `practice-lineage.md`, `practice-bootstrap.md`) where their
 substance naturally belongs. A PDR that graduates in this way
-should be marked `Superseded by <Core section>` and retained as
-historical provenance.
+should be marked `Superseded by <Core section>`.
 
 Until that integration path is routinely travelled, the PDR
 directory exists as an explicit, visible surface for Practice
@@ -59,7 +58,9 @@ PDR-NNN-kebab-case-title.md
 ```
 
 Numbers are not reused. Superseded PDRs stay in place with a
-`Superseded by` header; they are not deleted. A PDR that withdraws one
+`Superseded by` header; they are not deleted. A superseded record holds
+its header, its dates and a pointer to where its subject now lives; git
+holds its earlier text. A PDR that withdraws one
 clause of an earlier PDR amends that PDR in the same change: a dated pointer
 at each section that granted the clause, its index row and the changelog. One
 record withdrew another's permission without amending it, the two then
@@ -251,7 +252,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-114](PDR-114-knowledge-surfaces-are-curated-suggestions-not-control-flow.md) | Knowledge Surfaces Are Curated Suggestions to a Judging Agent, Not Control-Flow | Accepted |
 | [PDR-115](PDR-115-naming-openly-licensed-external-sources.md) | Name Openly-Licensed External Sources Plainly; Keep Proprietary Sources Private | Accepted |
 | [PDR-116](PDR-116-falsifiable-judgment-gate.md) | Falsifiable-Judgment Gate — Anchor a Judgment to Its Source, Not to Taste | Accepted |
-| [PDR-117](PDR-117-director-and-implementer-roles.md) | Director and Implementer Roles (the Two First-Class Seats of the Many-Agent Model) | Proposed |
+| [PDR-117](PDR-117-director-and-implementer-roles.md) | Director and Implementer Roles | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-118](PDR-118-agent-work-state-model.md) | Agent Work-State Model | Accepted |
 | [PDR-119](PDR-119-agent-memory-as-an-event-graph-with-renderers.md) | Agent Memory as an Event Graph with Renderers | Proposed |
 | [PDR-120](PDR-120-runbooks-are-a-content-kind-not-a-surface.md) | Runbooks Are a Content Kind, Delivered Through Existing Surfaces | Accepted |
@@ -278,3 +279,4 @@ Practice-Core concept ↔ ADR map):
 | [PDR-141](PDR-141-operator-profile-in-the-home-directory.md) | The Operator Profile Lives in the Home Directory — the Practice's First Surface Outside a Repository | Accepted (amended 2026-09-14, 2026-09-17, 2026-09-23) |
 | [PDR-142](PDR-142-the-best-of-each-practice.md) | The Best of Each Practice — How the Practice's Instances Are Aligned, Judged and Pruned | Accepted (amended 2026-09-23, 2026-09-25, 2026-10-04) |
 | [PDR-143](PDR-143-the-practice-as-a-standalone-entity.md) | The Practice as a Standalone Entity — What Is Extracted, What Is Installed, and How It Keeps Learning | Accepted (ratified 2026-10-04; amended 2026-10-02, 2026-10-04) |
+| [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) | The Practice's Roles Are Defined in One Place | Accepted |

@@ -156,7 +156,8 @@ The contract is **the set of surfaces and their roles**, not a file
 count. Each surface travels as part of the Core. Receiving repos
 hydrate the entire package. The package may grow by explicit decision
 (future PDR) when the Practice requires a new first-class surface;
-it does not grow by accretion.
+it does not grow by accretion. PDR-144 (2026-12-20) added the roles
+file, `practice-roles.md`.
 
 ### `decision-records/`
 

@@ -4,6 +4,21 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-20 — the roles, defined in one Core file
+
+- **The change.** `practice-roles.md` joins the Core package. It defines every role once: owner,
+  Director (also called the coordinator), planner, delivery lead, Implementer and builder,
+  runner, reviewer and adjudicator, and intake, each with what it is for, owns, does not do,
+  starts, checks and hands back, and its capability tier; with the routing contract, the
+  Director's craft, the Director handoff and lanes. PDR-144 records the decision and supersedes
+  PDR-117. `index.md`, `README.md`, `practice.md`, `practice-lineage.md`,
+  `practice-verification.md`, `practice-bootstrap.md` and PDR-007 name the file; PDR-064,
+  PDR-121 and PDR-127 point to it.
+- **Why.** The owner's direction of 2026-12-20: one source of truth for the roles, in the
+  Practice.
+- **What a receiving repository does:** take the file with the package, and have its agent
+  definitions, skills and rules cite it for any role they concern.
+
 ## [oak-open-curriculum-ecosystem] 2026-12-08 — one session-entry skill, `start-right`
 
 - **The change.** The reference instance joined `start-right-team`, `start-right-thorough`
