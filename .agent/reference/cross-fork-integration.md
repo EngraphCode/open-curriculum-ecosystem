@@ -352,11 +352,10 @@ worktree as the working directory (the entry point exactly as it runs;
 branch by name, the bot identity over a file-backed token that is never in
 argv, hooks running, no force flag; a rejected non-fast-forward is answered by
 merging, never by overwriting. It never touches branch tracking (its git argv
-is `push <remote> <commit>^{commit}:refs/heads/<branch>`): a lane branch cut with `-b <name>
-origin/<fork-default>` keeps tracking the default, so `git status -sb` reads
-ahead/behind against the DEFAULT, never the pushed branch, and a branch cut
-without tracking shows none — either way the closeout's `git branch
---set-upstream-to=origin/<fork-default>` precedes `git branch -d`.
+is `push <remote> <commit>^{commit}:refs/heads/<branch>`): a lane branch cut with
+`--no-track` (no branch but the default tracks the default, `worktree-hygiene` §0) shows
+no upstream in `git status -sb`, and the closeout retires it with `merge-bot retire
+--branch <name>`, which proves its tip an ancestor of the default with no upstream set.
 A fresh worktree needs its workspaces built before the pre-push gates pass
 (the standards ESLint plugin's `dist/` for lint; the agent-tools `dist/` for
 the CLI itself). Undraft; declare the review tally at open (pr-lifecycle

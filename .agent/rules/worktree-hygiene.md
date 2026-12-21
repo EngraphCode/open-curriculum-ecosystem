@@ -51,7 +51,16 @@ or handing off a worktree; or auditing the worktree estate for hygiene.
 ### 0. Every worktree lives at `.claude/worktrees/<lane>`
 
 Owner ruling 2026-09-30: lanes are cut nested in the checkout,
-`git worktree add .claude/worktrees/<lane> -b <branch> origin/<base>`.
+`git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>`.
+
+**No branch but the default branch has the default branch as its upstream** (owner,
+2026-12-21: "No branch should ever track main other than main"). Every branch, a lane or
+not, cut from a remote-tracking ref is cut with `--no-track` (`git switch --no-track -c
+<branch> origin/<base>`, `git worktree add --no-track … -b <branch> origin/<base>`), so it
+has no upstream until its own first push (`git push -u origin <branch>`) sets one. A branch
+that tracks the default lets a plain `git push` or `git pull` on it act on the default. A
+branch found tracking the default is mended with `git branch --unset-upstream <branch>`.
+
 `.gitignore` ignores the directory's contents (its placeholder `.gitignore` is the one
 tracked file), the platform's own `.git/info/exclude` ignores it, and every root check
 tool either reads the git index or carries the exclusion; `worktree-residency` lists
