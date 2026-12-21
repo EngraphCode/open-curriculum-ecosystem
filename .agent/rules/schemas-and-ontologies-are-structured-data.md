@@ -24,7 +24,7 @@ description: "Defining a closed vocabulary, a set of entities and relations, or 
 2. Prose may explain the definition. It links to the data file and is never the definition.
 3. Where one definition uses another's terms, it references them by identifier and does not
    restate them.
-4. A definition met as prose is brought to data as a step of the order of work, and is never left
+4. A definition met as prose is brought to data as a step of a plan, and is never left
    as prose.
 
 ## Failure Mode Prevented

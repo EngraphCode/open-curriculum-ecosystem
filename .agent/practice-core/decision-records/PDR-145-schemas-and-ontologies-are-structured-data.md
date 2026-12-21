@@ -4,7 +4,9 @@ pdr_kind: governance
 
 # PDR-145: Schemas and Ontologies Are Structured Data
 
-**Status**: Accepted (owner-directed, 2026-12-21; amended 2026-12-21)
+**Status**: Accepted (owner-directed, 2026-12-21); amended 2026-12-21: clause 3 binds a
+repository whether or not the Practice is installed there, and a definition held as prose is
+brought to data as a step of a plan.
 **Date**: 2026-12-21
 **Related**:
 [PDR-038](PDR-038-stated-principles-require-structural-enforcement.md)
@@ -65,7 +67,7 @@ ontology, both of which must live in the Practice folders."
   first, and the prose that explains it links to that file.
 - A reviewer meeting a closed vocabulary, an entity set or a record shape stated only in prose
   treats it as a finding against this record. A definition already held as prose is brought to
-  data as a step of the order of work, and is never left as prose.
+  data as a step of a plan, and is never left as prose.
 - Costs: a data file and its validation are authored where a paragraph would once have served.
 
 ## Falsifiability
