@@ -80,7 +80,7 @@ inherited as "a lesson" and the act as "placement".
 What was observed (script counts, from the files named):
 
 - **The lesson's kind does not predict its home.** In `local-state-lessons.json` the 18 lessons
-  of kind `pattern` name homes of 10 different kinds (rules, patterns, ADRs, governance pages,
+  of kind `pattern` name homes of 9 different kinds (rules, patterns, ADRs, governance pages,
   operations pages, reference pages, reports, code, a PDR) or none. The 27 lessons' 29 home paths
   span 12 kinds of home. 9 lessons name no home at all.
 - **Most knowledge extends a home that exists.** 18 of the 27 are `partial`: a careful reader

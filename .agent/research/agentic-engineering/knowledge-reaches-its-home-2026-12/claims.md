@@ -6,7 +6,7 @@ relied on. Each pair is a claim the sketch or its research pages make about this
 `58de9c2e6`, and the passage or command it rests on. Claims about the earlier checkout's private
 material are paired where that material is kept, not here.
 
-1. **Claim**: the 18 lessons of kind `pattern` in the lessons file name homes of 10 different
+1. **Claim**: the 18 lessons of kind `pattern` in the lessons file name homes of 9 different
    kinds, or none; the 27 lessons' 29 home paths span 12 kinds; 18 are `partial` and 9 `unhomed`.
    **Rests on**: `.agent/memory/operational/local-state-lessons.json`, its `kind` and
    `home_today` fields, with each path's kind taken from its leading directory (rules, skills,

@@ -2243,7 +2243,7 @@ From a planner sub-agent that framed the question behind the strategic sketch
 - **Expected**: an ontology of knowledge kinds, each linked to a kind of home, would answer "where
   does this go?" by lookup.
 - **Actual**: in `.agent/memory/operational/local-state-lessons.json` the 18 lessons of kind
-  `pattern` name homes of 10 different kinds, or none. Kind decides the form of a home (a
+  `pattern` name homes of 9 different kinds, or none. Kind decides the form of a home (a
   constraint, a procedure step, a fact, a rationale), not which home.
 - **Why expectation failed**: two lessons of one kind are read at different moments, and the home
   that matters is the one read at that moment, as `graduate`'s Conservation Invariant says.

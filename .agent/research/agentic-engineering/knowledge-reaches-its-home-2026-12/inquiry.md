@@ -71,7 +71,7 @@ reading of a sample, as marked.
 
 | # | Evidence | Kind | Bears on |
 | --- | --- | --- | --- |
-| E1 | 18 `pattern` lessons name 10 kinds of home or none; 27 lessons' 29 paths span 12 kinds | count | Kind alone does not place (against the plain ontology-of-kinds form of F1) |
+| E1 | 18 `pattern` lessons name 9 kinds of home or none; 27 lessons' 29 paths span 12 kinds | count | Kind alone does not place (against the plain ontology-of-kinds form of F1) |
 | E2 | 18 of 27 lessons are `partial` | count | Most placement extends an existing home: the instance, not the kind, is the question |
 | E3 | 183 of 283 candidates mention neither a home id nor a home-kind word | count | The passages do not carry their home; the writer must add it or a reader must infer it |
 | E4 | Of 35 gists read (one in eight), nearly all name a tool, command, ceremony or seat situation | sample reading | The moment is present to be typed (for F1, F2) |
