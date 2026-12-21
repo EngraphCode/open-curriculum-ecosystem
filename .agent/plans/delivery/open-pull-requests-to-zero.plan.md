@@ -64,8 +64,8 @@ slot word, the cures pushed once through `merge-bot push`, the settle read throu
 and `merge-bot merge` by merge commit; for a close, the bot closes it and the branch retires.
 Then the command: `merge-bot pull-request <verb>`, a closed verb set, each write made as the bot
 under a token minted for that invocation: `open` (a DRAFT pull request into the default branch,
-refusing a branch the remote does not hold, an open pull request already on that head, or an open
-count at the stated `--wip-limit`), `comment`, `reply`, `resolve`, `ready`, `close` and
+refusing a branch the remote does not hold or an open pull request already on that head, and
+printing the open count), `comment`, `reply`, `resolve`, `ready`, `close` and
 `dispatch-workflow` (the carrier replacement's runs). The set widened from `open` alone when the
 drain's first thread showed that every bot write except push, merge and retire was unreachable from
 a worktree seat: the guard refuses `gh` with a runtime token. Why this produces the outcome: the door

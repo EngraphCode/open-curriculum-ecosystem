@@ -934,7 +934,7 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **A ruleset that follows the default branch moves when the default changes.** Retarget it to
   the old branch by name before switching the default, or a rule that requires a pull request
   lands on the new default and blocks a mirror's fast-forward (2026-11-18).
-- **The merge tool's `--wip-limit` counts the clone's own lanes**: open pull requests by the
+- **The merge tool's open counts the clone's own lanes and refuses on no count**: open pull requests by the
   authors the clone states in `laneAuthors`, or by default git's `user.name` and the clone's
   own bot. A login is compared as GitHub reports it, so an app's carries `[bot]`; the open
   prints the count it found, and a zero where work is open means a login that matches nothing

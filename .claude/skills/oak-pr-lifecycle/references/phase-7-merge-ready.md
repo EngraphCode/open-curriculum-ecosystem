@@ -326,15 +326,16 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   repository where other people and their bots hold open pull requests, the
   limit counts the seat's own (the owner's words: "Count only my own"); those
   pull requests are not the team's to take on. The merge tool counts the same
-  way: `--wip-limit` is read against the open pull requests of the authors
-  the clone counts as its own (`laneAuthors` in its merge-bot config, or by
-  default git's `user.name` and the clone's own bot), so a seat passes the
-  limit itself and never a number chosen to get past other people's work. A
+  way and gates nothing: the done line of `merge-bot pull-request open`
+  prints the open pull requests of the authors the clone counts as its own
+  (`laneAuthors` in its merge-bot config, or by default git's `user.name`
+  and the clone's own bot), and the pull request opens whatever that count
+  is. A
   merge wait, or a wait for the owner, is the time for closing work: ledger
   rows, branch retirement, records, and local commits for the next change.
-  Nothing new reaches the forge in a merge wait; a pull request held at its
+  No new work starts in a merge wait; a pull request held at its
   door for the owner's reading is the one case below where the next lane
-  opens beside it. The limit gates the start of work and never the opening
+  starts beside it. The limit gates the start of work and never the opening
   of a pull request for work already done (owner, 2026-12-21): "it's not PRs
   that should be gated, it is work, the work is already done, the only thing
   failing to raise a PR achieves is putting that work at risk. The lesson
@@ -343,7 +344,7 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   - No new work starts while the count is at the limit or over it, other
     than a repository's one coordination PR. The count is read before the
     lane is cut, and done work gets its pull request whatever the count. The
-    reservation comes first: the opener posts
+    reservation comes first: the seat about to start work posts
     "WIP slot reserved: <owner>/<name> <branch>" on its repository's
     coordination stream, then reads the count first-hand from the forge for
     every repository (`gh pr list --repo <owner>/<name> --state open --limit
@@ -358,14 +359,14 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     seat has work open means the logins match nobody; check each against a
     pull request known to be open before trusting that zero. The seat then reads
     every repository's stream for reservations posted before its own that
-    had not lapsed when it read the count. It opens only while the count
-    plus those earlier reservations is under the limit; otherwise it
-    withdraws its reservation on the stream and waits for the next free
+    had not lapsed when it read the count. It starts the work only while
+    the count plus those earlier reservations is under the limit; otherwise
+    it withdraws its reservation on the stream and waits for the next free
     slot. The streams' order is
-    the serialiser, as for the landing slot, and a reservation is followed at
-    once by its PR or its withdrawal. A reservation lapses when its PR opens,
+    the serialiser, as for the landing slot, and a reservation is followed by
+    its work's PR or its withdrawal. A reservation lapses when its PR opens,
     when its seat withdraws it, or thirty minutes after it was posted, so a
-    seat that stops mid-opening holds no slot for long; a seat still gating
+    seat that stops before its PR opens holds no slot for long; a seat still gating
     at thirty minutes posts a fresh reservation and reads the count again. A
     coordination PR takes no reservation.
   - A branch's first push that carries a commit is followed at once by its
@@ -373,8 +374,8 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     outside review. A wanted branch found with no PR is an arrival of the
     external-PR class: its draft PR opens at once at the assessment, it
     counts toward the limit as an external PR does, and the Director routes
-    it into the slot order to a named seat ahead of any new opening; the
-    opening is posted on the stream like any other.
+    it into the slot order to a named seat ahead of any new work; the
+    opening is posted on the stream.
   - The Director routes each external PR into the slot order to a named seat.
     A green dependency bump lands at its size turn; a red one is assessed,
     then cured, or closed with a card to the owner.
@@ -388,32 +389,31 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     With two Implementers the limits are one coordination and one
     in-progress feature/fix PR per estate"). Safety has a lower floor as
     well: "uncommitted work is not safe. We do not consider work safe until
-    it is in a draft or ready PR" (the owner, 2026-12-07), so a pushed branch with no pull request is not safe either, and a branch held back by the
-    limit stays unpushed until a slot frees, then is pushed with its draft opened at once.
+    it is in a draft or ready PR" (the owner, 2026-12-07), so a pushed branch with no pull request is not safe either, and no branch is held back by
+    the limit: work that is done is pushed with its draft opened at once, whatever the count.
     Prediction: no pushed branch is found without a pull request; falsifier: one found at a
     checkpoint. While the count is full a seat
-    prepares its next slice as local commits on an unpublished branch, so
-    the work is git-durable, and opens no pull request until a slot is free
-    (the reading that forbade local commits left 66 applied lessons
-    uncommitted in two working trees for seven hours, 2026-10-02); its
-    landing turns and any cure that frees the count come first.
-    `worktree-hygiene` §1 and `no-parallel-long-lived-branches` carry the
-    same clause:
-    the first PUSH still opens the draft at once, and the push waits for the
-    slot. The owner's word of 2026-09-29,
+    starts no new work: its landing turns and any cure that frees the count
+    come first. Work found already done while the count is full is
+    committed, pushed and given its draft (a reading that forbade local
+    commits left 66 applied lessons uncommitted in two working trees for
+    seven hours, 2026-10-02). `worktree-hygiene` §1 and
+    `no-parallel-long-lived-branches` carry the same clause: the first push
+    opens the draft at once, and neither waits for a slot. The owner's word of 2026-09-29,
     relayed verbatim by the Director: "the entire team is supposed to have
     been instructed NOT to create new PRs while waiting for old ones, that is
     how WIP is managed... if you move on while the older work is still pending
     you create an ever growing tail" and "We are aiming for trend to zero open
     PRs". So an ordered "then" means after the earlier pull request lands, a
-    seat with an open PR opens its next pull request after that PR merges, and
-    a seat holding two opens nothing until both land (the Director's readings
-    that day). It recurred with this bullet loaded: a seat PUSHED its next
-    branch while its PR waited (2026-09-29), and the consolidation seat cut
-    and pushed two branches while its PR was open (2026-10-01); the recurrence
-    is the push and the second pull request, never the local commit. The cure
-    is a check at the first push, in the frictions register, and not this
-    sentence. A pull request held at its door for the owner's reading is a
+    seat with an open PR starts its next work after that PR merges, and
+    a seat holding two starts nothing until both land (the Director's readings
+    that day, which the owner's word of 2026-12-21 places at the start of
+    work). It recurred with this bullet loaded: a seat started and pushed its
+    next branch while its PR waited (2026-09-29), and the consolidation seat
+    cut and pushed two branches while its PR was open (2026-10-01); the
+    recurrence is the start of the next work, never the push or the pull
+    request of work that is done. The cure is a check before the lane is cut,
+    in the frictions register, and not this sentence. A pull request held at its door for the owner's reading is a
     review surface, not work in progress: it leaves the estate's one
     in-progress slot free and the next lane opens beside it (the Director's
     ruling of 2026-10-02 under the owner's delegation). A guard encodes a reading of a rule and is re-read

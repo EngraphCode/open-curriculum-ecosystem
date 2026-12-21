@@ -93,7 +93,7 @@ Apply session priority ordering:
 3. **New work last** — only start new items when the above are clear
 
 Before new work starts, read the work-in-progress count:
-[the work-in-progress limit](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md).
+[the work-in-progress limit](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md), the bullet **The work-in-progress limit**.
 
 Research holds a **protected floor** under this ordering (owner standing
 guidance, 2026-07-25, "with some flex"): the full order is bugs >

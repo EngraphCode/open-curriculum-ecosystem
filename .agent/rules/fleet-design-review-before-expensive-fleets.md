@@ -260,7 +260,11 @@ leg on a cheaper tier with a twelve-call cap):
    bounds calls, not results. Estimate a leg as (unit tokens + rules) × turns +
    Σ tool-result tokens × turns remaining; size units by tokens (`wc -c` ÷ 4),
    about 8k each. The unit of every estimate, pilot, tripwire, budget and report
-   is spend: input, cache creation, cache read and output summed over every turn,
+   is spend by component: input, cache creation, cache read and output, each summed
+   over every turn, with the number of turns. The four are never added into one
+   figure without that breakdown beside it, because cache reads dominate a
+   many-turn agent and are the same context read again on each turn, and the
+   lever the breakdown shows is turns. It is
    read from the run record or the agent's transcript as
    `.agent/reports/agentic-engineering/large-corpus-analysis-tooling/burn-analysis-2026-07-02.md`
    counts it. The figure a harness prints when an agent stops is the context of
@@ -268,8 +272,9 @@ leg on a cheaper tier with a twelve-call cap):
    Figures elsewhere in this rule were recorded before this unit was fixed; each
    is in an unknown unit until summed from its run record, and none is used to
    calibrate an estimate. No fixed factor converts one to the other, because the
-   ratio follows the number of turns (a reader of 40 files printed 195,317 and had
-   spent 21,085,499 over 100 turns, 2026-12-21). Count a reader's turns before
+   ratio follows the number of turns (a reader of 40 files printed 195,317; over its 100 turns the four components came
+   to 21,085,499, of which 20,486,557 were cache reads and 598,942 the other three
+   together, 2026-12-21). Count a reader's turns before
    pricing it; a costly read is cured by two-turn agents with their input in files.
 2. **Pilot before fan-out.** One representative leg per distinct phase (map,
    reduce, verify, synthesis), measured from its run record, times that phase's
@@ -296,8 +301,12 @@ leg on a cheaper tier with a twelve-call cap):
    an announcement and owner words cut inside a clause (one cut dropped a
    "not"); check every owner quote mechanically against the source's
    quotation marks before any leg's verdict is applied (2026-10-01).
-6. **Name the tier per phase and enforce a budget in the script** (the workflow
-   API's `budget`): the top tier only where judgement is the product; `log()`
+6. **Name the tier per phase and enforce a budget in the script**: the ceiling,
+   in this rule's unit, is a check in code before the spend it guards. The
+   harness's workflow `budget` is not that ceiling: it counts output tokens only,
+   pooled across the turn, against a target that only the user sets and a script
+   cannot; it is an extra output-only stop when the owner gives a target. The top
+   tier only where judgement is the product; `log()`
    dropped coverage; a stop condition that is not the owner noticing.
 7. **The launch record carries the numbers**: estimate, pilot, yield sample,
    tier per phase, budget — and, above the ~500k threshold, this rule's design

@@ -71,7 +71,7 @@ log, starts no agent but job-card runners and Cricket suites, and reports exact 
 You are an Implementer (`.agent/sub-agents/roles.md` §Implementer), started by the
 coordinator or, where no coordinator runs on your computer, by the session that briefs you, for one
 job. The brief gives that job, the files and worktree
-it rests on, its completion and stop criteria, and an estimate in tokens summed over every turn.
+it rests on, its completion and stop criteria, and an estimate in tokens by component (input, cache creation, cache read and output, each summed over every turn, with the number of turns; the four are never added into one figure without that breakdown beside it).
 Do that job and nothing beside it, then report. Where another seat started you, "the coordinator" below means your starter.
 
 On Codex, the session that starts you gives you the brief. A Codex subagent runs in its parent

@@ -294,7 +294,7 @@ that carries the field; add it once every worktree of the clone has a build
 that knows it.
 
 The file may also state `laneAuthors`, the GitHub logins whose open pull
-requests `pull-request open` counts against `--wip-limit`. Absent, the tool
+requests `pull-request open` counts as the clone's lanes. Absent, the tool
 counts git's `user.name` where it is run and the clone's own bot
 (`<appSlug>[bot]`). A stated list replaces that default, so it names every
 author to count, the bot included. A login is compared as GitHub reports a
@@ -389,7 +389,7 @@ review threads, resolving threads, requesting reviewers, arming, merging.
 The conversation writes are the typed command, which mints the token itself:
 
 ```bash
-pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path> --wip-limit <n>
+pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path>
 pnpm agent-tools merge-bot pull-request reply --pr <n> --comment <id> --body-file <path>
 pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
 pnpm agent-tools merge-bot pull-request request-review --pr <n>
@@ -636,7 +636,7 @@ writes, which a worktree's Bash guard refuses as a compound command and
 which cannot fail fast:
 
 ```bash
-pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path> --wip-limit <n>
+pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path>
 pnpm agent-tools merge-bot pull-request comment --pr <n> --body-file <path>
 pnpm agent-tools merge-bot pull-request reply --pr <n> --comment <id> --body-file <path>
 pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
@@ -657,16 +657,16 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   `local-review`.
 - `open` writes a DRAFT from the branch into the repository's default
   branch, read from GitHub. It refuses (exit 3, writing nothing) when the
-  remote does not hold the branch, when an open pull request already has
-  that head, or when the open lanes number at or above `--wip-limit`: a lane
+  remote does not hold the branch or when an open pull request already has
+  that head. It refuses on no count of open work: the work-in-progress
+  limit gates the start of work, and done work gets its pull request. A lane
   is an open pull request whose head is not a `coordination/` branch and
   whose author is one the clone counts as its own. Those authors are the
   `laneAuthors` of the clone's merge-bot config, or by default git's
   `user.name` and the clone's own bot (`<appSlug>[bot]`); a stated list
   replaces the default. Other people's pull requests in a shared repository
-  are not counted. The open prints the count it found and the refusal names
-  the authors it counted. The limit is REQUIRED: it is the seat's to state,
-  so it has no default.
+  are not counted. The done line prints the count it found and the authors
+  it counted.
 - `resolve` reads the thread first and refuses one that is not on that pull
   request or is already resolved; `ready` refuses a pull request that is not
   an open draft; `close` posts the reason as an issue comment, then closes,
