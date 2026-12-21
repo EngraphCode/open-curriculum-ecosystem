@@ -88,7 +88,11 @@ but bring real critical thinking to the question each time.
 - **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
   hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
   read, enumerate, compare or check item by item, the steps a program can decide go to a script,
-  and the agent's judgement is spent only on what the script cannot decide. A script that may be
+  and the agent's judgement is spent only on what the script cannot decide. The work is first
+  broken into a pipeline, scripts measuring and filtering and agents judging, in as many
+  alternating steps as it needs. A script growing in complexity is a sign to ask the owner's
+  questions (2026-12-21, relayed by the Director): "are we trying use a script where judgement is
+  required? Are we working on tooling simply because it feels like progress?" A script that may be
   useful again is kept in [`.agent/scratchpad/`](../scratchpad/README.md), and one that proves
   repeatedly useful is promoted to `agent-tools/` (owner, 2026-12-21, relayed by the Director: "if
   scripts might be useful in the future, keep them, they can go into a scratchpad space inside the
