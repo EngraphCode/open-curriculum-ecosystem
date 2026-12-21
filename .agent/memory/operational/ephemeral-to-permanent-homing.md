@@ -67,11 +67,17 @@ of these:
 | Inbound Practice exchange (incoming sender→this-repo)          | `.agent/practice-core/incoming/` (transient; integrate per PDR-007 / PDR-024 then clear) |
 | Outbound Practice exchange substance (durable, by shape)       | Routes to PDRs / `.agent/reference/` / `.agent/research/` per PDR-024 amendment 2026-04-29 (Practice Context outbound surface retired) |
 
-If a piece of drift content does not match any of these shapes, the
-question to ask is not "where do I force it?" but **"is this useful
-enough to keep?"** Per the user's standing direction: *all content must
-be moved to permanent homes or, if not useful, removed*. Removal is a
-valid outcome.
+If a piece of drift content matches none of these shapes, first decide
+whether it is useful knowledge. State and configuration are not lessons,
+and a whole duplicate of what a home already says is stripped: content
+that is not useful is removed. Useful knowledge is never removed for want
+of a home. A home that cannot be identified is a finding, and it means one
+of two things: the analysis is flawed (the substance was classified
+wrongly, or a row above was misread), and it is done again; or the home is
+missing, and it is made. A home that already holds part of the content
+settles where the content lives, and what that home lacks is added to it.
+The principle is "Every useful piece of knowledge has a home", in
+[`principles.md`](../../directives/principles.md) §First Question.
 
 ## Methodology
 
@@ -86,7 +92,9 @@ For each piece of drift content identified by the calling workflow:
 3. **Verify the destination is real**. Open the candidate destination
    file. Confirm the section exists and that the content is not already
    covered there (avoid duplication; a duplicate disposition is a strip,
-   not a move). Two hardening checks, both from worked losses (R0c
+   not a move). Where the home covers only part of the content, the home
+   gains what it lacks: a home found is where the content goes, never a
+   reason to drop it. Two hardening checks, both from worked losses (R0c
    register consolidation, 2026-07-08):
    - **A "duplicates merged" claim can itself perform a lossy merge.**
      Before writing "merged" / "deduplicated" / "absorbed", enumerate

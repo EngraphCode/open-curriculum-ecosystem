@@ -259,7 +259,16 @@ leg on a cheaper tier with a twelve-call cap):
    cheaper tier lowers the price per token and never the count; a call cap
    bounds calls, not results. Estimate a leg as (unit tokens + rules) × turns +
    Σ tool-result tokens × turns remaining; size units by tokens (`wc -c` ÷ 4),
-   about 8k each.
+   about 8k each. The unit of every estimate, pilot, tripwire, budget and report
+   is spend: input, cache creation, cache read and output summed over every turn,
+   read from the run record or the agent's transcript as
+   `.agent/reports/agentic-engineering/large-corpus-analysis-tooling/burn-analysis-2026-07-02.md`
+   counts it. The figure a harness prints when an agent stops is the context of
+   its last turn: it is recorded under that label and never scaled into a price.
+   No fixed factor converts one to the other, because the ratio follows the number
+   of turns (a reader of 40 files printed 195,317 and had spent 21,085,499 over 100
+   turns, 2026-12-21). Count a reader's turns before pricing it: the cure for
+   that read was two-turn agents with their input in files, not a smaller corpus.
 2. **Pilot before fan-out.** One representative leg per distinct phase (map,
    reduce, verify, synthesis), measured from its run record, times that phase's
    fan-out, summed across phases in the launch record beside the estimate; abort
