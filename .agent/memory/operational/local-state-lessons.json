@@ -353,5 +353,149 @@
       "gap": "troubleshooting.md diagnoses a job cancelled at its timeout and says a re-run passes when every step was slow; the gotchas record that a re-run keeps github.actor. Neither names merging the default branch as the way to a fresh run that avoids re-running under a person's credential."
     },
     "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0018",
+    "statement": "When a pull request cites a record that lands in a different pull request not yet merged, cite it by its plain id (as plan nodes do) rather than by a Markdown link: a link to a path absent from the default branch fails the link validator on the citing pull request until the other merges, which couples two pull requests that are otherwise independent.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/01e418de-vesta-rides-solstice-to-chinook-seeks-cloud-2026-09-03.md:46-47",
+        "observed_at": "2026-09-03T12:28:17Z",
+        "quote": "Pointers at ADR-227 are plain ids, the convention plan nodes use (199 plain mentions against 5 links in the estate), so no link validator fires while any ADR pull request is unmerged."
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0019",
+    "statement": "`git status --branch` reports ahead/behind against the branch's upstream, and a branch cut from the default branch's remote ref with tracking keeps that ref as its upstream, so its counts are divergence from the default branch and not unpushed commits. Whether a branch is on the remote is read with `git ls-remote origin refs/heads/<branch>` compared with local HEAD, never from the ahead/behind line.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/badger-guards-lair-to-charcoal-seeks-tongs-2026-08-02.md:48-49",
+        "observed_at": "2026-08-02T13:44:24Z",
+        "quote": "The upstream is set to `origin/main`, so that ahead/behind is divergence-from-main, **not** an unpushed count."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/reference/cross-fork-integration.md",
+        ".agent/memory/active/patterns/wrapped-exit-codes-false-green.md",
+        ".agent/skills/checkpoint/SKILL-CANONICAL.md"
+      ],
+      "gap": "cross-fork-integration.md says a lane branch tracking the default reads ahead/behind against the default, but only inside the push tool's procedure; wrapped-exit-codes names ls-remote as the proof of a transfer. The checkpoint skill asks for `git status --branch` ahead/behind as the evidence that work is pushed, without saying the counts say nothing about the remote branch when the upstream is the default branch."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0020",
+    "statement": "A pause the owner gives inside one session is held by that session's own permission layer against every relayed authority: a coordinator's wake, a relayed owner directive and a peer's precedent all fail to lift it, and only fresh owner word in that same session opens it, to exactly the scope that word names. Work held behind such a pause is re-routed to another seat rather than pressed through relays.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/2026-07-15-s1-seat-close-hedgehog-82b36c.md:67-81",
+        "observed_at": "2026-07-15T20:29:48Z",
+        "quote": "a session-local pause word creates a session-local wall that NO comms-layer authority lifts; the cure is exactly the Director's bundle re-routing protocol, which worked as designed. Only fresh owner word in the walled session changes its surface"
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [".agent/rules/liveness-heartbeat-cron.md"],
+      "gap": "The PAUSED seat state says a paused seat resumes only at the owner's next word; it does not say that a relayed authority (a coordinator's wake, a relayed owner directive, a peer's precedent) cannot lift the pause, nor that held work is re-routed to another seat."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0021",
+    "statement": "A tracker ticket's state is not the work's state: a pull request merge can auto-close a ticket whose work is not finished, and a ticket can read Done while the work it names has not started. After a merge that references a ticket, read the ticket's state against the work; when they disagree, reopen the ticket with a comment that says why (reopening keeps the contract the ticket holds, where a new ticket would split it).",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/2026-07-23-fixed-point-baseline-v4.md:173-187",
+        "observed_at": "2026-07-25T10:21:07Z",
+        "quote": "MCP-128 reopened Done → In Progress (Heron-routed divergence, dispositioned 06:28Z: reopen beats re-ticket — the 7-point port contract lives on the ticket). Second same-day instance of ticket-state ≠ work-state, with MCP-137's auto-close."
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/2026-07-24-heron-full-closeout.md:44-46",
+        "observed_at": "2026-07-24T06:26:50Z",
+        "quote": "DIVERGENCE TO SURFACE: the MCP-128 ticket reads Done in Linear while the port has not happened."
+      }
+    ],
+    "basis": "recurrence",
+    "home_today": {
+      "status": "partial",
+      "paths": [".agent/rules/one-pr-per-leaf-issue.md"],
+      "gap": "The rule governs closing keywords so that a pull request closes only the leaf issue it completes. It does not cover reading the ticket's state after a merge, nor the cure when a ticket is closed while its work is not done: reopen with a comment rather than re-ticket."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0022",
+    "statement": "When routing broadcasts cross (two seats each send a version of the same routing at once), the coordinator ratifies the version already in flight and closes the chain in one event; a run of several routing events within minutes is the sign that crossings are being answered one by one.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/2026-07-21-tornado-director-current-state.md:41-43",
+        "observed_at": "2026-07-21T08:58:35Z",
+        "quote": "Routing-crossing discipline: when broadcasts cross, ratify the in-flight version and close the chain in ONE event; three routing events in two minutes is the smell"
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0023",
+    "statement": "An audit of a design role that claims to be global (for example every colour role) sweeps the stylesheet's own rules (::selection, scrollbars, print styles) as well as the component utilities: an audit that covers only the components is the same instance-scoped audit one level up, and its misses surface one review round at a time.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/2026-07-20-zenith-aip137-hub-lane-full-handoff.md:23",
+        "observed_at": "2026-07-20T12:25:50Z",
+        "quote": "a \"global\" colour-role audit that sweeps component utilities but not the stylesheet's own rules (::selection, scrollbars, print) is instance-scoped one level up — the terminal firing on ::selection proved it. Sweep BOTH surfaces."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/reports/agentic-engineering/why-every-review-arc-hit-the-same-generator-2026-07-20.md"
+      ],
+      "gap": "The report names the generic generator (closure claimed over an open set); nothing states that a styling audit must include the stylesheet's global rules, and the design-system and visual-verification surfaces do not say it."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0024",
+    "statement": "A dispatch table written as a plain object literal and indexed by an untrusted string resolves inherited names (constructor, toString, valueOf, hasOwnProperty) through the prototype chain to functions, so a `handler !== undefined` test passes and the input is mis-dispatched instead of reaching the unknown-key path. Guard the lookup with `Object.hasOwn`, or hold the table in a Map or a null-prototype object, and test an inherited name as input.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/abd6041e-e497-483a-833f-5d614291b263.md:79-82",
+        "observed_at": "2026-06-25T08:00:55Z",
+        "quote": "`UNIFORM_TOPIC_HANDLERS` is a plain object literal, so a topic of `constructor` / `toString` / `valueOf` / `hasOwnProperty` etc. resolves via the prototype chain to an inherited FUNCTION, passes `handler !== undefined`, and is invoked as a handler instead of hitting the unknown-topic path."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": ["agent-tools/src/bin/agent-tools-cli.ts"],
+      "gap": "The one site guards its lookup with `Object.hasOwn` and a comment saying why; no pattern, rule or lint states the hazard for every dispatch table indexed by an untrusted string."
+    },
+    "destination_class": "oce"
   }
 ]
