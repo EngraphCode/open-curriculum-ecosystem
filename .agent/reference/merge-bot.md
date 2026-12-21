@@ -658,8 +658,8 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 - `open` writes a DRAFT from the branch into the repository's default
   branch, read from GitHub. It refuses (exit 3, writing nothing) when the
   remote does not hold the branch or when an open pull request already has
-  that head. It refuses on no count of open work: the work-in-progress
-  limit gates the start of work, and done work gets its pull request. A lane
+  that head. It prints the clone's open lanes and the authors counted; the
+  work-in-progress limit is read before work starts (`pr-lifecycle` phase 7). A lane
   is an open pull request whose head is not a `coordination/` branch and
   whose author is one the clone counts as its own. Those authors are the
   `laneAuthors` of the clone's merge-bot config, or by default git's

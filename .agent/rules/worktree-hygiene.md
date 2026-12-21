@@ -78,9 +78,8 @@ a branch somewhere"), **reviewable**, and **on a committed, trackable path to `m
 A worktree carrying commits with no PR is an orphan by construction. A draft PR is
 low-cost — it requests no review until marked ready. **There is no acceptable state in
 which a worktree holds PUSHED work and has no PR.** The work-in-progress
-limit in `pr-lifecycle` holds back neither the push nor the pull request (owner,
-2026-12-21): it gates the start of work, read before the worktree is cut, and work that is
-done is pushed and gets its draft whatever the count.
+limit in `pr-lifecycle` is read before the worktree is cut (owner, 2026-12-21); work that is
+done is pushed and gets its draft at once.
 
 This absoluteness is deliberate. A read-only investigation checkout holds no committed
 work and is outside this clause — but a genuinely throwaway spike is **not** an

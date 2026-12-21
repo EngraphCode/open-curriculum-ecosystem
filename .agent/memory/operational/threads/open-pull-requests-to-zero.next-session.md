@@ -180,7 +180,7 @@ push; the owner approved the plan in plan mode and has not yet read the rechecke
   SETTLED-NO-REVIEW; with the declaration the verdict is SETTLE-READY. 21 files, 73 red-then-green
   tests, every gate green, the decision note of 2026-09-16 amended. Held unpushed under the
   compaction freeze and the limit. Resuming seat: it is the first pull request to open once the
-  count allows (`merge-bot pull-request open … --wip-limit <the owner's number>`), landed through
+  count allows (`merge-bot pull-request open …`: no limit flag; the count is read before work starts), landed through
   the door; until it is on the default branch the door may be run from that worktree's own dist
   (`pnpm --dir <worktree> agent-tools merge-bot merge …`), as the write command was run from its
   worktree today. One pointer the curer left: the summary now carries a second HTML comment,
@@ -2196,8 +2196,8 @@ from that probe. The probe file was deleted; this paragraph is its recipe.
 
 **Tooling facts learned today.**
 
-- `merge-bot pull-request open --wip-limit` counts every open pull request in the
-  repository, colleagues' included; 20 was refused at 20 open, 30 was used.
+- `merge-bot pull-request open` prints the open pull requests of the authors the clone
+  counts as its own and takes no limit flag; the count is read before work starts.
 - `merge-bot merge` exits when GitHub has not computed mergeability; a loop that reruns it
   after 45 seconds while the log says so is what worked.
 - The door refuses when Copilot's review has not arrived; `request-review` then refuses if
@@ -2631,7 +2631,7 @@ clone's own lanes) and 1096 (its setup steps, merged `827303253` at 20:04:25Z af
 Copilot findings, each upheld). MCP-985 raised and MCP-978 updated, both at the owner's
 word. The Sonar link corrected.
 
-**The queue, in order. Each is one pull request, opened at `--wip-limit 1`.**
+**The queue, in order. Each is one pull request, started when the count is under the limit of one.**
 
 1. The `pr-lifecycle` skill's count step. Its operating step still tells a seat to count
    with `gh pr list --state open` over the whole repository; the paragraph above it, which

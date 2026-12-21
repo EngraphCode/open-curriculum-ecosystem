@@ -414,10 +414,8 @@ and are **not used** by this path; you never need to generate the secret.
 
 ## Setting whose pull requests your clone counts
 
-`pull-request open` prints how many lanes your clone already has open: your
-work in progress, which you read against your limit before you start new
-work. At or over the limit it still opens the pull request, because finished
-work is never held back, and the done line reports the count. It needs to
+`pull-request open` prints how many lanes your clone already has open, so you
+can check the count you read before starting new work. It needs to
 know which open pull requests are yours. This repository is shared, so it
 does not count everybody's.
 
@@ -653,9 +651,8 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 - `open` writes a DRAFT from the branch into the repository's default
   branch, read from GitHub, and refuses (exit 3, writing nothing) when the
   remote does not hold the branch or when an open pull request already has
-  that head. It refuses on no count of open work: the work-in-progress
-  limit gates the start of work, and done work gets its pull request. The
-  done line prints the clone's open lanes and the authors counted. A lane
+  that head. It prints the clone's open lanes and the authors counted; the
+  work-in-progress limit is read before work starts (`pr-lifecycle` phase 7). A lane
   is an open pull request whose head is not a `coordination/` branch and
   whose author the clone counts as its own (see `laneAuthors` above).
 - `resolve`, `ready` and `close` each read the state they depend on first

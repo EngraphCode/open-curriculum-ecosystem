@@ -27,9 +27,9 @@ day or any second coordination-shaped branch.
 - **`main` is the target of every PR.** No branch targets another branch; no
   stacked long-lived chains. A build-ahead worktree cut from a parent lane
   branch (`worktree-hygiene` §1) is inside this rule, not outside it: its PR
-  targets `main` from its first push (which waits for no slot: the
-  work-in-progress limit, owner 2026-12-21, gates the cut of the branch and
-  never its push or its pull request; a count that stays full past a working
+  targets `main` from its first push (the
+  work-in-progress limit, owner 2026-12-21, is read before the branch is cut;
+  a count that stays full past a working
   day is routed to the Director as a throughput question), its base advances to `main` by one merge
   or a re-cut when the parent lands, and it lives no longer than the parent's
   landing plus its own — a short-lived single-story branch whose start point

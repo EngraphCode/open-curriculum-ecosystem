@@ -36,12 +36,13 @@ Not for: switching branches in place; the session-level residency switch on its 
 
 ## Where the rest is
 
-Three situations have their own file. When one applies, read its file in full before you act.
+Four situations have their own file. When one applies, read its file in full before you act.
 
 | Read | When |
 | --- | --- |
 | [`references/chatgpt-work.md`](references/chatgpt-work.md) | When step 0 selects the ChatGPT Work profile, before step 1. Steps 4, 5 and 6 carry no marker for it: this file holds what replaces the entry at step 4, the narrower checks at step 5, and the `HUSKY=0`, draft-PR and CI route step 0 places in step 6 |
 | [`references/vocabulary-push.md`](references/vocabulary-push.md) | Before any push, the first at step 6 included, that changes a vocabulary, an order or a bound: a renamed term, a re-sequenced step or a re-scoped rule |
+| [`references/buildable-lines.md`](references/buildable-lines.md) | When a gate fails after step 3, or before changing how a step 3 line is run: why each of its four lines is scoped as it is, and what each writes |
 | [`references/failure-shapes.md`](references/failure-shapes.md) | When a commit, push or pnpm command fails in the worktree and the change does not explain it, before changing an environment variable, purging `node_modules` or retrying under `CI=true`: the `PNPM_HOME` rule and the store-path check are here. Also when a worktree's commits show no matching GitHub user |
 
 ## The procedure
@@ -60,6 +61,8 @@ gates. Use the configured default credential and the
 not-Work result does not by itself identify Claude cloud.
 
 ### 1. Cut the branch with an explicit start point
+
+Before the cut, read the work-in-progress count as [`pr-lifecycle` phase 7, the bullet **The work-in-progress limit**](../change-custody/pr-lifecycle/references/phase-7-merge-ready.md) says; at or over the limit no lane is cut.
 
 ```bash
 git fetch origin
@@ -151,23 +154,8 @@ worktree whose install failed part-way has no hooks and commits and pushes ungat
 run `pnpm --dir <path> prepare` before the first commit if the directory is missing
 (2026-09-27).
 
-The three pnpm lines are scoped to the worktree with `--dir`, and the installer by its path (it
-installs beside itself), because this step runs before entry, from the
-principal: an unscoped `pnpm install` there rebuilds the principal and leaves the new
-worktree without its dependencies or `dist/`. All four, before any gate, work or entry:
-`type-check` and `vitest` pass on install alone, and the install's bootstrap builds
-every package agent-tools reaches that has built entry points, the internal ESLint plugin
-among them, so a lint config loads; the build line writes what install leaves unbuilt and a
-gate reads (generated route types a `type-check` includes; a workspace's `dist/` that
-dependency-cruiser, knip and typed lint read). The third line runs once for each workspace
-whose gate drives a browser (`<app>`). `pnpm install` fetches no Playwright browser: the
-binaries sit in one per-user cache outside the tree, keyed by the revision the lockfile's
-Playwright selects, and an install in any checkout on the host can remove a revision another
-needs. So every lane runs the line, and a gate that fails with `Executable doesn't exist` is
-this step missed, not a flake. The fourth line installs the pinned shellcheck into the
-worktree's ignored `.tools/bin`, where the shell lint gate looks before `PATH`; without it the
-gate falls back to the shellcheck on `PATH`, which passes only while that one is the pinned
-version. A fresh worktree has **no `.env.local`** — copy it from
+Run all four before any gate, work or entry. Why each line is scoped, and what each writes
+and a gate then reads: [`references/buildable-lines.md`](references/buildable-lines.md). A fresh worktree has **no `.env.local`** — copy it from
 a worktree that has one when the lane runs anything env-dependent (codegen, ingest, a
 local server). Data directories that are gitignored (bulk downloads) do not travel
 either; fetch them per the owning workflow rather than copying, so their manifest
