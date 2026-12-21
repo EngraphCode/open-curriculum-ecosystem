@@ -3,7 +3,7 @@ name: A Dispatch Table Lookup Guards Own Keys
 polarity: pattern
 use_this_when: A table of handlers is indexed by a string that comes from outside the program — a command-line topic, a message type, a route segment
 category: code
-layer: general
+layer: family
 proven_in: "agent-tools/src/bin/agent-tools-cli.ts: a topic of `constructor` reached an inherited function through a plain object literal and was invoked as a handler (found in review, 2026-06-25); the lookup now asks `Object.hasOwn`"
 proven_date: 2026-06-25
 barrier:

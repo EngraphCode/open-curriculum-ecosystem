@@ -576,7 +576,8 @@ not a retirement signal:
   relayed authority, so a coordinator's wake, a relayed owner directive
   and a peer's precedent all fail to lift it, and fresh owner word in that
   session opens it to exactly the scope the word names. Work held behind
-  such a pause is routed to another seat, never pressed through relays
+  such a pause is routed to another seat only when the pause names the seat
+  and not the work, and never pressed through relays
   (one instance, 2026-07-15). In a paused team
   the Director stands down last and resumes first. The machine readers do
   not yet see the pause: the peer-liveness classifier reads heartbeats

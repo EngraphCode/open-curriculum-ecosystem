@@ -803,9 +803,9 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **A gitignored directory is still inside knip's reach**: a scratchpad sync that carried code
   into the state directory failed the push on knip (2026-10-02); exclude code from the sync
   (`--exclude '*.ts' --exclude '*.js'` and kin).
-- **Run `git check-ignore -v <path>` before adding a file under a state directory**: the
-  handoffs directory is gitignored, so `git add` of a record there fails
-  (2026-10-02).
+- **Run `git check-ignore -q <path>` and read its exit code before adding a file under a state
+  directory** (0 ignored, 1 not): the handoffs directory is gitignored, so `git add` of a
+  record there fails (2026-10-02).
 
 ## 2026-10-14 consolidation batch (from the third dedicated consolidation's registers; each searched for in the permanent surfaces first)
 
@@ -989,12 +989,9 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **Remote branches are listed with `git ls-remote --heads origin`.** `git branch -r` reads the
   clone's remote-tracking refs, which keep a deleted branch until a `git fetch --prune`: ten
   branches the bot had deleted at their merges were listed as live four days later
-  (2026-11-24). Whether one branch is on the remote is read the same way:
-  `git ls-remote origin refs/heads/<branch>` against local `HEAD`. The ahead/behind line of
-  `git status --branch` counts against the branch's upstream, and a branch cut with tracking
-  from the default branch's remote ref keeps that ref as its upstream, so its counts are
-  divergence from the default branch and say nothing of unpushed commits (a handoff of
-  2026-08-02).
+  (2026-11-24). Whether a branch's commits are pushed is read as
+  `.agent/skills/checkpoint/references/session-handoff.md` says (the `@{u}` count and its
+  exception).
 - **`gh api repos/<owner>/<repo>/activity` names the actor of each push, branch creation and
   deletion.** It is the read that shows whose sign-in a write used (2026-11-22; 2026-11-24).
 - **`git status` in a shared checkout takes the index lock to refresh the index.** A reader
@@ -1169,11 +1166,3 @@ Director's landing record of 2026-09-06, event f05a54da).
   `git check-ignore -q <path>` and read the exit code (0 ignored, 1 not ignored, a negated path
   included), or ask `git status --ignored`; `-v` finds which rule matched and nothing more
   (found 2026-09-06; reproduced with git 2.54.0 on 2026-12-21).
-- **A file's modification time shows that something wrote it, never who.** A seat's own tooling
-  rewrites files: a `git status` refreshes the index. Trace your own steps before claiming an
-  outside writer, and only then write the cause into a commit message or a channel (one
-  instance, 2026-09-23).
-- **An ignored directory in a checkout is not the session's own for being ignored.** Before
-  moving or deleting a file a seat believes it made, read the file's age and ownership: an
-  ignored `.logs/` directory taken for the session's own dated from weeks earlier and belonged
-  to other work, and was moved and had to be restored (one instance, 2026-09-24).

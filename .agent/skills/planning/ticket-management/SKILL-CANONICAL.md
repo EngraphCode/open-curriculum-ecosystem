@@ -120,7 +120,7 @@ ticket is a false signal.
 - **A ticket's state is not the work's state.** After a merge that names a
   ticket, read the ticket's state against the work: a merge can close a
   ticket whose work is unfinished, and a ticket can read Done while the
-  work it names has not started (two tickets on 2026-07-24 and 25). Where
+  work it names has not started (two tickets, 2026-07-24 and 2026-07-25). Where
   they disagree, reopen the ticket with a comment saying why. Reopening
   keeps the contract the ticket holds; a new ticket would split it.
 - **The Linear MCP connector refuses ticket writes whose payload carries

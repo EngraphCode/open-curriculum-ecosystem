@@ -165,6 +165,13 @@ had made the safety question archaeological). Ten seconds of `git diff --
 <file>` before the write makes the question answerable instead; certainty
 is the thing that removes the check, so the check is unconditional.
 
+The same read comes before a move or a deletion through the filesystem.
+Before moving or deleting a file you believe you made, read its age and
+ownership: an ignored directory is not the session's own for being ignored.
+An ignored `.logs/` directory taken for the session's own dated from weeks
+earlier and belonged to other work, and was moved and had to be restored
+(`n = 1`, 2026-09-24).
+
 ## A Safety Proof Never Licenses the Class
 
 No local proof of safety — a byte-identical duplicate elsewhere, a clean

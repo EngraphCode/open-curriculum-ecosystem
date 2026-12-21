@@ -320,9 +320,7 @@ to the current work and update the mental model that produced the miss.
 Cure the governing text that taught the mistake as well as the instance. A
 rule, skill or directive that says what the owner does not mean re-teaches the
 error to every agent that reads it faithfully, so the correction recurs until
-the text changes (a record of 2026-09-16; a second instance on 2026-12-21, when
-the owner had the Practice's texts on homing mended along with the work that had
-followed them).
+the text changes (a record of 2026-09-16).
 
 If feedback contradicts a field note, plan body, or prior agent conclusion,
 do not negotiate a compromise with the older framing. Re-evaluate from first

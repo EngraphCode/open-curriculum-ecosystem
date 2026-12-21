@@ -22,7 +22,9 @@ the pathspec commit, measured 2026-09-07: the queue guard accepts only the bare
 commit records a deletion only for a path it names — after a `git mv`, list the
 old path as well as the new one or the move never lands, and chain the `git add`
 to the `git commit` with `&&`, never `;`, because a rename staged by `git mv`
-matches no old-path pathspec and the add fails silently (2026-09-26). The separate host bound
+matches no old-path pathspec and the add fails silently (2026-09-26). A deletion pre-staged with
+`git rm` fails the same `git add`, and an untrack by `git rm --cached` is undone by it:
+[`primary-queue.md`](primary-queue.md), the staging step, has both and their cures. The separate host bound
 — two, at most three, simultaneous full local gates — is engineered as a
 semaphore, not declared (`no-unbounded-host-load` item 6): each hook's full gate
 holds a host gate slot, so it waits while two gates run on the host or one runs

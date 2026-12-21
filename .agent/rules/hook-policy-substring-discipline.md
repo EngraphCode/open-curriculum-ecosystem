@@ -215,13 +215,18 @@ so it gets heightened care: fresh context, first-hand probe of the
 changed guard's fire/no-fire behaviour, and never a "land it before I
 compact" push.
 
+## A hand-built command grammar must fail closed
+
 A guard that recognises commands with a hand-built grammar fails open at
 every option the grammar does not model. Where the reader of an invocation
 takes the word after an unknown option as the subcommand, a guarded
 invocation passes unseen: a push behind a global git option the tables do
 not hold, or git behind a wrapper's option. Six such misses were probed
-live on 2026-09-27. The gap is made to fail closed: an option the tables do
-not know is treated as possibly taking the next word as its value, both
-readings are evaluated, and the invocation is refused when either matches.
-The probe of a changed guard includes an invocation that carries an option
-its tables do not hold.
+live on 2026-09-27. The cure is to make the gap fail closed: treat an
+option the tables do not know as possibly taking the next word as its
+value, evaluate both readings, and refuse the invocation when either
+matches. As read on 2026-12-21 the guard does not do this:
+`skipGitGlobalOptions` in `agent-tools/src/hook-policy/argument-matcher.ts`
+reads one way only, so a git global option missing from
+`GIT_GLOBAL_OPTIONS_WITH_ARGUMENT` fails open. The probe of a changed guard
+includes an invocation that carries an option its tables do not hold.

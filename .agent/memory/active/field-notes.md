@@ -2237,12 +2237,20 @@ pass; each line is an observation.
   a skill held the platform facts, a plan that pointed at a decision record, a report, and one
   code site. The extraction named the nearest text on the subject, which is not always the text
   read at the moment.
-- **Looked for and not found**: a rule read at the moment a seat moves, deletes or blames a file
-  it believes is its own. Two lessons of that kind went to the tooling gotchas reference, which
-  is read by search and not at the moment of the act. What it changes: a second instance of
-  either is the evidence for a rule with a trigger.
-- **Looked for and not found**: a home for a collaboration lesson with one instance. The
-  collaboration patterns ask for two, so one lesson went to the collaboration directive and one
-  to the Director's craft reference, each marked as one instance.
+- **Seen**: two lessons about an act (moving or deleting a file a seat believes is its own;
+  naming an outside writer from a modification time) were first put in the tooling gotchas
+  reference, which is read by search and not at the moment of the act. A review moved each to
+  the rule read at that moment: `never-use-git-to-remove-work` (read the target before an
+  overwrite, a move or a deletion) and `verify-dont-trust` §Citation or Silence. What it
+  changes: a reference read by search is not the home of a lesson about an act, and a cure
+  seen once goes to that rule as one sentence with its count, without waiting for a second
+  instance (`one-instance-is-an-observation`, "A cure is not a distribution").
+- **Seen**: the collaboration patterns' README asked for two cross-session instances, where
+  the active-patterns barrier and `one-instance-is-an-observation` let a one-instance cure
+  graduate with its count and its falsifier. The home for a one-instance collaboration lesson
+  was there all along and the text that guarded it was wrong; the README is mended and the
+  lesson is `.agent/memory/collaboration/draft-blind-then-compare.md`. What it changes: when a
+  lesson has no home, read the home's entry bar against the rule it cites before concluding
+  that the home is missing.
 - **Seen**: `docs/governance/typescript-gotchas.md` and `.agent/reference/typescript-gotchas.md`
   are two copies of one page that have drifted apart. Neither was written to in this pass.

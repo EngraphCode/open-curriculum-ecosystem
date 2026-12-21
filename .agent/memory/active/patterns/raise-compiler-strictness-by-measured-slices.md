@@ -3,8 +3,8 @@ name: Raise Compiler Strictness by Measured Slices
 polarity: pattern
 use_this_when: A monorepo is to adopt stricter TypeScript compiler flags and the flags differ in what they cost — measure each flag against every type-check target before choosing how it lands
 category: code
-layer: general
-proven_in: "The estate's strictness raise of September 2026: the shared strict base and the zero-cost flags landed in one pull request, and each costly flag in directory-sized slices followed by a one-line flip in the base"
+layer: family
+proven_in: "The estate's strictness raise of September 2026: the shared strict base and the zero-cost flags landed in one pull request, and each costly flag in directory-sized slices followed by one small pull request that flips the flag in the base (n = 1: one raise, in one estate)"
 proven_date: 2026-09-16
 barrier:
   broadly_applicable: true
@@ -36,9 +36,10 @@ Strictness is raised by measurement, never by a blanket switch.
 
 ## Precondition
 
-The slicing works only while `@typescript-eslint/no-unnecessary-condition` is off: with it on,
-a guard added in a slice ahead of the flag is reported as unnecessary until the flag flips.
-Check that rule's state before planning the slices.
+The slicing works only while `@typescript-eslint/no-unnecessary-condition` is off. Check that
+rule's state before planning the slices. The record gives the precondition and not its reason;
+the likely reason is an inference: with the rule on, a guard added in a slice ahead of the flag
+is reported as unnecessary until the flag flips.
 
 ## Relationship
 
@@ -49,5 +50,6 @@ Check that rule's state before planning the slices.
 
 ## Prediction
 
-A strictness raise planned this way lands with no pull request outside the sizing bands;
+The shape rests on one raise (`n = 1`) and claims nothing about how often it holds. A
+strictness raise planned this way lands with no pull request outside the sizing bands;
 falsifier: one flag whose slices had to be re-cut after its errors were first counted.
