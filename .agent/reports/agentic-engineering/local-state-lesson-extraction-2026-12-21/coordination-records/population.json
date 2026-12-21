@@ -1,0 +1,13 @@
+{
+ "population": {
+  "earlier/claim_intent": 1995,
+  "earlier/claim_notes": 6,
+  "earlier/closure_summary": 1958,
+  "earlier/commit_queue_notes": 186,
+  "earlier/handoff_file": 237,
+  "earlier/heartbeat_body": 710,
+  "seat/claim_intent": 5,
+  "seat/closure_summary": 5
+ },
+ "total": 5102
+}

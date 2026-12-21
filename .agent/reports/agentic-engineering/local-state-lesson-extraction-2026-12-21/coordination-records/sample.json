@@ -1,0 +1,285 @@
+{
+ "seed": 20261221,
+ "chosen": [
+  {
+   "n": 1,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#9fca4af8-13e2-45c2-858a-55af1f5a4cd5/intent",
+   "observed_at": "2026-06-22T10:38:09Z"
+  },
+  {
+   "n": 2,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#d0f20fe9-1ec4-4651-a81a-c744fa9b2e34/closure.summary",
+   "observed_at": "2026-09-08T15:13:09Z"
+  },
+  {
+   "n": 3,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#48a715a4-d3fc-4955-b1ad-b07205326f94/intent",
+   "observed_at": "2026-09-20T12:54:26.787Z"
+  },
+  {
+   "n": 4,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#a384586d-36dc-45b7-9f8c-c355c4185c8c/closure.summary",
+   "observed_at": "2026-07-14T07:53:00Z"
+  },
+  {
+   "n": 5,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#e20752d3-dd4b-41fd-a068-12bc9c9fa1c5/intent",
+   "observed_at": "2026-09-25T14:38:05Z"
+  },
+  {
+   "n": 6,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#ab1ac36c-44dc-492b-b00c-e97e5781ba15/closure.summary",
+   "observed_at": "2026-08-01T10:26:56Z"
+  },
+  {
+   "n": 7,
+   "checkout": "earlier",
+   "kind": "heartbeat_body",
+   "locator": ".agent/state/collaboration/comms-archive/7eb0814f-2ddd-4f42-9241-74d776162b93.json#7eb0814f-2ddd-4f42-9241-74d776162b93",
+   "observed_at": "2026-09-25T16:01:10.005Z"
+  },
+  {
+   "n": 8,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#babfcc51-d4ef-46d6-bc2e-8b611ad03bda/intent",
+   "observed_at": "2026-09-17T13:56:42.953Z"
+  },
+  {
+   "n": 9,
+   "checkout": "earlier",
+   "kind": "heartbeat_body",
+   "locator": ".agent/state/collaboration/comms-archive/09b6bcd5-759d-4859-86cb-f019aff03738.json#09b6bcd5-759d-4859-86cb-f019aff03738",
+   "observed_at": "2026-08-18T17:49:29Z"
+  },
+  {
+   "n": 10,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#da56d4c3-2f1f-4698-adfa-b27885318558/intent",
+   "observed_at": "2026-08-01T12:43:55.071Z"
+  },
+  {
+   "n": 11,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#0e0fbc15-5d52-4d80-9fac-ee2efc65e27a/closure.summary",
+   "observed_at": "2026-07-29T10:27:57Z"
+  },
+  {
+   "n": 12,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#09a86820-14f6-4bbe-bea2-30d7bc28e126/intent",
+   "observed_at": "2026-07-20T16:03:43.514Z"
+  },
+  {
+   "n": 13,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#a89caf17-f4ce-4591-bc82-cd15648d0b68/intent",
+   "observed_at": "2026-07-27T11:30:23Z"
+  },
+  {
+   "n": 14,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#2965b380-fde7-4644-a767-1d4737031227/closure.summary",
+   "observed_at": "2026-09-29T05:01:48Z"
+  },
+  {
+   "n": 15,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#098dcaa6-2f72-442b-b0b3-bb4c5dcd706f/intent",
+   "observed_at": "2026-07-16T20:06:35.180Z"
+  },
+  {
+   "n": 16,
+   "checkout": "earlier",
+   "kind": "commit_queue_notes",
+   "locator": ".agent/state/collaboration/archive/active-claims-pre-split-2026-08-17.json#6a4c8900-715c-4b29-82db-9a70ca296c78/notes",
+   "observed_at": "2026-07-31T16:33:04.605Z"
+  },
+  {
+   "n": 17,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#333257e2-f1a8-40e6-b94b-cf7d8ebfd6f8/intent",
+   "observed_at": "2026-06-21T13:39:21Z"
+  },
+  {
+   "n": 18,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#257e3d35-5f7c-4f59-88e5-24998c7d8b43/intent",
+   "observed_at": "2026-08-10T15:56:49Z"
+  },
+  {
+   "n": 19,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#57d895cb-f836-46da-9f4b-ea0cfd68993d/intent",
+   "observed_at": "2026-07-20T09:20:01.201Z"
+  },
+  {
+   "n": 20,
+   "checkout": "earlier",
+   "kind": "heartbeat_body",
+   "locator": ".agent/state/collaboration/comms-archive/02c8b664-8b28-451f-90d8-96605fbe9e96.json#02c8b664-8b28-451f-90d8-96605fbe9e96",
+   "observed_at": "2026-09-29T10:11:56Z"
+  },
+  {
+   "n": 21,
+   "checkout": "earlier",
+   "kind": "heartbeat_body",
+   "locator": ".agent/state/collaboration/comms-archive/5e9cb06c-23a7-40a1-9f31-62d79ebc78c8.json#5e9cb06c-23a7-40a1-9f31-62d79ebc78c8",
+   "observed_at": "2026-09-25T17:58:15.326Z"
+  },
+  {
+   "n": 22,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#c6b76ae3-93df-4cd1-8c92-490f83215cbf/closure.summary",
+   "observed_at": "2026-06-27T07:28:26Z"
+  },
+  {
+   "n": 23,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#96cb51ac-36cc-4d80-b6b4-ee62d3fe97b7/closure.summary",
+   "observed_at": "2026-07-29T14:08:53Z"
+  },
+  {
+   "n": 24,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#15994cde-9703-4d70-8403-89b887533afe/closure.summary",
+   "observed_at": "2026-09-07T12:48:11Z"
+  },
+  {
+   "n": 25,
+   "checkout": "earlier",
+   "kind": "handoff_file",
+   "locator": ".agent/state/collaboration/handoffs/2026-07-23-barque-implementer-harness-move-freeze.md",
+   "observed_at": null
+  },
+  {
+   "n": 26,
+   "checkout": "earlier",
+   "kind": "heartbeat_body",
+   "locator": ".agent/state/collaboration/comms-archive/0d727f48-fbe1-4760-bbfe-50628dc5cdd6.json#0d727f48-fbe1-4760-bbfe-50628dc5cdd6",
+   "observed_at": "2026-09-25T18:16:11.260Z"
+  },
+  {
+   "n": 27,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#059a1e4d-7120-4a96-931b-b6b06ec4e0a8/closure.summary",
+   "observed_at": "2026-09-16T15:59:43Z"
+  },
+  {
+   "n": 28,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#141b4370-2af6-4568-8988-eb955c93b029/closure.summary",
+   "observed_at": "2026-06-30T18:56:46Z"
+  },
+  {
+   "n": 29,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#0d822365-3162-48ab-8423-5e097913bb92/closure.summary",
+   "observed_at": "2026-07-13T16:21:51.343Z"
+  },
+  {
+   "n": 30,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#f0d152b1-a89f-4b4a-a899-9dc224778fd8/intent",
+   "observed_at": "2026-08-14T10:54:48.860Z"
+  },
+  {
+   "n": 31,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#290d3906-f06c-448a-b46e-7ec17dd9e659/intent",
+   "observed_at": "2026-07-26T19:59:15Z"
+  },
+  {
+   "n": 32,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#dafbf950-b378-438d-a72f-ff6027257e4f/closure.summary",
+   "observed_at": "2026-07-13T14:35:29Z"
+  },
+  {
+   "n": 33,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#12d3d861-5fbb-46e2-a771-e230e56e5371/closure.summary",
+   "observed_at": "2026-07-20T22:00:35Z"
+  },
+  {
+   "n": 34,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#11e6f77f-a73a-4882-a089-6276c39fe0b5/intent",
+   "observed_at": "2026-09-20T12:06:53.991Z"
+  },
+  {
+   "n": 35,
+   "checkout": "earlier",
+   "kind": "handoff_file",
+   "locator": ".agent/state/collaboration/handoffs/2026-07-23-heron-cold-standby-wrap.md",
+   "observed_at": null
+  },
+  {
+   "n": 36,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#5e77561f-7e34-4710-bf66-830ae897bc7f/closure.summary",
+   "observed_at": "2026-09-20T14:44:39Z"
+  },
+  {
+   "n": 37,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#180670a3-8497-42ea-9fd7-97ada39baaa5/closure.summary",
+   "observed_at": "2026-07-14T09:31:45Z"
+  },
+  {
+   "n": 38,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#f8de17fb-3366-4c2a-93c8-d6e866473247/closure.summary",
+   "observed_at": "2026-07-13T09:43:08Z"
+  },
+  {
+   "n": 39,
+   "checkout": "earlier",
+   "kind": "claim_intent",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#eaa8cee3-baf0-4426-bf22-d74c4148d793/intent",
+   "observed_at": "2026-08-02T18:05:04.572Z"
+  },
+  {
+   "n": 40,
+   "checkout": "earlier",
+   "kind": "closure_summary",
+   "locator": ".agent/state/collaboration/closed-claims.archive.json#c16450da-1d2d-4430-b534-3a3e025cde68/closure.summary",
+   "observed_at": "2026-09-17T12:34:01Z"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+# The local-state lesson extraction's samples: proofs
+
+The proofs of the three seeded random samples of 2026-12-21 (seed 20261221, 40 units each), whose
+method, yields and decision are in
+[the design](../local-state-lesson-extraction-design-2026-12-21.md), §4 to §6. Each folder holds
+the script that enumerates its population, the seeded draw, the chosen units and the decision on
+each unit. The scripts read the two checkouts' git-ignored state, which this repository does not
+hold, so they record how the sample was drawn; they do not run from a clone.
+
+| Folder | Population | Files |
+| --- | --- | --- |
+| [`coordination-records/`](coordination-records/) | the coordination records' free text, 5,102 distinct values | `enumerate.py` (enumerates and draws), `population.json`, `sample.json` (the chosen units), `decisions.json` |
+| [`comms-stream/`](comms-stream/) | narrative and directed comms events, 5,320 | `enumerate.py`, `sample.py` (the draw), `ids.txt` (the population's event ids), `sample.json`, `decisions.json`, `probe.sh` (the home probe), `ids-on-main.txt` and `ids-on-main-files.txt` (event ids found on `origin/main`, and the files holding them), `check.mjs` (the schema check of the sample's lessons) |
+| [`other-files/`](other-files/) | the earlier checkout's other authored files, 319 | `enumerate_and_sample.py`, `sample-list.txt`, `sample.json`, `decisions.tsv`, `probe.sh` |
+
+## What this public copy leaves out
+
+- **Event and record text.** The chosen units are listed by locator, kind and time; the text of
+  the coordination records' units is removed, and no decision file quotes a source.
+- **The comms population dump** (`population.json`, 1,577,923 bytes), which listed every event
+  with its local path. `ids.txt` lists the same events by id.
+- **The other files' population list**, which named the files of private reference folders. Its
+  counts by folder are kept, with every reference folder but the consolidation working folder
+  counted together.
+- **Private reference folders excluded by name** in `other-files/enumerate_and_sample.py`: the
+  names are withheld and marked in the script.
+- **The samples' lessons.** The six lessons the samples found are written into the lessons data
+  file on pull request #471, where the privacy second read covers them.
+
+Home paths are written as `~/…` and the session's scratch folder as `<scratchpad>`.

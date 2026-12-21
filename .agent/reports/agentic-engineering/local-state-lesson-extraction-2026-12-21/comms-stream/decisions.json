@@ -1,0 +1,322 @@
+[
+ {
+  "n": 1,
+  "event_id": "8c13697c-5962-4362-aac7-6e00a1f20273",
+  "checkout": "earlier",
+  "created_at": "2026-07-31T18:37:26.135Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 2,
+  "event_id": "59b38023-31f8-4bfc-bc03-20b41b925fd8",
+  "checkout": "earlier",
+  "created_at": "2026-09-26T15:31:47.710Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "event_id": "8536123f-79de-4e40-94b4-09aeffc1d3db",
+  "checkout": "earlier",
+  "created_at": "2026-09-25T10:49:53.697Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "event_id": "d5cc0a73-dcde-4e44-94f8-271433a21108",
+  "checkout": "earlier",
+  "created_at": "2026-10-02T17:59:31.299Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "event_id": "d32c227a-87a1-4fe8-b907-669dbd882117",
+  "checkout": "earlier",
+  "created_at": "2026-09-06T20:42:02.496Z",
+  "decision": "homed",
+  "note": "liveness-heartbeat-cron.md, directed-routing-requires-absorption-ack.md, F-180"
+ },
+ {
+  "n": 6,
+  "event_id": "9d862a68-983b-4cfe-b42b-29632a842ce8",
+  "checkout": "earlier",
+  "created_at": "2026-09-19T11:38:39Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "event_id": "f83ade65-33ba-4e7d-9a60-90fc0a2db6e0",
+  "checkout": "earlier",
+  "created_at": "2026-08-11T22:19:25.863Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "event_id": "6b6a9946-d9d5-457a-ba39-fcb8fcc9c146",
+  "checkout": "earlier",
+  "created_at": "2026-08-02T16:16:16.087Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "event_id": "24344944-b69b-4e4e-bf02-7defed66dbb7",
+  "checkout": "earlier",
+  "created_at": "2026-09-08T19:50:44.245Z",
+  "decision": "homed",
+  "note": "downstream-checkout-never-writes-upstream-surfaces.md (set-head refspec)"
+ },
+ {
+  "n": 10,
+  "event_id": "4350c32d-d838-4f3c-b3ca-86c28dfb7786",
+  "checkout": "earlier",
+  "created_at": "2026-07-31T19:02:18.958Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "event_id": "7388cc9a-9547-4bfb-ac4f-44c38744d565",
+  "checkout": "earlier",
+  "created_at": "2026-08-08T09:05:42.662Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "event_id": "b04914ea-2be8-422c-8e5e-abba369b95b6",
+  "checkout": "earlier",
+  "created_at": "2026-09-28T14:18:57Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "event_id": "5ceb71e9-f4d6-4c27-9f2a-6f73585a0c87",
+  "checkout": "seat",
+  "created_at": "2026-12-13T18:32:14.060Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "event_id": "8804c1ed-8ad1-4822-826e-f7eef467bab4",
+  "checkout": "earlier",
+  "created_at": "2026-08-13T12:31:06.472Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "event_id": "7ea96df2-1cc1-47cd-870d-523f2b581539",
+  "checkout": "earlier",
+  "created_at": "2026-09-27T16:19:24Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "event_id": "4cd73941-fdfc-479b-9a29-38142603821a",
+  "checkout": "earlier",
+  "created_at": "2026-09-27T11:44:59Z",
+  "decision": "other",
+  "note": "gestures at F-211 cure (b)"
+ },
+ {
+  "n": 17,
+  "event_id": "66e687e3-f749-449c-bce9-11898b68deaa",
+  "checkout": "earlier",
+  "created_at": "2026-07-31T11:50:24.017Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 18,
+  "event_id": "5aec084b-d3d8-4ea0-99ab-2e0d5b4eaf11",
+  "checkout": "earlier",
+  "created_at": "2026-09-24T21:28:53Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "event_id": "fa088fa6-fcc8-4ee0-a39f-44fb2755d734",
+  "checkout": "earlier",
+  "created_at": "2026-08-11T22:32:28.463Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 20,
+  "event_id": "aaf47553-b786-4f3b-81d1-eb42cd606897",
+  "checkout": "earlier",
+  "created_at": "2026-07-30T08:59:27.272Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "event_id": "ce6d3234-efc7-4b05-822c-ac3e90018806",
+  "checkout": "earlier",
+  "created_at": "2026-09-08T22:01:16.869Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 22,
+  "event_id": "adc480c2-f72e-484f-9fd3-7aa8dfd850ec",
+  "checkout": "earlier",
+  "created_at": "2026-08-19T13:17:03.982Z",
+  "decision": "homed",
+  "note": "stage-by-explicit-pathspec; hook-policy/exit-codes rules (push final command); observer-must-see-the-terminal-state (remote tip); owner-course-correct-vocabulary (never delete index.lock)"
+ },
+ {
+  "n": 23,
+  "event_id": "89aab3af-8cf3-41a6-88a7-2ca2d2923d5d",
+  "checkout": "earlier",
+  "created_at": "2026-09-29T09:47:08Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 24,
+  "event_id": "9fd5f7bb-016d-488a-9958-549dab7acb45",
+  "checkout": "earlier",
+  "created_at": "2026-11-04T17:34:18Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 25,
+  "event_id": "ee9e946c-d150-4a8f-92a3-4841236bf72e",
+  "checkout": "earlier",
+  "created_at": "2026-09-06T08:23:45Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 26,
+  "event_id": "ce591c65-0d6f-40d1-8b8b-3ad1b0f9db6b",
+  "checkout": "earlier",
+  "created_at": "2026-09-08T21:19:40.458Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 27,
+  "event_id": "0b83df3a-e59a-40cb-b0b3-fb9f43894e85",
+  "checkout": "earlier",
+  "created_at": "2026-09-27T13:26:57.189Z",
+  "decision": "lesson",
+  "note": "hand-built git grammar fails open; partial home"
+ },
+ {
+  "n": 28,
+  "event_id": "e5567d38-4769-4be5-b53c-cabdc098719a",
+  "checkout": "earlier",
+  "created_at": "2026-12-02T22:20:05.573Z",
+  "decision": "lesson",
+  "note": "items 11,12,14,15,16 homed (thread record, compute-dont-hope, field notes 2026-12-06 and shell-glob note); 13 state; 17 extracted partial"
+ },
+ {
+  "n": 29,
+  "event_id": "cc95bc92-9e6a-4774-ac97-80c4b5d393ea",
+  "checkout": "earlier",
+  "created_at": "2026-08-01T12:44:47.001Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 30,
+  "event_id": "c333515e-2db8-4b81-ab1e-06e61bbac828",
+  "checkout": "earlier",
+  "created_at": "2026-07-28T22:36:47.995Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 31,
+  "event_id": "b3c30134-1b2c-4721-b6da-5bd90b2594f1",
+  "checkout": "earlier",
+  "created_at": "2026-08-12T16:14:36.727Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 32,
+  "event_id": "9f0bfb95-8501-4d45-a079-a5e833c80529",
+  "checkout": "earlier",
+  "created_at": "2026-09-28T15:28:43.535Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 33,
+  "event_id": "a4f2564b-82cd-487c-827b-3c724be694ba",
+  "checkout": "earlier",
+  "created_at": "2026-09-26T14:57:23.107Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 34,
+  "event_id": "4045c538-2c48-4710-8451-82f6e3339183",
+  "checkout": "earlier",
+  "created_at": "2026-09-26T12:20:36.396Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 35,
+  "event_id": "7971fef0-9b07-40f0-bfbb-e5eb437719b0",
+  "checkout": "earlier",
+  "created_at": "2026-09-26T14:44:22.645Z",
+  "decision": "other",
+  "note": "gestures at heartbeat freshness not proving a resumed peer (liveness rules)"
+ },
+ {
+  "n": 36,
+  "event_id": "19067132-998b-4090-984e-d21c29423771",
+  "checkout": "earlier",
+  "created_at": "2026-09-28T17:08:39Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 37,
+  "event_id": "e4a90ff9-6923-4beb-bc07-fee88eccb2b5",
+  "checkout": "earlier",
+  "created_at": "2026-08-11T07:26:34.898Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 38,
+  "event_id": "96b521f9-391d-4f8f-b8f5-320d90f7a521",
+  "checkout": "earlier",
+  "created_at": "2026-09-28T05:44:25Z",
+  "decision": "state-or-config",
+  "note": ""
+ },
+ {
+  "n": 39,
+  "event_id": "d3809d37-806f-4a8a-a734-bd871648aff0",
+  "checkout": "earlier",
+  "created_at": "2026-09-09T21:14:36.267Z",
+  "decision": "other",
+  "note": "gestures at a review finding class, substance elsewhere"
+ },
+ {
+  "n": 40,
+  "event_id": "323cdcd2-ee29-4a48-8a4e-3e8e055eaf86",
+  "checkout": "earlier",
+  "created_at": "2026-07-30T02:05:20Z",
+  "decision": "state-or-config",
+  "note": ""
+ }
+]
