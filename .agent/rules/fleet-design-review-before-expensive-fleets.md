@@ -269,9 +269,8 @@ leg on a cheaper tier with a twelve-call cap):
    is in an unknown unit until summed from its run record, and none is used to
    calibrate an estimate. No fixed factor converts one to the other, because the
    ratio follows the number of turns (a reader of 40 files printed 195,317 and had
-   spent 21,085,499 over 100 turns, its context having peaked at 366,844 mid-run,
-   2026-12-21). Count a reader's turns before pricing it; a costly read is cured
-   by two-turn agents with their input in files.
+   spent 21,085,499 over 100 turns, 2026-12-21). Count a reader's turns before
+   pricing it; a costly read is cured by two-turn agents with their input in files.
 2. **Pilot before fan-out.** One representative leg per distinct phase (map,
    reduce, verify, synthesis), measured from its run record, times that phase's
    fan-out, summed across phases in the launch record beside the estimate; abort

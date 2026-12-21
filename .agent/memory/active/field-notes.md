@@ -2207,3 +2207,15 @@ unmerged; its branch `docs/knowledge-reaches-its-home-plan` keeps the inquiry). 
 - **Behaviour change**: when placing knowledge, name the moment it must be read (the rules'
   `tool:`, `surface:`, `ceremony:`, `session:` grammar) and the stratum (PDR-134) as well as the
   kind; a lookup on kind alone is not near deterministic.
+
+## 2026-12-21 — the merge tool gates opening where the text now gates starting
+
+From a Coordinator session, mending `pr-lifecycle` phase 7 at the owner's word. One instance.
+
+- **Seen**: `merge-bot pull-request open` refuses at or above `--wip-limit`, and that refusal
+  twice left finished work pushed with no pull request (a planning branch, then a branch of
+  mended Practice text). Each was opened only after another pull request was closed or merged.
+- **What the text now says**: the limit gates the start of work, and done work gets its pull
+  request whatever the count (`pr-lifecycle` phase 7, the work-in-progress limit).
+- **Consequence**: the tool's behaviour differs from the text until the tool is changed. A seat
+  refused at opening for done work is refused by the tool and not by the Practice.
