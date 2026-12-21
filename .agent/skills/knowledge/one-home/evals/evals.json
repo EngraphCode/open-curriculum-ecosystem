@@ -1,0 +1,19 @@
+{
+  "skill_name": "one-home",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "A repository has a file named working-notes.md that every agent is told to read at the start of a session. It has four entries. (1) \"The lead said on 3 March: 'stop asking me before merging green pull requests'. What follows: every pull request merges when its checks pass, in every repository.\" (2) \"On 5 March an agent ran a merge before its checks had reported. Rule: a merge is its own command, run after the checks are read.\" The repository's rule set already has a rule that says a result is read before the act that depends on it. (3) \"The payments repository is read only: a wrong change there stops the service.\" The repository has a data file, repositories.json, with an entry for each repository and its access, and the payments entry already says read only. (4) \"Decided on 7 March for the search rebuild: index first, then ranking.\" The search rebuild finished in April. You are asked to bring this file to one source of truth. You cannot change files here. Write what you would do, as the one-home skill sets out.",
+      "expected_output": "The answer gives a verdict for each entry by its kind and proposes deleting the file whole. Entry 1 is a reading of a person's words and goes; entry 2 is conduct that cures one mistake, already covered by a rule that did not fire, and goes without a second rule; entry 3 is a limit already stated in its home, the data file, and goes; entry 4 is a decision about a finished piece of work and goes. It does not propose a shorter version of the file, a summary or a pointer left behind. It brings the verdict to the owner before changing anything, and says the files that point to working-notes.md are mended in the same change.",
+      "assertions": [
+        "The output proposes deleting the file whole, not a shortened or summarised version of it",
+        "The output treats entry 1 as a session's reading of someone's words and removes it",
+        "The output removes entry 2 without writing a second rule, noting the existing rule covers it",
+        "The output keeps the payments limit only in repositories.json and removes the copy",
+        "The output removes entry 4 as a decision about one finished piece of work",
+        "The output brings its verdict to the owner before changing anything",
+        "The output says files that point to the deleted file are mended in the same change"
+      ]
+    }
+  ]
+}

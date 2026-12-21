@@ -1,0 +1,101 @@
+---
+name: one-home
+classification: active
+description: "Cut a file that steers agents (rules, rulings, notes, memory, copies) to one home per statement, deletion the default. Use when guidance repeats, conflicts or piles up, or one source of truth is asked for. Not for conserving knowledge (graduate)."
+---
+
+# One Home
+
+## Applicability
+
+- **Use when**: a file tells agents how to act and is not the one place
+  that statement belongs: a log of rulings, a page of working rules, a
+  handover, a memory note, a list kept "in brief", a copy generated or
+  mirrored from another file.
+- **Not for**: knowledge, research, code or data, which are conserved
+  (`graduate`, and the rule on conserving by default); the learning
+  loop's own surfaces (field notes, distilled lessons, patterns), which
+  have a home and a procedure; a rule already in its one home, which is
+  edited there.
+- **Right looks like**: a verdict by kind, shown to the owner before
+  anything changes; the file deleted whole; a few plain lines moved; a
+  lesson not yet learned noted once in the field notes; the files that
+  pointed to it mended in the same change.
+- **Wrong looks like**: a shorter version of the same file; a summary
+  kept beside its source; a pointer left where the file was; a line kept
+  because it might be useful; a second rule written because the first
+  did not fire.
+
+## Goal
+
+Anything that affects what an agent does is stated once, in the place an
+agent meets it when it acts. Every other statement of it is gone, and git
+holds the history.
+
+## Workflow
+
+1. **Name the reader.** Say who reads this file, and at what moment of
+   acting. A file with no reader at such a moment is deleted.
+2. **Sort what it holds by kind**, reading whole where the file is small
+   and saying which parts were read by title where it is not:
+   - _history_: what was said, decided or done, and why;
+   - _a decision about one piece of work_, finished, stopped or under way;
+   - _a person's words with a reading attached_;
+   - _conduct written to cure one mistake_;
+   - _a copy_: a mirror, a generated file, a line that restates another;
+   - _a limit that prevents harm_, or a fact an agent cannot work out.
+3. **Give each kind its verdict.** A statement has one of three ends: it
+   is deleted, it moves as a plain line to its home, or it is written as
+   an observation in the field notes. Deletion is the default, and the
+   burden is on keeping.
+   - History goes: git holds it.
+   - A decision about one piece of work goes, or is in that work's own
+     plan or state record already.
+   - A reading of someone's words goes. It is a generalisation a session
+     made, and it replaces judgement with obedience. A rule worth keeping
+     stands in its own words, without the quotation.
+   - Conduct that cures one mistake goes from this file. Where a rule
+     already covered the mistake, the fault is that it did not fire, and
+     a second rule does not mend that. Where none did, the mistake is one
+     observation: it is written in the field notes in a line, and the
+     learning loop, which sees the other instances, decides whether it
+     becomes a rule. A session does not promote it.
+   - A copy goes, and so does whatever makes it.
+   - A limit or fact stays only if it is simple, is not stated in its
+     home already, and fits in a sentence or two. It moves to where the
+     acting agent meets it: a limit on one thing, as data on that thing;
+     a rule, in the entry file or the rule set; a procedure, in a skill;
+     where the work stands, in the state record.
+4. **Bring the verdict to the owner before changing anything**: the kinds
+   with rough counts, the few lines that move and where to, what was read
+   whole and what was not. A large file is not a reason to keep it, and
+   neither is the effort that went into it or the number of files that
+   cite it.
+5. **Make one change**: delete the file whole, move the few lines, write
+   the observations, and mend every live file that pointed to it so that
+   each reads as though the file had never been there. Dated records keep
+   their links, broken.
+6. **Hold this skill to its own test.** A line added here is a rule in
+   its one home; a line that restates another rule is deleted.
+
+## Done When
+
+- The owner has decided on the verdict, and
+- the file is gone or holds only what has no other home, no live file
+  points at what was removed, and the checks pass.
+
+## Failure Handling
+
+A statement whose home cannot be named is put to the owner as one
+question, with advice. A line that only might matter is deleted: git
+returns it if it is missed.
+
+## Related
+
+- `.agent/rules/no-tombstones-for-removed-ideas.md`: how the files that
+  pointed to a removed file are left.
+- `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`: where an
+  observation is written.
+- `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`: how an
+  observation becomes a lasting lesson, and the opposite motion, for
+  knowledge that must not be lost.
