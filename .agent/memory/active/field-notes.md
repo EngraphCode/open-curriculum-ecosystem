@@ -2107,3 +2107,127 @@ roles (`.agent/sub-agents/templates/coordinator.md` and its delegates).
   `agent-tools/src/skill-use/zstd-text.integration.test.ts` fails on Node 22.23.5 and passes on
   26.15.1 (`engines.node` is `24.x || 26.x`); gates here run with `/opt/node26/bin` first on
   `PATH`.
+
+## 2026-12-21 — what a Coordinator's session on a lesson extraction taught
+
+From a Coordinator (Director) session on a laptop host that delegated every act, and tried to
+read an earlier checkout's untracked handoff files for lessons as a pipeline of scripts and
+one-turn agents. Each entry is one instance unless it says otherwise.
+
+### Surprise: the token figure a harness reports for an agent is not what the agent spent
+
+- **Expected**: the token count Claude Code reports when a subagent or a workflow stops is the
+  job's cost, so a larger job can be priced by scaling it.
+- **Actual**: that figure is the agent's context at its last turn. Spend is the sum over every
+  turn of input, cache creation, cache read and output, as
+  `.agent/reports/agentic-engineering/large-corpus-analysis-tooling/burn-analysis-2026-07-02.md`
+  counts it. Checked exactly on four agents from their transcripts. A reader of 40 files that
+  took 100 turns reported 195,317 and spent 21,085,499; three two-turn agents reported 295,284
+  together and spent 420,686. The ratio follows the number of turns, so no fixed factor converts
+  one unit to the other.
+- **Why expectation failed**: the report's method was on `main` and the session's cost table was
+  built from the harness's figure without reading it. A read of 195 files was priced to the owner
+  at about 950,000 tokens; scaled from the sample's spend by the count of files it is about 103
+  million. The owner:
+  "hundreds of millions of tokens? What? Obviously that is not okay".
+- **Behaviour change**: a price put to the owner, a cap and a fleet estimate are in summed
+  tokens, read from transcripts, and say so; a harness figure is labelled last-turn context
+  wherever it is recorded. Before a multi-turn reader is priced, count its turns: the cure for a
+  costly read was two-turn agents with their input in files, not a smaller corpus. Every cost
+  figure in this estate's records and fleet guidance that came from a harness report is in the
+  last-turn unit until someone sums it.
+
+### Mistake: a handover line was acted on as the owner's ruling without being traced
+
+- **What happened**: a predecessor's handover said that every edit of a pull request's body goes
+  under the bot. The successor held a merge, sent a round to another host and began an
+  investigation of which identity may edit a description. The owner: "of course a PR description
+  can be edited. We have real challenges to overcome, it is not tolerable to spend time on
+  nonsensical and invented problems".
+- **Why**: the line read like a ruling and carried no quotation and no rule's name. It was a
+  seat's own note, one step removed.
+- **Behaviour change**: a sentence in a handover that would hold work is traced to the owner's
+  quoted words or to a rule's text before anything waits on it. With neither, it is the writer's
+  reading and is weighed as one. A handover marks which of its lines are the owner's words, which
+  a rule's, and which the seat's own.
+
+### Mistake: a Coordinator's long brief is the work it delegates
+
+- **What happened**: the Coordinator read a long record whole, ran searches, and wrote briefs that
+  restated the content of the work. The owner, twice: "You are a coordinator, you do not do work,
+  you delegate".
+- **Behaviour change**: a brief names the job, the goal, the sources by path, the rules that bind
+  and the stop. The delegate reads the sources. A brief that carries the content has had the
+  reading done twice, once in the costliest context.
+
+### Mistake: a script was asked to decide meaning
+
+- **What happened**: a script tried to separate state from lessons in 195 handoff files by their
+  headings. Its first class held lessons in about half of a sample read; tightened until it kept
+  every known lesson, it removed almost nothing. The scripts that numbered, batched, counted,
+  hashed and took exact quotes held throughout.
+- **Behaviour change**: none new. It is a dated instance of the clause in
+  `.agent/directives/principles.md` that scripts measure and filter and agents judge, and of the
+  owner's question there, "are we trying use a script where judgement is required?".
+
+### Mistake: a count far from its prediction was read as a cost before it was read as a finding
+
+- **What happened**: a find stage, told to mark where a lesson might be, returned 283 candidate
+  passages from 40 files in which an earlier reader had found 10, with all 10 among them. The
+  Coordinator spent two rounds designing a cheaper way to judge 283, and asked what the number
+  said only when the owner stepped back.
+- **Behaviour change**: when a measure lands far from its prediction, the first question is what
+  it says about the thing measured, and the second is what it costs. Here it is the best evidence
+  the work has of how much lesson-shaped knowledge sits in state channels, and of how much a
+  single reader keeps.
+
+### Mistake: "a home exists" was used as a reason to drop knowledge
+
+- **What happened**: the extraction, from its plan onward, searched for a home for each item,
+  dropped the item where one was found and counted what had none as the yield. The judging stage
+  of the pipeline was built the same way.
+- **The owner's words** (2026-12-21): "All useful knowledge needs a home, we don't reject
+  knowledge because we don't know where to put it. However, we should know where to put it. Not
+  being able to identify a home means either a flaw in our analysis, or a missing home which we
+  must create." And: "Placing knowledge by analysis is a temporary measure, we need to move
+  towards a system where knowledge can be placed with minimal effort by near deterministic
+  means."
+- **Behaviour change**: a placing step records, for each item, its home or the finding that it
+  has none. A home found is where the item is checked against and added to, a dated instance at
+  least; a home not found names a gap in the analysis or a home to make. Neither removes the
+  item. The lessons file `.agent/memory/operational/local-state-lessons.json` is temporary by
+  design, and a lesson in it has changed nothing until it is in its home.
+- **For the Practice's own text**: these two statements of the owner's are a candidate principle
+  for a session to write; a sub-agent may not edit the foundational files. A plan of how
+  knowledge reaches its home by near deterministic means is being made first.
+
+### Surprise: a Workflow script cannot carry data and cannot read it
+
+- **Expected**: a Workflow script could hold the batches its agents judge, and run the script
+  stages between agent stages.
+- **Actual**: the Workflow tool refuses a script over 524,288 bytes, and its runtime can neither
+  read a file nor run a local script.
+- **Behaviour change**: the script holds paths and an output schema. Each agent is a read-only
+  type (`corpus-mapper`) that reads its input from files cut to fit one Read and answers through
+  the schema, two turns in all. Script stages run from the shell between workflow phases, and
+  each shell step writes the next phase's input files and its script.
+
+### What worked
+
+- **A say-back with a premise review caught a wrong clause in a brief** before the delegate began
+  work.
+- **A design page with predictions made a run unnecessary.** The designer of a trial, using the
+  `experiment` skill, read every ninth item first, predicted that the trial's own stopping gate
+  would fire, and showed that the cost sat elsewhere (an index of homes read by every judging
+  agent, and each named home read whole at a second look). The trial was not run.
+- **A specialist read that a gateway review names need not hold a merge** when the review finds
+  nothing blocking: the reads go with the next change to that code, and the pull request says so.
+
+### Tool feedback: `merge-bot`
+
+- `merge-bot pull-request ready` was refused by GitHub ("Resource not accessible by
+  integration") on a pull request opened under the signed-in person's account; the same token
+  scope marks the bot's own pull requests ready. The help text reads that message as a wrong
+  scope.
+- `merge-bot merge` exits 1 with "mergeability not yet computed (mergeable=UNKNOWN)" when the base
+  branch has just moved. A second call after GitHub has computed it merges.
