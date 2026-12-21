@@ -497,5 +497,111 @@
       "gap": "The one site guards its lookup with `Object.hasOwn` and a comment saying why; no pattern, rule or lint states the hazard for every dispatch table indexed by an untrusted string."
     },
     "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0025",
+    "statement": "A commit window's closure summary names a commit only after reading it back from git (`git log -1` or `git show --stat` once the ceremony has exited), never from what the seat believed happened. Five closures between 2026-07-22 and 2026-08-04 named a commit that had not landed: a gate failure misread from the wrapper's exit, a commit reported that had failed its pre-commit formatting, a documentation commit's SHA cited twice for a code cure that had not landed, and 'both landed' when the second had failed its gate. Each was found later and corrected by an erratum in a successor claim's intent or closure, so the audit chain from claim to SHA to closure summary was false until then.",
+    "kind": "rule",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#c0632876-a993-4a0c-b5c5-fa364f6dac58/intent",
+        "observed_at": "2026-07-22T14:35:07.158Z",
+        "quote": "RETRY commit MCP-63 cycle 1 after prettier fix (prior attempt failed pre-commit formatting; prior claim 08c59993 closed with an inaccurate summary — this claim corrects the record)."
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#d8ad767e-5125-4feb-adce-58c66d85866a/closure.summary",
+        "observed_at": "2026-07-27T11:22:09Z",
+        "quote": "ERRATUM: prior claim 477d1cb9 closure named a commit that never landed (gate failure misread from wrapper exit); this SHA is the true landing"
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#164ffca9-47b7-42b3-8804-b1e02401e84c/intent",
+        "observed_at": "2026-07-27T11:53:03Z",
+        "quote": "Stage and commit MCP-229 review-cure part 1 attempt 2 (shortened subject; prior claim c4a41caa closure misattributed the docs SHA - erratum) in worktree mcp-229-comms-watch"
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#c76c6d58-874b-42a7-ad17-404ad413eae0/intent",
+        "observed_at": "2026-07-29T18:11:11Z",
+        "quote": "Re-commit the MCP-384 port cure after prettier fix; supersedes mistakenly-closed window 3a9a8528 whose summary cited the doc-cure SHA (the cure had NOT landed)."
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#59fd67c7-228d-4621-8da6-752c20ec004b/closure.summary",
+        "observed_at": "2026-08-04T14:03:40Z",
+        "quote": "commit a8da0d4c2 landed (records rev 2 bundle), verified before this close. Corrects the prior window's false 'both landed' summary: the first records attempt failed its machine-local-paths gate and was cured by sanitising the fleet JSON."
+      }
+    ],
+    "basis": "recurrence",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/rules/exit-codes-in-band-never-piped.md",
+        ".agent/skills/change-custody/commit/SKILL-CANONICAL.md",
+        ".agent/skills/change-custody/commit/references/primary-queue.md",
+        ".agent/memory/operational/frictions-register.md"
+      ],
+      "gap": "The exit-codes rule names 'commit landed' as a false completion claim from a hidden exit code; the commit skill says to read `git log -1` after an interrupted or refused ceremony; F-157 adopts `git show --stat` after a queue landing at one seat; primary-queue.md lists claim, intent, SHA and closure summary as an audit chain. None binds the closure summary itself to a SHA read back after the ceremony, and the five erratum-corrected closures of 2026-07-22 to 2026-08-04 are recorded nowhere."
+    },
+    "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0026",
+    "statement": "The commit ceremony stages its intent's paths itself with `git add <pathspec>`, so an index change made by hand before it is undone or breaks it. An untrack made with `git rm --cached` is undone when the ceremony's `git add` re-adds the file still on disk: a commit meant to remove 326 paths from the index landed hollow on 2026-07-28 and was redone. A deletion pre-staged with `git rm` leaves a path in neither the index nor the working tree, so the ceremony's `git add` matches nothing and fails (2026-09-21). Make a deletion by removing the file on disk and letting the ceremony's `git add` stage it; make an untrack hold by ignoring the path before the ceremony runs; and read the landed commit's name-status (for example the count of D lines) against the intent.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#49235d45-0115-4452-87f3-dd8e945f49cc/intent",
+        "observed_at": "2026-07-28T21:46:48.760Z",
+        "quote": "MCP-333 redo: stage the 326 bundle deletions 4fc081570 lost (git add re-added on-disk files after rm --cached); deletions-only commit + push"
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#49235d45-0115-4452-87f3-dd8e945f49cc/closure.summary",
+        "observed_at": "2026-07-28T22:00:36Z",
+        "quote": "Redo un-track landed and pushed: 2312a68ec, 326 deletions exactly (verified 326 D / 0 non-D); hollow 4fc081570 corrected; tooling gap ticketed MCP-334"
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#ca1b40dc-529c-435e-b7ec-06905614ed33/closure.summary",
+        "observed_at": "2026-09-21T06:17:33Z",
+        "quote": "Ceremony failed at git add: the deletion was pre-staged with git rm so the pathspec matched nothing; deletion returned to the index, re-running alone"
+      }
+    ],
+    "basis": "recurrence",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/skills/change-custody/commit/references/worktree.md",
+        ".agent/skills/change-custody/commit/references/primary-queue.md"
+      ],
+      "gap": "worktree.md states the sibling case (a rename staged by `git mv` matches no old-path pathspec, so the add fails silently) and primary-queue.md says a move's two endpoints both go in the pathspecs; neither names a deletion pre-staged with `git rm`, nor an untrack by `git rm --cached` that the ceremony's own `git add` reverses into a hollow commit."
+    },
+    "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0027",
+    "statement": "A deployed serverless function sees only what its bundle carries, so a deploy entry that reads a gitignored generated file from disk at runtime throws at boot on the platform although it runs locally, where the file exists. The cure is to inline the content at build time (here an esbuild text loader), not to ship the file beside the function. ADR-156 settled this for the widget HTML in April 2026; it recurred for another artefact in a deploy entry on 2026-07-27.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/closed-claims.archive.json#a7e53c01-d45f-494e-8833-f221e6f48c4b/closure.summary",
+        "observed_at": "2026-07-27T14:40:37Z",
+        "quote": "PR #583 boot-throw lane DELIVERED: diagnosed (deploy entry fs-read of gitignored .generated artefact, absent from the function filesystem), reproduced locally, cured by esbuild text-loader inline at 452ab70f (review-shaped: deploy boundary only), probe-proven (three legs 200 on the fresh preview)"
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        "docs/architecture/architectural-decisions/156-embed-widget-html-at-build-time.md"
+      ],
+      "gap": "ADR-156 decides the case for one artefact, the widget HTML; the general constraint, that no deploy entry reads a generated or gitignored file from disk at runtime and such content is inlined at build, is stated nowhere, and the 2026-07-27 instance shows it recurring for a different file."
+    },
+    "destination_class": "oce"
   }
 ]
