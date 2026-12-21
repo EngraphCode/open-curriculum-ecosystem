@@ -2232,3 +2232,33 @@ one-turn agents. Each entry is one instance unless it says otherwise.
   and not the scope. The first was marked ready with `gh pr ready` under the signed-in account.
 - `merge-bot merge` exits 1 with "mergeability not yet computed (mergeable=UNKNOWN)" when the base
   branch has just moved. A second call after GitHub has computed it merges.
+
+## 2026-12-21 — what a planner learned framing how knowledge reaches its home
+
+From a planner sub-agent that framed the question behind the strategic sketch
+`knowledge-reaches-its-home`. One instance each.
+
+### Surprise: a lesson's kind does not say where it goes
+
+- **Expected**: an ontology of knowledge kinds, each linked to a kind of home, would answer "where
+  does this go?" by lookup.
+- **Actual**: in `.agent/memory/operational/local-state-lessons.json` the 18 lessons of kind
+  `pattern` name homes of 10 different kinds, or none. Kind decides the form of a home (a
+  constraint, a procedure step, a fact, a rationale), not which home.
+- **Why expectation failed**: two lessons of one kind are read at different moments, and the home
+  that matters is the one read at that moment, as `graduate`'s Conservation Invariant says.
+- **Behaviour change**: when placing knowledge, name the moment it must be read (the rules'
+  `tool:`, `surface:`, `ceremony:`, `session:` grammar) and the stratum (PDR-134) as well as the
+  kind; a lookup on kind alone is not near deterministic.
+
+### Surprise: the Practice's own map of homes answers a miss the way the owner refused
+
+- **Expected**: the destinations table in `ephemeral-to-permanent-homing.md` and the `one-home`
+  skill would treat a piece of knowledge with no home as a gap to name.
+- **Actual**: the table asks whether such content is useful enough to keep and says removal is
+  valid; `one-home` puts a home that cannot be named to the owner. The owner, 2026-12-21: "Not
+  being able to identify a home means either a flaw in our analysis, or a missing home which we
+  must create."
+- **Behaviour change**: until those texts are mended by the work that next changes them, a miss is
+  recorded as one of two findings (a flaw in the analysis, or a home to make), never as a reason
+  to drop the knowledge or a question of where it goes.
