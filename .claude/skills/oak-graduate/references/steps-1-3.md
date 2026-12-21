@@ -63,11 +63,10 @@ risk.
      permanent homes is a **non-optional** consolidation step — version
      history is no longer a backstop. Extract durable substance to the
      smallest appropriate home (field notes → `distilled.md` → ADR/PDR/pattern).
-     Rotation of the raw events (absorption-gated DELETION per PDR-094 v3;
-     owner policy 2026-07-26: once knowledge is retained the source is
-     spent) is the curator-pass mechanism in step 3a ([`step-3a.md`](step-3a.md)); deletion is
-     gated on the pass-level absorption watermark, the class windows, and
-     the provenance check — never run blind.
+     Rotation of the raw events (absorption-gated archive-move per
+     PDR-094) is the curator-pass mechanism in step 3a ([`step-3a.md`](step-3a.md)); the
+     move is gated on the pass-level absorption watermark, the class
+     windows, and the provenance check — never run blind.
    - **Plan surfaces**: active and recently completed plans (per step
      1 above) — surface any content that describes how things work
      rather than what to do next.

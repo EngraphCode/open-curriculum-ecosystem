@@ -8,7 +8,7 @@ pdr_kind: governance
 formulation owner-ratified — see §Revision history; the filename preserves
 the v1 title for citation stability)
 **Created**: 2026-06-13
-**Last updated**: 2026-07-26
+**Last updated**: 2026-12-21
 **Related**:
 [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md)
 (coordination-event absorption is signal-driven — that PDR establishes
@@ -117,6 +117,13 @@ that honest:
   deliberate, owner-priced research act (the corpus-analysis pipelines),
   not a standing duty.
 
+**The archive is bounded by age, behind a size threshold.** Archiving is
+the default end of an extracted event. Deletion from the archive starts
+only once the archive holds more events than a host-set threshold; it then
+removes the oldest events first, and never an event younger than a
+host-set age floor. Below the threshold nothing is deleted, whatever its
+age. The host phenotype names the threshold and the floor.
+
 Nothing in-window moves (the live stream is the working coordination
 surface regardless of absorption state). This invariant governs knowledge
 SOURCES post-extraction only — it neither touches nor weakens the host's
@@ -144,9 +151,9 @@ Three composing parts, in preference order:
    discipline from prose-only to enforced exactly where it is hardest to trust.
 
 Identity provenance for *cited* events is preserved by the same two surfaces.
-Under v3 there is no retained store: an uncited, absorbed, past-window event's
-bytes are gone by design — which is why the pre-deletion provenance check is
-load-bearing, not advisory. (Where a stream's structured reply/threading
+The archive is bounded (Invariant 2), so an uncited event's bytes are gone once
+the archive's age-based deletion reaches it — which is why the pre-move
+provenance check is load-bearing, not advisory. (Where a stream's structured reply/threading
 fields are unused, there are no chains to preserve — provenance reduces to
 cited event ids and identity.)
 
@@ -254,11 +261,15 @@ recommendation, not a mandate.
   no loss at all. The v1 archive tier's ledger was written and never read;
   its store was a monument to loss-aversion asymmetry (agents bear no cost
   for hoarding and fear blame for deleting, so every locally-cautious call
-  ratcheted toward lossless — against standing owner policy). Gated deletion
-  is the v3 shape.
+  ratcheted toward lossless — against standing owner policy). The shape
+  that stands is archive by default, with deletion confined to the
+  archive's bound (Invariant 2).
 - **Size-triggered rotation.** Rejected as a *primary* trigger unless the size →
   health link is measured: a size trigger encodes an unproven hypothesis as a
-  mechanism (the failure mode Invariant 4's honesty clause guards). Age is the
+  mechanism (the failure mode Invariant 4's honesty clause guards). The
+  archive's size threshold (Invariant 2) is not such a trigger: it bounds
+  storage by owner policy, claims nothing about health, and only opens
+  deletion by age. Age is the
   honest primary trigger; size may compose once measured.
 - **Single retention window across all classes.** Rejected: ignores the volume /
   value asymmetry Invariant 5 names. Class-tiering captures most of the
@@ -280,7 +291,8 @@ applied to rotation: the gate enforces what prose alone would not.
 
 - The active stream's lifetime is bounded by age and class, and its substance
   is preserved by **absorption into durable homes** — the knowledge is the
-  retention; spent sources delete.
+  retention; extracted sources archive, and the archive is held to its
+  threshold by deleting its oldest events, never one under the age floor.
 - Permanent-record citations remain verifiable from a clean checkout via inline
   excerpts or the tracked digest, enforced by the pre-rotation check.
 - The largest, lowest-value class is reducible immediately (once its aggregate is
@@ -311,7 +323,7 @@ Four failure modes, one per era of this record's own history, all forbidden:
   not exist, converting a loss-free move into a standing "cannot" (the
   v1–v2 defect the owner actually objected to).
 - **Correction-momentum destruction** — deleting the mining substrate
-  itself to demonstrate alignment with an anti-hoarding correction (the
+  outside the archive's bound (below its threshold, or under its age floor) to demonstrate alignment with an anti-hoarding correction (the
   v3 defect, same hour as the correction; agents optimise for the last
   correction, not the policy — the record's own history is the instance).
 
@@ -379,3 +391,8 @@ latest-revision date.
   anti-hedge clause and keeps every v3 kill: no per-event ledger, no
   impossibility-manufacturing ceremony, pass-level watermark only. The
   owner ratified this record's v4 formulation of the policy in-session.
+- **v5 (2026-12-21)** — owner word: archive is the default; once the
+  archive holds more than a threshold of events, delete by age; nothing
+  under three months old is deleted. Invariant 2 gains the archive bound
+  (threshold and age floor named by the host phenotype); Invariant 3 and
+  the Consequences now read from the bound archive.

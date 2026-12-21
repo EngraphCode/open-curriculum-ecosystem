@@ -1,6 +1,9 @@
 # ADR-199: Comms-Event Rotation Phenotype — Class-Tiered Archive-Move
 
-**Status**: Accepted; **amended 2026-07-26 to the PDR-094 v4 shape**
+**Status**: Accepted; **amended 2026-12-21 to the PDR-094 v5 archive
+bound** (owner word: archive is the default; once a threshold of events is
+met, delete by age; nothing under three months is deleted — see §"Archive
+retention"). **Amended 2026-07-26 to the PDR-094 v4 shape**
 (owner word, twice-refined same day: full extraction first — the archive
 then exists to ENABLE future mining, never as a hedge, and never lowering
 the extraction bar). What changes from the original: the per-event
@@ -86,11 +89,12 @@ repo phenotype of PDR-094. The phenotype:
    coordination tier untracked-by-design (the `README.md` anchor and the
    curated decision-provenance surfaces stay tracked — see §"Repo/instance
    content boundary"), the archive is retained on disk but never tracked — the
-   bytes survive, the watcher never reads them.
+   bytes survive for as long as §"Archive retention" keeps them, and the
+   watcher never reads them.
 
-3. **Manifest (untracked, full record).** `comms-archive/manifest.jsonl`, one row
-   per archived event (`event_id`, `created_at`, `kind`, `tags`, `archived_at`,
-   `disposition`) so the archive is navigable without re-reading every file.
+3. **No per-event manifest.** The pass-level absorption watermark and the
+   durable homes are the record (PDR-094 operative gate); the archive is
+   navigable from the event files themselves.
 
 4. **Provenance survivor (git-tracked).** Resolvability of permanent-doc
    citations does **not** rest on the untracked manifest. Inline-quote excerpts
@@ -137,6 +141,24 @@ repo phenotype of PDR-094. The phenotype:
    lands a watermark/segment store, the curator pass becomes "retire segments
    older than the window"; the class-tiers and the absorption gate are unchanged.
    Otherwise the directory-level archive-move ships standalone.
+
+### Archive retention
+
+This is the one statement of how long archived comms events are kept.
+Archive-move is the default end of every event that leaves the live stream.
+Events in `comms-archive/` are deleted only under both conditions:
+
+- **Threshold.** The archive holds more events than `archiveEventThreshold`.
+  Deletion then removes the oldest events first (by `created_at`) and stops
+  when the archive is back at the threshold.
+- **Age floor.** No event whose `created_at` is less than three calendar
+  months before the pass clock is deleted, even when the archive is over
+  the threshold.
+
+`archiveEventThreshold` is 30,000 events, set by the owner on 2026-12-21; the
+owner sets and changes it. No tool deletes archived
+events today: `comms-archive-move` only renames files into the archive, and
+a pass that deletes applies these two conditions by hand.
 
 ### Absorption gate (the single operative gate)
 
@@ -318,8 +340,9 @@ file: a named, seedable condition, never a crash and never an empty result (F-58
 
 ## Falsifiability
 
-A future rotation that **deletes** events, moves a **cited event without
-preserving provenance**, bulk-classifies on **title genre alone**, or labels the
+A future rotation that **deletes** live events, deletes archived events
+**outside §"Archive retention"** (below the threshold, or under three months
+old), moves a **cited event without preserving provenance**, bulk-classifies on **title genre alone**, or labels the
 **hygiene window as drain-health-derived without a measurement** is the failure
 mode this ADR (and PDR-094) forbids. The success shape is absorb-first,
 archive-move on a class-tiered age trigger, provenance enforced by the pre-move

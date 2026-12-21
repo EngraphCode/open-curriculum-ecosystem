@@ -72,7 +72,7 @@ Run `graduate` when one or more of these is true:
   family without naming its deeper cause
 - documentation drift or stale cross-references now need graduation
 - a class retention window has elapsed for live comms events (the curator-pass
-  deletion trigger — see step 3a), or the owner opens a comms-corpus
+  archive-move trigger — see step 3a), or the owner opens a comms-corpus
   research / retention plan
 
 This skill keeps the full deep-convergence role: graduation, pattern

@@ -126,7 +126,7 @@ from it.
   (the completeness check is mechanical — no concept-understanding — and is the
   loss-detector PDR-049's skill lacked).
 - **Rotation = the comms-event class-tiered archive-move.** Fitness/size handled by archive-moving old
-  events (process-then-archive, never delete), not by trimming a file. This
+  events (process-then-archive; the archive's bound is PDR-094's), not by trimming a file. This
   **dissolves the recurring fitness-vs-preservation tension** in the field notes: the
   render shows the live set; rotation moves events out of it without loss.
 - **Curation = render-time, off critical path.** Duplicate-lesson detection and

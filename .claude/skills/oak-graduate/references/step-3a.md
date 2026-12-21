@@ -53,7 +53,8 @@ Part of [the `graduate` skill](../SKILL.md). Read this at step 3a, before any co
     see benign ENOENT on mid-batch files; the notice classifies it). The
     archive is NOT a buffer: it appears in no drain inventory and is never
     owed curation — mining it is a deliberate research act (PDR-122
-    pipelines). `shared-comms-log.md` is a generated recent-view artefact
+    pipelines). An archived event is deleted only as ADR-199 §"Archive
+    retention" says. `shared-comms-log.md` is a generated recent-view artefact
     (regenerate when comms-state writes make it necessary), untracked —
     provenance attaches to the events' quotes/digest, never to the rendered
     log. The `comms-archive-move` harness needs only its per-event ledger
