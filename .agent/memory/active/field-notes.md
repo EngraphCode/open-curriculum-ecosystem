@@ -2227,8 +2227,8 @@ one-turn agents. Each entry is one instance unless it says otherwise.
 
 - `merge-bot pull-request ready` was refused by GitHub ("Resource not accessible by
   integration") on a pull request opened under the signed-in person's account. The help text
-  reads that message as a wrong scope; whether the cause was the scope or the pull request's
-  author was not established, and the pull request was marked ready with `gh pr ready` under the
-  signed-in account.
+  reads that message as a wrong scope. The same verb then marked ready a pull request the bot
+  itself had opened, so on these two observations the refusal follows the pull request's author
+  and not the scope. The first was marked ready with `gh pr ready` under the signed-in account.
 - `merge-bot merge` exits 1 with "mergeability not yet computed (mergeable=UNKNOWN)" when the base
   branch has just moved. A second call after GitHub has computed it merges.
