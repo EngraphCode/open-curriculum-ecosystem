@@ -85,6 +85,10 @@ but bring real critical thinking to the question each time.
   outcome, the impact that outcome is meant to create, and the mechanism by which that impact
   creates value. If you cannot state all three clearly, stop and reframe before planning or
   implementation.
+- **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
+  hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
+  read, enumerate, compare or check item by item, the steps a program can decide go to a script,
+  and the agent's judgement is spent only on what the script cannot decide.
 
 ### Ends Before Means, Front of Chain First
 
