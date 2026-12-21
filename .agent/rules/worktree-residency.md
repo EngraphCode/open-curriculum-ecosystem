@@ -68,7 +68,7 @@ owner is at the keyboard.
    principal.** The typical estate workflow (owner word, 2026-07-31)
    launches sessions in the principal checkout and routes the lane
    afterwards. The sequence: create the worktree per `worktree-hygiene`
-   conventions — `git fetch origin && git worktree add
+   conventions — `git fetch origin && git worktree add --no-track
    .claude/worktrees/<lane> -b <branch> origin/<base>` — install and
    build it, then issue `EnterWorktree` with `path`. No prompt
    follows (the path is under `.claude/worktrees/`), so no announcement
@@ -89,11 +89,11 @@ owner is at the keyboard.
    with coordination commits riding under the story (PR #673 lost a
    close-and-succeed cycle to exactly this; #674 is its clean
    successor; 2026-07-31, twice at one seat). Create with the explicit
-   start point — `git fetch origin && git worktree add <path> -b
+   start point — `git fetch origin && git worktree add --no-track <path> -b
    <branch> origin/<base>` — regardless of any setting. A lane found
    mis-cut (three instances in one day, 2026-08-17, all from
    coordination-lineage tips) is fixed forward: rename the mis-based
-   branch `scrap/<name>-mis-based`, `git switch -c <ticket-branch>
+   branch `scrap/<name>-mis-based`, `git switch --no-track -c <ticket-branch>
    origin/<base>`, verify with `git merge-base --is-ancestor`; scrap
    branches await the owner's deletion.
 2. **Residency at launch.** When the lane is known before the session
@@ -221,7 +221,7 @@ owner is at the keyboard.
    leaves them in this listing — then check against the default branch; a check against
    a stale or wrong base lists every commit since the mirror point as
    contamination). Anything else is a contaminated base —
-   re-cut (`git switch -c <branch>-v2 origin/<base>`, cherry-pick the story
+   re-cut (`git switch --no-track -c <branch>-v2 origin/<base>`, cherry-pick the story
    commits across; history rewrite is hook-blocked on this estate),
    close the contaminated PR with a pointer, and open its successor.
 
