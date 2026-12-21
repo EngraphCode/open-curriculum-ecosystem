@@ -2189,3 +2189,21 @@ one-turn agents. Each entry is one instance unless it says otherwise.
   and not the scope. The first was marked ready with `gh pr ready` under the signed-in account.
 - `merge-bot merge` exits 1 with "mergeability not yet computed (mergeable=UNKNOWN)" when the base
   branch has just moved. A second call after GitHub has computed it merges.
+
+## 2026-12-21 — what a planner learned framing how knowledge reaches its home
+
+From a planner sub-agent that framed how knowledge reaches its home (pull request 477, closed
+unmerged; its branch `docs/knowledge-reaches-its-home-plan` keeps the inquiry). One instance.
+
+### Surprise: a lesson's kind does not say where it goes
+
+- **Expected**: an ontology of knowledge kinds, each linked to a kind of home, would answer "where
+  does this go?" by lookup.
+- **Actual**: in `.agent/memory/operational/local-state-lessons.json` the 18 lessons of kind
+  `pattern` name homes of 9 different kinds, or none. Kind decides the form of a home (a
+  constraint, a procedure step, a fact, a rationale), not which home.
+- **Why expectation failed**: two lessons of one kind are read at different moments, and the home
+  that matters is the one read at that moment, as `graduate`'s Conservation Invariant says.
+- **Behaviour change**: when placing knowledge, name the moment it must be read (the rules'
+  `tool:`, `surface:`, `ceremony:`, `session:` grammar) and the stratum (PDR-134) as well as the
+  kind; a lookup on kind alone is not near deterministic.
