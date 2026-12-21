@@ -85,6 +85,7 @@ describe('merge-bot pull-request open, whose pull requests it counts as lanes', 
       overrides: { runGitImpl: gitNaming(undefined) },
     });
 
+    expect(run.exit).toBe(0);
     expect(run.out).toContain('lanes already open: 1 (authors counted: some-bot[bot])');
   });
 
@@ -95,6 +96,7 @@ describe('merge-bot pull-request open, whose pull requests it counts as lanes', 
       overrides: { runGitImpl: gitNaming('Some-Bot[bot]') },
     });
 
+    expect(run.exit).toBe(0);
     expect(run.out).toContain('lanes already open: 1 (authors counted: some-bot[bot])');
   });
 
@@ -105,6 +107,7 @@ describe('merge-bot pull-request open, whose pull requests it counts as lanes', 
       overrides: { runGitImpl: gitNaming('  ada  ') },
     });
 
+    expect(run.exit).toBe(0);
     expect(run.out).toContain('(authors counted: ada, some-bot[bot])');
   });
 

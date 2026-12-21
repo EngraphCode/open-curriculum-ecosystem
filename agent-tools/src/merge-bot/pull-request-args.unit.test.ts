@@ -102,6 +102,20 @@ describe('parsePullRequestArgs', () => {
     const dispatch = refusal(['dispatch-workflow', '--workflow', 'ci.yml', '--pr', '1']);
     expect(dispatch).toContain('--pr');
     expect(dispatch).toContain('--workflow');
+
+    const open = refusal([
+      'open',
+      '--branch',
+      'x',
+      '--title',
+      't',
+      '--body-file',
+      'b',
+      '--wip-limit',
+      '3',
+    ]);
+    expect(open).toContain('--wip-limit');
+    expect(open).toContain('open');
   });
 
   it("admits any non-blank --workflow at the grammar: its shape is the verb's own refusal", () => {
