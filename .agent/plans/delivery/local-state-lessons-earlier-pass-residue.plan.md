@@ -27,12 +27,12 @@ that a stratum's gap is homing, not reading.
 
 Every output, unhomed list, still-to-write list, owed list and open register of the earlier
 passes has been read whole, its lessons are in shard `n2`, the error of earlier verdicts is
-measured, and the fleets have a recall baseline.
+measured, and the fleets have a calibration set.
 
 ## User groups and value
 
 - The integration process: lessons earlier passes found and left unwritten.
-- The fleets: their scope (design §7 rule 1) and their recall baseline (rule 5).
+- The fleets: their scope (design §7 rule 1) and their calibration set (rule 5).
 
 ## Mechanism
 
@@ -43,19 +43,20 @@ measured, and the fleets have a recall baseline.
    by the `graduate` method; an earlier verdict is a pointer, re-checked, never inherited.
 3. A seeded sample of 30 earlier "homed" verdicts re-probed, beside the measured error already
    recorded (about one in ten).
-4. The baseline: every comms event and handoff record an earlier first-hand read or this node ties
-   to a lesson, with its window, written to the run record.
+4. The calibration set: every comms event and handoff record an earlier first-hand read or this
+   node ties to a lesson, and every event that read judged to hold none, with its window, written
+   to the run record.
 
 ## Acceptance criteria (each with a proof — required)
 
 1. The coverage script finds every inventoried file with a class and, for outputs and residue
-   lists, a verdict per item. Proof: `repo-safe`, its result cited in the pull request.
+   lists, a verdict per item. Proof: `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
 2. The shard validates, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)
 
-- One pull request, prose-class, round budget 2. 4.6M tokens, tripwire 9.2M, reset from its first
+- One pull request, prose-class, round budget 2. 11.7M tokens, tripwire 23.4M, reset from its first
   measured unit; the lead steps back at the estimate.
 
 ## Out of scope

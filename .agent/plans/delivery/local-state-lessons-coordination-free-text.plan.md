@@ -16,6 +16,8 @@ depends_on:
     kind: blocking
   - plan: local-state-lessons-earlier-pass-residue
     kind: blocking
+  - plan: local-state-lessons-reader-variant
+    kind: blocking
 last_updated: 2026-12-21
 ---
 
@@ -39,16 +41,15 @@ is in shard `n4`; every value describing unlanded work is on the unlanded-work n
 
 A script extracts the distinct values, folds ids, hashes, branch names and times, deduplicates,
 and writes units of at most 50 KB, each value with its locator and timestamp. The fleet of design
-§7 reads them (started by the Coordinator), with its pilot, two readers, recall measure,
+§7 reads them, started by the Coordinator after its pilot and the fleet design review, with two readers, recall measure,
 strong-tier judgement of every flag and residue rule; this node's Implementer writes.
 
 ## Acceptance criteria (each with a proof — required)
 
 1. Every value has two reader rows and, where flagged, a strong-tier judgement. Proof:
-   `repo-safe`, the coverage script's result cited in the pull request.
+   `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
 2. Recall per field is nine in ten or better and the agreement share at or above the pilot's
-   mark, or its strong-tier re-read is done. Proof: `repo-safe`, the measure in the run record,
-   cited.
+   mark, or its strong-tier re-read is done. Proof: `repo-safe`, the figures in the node's runs file.
 3. The shard validates, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 

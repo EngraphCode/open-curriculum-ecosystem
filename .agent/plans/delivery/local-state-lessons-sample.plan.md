@@ -14,12 +14,14 @@ tickets: []
 depends_on:
   - plan: local-state-lessons-tooling
     kind: blocking
+  - plan: local-state-lessons-earlier-pass-residue
+    kind: blocking
 last_updated: 2026-12-21
 ---
 
 # Local-state lessons: the first sample
 
-Order 2 of §7 of the design,
+Order 3 of §7 of the design,
 [`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). The method is the `graduate` skill in
 `dedicated-knowledge-curation` mode, stopping before step 7b's homing act.
 
@@ -46,7 +48,7 @@ read what a lesson looks like before any fleet scales.
 ## Acceptance criteria (each with a proof — required)
 
 1. The coverage script finds every recorded locator with a verdict or a drop reason. Proof:
-   `repo-safe`, the script's result cited in the pull request.
+   `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
 2. The shard validates and `pnpm check` is green. Proof: `repo-safe`, `repo-validators:check`.
 3. The privacy second reader's verdict is on the pull request, and the owner has read the
    lessons. Proof: `owner-held`, the owner, recorded in the pull request's review.
@@ -54,7 +56,7 @@ read what a lesson looks like before any fleet scales.
 
 ## Todos (optional; proofs on todos optional)
 
-- One pull request, prose-and-code, round budget 2. 450k tokens, tripwire 900k.
+- One pull request, prose-and-code, round budget 2. 1.1M tokens, tripwire 2.3M.
 
 ## Out of scope
 

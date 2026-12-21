@@ -41,7 +41,7 @@ and stops.
   did not hold as stated.
 - **Earlier passes left residue lists.** The working folders of the passes of 2026-07-31,
   2026-09-25, 2026-10-01 and 2026-09-06 hold outputs as well as inputs: for example
-  `comms-analysis-2026-10-01/session-7d8b9d/homed/unhomed-dispositions.md` has a "Still to
+  the 2026-10-01 pass's `homed/unhomed-dispositions.md` has a "Still to
   write" list of five items and twenty-seven items "To the frictions audit". A merged pull
   request is not evidence that a pass's residue was homed. These folders are read first (§7, N2).
 - **The graduate skill is the method.** Its `dedicated-knowledge-curation` mode is the mode of
@@ -256,7 +256,7 @@ to him. The mechanism is weighed here on its merits.
   tier costs about five times the source there; medium-tier readers cost about 2.5 times the
   source on a cheaper tier, and the strong tier is spent where it changes the answer.
 - **Routing low confidence to the strong tier: kept, but it does not carry the weight.** Lessons
-  are rare (8 in 218 events on the last first-hand read, 3.7 per cent). A reader that misses one
+  are rare (8 in 218 events on the first-hand read of 2026-09-06, 3.7 per cent). A reader that misses one
   will usually be confident it saw none, so the dominant failure is a confident miss, which the
   second reader and the recall measure are there to catch. The pilot tests whether the readers'
   low-confidence marks coincide with their errors against a full strong read (rule 4); if they do
@@ -295,7 +295,7 @@ code. Its reduce and validate stages do not fit: they cluster cross-window patte
 adversary is tuned against false keeps, the opposite of this work's asymmetry. Its meta stage's
 recall calibration against a baseline is the model for rule 5. Its prompts are written for the
 napkin corpus. So the readers are the map stage, given a lesson-and-unlanded-work prompt and a
-leaf schema variant in a new pull request on the pipeline (the first pull request of N5), and the
+leaf schema variant in a new pull request on the pipeline (the node `local-state-lessons-reader-variant`), and the
 strong tier replaces reduce and validate.
 
 ### The design
@@ -303,12 +303,11 @@ strong tier replaces reduce and validate.
 Each fleet is a Workflow run started by the Coordinator (an Implementer starts no workflow); the
 strong-tier seat that judges and writes is an Implementer the Coordinator briefs beside it.
 
-1. **Scope, after N2.** N2 reads the earlier passes' outputs first. A stratum needs no fleet
-   re-read when a recorded first-hand read covers every event in it (the 2026-12-13 pass read the
-   events from 2026-10-03 onward whole, 190 events by this design's count) and N2 has turned that
-   pass's residue lists into lessons; its gap is then homing, which is the integration process's.
-   Every other stratum is read by the fleet: today the events before 2026-10-03, all 380 handoff
-   records (none was read first-hand whole except the 15 newest), and all free-text values.
+1. **Scope.** Every narrative and directed event, every handoff record and every free-text value
+   is read by the fleet; nothing is exempted on an earlier read. The events an earlier first-hand
+   read covered become the calibration set of rule 5: its known lessons and its known negatives
+   are what the readers are measured against. How many events that read covered is settled by N2
+   only to size the calibration set.
 2. **Readers, medium tier** (`sonnet` in `.agent/sub-agents/capabilities.json`), the map stage's
    `corpus-mapper` definition: Read only, at most 16 turns, one unit of at most 50 KB (the Read
    tool refuses a file over 25,000 tokens, and this material runs at about 2.4 bytes a token),
@@ -337,13 +336,15 @@ strong-tier seat that judges and writes is an Implementer the Coordinator briefs
    low-confidence reading is spent on disagreements instead. The agreement share below which a
    stratum goes to the strong tier (rule 5) is written from the pilot before the run. A second
    failed pilot goes to the owner. The pilot's measured legs reset every figure below.
-5. **Recall, measured.** Baseline: every event an earlier first-hand read or N2 ties to a lesson,
-   in the fleet's windows. The readers must flag it. Recall per stratum and the two readers'
+5. **Recall, measured.** Calibration set: every event an earlier first-hand read or N2 ties to a
+   lesson, which the readers must flag, and every event that read judged to hold none, which
+   measures the readers' false flags. Recall per stratum and the two readers'
    agreement share are computed by a program and recorded; a stratum below nine in ten recall, or
    below the agreement share set from the pilot, is read on the strong tier. Beside the baseline,
    a seeded sample (named seed, drawn by program) of 100 items per comms and free-text stratum and
    60 handoff records that neither reader flagged is read first-hand, its pass mark written before
-   the draw: no miss. Any miss re-reads its unit on the strong tier and draws a further 100.
+   the draw: no miss. Any miss re-reads its unit on the strong tier and draws a further sample of that stratum's own
+   size (100, or 60 for handoff records).
 6. **Strong tier** (`opus`): judges every flagged item first-hand (the probe for an existing home,
    the privacy screen's judgement parts, the statement standing without its locator); reads every
    `low` item; reads the samples of rule 5; sends `unlanded-work` to N0's list.
@@ -356,20 +357,36 @@ strong-tier seat that judges and writes is an Implementer the Coordinator briefs
    bar is restated before the work goes on.
 8. **Controls.** One shard per body, so the fleets run at once; the budget enforced in the script;
    the writer pulls `origin/main` between write batches; the fleet rule's design review, started by
-   the Coordinator, before the owner prices the run; the run record (inventory, units, returns,
-   joins, samples, recall, tokens per leg) on a branch of the project-management repository.
+   the Coordinator, after the pilots and before the owner prices the run; the run records as
+   below.
 
 ### Pricing model
 
-The fleet rule's model: a leg costs (unit + rules) × turns plus each tool result × the turns after
-it. A reader leg reads one unit and answers once: about 2.5 times its source. First-hand reading
-and probing on the strong tier in units of about 8k tokens: about five times its source (the
-measured legs of 2026-09: 82k to 171k on the session model; 87k on a cheaper tier with a
-twelve-call cap). Tokens are counted at about 2.4 bytes a token, as this material measures. Fleet
-source after rule 1's exclusion: comms about 2.7M tokens, handoff prose about 1.4M, free text
-about 0.35M: 4.45M. Raw / doubled; the doubled figure is the tripwire, and a first leg costing
-more than one and a half times its estimate per item starts a step back by the lead. The budget
-in the script stops the run.
+Every figure below is a model. The pilots' measured legs replace it before the owner is asked for
+the fleet price, and the design review reads the measured figures, not these.
+
+- **The rule's model.** A leg costs (unit + rules) × turns, plus each tool result × the turns
+  after it.
+- **Bytes to tokens.** About 2.6 bytes a token: measured on 2026-12-21 on one handoff record of
+  the earlier checkout, 89,041 bytes that the Read tool counted as 34,579 tokens. One file is a
+  thin measure; the pilot measures the units it builds.
+- **A reader leg, worked.** A unit of at most 50 KB is about 19k tokens; the prompt and row shape
+  about 8k. Turn 1 holds the prompt (8k), turn 2 the prompt and the unit (27k), turn 3 the answer
+  (29k): about 64k, so about 3.4 times its source. At the 16-turn cap a leg cannot pass about
+  0.46M. Units of 50 KB, against the rule's about 8k tokens, are chosen because the prompt is paid
+  once per leg and reply chains stay together: at 8k units the same leg is 8k + 16k + 18k = 42k,
+  about 5.3 times its source, so the readers' share would be about 22M a pass, not 14M. The cost
+  is attention over a longer unit; the pilot measures recall at this size, and if the union's
+  recall falls below nine in ten the units are halved.
+- **A strong-tier leg, worked.** Flagged passages, low-confidence items or sampled items in a unit
+  of about 8k tokens, with about 10k of rules (the graduate bar, the schema, the screen). Five
+  turns (read, three probe turns each adding about 2k of results, the answer): 18k + 20k + 22k +
+  24k + 26k, about 110k, so about 14 times its source. The first-hand nodes are priced on the same
+  leg.
+- **Source.** Comms about 2.6M tokens, handoff prose about 1.3M, free text about 0.32M: 4.2M.
+- **Tripwires.** Raw / doubled; the doubled figure is the tripwire, and a first leg costing more
+  than one and a half times its estimate per item starts a step back by the lead. The budget in
+  the script stops the run.
 
 ### First-hand nodes
 
@@ -377,63 +394,71 @@ in the script stops the run.
 | --- | --- | --- | --- |
 | N0 `earlier-checkout-unlanded-work` | derive the state of every branch, stash, worktree and diff from git and GitHub; carry each below a draft pull request to one on the Engraph fork, or name it to the owner | Implementer, strong | 60k / 120k, then each pull request by count |
 | N1 `local-state-lessons-tooling` | schema, validator, append script, fixture | Implementer, strong | 150k / 300k |
-| N1 `local-state-lessons-sample` | seat state; three earlier handoffs; 100 distinct claim texts; enums locked | Implementer, strong | 450k / 900k |
-| N2 `local-state-lessons-earlier-pass-residue` | earlier pass folders opened (among them the 2026-10-01 mapper outputs); outputs and residue lists read whole; 30 earlier "homed" verdicts re-probed; the recall baseline built | Implementer, strong | 4.6M / 9.2M |
-| N3 small bodies | state files, agent-written reference files, worktree prose | Implementer, strong | 0.85M / 1.7M |
-| N5 first pull request | the map stage's lesson prompt and leaf variant | Implementer, strong | 150k / 300k |
+| N2 `local-state-lessons-earlier-pass-residue` | earlier pass folders opened (among them the 2026-10-01 mapper outputs); outputs and residue lists read whole; 30 earlier "homed" verdicts re-probed; the calibration set built | Implementer, strong | 11.7M / 23.4M |
+| N1 `local-state-lessons-sample` | seat state; three earlier handoffs; 100 distinct claim texts; enums locked | Implementer, strong | 1.1M / 2.3M |
+| `local-state-lessons-reader-variant` | the map stage's lesson prompt and leaf variant | Implementer, strong | 150k / 300k |
+| N3 small bodies | state files, agent-written reference files, worktree prose | Implementer, strong | 2.2M / 4.4M |
 | Fleet design review | the rule's adversarial review | Coordinator | 0.4M / 0.8M |
 | Pre-deletion check | §8 | Implementer, strong | 40k / 80k |
 | N7 `session-state-records-text-free` | §9 | Implementer, strong | 300k / 600k |
 | N6 `local-state-lessons-integration` | the integration process's sketch | that process | not priced here |
 
-First-hand total: about 7.0M raw, 14.0M doubled.
+First-hand total: about 16.1M raw, 32.2M doubled.
 
 ### The fleets: the suggestion as stated beside the recommended design
 
-| Part | The suggestion as stated: one reader an item, symmetric verdicts, Opus samples, checks lessons, reads low confidence | Recommended: two offset readers with two lenses on windows, recall-tuned flags, Opus judges every flag, recall against a baseline |
+| Part | The suggestion as stated: one reader an item, symmetric verdicts, Opus samples, checks lessons, reads low confidence | Recommended: two offset readers with two lenses on windows, recall-tuned flags, Opus judges every flag, recall against a calibration set |
 | --- | --- | --- |
-| Readers (`sonnet`) | 4.45M × 2.5: 11.1M / 22.2M | two readers: 22.2M / 44.4M |
-| Pilots | 0.9M / 1.8M | 1.2M / 2.4M |
-| Strong reads of positives or flags | lessons only, about a tenth: 2.2M / 4.4M | every flag of either reader, about three tenths of comms and free text and nine twentieths of handoffs: 7.7M / 15.4M |
-| Strong reads of low confidence | about a tenth: 2.2M / 4.4M | the same, or disagreements in their place: 2.2M / 4.4M |
-| Strong sampling of negatives, sized to see a miss | about 300 per stratum (all handoffs, being fewer): 10.3M / 20.6M | baseline recall from N2 and 100 per stratum, 60 handoffs: 2.5M / 5.0M |
-| Fleet total | 26.7M / 53.4M | 35.8M / 71.6M |
+| Readers (`sonnet`) | 4.2M × 3.4: 14.3M / 28.6M | two readers: 28.7M / 57.4M |
+| Pilots | 2.0M / 4.0M | 2.3M / 4.6M |
+| Strong reads of positives or flags | lessons only, about a tenth: 5.8M / 11.6M | every flag of either reader, about three tenths of comms and free text and nine twentieths of handoffs: 20.1M / 40.2M |
+| Strong reads of low confidence | about a tenth: 5.8M / 11.6M | the same, or disagreements in their place: 5.8M / 11.6M |
+| Strong sampling of negatives, sized to see a miss | about 300 per stratum (all handoffs, being fewer): 26.1M / 52.2M | the calibration set and 100 per stratum, 60 handoffs: 6.3M / 12.6M |
+| Fleet total | 54.0M / 108.0M | 63.2M / 126.4M |
 
-Whole plan with the first-hand nodes: the suggestion as stated about 33.7M raw, 67.4M doubled; the
-recommended design about 42.8M raw, 85.6M doubled. Re-reads under rules 3 and 5 come on top,
-priced from the measured leg when they fire.
+Whole plan with the first-hand nodes: the suggestion as stated about 70.1M raw, 140.2M doubled; the
+recommended design about 79.3M raw, 158.6M doubled. Of the recommended fleet, about 28.7M is on the
+medium tier and 34.5M on the strong tier. One first-hand strong reading of the fleet bodies would be
+about 58M, all of it on the strong tier. Re-reads under rules 3 and 5 come on top, priced from the
+measured leg when they fire.
 
-Recommendation: the recommended design, at about 9M tokens more. It keeps the owner's fleet, his
-strong-tier sampling, checks and low-confidence reads, and his residue, and adds what this job
-needs where the evidence points: a second, independent reading of every item, because a confident
-miss by one reader is the dominant failure and cannot be recovered after deletion; readers
-flagging for recall with the strong tier judging every flag, because a false positive costs one
-read and a false negative is lost; windows, because lessons span events; and recall measured
-against lessons already known, because sampling negatives alone at this base rate costs more and
-measures less. If the pilot shows one lens finds every lesson the other does, the second reader is
-dropped and the fleet falls to about 24.7M.
-
+Recommendation: the recommended design, at about 9M tokens more than the suggestion as stated. It
+keeps the owner's fleet, his strong-tier sampling, checks and low-confidence reads, and his
+residue, and adds what this job needs where the evidence points: a second, independent reading of
+every item, because a confident miss by one reader is the dominant failure and cannot be recovered
+after deletion; readers flagging for recall with the strong tier judging every flag, because a
+false positive costs one read and a false negative is lost; windows, because lessons span events;
+and recall measured against a calibration set, because sampling negatives alone at this base rate
+costs more and measures less. If the pilot shows one lens finds every lesson the other does, the
+second reader is dropped and the fleet falls to about 48.9M.
 
 ### Order
 
-1. N0 and N1 tooling at once: losing work is worse than losing a lesson, and the tooling gates
-   everything after it.
-2. N2, N1 sample, N3's small bodies and N5's first pull request at once. N2 and the sample are
-   read by the Coordinator and the owner. Go/no-go, fixed now: the fleets go unless the owner
-   stops them on that reading, or more than one in five sample lessons needed a value outside the
-   provisional enums, in which case the schema is revised in N1 sample first.
-3. The fleets' scope set by rule 1 from N2's result; the pilots; the fleet design review; the
-   owner's price (§10, Q1).
-4. The three fleets (N3's handoffs, N4, N5) at once, each on its own shard.
-5. The pre-deletion check (§8).
-6. N6 (owned by the integration process) after the last extraction node; N7 independently.
+The nodes' `depends_on` say the same.
+
+1. N0, N1 tooling and `local-state-lessons-reader-variant` at once: losing work is worse than
+   losing a lesson, and the tooling and the reader gate everything after them.
+2. N2, whole. Its unhomed and still-to-write lists are its residue files, 74 by name today and
+   about 2.2 MB of its source, so a split would leave the sample waiting on most of N2 anyway; the
+   sample waits on N2.
+3. The N1 sample. It is read by the Coordinator and the owner. Go/no-go, fixed now: the fleets go unless the owner stops them on
+   that reading, or more than one in five sample lessons needed a value outside the provisional
+   enums, in which case the schema is revised in the sample node first.
+4. N3, N4 and N5 start: N3's small bodies first-hand; for the fleets, the pilots, then the fleet
+   design review (rule 8), then the owner's price (§10, Q1).
+5. The three fleets (N3's handoffs, N4, N5) at once, each on its own shard.
+6. The pre-deletion check (§8).
+7. N6 (owned by the integration process) after the last extraction node; N7 independently.
 
 ### Records of the runs
 
-Each node's inventory, its coverage output (every inventoried locator with a verdict or a drop
-reason, none unaccounted; checked by a script whose result the node's pull request cites), the
-fleets' returns and joins, the samples, the recall measures and the token records go on a branch
-of the project-management repository, never OCE, because they quote private text.
+What holds no private text lands in OCE with each node's pull request, in
+`.agent/reports/agentic-engineering/local-state-lessons-runs/<node>.json`: the inventory as
+locator ids and content hashes, the coverage table of ids with verdict codes and drop reasons, the
+counts, the recall and agreement figures, the tokens per leg, and each script's pass line. These
+are the nodes' `repo-safe` proofs. The fleets' returns, the joins, the samples and every passage
+quote private text and go on a branch of the project-management repository, never OCE; no
+acceptance criterion rests on them alone. N6 deletes the runs folder with the shards.
 
 ## 8. Before the earlier checkout is deleted
 
@@ -468,7 +493,7 @@ enum, constant, pattern or format: in `active-claims.schema.json`, `claim.thread
 `claim.intent`, `claim.notes`, `claim.handoff_record_path`, `claim.role`, `area.patterns[]`,
 `closure.summary`, `evidence_ref.ref`, `evidence_ref.summary`, the `agent_id` fields
 `agent_name`, `platform`, `model`, `session_id_prefix`, and the legacy `intent_to_commit`
-fields; in `comms-event.schema.json`, for a lifecycle event (a heartbeat is one, tagged
+fields (`files[]`, `commit_subject`, `staged_bundle_fingerprint`, `staged_name_status`, `notes`); in `comms-event.schema.json`, for a lifecycle event (a heartbeat is one, tagged
 `heartbeat`), `event_id`, `event_type`, `thread`, `claim_id`, `title`, `subject`, `body`,
 `tags[]`, and the same `agent_id` fields; in `commit-queue-intent.schema.json`, `files[]`,
 `commit_subject`, `staged_bundle_fingerprint`, `staged_name_status`, `notes` and the `agent_id`
@@ -501,6 +526,8 @@ carries the session's identity id (PDR-076a's UUID) as its required owner key.
 | commit-queue `staged_bundle_fingerprint` | a SHA-256 hex pattern |
 | commit-queue `staged_name_status` | an array of `{status: enum A, M, D, R, C, T, path}` |
 | commit-queue `commit_subject`, `notes` | removed |
+| claim `intent_to_commit` (a UUID pointer) and the legacy `intent_to_commit` definition with its `files[]`, `commit_subject`, `staged_bundle_fingerprint`, `staged_name_status`, `notes` | removed from `active-claims.schema.json`; the commit queue's own schema is the one home, as the rows above |
+| `closed-claims.schema.json` | retired with the closed-claims archive |
 | watcher heartbeat and presence files | a schema of `session_id`, `pid`, `at`, `watching: enum` |
 
 **State of work is derived, never stored as an assertion.** When a tool needs the state of a
@@ -531,7 +558,7 @@ gate.
 happens (`field-notes-always-active`); what another seat must know now goes as a comms event or a
 direct message; what work remains is a branch in at least a draft pull request, described there.
 
-**What this touches** (paths in this tree): the four schemas above and a new watcher schema;
+**What this touches** (paths in this tree): the three schemas above, `closed-claims.schema.json` (retired) and a new watcher schema;
 `agent-tools/src/collaboration-state/` (`claims.ts`, `cli-claim-commands.ts`,
 `cli-claim-handoff-commands.ts`, `claim-reports.ts`, `claims-open-watcher-gate.ts`,
 `cli-argv-parse.ts`, `comms-heartbeat-body.ts`, `comms-heartbeat-cli.ts`, `watcher-heartbeat.ts`,
@@ -552,12 +579,12 @@ or session-owned.
 ## 10. Questions that are the owner's
 
 **Q1. The instrument and its spend.** Read: §7, the suggestion as stated priced beside the
-recommended design: about 33.7M tokens raw (67.4M doubled) against 42.8M (85.6M). Open: which
-design, and whether to spend it, given that the pilots reset every figure before scale. By count of
-tokens, one first-hand strong reading of the fleet bodies (about 22.3M) is smaller than either
-fleet; it is one reading, and on the strong tier. Advice: the recommended design; approve N0 to
-N2 and the pilots now, and price the fleets again from the pilots' measured legs before they
-scale.
+recommended design, both modelled: about 70.1M tokens raw (140.2M doubled) against 79.3M
+(158.6M). Open: which design, and whether to spend it. One first-hand strong reading of the fleet
+bodies would be about 58M, all on the strong tier, against the recommended fleet's 34.5M strong
+and 28.7M medium; it is one reading, not two. Advice: the recommended design; approve N0, N1
+tooling, the reader variant, N2 and the sample now, and give the fleet price only from the pilots'
+measured legs, which replace every modelled figure first.
 
 **Q2. Organisation-internal reference material.** Read: the folder names of `reference-local/`.
 Open: whether any of it is kept anywhere before the deletion. Advice: the owner names folders to
@@ -583,7 +610,7 @@ Advice: removed at the next session start's sweep, with no further window.
 3. Text that never left the earlier checkout is the only place its unhomed lessons can be; its
    tracked tree reached OCE by its own branches, handled separately.
 4. A distinct free-text value carries the same lesson wherever it repeats.
-5. Lessons are rare (3.7 per cent of events on the last first-hand read) and a reader's misses are
+5. Lessons are rare (3.7 per cent of events on the first-hand read of 2026-09-06) and a reader's misses are
    mostly confident, so recall is measured against lessons already known in the same windows, with
    a sample of unflagged items beside it.
 6. "Zero free text fields" covers the session-state records, not the lessons files (§4).
@@ -626,7 +653,7 @@ The premise, direction and work reviews of 2026-12-21 (all FIX), with the Coordi
 | C9 widening ambiguous | mended: §7 rules 3 to 5, each re-read with its trigger and size |
 | C10 sample overlaps | mended: recorded locators excluded by script, §4 |
 | C11 plan 1 is two stories | mended: two nodes, `local-state-lessons-tooling` and `local-state-lessons-sample` |
-| C12 owner-held misused | mended: coverage output as `repo-safe` in the project-management repository; owner-held only for the privacy read |
+| C12 owner-held misused | mended: text-free proofs land in OCE as `repo-safe`; owner-held only for the owner's read of the sample |
 | C13 free strings left in §9 | mended: every string field listed with its fate, §9 |
 | C14 gaps in the derivation | mended: §9, written as the Coordinator's reading for the owner |
 | C15 recurrence and duplicates | mended: distinct `origin`; normalised duplicate check, §4 |

@@ -46,13 +46,15 @@ OCE, or rejected with its reason, and the files and their gate are gone.
 The integration process merges lessons met in more than one shard, then for each lesson either
 writes its home and removes it in the same pull request, or removes it as rejected in a pull
 request whose description gives the reason. The validator refuses an empty shard, so the pull
-request that empties the last shard deletes the folder, the schema, the validator and its
-`repo-validators:check` entry.
+request that empties the last shard deletes the folder, the schema, the validator, the append
+script, the runs folder and the `repo-validators:check` entry.
 
 ## Acceptance criteria (each with a proof — required)
 
-1. No file under `.agent/memory/operational/local-state-lessons/` and no
-   `validate-local-state-lessons` entry remains. Proof: `repo-safe`, the tree at the last pull
+1. No file remains under `.agent/memory/operational/local-state-lessons/`,
+   `agent-tools/src/validators/local-state-lessons/` (the schema, the validator and the append
+   script) or `.agent/reports/agentic-engineering/local-state-lessons-runs/`, and no
+   `validate-local-state-lessons` entry remains in `repo-validators:check`. Proof: `repo-safe`, the tree at the last pull
    request's merge.
 
 ## Out of scope

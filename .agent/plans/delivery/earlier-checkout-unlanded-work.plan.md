@@ -42,9 +42,9 @@ pull request, unless the owner has been told of it by name.
 
 ## Acceptance criteria (each with a proof — required)
 
-1. The script's output, committed with the run record on a branch of the project-management
-   repository, lists no item in the first three states that is not named to the owner. Proof:
-   `repo-safe`, the script's run.
+1. The script's state table (item hash, state, pull request number, named-to-owner flag) lands in
+   OCE in the node's runs file and shows no item in the first three states that is not named to
+   the owner. Proof: `repo-safe`, the table and the script's pass line.
 2. Every carried item is in at least a draft pull request. Proof: `repo-safe`, the pull requests'
    numbers in the script's output.
 

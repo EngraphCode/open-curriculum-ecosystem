@@ -36,7 +36,7 @@ session.
 
 ## Mechanism
 
-1. First pull request, red-first: the four schemas and a new watcher schema per design §9; a test
+1. First pull request, red-first: the three schemas of design §9, `closed-claims.schema.json` retired, and a new watcher schema; a test
    that walks every schema and fails on a string with no enum, constant, closed-set pattern or
    format; the CLI writers and `state-io-write-validators.ts` refusing anything else; the close
    command deriving the state of work and refusing to close in the first three states; the

@@ -16,6 +16,8 @@ depends_on:
     kind: blocking
   - plan: local-state-lessons-earlier-pass-residue
     kind: blocking
+  - plan: local-state-lessons-reader-variant
+    kind: blocking
 last_updated: 2026-12-21
 ---
 
@@ -39,7 +41,8 @@ handoff record has a judgement, and every lesson among them is in shard `n3`.
    agent-written `reference-local/` files, worktree and `tmp/` prose) read whole first-hand by the
    `graduate` method.
 2. The handoff records by the fleet of design §7, each record a unit and a record over 50 KB cut
-   on heading boundaries, started by the Coordinator, with its pilot, two readers, recall measure,
+   on heading boundaries, started by the Coordinator after its pilot and the fleet design review,
+   with two readers, recall measure,
    strong-tier judgement of every flag and residue rule; the writer is this node's Implementer.
 3. Drop reasons checked against each dropped folder's contents.
 
@@ -47,16 +50,15 @@ handoff record has a judgement, and every lesson among them is in shard `n3`.
 
 1. The coverage script finds every inventoried file with a verdict or a drop reason, and every
    handoff unit with two reader rows and, where flagged, a strong-tier judgement. Proof:
-   `repo-safe`, its result cited in the pull request.
+   `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
 2. The handoff stratum's recall is nine in ten or better and its agreement share at or above the
-   pilot's mark, or its strong-tier re-read is done. Proof: `repo-safe`, the measure in the run
-   record, cited.
+   pilot's mark, or its strong-tier re-read is done. Proof: `repo-safe`, the figures in the node's runs file.
 3. The shard validates, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)
 
-- One pull request for the small bodies (0.85M tokens, tripwire 1.7M) and one for the handoff
+- One pull request for the small bodies (2.2M tokens, tripwire 4.4M) and one for the handoff
   shard (its fleet share of design §7, reset from the pilot).
 
 ## Out of scope
