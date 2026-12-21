@@ -5,13 +5,15 @@ method, yields and decision are in
 [the design](../local-state-lesson-extraction-design-2026-12-21.md), §4 to §6. Each folder holds
 the script that enumerates its population, the seeded draw, the chosen units and the decision on
 each unit. The scripts read the two checkouts' git-ignored state, which this repository does not
-hold, so they record how the sample was drawn; they do not run from a clone.
+hold, so they record how the sample was drawn and do not run from a clone. Each is kept as text,
+under its own name with `.txt` added (`enumerate.py.txt` was `enumerate.py`), because this
+repository's source is TypeScript and these are records of what ran.
 
 | Folder | Population | Files |
 | --- | --- | --- |
-| [`coordination-records/`](coordination-records/) | the coordination records' free text, 5,102 distinct values | `enumerate.py` (enumerates and draws), `population.json`, `sample.json` (the chosen units), `decisions.json` |
-| [`comms-stream/`](comms-stream/) | narrative and directed comms events, 5,320 | `enumerate.py`, `sample.py` (the draw), `ids.txt` (the population's event ids), `sample.json`, `decisions.json`, `probe.sh` (the home probe), `ids-on-main.txt` and `ids-on-main-files.txt` (event ids found on `origin/main`, and the files holding them), `check.mjs` (the schema check of the sample's lessons) |
-| [`other-files/`](other-files/) | the earlier checkout's other authored files, 319 | `enumerate_and_sample.py`, `sample-list.txt`, `sample.json`, `decisions.tsv`, `probe.sh` |
+| [`coordination-records/`](coordination-records/) | the coordination records' free text, 5,102 distinct values | `enumerate.py.txt` (enumerates and draws), `population.json`, `sample.json` (the chosen units), `decisions.json` |
+| [`comms-stream/`](comms-stream/) | narrative and directed comms events, 5,320 | `enumerate.py.txt`, `sample.py.txt` (the draw), `ids.txt` (the population's event ids), `sample.json`, `decisions.json`, `probe.sh.txt` (the home probe), `ids-on-main.txt` and `ids-on-main-files.txt` (event ids found on `origin/main`, and the files holding them), `check.mjs.txt` (the schema check of the sample's lessons) |
+| [`other-files/`](other-files/) | the earlier checkout's other authored files, 319 | `enumerate_and_sample.py.txt`, `sample-list.txt`, `sample.json`, `decisions.tsv`, `probe.sh.txt` |
 
 ## What this public copy leaves out
 
@@ -22,7 +24,7 @@ hold, so they record how the sample was drawn; they do not run from a clone.
 - **The other files' population list**, which named the files of private reference folders. Its
   counts by folder are kept, with every reference folder but the consolidation working folder
   counted together.
-- **Private reference folders excluded by name** in `other-files/enumerate_and_sample.py`: the
+- **Private reference folders excluded by name** in `other-files/enumerate_and_sample.py.txt`: the
   names are withheld and marked in the script.
 - **The samples' lessons.** The six lessons the samples found are written into the lessons data
   file on pull request #471, where the privacy second read covers them.
