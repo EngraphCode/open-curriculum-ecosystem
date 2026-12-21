@@ -61,11 +61,6 @@ not-Work result does not by itself identify Claude cloud.
 
 ### 1. Cut the branch with an explicit start point
 
-Before cutting a lane for new work, read the work-in-progress count as
-[`pr-lifecycle` phase 7](../change-custody/pr-lifecycle/references/phase-7-merge-ready.md) says:
-at the limit or over it, no lane is started. A lane for work already done is cut whatever the
-count, so that the work reaches a pull request.
-
 ```bash
 git fetch origin
 git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>
