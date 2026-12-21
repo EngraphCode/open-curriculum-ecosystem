@@ -3,7 +3,7 @@ id: local-state-lessons-reader-variant
 node_type: delivery
 name: "Local-state lessons: the corpus-analysis reader variant"
 overview: "Give the corpus-analysis map stage a lesson-and-unlanded-work prompt and a leaf variant with the fleet row shape, so the three fleets have a reader."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -17,8 +17,11 @@ last_updated: 2026-12-21
 
 # Local-state lessons: the corpus-analysis reader variant
 
-Order 1 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); the instrument of its §7 ("The existing instrument") and its rules 2 and 3. Approved by the owner on 2026-12-21 as part of the second of the three approved steps, within their cap of about 2M tokens in all.
+Disposition: archived, not approved and not to be started; the answer to the tooling question
+found no reader variant is needed.
+
+From §7 of the design,
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); the instrument of its §7 ("The existing instrument") and its rules 2 and 3.
 
 ## Goal
 

@@ -460,7 +460,7 @@ as actually used, by kind where it reports kinds.
 | N1 `local-state-lessons-tooling` | the question "do we need tooling here?"; only the tooling a named failure requires (§4) | Implementer, strong | 150k / 300k |
 | N2 `local-state-lessons-earlier-pass-residue` | approved part: a measured read of the unhomed and still-to-write lists only; the rest, waiting on the owner: earlier pass folders opened (among them the 2026-10-01 mapper outputs), outputs and the other residue lists read whole, 30 earlier "homed" verdicts re-probed, the calibration set built | Implementer, strong | approved part within the cap of Order; whole node 11.9M / 23.8M |
 | N1 `local-state-lessons-sample` | seat state; three earlier handoffs; 100 distinct claim texts; enums locked | Implementer, strong | 1.2M / 2.3M |
-| `local-state-lessons-reader-variant` | the map stage's lesson prompt and leaf variant | Implementer, strong | 150k / 300k |
+| `local-state-lessons-reader-variant` | the map stage's lesson prompt and leaf variant; not approved and not to be started: the answer to the tooling question found it not needed | Implementer, strong | 150k / 300k |
 | N3 small bodies | state files, agent-written reference files, worktree prose | Implementer, strong | 2.2M / 4.4M |
 | Fleet design review | the rule's adversarial review | Coordinator | 0.4M / 0.8M |
 | Pre-deletion check | §8 | Implementer, strong | 40k / 80k |
@@ -501,18 +501,19 @@ second reader is dropped and the fleet falls to about 46.4M.
 The nodes' `depends_on` say the same.
 
 **Approved.** The owner approved three steps on 2026-12-21, capped at about 2M tokens in all:
-the check for unlanded work in the earlier checkout (N0); the lessons files' tooling and the
-reader setup (`local-state-lessons-tooling`, starting from its question of §4, and
-`local-state-lessons-reader-variant`); and a measured read of only the earlier passes' unhomed
-and still-to-write lists (the approved part of N2), which records its tokens per file read.
+the check for unlanded work in the earlier checkout (N0); the lessons files' tooling
+(`local-state-lessons-tooling`, starting from its question of §4); and a measured read of only
+the earlier passes' unhomed and still-to-write lists (the approved part of N2), which records its
+tokens per file read. `local-state-lessons-reader-variant` is not approved and is not to be
+started: the answer to the tooling question found it not needed.
 
 **The owner's later decision.** Everything else in this order: the rest of N2's residue read, the
 sample, N3's small bodies, the pilots, the fleets, the pre-deletion check and N7. He decides it
 after the three approved steps report their measured costs, and every figure in this section is
 then priced from those measured legs.
 
-1. Approved: N0, N1 tooling and `local-state-lessons-reader-variant` at once: losing work is
-   worse than losing a lesson, and the tooling and the reader gate everything after them.
+1. Approved: N0 and N1 tooling at once: losing work is worse than losing a lesson, and the
+   tooling gates everything after it.
 2. N2. Approved: the measured read of its unhomed and still-to-write lists. At the owner's later
    decision: the rest of it (its residue files are 74 by name today and about 2.2 MB of its
    source). The sample waits on N2.
@@ -697,7 +698,7 @@ or session-owned.
 ## 10. Questions that are the owner's
 
 **Q1. The spend after the three approved steps.** Approved on 2026-12-21: the three steps of §7's
-order (N0; the lessons files' tooling and the reader setup; the measured read of the earlier
+order (N0; the lessons files' tooling; the measured read of the earlier
 passes' unhomed and still-to-write lists), capped at about 2M tokens in all. Open, and his once
 those three report their measured costs: the rest of N2, the sample, N3's small bodies, the
 pilots, the fleets and N7, and which fleet design. Read: §7, the suggestion as stated priced
