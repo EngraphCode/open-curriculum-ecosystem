@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "local-state-lessons.schema.json",
+  "title": "Local State Lessons",
+  "description": "Temporary register of lessons extracted from git-ignored local state, held until a separate process integrates each into a permanent home. Uniqueness of ids, distinct locators for a recurrence and the privacy refusals are checked in code (local-state-lessons.ts), because JSON Schema cannot express them.",
+  "type": "array",
+  "minItems": 1,
+  "items": { "$ref": "#/$defs/lesson" },
+  "$defs": {
+    "lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "kind",
+        "evidence",
+        "basis",
+        "home_today",
+        "destination_class"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^LSL-[0-9]{4}$" },
+        "statement": { "type": "string", "minLength": 40, "maxLength": 2000 },
+        "kind": {
+          "enum": [
+            "rule",
+            "pattern",
+            "practice-decision",
+            "architecture-decision",
+            "tool-behaviour",
+            "owner-ruling"
+          ]
+        },
+        "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
+        "basis": { "enum": ["observation", "recurrence", "owner-ruling", "validated"] },
+        "home_today": { "$ref": "#/$defs/home_today" },
+        "destination_class": { "enum": ["practice", "oce"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "basis": { "const": "observation" } } },
+          "then": { "properties": { "evidence": { "maxItems": 1 } } }
+        },
+        {
+          "if": { "properties": { "basis": { "const": "recurrence" } } },
+          "then": { "properties": { "evidence": { "minItems": 2 } } }
+        }
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkout", "locator", "observed_at"],
+      "properties": {
+        "checkout": { "enum": ["earlier", "seat"] },
+        "locator": { "type": "string", "minLength": 1 },
+        "observed_at": { "type": "string", "format": "date-time" },
+        "quote": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "paraphrase": { "type": "string", "minLength": 1 }
+      },
+      "oneOf": [{ "required": ["quote"] }, { "required": ["paraphrase"] }]
+    },
+    "paths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "home_today": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": { "status": { "const": "unhomed" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "paths", "gap"],
+          "properties": {
+            "status": { "const": "partial" },
+            "paths": { "$ref": "#/$defs/paths" },
+            "gap": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "paths"],
+          "properties": {
+            "status": { "const": "recurred-despite-home" },
+            "paths": { "$ref": "#/$defs/paths" }
+          }
+        }
+      ]
+    }
+  }
+}
