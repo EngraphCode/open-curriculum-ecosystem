@@ -14,11 +14,14 @@ description: Cut a file that steers agents (rules, rulings, notes, memory, copie
   handover, a memory note, a list kept "in brief", a copy generated or
   mirrored from another file.
 - **Not for**: knowledge, research, code or data, which are conserved
-  (`graduate`, and the rule on conserving by default); a rule already in
-  its one home, which is edited there.
+  (`graduate`, and the rule on conserving by default); the learning
+  loop's own surfaces (field notes, distilled lessons, patterns), which
+  have a home and a procedure; a rule already in its one home, which is
+  edited there.
 - **Right looks like**: a verdict by kind, shown to the owner before
-  anything changes; the file deleted whole; a few plain lines moved; the
-  files that pointed to it mended in the same change.
+  anything changes; the file deleted whole; a few plain lines moved; a
+  lesson not yet learned noted once in the field notes; the files that
+  pointed to it mended in the same change.
 - **Wrong looks like**: a shorter version of the same file; a summary
   kept beside its source; a pointer left where the file was; a line kept
   because it might be useful; a second rule written because the first
@@ -42,7 +45,9 @@ holds the history.
    - _conduct written to cure one mistake_;
    - _a copy_: a mirror, a generated file, a line that restates another;
    - _a limit that prevents harm_, or a fact an agent cannot work out.
-3. **Give each kind its verdict.** Deletion is the default, and the
+3. **Give each kind its verdict.** A statement has one of three ends: it
+   is deleted, it moves as a plain line to its home, or it is written as
+   an observation in the field notes. Deletion is the default, and the
    burden is on keeping.
    - History goes: git holds it.
    - A decision about one piece of work goes, or is in that work's own
@@ -50,9 +55,12 @@ holds the history.
    - A reading of someone's words goes. It is a generalisation a session
      made, and it replaces judgement with obedience. A rule worth keeping
      stands in its own words, without the quotation.
-   - Conduct that cures one mistake goes. Where a rule already covered
-     the mistake, the fault is that it did not fire, and a second rule
-     does not mend that.
+   - Conduct that cures one mistake goes from this file. Where a rule
+     already covered the mistake, the fault is that it did not fire, and
+     a second rule does not mend that. Where none did, the mistake is one
+     observation: it is written in the field notes in a line, and the
+     learning loop, which sees the other instances, decides whether it
+     becomes a rule. A session does not promote it.
    - A copy goes, and so does whatever makes it.
    - A limit or fact stays only if it is simple, is not stated in its
      home already, and fits in a sentence or two. It moves to where the
@@ -64,10 +72,10 @@ holds the history.
    whole and what was not. A large file is not a reason to keep it, and
    neither is the effort that went into it or the number of files that
    cite it.
-5. **Make one change**: delete the file whole, move the few lines, and
-   mend every live file that pointed to it so that each reads as though
-   the file had never been there. Dated records keep their links,
-   broken.
+5. **Make one change**: delete the file whole, move the few lines, write
+   the observations, and mend every live file that pointed to it so that
+   each reads as though the file had never been there. Dated records keep
+   their links, broken.
 6. **Hold this skill to its own test.** A line added here is a rule in
    its one home; a line that restates another rule is deleted.
 
@@ -87,5 +95,8 @@ returns it if it is missed.
 
 - `.agent/rules/no-tombstones-for-removed-ideas.md`: how the files that
   pointed to a removed file are left.
-- `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`: the opposite
-  motion, for knowledge that must not be lost.
+- `.agent/skills/knowledge/field-notes/SKILL-CANONICAL.md`: where an
+  observation is written.
+- `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`: how an
+  observation becomes a lasting lesson, and the opposite motion, for
+  knowledge that must not be lost.
