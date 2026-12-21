@@ -33,11 +33,13 @@ session-handoff and graduate, not best-effort. The same obligation covers
 out-of-repo platform plans (`~/.claude/plans/`). It is knowledge curation only and
 imposes nothing on the voluntary `.agent/experience/` register.
 
-**Rotation = archive by default.** Comms events past their class retention
-window, and covered by a recorded absorption watermark and a 0-violation
-provenance check, are archive-moved into the gitignored, off-drain-path
-`collaboration/comms-archive/` by the curator pass (`comms-archive-move`). How
-long the archive keeps them is ADR-199 §"Archive retention". The full contract is
+**Rotation: spent events are deleted, the rest archive.** Comms events past
+their class retention window, and covered by a recorded absorption watermark and
+a 0-violation provenance check, leave the live stream in a curator pass: deleted
+once their knowledge is extracted, otherwise archive-moved into the gitignored,
+off-drain-path `collaboration/comms-archive/` (`comms-archive-move`). The rule for
+every local state event, archive bound included, is ADR-199 §"Retention of local
+state events". The full contract is
 [ADR-199](../../docs/architecture/architectural-decisions/199-comms-event-rotation-phenotype.md)
 (repo phenotype) and
 [PDR-094](../practice-core/decision-records/PDR-094-coordination-event-rotation-is-class-tiered-archive-not-delete.md)
@@ -83,9 +85,10 @@ Instance tier (untracked-by-design; preserved on disk, see Tracking model above)
 
 - `collaboration/comms/` — immutable communication
   event files. New discovery notes write here first and render into the shared
-  log. Rotated by archive-move into `comms-archive/`.
+  log. Rotated as ADR-199 §"Retention of local state events" says.
 - `collaboration/comms-archive/` — gitignored, off-drain-path store for
-  archive-moved events, kept as ADR-199 §"Archive retention" says.
+  events nothing was extracted from, kept as ADR-199 §"Retention of local
+  state events" says.
 - `collaboration/shared-comms-log.md` — generated
   shared communication log read model. Discovery surface for sequential
   agents at session-open. Regenerated from the event files; never hand-edited.

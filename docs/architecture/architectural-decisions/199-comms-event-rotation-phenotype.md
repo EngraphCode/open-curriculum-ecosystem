@@ -1,12 +1,12 @@
-# ADR-199: Comms-Event Rotation Phenotype — Class-Tiered Archive-Move
+# ADR-199: Comms-Event Rotation Phenotype — Class-Tiered and Extraction-Gated
 
-**Status**: Accepted; **amended 2026-12-21 to the PDR-094 v5 archive
-bound** (owner word: archive is the default; once a threshold of events is
-met, delete by age; nothing under three months is deleted — see §"Archive
-retention"). **Amended 2026-07-26 to the PDR-094 v4 shape**
-(owner word, twice-refined same day: full extraction first — the archive
-then exists to ENABLE future mining, never as a hedge, and never lowering
-the extraction bar). What changes from the original: the per-event
+**Status**: Accepted; **amended 2026-12-21 to PDR-094 v6** (owner word:
+an event whose knowledge has been extracted is deleted, by an agent's
+judgement across the set it belongs to; an event nothing was extracted from
+is archived, and the archive is deleted by age past a threshold, never under
+three months — see §"Retention of local state events"). **Amended
+2026-07-26** (owner word: full extraction first, and the archive never
+lowers the extraction bar). What changes from the original: the per-event
 `manifest.jsonl` disposition ledger is retired (write-only accounting that
 manufactured a "cannot move" state — the machinery the owner actually
 objected to); eligibility is the pass-level absorption watermark + class
@@ -71,7 +71,8 @@ Two evidence facts from the research bound the phenotype honestly:
 
 ## Decision
 
-Rotate comms events by a **class-tiered, age-triggered, archive-move** pass — the
+Rotate comms events by a **class-tiered, age-triggered, extraction-gated** pass
+(spent events deleted, the rest archive-moved) — the
 repo phenotype of PDR-094. The phenotype:
 
 1. **Trigger / who runs it.** A **curator-lane pass** (PDR-081) on the
@@ -89,8 +90,8 @@ repo phenotype of PDR-094. The phenotype:
    coordination tier untracked-by-design (the `README.md` anchor and the
    curated decision-provenance surfaces stay tracked — see §"Repo/instance
    content boundary"), the archive is retained on disk but never tracked — the
-   bytes survive for as long as §"Archive retention" keeps them, and the
-   watcher never reads them.
+   bytes survive for as long as §"Retention of local state events" keeps
+   them, and the watcher never reads them.
 
 3. **No per-event manifest.** The pass-level absorption watermark and the
    durable homes are the record (PDR-094 operative gate); the archive is
@@ -142,23 +143,34 @@ repo phenotype of PDR-094. The phenotype:
    older than the window"; the class-tiers and the absorption gate are unchanged.
    Otherwise the directory-level archive-move ships standalone.
 
-### Archive retention
+### Retention of local state events
 
-This is the one statement of how long archived comms events are kept.
-Archive-move is the default end of every event that leaves the live stream.
-Events in `comms-archive/` are deleted only under both conditions:
+This is the one statement of how long local state events are kept: comms
+events, and every other event file in the untracked instance tier of
+`.agent/state/`. An event past its class window and covered by the
+absorption gate leaves the live stream by one of two routes.
 
-- **Threshold.** The archive holds more events than `archiveEventThreshold`.
-  Deletion then removes the oldest events first (by `created_at`) and stops
-  when the archive is back at the threshold.
-- **Age floor.** No event whose `created_at` is less than three calendar
-  months before the pass clock is deleted, even when the archive is over
-  the threshold.
+- **Knowledge extracted: deleted.** Once any knowledge has been extracted
+  from an event into a durable home, the event is deleted, whatever its
+  age. A lesson can sit across a set of events rather than in one, so the
+  agent running the pass judges which events are spent and when, and does
+  not delete an event while a set it belongs to may still hold a lesson
+  not yet extracted.
+- **Knowledge not extracted: archived.** An event nothing was extracted
+  from (classified routine, or noise after a body read) archive-moves to
+  `comms-archive/`. Archived events are deleted only under both
+  conditions:
+  - **Threshold.** The archive holds more events than
+    `archiveEventThreshold`. Deletion then removes the oldest events first
+    (by `created_at`) and stops when the archive is back at the threshold.
+  - **Age floor.** No archived event whose `created_at` is less than three
+    calendar months before the pass clock is deleted, even when the archive
+    is over the threshold.
 
 `archiveEventThreshold` is 30,000 events, set by the owner on 2026-12-21; the
-owner sets and changes it. No tool deletes archived
-events today: `comms-archive-move` only renames files into the archive, and
-a pass that deletes applies these two conditions by hand.
+owner sets and changes it. No tool deletes events today:
+`comms-archive-move` only renames files into the archive, so a pass deletes
+spent events, and archived events past the threshold, by hand.
 
 ### Absorption gate (the single operative gate)
 
@@ -340,9 +352,10 @@ file: a named, seedable condition, never a crash and never an empty result (F-58
 
 ## Falsifiability
 
-A future rotation that **deletes** live events, deletes archived events
-**outside §"Archive retention"** (below the threshold, or under three months
-old), moves a **cited event without preserving provenance**, bulk-classifies on **title genre alone**, or labels the
+A future rotation that **deletes** an event outside §"Retention of local
+state events" (an unextracted event below the threshold or under three
+months old, or an event from a set that may still hold a lesson),
+**keeps** an event whose knowledge has been extracted, moves a **cited event without preserving provenance**, bulk-classifies on **title genre alone**, or labels the
 **hygiene window as drain-health-derived without a measurement** is the failure
 mode this ADR (and PDR-094) forbids. The success shape is absorb-first,
 archive-move on a class-tiered age trigger, provenance enforced by the pre-move
