@@ -155,8 +155,8 @@ Events in `comms-archive/` are deleted only under both conditions:
   months before the pass clock is deleted, even when the archive is over
   the threshold.
 
-`archiveEventThreshold` has no value yet; it is the owner's to set. Until it
-has one, nothing is deleted from the archive. No tool deletes archived
+`archiveEventThreshold` is 30,000 events, set by the owner on 2026-12-21; the
+owner sets and changes it. No tool deletes archived
 events today: `comms-archive-move` only renames files into the archive, and
 a pass that deletes applies these two conditions by hand.
 
