@@ -2,7 +2,7 @@
 id: local-state-lessons-earlier-checkout-files
 node_type: delivery
 name: "Local-state lessons: the earlier checkout's files"
-overview: "Read first-hand the earlier checkout's state files, uncovered handoff records and agent-written reference files, and extract their unhomed lessons into the lessons file."
+overview: "Read the earlier checkout's small bodies first-hand and its handoff records by the fleet, and extract their lessons into shard n3."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -12,60 +12,53 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on:
-  - plan: local-state-lessons-file-and-sample
+  - plan: local-state-lessons-sample
+    kind: blocking
+  - plan: local-state-lessons-earlier-pass-residue
     kind: blocking
 last_updated: 2026-12-21
 ---
 
 # Local-state lessons: the earlier checkout's files
 
-Order 2 of §7 of
-[the design](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md).
-Its sources are the rows marked WP2 in the design's §3.
+Rows N3 of §3 and the fleet of §7 of the design,
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md).
 
 ## Goal
 
-Every file of those rows has a verdict, and each lesson that is unhomed, partly homed or
-recurred despite its home is in the lessons file, screened.
+Every state file, agent-written reference file, prose file of the worktrees and `tmp/`, and
+handoff record has a judgement, and every lesson among them is in shard `n3`.
 
 ## User groups and value
 
-- The integration process: the lessons of files no pass has read, stated whole.
-- The owner: the part of the earlier checkout no pass reached is accounted for before deletion.
+- The integration process: the lessons of files no pass read whole.
 
 ## Mechanism
 
-The `graduate` skill, as order 1 applies it, first-hand by one strong-tier seat.
-
-1. Inventory by script: every file of the WP2 rows with its size, and the handoff records not
-   named in the 2026-10-01 indexes, found by matching file names against those indexes.
-2. The state files, the archived handoffs, conversations and sidebars, the newest handoff record
-   not read on 2026-12-13, the agent-written `reference-local/` files and the prose files of
-   `.claude/worktrees/` and `tmp/`: read whole.
-3. The uncovered handoff records: five read first; if they yield no unhomed lesson the rest are
-   accepted as swept by their era's passes, and the hand-back says so; if they yield, the rest
-   are read in a second slice priced from the five, started at the Coordinator's go.
-4. The 2026-09-06 consolidation's working folder: its pull request's merge is confirmed; only
-   if it did not merge are its top-level notes read.
-5. A `.diff` found in the worktrees is named to the Coordinator as work in one of the first
-   three states, not read for lessons.
+1. The small bodies (state files, archived handoffs, conversations and sidebars, the
+   agent-written `reference-local/` files, worktree and `tmp/` prose) read whole first-hand by the
+   `graduate` method.
+2. The handoff records by the fleet of design §7, each record a unit and a record over 50 KB cut
+   on heading boundaries, started by the Coordinator, with its pilot, two readers, recall measure,
+   strong-tier judgement of every flag and residue rule; the writer is this node's Implementer.
+3. Drop reasons checked against each dropped folder's contents.
 
 ## Acceptance criteria (each with a proof — required)
 
-1. The hand-back lists every inventoried file with its verdict or its dropped reason. Proof:
-   `owner-held`, the Coordinator reads it against the inventory script's output.
-2. The lessons file validates with the new lessons, and `pnpm check` is green. Proof:
-   `repo-safe`, `repo-validators:check`.
-3. The pull request is merged (and the second slice's, if started). Proof: `repo-safe`, the
-   merge commits.
+1. The coverage script finds every inventoried file with a verdict or a drop reason, and every
+   handoff unit with two reader rows and, where flagged, a strong-tier judgement. Proof:
+   `repo-safe`, its result cited in the pull request.
+2. The handoff stratum's recall is nine in ten or better and its agreement share at or above the
+   pilot's mark, or its strong-tier re-read is done. Proof: `repo-safe`, the measure in the run
+   record, cited.
+3. The shard validates, `pnpm check` is green, the privacy second reader's verdict is on the pull
+   request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)
 
-- One pull request, prose-class, round budget 2. Estimate 250k tokens, tripwire 500k, before
-  any second slice.
+- One pull request for the small bodies (0.85M tokens, tripwire 1.7M) and one for the handoff
+  shard (its fleet share of design §7, reset from the pilot).
 
 ## Out of scope
 
-- Organisation-internal and partner reference material, cloned repositories, logs, secrets
-  (design §3, dropped).
-- Homing any lesson.
+- Organisation-internal and partner reference material, cloned repositories, logs, secrets.

@@ -4,36 +4,37 @@ Written 2026-12-21 beside
 [the design](local-state-lesson-extraction-design-2026-12-21.md), as the object of its direction
 review.
 
-## Chosen: test the earlier sweep, read what no sweep reached
+## Chosen: secure the work, read the residue, then read everything by a measured fleet
 
-The comms stream of the earlier checkout was swept by the graduation pass of 2026-12-12 and
-2026-12-13. The design reads first-hand what no pass reached (state files, uncovered handoff
-records, agent-written reference files, the free text of heartbeats and claims) and tests the
-earlier sweep with a stratified recall sample, widening only where the sample finds a lesson.
-Cost: about 1.0M tokens raw for the four work plans, most of it the free-text fleet.
+The earlier checkout's state is unassessed. The design first derives from git and GitHub every
+piece of its work below a draft pull request (N0), reads first-hand the outputs and residue lists
+of the earlier passes and re-probes their verdicts (N2), then reads every unassessed comms
+window, handoff record and free-text value by a medium-tier fleet tuned to flag generously, whose
+every flag the strong tier judges first-hand and whose recall is measured against lessons already
+known, with real doubt about whether something is a lesson going to the owner. It weighs the
+owner's suggested instrument of 2026-12-21 and departs from it where §7 of the design says why.
+Cost: about 42.8M tokens raw for the whole plan, reset from the pilots.
 
-## Other framing A: re-read the whole comms stream as unassessed
+## Other framing A: first-hand reading of everything by the strong tier
 
-Take the owner's "has not been assessed yet" at its word for the whole earlier checkout, and
-read all 5,312 narrative and directed events (about 1.6M tokens of body text) through a
-corpus-analysis fleet (map, reduce, validate) with a first-hand writer. What it would change:
-order 4 becomes the largest job, the fleet design review and the owner's pricing come before any
-reading, and the 2026-12-12 pass's record is set aside. What it buys: no reliance on analyst
-readings of 2026-07 to 2026-10. What it costs: several times the spend, for a stream whose last
-full first-hand read (218 events, 2026-09-06) found eight lessons and whose full read of 496
-(2026-09-02) found none.
+Read all 5,312 events, 380 handoff records and the distinct free text first-hand. What it would
+change: no fleet, no measurement step, no residue rule; one or more strong seats read for weeks of
+sessions. What it buys: no reliance on a medium-tier reader. What it costs: about five times the
+source on the strong tier, about 22.3M tokens for the fleet bodies, against the recommended
+fleet's 35.8M, of which 22.2M are on the medium tier. By count of tokens the single strong reading
+is smaller; it is one reading, not two, it runs for many contexts, and its tokens are all the
+strong tier's. Which costs less in money turns on each tier's price, which the owner holds.
 
 ## Other framing B: delete without extraction, keep a cold copy
 
-Treat the earlier checkout as the archive ADR-199 already allows, extract nothing, and keep a
-compressed copy of `.agent/state/` outside any repository for future mining. What it would
-change: no schema file, no gate, no work plans beyond the copy and its checksum. What it buys:
-the least spend. What it costs: the owner has said there is no advantage to moving the files,
-and that the lessons are extracted; a cold copy is mined by no one and its private material
-lives on.
+Keep a compressed copy of `.agent/state/` outside any repository and extract nothing. What it
+would change: no lessons files, no gate, no fleets. What it buys: the least spend. What it costs:
+the owner has said there is no advantage to moving the files and that the lessons are extracted; a
+cold copy is mined by no one, and its private material lives on.
 
 ## Why the chosen framing
 
-It is the graduate skill's own sizing rule ("the prior pass's yield sizes the next pass's
-depth") applied to the earlier sweep, and it spends where the other agent's check found
-substance nobody had read: the free text of heartbeats and claims.
+It spends the strong tier where it changes the answer (judging every flag, reading what the
+readers were unsure of, measuring their recall), reads every unassessed item, and puts first what
+cannot be recovered later: work below a draft pull request, and the residue earlier passes left
+unwritten.
