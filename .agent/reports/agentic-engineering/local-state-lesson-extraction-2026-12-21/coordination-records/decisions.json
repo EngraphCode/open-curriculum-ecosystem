@@ -1,0 +1,282 @@
+[
+ {
+  "n": 1,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#9fca4af8-13e2-45c2-858a-55af1f5a4cd5/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 2,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#d0f20fe9-1ec4-4651-a81a-c744fa9b2e34/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 3,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#48a715a4-d3fc-4955-b1ad-b07205326f94/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 4,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#a384586d-36dc-45b7-9f8c-c355c4185c8c/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 5,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#e20752d3-dd4b-41fd-a068-12bc9c9fa1c5/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 6,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#ab1ac36c-44dc-492b-b00c-e97e5781ba15/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 7,
+  "kind": "heartbeat_body",
+  "locator": ".agent/state/collaboration/comms-archive/7eb0814f-2ddd-4f42-9241-74d776162b93.json#7eb0814f-2ddd-4f42-9241-74d776162b93",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 8,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#babfcc51-d4ef-46d6-bc2e-8b611ad03bda/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 9,
+  "kind": "heartbeat_body",
+  "locator": ".agent/state/collaboration/comms-archive/09b6bcd5-759d-4859-86cb-f019aff03738.json#09b6bcd5-759d-4859-86cb-f019aff03738",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 10,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#da56d4c3-2f1f-4698-adfa-b27885318558/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 11,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#0e0fbc15-5d52-4d80-9fac-ee2efc65e27a/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 12,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#09a86820-14f6-4bbe-bea2-30d7bc28e126/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 13,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#a89caf17-f4ce-4591-bc82-cd15648d0b68/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 14,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#2965b380-fde7-4644-a767-1d4737031227/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 15,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#098dcaa6-2f72-442b-b0b3-bb4c5dcd706f/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 16,
+  "kind": "commit_queue_notes",
+  "locator": ".agent/state/collaboration/archive/active-claims-pre-split-2026-08-17.json#6a4c8900-715c-4b29-82db-9a70ca296c78/notes",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 17,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#333257e2-f1a8-40e6-b94b-cf7d8ebfd6f8/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 18,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#257e3d35-5f7c-4f59-88e5-24998c7d8b43/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 19,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#57d895cb-f836-46da-9f4b-ea0cfd68993d/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 20,
+  "kind": "heartbeat_body",
+  "locator": ".agent/state/collaboration/comms-archive/02c8b664-8b28-451f-90d8-96605fbe9e96.json#02c8b664-8b28-451f-90d8-96605fbe9e96",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 21,
+  "kind": "heartbeat_body",
+  "locator": ".agent/state/collaboration/comms-archive/5e9cb06c-23a7-40a1-9f31-62d79ebc78c8.json#5e9cb06c-23a7-40a1-9f31-62d79ebc78c8",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 22,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#c6b76ae3-93df-4cd1-8c92-490f83215cbf/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 23,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#96cb51ac-36cc-4d80-b6b4-ee62d3fe97b7/closure.summary",
+  "decision": "homed",
+  "home": ".agent/rules/register-active-areas-at-session-open.md (git area, patterns [\"index/head\"]) and the commit-queue code"
+ },
+ {
+  "n": 24,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#15994cde-9703-4d70-8403-89b887533afe/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 25,
+  "kind": "handoff_file",
+  "locator": ".agent/state/collaboration/handoffs/2026-07-23-barque-implementer-harness-move-freeze.md",
+  "decision": "homed",
+  "home": "agent-tools/src/collaboration-state/cli-comms-watch.ts (--max-events-per-drain bounds each drain); plan-node-schema and replace-dont-bridge rule for the rest"
+ },
+ {
+  "n": 26,
+  "kind": "heartbeat_body",
+  "locator": ".agent/state/collaboration/comms-archive/0d727f48-fbe1-4760-bbfe-50628dc5cdd6.json#0d727f48-fbe1-4760-bbfe-50628dc5cdd6",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 27,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#059a1e4d-7120-4a96-931b-b6b06ec4e0a8/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 28,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#141b4370-2af6-4568-8988-eb955c93b029/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 29,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#0d822365-3162-48ab-8423-5e097913bb92/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 30,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#f0d152b1-a89f-4b4a-a899-9dc224778fd8/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 31,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#290d3906-f06c-448a-b46e-7ec17dd9e659/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 32,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#dafbf950-b378-438d-a72f-ff6027257e4f/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 33,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#12d3d861-5fbb-46e2-a771-e230e56e5371/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 34,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#11e6f77f-a73a-4882-a089-6276c39fe0b5/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 35,
+  "kind": "handoff_file",
+  "locator": ".agent/state/collaboration/handoffs/2026-07-23-heron-cold-standby-wrap.md",
+  "decision": "homed",
+  "home": ".agent/rules/worktree-hygiene.md (\"A foreign dirty primary is pushed through a proxy worktree\"); auto-delete-on-merge is repo configuration, and the lives-on-branch restore it implied is replaced by the coordination-fold rotation"
+ },
+ {
+  "n": 36,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#5e77561f-7e34-4710-bf66-830ae897bc7f/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 37,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#180670a3-8497-42ea-9fd7-97ada39baaa5/closure.summary",
+  "decision": "homed",
+  "home": "same as 23"
+ },
+ {
+  "n": 38,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#f8de17fb-3366-4c2a-93c8-d6e866473247/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 39,
+  "kind": "claim_intent",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#eaa8cee3-baf0-4426-bf22-d74c4148d793/intent",
+  "decision": "state-or-config",
+  "home": null
+ },
+ {
+  "n": 40,
+  "kind": "closure_summary",
+  "locator": ".agent/state/collaboration/closed-claims.archive.json#c16450da-1d2d-4430-b534-3a3e025cde68/closure.summary",
+  "decision": "state-or-config",
+  "home": null
+ }
+]
