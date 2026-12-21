@@ -53,13 +53,15 @@ The owner, 2026-12-21: "I want the lesson file's tooling to be kept to an absolu
 start with the question "do we need tooling here?"". What the answer required was built, and
 merged, with pull request #471:
 
-- one JSON Schema file,
-  `agent-tools/src/validators/local-state-lessons/local-state-lessons.schema.json` (the owner,
-  2026-12-21: "all schemas and ontologies must be structured data");
+- one JSON Schema file, under `agent-tools/src/validators/` (the owner, 2026-12-21: "all schemas
+  and ontologies must be structured data");
 - one validator with unit tests, beside it;
 - one command, wired as the last segment of `repo-validators:check`, because the test cache's
   inputs exclude `.agent/`, so a unit test alone would not run again when the data file changes;
-- one data file, `.agent/memory/operational/local-state-lessons.json`.
+- one data file of lessons, in the operational memory tier.
+
+All four were temporary by design. They were removed together in the pull request that wrote the
+last lesson into its home.
 
 Home paths and secrets are refused by what OCE already has: the `machine-local-paths` validator, the
 secret scan and gitleaks.
@@ -130,8 +132,8 @@ The reads that followed the samples, each item read whole and its home probed ag
 | A seeded sample (seed 20261222) of the untracked handoff files | 40 of 235 | 10 (5 unhomed, 5 partly homed), in 10 files | 7, LSL-0018 to LSL-0024 | 3 |
 | The coordination records' free text, all of it extracted by script and folded into classes, leaving 3,272 distinct values | the 3,272, by two readers | 5, none wholly unhomed | 3, LSL-0025 to LSL-0027 | 2 |
 
-So the first-hand read's three lessons are LSL-0001 to LSL-0003, and the data file holds 27 lessons
-in all, on `main` since pull request #471 merged. Wholly unhomed lessons were found: 5 in the
+So the first-hand read's three lessons are LSL-0001 to LSL-0003, and the data file held 27 lessons
+in all, each since written into its home. Wholly unhomed lessons were found: 5 in the
 aimed read and 5 in the handoff sample, where one file in four held a lesson. Every comms event was
 extracted by script (5,320 events, 8,061,521 bytes) and none was read beyond the sample.
 
@@ -189,7 +191,8 @@ over its turns from the transcript, was 21,085,499.
 3. The deletion of the earlier checkout, which is the owner's own act. For that checkout the owner
    ruled "we process them, then we delete the checkout", so ADR-199's three-month floor for local
    state events does not hold for it.
-4. Integration, a separate process, not started (the node `local-state-lessons-integration`).
+4. Integration: done for the 27 lessons, each written into its home by the `graduate` skill (the
+   archived node `local-state-lessons-integration`).
 5. The session-state records of §9 (N7), at the owner's decision.
 
 ## 9. Session-state records that belong to a session (N7)

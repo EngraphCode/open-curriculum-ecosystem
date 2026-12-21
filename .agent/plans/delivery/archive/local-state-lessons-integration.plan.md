@@ -3,7 +3,7 @@ id: local-state-lessons-integration
 node_type: delivery
 name: "Local-state lessons: integration and removal"
 overview: "Sketch for the separate integration process: home or reject every lesson in the lessons data file, then delete the file and its tooling together."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -19,10 +19,12 @@ last_updated: 2026-12-21
 
 # Local-state lessons: integration and removal
 
-Owned by the separate integration process the owner named, which has not started; written by the
-extraction plan as its sketch, so that the removal of the temporary files has an owner from the
-start. See §3 and §8 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md).
+Disposition: archived, done. All 27 lessons were written into their homes by the `graduate` skill
+in one pull request, which removed the data file, its schema, its validator and its command.
+
+Written by the extraction plan as its sketch, so that the removal of the temporary files had an
+owner from the start. See §3 and §8 of the design,
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md).
 
 ## Goal
 

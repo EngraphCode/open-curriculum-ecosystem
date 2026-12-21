@@ -2199,8 +2199,8 @@ unmerged; its branch `docs/knowledge-reaches-its-home-plan` keeps the inquiry). 
 
 - **Expected**: an ontology of knowledge kinds, each linked to a kind of home, would answer "where
   does this go?" by lookup.
-- **Actual**: in `.agent/memory/operational/local-state-lessons.json` the 18 lessons of kind
-  `pattern` name homes of 9 different kinds, or none. Kind decides the form of a home (a
+- **Actual**: of the 27 lessons extracted from an earlier checkout's local state, the 18 of kind
+  `pattern` named homes of 9 different kinds, or none. Kind decides the form of a home (a
   constraint, a procedure step, a fact, a rationale), not which home.
 - **Why expectation failed**: two lessons of one kind are read at different moments, and the home
   that matters is the one read at that moment, as `graduate`'s Conservation Invariant says.
@@ -2219,3 +2219,30 @@ From a Coordinator session, mending `pr-lifecycle` phase 7 at the owner's word. 
   request whatever the count (`pr-lifecycle` phase 7, the work-in-progress limit).
 - **Consequence**: the tool's behaviour differs from the text until the tool is changed. A seat
   refused at opening for done work is refused by the tool and not by the Practice.
+
+## 2026-12-21 — what placing 27 lessons showed about how a home is found
+
+From a Coordinator session that wrote 27 extracted lessons into their homes with `graduate`. One
+pass; each line is an observation.
+
+- **Seen**: every lesson found a home of a kind the estate already has. Three took a new pattern
+  file; none needed a new kind of home. So each "unhomed" verdict at extraction was a gap in the
+  search, or the absence of one file, and never a missing kind.
+- **Seen**: the home was found by asking when an agent would need the lesson, not what kind of
+  lesson it was. A lesson about citing an unmerged record went to the build document's section on
+  the link validator, where the failure is met; one about a loop's tick record went to the loop
+  rule; one about corrections went to the directive's section on feedback.
+- **Seen**: five of the eighteen lessons that named a home went elsewhere. The named home was a
+  skill two characters under its size limit (the lesson went to its reference file), a rule where
+  a skill held the platform facts, a plan that pointed at a decision record, a report, and one
+  code site. The extraction named the nearest text on the subject, which is not always the text
+  read at the moment.
+- **Looked for and not found**: a rule read at the moment a seat moves, deletes or blames a file
+  it believes is its own. Two lessons of that kind went to the tooling gotchas reference, which
+  is read by search and not at the moment of the act. What it changes: a second instance of
+  either is the evidence for a rule with a trigger.
+- **Looked for and not found**: a home for a collaboration lesson with one instance. The
+  collaboration patterns ask for two, so one lesson went to the collaboration directive and one
+  to the Director's craft reference, each marked as one instance.
+- **Seen**: `docs/governance/typescript-gotchas.md` and `.agent/reference/typescript-gotchas.md`
+  are two copies of one page that have drifted apart. Neither was written to in this pass.
