@@ -2,7 +2,7 @@
 id: local-state-lessons-earlier-pass-residue
 node_type: delivery
 name: "Local-state lessons: what earlier passes left"
-overview: "Open every earlier pass's working folder, read its outputs and residue lists whole, re-probe its verdicts, and build the recall baseline for the fleets."
+overview: "Open every earlier pass's working folder, read its outputs and residue lists whole, re-probe its verdicts, and build the fleets' calibration set."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -20,8 +20,8 @@ last_updated: 2026-12-21
 # Local-state lessons: what earlier passes left
 
 Order 2 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), read before any fleet is scoped, because a pass's residue may show
-that a stratum's gap is homing, not reading.
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), read before the sample and the fleets, because its result is the fleets'
+calibration set and sizes it.
 
 ## Goal
 
@@ -32,7 +32,7 @@ measured, and the fleets have a calibration set.
 ## User groups and value
 
 - The integration process: lessons earlier passes found and left unwritten.
-- The fleets: their scope (design §7 rule 1) and their calibration set (rule 5).
+- The fleets: their calibration set and its size (design §7 rules 1 and 5).
 
 ## Mechanism
 
@@ -56,7 +56,7 @@ measured, and the fleets have a calibration set.
 
 ## Todos (optional; proofs on todos optional)
 
-- One pull request, prose-class, round budget 2. 11.7M tokens, tripwire 23.4M, reset from its first
+- One pull request, prose-class, round budget 2. 11.9M tokens, tripwire 23.8M, reset from its first
   measured unit; the lead steps back at the estimate.
 
 ## Out of scope

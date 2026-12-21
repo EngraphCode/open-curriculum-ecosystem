@@ -56,7 +56,7 @@ read what a lesson looks like before any fleet scales.
 
 ## Todos (optional; proofs on todos optional)
 
-- One pull request, prose-and-code, round budget 2. 1.1M tokens, tripwire 2.3M.
+- One pull request, prose-and-code, round budget 2. 1.2M tokens, tripwire 2.3M.
 
 ## Out of scope
 

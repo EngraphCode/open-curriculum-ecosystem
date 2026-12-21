@@ -252,11 +252,12 @@ areas of uncertainty it comes back to me". His aims are requirements: the unasse
 actually read; every item gets a judgement and doubt never skips one; real uncertainty comes back
 to him. The mechanism is weighed here on its merits.
 
-- **A fleet of medium-tier readers: kept.** Reading 4.45M tokens of source first-hand on the strong
-  tier costs about five times the source there; medium-tier readers cost about 2.5 times the
-  source on a cheaper tier, and the strong tier is spent where it changes the answer.
+- **A fleet of medium-tier readers: kept.** Reading 4.1M tokens of source first-hand on the strong
+  tier costs about 14 times the source there; medium-tier readers cost about 3.4 times the
+  source on a cheaper tier (the pricing model below), and the strong tier is spent where it changes the answer.
 - **Routing low confidence to the strong tier: kept, but it does not carry the weight.** Lessons
-  are rare (8 in 218 events on the first-hand read of 2026-09-06, 3.7 per cent). A reader that misses one
+  are rare (8 un-homed items in 218 high-value events read first-hand on 2026-09-06, 3.7 per cent,
+  recorded in `.agent/memory/active/archive/napkin-2026-09-07.md`). A reader that misses one
   will usually be confident it saw none, so the dominant failure is a confident miss, which the
   second reader and the recall measure are there to catch. The pilot tests whether the readers'
   low-confidence marks coincide with their errors against a full strong read (rule 4); if they do
@@ -266,9 +267,9 @@ to him. The mechanism is weighed here on its merits.
   item that might hold a lesson or unlanded work, and the strong tier judges every flag.
 - **Opus sampling: kept, and sized honestly.** At a miss rate per item of a few in a thousand,
   seeing even one miss with nine-in-ten chance needs about three hundred sampled negatives per
-  stratum. The design measures recall mainly against a known baseline instead (rule 5): the
+  stratum. The design measures recall mainly against a calibration set instead (rule 5): the
   lessons earlier first-hand reads already found in the same windows, which the readers must find
-  again. A smaller negative sample covers lesson kinds the baseline lacks.
+  again. A smaller negative sample covers lesson kinds the calibration set lacks.
 - **One reader per item: departed from.** A reader's "nothing here" is one agent's word, and
   nothing is dropped on one agent's word. Every item is read by two readers that did not see each
   other's work: two partitions offset by half a unit, so no two readers hold the same set, and two
@@ -310,7 +311,7 @@ strong-tier seat that judges and writes is an Implementer the Coordinator briefs
    only to size the calibration set.
 2. **Readers, medium tier** (`sonnet` in `.agent/sub-agents/capabilities.json`), the map stage's
    `corpus-mapper` definition: Read only, at most 16 turns, one unit of at most 50 KB (the Read
-   tool refuses a file over 25,000 tokens, and this material runs at about 2.4 bytes a token),
+   tool refuses a file over 25,000 tokens, and this material runs at about 2.6 bytes a token),
    four in flight with the map stage's jitter. A handoff record over 50 KB is cut by a program on
    heading boundaries into units of its own. Two partitions offset by half a unit and two lenses,
    as above. A capped or null return is a failed return. The prompt carries only the
@@ -328,7 +329,7 @@ strong-tier seat that judges and writes is an Implementer the Coordinator briefs
    its item; it copies passages and assigns nothing. A failed return re-runs the unit once on the
    medium tier; a second failure sends the unit to the strong tier, read whole.
 4. **Pilot, before scale.** Per body (comms, handoffs, free text), two units read by the readers
-   and read whole by the strong tier, chosen to hold lessons already known from N2's baseline (known
+   and read whole by the strong tier, chosen to hold lessons already known from N2's calibration set (known
    answers, not controls written by the designer). Measured: each lens's recall, the union's
    recall, the two readers' agreement share, and whether `low` marks coincide with the readers'
    errors. Go when the union's recall is at least nine in ten and every return is valid. If fewer
@@ -340,7 +341,7 @@ strong-tier seat that judges and writes is an Implementer the Coordinator briefs
    lesson, which the readers must flag, and every event that read judged to hold none, which
    measures the readers' false flags. Recall per stratum and the two readers'
    agreement share are computed by a program and recorded; a stratum below nine in ten recall, or
-   below the agreement share set from the pilot, is read on the strong tier. Beside the baseline,
+   below the agreement share set from the pilot, is read on the strong tier. Beside the calibration set,
    a seeded sample (named seed, drawn by program) of 100 items per comms and free-text stratum and
    60 handoff records that neither reader flagged is read first-hand, its pass mark written before
    the draw: no miss. Any miss re-reads its unit on the strong tier and draws a further sample of that stratum's own
@@ -365,6 +366,12 @@ strong-tier seat that judges and writes is an Implementer the Coordinator briefs
 Every figure below is a model. The pilots' measured legs replace it before the owner is asked for
 the fleet price, and the design review reads the measured figures, not these.
 
+The unit: the model counts a seat's whole context at full weight on every turn. What a run is
+actually charged depends on how repeated context is charged (cached input, for example) and on
+each tier's price, which this plan does not hold. So the figures are tripwires in the fleet
+rule's unit, not a cost. The pilots record both the rule's unit and the tokens the harness reports
+as actually used, by kind where it reports kinds.
+
 - **The rule's model.** A leg costs (unit + rules) × turns, plus each tool result × the turns
   after it.
 - **Bytes to tokens.** About 2.6 bytes a token: measured on 2026-12-21 on one handoff record of
@@ -382,8 +389,18 @@ the fleet price, and the design review reads the measured figures, not these.
   of about 8k tokens, with about 10k of rules (the graduate bar, the schema, the screen). Five
   turns (read, three probe turns each adding about 2k of results, the answer): 18k + 20k + 22k +
   24k + 26k, about 110k, so about 14 times its source. The first-hand nodes are priced on the same
-  leg.
-- **Source.** Comms about 2.6M tokens, handoff prose about 1.3M, free text about 0.32M: 4.2M.
+  leg. Such a leg is dominated by carried context; the pilot compares it with short legs that
+  each start a fresh context on one file or one small group of files and return rows, and the
+  cheaper of the two that holds recall is used.
+- **Source.** Comms about 6.4 MB, about 2.5M tokens; handoff prose about 1.3M; free text about
+  0.32M: 4.1M.
+- **Strata and items.** Comms: two strata, narrative (3,729 events, about 440 tokens each) and
+  directed (1,583, about 530). Free text: four strata, heartbeat bodies (710), claim intents
+  (1,995), closure summaries (1,958) and commit-queue notes, about 65 tokens a value. Handoff
+  records: one stratum, 380, about 3,400 tokens each. Pilots: two units of about 19k tokens per
+  body, six in all, 114k of source. Negative samples: 100 per comms and free-text stratum and 60
+  handoff records (recommended, about 0.33M of source); 300 per stratum and all 380 handoff
+  records (the suggestion, about 1.67M).
 - **Tripwires.** Raw / doubled; the doubled figure is the tripwire, and a first leg costing more
   than one and a half times its estimate per item starts a step back by the lead. The budget in
   the script stops the run.
@@ -394,8 +411,8 @@ the fleet price, and the design review reads the measured figures, not these.
 | --- | --- | --- | --- |
 | N0 `earlier-checkout-unlanded-work` | derive the state of every branch, stash, worktree and diff from git and GitHub; carry each below a draft pull request to one on the Engraph fork, or name it to the owner | Implementer, strong | 60k / 120k, then each pull request by count |
 | N1 `local-state-lessons-tooling` | schema, validator, append script, fixture | Implementer, strong | 150k / 300k |
-| N2 `local-state-lessons-earlier-pass-residue` | earlier pass folders opened (among them the 2026-10-01 mapper outputs); outputs and residue lists read whole; 30 earlier "homed" verdicts re-probed; the calibration set built | Implementer, strong | 11.7M / 23.4M |
-| N1 `local-state-lessons-sample` | seat state; three earlier handoffs; 100 distinct claim texts; enums locked | Implementer, strong | 1.1M / 2.3M |
+| N2 `local-state-lessons-earlier-pass-residue` | earlier pass folders opened (among them the 2026-10-01 mapper outputs); outputs and residue lists read whole; 30 earlier "homed" verdicts re-probed; the calibration set built | Implementer, strong | 11.9M / 23.8M |
+| N1 `local-state-lessons-sample` | seat state; three earlier handoffs; 100 distinct claim texts; enums locked | Implementer, strong | 1.2M / 2.3M |
 | `local-state-lessons-reader-variant` | the map stage's lesson prompt and leaf variant | Implementer, strong | 150k / 300k |
 | N3 small bodies | state files, agent-written reference files, worktree prose | Implementer, strong | 2.2M / 4.4M |
 | Fleet design review | the rule's adversarial review | Coordinator | 0.4M / 0.8M |
@@ -403,26 +420,26 @@ the fleet price, and the design review reads the measured figures, not these.
 | N7 `session-state-records-text-free` | §9 | Implementer, strong | 300k / 600k |
 | N6 `local-state-lessons-integration` | the integration process's sketch | that process | not priced here |
 
-First-hand total: about 16.1M raw, 32.2M doubled.
+First-hand total: about 16.4M raw, 32.8M doubled.
 
 ### The fleets: the suggestion as stated beside the recommended design
 
 | Part | The suggestion as stated: one reader an item, symmetric verdicts, Opus samples, checks lessons, reads low confidence | Recommended: two offset readers with two lenses on windows, recall-tuned flags, Opus judges every flag, recall against a calibration set |
 | --- | --- | --- |
-| Readers (`sonnet`) | 4.2M × 3.4: 14.3M / 28.6M | two readers: 28.7M / 57.4M |
-| Pilots | 2.0M / 4.0M | 2.3M / 4.6M |
-| Strong reads of positives or flags | lessons only, about a tenth: 5.8M / 11.6M | every flag of either reader, about three tenths of comms and free text and nine twentieths of handoffs: 20.1M / 40.2M |
-| Strong reads of low confidence | about a tenth: 5.8M / 11.6M | the same, or disagreements in their place: 5.8M / 11.6M |
-| Strong sampling of negatives, sized to see a miss | about 300 per stratum (all handoffs, being fewer): 26.1M / 52.2M | the calibration set and 100 per stratum, 60 handoffs: 6.3M / 12.6M |
-| Fleet total | 54.0M / 108.0M | 63.2M / 126.4M |
+| Readers (`sonnet`) | 4.1M × 3.4: 14.0M / 28.0M | two readers: 28.0M / 56.0M |
+| Pilots (strong reading 114k × 14 = 1.6M; reader legs 6 × 64k = 0.4M a reader) | 2.0M / 4.0M (1.6M strong, 0.4M medium) | 2.4M / 4.8M (1.6M strong, 0.8M medium) |
+| Strong reads of positives or flags | lessons only, about a tenth: 0.41M × 14 = 5.8M / 11.6M | every flag of either reader, about three tenths of comms and free text and nine twentieths of handoffs: (2.82M × 0.3 + 1.3M × 0.45) × 14 = 20.0M / 40.0M |
+| Strong reads of low confidence | about a tenth: 0.41M × 14 = 5.8M / 11.6M | the same, or disagreements in their place: 5.8M / 11.6M |
+| Strong sampling of negatives, sized to see a miss | about 300 per stratum (all handoffs, being fewer): 1.67M × 14 = 23.4M / 46.8M | the calibration set and 100 per stratum, 60 handoffs: 0.33M × 14 = 4.6M / 9.2M |
+| Fleet total | 51.0M / 102.0M | 60.8M / 121.6M |
 
-Whole plan with the first-hand nodes: the suggestion as stated about 70.1M raw, 140.2M doubled; the
-recommended design about 79.3M raw, 158.6M doubled. Of the recommended fleet, about 28.7M is on the
-medium tier and 34.5M on the strong tier. One first-hand strong reading of the fleet bodies would be
+Whole plan with the first-hand nodes: the suggestion as stated about 67.4M raw, 134.8M doubled; the
+recommended design about 77.2M raw, 154.4M doubled. Of the recommended fleet, about 28.8M is on the
+medium tier and 32.0M on the strong tier. One first-hand strong reading of the fleet bodies would be
 about 58M, all of it on the strong tier. Re-reads under rules 3 and 5 come on top, priced from the
 measured leg when they fire.
 
-Recommendation: the recommended design, at about 9M tokens more than the suggestion as stated. It
+Recommendation: the recommended design, at about 10M tokens more than the suggestion as stated. It
 keeps the owner's fleet, his strong-tier sampling, checks and low-confidence reads, and his
 residue, and adds what this job needs where the evidence points: a second, independent reading of
 every item, because a confident miss by one reader is the dominant failure and cannot be recovered
@@ -430,7 +447,7 @@ after deletion; readers flagging for recall with the strong tier judging every f
 false positive costs one read and a false negative is lost; windows, because lessons span events;
 and recall measured against a calibration set, because sampling negatives alone at this base rate
 costs more and measures less. If the pilot shows one lens finds every lesson the other does, the
-second reader is dropped and the fleet falls to about 48.9M.
+second reader is dropped and the fleet falls to about 46.4M.
 
 ### Order
 
@@ -579,10 +596,10 @@ or session-owned.
 ## 10. Questions that are the owner's
 
 **Q1. The instrument and its spend.** Read: §7, the suggestion as stated priced beside the
-recommended design, both modelled: about 70.1M tokens raw (140.2M doubled) against 79.3M
-(158.6M). Open: which design, and whether to spend it. One first-hand strong reading of the fleet
-bodies would be about 58M, all on the strong tier, against the recommended fleet's 34.5M strong
-and 28.7M medium; it is one reading, not two. Advice: the recommended design; approve N0, N1
+recommended design, both modelled: about 67.4M tokens raw (134.8M doubled) against 77.2M
+(154.4M). Open: which design, and whether to spend it. One first-hand strong reading of the fleet
+bodies would be about 58M, all on the strong tier, against the recommended fleet's 32.0M strong
+and 28.8M medium; it is one reading, not two. Advice: the recommended design; approve N0, N1
 tooling, the reader variant, N2 and the sample now, and give the fleet price only from the pilots'
 measured legs, which replace every modelled figure first.
 
@@ -610,7 +627,8 @@ Advice: removed at the next session start's sweep, with no further window.
 3. Text that never left the earlier checkout is the only place its unhomed lessons can be; its
    tracked tree reached OCE by its own branches, handled separately.
 4. A distinct free-text value carries the same lesson wherever it repeats.
-5. Lessons are rare (3.7 per cent of events on the first-hand read of 2026-09-06) and a reader's misses are
+5. Lessons are rare (8 un-homed items in 218 high-value events read first-hand on 2026-09-06,
+   `.agent/memory/active/archive/napkin-2026-09-07.md`) and a reader's misses are
    mostly confident, so recall is measured against lessons already known in the same windows, with
    a sample of unflagged items beside it.
 6. "Zero free text fields" covers the session-state records, not the lessons files (§4).
@@ -625,7 +643,7 @@ The premise, direction and work reviews of 2026-12-21 (all FIX), with the Coordi
 | A1 "already swept" unsupported | mended: §2, §11 premise 1; the stream is planned as unassessed |
 | A2 earlier pass outputs held residue | mended: §2, §3, N2 read first |
 | A3 measured error of earlier verdicts | mended: §2, §5 step 3, N2's calibration |
-| A4 recall power too low | mended: §7 rules 4 and 5, recall measured against a baseline and a sample, with re-read rules |
+| A4 recall power too low | mended: §7 rules 4 and 5, recall measured against a calibration set and a sample, with re-read rules |
 | A5 weakest premise tested last | mended: §7 order, N2 at step 2 |
 | A6 point 3 without a node; retention tied to work | mended: N7; §9 retention dies with the session |
 | A7 Q1 and Q2 re-asked | mended: both stated as ruled in §2; the questions removed |
@@ -634,7 +652,7 @@ The premise, direction and work reviews of 2026-12-21 (all FIX), with the Coordi
 | A10 drop reasons unchecked | mended: §3 opening, §5 step 1, §8 item 3 |
 | A11 pull main between batches | mended: §5 |
 | B1 unlanded work first | mended: N0 at step 1 of §7 |
-| B2 sample cannot tell swept from not | mended: every unassessed item read by the fleet; scope by rule 1 after N2; one question (Q1) |
+| B2 sample cannot tell swept from not | mended: every item read by the fleet, none exempted; N2's result is the calibration set and sizes it; one question (Q1) |
 | B3 no stopping rule | mended: §7 go/no-go and the stratum rule |
 | B4 one file forces serial work | mended: shards and the overlap rule, §4 |
 | B5 fleet for free text | withdrawn by the Coordinator; the free text is read by the fleet, §7 |
@@ -657,4 +675,4 @@ The premise, direction and work reviews of 2026-12-21 (all FIX), with the Coordi
 | C13 free strings left in §9 | mended: every string field listed with its fate, §9 |
 | C14 gaps in the derivation | mended: §9, written as the Coordinator's reading for the owner |
 | C15 recurrence and duplicates | mended: distinct `origin`; normalised duplicate check, §4 |
-| The owner's suggested instrument, weighed as a proposal | §7: fleet, sampling, checks, low-confidence reads and residue kept; recall-tuned flags, windows and a baseline recall measure in place of symmetric verdicts, items and negative sampling alone, with the reasons and both prices |
+| The owner's suggested instrument, weighed as a proposal | §7: fleet, sampling, checks, low-confidence reads and residue kept; recall-tuned flags, windows and a recall measure against a calibration set in place of symmetric verdicts, items and negative sampling alone, with the reasons and both prices |
