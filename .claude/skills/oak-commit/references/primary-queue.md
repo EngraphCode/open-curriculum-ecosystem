@@ -95,6 +95,17 @@ direct CLI commands for inspection and recovery.
    deleted source and the added destination in the enqueue, guard, and
    `git add` pathspecs. Git's inferred rename display is a compact diff
    presentation, not a commit pathspec and not the queue's file identity.
+   The ceremony stages its intent's paths itself, so an index change made
+   by hand before it is undone or breaks it. An untrack made with
+   `git rm --cached` is undone when the ceremony's `git add` re-adds the
+   file still on disk: a commit meant to remove 326 paths from the index
+   landed hollow on 2026-07-28 and was redone. A deletion pre-staged with
+   `git rm` leaves a path in neither the index nor the working tree, so the
+   ceremony's `git add` matches nothing and fails (2026-09-21). Make a
+   deletion by removing the file on disk and letting the ceremony stage it;
+   make an untrack hold by ignoring the path before the ceremony runs; and
+   read the landed commit's name-status (the count of `D` lines, for one)
+   against the intent.
    When reconciling an already-staged or recovery bundle, derive the endpoint
    set with `git diff --cached --no-renames --name-only`; never populate
    `--file` from default rename-folded output. Normal work still enqueues
@@ -219,7 +230,16 @@ direct CLI commands for inspection and recovery.
 4. **Close the commit-window claim** after every exit once opened:
    success, staging failure, message-validation failure, hook
    failure, or deliberate abort. The closure summary records the SHA,
-   failure reason, or abort reason and names the next action.
+   failure reason, or abort reason and names the next action. The SHA is
+   read back from git once the ceremony has exited (`git log -1`, or
+   `git show --stat`), never taken from what the seat believes happened.
+   Five closures between 2026-07-22 and 2026-08-04 named a commit that had
+   not landed: a gate failure misread from the wrapper's exit, a commit
+   reported that had failed its pre-commit formatting, a documentation
+   commit's SHA cited twice for a code cure that had not landed, and "both
+   landed" when the second had failed its gate. Each was corrected later
+   by an erratum in a successor claim, so the chain of invariant 4 was
+   false until then.
 
    ```bash
    pnpm agent-tools:collaboration-state -- claims close \

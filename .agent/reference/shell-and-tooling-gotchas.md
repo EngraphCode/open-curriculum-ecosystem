@@ -675,7 +675,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   before requesting a leg: an explicit request after an automatic one returns HTTP 422, and a
   duplicate can cost a review round (four records, September 2026).
 - **A workflow re-run keeps the original `github.actor`** and that actor's privileges; it does
-  not take the identity of whoever re-ran it (GitHub's contexts reference, read 2026-09-29).
+  not take the identity of whoever re-ran it (GitHub's contexts reference, read 2026-09-29). A
+  fresh run under the pusher's own identity comes from a push: merge the default branch into
+  the pull request's branch (`docs/operations/troubleshooting.md`, the cancelled-job section).
 - **A workflow run dispatched with the bot's token is capped at that token's permissions**, so
   the mint scope for a dispatch names every permission the dispatched run needs (2026-09-20).
 - **Array expansion hides a flag from a text-matching security analyser**: a `curl --proto`
@@ -987,7 +989,12 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **Remote branches are listed with `git ls-remote --heads origin`.** `git branch -r` reads the
   clone's remote-tracking refs, which keep a deleted branch until a `git fetch --prune`: ten
   branches the bot had deleted at their merges were listed as live four days later
-  (2026-11-24).
+  (2026-11-24). Whether one branch is on the remote is read the same way:
+  `git ls-remote origin refs/heads/<branch>` against local `HEAD`. The ahead/behind line of
+  `git status --branch` counts against the branch's upstream, and a branch cut with tracking
+  from the default branch's remote ref keeps that ref as its upstream, so its counts are
+  divergence from the default branch and say nothing of unpushed commits (a handoff of
+  2026-08-02).
 - **`gh api repos/<owner>/<repo>/activity` names the actor of each push, branch creation and
   deletion.** It is the read that shows whose sign-in a write used (2026-11-22; 2026-11-24).
 - **`git status` in a shared checkout takes the index lock to refresh the index.** A reader
@@ -1150,3 +1157,23 @@ Director's landing record of 2026-09-06, event f05a54da).
   send from it (2026-12-11).
 - **The command guard refuses one shell line that chains a commit, the send to the remote and
   the opening of a pull request**; they run as separate calls (2026-12-11).
+
+## 2026-12-21 graduation batch (lessons extracted from an earlier checkout's local state; each searched for in this file, the rules and the skills first)
+
+- **Copilot's pull request review has a file ceiling.** On a pull request that changed 544
+  files it posted only that the change exceeded its 300-file review limit, and reviewed
+  nothing (2026-09-06). A Copilot comment on a large pull request is read for the limit message
+  before it is counted as a review.
+- **`git check-ignore -v` cannot say whether a path is ignored.** It prints the matching pattern
+  for a negated path (`!path`) as well as for an ignored one, and exits 0 for both. To test, use
+  `git check-ignore -q <path>` and read the exit code (0 ignored, 1 not ignored, a negated path
+  included), or ask `git status --ignored`; `-v` finds which rule matched and nothing more
+  (found 2026-09-06; reproduced with git 2.54.0 on 2026-12-21).
+- **A file's modification time shows that something wrote it, never who.** A seat's own tooling
+  rewrites files: a `git status` refreshes the index. Trace your own steps before claiming an
+  outside writer, and only then write the cause into a commit message or a channel (one
+  instance, 2026-09-23).
+- **An ignored directory in a checkout is not the session's own for being ignored.** Before
+  moving or deleting a file a seat believes it made, read the file's age and ownership: an
+  ignored `.logs/` directory taken for the session's own dated from weeks earlier and belonged
+  to other work, and was moved and had to be restored (one instance, 2026-09-24).

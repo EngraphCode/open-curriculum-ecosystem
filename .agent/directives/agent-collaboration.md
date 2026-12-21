@@ -304,6 +304,9 @@ Two positive complements to the scope-discipline tripwires above (PDR-026/027/02
   discriminates and volume does not: five conscience checks of one model
   family found six defects and missed the largest, and one outside reader
   found it at once (2026-09-21).
+- **Draft blind, then compare, when two seats must agree** on a text or a
+  judgement. Drafting blind exposes every real difference; a second seat
+  that reads the first's draft converges on it (one instance, 2026-09-21).
 
 ## PR Closeout Discipline
 

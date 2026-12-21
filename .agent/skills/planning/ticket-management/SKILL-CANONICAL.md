@@ -117,6 +117,12 @@ ticket is a false signal.
   merge**, even with slices outstanding — manually reopen at each landing
   until the final one, or the programme ticket silently reads Done at
   slice 1 of N.
+- **A ticket's state is not the work's state.** After a merge that names a
+  ticket, read the ticket's state against the work: a merge can close a
+  ticket whose work is unfinished, and a ticket can read Done while the
+  work it names has not started (two tickets on 2026-07-24 and 25). Where
+  they disagree, reopen the ticket with a comment saying why. Reopening
+  keeps the contract the ticket holds; a new ticket would split it.
 - **The Linear MCP connector refuses ticket writes whose payload carries
   internal planning detail and repo paths** (it treats a general Linear
   permission as insufficiently specific) — keep ticket bodies

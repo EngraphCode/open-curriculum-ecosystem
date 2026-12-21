@@ -34,7 +34,18 @@ pull request.
 3. **Never follow links.** Before writing, `lstat` the target and refuse a symbolic link (and
    refuse to create through a linked parent); an `O_NOFOLLOW`-shaped seam in the writer is the
    test-injectable form. A planted link makes a benign writer a write-through to any path the
-   process can reach (round five).
+   process can reach (round five). A hard link passes both checks: a hard link inside the
+   output root to a file outside it opens with no-follow and is a regular file, and a
+   truncating write then rewrites the shared inode outside the root. Refuse a descriptor whose
+   link count is above one, or write by a temporary file and a rename
+   (`packages/sdks/graph-corpus-sdk/scripts/write-contained.ts` refuses the link count;
+   2026-09-06).
+
+One race stays open in a Node.js writer. Between a containment check on a directory and the
+open of a path beneath it, another process can swap that directory for a symbolic link:
+`O_NOFOLLOW` covers only the final component, and `node:fs` has no `openat` to bind the
+verified directory. A finding of this kind is dispositioned as a residual under the stated
+threat model, not cured by one more check (one instance, 2026-09-06).
 
 ## Shape in agent-tools
 

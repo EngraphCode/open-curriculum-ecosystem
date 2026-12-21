@@ -214,3 +214,14 @@ An enforcement surface failing open or closed binds every seat at once,
 so it gets heightened care: fresh context, first-hand probe of the
 changed guard's fire/no-fire behaviour, and never a "land it before I
 compact" push.
+
+A guard that recognises commands with a hand-built grammar fails open at
+every option the grammar does not model. Where the reader of an invocation
+takes the word after an unknown option as the subcommand, a guarded
+invocation passes unseen: a push behind a global git option the tables do
+not hold, or git behind a wrapper's option. Six such misses were probed
+live on 2026-09-27. The gap is made to fail closed: an option the tables do
+not know is treated as possibly taking the next word as its value, both
+readings are evaluated, and the invocation is refused when either matches.
+The probe of a changed guard includes an invocation that carries an option
+its tables do not hold.

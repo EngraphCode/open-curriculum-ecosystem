@@ -69,7 +69,9 @@ budgets bind at authoring time).
 A review tool's size cap is one more reason the PR is shaped small at design time: the owner's own
 /ultrareview on PR 66 "was refused by the tool ("too large: 21 files, 16,235 lines")", and the seat
 had to cut four subset fixtures to review it at all (Jackal wakes Nocturne's resume record of
-2026-09-06, event 13ed5809).
+2026-09-06, event 13ed5809). A second instance the same day: Copilot gave no review of a
+544-file pull request, only the message that it exceeded a 300-file limit
+(`.agent/reference/shell-and-tooling-gotchas.md`).
 
 A new owner ruling lands alone, as its own pull request, the day it is given; its later homing
 by a consolidation pass rides with its neighbours. One ruling carried twice merged
