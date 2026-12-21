@@ -8,8 +8,7 @@ split_strategy: 'Companion to validation-strategy.md; detailed gotcha entries li
 
 # Common Type Gotchas
 
-Extracted from
-[TypeScript Practice](../directives/validation-strategy.md) — detailed
+The companion of [Validation Strategy](../directives/validation-strategy.md): detailed
 observations on TypeScript and tooling quirks that affect
 type safety.
 

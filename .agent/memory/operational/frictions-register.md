@@ -3859,8 +3859,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   before any staging or gate and name the offending line; a commit refused at the hook prints
   "NOT COMMITTED: tip unchanged at <sha>".
 - **Target surface**: agent-tools CLI (`commit-queue`); `.husky/commit-msg`.
-- **Status**: open; nine instances in the source, two later and six earlier below. F-209 covers
-  commitlint in CI, not this order.
+- **Status**: open; seventeen instances: six earlier, nine in the source, two later, each listed
+  below. F-209 covers commitlint in CI, not this order.
 - **Owner direction status**: standing
 - **Earlier instances, 2026-08-02 to 2026-09-24** (commit-queue notes and claim closures of an
   OCE checkout's collaboration state, six read): a header of 104 characters against 100 refused
@@ -3871,7 +3871,7 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Further instance, 2026-10-01** (Hazel tracks Trunk): one message body with a line opening
   "rule: re-arm" was refused by OCE's `check-commit-message` as a footer with no leading
   blank line; the same day a commit chained after the check with `;` ran on a
-  refused header. Ten and eleven.
+  refused header. Sixteen and seventeen.
 
 ### F-235 — a stale `.git/index.lock` from a seat's own interrupted git child blocks the primary (2026-09-25)
 
