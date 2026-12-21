@@ -3819,8 +3819,9 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   the moment it acts.
 - **Candidate cure**: an agent-tools command that counts open PRs across the team's repositories
   less those whose head is under `coordination/`, for check-in, landing and slot lines to quote;
-  a command that makes a branch's first push and opens its draft PR in one step, refusing at the
-  limit with the pr-lifecycle sentence; `set-up-worktree-lane` runs the same check.
+  `set-up-worktree-lane` reads that count before a lane is cut and stops at the limit with the
+  pr-lifecycle sentence. A push or a pull request of done work is never refused on the count
+  (owner, 2026-12-21).
 - **Target surface**: agent-tools CLI; `pr-lifecycle`; `set-up-worktree-lane`.
 - **Status**: open; four instances.
 - **Owner direction status**: standing

@@ -21,6 +21,7 @@ const DONE: readonly { readonly outcome: PullRequestOutcome; readonly names: str
       url: 'https://github.com/acme/widgets/pull/42',
       labels: [],
       laneCount: 0,
+      laneAuthors: ['octocat'],
     },
     names: '#42',
   },
@@ -31,8 +32,9 @@ const DONE: readonly { readonly outcome: PullRequestOutcome; readonly names: str
       url: 'https://github.com/acme/widgets/pull/44',
       labels: [],
       laneCount: 2,
+      laneAuthors: ['ada', 'some-bot[bot]'],
     },
-    names: 'lanes already open: 2',
+    names: 'lanes already open: 2 (authors counted: ada, some-bot[bot])',
   },
   {
     outcome: {
@@ -41,6 +43,7 @@ const DONE: readonly { readonly outcome: PullRequestOutcome; readonly names: str
       url: 'https://github.com/acme/widgets/pull/43',
       labels: ['fleet', 'docs'],
       laneCount: 0,
+      laneAuthors: ['octocat'],
     },
     names: 'labels: fleet, docs',
   },

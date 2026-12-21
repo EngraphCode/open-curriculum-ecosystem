@@ -101,8 +101,9 @@ into the permanent record):
   LANDING** (owner, 2026-09-03, verbatim: "a secondary but important goal is
   always to work to reduce the total number of PRs to zero"; sharpened
   2026-09-06: "landing work that is in a non-draft PR is a priority"; under
-  the work-in-progress limit, owner 2026-09-26, no PR other than a repository's coordination PR
-  opens while the count is at the limit, by Phase 7's work-in-progress
+  the work-in-progress limit, owner 2026-09-26 and 2026-12-21, no new work starts while the count is at the limit, other than a
+  repository's coordination PR, and done work gets its pull request at once,
+  by Phase 7's work-in-progress
   bullet; restated 2026-09-25, relayed verbatim by the Director: "shoot for
   zero open PRs for both repos via the proper quality and merge processes,
   use all appropriate skills", which the Director read as a direction and

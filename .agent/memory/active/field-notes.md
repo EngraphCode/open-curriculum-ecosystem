@@ -2208,17 +2208,20 @@ unmerged; its branch `docs/knowledge-reaches-its-home-plan` keeps the inquiry). 
   `tool:`, `surface:`, `ceremony:`, `session:` grammar) and the stratum (PDR-134) as well as the
   kind; a lookup on kind alone is not near deterministic.
 
-## 2026-12-21 — the merge tool gates opening where the text now gates starting
+## 2026-12-21 — a local review is bound to the head, whatever commit the reviewer read
 
-From a Coordinator session, mending `pr-lifecycle` phase 7 at the owner's word. One instance.
+From a Coordinator session carrying a pull request of placed lessons to merge. One instance.
 
-- **Seen**: `merge-bot pull-request open` refuses at or above `--wip-limit`, and that refusal
-  twice left finished work pushed with no pull request (a planning branch, then a branch of
-  mended Practice text). Each was opened only after another pull request was closed or merged.
-- **What the text now says**: the limit gates the start of work, and done work gets its pull
-  request whatever the count (`pr-lifecycle` phase 7, the work-in-progress limit).
-- **Consequence**: the tool's behaviour differs from the text until the tool is changed. A seat
-  refused at opening for done work is refused by the tool and not by the Practice.
+- **Seen**: five reviewers read a pull request at one commit; their findings were mended in two
+  later commits; `merge-bot pull-request local-review` was then run and wrote
+  `**Reviewed commit:**` with the later head, which no reviewer had read. The verb takes the
+  commit from HEAD of the checkout it runs in and has no way to be told what was read.
+- **Consequence**: the merge command read a review bound to the head and merged, with the mends
+  unreviewed. The report's own text said which commit each reviewer read and that the mends
+  were not re-read; the binding line said otherwise.
+- **Behaviour change**: post a local review from a checkout at the commit the reviewer read,
+  before any mend is pushed; a push then unbinds it, as the tool intends. Where a review is
+  posted after mends, its text names the commit read and what no reviewer has read.
 
 ## 2026-12-21 — what placing 27 lessons showed about how a home is found
 

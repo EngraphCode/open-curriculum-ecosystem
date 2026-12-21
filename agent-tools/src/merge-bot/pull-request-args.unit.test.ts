@@ -37,15 +37,12 @@ describe('parsePullRequestArgs', () => {
         'feat: x',
         '--body-file',
         '/srv/repo/.agent/state/body.md',
-        '--wip-limit',
-        '4',
       ],
       request: {
         verb: 'open',
         branch: 'feat/x',
         title: 'feat: x',
         bodyFile: '/srv/repo/.agent/state/body.md',
-        wipLimit: 4,
         json: false,
       },
     },
@@ -105,6 +102,20 @@ describe('parsePullRequestArgs', () => {
     const dispatch = refusal(['dispatch-workflow', '--workflow', 'ci.yml', '--pr', '1']);
     expect(dispatch).toContain('--pr');
     expect(dispatch).toContain('--workflow');
+
+    const open = refusal([
+      'open',
+      '--branch',
+      'x',
+      '--title',
+      't',
+      '--body-file',
+      'b',
+      '--wip-limit',
+      '3',
+    ]);
+    expect(open).toContain('--wip-limit');
+    expect(open).toContain('open');
   });
 
   it("admits any non-blank --workflow at the grammar: its shape is the verb's own refusal", () => {
@@ -117,10 +128,9 @@ describe('parsePullRequestArgs', () => {
   });
 
   it.each([
-    { argv: ['open', '--title', 't', '--body-file', 'b', '--wip-limit', '2'], flag: '--branch' },
-    { argv: ['open', '--branch', 'x', '--body-file', 'b', '--wip-limit', '2'], flag: '--title' },
-    { argv: ['open', '--branch', 'x', '--title', 't', '--wip-limit', '2'], flag: '--body-file' },
-    { argv: ['open', '--branch', 'x', '--title', 't', '--body-file', 'b'], flag: '--wip-limit' },
+    { argv: ['open', '--title', 't', '--body-file', 'b'], flag: '--branch' },
+    { argv: ['open', '--branch', 'x', '--body-file', 'b'], flag: '--title' },
+    { argv: ['open', '--branch', 'x', '--title', 't'], flag: '--body-file' },
     { argv: ['comment', '--body-file', 'b'], flag: '--pr' },
     { argv: ['comment', '--pr', '1'], flag: '--body-file' },
     { argv: ['reply', '--pr', '1', '--body-file', 'b'], flag: '--comment' },
@@ -162,26 +172,9 @@ describe('parsePullRequestArgs', () => {
     expect(message).toContain('positive integer');
   });
 
-  it.each(['0', '-3', 'none'])('refuses --wip-limit "%s" as not a positive integer', (value) => {
-    const message = refusal([
-      'open',
-      '--branch',
-      'x',
-      '--title',
-      't',
-      '--body-file',
-      'b',
-      '--wip-limit',
-      value,
-    ]);
-
-    expect(message).toContain('--wip-limit');
-    expect(message).toContain('positive integer');
-  });
-
   it("refuses a --branch git's ref grammar rejects, asking the oracle", () => {
     const result = parsePullRequestArgs(
-      ['open', '--branch', 'feat/x', '--title', 't', '--body-file', 'b', '--wip-limit', '1'],
+      ['open', '--branch', 'feat/x', '--title', 't', '--body-file', 'b'],
       { refFormatOracle: () => ok(false) },
     );
 
@@ -191,17 +184,7 @@ describe('parsePullRequestArgs', () => {
 
   it('refuses a --branch outside ASCII letters, digits and . _ / -, which a URL would misread', () => {
     for (const branch of ['feat#1', 'feat%20x', 'feat?x', 'féat']) {
-      const message = refusal([
-        'open',
-        '--branch',
-        branch,
-        '--title',
-        't',
-        '--body-file',
-        'b',
-        '--wip-limit',
-        '1',
-      ]);
+      const message = refusal(['open', '--branch', branch, '--title', 't', '--body-file', 'b']);
       expect(message).toContain('--branch');
       expect(message).toContain('ASCII');
     }
@@ -216,17 +199,7 @@ describe('parsePullRequestArgs', () => {
   });
 
   it('refuses an empty --title', () => {
-    const message = refusal([
-      'open',
-      '--branch',
-      'x',
-      '--title',
-      '  ',
-      '--body-file',
-      'b',
-      '--wip-limit',
-      '1',
-    ]);
+    const message = refusal(['open', '--branch', 'x', '--title', '  ', '--body-file', 'b']);
 
     expect(message).toContain('--title');
     expect(message).toContain('empty');

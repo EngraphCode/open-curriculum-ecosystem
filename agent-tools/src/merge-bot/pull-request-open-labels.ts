@@ -31,9 +31,9 @@ const labelledSchema = z.array(z.object({ name: z.string() }));
  * @param fetchImpl - GitHub, over the port.
  * @param token - The installation token minted for this invocation.
  * @param repo - The bot identity's repository.
- * @param input - The branch, the title, the body and the limit.
+ * @param input - The branch, the title and the body.
  * @param clone - What the clone states: the labels to add, which may be
- *   empty, and the authors whose open pull requests the limit counts.
+ *   empty, and the authors whose open pull requests are counted as lanes.
  * @returns The open's outcome, carrying the labels GitHub says are now on
  *   the pull request, or the failure described above.
  */

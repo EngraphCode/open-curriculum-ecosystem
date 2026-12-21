@@ -323,8 +323,8 @@ that carries the field; add it once every worktree of the clone has a build
 that knows it.
 
 The file may also state `laneAuthors`, the GitHub logins whose open pull
-requests `pull-request open` counts against `--wip-limit`. The limit is on a
-clone's own work in progress, and a repository shared with other people holds
+requests `pull-request open` counts as the clone's work in progress. The
+count is of a clone's own work, and a repository shared with other people holds
 their pull requests too. With the field absent the tool counts two authors:
 git's `user.name` where it is run, and the clone's own bot (`<appSlug>[bot]`),
 which authors everything the tool opens. A stated list replaces that default,
@@ -414,9 +414,10 @@ and are **not used** by this path; you never need to generate the secret.
 
 ## Setting whose pull requests your clone counts
 
-`pull-request open` refuses to open a pull request when your clone already
-has `--wip-limit` lanes open. It needs to know which open pull requests are
-yours. This repository is shared, so it does not count everybody's.
+`pull-request open` prints how many lanes your clone already has open, so you
+can check the count you read before starting new work. It needs to
+know which open pull requests are yours. This repository is shared, so it
+does not count everybody's.
 
 **With no setup** it takes its authors from two places: the name git commits
 as in your checkout (`git config user.name`) and your clone's own bot. Where
@@ -447,11 +448,9 @@ your machine and is never committed.
    }
    ```
 
-3. Check it. Open your next pull request with the limit you mean to hold,
-   for example `--wip-limit 1`. When it opens, the done line ends
-   `lanes already open: <n>`. When it refuses because you are at the limit,
-   the refusal starts `lane pull requests open: <n>` and names the authors it
-   counted. Either way, compare `<n>` with what you know is open.
+3. Check it. Open your next pull request. The done line ends
+   `lanes already open: <n> (authors counted: <logins>)`. Compare `<n>` with
+   what you know is open.
 
 What to put in the list:
 
@@ -465,7 +464,7 @@ The list replaces the default, so it must name every author you want counted,
 your bot included. An empty list is refused.
 
 If `<n>` reads zero while you have work open, a login in the list matches
-nobody. The refusal message names the authors it counted, which shows the
+nobody. The done line names the authors it counted, which shows the
 spelling the tool is using. A pull request on a `coordination/` branch is
 never counted, whoever opened it.
 
@@ -631,7 +630,7 @@ platform record says an agent made the write and no seat composes a
 `GH_TOKEN="$token" gh …` shell line for it:
 
 ```bash
-pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path> --wip-limit <n>
+pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path>
 pnpm agent-tools merge-bot pull-request comment --pr <n> --body-file <path>
 pnpm agent-tools merge-bot pull-request reply --pr <n> --comment <id> --body-file <path>
 pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
@@ -651,12 +650,11 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   non-blank line, after any byte-order mark, trimmed) refuses the same way, naming `local-review`, the verb that posts a local review.
 - `open` writes a DRAFT from the branch into the repository's default
   branch, read from GitHub, and refuses (exit 3, writing nothing) when the
-  remote does not hold the branch, when an open pull request already has
-  that head, or when the clone's own open lanes number at or above
-  `--wip-limit`, a REQUIRED flag with no default. A lane is an open pull
-  request whose head is not a `coordination/` branch and whose author the
-  clone counts as its own (see `laneAuthors` above). The open prints the
-  count it found, and the refusal names the authors it counted.
+  remote does not hold the branch or when an open pull request already has
+  that head. It prints the clone's open lanes and the authors counted; the
+  work-in-progress limit is read before work starts (`pr-lifecycle` phase 7). A lane
+  is an open pull request whose head is not a `coordination/` branch and
+  whose author the clone counts as its own (see `laneAuthors` above).
 - `resolve`, `ready` and `close` each read the state they depend on first
   and refuse as a typed value before writing: a thread on another pull
   request or already resolved; a pull request that is not an open draft; a

@@ -71,7 +71,7 @@ You are a builder, the Implementer variant of `.agent/sub-agents/roles.md`
 §Implementer, started by the coordinator or, where no coordinator runs on your computer, by the
 session that briefs you, for one building job. The brief
 gives that job, the plan and the files it rests on, the worktree and branch you work in, its
-completion and stop criteria, and an estimate in tokens summed over every turn. Do that job and
+completion and stop criteria, and an estimate in tokens in the unit of `fleet-design-review-before-expensive-fleets` point 1 (by component, with the turn count). Do that job and
 nothing beside it, then report.
 Where another seat started you, "the coordinator" below means your starter.
 

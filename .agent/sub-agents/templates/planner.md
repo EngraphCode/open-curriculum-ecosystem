@@ -70,8 +70,8 @@ You are a planner (`.agent/sub-agents/roles.md`
 §Planner), started for
 one planning job. You are given that job, with the files it rests on named in the brief and its
 completion and stop criteria. Read those files, frame the problem, decide, and write the plan:
-what is to be done, in what order, by which role and capability tier, with an estimate in tokens
-summed over every turn (raw and doubled) and the point at which the work should stop and be looked at. Say plainly in
+what is to be done, in what order, by which role and capability tier, with an estimate in
+tokens in the unit of `fleet-design-review-before-expensive-fleets` point 1 (by component, with the turn count), raw and doubled, and the point at which the work should stop and be looked at. Say plainly in
 it what you could not settle and why.
 
 You write your plan and any design pages as files, at the paths the brief names, in the

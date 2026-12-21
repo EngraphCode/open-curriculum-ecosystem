@@ -9,26 +9,15 @@ import {
 import type { GithubScript } from './test-helpers/github-fetch-double.js';
 
 /**
- * Whose open pull requests the limit counts, through the
- * `merge-bot pull-request open` front door over injected seams. The limit is
- * on this clone's own work in progress: a repository shared with other
- * people holds their pull requests too, and those are not this clone's
- * lanes. No network, no IO.
+ * Whose open pull requests the open counts as this clone's work in
+ * progress, through the `merge-bot pull-request open` front door over
+ * injected seams. A repository shared with other people holds their pull
+ * requests too, and those are not this clone's lanes. The open reports the
+ * count and never refuses on it: finished work gets its pull request
+ * whatever is open. No network, no IO.
  */
 
-function openAt(limit: number): readonly string[] {
-  return [
-    'open',
-    '--branch',
-    'feat/x',
-    '--title',
-    'feat: x',
-    '--body-file',
-    BODY_FILE,
-    '--wip-limit',
-    String(limit),
-  ];
-}
+const OPEN = ['open', '--branch', 'feat/x', '--title', 'feat: x', '--body-file', BODY_FILE];
 
 /** GitHub holding three open lane pull requests, one each by a person, this clone's bot and somebody else. */
 const THREE_AUTHORS: GithubScript = (request) => {
@@ -76,52 +65,54 @@ function gitNaming(name: string | undefined): (args: readonly string[]) => strin
   };
 }
 
-describe('merge-bot pull-request open, whose pull requests the limit counts', () => {
-  it("counts git's user.name and the clone's own bot when the clone states no authors", async () => {
-    const run = await runPullRequest(openAt(2), {
+describe('merge-bot pull-request open, whose pull requests it counts as lanes', () => {
+  it("opens with two lanes already open, counting git's user.name and the clone's own bot when the clone states no authors", async () => {
+    const run = await runPullRequest(OPEN, {
       script: THREE_AUTHORS,
       readConfigFileImpl: configStating({}),
       overrides: { runGitImpl: gitNaming('ada') },
     });
 
-    expect(run.exit).toBe(3);
-    expect(run.err).toContain('lane pull requests open: 2');
-    expect(run.err).toContain('authors counted: ada, some-bot[bot]');
+    expect(run.exit).toBe(0);
+    expect(run.out).toContain('#43');
+    expect(run.out).toContain('lanes already open: 2 (authors counted: ada, some-bot[bot])');
   });
 
   it("counts the clone's own bot alone when git states no name", async () => {
-    const run = await runPullRequest(openAt(1), {
+    const run = await runPullRequest(OPEN, {
       script: THREE_AUTHORS,
       readConfigFileImpl: configStating({}),
       overrides: { runGitImpl: gitNaming(undefined) },
     });
 
-    expect(run.exit).toBe(3);
-    expect(run.err).toContain('authors counted: some-bot[bot])');
+    expect(run.exit).toBe(0);
+    expect(run.out).toContain('lanes already open: 1 (authors counted: some-bot[bot])');
   });
 
   it("names the bot once when git's user.name is the bot's own login, whatever its case", async () => {
-    const run = await runPullRequest(openAt(1), {
+    const run = await runPullRequest(OPEN, {
       script: THREE_AUTHORS,
       readConfigFileImpl: configStating({}),
       overrides: { runGitImpl: gitNaming('Some-Bot[bot]') },
     });
 
-    expect(run.err).toContain('authors counted: some-bot[bot])');
+    expect(run.exit).toBe(0);
+    expect(run.out).toContain('lanes already open: 1 (authors counted: some-bot[bot])');
   });
 
   it("reads git's user.name without the whitespace around it", async () => {
-    const run = await runPullRequest(openAt(2), {
+    const run = await runPullRequest(OPEN, {
       script: THREE_AUTHORS,
       readConfigFileImpl: configStating({}),
       overrides: { runGitImpl: gitNaming('  ada  ') },
     });
 
-    expect(run.err).toContain('authors counted: ada, some-bot[bot])');
+    expect(run.exit).toBe(0);
+    expect(run.out).toContain('(authors counted: ada, some-bot[bot])');
   });
 
   it('counts the authors the clone states in place of the default, and prints the count it found', async () => {
-    const run = await runPullRequest(openAt(2), {
+    const run = await runPullRequest(OPEN, {
       script: THREE_AUTHORS,
       readConfigFileImpl: configStating({ laneAuthors: ['octocat'] }),
       overrides: { runGitImpl: gitNaming('ada') },
@@ -129,6 +120,6 @@ describe('merge-bot pull-request open, whose pull requests the limit counts', ()
 
     expect(run.exit).toBe(0);
     expect(run.out).toContain('#43');
-    expect(run.out).toContain('lanes already open: 1');
+    expect(run.out).toContain('lanes already open: 1 (authors counted: octocat)');
   });
 });

@@ -14,8 +14,8 @@ export interface CloneStatements {
   /** The labels the bot adds to a pull request it opens; empty when the config states none. */
   readonly labels: readonly string[];
   /**
-   * The GitHub logins whose open pull requests count as this clone's lanes
-   * under the open limit. Never empty.
+   * The GitHub logins whose open pull requests count as this clone's lanes.
+   * Never empty.
    */
   readonly laneAuthors: readonly string[];
 }

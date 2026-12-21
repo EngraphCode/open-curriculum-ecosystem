@@ -94,7 +94,7 @@ function bodiedWrite(
   clone: CloneStatements,
 ): Write {
   if (request.verb === 'open') {
-    const open = { branch: request.branch, title: request.title, body, wipLimit: request.wipLimit };
+    const open = { branch: request.branch, title: request.title, body };
     return (token, fetchImpl) => openLabelledPullRequest(fetchImpl, token, repo, open, clone);
   }
   if (request.verb === 'comment') {
