@@ -16,11 +16,13 @@ export type PullRequestOutcome =
       /** The labels on the new pull request, as GitHub answered; empty when the clone states none. */
       readonly labels: readonly string[];
       /**
-       * The lanes that were open before this one, as the limit counted them.
-       * Printed so a count that matches no author shows as a zero the seat
-       * can question, not as a limit that silently limits nothing.
+       * The lanes that were open before this one: the clone's work in
+       * progress, which a seat reads before it starts new work. Printed so a
+       * count that matches no author shows as a zero the seat can question.
        */
       readonly laneCount: number;
+      /** The authors whose open pull requests were counted, so a wrong count can be traced to a login. */
+      readonly laneAuthors: readonly string[];
     }
   | {
       readonly kind: 'commented';
@@ -68,7 +70,7 @@ const DONE_LINES: {
   readonly [K in Landed['kind']]: (outcome: Extract<Landed, { kind: K }>) => string;
 } = {
   opened: (outcome) =>
-    `opened: draft pull request #${String(outcome.number)} ${outcome.url}${labelsSuffix(outcome.labels)} lanes already open: ${String(outcome.laneCount)}`,
+    `opened: draft pull request #${String(outcome.number)} ${outcome.url}${labelsSuffix(outcome.labels)} lanes already open: ${String(outcome.laneCount)} (authors counted: ${outcome.laneAuthors.join(', ')})`,
   commented: (outcome) =>
     `commented: #${String(outcome.pr)} comment ${String(outcome.commentId)} ${outcome.url}`,
   replied: (outcome) =>

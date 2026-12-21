@@ -10,15 +10,17 @@ import type { BotRepository } from './resolve-identity.js';
 
 /**
  * The `open` verb of `merge-bot pull-request`: a DRAFT pull request from a
- * branch into the repository's default branch, written only once four reads
+ * branch into the repository's default branch, written only once three reads
  * hold. The default branch is read, never assumed. The remote must hold the
- * branch; no open pull request may already have it as head; and the open
- * lane count must sit under the limit the seat states. A lane is an open
- * pull request by one of the authors this clone counts as its own, on a
- * branch that is not a coordination branch: the limit is on this clone's
- * work in progress, and other people's pull requests in a shared repository
- * are not part of it. Each read that fails its condition is a typed
- * refusal, and nothing is written after one.
+ * branch, and no open pull request may already have it as head. Each of
+ * those reads that fails its condition is a typed refusal, and nothing is
+ * written after one. A fourth read counts the open lanes, and the open
+ * reports the count without refusing on it: the work-in-progress limit
+ * gates the start of work, and work that is done gets its pull request
+ * whatever is open. A lane is an open pull request by one of the authors
+ * this clone counts as its own, on a branch that is not a coordination
+ * branch; other people's pull requests in a shared repository are not part
+ * of the count.
  */
 
 /** What the seat asks to open. */
@@ -27,8 +29,6 @@ export interface OpenInput {
   readonly title: string;
   /** The body file's content, verbatim. */
   readonly body: string;
-  /** The open lane count at or above which the open refuses. */
-  readonly wipLimit: number;
   /**
    * The GitHub logins whose open pull requests count as this clone's lanes,
    * compared without regard to case. An app's login carries its `[bot]`
@@ -142,7 +142,7 @@ async function openEntries(
   }
 }
 
-/** The three reads that can refuse, in order; the open lane count when the open may proceed. */
+/** The two reads that can refuse, in order; the open lane count when the open may proceed. */
 async function refusalBeforeOpen(
   fetchImpl: GithubApiFetch,
   token: string,
@@ -169,14 +169,7 @@ async function refusalBeforeOpen(
   if (!entries.ok) {
     return entries;
   }
-  const lanes = laneCount(entries.value, input.laneAuthors);
-  return ok(
-    lanes >= input.wipLimit
-      ? refused(
-          `lane pull requests open: ${String(lanes)} (authors counted: ${input.laneAuthors.join(', ')}), at or above the --wip-limit of ${String(input.wipLimit)}; land or close one first`,
-        )
-      : lanes,
-  );
+  return ok(laneCount(entries.value, input.laneAuthors));
 }
 
 /**
@@ -185,7 +178,7 @@ async function refusalBeforeOpen(
  * @param fetchImpl - GitHub, over the port.
  * @param token - The installation token minted for this invocation.
  * @param repo - The bot identity's repository.
- * @param input - The branch, the title, the body and the limit.
+ * @param input - The branch, the title, the body and the authors whose lanes are counted.
  * @returns The new pull request's number and URL, or the typed refusal; a
  *   failure when GitHub answered a status other than the expected one.
  */
@@ -232,6 +225,7 @@ export async function openPullRequest(
         url: opened.value.html_url,
         labels: [],
         laneCount: lanes,
+        laneAuthors: input.laneAuthors,
       })
     : opened;
 }

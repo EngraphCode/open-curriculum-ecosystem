@@ -48,7 +48,7 @@ function withPr(build: ExistingBuilder): Builder {
   };
 }
 
-/** The `open` request: four required values. */
+/** The `open` request: three required values. */
 const openRequest: Builder = (collected, seams) => {
   const branch = branchName(collected, seams);
   if (!branch.ok) {
@@ -58,16 +58,11 @@ const openRequest: Builder = (collected, seams) => {
   if (!title.ok) {
     return title;
   }
-  const bodyFile = nonBlank(collected, '--body-file');
-  if (!bodyFile.ok) {
-    return bodyFile;
-  }
-  return map(positiveInteger(collected, '--wip-limit'), (wipLimit) => ({
+  return map(nonBlank(collected, '--body-file'), (bodyFile) => ({
     verb: 'open',
     branch: branch.value,
     title: title.value,
-    bodyFile: bodyFile.value,
-    wipLimit,
+    bodyFile,
     json: collected.json,
   }));
 };

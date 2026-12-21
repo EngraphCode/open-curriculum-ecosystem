@@ -26,7 +26,6 @@ const INPUT: OpenInput = {
   branch: 'feat/x',
   title: 'feat: x',
   body: 'The body.\n',
-  wipLimit: 3,
   laneAuthors: ['octocat'],
 };
 
@@ -90,6 +89,7 @@ describe('openPullRequest', () => {
         url: 'https://github.com/acme/widgets/pull/42',
         labels: [],
         laneCount: 1,
+        laneAuthors: ['octocat'],
       },
     });
     expect(requestLines(github.requests)).toEqual(
@@ -146,15 +146,6 @@ describe('openPullRequest', () => {
     expect(writes(github.requests)).toEqual([]);
   });
 
-  it("refuses at the limit, counting the counted author's lane and not their coordination branch, an account that is gone, or somebody else's bot", async () => {
-    const github = scriptedGithub(happyScript());
-
-    const result = await openPullRequest(github.fetchImpl, TOKEN, REPO, { ...INPUT, wipLimit: 1 });
-
-    expect(refusalReason(result)).toContain('lane pull requests open: 1');
-    expect(writes(github.requests)).toEqual([]);
-  });
-
   describe('with more than one counted author', () => {
     /** Six open pull requests: two by the counted authors on lane branches, four that are not this clone's lanes. */
     const MIXED = {
@@ -177,33 +168,20 @@ describe('openPullRequest', () => {
 
       const result = await openPullRequest(github.fetchImpl, TOKEN, REPO, {
         ...INPUT,
-        wipLimit: 3,
         laneAuthors: AUTHORS,
       });
 
-      expect(result).toMatchObject({ ok: true, value: { kind: 'opened', laneCount: 2 } });
-    });
-
-    it('refuses at the limit, naming the count and the authors it was taken over', async () => {
-      const github = scriptedGithub(happyScript(MIXED));
-
-      const result = await openPullRequest(github.fetchImpl, TOKEN, REPO, {
-        ...INPUT,
-        wipLimit: 2,
-        laneAuthors: AUTHORS,
+      expect(result).toMatchObject({
+        ok: true,
+        value: { kind: 'opened', laneCount: 2, laneAuthors: AUTHORS },
       });
-
-      expect(refusalReason(result)).toContain('lane pull requests open: 2');
-      expect(refusalReason(result)).toContain('Hubot[bot], ada');
-      expect(writes(github.requests)).toEqual([]);
     });
 
-    it("opens at a limit of one when every open pull request is somebody else's", async () => {
+    it("counts no lane when every open pull request is somebody else's", async () => {
       const github = scriptedGithub(happyScript());
 
       const result = await openPullRequest(github.fetchImpl, TOKEN, REPO, {
         ...INPUT,
-        wipLimit: 1,
         laneAuthors: AUTHORS,
       });
 
@@ -223,23 +201,12 @@ describe('openPullRequest', () => {
       }),
     );
 
-    const result = await openPullRequest(github.fetchImpl, TOKEN, REPO, {
-      ...INPUT,
-      wipLimit: 101,
-    });
+    const result = await openPullRequest(github.fetchImpl, TOKEN, REPO, INPUT);
 
-    expect(refusalReason(result)).toContain('101');
+    expect(result).toMatchObject({ ok: true, value: { kind: 'opened', laneCount: 101 } });
     expect(requestLines(github.requests)).toContain(
       `GET ${API}/pulls?state=open&per_page=100&page=2`,
     );
-  });
-
-  it('opens when the count is one under the limit', async () => {
-    const github = scriptedGithub(happyScript());
-
-    const result = await openPullRequest(github.fetchImpl, TOKEN, REPO, { ...INPUT, wipLimit: 3 });
-
-    expect(result.ok && result.value.kind).toBe('opened');
   });
 
   it.each([

@@ -15,17 +15,7 @@ import type { GithubScript } from './test-helpers/github-fetch-double.js';
  * states none adds none, whoever's tool it is running. No network, no IO.
  */
 
-const OPEN = [
-  'open',
-  '--branch',
-  'feat/x',
-  '--title',
-  'feat: x',
-  '--body-file',
-  BODY_FILE,
-  '--wip-limit',
-  '3',
-];
+const OPEN = ['open', '--branch', 'feat/x', '--title', 'feat: x', '--body-file', BODY_FILE];
 
 const LABELS_URL = `${API}/issues/43/labels`;
 

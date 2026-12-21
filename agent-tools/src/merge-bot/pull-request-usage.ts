@@ -16,20 +16,20 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
   the bot identity's (.github/merge-bot.json at the clone's primary
   checkout).
 
-  open --branch <name> --title <text> --body-file <path> --wip-limit <n>
+  open --branch <name> --title <text> --body-file <path>
     Opens a DRAFT pull request from <branch> into the repository's default
-    branch. Refuses (exit 3) when the remote does not hold the branch, when
-    an open pull request already has that head, or when this clone's own
-    open lanes are at or above --wip-limit. A lane is an open pull request
-    whose head is not a coordination/ branch and whose author is in
-    laneAuthors of the clone's .github/merge-bot.json, or, with none
-    stated, is git's user.name or the clone's own bot (<appSlug>[bot]).
-    Other people's pull requests are not counted. All four flags are
-    REQUIRED: the limit is the seat's to state, so it has no default.
+    branch. Refuses (exit 3) when the remote does not hold the branch or
+    when an open pull request already has that head. It never refuses on
+    how much is open: the work-in-progress limit gates the start of work,
+    and done work gets its pull request. All three flags are REQUIRED.
     --branch is a git branch name in ASCII letters, digits and . _ / -.
-    The done line prints how many lanes were already open, so a count of
-    zero where work is open shows a login that matches nobody; the
-    refusal names the authors counted. After the open it adds the labels
+    The done line prints how many lanes were already open and the authors
+    counted, so a count of zero where work is open shows a login that
+    matches nobody. A lane is an open pull request whose head is not a
+    coordination/ branch and whose author is in laneAuthors of the
+    clone's .github/merge-bot.json, or, with none stated, is git's
+    user.name or the clone's own bot (<appSlug>[bot]). Other people's
+    pull requests are not counted. After the open it adds the labels
     this clone states in pullRequestLabels of its .github/merge-bot.json,
     if it states any, and only then prints the new number, the URL and
     the labels now on the pull request. If the labelling fails the pull

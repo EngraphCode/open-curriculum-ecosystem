@@ -74,7 +74,7 @@ describe('merge-bot pull-request, front door', () => {
 
   it('fails with exit 1, minting nothing, when no git can run to answer the ref grammar', async () => {
     const run = await runPullRequest(
-      ['open', '--branch', 'feat/x', '--title', 't', '--body-file', BODY_FILE, '--wip-limit', '3'],
+      ['open', '--branch', 'feat/x', '--title', 't', '--body-file', BODY_FILE],
       {
         mint: MINT_UNREACHED,
         branchArgSeams: { refFormatOracle: gitRefFormatOracle(gitCannotStart) },
@@ -194,17 +194,7 @@ describe('merge-bot pull-request, front door', () => {
   it('opens a draft through the front door at the pull-request-work scope, the body file as the pull request body', async () => {
     const minting = mintRecording();
     const run = await runPullRequest(
-      [
-        'open',
-        '--branch',
-        'feat/x',
-        '--title',
-        'feat: x',
-        '--body-file',
-        BODY_FILE,
-        '--wip-limit',
-        '3',
-      ],
+      ['open', '--branch', 'feat/x', '--title', 'feat: x', '--body-file', BODY_FILE],
       {
         mint: minting.mint,
         script: (request) => {

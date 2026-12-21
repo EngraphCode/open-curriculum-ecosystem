@@ -1,8 +1,8 @@
 /**
- * The count the open limit is read against. Pure.
+ * A clone's work in progress, as the open reports it. Pure.
  *
  * A lane is an open pull request by one of the authors a clone counts as its
- * own, on a branch that is not a coordination branch. The limit is on a
+ * own, on a branch that is not a coordination branch. The count is of a
  * clone's own work in progress: a repository shared with other people holds
  * their pull requests too, and those are not this clone's lanes.
  */

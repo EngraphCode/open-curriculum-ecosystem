@@ -7,7 +7,7 @@
 
 /** The flags that take a value, by verb; `--json` is the one bare flag and every verb takes it. */
 export const VALUE_FLAGS = {
-  open: ['--branch', '--title', '--body-file', '--wip-limit'],
+  open: ['--branch', '--title', '--body-file'],
   comment: ['--pr', '--body-file'],
   reply: ['--pr', '--comment', '--body-file'],
   resolve: ['--pr', '--thread'],
@@ -41,7 +41,6 @@ export type PullRequestRequest =
       readonly branch: string;
       readonly title: string;
       readonly bodyFile: string;
-      readonly wipLimit: number;
       readonly json: boolean;
     }
   | {
