@@ -29,4 +29,6 @@ repository's source is TypeScript and these are records of what ran.
 - **The samples' lessons.** The six lessons the samples found are written into the lessons data
   file on pull request #471, where the privacy second read covers them.
 
-Home paths are written as `~/…` and the session's scratch folder as `<scratchpad>`.
+Home paths are written as `~/…` and the session's scratch folder as `<scratchpad>`. The two probe
+scripts' shebangs are written `#!/usr/bin/env sh`, and one argument is quoted, to pass the
+repository's shell check; what they do is unchanged.
