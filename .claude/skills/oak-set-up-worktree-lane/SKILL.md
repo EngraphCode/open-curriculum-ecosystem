@@ -64,7 +64,7 @@ not-Work result does not by itself identify Claude cloud.
 
 ```bash
 git fetch origin
-git worktree add .claude/worktrees/<lane> -b <branch> origin/<base>
+git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>
 ```
 
 `<path>` below is that nested directory, `.claude/worktrees/<lane>` (owner ruling
