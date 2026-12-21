@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Owner attention is gated at action-moments, not reasoning-moments. Minimise non-action interrupts, maximise action-moment observability. Provisional experiment 2026-05-22.
+description: Owner attention is gated at action-moments, not reasoning-moments. Minimise non-action interrupts, maximise action-moment observability. A question to the owner carries its decision matrix result, or is malformed. Provisional experiment 2026-05-22.
 ---
 
 # Owner Attention Is Gated At Action-Moments
@@ -254,7 +254,17 @@ as cards, always") fix the mechanics:
   through the decision matrix"). A question is carded only when it survives
   the decision lenses or is constitutively the owner's; "irreversible" is not
   a survival criterion, because the safety rules demand conservation proof
-  before the analysis and then the disposition is forced. Execution
+  before the analysis and then the disposition is forced. The decision matrix
+  is the lenses of `principles.md` §Decision Lenses run with at least the
+  `metacognition` and `reason` skills active (owner, 2026-12-21, relayed by
+  the Director: "running them through the decision lenses with at least the
+  metacognition and reason skills active"). **A question to the owner carries
+  its matrix result** (owner-agreed, 2026-12-21): the lens that left it open,
+  or why it is constitutively the owner's, and what in the records and the
+  owner's rulings was checked and found not to settle it. A question without
+  that result is malformed: the owner, or any seat it passes through, returns
+  it to be run through the matrix, and the seat acts on whatever the matrix
+  settles without asking. Execution
   permission is separate: a risk-class step stays owner-run even when the
   decision is settled, and that card presents the command, never the
   question of whether.

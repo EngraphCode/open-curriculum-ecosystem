@@ -75,7 +75,15 @@ describe('createSpawnWorktree', () => {
     expect(calls).toEqual([
       { args: ['worktree', 'list', '--porcelain'], cwd: HOME },
       {
-        args: ['worktree', 'add', SIBLING_WORKTREE, '-b', 'feat/spawn-flow', 'origin/main'],
+        args: [
+          'worktree',
+          'add',
+          '--no-track',
+          SIBLING_WORKTREE,
+          '-b',
+          'feat/spawn-flow',
+          'origin/main',
+        ],
         cwd: HOME,
       },
     ]);
