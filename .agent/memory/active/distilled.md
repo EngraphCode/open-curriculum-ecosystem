@@ -35,7 +35,7 @@ The dedicated consolidation of 2026-09-30 promoted the seven lessons of the 2026
 background-agent read into the `checkpoint` skill's report step; the reserved shell names into
 `.agent/reference/shell-and-tooling-gotchas.md`; the scratch-script guards into
 `use-monitor-for-event-driven-wake`; the knip export refusal into
-`docs/governance/typescript-gotchas.md`; the process-listing credential leak into
+`.agent/reference/typescript-gotchas.md`; the process-listing credential leak into
 `no-unbounded-host-load`; the comparison form of a context reading into
 `directive-file-context-budget`; and the network-fetching required check into
 `docs/engineering/build-system.md` beside F-208. The buffer is empty at rest.

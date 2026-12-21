@@ -278,7 +278,7 @@ explanation never appears in two of them.
 
 ## Common Type Gotchas
 
-See [typescript-gotchas.md](./typescript-gotchas.md) for the
+See [typescript-gotchas.md](../../.agent/reference/typescript-gotchas.md) for the
 full collection of TypeScript and tooling quirks (runtime
 value typing, lint interactions, ESLint patterns, collation,
 test doubles).

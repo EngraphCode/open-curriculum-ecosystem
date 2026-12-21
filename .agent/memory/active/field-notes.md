@@ -2255,5 +2255,3 @@ pass; each line is an observation.
   lesson is `.agent/memory/collaboration/draft-blind-then-compare.md`. What it changes: when a
   lesson has no home, read the home's entry bar against the rule it cites before concluding
   that the home is missing.
-- **Seen**: `docs/governance/typescript-gotchas.md` and `.agent/reference/typescript-gotchas.md`
-  are two copies of one page that have drifted apart. Neither was written to in this pass.
