@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-21 — schemas and ontologies are structured data
+
+- **The change.** PDR-145: a schema or ontology (a closed vocabulary, a set of entities and
+  relations, the shape of a record) is defined in a structured data file a program parses and
+  validates against, and prose only explains it and links to it. The role ontology and the events
+  ontology are data under `.agent/`, linked through the closed list of roles in
+  `.agent/sub-agents/roles.md`. A core rule, `schemas-and-ontologies-are-structured-data`, puts it
+  into practice.
+- **Why.** The owner, 2026-12-21: "all schemas and ontologies must be structured data throughout
+  the project repos, for all work, they must never be prose".
+- **What a receiving repo does.** Adopt the record and the rule; a definition it holds only as
+  prose is brought to data by the work that next changes it.
+
 ## [open-curriculum-ecosystem] 2026-12-20 — who starts an agent
 
 - **The change.** `roles.md` §Terms says who starts an agent. On one computer the Director

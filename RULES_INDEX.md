@@ -117,6 +117,7 @@ it by hand.
 | `.agent/rules/review-feedback-defaults-to-triage.md` | situational | `ceremony:pr-lifecycle` |
 | `.agent/rules/route-blocks-and-questions-to-director.md` | core | — |
 | `.agent/rules/rules-have-no-exceptions.md` | core | — |
+| `.agent/rules/schemas-and-ontologies-are-structured-data.md` | core | — |
 | `.agent/rules/scope-from-goal-before-approach.md` | core | — |
 | `.agent/rules/sha-prefix-in-collaboration-content.md` | situational | `surface:collaboration-state` |
 | `.agent/rules/ship-independent-coordinate-dependent.md` | situational | `ceremony:commit` |
