@@ -53,5 +53,305 @@
       "gap": "The code now asks `git hash-object` but does not say why; the disposition policy's S4790 entry gives SHA-256 as the cure at every site and has no case for a hash whose value an external system defines."
     },
     "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0004",
+    "statement": "GitHub Copilot's pull request review has a file ceiling: on a pull request that changes more than 300 files it posts only that the change exceeds its review limit and reviews nothing. A pull request that needs Copilot's review leg is kept under that size, and a Copilot comment on a large pull request is read for the limit message before it is counted as a review.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/reference-local/juno-a693fb-consolidation-2026-09-06/codex-memory-audit-report.md (U2)",
+        "observed_at": "2026-09-06T22:03:47+01:00",
+        "quote": "Copilot reported only that 544 files exceeded its 300-file review limit."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/rules/design-work-for-small-prs.md",
+        ".agent/reference/shell-and-tooling-gotchas.md"
+      ],
+      "gap": "Both homes record a review tool's size cap only for /ultrareview; Copilot's 300-file ceiling, at which it gives no review, is not stated."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0005",
+    "statement": "`git check-ignore -v` prints the matching pattern for a negated path (`!path`) as well as for an ignored one, and exits 0 for both, so its output cannot say whether a file is ignored. To test that a path is ignored, use `git check-ignore -q <path>` and read the exit code (0 ignored, 1 not ignored, including a negated path), or ask `git status --ignored`; use `-v` only to find which rule matched.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/reference-local/juno-a693fb-consolidation-2026-09-06/experience-audit-report.md (section (b) item 1)",
+        "observed_at": "2026-09-06T22:03:47+01:00",
+        "quote": "`git check-ignore -v` prints the matching pattern for a *negated* path too, so its output cannot tell you whether a file is ignored"
+      }
+    ],
+    "basis": "validated",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/reference/shell-and-tooling-gotchas.md"
+      ],
+      "gap": "The gotchas recommend `git check-ignore -v` to see which rule ignores a path, without saying that it also prints a negated rule and exits 0, so it cannot answer whether the path is ignored. Reproduced with git 2.54.0 on 2026-12-21."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0006",
+    "statement": "A binding a seat sets on itself (no further push, no further round) names its own exception when it is made, or is made the owner's. A self-set binding that names no exception breaks the first time a good reason arrives, and a broken self-binding costs more trust than the binding gained.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/reference-local/juno-a693fb-consolidation-2026-09-06/experience-audit-report.md (section (b) item 7)",
+        "observed_at": "2026-09-06T22:03:47+01:00",
+        "quote": "a self-set binding that does not name its own exception is a wish, and a wish breaks the moment a good reason arrives, which is always. Name the exception when you make the rule, or make the rule the owner's."
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/comms-analysis-1.md (event 4d258fef)",
+        "observed_at": "2026-09-05T16:13:29Z",
+        "quote": "a self-set no-push binding without a named exception does not hold."
+      }
+    ],
+    "basis": "recurrence",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/practice-core/decision-records/PDR-140-review-response-pricing.md"
+      ],
+      "gap": "PDR-140 names the exception for review-round budgets only; no home states that any self-set binding names its exception when made or becomes the owner's."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0007",
+    "statement": "A guard, recipe or set claim written as a category over an implementation that is an enumeration draws another member at every review round (a symlink, then a staged change, then a type change, then a mode). Either state the claim as the enumeration it is, implement the invariant the category names, or check it per member (hash each member rather than calling a set byte-identical).",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/napkin-analysis-3.md (Entry 5, item 2; source heading 2026-09-21T18:10Z)",
+        "observed_at": "2026-09-21T18:10:00Z",
+        "quote": "The two findings cannot be told apart: both are a claim stated as a category over an implementation that is an enumeration."
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/comms-analysis-4.md (event 302bc956)",
+        "observed_at": "2026-09-08T15:16:42.191Z",
+        "quote": "the grant's recipe was an enumeration of porcelain states and each round found the next one (symlink, staged modification, type change, mode)"
+      },
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/napkin-analysis-6.md (Entry 2, item 1; source entry dated 2026-09-24; time is the file's mtime)",
+        "observed_at": "2026-09-25T15:36:40+01:00",
+        "quote": "write set claims as per-member checks (hashes), never as category words."
+      }
+    ],
+    "basis": "recurrence",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/memory/active/patterns/fix-the-class-through-the-revealing-lens.md"
+      ],
+      "gap": "The pattern says to enumerate a class's members when fixing it; it does not say that a claim stated as a category over an enumerating implementation must be restated, made an invariant or checked per member."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0008",
+    "statement": "When two seats must agree on a text or a judgement, each drafts blind first and then they compare: drafting blind exposes every real difference, where a second seat reading the first's draft converges on it.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/napkin-analysis-3.md (Entry 6, item 13; source heading 2026-09-21T18:32Z)",
+        "observed_at": "2026-09-21T18:32:00Z",
+        "quote": "(4) Draft blind, then compare, whenever two seats must agree; it exposed every real difference today."
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0009",
+    "statement": "A file's modification time is evidence that something wrote it, never of who wrote it: a seat's own tooling can rewrite a file (a `git status` refreshes the index). Trace your own steps before claiming an outside writer, and only then write the cause into a commit message or a channel.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/napkin-analysis-4.md (Entry 1, item 4; source heading 2026-09-23T10:45Z)",
+        "observed_at": "2026-09-23T10:45:00Z",
+        "quote": "The sequence should have been trace, then claim. A modification time is evidence that something wrote, never of who."
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0010",
+    "statement": "A loop that exits after a run of unchanged checks must not record each check in a tracked file: the commit costs tokens and a gate run, and the record itself reads as a change at the next check, so the loop never reaches its idle exit. Keep the ticks in an untracked log or the conversation and write the tracked record once per run.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/napkin-analysis-4.md (Entry 1, item 6; source heading 2026-09-23T10:45Z)",
+        "observed_at": "2026-09-23T10:45:00Z",
+        "quote": "a committed tick costs 12,830 tokens and a gate run, and reads as a change at the next tick."
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0011",
+    "statement": "Before moving or deleting a file a seat believes it made, read the file's age and ownership: an ignored `.logs/` directory assumed to be the session's own dated from weeks earlier and belonged to other work, and was moved and had to be restored.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/napkin-analysis-7.md (Entry 3, item 17; source entry dated 2026-09-24; time is the file's mtime)",
+        "observed_at": "2026-09-25T15:36:40+01:00",
+        "quote": "*Before moving a file, read its age.*"
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0012",
+    "statement": "A contained writer that opens its target with no-follow and checks that it is a regular file still passes a hard link inside the output root to a file outside it, and a truncating write then rewrites the shared inode outside the root. Refuse a descriptor whose link count is above one, or write by a temporary file and rename.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/comms-analysis-2.md (event eaf621bd)",
+        "observed_at": "2026-09-06T20:40:25.123Z",
+        "quote": "a hard link inside the output root to a file outside it: the no-follow open and the regular-file check both pass, the truncation rewrites the shared inode"
+      }
+    ],
+    "basis": "validated",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/memory/active/patterns/cli-writer-boundary-discipline.md",
+        "packages/sdks/graph-corpus-sdk/scripts/write-contained.ts"
+      ],
+      "gap": "The code refuses a link count above one, but the pattern's boundary list refuses symbolic links only and does not name hard links."
+    },
+    "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0013",
+    "statement": "A check-then-open on a path whose ancestor directory another process can swap for a symbolic link is a race that a Node.js writer cannot close: O_NOFOLLOW covers only the final component and `node:fs` has no `openat` to bind the verified directory. Such a finding is dispositioned as a residual under the stated threat model, not cured by another check.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/comms-analysis-2.md (event 1c063a6b)",
+        "observed_at": "2026-09-06T21:02:50.930Z",
+        "quote": "another process can swap the checked directory for a symbolic link between the containment check and the pathname open; O_NOFOLLOW covers only the final component … no `openat`/dirfd in `node:fs` to bind the verified directory"
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/memory/active/patterns/cli-writer-boundary-discipline.md"
+      ],
+      "gap": "The pattern names a link in a parent directory as a hazard, but not that `node:fs` has no `openat`, so the race cannot be closed and is dispositioned as a residual under the threat model."
+    },
+    "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0014",
+    "statement": "When the owner corrects a mistake, cure the governing text that taught it as well as the instance: a rule, skill or directive that says what the owner does not mean re-teaches the error to every agent that reads it faithfully, so the correction recurs until the text changes.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-analysis-2026-09-25/comms-analysis-6.md (event 4d8572d8)",
+        "observed_at": "2026-09-16T16:00:00.639Z",
+        "quote": "a governing text that says what the owner does not mean re-teaches the error at every faithful read."
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0015",
+    "statement": "On GitHub, a collaborator with push rights to a repository already holds every permission a pull_request workflow in that repository can declare, so splitting a workflow into a low-privilege compute job and a privileged publish job is not a security boundary against a same-repository collaborator; a code-scanning finding that rests on that split is judged against this trust model.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/reference-local/juno-a693fb-consolidation-2026-09-06/napkin-block.md (bullet 'GitHub Actions trust model')",
+        "observed_at": "2026-09-06T22:03:47+01:00",
+        "quote": "a collaborator with push rights already holds every permission a `pull_request` workflow can declare — a compute/publish job split is not a security boundary against a same-repository collaborator."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/plans/delivery/code-scanning-alerts-to-zero.plan.md"
+      ],
+      "gap": "Carried only in a sketch plan as an ADR-121 amendment still to be made; ADR-121 and the permanent docs do not state the trust model."
+    },
+    "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0016",
+    "statement": "A guard that recognises commands with a hand-built grammar fails open at every option the grammar does not model: when it takes the word after an unknown option as the subcommand, a guarded invocation (a push behind a global git option, or git behind a wrapper's option) passes unseen. Make the gap fail closed: treat an option the tables do not know as possibly taking the next word as its value, evaluate both readings, and refuse when either matches.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-archive/0b83df3a-e59a-40cb-b0b3-fb9f43894e85.json",
+        "observed_at": "2026-09-27T13:26:57.189Z",
+        "quote": "Where the grammar meets an option it does not model, it takes the next word as the subcommand, so each gap fails open. Six live misses were probed: `git --config-env a=b push`, `git --attr-source HEAD push`, `git --shallow-file f push`, `env -P /usr/bin git push`, `sudo -D /tmp git push`, `/usr/bin/time -o out git push`."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        ".agent/rules/hook-policy-substring-discipline.md",
+        "agent-tools/src/hook-policy/argv-pattern.ts"
+      ],
+      "gap": "The rule asks for flag parsing over substring matching and for heightened care with enforcement surfaces, and argv-pattern.ts refuses a policy pattern whose option is unknown to the tables; no home states that the reader of an invocation must read both readings at an unknown option so that a grammar gap fails closed."
+    },
+    "destination_class": "practice"
+  },
+  {
+    "id": "LSL-0017",
+    "statement": "When a CI check is cancelled at its runner timeout, start a fresh run by merging the default branch into the pull request's branch instead of re-running the workflow: a re-run keeps the original run's actor and privileges, so it can run again under a person's credential, while a merge push starts a new run under the pusher's own identity.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/comms-archive/e5567d38-4769-4be5-b53c-cabdc098719a.json",
+        "observed_at": "2026-12-02T22:20:05.573Z",
+        "quote": "A check cancelled at its runner timeout is cured by merging main into the branch, which starts a fresh run without re-running a workflow under a person's credential."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        "docs/operations/troubleshooting.md",
+        ".agent/reference/shell-and-tooling-gotchas.md"
+      ],
+      "gap": "troubleshooting.md diagnoses a job cancelled at its timeout and says a re-run passes when every step was slow; the gotchas record that a re-run keeps github.actor. Neither names merging the default branch as the way to a fresh run that avoids re-running under a person's credential."
+    },
+    "destination_class": "practice"
   }
 ]
