@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-145: Schemas and Ontologies Are Structured Data
 
-**Status**: Accepted (owner-directed, 2026-12-21)
+**Status**: Accepted (owner-directed, 2026-12-21; amended 2026-12-21)
 **Date**: 2026-12-21
 **Related**:
 [PDR-038](PDR-038-stated-principles-require-structural-enforcement.md)
@@ -39,9 +39,9 @@ ontology, both of which must live in the Practice folders."
 2. **Prose never defines one.** Prose may explain a schema or ontology, and points to the file
    that defines it. A prose list, table or paragraph that is the only statement of a closed
    vocabulary, an entity set or a record shape does not satisfy this record.
-3. **Scope.** Every repository of a project that works by the Practice, whether the Practice is
-   installed in that repository or read from another, for all work: the Practice's own surfaces
-   and each repository's code and records alike.
+3. **Scope.** Every repository of a project that works by the Practice, whether or not the
+   Practice is installed in that repository, for all work: the Practice's own surfaces and each
+   repository's code and records alike.
 4. **The named instance.** The role ontology and the events ontology are structured data in the
    Practice's folders, under `.agent/`. The closed list of roles in `.agent/sub-agents/roles.md`
    is the link between them: it is held in the role ontology, and an event that names a role
@@ -65,7 +65,7 @@ ontology, both of which must live in the Practice folders."
   first, and the prose that explains it links to that file.
 - A reviewer meeting a closed vocabulary, an entity set or a record shape stated only in prose
   treats it as a finding against this record. A definition already held as prose is brought to
-  data by the work that next changes it, or by work planned for it.
+  data as a step of the order of work, and is never left as prose.
 - Costs: a data file and its validation are authored where a paragraph would once have served.
 
 ## Falsifiability
