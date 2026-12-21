@@ -1,538 +1,172 @@
-# Extracting the lessons in two checkouts' local state: the design
+# Extracting the lessons in two checkouts' local state: method, measurements and decision
 
-Status: sketch, written 2026-12-21 on a branch cut from `origin/main` at `7f72ff5db`
-(2026-12-21T11:56:19Z), so it is built on PDR-094 v6 and ADR-199 §"Retention of local state
-events" as they stand after pull requests #462 and #467. Its premise, work and direction
-reviews are dispositioned in §12. The owner read it and ruled on 2026-12-21: §7's order says
-which three steps he approved and what waits on his decision, and §10 holds what is still his.
-The work plans it orders are the delivery nodes named in §7.
+Status: written 2026-12-21 on a branch cut from `origin/main` at `7f72ff5db` (2026-12-21T11:56:19Z),
+and brought to the measurements of the same day. §1 to §8 record the extraction: its purpose, its
+bar, the tooling, the method, the measured yields, the decision, the cost and what remains. §9 is
+the design of the session-state records, which the delivery node `session-state-records-text-free`
+(N7) carries out.
 
-## 1. The job, and who gains
+## 1. Purpose
 
-The earlier checkout of OCE on the owner's laptop is to be deleted once its git-ignored state
-has given up its lessons and no work of it is left below a draft pull request. The seat checkout
-holds a smaller amount of the same kind of state. The job is to discover, assess, identify and
-extract the lessons in both into a strict-schema data file in OCE's version control. Homing the
-lessons in the Practice or in OCE (integration) is a separate process; this work hands it that
-file and stops.
+The earlier checkout of OCE on the owner's laptop is to be deleted once its git-ignored state has
+given up its lessons and no work of it is left below a draft pull request. The seat checkout holds
+a smaller amount of the same kind of state. The job is to find the lessons in both and extract them
+into a strict-schema data file in OCE's version control. Homing the lessons in the Practice or in
+OCE (integration) is a separate process; this work hands it that file and stops.
 
-- **The integration process** gains every lesson stated whole, with its evidence and its
-  provenance checked when it is written, in a stated shape, readable after the sources are gone.
-- **The owner** gains a checkout that can be deleted with no work and no lesson lost, and a
-  record that says so by what was read.
+- **The integration process** gains every lesson stated whole, with its evidence, readable after
+  the sources are gone.
+- **The owner** gains a checkout that can be deleted with no work and no lesson lost.
 
-## 2. What stands, and what this design builds on
+## 2. The bar: lessons, state and configuration
 
-- **The earlier checkout's state is unassessed.** The owner, 2026-12-21: it "holds state that
-  has not been assessed yet". The record agrees. The graduation pass of 2026-12-12 and
-  2026-12-13 (`.agent/memory/operational/threads/continuity-memory-and-knowledge-flow.next-session.md`,
-  piece 4) moved all 5,525 live events into that checkout's archive behind the provenance check;
-  "swept through 2026-12-03T18:44:17.986Z" there is the archive-move watermark, not a reading.
-  The same record: 1,395 of the 1,800 non-heartbeat events after 2026-09-25T11:17:35Z were
-  "bundled for mappers"; the events before it were swept through analyst outputs; and those of
-  2026-09-25 to 2026-10-03 "have been read first-hand by no seat". The owner had asked on
-  2026-12-12 to "Include the whole comms stream" and chose a first-hand reading.
-- **Earlier "homed" verdicts have a measured error.** In
-  `.agent/memory/operational/threads/paused/estate-coordination.next-session.md`: an independent
-  check of thirty "homed" verdicts "confirmed 27 and found 3 covered by a principle only"; a
-  seeded re-probe of thirty more: "28 confirmed, one confirmed under a wider phrase, one wrong in
-  its named home"; and "348 obligations in live tracked records are unread". So an earlier
-  verdict is a pointer to where to look, never a disposition: about one in ten "homed" verdicts
-  did not hold as stated.
-- **Earlier passes left residue lists.** The working folders of the passes of 2026-07-31,
-  2026-09-25, 2026-10-01 and 2026-09-06 hold outputs as well as inputs: for example
-  the 2026-10-01 pass's `homed/unhomed-dispositions.md` has a "Still to
-  write" list of five items and twenty-seven items "To the frictions audit". A merged pull
-  request is not evidence that a pass's residue was homed. These folders are read first (§7, N2).
-- **The graduate skill is the method.** Its `dedicated-knowledge-curation` mode is the mode of
-  this work. The steps that apply: step 3 (sweep ephemeral surfaces), step 3a (the sample
-  composition and the provenance gate), steps 4 and 5 (experience and pattern audit), step 7a's
-  ADR-shaped and PDR-shaped scan, step 7's local-facts rule ("would the sentence be true, and
-  useful, for someone who cloned the repository into another organisation"), and from
-  `references/buffers.md` the verdict vocabulary (homed, superseded, tracked, released, unhomed,
-  private, check), the doctrine-path probe with its known-positive control term, and the PDR-098
-  recurrence check.
-- **Where this work stops inside the skill.** After the verdict of each item and before the
-  homing act: step 7b's "create the permanent doc entry first" and the buffer protocol's
-  `graduated` disposition are the integration process's (§8, N6).
-- **Two departures from `buffers.md`, made at the owner's word.** The skill says "Do not create
-  new drainable-buffer child files" and "do not write these dispositions into a durable ledger";
-  a discovery set is immutable with its drain state in the owning plan. This work creates a
-  mutable intake in version control and records a verdict (`home_today`) per lesson, because the
-  owner asked for it: "I would like the lessons extracted into a strict schema file, but not
-  integrated into permanent homes yet ... That file will be strictly temporary, but also in
-  version control in OCE." The departure holds for this file only.
-- **Retention.** ADR-199's rule (an extracted event is deleted, an unextracted one archived, the
-  archive bounded at 30,000 events with nothing under three months deleted) is the rule for a
-  working checkout. For the earlier checkout the owner has ruled otherwise: "we process them,
-  then we delete the checkout", so the three-month floor does not hold for it. If the override is
-  to hold for any retired checkout, ADR-199's text needs its own change.
-- **Fleets** follow `.agent/rules/fleet-design-review-before-expensive-fleets.md`, including its
-  pricing model (a leg's context times its turns) and the top-tier writer who opens every source.
-- **Work states.** Work is in one of five states: uncommitted; committed but not pushed; pushed
-  but not in a pull request; in a draft pull request; in an open pull request. Nothing is called
-  done or safe below a draft pull request. A work plan here is done when its pull request merges.
-
-## 3. Scope: every kind of state, read or dropped
-
-Counts are this design's recounts of 2026-12-21 unless marked as another agent's. Every drop
-reason is checked against the folder's contents by the inventory step of the node that meets it
-(it lists the folder and opens the head of a spread of files), and the node's pull request description says
-what was opened.
-
-### Read for lessons
-
-| Kind | Where | Size | Node |
-| --- | --- | --- | --- |
-| Residue lists and outputs of earlier passes (unhomed, still-to-write, owed, open registers, frictions-audit lists, dispositions, landing plans, rulings, syntheses, defects audits, carries) | earlier: the three `comms-analysis-*` folders and the 2026-09-06 consolidation folder in `reference-local/` | 74 files by name match, 2.2 MB; the inventory finds the rest by reading heads | N2 |
-| Seat comms events, closed claims, pre-compact `custom_instructions`, worktree outputs | seat | 8 events, 5 claims, 1 observations file, listed at pickup | N1 |
-| State files: drafts, conversations, escalations, owner-jobs, review-rebudgets, cross-worktree-work-state; archived handoffs, conversations, sidebars | earlier | 43 KB plus 22 archived files | N3 |
-| Handoff records | earlier, `handoffs/` | 380 files, 3.8 MB | N3, by the fleet of §7 |
-| Agent-written `reference-local/` files (the Director's working folder, usage-insight reports, three upstream-RFC notes, the next-session note, the identity-anchor note) | earlier | about 290 KB | N3 |
-| Prose in loose worktree and `tmp/` files | earlier | 20 `.md` and others, listed at pickup | N3 |
-| Heartbeat bodies; claim intents, closure summaries, notes; commit-queue notes | earlier | 710, 1,995, 1,958, 6 and 378 (the last another agent's count) distinct values; 760 K chars before the queue notes | N4 |
-| Narrative and directed comms events | earlier, `comms-archive/` | 5,312 events, 6.4 M chars of body | N5, by the fleet of §7 |
-
-### Read for unlanded work, not for lessons
-
-Every branch, stash and worktree of the earlier checkout, every `.diff` and patch file in its
-state and worktrees, and every free-text value any node meets that says work was left
-uncommitted, unpushed or with pointers living only on untracked records (two claim intents say
-so; one closure summary warns of complete but uncommitted work). These go to N0 and to the
-pre-deletion check, never to the lessons file.
-
-### Dropped unread, with the reason
-
-- **Watcher seen-files and watcher heartbeat files** (`comms-seen/`): event-id lists and liveness
-  stamps, no free text (another agent's check of all 724).
-- **Skill-use records** (`.agent/skills/**/logs/use.jsonl`): fields `at`, `session`, `platform`,
-  `by`, `how`, `skill`, `authoring`; no text.
-- **Plan-skill eval traces**: transcripts of fixed eval cases, judged by tracked results.
-- **`shared-comms-log.md`**: rendered from the events, which are read.
-- **Pure inputs of earlier passes** (rendered windows and bundles of events, partitions,
-  chunk files, build scripts): copies of sources read directly. N2's inventory confirms each by
-  its head before the drop.
-- **Cloned repositories** in `reference-local/repos/` (526 files): other repositories' code.
-- **Organisation-internal and partner reference material** in `reference-local/`: not agent work;
-  must not enter a public repository, and is not read by this work. Non-public organisation
-  information has its home in the owner's private notes repository, and nothing is copied from
-  `reference-local/` by this work. The pre-deletion check lists the folder names for the owner, so
-  that the deletion is made with them in view (§8).
-- **Runtime logs and data**: the HTTP app's `.logs/` (1,390 files), bulk downloads, `.log`,
-  `.out`, `.err` and commit-message drafts in `tmp/` and the worktrees.
-- **Secrets**: `.env.local` files and a credentials file in `.agent/state/`. Never opened.
-- **Active-claims and commit-queue shells**: identity and state; their free text is N4's.
-
-## 4. The lessons file
-
-### Tooling: the answer to "do we need tooling here?"
-
-The owner, 2026-12-21: "I want the lesson file's tooling to be kept to an absolute minimum, and
-to start with the question "do we need tooling here?"". The node `local-state-lessons-tooling`
-answered it, and the answer is recorded in that node, beside its build:
-
-- **Needed**, under `agent-tools/src/validators/local-state-lessons/`: one JSON Schema (draft
-  2020-12) data file, which the validator reads, so the schema is structured data (the owner,
-  2026-12-21: "all schemas and ontologies must be structured data"); one validator with a unit
-  test; one short command. The validator's code covers only what JSON Schema cannot express:
-  unique ids, the evidence counts that `basis` requires, and two privacy refusals, email
-  addresses and claude.ai addresses.
-- **Not needed**: an append script, shards, runs files, an allowlist of `reference-local/`
-  locators, a reader variant.
-- **In the gate.** The data file is validated by the command, wired into `repo-validators:check`,
-  because the test cache's inputs exclude `.agent/`, so a unit test alone would not run again
-  when the data file changes.
-- **When.** The tooling lands in one pull request with the first lessons. Its build is under way
-  on its own branch.
-
-Everything else is checked by what OCE already has (prettier, the `machine-local-paths` validator,
-the secret scan and gitleaks) and by the writer's and the privacy reader's reading (§6).
-
-### Format and place
-
-One data file, `.agent/memory/operational/local-state-lessons.json`. The validator refuses it when
-it is empty or absent.
-
-Overlap rule: each source locator is read by one node. The sample's pull request lists the
-locators its inventory read, and every later inventory script excludes them. A lesson is written
-once: a node that meets a lesson already in the file adds its evidence to that lesson.
-
-Premise, stated so the owner can correct it: the owner's "The new schema must allow zero free
-text fields" is read as covering the session-state records of §9 (heartbeats, claims, watcher
-files), not this lessons file, whose purpose is to carry a lesson's statement and its quotes as
-text.
-
-### Fields
-
-The JSON Schema data file holds this shape. The node `local-state-lessons-sample`, after the
-sample is read, locks the enums to what the sample needed.
-
-```text
-{ lessons: [                                      // min 1: the validator refuses an empty file
-    { id: "LSL-<4 digits>",                       // unique, checked by the validator
-      statement: string,                          // stands without its locators
-      kind: "rule" | "pattern" | "practice-decision" | "architecture-decision"
-          | "tool-behaviour" | "owner-ruling",
-      evidence: [                                 // min 1
-        { checkout: "earlier" | "seat",
-          locator: string,                        // event id, claim id or checkout-relative path
-          observed_at: ISO-8601 datetime,
-          text: { quote: string }                 // verbatim
-              | { paraphrase: string } } ],       // when a quote fails the screen of §6
-      basis: "observation" | "recurrence" | "owner-ruling" | "validated",
-      home_today: "unhomed" | "partial" | "recurred-despite-home",
-      destination_class: "practice" | "oce" } ] }
-```
-
-State and configuration are not lessons (§5), so no `kind` names a workspace quirk.
-
-### What must hold, and what checks it
-
-- **The validator**, by the JSON Schema: the closed fields and enums; by its code, only what JSON
-  Schema cannot express: ids unique; `basis: "observation"` with exactly one evidence item and
-  `"recurrence"` with at least two; no string holding an email address or a claude.ai address.
-- **The writer**, as it writes, while the source still exists, because none of these can be
-  recomputed after the sources are deleted or in CI: each quote is verbatim from its source;
-  `observed_at` matches the source's own field; a recurrence's evidence comes from different
-  sessions; no lesson repeats another by quote or statement.
-- **The privacy reader** of §6 reads every lesson.
-
-`destination_class` is advice: `practice` where the lesson would hold in another
-Practice-bearing repository (the PDR adopter test of step 7a), `oce` where it is about this
-repository's product or engineering.
-
-### Temporariness
-
-The file is drained by removal. The integration process removes a lesson in the pull request
-that lands its home, or removes it as rejected in a pull request whose description gives the
-reason. Because the validator refuses an empty or absent file, the pull request that removes the
-last lesson deletes the data file, the tooling under
-`agent-tools/src/validators/local-state-lessons/` and its command in `repo-validators:check`
-together. The integration node (N6) carries that as its last acceptance criterion and depends on
-the last extraction node, so integration is ordered after extraction. N6 is owned by the
-separate integration process; it is written here as its sketch so that the removal has an owner
-from the start.
-
-## 5. The process: discover, assess, identify, extract
-
-1. **Discover**: the node's inventory script lists its items with sizes and excludes recorded
-   locators; it opens the head of a spread of each dropped folder to confirm the drop reason.
-2. **Assess**: read the item whole; decide whether it states a lesson, as against a record of
-   work, lane state or history, telling apart the three kinds below. An item that describes work
-   left below a draft pull request goes to N0's list, not here.
-3. **Identify**: state the lesson for any checkout; run the `buffers.md` probe over `.agent` and
-   `docs` (less buffers, archives, state, experience, reports and research), control term first;
-   read the homes it points at; search the subject, not only the words; give the verdict. An
-   earlier pass's verdict on the same item is a pointer, re-checked, never inherited.
-4. **Extract**: for `unhomed`, partial and recurred-despite-home verdicts, screen (§6), then
-   write it to the data file, which the validator checks (§4).
-
-### The bar: lessons, state and configuration
-
-The bar for a lesson is the graduate skill's: a settled lesson, pattern or decision, validated by
+The bar for a lesson is the `graduate` skill's: a settled lesson, pattern or decision, validated by
 implementation, by a later session uncorrected, or by an owner correction; not a hypothesis, a
 record of work, lane state or history. Within it, three kinds are told apart (the owner,
 2026-12-21: "state and config are not lessons"):
 
-- **An applicable lesson**: something learned that changes how work is done, statable without
-  the particulars of this repository's situation at a moment. Only these are extracted.
+- **An applicable lesson**: something learned that changes how work is done, statable without the
+  particulars of this repository's situation at a moment. Only these are extracted.
 - **Repository state**: what was the case at a time, such as a branch's condition, a file's
-  contents or a job's status. Not a lesson; not extracted.
-- **Repository configuration**: a setting, a value, a path, a credential's location. Not a
-  lesson; not extracted.
+  contents or a job's status. Not extracted.
+- **Repository configuration**: a setting, a value, a path, a credential's location. Not
+  extracted.
 
-Unlanded work found in the text still goes to N0's list, whichever kind the text otherwise is.
+Each lesson's home is probed against `origin/main` and read: **homed** (a home on main states it in
+full), **partly homed** (a home states part of it; the lesson records the gap) or **unhomed**. An
+earlier pass's verdict is a pointer, re-checked, never inherited. Text that describes work left
+below a draft pull request goes to the unlanded-work check, not to the lessons file.
 
-Each node pulls `origin/main` before it starts, between batches of any run longer than one
-sitting, and before it opens its pull request.
+A lesson is made safe for a public repository before it is written: stated as true of any
+checkout; no person's name (the owner is "the owner", an agent is named by role); no
+organisation-internal or partner material, nothing private to the project-management repository,
+no home path, no secret, no address of a Claude conversation. A quote is kept only if it passes the
+same test; otherwise the evidence carries a paraphrase. A lesson that cannot be stated publicly is
+restated at a granularity that holds without the private particulars. Before the lessons' pull
+request merges, a second reader briefed for privacy reads every lesson.
 
-## 6. Making each lesson safe for a public repository
+## 3. The tooling
 
-- Stated as true of any checkout, local facts taken out (graduate step 7).
-- No person's name: the owner is "the owner", an agent is named by role; no organisation's
-  internal material, no partner material, nothing private to the project-management repository,
-  no home path, no secret, no address of a Claude conversation.
-- A quote is kept only if it passes the same test; otherwise the evidence carries a paraphrase.
-- **Checked by program**: by what OCE already has, the `machine-local-paths` validator, the
-  secret scan and gitleaks; and by the lessons validator of §4, which refuses an email address or
-  a claude.ai address in any string, the locator included.
-- **Judgement only**: whether a name is a person's, whether material is internal or a partner's,
-  whether a statement is private to the project. Before each lessons pull request merges, a
-  second reader on the strong tier (the `reviewer` role, briefed for privacy) reads every lesson
-  for these; its verdict is recorded on the pull request.
-- A lesson that cannot be stated publicly is probably at the wrong granularity (the owner,
-  2026-12-21). The writer first restates it at a granularity that holds without the private
-  particulars, and writes that to OCE. Only what still cannot be public goes to a small private
-  lesson file in the owner's private notes repository, which the owner reviews and expects to
-  rehome by adjusting the granularity; nothing in OCE refers to its entries. The private file is expected
-  to be small: past a handful of entries it is a sign that the bar of §5 (lessons, state and
-  configuration) is being misapplied, and the writer stops and reports to the Coordinator.
+The owner, 2026-12-21: "I want the lesson file's tooling to be kept to an absolute minimum, and to
+start with the question "do we need tooling here?"". What the answer required is built on draft
+pull request #471:
 
-## 7. Work plans, the instrument, order and price
+- one JSON Schema file,
+  `agent-tools/src/validators/local-state-lessons/local-state-lessons.schema.json` (the owner,
+  2026-12-21: "all schemas and ontologies must be structured data");
+- one validator with unit tests, beside it;
+- one command, wired as the last segment of `repo-validators:check`, because the test cache's
+  inputs exclude `.agent/`, so a unit test alone would not run again when the data file changes;
+- one data file, `.agent/memory/operational/local-state-lessons.json`.
 
-### The aims, and the owner's suggestion weighed
+Home paths and secrets are refused by what OCE already has: the `machine-local-paths` validator, the
+secret scan and gitleaks.
 
-The owner asked how the large reads are handled, and suggested: "a fleet of Sonnet, with Opus
-sampling and Opus checks and Opus reading any low confidence areas, and not allowing low
-confidence to be a get out of jail free card to skip making judgements, and if there are still
-areas of uncertainty it comes back to me". His aims are requirements: the unassessed state is
-actually read; every item gets a judgement and doubt never skips one; real uncertainty comes back
-to him. The mechanism is weighed here on its merits.
+The file is temporary. The integration process removes each lesson in the pull request that lands
+its home, or removes it as rejected in a pull request whose description gives the reason. The pull
+request that removes the last lesson removes the data file, its schema, its validator and its
+command together.
 
-- **A fleet of medium-tier readers: kept.** Reading 4.1M tokens of source first-hand on the strong
-  tier costs about 14 times the source there; medium-tier readers cost about 3.4 times the
-  source on a cheaper tier (the pricing model below), and the strong tier is spent where it changes the answer.
-- **Routing low confidence to the strong tier: kept, but it does not carry the weight.** Lessons
-  are rare (8 un-homed items in 218 high-value events read first-hand on 2026-09-06, 3.7 per cent,
-  recorded in `.agent/memory/active/archive/napkin-2026-09-07.md`). A reader that misses one
-  will usually be confident it saw none, so the dominant failure is a confident miss, which the
-  second reader and the recall measure are there to catch. The pilot tests whether the readers'
-  low-confidence marks coincide with their errors against a full strong read (rule 4); if they do
-  not, the strong tier reads disagreements in their place.
-- **Symmetric verdicts: departed from.** A false positive costs one strong-tier read; a false
-  negative is lost when the checkout is deleted. So readers are tuned for recall: they flag any
-  item that might hold a lesson or unlanded work, and the strong tier judges every flag.
-- **Opus sampling: kept, and sized honestly.** At a miss rate per item of a few in a thousand,
-  seeing even one miss with nine-in-ten chance needs about three hundred sampled negatives per
-  stratum. The design measures recall mainly against a calibration set instead (rule 5): the
-  lessons earlier first-hand reads already found in the same windows, which the readers must find
-  again. A smaller negative sample covers lesson kinds the calibration set lacks.
-- **One reader per item: departed from.** A reader's "nothing here" is one agent's word, and
-  nothing is dropped on one agent's word. Every item is read by two readers that did not see each
-  other's work: two partitions offset by half a unit, so no two readers hold the same set, and two
-  lenses (one reading for corrections, surprises and failures; one for rules, decisions and owner
-  words), so their errors are less shared. A flag from either goes to the strong tier, and the
-  share of items on which the two agree is computed by a program per stratum.
-- **The single-agent rule for a consolidation.** `graduate/references/until-done.md` holds that "No
-  fleet reads for a consolidation (the owner's word of 2026-10-11)". The owner's word of 2026-12-21
-  sets it aside for this work's large bodies. The rows are an index: the writing seat reads every
-  row and opens the source of every row it writes.
-- **Item by item: departed from.** A lesson often lives in a run of events. The unit is a
-  time-contiguous window of events with reply chains kept together, a whole handoff record, or a
-  distinct free-text value.
-- **Residue to the owner: kept, with a bar** (rule 7), so that only doubt about whether something
-  is a lesson worth keeping reaches him; whether it has a home is a lookup and never does.
+## 4. Method
 
-### The existing instrument
+Each read was made first-hand by a strong-tier Implementer, item by item, against the bar of §2.
 
-OCE's corpus-analysis pipeline (`agent-tools/src/corpus-analysis/`, agents `corpus-mapper`,
-`corpus-reducer`, `corpus-voter`, `corpus-meta`) is the model in part. Its map stage shows what
-the readers need: time-contiguous windows, a seeded partition, a throttle, a completeness verdict
-that surfaces a dead window, output with a quote and a confidence, and a budget abort in code.
-Its reduce and validate stages do not fit: they cluster cross-window patterns and their
-adversary is tuned against false keeps, the opposite of this work's asymmetry. Its meta stage's
-recall calibration against a baseline is the model for rule 5. Its prompts and leaf schema are
-written for the napkin corpus, and no variant of this or any pipeline is built: each reader is
-given, in its brief, the lessons schema file itself (§4) and the bar of §5 that separates a
-lesson from state and from configuration, and its output is checked by the lessons validator.
-The strong tier replaces reduce and validate. How a fleet's readers are briefed in detail is
-settled by the fleet design review that precedes any fleet (rule 8), which is not approved yet.
+1. **The unlanded-work check.** The state of every local branch of the earlier checkout, derived
+   from git and GitHub against the Engraph fork's `main`, and every loose item settled.
+2. **A first-hand read of the earlier passes' residue lists.** The "unhomed" and "still to write"
+   lists, all in the 2026-10-01 pass's working folder: every item read whole and its home probed.
+3. **Seeded random samples of the three bodies no earlier pass assessed.** For each body a script
+   enumerates the population, and a seeded shuffle (seed 20261221) chooses 40 units. Each unit is
+   read whole, judged against the bar, and its home probed by `git grep` over `origin/main` in
+   `.agent` and `docs` (and `agent-tools/src` for the comms stream), less buffers, archives, state,
+   experience, reports and research.
 
-### The design
+The three populations:
 
-Each fleet is a Workflow run started by the Coordinator (an Implementer starts no workflow); the
-strong-tier seat that judges and writes is an Implementer the Coordinator briefs beside it.
+- **Coordination records' free text**: 5,102 distinct values: claim intents 2,000; closure
+  summaries 1,963; heartbeat bodies 710; handoff files not on `main` 237; commit-queue notes 186;
+  claim notes 6.
+- **The comms event stream**: 5,320 narrative and directed events, 5,312 in the earlier checkout
+  and 8 in the seat. Lifecycle heartbeats and heartbeat-tagged narratives are excluded; the
+  heartbeat bodies are in the coordination population.
+- **The earlier checkout's other authored files**: 319 untracked or ignored text files, 239 of
+  them in one consolidation working folder. Excluded by pattern before the draw: dependencies,
+  build output, logs, environment and credentials files, the coordination records and comms events
+  (the other two populations), cloned repositories, and private reference folders excluded by
+  name.
 
-1. **Scope.** Every narrative and directed event, every handoff record and every free-text value
-   is read by the fleet; nothing is exempted on an earlier read. The events an earlier first-hand
-   read covered become the calibration set of rule 5: its known lessons and its known negatives
-   are what the readers are measured against. How many events that read covered is settled by N2
-   only to size the calibration set.
-2. **Readers, medium tier** (`sonnet` in `.agent/sub-agents/capabilities.json`), briefed as "The
-   existing instrument" says: Read only, at most 16 turns, one unit of at most 50 KB (the Read
-   tool refuses a file over 25,000 tokens, and this material runs at about 2.6 bytes a token),
-   four in flight with jitter. A handoff record over 50 KB is cut by a program on
-   heading boundaries into units of its own. Two partitions offset by half a unit and two lenses,
-   as above. A capped or null return is a failed return. The brief carries the lessons schema
-   file, the bar of §5 with its three kinds (an applicable lesson is flagged; repository state and
-   configuration are not lessons), the definition of unlanded work, the instruction to flag
-   generously, and the row shape.
-3. **A judgement on every item.** One row per event, record or value:
-   `item_id<TAB>flag<TAB>kind<TAB>confidence<TAB>evidence`, `flag` `yes` or `no`, `kind` `lesson`,
-   `unlanded-work` or `none`, `confidence` `high`, `medium` or `low`, `evidence` the place and a
-   few confirming words for a flag (the reader points; a program copies the passage from the saved
-   unit) and a one-line reason otherwise. No abstain, no unsure verdict, no skipped item; a unit
-   the reader cannot read returns `unreadable` and nothing else. The join script checks every item
-   of the unit has exactly one row, every id is the unit's, and every pointer's words are found in
-   its item; it copies passages and assigns nothing. A failed return re-runs the unit once on the
-   medium tier; a second failure sends the unit to the strong tier, read whole.
-4. **Pilot, before scale.** Per body (comms, handoffs, free text), two units read by the readers
-   and read whole by the strong tier, chosen to hold lessons already known from N2's calibration set (known
-   answers, not controls written by the designer). Measured: each lens's recall, the union's
-   recall, the two readers' agreement share, and whether `low` marks coincide with the readers'
-   errors. Go when the union's recall is at least nine in ten and every return is valid. If fewer
-   than half of the errors carry `low`, routing by confidence is dropped and the strong tier's
-   low-confidence reading is spent on disagreements instead. The agreement share below which a
-   stratum goes to the strong tier (rule 5) is written from the pilot before the run. A second
-   failed pilot goes to the owner. The pilot's measured legs reset every figure below.
-5. **Recall, measured.** Calibration set: every event an earlier first-hand read or N2 ties to a
-   lesson, which the readers must flag, and every event that read judged to hold none, which
-   measures the readers' false flags. Recall per stratum and the two readers'
-   agreement share are computed by a program and recorded; a stratum below nine in ten recall, or
-   below the agreement share set from the pilot, is read on the strong tier. Beside the calibration set,
-   a seeded sample (named seed, drawn by program) of 100 items per comms and free-text stratum and
-   60 handoff records that neither reader flagged is read first-hand, its pass mark written before
-   the draw: no miss. Any miss re-reads its unit on the strong tier and draws a further sample of that stratum's own
-   size (100, or 60 for handoff records).
-6. **Strong tier** (`opus`): judges every flagged item first-hand (the probe for an existing home,
-   the privacy screen's judgement parts, the statement standing without its locator); reads every
-   `low` item; reads the samples of rule 5; sends `unlanded-work` to N0's list.
-7. **Residue to the owner.** Only an item whose question is whether it is a lesson worth keeping,
-   and which the strong reader still judges at low confidence after reading it whole, with the
-   reason. Whether it has a home is settled by the probe and never reaches him. It is shown in the
-   session, never in OCE: the passage, the reader's flag, the strong reader's reading and reason,
-   and one question. Expected: a few dozen at most. Past fifty, the strong seat stops and the
-   Coordinator brings the owner the commonest reason, because the bar is then unclear, and the
-   bar is restated before the work goes on.
-8. **Controls.** The fleets run at once, each node writing its lessons to the one data file in its
-   own pull request; the budget enforced in the script;
-   the writer pulls `origin/main` between write batches; the fleet rule's design review, started by
-   the Coordinator, after the pilots and before the owner prices the run; the run records as
-   below.
+Dropped unread, holding no free text or no agent work: watcher seen-files and watcher heartbeat
+files, skill-use records, plan-skill eval traces, the rendered shared comms log, cloned
+repositories, organisation-internal and partner reference material (never read, and never to enter
+a public repository), runtime logs and data, and secrets (never opened).
 
-### Pricing model
+The samples' proofs (the enumeration and sampling scripts, the chosen lists and the per-unit
+decisions) are in
+[`local-state-lesson-extraction-2026-12-21/`](local-state-lesson-extraction-2026-12-21/README.md).
 
-Every figure below is a model. The pilots' measured legs replace it before the owner is asked for
-the fleet price, and the design review reads the measured figures, not these.
+## 5. Measured yields
 
-The unit: the model counts a seat's whole context at full weight on every turn. What a run is
-actually charged depends on how repeated context is charged (cached input, for example) and on
-each tier's price, which this plan does not hold. So the figures are tripwires in the fleet
-rule's unit, not a cost. The pilots record both the rule's unit and the tokens the harness reports
-as actually used, by kind where it reports kinds.
+| Body | Population | Read | Lessons | Homed in full on `main` | State or configuration | Other |
+| --- | --- | --- | --- | --- | --- | --- |
+| Earlier passes' "unhomed" and "still to write" lists (first-hand, whole) | 77 items | 77 | 3 | 42 | 25 | 7 not lessons for other reasons |
+| Coordination records' free text (sample) | 5,102 | 40 | 0 | 4 | 36 | 0 |
+| Comms event stream (sample) | 5,320 | 40 | 2, both partly homed | 3 | 32 | 3 point at a lesson whose substance is elsewhere |
+| Earlier checkout's other files (sample) | 319 | 40 | 4, all partly homed | 15 | 21 | 0 |
 
-- **The rule's model.** A leg costs (unit + rules) × turns, plus each tool result × the turns
-  after it.
-- **Bytes to tokens.** About 2.6 bytes a token: measured on 2026-12-21 on one handoff record of
-  the earlier checkout, 89,041 bytes that the Read tool counted as 34,579 tokens. One file is a
-  thin measure; the pilot measures the units it builds.
-- **A reader leg, worked.** A unit of at most 50 KB is about 19k tokens; the prompt and row shape
-  about 8k. Turn 1 holds the prompt (8k), turn 2 the prompt and the unit (27k), turn 3 the answer
-  (29k): about 64k, so about 3.4 times its source. At the 16-turn cap a leg cannot pass about
-  0.46M. Units of 50 KB, against the rule's about 8k tokens, are chosen because the prompt is paid
-  once per leg and reply chains stay together: at 8k units the same leg is 8k + 16k + 18k = 42k,
-  about 5.3 times its source, so the readers' share would be about 22M a pass, not 14M. The cost
-  is attention over a longer unit; the pilot measures recall at this size, and if the union's
-  recall falls below nine in ten the units are halved.
-- **A strong-tier leg, worked.** Flagged passages, low-confidence items or sampled items in a unit
-  of about 8k tokens, with about 10k of rules (the graduate bar, the schema, the screen). Five
-  turns (read, three probe turns each adding about 2k of results, the answer): 18k + 20k + 22k +
-  24k + 26k, about 110k, so about 14 times its source. The first-hand nodes are priced on the same
-  leg. Such a leg is dominated by carried context; the pilot compares it with short legs that
-  each start a fresh context on one file or one small group of files and return rows, and the
-  cheaper of the two that holds recall is used.
-- **Source.** Comms about 6.4 MB, about 2.5M tokens; handoff prose about 1.3M; free text about
-  0.32M: 4.1M.
-- **Strata and items.** Comms: two strata, narrative (3,729 events, about 440 tokens each) and
-  directed (1,583, about 530). Free text: four strata, heartbeat bodies (710), claim intents
-  (1,995), closure summaries (1,958) and commit-queue notes, about 65 tokens a value. Handoff
-  records: one stratum, 380, about 3,400 tokens each. Pilots: two units of about 19k tokens per
-  body, six in all, 114k of source. Negative samples: 100 per comms and free-text stratum and 60
-  handoff records (recommended, about 0.33M of source); 300 per stratum and all 380 handoff
-  records (the suggestion, about 1.67M).
-- **Tripwires.** Raw / doubled; the doubled figure is the tripwire, and a first leg costing more
-  than one and a half times its estimate per item starts a step back by the lead. The budget in
-  the script stops the run.
+Of the first-hand read's three lessons, the reader lists gave 0 of 45 items, the "still to write"
+list 1 of 5, and the list "to the frictions audit" 2 of 27. No fully unhomed lesson was found in
+the 120 sampled units; every lesson the samples found refines a rule already on `main`. The four
+lessons of the files sample all come from napkin-style blocks and analysis files.
 
-### First-hand nodes
+The unlanded-work check: all 28 local branches of the earlier checkout are landed on the fork's
+`main`. Of the loose items, three temporary source files were a third party's and are not kept;
+the gh write guard's design and test cases are carried in friction F-183 (draft pull request
+#470); three documents were preserved outside this repository at the owner's ruling.
 
-| Node | What | Who | Raw / doubled |
-| --- | --- | --- | --- |
-| N0 `earlier-checkout-unlanded-work` | derive the state of every branch, stash, worktree and diff from git and GitHub; carry each below a draft pull request to one on the Engraph fork, or name it to the owner | Implementer, strong | 60k / 120k, then each pull request by count |
-| N1 `local-state-lessons-tooling` | the question "do we need tooling here?", answered: one JSON Schema data file, one validator with a unit test, one command, built with the first lessons (§4) | Implementer, strong | 150k / 300k |
-| N2 `local-state-lessons-earlier-pass-residue` | approved part: a measured read of the unhomed and still-to-write lists only; the rest, waiting on the owner: earlier pass folders opened (among them the 2026-10-01 mapper outputs), outputs and the other residue lists read whole, 30 earlier "homed" verdicts re-probed, the calibration set built | Implementer, strong | approved part within the cap of Order; whole node 11.9M / 23.8M |
-| N1 `local-state-lessons-sample` | seat state; three earlier handoffs; 100 distinct claim texts; enums locked | Implementer, strong | 1.2M / 2.3M |
-| N3 small bodies | state files, agent-written reference files, worktree prose | Implementer, strong | 2.2M / 4.4M |
-| Fleet design review | the rule's adversarial review | Coordinator | 0.4M / 0.8M |
-| Pre-deletion check | §8 | Implementer, strong | 40k / 80k |
-| N7 `session-state-records-text-free` | §9 | Implementer, strong | 300k / 600k for the records; the role ontology and the schemas' re-homing not re-priced |
-| N6 `local-state-lessons-integration` | the integration process's sketch | that process | not priced here |
+## 6. The decision
 
-First-hand total: about 16.25M raw, 32.5M doubled.
+The Director decided, by the decision lenses, that no fleet is run on any body. A fleet's premise
+was that much unhomed knowledge remains in local state, and the measurements show it false: the
+lesson rates are between zero and one in ten, no lesson found is fully unhomed, and what is found
+refines rules already on `main`. A fleet over the comms stream or the coordination free text would
+spend almost all its reading on state.
 
-### The fleets: the suggestion as stated beside the recommended design
+One aimed read follows the samples: the single stratum that showed a usable rate, the napkin-style
+blocks and analysis files (about 35 to 45 files). It writes its lessons and the six lessons of the
+samples into the data file on pull request #471. It is running, with no result yet. The comms
+stream and the coordination free text are not read further, and the rest of the earlier passes'
+residue (109 rows of the 2026-10-01 pass's table) is not read.
 
-| Part | The suggestion as stated: one reader an item, symmetric verdicts, Opus samples, checks lessons, reads low confidence | Recommended: two offset readers with two lenses on windows, recall-tuned flags, Opus judges every flag, recall against a calibration set |
-| --- | --- | --- |
-| Readers (`sonnet`) | 4.1M × 3.4: 14.0M / 28.0M | two readers: 28.0M / 56.0M |
-| Pilots (strong reading 114k × 14 = 1.6M; reader legs 6 × 64k = 0.4M a reader) | 2.0M / 4.0M (1.6M strong, 0.4M medium) | 2.4M / 4.8M (1.6M strong, 0.8M medium) |
-| Strong reads of positives or flags | lessons only, about a tenth: 0.41M × 14 = 5.8M / 11.6M | every flag of either reader, about three tenths of comms and free text and nine twentieths of handoffs: (2.82M × 0.3 + 1.3M × 0.45) × 14 = 20.0M / 40.0M |
-| Strong reads of low confidence | about a tenth: 0.41M × 14 = 5.8M / 11.6M | the same, or disagreements in their place: 5.8M / 11.6M |
-| Strong sampling of negatives, sized to see a miss | about 300 per stratum (all handoffs, being fewer): 1.67M × 14 = 23.4M / 46.8M | the calibration set and 100 per stratum, 60 handoffs: 0.33M × 14 = 4.6M / 9.2M |
-| Fleet total | 51.0M / 102.0M | 60.8M / 121.6M |
+## 7. Cost
 
-Whole plan with the first-hand nodes: the suggestion as stated about 67.25M raw, 134.5M doubled; the
-recommended design about 77.05M raw, 154.1M doubled. Of the recommended fleet, about 28.8M is on the
-medium tier and 32.0M on the strong tier. One first-hand strong reading of the fleet bodies would be
-about 58M, all of it on the strong tier. Re-reads under rules 3 and 5 come on top, priced from the
-measured leg when they fire.
+Tokens as the harness reported them.
 
-Recommendation: the recommended design, at about 10M tokens more than the suggestion as stated. It
-keeps the owner's fleet, his strong-tier sampling, checks and low-confidence reads, and his
-residue, and adds what this job needs where the evidence points: a second, independent reading of
-every item, because a confident miss by one reader is the dominant failure and cannot be recovered
-after deletion; readers flagging for recall with the strong tier judging every flag, because a
-false positive costs one read and a false negative is lost; windows, because lessons span events;
-and recall measured against a calibration set, because sampling negatives alone at this base rate
-costs more and measures less. If the pilot shows one lens finds every lesson the other does, the
-second reader is dropped and the fleet falls to about 46.4M.
+| Step | Tokens |
+| --- | --- |
+| Unlanded-work check | 243,304 |
+| Tooling: the answer | 146,378 |
+| Tooling: the build | 170,239 |
+| First-hand read of the residue lists | 249,921 |
+| Sample: coordination records' free text | 153,042 |
+| Sample: comms event stream | 179,924 |
+| Sample: earlier checkout's other files | 285,907 |
+| Total | 1,428,715 |
 
-### Order
+The aimed read's cost is reported when it ends.
 
-The nodes' `depends_on` say the same.
+## 8. What remains
 
-**Approved.** The owner approved three steps on 2026-12-21, capped at about 2M tokens in all:
-the check for unlanded work in the earlier checkout (N0); the lessons file's tooling
-(`local-state-lessons-tooling`, whose answer to its question §4 states); and a measured read of
-only the earlier passes' unhomed and still-to-write lists (the approved part of N2), which records
-its tokens per file read.
-
-**The owner's later decision.** Everything else in this order: the rest of N2's residue read, the
-sample, N3's small bodies, the pilots, the fleets, the pre-deletion check and N7. He decides it
-after the three approved steps report their measured costs, and every figure in this section is
-then priced from those measured legs.
-
-1. Approved: N0 and N1 tooling at once: losing work is worse than losing a lesson, and the
-   tooling gates everything after it.
-2. N2. Approved: the measured read of its unhomed and still-to-write lists. At the owner's later
-   decision: the rest of it (its residue files are 74 by name today and about 2.2 MB of its
-   source). The sample waits on N2.
-3. The N1 sample. It is read by the Coordinator and the owner. Go/no-go, fixed now: the fleets go unless the owner stops them on
-   that reading, or more than one in five sample lessons needed a value outside the provisional
-   enums, in which case the schema is revised in the sample node first.
-4. N3, N4 and N5 start: N3's small bodies first-hand; for the fleets, the pilots, then the fleet
-   design review (rule 8), then the owner's price (§10, Q1).
-5. The three fleets (N3's handoffs, N4, N5) at once, each writing to the data file in its own
-   pull request.
-6. The pre-deletion check (§8).
-7. N6 (owned by the integration process) after the last extraction node; N7 independently.
-
-### Records of the runs
-
-What holds no private text is carried in the description of each node's pull request: the inventory as locator ids and content hashes, the coverage table of ids
-with verdict codes and drop reasons, the counts, the recall and agreement figures, the tokens per
-leg, and each script's pass line. These are the nodes' `repo-safe` proofs. The fleets' returns,
-the joins, the samples and every passage quote private text and go on a branch of the
-project-management repository, never OCE; no acceptance criterion rests on them alone.
-
-## 8. Before the earlier checkout is deleted
-
-The deletion is the owner's act. The pre-deletion check, by an Implementer, confirms:
-
-1. N1 to N5 merged, and every widening slice they started merged;
-2. N0's derivation, run again at that moment from git and GitHub, finds no work of the earlier
-   checkout uncommitted, committed but not pushed, or pushed but not in a pull request; the 25
-   local commits are in draft pull requests on the Engraph fork; the separate stash check's
-   result is recorded; every unlanded-work item the nodes met is in a draft pull request or named
-   to the owner;
-3. every kind in §3 has its end, and each drop reason's contents check is in its node's record;
-4. the provenance check over the earlier checkout's events against `origin/main` at that moment
-   reads 0 violations;
-5. no worktree, watcher or claim of the earlier checkout is live;
-6. the owner's answers in §10 are carried out;
-7. N6 exists, naming the data file, the tooling of §4 and this design;
-8. the folder names of the organisation-internal and partner material in `reference-local/` are
-   listed for the owner, unread, so that the deletion is made with them in view.
+1. The aimed read's result, written into the data file on pull request #471.
+2. The privacy second read of every lesson, before pull request #471 merges.
+3. The pre-deletion check of the earlier checkout: the unlanded-work derivation run again from git
+   and GitHub finds nothing below a draft pull request; no worktree, watcher or claim of the
+   earlier checkout is live; pull request #471 is merged; and the names of the private reference
+   folders are listed for the owner, unread, so that the deletion is made with them in view.
+4. The deletion of the earlier checkout, which is the owner's own act. For that checkout the owner
+   ruled "we process them, then we delete the checkout", so ADR-199's three-month floor for local
+   state events does not hold for it.
+5. Integration, a separate process, not started (the node `local-state-lessons-integration`).
+6. The session-state records of §9 (N7), at the owner's decision.
 
 ## 9. Session-state records that belong to a session (N7)
 
@@ -556,7 +190,8 @@ fields (`files[]`, `commit_subject`, `staged_bundle_fingerprint`, `staged_name_s
 `commit_subject`, `staged_bundle_fingerprint`, `staged_name_status`, `notes` and the `agent_id`
 fields. The watcher heartbeat and presence files (`watcher-heartbeat.ts`, `watcher-presence.ts`)
 have no schema file. `collaboration-state-conventions.md` keeps `closed-claims.archive.json`
-"never deleted". The free-text fields are where the substance found in §3 leaked in.
+"never deleted". The free-text fields hold descriptions of work: the sample of §5 found 36 of 40
+of their values to be state or configuration, and no lesson.
 
 ### The design
 
@@ -670,75 +305,3 @@ part: #462 and #467 settle retention of local state events, keep heartbeats as c
 say nothing of free text, sessions or the state of work. No merged work and none of the four open
 pull requests on the Engraph fork (#463 to #466, listed 2026-12-21) makes these records text-free
 or session-owned.
-
-## 10. Questions that are the owner's
-
-**Q1. The spend after the three approved steps.** Approved on 2026-12-21: the three steps of §7's
-order (N0; the lessons file's tooling; the measured read of the earlier
-passes' unhomed and still-to-write lists), capped at about 2M tokens in all. Open, and his once
-those three report their measured costs: the rest of N2, the sample, N3's small bodies, the
-pilots, the fleets and N7, and which fleet design. Read: §7, the suggestion as stated priced
-beside the recommended design, both modelled: about 67.25M tokens raw (134.5M doubled) against
-77.05M (154.1M). One first-hand strong reading of the fleet bodies would be about 58M, all on the
-strong tier, against the recommended fleet's 32.0M strong and 28.8M medium; it is one reading,
-not two. Advice: the recommended design, priced from the measured legs, which replace every
-modelled figure first.
-
-## 11. Premises (for the premise review)
-
-1. The earlier checkout's comms stream and handoff records are unassessed (§2).
-2. An earlier pass's verdict is a pointer with a measured error of about one in ten, not a
-   disposition.
-3. Text that never left the earlier checkout is the only place its unhomed lessons can be; its
-   tracked tree reached OCE by its own branches, handled separately.
-4. A distinct free-text value carries the same lesson wherever it repeats.
-5. Lessons are rare (8 un-homed items in 218 high-value events read first-hand on 2026-09-06,
-   `.agent/memory/active/archive/napkin-2026-09-07.md`) and a reader's misses are
-   mostly confident, so recall is measured against lessons already known in the same windows, with
-   a sample of unflagged items beside it.
-6. "Zero free text fields" covers the session-state records, not the lessons file (§4).
-7. The lessons are one JSON data file held to a JSON Schema (draft 2020-12) data file by a
-   validator in the gate, the tooling node's answer (§4).
-
-## 12. Review dispositions
-
-The premise, direction and work reviews of 2026-12-21 (all FIX), with the Coordinator's rulings.
-
-| Finding | Disposition |
-| --- | --- |
-| A1 "already swept" unsupported | mended: §2, §11 premise 1; the stream is planned as unassessed |
-| A2 earlier pass outputs held residue | mended: §2, §3, N2 read first |
-| A3 measured error of earlier verdicts | mended: §2, §5 step 3, N2's calibration |
-| A4 recall power too low | mended: §7 rules 4 and 5, recall measured against a calibration set and a sample, with re-read rules |
-| A5 weakest premise tested last | mended: §7 order, N2 at step 2 |
-| A6 point 3 without a node; retention tied to work | mended: N7; §9 retention dies with the session |
-| A7 Q1 and Q2 re-asked | mended: both stated as ruled in §2; the questions removed |
-| A8 zero free text and the lessons file | mended: §4 premise, §11 premise 6 |
-| A9 handoffs accepted on five reads | mended: every handoff record read by the fleet, never accepted on an index |
-| A10 drop reasons unchecked | mended: §3 opening, §5 step 1, §8 item 3 |
-| A11 pull main between batches | mended: §5 |
-| B1 unlanded work first | mended: N0 at step 1 of §7 |
-| B2 sample cannot tell swept from not | mended: every item read by the fleet, none exempted; N2's result is the calibration set and sizes it; one question (Q1) |
-| B3 no stopping rule | mended: §7 go/no-go and the stratum rule |
-| B4 one file forces serial work | mended: the overlap rule, and each node writes to the one data file in its own pull request, §4 and §7 rule 8 |
-| B5 fleet for free text | withdrawn by the Coordinator; the free text is read by the fleet, §7 |
-| B6 path check fails unrelated PRs | mended: the lessons hold no paths for the gate to check, §4 |
-| B7 enums fixed before reading | mended: provisional enums, locked in the sample node |
-| B8 unlanded-work text | mended: §3, §5 step 2 |
-| B9 locators point at deleted sources | mended: statement stands alone; evidence carries checkout, locator and time; §4 |
-| C1 quotes not recomputable | mended: quotes and times checked by the writer at write time while the sources exist, §4 |
-| C2 removal cannot fire | mended: N6 with rejection by pull request and deletion as last criterion |
-| C3 buffers.md misread | mended: §2 departures at the owner's word; rescue-set claim removed |
-| C4 quote or paraphrase | mended: `text` union, §4 |
-| C5 candidate paths | mended: the destination is a class only, `practice` or `oce`, §4 |
-| C6 privacy screen | mended: §6 existing program checks, the lessons validator's two refusals, second reader |
-| C7 estimates ignore the pricing model | mended: §7 pricing model, per-node and per-part figures, reset from pilots |
-| C8 fleet returns without a home | mended: §7 rule 3 (row shape, join checks) and records of the runs |
-| C9 widening ambiguous | mended: §7 rules 3 to 5, each re-read with its trigger and size |
-| C10 sample overlaps | mended: recorded locators excluded by script, §4 |
-| C11 plan 1 is two stories | mended: two nodes, `local-state-lessons-tooling` and `local-state-lessons-sample` |
-| C12 owner-held misused | mended: text-free proofs land in OCE as `repo-safe`; owner-held only for the owner's read of the sample |
-| C13 free strings left in §9 | mended: every string field listed with its fate, §9 |
-| C14 gaps in the derivation | mended: §9; the owner agreed the reading on 2026-12-21 |
-| C15 recurrence and duplicates | mended: the validator counts a recurrence's evidence; the writer checks its sessions differ and refuses a duplicate, §4 |
-| The owner's suggested instrument, weighed as a proposal | §7: fleet, sampling, checks, low-confidence reads and residue kept; recall-tuned flags, windows and a recall measure against a calibration set in place of symmetric verdicts, items and negative sampling alone, with the reasons and both prices |

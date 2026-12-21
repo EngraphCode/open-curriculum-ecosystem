@@ -3,7 +3,7 @@ id: local-state-lessons-comms-stream
 node_type: delivery
 name: "Local-state lessons: the earlier checkout's comms stream"
 overview: "Read every narrative and directed comms event of the earlier checkout by the fleet, in time-contiguous windows, into the lessons data file."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -23,8 +23,12 @@ last_updated: 2026-12-21
 
 # Local-state lessons: the earlier checkout's comms stream
 
+Disposition: archived, not to be run. A seeded sample of 40 of the 5,320 events found 2 lessons,
+both partly homed (design §5), and the Director decided that no fleet is run on any body
+(design §6).
+
 §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md): its rules 1 to 8 are this node's mechanism. Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md): its rules 1 to 8 are this node's mechanism. Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
 
 ## Goal
 

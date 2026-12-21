@@ -3,7 +3,7 @@ id: local-state-lessons-earlier-pass-residue
 node_type: delivery
 name: "Local-state lessons: what earlier passes left"
 overview: "Open every earlier pass's working folder, read its outputs and residue lists whole, re-probe its verdicts, and build the fleets' calibration set."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -19,8 +19,13 @@ last_updated: 2026-12-21
 
 # Local-state lessons: what earlier passes left
 
+Disposition: archived. Its approved part is done: the "unhomed" and "still to write" lists were
+read first-hand, 77 items and 3 lessons (design §5). The rest (109 rows of the 2026-10-01 pass's
+table, the re-probe and the calibration set) is not to be run: the calibration set served only the
+fleets, and no fleet is run (design §6).
+
 Order 2 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), read before the sample and the fleets, because its result is the fleets'
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), read before the sample and the fleets, because its result is the fleets'
 calibration set and sizes it.
 
 **What is approved.** The owner approved on 2026-12-21, as the third of three steps capped at about

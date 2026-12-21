@@ -3,7 +3,7 @@ id: earlier-checkout-unlanded-work
 node_type: delivery
 name: "The earlier checkout's unlanded work"
 overview: "Derive from git and GitHub the state of every piece of the earlier checkout's work and bring each below a draft pull request to one on the Engraph fork, or name it to the owner."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -17,8 +17,12 @@ last_updated: 2026-12-21
 
 # The earlier checkout's unlanded work
 
+Disposition: archived, complete. All 28 local branches of the earlier checkout are landed on the
+fork's `main`, and every loose item is settled (design §5); the pre-deletion check derives the
+state again (design §8).
+
 Order 1 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), first because losing work is worse than losing a lesson. Approved by the owner on 2026-12-21 as part of the first of the three approved steps, within their cap of about 2M tokens in all.
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), first because losing work is worse than losing a lesson. Approved by the owner on 2026-12-21 as part of the first of the three approved steps, within their cap of about 2M tokens in all.
 
 ## Goal
 

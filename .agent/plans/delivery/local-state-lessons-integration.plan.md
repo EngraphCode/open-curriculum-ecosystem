@@ -12,24 +12,16 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on:
-  - plan: local-state-lessons-sample
-    kind: blocking
-  - plan: local-state-lessons-earlier-pass-residue
-    kind: blocking
-  - plan: local-state-lessons-earlier-checkout-files
-    kind: blocking
-  - plan: local-state-lessons-coordination-free-text
-    kind: blocking
-  - plan: local-state-lessons-comms-stream
+  - plan: local-state-lessons-tooling
     kind: blocking
 last_updated: 2026-12-21
 ---
 
 # Local-state lessons: integration and removal
 
-Owned by the separate integration process the owner named; written by the extraction plan as
-its sketch, so that the removal of the temporary files has an owner from the start. See §4 of
-the design,
+Owned by the separate integration process the owner named, which has not started; written by the
+extraction plan as its sketch, so that the removal of the temporary files has an owner from the
+start. See §3 and §8 of the design,
 [`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md).
 
 ## Goal
@@ -44,9 +36,9 @@ in OCE, or rejected with its reason, and the file and its gate are gone.
 ## Mechanism
 
 For each lesson the integration process either writes its home and removes it in the same pull
-request, or removes it as rejected in a pull request whose description gives the reason. Because
-the validator refuses an empty or absent data file, the pull request that removes the last lesson
-deletes the data file and the tooling together (design §4).
+request, or removes it as rejected in a pull request whose description gives the reason. The pull
+request that removes the last lesson deletes the data file, its schema, its validator and its
+command together (design §3).
 
 ## Acceptance criteria (each with a proof — required)
 
@@ -56,4 +48,5 @@ deletes the data file and the tooling together (design §4).
 
 ## Out of scope
 
-- Extraction: the nodes this one depends on.
+- Extraction: the tooling node's pull request and the aimed read that writes into its data file
+  (design §6).

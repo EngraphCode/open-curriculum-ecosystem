@@ -3,7 +3,7 @@ id: local-state-lessons-coordination-free-text
 node_type: delivery
 name: "Local-state lessons: the free text of heartbeats, claims and the commit queue"
 overview: "Read every distinct free-text value of heartbeat bodies, claim intents, closure summaries and notes, and commit-queue notes by the fleet, and extract their lessons into the lessons data file."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -23,8 +23,12 @@ last_updated: 2026-12-21
 
 # Local-state lessons: the free text of heartbeats, claims and the commit queue
 
+Disposition: archived, not to be run. A seeded sample of 40 of the 5,102 distinct values found no
+lesson and 36 values of state or configuration (design §5), and the Director decided that no fleet
+is run on any body (design §6).
+
 The fleet of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
 
 ## Goal
 

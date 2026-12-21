@@ -3,7 +3,7 @@ id: local-state-lessons-sample
 node_type: delivery
 name: "Local-state lessons: the first sample"
 overview: "Read a small sample first-hand to its end, write its lessons in the lessons data file, and lock the enums to what it needed."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -21,8 +21,12 @@ last_updated: 2026-12-21
 
 # Local-state lessons: the first sample
 
+Disposition: archived, not run as written. Its question, what a lesson in local state looks like
+and how often one occurs, was answered by the three seeded random samples of design §4 and §5;
+their six lessons go into the data file on pull request #471.
+
 Order 3 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). The method is the `graduate` skill in
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). The method is the `graduate` skill in
 `dedicated-knowledge-curation` mode, stopping before step 7b's homing act. Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
 
 ## Goal

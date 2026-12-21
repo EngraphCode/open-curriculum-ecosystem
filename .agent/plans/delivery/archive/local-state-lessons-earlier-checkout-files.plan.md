@@ -3,7 +3,7 @@ id: local-state-lessons-earlier-checkout-files
 node_type: delivery
 name: "Local-state lessons: the earlier checkout's files"
 overview: "Read the earlier checkout's small bodies first-hand and its handoff records by the fleet, and extract their lessons into the lessons data file."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -23,8 +23,13 @@ last_updated: 2026-12-21
 
 # Local-state lessons: the earlier checkout's files
 
+Disposition: archived, not to be run as written. A seeded sample of 40 of the 319 files found 4
+lessons, all partly homed and all in napkin-style blocks and analysis files (design §5); no fleet
+is run, and one aimed read of that stratum writes its lessons to the data file on pull request
+#471 (design §6).
+
 Rows N3 of §3 and the fleet of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
 
 ## Goal
 

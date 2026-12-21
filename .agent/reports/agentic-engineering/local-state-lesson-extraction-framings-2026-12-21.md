@@ -4,37 +4,27 @@ Written 2026-12-21 beside
 [the design](local-state-lesson-extraction-design-2026-12-21.md), as the object of its direction
 review.
 
-## Chosen: secure the work, read the residue, then read everything by a measured fleet
+## Chosen: secure the work, measure the yield, then read only where the measure points
 
-The earlier checkout's state is unassessed. The design first derives from git and GitHub every
-piece of its work below a draft pull request (N0), reads first-hand the outputs and residue lists
-of the earlier passes and re-probes their verdicts (N2), then reads every unassessed comms
-window, handoff record and free-text value by a medium-tier fleet tuned to flag generously, whose
-every flag the strong tier judges first-hand and whose recall is measured against lessons already
-known, with real doubt about whether something is a lesson going to the owner. It weighs the
-owner's suggested instrument of 2026-12-21 and departs from it where §7 of the design says why.
-Cost: about 77.2M tokens raw for the whole plan, modelled, replaced by the pilots' measured legs.
+The design first derives from git and GitHub every piece of the earlier checkout's work below a
+draft pull request, reads first-hand the residue lists earlier passes left, and measures each
+unassessed body by a seeded random sample read whole. Reading beyond the samples goes only where a
+sample shows a usable rate of unhomed lessons (design §4 to §6).
 
 ## Other framing A: first-hand reading of everything by the strong tier
 
-Read all 5,312 events, 380 handoff records and the distinct free text first-hand. What it would
-change: no fleet, no measurement step, no residue rule; one or more strong seats read for weeks of
-sessions. What it buys: no reliance on a medium-tier reader. What it costs: about 14 times the
-source on the strong tier, about 58M tokens for the fleet bodies, against the recommended
-fleet's 60.8M, of which 28.8M are on the medium tier. By count of tokens the single strong reading
-is smaller; it is one reading, not two, it runs for many contexts, and its tokens are all the
-strong tier's. Which costs less in money turns on each tier's price, which the owner holds.
+Read every event, handoff record and distinct free-text value first-hand. What it buys: no
+reliance on a sample. What it costs: many contexts of strong-tier reading, most of it spent on
+state, since the samples found no fully unhomed lesson in 120 units (design §5).
 
 ## Other framing B: delete without extraction, keep a cold copy
 
 Keep a compressed copy of `.agent/state/` outside any repository and extract nothing. What it
-would change: no lessons files, no gate, no fleets. What it buys: the least spend. What it costs:
-the owner has said there is no advantage to moving the files and that the lessons are extracted; a
-cold copy is mined by no one, and its private material lives on.
+buys: the least spend. What it costs: the owner has said there is no advantage to moving the files
+and that the lessons are extracted; a cold copy is mined by no one, and its private material lives
+on.
 
 ## Why the chosen framing
 
-It spends the strong tier where it changes the answer (judging every flag, reading what the
-readers were unsure of, measuring their recall), reads every unassessed item, and puts first what
-cannot be recovered later: work below a draft pull request, and the residue earlier passes left
-unwritten.
+It puts first what cannot be recovered later, work below a draft pull request, and spends reading
+in proportion to what the measurements show the bodies hold.

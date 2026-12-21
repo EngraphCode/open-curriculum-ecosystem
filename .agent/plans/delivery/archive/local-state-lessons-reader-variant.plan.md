@@ -21,7 +21,7 @@ Disposition: archived, not approved and not to be started; the answer to the too
 found no reader variant is needed.
 
 From §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); the instrument of its §7 ("The existing instrument") and its rules 2 and 3.
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); the instrument of its §7 ("The existing instrument") and its rules 2 and 3.
 
 ## Goal
 

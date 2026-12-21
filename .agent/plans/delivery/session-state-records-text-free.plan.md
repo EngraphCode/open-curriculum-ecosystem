@@ -19,9 +19,8 @@ last_updated: 2026-12-21
 
 The owner's point 3 and his requirements and rulings of 2026-12-21, designed in §9 of the design,
 [`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), which this
-node carries out. Its §9 table gives the fate of every string field. Not among the three steps
-the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7,
-Order).
+node carries out. Its §9 table gives the fate of every string field. Not among the steps the
+owner approved on 2026-12-21: it waits on his decision (design §8).
 
 ## Goal
 

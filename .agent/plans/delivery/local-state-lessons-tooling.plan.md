@@ -17,8 +17,8 @@ last_updated: 2026-12-21
 
 # Local-state lessons: does the lessons file need tooling?
 
-Order 1 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); its §4 is the shape and what must hold, §6 the screen. Approved by the owner on 2026-12-21 as part of the second of the three approved steps, within their cap of about 2M tokens in all.
+§3 of the design,
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); its §2 is the bar and the screen. Approved by the owner on 2026-12-21.
 
 ## Goal
 
@@ -48,18 +48,19 @@ only what the answer requires.
 
 **Not needed**: an append script, shards, runs files, an allowlist of `reference-local/` locators,
 a reader variant. Home paths and secrets are already refused by the `machine-local-paths`
-validator, the secret scan and gitleaks; quotes, times, duplicates and the rest of design §4's
-"What must hold" are the writer's checks while the sources exist, and the privacy reader's.
+validator, the secret scan and gitleaks; quotes, times and duplicates are the writer's checks while
+the sources exist, and privacy is also the privacy reader's (design §2).
 
 **Fields.** `id` (`LSL-NNNN`); `statement`; `kind` (`rule`, `pattern`, `practice-decision`,
 `architecture-decision`, `tool-behaviour`, `owner-ruling`); `evidence` (`checkout`, `locator`,
 `observed_at`, and a quote or a paraphrase); `basis` (`observation`, `recurrence`,
 `owner-ruling`, `validated`); `home_today` (`unhomed`, `partial`, `recurred-despite-home`);
-`destination_class` (`practice`, `oce`). State and configuration are not lessons (design §5), so
+`destination_class` (`practice`, `oce`). State and configuration are not lessons (design §2), so
 no `kind` names a workspace quirk.
 
-**When.** The tooling lands in one pull request with the first lessons. Its build is under way on
-its own branch.
+**When.** The tooling is built on draft pull request #471, with the command wired as the last
+segment of `repo-validators:check`; the first lessons are written into its data file there. This
+node is archived when that pull request merges.
 
 ## Mechanism
 
