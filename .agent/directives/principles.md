@@ -88,7 +88,11 @@ but bring real critical thinking to the question each time.
 - **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
   hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
   read, enumerate, compare or check item by item, the steps a program can decide go to a script,
-  and the agent's judgement is spent only on what the script cannot decide.
+  and the agent's judgement is spent only on what the script cannot decide. A script that may be
+  useful again is kept in [`.agent/scratchpad/`](../scratchpad/README.md), and one that proves
+  repeatedly useful is promoted to `agent-tools/` (owner, 2026-12-21, relayed by the Director: "if
+  scripts might be useful in the future, keep them, they can go into a scratchpad space inside the
+  repo, and if they are repeatedly useful then they can be promoted to agent tools").
 
 ### Ends Before Means, Front of Chain First
 
