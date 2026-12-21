@@ -41,7 +41,7 @@ associations, not findings; the inquiry tests the ones that crossed into explora
 
 Kept seeds:
 
-- **Almost every passage carries the moment it matters at.** Reading one gist in eight (36 of 283,
+- **Almost every passage carries the moment it matters at.** Reading one gist in eight (35 of 283,
   the planner's reading of a sample) reminded me of a stack trace: nearly each one names the tool,
   command, ceremony or seat situation where it bites. The passage already says when it should be
   read.

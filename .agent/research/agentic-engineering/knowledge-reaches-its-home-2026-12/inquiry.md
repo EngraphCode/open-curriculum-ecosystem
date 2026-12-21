@@ -74,7 +74,7 @@ reading of a sample, as marked.
 | E1 | 18 `pattern` lessons name 10 kinds of home or none; 27 lessons' 29 paths span 12 kinds | count | Kind alone does not place (against the plain ontology-of-kinds form of F1) |
 | E2 | 18 of 27 lessons are `partial` | count | Most placement extends an existing home: the instance, not the kind, is the question |
 | E3 | 183 of 283 candidates mention neither a home id nor a home-kind word | count | The passages do not carry their home; the writer must add it or a reader must infer it |
-| E4 | Of 36 gists read (one in eight), nearly all name a tool, command, ceremony or seat situation | sample reading | The moment is present to be typed (for F1, F2) |
+| E4 | Of 35 gists read (one in eight), nearly all name a tool, command, ceremony or seat situation | sample reading | The moment is present to be typed (for F1, F2) |
 | E5 | Rules: 51 situational with typed triggers, 76 core; skills: moment only in prose; patterns: `use_this_when` prose in 209 of 246 | count | Homes are not addressable by moment except rules (B1's failure condition holds today) |
 | E6 | Frictions register: 169 of 227 entries name a target surface, as free text | count | Writers will name a destination at capture; free text defeats a join |
 | E7 | The earlier 40-file read: 100 turns, 21,085,499 tokens summed, 66 home probes | measured, transcripts | F4's cost floor when the reader searches; capture-time typing is tens of output tokens |

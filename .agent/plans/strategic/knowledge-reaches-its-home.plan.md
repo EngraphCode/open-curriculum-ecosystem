@@ -101,7 +101,7 @@ Each is checked by the premise review; the untested ones have a named test.
 1. A piece of knowledge's kind decides the form of its home, not its instance. Measured: the 18
    lessons of kind `pattern` in `local-state-lessons.json` name homes of 10 kinds, or none.
 2. The moment a piece of knowledge must be read is known to its writer and can be named from a
-   closed vocabulary. Supported by a planner's reading of 36 of 283 old candidate passages;
+   closed vocabulary. Supported by a planner's reading of 35 of 283 old candidate passages;
    untested for reproducibility (experiment `knowledge-placement-reproducibility`).
 3. Homes can declare their moments in that vocabulary, and a platform can load or show a home at
    its moment. True of rules today (51 situational triggers, 76 always loaded); untested for skills,
