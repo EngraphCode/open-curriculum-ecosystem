@@ -3,7 +3,7 @@ id: local-state-lessons-tooling
 node_type: delivery
 name: "Local-state lessons: does the lessons file need tooling?"
 overview: "Answer 'do we need tooling here?' for the temporary lessons file, and build only what the answer requires: one JSON Schema data file, one validator with a unit test, one command."
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -17,8 +17,10 @@ last_updated: 2026-12-21
 
 # Local-state lessons: does the lessons file need tooling?
 
+Disposition: archived, done. The tooling and the first 27 lessons merged with pull request #471.
+
 §3 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); its §2 is the bar and the screen. Approved by the owner on 2026-12-21.
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); its §2 is the bar and the screen. Approved by the owner on 2026-12-21.
 
 ## Goal
 
@@ -58,9 +60,9 @@ the sources exist, and privacy is also the privacy reader's (design §2).
 `destination_class` (`practice`, `oce`). State and configuration are not lessons (design §2), so
 no `kind` names a workspace quirk.
 
-**When.** The tooling is built on draft pull request #471, with the command wired as the last
-segment of `repo-validators:check`; the first lessons are written into its data file there. This
-node is archived when that pull request merges.
+**When.** The tooling was built on pull request #471, with the command wired as the last segment
+of `repo-validators:check`, and the first lessons were written into its data file there. That pull
+request is merged.
 
 ## Mechanism
 

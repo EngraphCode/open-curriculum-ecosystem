@@ -1,7 +1,7 @@
 # Extracting the lessons in two checkouts' local state: method, measurements and decision
 
 Status: written 2026-12-21 on a branch cut from `origin/main` at `7f72ff5db` (2026-12-21T11:56:19Z),
-and brought to the measurements of the same day. §1 to §8 record the extraction: its purpose, its
+and brought to the measurements and reads of the same day. §1 to §8 record the extraction: its purpose, its
 bar, the tooling, the method, the measured yields, the decision, the cost and what remains. §9 is
 the design of the session-state records, which the delivery node `session-state-records-text-free`
 (N7) carries out.
@@ -34,7 +34,9 @@ record of work, lane state or history. Within it, three kinds are told apart (th
 
 Each lesson's home is probed against `origin/main` and read: **homed** (a home on main states it in
 full), **partly homed** (a home states part of it; the lesson records the gap) or **unhomed**. An
-earlier pass's verdict is a pointer, re-checked, never inherited. Text that describes work left
+earlier pass's verdict is a pointer, re-checked, never inherited. This extraction wrote only what
+was not homed in full; the owner has since ruled that a home found is never a reason to drop an
+item (§6). Text that describes work left
 below a draft pull request goes to the unlanded-work check, not to the lessons file.
 
 A lesson is made safe for a public repository before it is written: stated as true of any
@@ -48,8 +50,8 @@ request merges, a second reader briefed for privacy reads every lesson.
 ## 3. The tooling
 
 The owner, 2026-12-21: "I want the lesson file's tooling to be kept to an absolute minimum, and to
-start with the question "do we need tooling here?"". What the answer required is built on draft
-pull request #471:
+start with the question "do we need tooling here?"". What the answer required was built, and
+merged, with pull request #471:
 
 - one JSON Schema file,
   `agent-tools/src/validators/local-state-lessons/local-state-lessons.schema.json` (the owner,
@@ -106,6 +108,8 @@ decisions) are in
 
 ## 5. Measured yields
 
+The samples and the first-hand read:
+
 | Body | Population | Read | Lessons | Homed in full on `main` | State or configuration | Other |
 | --- | --- | --- | --- | --- | --- | --- |
 | Earlier passes' "unhomed" and "still to write" lists (first-hand, whole) | 77 items | 77 | 3 | 42 | 25 | 7 not lessons for other reasons |
@@ -118,6 +122,19 @@ list 1 of 5, and the list "to the frictions audit" 2 of 27. No fully unhomed les
 the 120 sampled units; every lesson the samples found refines a rule already on `main`. The four
 lessons of the files sample all come from napkin-style blocks and analysis files.
 
+The reads that followed the samples, each item read whole and its home probed against `origin/main`:
+
+| Body | Read | Lessons found | Written to the data file | Dropped as homed in full |
+| --- | --- | --- | --- | --- |
+| The aimed read: napkin-style and analysis files of the earlier checkout | 33 files | 11 (5 unhomed, 6 partly homed); 169 items homed, 25 state or configuration, 6 other, 8 private and written nowhere | LSL-0004 to LSL-0017: the 11, and 3 of the samples' 6 lessons that still stood at source | the samples' other 3 |
+| A seeded sample (seed 20261222) of the untracked handoff files | 40 of 235 | 10 (5 unhomed, 5 partly homed), in 10 files | 7, LSL-0018 to LSL-0024 | 3 |
+| The coordination records' free text, all of it extracted by script and folded into classes, leaving 3,272 distinct values | the 3,272, by two readers | 5, none wholly unhomed | 3, LSL-0025 to LSL-0027 | 2 |
+
+So the first-hand read's three lessons are LSL-0001 to LSL-0003, and the data file holds 27 lessons
+in all, on `main` since pull request #471 merged. Wholly unhomed lessons were found: 5 in the
+aimed read and 5 in the handoff sample, where one file in four held a lesson. Every comms event was
+extracted by script (5,320 events, 8,061,521 bytes) and none was read beyond the sample.
+
 The unlanded-work check: all 28 local branches of the earlier checkout are landed on the fork's
 `main`. Of the loose items, three temporary source files were a third party's and are not kept;
 the gh write guard's design and test cases are carried in friction F-183 (draft pull request
@@ -125,21 +142,26 @@ the gh write guard's design and test cases are carried in friction F-183 (draft 
 
 ## 6. The decision
 
-The Director decided, by the decision lenses, that no fleet is run on any body. A fleet's premise
-was that much unhomed knowledge remains in local state, and the measurements show it false: the
-lesson rates are between zero and one in ten, no lesson found is fully unhomed, and what is found
-refines rules already on `main`. A fleet over the comms stream or the coordination free text would
-spend almost all its reading on state.
+The Director first decided, from the samples alone, that no fleet is run on any body. The reads of
+§5 that followed found wholly unhomed lessons and a rate of one handoff file in four, so that
+decision rests on the samples only and does not settle the unread bodies.
 
-One aimed read follows the samples: the single stratum that showed a usable rate, the napkin-style
-blocks and analysis files (about 35 to 45 files). It writes its lessons and the six lessons of the
-samples into the data file on pull request #471. It is running, with no result yet. The comms
-stream and the coordination free text are not read further, and the rest of the earlier passes'
-residue (109 rows of the 2026-10-01 pass's table) is not read.
+What stands:
+
+- The aimed read, the handoff sample and the read of the coordination records' folded free text
+  are done, and their lessons are in the data file on `main`.
+- The unread bodies (§8) are not read as a pipeline of readers. How their knowledge reaches its
+  home is a separate question, of placing knowledge by near deterministic means, which the owner
+  set on 2026-12-21: "All useful knowledge needs a home, we don't reject knowledge because we don't
+  know where to put it. However, we should know where to put it. Not being able to identify a home
+  means either a flaw in our analysis, or a missing home which we must create." So an item found
+  homed in full is checked against that home and added to it, never dropped for having one; the
+  items this extraction dropped as homed in full were dropped by its earlier bar (§2).
 
 ## 7. Cost
 
-Tokens as the harness reported them.
+Tokens as the harness reported them: each figure is the agent's context at its last turn, not
+what the job spent, which is the sum over every turn (the field notes of 2026-12-21).
 
 | Step | Tokens |
 | --- | --- |
@@ -152,21 +174,23 @@ Tokens as the harness reported them.
 | Sample: earlier checkout's other files | 285,907 |
 | Total | 1,428,715 |
 
-The aimed read's cost is reported when it ends.
+The aimed read reported 253,207 and the handoff sample 195,317. The handoff sample's spend, summed
+over its turns from the transcript, was 21,085,499.
 
 ## 8. What remains
 
-1. The aimed read's result, written into the data file on pull request #471.
-2. The privacy second read of every lesson, before pull request #471 merges.
-3. The pre-deletion check of the earlier checkout: the unlanded-work derivation run again from git
-   and GitHub finds nothing below a draft pull request; no worktree, watcher or claim of the
-   earlier checkout is live; pull request #471 is merged; and the names of the private reference
-   folders are listed for the owner, unread, so that the deletion is made with them in view.
-4. The deletion of the earlier checkout, which is the owner's own act. For that checkout the owner
+1. The unread bodies of the earlier checkout: 195 of its untracked handoff files; its comms
+   events beyond the sample; its other authored files that the aimed read did not take; and 109
+   rows of the 2026-10-01 pass's table. How their knowledge is reached is the question of §6.
+2. The pre-deletion check of the earlier checkout, by script: every file hashed against the git
+   stores that hold the project's work, listing what exists nowhere else; the unlanded-work derivation run again from git and GitHub finds nothing below a draft pull request; no worktree, watcher or
+   claim of the earlier checkout is live; and the names of the private reference folders are listed
+   for the owner, unread, so that the deletion is made with them in view.
+3. The deletion of the earlier checkout, which is the owner's own act. For that checkout the owner
    ruled "we process them, then we delete the checkout", so ADR-199's three-month floor for local
    state events does not hold for it.
-5. Integration, a separate process, not started (the node `local-state-lessons-integration`).
-6. The session-state records of §9 (N7), at the owner's decision.
+4. Integration, a separate process, not started (the node `local-state-lessons-integration`).
+5. The session-state records of §9 (N7), at the owner's decision.
 
 ## 9. Session-state records that belong to a session (N7)
 
