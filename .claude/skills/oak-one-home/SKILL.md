@@ -87,9 +87,11 @@ holds the history.
 
 ## Failure Handling
 
-A statement whose home cannot be named is put to the owner as one
-question, with advice. A line that only might matter is deleted: git
-returns it if it is missed.
+A statement worth keeping whose home cannot be named is a finding. Either
+its kind was misjudged, and it is sorted again, or its home is missing,
+and making that home is part of the verdict brought to the owner at step
+4. A line that only might matter is deleted: git returns it if it is
+missed.
 
 ## Related
 

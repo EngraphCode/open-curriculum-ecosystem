@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "local-state-lessons.schema.json",
   "title": "Local State Lessons",
-  "description": "Temporary register of lessons extracted from git-ignored local state, held until a separate process integrates each into a permanent home. Uniqueness of ids, distinct locators for a recurrence and the privacy refusals are checked in code (local-state-lessons.ts), because JSON Schema cannot express them.",
+  "description": "Temporary register of lessons extracted from git-ignored local state, held until a separate process integrates each into a permanent home. A lesson held here has changed nothing until it is in its home. Uniqueness of ids, distinct locators for a recurrence and the privacy refusals are checked in code (local-state-lessons.ts), because JSON Schema cannot express them.",
   "type": "array",
   "minItems": 1,
   "items": { "$ref": "#/$defs/lesson" },

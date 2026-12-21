@@ -85,6 +85,8 @@ but bring real critical thinking to the question each time.
   outcome, the impact that outcome is meant to create, and the mechanism by which that impact
   creates value. If you cannot state all three clearly, stop and reframe before planning or
   implementation.
+- **Machinery is rejected by default** — "Value matters, machinery is rejected by default, and
+  only allowed where it *significantly* enhances value." (owner, 2026-12-21).
 - **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
   hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
   read, enumerate, compare or check item by item, the steps a program can decide go to a script,
@@ -92,11 +94,19 @@ but bring real critical thinking to the question each time.
   broken into a pipeline, scripts measuring and filtering and agents judging, in as many
   alternating steps as it needs. A script growing in complexity is a sign to ask the owner's
   questions (2026-12-21, relayed by the Director): "are we trying use a script where judgement is
-  required? Are we working on tooling simply because it feels like progress?" A script that may be
-  useful again is kept in [`.agent/scratchpad/`](../scratchpad/README.md), and one that proves
+  required? Are we working on tooling simply because it feels like progress?" A script that may
+  be useful again is kept in [`.agent/scratchpad/`](../scratchpad/README.md), and one that proves
   repeatedly useful is promoted to `agent-tools/` (owner, 2026-12-21, relayed by the Director: "if
   scripts might be useful in the future, keep them, they can go into a scratchpad space inside the
   repo, and if they are repeatedly useful then they can be promoted to agent tools").
+- **Useful knowledge needs a home** — "All useful knowledge needs a home, we don't reject
+  knowledge because we don't know where to put it. However, we should know where to put it. Not
+  being able to identify a home means either a flaw in our analysis, or a missing home which we
+  must create." (owner, 2026-12-21). What is not a lesson is not homed as one: "state and config
+  are not lessons" (owner, 2026-12-21). The direction is the owner's too (2026-12-21): "Placing
+  knowledge by analysis is a temporary measure, we need to move towards a system where knowledge
+  can be placed with minimal effort by near deterministic means." The method of homing is
+  [`ephemeral-to-permanent-homing.md`](../memory/operational/ephemeral-to-permanent-homing.md).
 
 ### Ends Before Means, Front of Chain First
 

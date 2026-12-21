@@ -334,10 +334,16 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   rows, branch retirement, records, and local commits for the next change.
   Nothing new reaches the forge in a merge wait; a pull request held at its
   door for the owner's reading is the one case below where the next lane
-  opens beside it. The operating steps:
-  - No PR that starts new work opens while the count is at the limit or over
-    it, other than a repository's one coordination PR. The reservation comes
-    first: the opener posts
+  opens beside it. The limit gates the start of work and never the opening
+  of a pull request for work already done (owner, 2026-12-21): "it's not PRs
+  that should be gated, it is work, the work is already done, the only thing
+  failing to raise a PR achieves is putting that work at risk. The lesson
+  is, we check how many open PRs we have, how much work in progress, before
+  we start new work." The operating steps:
+  - No new work starts while the count is at the limit or over it, other
+    than a repository's one coordination PR. The count is read before the
+    lane is cut, and done work gets its pull request whatever the count. The
+    reservation comes first: the opener posts
     "WIP slot reserved: <owner>/<name> <branch>" on its repository's
     coordination stream, then reads the count first-hand from the forge for
     every repository (`gh pr list --repo <owner>/<name> --state open --limit
