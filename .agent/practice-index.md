@@ -142,6 +142,7 @@ and `.agents/rules/`.
 | [`executive-memory-drift-capture.md`](rules/executive-memory-drift-capture.md) | PDR-028 (operationalising rule) | The `active → executive` memory feedback path |
 | [`never-disable-checks.md`](rules/never-disable-checks.md) | PDR-038 (worked instance — gate-off-fix-gate-on) | Quality-gate dismissal discipline |
 | [`visual-verdicts-require-rendered-proof.md`](rules/visual-verdicts-require-rendered-proof.md) | PDR-138 (enforcement rule) | A verdict on visual work carries rendered proof read first-hand |
+| [`schemas-and-ontologies-are-structured-data.md`](rules/schemas-and-ontologies-are-structured-data.md) | PDR-145 (enforcement rule) | A schema or ontology is defined in a structured data file; prose only explains it |
 | [`subagent-practice-core-protection.md`](rules/subagent-practice-core-protection.md) | PDR-003 (host adoption) | Sub-agent permission rule operationalising the foundational-doc protection doctrine |
 | [`precedence-is-not-approval.md`](rules/precedence-is-not-approval.md) | PDR-091 (host enforcement of the portable doctrine) | A prior act — decision, annotation, label, verdict, convention, ordering — is never authority by itself; locate and check live approval |
 
