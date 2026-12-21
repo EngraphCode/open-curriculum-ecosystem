@@ -756,10 +756,10 @@ implement an invokable consolidation skill or workflow with this abstract shape:
    §Distillation.
 5. **Graduate settled content.** For each entry in `distilled.md`, apply
    two criteria: (a) **stable** — not contradicted by recent work,
-   (b) **natural home** — an existing permanent doc where it belongs.
-   Three outcomes: both met — graduate; stable but no natural home —
-   raise with the user (the gap in documentation structure is the
-   signal); not yet stable — leave for further validation. Fitness
+   (b) **natural home** — a permanent doc where it belongs.
+   Three outcomes: both met — graduate; stable, no home found — a
+   finding: the substance is classified again, or its missing home is
+   made; not yet stable — leave for further validation. Fitness
    limits are a signal to action (step 6), never a reason to defer.
 6. **Manage fitness thresholds** (three-zone fitness model — host repos
    record the host-side adoption in their practice-index Concept ↔ ADR

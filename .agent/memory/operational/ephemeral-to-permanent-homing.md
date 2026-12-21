@@ -68,15 +68,15 @@ of these:
 | Outbound Practice exchange substance (durable, by shape)       | Routes to PDRs / `.agent/reference/` / `.agent/research/` per PDR-024 amendment 2026-04-29 (Practice Context outbound surface retired) |
 
 If a piece of drift content matches none of these shapes, first decide
-whether it is useful knowledge. State and configuration are not lessons,
-and a whole duplicate of what a home already says is stripped: content
-that is not useful is removed. Useful knowledge is never removed for want
-of a home. A home that cannot be identified is a finding, and it means one
-of two things: the analysis is flawed (the substance was classified
-wrongly, or a row above was misread), and it is done again; or the home is
-missing, and it is made. A home that already holds part of the content
-settles where the content lives, and what that home lacks is added to it.
-The principle is "Every useful piece of knowledge has a home", in
+whether it is useful knowledge. State and configuration are not lessons:
+state goes to the state record and configuration to the file it
+configures. A whole duplicate of what a home already says is stripped, and
+content that is not useful is removed. Useful knowledge is never removed
+for want of a home. A home that cannot be identified is a finding, and it
+means one of two things: the analysis is flawed (the substance was
+classified wrongly, or a row above was misread), and it is done again; or
+the home is missing, and it is made. The principle is "Useful knowledge
+needs a home", in
 [`principles.md`](../../directives/principles.md) §First Question.
 
 ## Methodology
@@ -112,7 +112,8 @@ For each piece of drift content identified by the calling workflow:
 4. **Surface to the owner** if the move is non-trivial (creates a new
    ADR, restructures an existing doc, renames a rule, touches the
    trinity, etc.). Owner approval is the default; silent moves are
-   reserved for pure duplicate-strip dispositions.
+   reserved for pure duplicate-strip dispositions. A missing home is
+   made; what is put to the owner is its form, not whether it is made.
 5. **Move** — copy the content into the destination, sharpening for the
    destination's voice and scope. Then **strip** from the source surface
    so no two homes carry the same substance.
@@ -139,8 +140,9 @@ analogous platform entry point:
 ## Deferral-honesty discipline
 
 Homing routinely surfaces dispositions that the owner defers (a candidate
-that is not promoted now, a destination that needs to be created later, a
-content piece left in distilled.md pending stability). Every deferral
+that is not promoted now, a content piece left in distilled.md pending
+stability). A home that has to be made is made in the same piece of work
+or is a named, sequenced step. Every deferral
 recorded by this methodology MUST satisfy
 [PDR-026 §Deferral-honesty discipline](../../practice-core/decision-records/PDR-026-per-session-landing-commitment.md#deferral-honesty-discipline):
 a named constraint (clock, cost, dependency, owner veto) or a named

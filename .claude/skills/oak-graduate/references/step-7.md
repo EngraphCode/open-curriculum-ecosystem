@@ -54,7 +54,7 @@ Part of [the `graduate` skill](../SKILL.md). Read this at step 7, before any ent
      contradiction between an added passage and a contract the same file or a cited rule
      already stated. Prediction: a graduation pull request draws no such finding;
      falsifier: one on a graduation pull request whose passages were read this way.
-   - **Stable but no natural home** — do not leave it in distilled.md indefinitely. Raise this with the user: the content may justify *creating* a new permanent home (a new doc section, a new ADR, a new governance page). The conversation is the point — stable knowledge without a home is a signal that the documentation structure has a gap.
+   - **Stable, no home found** — a finding: either the substance was classified wrongly, and it is classified again, or its home is missing, and the home is made (`.agent/memory/operational/ephemeral-to-permanent-homing.md`). It does not stay in distilled.md.
    - **Not yet stable** — leave in distilled.md for further validation.
 
    Always graduate useful understanding — fitness pressure on the target doc is handled in step 9 via the three-zone scale, never by deferring graduation. The barrier is "stable and useful enough to place," not "no longer agent-operational." Common destinations:

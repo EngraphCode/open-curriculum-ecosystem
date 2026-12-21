@@ -131,8 +131,8 @@ Each delegate gets one bounded job, and the right role for it:
    computer, where it does; the files and worktree it
    rests on, and the repository, named from the owner's words; what is checked in each file
    before it is committed; its completion and stop criteria; the progress log and the branch it
-   is committed on; and an estimate in tokens summed over every turn, raw and doubled, as a tripwire for a step back,
-   never a stop. Its first instruction is to read and say the job back, and change nothing.
+   is committed on; and an estimate in tokens summed over every turn, raw and doubled, as a
+   tripwire for a step back, never a stop. Its first instruction is to read and say the job back, and change nothing.
 2. **A say-back, checked before the job starts.** The delegate's assumptions are checked before it
    works, not after: you start a premise review of its say-back, a `reviewer` from the `goal`
    perspective given the brief and the owner's words, and your answer, which starts the work,

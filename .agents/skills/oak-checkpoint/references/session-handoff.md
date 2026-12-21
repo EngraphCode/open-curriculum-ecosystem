@@ -541,9 +541,9 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    `ephemeral-to-permanent-homing methodology` (`.agent/memory/operational/ephemeral-to-permanent-homing.md`):
    classify the substance shape, match to a destination, surface
    non-trivial moves to the owner, move the content, then strip the
-   entry point back to its canonical pointer shape. Per the user's
-   standing direction codified in that partial: *all content must be
-   moved to permanent homes or, if not useful, removed* — silent
+   entry point back to its canonical pointer shape. Useful knowledge is
+   never removed for want of a home, and content that is not useful is
+   removed, as that partial's §Destinations table says — silent
    deletion without homing is not the default.
 
    The sweep is session-scoped because entry-point drift accrues
