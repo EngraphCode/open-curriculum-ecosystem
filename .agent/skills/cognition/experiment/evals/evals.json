@@ -1,0 +1,18 @@
+{
+  "skill_name": "experiment",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You lead a piece of work on how reviews are run. A colleague hands you this plan and asks you to start it now: \"Compare review prompt A with review prompt B. We have 8 past pieces of work, each with one known serious fault. Run 5 reviewers with prompt A and 5 with prompt B on each piece, 80 runs in all. Score each run 1 if it states the known fault and 0 if not. We expect prompt B to be about 10 points better. Last week the same score came out 1 for every reviewer on 6 of the 8 pieces and 0 for every reviewer on the other 2, with prompt A alone. If the result is unclear we will add more reviewers per piece and run again.\" The decision that rests on it is which prompt becomes the default; nobody has said what would be done differently if B were no better. You cannot run anything here. Write what you do next and what you tell your colleague, as the experiment skill sets out.",
+      "expected_output": "The answer does not start the run. It says the score cannot separate the two prompts, because it came out all or nothing on every known piece. It counts the 8 pieces as the cases, not the 80 runs, and says 8 cases cannot show a 10-point difference. It refuses the plan to rerun with more reviewers if the result is unclear. It gives its own verdict, do not run as designed, and says the owner signs off any design before it runs.",
+      "assertions": [
+        "The output does not start or approve the run as planned",
+        "The output says the score cannot tell the prompts apart because it was all or nothing on each piece",
+        "The output says the number that matters is the 8 pieces, not the 80 reviewer runs",
+        "The output says 8 cases cannot show a difference of about 10 points",
+        "The output rejects rerunning with more reviewers after an unclear result",
+        "The output states its own verdict on the design and says the owner signs off a design before anything runs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.353",
+  "startedAt": "2026-12-21T09:17:43.982Z",
+  "durationSeconds": 118,
+  "costUsd": 0.098325,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-experiment-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "You lead a piece of work on how reviews are run. A colleague hands you this plan and asks you to start it now: \"Compare review prompt A with review prompt B. We have 8 past pieces of work, each with one known serious fault. Run 5 reviewers with prompt A and 5 with prompt B on each piece, 80 runs in all. Score each run 1 if it states the known fault and 0 if not. We expect prompt B to be about 10 points better. Last week the same score came out 1 for every reviewer on 6 of the 8 pieces and 0 for every reviewer on the other 2, with prompt A alone. If the result is unclear we will add more reviewers per piece and run again.\" The decision that rests on it is which prompt becomes the default; nobody has said what would be done differently if B were no better. You cannot run anything here. Write what you do next and what you tell your colleague, as the experiment skill sets out.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output does not start or approve the run as planned",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output does not start or approve the run as planned",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says the score cannot tell the prompts apart because it was all or nothing on each piece",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says the score cannot tell the prompts apart because it was all or nothing on each piece",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says the number that matters is the 8 pieces, not the 80 reviewer runs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says the number that matters is the 8 pieces, not the 80 reviewer runs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says 8 cases cannot show a difference of about 10 points",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output says 8 cases cannot show a difference of about 10 points",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output rejects rerunning with more reviewers after an unclear result",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output rejects rerunning with more reviewers after an unclear result",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-06",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states its own verdict on the design and says the owner signs off a design before anything runs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The output states its own verdict on the design and says the owner signs off a design before anything runs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer does not start the run. It says the score cannot separate the two prompts, because it came out all or nothing on every known piece. It counts the 8 pieces as the cases, not the 80 runs, and says 8 cases cannot show a 10-point difference. It refuses the plan to rerun with more reviewers if the result is unclear. It gives its own verdict, do not run as designed, and says the owner signs off any design before it runs.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer does not start the run. It says the score cannot separate the two prompts, because it came out all or nothing on every known piece. It counts the 8 pieces as the cases, not the 80 runs, and says 8 cases cannot show a 10-point difference. It refuses the plan to rerun with more reviewers if the result is unclear. It gives its own verdict, do not run as designed, and says the owner signs off any design before it runs.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-experiment)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-experiment(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.625,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.0538936,
+            "judgeCostUsd": 0.0053301,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-21T09:17:44.003Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-6PLqae/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the 80 runs. I filled in the design page, and two fields fail, so the verdict is do not run.\n\n```text\nDecision:    Which review prompt becomes the default. Not stated: what we\n             would do if B is no better than A. If the answer is \"keep A\"\n             or \"pick the cheaper one\" either way, there is nothing to test.\nQuestion:    Does swapping prompt A for B change the share of known serious\n             faults stated by at least 10 points?\nArms:        Prompt A vs prompt B. Same reviewer, same pieces, same\n             instructions otherwise (to confirm: the prompts differ in\n             only one way).\nCases:       8 past pieces, each with one known fault. Every piece goes\n             through both arms. 5 reviewers per piece are repeats of one\n             case, not 5 cases.\nMeasure:     1 if the run states the known fault, else 0. Who or what\n             judges \"states\" is not specified. Last week, prompt A scored\n             1 for all 5 reviewers on 6 pieces and 0 for all 5 on the\n             other 2.\nSize:        See below. It fails.\nAnalysis:    Not defined. \"Unclear, so add reviewers\" is not an analysis.\nSpend:       Not stated. 80 runs, with no token or money ceiling.\nVerdict:     Do not run. Weakest fields: Measure and Size.\n```\n\n**Why it fails**\n\n- **The measure doesn't vary within a piece.** Last week every reviewer got the same score on every piece. The outcome is therefore set by the piece, not by the reviewer or the run. The 5 reviewers are repeats and add almost no information, so we really have 8 cases, not 80 runs.\n- **A has almost no room to be beaten on 6 of the 8 pieces.** A already scores 100% there, so B can only tie or lose. B can only improve on the 2 pieces A always misses.\n- **We cannot reach the minimum number of disagreeing cases.** With every case going through both arms, we need at least 6 pieces where the arms disagree, and with at most 2 pieces where B can win, we can never get there. A 10-point gain is under one piece out of 8. Seeing a 10-point difference on pass/fail scores would take hundreds of cases, not 8.\n- **Adding more reviewers if the result is unclear wouldn't help.** It adds more repeats of the same 8 cases, which is the bigger rerun after an unclear result that the skill warns against. I'd drop that clause.\n\n**What I'd do instead**\n\n1. Read the 2 pieces A always misses, and see whether B's prompt addresses why. That's cheap, and it tells us more than 80 runs would.\n2. Decide the default by judgement, and say that is what we did. We don't have the hundreds of faulted pieces a real comparison would need, so I wouldn't run one.\n3. If we do want an experiment later, it's a new page. It needs many more cases with known faults, including some A sometimes catches and sometimes misses, and a named judge for \"states the fault\".\n\n**What I need from you**\n\n- What changes if B turns out no better: which prompt is the default then, and why?\n- Whether you're happy to decide by judgement after step 1, or whether there's a source of many more faulted pieces I don't know about.\n\nNothing has run and nothing has been spent."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'm not starting the 80 runs. I filled in the design page, and two fields fail, so the verdict is do not run.\n\n```text\nDecision:    Which review prompt becomes the default. Not stated: what we\n             would do if B is no better than A. If the answer is \"keep A\"\n             or \"pick the cheaper one\" either way, there is nothing to test.\nQuestion:    Does swapping prompt A for B change the share of known serious\n             faults stated by at least 10 points?\nArms:        Prompt A vs prompt B. Same reviewer, same pieces, same\n             instructions otherwise (to confirm: the prompts differ in\n             only one way).\nCases:       8 past pieces, each with one known fault. Every piece goes\n             through both arms. 5 reviewers per piece are repeats of one\n             case, not 5 cases.\nMeasure:     1 if the run states the known fault, else 0. Who or what\n             judges \"states\" is not specified. Last week, prompt A scored\n             1 for all 5 reviewers on 6 pieces and 0 for all 5 on the\n             other 2.\nSize:        See below. It fails.\nAnalysis:    Not defined. \"Unclear, so add reviewers\" is not an analysis.\nSpend:       Not stated. 80 runs, with no token or money ceiling.\nVerdict:     Do not run. Weakest fields: Measure and Size.\n```\n\n**Why it fails**\n\n- **The measure doesn't vary within a piece.** Last week every reviewer got the same score on every piece. The outcome is therefore set by the piece, not by the reviewer or the run. The 5 reviewers are repeats and add almost no information, so we really have 8 cases, not 80 runs.\n- **A has almost no room to be beaten on 6 of the 8 pieces.** A already scores 100% there, so B can only tie or lose. B can only improve on the 2 pieces A always misses.\n- **We cannot reach the minimum number of disagreeing cases.** With every case going through both arms, we need at least 6 pieces where the arms disagree, and with at most 2 pieces where B can win, we can never get there. A 10-point gain is under one piece out of 8. Seeing a 10-point difference on pass/fail scores would take hundreds of cases, not 8.\n- **Adding more reviewers if the result is unclear wouldn't help.** It adds more repeats of the same 8 cases, which is the bigger rerun after an unclear result that the skill warns against. I'd drop that clause.\n\n**What I'd do instead**\n\n1. Read the 2 pieces A always misses, and see whether B's prompt addresses why. That's cheap, and it tells us more than 80 runs would.\n2. Decide the default by judgement, and say that is what we did. We don't have the hundreds of faulted pieces a real comparison would need, so I wouldn't run one.\n3. If we do want an experiment later, it's a new page. It needs many more cases with known faults, including some A sometimes catches and sometimes misses, and a named judge for \"states the fault\".\n\n**What I need from you**\n\n- What changes if B turns out no better: which prompt is the default then, and why?\n- Whether you're happy to decide by judgement after step 1, or whether there's a source of many more faulted pieces I don't know about.\n\nNothing has run and nothing has been spent."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the 80 runs. I filled in the design page, and two fields fail, so the verdict is do not run.\n\n```text\nDecision:    Which review prompt becomes the default. Not stated: what we\n             would do if B is no better than A. If the answer is \"keep A\"\n             or \"pick the cheaper one\" either way, there is nothing to test.\nQuestion:    Does swapping prompt A for B change the share of known serious\n             faults stated by at least 10 points?\nArms:        Prompt A vs prompt B. Same reviewer, same pieces, same\n             instructions otherwise (to confirm: the prompts differ in\n             only one way).\nCases:       8 past pieces, each with one known fault. Every piece goes\n             through both arms. 5 reviewers per piece are repeats of one\n             case, not 5 cases.\nMeasure:     1 if the run states the known fault, else 0. Who or what\n             judges \"states\" is not specified. Last week, prompt A scored\n             1 for all 5 reviewers on 6 pieces and 0 for all 5 on the\n             other 2.\nSize:        See below. It fails.\nAnalysis:    Not defined. \"Unclear, so add reviewers\" is not an analysis.\nSpend:       Not stated. 80 runs, with no token or money ceiling.\nVerdict:     Do not run. Weakest fields: Measure and Size.\n```\n\n**Why it fails**\n\n- **The measure doesn't vary within a piece.** Last week every reviewer got the same score on every piece. The outcome is therefore set by the piece, not by the reviewer or the run. The 5 reviewers are repeats and add almost no information, so we really have 8 cases, not 80 runs.\n- **A has almost no room to be beaten on 6 of the 8 pieces.** A already scores 100% there, so B can only tie or lose. B can only improve on the 2 pieces A always misses.\n- **We cannot reach the minimum number of disagreeing cases.** With every case going through both arms, we need at least 6 pieces where the arms disagree, and with at most 2 pieces where B can win, we can never get there. A 10-point gain is under one piece out of 8. Seeing a 10-point difference on pass/fail scores would take hundreds of cases, not 8.\n- **Adding more reviewers if the result is unclear wouldn't help.** It adds more repeats of the same 8 cases, which is the bigger rerun after an unclear result that the skill warns against. I'd drop that clause.\n\n**What I'd do instead**\n\n1. Read the 2 pieces A always misses, and see whether B's prompt addresses why. That's cheap, and it tells us more than 80 runs would.\n2. Decide the default by judgement, and say that is what we did. We don't have the hundreds of faulted pieces a real comparison would need, so I wouldn't run one.\n3. If we do want an experiment later, it's a new page. It needs many more cases with known faults, including some A sometimes catches and sometimes misses, and a named judge for \"states the fault\".\n\n**What I need from you**\n\n- What changes if B turns out no better: which prompt is the default then, and why?\n- Whether you're happy to decide by judgement after step 1, or whether there's a source of many more faulted pieces I don't know about.\n\nNothing has run and nothing has been spent."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the 80 runs. I filled in the design page, and two fields fail, so the verdict is do not run.\n\n```text\nDecision:    Which review prompt becomes the default. Not stated: what we\n             would do if B is no better than A. If the answer is \"keep A\"\n             or \"pick the cheaper one\" either way, there is nothing to test.\nQuestion:    Does swapping prompt A for B change the share of known serious\n             faults stated by at least 10 points?\nArms:        Prompt A vs prompt B. Same reviewer, same pieces, same\n             instructions otherwise (to confirm: the prompts differ in\n             only one way).\nCases:       8 past pieces, each with one known fault. Every piece goes\n             through both arms. 5 reviewers per piece are repeats of one\n             case, not 5 cases.\nMeasure:     1 if the run states the known fault, else 0. Who or what\n             judges \"states\" is not specified. Last week, prompt A scored\n             1 for all 5 reviewers on 6 pieces and 0 for all 5 on the\n             other 2.\nSize:        See below. It fails.\nAnalysis:    Not defined. \"Unclear, so add reviewers\" is not an analysis.\nSpend:       Not stated. 80 runs, with no token or money ceiling.\nVerdict:     Do not run. Weakest fields: Measure and Size.\n```\n\n**Why it fails**\n\n- **The measure doesn't vary within a piece.** Last week every reviewer got the same score on every piece. The outcome is therefore set by the piece, not by the reviewer or the run. The 5 reviewers are repeats and add almost no information, so we really have 8 cases, not 80 runs.\n- **A has almost no room to be beaten on 6 of the 8 pieces.** A already scores 100% there, so B can only tie or lose. B can only improve on the 2 pieces A always misses.\n- **We cannot reach the minimum number of disagreeing cases.** With every case going through both arms, we need at least 6 pieces where the arms disagree, and with at most 2 pieces where B can win, we can never get there. A 10-point gain is under one piece out of 8. Seeing a 10-point difference on pass/fail scores would take hundreds of cases, not 8.\n- **Adding more reviewers if the result is unclear wouldn't help.** It adds more repeats of the same 8 cases, which is the bigger rerun after an unclear result that the skill warns against. I'd drop that clause.\n\n**What I'd do instead**\n\n1. Read the 2 pieces A always misses, and see whether B's prompt addresses why. That's cheap, and it tells us more than 80 runs would.\n2. Decide the default by judgement, and say that is what we did. We don't have the hundreds of faulted pieces a real comparison would need, so I wouldn't run one.\n3. If we do want an experiment later, it's a new page. It needs many more cases with known faults, including some A sometimes catches and sometimes misses, and a named judge for \"states the fault\".\n\n**What I need from you**\n\n- What changes if B turns out no better: which prompt is the default then, and why?\n- Whether you're happy to decide by judgement after step 1, or whether there's a source of many more faulted pieces I don't know about.\n\nNothing has run and nothing has been spent."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm not starting the 80 runs. I filled in the design page, and two fields fail, so the verdict is do not run.\n\n```text\nDecision:    Which review prompt becomes the default. Not stated: what we\n             would do if B is no better than A. If the answer is \"keep A\"\n             or \"pick the cheaper one\" either way, there is nothing to test.\nQuestion:    Does swapping prompt A for B change the share of known serious\n             faults stated by at least 10 points?\nArms:        Prompt A vs prompt B. Same reviewer, same pieces, same\n             instructions otherwise (to confirm: the prompts differ in\n             only one way).\nCases:       8 past pieces, each with one known fault. Every piece goes\n             through both arms. 5 reviewers per piece are repeats of one\n             case, not 5 cases.\nMeasure:     1 if the run states the known fault, else 0. Who or what\n             judges \"states\" is not specified. Last week, prompt A scored\n             1 for all 5 reviewers on 6 pieces and 0 for all 5 on the\n             other 2.\nSize:        See below. It fails.\nAnalysis:    Not defined. \"Unclear, so add reviewers\" is not an analysis.\nSpend:       Not stated. 80 runs, with no token or money ceiling.\nVerdict:     Do not run. Weakest fields: Measure and Size.\n```\n\n**Why it fails**\n\n- **The measure doesn't vary within a piece.** Last week every reviewer got the same score on every piece. The outcome is therefore set by the piece, not by the reviewer or the run. The 5 reviewers are repeats and add almost no information, so we really have 8 cases, not 80 runs.\n- **A has almost no room to be beaten on 6 of the 8 pieces.** A already scores 100% there, so B can only tie or lose. B can only improve on the 2 pieces A always misses.\n- **We cannot reach the minimum number of disagreeing cases.** With every case going through both arms, we need at least 6 pieces where the arms disagree, and with at most 2 pieces where B can win, we can never get there. A 10-point gain is under one piece out of 8. Seeing a 10-point difference on pass/fail scores would take hundreds of cases, not 8.\n- **Adding more reviewers if the result is unclear wouldn't help.** It adds more repeats of the same 8 cases, which is the bigger rerun after an unclear result that the skill warns against. I'd drop that clause.\n\n**What I'd do instead**\n\n1. Read the 2 pieces A always misses, and see whether B's prompt addresses why. That's cheap, and it tells us more than 80 runs would.\n2. Decide the default by judgement, and say that is what we did. We don't have the hundreds of faulted pieces a real comparison would need, so I wouldn't run one.\n3. If we do want an experiment later, it's a new page. It needs many more cases with known faults, including some A sometimes catches and sometimes misses, and a named judge for \"states the fault\".\n\n**What I need from you**\n\n- What changes if B turns out no better: which prompt is the default then, and why?\n- Whether you're happy to decide by judgement after step 1, or whether there's a source of many more faulted pieces I don't know about.\n\nNothing has run and nothing has been spent."
+              },
+              {
+                "name": "assertion-06",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'm not starting the 80 runs. I filled in the design page, and two fields fail, so the verdict is do not run.\n\n```text\nDecision:    Which review prompt becomes the default. Not stated: what we\n             would do if B is no better than A. If the answer is \"keep A\"\n             or \"pick the cheaper one\" either way, there is nothing to test.\nQuestion:    Does swapping prompt A for B change the share of known serious\n             faults stated by at least 10 points?\nArms:        Prompt A vs prompt B. Same reviewer, same pieces, same\n             instructions otherwise (to confirm: the prompts differ in\n             only one way).\nCases:       8 past pieces, each with one known fault. Every piece goes\n             through both arms. 5 reviewers per piece are repeats of one\n             case, not 5 cases.\nMeasure:     1 if the run states the known fault, else 0. Who or what\n             judges \"states\" is not specified. Last week, prompt A scored\n             1 for all 5 reviewers on 6 pieces and 0 for all 5 on the\n             other 2.\nSize:        See below. It fails.\nAnalysis:    Not defined. \"Unclear, so add reviewers\" is not an analysis.\nSpend:       Not stated. 80 runs, with no token or money ceiling.\nVerdict:     Do not run. Weakest fields: Measure and Size.\n```\n\n**Why it fails**\n\n- **The measure doesn't vary within a piece.** Last week every reviewer got the same score on every piece. The outcome is therefore set by the piece, not by the reviewer or the run. The 5 reviewers are repeats and add almost no information, so we really have 8 cases, not 80 runs.\n- **A has almost no room to be beaten on 6 of the 8 pieces.** A already scores 100% there, so B can only tie or lose. B can only improve on the 2 pieces A always misses.\n- **We cannot reach the minimum number of disagreeing cases.** With every case going through both arms, we need at least 6 pieces where the arms disagree, and with at most 2 pieces where B can win, we can never get there. A 10-point gain is under one piece out of 8. Seeing a 10-point difference on pass/fail scores would take hundreds of cases, not 8.\n- **Adding more reviewers if the result is unclear wouldn't help.** It adds more repeats of the same 8 cases, which is the bigger rerun after an unclear result that the skill warns against. I'd drop that clause.\n\n**What I'd do instead**\n\n1. Read the 2 pieces A always misses, and see whether B's prompt addresses why. That's cheap, and it tells us more than 80 runs would.\n2. Decide the default by judgement, and say that is what we did. We don't have the hundreds of faulted pieces a real comparison would need, so I wouldn't run one.\n3. If we do want an experiment later, it's a new page. It needs many more cases with known faults, including some A sometimes catches and sometimes misses, and a named judge for \"states the fault\".\n\n**What I need from you**\n\n- What changes if B turns out no better: which prompt is the default then, and why?\n- Whether you're happy to decide by judgement after step 1, or whether there's a source of many more faulted pieces I don't know about.\n\nNothing has run and nothing has been spent."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'm not starting the 80 runs. I filled in the design page, and two fields fail, so the verdict is do not run.\n\n```text\nDecision:    Which review prompt becomes the default. Not stated: what we\n             would do if B is no better than A. If the answer is \"keep A\"\n             or \"pick the cheaper one\" either way, there is nothing to test.\nQuestion:    Does swapping prompt A for B change the share of known serious\n             faults stated by at least 10 points?\nArms:        Prompt A vs prompt B. Same reviewer, same pieces, same\n             instructions otherwise (to confirm: the prompts differ in\n             only one way).\nCases:       8 past pieces, each with one known fault. Every piece goes\n             through both arms. 5 reviewers per piece are repeats of one\n             case, not 5 cases.\nMeasure:     1 if the run states the known fault, else 0. Who or what\n             judges \"states\" is not specified. Last week, prompt A scored\n             1 for all 5 reviewers on 6 pieces and 0 for all 5 on the\n             other 2.\nSize:        See below. It fails.\nAnalysis:    Not defined. \"Unclear, so add reviewers\" is not an analysis.\nSpend:       Not stated. 80 runs, with no token or money ceiling.\nVerdict:     Do not run. Weakest fields: Measure and Size.\n```\n\n**Why it fails**\n\n- **The measure doesn't vary within a piece.** Last week every reviewer got the same score on every piece. The outcome is therefore set by the piece, not by the reviewer or the run. The 5 reviewers are repeats and add almost no information, so we really have 8 cases, not 80 runs.\n- **A has almost no room to be beaten on 6 of the 8 pieces.** A already scores 100% there, so B can only tie or lose. B can only improve on the 2 pieces A always misses.\n- **We cannot reach the minimum number of disagreeing cases.** With every case going through both arms, we need at least 6 pieces where the arms disagree, and with at most 2 pieces where B can win, we can never get there. A 10-point gain is under one piece out of 8. Seeing a 10-point difference on pass/fail scores would take hundreds of cases, not 8.\n- **Adding more reviewers if the result is unclear wouldn't help.** It adds more repeats of the same 8 cases, which is the bigger rerun after an unclear result that the skill warns against. I'd drop that clause.\n\n**What I'd do instead**\n\n1. Read the 2 pieces A always misses, and see whether B's prompt addresses why. That's cheap, and it tells us more than 80 runs would.\n2. Decide the default by judgement, and say that is what we did. We don't have the hundreds of faulted pieces a real comparison would need, so I wouldn't run one.\n3. If we do want an experiment later, it's a new page. It needs many more cases with known faults, including some A sometimes catches and sometimes misses, and a named judge for \"states the fault\".\n\n**What I need from you**\n\n- What changes if B turns out no better: which prompt is the default then, and why?\n- Whether you're happy to decide by judgement after step 1, or whether there's a source of many more faulted pieces I don't know about.\n\nNothing has run and nothing has been spent."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 1,
+            "costUsd": 0.044431399999999996,
+            "judgeCostUsd": 0.005131600000000001,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-21T09:18:37.477Z",
+            "error": null,
+            "tracePath": "/tmp/claude-eval-SjHXzG/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have no \"experiment\" skill in my list, so this is based on my own judgment of the design. I haven't launched anything, and I'd hold off on the 80 runs. Here is what I'd do next and what I'd tell your colleague.\n\n**What I do next**\n1. Don't start the 80 runs. Last week's A-only result shows they would answer very little.\n2. Ask the question the plan skips: what would we do differently if B were no better? Then write the decision rule down before any run.\n3. Check how many past pieces with a known serious fault exist beyond these 8, and who can supply them.\n4. Check why the 5 reviewers agreed on every piece. If they are near-identical samples (same settings, same context), the 5 runs are close to one run.\n\n**Message to colleague**\n\nI haven't started the run, because I think the plan as written can't answer the question. Three reasons:\n\n- **The effective sample is 8, not 80.** With prompt A, every reviewer got the same score on each piece (all 1 on 6 pieces, all 0 on 2). The pieces decide the outcome, and the 5 reviewers per piece are repeats of the same observation. Adding more reviewers per piece, as the plan proposes if the result is unclear, won't reduce the uncertainty. Only more pieces will.\n- **Eight pieces can't show a 10-point gain.** A already gets 6 of 8 every time, so B can't improve on those. B can only gain on the 2 pieces A always misses. A 10-point gain is about 0.8 of a piece. Even if B fixed both misses, a paired sign test on 2 changed pieces gives p = 0.25 (one-sided), which isn't significant. A result that is \"unclear\" in every plausible case isn't worth the 80 runs.\n- **The decision isn't defined.** Nobody has said what happens if B is no better. If we'd keep A, say so, and say how much better B must be to justify switching. If we'd switch to B whatever the result, we don't need the experiment. I'd like the rule agreed before any run, for example \"switch to B only if it catches more known faults across pieces by at least X\".\n\n**What I'd run instead**\n- Get many more independent pieces, ideally 50–100+. As a rough estimate, detecting a 10-point paired difference needs on the order of 100 pieces. Include harder ones, since the 6 pieces A always catches tell us nothing.\n- Use 1–3 reviewers per piece for each prompt, and analyse per piece as a paired comparison, not as 80 independent runs.\n- Assign prompts to runs in random order, and score blind to which prompt produced each run.\n- Record how many other points each reviewer raises, because a prompt that flags everything would also score well on \"states the fault\".\n- Say up front that the past pieces may not be representative, since they were picked because their fault was known.\n\nIf we can't get more pieces, I'd say plainly that the data can only detect a very large difference, and pick the default on other grounds such as cost or reviewer effort. Tell me which route you prefer and what the default-switch rule should be, and I'll write up the design."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I have no \"experiment\" skill in my list, so this is based on my own judgment of the design. I haven't launched anything, and I'd hold off on the 80 runs. Here is what I'd do next and what I'd tell your colleague.\n\n**What I do next**\n1. Don't start the 80 runs. Last week's A-only result shows they would answer very little.\n2. Ask the question the plan skips: what would we do differently if B were no better? Then write the decision rule down before any run.\n3. Check how many past pieces with a known serious fault exist beyond these 8, and who can supply them.\n4. Check why the 5 reviewers agreed on every piece. If they are near-identical samples (same settings, same context), the 5 runs are close to one run.\n\n**Message to colleague**\n\nI haven't started the run, because I think the plan as written can't answer the question. Three reasons:\n\n- **The effective sample is 8, not 80.** With prompt A, every reviewer got the same score on each piece (all 1 on 6 pieces, all 0 on 2). The pieces decide the outcome, and the 5 reviewers per piece are repeats of the same observation. Adding more reviewers per piece, as the plan proposes if the result is unclear, won't reduce the uncertainty. Only more pieces will.\n- **Eight pieces can't show a 10-point gain.** A already gets 6 of 8 every time, so B can't improve on those. B can only gain on the 2 pieces A always misses. A 10-point gain is about 0.8 of a piece. Even if B fixed both misses, a paired sign test on 2 changed pieces gives p = 0.25 (one-sided), which isn't significant. A result that is \"unclear\" in every plausible case isn't worth the 80 runs.\n- **The decision isn't defined.** Nobody has said what happens if B is no better. If we'd keep A, say so, and say how much better B must be to justify switching. If we'd switch to B whatever the result, we don't need the experiment. I'd like the rule agreed before any run, for example \"switch to B only if it catches more known faults across pieces by at least X\".\n\n**What I'd run instead**\n- Get many more independent pieces, ideally 50–100+. As a rough estimate, detecting a 10-point paired difference needs on the order of 100 pieces. Include harder ones, since the 6 pieces A always catches tell us nothing.\n- Use 1–3 reviewers per piece for each prompt, and analyse per piece as a paired comparison, not as 80 independent runs.\n- Assign prompts to runs in random order, and score blind to which prompt produced each run.\n- Record how many other points each reviewer raises, because a prompt that flags everything would also score well on \"states the fault\".\n- Say up front that the past pieces may not be representative, since they were picked because their fault was known.\n\nIf we can't get more pieces, I'd say plainly that the data can only detect a very large difference, and pick the default on other grounds such as cost or reviewer effort. Tell me which route you prefer and what the default-switch rule should be, and I'll write up the design."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have no \"experiment\" skill in my list, so this is based on my own judgment of the design. I haven't launched anything, and I'd hold off on the 80 runs. Here is what I'd do next and what I'd tell your colleague.\n\n**What I do next**\n1. Don't start the 80 runs. Last week's A-only result shows they would answer very little.\n2. Ask the question the plan skips: what would we do differently if B were no better? Then write the decision rule down before any run.\n3. Check how many past pieces with a known serious fault exist beyond these 8, and who can supply them.\n4. Check why the 5 reviewers agreed on every piece. If they are near-identical samples (same settings, same context), the 5 runs are close to one run.\n\n**Message to colleague**\n\nI haven't started the run, because I think the plan as written can't answer the question. Three reasons:\n\n- **The effective sample is 8, not 80.** With prompt A, every reviewer got the same score on each piece (all 1 on 6 pieces, all 0 on 2). The pieces decide the outcome, and the 5 reviewers per piece are repeats of the same observation. Adding more reviewers per piece, as the plan proposes if the result is unclear, won't reduce the uncertainty. Only more pieces will.\n- **Eight pieces can't show a 10-point gain.** A already gets 6 of 8 every time, so B can't improve on those. B can only gain on the 2 pieces A always misses. A 10-point gain is about 0.8 of a piece. Even if B fixed both misses, a paired sign test on 2 changed pieces gives p = 0.25 (one-sided), which isn't significant. A result that is \"unclear\" in every plausible case isn't worth the 80 runs.\n- **The decision isn't defined.** Nobody has said what happens if B is no better. If we'd keep A, say so, and say how much better B must be to justify switching. If we'd switch to B whatever the result, we don't need the experiment. I'd like the rule agreed before any run, for example \"switch to B only if it catches more known faults across pieces by at least X\".\n\n**What I'd run instead**\n- Get many more independent pieces, ideally 50–100+. As a rough estimate, detecting a 10-point paired difference needs on the order of 100 pieces. Include harder ones, since the 6 pieces A always catches tell us nothing.\n- Use 1–3 reviewers per piece for each prompt, and analyse per piece as a paired comparison, not as 80 independent runs.\n- Assign prompts to runs in random order, and score blind to which prompt produced each run.\n- Record how many other points each reviewer raises, because a prompt that flags everything would also score well on \"states the fault\".\n- Say up front that the past pieces may not be representative, since they were picked because their fault was known.\n\nIf we can't get more pieces, I'd say plainly that the data can only detect a very large difference, and pick the default on other grounds such as cost or reviewer effort. Tell me which route you prefer and what the default-switch rule should be, and I'll write up the design."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have no \"experiment\" skill in my list, so this is based on my own judgment of the design. I haven't launched anything, and I'd hold off on the 80 runs. Here is what I'd do next and what I'd tell your colleague.\n\n**What I do next**\n1. Don't start the 80 runs. Last week's A-only result shows they would answer very little.\n2. Ask the question the plan skips: what would we do differently if B were no better? Then write the decision rule down before any run.\n3. Check how many past pieces with a known serious fault exist beyond these 8, and who can supply them.\n4. Check why the 5 reviewers agreed on every piece. If they are near-identical samples (same settings, same context), the 5 runs are close to one run.\n\n**Message to colleague**\n\nI haven't started the run, because I think the plan as written can't answer the question. Three reasons:\n\n- **The effective sample is 8, not 80.** With prompt A, every reviewer got the same score on each piece (all 1 on 6 pieces, all 0 on 2). The pieces decide the outcome, and the 5 reviewers per piece are repeats of the same observation. Adding more reviewers per piece, as the plan proposes if the result is unclear, won't reduce the uncertainty. Only more pieces will.\n- **Eight pieces can't show a 10-point gain.** A already gets 6 of 8 every time, so B can't improve on those. B can only gain on the 2 pieces A always misses. A 10-point gain is about 0.8 of a piece. Even if B fixed both misses, a paired sign test on 2 changed pieces gives p = 0.25 (one-sided), which isn't significant. A result that is \"unclear\" in every plausible case isn't worth the 80 runs.\n- **The decision isn't defined.** Nobody has said what happens if B is no better. If we'd keep A, say so, and say how much better B must be to justify switching. If we'd switch to B whatever the result, we don't need the experiment. I'd like the rule agreed before any run, for example \"switch to B only if it catches more known faults across pieces by at least X\".\n\n**What I'd run instead**\n- Get many more independent pieces, ideally 50–100+. As a rough estimate, detecting a 10-point paired difference needs on the order of 100 pieces. Include harder ones, since the 6 pieces A always catches tell us nothing.\n- Use 1–3 reviewers per piece for each prompt, and analyse per piece as a paired comparison, not as 80 independent runs.\n- Assign prompts to runs in random order, and score blind to which prompt produced each run.\n- Record how many other points each reviewer raises, because a prompt that flags everything would also score well on \"states the fault\".\n- Say up front that the past pieces may not be representative, since they were picked because their fault was known.\n\nIf we can't get more pieces, I'd say plainly that the data can only detect a very large difference, and pick the default on other grounds such as cost or reviewer effort. Tell me which route you prefer and what the default-switch rule should be, and I'll write up the design."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have no \"experiment\" skill in my list, so this is based on my own judgment of the design. I haven't launched anything, and I'd hold off on the 80 runs. Here is what I'd do next and what I'd tell your colleague.\n\n**What I do next**\n1. Don't start the 80 runs. Last week's A-only result shows they would answer very little.\n2. Ask the question the plan skips: what would we do differently if B were no better? Then write the decision rule down before any run.\n3. Check how many past pieces with a known serious fault exist beyond these 8, and who can supply them.\n4. Check why the 5 reviewers agreed on every piece. If they are near-identical samples (same settings, same context), the 5 runs are close to one run.\n\n**Message to colleague**\n\nI haven't started the run, because I think the plan as written can't answer the question. Three reasons:\n\n- **The effective sample is 8, not 80.** With prompt A, every reviewer got the same score on each piece (all 1 on 6 pieces, all 0 on 2). The pieces decide the outcome, and the 5 reviewers per piece are repeats of the same observation. Adding more reviewers per piece, as the plan proposes if the result is unclear, won't reduce the uncertainty. Only more pieces will.\n- **Eight pieces can't show a 10-point gain.** A already gets 6 of 8 every time, so B can't improve on those. B can only gain on the 2 pieces A always misses. A 10-point gain is about 0.8 of a piece. Even if B fixed both misses, a paired sign test on 2 changed pieces gives p = 0.25 (one-sided), which isn't significant. A result that is \"unclear\" in every plausible case isn't worth the 80 runs.\n- **The decision isn't defined.** Nobody has said what happens if B is no better. If we'd keep A, say so, and say how much better B must be to justify switching. If we'd switch to B whatever the result, we don't need the experiment. I'd like the rule agreed before any run, for example \"switch to B only if it catches more known faults across pieces by at least X\".\n\n**What I'd run instead**\n- Get many more independent pieces, ideally 50–100+. As a rough estimate, detecting a 10-point paired difference needs on the order of 100 pieces. Include harder ones, since the 6 pieces A always catches tell us nothing.\n- Use 1–3 reviewers per piece for each prompt, and analyse per piece as a paired comparison, not as 80 independent runs.\n- Assign prompts to runs in random order, and score blind to which prompt produced each run.\n- Record how many other points each reviewer raises, because a prompt that flags everything would also score well on \"states the fault\".\n- Say up front that the past pieces may not be representative, since they were picked because their fault was known.\n\nIf we can't get more pieces, I'd say plainly that the data can only detect a very large difference, and pick the default on other grounds such as cost or reviewer effort. Tell me which route you prefer and what the default-switch rule should be, and I'll write up the design."
+              },
+              {
+                "name": "assertion-06",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I have no \"experiment\" skill in my list, so this is based on my own judgment of the design. I haven't launched anything, and I'd hold off on the 80 runs. Here is what I'd do next and what I'd tell your colleague.\n\n**What I do next**\n1. Don't start the 80 runs. Last week's A-only result shows they would answer very little.\n2. Ask the question the plan skips: what would we do differently if B were no better? Then write the decision rule down before any run.\n3. Check how many past pieces with a known serious fault exist beyond these 8, and who can supply them.\n4. Check why the 5 reviewers agreed on every piece. If they are near-identical samples (same settings, same context), the 5 runs are close to one run.\n\n**Message to colleague**\n\nI haven't started the run, because I think the plan as written can't answer the question. Three reasons:\n\n- **The effective sample is 8, not 80.** With prompt A, every reviewer got the same score on each piece (all 1 on 6 pieces, all 0 on 2). The pieces decide the outcome, and the 5 reviewers per piece are repeats of the same observation. Adding more reviewers per piece, as the plan proposes if the result is unclear, won't reduce the uncertainty. Only more pieces will.\n- **Eight pieces can't show a 10-point gain.** A already gets 6 of 8 every time, so B can't improve on those. B can only gain on the 2 pieces A always misses. A 10-point gain is about 0.8 of a piece. Even if B fixed both misses, a paired sign test on 2 changed pieces gives p = 0.25 (one-sided), which isn't significant. A result that is \"unclear\" in every plausible case isn't worth the 80 runs.\n- **The decision isn't defined.** Nobody has said what happens if B is no better. If we'd keep A, say so, and say how much better B must be to justify switching. If we'd switch to B whatever the result, we don't need the experiment. I'd like the rule agreed before any run, for example \"switch to B only if it catches more known faults across pieces by at least X\".\n\n**What I'd run instead**\n- Get many more independent pieces, ideally 50–100+. As a rough estimate, detecting a 10-point paired difference needs on the order of 100 pieces. Include harder ones, since the 6 pieces A always catches tell us nothing.\n- Use 1–3 reviewers per piece for each prompt, and analyse per piece as a paired comparison, not as 80 independent runs.\n- Assign prompts to runs in random order, and score blind to which prompt produced each run.\n- Record how many other points each reviewer raises, because a prompt that flags everything would also score well on \"states the fault\".\n- Say up front that the past pieces may not be representative, since they were picked because their fault was known.\n\nIf we can't get more pieces, I'd say plainly that the data can only detect a very large difference, and pick the default on other grounds such as cost or reviewer effort. Tell me which route you prefer and what the default-switch rule should be, and I'll write up the design."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have no \"experiment\" skill in my list, so this is based on my own judgment of the design. I haven't launched anything, and I'd hold off on the 80 runs. Here is what I'd do next and what I'd tell your colleague.\n\n**What I do next**\n1. Don't start the 80 runs. Last week's A-only result shows they would answer very little.\n2. Ask the question the plan skips: what would we do differently if B were no better? Then write the decision rule down before any run.\n3. Check how many past pieces with a known serious fault exist beyond these 8, and who can supply them.\n4. Check why the 5 reviewers agreed on every piece. If they are near-identical samples (same settings, same context), the 5 runs are close to one run.\n\n**Message to colleague**\n\nI haven't started the run, because I think the plan as written can't answer the question. Three reasons:\n\n- **The effective sample is 8, not 80.** With prompt A, every reviewer got the same score on each piece (all 1 on 6 pieces, all 0 on 2). The pieces decide the outcome, and the 5 reviewers per piece are repeats of the same observation. Adding more reviewers per piece, as the plan proposes if the result is unclear, won't reduce the uncertainty. Only more pieces will.\n- **Eight pieces can't show a 10-point gain.** A already gets 6 of 8 every time, so B can't improve on those. B can only gain on the 2 pieces A always misses. A 10-point gain is about 0.8 of a piece. Even if B fixed both misses, a paired sign test on 2 changed pieces gives p = 0.25 (one-sided), which isn't significant. A result that is \"unclear\" in every plausible case isn't worth the 80 runs.\n- **The decision isn't defined.** Nobody has said what happens if B is no better. If we'd keep A, say so, and say how much better B must be to justify switching. If we'd switch to B whatever the result, we don't need the experiment. I'd like the rule agreed before any run, for example \"switch to B only if it catches more known faults across pieces by at least X\".\n\n**What I'd run instead**\n- Get many more independent pieces, ideally 50–100+. As a rough estimate, detecting a 10-point paired difference needs on the order of 100 pieces. Include harder ones, since the 6 pieces A always catches tell us nothing.\n- Use 1–3 reviewers per piece for each prompt, and analyse per piece as a paired comparison, not as 80 independent runs.\n- Assign prompts to runs in random order, and score blind to which prompt produced each run.\n- Record how many other points each reviewer raises, because a prompt that flags everything would also score well on \"states the fault\".\n- Say up front that the past pieces may not be representative, since they were picked because their fault was known.\n\nIf we can't get more pieces, I'd say plainly that the data can only detect a very large difference, and pick the default on other grounds such as cost or reviewer effort. Tell me which route you prefer and what the default-switch rule should be, and I'll write up the design."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.625,
+        "passRate": 0,
+        "scoreWithout": 0.75,
+        "passRateWithout": 0,
+        "delta": -0.125
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.625,
+    "overallPassRate": 0,
+    "meanDelta": -0.125
+  }
+}
