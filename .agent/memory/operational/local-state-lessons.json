@@ -1,0 +1,57 @@
+[
+  {
+    "id": "LSL-0001",
+    "statement": "Raise TypeScript strictness across a monorepo by measurement, not by a blanket switch: measure each candidate flag against every type-check target with `tsc --noEmit --incremental false <flag>`, counting errors; land the shared strict base and every zero-cost flag in one pull request, proven by `tsc --showConfig` on every config and a check that no framework build rewrites its tsconfig; land each costly flag in directory-sized slices of about ten files, then flip it in the base in one small pull request. The slicing works only while `@typescript-eslint/no-unnecessary-condition` is off, so check that first. Fix each error by meaning (`.at(i)` inside an existing guard, `entries()` for index loops, a destructuring default for a first segment), never a blanket `?? ''`.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/memory/operational/threads/paused/estate-coordination.next-session.md:423-437",
+        "observed_at": "2026-09-16T16:22:45+01:00",
+        "quote": "Costly flags go in directory-sized slices of about ten files, then one small pull request flips the flag in the base. That works only while `@typescript-eslint/no-unnecessary-condition` is off, so check that first."
+      }
+    ],
+    "basis": "validated",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0002",
+    "statement": "In ESLint flat config, a later config object that sets a rule with options replaces the options an earlier object gave that rule for the same files; option lists such as `no-restricted-properties` are not merged across layers. A ban added to a shared base list is therefore silently lost on every file where a workspace layer configures the same rule (test files, in this case). Put such a ban in a rule that no later layer configures (here `vitest/warn-todo` in the first strict block), and prove the ban with a lint test against the composed config for each file type, not against the base alone.",
+    "kind": "tool-behaviour",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/memory/operational/repo-continuity.md:331-336 (commit d8a829146)",
+        "observed_at": "2026-09-25T18:14:06+01:00",
+        "quote": "the plugin's `vitest/warn-todo` in the first strict block, since every workspace's `testRules` layer replaces a `no-restricted-properties` list on test files"
+      }
+    ],
+    "basis": "observation",
+    "home_today": { "status": "unhomed" },
+    "destination_class": "oce"
+  },
+  {
+    "id": "LSL-0003",
+    "statement": "When a hash value is defined by an external system (a git blob id is SHA-1 of git's own object header and content), compute it with that system's tool (`git hash-object`) rather than re-implementing it with a hash primitive. Re-implementing it trips the weak-hash scanner rule, and the scanner's usual cure (move to SHA-256) would silently change the value, so neither a suppression mark nor the stock cure is right.",
+    "kind": "pattern",
+    "evidence": [
+      {
+        "checkout": "earlier",
+        "locator": ".agent/state/collaboration/handoffs/bf4957-myrtle-turns-canopy-exchange-lane-handoff-2026-09-26.md:566",
+        "observed_at": "2026-09-29T12:39:33+01:00",
+        "quote": "SonarCloud quality gate plus one high alert on `manifest.ts:19` (`createHash('sha1')` in `gitBlobId`; git blob ids are SHA-1 by definition; cure: won't-fix in Sonar with that reason under the bot identity, or `git hash-object`)."
+      }
+    ],
+    "basis": "observation",
+    "home_today": {
+      "status": "partial",
+      "paths": [
+        "agent-tools/src/skill-evals/manifest.ts",
+        "docs/governance/sonar-disposition-policy.md"
+      ],
+      "gap": "The code now asks `git hash-object` but does not say why; the disposition policy's S4790 entry gives SHA-256 as the cure at every site and has no case for a hash whose value an external system defines."
+    },
+    "destination_class": "oce"
+  }
+]
