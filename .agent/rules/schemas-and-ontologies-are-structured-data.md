@@ -1,6 +1,6 @@
 ---
 classification: core
-description: "Defining a closed vocabulary, a set of entities and relations, or the shape of a record: the definition is a structured data file (a JSON Schema, data such a schema validates, or a machine-readable ontology such as RDF with OWL and SHACL), and prose only explains it and links to it. Never prose. For all work, in every repository the Practice is installed in."
+description: "Defining a closed vocabulary, a set of entities and relations, or the shape of a record: the definition is a structured data file (a JSON Schema, data such a schema validates, or a machine-readable ontology such as RDF with OWL and SHACL), and prose only explains it and links to it. Never prose. For all work, in every repository of a project that works by the Practice, whether the Practice is installed there or read from another."
 ---
 
 # Schemas and Ontologies Are Structured Data

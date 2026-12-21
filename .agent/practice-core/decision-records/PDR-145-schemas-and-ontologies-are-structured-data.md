@@ -39,8 +39,9 @@ ontology, both of which must live in the Practice folders."
 2. **Prose never defines one.** Prose may explain a schema or ontology, and points to the file
    that defines it. A prose list, table or paragraph that is the only statement of a closed
    vocabulary, an entity set or a record shape does not satisfy this record.
-3. **Scope.** Every repository the Practice is installed in, for all work: the Practice's own
-   surfaces and the host's code and records alike.
+3. **Scope.** Every repository of a project that works by the Practice, whether the Practice is
+   installed in that repository or read from another, for all work: the Practice's own surfaces
+   and each repository's code and records alike.
 4. **The named instance.** The role ontology and the events ontology are structured data in the
    Practice's folders, under `.agent/`. The closed list of roles in `.agent/sub-agents/roles.md`
    is the link between them: it is held in the role ontology, and an event that names a role
