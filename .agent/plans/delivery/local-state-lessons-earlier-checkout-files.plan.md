@@ -24,7 +24,7 @@ last_updated: 2026-12-21
 # Local-state lessons: the earlier checkout's files
 
 Rows N3 of §3 and the fleet of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md).
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md). Not among the three steps the owner approved on 2026-12-21: he decides it once those report their measured costs (design §7, Order).
 
 ## Goal
 
@@ -39,7 +39,7 @@ handoff record has a judgement, and every lesson among them is in shard `n3`.
 
 1. The small bodies (state files, archived handoffs, conversations and sidebars, the
    agent-written `reference-local/` files, worktree and `tmp/` prose) read whole first-hand by the
-   `graduate` method.
+   `graduate` method. The assess step tells three kinds apart (design §5, the bar): an applicable lesson (something learned that changes how work is done, statable without the particulars of this repository's situation at a moment), repository state (what was the case at a time) and repository configuration (a setting, a value, a path, a credential's location). State and configuration are not lessons and are not extracted; unlanded work still goes to the unlanded-work node.
 2. The handoff records by the fleet of design §7, each record a unit and a record over 50 KB cut
    on heading boundaries, started by the Coordinator after its pilot and the fleet design review,
    with two readers, recall measure,
@@ -53,7 +53,7 @@ handoff record has a judgement, and every lesson among them is in shard `n3`.
    `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
 2. The handoff stratum's recall is nine in ten or better and its agreement share at or above the
    pilot's mark, or its strong-tier re-read is done. Proof: `repo-safe`, the figures in the node's runs file.
-3. The shard validates, `pnpm check` is green, the privacy second reader's verdict is on the pull
+3. The shard passes the checks the tooling node kept, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)

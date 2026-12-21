@@ -18,7 +18,7 @@ last_updated: 2026-12-21
 # The earlier checkout's unlanded work
 
 Order 1 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), first because losing work is worse than losing a lesson.
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), first because losing work is worse than losing a lesson. Approved by the owner on 2026-12-21 as part of the first of the three approved steps, within their cap of about 2M tokens in all.
 
 ## Goal
 

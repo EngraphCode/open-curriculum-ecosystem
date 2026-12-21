@@ -2,7 +2,7 @@
 id: local-state-lessons-integration
 node_type: delivery
 name: "Local-state lessons: integration and removal"
-overview: "Sketch for the separate integration process: home or reject every lesson in the shards, then delete the shards, schema, validator and gate entry."
+overview: "Sketch for the separate integration process: home or reject every lesson in the shards, then delete the shards and whatever tooling was kept for them."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -45,17 +45,17 @@ OCE, or rejected with its reason, and the files and their gate are gone.
 
 The integration process merges lessons met in more than one shard, then for each lesson either
 writes its home and removes it in the same pull request, or removes it as rejected in a pull
-request whose description gives the reason. The validator refuses an empty shard, so the pull
-request that empties the last shard deletes the folder, the schema, the validator, the append
-script, the runs folder and the `repo-validators:check` entry.
+request whose description gives the reason. An emptied shard is deleted, and the pull request
+that empties the last shard deletes the folder and whatever tooling the tooling node kept (design
+§4).
 
 ## Acceptance criteria (each with a proof — required)
 
-1. No file remains under `.agent/memory/operational/local-state-lessons/`,
-   `agent-tools/src/validators/local-state-lessons/` (the schema, the validator and the append
-   script) or `.agent/reports/agentic-engineering/local-state-lessons-runs/`, and no
-   `validate-local-state-lessons` entry remains in `repo-validators:check`. Proof: `repo-safe`, the tree at the last pull
-   request's merge.
+1. No file remains under `.agent/memory/operational/local-state-lessons/`, and nothing remains of
+   the tooling the tooling node kept (among the candidates: `agent-tools/src/validators/local-state-lessons/`,
+   `.agent/reports/agentic-engineering/local-state-lessons-runs/` and a
+   `validate-local-state-lessons` entry in `repo-validators:check`). Proof: `repo-safe`, the tree
+   at the last pull request's merge.
 
 ## Out of scope
 

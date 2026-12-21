@@ -18,11 +18,11 @@ last_updated: 2026-12-21
 # Local-state lessons: the corpus-analysis reader variant
 
 Order 1 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); the instrument of its §7 ("The existing instrument") and its rules 2 and 3.
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); the instrument of its §7 ("The existing instrument") and its rules 2 and 3. Approved by the owner on 2026-12-21 as part of the second of the three approved steps, within their cap of about 2M tokens in all.
 
 ## Goal
 
-The map stage can run as the fleets' reader: the graduate bar for a lesson, the definition of
+The map stage can run as the fleets' reader: the bar for a lesson of design §5 with its three kinds (repository state and configuration are not lessons), the definition of
 unlanded work, the instruction to flag generously, and the row shape of rule 3, with the join
 checks.
 

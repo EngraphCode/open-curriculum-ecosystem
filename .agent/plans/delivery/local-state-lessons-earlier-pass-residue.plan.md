@@ -23,6 +23,12 @@ Order 2 of §7 of the design,
 [`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md), read before the sample and the fleets, because its result is the fleets'
 calibration set and sizes it.
 
+**What is approved.** The owner approved on 2026-12-21, as the third of three steps capped at about
+2M tokens in all, only a measured read of the earlier passes' unhomed and still-to-write lists,
+which records its tokens per file read. The rest of this node (the inventory of every file, the
+other outputs and residue lists, the re-probe and the calibration set) waits on his decision,
+made once the three approved steps report their measured costs.
+
 ## Goal
 
 Every output, unhomed list, still-to-write list, owed list and open register of the earlier
@@ -36,11 +42,18 @@ measured, and the fleets have a calibration set.
 
 ## Mechanism
 
+0. Approved first: the unhomed and still-to-write lists read whole first-hand, by step 2 below,
+   with the tokens of each file recorded, so that the owner prices the rest from measured legs.
 1. Inventory of `comms-analysis-2026-07-31/`, `-09-25/`, `-10-01/` and the 2026-09-06
    consolidation folder: every file classed as input, output or residue list by reading its head;
    74 residue files match by name today (2.2 MB), and the inventory finds the rest.
 2. Outputs (among them the mapper outputs of 2026-10-01) and residue lists read whole first-hand,
-   by the `graduate` method; an earlier verdict is a pointer, re-checked, never inherited.
+   by the `graduate` method; an earlier verdict is a pointer, re-checked, never inherited. The
+   assess step tells three kinds apart (design §5, the bar): an applicable lesson (something
+   learned that changes how work is done, statable without the particulars of this repository's
+   situation at a moment), repository state (what was the case at a time) and repository
+   configuration (a setting, a value, a path, a credential's location). State and configuration
+   are not lessons and are not extracted; unlanded work still goes to the unlanded-work node.
 3. A seeded sample of 30 earlier "homed" verdicts re-probed, beside the measured error already
    recorded (about one in ten).
 4. The calibration set: every comms event and handoff record an earlier first-hand read or this
@@ -51,13 +64,14 @@ measured, and the fleets have a calibration set.
 
 1. The coverage script finds every inventoried file with a class and, for outputs and residue
    lists, a verdict per item. Proof: `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
-2. The shard validates, `pnpm check` is green, the privacy second reader's verdict is on the pull
+2. The shard passes the checks the tooling node kept, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)
 
-- One pull request, prose-class, round budget 2. 11.9M tokens, tripwire 23.8M, reset from its first
-  measured unit; the lead steps back at the estimate.
+- The approved read: within the cap of the three approved steps, about 2M tokens in all.
+- The whole node: one pull request, prose-class, round budget 2. 11.9M tokens, tripwire 23.8M,
+  reset from the approved read's measured legs; the lead steps back at the estimate.
 
 ## Out of scope
 
