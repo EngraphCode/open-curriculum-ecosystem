@@ -125,10 +125,10 @@ from it.
   source. **Render invariant:** every live source event appears in the render
   (the completeness check is mechanical — no concept-understanding — and is the
   loss-detector PDR-049's skill lacked).
-- **Rotation = the comms-event class-tiered archive-move.** Fitness/size handled by archive-moving old
-  events (process-then-archive; the archive's bound is PDR-094's), not by trimming a file. This
+- **Rotation = the comms-event class-tiered rotation.** Fitness/size handled by rotating old
+  events (process, then delete what is spent, per PDR-094), not by trimming a file. This
   **dissolves the recurring fitness-vs-preservation tension** in the field notes: the
-  render shows the live set; rotation moves events out of it without loss.
+  render shows the live set; rotation moves events out of it without losing knowledge.
 - **Curation = render-time, off critical path.** Duplicate-lesson detection and
   distillation (PDR-014 capture→distil→graduate) become curation passes that add
   edges, not destructive merges. Graduation = an edge to a permanent home.

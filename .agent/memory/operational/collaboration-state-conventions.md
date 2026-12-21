@@ -143,14 +143,12 @@ The canonical communication-event directory is
 `.agent/state/collaboration/comms/`. Merges reconcile any legacy-era event
 fragments as `exclusive-create-fragments`.
 
-Comms-event rotation is the class-tiered, extraction-gated archive pass
-(PDR-094 v4, owner-worded 2026-07-26: full extraction first; the archive
-then ENABLES future mining and is never a hedge — it lowers no extraction
-bar). Events past their class window AND covered by a recorded pass-level
-absorption watermark archive-move to `comms-archive/` behind the
-provenance check; nothing in-window moves; no per-event ledger; the
-archive carries no curation obligation — see `graduate` step 3a
-for the operative gates.
+Comms-event rotation is the class-tiered, extraction-gated pass of PDR-094:
+events past their class window AND covered by a recorded pass-level absorption
+watermark leave the live stream behind the provenance check, deleted once their
+knowledge is extracted and archive-moved to `comms-archive/` otherwise; nothing
+in-window moves; no per-event ledger. ADR-199 §"Retention of local state
+events" is the rule, and `graduate` step 3a holds the operative gates.
 
 **Design constraint — every shared memory/state surface assumes
 parallel-session reality.** Surfaces are versioned, append/merge-tolerant,

@@ -1,14 +1,15 @@
-# Graduate: step 3a, the gates on moving comms events to the archive
+# Graduate: step 3a, the gates on rotating comms events
 
-Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 3a, before any comms event is moved to the archive, and before a declared watermark is trusted.
+Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 3a, before any comms event is deleted or moved to the archive, and before a declared watermark is trusted.
 
-3a. **Comms-event rotation is a class-tiered, extraction-gated archive
-    pass** (PDR-094 v4, owner-worded 2026-07-26: full extraction first —
-    the archive then exists to ENABLE future mining, never as a hedge;
-    ADR-199 carries the host phenotype). Retention lives in the durable
-    homes the extraction wrote; the raw source then archive-moves to
-    `comms-archive/` as obligation-free mining substrate. **The archive
-    changes nothing about the extraction bar** — it licenses no "later"
+3a. **Comms-event rotation is a class-tiered, extraction-gated pass**
+    (PDR-094; ADR-199 §"Retention of local state events" is the rule).
+    Retention lives in the durable homes the extraction wrote. An event
+    whose knowledge has been extracted is deleted; a lesson can span a
+    set of events, so judge which are spent and keep any event whose set
+    may still hold one. An event nothing was extracted from archive-moves
+    to `comms-archive/`. **The archive changes nothing about the
+    extraction bar** — it licenses no "later"
     and no thinner sweep; a pass leaning on the archive's safety to lower
     extraction quality has failed the gate. Movement is gated three ways
     and these gates are non-negotiable:
@@ -53,8 +54,8 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 3a, bef
     see benign ENOENT on mid-batch files; the notice classifies it). The
     archive is NOT a buffer: it appears in no drain inventory and is never
     owed curation — mining it is a deliberate research act (PDR-122
-    pipelines). An archived event is deleted only as ADR-199 §"Archive
-    retention" says. `shared-comms-log.md` is a generated recent-view artefact
+    pipelines). An archived event is deleted only as ADR-199 §"Retention
+    of local state events" says. `shared-comms-log.md` is a generated recent-view artefact
     (regenerate when comms-state writes make it necessary), untracked —
     provenance attaches to the events' quotes/digest, never to the rendered
     log. The `comms-archive-move` harness needs only its per-event ledger

@@ -4,8 +4,8 @@ pdr_kind: governance
 
 # PDR-094: Coordination-Event Rotation Is Class-Tiered and Extraction-Gated
 
-**Status**: Accepted (v3+v4 core correction by owner word, 2026-07-26,
-formulation owner-ratified — see §Revision history; the filename preserves
+**Status**: Accepted (core restated by owner word, 2026-12-21: extracted
+events are deleted, the rest archive within a bound — see §Revision history; the filename preserves
 the v1 title for citation stability)
 **Created**: 2026-06-13
 **Last updated**: 2026-12-21
@@ -66,23 +66,26 @@ for an unmeasured health problem encodes a hypothesis as a mechanism.
 
 ## Decision
 
-Coordination-event **rotation is class-tiered, age-triggered, and
-extraction-gated: retention lives in the KNOWLEDGE; the raw source then
-archives as a mining substrate, never as a hedge.** Owner policy, stated
-2026-07-26 (both halves verbatim-substance, same day): *"once the
-knowledge is retained, we are DONE, we don't need the source any more"* —
-and — *"I am happy for events to be archived, in order to ENABLE future
-mining, but not as a mechanism for hedging: we do the full extraction,
-then we archive in case a future technology or additional resource
-changes things materially. We never treat it as a safety mechanism to
-enable 'I will do it later', or 'it's okay to [skimp on] this because
-it's safe'."* The extraction bar is therefore identical whether or not
-an archive exists; the archive carries **no curation obligation, no
-deferral licence, and no safety-net status** — it is cheap optionality
-for future re-mining, nothing more. Rotation runs as a deterministic
-curator-lane pass on the consolidation / session-close cadence — not as
-an autonomous daemon, and not behind per-pass owner approval once the
-contract is ratified.
+Local state event **rotation is class-tiered, age-triggered and
+extraction-gated, and retention lives in the KNOWLEDGE.** A local state
+event (a coordination event is one kind) leaves the active stream by one
+of two routes:
+
+- **Knowledge extracted: deleted.** Once an event's knowledge has been
+  extracted into durable homes, the event is deleted, whatever its age.
+  The homes are the retention; the source is spent. A lesson can sit
+  across a set of events rather than in one, so the agent deciding judges
+  which events are spent and when, and does not delete an event while a
+  set it belongs to may still hold something unextracted.
+- **Knowledge not extracted: archived.** An event that leaves the active
+  stream with nothing extracted from it is archived by default, and the
+  archive is bounded (Invariant 2).
+
+The extraction bar is identical whichever route an event takes; the
+archive carries **no curation obligation, no deferral licence, and no
+safety-net status**. Rotation runs as a deterministic curator-lane pass on
+the consolidation / session-close cadence — not as an autonomous daemon,
+and not behind per-pass owner approval once the contract is ratified.
 
 ### Invariant 1 — No unprocessed signal is removed
 
@@ -92,18 +95,17 @@ absorption gate"). This restates and operationalises
 [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md)
 Invariant 3 for the rotation step.
 
-### Invariant 2 — Extract fully first; then archive as substrate, never as hedge
+### Invariant 2 — Extracted events are deleted; the rest archive, within a bound
 
 Once an event is covered by the operative gate (recorded absorption
-watermark + class window; body-read safeguard satisfied), the source
-archive-moves out of the live stream into the off-drain-path archive. The
-**retention is the knowledge in its durable homes**; the archive exists
-only to ENABLE future mining (a future technology or additional resource
-may extract more from raw text than today's pass could). Three teeth keep
-that honest:
+watermark + class window; body-read safeguard satisfied), it leaves the
+live stream: deleted if its knowledge has been extracted, judged across
+any set it belongs to; archive-moved into the off-drain-path archive if
+nothing was extracted from it. The **retention is the knowledge in its
+durable homes**. Three teeth keep that honest:
 
 - **The anti-hedge clause.** The archive changes NOTHING about the
-  extraction bar. An event may not move with its extraction deferred,
+  extraction bar. An event may not be archived with its extraction deferred,
   thinned, or promised — "it's in the archive" licenses no 'later' and no
   half-done sweep. A pass that leans on the archive's existence to lower
   its own extraction quality has failed the gate, however safe the bytes.
@@ -118,7 +120,7 @@ that honest:
   not a standing duty.
 
 **The archive is bounded by age, behind a size threshold.** Archiving is
-the default end of an extracted event. Deletion from the archive starts
+the default end of an event nothing was extracted from. Deletion from the archive starts
 only once the archive holds more events than a host-set threshold; it then
 removes the oldest events first, and never an event younger than a
 host-set age floor. Below the threshold nothing is deleted, whatever its
@@ -126,7 +128,7 @@ age. The host phenotype names the threshold and the floor.
 
 Nothing in-window moves (the live stream is the working coordination
 surface regardless of absorption state). This invariant governs knowledge
-SOURCES post-extraction only — it neither touches nor weakens the host's
+SOURCES leaving the live stream only — it neither touches nor weakens the host's
 protections for in-flight WORK (working trees, drafts, uncommitted
 changes). §Rationale names both structural generators this clause pins
 down: loss-aversion hoarding (v1–v2's drift into deletion-grade ceremony)
@@ -151,9 +153,8 @@ Three composing parts, in preference order:
    discipline from prose-only to enforced exactly where it is hardest to trust.
 
 Identity provenance for *cited* events is preserved by the same two surfaces.
-The archive is bounded (Invariant 2), so an uncited event's bytes are gone once
-the archive's age-based deletion reaches it — which is why the pre-move
-provenance check is load-bearing, not advisory. (Where a stream's structured reply/threading
+An uncited event's bytes are gone once it is deleted, as spent or by the
+archive's bound (Invariant 2) — which is why the pre-rotation provenance check is load-bearing, not advisory. (Where a stream's structured reply/threading
 fields are unused, there are no chains to preserve — provenance reduces to
 cited event ids and identity.)
 
@@ -219,8 +220,8 @@ absorption watermark.** The record is **pass-level, never per-event**: a
 consolidation/curation pass that has swept the stream records "absorbed
 through time T" in its own pass record (exactly the shape the host's
 capture-buffer rotations already use), and events with `created_at ≤ T`
-that are also past their class window are thereby covered and
-archive-move. A per-event disposition ledger is retired as of v3 — it is
+that are also past their class window are thereby covered and leave the
+stream by the routes of Invariant 2. A per-event disposition ledger is retired as of v3 — it is
 accounting the estate's consolidation-record doctrine forbids elsewhere,
 its only observed reader was the machinery that wrote it, and it is the
 mechanism that once manufactured a "cannot move" state over a loss-free
@@ -228,8 +229,9 @@ operation. Quarantined events are the one per-item exception: a
 quarantine is named individually and holds its event live until resolved.
 [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md)'s
 bin-signal indicates when a class has accumulated enough to warrant an
-absorption pass; this PDR adds the archive step after the watermark
-covers it. PDR-080 absorbs; this PDR archives the extracted.
+absorption pass; this PDR adds the rotation step after the watermark
+covers it. PDR-080 absorbs; this PDR deletes the extracted and archives
+the rest.
 
 **Bulk-classification safeguard.** Routine classification (b) and quarantine (c)
 may be applied to a candidate set in bulk, but **title or genre alone is never
@@ -262,8 +264,8 @@ recommendation, not a mandate.
   its store was a monument to loss-aversion asymmetry (agents bear no cost
   for hoarding and fear blame for deleting, so every locally-cautious call
   ratcheted toward lossless — against standing owner policy). The shape
-  that stands is archive by default, with deletion confined to the
-  archive's bound (Invariant 2).
+  that stands is gated deletion of extracted events, and a bounded archive
+  for the rest (Invariant 2).
 - **Size-triggered rotation.** Rejected as a *primary* trigger unless the size →
   health link is measured: a size trigger encodes an unproven hypothesis as a
   mechanism (the failure mode Invariant 4's honesty clause guards). The
@@ -280,10 +282,10 @@ recommendation, not a mandate.
   existing cadence (PDR-081) is deterministic, owner-or-agent-initiated, and adds
   no new coordination surface.
 
-### Why archive-move is the structural cure, not a behaviour campaign
+### Why the gates are the structural cure, not a behaviour campaign
 
-Invariants 2 and 3 are satisfied by *mechanism* (the move retains bytes; the
-provenance check refuses unsafe moves) rather than by asking agents to be
+Invariants 2 and 3 are satisfied by *mechanism* (the watermark gates every
+rotation; the provenance check refuses unsafe ones) rather than by asking agents to be
 careful. This is the stated-principles-require-structural-enforcement discipline
 applied to rotation: the gate enforces what prose alone would not.
 
@@ -291,8 +293,9 @@ applied to rotation: the gate enforces what prose alone would not.
 
 - The active stream's lifetime is bounded by age and class, and its substance
   is preserved by **absorption into durable homes** — the knowledge is the
-  retention; extracted sources archive, and the archive is held to its
-  threshold by deleting its oldest events, never one under the age floor.
+  retention; extracted sources are deleted, and the archive of unextracted
+  events is held to its threshold by deleting its oldest, never one under
+  the age floor.
 - Permanent-record citations remain verifiable from a clean checkout via inline
   excerpts or the tracked digest, enforced by the pre-rotation check.
 - The largest, lowest-value class is reducible immediately (once its aggregate is
@@ -307,7 +310,7 @@ applied to rotation: the gate enforces what prose alone would not.
 
 ## Falsifiability
 
-Four failure modes, one per era of this record's own history, all forbidden:
+Five failure modes, all forbidden:
 
 - **Moving or deleting outside the watermark** — an event leaves the live
   stream with its extraction not covered by a recorded pass (the original
@@ -315,21 +318,25 @@ Four failure modes, one per era of this record's own history, all forbidden:
   a bulk class moves on title genre alone, or a size bound masquerades as
   health-derived without a measurement.
 - **Hedge-archiving** — a pass that defers, thins, or half-does extraction
-  because the archive makes the bytes "safe". The archive is optionality
-  for future mining; it is never a safety mechanism, and it never lowers
-  the extraction bar (owner word, 2026-07-26).
+  because the archive makes the bytes "safe". The archive is never a
+  safety mechanism, and it never lowers the extraction bar.
+- **Hoarding the spent** — keeping an event whose knowledge has been
+  extracted, alone or as part of a set that holds nothing more.
 - **Ceremony that manufactures impossibility** — per-event ledgers,
   disposition-recording machinery, or any gate whose input channel does
   not exist, converting a loss-free move into a standing "cannot" (the
   v1–v2 defect the owner actually objected to).
-- **Correction-momentum destruction** — deleting the mining substrate
-  outside the archive's bound (below its threshold, or under its age floor) to demonstrate alignment with an anti-hoarding correction (the
+- **Correction-momentum destruction** — deleting an unextracted event
+  outside the archive's bound (below its threshold, or under its age floor),
+  or an event from a set that may still hold a lesson, to demonstrate
+  alignment with an anti-hoarding correction (the
   v3 defect, same hour as the correction; agents optimise for the last
   correction, not the policy — the record's own history is the instance).
 
-A host-side mechanism that extracts fully first, archive-moves behind the
-watermark and the enforced provenance check on a class-tiered age trigger,
-keeps the archive obligation-free, and labels its working-set bound
+A host-side mechanism that extracts fully first, deletes what is spent and
+archive-moves the rest behind the watermark and the enforced provenance
+check on a class-tiered age trigger, keeps the archive bounded and
+obligation-free, and labels its working-set bound
 honestly is the success shape.
 
 ## Notes
@@ -396,3 +403,10 @@ latest-revision date.
   under three months old is deleted. Invariant 2 gains the archive bound
   (threshold and age floor named by the host phenotype); Invariant 3 and
   the Consequences now read from the bound archive.
+- **v6 (2026-12-21, same day)** — owner word: once a local state event
+  (a comms event is one) has had any knowledge extracted, it must be
+  deleted; because lessons may sit across a collection of events, an
+  agent judges what to delete and when. The owner confirmed the reading
+  that the archive and its bound hold only events nothing was extracted
+  from. The Decision and Invariant 2 now state the two routes, for local
+  state events as a class.
