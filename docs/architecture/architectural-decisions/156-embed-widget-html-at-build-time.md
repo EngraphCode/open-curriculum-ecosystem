@@ -103,12 +103,14 @@ carries, so an entry that reads a generated or gitignored file from disk at
 runtime throws at boot on the platform although it runs locally, where the
 file exists. Such content is inlined at build time, as a committed constant or
 through a bundler text loader, and is never shipped as a file beside the
-function.
+function. A file that holds a secret or an environment value is never inlined;
+those reach the function through its environment.
 
 The constraint recurred for a second artefact on 2026-07-27: a deploy entry
 read a gitignored generated file from the function's filesystem, the preview
-threw at boot, and the cure was an esbuild text loader that inlines the
+threw at boot, and the cure was a bundler text loader that inlines the
 content at the deploy boundary. Alternative 2 above was set aside for the
-widget because the committed-constant pattern already existed there; at a
-deploy boundary with no such pattern, a text loader is an accepted form of the
-same decision.
+widget as needing a custom bundler plugin, non-standard, harder to debug and
+not consistent with the codegen pattern that existed there; at a deploy
+boundary with no such pattern, a text loader is an accepted form of the same
+decision.

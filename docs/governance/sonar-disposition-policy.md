@@ -492,7 +492,7 @@ length where a fixed-width identifier or an external schema's width is the
 property wanted) for format conversion and cache keys; SHA-256 / SHA-512 /
 HMAC / bcrypt / argon2 as appropriate for any security use.
 
-**A value an external system defines** is the one case SHA-256 does not
+**A value an external system defines** is a case SHA-256 does not
 cure. A git blob id is SHA-1 of git's own object header and content, so
 moving the hash to SHA-256 would silently change the value. Compute such a
 value with the system's own tool (`git hash-object`) and leave the hash
