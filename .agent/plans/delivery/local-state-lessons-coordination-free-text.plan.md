@@ -2,7 +2,7 @@
 id: local-state-lessons-coordination-free-text
 node_type: delivery
 name: "Local-state lessons: the free text of heartbeats, claims and the commit queue"
-overview: "Read every distinct free-text value of heartbeat bodies, claim intents, closure summaries and notes, and commit-queue notes by the fleet, and extract their lessons into shard n4."
+overview: "Read every distinct free-text value of heartbeat bodies, claim intents, closure summaries and notes, and commit-queue notes by the fleet, and extract their lessons into the lessons data file."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -16,7 +16,7 @@ depends_on:
     kind: blocking
   - plan: local-state-lessons-earlier-pass-residue
     kind: blocking
-  - plan: local-state-lessons-reader-variant
+  - plan: local-state-lessons-tooling
     kind: blocking
 last_updated: 2026-12-21
 ---
@@ -30,7 +30,7 @@ The fleet of §7 of the design,
 
 Every distinct value (710 heartbeat bodies, 1,995 claim intents, 1,958 closure summaries, and the
 notes and commit-queue notes, counted on 2026-12-21) has a judgement, and every lesson among them
-is in shard `n4`; every value describing unlanded work is on the unlanded-work node's list.
+is in the lessons data file; every value describing unlanded work is on the unlanded-work node's list.
 
 ## User groups and value
 
@@ -47,10 +47,10 @@ strong-tier judgement of every flag and residue rule; this node's Implementer wr
 ## Acceptance criteria (each with a proof — required)
 
 1. Every value has two reader rows and, where flagged, a strong-tier judgement. Proof:
-   `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
+   `repo-safe`, the coverage table and the script's pass line in the pull request's description (design §7, records of the runs).
 2. Recall per field is nine in ten or better and the agreement share at or above the pilot's
-   mark, or its strong-tier re-read is done. Proof: `repo-safe`, the figures in the node's runs file.
-3. The shard passes the checks the tooling node kept, `pnpm check` is green, the privacy second reader's verdict is on the pull
+   mark, or its strong-tier re-read is done. Proof: `repo-safe`, the figures in the pull request's description.
+3. The data file passes the lessons validator's command in `repo-validators:check`, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)

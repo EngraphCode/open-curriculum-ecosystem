@@ -2,7 +2,7 @@
 id: local-state-lessons-comms-stream
 node_type: delivery
 name: "Local-state lessons: the earlier checkout's comms stream"
-overview: "Read every narrative and directed comms event of the earlier checkout by the fleet, in time-contiguous windows, into shard n5."
+overview: "Read every narrative and directed comms event of the earlier checkout by the fleet, in time-contiguous windows, into the lessons data file."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -16,7 +16,7 @@ depends_on:
     kind: blocking
   - plan: local-state-lessons-earlier-pass-residue
     kind: blocking
-  - plan: local-state-lessons-reader-variant
+  - plan: local-state-lessons-tooling
     kind: blocking
 last_updated: 2026-12-21
 ---
@@ -28,7 +28,7 @@ last_updated: 2026-12-21
 
 ## Goal
 
-Every narrative and directed event of the earlier checkout has a judgement, every lesson among them is in shard `n5`, and recall is measured.
+Every narrative and directed event of the earlier checkout has a judgement, every lesson among them is in the lessons data file, and recall is measured.
 
 ## User groups and value
 
@@ -38,7 +38,8 @@ Every narrative and directed event of the earlier checkout has a judgement, ever
 ## Mechanism
 
 1. Windows of at most 50 KB in time order, reply chains kept together, in two partitions offset
-   by half a window, read by the map stage's reader variant.
+   by half a window, read by medium-tier readers briefed as design §7 says ("The existing
+   instrument").
 2. The fleet, started by the Coordinator after the pilot and the fleet design review, with the
    strong-tier judgement of every flag, the recall measure against the earlier-pass calibration set and
    the sample, and the residue rule; this node's Implementer writes.
@@ -48,8 +49,8 @@ Every narrative and directed event of the earlier checkout has a judgement, ever
 
 1. Every event has two reader rows and, where flagged, a strong-tier judgement; every
    stratum's recall is nine in ten or better and its agreement share at or above the pilot's
-   mark, or its strong-tier re-read is done. Proof: `repo-safe`, the coverage table, the recall and agreement figures and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
-2. The shard passes the checks the tooling node kept, `pnpm check` is green, the privacy second reader's verdict is on the pull
+   mark, or its strong-tier re-read is done. Proof: `repo-safe`, the coverage table, the recall and agreement figures and the script's pass line in the pull request's description (design §7, records of the runs).
+2. The data file passes the lessons validator's command in `repo-validators:check`, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)

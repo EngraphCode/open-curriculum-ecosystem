@@ -1,8 +1,8 @@
 ---
 id: local-state-lessons-tooling
 node_type: delivery
-name: "Local-state lessons: do the files need tooling?"
-overview: "Answer 'do we need tooling here?' for the temporary lessons shards, and build only what a named failure requires."
+name: "Local-state lessons: does the lessons file need tooling?"
+overview: "Answer 'do we need tooling here?' for the temporary lessons file, and build only what the answer requires: one JSON Schema data file, one validator with a unit test, one command."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -15,44 +15,66 @@ depends_on: []
 last_updated: 2026-12-21
 ---
 
-# Local-state lessons: do the files need tooling?
+# Local-state lessons: does the lessons file need tooling?
 
 Order 1 of §7 of the design,
-[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); its §4 is the shape, what must hold and the candidate checks, §6 the screen. Approved by the owner on 2026-12-21 as part of the second of the three approved steps, within their cap of about 2M tokens in all.
+[`local-state-lesson-extraction-design-2026-12-21.md`](../../reports/agentic-engineering/local-state-lesson-extraction-design-2026-12-21.md); its §4 is the shape and what must hold, §6 the screen. Approved by the owner on 2026-12-21 as part of the second of the three approved steps, within their cap of about 2M tokens in all.
 
 ## Goal
 
 The owner, 2026-12-21: "I want the lesson file's tooling to be kept to an absolute minimum, and to
 start with the question "do we need tooling here?"". This node answers that question and builds
-only what a named failure requires.
+only what the answer requires.
 
 ## User groups and value
 
 - The extraction nodes: a write path no heavier than the failures it prevents.
-- The integration process: shards it can trust without the sources.
+- The integration process: a lessons file it can trust without the sources.
+
+## The answer
+
+**Needed**, under `agent-tools/src/validators/local-state-lessons/`:
+
+- One JSON Schema (draft 2020-12) data file, which the validator reads: the schema is structured
+  data (the owner, 2026-12-21: "all schemas and ontologies must be structured data").
+- One validator with a unit test. Its code covers only what JSON Schema cannot express: unique
+  ids; the evidence counts that `basis` requires (`observation` exactly one item, `recurrence` at
+  least two); and two privacy refusals, an email address or a claude.ai address in any string.
+- One short command, wired into `repo-validators:check`, which validates the data file in the
+  gate: the test cache's inputs exclude `.agent/`, so a unit test alone would not run again when
+  the data file changes.
+- One data file, `.agent/memory/operational/local-state-lessons.json`, which the validator refuses
+  when it is empty or absent.
+
+**Not needed**: an append script, shards, runs files, an allowlist of `reference-local/` locators,
+a reader variant. Home paths and secrets are already refused by the `machine-local-paths`
+validator, the secret scan and gitleaks; quotes, times, duplicates and the rest of design §4's
+"What must hold" are the writer's checks while the sources exist, and the privacy reader's.
+
+**Fields.** `id` (`LSL-NNNN`); `statement`; `kind` (`rule`, `pattern`, `practice-decision`,
+`architecture-decision`, `tool-behaviour`, `owner-ruling`); `evidence` (`checkout`, `locator`,
+`observed_at`, and a quote or a paraphrase); `basis` (`observation`, `recurrence`,
+`owner-ruling`, `validated`); `home_today` (`unhomed`, `partial`, `recurred-despite-home`);
+`destination_class` (`practice`, `oce`). State and configuration are not lessons (design §5), so
+no `kind` names a workspace quirk.
+
+**When.** The tooling lands in one pull request with the first lessons. Its build is under way on
+its own branch.
 
 ## Mechanism
 
-1. The default: the lessons are data files in the shape of design §4, checked by what OCE already
-   has (prettier, the `machine-local-paths` validator, the secret scan and gitleaks) and by the
-   writer's and the privacy reader's reading.
-2. Each candidate the design names (a zod schema with its validator, an append script, the
-   write-time recomputing checks, wiring into `repo-validators:check`, the runs files, the program
-   checks of the privacy screen) is kept only with one line saying what goes wrong without it and
-   why an existing check or the writer's and reviewer's reading does not cover it. A candidate
-   without that line is removed from the design and the nodes.
-3. Each check kept is built red-first.
-4. Whatever the answer builds, the lessons files' schema is itself a structured data artefact (the
-   owner, 2026-12-21: "all schemas and ontologies must be structured data"); its form (for example
-   a JSON Schema file read by the validator, rather than a schema that exists only as code) is
-   settled when the Coordinator gives the tooling its go.
+1. The schema data file, the validator and its unit test, red-first.
+2. The command, wired into `repo-validators:check`.
+3. The data file with the first lessons, in the same pull request.
 
 ## Acceptance criteria (each with a proof — required)
 
-1. This node states, for each candidate, kept with its line or removed, and the design and nodes
-   match. Proof: `repo-safe`, this file and the design at merge.
-2. Each check kept has a test that failed before the code, and `pnpm check` is green. Proof:
-   `repo-safe`, the unit tests, the commit order and CI.
+1. The validator refuses an empty or absent data file, a duplicate id, an `observation` without
+   exactly one evidence item, a `recurrence` with fewer than two, and an email address or a
+   claude.ai address in any string; each test failed before the code. Proof: `repo-safe`, the
+   unit tests and the commit order.
+2. The data file with the first lessons passes the command in `repo-validators:check`, and
+   `pnpm check` is green. Proof: `repo-safe`, CI.
 3. The pull request is merged. Proof: `repo-safe`, the merge commit.
 
 ## Todos (optional; proofs on todos optional)
@@ -61,4 +83,4 @@ only what a named failure requires.
 
 ## Out of scope
 
-- Any lesson: the extraction nodes write them.
+- Any lesson beyond the first: the extraction nodes write them.

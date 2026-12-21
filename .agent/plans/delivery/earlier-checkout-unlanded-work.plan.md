@@ -42,8 +42,8 @@ pull request, unless the owner has been told of it by name.
 
 ## Acceptance criteria (each with a proof — required)
 
-1. The script's state table (item hash, state, pull request number, named-to-owner flag) lands in
-   OCE in the node's runs file and shows no item in the first three states that is not named to
+1. The script's state table (item hash, state, pull request number, named-to-owner flag) is carried in
+   the description of the node's pull request and shows no item in the first three states that is not named to
    the owner. Proof: `repo-safe`, the table and the script's pass line.
 2. Every carried item is in at least a draft pull request. Proof: `repo-safe`, the pull requests'
    numbers in the script's output.

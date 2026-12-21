@@ -2,7 +2,7 @@
 id: local-state-lessons-sample
 node_type: delivery
 name: "Local-state lessons: the first sample"
-overview: "Read a small sample first-hand to its end, write its lessons in the first shard, and lock the enums to what it needed."
+overview: "Read a small sample first-hand to its end, write its lessons in the lessons data file, and lock the enums to what it needed."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -27,7 +27,7 @@ Order 3 of §7 of the design,
 
 ## Goal
 
-Shard `n1` holds the sample's lessons and the enums are locked, so the owner and the Coordinator
+The lessons data file holds the sample's lessons and the enums are locked, so the owner and the Coordinator
 read what a lesson looks like before any fleet scales.
 
 ## User groups and value
@@ -36,7 +36,8 @@ read what a lesson looks like before any fleet scales.
 
 ## Mechanism
 
-1. The inventory script lists and records the sample's locators: the seat checkout's comms
+1. The inventory script lists the sample's locators, which its pull request's description
+   records for every later inventory to exclude (design §4, overlap rule): the seat checkout's comms
    events, closed claims, the non-empty `custom_instructions` of its pre-compact observations and
    its worktree output files; three earlier handoff records spread by date and size; 100 distinct
    claim texts drawn across the date range.
@@ -48,8 +49,9 @@ read what a lesson looks like before any fleet scales.
 ## Acceptance criteria (each with a proof — required)
 
 1. The coverage script finds every recorded locator with a verdict or a drop reason. Proof:
-   `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
-2. The shard passes the checks the tooling node kept and `pnpm check` is green. Proof:
+   `repo-safe`, the coverage table and the script's pass line in the pull request's description (design §7, records of the runs).
+2. The data file passes the lessons validator's command in `repo-validators:check` and
+   `pnpm check` is green. Proof:
    `repo-safe`, CI.
 3. The privacy second reader's verdict is on the pull request, and the owner has read the
    lessons. Proof: `owner-held`, the owner, recorded in the pull request's review.

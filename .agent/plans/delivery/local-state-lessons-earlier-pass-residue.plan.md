@@ -32,7 +32,7 @@ made once the three approved steps report their measured costs.
 ## Goal
 
 Every output, unhomed list, still-to-write list, owed list and open register of the earlier
-passes has been read whole, its lessons are in shard `n2`, the error of earlier verdicts is
+passes has been read whole, its lessons are in the lessons data file, the error of earlier verdicts is
 measured, and the fleets have a calibration set.
 
 ## User groups and value
@@ -57,14 +57,14 @@ measured, and the fleets have a calibration set.
 3. A seeded sample of 30 earlier "homed" verdicts re-probed, beside the measured error already
    recorded (about one in ten).
 4. The calibration set: every comms event and handoff record an earlier first-hand read or this
-   node ties to a lesson, and every event that read judged to hold none, with its window, written
-   to the run record.
+   node ties to a lesson, and every event that read judged to hold none, with its window, listed
+   by id in the pull request's description (design §7, records of the runs).
 
 ## Acceptance criteria (each with a proof — required)
 
 1. The coverage script finds every inventoried file with a class and, for outputs and residue
-   lists, a verdict per item. Proof: `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
-2. The shard passes the checks the tooling node kept, `pnpm check` is green, the privacy second reader's verdict is on the pull
+   lists, a verdict per item. Proof: `repo-safe`, the coverage table and the script's pass line in the pull request's description (design §7, records of the runs).
+2. The data file passes the lessons validator's command in `repo-validators:check`, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)

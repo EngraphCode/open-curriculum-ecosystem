@@ -2,7 +2,7 @@
 id: local-state-lessons-earlier-checkout-files
 node_type: delivery
 name: "Local-state lessons: the earlier checkout's files"
-overview: "Read the earlier checkout's small bodies first-hand and its handoff records by the fleet, and extract their lessons into shard n3."
+overview: "Read the earlier checkout's small bodies first-hand and its handoff records by the fleet, and extract their lessons into the lessons data file."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -16,7 +16,7 @@ depends_on:
     kind: blocking
   - plan: local-state-lessons-earlier-pass-residue
     kind: blocking
-  - plan: local-state-lessons-reader-variant
+  - plan: local-state-lessons-tooling
     kind: blocking
 last_updated: 2026-12-21
 ---
@@ -29,7 +29,7 @@ Rows N3 of §3 and the fleet of §7 of the design,
 ## Goal
 
 Every state file, agent-written reference file, prose file of the worktrees and `tmp/`, and
-handoff record has a judgement, and every lesson among them is in shard `n3`.
+handoff record has a judgement, and every lesson among them is in the lessons data file.
 
 ## User groups and value
 
@@ -50,16 +50,16 @@ handoff record has a judgement, and every lesson among them is in shard `n3`.
 
 1. The coverage script finds every inventoried file with a verdict or a drop reason, and every
    handoff unit with two reader rows and, where flagged, a strong-tier judgement. Proof:
-   `repo-safe`, the coverage table and the script's pass line in the node's runs file in OCE (design §7, records of the runs).
+   `repo-safe`, the coverage table and the script's pass line in the pull request's description (design §7, records of the runs).
 2. The handoff stratum's recall is nine in ten or better and its agreement share at or above the
-   pilot's mark, or its strong-tier re-read is done. Proof: `repo-safe`, the figures in the node's runs file.
-3. The shard passes the checks the tooling node kept, `pnpm check` is green, the privacy second reader's verdict is on the pull
+   pilot's mark, or its strong-tier re-read is done. Proof: `repo-safe`, the figures in the pull request's description.
+3. The data file passes the lessons validator's command in `repo-validators:check`, `pnpm check` is green, the privacy second reader's verdict is on the pull
    request, and it is merged. Proof: `repo-safe`, CI and the merge commit.
 
 ## Todos (optional; proofs on todos optional)
 
 - One pull request for the small bodies (2.2M tokens, tripwire 4.4M) and one for the handoff
-  shard (its fleet share of design §7, reset from the pilot).
+  records (its fleet share of design §7, reset from the pilot).
 
 ## Out of scope
 

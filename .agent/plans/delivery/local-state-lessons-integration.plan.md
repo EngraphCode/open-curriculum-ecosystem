@@ -2,7 +2,7 @@
 id: local-state-lessons-integration
 node_type: delivery
 name: "Local-state lessons: integration and removal"
-overview: "Sketch for the separate integration process: home or reject every lesson in the shards, then delete the shards and whatever tooling was kept for them."
+overview: "Sketch for the separate integration process: home or reject every lesson in the lessons data file, then delete the file and its tooling together."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -34,8 +34,8 @@ the design,
 
 ## Goal
 
-Every lesson in `.agent/memory/operational/local-state-lessons/` is homed in the Practice or in
-OCE, or rejected with its reason, and the files and their gate are gone.
+Every lesson in `.agent/memory/operational/local-state-lessons.json` is homed in the Practice or
+in OCE, or rejected with its reason, and the file and its gate are gone.
 
 ## User groups and value
 
@@ -43,19 +43,16 @@ OCE, or rejected with its reason, and the files and their gate are gone.
 
 ## Mechanism
 
-The integration process merges lessons met in more than one shard, then for each lesson either
-writes its home and removes it in the same pull request, or removes it as rejected in a pull
-request whose description gives the reason. An emptied shard is deleted, and the pull request
-that empties the last shard deletes the folder and whatever tooling the tooling node kept (design
-§4).
+For each lesson the integration process either writes its home and removes it in the same pull
+request, or removes it as rejected in a pull request whose description gives the reason. Because
+the validator refuses an empty or absent data file, the pull request that removes the last lesson
+deletes the data file and the tooling together (design §4).
 
 ## Acceptance criteria (each with a proof — required)
 
-1. No file remains under `.agent/memory/operational/local-state-lessons/`, and nothing remains of
-   the tooling the tooling node kept (among the candidates: `agent-tools/src/validators/local-state-lessons/`,
-   `.agent/reports/agentic-engineering/local-state-lessons-runs/` and a
-   `validate-local-state-lessons` entry in `repo-validators:check`). Proof: `repo-safe`, the tree
-   at the last pull request's merge.
+1. `.agent/memory/operational/local-state-lessons.json` is gone, and so are
+   `agent-tools/src/validators/local-state-lessons/` and its command in `repo-validators:check`.
+   Proof: `repo-safe`, the tree at the last pull request's merge.
 
 ## Out of scope
 
