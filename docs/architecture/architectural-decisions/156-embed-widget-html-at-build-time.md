@@ -94,3 +94,21 @@ The constant is consumed via dependency injection (ADR-078):
    debug, and not consistent with the existing codegen pattern.
 3. **Base64 encoding in environment variable**: Size limits and operational
    complexity make this impractical for ~345KB of HTML.
+
+## Amendment (2026-12-21): the constraint is general
+
+The decision above settled one artefact. The constraint behind it holds for
+every deploy entry: a deployed serverless function sees only what its bundle
+carries, so an entry that reads a generated or gitignored file from disk at
+runtime throws at boot on the platform although it runs locally, where the
+file exists. Such content is inlined at build time, as a committed constant or
+through a bundler text loader, and is never shipped as a file beside the
+function.
+
+The constraint recurred for a second artefact on 2026-07-27: a deploy entry
+read a gitignored generated file from the function's filesystem, the preview
+threw at boot, and the cure was an esbuild text loader that inlines the
+content at the deploy boundary. Alternative 2 above was set aside for the
+widget because the committed-constant pattern already existed there; at a
+deploy boundary with no such pattern, a text loader is an accepted form of the
+same decision.

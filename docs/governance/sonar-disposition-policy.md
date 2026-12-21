@@ -492,6 +492,14 @@ length where a fixed-width identifier or an external schema's width is the
 property wanted) for format conversion and cache keys; SHA-256 / SHA-512 /
 HMAC / bcrypt / argon2 as appropriate for any security use.
 
+**A value an external system defines** is the one case SHA-256 does not
+cure. A git blob id is SHA-1 of git's own object header and content, so
+moving the hash to SHA-256 would silently change the value. Compute such a
+value with the system's own tool (`git hash-object`) and leave the hash
+primitive out of the source: the site stops firing, the value stays what
+the external system says it is, and no mark is needed
+(`agent-tools/src/skill-evals/manifest.ts`, 2026-09-29).
+
 ### S5689 — Framework version disclosure
 
 **Pattern**: Express (or similar framework) instantiation that, by

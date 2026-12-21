@@ -357,6 +357,12 @@ whole suite took several minutes against tens of seconds locally. Neither
 names the branch by itself; when the slow window recurs with every step slow,
 the budget is a card, not a code change.
 
+Start the fresh run by merging the default branch into the pull request's
+branch, not by re-running the workflow. A re-run keeps the original run's
+actor and that actor's privileges, so it can run again under a person's
+credential; a merge push starts a new run under the pusher's own identity
+(2026-12-02).
+
 ### Pre-Commit Hook Output Too Large
 
 Turbo replays all cached logs during the hook. Redirect output

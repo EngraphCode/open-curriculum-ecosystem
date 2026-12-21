@@ -20,7 +20,12 @@ import type { RunFailure, RunNote } from './verdicts.js';
 /** A git object id: forty hex characters, or sixty-four in a SHA-256 repository. */
 const OBJECT_ID = /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/u;
 
-/** The blob ids `git hash-object` printed for `paths` in `dir`, one per line in path order; a count that differs or a line that is no object id is refused. */
+/**
+ * The blob ids `git hash-object` printed for `paths` in `dir`, one per line in path order; a count that differs or a line that is no object id is refused.
+ *
+ * @remarks
+ * Git defines a blob id, so git computes it. Hashing the content here with a SHA-1 primitive would re-implement git's object header and trip the weak-hash scanner rule, whose stock cure (SHA-256) would change the value.
+ */
 export function blobIdsFromHashObject(
   stdout: string,
   paths: readonly string[],
