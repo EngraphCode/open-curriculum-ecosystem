@@ -55,6 +55,10 @@ it is named.
   separate command).
 - **The owner's order is said back as a sequence before the first act.**
 - **A new ruling adds to the standing ones** unless the owner says it replaces one.
+- **Crossed routing is closed in one event.** When two seats each send a version of the same
+  routing at once, ratify the version already in flight and close the chain in a single event.
+  Several routing events within minutes are the sign that crossings are being answered one by
+  one (one instance, 2026-07-21).
 - **Nothing is said to the owner about code or a record that was not read from it.** A cause is
   stated once a measurement isolates it (`.agent/rules/verify-dont-trust.md`).
 - **A distinction met in a record is traced to the owner's words before it is relied on.** Where

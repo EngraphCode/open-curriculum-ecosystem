@@ -82,6 +82,16 @@ does not bite again:
   only spreads the shared presets enforces nothing this repository
   decided. Every local rule is declared explicitly in the config, and a
   rule the repository relies on is proved by a fixture that fails it.
+- In a flat ESLint config a later config object that sets a rule with
+  options replaces the options an earlier object gave that rule for the
+  same files; an option list such as `no-restricted-properties` is not
+  merged across layers. A ban added to a shared base list is therefore
+  lost, silently, on every file where a workspace layer configures the
+  same rule: a ban on test files vanished this way, since every
+  workspace's test-rules layer replaces that list (2026-09-25). Put such
+  a ban in a rule no later layer configures, and prove it with a lint
+  test against the composed config for each file type, not against the
+  base alone.
 - `markdownlint-cli2` lints the globs it is given and nothing else; a
   root config with no globs lints nothing silently. Declare the globs
   (and the ignores) explicitly in `.markdownlint-cli2.jsonc`.

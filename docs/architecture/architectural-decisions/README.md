@@ -183,7 +183,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-153: Constant-Type-Predicate Pattern](153-constant-type-predicate-pattern.md)
 - [ADR-154: Separate Framework from Consumer](154-separate-framework-from-consumer.md)
 - [ADR-155: Decompose at the Tension](155-decompose-at-the-tension.md)
-- [ADR-156: Embed Widget HTML as Committed TypeScript Constant](156-embed-widget-html-at-build-time.md)
+- [ADR-156: Embed Widget HTML as Committed TypeScript Constant](156-embed-widget-html-at-build-time.md) (amended 2026-12-21: the build-time inlining constraint holds for every deploy entry)
 - [ADR-157: Multi-Source Open Education Knowledge Integration](157-multi-source-open-education-integration.md) ← **Proposed**
 - [ADR-158: Multi-Layer Security Architecture and Application Rate Limiting](158-multi-layer-security-and-rate-limiting.md) ← **Superseded by [ADR-219](219-rate-limiting-is-an-edge-concern.md)**
 - [ADR-159: Per-Workspace Vendor CLI Ownership with Repo-Tracked Configuration](159-per-workspace-vendor-cli-ownership.md)

@@ -760,6 +760,12 @@ Broken links in documentation silently erode the onboarding experience.
 - Before merging documentation PRs
 - Periodically as part of documentation maintenance
 
+A record that lands in a different pull request, not yet merged, is cited by
+its plain id (as plan nodes cite ADRs), not by a Markdown link. A link to a
+path absent from the default branch fails the link validator on the citing
+pull request until the other merges, which couples two pull requests that are
+otherwise independent (one instance, 2026-09-03).
+
 ### How to Check
 
 Search for references to the deleted or moved file:

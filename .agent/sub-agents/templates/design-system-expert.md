@@ -328,6 +328,11 @@ Used in review mode; informative for active-workflow mode.
 - [ ] `var()` references use correct fallback patterns
 - [ ] Scoping is correct (`:root` for globals, component scope for
       overrides)
+- [ ] An audit of a role that claims to be global (every colour role, for
+      example) sweeps the stylesheet's own rules as well as the component
+      utilities: `::selection`, scrollbars, print styles. An audit of the
+      components alone is instance-scoped one level up, and its misses
+      surface one review round at a time (one instance, 2026-07-20)
 - [ ] No `!important` on token-derived properties
 
 ### Theme Structure

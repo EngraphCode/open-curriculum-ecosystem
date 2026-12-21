@@ -570,7 +570,15 @@ not a retirement signal:
   the declared state, not a retirement signal: a peer who has read the
   heartbeat-end does not treat the silence as retirement and does not
   adopt the claim, and the seat resumes only at the owner's next word,
-  re-arming watcher then heartbeat before its first act. In a paused team
+  re-arming watcher then heartbeat before its first act. That word is
+  given in the paused seat's own session: a pause the owner gives inside
+  one session is held by that session's permission layer against every
+  relayed authority, so a coordinator's wake, a relayed owner directive
+  and a peer's precedent all fail to lift it, and fresh owner word in that
+  session opens it to exactly the scope the word names. Work held behind
+  such a pause is routed to another seat only when the pause names the seat
+  and not the work, and never pressed through relays
+  (one instance, 2026-07-15). In a paused team
   the Director stands down last and resumes first. The machine readers do
   not yet see the pause: the peer-liveness classifier reads heartbeats
   only and reports the seat retired at ten minutes, and claim freshness

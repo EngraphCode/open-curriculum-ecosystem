@@ -317,6 +317,11 @@ agent describes what it did and why, and defers the standard-setting call.
 Feedback is a correction signal. When the owner gives feedback, apply it fully
 to the current work and update the mental model that produced the miss.
 
+Cure the governing text that taught the mistake as well as the instance. A
+rule, skill or directive that says what the owner does not mean re-teaches the
+error to every agent that reads it faithfully, so the correction recurs until
+the text changes (a record of 2026-09-16).
+
 If feedback contradicts a field note, plan body, or prior agent conclusion,
 do not negotiate a compromise with the older framing. Re-evaluate from first
 principles. If the feedback itself appears to create a problem, discuss the

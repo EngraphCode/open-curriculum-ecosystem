@@ -350,12 +350,19 @@ install from the restored store, and six check steps (formatting, Markdown, two
 lints, sub-agent validation, portability validation) all draw on the same ten
 minutes, so the cancelled step is only where the clock ran out. Diagnose from the run's per-step
 timings against a warm run's: every step slow says runner or cold caches, and
-a re-run passes; one step slow says that step, and if the branch changed the
+a fresh run passes; one step slow says that step, and if the branch changed the
 validator behind it, run the validator locally on the branch before
-re-running. Sibling: a browser suite timing out at 30 s on a runner where the
+starting a fresh run. Sibling: a browser suite timing out at 30 s on a runner where the
 whole suite took several minutes against tens of seconds locally. Neither
 names the branch by itself; when the slow window recurs with every step slow,
 the budget is a card, not a code change.
+
+Start the fresh run by merging the default branch into the pull request's
+branch, not by re-running the workflow under a person's credential. A re-run
+keeps the original run's actor and that actor's privileges; a merge push
+starts a new run under the pusher's own identity (2026-12-02). The bot's
+re-run under the merge-bot's `workflow-dispatch` scope, in the section above,
+uses no person's credential either.
 
 ### Pre-Commit Hook Output Too Large
 

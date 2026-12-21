@@ -23,8 +23,7 @@ Per [PDR-011 §The surprise-to-enforcement pipeline][pdr-011]: capture →
 distil → graduate → enforce. Collaboration-pattern instances
 follow the same path. Capture: napkin entry from a session that observed
 the pattern. Distil: cross-session entries refined into `distilled.md`.
-Graduate: stable, multi-instance pattern earns a permanent file in this
-directory. Enforce: governance via the
+Graduate: a stable pattern earns a permanent file in this directory. Enforce: governance via the
 [`agent-collaboration.md`](../../directives/agent-collaboration.md) directive
 or rule files in `.agent/rules/`.
 
@@ -34,7 +33,14 @@ Same three-part bar as the active-patterns class:
 
 1. **Broadly applicable** across multi-agent contexts (not a one-off
    incident).
-2. **Proven by ≥ 2 cross-session instances** with concrete evidence.
+2. **Proven by an executed instance** with concrete evidence. A second
+   instance is the default heuristic, not a gate: a one-instance cure
+   graduates when the decision lenses give a clear answer
+   ([PDR-100](../../practice-core/decision-records/PDR-100-decision-debt-as-a-first-class-pillar.md),
+   the [active-patterns barrier](../active/patterns/README.md#barrier-to-entry)
+   and [`one-instance-is-an-observation`](../../rules/one-instance-is-an-observation.md)).
+   It states its count (`n = 1`) and its falsifier, and claims nothing about
+   frequency.
 3. **Stable** — survived at least one subsequent session without
    contradiction.
 
@@ -65,6 +71,9 @@ related_rule: <optional path to .agent/rules/ entry>
   ownership-preserving cures when a parallel lane blocks commit or staging:
   leave foreign repairs unstaged, or use `git apply --cached` for a surgical
   authorised hunk.
+- [`draft-blind-then-compare.md`](draft-blind-then-compare.md) — two seats
+  that must agree on a text or a judgement each draft blind, then compare
+  (one sitting, 2026-09-21; `n = 1`, with its falsifier).
 - [`standby-runway-handoff.md`](standby-runway-handoff.md) — lane rotation
   under context pressure: standby seat (watcher + registration, no claim, no
   heartbeat), predecessor drives to a clean named boundary, adoption =

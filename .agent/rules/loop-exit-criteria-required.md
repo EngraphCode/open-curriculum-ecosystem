@@ -91,6 +91,13 @@ genuine periodic work continue past five iterations because
 their iterations produce work; loops without genuine periodic
 work stop quickly.
 
+A loop that exits after a run of unchanged checks keeps its ticks out of
+tracked files. A committed tick costs tokens and a gate run, and the record
+itself reads as a change at the next check, so the loop never reaches its
+idle exit (one instance, 2026-09-23: 12,830 tokens a tick). The ticks go in
+an untracked log or the conversation, and the tracked record is written once
+per run.
+
 A chain of review trips is a loop and has an exit of the same kind: a trip
 whose review brings no cure ends the chain, and the step-back predicate is
 the pull-request skill's review-round state machine, item 2 (two consecutive

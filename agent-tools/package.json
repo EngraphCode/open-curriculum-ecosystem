@@ -79,7 +79,6 @@
     "validate-foundations-workspace-shape": "cd .. && pnpm exec tsx agent-tools/src/validators/foundations-workspace-shape/validate-foundations-workspace-shape.ts",
     "validate-no-code-owner-names": "cd .. && pnpm exec tsx agent-tools/src/validators/code-owner-names/validate-no-code-owner-names.ts",
     "validate-markdown-links": "cd .. && pnpm exec tsx agent-tools/src/validators/markdown-links/validate-markdown-links.ts",
-    "validate-local-state-lessons": "cd .. && pnpm exec tsx agent-tools/src/validators/local-state-lessons/validate-local-state-lessons.ts",
     "validate-mcp-content-current-source": "cd .. && pnpm exec turbo run sdk-codegen build --filter=@oaknational/oak-curriculum-mcp-streamable-http^... --output-logs=errors-only && pnpm exec tsx agent-tools/src/mcp-content-current-source/validate-current-source.ts",
     "refresh-mcp-content-current-source-anchors": "cd .. && pnpm exec turbo run sdk-codegen build --filter=@oaknational/oak-curriculum-mcp-streamable-http^... --output-logs=errors-only && pnpm exec tsx agent-tools/src/mcp-content-current-source/validate-current-source.ts --refresh-anchors",
     "build-mcp-content-workspace": "cd .. && pnpm exec tsx agent-tools/src/mcp-content-workspace/build-content-workspace.ts",

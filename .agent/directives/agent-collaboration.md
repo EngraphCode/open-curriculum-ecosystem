@@ -264,7 +264,7 @@ claim and closure kind before writing the close. Recipe in
 
 ## Convergence and Delegation Discipline
 
-Two positive complements to the scope-discipline tripwires above (PDR-026/027/029):
+Positive complements to the scope-discipline tripwires above (PDR-026/027/029):
 
 - **Scan for convergence, not only collision.** In a shared window or at handoff,
   actively scan live peer outputs for the dependency, answer, or evidence your

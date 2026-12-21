@@ -571,6 +571,12 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    counts, use the branch's own upstream — `git rev-list --count @{u}..HEAD` —
    never `origin/main..HEAD`, which counts divergence-from-main: a different
    and much larger number, misreported at exactly the push-decision moment.
+   A branch cut with tracking from the default branch's remote ref keeps that
+   ref as its upstream, so its `@{u}` count and the ahead/behind line of
+   `git status --branch` are divergence from the default branch again and say
+   nothing of what is unpushed: there, read
+   `git ls-remote origin refs/heads/<branch>` against local `HEAD` (a handoff
+   of 2026-08-02).
    Never hand-construct the remote ref (`origin/<branch>`): branch names carry
    slashes, and a typo yields a non-existent ref that errors or silently reads
    as false-unpushed — `@{u}` is resolved and slash-safe, and a "ref unknown /

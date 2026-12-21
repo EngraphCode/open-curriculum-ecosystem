@@ -126,7 +126,6 @@ const config: KnipConfig = {
         'src/validators/stale-script-invocations/validate-no-stale-script-invocations.ts',
         'src/validators/lifecycle-scripts/validate-lifecycle-scripts.ts',
         'src/validators/markdown-links/validate-markdown-links.ts',
-        'src/validators/local-state-lessons/validate-local-state-lessons.ts',
         'src/validators/cited-paths/validate-cited-paths.ts',
         'src/validators/cited-scripts/validate-cited-scripts.ts',
         'src/validators/lineage-names/validate-no-lineage-names.ts',

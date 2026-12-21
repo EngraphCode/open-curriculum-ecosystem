@@ -27,7 +27,7 @@ repository's source is TypeScript and these are records of what ran.
 - **Private reference folders excluded by name** in `other-files/enumerate_and_sample.py.txt`: the
   names are withheld and marked in the script.
 - **The samples' lessons.** Of the six lessons the samples found, the three that still stood at
-  source are in the lessons data file (among LSL-0004 to LSL-0017), where the privacy second read
+  source went into the lessons data file (among LSL-0004 to LSL-0017), where the privacy second read
   covered them; the other three were dropped as homed in full on `main`.
 
 Home paths are written as `~/…` and the session's scratch folder as `<scratchpad>`. The two probe

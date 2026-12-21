@@ -240,6 +240,20 @@ itself, on which the Actions run already wholly depends. This is GitHub-first-pa
 only; a CI SonarCloud scanner or any other third-party call from the PR-check
 path stays forbidden. See ADR-161 §Third-party-vendor scope: GitHub's own APIs.
 
+### Trust model for `pull_request` workflows
+
+A collaborator with push rights to this repository already holds every
+permission a `pull_request` workflow in it can declare. Splitting a workflow
+into a low-privilege compute job and a privileged publish job is therefore not
+a security boundary against a same-repository collaborator. A code-scanning
+finding, or a proposal to split a job for security, that rests on that split is
+judged against this trust model.
+
+The split remains a boundary against installed and fetched code (dependency
+lifecycle scripts, the pull request's own scripts) and against pull requests
+from forks; a finding or proposal on those grounds is judged on its merits,
+and the existing splits stay.
+
 ## Consequences
 
 ### Positive
@@ -342,3 +356,4 @@ type-check lint test test:e2e test:ui`), then `depcruise`,
 | 2026-11-12 | `browser-tests` skips on a docs-only pull request (every changed path a Markdown file under `.agent` or the root `docs` folder), by the owner's ruling of 2026-11-12. A new `change-scope` job computes the verdict from the merge commit's diff against the base tip and joins the fan-in; `run-quality-gates` accepts the skipped `browser-tests` result only when that verdict is true. Pushes to `main`, and any pull request with one path outside the definition, run every gate.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 2026-12-16 | Added `mutate:foundations` to `pnpm check` and to the CI `unit-tests` job: the mutation tests of `packages/foundations`, with its threshold at 100. The mutation tests of every other workspace stay on demand and gate nothing.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 2026-12-17 | A Markdown-only pull request (every changed path a `.md` file, at any depth) runs only the Markdown gates in CI: `secret-scan`, `install`, `static-checks` and `change-scope`. `build`, `schema-drift` and `windows-basic` need `change-scope` and skip under its verdict, and the jobs that need them skip with them; `run-quality-gates` accepts each skip by job name only under that verdict. `static-checks` gains the agent-tools unit tests, which read the repository's Markdown. Corrected the record of the `schema-drift` pair: both are in the fan-in's needs and advisory because their verdict never fails them. Pushes to `main` and pre-push run every gate.                                                                                                                                                                                                                                                                                                                            |
+| 2026-12-21 | Added §Trust model for `pull_request` workflows: a collaborator with push rights already holds every permission a `pull_request` workflow can declare, so a compute and publish job split is not a security boundary against a same-repository collaborator. First recorded from a review finding of 2026-09-06.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |

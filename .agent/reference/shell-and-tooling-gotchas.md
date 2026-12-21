@@ -675,7 +675,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   before requesting a leg: an explicit request after an automatic one returns HTTP 422, and a
   duplicate can cost a review round (four records, September 2026).
 - **A workflow re-run keeps the original `github.actor`** and that actor's privileges; it does
-  not take the identity of whoever re-ran it (GitHub's contexts reference, read 2026-09-29).
+  not take the identity of whoever re-ran it (GitHub's contexts reference, read 2026-09-29). A
+  fresh run under the pusher's own identity comes from a push: merge the default branch into
+  the pull request's branch (`docs/operations/troubleshooting.md`, the cancelled-job section).
 - **A workflow run dispatched with the bot's token is capped at that token's permissions**, so
   the mint scope for a dispatch names every permission the dispatched run needs (2026-09-20).
 - **Array expansion hides a flag from a text-matching security analyser**: a `curl --proto`
@@ -801,9 +803,9 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **A gitignored directory is still inside knip's reach**: a scratchpad sync that carried code
   into the state directory failed the push on knip (2026-10-02); exclude code from the sync
   (`--exclude '*.ts' --exclude '*.js'` and kin).
-- **Run `git check-ignore -v <path>` before adding a file under a state directory**: the
-  handoffs directory is gitignored, so `git add` of a record there fails
-  (2026-10-02).
+- **Run `git check-ignore -q <path>` and read its exit code before adding a file under a state
+  directory** (0 ignored, 1 not): the handoffs directory is gitignored, so `git add` of a
+  record there fails (2026-10-02).
 
 ## 2026-10-14 consolidation batch (from the third dedicated consolidation's registers; each searched for in the permanent surfaces first)
 
@@ -987,7 +989,9 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **Remote branches are listed with `git ls-remote --heads origin`.** `git branch -r` reads the
   clone's remote-tracking refs, which keep a deleted branch until a `git fetch --prune`: ten
   branches the bot had deleted at their merges were listed as live four days later
-  (2026-11-24).
+  (2026-11-24). Whether a branch's commits are pushed is read as
+  `.agent/skills/checkpoint/references/session-handoff.md` says (the `@{u}` count and its
+  exception).
 - **`gh api repos/<owner>/<repo>/activity` names the actor of each push, branch creation and
   deletion.** It is the read that shows whose sign-in a write used (2026-11-22; 2026-11-24).
 - **`git status` in a shared checkout takes the index lock to refresh the index.** A reader
@@ -1150,3 +1154,15 @@ Director's landing record of 2026-09-06, event f05a54da).
   send from it (2026-12-11).
 - **The command guard refuses one shell line that chains a commit, the send to the remote and
   the opening of a pull request**; they run as separate calls (2026-12-11).
+
+## 2026-12-21 graduation batch (lessons extracted from an earlier checkout's local state; each searched for in this file, the rules and the skills first)
+
+- **Copilot's pull request review has a file ceiling.** On a pull request that changed 544
+  files it posted only that the change exceeded its 300-file review limit, and reviewed
+  nothing (2026-09-06). A Copilot comment on a large pull request is read for the limit message
+  before it is counted as a review.
+- **`git check-ignore -v` cannot say whether a path is ignored.** It prints the matching pattern
+  for a negated path (`!path`) as well as for an ignored one, and exits 0 for both. To test, use
+  `git check-ignore -q <path>` and read the exit code (0 ignored, 1 not ignored, a negated path
+  included), or ask `git status --ignored`; `-v` finds which rule matched and nothing more
+  (found 2026-09-06; reproduced with git 2.54.0 on 2026-12-21).

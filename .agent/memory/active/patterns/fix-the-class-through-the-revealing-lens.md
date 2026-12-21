@@ -65,6 +65,16 @@ sees what the working lens hides.
   would have revealed the class was one property test over every branch, not a different
   environment.
 
+## A claim stated as a category over an enumeration
+
+A guard, a recipe or a set claim written as a category ("every porcelain state", "the set is
+byte-identical") over an implementation that is an enumeration draws another member at every
+review round: one grant's recipe drew a symlink, then a staged change, then a type change, then
+a mode. Three records of September 2026 name the same shape (2026-09-08, 2026-09-21,
+2026-09-24). Do one of three things: state the claim as the
+enumeration it is; implement the invariant the category names; or check it per member, hashing
+each member where the claim was that a set is identical.
+
 ## Adjacent
 
 - [[verify-before-propagating]] — verify against the source before asserting; here, verify

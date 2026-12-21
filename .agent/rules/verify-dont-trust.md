@@ -284,6 +284,12 @@ the same sentence carries a source you inspected **this session**: a
 cannot cite it, you have two honest moves: read the proving surface, or write
 the claim tagged `[unverified]` so it cannot pass as fact.
 
+A claim about who changed a file is of this kind. A modification time shows
+that something wrote the file, never who: a seat's own tooling rewrites files
+(a `git status` refreshes the index). Trace your own steps before naming an
+outside writer, and only then write the cause into a commit message or a
+channel (`n = 1`, 2026-09-23).
+
 This is structural, not a matter of vigilance. The failure mode is a claim that
 arrives *fluently* — smoothly enough to bypass the instant you would have
 checked it — and fluency is exactly what an internal "remember to verify"
