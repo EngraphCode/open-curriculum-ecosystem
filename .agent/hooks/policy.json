@@ -249,7 +249,7 @@
           "match": "invocation",
           "concept": "branch-destruction",
           "citation": ".agent/rules/worktree-hygiene.md",
-          "reappraisal": "This deletes a branch without proving its commits landed. Delete a merged branch with `git branch -d` or `pnpm agent-tools merge-bot retire --branch <name>`; when either refuses, the branch holds unmerged work, so keep it and report it."
+          "reappraisal": "This deletes a branch without proving its commits landed. Delete a merged branch with `git branch -d` or `pnpm agent-tools merge-bot retire --branch <name>`; when either refuses, read its reason; keep the branch and report it."
         },
         {
           "pattern": "for(;;)",
