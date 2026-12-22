@@ -108,23 +108,21 @@ pnpm test:smoke
 ### Step 1: Verify Prerequisites
 
 ```bash
+# From the repo root: ensure the SDK is built
+pnpm build
+```
+
+A person runs this check, because a failed connection prints the cluster's host. A missing or
+malformed variable is named without its value:
+
+```bash
 cd apps/oak-search-cli
-
-# Ensure environment is set up
-grep -E '^(ELASTICSEARCH_URL|ELASTICSEARCH_API_KEY|OAK_API_KEY|SEARCH_API_KEY)=' .env.local
-# Output includes:
-# ELASTICSEARCH_URL=https://...
-# ELASTICSEARCH_API_KEY=...
-# OAK_API_KEY=...
-# SEARCH_API_KEY=...
-
-# Ensure SDK is built
-cd ../.. && pnpm build && cd apps/oak-search-cli
+pnpm es:status
 ```
 
 `pnpm es:ingest` (and `pnpm es:ingest -- --api`) reads required values from `process.env`. If `.env.local` or
-`.env` exists in `apps/oak-search-cli`, the CLI loads it automatically and those values
-override existing process values.
+`.env` exists in `apps/oak-search-cli`, the CLI loads it automatically, and values
+already set in the process override it.
 
 `.env.local` is local-only and ignored by git. Keep real credentials local-only and keep
 tracked files placeholder-only.
