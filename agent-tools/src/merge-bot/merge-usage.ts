@@ -56,10 +56,11 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   a rewritten history dropped binds nothing. One by the bot that is
   edited, minimised or misshapen refuses (UNCLASSIFIED-EVIDENCE) until a
   local review of the head is posted after it by the reviewer its head
-  names (by any reviewer where it names none), and a review on GitHub the
+  names (by any reviewer where it names none). A review on GitHub the
   reviewer set leaves out (an empty-bodied approval or change request, a
-  comment on a line) is never settled over: request a review, and the
-  pull request merges as reviewed. What it shows is that the report for
+  person's comment on a line) is not settled over: request a review, and
+  the pull request merges as reviewed. One kind does not hold it: a bot's
+  comment with an empty body, once every review thread is resolved. What it shows is that the report for
   the head exists unaltered, not that the reviewer ran. A merge on one
   posts nothing.
   With no review the command refuses and says so. A review is owed where
