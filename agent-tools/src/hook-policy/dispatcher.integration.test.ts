@@ -1,4 +1,4 @@
-import { ok } from '@oaknational/result';
+import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { claudePolicyRoutes } from './claude-adapter.js';
@@ -9,6 +9,7 @@ import {
   type RenderPolicyDecision,
 } from './dispatcher.js';
 import type { PolicyDecision } from './evaluate.js';
+import { GUARD_REPAIR_STEPS } from './guard-runner-decisions.js';
 import type { PolicySnapshot } from './policy-snapshot.js';
 
 async function* stdinFromJson(payload: unknown): AsyncGenerator<Buffer> {
@@ -227,19 +228,55 @@ describe('dispatchPreToolUse', () => {
     expect(seam.calls()).toBe(0);
   });
 
-  it('fails closed on invalid JSON stdin with the unchanged parse error', async () => {
+  it('names the policy file, the cause and the repair when the policy cannot be loaded', async () => {
+    const stderr = collector();
+
+    const result = await dispatchPreToolUse(claudePolicyRoutes, countingRender().render, {
+      stdin: stdinFromJson({ tool_input: { command: 'git status' } }),
+      stdout: collector(),
+      stderr,
+      loadSnapshot: () => Promise.reject(new SyntaxError('Unexpected end of JSON input')),
+    });
+
+    expect(result).toStrictEqual({ exitCode: 2 });
+    expect(stderr.chunks[0]).toContain('.agent/hooks/policy.json');
+    expect(stderr.chunks[0]).toContain('Unexpected end of JSON input');
+    expect(stderr.chunks[0]).toContain(GUARD_REPAIR_STEPS);
+  });
+
+  it('names the policy file, the cause and the repair when a needed section is malformed', async () => {
+    const stderr = collector();
+
+    const result = await dispatchPreToolUse(claudePolicyRoutes, countingRender().render, {
+      stdin: stdinFromJson({ tool_input: { command: 'git status' } }),
+      stdout: collector(),
+      stderr,
+      loadSnapshot: () =>
+        Promise.resolve({
+          bashPatterns: err(new Error('the Bash section is malformed')),
+          contentPatterns: ok([]),
+          scopedBlocks: ok([]),
+        }),
+    });
+
+    expect(result).toStrictEqual({ exitCode: 2 });
+    expect(stderr.chunks[0]).toContain('.agent/hooks/policy.json');
+    expect(stderr.chunks[0]).toContain('the Bash section is malformed');
+    expect(stderr.chunks[0]).toContain(GUARD_REPAIR_STEPS);
+  });
+
+  it('fails closed on invalid JSON stdin without repeating any of the input', async () => {
     const stderr = collector();
     const renderer = countingRender();
 
     const result = await dispatchPreToolUse([countingRoute('bash', true).route], renderer.render, {
-      stdin: stdinFromText('not valid json {{{'),
+      stdin: stdinFromText('payload-text {{{'),
       stdout: collector(),
       stderr,
     });
 
     expect(result).toStrictEqual({ exitCode: 2 });
-    expect(stderr.chunks).toHaveLength(1);
-    expect(stderr.chunks[0]).toContain('Claude PreToolUse hook input was not valid JSON:');
+    expect(stderr.chunks).toStrictEqual(['Claude PreToolUse hook input was not valid JSON.\n']);
   });
 
   // Ported from the MCP-150 branch's router suite (PR #707 at f96149836,

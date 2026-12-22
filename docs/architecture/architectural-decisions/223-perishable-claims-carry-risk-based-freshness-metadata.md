@@ -1,7 +1,7 @@
 # ADR-223: Perishable external-surface claims carry risk-based freshness metadata
 
 - **Status**: Accepted (owner rulings 2026-08-03; staged-delivery amendment
-  ratified 2026-08-11)
+  ratified 2026-08-11; guard-failure amendment ruled 2026-12-22)
 - **Date**: 2026-08-03
 - **Deciders**: Jim Cresswell (owner); recorded at the implementer seat
   (Lava lifts Brimstone, b3467b) during the hook-policy truth-decay lane
@@ -50,6 +50,10 @@ On the enforcement posture:
 
 > "fail open and noisy for tools, fail hard and fast and noisy for
 > product code so we can fix it"
+
+For the PreToolUse guards this posture is replaced by the
+[guard-failure amendment](#guard-failure-amendment-dated-amendment-2026-12-22-owner-ruled)
+below.
 
 The decision, stated as the estate's should-be:
 
@@ -158,6 +162,18 @@ is therefore explicit:
 No null pin or allow-list exemption is part of the live schema. A
 declared-not-tracked row stays visible, reasoned, and date-bounded; the
 version collector operates only on pinned rows.
+
+## Guard-failure amendment (dated amendment, 2026-12-22, owner-ruled)
+
+The owner ruled on 2026-12-22: "Yes to onFailure: block". A PreToolUse
+guard on Bash, Edit or Write that cannot start, crashes, times out or
+returns invalid output blocks the tool call, and `.claude/settings.json`
+registers each with `onFailure: "block"` (Claude Code 2.1.295 or later).
+When a built guard crashes or cannot use its policy file, the message
+names the cause and the repair. A guard that is not yet built still
+allows the call with a logged warning, so that a fresh checkout can
+install and build. This replaces "fail open and noisy for tools" for
+these guards and for nothing else; the rest of this decision stands.
 
 ## Relationship to PDR-133 §8
 

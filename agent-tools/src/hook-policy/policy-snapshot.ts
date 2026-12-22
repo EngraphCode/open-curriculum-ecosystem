@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 
 import { err, isErr, ok, type Result } from '@oaknational/result';
 
+import { GUARD_REPAIR_STEPS } from './guard-runner-decisions.js';
 import {
   POLICY_URL,
   parseBlockedContentPolicy,
@@ -30,6 +31,22 @@ export interface PolicySnapshot {
   readonly scopedBlocks: Result<readonly ScopedContentBlockGroup[], Error>;
 }
 
+/**
+ * Word a policy file the guard could not use, for the person who reads the
+ * refusal: the file, the cause, and the repair. A valid file can also be refused
+ * by a built guard older than it, so the rebuild is named beside the correction.
+ */
+export function policyUnusable(cause: unknown): Error {
+  const detail = (cause instanceof Error ? cause.message : String(cause)).replace(/\.$/u, '');
+  return new Error(
+    `This tool call was blocked because the hook policy .agent/hooks/policy.json could not be ` +
+      `used: ${detail}. To repair it, a person corrects that file in an editor or, if the file ` +
+      `is right, rebuilds the out-of-date guard in an ordinary terminal, in this checkout: ` +
+      `${GUARD_REPAIR_STEPS}.`,
+    { cause },
+  );
+}
+
 /** Injectable read seam so tests can count reads and simulate failures. */
 export type ReadPolicyText = (policyUrl: URL) => Promise<string>;
 
@@ -51,8 +68,7 @@ function sectionOutcome<T>(parseSection: () => T): Result<T, Error> {
  * Load the canonical hook policy with exactly one read and one parse.
  *
  * Read and JSON-parse failures throw raw — they poison every section alike,
- * and the raw message is the observable stderr contract the runners already
- * expose. Section-level validation failures are captured per section; each
+ * and the dispatcher words them through {@link policyUnusable}. Section-level validation failures are captured per section; each
  * consumer unwraps only the sections its route needs via
  * {@link unwrapPolicySection}.
  */
@@ -71,13 +87,12 @@ export async function loadPolicySnapshot(
 }
 
 /**
- * Unwrap one section outcome at a consumption boundary, rethrowing the
- * original section error so the guard's stderr text stays identical to the
- * serial per-section loaders this snapshot replaces.
+ * Unwrap one section outcome at a consumption boundary, throwing a section
+ * error worded by {@link policyUnusable} with the original as its cause.
  */
 export function unwrapPolicySection<T>(section: Result<T, Error>): T {
   if (isErr(section)) {
-    throw section.error;
+    throw policyUnusable(section.error);
   }
   return section.value;
 }
