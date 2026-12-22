@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: 'A git push either sends commits or deletes refs, never both. The pre-push hook passes a deletions-only push without running its gates, because the gates check the commits a push sends and a deletion sends none, and it refuses a push that does both. An agent does not delete a remote branch by push at all: it uses merge-bot retire, which deletes through the API as the bot. Failure shapes: a branch deletion that waited minutes on a full check of an unrelated working tree and was refused by it; a deletion slipped into a push of commits so that one of the two escapes its proper handling.'
+description: 'A git push either sends commits or deletes refs, never both. The pre-push hook passes a deletions-only push without running its gates, because the gates check the commits a push sends and a deletion sends none, and it refuses a push that does both. An agent does not delete a remote branch by push at all: it deletes through the API as the bot, a merged branch with merge-bot retire. Failure shapes: a branch deletion that waited minutes on a full check of an unrelated working tree and was refused by it; a deletion slipped into a push of commits so that one of the two escapes its proper handling.'
 trigger: ceremony:push
 ---
 
@@ -51,16 +51,19 @@ refs alone.
 
 A person, from their own checkout, under their own sign-in.
 
-An agent does not. An agent deletes a remote branch with `merge-bot retire`,
+An agent does not. An agent deletes a merged remote branch with `merge-bot retire`,
 which proves the branch is on the default branch and deletes it through
 GitHub's API as the bot, with a read-back
 ([`worktree-hygiene`](worktree-hygiene.md), the standing prune policy). That
 command makes no push, so the hook never sees it, and the deletion is recorded
-as the bot's act. An agent's push goes through `merge-bot push`, which writes
+as the bot's act. The command refuses a branch that is not on the default branch; one that is
+explicitly abandoned is deleted singly, by the bot's API delete, as
+`worktree-hygiene` §6 says. An agent's push goes through `merge-bot push`, which writes
 one branch and deletes nothing.
 
 ## What this rule does not decide
 
 Whether a branch may be deleted. [`worktree-hygiene`](worktree-hygiene.md)
-decides that: every remote branch is assessed first. This rule covers only a
+decides that: every remote branch is assessed first, and an agent deletes one in two
+circumstances only. This rule covers only a
 deletion made with `git push`.

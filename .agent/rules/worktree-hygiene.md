@@ -93,7 +93,8 @@ dropped.
 branch carrying work is in a pull request or deleted (owner, 2026-09-24, two messages, verbatim:
 "Standing rule, with aim for zero open PRs on balance , no work in remote branches that is not in a PR, and  work is not delivered until it is merged" and
 "do not assume that a branch existing on the remote means that it should be merged, assess each one first. I suspect most have been assessed before. Any that should not be merged get deleted. A branch on the remote is NOT a compromise, they are not safe, they are not a backup option, they should be in PRs, or they should be deleted. That is a rule, remember it").
-§6 carries the assessment and the deletion. The default branch is not a work branch, and
+§6 carries the assessment, and the two circumstances in which an agent deletes a remote
+branch. The default branch is not a work branch, and
 neither is a mirror of an upstream's default branch that a fork sync lands on. The firing
 moment is the FIRST PUSH THAT CARRIES A COMMIT, as for a worktree above (GitHub refuses a pull request with no commits ahead of its base, so a push that carries
 none has no pull request to open). The coordination branch opens its fold PR as a draft
@@ -229,10 +230,18 @@ tracking ref (`git fetch origin "+refs/heads/<branch>:refs/remotes/origin/<branc
 against a freshly fetched default branch, and the records for an earlier assessment. A
 branch existing on the remote is never a reason to merge it. Merged: it joins the proven
 class above. Wanted: its pull request opens, ahead of any new opening (`pr-lifecycle`
-§Phase 7). Not wanted: it is deleted by the bot's API delete and read back absent, with
-the reason in the records; a branch that never had a pull request loses its commits from
-the remote with it, so its content is proven held elsewhere, or the loss is accepted in
-the record, first. A peer's branch is theirs: its assessment goes to its owner.
+§Phase 7). Not wanted: once it is explicitly abandoned, it is deleted by the bot's API
+delete and read back absent, with the citation in the records; a branch that never had a
+pull request loses its commits from the remote with it, so its content is proven held
+elsewhere, or the loss is accepted in the record, first. A peer's branch is theirs: its
+assessment goes to its owner.
+
+**An agent deletes a remote branch in two circumstances only** (owner, 2026-12-22: "Bots
+should be able to delete remote branches, but should only do so in two circumstances, their
+content is already in the default branch, or they are explicitly abandoned"). Explicitly
+abandoned means that somebody with the standing to abandon the branch has said so in a
+place that can be cited. An agent's own judgement that a branch is of no use is not that:
+the branch is left, and reported.
 
 **A dirty worktree joins the proven class once each dirty file is proven**
 (owner word 2026-09-08: "proven safe deletions are fine"). A failing
@@ -281,7 +290,7 @@ information not first confirmed in `main` or consciously released
 A third disposition exists for a branch worth preserving as HISTORY but not landing:
 an **annotated tag** (`git tag -a preserve/<name> <tip> -m "<why kept>"`, pushed)
 pins the whole lineage at zero loss, and the
-branch then deletes cleanly (worked instance 2026-07-20: a held spike branch preserved
+branch, once explicitly abandoned, then deletes cleanly (worked instance 2026-07-20: a held spike branch preserved
 under a `preserve/` tag on owner ruling; branch removed same day).
 
 **An OWNED preservation PR must carry a LIVE DISCHARGE PATH** (owner rulings,
@@ -394,8 +403,8 @@ branch is then cut by hand from the pushed tip (2026-09-28).
 the default branch and an upstream mirror are not work branches, §1). Assess
 each remote work branch first-hand: wanted work goes to a pull request and
 is driven to merged, since delivered means merged; everything else is
-deleted as the bot with read-back, the conserved copy verified first for
-anything unmerged. The standing target is zero open pull requests. It
+deleted as the bot with read-back, in §6's two circumstances only, the
+conserved copy verified first for anything unmerged. The standing target is zero open pull requests. It
 is reached by landing, never by capping intake: offered a per-seat intake
 bound as a route to it, the owner selected "No bound" (card answer,
 2026-09-26, relayed by the Director; one instance), and the Director's

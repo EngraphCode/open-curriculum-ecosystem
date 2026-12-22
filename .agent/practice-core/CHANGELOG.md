@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-22 — the two circumstances in which an agent deletes a remote branch
+
+- **The change.** The rules `worktree-hygiene` and `deletions-never-ride-a-push`: an agent deletes a
+  remote branch only when its content is already in the default branch, or when it is explicitly
+  abandoned, which means that somebody with the standing to abandon it has said so in a place that
+  can be cited.
+- **Why.** The owner, 2026-12-22, set the two circumstances. The rule had let an agent delete a
+  branch on its own judgement that it was not wanted.
+- **What a receiving repo does.** Adopt the text of both rules.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
 
 - **The change.** PDR-064: where every live seat can be messaged directly, both moments of a
