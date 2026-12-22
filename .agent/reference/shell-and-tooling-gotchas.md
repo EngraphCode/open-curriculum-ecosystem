@@ -803,9 +803,6 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **A gitignored directory is still inside knip's reach**: a scratchpad sync that carried code
   into the state directory failed the push on knip (2026-10-02); exclude code from the sync
   (`--exclude '*.ts' --exclude '*.js'` and kin).
-- **Run `git check-ignore -q <path>` and read its exit code before adding a file under a state
-  directory** (0 ignored, 1 not): the handoffs directory is gitignored, so `git add` of a
-  record there fails (2026-10-02).
 
 ## 2026-10-14 consolidation batch (from the third dedicated consolidation's registers; each searched for in the permanent surfaces first)
 
@@ -1164,5 +1161,7 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`git check-ignore -v` cannot say whether a path is ignored.** It prints the matching pattern
   for a negated path (`!path`) as well as for an ignored one, and exits 0 for both. To test, use
   `git check-ignore -q <path>` and read the exit code (0 ignored, 1 not ignored, a negated path
-  included), or ask `git status --ignored`; `-v` finds which rule matched and nothing more
-  (found 2026-09-06; reproduced with git 2.54.0 on 2026-12-21).
+  included), or ask `git status --ignored`; `-v` finds which rule matched and nothing more.
+  Run the `-q` test before adding a file under a state directory
+  (found 2026-09-06, and again on 2026-10-02, when `git add` of a record under the gitignored
+  handoffs directory failed; reproduced with git 2.54.0 on 2026-12-21).

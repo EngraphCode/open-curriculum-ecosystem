@@ -29,7 +29,7 @@ or rule files in `.agent/rules/`.
 
 ## Bar for graduation
 
-Same three-part bar as the active-patterns class:
+A three-part bar drawn from the active-patterns barrier:
 
 1. **Broadly applicable** across multi-agent contexts (not a one-off
    incident).

@@ -120,6 +120,38 @@ debt register, 2026-07-08).
 
 <!-- New pending-graduation capture appends below as inline-bracket entries. -->
 
+- **A self-set binding names its exception**
+  `[captured: 2026-12-21 | source: an earlier checkout's local records, placed by the graduation
+  batch of 2026-12-21 | target: pattern file
+  .agent/memory/active/patterns/self-set-binding-names-its-exception.md, category agent, polarity
+  pattern, related PDR-140 | trigger: one recorded application of the shape that held, with the
+  sitting, its date and who ruled it, which meets the patterns barrier's proven-by-implementation
+  criterion; or a second failure record independent of the first | size: one pattern file and its
+  index line | status: pending]`
+  **The shape.** A binding a seat sets on itself ("no further push", "no further round", "I will
+  not touch this again"), where the owner has not set the limit, names its own exception at the
+  moment it is made, or it is made the owner's. "No further push unless a required check fails"
+  holds. "No further push" breaks the first time a good reason arrives, and a good reason always
+  arrives.
+  **Why.** A limit nobody else set has nobody else to lift it, so the seat that made it is also
+  the seat that judges the exception, under the pressure the limit was meant to resist. Naming
+  the exception in advance moves that judgement to a calm moment. Giving the limit to the owner
+  moves it to someone the pressure does not reach. A broken self-binding costs more trust than
+  the binding gained, because the reader of the first statement relied on it.
+  **What was seen.** Two records of September 2026 state the failure the shape cures: a self-set
+  no-push binding that named no exception did not hold (2026-09-05), and the same finding in a
+  consolidation audit of 2026-09-06. The audit may report the event; their independence is not
+  established, so the count is one failure (`n = 1`), and no application of the shape is
+  recorded. It is a cure shape, which claims nothing about frequency. Of the patterns barrier it
+  meets broadly applicable, prevents a recurring mistake and stable, and it does not yet meet
+  proven by implementation.
+  **Relationship.**
+  [PDR-140](../../practice-core/decision-records/PDR-140-review-response-pricing.md) names the
+  exception for one self-set limit, a review-round budget. This is the general form: any limit
+  a seat sets on itself.
+  **Prediction.** A self-set limit stated with its exception is not broken in the session that
+  set it; falsifier: two records of a seat crossing a limit whose exception it had named.
+
 ## Slow lane (PDR-130 — constitutional-class concepts, decided at their review date)
 
 Rows here are live deliverables under a named review gate, NOT decision-debt:

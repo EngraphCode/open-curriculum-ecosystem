@@ -340,8 +340,8 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   failing to raise a PR achieves is putting that work at risk. The lesson
   is, we check how many open PRs we have, how much work in progress, before
   we start new work." The operating steps:
-  - No new work starts while the count is at the limit or over it, other
-    than a repository's one coordination PR. The count is read before the
+  - No new work starts while the count, which leaves out each repository's
+    one coordination PR, is at the limit or over it. The count is read before the
     lane is cut, and done work gets its pull request whatever the count. The
     reservation comes first: the seat about to start work posts
     "WIP slot reserved: <owner>/<name> <branch>" on its repository's
