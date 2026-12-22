@@ -29,7 +29,7 @@ in one sitting, record item-level disposition progress in a ledger; do not make
 another buffer file to stand in for that work.
 
 Once extraction is finished ([`finish-extraction.md`](finish-extraction.md)), take each
-buffer item in turn: understand the substance, route it, and
+buffer item in turn: read the source, understand the substance, route it, and
 **classify its disposition as you go** — this is reasoning, not a record to
 persist:
 

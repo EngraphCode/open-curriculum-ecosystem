@@ -5,8 +5,7 @@ Place this immediately after `/goal`:
 ```text
 Continue the Oak docs consolidation repair and real knowledge-curation pass until
 every live consolidation/docs buffer is either item-dispositioned (graduated /
-rejected / duplicate) or a visible decision-debt entry with a named blocker. This is a single-agent session: do not spawn parallel agents and do
-not allow another agent to repair the same material independently.
+rejected / duplicate) or a visible decision-debt entry with a named blocker.
 
 Use $oak-start-right-team and $oak-graduate (its dedicated pass, run
 until done). Re-read

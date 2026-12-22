@@ -6,9 +6,15 @@ source is read.
 Extraction is a stage of its own. It is finished before any lesson is placed, because lessons are
 found much faster than they can be placed.
 
+Where a numbered step both reads a source and homes what it finds, its reading belongs to this
+stage, and its homing waits until this stage is finished.
+
 Extraction is finished when all four hold:
 
 1. Every source in scope is listed. Any kind of source left out is named, with the reason.
+   In a dedicated pass the owner's measure sets the scope ([`until-done.md`](until-done.md)). In a
+   `session-completion` pass the scope is the sources that hold the session's fresh learning, and
+   the buffers left out are named.
 2. Every source has been read, and a script has checked that each one has a verdict: it holds
    lessons, it holds none, or it is identical to a named source.
 3. Every lesson is stated whole, with its source: what to do or know, why, and when an agent would

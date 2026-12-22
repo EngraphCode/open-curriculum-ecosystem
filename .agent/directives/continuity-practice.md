@@ -133,8 +133,8 @@ embedded here in the doctrine it enacts):
    Every entry is read before anything moves. A surface too large for
    one context is split into pieces. Several agents may share the reading, for finding lessons
    only, and each lesson is stated whole with its source, because a summary of a block is not
-   the block. The curating seat stays answerable for where each lesson goes (`graduate`,
-   `references/finish-extraction.md`). The join checks (every cross-reference resolves, every id occurs once, a status
+   the block. The curating seat decides live or finished, and stays answerable for where each
+   lesson goes (`graduate`, `references/finish-extraction.md`). The join checks (every cross-reference resolves, every id occurs once, a status
    stated in another entry agrees) run at the seams between pieces; the split method and its
    checks are step 7 of the dedicated pass (`graduate`, `references/until-done.md`).
 2. **Route by disposition.** Finished and insight-homed → the entry joins the range to
