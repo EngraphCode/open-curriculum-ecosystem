@@ -84,7 +84,7 @@ action-authority / safety gates, not a pre-approval of each substantive edit. Th
 sub-agent prohibition above is unchanged by that policy.
 
 The foundational document set for this PDR's purpose includes:
-the Practice Core plasmid trinity and its verification companion,
+every file of the Practice Core package,
 the agent entry point, the principles document, the
 testing-strategy document, any directive document that
 operates at the same authoritative layer, the canonical rules,
