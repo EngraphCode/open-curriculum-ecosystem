@@ -16,17 +16,17 @@ import { unwrapOrThrow } from '@oaknational/result';
 import { assertNoLiveIdentityRoutingCollision } from './active-agents.js';
 import {
   assertNotBlindWithOtherAgents,
+  type OpenClaimReachVerdict,
   resolveOpenClaimWatcherVerdict,
 } from './claims-open-watcher-gate.js';
 import { commitQueueDirForActivePath, readCommitQueueEntries } from './commit-queue-store.js';
-import { type Options } from './cli-options.js';
+import { optional, type Options } from './cli-options.js';
 import { type CliRuntime } from './cli-runtime.js';
 import { resolveCanonicalCommsWatchPaths } from './comms-watch-paths.js';
 import { activeClaimsWriteValidator } from './state-io-write-validators.js';
 import { parseCollaborationRegistry } from './state-parsers.js';
 import { writeJsonFileWithinTransaction } from './transaction.js';
 import { runJsonStateTransaction } from './transaction-runner.js';
-import { type WatcherPresenceVerdict } from './watcher-presence.js';
 import {
   type CollaborationAgentId,
   type CollaborationClaim,
@@ -34,12 +34,26 @@ import {
   type CollaborationRegistry,
 } from './types.js';
 
-/** Resolve the pre-lock watcher verdict for `claims open`. */
+/**
+ * Whether the opener passed `--direct-messaging`, its declaration that it can
+ * message every live session directly.
+ */
+export function declaresDirectMessaging(options: Options): boolean {
+  return optional(options, 'direct-messaging') !== undefined;
+}
+
+/**
+ * Resolve the pre-lock verdict for `claims open`: the opener's direct-messaging
+ * declaration where it makes one, else its watcher's presence.
+ */
 export async function resolveOpenClaimWatcherGate(input: {
   readonly options: Options;
   readonly identity: CollaborationAgentId;
   readonly runtime: CliRuntime;
-}): Promise<WatcherPresenceVerdict> {
+}): Promise<OpenClaimReachVerdict> {
+  if (declaresDirectMessaging(input.options)) {
+    return { kind: 'direct-messaging-declared' };
+  }
   const watcherPaths = resolveCanonicalCommsWatchPaths(
     input.options,
     input.identity.agent_name,
@@ -65,7 +79,7 @@ export async function runLockedClaimOpen(input: {
   readonly openedClaim: CollaborationClaim;
   readonly nowIso: string;
   readonly identity: CollaborationAgentId;
-  readonly watcherVerdict: WatcherPresenceVerdict;
+  readonly watcherVerdict: OpenClaimReachVerdict;
   /** Injectable store-read seam (ADR-078); defaults to the live store. */
   readonly readQueueEntries?: typeof readCommitQueueEntries;
 }): Promise<void> {
@@ -112,7 +126,7 @@ function openClaimTransform(input: {
   readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly nowIso: string;
   readonly identity: CollaborationAgentId;
-  readonly watcherVerdict: WatcherPresenceVerdict;
+  readonly watcherVerdict: OpenClaimReachVerdict;
 }): (registry: CollaborationRegistry) => CollaborationRegistry {
   return (registry) => {
     assertNoLiveIdentityRoutingCollision({

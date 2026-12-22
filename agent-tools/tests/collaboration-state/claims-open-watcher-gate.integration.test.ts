@@ -10,19 +10,23 @@
  *   dependency at all);
  * - opening into a registry that already holds another live agent is refused
  *   (exit 2, registry unmutated) because this session has no live comms
- *   watcher at the canonical path.
+ *   watcher at the canonical path;
+ * - the same open with `--direct-messaging` lands, and its claim's notes carry
+ *   the declaration beside any `--notes` text.
  *
  * The built linked-worktree smoke owns the composition proof that a matching
  * default watcher heartbeat admits a populated claim.
  */
 import { join } from 'node:path';
 
+import { unwrapOrThrow } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import {
   deriveCollaborationIdentity,
   runCollaborationStateCli,
 } from '../../src/collaboration-state';
+import { parseCollaborationRegistry } from '../../src/collaboration-state/state-parsers';
 import {
   makeTempCollaborationRepo,
   readText,
@@ -97,6 +101,10 @@ async function seedRegistry(activePath: string, withOtherLiveAgent: boolean): Pr
   });
 }
 
+function openedClaimNotes(text: string): string | undefined {
+  return unwrapOrThrow(parseCollaborationRegistry(text)).claims.at(-1)?.notes;
+}
+
 function claimCount(text: string): number {
   const parsed: unknown = JSON.parse(text);
   if (typeof parsed === 'object' && parsed !== null && 'claims' in parsed) {
@@ -124,11 +132,49 @@ describe('claims open watcher precondition (F-95)', () => {
 
       expect(result.exitCode).not.toBe(0);
       expect(result.stderr).toContain('blind to comms');
+      expect(result.stderr).toContain('--direct-messaging');
       expect(claimCount(await readText(activePath))).toBe(1);
     } finally {
       await removeDirectory(repoRoot);
     }
   });
+
+  it.each([
+    {
+      name: 'without --notes',
+      extraArgv: [],
+      notes: 'Opened with --direct-messaging: the opener can message every live session directly.',
+    },
+    {
+      name: 'with --notes, which it keeps',
+      extraArgv: ['--notes', 'Back by noon.'],
+      notes:
+        'Back by noon. Opened with --direct-messaging: the opener can message every live session directly.',
+    },
+  ])(
+    'opens into a populated registry on a --direct-messaging declaration, recorded in the claim notes ($name)',
+    async ({ extraArgv, notes }) => {
+      const repoRoot = await makeTempCollaborationRepo({ seedCommsEvent: false });
+      const activePath = join(repoRoot, '.agent/state/collaboration/active-claims.json');
+      try {
+        await seedRegistry(activePath, true);
+
+        const result = await runCollaborationStateCli({
+          argv: [...openArgv(activePath), '--direct-messaging', ...extraArgv],
+          env: claimerEnv,
+          cwd: repoRoot,
+          resolveCoordinationHome: () => repoRoot,
+        });
+
+        expect(result.exitCode).toBe(0);
+        const written = await readText(activePath);
+        expect(claimCount(written)).toBe(2);
+        expect(openedClaimNotes(written)).toBe(notes);
+      } finally {
+        await removeDirectory(repoRoot);
+      }
+    },
+  );
 
   it('opens a solo registry with no watcher (bootstrap fast-path)', async () => {
     const repoRoot = await makeTempCollaborationRepo({ seedCommsEvent: false });

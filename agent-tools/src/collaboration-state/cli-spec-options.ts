@@ -117,6 +117,7 @@ export const claimsOpenOptions = [
   'ttl-seconds',
   'notes',
   'role',
+  'direct-messaging',
 ] as const;
 
 export const claimsCloseOptions = [
