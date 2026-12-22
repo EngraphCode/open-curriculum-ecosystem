@@ -68,7 +68,7 @@ below; this section is the mechanics for its bot-credential rows.
 
 Identity values are DERIVED at time of use from an observable source — a
 prior bot-authored commit (`git log --format='%an <%ae>'` on a known bot
-commit), the repository's shared config, or the owner's word — and never
+commit), the merge-bot config with the GitHub API, or the owner's word — and never
 recalled from memory or filled in with a plausible value. Owner, 2026-07-25,
 categorical: "do NOT make up identities." The instance: after a compaction
 the summary carried the identity MECHANISM (env-scoped author and committer
@@ -105,47 +105,39 @@ the first hop. Confirm the id from the API, never from prose:
   that set it. The operator profile holds values only and yields to that
   surface
   ([PDR-141](../practice-core/decision-records/PDR-141-operator-profile-in-the-home-directory.md)
-  decisions 4 and 5). Where the contract makes the bot the committer, **author and committer are DIFFERENT identities** (owner
-  ruling 2026-08-04). Git separates them precisely so a commit can say who
-  _authorised_ the work and who _performed_ it, and collapsing both onto the
-  agent throws the authority signal away:
+  decisions 4 and 5). Where the contract makes the bot the committer, **author and committer are DIFFERENT identities**. Git separates them
+  precisely so a commit can say who _authorised_ the work and who _performed_
+  it, and collapsing both onto the agent throws the authority signal away.
+  The owner, 2026-12-22: _"The human engineer is the author, the agent is the
+  committer using the bot credentials. If I run a git command it should use my
+  credentials, agent commands should use the bot credentials, either through
+  config or through the Practice agent tools (in OCE) designed for that."_
 
-  - **committer** = the acting agent, the bot identity the merge-bot config
-    names, from the clone's shared local `user.name` / `user.email` (below);
-  - **author** = the human on whose authority the work was done, passed
-    explicitly per commit:
-    `git commit --author="<name> <noreply address>" -F <file>`.
+  - **An agent's commit** names the human on whose authority the work was done
+    as author, and the bot the merge-bot config names as committer.
+  - **A person's own commit** names that person as both.
 
-  The owner's framing: _"we are keeping the deploy as is… what we have here is
-  a failure to communicate, we need to tell Vercel on whose authority this work
-  was done."_ The default stays FAIL-SAFE: `user.*` remains the bot, so a
-  forgotten `--author` yields a bot-authored commit (visible, honest, merely
-  unattributed to its authority) and never silently credits the owner with
-  agent work — the failure this rule exists to prevent. The `Co-Authored-By`
-  model trailer stays, so the acting model is named in the message body too.
-  Where the contract makes the operator's shared identity author and
-  committer, the same trailer names the acting model, and a push is
-  attributed by its commits.
+  The `Co-Authored-By` model trailer names the acting model in the message
+  body. Where the contract makes the operator's shared identity author and
+  committer, the same trailer names it, and a push is attributed by its
+  commits.
 
-- **Where the bot commits, its identity config lives in the clone's shared
-  local config** — `.git/config`,
-  written once with a plain `git config user.name …` / `user.email …` (owner
-  ruling 2026-08-04: _"keep the bot identity locally shared, not in version
-  control"_). One clone, one copy: every worktree inherits it, a newly created
-  worktree needs no identity step, and no per-worktree duplicate can survive a
-  correction to the shared value. A plain `git config user.*` write reaches
-  this scope even with `extensions.worktreeConfig` enabled, so the ordinary
-  command is the correct one.
+- **An agent's session is given both names; a person's terminal is not.** Git
+  reads `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and
+  `GIT_COMMITTER_EMAIL` before any `user.*`. On Claude Code they are the `env`
+  of a settings file that is not tracked, the clone's own
+  `.claude/settings.local.json`, which every worktree of the clone reads.
+  Every commit, merge and commit-queue commit of the session then carries both
+  names with no flag. The clone's shared `.git/config` holds the person's name
+  and public noreply address, for the person's own commands.
 
-  The shared config is written once, at the clone's primary checkout, from the
-  derivation below; a worktree only checks that it inherited the result (the
-  `set-up-worktree-lane` skill, step 2):
+  The bot's two values are derived, at the clone's primary checkout, and never
+  transcribed:
 
   ```bash
   # The merge-bot config is per-checkout and never tracked, so it lives only at
-  # the clone's primary checkout; a linked worktree holds no copy of it. Every
-  # derivation is checked before the shared identity is written: an empty slug
-  # or id would otherwise land as "[bot]" while the block exits clean.
+  # the clone's primary checkout. Every derivation is checked before a value is
+  # printed: an empty slug or id would otherwise give "[bot]" and exit clean.
   PRIMARY="$(git worktree list --porcelain | head -1 | sed 's/^worktree //')"
   CONFIG="$PRIMARY/.github/merge-bot.json"
   [ -n "$PRIMARY" ] && [ -f "$CONFIG" ] \
@@ -157,31 +149,27 @@ the first hop. Confirm the id from the API, never from prose:
   [ -n "$BOT_ID" ] && [ "$BOT_ID" != null ] \
     || { echo "no bot user id for ${BOT_SLUG}[bot] from the GitHub API"; exit 1; }
 
-  git config user.name  "${BOT_SLUG}[bot]"
-  git config user.email "${BOT_ID}+${BOT_SLUG}[bot]@users.noreply.github.com"
+  echo "GIT_COMMITTER_NAME=${BOT_SLUG}[bot]"
+  echo "GIT_COMMITTER_EMAIL=${BOT_ID}+${BOT_SLUG}[bot]@users.noreply.github.com"
   ```
 
-  Derive the id, never transcribe it — the address embeds the **bot user id**,
-  not the app id, the two sit near each other in the docs, and the wrong one
-  produces an address that resolves to no GitHub user at all. A literal id
-  copied into a document is a second copy of a fact that already lives
-  somewhere authoritative, and the copy is the one that goes stale: the
-  identity produced by this sequence is correct by construction, one
-  transcribed by hand was wrong for days. Because there is exactly one copy,
-  fixing it cures every worktree at once.
+  The address embeds the **bot user id**, not the app id: the two sit near
+  each other in the docs, and the wrong one produces an address that resolves
+  to no GitHub user at all.
 
-  Two scopes stay banned. **Version control** — never a tracked file, never an
-  `include.path` reaching one; the identity is machine state, not repository
-  content, and committing it would publish a per-machine value to every clone.
-  **Global** — `--global` reaches the owner's every other repository.
+  Two scopes stay banned for the bot's name. **Version control**: never a
+  tracked file of this repository, since committing it would publish a
+  per-machine value to every clone. **Any `user.*` of git's configuration**,
+  local or `--global`: it would name the bot on the person's own commits.
 
-  The consequence is deliberate: every commit made in this clone is
-  _committed by_ the bot, the owner's own included. Authority is carried by
-  `--author` above, not by the config — which is exactly why git keeps the two
-  fields apart. Verify from any worktree with `git config user.email`; a
-  `--worktree`-scoped `user.*` override is a second copy of a single fact and
-  is removed with `git config --worktree --unset-all user.name` (likewise
-  `user.email`). The `Co-Authored-By` model trailer stays.
+  Verify from any worktree, in the session, with `git var GIT_AUTHOR_IDENT`
+  and `git var GIT_COMMITTER_IDENT`. The `prepare-commit-msg` hook refuses an
+  agent's commit whose committer is not a bot, in a clone whose merge-bot
+  config is in place (`.husky/refuse-person-as-agent-committer.sh`): an agent
+  whose platform or session was not given the variables is stopped there, and
+  never commits silently as the person. A `--worktree`-scoped `user.*`
+  override is a second copy of a single fact and is removed with
+  `git config --worktree --unset-all user.name` (likewise `user.email`).
 
 - **Merges**: the front-door command, which mints its own least-privilege
   token and merges only at the settlement verdict:
