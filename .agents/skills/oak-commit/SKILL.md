@@ -136,13 +136,13 @@ Before opening the four-move protocol (`primary-queue.md`):
    platform's background-task mechanism (`run_in_background`), never a
    shell-level detach — `& disown` inside a foreground call severs the
    hook chain from all tracking so no completion notification ever
-   arrives (F-131 class, re-observed 2026-07-07). Backgrounding
+   arrives (F-131). Backgrounding
    properly is the rule; an until-loop wake on HEAD movement is only
    the recovery shape after a detach has already happened.
 6. **One gated commit per invocation — read the gate result before the
    next commit's `add`.** Never chain two gated commits in one shell
    invocation: if the first fails its gate, its bundle stays staged and
-   the chained second commit SWEEPS it (worked instance 2026-07-22: a
+   the chained second commit SWEEPS it (2026-07-22: a
    commitlint subject-case failure left cycle 1 staged; the chained
    cycle-2 commit swept both bundles into one). Layered gates also mask
    serially (prettier, then whole-tree lint, then commit-msg each
@@ -166,8 +166,7 @@ When the message goes through a file, write the file in its own command and
 check it (`pnpm agent-tools:check-commit-message -F <file>`) before the
 `git add`; never write it after a guarded command in the same `&&` chain,
 because a refused `git add` aborts the chain and the later `git commit -F`
-runs on a missing file (`stage-by-explicit-pathspec` §What to Do Instead,
-2026-09-12). The commit-msg hook runs after the whole pre-commit gate, so a
+runs on a missing file (`stage-by-explicit-pathspec`). The commit-msg hook runs after the whole pre-commit gate, so a
 refused subject or a body line that opens `word:` (read as a footer under strict
 commitlint) costs a full gate run (five refusals across two seats, 2026-09-23 to
 2026-09-25); check the message file before the gate, never after.
@@ -179,10 +178,7 @@ message file, run the checker on it, and chain the launch after the checker with
 gated on the checker's exit code and never on the file existing: a file that
 exists can still hold a message the hook refuses.
 
-**Author and committer** come from the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*`
-variables: the person whose authority the work has, and the bot
-([`bot-identity-on-third-party-systems`](../../../.agent/rules/bot-identity-on-third-party-systems.md)).
-Pass no `--author`. `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` print both.
+The session's `GIT_*` variables name author and committer: pass no `--author`.
 
 **A message says what the change does, all of it.** A commit that restores text and also
 strengthens it says so; "verbatim" is written only when every restored line is unchanged.
