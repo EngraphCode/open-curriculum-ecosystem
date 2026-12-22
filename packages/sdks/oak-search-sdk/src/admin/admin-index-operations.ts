@@ -4,7 +4,8 @@
  * Encapsulates the bulk index creation operation and the low-level
  * helpers for individual index creation and mapping parameter extraction.
  *
- * Used by `createAdminService` for the `setup()` flow.
+ * Used by `createAdminService` for `setup()`, and by `buildLifecycleDeps`
+ * to create the versioned indexes.
  */
 
 import type { Client, estypes } from '@elastic/elasticsearch';
