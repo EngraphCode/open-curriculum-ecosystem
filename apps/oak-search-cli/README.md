@@ -209,7 +209,7 @@ Consult `docs/ARCHITECTURE.md` for the full system diagram.
 
    Runtime behaviour:
    - `pnpm es:ingest` (alias for `oaksearch admin versioned-ingest`) reads required values from `process.env`.
-   - If `apps/oak-search-cli/.env.local` or `apps/oak-search-cli/.env` exists, it is loaded automatically and overrides existing process values.
+   - If `apps/oak-search-cli/.env.local` or `apps/oak-search-cli/.env` exists, it is loaded automatically, and existing process values override it.
    - `pnpm es:ingest -- --help` exits successfully without env validation.
 
 3. **Run the standard quality gates**

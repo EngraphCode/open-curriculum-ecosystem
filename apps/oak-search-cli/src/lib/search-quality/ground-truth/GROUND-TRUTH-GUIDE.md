@@ -391,7 +391,6 @@ When reviewing or validating existing ground truths, use this rigorous protocol 
 
 ```bash
 cd apps/oak-search-cli
-source .env.local
 ```
 
 | Tool       | Verification                                                 |
@@ -545,7 +544,8 @@ get-units-summary: unit="unit-slug"
 
 ### Step 3: Verify with Direct ES Queries
 
-For imprecise-input or ranking issues:
+For imprecise-input or ranking issues. A person runs this block, because a session cannot read
+`.env.local`; ask them for the output:
 
 ```bash
 source .env.local
