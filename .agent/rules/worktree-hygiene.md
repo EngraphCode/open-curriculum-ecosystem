@@ -246,8 +246,9 @@ too, in the same command as the removal, every time (a prune ran without it,
 2026-09-25) (`git status --porcelain --ignored`, which collapses an ignored
 directory to one `!! <dir>/` entry): an ignored path is data the porcelain
 proof cannot see and `git worktree remove` deletes it with exit 0, so each
-entry is named with its disposition — a copied `.env.local` confirmed as a
-copy of the primary's; fetched data re-fetchable per its owning workflow;
+entry is named with its disposition — a copied `.env.local` that
+`pnpm agent-tools:worktree-env` reports as `kept (same)`, and any other left
+for the owner; fetched data re-fetchable per its owning workflow;
 build output by directory name (`node_modules/`, `dist/`, `.turbo/`) — and
 any ignored directory that is not build output by name is listed
 recursively, links included (`find <dir> -type f -o -type l`), and

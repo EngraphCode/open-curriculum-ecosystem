@@ -654,6 +654,8 @@ scores are therefore not like-for-like with results retained under a manifest `s
 result carries one grader named `assertions`; it is read the same way and reported as `assertions (one combined
 grader, the assertion is not recorded)`.
 
+As of 2026-12-22, every judged verdict stored under a skill's `evals/results/` (in `result-cases.json`) was graded by a lighter judge model (`sonnet` or `claude-haiku-5-5`) or names no judge, and none has been re-graded by a stronger one: rely on none for a decision until it has been. Trigger results have no judge, so this does not apply to them.
+
 Examples:
 
 ```bash
