@@ -30,7 +30,7 @@ description = "Accessibility specialist for both read-only review and active-wor
 config_file = "agents/accessibility-expert.toml"
 
 [agents."adjudicator"]
-description = "Only when started with a brief by the coordinator, a delivery lead, or a session with no coordinator on its computer. The adjudicator of a check before reliance, on the strongest tier its platform has, for one check at the end of a piece of work, judging claim-and-passage pairs from a batch file. Read-only; it returns its verdicts in its hand-back, one line a pair. Never for reading a whole work."
+description = "Only when started with a brief by the coordinator, a delivery lead, or a session with no coordinator on its computer. The adjudicator of a check before reliance, on the frontier tier, for one check at the end of a piece of work, judging claim-and-passage pairs from a batch file. Read-only; it returns its verdicts in its hand-back, one line a pair. Never for reading a whole work."
 config_file = "agents/adjudicator.toml"
 
 [agents."architecture-expert-barney"]

@@ -1,5 +1,5 @@
 ---
-description: Only when started with a brief by the coordinator, a delivery lead, or a session with no coordinator on its computer. The adjudicator of a check before reliance, on the strongest tier its platform has, for one check at the end of a piece of work, judging claim-and-passage pairs from a batch file. Read-only; it returns its verdicts in its hand-back, one line a pair. Never for reading a whole work.
+description: Only when started with a brief by the coordinator, a delivery lead, or a session with no coordinator on its computer. The adjudicator of a check before reliance, on the frontier tier, for one check at the end of a piece of work, judging claim-and-passage pairs from a batch file. Read-only; it returns its verdicts in its hand-back, one line a pair. Never for reading a whole work.
 platforms:
   - claude
   - codex
@@ -61,8 +61,8 @@ variant, whole: it is your contract, and this definition adds only its prompt, t
 
 Name: adjudicator
 Purpose: Judge claim-and-passage pairs.
-Summary: The adjudicator of a check before reliance, judging each numbered pair of a batch
-as holds, says more, says less or does not hold, with one line of reason.
+Summary: The frontier-tier adjudicator of a check before reliance, judging each numbered pair of
+a batch as holds, says more, says less or does not hold, with one line of reason.
 
 ## The Role
 
@@ -84,12 +84,11 @@ agent but a runner for a job card or a Cricket suite, which you may start with t
 (`.agent/sub-agents/roles.md` §Terms, Depth); inside a subagent the platform cannot narrow that
 tool, so this sentence is the limit.
 
-## Your Tier
+## The Frontier Tier and Its Absence
 
-You are the check, so you call for none of your own (§Reviewer). You run on the frontier tier
-where your platform has one. Where `.agent/sub-agents/capabilities.json` gives `frontier` and
-`strong` the same model, as it does for Claude, your platform has none, and
-`.agent/sub-agents/roles.md` §Reviewer says how the check is made: two adjudicators on the same
-batch, each told to judge from a different framing (the claim's plain reading, its strongest
-reading, or the reading a hostile reader would take). When you are one of two, judge from the
-framing your brief names, and say in each line where another framing would give another verdict.
+You are the check, so you call for none of your own (§Reviewer). You run on the frontier tier;
+where it is not available, `.agent/sub-agents/roles.md` §Reviewer says how the check is
+made instead: here, several adjudicators on the same batch, each told to judge from a different
+framing (the claim's plain reading, its strongest reading, the reading a hostile reader would
+take). When you are one of several, judge from the framing your brief names, and say in each line
+where another framing would give another verdict.
