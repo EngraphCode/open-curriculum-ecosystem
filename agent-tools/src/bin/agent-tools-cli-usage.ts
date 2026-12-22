@@ -25,5 +25,6 @@ export function usage(): string {
     '  skill-evals',
     '  skill-use',
     '  spawn',
+    '  worktree-env',
   ].join('\n');
 }
