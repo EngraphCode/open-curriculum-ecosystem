@@ -18,7 +18,7 @@ The vendor-usage guidelines in this file are advisory and do not override repo i
 
 ## Project key resolution
 
-The project key for this repo is `oaknational_oak-open-curriculum-ecosystem` (see `.sonarlint/connectedMode.json`). The MCP integration resolves the key automatically; do not pass it explicitly when the integration's default applies.
+The project key is the fork's: `oaknational_oak-open-curriculum-ecosystem` (organisation `oaknational`) on Oak's fork, `EngraphCode_open-curriculum-ecosystem` (organisation `engraphcode`) on the Engraph fork. Confirm which one a result came from before relying on it.
 
 If a user mentions a project by name and the integration default does not apply, use `search_my_sonarqube_projects` first to find the exact key. Do not guess project keys.
 
@@ -94,13 +94,15 @@ into a records change. (The same shape in any other vendor integration is a
 candidate for a rule with an integration trigger; this file loads only on
 the Sonar signal.)
 
-### The Claude Code entry is the hosted MCP endpoint
+### The Claude Code entry is hosted or local
 
 For Claude Code, the user-scope server entry named `sonarqube` (the name the
-plugin's tools and this rule expect) points at SonarQube Cloud's own hosted
-MCP endpoint over HTTP, with the organisation as a request header and a
-dedicated token generated through the logged-in CLI; health reads Connected
-(2026-09-03). This describes that one entry only: the Docker MCP gateway in
+plugin's tools and this rule expect) is one of two servers, and `claude mcp
+list` shows which. The hosted one is SonarQube Cloud's endpoint over HTTP,
+signed in by OAuth or a user token; it has a fixed, smaller set of tools,
+without `analyze_file_list` and `toggle_automatic_analysis`. The local one,
+`sonar run mcp`, needs a container runtime running and the CLI set to the
+fork's organisation. This describes that one entry only: the Docker MCP gateway in
 the section above remains the Codex-session fallback exactly as the
 quality-tooling coupling document states. A failing entry can be wrong on
 two counts at once (a gateway daemon not running; the organisation pinned to

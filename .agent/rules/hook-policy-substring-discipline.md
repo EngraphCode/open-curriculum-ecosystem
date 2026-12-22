@@ -121,16 +121,9 @@ form to use rather than a bypass:
   <paths>` (unstage, safe) vs `--hard`/`--keep`/`--merge` (destructive).
   Refinement candidate: parse the flags — allow `--staged` without
   `--worktree`.
-- `git checkout -b <new> <start>` is blocked by the `git checkout`
-  substring even on a clean tree; the safe non-destructive primitive is
-  **`git switch -c <new> <start>`** (git split branch-switching from
-  file-restoring precisely so they are distinguishable).
-- `git rebase` in compound commands is permission-fenced; the working
-  form is standalone **`git -C <dir> -c core.editor=true rebase …`**.
-  `git push --force-with-lease` is blocked by the `--force` substring —
-  to update an already-pushed branch, **merge `origin/main` into it**
-  instead of rebase-and-force-push (clean when the change is disjoint;
-  the repo merges PRs anyway).
+- To update an already-pushed branch, **merge `origin/main` into it** and
+  push plainly. Never rebase it: a rebase needs a forced push, which the
+  guard refuses, `--force-with-lease` and a `+` refspec included.
 - A benign COMPOUND command can substring-misfire across its parts: a
   merge-pull followed by a plain `git push` in one call read as a forced
   push (worked instance, PR #324 arc, 2026-07-08). The cure is splitting
@@ -225,5 +218,8 @@ not hold, or git behind a wrapper's option. Six such misses were probed
 live on 2026-09-27. The cure is to make the gap fail closed: treat an
 option the tables do not know as possibly taking the next word as its
 value, evaluate both readings, and refuse the invocation when either
-matches. The probe of a changed guard includes an invocation that carries
+matches. This repository's Bash guard does this for git's global options: it
+steps past each option its tables hold as git does, reads one they lack both
+with and without the next word as its value, and refuses an invocation whose
+`-c` or `--config-env` sets an `alias.`, `include.` or `includeIf.` key. The probe of a changed guard includes an invocation that carries
 an option its tables do not hold.
