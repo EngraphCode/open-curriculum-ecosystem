@@ -6,16 +6,15 @@ import { parseApplyPatchContent } from './apply-patch-content.js';
 import type { ContentChange } from './types.js';
 
 /**
- * Parse JSON text from Claude's hook stdin payload.
+ * Parse JSON text from Claude's hook stdin payload. The error's message is fixed:
+ * the parser's own message quotes the input, which can carry the caller's content,
+ * so it travels only as the cause.
  */
 export function parseHookInput(hookInputText: string): unknown {
   try {
     return JSON.parse(hookInputText);
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unknown JSON parse failure.';
-    throw new Error(`Claude PreToolUse hook input was not valid JSON: ${message}`, {
-      cause: error,
-    });
+    throw new Error('Claude PreToolUse hook input was not valid JSON.', { cause: error });
   }
 }
 

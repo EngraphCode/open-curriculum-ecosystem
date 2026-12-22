@@ -1,7 +1,7 @@
 /**
  * The write-hook's prior-content read: a Write's prior content and an
  * `apply_patch` move's source, read so that no request holds the hook past its
- * timeout, which the host takes as an allow.
+ * timeout, which refuses the call.
  *
  * @remarks
  * Each file is opened once without waiting on a pipe, and read only when the

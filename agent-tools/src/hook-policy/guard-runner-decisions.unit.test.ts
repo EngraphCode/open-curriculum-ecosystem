@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   decideMissingGuardArtifact,
-  GUARD_REBUILD_HINT,
+  describeGuardExit,
+  describeGuardFailure,
+  describeGuardStartFailure,
+  GUARD_REPAIR_STEPS,
   resolveGuardExitCode,
 } from './guard-runner-decisions.js';
 
@@ -32,6 +35,61 @@ describe('resolveGuardExitCode', () => {
   });
 });
 
+describe('describeGuardExit', () => {
+  it.each([0, 2])('names no failure for a verdict exit: %i', (code) => {
+    expect(describeGuardExit(code, null)).toBeUndefined();
+  });
+
+  it('names the exit code of a guard that crashed', () => {
+    expect(describeGuardExit(1, null)).toBe('exited with code 1');
+  });
+
+  it('names the signal of a guard that was killed', () => {
+    expect(describeGuardExit(null, 'SIGKILL')).toBe('was killed by SIGKILL');
+  });
+
+  it('names a failure when neither a code nor a signal is available', () => {
+    expect(describeGuardExit(null, null)).toBe('ended without an exit code');
+  });
+});
+
+describe('describeGuardFailure', () => {
+  const message = describeGuardFailure({
+    guardRelative: 'dist/some-guard.js',
+    checkout: '/work/some-checkout',
+    cause: 'exited with code 1',
+  });
+
+  it('says which guard failed, how, and that the call was blocked', () => {
+    expect(message).toContain('dist/some-guard.js exited with code 1');
+    expect(message).toContain('blocked');
+  });
+
+  it('gives a person the repair and the checkout to run it in', () => {
+    expect(message).toContain('a person');
+    expect(message).toContain('/work/some-checkout');
+    expect(message).toContain(GUARD_REPAIR_STEPS);
+  });
+});
+
+describe('describeGuardStartFailure', () => {
+  const message = describeGuardStartFailure({
+    guardRelative: 'dist/some-guard.js',
+    checkout: '/work/some-checkout',
+    detail: 'spawn node ENOENT',
+  });
+
+  it('says which guard could not start, why, and that the call was blocked', () => {
+    expect(message).toContain('dist/some-guard.js could not start (spawn node ENOENT)');
+    expect(message).toContain('blocked');
+  });
+
+  it('has the person check Node before the install and the build', () => {
+    expect(message).toContain('/work/some-checkout');
+    expect(message).toMatch(/Node is on the PATH.*pnpm install.*build/u);
+  });
+});
+
 describe('decideMissingGuardArtifact', () => {
   const guardRelative = 'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js';
 
@@ -51,11 +109,13 @@ describe('decideMissingGuardArtifact', () => {
     expect(decideMissingGuardArtifact(path).warning).toContain(path);
   });
 
-  it('warns loudly: embeds the rebuild hint so recovery is actionable', () => {
-    expect(decideMissingGuardArtifact(guardRelative).warning).toContain(GUARD_REBUILD_HINT);
+  it('warns loudly: gives the repair so recovery is actionable', () => {
+    expect(decideMissingGuardArtifact(guardRelative).warning).toContain(GUARD_REPAIR_STEPS);
   });
 
-  it('keeps the rebuild hint actionable: it names the build command', () => {
-    expect(GUARD_REBUILD_HINT).toContain('pnpm agent-tools:build');
+  // `pnpm agent-tools:build` builds one workspace, and fails when a package it
+  // imports is not built; the turbo form builds those first.
+  it('repairs with a build that also builds what the guard imports', () => {
+    expect(GUARD_REPAIR_STEPS).toContain('turbo run build --filter=@oaknational/agent-tools');
   });
 });
