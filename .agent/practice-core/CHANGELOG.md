@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-22 — who edits the foundational documents
+
+- **The change.** PDR-003 §Decision: only the Director edits the foundational documents or, where
+  none runs, a solo session with the owner's permission; a sub-agent still edits none of them.
+  PDR-144 clause 6 and `.agent/sub-agents/roles.md` say what work the Director does itself: those
+  edits, and its own checkpoint, handoff and session records. An edit that only records a ruling
+  of the owner's, or corrects a fact, has the owner's consent and is listed to the owner after it
+  merges.
+- **Why.** The owner, 2026-12-22: "only the Coordinator can edit Practice Core files, or a solo
+  session with permission"; and "the coordinator must be able to run their own checkpoints".
+- **What a receiving repo does.** Adopt the text, add `.agent/sub-agents/roles.md` to the files its
+  protection rule covers, and give its coordinator definition the means to edit them.
+
 ## [open-curriculum-ecosystem] 2026-12-21 — schemas and ontologies are structured data
 
 - **The change.** PDR-145: a schema or ontology (a closed vocabulary, a set of entities and

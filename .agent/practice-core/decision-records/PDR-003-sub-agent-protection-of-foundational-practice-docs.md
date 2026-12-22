@@ -1,6 +1,7 @@
 # PDR-003: Sub-Agent Protection of Foundational Practice Docs
 
-**Status**: Accepted
+**Status**: Accepted; amended 2026-12-22 (owner-directed): only the Director, or a solo
+session with the owner's permission, edits the foundational documents
 **Date**: 2026-04-17
 **Related**: [PDR-002](PDR-002-pedagogical-reinforcement-in-foundational-practice-docs.md)
 (substantive doctrine this PDR operationalises).
@@ -70,10 +71,10 @@ rules can cite this PDR as their justification:
    shape have comparable pedagogical weight. They do not.
 
 Therefore: **sub-agents MUST NOT create, edit, delete, or
-rename files in the foundational Practice document set**. The
-primary conversation agent — the one the human is actively
-working with — retains full authority over these documents. In dedicated
-consolidation sessions the primary agent authors and amends on **best effort
+rename files in the foundational Practice document set**. Only
+the Director edits these documents or, where none runs, a solo
+session with the owner's permission (the owner, 2026-12-22). In dedicated
+consolidation sessions that session authors and amends on **best effort
 without per-change owner pre-ratification**
 ([PDR-104](PDR-104-best-effort-doctrine-authoring-in-consolidation.md)); the
 owner's review runs through the knowledge loop (PDR-014) and the kept
@@ -116,8 +117,8 @@ in a portable PDR ensures that:
   substantive justification rather than restating the rationale.
 - Consolidation commands dispatching sub-agent workers MUST
   exclude foundational documents from the sub-agent's writable
-  scope. The consolidation workflow itself is performed by the
-  primary conversation agent.
+  scope. The consolidation workflow itself is performed by a
+  session that may edit them (§Decision).
 
 **Forbidden**:
 
