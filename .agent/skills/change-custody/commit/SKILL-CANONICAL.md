@@ -178,6 +178,11 @@ message file, run the checker on it, and chain the launch after the checker with
 gated on the checker's exit code and never on the file existing: a file that
 exists can still hold a message the hook refuses.
 
+**Author and committer** come from the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*`
+variables: the person whose authority the work has, and the bot
+([`bot-identity-on-third-party-systems`](../../../rules/bot-identity-on-third-party-systems.md)).
+Pass no `--author`. `git var GIT_AUTHOR_IDENT` and `git var GIT_COMMITTER_IDENT` print both.
+
 **A message says what the change does, all of it.** A commit that restores text and also
 strengthens it says so; "verbatim" is written only when every restored line is unchanged.
 

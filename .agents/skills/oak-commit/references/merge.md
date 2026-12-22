@@ -4,11 +4,10 @@ Part of [the `commit` skill](../SKILL.md). Read this before recording a merge co
 
 ## Merge commits — the queue workflow does not apply
 
-`git merge -m` takes no `--author`, so a sync merge recorded with it is
-bot-authored (one was re-recorded with an identical tree before its push,
-2026-09-25); the form that carries the owner as author and runs the same
+A merge commit takes its author and committer from the session's `GIT_AUTHOR_*`
+and `GIT_COMMITTER_*` variables, as any commit does. The form that runs the same
 commitlint path as any other commit is `git merge --no-commit origin/<base>`,
-then `git commit --author="<owner name> <owner noreply email>" -F <message>`.
+then `git commit -F <message>`.
 
 Merge commits CANNOT ride the `commit-queue -- commit` workflow: a
 pathspec-scoped `git commit` is illegal mid-merge, and the queue's inner
