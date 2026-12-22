@@ -2202,7 +2202,8 @@ one-turn agents. Each entry is one instance unless it says otherwise.
 ## 2026-12-21 — what a planner learned framing how knowledge reaches its home
 
 From a planner sub-agent that framed how knowledge reaches its home (pull request 477, closed
-unmerged; its branch `docs/knowledge-reaches-its-home-plan` keeps the inquiry). One instance.
+unmerged on 2026-12-21 and reopened on 2026-12-22; GitHub holds its present state; its branch
+`docs/knowledge-reaches-its-home-plan` keeps the inquiry). One instance.
 
 ### Surprise: a lesson's kind does not say where it goes
 
@@ -2357,3 +2358,55 @@ is one session's observation. Its letter is
 - missed, candidate: a prompt, when several green pull requests wait on one up-to-date rule, to
   choose which merges first. 489 merged ahead of 490, and the owner waited through a second round
   of checks.
+
+## 2026-12-22 — Cinder herds Paraffin (840d04): a Coordinator's session
+
+Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.md`.
+
+- **An approval was asked for without the ruling it contradicted.** The owner approved a change to
+  how the guards fail; a delegate then found the decision record that said the reverse, by his own
+  earlier word. It was put to him again with the conflict. What it would change: before an
+  approval is asked for on how a guard, a gate or a rule behaves, a search of the decision records
+  for the ruling it would replace, carried in the question. One instance.
+- **A delegate's count reached the owner before a second reader saw it, and so did its correction.**
+  Both were wrong. What it would change: a count that bears on a decision would go to a reviewer
+  before it is relayed. One instance here; `verify-dont-trust` covers the class, and did not fire on
+  a figure that arrived in a hand-back.
+- **Agents started by one session share its scratchpad folder, and files there were overwritten.**
+  On 2026-12-22 one agent's push command wrote `body.md` over another agent's file of the same name;
+  it had a copy, and restored it. The same day one agent's `body.md`, about other work, replaced
+  another agent's while its push was running, and the queued command would have posted it on the
+  wrong pull request; the agent saw it and stopped the command. Several others had written
+  work files there under common names, commit messages among them; every message was read back and
+  none had crossed. What it would change: a brief would have each agent make a new folder of its own
+  under the scratchpad, by a name it checks is not taken, and write nothing at the scratchpad's
+  root. Two instances on one day.
+- **A small slice falsified a plan's price before the money was spent.** The yield of a batch had
+  been judged and not measured; three batches each gave several times what had been priced. What
+  it would change: a plan whose price turns on a yield would name that yield as the thing its first
+  slice measures. One instance.
+- **What agents load is not what they open.** In one session few Implementers opened
+  `AGENT.md`, and none opened more than a few rule files, though all were given a pointer to every
+  rule. The lesson drawn: a brief names the few rules its job needs. When read on 2026-12-22, every
+  definition in `.claude/agents/` with a `tools` list, except the coordinator's, left out Skill, so
+  a rule moved into a skill would not reach those agents.
+- **The compaction observer's output was injected as instructions for the summary**, seen at a live
+  compaction. Not cured when written: the observer still answers on standard output, as
+  `.agent/hooks/README.md` §PreCompact observer describes. Candidate cure: print nothing there, exit
+  0, log failures, and correct that README and ADR-167. One instance. Registered as F-322 in
+  `.agent/memory/operational/frictions-register.md`.
+- **Reviews found faults that the author and the checks had missed** in OCE pull requests 494, 495,
+  496 and 499; the review of 492 found nothing blocking. One session, and no control.
+
+### Skill use
+
+- `skill:reason` changed: used with the lenses to settle questions that would have gone to the
+  owner.
+- `skill:proportionality` changed: judging thousands of statements one at a time was stopped and
+  sent to redesign.
+- `skill:checkpoint` held: gave the handover its loss scan.
+- `skill:metacognition` missed: before the session's compaction, two contradictory findings were
+  relayed within the hour, each on the strength of its fluency. The skill was used later in the
+  session, at the owner's word.
+- `skill:step-back` missed: the first design of a model comparison was drawn before asking what
+  decision it would change, and was redrawn after the owner asked for its premise to be questioned.

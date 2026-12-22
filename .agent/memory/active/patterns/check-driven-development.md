@@ -47,6 +47,8 @@ hides the RED signal behind a suppression.
 
 ## Implication
 
-Pre-commit hooks that enforce all gates pass will block RED-phase commits. This
-is a workflow tension that must be resolved per-team (e.g. `--no-verify` for
-intentional RED, or RED+GREEN in single commit).
+Pre-commit hooks that enforce all gates pass will block RED-phase commits. RED
+and GREEN therefore land in one commit, with every hook running
+([`testing-strategy.md` § Rules](../../../directives/testing-strategy.md#rules)).
+The hooks are never skipped to commit a RED
+([`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md)).
