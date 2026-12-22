@@ -14,8 +14,9 @@ Practice Core package.
   into practice.
 - **Why.** The owner, 2026-12-21: "all schemas and ontologies must be structured data throughout
   the project repos, for all work, they must never be prose".
-- **What a receiving repo does.** Adopt the record and the rule; a definition it holds only as
-  prose is brought to data by the work that next changes it.
+- **What a receiving repo does.** Adopt the record and the rule, in every repository of a project
+  that works by the Practice, whether or not the Practice is installed there; a definition it holds
+  only as prose is brought to data as a step of a plan, and is never left as prose.
 
 ## [open-curriculum-ecosystem] 2026-12-20 — who starts an agent
 

@@ -1,6 +1,6 @@
 ---
 classification: core
-description: "Defining a closed vocabulary, a set of entities and relations, or the shape of a record: the definition is a structured data file (a JSON Schema, data such a schema validates, or a machine-readable ontology such as RDF with OWL and SHACL), and prose only explains it and links to it. Never prose. For all work, in every repository the Practice is installed in."
+description: "Defining a closed vocabulary, a set of entities and relations, or the shape of a record: the definition is a structured data file (a JSON Schema, data such a schema validates, or a machine-readable ontology such as RDF with OWL and SHACL), and prose only explains it and links to it. Never prose. For all work, in every repository of a project that works by the Practice, whether or not the Practice is installed there."
 ---
 
 # Schemas and Ontologies Are Structured Data
@@ -9,8 +9,11 @@ description: "Defining a closed vocabulary, a set of entities and relations, or 
 
 ## Trigger
 
-Work is about to define, or change the definition of, a schema or an ontology: a closed vocabulary,
-a set of entities and the relations between them, or the shape of a record.
+1. This binds every repository of a project that works by the Practice, whether or not the
+   Practice is installed there, for all work.
+2. Work is about to define, or change the definition of, a schema or an ontology: a closed
+   vocabulary, a set of entities and the relations between them, or the shape of a record.
+3. Work meets a schema or an ontology held only as prose.
 
 ## Action
 
@@ -21,6 +24,8 @@ a set of entities and the relations between them, or the shape of a record.
 2. Prose may explain the definition. It links to the data file and is never the definition.
 3. Where one definition uses another's terms, it references them by identifier and does not
    restate them.
+4. A definition met as prose is brought to data as a step of a plan, and is never left
+   as prose.
 
 ## Failure Mode Prevented
 

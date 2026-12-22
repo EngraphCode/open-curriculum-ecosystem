@@ -474,5 +474,4 @@ The values the shared text above names by parameter, for this host (OCE).
   suite-definition JSON is version-controlled in-repo, and MCPJam is
   execution, never the source of truth.
 - **The TypeScript gotchas reference**:
-  [`docs/governance/typescript-gotchas.md`](../../docs/governance/typescript-gotchas.md)
-  (P6: the `.agent/reference/` placement is the aligned standard).
+  [`.agent/reference/typescript-gotchas.md`](../reference/typescript-gotchas.md).
