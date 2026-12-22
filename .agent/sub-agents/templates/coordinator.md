@@ -199,7 +199,7 @@ call. Your own are the Director's (§Director, **Checks**) and the integral chec
 or one mend and one re-read, then the merge.
 
 Where a mend changes a plan's order or scope, the one re-read also asks, from the owner's own words,
-whether the plan still follows his agreed order.
+whether the plan still follows his agreed order (one instance, 2026-12-22).
 
 ## Platforms
 

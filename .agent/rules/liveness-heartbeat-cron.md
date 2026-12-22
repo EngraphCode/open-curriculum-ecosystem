@@ -606,7 +606,7 @@ not a retirement signal:
   stand-downs of 2026-09-05 and 2026-09-06. This composes with
   `silence-is-never-liveness`: the stand-down is announced before it
   begins, which is what makes it not silence. The seat states the estate
-  names, for the record: active; standby (no claim, watcher only); paused
+  names, for the record: active; standby (no claim, and a watcher only where one is needed); paused
   at owner word (claim held, monitors down; the compaction drill is one);
   handing off mid-cycle at the owner's call (PDR-063); dissolved into a
   peer by owner-directed succession (PDR-063 §Deliberate succession);
