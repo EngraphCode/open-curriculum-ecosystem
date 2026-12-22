@@ -48,7 +48,12 @@ function reportFolder(root: string, folder: string, options: ComparisonOptions):
  */
 export function reportEnvExamples(root: string, withComments: boolean): readonly string[] {
   const tracked = git(root, ['ls-files', '--', 'package.json', '*/package.json', '*.env.example']);
-  const folders = new Set(tracked.trim().split('\n').map(dirname));
+  const folders = new Set(
+    tracked
+      .trim()
+      .split('\n')
+      .map((path) => dirname(path)),
+  );
   const published = publishedWords(git(root, ['grep', '-Ihe', '', '--', ...PUBLISHED_FILES]));
   return [...folders].flatMap((folder) => reportFolder(root, folder, { published, withComments }));
 }
