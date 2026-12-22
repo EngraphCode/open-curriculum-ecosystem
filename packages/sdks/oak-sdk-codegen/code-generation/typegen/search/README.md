@@ -152,7 +152,7 @@ await esClient.indices.create({
 
 1. Add field to `field-definitions/*.ts`
 2. Run `pnpm sdk-codegen`
-3. Reset the index: `pnpm es:reset --index my_index`
+3. Re-ingest with `oaksearch admin versioned-ingest`, which creates new indexes from the current mappings
 
 ### Zod validation error
 
@@ -187,6 +187,5 @@ When moving existing index to schema-first:
 - [ ] Delete ad-hoc interfaces in app
 - [ ] Import SDK types in app
 - [ ] Update document creation to match SDK types
-- [ ] Reset index
 - [ ] Test ingestion
 - [ ] Verify quality gates pass

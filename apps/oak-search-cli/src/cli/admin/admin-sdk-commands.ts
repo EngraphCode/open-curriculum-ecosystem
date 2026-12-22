@@ -27,7 +27,7 @@ import {
   type SearchCliEnvLoader,
 } from '../shared/index.js';
 import { buildSearchSdkConfig } from '../shared/build-search-sdk-config.js';
-import { handleSetup, handleReset, handleStatus, handleSynonyms } from './handlers.js';
+import { handleSetup, handleStatus, handleSynonyms } from './handlers.js';
 import { adminLogger } from '../../lib/logger.js';
 
 export { registerMetaCmd } from './register-meta-cmd.js';
@@ -44,8 +44,6 @@ const adminDeps = {
 /**
  * Register the `admin setup` subcommand.
  *
- * When `--reset` is passed, all indexes are deleted before re-creation.
- *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
  */
@@ -53,24 +51,22 @@ export function registerSetupCmd(parent: Command, cliEnvLoader: SearchCliEnvLoad
   parent
     .command('setup')
     .description('Create synonyms and all search indexes (idempotent)')
-    .option('--reset', 'Delete and recreate all indexes (destructive)')
     .action(
-      withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv, opts: { reset?: boolean }) => {
+      withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv) => {
         const esClient = createEsClient(cliEnv);
         await withEsClient(
           esClient,
           async () => {
             const admin = createAdminService(esClient, buildSearchSdkConfig(cliEnv));
-            const result = await (opts.reset ? handleReset(admin) : handleSetup(admin));
+            const result = await handleSetup(admin);
             if (!result.ok) {
               adminLogger.error(`${result.error.type}: ${result.error.message}`, result.error);
               printError(`${result.error.type}: ${result.error.message}`);
               process.exitCode = 1;
               return;
             }
-            const verb = opts.reset ? 'Reset' : 'Setup';
             printSuccess(
-              `${verb} complete. ${result.value.synonymCount} synonyms, ${result.value.indexResults.length} indexes.`,
+              `Setup complete. ${result.value.synonymCount} synonyms, ${result.value.indexResults.length} indexes.`,
             );
             printJson(result.value);
           },

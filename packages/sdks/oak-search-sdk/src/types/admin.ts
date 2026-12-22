@@ -76,16 +76,6 @@ export interface AdminService {
   setup(): Promise<Result<SetupResult, AdminError>>;
 
   /**
-   * Delete and recreate all indexes with fresh mappings.
-   *
-   * **Destructive operation**: removes all existing data. Use for
-   * development and testing, not production.
-   *
-   * @returns `ok` with per-index results and synonym count, or `err` with an `AdminError`
-   */
-  reset(): Promise<Result<SetupResult, AdminError>>;
-
-  /**
    * Verify Elasticsearch connectivity.
    *
    * On success, returns cluster name and version. On connection

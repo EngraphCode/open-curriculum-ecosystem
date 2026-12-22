@@ -109,11 +109,8 @@ With `--incremental`, the CLI skips already-indexed documents, allowing resumpti
 ### Re-indexing After Schema Changes
 
 ```bash
-# 1. Reset indices
-pnpm es:setup reset
-
-# 2. Re-index all data (API mode; bulk is default)
-pnpm es:ingest -- --api --all --verbose
+# Create new indexes from the current mappings and ingest all data
+pnpm es:ingest --verbose
 ```
 
 ### Search URL Field Reindex Boundary
@@ -167,16 +164,13 @@ pnpm bulk:download
 # 3. Regenerate codegen artefacts from fresh bulk data
 pnpm bulk:codegen
 
-# 4. Reset indices and re-create mappings from current schema
-pnpm es:reset
+# 4. Re-ingest all subjects into new indexes with the current mappings
+pnpm es:ingest --verbose
 
-# 5. Full re-ingest all subjects (API mode)
-pnpm es:ingest -- --api --all --verbose
-
-# 6. Verify document counts and coverage
+# 5. Verify document counts and coverage
 pnpm ingest:verify
 
-# 7. Check index health
+# 6. Check index health
 pnpm es:status
 ```
 
