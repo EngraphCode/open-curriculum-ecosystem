@@ -49,7 +49,10 @@ without this deep pass.
 
 ## Approach
 
-This is deep, thoughtful work. It takes time. It must be done first hand, secondhand knowledge is not enough.
+This is deep, thoughtful work. It takes time.
+
+**Finish extraction before any lesson is placed.** Both modes require it, as
+[`references/finish-extraction.md`](references/finish-extraction.md) defines it. Placing is done first hand.
 
 Do not rush. Knowledge curation, conservation of insight, they are all that matters.
 
@@ -74,9 +77,6 @@ Run `graduate` when one or more of these is true:
 - a class retention window has elapsed for live comms events (the curator-pass
   rotation trigger — see step 3a), or the owner opens a comms-corpus
   research / retention plan
-
-This skill keeps the full deep-convergence role: graduation, pattern
-extraction, field-notes rotation, fitness management, and practice exchange.
 
 ## Mode Contract
 
@@ -130,7 +130,7 @@ When the owner starts or resumes a dedicated pass ("graduate until done",
 "consolidate until done", "drain the buffers", "finish the consolidation"), the mode is
 `dedicated-knowledge-curation` and the pass is held to the completion contract
 in [`references/until-done.md`](references/until-done.md): the owner's measure
-of done sets the scope, the seat reads every source itself, and the pass ends
+of done sets the scope, extraction is finished first, and the pass ends
 when the proof exists or with an exact report of what is not done. Read that
 reference in full before the first step. It adds grounding, a completion
 contract, forbidden anti-patterns, a work loop and a closeout shape around the
@@ -213,6 +213,7 @@ The rows are in step order. Read the file for the step you are at, in full, befo
 
 | Read | When |
 | --- | --- |
+| [`references/finish-extraction.md`](references/finish-extraction.md) | In either mode, before the first source is read |
 | [`references/steps-1-3.md`](references/steps-1-3.md) | At steps 1 to 3: documentation, plans, the ephemeral-surface sweep. When a plan is completed, narrowed or superseded |
 | [`references/step-3a.md`](references/step-3a.md) | At step 3a, before a comms event moves to the archive or a declared watermark is trusted |
 | [`references/steps-4-5a.md`](references/steps-4-5a.md) | At steps 4 to 5a: the experience audit, pattern extraction, skills read against their use |

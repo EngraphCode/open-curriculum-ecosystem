@@ -28,7 +28,8 @@ debt to inventory and drain in place. If a source item is too large to process
 in one sitting, record item-level disposition progress in a ledger; do not make
 another buffer file to stand in for that work.
 
-For each buffer item, read the source, understand the substance, route it, and
+Once extraction is finished ([`finish-extraction.md`](finish-extraction.md)), take each
+buffer item in turn: understand the substance, route it, and
 **classify its disposition as you go** — this is reasoning, not a record to
 persist:
 
@@ -76,7 +77,8 @@ headings, read each half, and keep one analysis table per buffer in the session'
 directory (lesson, verdict, home or reason), with one row for each bullet of the buffer so that
 a bullet with no verdict shows, and with a closed verdict vocabulary: homed,
 superseded, tracked (lives in code or a plan), released (state of its day), unhomed, private
-(the owner's), check. Test every unhomed verdict by a probe of the doctrine paths at the
+(the owner's), check. The lessons are written while extracting; these verdicts are given when
+placing. Test every unhomed verdict by a probe of the doctrine paths at the
 default branch, a regex batch with a known-positive control term first (the control shows the
 probe reaches the doctrine, never that a lesson is absent), matched on short distinctive terms
 because a phrase wraps across lines and is paraphrased; then read the likely homes the probe

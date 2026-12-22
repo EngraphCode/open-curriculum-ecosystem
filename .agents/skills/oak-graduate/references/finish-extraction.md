@@ -1,0 +1,22 @@
+# Graduate: finish extraction
+
+Part of [the `graduate` skill](../SKILL.md). Read this in either mode, before the first
+source is read.
+
+Extraction is a stage of its own. It is finished before any lesson is placed, because lessons are
+found much faster than they can be placed.
+
+Extraction is finished when all four hold:
+
+1. Every source in scope is listed. Any kind of source left out is named, with the reason.
+2. Every source has been read, and a script has checked that each one has a verdict: it holds
+   lessons, it holds none, or it is identical to a named source.
+3. Every lesson is stated whole, with its source: what to do or know, why, and when an agent would
+   need it.
+4. All of this is stored as data, somewhere private enough for text that nobody has assessed.
+
+Extraction does not judge whether a lesson is new or already said: that belongs to placing. No
+lesson is dropped because its home is not known.
+
+Several agents may share the reading, for finding lessons only. Placing is not shared: the seat
+decides each lesson itself.

@@ -249,8 +249,8 @@ The surveys are cut along different boundaries (by kind, by attribute, by
 structure, by altitude or frame), so each area is seen by more than one
 agent and no two agents see the same slice; the seat synthesises and
 adjudicates first-hand. A dedicated consolidation is outside this method:
-its reading is single-agent
-(`graduate`, `references/until-done.md` §Approach).
+several agents may share its reading, for finding lessons only, and the seat
+places every lesson itself (`graduate`, `references/finish-extraction.md`).
 
 ## Delegation Snapshot
 
