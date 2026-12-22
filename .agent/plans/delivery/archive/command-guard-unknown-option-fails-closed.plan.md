@@ -5,7 +5,7 @@ name: 'The command guard fails closed on an option its tables do not know'
 overview: >-
   Make the command guard refuse a guarded git invocation that sits behind an option its tables
   do not hold, by reading the invocation both ways and refusing when either reading matches.
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -16,10 +16,24 @@ tickets: []
 depends_on:
   - plan: command-guards-and-merge-review-reading
     kind: beneficial
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 ---
 
 # The command guard fails closed on an option its tables do not know
+
+## Disposition (archived 2026-12-22)
+
+Completed by the pull request on branch `fix/command-guard-unknown-option`.
+`readGitGlobalOptions` in `agent-tools/src/hook-policy/git-global-reading.ts` reads a git global
+option the tables do not know both with and without the next word as its value, and the guard
+refuses when either reading matches; `git-global-options.ts` lists the options that take no
+value; an invocation whose `-c` or `--config-env` sets an `alias.`, `include.` or `includeIf.`
+key is refused. Criteria 1 and 2 are proven by the hook-policy unit tests that change adds and
+by the existing tests passing. Criterion 3 was not checked against the record of the six misses
+of 2026-09-27 in that change. Criterion 4, truing the rule `hook-policy-substring-discipline`,
+was left to a later edit of the rule, whose sentence the pull request's description carries.
+Not read by the guard: configuration set by environment variable, and aliases defined in a
+configuration file.
 
 ## Goal
 
