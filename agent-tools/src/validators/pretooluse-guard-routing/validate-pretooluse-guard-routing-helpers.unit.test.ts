@@ -4,8 +4,10 @@ import {
   GUARD_ROUTING_SHIM,
   GUARD_COMMAND_MARKER,
   REQUIRED_POLICY_MATCHERS,
+  findMatchersNotBlockingOnFailure,
   findPolicyMatcherDefects,
   findUnroutedGuardCommands,
+  type RegisteredHook,
 } from './validate-pretooluse-guard-routing-helpers.js';
 
 const routedDispatch = `node "\${CLAUDE_PROJECT_DIR}/${GUARD_ROUTING_SHIM}" agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js`;
@@ -115,5 +117,51 @@ describe('findPolicyMatcherDefects', () => {
     ]);
 
     expect(findPolicyMatcherDefects(withRead)).toStrictEqual([]);
+  });
+});
+
+describe('findMatchersNotBlockingOnFailure', () => {
+  const blocking = { command: routedDispatch, onFailure: 'block' };
+  const allBlocking = new Map<string, readonly RegisteredHook[]>([
+    ['Bash', [blocking]],
+    ['Edit', [blocking]],
+    ['Write', [blocking]],
+  ]);
+
+  it('returns nothing when every policy dispatcher blocks on failure', () => {
+    expect(findMatchersNotBlockingOnFailure(allBlocking)).toStrictEqual([]);
+  });
+
+  it.each([undefined, 'continue'])('flags a dispatcher whose onFailure is %s', (onFailure) => {
+    const hooks = new Map<string, readonly RegisteredHook[]>([
+      ...allBlocking,
+      ['Edit', [{ command: routedDispatch, onFailure }]],
+    ]);
+
+    expect(findMatchersNotBlockingOnFailure(hooks)).toStrictEqual(['Edit']);
+  });
+
+  it('flags a dispatcher that lacks the key beside another hook in the same matcher', () => {
+    const hooks = new Map<string, readonly RegisteredHook[]>([
+      ...allBlocking,
+      [
+        'Bash',
+        [
+          { command: 'scan.sh', onFailure: 'block' },
+          { command: routedDispatch, onFailure: undefined },
+        ],
+      ],
+    ]);
+
+    expect(findMatchersNotBlockingOnFailure(hooks)).toStrictEqual(['Bash']);
+  });
+
+  it('asks nothing of a hook that is not the policy dispatcher', () => {
+    const hooks = new Map<string, readonly RegisteredHook[]>([
+      ...allBlocking,
+      ['Read', [{ command: 'scan.sh', onFailure: undefined }]],
+    ]);
+
+    expect(findMatchersNotBlockingOnFailure(hooks)).toStrictEqual([]);
   });
 });

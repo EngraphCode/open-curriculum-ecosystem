@@ -3,13 +3,13 @@
  * instead of routing through the verdict shim.
  *
  * The guards live in `agent-tools/dist` (gitignored, built on install). Invoking
- * them directly with `node <missing>.js` exits 1 — which Claude Code treats as a
- * non-blocking error, so a missing/broken guard would *silently* let the tool
- * call proceed unguarded. The shim `.claude/hooks/run-pretooluse-guard.mjs` takes
- * control of the verdict instead: fail closed (exit 2) for a built-but-broken
- * guard, deliberate loud-and-logged fail open for a not-yet-built one. This gate
- * prevents a silent revert to the direct-`node` form, which would reopen the
- * uncontrolled silent fail-open window.
+ * them directly with `node <missing>.js` exits 1, a hook failure that names no
+ * repair and refuses the build that would cure it. The shim
+ * `.claude/hooks/run-pretooluse-guard.mjs` takes control of the verdict instead:
+ * fail closed (exit 2) for a built-but-broken guard, deliberate loud-and-logged
+ * fail open for a not-yet-built one. This gate prevents a silent revert to the
+ * direct-`node` form. It also holds each dispatcher's registration to
+ * `onFailure: "block"`, so a guard that cannot start or times out refuses the call.
  *
  * The helper is pure; the runtime that reads `.claude/settings.json` lives in
  * `validate-pretooluse-guard-routing.ts`.
@@ -96,4 +96,33 @@ export function findPolicyMatcherDefects(
       `matcher "${matcher}" carries ${routed.length} shim-routed hook-policy dispatcher command(s); exactly 1 required`,
     ];
   });
+}
+
+/** One registered hook, as far as {@link findMatchersNotBlockingOnFailure} reads it. */
+export interface RegisteredHook {
+  /** The hook's command string. */
+  readonly command: string;
+  /** The hook's `onFailure` value as written, `undefined` when unset. */
+  readonly onFailure: unknown;
+}
+
+/**
+ * Return the matchers whose policy dispatcher is not registered with
+ * `onFailure: "block"`, without which Claude Code runs a tool call whose guard
+ * failed or timed out.
+ *
+ * @param matcherHooks - Map from `PreToolUse` matcher name to its hooks, as read
+ *   from `.claude/settings.json`.
+ * @returns The offending matcher names, in input order.
+ */
+export function findMatchersNotBlockingOnFailure(
+  matcherHooks: ReadonlyMap<string, readonly RegisteredHook[]>,
+): string[] {
+  return [...matcherHooks]
+    .filter(([, hooks]) =>
+      hooks.some(
+        ({ command, onFailure }) => command.includes(CLAUDE_HOOK_ARTEFACT) && onFailure !== 'block',
+      ),
+    )
+    .map(([matcher]) => matcher);
 }
