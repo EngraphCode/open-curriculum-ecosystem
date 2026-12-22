@@ -12,7 +12,8 @@ real repo.
 - **Native surface**: tracked project `.claude/settings.json`
 - **Hook event**: `PreToolUse`
 - **Matchers**: `Bash`, `Edit`, `Write` (all three share one artefact)
-- **Runtime**: `node "${CLAUDE_PROJECT_DIR}/.claude/hooks/run-pretooluse-guard.mjs" agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js` (invoked through the verdict shim, never directly — direct `node <artefact>.js` fails open silently when the artefact is missing, which the guard-routing validator rejects; the `pnpm agent-tools:pre-tool-use-dispatch` script remains a manual/diagnostic entry point)
+- **Runtime**: `node "${CLAUDE_PROJECT_DIR}/.claude/hooks/run-pretooluse-guard.mjs" agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js` (invoked through the verdict shim, never directly — a direct `node <artefact>.js` whose artefact is missing refuses every call, the build that would cure it included, and names no repair, so the guard-routing validator rejects it; the `pnpm agent-tools:pre-tool-use-dispatch` script remains a manual/diagnostic entry point)
+- **On failure**: `"onFailure": "block"`, so a guard that fails or times out refuses the call (since 2026-12-22)
 - **Canonical policy**: `.agent/hooks/policy.json`
 
 The runtime reads Claude's hook payload from `stdin`, extracts the shell
