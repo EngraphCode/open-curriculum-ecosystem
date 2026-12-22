@@ -14,6 +14,16 @@ Practice Core package.
   branch on its own judgement that it was not wanted.
 - **What a receiving repo does.** Adopt the text of both rules.
 
+## [open-curriculum-ecosystem] 2026-12-22 — machinery calculates, agents judge
+
+- **The change.** `principles.md` §First Question gains the principle. PDR-122 invariant 1 and the
+  rule `agentic-judgment-conserve-by-default` bind in both directions: an agent computes no
+  aggregate, and code stands in for no judgement. PDR-029 keeps the markdown step as the form in
+  which a tripwire fires, and gives what the step calculates to a tool.
+- **Why.** The owner, 2026-12-22: "Agents don't calculate, machinery doesn't make judgements". The
+  texts held the first half and implied the second.
+- **What a receiving repo does.** Adopt the text of all four.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
 
 - **The change.** PDR-064: where the successor is live and every live seat can be messaged
