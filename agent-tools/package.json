@@ -35,6 +35,7 @@
     "review-cost": "cd .. && node agent-tools/dist/src/bin/agent-tools.js review-cost",
     "skill-evals": "cd .. && node agent-tools/dist/src/bin/agent-tools.js skill-evals",
     "skill-use": "cd .. && node agent-tools/dist/src/bin/agent-tools.js skill-use",
+    "worktree-env": "cd .. && node agent-tools/dist/src/bin/agent-tools.js worktree-env",
     "codex-session-identity-hook": "pnpm --silent build && node dist/src/bin/codex-session-identity-hook.js",
     "claude-agent-ops": "tsx src/bin/claude-agent-ops.ts",
     "commit-queue": "cd .. && node agent-tools/dist/src/bin/agent-tools.js commit-queue",
