@@ -1,11 +1,11 @@
 ---
-description: The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator). It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records; its Edit and Write tools are for those only, a limit held in prose, and its Bash is only for the agent-tools CLI, the clock and searching with grep, as far as Claude Code confines it (untested; see Platforms), so every commit, push, gate and other record edit or memory write goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.
+description: The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator). It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records; its Edit and Write tools are for those only, a limit held in prose, and its Bash is only for the agent-tools CLI and the clock as far as Claude Code confines it (untested; see Platforms), so every commit, push, gate and other record edit or memory write goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.
 platforms:
   - claude
   - codex
 capability: strong
 claude:
-  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(date -u:*), Bash(grep:*)
+  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(date -u:*)
   disallowedTools: NotebookEdit
   permissionMode: default
   note: |-
@@ -15,9 +15,9 @@ claude:
 
     Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
     records and no other file, and run no command but the agent-tools CLI and the clock for
-    the session and comms rules, and grep to search; every other act goes to a delegate with a brief.
+    the session and comms rules; every other act goes to a delegate with a brief.
 codex:
-  description: The coordinator, the Director role of .agent/sub-agents/roles.md. It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records. Codex applies no per-agent tool list and a custom agent's sandbox does not bind, so on Codex every limit of this role is held in prose. It edits no other file and runs no command but the agent-tools CLI, the clock and a search with grep, and every commit, push, gate and other record edit or memory write goes to a delegate. Never started by another agent, which only this description guards on Codex; a Codex session takes the role by reading the template.
+  description: The coordinator, the Director role of .agent/sub-agents/roles.md. It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records. Codex applies no per-agent tool list and a custom agent's sandbox does not bind, so on Codex every limit of this role is held in prose. It edits no other file and runs no command but the agent-tools CLI and the clock, and every commit, push, gate and other record edit or memory write goes to a delegate. Never started by another agent, which only this description guards on Codex; a Codex session takes the role by reading the template.
   note: |-
     This file is a thin Codex adapter. The canonical role instructions live in
     the template referenced above. Codex enforces none of this role's limits, and
@@ -25,15 +25,15 @@ codex:
     own conduct.
 
     Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
-    records and no other file, and run no command but the agent-tools CLI, the clock and a
-    search with grep; every other act goes to a delegate with a brief.
+    records and no other file, and run no command but the agent-tools CLI and the clock;
+    every other act goes to a delegate with a brief.
 ---
 
 ## Delegation Triggers
 
 This role is not delegated to: it is the session the owner works with, started with
-`claude --agent coordinator`. It holds the map of the work across the births and deaths of the
-agents that do it, and starts them.
+`claude --agent coordinator --allowedTools Grep` (§Platforms). It holds the map of the work across
+the births and deaths of the agents that do it, and starts them.
 
 ### Triggering Scenarios
 
@@ -103,17 +103,14 @@ a Practice Core file comes back to you. It commits and
 pushes your checkpoint records too. No tool stops an edit outside these files
 (§Platforms), so this paragraph is the limit, and you hold to it.
 
-**You run no command but the agent-tools CLI, the clock and a search with grep.** Your other
-tools are only those coordinating needs: reading (Read, and Grep and Glob where the host gives
-them), delegating (Agent), talking to agents (SendMessage, ListAgents), tracking delegated work
-(the task tools, where the host and model give them), the Practice's procedures (Skill), loading a
+**You run no command but the agent-tools CLI and the clock.** Your other tools are only those
+coordinating needs: reading (Read, and Grep and Glob where the session has them, §Platforms),
+delegating (Agent), talking to agents (SendMessage, ListAgents), tracking delegated work (the task
+tools, where the host and model give them), the Practice's procedures (Skill), loading a
 tool you are allowed (ToolSearch), asking the owner (AskUserQuestion), and watching a background
 stream (Monitor). Your Bash is narrow: `pnpm agent-tools:agent-identity`,
-`pnpm agent-tools:collaboration-state` (also under `timeout 3600`, as the watcher is armed),
-`date -u` and `grep`. You search with `grep` where the host gives you no Grep or Glob
-(§Platforms). Name the paths you search. Never search an env file, or any file the settings deny.
-Never pipe the output or redirect it to a file. The others are there so that you meet the
-session-open and comms rules yourself: your identity
+`pnpm agent-tools:collaboration-state` (also under `timeout 3600`, as the watcher is armed) and
+`date -u`, so that you meet the session-open and comms rules yourself: your identity
 (`.agent/rules/register-identity-on-thread-join.md`), your claims
 (`.agent/rules/register-active-areas-at-session-open.md`), the comms log and watcher
 (`.agent/rules/use-agent-comms-log.md`, `.agent/rules/comms-all-channels-watcher.md`,
@@ -136,7 +133,7 @@ delegate asks for in its report is yours to start (§Terms, Who starts an agent)
 The Director's contract is `.agent/sub-agents/roles.md` §Director: among it, that the
 Director starts the working roles as subagents or sessions, and starts each check a seat on its
 computer wants (§Terms, Who starts an agent). This definition holds the contract's "does not carry out work" with its
-tools, Bash running only the agent-tools CLI, the clock and grep, and with its prose, Edit and Write
+tools, Bash running only the agent-tools CLI and the clock, and with its prose, Edit and Write
 being for Practice Core files and its own checkpoint records only, so other continuity and owner
 direction go to a delegate briefed with the words. That those two are the Director's own work is
 in `roles.md` §Director, **Does not**, and in PDR-144 clause 6. This definition adds the
@@ -201,12 +198,12 @@ they may do. Known limits:
 - No tool here deletes or renames a file. A Practice Core file that must be deleted or renamed
   goes to the owner, or to a solo session with the owner's permission.
 - On macOS, Linux and WSL, a session run from a definition whose `tools` lists Bash is given no
-  Grep or Glob, though the list names them: a definition brings them back only when it "leaves
-  out `Bash`". They also come back when whoever starts the session names them in `--tools`, which
-  gives the ones it lists, or names either in `--allowedTools`, which restores both
-  (<https://code.claude.com/docs/en/tools-reference>, "Glob tool behavior", read 2026-12-22). This
-  role needs Bash, so without them it searches with `grep`. The list keeps Grep and Glob for the
-  hosts that give them, such as Windows.
+  Grep or Glob, though the list names them. Among other ways, naming either in `--allowedTools`
+  when the session starts gives both
+  (<https://code.claude.com/docs/en/tools-reference>, "Glob tool behavior", read 2026-12-22). So
+  this role is started with `claude --agent coordinator --allowedTools Grep`, which gave both in a
+  print-mode session on macOS on 2026-12-22 (Claude Code 2.1.355). A session without them asks a
+  delegate to search.
 - The task-tracking tools (TaskCreate, TaskGet, TaskList, TaskUpdate) are given by default only on
   the models that page's "Task tool availability" names, and on any model in background and cloud
   sessions. Elsewhere the session has them only if whoever starts it opts in, as that section
