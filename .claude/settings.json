@@ -138,6 +138,7 @@
       "Bash(git commit --amend:*)",
       "Bash(git tag -d:*)",
       "Bash(git push --delete:*)",
+      "Bash(git push origin :*)",
       "Bash(git worktree remove --force:*)",
       "Bash(git worktree remove -f:*)",
       "Bash(git worktree remove --f:*)",
