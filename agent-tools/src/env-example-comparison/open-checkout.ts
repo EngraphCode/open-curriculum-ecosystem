@@ -2,7 +2,7 @@
  * Opens a checkout for the report: what is committed comes from git, a real file from the disk.
  */
 import { execFileSync } from 'node:child_process';
-import { lstatSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { Checkout } from './report-env-examples.js';
@@ -27,10 +27,14 @@ export function openCheckout(root: string): Checkout {
     sources: git('grep', '-Ihe', '', 'HEAD', '--', ...SOURCE_FILES),
     committed: (path) => git('show', `HEAD:${path}`),
     real: (path) => {
-      const file = join(root, path);
-      return lstatSync(file, { throwIfNoEntry: false }) === undefined
-        ? undefined
-        : readFileSync(file, 'utf8');
+      try {
+        return readFileSync(join(root, path), 'utf8');
+      } catch (error) {
+        if (error instanceof Error && 'code' in error && error.code === 'ENOENT') {
+          return undefined;
+        }
+        throw error;
+      }
     },
   };
 }
