@@ -29,10 +29,13 @@ Before starting, ensure:
 - [ ] SDK is built (`pnpm build` from repo root)
 - [ ] ES setup complete (`pnpm es:setup` run at least once)
 
+A person runs this check, because a failed connection prints the cluster's host. A missing or
+malformed variable is named without its value:
+
 ```bash
 # Verify environment
 cd apps/oak-search-cli
-cat .env.local | grep -E 'ELASTICSEARCH|OAK_API'
+pnpm es:status
 ```
 
 ---
