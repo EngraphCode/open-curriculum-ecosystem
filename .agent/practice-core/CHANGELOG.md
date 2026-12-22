@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
+
+- **The change.** PDR-064: where every live seat can be messaged directly, both moments of a
+  handover are direct messages and count the same. `.agent/sub-agents/roles.md`: a Director's main
+  session starts with its definition where its platform allows. The rule
+  `downstream-checkout-never-writes-upstream-surfaces` says that the ban on writing to this host's
+  upstream repositories is in force.
+- **Why.** The owner, 2026-12-22, made the comms watcher optional where sessions message each other
+  directly, so a broadcast could wait for a reader it does not have. The owner, 2026-12-19, moved
+  all work to the fork; the rule still said that the ban was lifted.
+- **What a receiving repo does.** Adopt PDR-064 and the roles text. In the rule, state its own
+  upstream's position.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — the Director looks things up, and direct messages replace the watcher
 
 - **The change.** `.agent/sub-agents/roles.md` §Director and PDR-144 clause 6: the Director looks

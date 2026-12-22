@@ -327,8 +327,8 @@ says which definition holds which role.
   allows, through its tools or its permission mode, such as withholding the tools that write
   from a role that edits nothing; what it cannot enforce, its prompt states.
 - **Many, or none.** A role may have many definitions, such as one reviewer per domain, or none: a
-  seat started without a definition holds its role through its brief, as a Director's main session
-  usually does.
+  seat started without a definition holds its role through its brief. A Director's main session
+  starts with its definition wherever its platform can start one that way.
 - **Classification is separate.** A definition's classification (PDR-010: domain expert, process
   executor, specialist) says what it knows and how it is called; its role says its contract. A
   domain expert asked for a judgement is a reviewer; a specialist with a fixed input contract is a

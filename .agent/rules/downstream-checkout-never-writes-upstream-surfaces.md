@@ -44,13 +44,14 @@ repositories. Calls with no repository target (a `users/...` endpoint, a
   standing permission to fetch the upstream remote for the purposes of
   read-only comparison"). For Oak's GitHub, a read of any surface needs no
   permission (owner verbatim, 2026-10-13: "You are always permitted read-only
-  access to Oak github"), and writes are permitted under Oak's bot identity
-  (owner verbatim, 2026-11-02: "Oak repos are now permitted again, as are
-  other Oak systems, welcome back me").
+  access to Oak github").
 - **Writes to the upstream's surfaces are forbidden until the owner lifts
-  the ban for that upstream by word** (for Oak, lifted 2026-11-02): no pull
-  request, comment, review, issue, label, tracker ticket or chat message on
-  the upstream's repository, tracker or chat.
+  the ban for that upstream by word**: no pull request, comment, review,
+  issue, label, tracker ticket or chat message on the upstream's repository,
+  tracker or chat. For Oak the ban on repositories is in force: since
+  2026-12-19, by the owner's word and until further notice, all work on OCE is
+  carried out only on the Engraph fork and never on Oak's repositories. Oak's
+  other systems were opened on 2026-11-02, under Oak's bot identity.
 - **Every repository-scoped call names its repository explicitly** —
   the checkout's own by default; the upstream's only under an
   owner-permitted read, and named explicitly then too. `gh` takes
@@ -114,8 +115,8 @@ as a fact about the upstream and transmit no upstream product gate as a gate
 here; the only gates on a served-surface change downstream are the line's
 own product decision and its licence position.
 
-Where the owner has not opened an upstream organisation's systems (Oak's were
-opened on 2026-11-02), its PRIVATE repositories are internal systems, not
+Where the owner has not opened an upstream organisation's systems (reads of
+Oak's GitHub were opened on 2026-10-13), its PRIVATE repositories are internal systems, not
 reads: only the public upstream repository is a permitted read source.
 Before any read of another repository under the upstream organisation, run
 the visibility check on its own (`gh repo view <owner>/<repo> --json

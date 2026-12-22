@@ -10,7 +10,10 @@ contract. Keep it lightweight and revisable.
 ## First Moves (ordered, non-negotiable)
 
 Every participating agent in every team session executes these moves in
-order, before any non-planning source edit. A solo seat runs the subset `choosing-the-mode.md` names:
+order, before any non-planning source edit. A solo seat runs the subset `choosing-the-mode.md` names.
+
+Where every live seat can be messaged directly (Claude Code's `SendMessage`), the team-start report and
+every other broadcast below is a direct message to every live seat, and it counts the same.
 
 Moves 1 and 2 install the team's visibility surface — incoming (the comms
 watcher) and outgoing (the heartbeat). Their _value_ is context-contingent
