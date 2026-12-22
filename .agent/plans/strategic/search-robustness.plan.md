@@ -35,7 +35,8 @@ back. A command that fails says so, and leaves the version being served as it wa
 ## The bet
 
 Search is rebuilt by hand-run commands, so its weak point is the moment an operator acts. Fixing
-the commands one at a time costs less than repairing search after one goes wrong. Not done here: new search capability, relevance work, or a new operating design.
+the commands one at a time costs less than repairing search after one goes wrong. Not done here: new
+search capability, relevance work, or a new operating design.
 
 [`oce-search-delivery-design`](../delivery/oce-search-delivery-design.plan.md) holds the design
 question of which names two instances may share; the rows below that depend on it say so.
@@ -65,7 +66,7 @@ the present bounds of this work, because they change a running instance.
 | 3 | The mapping for `oak_meta`, the index that records the live version, refers to a text-handling setting that it never defines, so a new cluster is not expected to get that index. | No |
 | 4 | Commands that write act on the primary target unless told otherwise, and most ask for no confirmation, so one forgotten setting changes live search. | No |
 | 5 | If the record of the live version is missing and no alias is bound to a version, `versioned-ingest` goes live. Where plain indexes hold the alias names, going live deletes them; if writing the record then fails, there is no way back. | No |
-| 6 | If the record of the live version is missing while versioned aliases are live, `versioned-ingest` ingests everything, then refuses to go live and leaves the new indexes behind. | No |
+| 6 | If the record of the live version is missing while versioned aliases are live, `versioned-ingest` ingests everything, then refuses to go live and leaves the new indexes behind; `cleanup-orphans --confirm` can then delete the rollback version too. | No |
 | 7 | Primary and sandbox share one `oak_meta` record. After a sandbox write, primary's ingest, promote and rollback refuse, and its rollback version loses its protection from cleanup. | Yes; design in `oce-search-delivery-design` |
 | 8 | Primary and sandbox share one synonym set, so a sandbox `setup` or `synonyms` run changes live search. | Yes; design in `oce-search-delivery-design` |
 
