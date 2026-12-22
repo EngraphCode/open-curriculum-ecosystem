@@ -195,17 +195,17 @@ Consult `docs/ARCHITECTURE.md` for the full system diagram.
 
    Populate the required variables:
 
-   | Variable                       | Required | Notes                                                                          |
-   | ------------------------------ | -------- | ------------------------------------------------------------------------------ |
-   | `ELASTICSEARCH_URL`            | ✅       | Elasticsearch Serverless HTTPS endpoint                                        |
-   | `ELASTICSEARCH_API_KEY`        | ✅       | API key with manage + search privileges                                        |
-   | `OAK_API_KEY`                  | ✅       | Oak Curriculum SDK key                                                         |
-   | `SEARCH_API_KEY`               | ✅       | Shared secret that guards admin and observability routes                       |
-   | `SEARCH_INDEX_VERSION`         | ✅       | Monotonic cache/version tag (update manually after every ingestion/rollup run) |
-   | `ZERO_HIT_WEBHOOK_URL`         | ➖       | Use a webhook endpoint or set to `none` to disable external delivery           |
-   | `LOG_LEVEL`                    | ➖       | Structured logging level (`info` by default)                                   |
-   | `SEARCH_INDEX_TARGET`          | ➖       | `primary` (default) or `sandbox` for alternate index namespaces                |
-   | `ZERO_HIT_PERSISTENCE_ENABLED` | ➖       | `true` to persist zero-hit events to Elasticsearch                             |
+   | Variable                       | Required | Notes                                                                                                       |
+   | ------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------- |
+   | `ELASTICSEARCH_URL`            | ✅       | Elasticsearch Serverless HTTPS endpoint                                                                     |
+   | `ELASTICSEARCH_API_KEY`        | ✅       | API key with manage + search privileges                                                                     |
+   | `OAK_API_KEY`                  | ✅       | Oak Curriculum SDK key                                                                                      |
+   | `SEARCH_API_KEY`               | ✅       | At least 10 characters; the CLI checks that it is set and uses it for nothing else                          |
+   | `SEARCH_INDEX_VERSION`         | ➖       | Monotonic cache/version tag, `v0-unversioned` by default (update manually after every ingestion/rollup run) |
+   | `ZERO_HIT_WEBHOOK_URL`         | ➖       | Use a webhook endpoint or set to `none` to disable external delivery                                        |
+   | `LOG_LEVEL`                    | ➖       | Structured logging level (`info` by default)                                                                |
+   | `SEARCH_INDEX_TARGET`          | ➖       | `primary` (default) or `sandbox` for alternate index namespaces                                             |
+   | `ZERO_HIT_PERSISTENCE_ENABLED` | ➖       | `true` to persist zero-hit events to Elasticsearch                                                          |
 
    Runtime behaviour:
    - `pnpm es:ingest` (alias for `oaksearch admin versioned-ingest`) reads required values from `process.env`.

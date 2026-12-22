@@ -5291,3 +5291,17 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: `skill-use report`.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited.
+
+### F-322 — the PreCompact observer's answer was injected as instructions for the summary (2026-12-22)
+
+- **Source**: field notes of 2026-12-22 (Cinder herds Paraffin, `840d04`).
+- **Surface**: `agent-tools/src/claude/pre-compact-observe/answers.ts`, read 2026-12-22: both of
+  its answers are a JSON line for standard output, carrying `continue: true` and a `systemMessage`.
+- **Observed**: at a live compaction the observer's output was injected as instructions for the
+  compaction summary.
+- **Expected**: an observer that never decides adds nothing to what the summary is told.
+- **Candidate cure**: print nothing on standard output, exit 0, log failures, and correct
+  `.agent/hooks/README.md` §PreCompact observer and ADR-167, which describe the present answer.
+- **Target surface**: the PreCompact observer, `.agent/hooks/README.md`, ADR-167.
+- **Status**: open (one instance).
+- **Owner direction status**: unsolicited.
