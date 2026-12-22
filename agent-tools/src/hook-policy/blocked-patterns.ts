@@ -171,6 +171,15 @@ const DEFAULT_BASH_REAPPRAISAL =
   'Step back and reappraise whether this operation is the right move before proceeding.';
 
 /**
+ * Added to the reason of an entry matched on the invocation's arguments. Such an
+ * entry also refuses a git invocation the matcher does not read, under the entry's
+ * own name, so the reason says the command may not be the operation it names.
+ */
+const UNREAD_INVOCATION_NOTE =
+  ' This entry also refuses a git command the guard does not read: one that sets an alias or a ' +
+  'configuration include with -c or --config-env, or one with too many words or options to follow.';
+
+/**
  * Build the deny reason for a matched Bash pattern.
  *
  * When the entry names the `concept` the command is a fingerprint of, the reason
@@ -178,7 +187,8 @@ const DEFAULT_BASH_REAPPRAISAL =
  * and steers the agent away from swapping in a sibling destructive command,
  * rather than only refusing. A concept-less entry (the legacy/bare form) falls
  * back to the plain matched-pattern reason, with the citation appended when
- * present.
+ * present. A concept-bearing entry matched on the invocation's arguments adds
+ * the note above.
  */
 function buildBlockedPatternReason(entry: BlockedPatternEntry): string {
   if (entry.concept === undefined) {
@@ -187,10 +197,12 @@ function buildBlockedPatternReason(entry: BlockedPatternEntry): string {
   }
   const reappraisal = entry.reappraisal ?? DEFAULT_BASH_REAPPRAISAL;
   const citation = entry.citation === undefined ? '' : ` Citation: ${entry.citation}.`;
+  const unread =
+    entry.match === 'argv' || entry.match === 'invocation' ? UNREAD_INVOCATION_NOTE : '';
   return (
     `Blocked by repo hook policy: "${entry.pattern}" is a ${entry.concept} operation. ` +
     `${reappraisal} The block signals a concept to reappraise, not a command to swap for a ` +
-    `sibling — do not reach for an equivalent destructive command to bypass it.${citation}`
+    `sibling — do not reach for an equivalent destructive command to bypass it.${unread}${citation}`
   );
 }
 

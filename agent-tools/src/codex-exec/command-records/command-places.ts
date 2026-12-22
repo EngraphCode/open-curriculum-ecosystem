@@ -37,7 +37,7 @@ import type { Command } from './shell-commands.js';
  *
  * An option the tables do not know may take the next word as its value, so
  * both readings are followed: a gap in the tables flags rather than hides
- * (`git --shallow-file f push`, `sudo -D /tmp git push`), at the cost of
+ * (`git --made-up-option f push`, `sudo -D /tmp git push`), at the cost of
  * reading a later word as the subcommand after an option that takes none
  * (`git --no-pager log --grep push` flags).
  *

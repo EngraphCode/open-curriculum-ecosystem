@@ -99,6 +99,113 @@ describe('matchesArgvPattern — git reset', () => {
   });
 });
 
+/** Global options that give `count` readings naming `push`: `-x push -x push …`. */
+function pushReadings(count: number): string {
+  return Array.from({ length: count }, () => '-x push').join(' ');
+}
+
+describe('matchesArgvPattern — a git global option the tables do not know', () => {
+  // An option in neither table may take the next word as its value, so the
+  // guard reads the invocation both ways and refuses when either reading
+  // matches: a gap in the tables fails closed. An option git documents as
+  // taking no separate value is read one way, as git reads it.
+  const force = 'git push --force';
+
+  it('refuses a guarded invocation hidden behind an unknown option that takes a value', () => {
+    // `--super-prefix` is an unknown option on git 2.54.0, so it is read both ways.
+    expect(matchesArgvPattern(force, 'git --super-prefix sub/ push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git --made-up-option value push --force')).toBe(true);
+    expect(matchesArgvPattern('git reset --hard', 'git --invented v reset --hard')).toBe(true);
+  });
+
+  it('reads past a known option that takes its value as the next word', () => {
+    expect(matchesArgvPattern(force, 'git --shallow-file x push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git --shallow-file push status --force')).toBe(false);
+  });
+
+  it.each([
+    'git --config-env a=b push --force',
+    'git --attr-source HEAD push --force',
+    'git --shallow-file f push --force',
+    'env -P /usr/bin git push --force',
+    'sudo -D /tmp git push --force',
+    '/usr/bin/time -o out git push --force',
+  ])('refuses %s, behind a git or wrapper option that takes the next word', (command) => {
+    expect(matchesArgvPattern(force, command)).toBe(true);
+  });
+
+  it('reads the forms git rejects as unknown options, read both ways', () => {
+    expect(matchesArgvPattern(force, 'git --made-up=value push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git -- push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git -C/tmp push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git --list-cmds main push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git --list-cmds=main push origin')).toBe(false);
+  });
+
+  it('still refuses the invocation behind an option that takes no value', () => {
+    expect(matchesArgvPattern(force, 'git --no-pager push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git -P --literal-pathspecs push --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git --made-up-flag push --force')).toBe(true);
+  });
+
+  it('reads an option git documents as taking no separate value one way only', () => {
+    expect(matchesArgvPattern('git add .', 'git --no-pager grep add .')).toBe(false);
+    expect(matchesArgvPattern('git add .', 'git --no-pager grep -n add .')).toBe(false);
+    expect(matchesArgvPattern('git add .', 'git --no-pager log -S add .')).toBe(false);
+    expect(matchesArgvPattern('git push -f', 'git -P grep push -f patterns.txt')).toBe(false);
+    // `--exec-path` takes its value only `=`-joined, so the next word is the subcommand.
+    expect(matchesArgvPattern(force, 'git --exec-path /usr/lib/git-core push --force')).toBe(false);
+  });
+
+  it('allows what neither reading makes a guarded invocation', () => {
+    expect(matchesArgvPattern(force, 'git --no-pager push origin feature')).toBe(false);
+    expect(matchesArgvPattern(force, 'git --no-pager log --oneline -5')).toBe(false);
+    expect(matchesArgvPattern('git reset --hard', 'git --no-pager diff --stat')).toBe(false);
+    expect(matchesArgvPattern('git reset --hard', 'git -p reset --soft HEAD~1')).toBe(false);
+    expect(matchesArgvPattern('git add .', 'git --made-up-flag grep add')).toBe(false);
+  });
+
+  it('refuses an invocation with more readings than the guard reads, the closed direction', () => {
+    expect(matchesArgvPattern(force, `git ${pushReadings(8)} --force`)).toBe(true);
+    expect(matchesArgvPattern(force, `git ${pushReadings(8)} origin`)).toBe(false);
+    expect(matchesArgvPattern(force, `git ${pushReadings(9)} origin`)).toBe(true);
+    expect(matchesArgvPattern(force, 'git -x push -x push origin')).toBe(false);
+  });
+});
+
+describe('matchesArgvPattern — a git alias set on the command line', () => {
+  // The guard does not resolve an alias, so an invocation that defines one
+  // with `-c` or `--config-env` is refused whatever it names.
+  const force = 'git push --force';
+
+  it('refuses an alias set by -c, in each spelling of the key', () => {
+    expect(matchesArgvPattern(force, 'git -c alias.x=push x --force')).toBe(true);
+    expect(matchesArgvPattern(force, "git -c 'alias.x=!git push --force' x")).toBe(true);
+    expect(matchesArgvPattern(force, 'git -c ALIAS.x=push x --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git -calias.x=push x --force')).toBe(true);
+  });
+
+  it('refuses an alias set by --config-env, separate or joined', () => {
+    expect(matchesArgvPattern(force, 'git --config-env alias.x=E x --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git --config-env=alias.x=E x --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git --config-env=Alias.x=E x')).toBe(true);
+  });
+
+  it('refuses a configuration include, which can set an alias from a file', () => {
+    expect(matchesArgvPattern(force, 'git -c include.path=/tmp/a.cfg x --force')).toBe(true);
+    expect(matchesArgvPattern(force, 'git -c includeIf.gitdir:/.path=/tmp/a.cfg x --force')).toBe(
+      true,
+    );
+    expect(matchesArgvPattern(force, 'git --config-env=include.path=F x --force')).toBe(true);
+  });
+
+  it('allows an ordinary configuration value', () => {
+    expect(matchesArgvPattern(force, 'git -c user.name=x commit -m message')).toBe(false);
+    expect(matchesArgvPattern(force, 'git -c core.includeFoo=x status')).toBe(false);
+    expect(matchesArgvPattern(force, 'git --config-env=core.editor=E commit')).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — git revert', () => {
   it('resolves the abbreviated sequencer rollback modes', () => {
     expect(matchesArgvPattern('git revert --abort', 'git revert --a')).toBe(true);
@@ -413,6 +520,12 @@ describe('matchesArgvPattern — shell shapes', () => {
     // A script is a script however it was kept as one word: escaped or ANSI-C quoted.
     expect(matchesArgvPattern('rm -rf', String.raw`sh -c rm\ -rf\ x`)).toBe(true);
     expect(matchesArgvPattern('rm -rf', "bash -c $'rm -rf x'")).toBe(true);
+  });
+
+  it('refuses a segment naming the command more times than the guard tries, the closed direction', () => {
+    const operands = Array.from({ length: 8 }, () => 'rm').join(' ');
+    expect(matchesArgvPattern('rm -rf', `echo ${operands}`)).toBe(false);
+    expect(matchesArgvPattern('rm -rf', `echo ${operands} rm`)).toBe(true);
   });
 
   it('tries the first few words naming the command, so a wrapper operand cannot shadow the invocation', () => {
