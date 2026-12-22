@@ -2443,8 +2443,72 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
   truth, and it had not read them first.
 - **A scratchpad is shared by all agents of a session**: two delegates overwrote each other's files.
   A folder for each, named in its brief, ended it.
+- **What the owner must do goes in a question.** The seat gave him steps to follow in an ordinary
+  message, and he never saw them: "if there is critical information I need a push notification or a
+  user question".
+- **A resumed Claude Code session keeps the agent definition it started with**, `--agent` on the
+  command included: tested twice each on Haiku and Opus with version 2.1.356. The owner suspected
+  it, and the seat had told him the opposite untested. A new session gets the new definition.
+- **Settings changed in the `env` of a local settings file reach a running session's shells**: seen
+  in four sessions and agents.
 - **Skills judged.** `checkpoint` named the outside test's need but had no step for it; it has one now
   (session-handoff step 11b). `concept-exploration` with `step-back` turned "write a better handover"
   into "find what a new reader gets wrong". Reviews with one mend and one re-read ended each time.
+- `skill:metacognition` and `skill:free-play` changed: they turned the handoff's design from the
+  seat's own check into a test by strangers.
+- `skill:reason` none: it was read for the same design and changed no decision.
 - `skill:experiment` missed: the owner named it in mid-session for a question about a model, and at
   this harvest its text had not been read; whoever takes that question up opens it first.
+
+## 2026-12-22 — Lapwing hunts Cirrus (7fa8d2): a successor started before the role had settled
+
+A session started as the Coordinator's successor. It grounded, waited, never held the role, and was
+closed at the owner's word because the agent definitions had changed: "we had to update the agent
+definitions, so we need a new coordinator".
+
+### Observations
+
+- **The successor was started while its own definition was still being changed.** It announced
+  itself at 21:17:08Z. The first commit that changed the Coordinator's definition was made at
+  21:32:08Z and reached `main` at 22:36:41Z (pull request 513). A running session keeps the
+  definition and tool list it started with, so it had to be replaced. The order that avoids this:
+  finish the reviews, merge what they change, bring the primary tree up to date, then start the
+  successor. No OCE handover text gives that order. One instance. candidate: a line in
+  `start-right`'s `handoffs.md` under Moment 1, and in the Director brief's step 7.
+- **A cold start by the successor was still a useful test.** Following the start instructions as
+  written found ten faults before any handover page was opened: contradictions between live texts,
+  commands the role was both told to run and forbidden to run, and a tool that the definition named
+  and the session did not have. A cold start belongs among the reviews, by a session that is not
+  expected to take the role.
+- **Rechecked against `main` at 966f8905a, eight of the ten are cured**: whether a Director is
+  seated; who starts a handover; handover pull requests in another repository; the start commands
+  the role could not run; the missing Grep (a fallback is now written); the watcher's 30-minute
+  limit; the heartbeat loop, not needed where every seat can be messaged; and the page a new
+  Coordinator is sent to.
+- **Two are not fully cured.** No thread row or record covers a Coordinator's own work, and the
+  `search-robustness` thread that a live claim names has none either, so
+  `register-identity-on-thread-join` cannot be followed as written. The platform label now reads
+  `claude-code` in the claims reference; whether every start page still fits in one read was not
+  rechecked.
+- **The recheck found one more.** The standby seat's contract still asks for a watcher, in
+  `liveness-heartbeat-cron` §Exemptions and in `start-right`'s `team-responsibilities.md`, while
+  `comms-all-channels-watcher` says that none is needed where every live seat can be messaged.
+- **The standby's context was compacted before it did any work.** It had only grounded and
+  exchanged messages. One instance, and a second reason to start a successor last.
+
+### Mistakes Made
+
+- The seat's team-start event (`21ab5370`) says that its watcher is live. The watcher was stopped
+  later at the owner's word, and only the two live peers were told, by direct message. The event
+  stream still holds the old statement.
+
+### Tool feedback
+
+- The guard hook refused a shell command that only wrote these notes to a scratch folder, naming a
+  git command that the text did not contain in that form. The file tool wrote them.
+
+### Skill use
+
+- `skill:start-right` changed: following it literally is what exposed the ten faults.
+- `skill:checkpoint` changed: checking each fault again before recording it kept eight cured
+  faults from being written down as open.
