@@ -98,7 +98,6 @@ function createTestEsClient(): Client {
     shards_acknowledged: true,
     index: 'test',
   });
-  vi.spyOn(client.indices, 'delete').mockResolvedValue({ acknowledged: true });
   vi.spyOn(client.indices, 'getMapping').mockResolvedValue({
     oak_meta: OAK_META_MAPPING,
   });
@@ -435,19 +434,6 @@ describe('AdminService', () => {
       if (result.ok) {
         expect(typeof result.value.synonymsCreated).toBe('boolean');
         expect(typeof result.value.synonymCount).toBe('number');
-        expect(result.value.indexResults).toBeInstanceOf(Array);
-      }
-    });
-  });
-
-  describe('reset', () => {
-    it('returns ok with a SetupResult', async () => {
-      const { admin } = createTestSdk();
-
-      const result = await admin.reset();
-
-      expect(result.ok).toBe(true);
-      if (result.ok) {
         expect(result.value.indexResults).toBeInstanceOf(Array);
       }
     });

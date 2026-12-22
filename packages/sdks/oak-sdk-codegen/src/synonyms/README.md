@@ -282,7 +282,6 @@ pnpm es:setup synonyms
 | Command    | Description                               | Reindex? |
 | ---------- | ----------------------------------------- | -------- |
 | `setup`    | Create synonyms + indexes (initial setup) | N/A      |
-| `reset`    | Delete and recreate all indexes           | Yes      |
 | `synonyms` | Update synonyms only (live reload)        | **No**   |
 | `status`   | Show cluster info and index counts        | No       |
 
