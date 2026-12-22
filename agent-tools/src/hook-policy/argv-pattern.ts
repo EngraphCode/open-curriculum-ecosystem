@@ -18,13 +18,26 @@ import { resolvePatternWord } from './argv-options.js';
 /**
  * A parsed `argv`-mode pattern: the command, its subcommand words, the
  * canonical options it requires, and the operands it requires (`.` in
- * `git add .`), each matched whole against one operand of the invocation.
+ * `git add .`), each matched against one operand of the invocation by
+ * {@link meetsOperand}.
  */
 export interface ArgvPatternSpec {
   readonly command: string;
   readonly subcommand: readonly string[];
   readonly required: readonly string[];
   readonly operands?: readonly string[];
+}
+
+/**
+ * Whether an operand of the invocation meets one the pattern names: the same
+ * text, or, for a pattern operand that ends in `*`, text that begins with what
+ * precedes the `*` and goes on. `git push :*` so names a push whose refspec
+ * has an empty source (`:topic`, a deletion), and neither `HEAD:topic` nor the
+ * lone `:`.
+ */
+export function meetsOperand(wanted: string, given: string): boolean {
+  const prefix = wanted.endsWith('*') ? wanted.slice(0, -1) : '';
+  return prefix === '' ? given === wanted : given.startsWith(prefix) && given !== prefix;
 }
 
 export function findCommandTable(command: string): CommandTable | undefined {
