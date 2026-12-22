@@ -138,7 +138,6 @@
       "Bash(git commit --amend:*)",
       "Bash(git tag -d:*)",
       "Bash(git push --delete:*)",
-      "Bash(git push origin :*)",
       "Bash(git worktree remove --force:*)",
       "Bash(git worktree remove -f:*)",
       "Bash(git worktree remove --f:*)",
@@ -149,7 +148,9 @@
       "Bash(rm -r -f:*)",
       "Bash(rm -f -r:*)",
       "Bash(rm --recursive --force:*)",
-      "Bash(rm --force --recursive:*)"
+      "Bash(rm --force --recursive:*)",
+      "Read(.env)",
+      "Read(.env.local)"
     ]
   },
   "hooks": {
@@ -159,7 +160,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": ".claude/hooks/practice-session-identity.mjs",
+            "command": "\"${CLAUDE_PROJECT_DIR}/.claude/hooks/practice-session-identity.mjs\"",
             "timeout": 5
           }
         ]
