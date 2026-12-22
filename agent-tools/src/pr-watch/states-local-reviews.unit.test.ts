@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { syntheticPatchId } from './content-fixture.js';
+import { noReviewerVerdict } from './local-review-verdict.js';
 import type { LocalReview, LocalReviewReading, RefusedLocalReview } from './local-reviews.js';
 import { computePrVerdict } from './states.js';
 import { COPILOT, OLD_TIP, settledReading, TIP } from './state-reading-fixture.js';
@@ -375,6 +376,102 @@ describe('computePrVerdict over local reviews that do not settle', () => {
     expect(verdict.evidence[0]).toContain(
       'request a review, and the pull request merges as reviewed',
     );
+  });
+});
+
+/** A code scanner's comment on a line, as the review harvest reads it: a bot's, with no body of its own. */
+const BOT_LINE_COMMENT: PrStateReading['reviews'][number] = {
+  author: 'a-code-scanner',
+  authorKind: 'bot',
+  state: 'COMMENTED',
+  body: '',
+  opensThread: true,
+  commitOid: OLD_TIP,
+  submittedAt: '2026-07-21T12:00:10Z',
+};
+
+describe('computePrVerdict over a local review and a bot’s comment on a line', () => {
+  it('settles, naming the comment, once every review thread is resolved', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [BOT_LINE_COMMENT],
+        reviewThreads: { total: 1, unresolved: 0 },
+      }),
+    );
+
+    expect(verdict.state).toBe('SETTLE-READY');
+    expect(verdict.evidence.join('\n')).toContain('a-code-scanner');
+  });
+
+  it('holds while a review thread is open', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [BOT_LINE_COMMENT],
+        reviewThreads: { total: 1, unresolved: 1 },
+      }),
+    );
+
+    expect(verdict.state).toBe('THREADS-OPEN');
+  });
+
+  it('does not settle over the comment while a thread is open, whatever was checked before', () => {
+    const verdict = noReviewerVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [BOT_LINE_COMMENT],
+        reviewThreads: { total: 1, unresolved: 1 },
+      }),
+    );
+
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
+    expect(verdict.evidence[0]).toContain('by a-code-scanner');
+  });
+
+  it.each<[string, Partial<PrStateReading['reviews'][number]>]>([
+    ['a person', { authorKind: 'person' }],
+    ['an account that is neither a person nor a bot', { authorKind: 'other' }],
+    ['an account whose kind was not read', { authorKind: undefined }],
+    ['a bot that approved', { state: 'APPROVED' }],
+    ['a bot whose review was dismissed', { state: 'DISMISSED' }],
+    ['a bot whose review is a draft', { state: 'PENDING' }],
+  ])('holds over the review of %s', (_who, differs) => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [{ ...BOT_LINE_COMMENT, ...differs }],
+      }),
+    );
+
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
+    expect(verdict.evidence[0]).toContain('by a-code-scanner');
+  });
+
+  it('holds over a bot’s change request', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [{ ...BOT_LINE_COMMENT, state: 'CHANGES_REQUESTED' }],
+      }),
+    );
+
+    expect(verdict.state).toBe('CHANGES-REQUESTED');
+  });
+
+  it('holds over a bot’s comment with a body, naming that reviewer alone', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [
+          BOT_LINE_COMMENT,
+          { ...BOT_LINE_COMMENT, author: 'another-bot', body: 'Read this.' },
+        ],
+      }),
+    );
+
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
+    expect(verdict.evidence[0]).toContain('by another-bot (');
   });
 });
 

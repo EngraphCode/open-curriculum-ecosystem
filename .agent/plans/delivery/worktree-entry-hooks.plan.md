@@ -2,7 +2,7 @@
 id: worktree-entry-hooks
 node_type: delivery
 name: "Worktree entry hooks — lanes launched resident with no prompt, on the right base"
-overview: "A tracked WorktreeCreate/WorktreeRemove hook pair that places a lane worktree in the sibling directory, cuts its branch from the derived default branch, checks the inherited identity and carries the environment file, so `claude --worktree <name>` launches a lane resident with no approval prompt and subagent worktrees inherit the right base; removal refuses anything unproven."
+overview: "A tracked WorktreeCreate/WorktreeRemove hook pair that places a lane worktree in the sibling directory, cuts its branch from the derived default branch and checks the inherited identity, so `claude --worktree <name>` launches a lane resident with no approval prompt and subagent worktrees inherit the right base; removal refuses anything unproven."
 status: ratified
 ratified_by: Jim Cresswell (owner)
 ratified_date: 2026-09-08
@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-09-08
+last_updated: 2026-12-22
 ---
 
 # Worktree entry hooks — lanes launched resident with no prompt, on the right base
@@ -21,12 +21,12 @@ last_updated: 2026-09-08
 
 A seat that needs its own checkout gets one by a single launch — `claude --worktree <name>`
 — that opens resident inside a worktree cut from the repository's default branch, placed
-beside the repository, with the bot identity inherited and checked and the environment
-file carried, and no approval prompt anywhere in the sequence. A subagent's isolated
-worktree inherits the same base. Removal of a finished worktree refuses anything not proven
-on the fetched default branch. Today every one of those steps is a hand-run recipe in the
-lane-cut skill, and the platform's own creation path bases a worktree on the principal's
-checked-out HEAD, a coordination-branch tip on this estate.
+beside the repository, with the bot identity inherited and checked, and no approval prompt
+anywhere in the sequence. A subagent's isolated worktree inherits the same base. Removal of
+a finished worktree refuses anything not proven on the fetched default branch. Today every
+one of those steps is a hand-run recipe in the lane-cut skill, and the platform's own
+creation path bases a worktree on the principal's checked-out HEAD, a coordination-branch
+tip on this estate.
 
 ## User groups and value
 
@@ -69,8 +69,8 @@ hooks make mechanical.
   worktree with that path and branch already exists from a setup that failed part-way,
   RESUME it rather than re-add it (the hook is idempotent: it checks `git worktree list`
   first and runs only the remaining steps); verify the inherited commit identity resolves
-  and no worktree-scoped `user.*` override shadows it (never re-set it); copy the
-  principal's `.env.local` when one exists; run `pnpm --dir <path> install`,
+  and no worktree-scoped `user.*` override shadows it (never re-set it);
+  run `pnpm --dir <path> install`,
   `pnpm --dir <path> build` and the Playwright browser installation Start Right names for
   a fresh worktree (`pnpm --dir <path> exec playwright install`, so the first browser suite
   runs on a cold machine or a lockfile-selected revision absent from the shared cache) — a
@@ -84,11 +84,11 @@ hooks make mechanical.
   own order): the launch waits the minutes the build takes, once per lane, rather than open
   a session whose gates cannot be trusted.
 - **`WorktreeRemove`**: apply `worktree-hygiene` §6's proof whole — the porcelain listing
-  WITH `--ignored`, because this very hook creates ignored state (the copied `.env.local`,
-  the install, the build) that plain porcelain omits and `git worktree remove` deletes with
-  exit 0 — and refuse with the proof table when any tracked path is dirty, any ignored
-  entry lacks a disposition, or HEAD is not an ancestor of the freshly fetched default
-  branch (never `--force`; the dirty-but-proven clearing stays the seat's under §6 and the
+  WITH `--ignored`, because a lane worktree holds ignored state (the create hook's install
+  and build, and any `.env.local` copied on demand) that plain porcelain omits and
+  `git worktree remove` deletes with exit 0 — and refuse with the proof table when any
+  tracked path is dirty, any ignored entry lacks a disposition, or HEAD is not an ancestor
+  of the freshly fetched default branch (never `--force`; the dirty-but-proven clearing stays the seat's under §6 and the
   standing grant); porcelain-clean without the ignored inventory is not proven. Otherwise
   `git worktree remove` and `git branch -d` (merged only), printing what was removed.
 - **`worktree.baseRef: head`** in any settings layer is neutralised, because the hook cuts
@@ -144,6 +144,9 @@ PDR-140 intake contract where the changeset carries prose.
 
 ## Out of scope
 
+- Copying `.env.local`: the create hook copies none. A job that needs the Oak API or
+  Elasticsearch runs `pnpm agent-tools:worktree-env` in its worktree, which copies the
+  files on demand.
 - Suppressing the mid-session `EnterWorktree` prompt: the platform asks by design and no
   setting changes it; the cure is launch-time residency, which this node makes mechanical.
 - A setting to skip the install and build at launch: not offered — a worktree built after
@@ -152,3 +155,11 @@ PDR-140 intake contract where the changeset carries prose.
   forbids both; everything here is derived.
 - The dirty-but-proven clearing of a worktree: the seat's, under `worktree-hygiene` §6 and
   the standing grant for proven paths; the remove hook only refuses what is unproven.
+
+## Amendment trail
+
+- 2026-12-22: the create hook no longer copies `.env.local` into every worktree; a session
+  copies the files on demand, by `pnpm agent-tools:worktree-env`, when a job needs the
+  services. The owner was asked "Do you approve building this command, letting sessions run
+  it when a job needs those services, and changing your 8 September plan to match?" and
+  answered: "Yes". Changed: the overview, the goal, both hooks' mechanism and §Out of scope.

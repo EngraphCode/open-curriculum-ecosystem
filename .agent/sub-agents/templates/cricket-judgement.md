@@ -26,7 +26,7 @@ variants:
       tools: Read
       disallowedTools: Write, Edit, Bash, Grep, Glob
       color: green
-      model: fable
+      model: opus
       effort: low
       note: |-
         This adapter explicitly waives the template's reading-discipline component to preserve
