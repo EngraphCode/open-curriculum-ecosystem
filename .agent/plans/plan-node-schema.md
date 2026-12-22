@@ -99,8 +99,8 @@ Transitions:
 - `ratified → superseded` — replaced; `superseded_by` names the
   successor.
 - `→ archived` — terminal: a delivery plan completes (its acceptance
-  criteria are proven, and what it made untrue is corrected) and moves to the `archive/` directory (created
-  with its first member), or an abandoned sketch is archived with a
+  criteria are proven, and what it made untrue is corrected) and moves to
+  the `archive/` directory (created with its first member), or an abandoned sketch is archived with a
   one-line disposition note.
 
 ## Per-type contracts

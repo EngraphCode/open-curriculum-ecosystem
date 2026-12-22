@@ -167,11 +167,7 @@ Every non-trivial plan MUST define:
    boilerplate rather than decision-bearing content, the requirement has
    become ceremony and must be reshaped, not deleted silently.
 3. **Mechanism** — why the named means produce that outcome.
-4. **What this change makes untrue** (delivery plans) — the search for
-   everything that names or relies on what is changing, made before work
-   starts, and when each place found is corrected. The
-   [delivery-plan template](../../../.agent/plans/templates/delivery-plan-template.md)
-   carries the rule.
+4. **What this change makes untrue** — the delivery template states it.
 5. **Acceptance criteria, each with a proof** — outcome-measuring, not
    activity-measuring, and each proof typed (`repo-safe` for
    test/CI-provable, citing the instrument; `owner-held` for a state
