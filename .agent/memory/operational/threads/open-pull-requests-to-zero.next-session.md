@@ -2960,7 +2960,8 @@ branch that is abandoned and not merged. Told that, the owner said, verbatim: "w
 build a command for abandoned branches, it is higher risk and rare, so it is best handled
 carefully and on an individual basis". Nothing is built and nothing is owed. An abandoned
 branch is assessed one at a time, named abandoned by the owner, and its tip recorded
-before it is deleted; how each is deleted is settled with the owner at the time.
+before it is deleted; how each is deleted is settled with the owner at the time. _Since his
+ruling of 2026-12-22, `worktree-hygiene` §6 says when and how one is deleted._
 
 ### Handoff 2026-11-28: the seat ends and a fresh session takes over (Wyvern tracks Draught, fefee9)
 
@@ -3008,7 +3009,7 @@ wrong. A push is `merge-bot push --branch <name>`. A merged remote branch is del
 resolved and merged with `merge-bot pull-request <verb>` and `merge-bot merge`. Before a
 merge comes the sweep of removed lines in `pr-lifecycle`. A plain `git push` from an
 agent's shell succeeds, under the sign-in of the checkout's owner. An unmerged branch is
-deleted only after the owner names it abandoned, and how is settled with the owner then.
+deleted only once it is explicitly abandoned, singly, as `worktree-hygiene` §6 says.
 
 **Correction: the Attendant lane's step 2 does not have a ready entry point.** This seat
 said three times on 2026-11-24 that it did, having checked that the opener exists
