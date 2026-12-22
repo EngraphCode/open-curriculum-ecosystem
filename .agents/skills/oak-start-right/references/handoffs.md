@@ -81,6 +81,13 @@ writes to the stream as it happens is set by the Director handoff of
 [`.agent/sub-agents/roles.md`](../../../../.agent/sub-agents/roles.md): rulings and owner-decision answers go on the stream when they
 occur, so a successor reads the stream and the handoff record stays small.
 
+**Where the successor is live and every live seat can be messaged directly** (Claude Code's
+`SendMessage`), each of the two moments below is a direct message to every live seat, with the same
+content, and it counts the same: authority moves when the outgoing holder receives the
+acknowledgement. Where one seat cannot be messaged, both moments are broadcast. A message for a
+successor who is not yet live, such as a pending handoff's announcement or a forced retirement's, is
+always broadcast, so that there is something to find (PDR-064, the 2026-12-22 amendment).
+
 **Moment 1 — Pre-positioning (information transfer only).** The
 outgoing coordinator broadcasts a `narrative` event with the
 conventional title _"Coordinator pre-positioning: \<outgoing\> →

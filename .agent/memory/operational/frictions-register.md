@@ -5018,10 +5018,13 @@ has not read the code behind any of them.
   branch and refuses an unmerged one, so an abandoned branch has no agent route.
 - **Expected**: a branch the owner has named as abandoned can be deleted by the seat through a
   tool that records the owner's word.
-- **Candidate cure**: a `merge-bot retire --abandoned` form that takes the pull request or the
-  owner's word as its evidence and deletes local and remote names; no guard is weakened.
-- **Target surface**: agent-tools CLI (`merge-bot retire`).
-- **Status**: open.
+- **Candidate cure**: none by a command. The owner declined a `merge-bot retire --abandoned` form:
+  "we won't build a command for abandoned branches, it is higher risk and rare, so it is best
+  handled carefully and on an individual basis" (the thread `open-pull-requests-to-zero`).
+- **Target surface**: `worktree-hygiene` §6.
+- **Status**: open for the local branch only. The remote branch has a route since the owner's
+  ruling of 2026-12-22: an explicitly abandoned one is deleted singly by the bot's API delete
+  (`worktree-hygiene` §6).
 - **Owner direction status**: unsolicited (a seat's tool friction).
 
 ### F-304 — a commit subject with the breaking-change marker passed the local version guard (2026-11-20)

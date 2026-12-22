@@ -18,7 +18,8 @@ amended 2026-07-13 — the intersection's owner-absent deadline default
 scoped to the steps the retiring seat itself can execute, steps 2–6
 with Moment 1 interleaved; step 7 is the receiver's Moment 2;
 amended 2026-09-25 — the intersection starts on the owner's call,
-never on a context reading, per PDR-063)
+never on a context reading, per PDR-063;
+amended 2026-12-22 — both moments may be direct messages)
 **Related**:
 `.agent/sub-agents/roles.md`
 (the roles; the coordinator handed over here is the Director defined there);
@@ -168,6 +169,14 @@ If the active-acknowledgement never arrives:
   claim additionally takes the pending-handoff transport; and the
   next coordinator is owner-designated or team-designated at pickup
   — never silently assumed.
+
+### Direct messages carry both moments where they reach everyone (2026-12-22 amendment)
+
+Where the successor is live and every live seat can be messaged directly, each moment is a direct
+message to every live seat instead of a broadcast, with the same content, and it counts the same:
+authority moves when the outgoing coordinator receives the acknowledgement. Where one seat cannot
+be messaged directly, both moments are broadcast. A message meant for a successor who is not yet
+live, such as a forced retirement's, is always broadcast, so that there is something to find.
 
 ### Cron / cadence boundary
 

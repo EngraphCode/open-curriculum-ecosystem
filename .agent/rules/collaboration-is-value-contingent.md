@@ -41,7 +41,8 @@ Name the **consumer** that relies on this functionality's output in the
 current context. No consumer means no value; do not do it.
 
 - Awareness monitors almost always have a consumer (you, needing to respond
-  in time) — keep them. Do NOT mis-file a monitor as ceremony and drop it;
+  in time) — keep them. The comms watcher has none while every live peer can be
+  messaged directly ([`comms-all-channels-watcher`](comms-all-channels-watcher.md)). Do NOT mis-file a monitor as ceremony and drop it;
   that blinds the role. Keeping one assumes work it serves: the owner,
   2026-08-14, to OCE's Director, "any agent that has no active work for an
   hour should go into cold pause. This is to prevent the monitors draining

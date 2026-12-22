@@ -72,8 +72,8 @@ the Director as well.
    channel. A change to a role's contract is made in the file.
 6. **The Director delegates the work and starts its delegates.** The Director coordinates and
    delegates (the owner, 2026-12-19); the only work it does itself is editing the foundational
-   documents (PDR-003) and writing its own checkpoint, handoff and session records (the owner,
-   2026-12-22).
+   documents (PDR-003), writing its own checkpoint, handoff and session records, and looking
+   things up with searches and read-only commands (the owner, 2026-12-22).
    It starts Implementers and the other working roles, as
    subagents or sessions, and every review, each for one briefed job. A subagent starts
    only runners for job cards and Cricket suites, which start none (the owner, 2026-12-20), and

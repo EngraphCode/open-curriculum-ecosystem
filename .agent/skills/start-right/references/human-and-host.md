@@ -22,8 +22,8 @@ git config user.name && git config user.email
    never proof.
 2. **A per-user-authenticated service is the authoritative
    cross-check** where one is connected — e.g. the GitHub CLI
-   (`gh api user --jq .login`): it is real auth, resolved on this
-   machine, for this user.
+   (`gh auth status`, which names the signed-in account): it is real
+   auth, resolved on this machine, for this user.
 3. **Ask the human only as the residue**: both sources absent,
    bot-shaped, or disagreeing with each other.
 
@@ -34,6 +34,8 @@ name people historically — they are records of who acted, never
 resolution sources for who is here now.
 
 ## 7. Host health
+
+A Director runs no gate, so it leaves this check to the delegate that does.
 
 ```bash
 uptime                                      # load averages…

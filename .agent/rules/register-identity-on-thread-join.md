@@ -23,7 +23,9 @@ For each thread, open its next-session record at
   (free-form short label), `first_session` (today's date), `last_session`
   (today's date).
 
-**Do not proceed to any other edit until the identity row is written.**
+**Do not proceed to any other edit until the identity row is written.** A Director's row is one
+of its own session records (`.agent/sub-agents/roles.md` §Director): it writes the row itself, in
+the worktree a delegate cut for its records.
 
 ## Derived identity default
 

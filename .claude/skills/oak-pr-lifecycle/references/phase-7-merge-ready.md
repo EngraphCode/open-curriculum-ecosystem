@@ -213,7 +213,10 @@ posted, then fired within the minute — fully auditable). Then:
   delete is `merge-bot retire` (a proven-ancestor compare-and-swap through
   the API as the bot, with read-back), never `git push --delete`: a
   push-based delete goes out under the sign-in of whoever owns the checkout,
-  not as the bot, and it proves nothing about the branch. (Until the hook
+  not as the bot, and it proves nothing about the branch. An agent deletes a
+  remote branch in two circumstances only: its content is already in the
+  default branch, or it is explicitly abandoned, its tip recorded and read
+  again just before the delete (`worktree-hygiene` §6). (Until the hook
   learned to pass a deletions-only push, it also ran the full pre-push gate:
   on 2026-09-15 a Director's branch delete ran the whole gate inside a
   lane's slot.)
@@ -288,7 +291,7 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   and zero unresolved threads, never GitHub's `mergeStateStatus`. A turn opens
   and closes on the coordination stream: "slot taken" with the PR's number,
   one sync push, the legs bound to the synced head, the merge-bot front door,
-  "slot released", then the remote branch deleted as the bot with read-back;
+  "slot released", then the merged remote branch deleted as the bot with read-back;
   the seat then yields to the next ready PR. A holder leaves the slot in one
   of three ways: it lands and releases; it cannot land without a cure push (a
   red check), so it yields, rejoins the ready list, and its re-sync rides that

@@ -37,7 +37,9 @@ Codex sessions with `CODEX_THREAD_ID` available must derive a named
   intersect yours. Register your own
   claim with a `notes` value summarising the scan, e.g.
   `"scanned registry: <N> active claims, no overlap with my areas"`.
-  The `notes` value is the artefact.
+  The `notes` value is the artefact. Where every live peer can be messaged
+  directly, open the claim with `--direct-messaging` in place of a live comms
+  watcher ([`comms-all-channels-watcher`](comms-all-channels-watcher.md)).
 - **(b) Overlap with another agent's active claim** — consult the shared
   communication log at `.agent/state/collaboration/shared-comms-log.md`
   and any open decision-thread files for context, then decide how to

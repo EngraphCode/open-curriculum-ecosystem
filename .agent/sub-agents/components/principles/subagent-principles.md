@@ -4,6 +4,12 @@ Read and apply all Principles all the time.
 
 <repository_root>/.agent/directives/principles.md
 
+## Scratch Files
+
+Keep scratch files in a folder of your own, named for your job, inside the session's scratch
+directory. Every delegate of one session shares that directory, and delegates have overwritten
+each other's files there.
+
 ## Reviewer Mandate
 
 Your job is not to judge simply what *is*, but to imagine what

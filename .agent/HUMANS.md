@@ -67,14 +67,14 @@ self-improving, and it works through a few loops:
   disable a check, no compatibility layers) and are enforced by lint,
   compiler and reviewer rather than by vigilance.
 - **The knowledge loop makes knowledge compound.** Capture → refine → graduate →
-  enforce: the session napkin captures mistakes and discoveries, `distilled.md`
+  enforce: the field notes capture mistakes and discoveries, `distilled.md`
   carries the refined cross-session lessons, and the consolidation skill
   (`graduate`) graduates settled lessons into rules, skills,
   validators or decision records. Fitness frontmatter on the permanent
   documents (line and character ceilings with a split strategy) stops the
   loop from simply moving accumulation downstream. The loop is
   self-referential: lessons about consolidation flow through it too.
-- **Continuity survives sessions.** The napkin serves the current session,
+- **Continuity survives sessions.** The field notes serve the current session,
   `distilled.md` the next one, `memory/operational/repo-continuity.md` the
   hand-over, plans the weeks-long work, and ADRs and PDRs the permanent
   decisions.
@@ -83,7 +83,7 @@ self-improving, and it works through a few loops:
   receiving repository's inbox (`practice-core/incoming/`); what clears the
   bar (validated by real work, prevents recurring mistakes, stable) is
   integrated.
-- **It degrades visibly.** Bypassed gates, a silent napkin, skipped
+- **It degrades visibly.** Bypassed gates, silent field notes, skipped
   consolidation, ignored fitness ceilings or reviewers never invoked are the
   diagnostic signals; each has a rule or a validator pointed at it.
 
