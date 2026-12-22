@@ -30,31 +30,6 @@ tsx operations/utilities/generate-synonyms.ts > tmp/synonyms.json
 
 ---
 
-### `run-typedoc.ts`
-
-Generates API documentation from TypeScript source files.
-
-**Usage**:
-
-```bash
-# Generate HTML and JSON docs
-pnpm doc-gen
-
-# Or directly:
-tsx operations/utilities/run-typedoc.ts
-```
-
-**Purpose**: Build-time documentation generation for API reference.
-
-**What it generates**:
-
-- `docs/api/` - HTML documentation
-- `docs/api/typedoc.json` - JSON for tooling consumption
-
-**Configuration**: `typedoc.json` in repository root
-
----
-
 ## About Utilities
 
 Utilities are simple, single-purpose scripts that:

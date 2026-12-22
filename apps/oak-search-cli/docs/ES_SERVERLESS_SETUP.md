@@ -73,7 +73,8 @@ pnpm es:status
 
 ## Step 7: Create Indexes (Phase 0.3)
 
-Once the connection is verified, create the required indexes:
+Once the connection is verified, create the required indexes.
+Read [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first.
 
 ```bash
 pnpm es:setup

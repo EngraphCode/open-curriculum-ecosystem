@@ -89,6 +89,8 @@ These enable queries like "how to solve equations with x squared" to match lesso
 
 ### Workflow to Update Synonyms
 
+Step 3 changes live search at once, whichever target is set.
+
 ```bash
 # 1. Edit the synonyms in packages/sdks/oak-sdk-codegen/src/synonyms/
 

@@ -7,7 +7,7 @@ The rollup process produces unit-level documents in `oak_unit_rollup` that power
 ## Objectives
 
 - Provide lesson-planning snippets that summarise each unit without duplicating full transcripts.
-- Populate `rollup_text`, `unit_semantic`, completion payloads, and canonical URLs.
+- Populate `rollup_text`, `unit_content_semantic`, `unit_structure_semantic`, completion payloads, and canonical URLs.
 - Support cache invalidation and telemetry after each rebuild.
 
 ## Inputs
@@ -33,7 +33,7 @@ The rollup process produces unit-level documents in `oak_unit_rollup` that power
 
 4. **Populate rollup document**
    - Set `rollup_text` to concatenated snippets.
-   - Copy combined text into `unit_semantic` (`semantic_text`) via `copy_to` or explicit field.
+   - Write the same text to `unit_content_semantic`, and the unit summary text to `unit_structure_semantic` (both `semantic_text`).
    - Update metadata fields: `lesson_ids`, `lesson_count`, `unit_topics`, `years`, canonical URLs.
    - Refresh completion payload: `title_suggest` with contexts (subject, key_stage, sequence).
 

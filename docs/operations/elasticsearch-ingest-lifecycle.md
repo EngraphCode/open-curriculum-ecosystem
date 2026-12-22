@@ -52,7 +52,7 @@ Run from `apps/oak-search-cli`:
 ```bash
 RUN_TS="$(date +%Y%m%d-%H%M%S)"
 INDEX_TARGET="${INDEX_TARGET:-primary}" # set to sandbox for sandbox recovery
-export SEARCH_INDEX_TARGET="${INDEX_TARGET}" # the target the CLI commands use
+export SEARCH_INDEX_TARGET="${INDEX_TARGET}" # overrides a target set in any env file
 EVIDENCE_DIR="recovery-evidence/${RUN_TS}-phase0-baseline"
 mkdir -p "${EVIDENCE_DIR}"
 pnpm tsx bin/oaksearch.ts admin validate-aliases > "${EVIDENCE_DIR}/validate-aliases.txt"
@@ -119,6 +119,7 @@ Run from repository root:
 
 ```bash
 set -a && source ".env" && set +a
+export SEARCH_INDEX_TARGET="${INDEX_TARGET:?Set INDEX_TARGET from Step 0.5 first block}"
 curl -sS -H "Authorization: ApiKey ${ELASTICSEARCH_API_KEY}" \
   "${ELASTICSEARCH_URL}/oak_meta/_mapping"
 ```

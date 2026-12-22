@@ -172,17 +172,17 @@ The search app requires its own `.env.local` file with additional variables for 
 
 #### Optional
 
-| Variable                        | Purpose                                                         | Default                  |
-| ------------------------------- | --------------------------------------------------------------- | ------------------------ |
-| `SEARCH_INDEX_VERSION`          | Monotonic cache/version tag (e.g., `v2026-03-01`)               | `v0-unversioned`         |
-| `SEARCH_INDEX_TARGET`           | Index namespace                                                 | `primary`                |
-| `ZERO_HIT_WEBHOOK_URL`          | Webhook for zero-hit telemetry                                  | `none` (disabled)        |
-| `ZERO_HIT_PERSISTENCE_ENABLED`  | Persist zero-hit events to Elasticsearch                        | `false`                  |
-| `ZERO_HIT_INDEX_RETENTION_DAYS` | Days to keep zero-hit events (7-365)                            | `30`                     |
-| `SDK_CACHE_ENABLED`             | Cache API responses in Redis during ingestion                   | `false`                  |
-| `SDK_CACHE_REDIS_URL`           | Redis connection URL                                            | `redis://localhost:6379` |
-| `SDK_CACHE_TTL_DAYS`            | Days until a cached response expires (1-60)                     | `14`                     |
-| `BULK_DOWNLOAD_DIR`             | Bulk download folder, when no path is given on the command line | Unset                    |
+| Variable                        | Purpose                                                                                                                   | Default                  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
+| `SEARCH_INDEX_VERSION`          | Monotonic cache/version tag (e.g., `v2026-03-01`)                                                                         | `v0-unversioned`         |
+| `SEARCH_INDEX_TARGET`           | Index namespace                                                                                                           | `primary`                |
+| `ZERO_HIT_WEBHOOK_URL`          | Webhook for zero-hit telemetry                                                                                            | `none` (disabled)        |
+| `ZERO_HIT_PERSISTENCE_ENABLED`  | Persist zero-hit events to Elasticsearch                                                                                  | `false`                  |
+| `ZERO_HIT_INDEX_RETENTION_DAYS` | Days to keep zero-hit events (7-365)                                                                                      | `30`                     |
+| `SDK_CACHE_ENABLED`             | Cache unit summaries, lesson summaries and transcripts fetched from the API in Redis; bulk ingestion fetches none of them | `false`                  |
+| `SDK_CACHE_REDIS_URL`           | Redis connection URL                                                                                                      | `redis://localhost:6379` |
+| `SDK_CACHE_TTL_DAYS`            | Days until a cached response expires (1-60)                                                                               | `14`                     |
+| `BULK_DOWNLOAD_DIR`             | Bulk download folder, when no path is given on the command line                                                           | Unset                    |
 
 **Complete reference**: See `apps/oak-search-cli/README.md` for detailed setup instructions.
 

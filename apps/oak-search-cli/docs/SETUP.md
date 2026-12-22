@@ -57,6 +57,8 @@ pnpm test:e2e
 
 ## 4. Bootstrap Elasticsearch (Mappings, Synonyms, Indices)
 
+Read [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first.
+
 ```bash
 cd apps/oak-search-cli
 pnpm es:setup
@@ -81,8 +83,6 @@ pnpm bulk:download
 # Ingest every subject and make the result live
 pnpm es:ingest --bulk-dir ./bulk-downloads
 ```
-
-Read [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first.
 
 ---
 
@@ -123,16 +123,6 @@ pnpm test:e2e
 - Monitor logs for bulk retries, zero-hit events, and ingestion durations.
 - If using `ZERO_HIT_WEBHOOK_URL`, verify webhook deliveries after search verification.
 - Update `SEARCH_INDEX_VERSION` whenever running ingestion/rollup to keep caches coherent.
-
----
-
-## 9. Documentation Sync
-
-After making structural changes, regenerate TypeDoc artefacts:
-
-```bash
-pnpm -C apps/oak-search-cli doc-gen
-```
 
 ---
 

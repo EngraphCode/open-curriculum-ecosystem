@@ -39,7 +39,7 @@ pnpm sandbox:ingest --target sandbox
 
 **CLI Flags**:
 
-- `--target <env>` - Index target (`sandbox` or `primary`; default: `sandbox`)
+- `--target <env>` - Index target (`sandbox` or `primary`; default: `sandbox`). `--target primary` writes the fixtures into the indexes that live search reads
 - `--fixture <path>` - Path to fixture directory (default: `fixtures/sandbox`)
 - `--dry-run` - Validate fixtures without ingesting
 - `--verbose` - Enable detailed logging

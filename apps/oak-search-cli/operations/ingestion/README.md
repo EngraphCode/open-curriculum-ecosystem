@@ -65,8 +65,8 @@ pnpm bulk:download
 # 3. Ingest all curriculum data
 pnpm es:ingest --bulk-dir ./bulk-downloads --verbose
 
-# 4. Check one subject and key stage (repeat for others)
-pnpm ingest:verify --subject maths --key-stage ks4
+# 4. Check one subject and key stage (repeat for others, naming the file that holds each)
+pnpm ingest:verify --subject maths --key-stage ks4 --bulk-download bulk-downloads/maths-secondary.json
 
 # 5. Check index status
 pnpm es:status
@@ -75,7 +75,9 @@ pnpm es:status
 ### Interrupted Ingestion
 
 An ingest cannot be resumed. Re-run the same command: it builds a new version from
-the start, and the aliases move only when every document is indexed. An interrupted
+the start, and the aliases move only when every document is indexed. A killed run can
+hold its lifecycle lease for up to two minutes, and the command refuses to start until
+the lease expires. An interrupted
 `es:ingest` leaves its unfinished indexes behind; `pnpm exec tsx bin/oaksearch.ts admin list-orphans` lists them.
 
 ### Re-indexing After Schema Changes
@@ -141,8 +143,8 @@ pnpm bulk:codegen
 # 3. Re-ingest all subjects into new curriculum indexes and move the live aliases to them
 pnpm es:ingest --verbose
 
-# 4. Verify lesson coverage for one subject and key stage (repeat for others)
-pnpm ingest:verify --subject maths --key-stage ks4
+# 4. Verify lesson coverage for one subject and key stage (repeat for others, naming the file that holds each)
+pnpm ingest:verify --subject maths --key-stage ks4 --bulk-download bulk-downloads/maths-secondary.json
 
 # 5. Check index health
 pnpm es:status
@@ -153,8 +155,9 @@ If synonyms changed, also update them as in
 
 Validation checklist after re-ingest:
 
-1. Run `pnpm ingest:verify` for each subject and key stage you need to check, and
-   confirm no lessons are missing.
+1. Run `pnpm ingest:verify` for each subject and key stage you need to check, with
+   `--bulk-download <file>` naming the file that holds it, such as
+   `bulk-downloads/history-secondary.json`, and confirm no lessons are missing.
 2. Run `pnpm es:status` and confirm indices are green with expected document
    counts.
 3. Spot-check search results for `thread_url`; the field should be absent from

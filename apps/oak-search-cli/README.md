@@ -273,10 +273,10 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 
 ### Before you run a command that writes
 
-- **Commands act on `primary`, the indexes that live search reads, unless `SEARCH_INDEX_TARGET=sandbox` is set.** Three commands ignore that setting: `pnpm sandbox:ingest` uses the sandbox unless given `--target primary`, while `pnpm ingest:verify` reads, and `pnpm diagnose:elser` writes, the primary indexes.
+- **Commands act on `primary`, the indexes that live search reads, unless `SEARCH_INDEX_TARGET=sandbox` is set.** These commands ignore that setting: `pnpm sandbox:ingest` uses the sandbox unless given `--target primary`; `pnpm ingest:verify` and `pnpm ingest:field-readback-audit` only read, from the primary indexes; `pnpm diagnose:elser` writes to the primary indexes.
 - **Use `--subject-filter` only on the sandbox.** On `primary`, a filtered `versioned-ingest`, or a filtered `stage` and then `promote`, can replace live search with that subject alone. The check before the switch is only a minimum document count per index, 1 by default.
 - **`setup` and `synonyms` replace the `oak-syns` synonym set, which both targets use.** Run on either target, they change live search, and `rollback` does not restore the earlier set.
-- **`versioned-ingest`, `promote` and `rollback` overwrite one metadata record, in `oak_meta`, which both targets use.** After one of them runs on the sandbox, all three refuse on `primary`, because the record no longer matches the live version. `stage` does not write the record.
+- **`versioned-ingest`, `promote` and `rollback` overwrite one metadata record, in `oak_meta`, which both targets use.** After one of them runs on the sandbox, all three refuse on `primary`, because the record no longer matches the live version. `versioned-ingest` refuses only after building its new indexes, which it leaves behind. `admin meta set` writes the same record on either target; `stage` does not write it.
 - **Do not run `cleanup-orphans --confirm` when the live version's record is missing or names another version.** Compare `admin meta get` with `admin validate-aliases` first. Only the record protects the version kept for rollback, so without it the command deletes that version.
 
 ### Index Status

@@ -28,7 +28,7 @@ Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relev
           ]
         }
       },
-      { "semantic": { "field": "lesson_semantic", "query": "mountain formation" } }
+      { "semantic": { "field": "lesson_content_semantic", "query": "mountain formation" } }
     ]
   },
   "query": {
@@ -82,7 +82,7 @@ Notes:
           "fields": ["unit_title^3", "rollup_text", "unit_topics^1.5"]
         }
       },
-      { "semantic": { "field": "unit_semantic", "query": "glaciation" } }
+      { "semantic": { "field": "unit_content_semantic", "query": "glaciation" } }
     ]
   },
   "query": {

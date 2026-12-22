@@ -203,18 +203,18 @@ const lookup = buildSynonymLookup();
 
 ### 1. Identify Vocabulary Gaps
 
-Run hard query tests and analyse failures:
+Run the ground truth benchmark and analyse failures:
 
 ```bash
 cd apps/oak-search-cli
-pnpm vitest run -c vitest.smoke.config.ts hard-query-baseline
+pnpm benchmark:lessons --subject maths --phase secondary --review
 ```
 
 Look for queries where expected results are not in top positions.
 
 ### 2. Add Synonyms Using TDD
 
-**RED**: Write a failing test first:
+**RED**: Write a failing test first, in a new file:
 
 ```typescript
 // smoke-tests/synonym-coverage.smoke.test.ts
@@ -242,6 +242,8 @@ export const mathsSynonyms = {
 
 ### 3. Deploy and Verify
 
+This changes live search at once, whichever target is set.
+
 ```bash
 # From repo root
 pnpm sdk-codegen && pnpm build
@@ -264,7 +266,7 @@ pnpm vitest run -c vitest.smoke.config.ts synonym-coverage
 
 The `synonyms` command uses the **Elasticsearch Synonyms API** to update synonyms
 without touching indexes or requiring reindexing. This is the preferred method for
-production environments:
+production environments. This changes live search at once, whichever target is set.
 
 ```bash
 cd apps/oak-search-cli

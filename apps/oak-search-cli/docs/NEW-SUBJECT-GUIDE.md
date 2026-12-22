@@ -86,28 +86,28 @@ curl -s -X GET "$ELASTICSEARCH_URL/oak_lessons/_count" \
   -d '{"query":{"exists":{"field":"lesson_content_semantic"}}}' | jq '.count'
 ```
 
-This count should equal the total lesson count. If it's 0, ELSER embeddings were not generated — see [INGESTION-GUIDE.md](./INGESTION-GUIDE.md#troubleshooting).
+Only lessons with a transcript have this field, so the count can be lower than the total lesson count. If it's 0, ELSER embeddings were not generated — see [INGESTION-GUIDE.md](./INGESTION-GUIDE.md#troubleshooting).
 
 ---
 
 ## Step 3: Establish Quality Baseline
 
-Run the hard query baseline tests to measure current performance:
+Run the ground truth benchmarks to measure current performance:
 
 ```bash
 # Ensure you have ground truth queries for this subject
 # If not, create them first in src/lib/search-quality/ground-truth/
 
-pnpm vitest run -c vitest.smoke.config.ts hard-query-baseline
+pnpm benchmark:lessons --subject science --phase secondary
+pnpm benchmark:units --subject science --phase secondary
 ```
 
 Record the baseline metrics:
 
-| Metric          | Value   |
-| --------------- | ------- |
-| Lesson Hard MRR | [value] |
-| Unit Hard MRR   | [value] |
-| Standard MRR    | [value] |
+| Metric     | Value   |
+| ---------- | ------- |
+| Lesson MRR | [value] |
+| Unit MRR   | [value] |
 
 **Important**: If no ground truth queries exist for this subject, create them first. See [GROUND-TRUTH-GUIDE.md](../src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md) for the complete step-by-step process.
 
@@ -149,6 +149,8 @@ Cross-reference with teacher query language from failure analysis.
 Follow the TDD workflow from [ADR-063](../../../docs/architecture/architectural-decisions/063-sdk-domain-synonyms-source-of-truth.md#synonym-mining-process).
 
 ### RED: Write Failing Test
+
+Write it in a new file:
 
 ```typescript
 // smoke-tests/synonym-coverage.smoke.test.ts
@@ -202,15 +204,16 @@ pnpm vitest run -c vitest.smoke.config.ts synonym-coverage
 Re-run the baseline to measure improvement:
 
 ```bash
-pnpm vitest run -c vitest.smoke.config.ts hard-query-baseline
+pnpm benchmark:lessons --subject science --phase secondary
+pnpm benchmark:units --subject science --phase secondary
 ```
 
 Calculate the delta:
 
-| Metric          | Before  | After   | Delta    |
-| --------------- | ------- | ------- | -------- |
-| Lesson Hard MRR | [value] | [value] | [change] |
-| Unit Hard MRR   | [value] | [value] | [change] |
+| Metric     | Before  | After   | Delta    |
+| ---------- | ------- | ------- | -------- |
+| Lesson MRR | [value] | [value] | [change] |
+| Unit MRR   | [value] | [value] | [change] |
 
 ---
 
@@ -223,10 +226,10 @@ Add an entry to [EXPERIMENT-LOG.md](../../../.agent/evaluations/EXPERIMENT-LOG.m
 
 **Hypothesis**: Adding [N] synonyms will improve hard query MRR
 
-| Metric          | Before  | After   | Delta    |
-| --------------- | ------- | ------- | -------- |
-| Lesson Hard MRR | [value] | [value] | [change] |
-| Unit Hard MRR   | [value] | [value] | [change] |
+| Metric     | Before  | After   | Delta    |
+| ---------- | ------- | ------- | -------- |
+| Lesson MRR | [value] | [value] | [change] |
+| Unit MRR   | [value] | [value] | [change] |
 
 **Decision**: ACCEPTED / REJECTED
 
@@ -277,7 +280,7 @@ If your experiment led to an architectural decision:
 Before considering a subject "fully onboarded":
 
 - [ ] Data ingested successfully
-- [ ] ELSER fields populated (count matches total)
+- [ ] ELSER fields populated (`lesson_content_semantic` count matches the lessons with a transcript)
 - [ ] Baseline MRR documented
 - [ ] Vocabulary gaps identified
 - [ ] Synonyms added (following TDD)

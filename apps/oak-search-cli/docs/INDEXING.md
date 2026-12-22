@@ -47,7 +47,7 @@ import { OAK_LESSONS_MAPPING } from '@oaknational/curriculum-sdk/elasticsearch.j
 - Identifiers: `lesson_id`, `lesson_slug`, `unit_ids`, `unit_titles`.
 - Metadata: `subject_slug`, `key_stage`, `year_groups`, `lesson_keywords`, `key_learning_points`, `misconceptions_and_common_mistakes`, `teacher_tips`, `content_guidance`.
 - Transcript: `transcript_text` with `term_vector: with_positions_offsets` for highlights.
-- Semantic: `lesson_semantic` (`semantic_text` field) with direct copy of transcript or curated semantic text.
+- Semantic: `lesson_content_semantic` (`semantic_text`), the transcript, set only when the lesson has one; and `lesson_structure_semantic` (`semantic_text`), the lesson summary text.
 - URLs & provenance: canonical URL, unit canonical URLs, curriculum version, published flags.
 - Suggestions: `title_suggest` completion field with contexts `{ subject, key_stage }` and optional `sequence_id`.
 
@@ -56,7 +56,7 @@ import { OAK_LESSONS_MAPPING } from '@oaknational/curriculum-sdk/elasticsearch.j
 - Identifiers: `unit_id`, `unit_slug`, `subject_slug`, `key_stage`, `years`.
 - Lessons: `lesson_ids`, `lesson_count` (integer), snippet metadata.
 - Snippets: `rollup_text` (~300 characters per lesson, sentence aware) prioritising lesson-planning data before transcript fallback.
-- Semantic: `unit_semantic` (`semantic_text` with `copy_to` from title + rollup).
+- Semantic: `unit_content_semantic` (`semantic_text`), the rollup text; and `unit_structure_semantic` (`semantic_text`), the unit summary text.
 - Facets: `unit_topics`, `phase_slug`, `programme_slug`.
 - URLs: `unit_url`, `subject_programmes_url`.
 - Suggestions: `title_suggest` with contexts and optional `sequence_id`.
@@ -137,7 +137,7 @@ async function indexDocuments({
 2. Prefer lesson-planning data blocks (key learning points, teacher tips) for snippets; fall back to transcript sentences if metadata missing.
 3. Trim to ~300 characters per lesson, ensuring sentence boundaries.
 4. Concatenate snippets with double newlines; include lesson titles for context if needed.
-5. Write combined string to `rollup_text`, copy to `unit_semantic`, and update completion contexts.
+5. Write combined string to `rollup_text`, write the same text to `unit_content_semantic`, and update completion contexts.
 6. Log snippet source (metadata vs transcript) for auditing.
 
 ## Suggestion payloads

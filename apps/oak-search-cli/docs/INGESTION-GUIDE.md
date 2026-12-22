@@ -161,8 +161,8 @@ SEARCH_INDEX_TARGET=sandbox pnpm exec tsx bin/oaksearch.ts admin stage --bulk-di
 ```bash
 pnpm es:ingest --bulk-dir ./bulk-downloads
 
-# Check one subject and key stage (repeat for others)
-pnpm ingest:verify --subject maths --key-stage ks4
+# Check one subject and key stage (repeat for others, naming the file that holds each)
+pnpm ingest:verify --subject maths --key-stage ks4 --bulk-download bulk-downloads/maths-secondary.json
 ```
 
 ### Step 4: Verify Ingestion
@@ -265,7 +265,8 @@ pnpm -C apps/oak-search-cli es:ingest --bulk-dir ./bulk-downloads
 **Cause**: API rate limiting or network issues.
 
 **Fix**: Re-run the command. It builds a new version from the start, and the aliases
-move only when every document is indexed.
+move only when every document is indexed. A killed run can hold its lifecycle lease for
+up to two minutes, and the command refuses to start until the lease expires.
 
 ### "Missing environment variables"
 
