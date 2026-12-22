@@ -81,11 +81,12 @@ beats an evocative name); verify it against the platform adapter files (`.claude
 the same canonical judgement template; the smallest model executes the compiled procedure.
 Base templates live in `.agent/sub-agents/templates/`.
 
-Claude bindings: the effort-inversion quartet — model capability descends as effort climbs.
+Claude bindings: the effort-inversion quartet — as effort climbs, model capability descends or, from
+low to medium, stays the same.
 
 | Role | Base template | Model | Effort |
 | --- | --- | --- | --- |
-| `cricket-judgement-low` | `cricket-judgement.md` | `fable` | low |
+| `cricket-judgement-low` | `cricket-judgement.md` | `opus` | low |
 | `cricket-judgement-medium` | `cricket-judgement.md` | `opus` | medium |
 | `cricket-judgement-high` | `cricket-judgement.md` | `sonnet` | high |
 | `cricket-procedure-xhigh` | `cricket-procedure.md` | `haiku` | xhigh |
@@ -142,11 +143,10 @@ On Claude, run the four registered Cricket roles as a panel:
    file into scratch and cites the scratch path: a role with only `Read` cannot resolve a ref,
    and one read the older working-tree copy and called a true citation false (2026-09-24).
 
-Label every dispatch and every tally row by the dual scale, so a reader sees that effort climbs
-as model power descends (owner ruling 2026-09-13): `Cricket judgement: highest power, low
-effort, <stance> frame` (fable), `high power, medium effort` (opus), `mid power, high effort`
-(sonnet), and `Cricket procedure: lowest power, xhigh effort, compiled procedure, <stance>
-frame` (haiku).
+Label every dispatch and every tally row by the dual scale (owner ruling 2026-09-13), so a reader
+sees model power beside effort: `Cricket judgement: highest power, low effort, <stance> frame`
+(opus), `highest power, medium effort` (opus), `mid power, high effort` (sonnet), and `Cricket
+procedure: lowest power, xhigh effort, compiled procedure, <stance> frame` (haiku).
 
 A return that has not arrived by one cadence is UNDELIVERED and is never reported as in progress: "a
 missing Cricket return is UNDELIVERED at one cadence, never "still running"" (the owner's correction

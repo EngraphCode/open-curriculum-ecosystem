@@ -4,7 +4,7 @@ description: 'Fast low-effort conscience check using contextual judgement. Call 
 tools: Read
 disallowedTools: Write, Edit, Bash, Grep, Glob
 color: green
-model: fable
+model: opus
 effort: low
 ---
 

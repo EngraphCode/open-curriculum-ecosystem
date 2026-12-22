@@ -164,10 +164,10 @@ Six definitions run off their role's tier by design, and are named here so that 
 `roles.md` is not read as theirs:
 
 - `cricket-judgement` and `cricket-procedure`, direction reviews whose variants each name a
-  platform `model`: on Claude, `cricket-judgement-low` on `fable`, `-medium` on `opus`, `-high` on
+  platform `model`: on Claude, `cricket-judgement-low` and `-medium` on `opus`, `-high` on
   `sonnet` and `cricket-procedure-xhigh` on `haiku`; on Codex, the models the cricket skill lists.
-  The spread of models and efforts is the panel's design: model capability descends as effort
-  climbs, and the smallest model executes the compiled procedure
+  The spread of models and efforts is the panel's design: as effort climbs, model capability
+  descends or stays the same, and the smallest model executes the compiled procedure
   (`.agent/skills/cognition/cricket/SKILL-CANONICAL.md` §Stable roles and platform panels, whose
   table is the authority for reading any recorded run). A variant's model changes with that
   table, not with the Reviewer's `strong` tier.
