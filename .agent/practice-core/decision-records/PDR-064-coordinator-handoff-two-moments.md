@@ -172,10 +172,11 @@ If the active-acknowledgement never arrives:
 
 ### Direct messages carry both moments where they reach everyone (2026-12-22 amendment)
 
-Where every live seat can be messaged directly, each moment is a direct message to every live seat
-instead of a broadcast, with the same content, and it counts the same: authority moves when the
-outgoing coordinator receives the acknowledgement. Where one seat cannot be messaged directly, both
-moments are broadcast.
+Where the successor is live and every live seat can be messaged directly, each moment is a direct
+message to every live seat instead of a broadcast, with the same content, and it counts the same:
+authority moves when the outgoing coordinator receives the acknowledgement. Where one seat cannot
+be messaged directly, both moments are broadcast. A message meant for a successor who is not yet
+live, such as a forced retirement's, is always broadcast, so that there is something to find.
 
 ### Cron / cadence boundary
 

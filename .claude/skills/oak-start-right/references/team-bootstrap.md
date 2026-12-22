@@ -13,7 +13,9 @@ Every participating agent in every team session executes these moves in
 order, before any non-planning source edit. A solo seat runs the subset `choosing-the-mode.md` names.
 
 Where every live seat can be messaged directly (Claude Code's `SendMessage`), the team-start report and
-every other broadcast below is a direct message to every live seat, and it counts the same.
+every other broadcast below is a direct message to every live seat, and it counts the same. A direct
+message has no `created_at`, so each team-start sent that way states the time `date -u` printed just
+before it was sent; that time decides wherever the earliest `created_at` would.
 
 Moves 1 and 2 install the team's visibility surface — incoming (the comms
 watcher) and outgoing (the heartbeat). Their _value_ is context-contingent
@@ -229,7 +231,8 @@ communication**, not a contest with winners and losers:
   cycle by convention. This is a deterministic tie-breaker for when
   dialogue alone would loop, not a victory condition; the substantive
   coordination happens in the dialogue itself. Source authority is the
-  comms event's `created_at` field, not any agent's self-reported memory.
+  comms event's `created_at` field, or the `date -u` time a direct message states (§First Moves), not
+  any agent's self-reported memory.
 - **Agents with overlapping intent adopt complementary boundaries in
   broadcast-arrival order**, picking from the remaining parallel-safe
   alternatives the opener / plan named. Each agent posts a follow-up

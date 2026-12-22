@@ -43,9 +43,9 @@ successor lands on; the readiness gate is what the failed takeover lacked.
 
 ## The work you direct
 
-The Director directs a **guiding plan**, not this file. The current effort's plan, and what its
-acceptance must test, are named in `CURRENT HANDOFF STATE`; where the instructions you were given
-name a project's own records, start there. This brief names no plan, so that it stays true from
+The Director directs a **guiding plan**, not this file. Where the instructions you were given name a
+project's own records, start there for the current plan and what its acceptance must test; otherwise
+look where [`repo-continuity.md`](repo-continuity.md) §Where the Present Is says, or ask the owner. This brief names no plan, so that it stays true from
 one effort to the next.
 
 ## How to take the Director seat
@@ -53,10 +53,9 @@ one effort to the next.
 1. **Read this brief end to end**, then `.agent/sub-agents/roles.md` (route, do not execute; single
    owner-interface; the Implementer→Director→owner routing), `start-right`'s
    `director-craft.md` (minimum action) and the Standing Lessons below.
-2. **Rehydrate the live state** from the `CURRENT HANDOFF STATE` section and the
-   surfaces it names — the guiding plan (work detail), the comms stream (recent
-   events), `active-claims.json`, `repo-continuity.md`, and the field notes' recent
-   entries.
+2. **Rehydrate the live state** from the outgoing Director's pre-positioning message or handoff
+   record, where there is one; the places `repo-continuity.md` §Where the Present Is lists; the
+   guiding plan (work detail); the comms stream (recent events); and the field notes' recent entries.
 3. **Readiness gate — BEFORE you claim authority** (the gate the failed takeover
    lacked). The five questions below are the context you must be able to answer
    from rehydration, not assumption — but **answering them in prose is not the
@@ -82,7 +81,9 @@ one effort to the next.
    age in UTC; never do it by hand or against a local clock (on 2026-06-25 a successor read
    `07:52Z` against `08:50` BST, saw a gap of 58 minutes that was not there, and took the seat
    early). Neither reading licenses the takeover: a `stale` row does not show a stand-down, and
-   a `fresh` one is a reason not to act (`.agent/sub-agents/roles.md` §Handoff).
+   a `fresh` one is a reason not to act (`.agent/sub-agents/roles.md` §Handoff). Where the registry
+   file does not exist, as in a new clone, say so and paste the written stand-down or the owner's
+   word instead; with neither, ask the owner.
 
    If you cannot answer all five questions, or the check is not pasted, you are
    **not ready** — keep rehydrating; do not acknowledge. A premature
@@ -90,7 +91,7 @@ one effort to the next.
    gets the **highest** verification bar: ground the load-bearing fact first-hand
    before acting, most strictly when the premise conveniently licenses the action.
 4. **Take authority (PDR-064 Moment 2).** Open your own Director claim (replacing
-   the retained one named in `CURRENT HANDOFF STATE`), give the active-acknowledgement,
+   the outgoing Director's, where the registry holds one), give the active-acknowledgement,
    and arm what §Standing processes asks for. The two moments, how each is sent, and what
    the outgoing Director keeps running between them are in `start-right`'s
    [`handoffs.md`](../../skills/start-right/references/handoffs.md) §Coordinator Handoff.

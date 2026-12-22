@@ -50,14 +50,13 @@ are purely mechanical (field-notes rotation, file moves).
 
 ## 3. Context-budget thresholds per session
 
-Name the trigger that ends a session, not just the work. Default
-thresholds:
+Name the trigger for a checkpoint, not just the work. Only the owner
+ends a session: neither threshold does. Default thresholds:
 
-- **Wall-clock**: a session exceeding ~30 minutes of continuous
-  agent work stops at the next natural boundary.
+- **Wall-clock**: after ~30 minutes of continuous agent work,
+  checkpoint at the next natural boundary, then carry on.
 - **Context window**: when approaching three-quarters of available
-  context, stop at the next natural boundary and apply handoff
-  discipline.
+  context, checkpoint at the next natural boundary, then carry on.
 
 These are tripwires per the Heath-brothers tripwire concept: a
 pre-committed rule converting a continuous decision (*"am I
