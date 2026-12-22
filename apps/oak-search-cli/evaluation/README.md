@@ -11,12 +11,11 @@ Evaluation code is held to the same standards as `src/` but is allowed to use `c
 ```text
 evaluation/
 ├── analysis/           # Post-hoc measurement and reporting
-│   ├── analyze-diagnostic-queries.ts
-│   ├── analyze-per-category.ts
+│   ├── benchmark.ts
+│   ├── benchmark-lessons.ts
 │   └── README.md
 ├── experiments/        # Hypothesis-testing experiments
 │   ├── current/        # Active/accepted experiments
-│   ├── historical/     # Rejected/superseded experiments
 │   └── README.md
 └── README.md          # This file
 ```

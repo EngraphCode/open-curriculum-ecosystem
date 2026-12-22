@@ -288,11 +288,11 @@ Never commit `.env.local`, and never add real credentials to `.env.example`.
 
 After re-indexing Maths KS4 with the ELSER fix:
 
-| Metric                | Before (Lexical Only) | After (Two-Way Hybrid) |
-| --------------------- | --------------------- | ---------------------- |
-| MRR                   | 0.892                 | TBD                    |
-| NDCG@10               | 0.696                 | Expected > 0.75        |
-| lesson_semantic count | 0                     | 314                    |
+| Metric                        | Before (Lexical Only) | After (Two-Way Hybrid) |
+| ----------------------------- | --------------------- | ---------------------- |
+| MRR                           | 0.892                 | TBD                    |
+| NDCG@10                       | 0.696                 | Expected > 0.75        |
+| lesson_content_semantic count | 0                     | 314                    |
 
 Run smoke tests after re-indexing to record the two-way hybrid baseline.
 
