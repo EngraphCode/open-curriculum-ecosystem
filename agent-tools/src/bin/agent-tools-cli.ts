@@ -19,6 +19,7 @@ import {
 } from './agent-tools-cli-topics.js';
 import { runArcMetricsTopic } from './arc-metrics-topic.js';
 import { runSkillUseTopic } from './skill-use-topic.js';
+import { runWorktreeEnvTopic } from './worktree-env-topic.js';
 import type {
   AgentToolsCliInput,
   AgentToolsCliResult,
@@ -143,6 +144,7 @@ const UNIFORM_TOPIC_HANDLERS: Readonly<Record<string, UniformTopicHandler>> = {
   'skill-evals': runSkillEvalsTopic,
   'skill-use': runSkillUseTopic,
   spawn: runSpawnTopic,
+  'worktree-env': runWorktreeEnvTopic,
 };
 
 async function dispatchTopic(input: {
