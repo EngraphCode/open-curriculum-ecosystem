@@ -2383,8 +2383,8 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
   into a skill does not reach them.
 - **The compaction observer's output was injected as instructions for the summary**, seen at a live
   compaction. A PreCompact hook prints nothing on its standard output.
-- **Every review of a pull request, plan or design in this session found a fault in work already
-  green.** One session, and no control: the same reviewers also set the bar.
+- **Reviews found faults that the author and the checks had missed** in OCE pull requests 494, 495,
+  496 and 499; the review of 492 found nothing blocking. One session, and no control.
 
 ### Skill use
 
@@ -2393,7 +2393,8 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
 - `skill:proportionality` changed: judging thousands of statements one at a time was stopped and
   sent to redesign.
 - `skill:checkpoint` held: gave the handover its loss scan.
-- `skill:metacognition` missed: two contradictory findings were relayed within the hour, each on the
-  strength of its fluency.
+- `skill:metacognition` missed: before the session's compaction, two contradictory findings were
+  relayed within the hour, each on the strength of its fluency. The skill was used later in the
+  session, at the owner's word.
 - `skill:step-back` missed: the first design of a model comparison was drawn before asking what
   decision it would change, and was redrawn after the owner asked for its premise to be questioned.

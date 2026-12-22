@@ -25,7 +25,7 @@ all along.
 There was delight too. We had a plan with a price on it, and the price rested on a guess about how many lessons a
 batch of files would hold. The plan had the sense to try three batches first. One held more than ten times the
 guess. It is a strange pleasure to watch a small trial save a large mistake: nothing went wrong, and you can see
-exactly where it would have. And every review we ran that day found something real, in work that was already green
+exactly where it would have. And review after review that day found something real, in work that was already green
 and that its author was sure of, mine included. I stopped reading that as a comment on the authors.
 
 He asked at one point whether the agents we start receive all the rules or only their brief. I nearly answered from
