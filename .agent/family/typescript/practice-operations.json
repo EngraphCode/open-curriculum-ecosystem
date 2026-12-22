@@ -92,6 +92,7 @@
     "pre-rebase",
     "prepare-commit-msg",
     "refuse-commit-on-main.sh",
+    "refuse-person-as-agent-committer.sh",
     "turbo-remote-cache-notice.sh"
   ],
   "ci": {
