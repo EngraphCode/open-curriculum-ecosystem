@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-22 — `frontier` is the most capable model the host uses
+
+- **The change.** `.agent/sub-agents/roles.md` §Terms: `frontier` is the most capable model the
+  host uses, no longer the most capable available. A host's map may give `frontier` and `strong`
+  the same model.
+- **Why.** The owner, 2026-12-22: "In the cases where we decided to use Fable I now want to use
+  Opus, with no version specifier so that it uses latest." On Claude, this host's `frontier` is
+  now `opus`, as its `strong` is.
+- **What a receiving repo does.** Adopt the text. Its tier map stays its own choice.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — who edits the foundational documents
 
 - **The change.** PDR-003 §Decision: only the Director edits the foundational documents or, where
