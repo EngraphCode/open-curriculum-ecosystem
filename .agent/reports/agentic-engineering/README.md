@@ -93,6 +93,10 @@ argue; they do not decide anything.
   the act), the counterfactual inside the arc and three routed proposals; its two reading ledgers are
   [the arc](./why-the-reunification-took-fifteen-days-2026-11-19-arc-ledger.md) and
   [the last window](./why-the-reunification-took-fifteen-days-2026-11-19-window-ledger.md)
+- [what-one-coordinators-day-taught-that-nobody-had-written-down-2026-12-22.md](./what-one-coordinators-day-taught-that-nobody-had-written-down-2026-12-22.md)
+  — a light retrospective of one Coordinator session on 2026-12-22: why known rules did not fire
+  hours after they were read, and each lesson with its evidence, its home and what would show it
+  wrong
 
 ### Cricket suite tallies
 

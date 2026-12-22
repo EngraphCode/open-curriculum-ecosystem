@@ -121,8 +121,9 @@ This brief names no plan, so that it stays true from one effort to the next.
 7. **Hand over when the owner calls it, and before your own closeout, never after.** The
    owner starts every handover, and a context reading never stops a seat or starts one
    (`handoffs.md`; PDR-063). When it is called: refresh `CURRENT HANDOFF STATE` below; test
-   the page from outside (`checkpoint`'s `session-handoff.md`, step 11b); pre-position your
-   successor (Moment 1); require its readiness gate (step 3, the pasted check included); and
+   the page from outside (`checkpoint`'s `session-handoff.md`, step 11b); have the successor
+   started last (`handoffs.md` §Coordinator Handoff); pre-position your successor (Moment 1);
+   require its readiness gate (step 3, the pasted check included); and
    hold the seat until its Moment 2 reaches you. **OCE's own handover artefacts on tracked
    surfaces (this brief's refresh, field notes, continuity rows) land batched into the next
    substantive or consolidation pull request, never a dedicated handover branch or pull request

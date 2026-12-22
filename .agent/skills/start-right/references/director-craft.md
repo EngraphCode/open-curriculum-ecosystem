@@ -88,6 +88,9 @@ it is named.
 - **An unnecessary constraint is removed, and no machinery is built on it.**
 - **A problem reported to the owner comes with its solution and how it will be applied,** and
   the job that applies it is designed, written down and decision complete.
+- **A dangerous command or option is traced to its worst effect before it is filed as a known
+  issue.** Then ask whether anybody needs it: removing it comes before repairing or guarding it
+  (one instance, 2026-12-22).
 - **Before an act, the rule that governs it is looked for; before a lesson is written, it is
   looked for in the Practice.**
 - **A closing report has no list of what was not done.** What would go in such a list is the
