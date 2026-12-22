@@ -2202,7 +2202,8 @@ one-turn agents. Each entry is one instance unless it says otherwise.
 ## 2026-12-21 — what a planner learned framing how knowledge reaches its home
 
 From a planner sub-agent that framed how knowledge reaches its home (pull request 477, closed
-unmerged; its branch `docs/knowledge-reaches-its-home-plan` keeps the inquiry). One instance.
+unmerged on 2026-12-21 and reopened on 2026-12-22, a draft; its branch
+`docs/knowledge-reaches-its-home-plan` keeps the inquiry). One instance.
 
 ### Surprise: a lesson's kind does not say where it goes
 
@@ -2370,9 +2371,12 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
 - **A delegate's count reached the owner before a second reader saw it, and so did its correction.**
   Both were wrong. Counts that bear on a decision go to a reviewer first. One instance here;
   `verify-dont-trust` covers the class, and did not fire on a figure that arrived in a hand-back.
-- **Delegates of one session share a scratchpad**, and several wrote files of the same names, commit
-  messages among them. Every message was read back and none had crossed. A brief that lets a
-  delegate write temporary files names a folder of its own. Seen several times in one session.
+- **Agents started by one session share its scratchpad folder, and one overwrote another's file.**
+  On 2026-12-22 one agent's push command wrote `body.md` over another agent's file of the same name;
+  it had a copy, and restored it. Several others had written work files there under common names,
+  commit messages among them; every message was read back and none had crossed. A brief tells each
+  agent to make a new folder of its own under the scratchpad, by a name it checks is not taken, and
+  to write nothing at the scratchpad's root. One instance of an overwrite.
 - **A small slice falsified a plan's price before the money was spent.** The yield of a batch had
   been judged and not measured; three batches gave 193, 186 and 65 statements where 15 had been
   priced. A plan whose price turns on a yield names that yield as the thing its first slice
