@@ -42,7 +42,8 @@ work remains in their boundary, and state the claim disposition.
 
 **Final-heartbeat-end broadcast** (per the
 [`liveness-heartbeat-cron`](../../../rules/liveness-heartbeat-cron.md) rule).
-When an agent closes out cleanly, they MUST emit a final heartbeat event
+A seat that armed no heartbeat owes no final one.
+When any other agent closes out cleanly, they MUST emit a final heartbeat event
 with body naming the session-end state and the disposition of their
 heartbeat cron (stopped explicitly, or letting it die with the session).
 This prevents the 10-minute retirement rule from firing false-positive on

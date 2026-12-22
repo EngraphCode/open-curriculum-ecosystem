@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-082: n=2 Collaboration Mode (Lightweight Protocol for Two-Agent Teams)
 
-**Status**: Adopted (amended 2026-09-24 and 2026-12-06 — see Amendment Log)
+**Status**: Adopted (amended 2026-09-24, 2026-12-06 and 2026-12-22 — see Amendment Log)
 **Date**: 2026-05-25
 **Adopted**: 2026-06-15
 **Related**:
@@ -186,7 +186,8 @@ below the overhead cost:
 
 - A third agent joins (full SKILL protocol re-activates immediately —
   the joining agent runs full team-start; existing agents restart
-  heartbeat cron + watcher if previously stopped), OR
+  heartbeat cron + watcher if previously stopped, unless every other
+  live seat can be messaged directly, PDR-078 §4), OR
 - Both agents close out and the session ends.
 
 **Participant definition for the third-agent trigger** (amendment,
@@ -204,7 +205,7 @@ limbs of the active definition: the moment a benched or read-only
 seat adopts a claim, edits source, or starts working a lane, the
 full protocol re-activates — and the flipping agent MUST broadcast
 the flip as a join-equivalent comms event (existing agents restart
-heartbeat cron + watcher on receipt, as in the exit clause above);
+heartbeat cron + watcher on receipt, on the exit clause's condition);
 a registry write alone wakes nobody. Note the no-objection
 convention's dependency: "no objection" is only meaningful while
 peers' watchers are alive (frictions F-124 records silent watcher
@@ -389,6 +390,11 @@ consumer-presence generalisation reached two instances and graduated as
 described under Adoption.
 
 ## Amendment Log
+
+### 2026-12-22 — no watcher or heartbeat where every seat can be messaged directly
+
+The owner made both optional where every other live seat can be messaged directly. The retain set
+and the exit clause say so; the count that ends the mode is unchanged.
 
 ### 2026-12-06 — the mode is a reference of the session-entry skill
 
