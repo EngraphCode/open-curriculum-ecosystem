@@ -165,7 +165,7 @@ describe('reportEnvExamples', () => {
     const report = reportEnvExamples(
       checkout('', {
         real: () => {
-          throw new Error('EACCES: /home/SEKRET/app/.env');
+          throw new Error('EACCES: /SEKRET/app/.env');
         },
       }),
     );
