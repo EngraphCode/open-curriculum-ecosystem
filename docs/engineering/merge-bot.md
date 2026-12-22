@@ -620,7 +620,9 @@ pnpm agent-tools merge-bot retire --branch <name>
   repository; the list, the `--json` output and the exit map are the
   command's own to state: `merge-bot retire --help`. It does not look for
   open pull requests: that a branch is merged and unwanted is the caller's
-  judgement. The `coordination-fold` skill's cut step here has done these
+  judgement. It has no form for an unmerged branch: an explicitly abandoned
+  one, the other circumstance in which an agent may delete a remote branch
+  (`worktree-hygiene` §6), is refused here and handled singly. The `coordination-fold` skill's cut step here has done these
   proofs and deletes by hand (`git merge-base --is-ancestor` twice, a REST
   delete as the bot, `git branch -d`); this command is that recipe with its
   proofs made structural.
