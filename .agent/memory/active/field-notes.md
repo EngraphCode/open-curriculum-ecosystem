@@ -2323,3 +2323,37 @@ otherwise. The finding on homes by "when" and the local-review binding are in th
 - missed, candidate: placing a lesson by a fixed procedure from "when would an agent need this";
   no skill does this. A candidate, to be built as data (the list of whens, their rubrics and the
   path each takes).
+
+## 2026-12-22 — what a Coordinator's session taught about checking before correcting or removing
+
+From Etna turns Residue (67831a), a Coordinator session on a laptop host, at its close. Each entry
+is one session's observation. Its letter is
+`.agent/experience/2026-12-22-etna-turns-residue-what-he-had-to-say-twice.md`.
+
+### Mistakes Made
+
+- **A delegate's report was used to correct the owner before its test was read.** The seat told the
+  owner that a setting would not have warned him, from one delegate's test it had not looked at. A
+  retest agreed with the report, which does not excuse the act. Two other reports passed on to him
+  unchecked in the same session were wrong. What it changes: a report from a delegate is a claim,
+  and correcting the owner with one needs its test read first.
+- **A plan was to be withdrawn before anyone asked what it kept going.** The seat recommended
+  removing a script and the plan about it; a reviewer then found one job that only the script did.
+  What it changes: before proposing to remove something, ask what silently stops happening without
+  it.
+
+### Skill use
+
+- `metacognition`, `concept-exploration` and `skill:reason`, run at the owner's prompt, changed: the
+  answer went from a smaller script to none. They should have run before the first recommendation,
+  not after it.
+- `proportionality` changed: it showed that the open decisions were the seat's to settle, and none
+  went to the owner.
+- `start-right` missed, in part: it was loaded and only partly followed. The seat read the
+  directives, but not `repo-continuity`, the field notes or the claims, and registered no identity
+  or claim. Nothing visibly broke, and that is no evidence it was safe.
+- `checkpoint` changed: run mid-session at the owner's word, it made the record that became the
+  handover.
+- missed, candidate: a prompt, when several green pull requests wait on one up-to-date rule, to
+  choose which merges first. 489 merged ahead of 490, and the owner waited through a second round
+  of checks.
