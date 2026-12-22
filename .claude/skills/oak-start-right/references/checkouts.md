@@ -1,6 +1,6 @@
 # Start right: the primary checkout and a fresh worktree
 
-Part of [the `start-right` skill](../SKILL.md). Read this in a fresh worktree or clone before any gate, and when keeping the primary checkout current or finding an uncommitted change in it.
+Part of [the `start-right` skill](../SKILL.md). Read this in a fresh worktree or clone before any gate, and when keeping the primary checkout current or finding an uncommitted change in it. A Director runs none of its commands: it briefs a delegate to.
 
 The seat that looks after the repository keeps the primary checkout up to
 date with the remote of the branch it holds: at session open and after each

@@ -121,7 +121,8 @@ the seat, not to any one pilot.
    active-acknowledgement, and re-arm awareness: the all-channels comms watcher
    as **move 1, before any coordination** (it is constitutive team-membership,
    not discretionary — it recurs on a drain-timeout, so keep a foreground-sweep
-   fallback), and a heartbeat loop **with an exit criterion**. The outgoing
+   fallback), and a heartbeat loop **with an exit criterion**; neither is needed
+   while every live seat can be messaged directly (`comms-all-channels-watcher`). The outgoing
    Director's heartbeat legitimately runs until this moment (PDR-064: the seat
    never goes dark between the two moments) and the outgoing Director stops it
    after transfer (step 7); stop it yourself only as a backstop if it is still
@@ -183,7 +184,8 @@ from the repository root, with plain calls (no command substitution at the call 
 owner's standing word for unattended seats). The monitors run under the platform's
 background-process tool; the two scheduled prompts run under the platform's scheduler (each
 platform names its own). Instrument scripts that restate these as one-liners are session
-conveniences, never the only home.
+conveniences, never the only home. The first three are not armed while every live seat can be
+messaged directly (the `comms-all-channels-watcher` rule).
 
 1. **The all-channels comms watcher**, persistent, re-armed on its hourly exit — on the PRINCIPAL checkout:
    `timeout 3600 pnpm --silent agent-tools:collaboration-state -- comms watch --platform <platform> --model <model>

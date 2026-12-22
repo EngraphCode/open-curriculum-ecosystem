@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Arming a long-running process whose output lines should wake the agent — comms watchers (comms watch), build/test streams, file-system watchers, tail-of-log surfaces: on Monitor-capable hosts arm Monitor with persistent true, pipe-less for the comms CLI; on Codex use the relay-child composition. Never Bash run_in_background here — it delivers no notifications, so the agent must poll. A one-shot wait-until-complete is a Monitor too on Monitor-capable hosts (the owner's word of 2026-10-02), printing its exit line and ending; not for periodic checks with no stream to notify from. Failure shape: a wrong grep anchor silently swallowing every event while the watcher looks healthy."
+description: "Arming a long-running process whose output lines should wake the agent — comms watchers (comms watch), build/test streams, file-system watchers, tail-of-log surfaces: on Monitor-capable hosts arm Monitor at its longest timeout and re-arm it at each expiry, pipe-less for the comms CLI; on Codex use the relay-child composition. Never Bash run_in_background here — it delivers no notifications, so the agent must poll. A one-shot wait-until-complete is a Monitor too on Monitor-capable hosts (the owner's word of 2026-10-02), printing its exit line and ending; not for periodic checks with no stream to notify from. Failure shape: a wrong grep anchor silently swallowing every event while the watcher looks healthy."
 trigger: tool:background-task-arm
 ---
 
@@ -9,8 +9,8 @@ trigger: tool:background-task-arm
 For any long-running command whose output should drive agent wake-ups
 (comms events, log lines, CI status, file-system change streams), use the
 host's proven incremental-notification path. On a harness with **Monitor**,
-arm it with `persistent: true` and a line-buffered filter on the meaningful
-lines. On Codex, use the relay-child composition below for the canonical
+arm it with `timeout_ms: 1800000` (30 minutes, the most it allows), re-arm it at
+each expiry, and use a line-buffered filter on the meaningful lines. On Codex, use the relay-child composition below for the canonical
 comms watcher; other stream types need their own proven notification path.
 **Do not** use Bash `run_in_background` for the same purpose.
 
@@ -51,7 +51,7 @@ notifications** — the agent must poll the file to discover new
 lines. This is wasteful (the agent burns cycles polling) and
 unreliable (the agent's next turn may not include a poll).
 
-Monitor with `persistent: true` streams each stdout line as a
+Monitor streams each stdout line as a
 `<task-notification>` that wakes the loop immediately. The agent
 reacts to the line, not to a poll interval. The infrastructure
 cost is identical (one long-running process); the wake semantics
@@ -316,7 +316,7 @@ exit path of its own — only a fatal step, a step deadline, or an external
 kill ends it. `--max-events-per-drain` bounds each drain pass (never the
 lifetime — the watcher keeps running; MCP-229).
 
-On a Monitor-capable host, run with `persistent: true`, **pipe-less** — the
+On a Monitor-capable host, run it under Monitor, **pipe-less** — the
 `comms watch` CLI already self-excludes and emits only relevant events, so no
 grep filter is needed or wanted. Each expiry at the Monitor's 30-minute cap
 costs one agent turn to re-arm (about twenty-four turns over one idle night,

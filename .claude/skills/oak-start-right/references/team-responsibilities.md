@@ -93,7 +93,7 @@ explicit pathspec (the gatekeeper-specialisation discipline). Monitoring
 is not an optional extra of this role — it IS the role. The warden runs
 event-driven monitors for the lifetime of the role:
 
-- the move-1 all-channels comms watcher — commit intents and directed
+- the move-1 all-channels comms watcher, where move 1 arms one — commit intents and directed
   events arrive here;
 - a working-tree watcher — files becoming ready to commit;
 - a git-state watcher — HEAD movement and `.git/index.lock` contention.

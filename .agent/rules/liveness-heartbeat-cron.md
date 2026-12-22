@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: At team session bootstrap, after the comms watcher and before the team-start broadcast, arm a 4-minute loop emitting BOTH the comms heartbeat event AND claims heartbeat for every held claim each tick via the persistent Monitor primitive, never CronCreate (idle-only firing goes dark when busiest). Relabel at lane transitions; solo and standby seats suspend under the consumer-absent exemption. Silence past 10 minutes opens retired-pending-confirmation, never a verdict. Failure shapes — a comms-only loop leaving the claim registry stale; an emitter heartbeating through a suspended harness.
+description: At team session bootstrap, after the comms watcher and before the team-start broadcast, arm a 4-minute loop emitting BOTH the comms heartbeat event AND claims heartbeat for every held claim each tick via the Monitor primitive, never CronCreate (idle-only firing goes dark when busiest). Relabel at lane transitions; solo and standby seats, and a seat whose live peers can all be messaged directly, suspend under the consumer-absent exemption. Silence past 10 minutes opens retired-pending-confirmation, never a verdict. Failure shapes — a comms-only loop leaving the claim registry stale; an emitter heartbeating through a suspended harness.
 trigger: session:team — Team session bootstrap
 ---
 
@@ -188,7 +188,8 @@ row and confirm it advanced.
 
 Platform-specific shapes:
 
-- **Claude Code**: the `Monitor` tool with `persistent: true` and a
+- **Claude Code**: the `Monitor` tool with `timeout_ms: 1800000`, its
+  30-minute maximum, re-armed at each expiry, and a
   `while/sleep 240` loop emitting heartbeats. **`CronCreate` is NOT a
   valid emitter shape** (calibrated first-hand 2026-07-31): cron
   prompts fire only while the session is IDLE, so a seat in one long
@@ -546,6 +547,10 @@ not a retirement signal:
   need not run at all. It re-arms the moment a consuming peer appears, the
   conductor goes async, or the cast rotates. n=2 owner-visible mode (PDR-082,
   Adopted) is the special case where chat-visibility makes the consumer absent.
+  It covers a seat whose live peers can all be messaged directly (Claude Code's
+  `SendMessage`): a ping answers what silence only suggests. That seat refreshes
+  its claim with `claims heartbeat` at each natural boundary, and arms the loop
+  when a seat joins that cannot be messaged directly, such as a Codex one.
   - **Worked instance — the standby / successor-in-waiting seat.** A warm
     standby (a named successor benched until it adopts a claim) is a direct
     consumer-absent case, not a new exemption: it holds **no claim**, so its

@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: At team session bootstrap or rejoin after compaction/handoff, before any other bootstrap move, arm one persistent watcher over the ENTIRE comms event stream via the canonical comms watch CLI — self-exclusion via the PDR-076a routing-key comparator, plus where the seat's economics justify it the sanctioned --exclude-tag mechanism (heartbeat exclusion MANDATORILY paired with the F-75 peer-liveness poll); --supervisor-pid mandatory — then run one foreground sweep covering the pre-arm gap; health-check by cursor movement, not process status. Not for solo n=1 sessions; no hand-rolled ls/jq filters, directed-only views, or wrapper loops. Failure shapes — a directed-only filter missing team-bootstrap broadcasts; a plain-background re-arm advancing the cursor while silently eating events; --exclude-tag heartbeat without the paired poll (blind to peer retirement).
+description: At team session bootstrap or rejoin after compaction/handoff, before any other bootstrap move, arm one persistent watcher over the ENTIRE comms event stream via the canonical comms watch CLI — self-exclusion via the PDR-076a routing-key comparator, plus where the seat's economics justify it the sanctioned --exclude-tag mechanism (heartbeat exclusion MANDATORILY paired with the F-75 peer-liveness poll); --supervisor-pid mandatory — then run one foreground sweep covering the pre-arm gap; health-check by cursor movement, not process status. Not for solo n=1 sessions, nor while every live peer can be messaged directly; no hand-rolled ls/jq filters, directed-only views, or wrapper loops. Failure shapes — a directed-only filter missing team-bootstrap broadcasts; a plain-background re-arm advancing the cursor while silently eating events; --exclude-tag heartbeat without the paired poll (blind to peer retirement).
 trigger: session:team — Team session bootstrap
 ---
 
@@ -20,6 +20,11 @@ responsible for), and lifecycle messages are all valid views onto the same
 stream, and all are important. A watcher that filters to a single view
 (e.g. directed-only filters, manual `ls -t` polling) discards the others
 and will miss vital coordination.
+
+**No watcher is needed while every live seat this one works with can be messaged directly**
+(Claude Code's `SendMessage`). The seat opens its claim with `claims open --direct-messaging`,
+which stands in place of a live watcher, and reads the stream at each natural boundary. It arms
+the watcher when a seat joins that cannot be messaged directly, such as a Codex one.
 
 One bound sits above this rule:
 [`watcher-stops-after-three-quiet-periods`](watcher-stops-after-three-quiet-periods.md).
@@ -198,7 +203,8 @@ of cross-traffic, not a new work contract (event shape:
 [`agent-tools/src/collaboration-state/schemas/comms-event.schema.json`](../../agent-tools/src/collaboration-state/schemas/comms-event.schema.json)).
 
 Run the command via the platform's persistent background-task mechanism:
-Claude Code uses the `Monitor` tool with `persistent: true`; Codex and
+Claude Code uses the `Monitor` tool with `timeout_ms: 1800000`, its 30-minute
+maximum, re-armed at each expiry; Codex and
 other harnesses use their equivalent notification paths. Codex keeps this canonical
 root-identity watcher for its F-95 heartbeat and adds the distinct
 relay-identity notification watcher described by the relay-child procedure in
@@ -352,8 +358,7 @@ wrapper's argv contains the watch-command string) and killed the whole
 Monitor (2026-07-08).
 
 The correct shape is the single canonical invocation under the platform's
-own persistent-task primitive (Claude Code: `Monitor` with
-`persistent: true`), re-armed on the primitive's own **exit notification**
+own background-task primitive (Claude Code: `Monitor`), re-armed on the primitive's own **exit notification**
 — the notification path cannot hide a death the way a wrapper loop can,
 because the notification IS the liveness signal. If a manual restart is
 ever needed, target the inner process by pid, never a `pkill -f` pattern
@@ -668,7 +673,7 @@ mechanical gates so it cannot be skipped by forgetting it (F-95):
   (no live watcher heartbeat). This sits on the exact action whose blindness
   caused the founding pilot failure, so the guarantee holds without relying on
   the agent running the move-1 check. Solo / n=1 bootstrap sessions (no other
-  live agent) are exempt.
+  live agent) are exempt, and `--direct-messaging` declares the exemption above.
 
 Both gates independently resolve the exact-display-name heartbeat under the
 same PRIMARY coordination home (or the same explicit `--repo-root`) and

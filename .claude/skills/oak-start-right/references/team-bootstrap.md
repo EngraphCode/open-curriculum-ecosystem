@@ -21,7 +21,10 @@ mis-filed as ceremony and skipped, while the outgoing heartbeat's value
 depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
 when no consuming peer is observable (a solo session, or a live owner/coordinator
 detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
-the special case. Run both unless that exemption applies.
+the special case. Run both unless that exemption applies. **Skip both while every live seat you
+work with can be messaged directly** (Claude Code's `SendMessage`): move 7's `claims open` then
+takes `--direct-messaging`, and both are armed when a seat that cannot be messaged joins, such as
+a Codex one.
 
 1. **Start the all-channels comms monitor** (see
    [`.agent/rules/comms-all-channels-watcher.md`](../../../../.agent/rules/comms-all-channels-watcher.md)
@@ -72,7 +75,7 @@ the special case. Run both unless that exemption applies.
    boundary assignment via comms (§1 cycle-overlap coordination rule
    and singleton-lane coordination rule).
 5. **Verify the inherited working-tree state with ONE elected
-   gate-runner** (`inherited-tree.md` — required whenever any agent's team-start reports
+   gate-runner**, never the Director (`inherited-tree.md` — required whenever any agent's team-start reports
    a non-clean inherited tree). One agent runs the relevant gates against
    the inherited state and posts a gate-state report to comms; all other
    agents wait for that report before opening source claims. No agent
@@ -153,7 +156,7 @@ before non-trivial work:
 Team start report:
 - Identity:
 - Foundation: complete / blocked by <path or command>
-- Heartbeat cron status: started <cron_id or monitor task_id> / blocked by <reason>
+- Heartbeat cron status: started <cron_id or monitor task_id> / not needed, direct messaging / blocked by <reason>
 - Inherited working-tree status: clean / non-clean (paths listed)
 - Intended boundary: <files / paths / behaviour the agent expects to own>
 - Claim status: none yet / pending team coordination / open <claim_id>

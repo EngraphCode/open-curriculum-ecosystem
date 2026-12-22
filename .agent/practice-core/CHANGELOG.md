@@ -4,6 +4,17 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-22 — the Director looks things up, and direct messages replace the watcher
+
+- **The change.** `.agent/sub-agents/roles.md` §Director and PDR-144 clause 6: the Director looks
+  things up itself, with searches and read-only commands; commits, pushes, merges, gates and other
+  edits stay a delegate's. PDR-078 §4 and PDR-082: no comms watcher and no heartbeat are needed
+  while every live seat can be messaged directly, and both are armed when one joins that cannot be.
+- **Why.** The owner approved it on 2026-12-22. A Director had to start an agent to read one status
+  line, and was told to arm processes whose work direct messages already did.
+- **What a receiving repo does.** Adopt the text, and name the read-only commands in its
+  coordinator definition.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — `frontier` is the most capable model the host uses
 
 - **The change.** `.agent/sub-agents/roles.md` §Terms: `frontier` is the most capable model the

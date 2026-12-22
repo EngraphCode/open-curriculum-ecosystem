@@ -2110,8 +2110,8 @@ roles (`.agent/sub-agents/templates/coordinator.md` and its delegates).
   `timeout 3600`, the watcher's one-line form) and `date -u`, so those are the patterns granted.
   The rules' commands outside them (the watcher's `cd`/`set --`/`exec` script, the heartbeat's
   `while`/`sleep` loop, and a comms body needing `--body-file`) are listed as known limits in the
-  template; whether a `Bash(<pattern>)` entry in a main session's `tools` field confines Bash is
-  untested.
+  template. A `Bash(<pattern>)` entry in a main session's `tools` field does not confine Bash: a
+  later print-mode run (2026-12-22, Claude Code 2.1.356) ran `wc` and `uname` outside the list.
 - **This container's default Node (22) fails two zstd tests that pass on the supported Node.**
   `agent-tools/src/skill-use/zstd-text.integration.test.ts` fails on Node 22.23.5 and passes on
   26.15.1 (`engines.node` is `24.x || 26.x`); gates here run with `/opt/node26/bin` first on
