@@ -22,7 +22,7 @@ export interface IndexSetupResult {
   readonly error?: string;
 }
 
-/** Aggregate result of a full setup or reset operation. */
+/** Aggregate result of a full setup operation. */
 export interface SetupResult {
   /** Whether the synonym set was created or updated. */
   readonly synonymsCreated: boolean;

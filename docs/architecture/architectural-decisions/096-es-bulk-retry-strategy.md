@@ -334,8 +334,7 @@ Run 7 to provide headroom as the curriculum dataset grows.
 
 ```bash
 cd apps/oak-search-cli
-pnpm es:setup --reset
-pnpm es:ingest --force --verbose
+pnpm es:ingest --verbose
 pnpm es:status
 ```
 
