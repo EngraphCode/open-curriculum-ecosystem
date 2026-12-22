@@ -91,6 +91,7 @@
     "ci-markdown-only-check": "cd .. && pnpm exec tsx agent-tools/src/ci/ci-markdown-only-check.ts",
     "ci-schema-drift-check": "cd .. && pnpm exec tsx agent-tools/src/ci/ci-schema-drift-check.ts",
     "ci-turbo-report": "cd .. && pnpm exec tsx agent-tools/src/ci/ci-turbo-report.ts",
+    "compare-env-examples": "cd .. && pnpm exec tsx agent-tools/src/env-example-comparison/cli.ts",
     "pr-throughput": "cd .. && pnpm exec tsx agent-tools/src/pr-throughput/cli.ts",
     "under-the-hood-content-generate": "tsx src/bin/under-the-hood-content-generate.ts",
     "validate-under-the-hood-content": "cd .. && pnpm exec tsx agent-tools/src/bin/under-the-hood-content-generate.ts --check",
