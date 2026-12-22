@@ -393,6 +393,10 @@ budget, and #146 exempted syncs only. No weight changes; the CI-cure reading wai
 | 2026-12-22 | EngraphCode#481 | 0 | 0 / 40 | within | merged at 2026-12-22T00:12:07Z after two rounds; stopped on exact replacements, the right round | not yet read | docs: one home for the TypeScript gotchas, PDR-145's scope, two frictions' earlier instances. Local reviews not counted by the survey |
 | 2026-12-22 | EngraphCode#482 | 0 | 0 / 40 | within | merged at 2026-12-21T23:38:15Z; records only, no review, by the merge verb's no-review reason | not yet read | docs(field-notes): two observations from the first run of the reference removal |
 | 2026-12-22 | EngraphCode#483 | 0 | 0 / 40 | within | merged at 2026-12-22T00:46:43Z after one round; stopped on exact replacements, the right round | not yet read | docs(practice): mend seven faults a later review found in #478 and #479. Local review not counted by the survey |
+| 2026-12-22 | EngraphCode#485 | 0 | 0 / 40 | within | merged at 2026-12-22T12:18:19Z after one security review; right to stop there | not yet read | fix(agent-tools): fail closed on a git global option the guard does not know. The review ran off GitHub and was not posted there, so the survey, which counts GitHub reviews only, shows 0 rounds |
+| 2026-12-22 | EngraphCode#488 | 0 | 0 / 20 | within | merged at 2026-12-22T12:31:07Z; a friction-record correction with no review, which was right | not yet read | docs(memory): when friction F-234 was first seen, and its count |
+| 2026-12-22 | EngraphCode#489 | 0 | 0 / 40 | within | merged at 2026-12-22T13:10:11Z after one security review; right to stop there | not yet read | feat(agent-tools): refuse destructive git commands by what they do. The review ran off GitHub and is not counted by the survey |
+| 2026-12-22 | EngraphCode#490 | 0 | 0 / 40 | within | merged at 2026-12-22T13:19:30Z after one definition review with three mends; nobody read the mends, or the sentence added after them, so it stopped one short read early | not yet read | feat(sub-agents): let the coordinator edit Practice Core files. The review ran off GitHub and is not counted by the survey |
 
 ## Weight changes
 
