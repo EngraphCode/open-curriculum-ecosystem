@@ -1,5 +1,5 @@
 ---
-description: The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator). It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records; its Edit and Write tools are for those only, a limit held in prose, and its Bash is only for the agent-tools CLI and the clock as far as Claude Code confines it (untested; see Platforms), so every commit, push, gate and other record edit or memory write goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.
+description: The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator --allowedTools Grep). It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records; its Edit and Write tools are for those only, a limit held in prose, and its Bash is only for the agent-tools CLI and the clock as far as Claude Code confines it (untested; see Platforms), so every commit, push, gate and other record edit or memory write goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.
 platforms:
   - claude
   - codex
@@ -10,8 +10,8 @@ claude:
   permissionMode: default
   note: |-
     This file is a thin Claude Code adapter, run as the main session with
-    `claude --agent coordinator`. The canonical role instructions live in the template
-    referenced above.
+    `claude --agent coordinator --allowedTools Grep`. The canonical role instructions live in
+    the template referenced above.
 
     Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
     records and no other file, and run no command but the agent-tools CLI and the clock for
@@ -202,8 +202,13 @@ they may do. Known limits:
   when the session starts gives both
   (<https://code.claude.com/docs/en/tools-reference>, "Glob tool behavior", read 2026-12-22). So
   this role is started with `claude --agent coordinator --allowedTools Grep`, which gave both in a
-  print-mode session on macOS on 2026-12-22 (Claude Code 2.1.355). A session without them asks a
-  delegate to search.
+  print-mode session on macOS on 2026-12-22 (Claude Code 2.1.355). An interactive session was not
+  tried. Pass `--allowedTools Grep` again with `--resume` or `--continue`, which do not restore it
+  (<https://code.claude.com/docs/en/sessions>, "Flags to pass again when you resume", read
+  2026-12-22). The flag also lets Grep run without asking, which may include paths outside the
+  working directories. Put any opening prompt before `--allowedTools`, which takes a list and may
+  read a prompt after it as a tool name. A session without Grep and Glob asks a delegate to
+  search.
 - The task-tracking tools (TaskCreate, TaskGet, TaskList, TaskUpdate) are given by default only on
   the models that page's "Task tool availability" names, and on any model in background and cloud
   sessions. Elsewhere the session has them only if whoever starts it opts in, as that section
