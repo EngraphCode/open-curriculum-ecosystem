@@ -25,11 +25,12 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
    live protocol state before archiving stale entries. Findings are
    informational unless they identify malformed state.
 
-   1. **Active-claim snapshot**: read
-      `.agent/state/collaboration/active-claims.json`. For every
-      entry, compute `staleness_threshold = claimed_at + freshness_seconds`
-      (default `freshness_seconds` is 14400 = 4 hours). Use `heartbeat_at`
-      in place of `claimed_at` if present and more recent. Report
+   1. **Active-claim snapshot**: run
+      `pnpm agent-tools:collaboration-state claims status --active <path>`,
+      the path being the absolute one of the primary checkout's
+      `.agent/state/collaboration/active-claims.json`. It computes each
+      entry's `fresh_until` and `freshness_status`; never work either out
+      yourself. Report
       `[active] <claim_id> <thread> <agent_name>: fresh|stale; areas=<n>`.
       If any area is `git:index/head`, mark it as a commit-window claim.
    2. **Intent-to-commit snapshot**: read the per-intent commit-queue store
@@ -45,7 +46,7 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       `queued_seq` carries the FIFO order. `abandoned` entries are cleanup
       signals, not blockers. Do not clear them unless this consolidation
       deliberately records the cleanup and cites evidence.
-   3. **Stale entries**: any claim where `staleness_threshold < now()`.
+   3. **Stale entries**: any claim whose `freshness_status` is `stale`.
       Move each stale entry to
       `closed-claims.archive.json`,
       preserving the entry verbatim and adding `archived_at` plus

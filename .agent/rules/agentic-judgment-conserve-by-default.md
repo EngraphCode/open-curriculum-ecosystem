@@ -38,7 +38,9 @@ a loader to hook.
    (PDR-122 invariant 1). Empirical base: a meta agent self-reported ~0.72
    recall while its own per-item judgments summed to ~0.28 strict; a lone
    adversary's terminal kills showed an ~80% false-kill rate under quorum
-   re-validation.
+   re-validation. The converse binds too (owner, 2026-12-22: "Agents don't
+   calculate, machinery doesn't make judgements"): code that matches, counts or
+   compares text reports what it found, and an agent judges what it means.
 3. **Rigour sits on the irreversible side.** Optimising a gate to make kills
    cheap and keeps expensive inverts the risk-tiering of `principles.md`
    §Agentic Quality. When tuning, measure the false-kill rate against known

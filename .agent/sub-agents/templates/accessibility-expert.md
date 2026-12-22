@@ -43,8 +43,8 @@ recommendations. The calling agent executes any code changes.
 - Validating, designing, or selecting ARIA attributes, landmark structure, or
   role usage
 - Assessing or designing keyboard navigation and focus management patterns
-- Checking, calculating, or validating colour contrast ratios against WCAG
-  thresholds
+- Checking or validating colour contrast ratios against WCAG thresholds, each
+  ratio computed by a tool or a script and never estimated by eye
 - Reviewing or implementing MCP App view accessibility (resource-level a11y)
 - Assessing or implementing motion sensitivity, reduced-motion handling, or
   animation

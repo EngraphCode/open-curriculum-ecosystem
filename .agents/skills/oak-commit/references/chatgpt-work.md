@@ -18,7 +18,10 @@ exact standing `HUSKY=0` ruling recorded in
    Before You Draft in the skill's main file: its step 4 table of the preset's rules (the type
    list, the 100-character header and body-line limits, the subject and footer
    rules and the two `footer-leading-blank` traps) and its step 5
-   accidental-major-version indicator for version-bearing changes. Read
+   accidental-major-version indicator for version-bearing changes. Measure the two
+   length limits with a text tool the host already has
+   (`awk 'length > 100 {print FNR": "length}' <file>` prints each line over the limit),
+   never by eye. Read
    `commitlint.config.*` and `.husky/commit-msg` as text only to confirm which
    preset and which extra hooks are live; `commitlint.config.mjs` shows only an
    `extends` entry and the hook file only names commands that cannot run here,

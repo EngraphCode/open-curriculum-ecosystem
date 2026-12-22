@@ -4,6 +4,15 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-22 — machinery calculates, agents judge
+
+- **The change.** `principles.md` §First Question gains the principle. PDR-122 invariant 1 and the
+  rule `agentic-judgment-conserve-by-default` bind in both directions: an agent computes no
+  aggregate, and code stands in for no judgement.
+- **Why.** The owner, 2026-12-22: "Agents don't calculate, machinery doesn't make judgements". The
+  texts held the first half and implied the second.
+- **What a receiving repo does.** Adopt the text of all three.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
 
 - **The change.** PDR-064: where the successor is live and every live seat can be messaged
