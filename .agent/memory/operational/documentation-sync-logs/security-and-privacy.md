@@ -2,7 +2,7 @@
 
 Closed: add no entries. A delivery plan now records this in its own section, "What this change
 makes untrue" ([template](../../../plans/templates/delivery-plan-template.md)). What follows is
-history, its instructions included.
+history, its instructions included. Phases marked pending were never recorded.
 
 ## Required Canonical Documents
 

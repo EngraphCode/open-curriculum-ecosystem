@@ -166,7 +166,7 @@ Every non-trivial plan MUST define:
    boilerplate rather than decision-bearing content, the requirement has
    become ceremony and must be reshaped, not deleted silently.
 3. **Mechanism** — why the named means produce that outcome.
-4. **What this change makes untrue** — the delivery template states it.
+4. **What this change makes untrue** (delivery plans only) — see the template.
 5. **Acceptance criteria, each with a proof** — outcome-measuring, not
    activity-measuring, and each proof typed (`repo-safe` for
    test/CI-provable, citing the instrument; `owner-held` for a state
