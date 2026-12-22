@@ -275,9 +275,10 @@ observer's source (`agent-tools/src/claude/pre-compact-observe/` or
 `agent-tools/src/bin/claude-pre-compact-observe-hook.ts`), run a build
 (`pnpm agent-tools:build` or any `turbo build`) before
 relying on the hook in the active session — until then the running hook
-executes the previously-compiled artefact. The failure direction is safe: a
-stale guard still blocks every already-published pattern; only a *newly added*
-pattern is unenforced until the next build.
+executes the previously-compiled artefact. A stale guard still reads the current
+`policy.json`, so a pattern added there is enforced at once if it uses a match
+kind the guard already knows. A new match kind is read as the default kind, and
+a change to the guard's own code has no effect, until the next build.
 
 The shim `.claude/hooks/run-pretooluse-guard.mjs` takes control of the verdict
 when the artefact does not run cleanly — something a direct `node <guard>.js`
