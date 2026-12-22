@@ -366,8 +366,9 @@ NOT rely on self-reporting" clause) is satisfied by the ritual
 step explicitly naming the authoritative file and instructing
 the agent to read it. The authoritative file IS the structural
 source; the instruction prevents self-reporting. Any agent on
-any platform can perform the enumeration. A script that reads
-the file is one implementation; it is not the principle.
+any platform can carry out the step: a tool lists what the file
+holds, and the agent judges the list. Which tool is the host's
+choice; it is not the principle.
 
 **Why markdown-ritual is stronger than code under platform
 parity**: markdown is the lowest common denominator every agent
