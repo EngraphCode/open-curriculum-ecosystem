@@ -158,9 +158,9 @@ Failure semantics:
   innate immunity — fast, broad accident prevention that "never silently
   misses a known pathogen" — not resistance to a bypass sought on purpose; a
   seat that wants a destructive effect and hides it behind an expansion has
-  left the class the guard exists for. The host treats a hook timeout as an
-  allow, so matching is linear in the command line: its cost is never
-  driven by the input it judges. Adoption prices each entry's false
+  left the class the guard exists for. A guard that runs
+  past its timeout refuses the call, so matching is linear in the command
+  line: its cost is never driven by the input it judges. Adoption prices each entry's false
   positives (PDR-044 licenses them): an `rm -rf` entry also blocks
   `pnpm rm -r --force <pkg>`, a real package-manager command.
 
@@ -281,13 +281,13 @@ pattern is unenforced until the next build.
 
 The shim `.claude/hooks/run-pretooluse-guard.mjs` takes control of the verdict
 when the artefact does not run cleanly — something a direct `node <guard>.js`
-cannot do (a direct `node <missing>.js` exits 1, which Claude Code treats as
-non-blocking and would *silently allow* the call). It splits the two
-artefact-failure shapes:
+cannot do (a direct `node <missing>.js` exits 1, a hook failure that names no
+repair). It splits the two artefact-failure shapes:
 
 - **Present but broken** — the guard is built but crashes, is killed, fails its
   module load, or is called with no path: the shim **fails closed** (exit 2),
   blocking the tool call. A built guard that misbehaves is a suspicious signal.
+  The message names the guard, how it failed and the repair.
 - **Not built** — the artefact is missing (a fresh checkout before install, or a
   branch switch / deleted `dist`): the shim **fails open** (exit 0) and lets the
   call proceed. Blocking here would brick the worktree — it would block the very
@@ -297,6 +297,24 @@ artefact-failure shapes:
   `.claude/logs/hook-errors.log` (the harness does not surface PreToolUse stderr
   on an allow, so the log is the durable, auditable record).
 
+### When a guard fails
+
+A guard that cannot start, crashes, times out or returns invalid output blocks
+the tool call (owner ruling, 2026-12-22; ADR-223, guard-failure amendment). The
+Bash, Edit and Write registrations carry `"onFailure": "block"`, which needs
+Claude Code 2.1.295 or later, and `validate-pretooluse-guard-routing` fails when
+one lacks it. The guard also refuses the agent's own commands, so a person makes
+the repair, in an ordinary terminal in the checkout whose guard failed:
+
+- **The message says the guard failed, or says `failed; blocking because
+  onFailure is "block"`** — run `pnpm install`, then `pnpm agent-tools:build`.
+- **The message says `timed out; blocking because onFailure is "block"`** — the
+  guard ran past its 5 seconds. Let the agent try the call once more. If it times
+  out again, run the same two commands, and look for what is loading the machine:
+  a run normally takes about 0.1 s.
+- **The message names `.agent/hooks/policy.json`** — correct that file. If the
+  file is right, the built guard is older than it: run the same two commands.
+
 The Read / `UserPromptSubmit` secrets-scan hooks (via
 `.claude/hooks/_lib/log-hook-errors.sh`) are deliberately **best-effort /
 fail-open**: they `exit 0` when the scanner is unavailable so a session is never
@@ -305,7 +323,8 @@ or a scan that exits with an error, the prompt or the Read goes through with a
 warning shown to the user that it was not scanned (the Read hook stays silent
 for every other tool). That is a broader fail-open posture than the
 dangerous-command/content guards above: those fail open *only* for the not-built
-case (loudly, as above) and fail **closed** whenever a built guard misbehaves.
+case (loudly, as above) and fail **closed** whenever a built guard misbehaves
+or times out.
 They read the payload with `jq` when it is installed; without it, the Read hook
 denies a path holding a JSON escape it cannot decode rather than let it through
 unscanned. Their commands quote every `${CLAUDE_PROJECT_DIR}`, which the

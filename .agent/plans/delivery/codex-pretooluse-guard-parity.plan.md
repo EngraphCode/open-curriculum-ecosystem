@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-09-24
+last_updated: 2026-12-22
 ---
 
 # Codex seats run the PreToolUse policy guard
@@ -44,14 +44,14 @@ turns into a silent allow. This is the second step of the Codex membership progr
     `apply_patch`, with `Write` and `Edit` as matcher aliases (`hook_names.rs`). So the Claude
     matchers select both tools; the payload names differ.
   - A refusal is `hookSpecificOutput.permissionDecision: "deny"` with a non-empty reason, or exit
-    2 with a reason on stderr. Any other exit code fails the hook and the tool runs: this fails
-    open, as Claude's harness does, so the existing shim's fail-closed handling still applies.
+    2 with a reason on stderr. Any other exit code fails the hook and the tool runs, so the
+    existing shim's fail-closed handling still applies. Claude Code's `onFailure: "block"`, which
+    refuses the call on such a failure, is that host's own key.
   - **Difference 1:** `permissionDecision: "allow"` without `updatedInput` is refused as
     unsupported. The hook is marked failed and the tool runs. The Claude renderer answers every
     allowed call that way, so a direct port would log a hook failure on every allowed call.
   - **Difference 2:** `permissionDecision: "ask"` is refused as unsupported, and the tool runs.
-    The ratified degraded state answers a guard that cannot decide with "ask". On Codex that is
-    a silent allow, which that plan forbids.
+    The guard never answers "ask": one that cannot decide refuses with exit 2, on either host.
   - **Difference 3:** `continue: false`, `stopReason` and `suppressOutput` are refused as
     unsupported in a `PreToolUse` output.
   - Code mode's nested tool calls are submitted through the same tool runtime and registry
@@ -77,8 +77,7 @@ turns into a silent allow. This is the second step of the Codex membership progr
    A Codex renderer maps it to Codex's contract:
    - allow is exit 0 with empty output;
    - deny is `permissionDecision: "deny"` with its reason;
-   - the degraded state, which asks on Claude, denies on Codex, with the degraded reason and the
-     same durable log line.
+   - a guard that cannot decide refuses with exit 2 and its reason on stderr, as on Claude.
 2. **A Codex input adapter.** It parses Codex's payload strictly: the fields above, `Bash`'s
    `tool_input`, and `apply_patch`'s patch document through the existing `apply_patch`
    structural parser. Any other tool is out of the guard's matchers.
@@ -103,8 +102,8 @@ turns into a silent allow. This is the second step of the Codex membership progr
   in an editor terminal.
 - **An allowed call runs, and logs no hook failure.** Proof: `repo-safe`, the renderer's allow
   output is empty; `owner-held`, the live run's hook status reads completed, not failed.
-- **No failure is a silent allow, except the one residual named.** A degraded guard denies on
-  Codex; a broken built guard blocks; a guard that is not built fails open with a log line.
+- **No failure is a silent allow, except the one residual named.** A guard that cannot
+  decide refuses; a broken built guard blocks; a guard that is not built fails open with a log line.
   Proof: `repo-safe` tests over each path, the normal log path included. The residual, a
   not-built guard whose log write fails, is stated in the node and the guard's doctrine.
 - **File edits are guarded.** An `apply_patch` the content policy refuses is blocked. Proof:

@@ -1139,8 +1139,8 @@ is built, and what it holds is carried here whole):
     and test experts.
 - **Why the first matcher was dropped.** It was one regular expression (PR G, 2026-09-24, never
   committed). The code-expert found that its assignment group backtracks exponentially: about
-  25 `KEY="v"` assignments cross the hook's 5-second timeout, and the host treats a timeout as
-  an allow, so the guard fails open. It also blocked correct token-carrying writes, and it
+  25 `KEY="v"` assignments cross the hook's 5-second timeout, which the host then took as an allow
+  (since 2026-12-22 a timeout refuses the call). It also blocked correct token-carrying writes, and it
   missed a write in a loop body, behind `env` or `xargs`, or in a GraphQL mutation that starts
   on a later line. Its command cases and its wording were kept; its code was not.
 - **Command cases** (from that work's test file; a test file lands only with the guard it
