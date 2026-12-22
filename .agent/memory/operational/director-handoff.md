@@ -45,8 +45,8 @@ successor lands on; the readiness gate is what the failed takeover lacked.
 
 The Director directs a **guiding plan**, not this file. Where the instructions you were given name a
 project's own records, start there for the current plan and what its acceptance must test; otherwise
-look where [`repo-continuity.md`](repo-continuity.md) §Where the Present Is says, or ask the owner. This brief names no plan, so that it stays true from
-one effort to the next.
+look where [`repo-continuity.md`](repo-continuity.md) §Where the Present Is says, or ask the owner.
+This brief names no plan, so that it stays true from one effort to the next.
 
 ## How to take the Director seat
 
