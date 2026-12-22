@@ -117,7 +117,13 @@ cp apps/oak-curriculum-mcp-streamable-http/.env.example \
 
 # Search CLI
 cp apps/oak-search-cli/.env.example apps/oak-search-cli/.env.local
+
+# Curriculum Hub demo
+cp demos/oak-curriculum-hub/.env.example demos/oak-curriculum-hub/.env.local
 ```
+
+Each example marks every variable required, required when something else is set,
+or optional with its default. An optional one is commented out.
 
 ### Required for Most Development
 
@@ -134,18 +140,18 @@ cp apps/oak-search-cli/.env.example apps/oak-search-cli/.env.local
 
 ### Optional Development
 
-| Variable                          | Purpose                                                                                                                                                                                                                                             | Default                                 | Used By           |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------- |
-| `LOG_LEVEL`                       | Logging verbosity (`debug`, `info`, `warn`, `error`)                                                                                                                                                                                                | `info`                                  | Workspace runtime |
-| `DANGEROUSLY_DISABLE_AUTH`        | **Local development only** - completely bypasses authentication; rejected in every deployed environment                                                                                                                                             | `false`                                 | HTTP MCP server   |
-| `ALLOWED_HOSTS`                   | Comma-separated list of **additional** allowed hostnames, unioned with the auto-detected set — it can add a host, never remove one                                                                                                                  | Auto-detected (localhost or Vercel URL) | HTTP MCP server   |
-| `CANONICAL_HOST`                  | Public address the server is reached at when an edge overrides the Host; fixes every self-description URL, and the origin Clerk derives from the forwarded headers                                                                                  | Unset (self-describe per request)       | HTTP MCP server   |
-| `OBSERVABILITY_SINKS`             | JSON array selecting observability sinks, e.g. `'["sentry","posthog"]'`; `posthog` requires the full PostHog set below and, in production, at least one diagnostic sink alongside it                                                                | `[]`                                    | HTTP MCP server   |
-| `POSTHOG_PROJECT_API_KEY`         | PostHog project ingestion key (`phc_`-class, write-only); required only when `posthog` is selected                                                                                                                                                  | Unset                                   | HTTP MCP server   |
-| `POSTHOG_HOST`                    | Must be exactly `https://eu.i.posthog.com` when `posthog` is selected — no other region is accepted                                                                                                                                                 | Unset                                   | HTTP MCP server   |
-| `POSTHOG_PSEUDONYM_ACTIVE_KEY_ID` | Id of the keyring entry used for new actor projections; must resolve exactly one entry                                                                                                                                                              | Unset                                   | HTTP MCP server   |
-| `POSTHOG_PSEUDONYM_KEYRING`       | JSON array of `{ "id", "key" }` records; each `key` is a 43-char unpadded base64url encoding of exactly 32 bytes (generate with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`), ids and key material unique | Unset                                   | HTTP MCP server   |
-| `POSTHOG_CAPTURE_MODE`            | Never supported: any non-empty value fails startup when `posthog` is selected (the capture transport is fixed by the reviewed adapter)                                                                                                              | Unset                                   | HTTP MCP server   |
+| Variable                          | Purpose                                                                                                                                                                                                                                                     | Default                                 | Used By           |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ----------------- |
+| `LOG_LEVEL`                       | Logging verbosity (`debug`, `info`, `warn`, `error`)                                                                                                                                                                                                        | `info`                                  | Workspace runtime |
+| `DANGEROUSLY_DISABLE_AUTH`        | **Local development only** - completely bypasses authentication; rejected in every deployed environment                                                                                                                                                     | `false`                                 | HTTP MCP server   |
+| `ALLOWED_HOSTS`                   | Comma-separated list of **additional** allowed hostnames, unioned with the auto-detected set — it can add a host, never remove one                                                                                                                          | Auto-detected (localhost or Vercel URL) | HTTP MCP server   |
+| `CANONICAL_HOST`                  | Public address the server is reached at when an edge overrides the Host; fixes every self-description URL, and the origin Clerk derives from the forwarded headers                                                                                          | Unset (self-describe per request)       | HTTP MCP server   |
+| `OBSERVABILITY_SINKS`             | JSON array selecting observability sinks, e.g. `'["sentry","posthog"]'`; `posthog` requires the full PostHog set below and Sentry delivering, in every environment: `sentry` listed too, `SENTRY_MODE=sentry`, `SENTRY_DSN` and `SENTRY_TRACES_SAMPLE_RATE` | `[]`                                    | HTTP MCP server   |
+| `POSTHOG_PROJECT_API_KEY`         | PostHog project ingestion key (`phc_`-class, write-only); required only when `posthog` is selected                                                                                                                                                          | Unset                                   | HTTP MCP server   |
+| `POSTHOG_HOST`                    | Must be exactly `https://eu.i.posthog.com` when `posthog` is selected — no other region is accepted                                                                                                                                                         | Unset                                   | HTTP MCP server   |
+| `POSTHOG_PSEUDONYM_ACTIVE_KEY_ID` | Id of the keyring entry used for new actor projections; must resolve exactly one entry                                                                                                                                                                      | Unset                                   | HTTP MCP server   |
+| `POSTHOG_PSEUDONYM_KEYRING`       | JSON array of `{ "id", "key" }` records; each `key` is a 43-char unpadded base64url encoding of exactly 32 bytes (generate with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`), ids and key material unique         | Unset                                   | HTTP MCP server   |
+| `POSTHOG_CAPTURE_MODE`            | Never supported: any non-empty value fails startup when `posthog` is selected (the capture transport is fixed by the reviewed adapter)                                                                                                                      | Unset                                   | HTTP MCP server   |
 
 When `posthog` is selected, the HTTP MCP server also relies on `@vercel/functions` as a runtime dependency: its `waitUntil` hook bounds post-response event delivery on Vercel. The hook needs no environment variable and no local setup — off Vercel the registration is a verified no-op and delivery still settles on the local event loop.
 
@@ -157,38 +163,40 @@ The search app requires its own `.env.local` file with additional variables for 
 
 #### Required
 
-| Variable                | Purpose                                 | Where to Get                         |
-| ----------------------- | --------------------------------------- | ------------------------------------ |
-| `ELASTICSEARCH_URL`     | Elasticsearch Serverless HTTPS endpoint | Elasticsearch Cloud console          |
-| `ELASTICSEARCH_API_KEY` | API key with manage + search privileges | Elasticsearch Cloud - Create API key |
-| `OAK_API_KEY`           | Oak Curriculum API access               | Same key as other workspaces         |
-| `SEARCH_API_KEY`        | Shared secret for admin/status routes   | `openssl rand -hex 32`               |
-| `SEARCH_INDEX_VERSION`  | Monotonic cache/version tag             | Set manually (e.g., `v2026-03-01`)   |
+| Variable                | Purpose                                                                            | Where to Get                         |
+| ----------------------- | ---------------------------------------------------------------------------------- | ------------------------------------ |
+| `ELASTICSEARCH_URL`     | Elasticsearch Serverless HTTPS endpoint                                            | Elasticsearch Cloud console          |
+| `ELASTICSEARCH_API_KEY` | API key with manage + search privileges                                            | Elasticsearch Cloud - Create API key |
+| `OAK_API_KEY`           | Oak Curriculum API access                                                          | Same key as other workspaces         |
+| `SEARCH_API_KEY`        | At least 10 characters; the CLI checks that it is set and uses it for nothing else | `openssl rand -hex 32`               |
 
 #### Optional
 
-| Variable                       | Purpose                                  | Default           |
-| ------------------------------ | ---------------------------------------- | ----------------- |
-| `ZERO_HIT_WEBHOOK_URL`         | Webhook for zero-hit telemetry           | `none` (disabled) |
-| `SEARCH_INDEX_TARGET`          | Index namespace                          | `primary`         |
-| `ZERO_HIT_PERSISTENCE_ENABLED` | Persist zero-hit events to Elasticsearch | `false`           |
+| Variable                        | Purpose                                                         | Default                  |
+| ------------------------------- | --------------------------------------------------------------- | ------------------------ |
+| `SEARCH_INDEX_VERSION`          | Monotonic cache/version tag (e.g., `v2026-03-01`)               | `v0-unversioned`         |
+| `SEARCH_INDEX_TARGET`           | Index namespace                                                 | `primary`                |
+| `ZERO_HIT_WEBHOOK_URL`          | Webhook for zero-hit telemetry                                  | `none` (disabled)        |
+| `ZERO_HIT_PERSISTENCE_ENABLED`  | Persist zero-hit events to Elasticsearch                        | `false`                  |
+| `ZERO_HIT_INDEX_RETENTION_DAYS` | Days to keep zero-hit events (7-365)                            | `30`                     |
+| `SDK_CACHE_ENABLED`             | Cache API responses in Redis during ingestion                   | `false`                  |
+| `SDK_CACHE_REDIS_URL`           | Redis connection URL                                            | `redis://localhost:6379` |
+| `SDK_CACHE_TTL_DAYS`            | Days until a cached response expires (1-60)                     | `14`                     |
+| `BULK_DOWNLOAD_DIR`             | Bulk download folder, when no path is given on the command line | Unset                    |
 
 **Complete reference**: See `apps/oak-search-cli/README.md` for detailed setup instructions.
 
 ### HTTP MCP Server (`apps/oak-curriculum-mcp-streamable-http/.env.local`)
 
-**Minimal configuration**:
+The server starts only with the Oak and Elasticsearch values set, and either the
+Clerk keys or the local bypass.
+
+**With OAuth** (every deployment, and local OAuth testing):
 
 ```bash
 OAK_API_KEY=your_oak_api_key_here
 ELASTICSEARCH_URL=https://your-es-endpoint
 ELASTICSEARCH_API_KEY=your_es_api_key
-```
-
-**Production configuration** (with OAuth):
-
-```bash
-OAK_API_KEY=your_oak_api_key_here
 CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key_here
 CLERK_SECRET_KEY=your_clerk_secret_key_here
 ```
@@ -197,6 +205,8 @@ CLERK_SECRET_KEY=your_clerk_secret_key_here
 
 ```bash
 OAK_API_KEY=your_oak_api_key_here
+ELASTICSEARCH_URL=https://your-es-endpoint
+ELASTICSEARCH_API_KEY=your_es_api_key
 DANGEROUSLY_DISABLE_AUTH=true  # Local development only; rejected in deployed environments
 ```
 
