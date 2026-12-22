@@ -13,7 +13,7 @@ impact_areas:
 tickets:
   - MCP-150
 depends_on: []
-last_updated: 2026-07-25
+last_updated: 2026-12-22
 ---
 
 # First-class Copilot CLI policy enforcement
@@ -101,7 +101,7 @@ state, sensitive details, and evidence that cannot be versioned safely:
 | Missing built runtime | Preserve the current loud fail-open bootstrap contract; support is not claimed until the build/probe passes |
 | Present but broken built runtime | Fail closed |
 | Unsupported or unprobed Copilot CLI version | Fail closed with an unsupported-host error |
-| Host-enforced timeout | Host fails open; zero completed evaluations is permitted and must be reported |
+| Host-enforced timeout | Copilot CLI fails open (Claude Code blocks, through `onFailure`); zero completed evaluations is permitted and must be reported |
 
 ## Acceptance criteria (each with a proof)
 
@@ -136,7 +136,7 @@ state, sensitive details, and evidence that cannot be versioned safely:
   evaluation.** Proof: `repo-safe` — deterministic injected routing/count
   tests plus the pre-tool-use routing validator; a separately classified
   smoke/system harness proves real-process behaviour.
-- **The host timeout is recorded as a fail-open ceiling, not as proof that
+- **The Copilot CLI host timeout is recorded as a fail-open ceiling, not as proof that
   every request was evaluated.** Proof: `repo-safe` — timeout-path tests and
   operator documentation use that exact contract without wall-clock ceilings
   in Vitest.

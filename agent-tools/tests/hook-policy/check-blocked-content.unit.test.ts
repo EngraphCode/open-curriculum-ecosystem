@@ -34,7 +34,7 @@ describe('parseHookInput', () => {
   });
 
   it('throws a helpful error for invalid JSON', () => {
-    expect(() => parseHookInput('{')).toThrow('Claude PreToolUse hook input was not valid JSON:');
+    expect(() => parseHookInput('{')).toThrow('Claude PreToolUse hook input was not valid JSON.');
   });
 });
 
