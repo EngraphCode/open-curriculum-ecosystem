@@ -51,15 +51,16 @@ refs alone.
 
 A person, from their own checkout, under their own sign-in.
 
-An agent does not. An agent deletes a merged remote branch with `merge-bot retire`,
-which proves the branch is on the default branch and deletes it through
+An agent does not. An agent deletes a merged remote branch with
+`merge-bot retire`, which proves the branch is on the default branch and deletes it through
 GitHub's API as the bot, with a read-back
 ([`worktree-hygiene`](worktree-hygiene.md), the standing prune policy). That
 command makes no push, so the hook never sees it, and the deletion is recorded
-as the bot's act. The command refuses a branch that is not on the default branch; one that is
-explicitly abandoned is deleted singly, by the bot's API delete, as
-`worktree-hygiene` §6 says. An agent's push goes through `merge-bot push`, which writes
-one branch and deletes nothing.
+as the bot's act. The command refuses a branch whose tip is not on the default
+branch. One that is explicitly abandoned, or whose content a squash merge put
+there and a recorded comparison proves, is deleted singly, by the bot's API
+delete, as `worktree-hygiene` §6 says. An agent's push goes through
+`merge-bot push`, which writes one branch and deletes nothing.
 
 ## What this rule does not decide
 

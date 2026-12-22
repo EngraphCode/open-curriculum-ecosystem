@@ -632,7 +632,8 @@ pnpm agent-tools merge-bot retire --branch <name>
   no pull request.
 - It has no form for an unmerged branch. An explicitly abandoned one, the
   other circumstance in which an agent may delete a remote branch
-  (`worktree-hygiene` §6), is refused here and handled singly.
+  (`worktree-hygiene` §6), is refused here and deleted singly, its tip
+  recorded and read again just before, as §6 says.
 
 ## Writing on a pull request's conversation
 

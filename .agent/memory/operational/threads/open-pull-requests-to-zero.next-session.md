@@ -3008,7 +3008,7 @@ wrong. A push is `merge-bot push --branch <name>`. A merged remote branch is del
 resolved and merged with `merge-bot pull-request <verb>` and `merge-bot merge`. Before a
 merge comes the sweep of removed lines in `pr-lifecycle`. A plain `git push` from an
 agent's shell succeeds, under the sign-in of the checkout's owner. An unmerged branch is
-deleted only after the owner names it abandoned, and how is settled with the owner then.
+deleted only once it is explicitly abandoned, singly, as `worktree-hygiene` §6 says.
 
 **Correction: the Attendant lane's step 2 does not have a ready entry point.** This seat
 said three times on 2026-11-24 that it did, having checked that the opener exists

@@ -215,7 +215,8 @@ posted, then fired within the minute — fully auditable). Then:
   push-based delete goes out under the sign-in of whoever owns the checkout,
   not as the bot, and it proves nothing about the branch. An agent deletes a
   remote branch in two circumstances only: its content is already in the
-  default branch, or it is explicitly abandoned (`worktree-hygiene` §6). (Until the hook
+  default branch, or it is explicitly abandoned, its tip recorded and read
+  again just before the delete (`worktree-hygiene` §6). (Until the hook
   learned to pass a deletions-only push, it also ran the full pre-push gate:
   on 2026-09-15 a Director's branch delete ran the whole gate inside a
   lane's slot.)

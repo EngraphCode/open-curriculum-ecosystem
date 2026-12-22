@@ -36,7 +36,8 @@ proven ancestor of the default branch is deleted as the bot with
 `merge-bot retire`, with read-back and no ask, never `git push --delete`;
 a branch outside that proven class is deleted only when it is explicitly
 abandoned: somebody with the standing to abandon it has said so in a place
-that can be cited (`worktree-hygiene` §6).
+that can be cited, and its tip is recorded and read again just before
+(`worktree-hygiene` §6).
 Remove the worktree first: `retire` refuses a branch that a worktree still holds
 and names the worktree to remove, and it deletes the local branch with the
 remote one.

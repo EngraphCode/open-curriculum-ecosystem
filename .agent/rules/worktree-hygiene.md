@@ -184,7 +184,8 @@ retired:
 - unique information NOT in `main` and worth keeping → **land it to `main`** (a PR)
   before deleting;
 - unique information NOT in `main` and not worth keeping → consciously drop it ("if
-  there is no information worth preserving, that is fine").
+  there is no information worth preserving, that is fine"); its remote branch goes only
+  when it is explicitly abandoned (§6).
 
 A follow-up pointer named at lane close is a record-binding question of the same kind:
 it is mirrored into a TRACKED home — the owning plan node's dispositions table, or the
@@ -230,11 +231,13 @@ tracking ref (`git fetch origin "+refs/heads/<branch>:refs/remotes/origin/<branc
 against a freshly fetched default branch, and the records for an earlier assessment. A
 branch existing on the remote is never a reason to merge it. Merged: it joins the proven
 class above. Wanted: its pull request opens, ahead of any new opening (`pr-lifecycle`
-§Phase 7). Not wanted: once it is explicitly abandoned, it is deleted by the bot's API
-delete and read back absent, with the citation in the records; a branch that never had a
-pull request loses its commits from the remote with it, so its content is proven held
-elsewhere, or the loss is accepted in the record, first. A peer's branch is theirs: its
-assessment goes to its owner.
+§Phase 7). Not wanted: once it is explicitly abandoned, its tip is recorded with the
+citation, read again immediately before the bot's API delete, which does not check it, and
+the branch is read back absent after; a tip that has moved stops the deletion, since
+nobody has abandoned the new commits; a branch that never had a pull request loses its
+commits from the remote with it, so its content is proven held elsewhere, or the loss is
+accepted in the record, first. A peer's branch is theirs: its assessment goes to its
+owner.
 
 **An agent deletes a remote branch in two circumstances only** (owner, 2026-12-22: "Bots
 should be able to delete remote branches, but should only do so in two circumstances, their
@@ -281,11 +284,11 @@ cleared by forward write, proven clean and ancestor, removed without
 force, zero losses — the instance whose per-instance word became the
 standing grant.
 
-Destructive removal OUTSIDE the proven class (`git worktree remove` of
-anything unmerged or carrying an unproven dirty file, deletion of any branch
-not ancestor- or content-proven) remains owner-authorisation-gated and never removes
-information not first confirmed in `main` or consciously released
-(`never-use-git-to-remove-work`).
+Destructive removal OUTSIDE the proven class (`git worktree remove` of anything
+unmerged or carrying an unproven dirty file, deletion of any local branch not
+ancestor- or content-proven) remains owner-authorisation-gated; a remote branch
+follows the two circumstances above. Neither removes information not first confirmed
+in `main` or consciously released (`never-use-git-to-remove-work`).
 
 A third disposition exists for a branch worth preserving as HISTORY but not landing:
 an **annotated tag** (`git tag -a preserve/<name> <tip> -m "<why kept>"`, pushed)
