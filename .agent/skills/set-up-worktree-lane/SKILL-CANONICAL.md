@@ -156,12 +156,11 @@ run `pnpm --dir <path> prepare` before the first commit if the directory is miss
 
 Run all four before any gate, work or entry. Why each line is scoped, and what each writes
 and a gate then reads: [`references/buildable-lines.md`](references/buildable-lines.md). A fresh worktree has
-**no `.env.local`**, and the install, build, commit and push gates need none. A lane that
-runs the search CLI against its services, or a local MCP server, does: a session cannot copy
-that file, so ask a person to run
-`cp <primary>/apps/<app>/.env.local <path>/apps/<app>/.env.local`. Data directories that are
-gitignored (bulk downloads) do not travel; fetch them per the owning workflow rather than copying, so their manifest
-vintage stays honest.
+**no `.env.local`**, and the install, build, commit and push gates need none. When a job
+needs the Oak API or Elasticsearch, run `pnpm agent-tools:worktree-env` in the worktree; if
+permission to run it is denied, ask a person to run it. Data directories that are gitignored
+(bulk downloads) do not travel; fetch them per the owning workflow rather than copying, so their
+manifest vintage stays honest.
 
 ### 4. Establish residency — or decide not to enter
 

@@ -26,7 +26,7 @@ needs. How a role is done well, beyond its contract, lives in the craft its entr
   tools, and the model and effort its host gives the role's tier; written once by the host and
   rendered for each platform (§Roles and Agent Definitions).
 - **Capability tier**: what a role needs, named by tier, never by model, because models change
-  and tiers do not. `frontier` is the most capable model available; `strong` the mainstream
+  and tiers do not. `frontier` is the most capable model the host uses; `strong` the mainstream
   capable model; `medium` a fast, efficient model; `light` the most efficient model, for
   high-volume closed tasks. A host maps each tier to a model per platform.
 - **Depth.** A session may start subagents. A subagent may start runners for job cards and

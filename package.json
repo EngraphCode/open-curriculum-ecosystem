@@ -54,6 +54,7 @@
     "agent-tools:secret-scan": "pnpm --filter @oaknational/agent-tools secret-scan",
     "agent-tools:review-cost": "pnpm --fail-if-no-match --filter @oaknational/agent-tools review-cost",
     "agent-tools:skill-evals": "pnpm --filter @oaknational/agent-tools skill-evals",
+    "agent-tools:worktree-env": "pnpm --fail-if-no-match --filter @oaknational/agent-tools worktree-env",
     "agent-tools:check-commit-skill-advisories": "pnpm --filter @oaknational/agent-tools check-commit-skill-advisories",
     "agent-tools:prevent-accidental-major-version": "pnpm --filter @oaknational/agent-tools prevent-accidental-major-version",
     "practice:substrate:check": "pnpm --filter @oaknational/agent-tools practice-substrate check",
@@ -105,6 +106,7 @@
     "secrets:scan": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.renameLimit GIT_CONFIG_VALUE_0=3000 gitleaks detect --redact=100 --source . --log-opts=\"--branches --tags\"",
     "secrets:scan:all": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.renameLimit GIT_CONFIG_VALUE_0=3000 gitleaks detect --redact=100 --source . --log-opts=\"--branches --tags --full-history\"",
     "secrets:scan:all-refs": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=diff.renameLimit GIT_CONFIG_VALUE_0=3000 gitleaks detect --redact=100 --source . --log-opts=\"--all --full-history\"",
+    "agent-tools:compare-env-examples": "pnpm --fail-if-no-match --filter @oaknational/agent-tools compare-env-examples",
     "agent-tools:pr-throughput": "pnpm --filter @oaknational/agent-tools pr-throughput",
     "under-the-hood-content:generate": "pnpm exec tsx agent-tools/src/bin/under-the-hood-content-generate.ts",
     "agent-tools:context-cost": "pnpm --filter @oaknational/agent-tools context-cost"

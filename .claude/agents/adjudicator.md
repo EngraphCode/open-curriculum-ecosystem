@@ -4,7 +4,7 @@ description: 'Only when started with a brief by the coordinator, a delivery lead
 tools: Read, Grep, Glob, Agent
 disallowedTools: Workflow, Edit, Write, NotebookEdit, Bash
 permissionMode: default
-model: fable
+model: opus
 effort: high
 ---
 

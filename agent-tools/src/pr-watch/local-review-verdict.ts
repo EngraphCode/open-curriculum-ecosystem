@@ -2,6 +2,7 @@ import { REQUEST_A_REVIEW, reviewsByOthers } from './expected-reviewers.js';
 import { BLOCKING_VERDICT } from './local-review-format.js';
 import { boundLocalReviews, localReviewLine, speakingLocalReviews } from './local-review-legs.js';
 import type { LocalReview, RefusedLocalReview } from './local-reviews.js';
+import type { HarvestedReview } from './review-harvest.js';
 import { runsReadInFull } from './run-evidence.js';
 import { readingEvidence } from './settlement-evidence.js';
 import type { PrStateReading, PrVerdict } from './state-types.js';
@@ -40,9 +41,11 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  *   holds it, and so does a run surface not read in full, since the missing
  *   run may be a review in progress. So does a review on GitHub that the
  *   reviewer set leaves out (an approval or a change request with an empty
- *   body, a comment on a line, a review by a deleted account): it is read
- *   and dealt with, never settled over. A review that arrives later is
- *   surveyed at the next checkpoint: the measured state decides.
+ *   body, a person's comment on a line, a review by a deleted account): it
+ *   is read and dealt with, and no local review settles over it. One kind
+ *   does not hold: a bot's comment with an empty body, once every review
+ *   thread is resolved ({@link isResolvedBotComment}). A review that arrives
+ *   later is surveyed at the next checkpoint: the measured state decides.
  *
  * What a program can check is that the report for this head exists on the
  * pull request unaltered and was posted by the tool's own account, not that
@@ -105,11 +108,56 @@ export function localReviewBlock(reading: PrStateReading): PrVerdict | undefined
 }
 
 /**
+ * Whether a review the reviewer set leaves out is a bot's comment that has
+ * been dealt with, such as a code scanner's comment on a line since fixed.
+ * All of these hold: GitHub's own account type says a bot wrote it (never
+ * the spelling of its login); it is a comment, neither an approval, a change
+ * request, a dismissed review nor a draft; its body is empty, so all it says
+ * is in its threads; and every review thread on the pull request is
+ * resolved. An author whose kind was not read is no bot here. A resolved
+ * thread says that someone resolved it, not that the finding was fixed.
+ */
+function isResolvedBotComment(review: HarvestedReview, reading: PrStateReading): boolean {
+  return (
+    review.authorKind === 'bot' &&
+    review.state === 'COMMENTED' &&
+    review.body.trim() === '' &&
+    reading.reviewThreads.unresolved === 0
+  );
+}
+
+/** The reviews the reviewer set leaves out, by author: those that hold, and the bots' comments that do not. */
+function leftOutReviews(reading: PrStateReading): {
+  readonly holding: readonly string[];
+  readonly resolved: readonly string[];
+} {
+  const others = reviewsByOthers(reading.author, reading.reviews);
+  const authorsWhere = (resolved: boolean): string[] => [
+    ...new Set(
+      others
+        .filter((review) => isResolvedBotComment(review, reading) === resolved)
+        .map((review) => review.author),
+    ),
+  ];
+  return { holding: authorsWhere(false), resolved: authorsWhere(true) };
+}
+
+/** The evidence line for the bots' comments a local review settles over; none where there are none. */
+function resolvedCommentLines(authors: readonly string[]): string[] {
+  return authors.length === 0
+    ? []
+    : [
+        `the reviewer set leaves out a bot's comment by ${authors.join(', ')}; every review thread is resolved, so it does not hold the merge`,
+      ];
+}
+
+/**
  * The verdict of a pull request no reviewer on GitHub shows, settled on its
  * local reviews.
  *
- * @returns SETTLE-READY when a local review binds the head and no review
- *   run is live or unread; the holding verdict when one is; `undefined` when
+ * @returns SETTLE-READY when a local review binds the head, no review the
+ *   set leaves out holds, and the runs were read in full; the holding
+ *   verdict otherwise; `undefined` when
  *   no local review binds the head
  */
 function localReviewSettlement(reading: PrStateReading): PrVerdict | undefined {
@@ -117,14 +165,12 @@ function localReviewSettlement(reading: PrStateReading): PrVerdict | undefined {
   if (bound.length === 0) {
     return undefined;
   }
-  const others = [
-    ...new Set(reviewsByOthers(reading.author, reading.reviews).map((r) => r.author)),
-  ];
-  if (others.length > 0) {
+  const { holding, resolved } = leftOutReviews(reading);
+  if (holding.length > 0) {
     return {
       state: 'UNCLASSIFIED-EVIDENCE',
       evidence: [
-        `a local review binds the head, but the pull request carries a review on GitHub that the reviewer set leaves out, by ${others.join(', ')} (an empty-bodied approval or change request, a comment on a line, or a review by a deleted account): read it and deal with it; a local review does not settle over it; ${REQUEST_A_REVIEW}`,
+        `a local review binds the head, but the pull request carries a review on GitHub that the reviewer set leaves out, by ${holding.join(', ')} (an empty-bodied approval or change request, a person's comment on a line, or a review by a deleted account): read it and deal with it; a local review does not settle over it; ${REQUEST_A_REVIEW}`,
         ...bound.map(localReviewLine),
         ...readingEvidence(reading),
       ],
@@ -145,6 +191,7 @@ function localReviewSettlement(reading: PrStateReading): PrVerdict | undefined {
     evidence: [
       'local review leg bound to the head; no reviewer on GitHub is requested, asked or reviewing, and no review run is live',
       ...bound.map(localReviewLine),
+      ...resolvedCommentLines(resolved),
       'a local review shows that a report for this head exists unaltered, posted by the merge tool; it cannot show that the reviewer ran',
       ...readingEvidence(reading),
     ],

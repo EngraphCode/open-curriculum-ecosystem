@@ -72,15 +72,13 @@ completing the estate-wide instrument first.
   any further extraction is proposed.
 - **Conscience checks**: the FULL Cricket suite — two quartets per moment
   (normal + adversarial stances across judgement-low / judgement-medium /
-  judgement-high / procedure-xhigh), the Fable leg included per the
-  owner's 2026-08-06 embargo lift — runs at four named moments: (1) after
+  judgement-high / procedure-xhigh) — runs at four named moments: (1) after
   the plan node lands, before the census; (2) at the extraction-contract
   freeze (end of the census, before build); (3) at the extraction PR's
   merge boundary (after assurance); (4) at pilot close. Every run is
   recorded in the cricket tally at occurrence; divergence is adjudicated
-  at the seat with the split routed per doctrine. Fable subagents are
-  available generally where the leg's judgment weight warrants them;
-  tier-per-leg economics continue to govern fleet composition.
+  at the seat with the split routed per doctrine. Tier-per-leg
+  economics continue to govern fleet composition.
 
 ## Mechanism
 
