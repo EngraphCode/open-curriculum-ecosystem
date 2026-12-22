@@ -154,16 +154,19 @@ architecture retained (D11). The slice is:
   terminal. A guard that is not built stays an exit-0 allow with a loud
   warning and a durable log line.
 - **Dispatcher**: a policy file that cannot be read, parsed or validated
-  exits 2, with a message naming the file, the cause and the repair. Every
-  other failure exits 2 with its own error.
+  exits 2, with a message naming the file, the cause and the repair. Hook
+  input that is not valid JSON exits 2 with a fixed line, because the
+  parser's own message quotes the input (D14). Every other failure exits 2
+  with its own error.
 
 The rest of the slice as ratified served the permission ask, and is
 needless now that every failure blocks: the tagged error types and the
 actionless-payload predicate (they chose which failures asked), the
-renderer's ask line with its fixed reasons, the piped child stdout with its
-content predicate and flush discipline (they kept the ask to one line), and
-the degraded-log seam with its redaction (it recorded an ask that a host
-might not show).
+renderer's ask line with its fixed reasons, the tamper wording among them
+(they told a person what an approval would let through), the piped child
+stdout with its content predicate and flush discipline (they kept the ask to one line), and
+the degraded-log seam (it recorded an ask that a host might not show). The
+rule that no caller payload enters a reason stands (D14).
 
 ## Decision record (decision-complete)
 
@@ -194,11 +197,12 @@ might not show).
   unless its registration sets `onFailure: "block"` (Claude Code 2.1.295
   or later; [hooks reference](https://code.claude.com/docs/en/hooks)).
 - **D8 — timeout: 5 seconds, blocking.** Measured 2026-12-22: the slowest
-  run took 0.77 s, with 64 guards at once on 14 cores, which leaves about
-  6.5 times margin. The probes of `ask` are needless: nothing asks.
+  run took 0.77 s, with 64 guards at once on one machine, which leaves
+  about 6.5 times margin there. The probes of `ask` are needless: nothing asks.
 - **D9 — Copilot CLI.** The dispatcher and the shim refuse with exit 2
   there as on Claude Code. `onFailure` is Claude Code's key, so this plan
-  makes no claim about a timeout on Copilot.
+  makes no claim about a timeout on Copilot. The first Copilot session
+  after landing records observed handling in the surface matrix.
 - **D10 — PDR-133 §8 alignment** (pins, honest holes, drift
   short-circuit; ADR-223 cites it).
 - **D11 — source-direct execution: considered and falsified**
@@ -212,7 +216,7 @@ might not show).
 - **D13 — prose mirrors: pointer dedup now; registry follow-up owns
   mirror validation.**
 - **D14 — no bypass surfaces; no-caller-payload invariant on every
-  failure message the shim writes.**
+  degraded reason.**
 - **D15 — one generic SessionStart drift shim, parameterised**, two
   registrations in landing 2 (consolidate-at-second-consumer applied
   at the second consumer, migrating the first).
@@ -253,8 +257,8 @@ might not show).
    exception and explicitly names its absent enforcement consumer);
    `never-disable-checks`; `replace-dont-bridge`;
    `no-escape-hatches-in-enforcement`; `validators-must-recompute`;
-   `test-immediate-fails`; `hook-policy-substring-discipline` (no
-   pattern changes in this slice); **`consolidate-at-second-consumer`** (D15).
+   `test-immediate-fails`; `hook-policy-substring-discipline` (fire/no-
+   fire probe, criterion 9); **`consolidate-at-second-consumer`** (D15).
 
 ## Acceptance criteria (each with a proof)
 
@@ -288,21 +292,23 @@ might not show).
    pin fails with the residual surface named.
 6. Dispatcher failures — **repo-safe**: integration tests via injected
    seams: snapshot load failure and a malformed section ⇒ exit 2, naming
-   the policy file, the cause and the repair; unreadable stdin,
-   unrecognised payloads (both pinned Copilot envelopes among them),
-   multi-route and malformed `apply_patch` ⇒ exit 2; deny unchanged.
+   the policy file, the cause and the repair; stdin that is not valid JSON
+   ⇒ exit 2 with a fixed line that repeats none of it; unrecognised
+   payloads (both pinned Copilot envelopes among them), multi-route and malformed `apply_patch` ⇒ exit 2; deny unchanged.
 7. Shim decisions — **repo-safe**: unit tests: missing artefact ⇒ warned
    allow; signal, exit 1 and any exit outside {0,2} ⇒ block with a message
    naming the guard, the cause, the checkout and the repair; exit 0/2 ⇒
    pass-through.
 8. Cold-start and crash smokes — **repo-safe** (smoke tier, `test:e2e`):
    the built artefact answers a benign payload with one allow; a
-   throwaway copy of the shim with a crashing guard exits 2 and names the
-   repair. `validate-pretooluse-guard-routing` fails when a dispatcher's
+   throwaway copy of the shim exits 2 and names the repair for a crashing
+   guard, a command that names no guard, and absent decision logic.
+   `validate-pretooluse-guard-routing` fails when a dispatcher's
    registration lacks `onFailure: "block"`.
 9. Live-harness probe — **owner-visible, recorded on the pull request**: a
    hook that outruns its timeout blocks the call with
-   `onFailure: "block"`, and does not without it.
+   `onFailure: "block"`, and does not without it; and fire / no-fire in a
+   fresh session once the registration has landed.
 10. Gates green on both PRs — **repo-safe**: CI.
 11. Owner ratification — **owner-held**: the frontmatter gate.
 
@@ -320,8 +326,8 @@ might not show).
   residual-mirror census + tests + smoke. This is the sole expiry/pin-drift enforcement
   consumer and must land before the goal may claim invisible decay is
   prevented.
-- **Guard slice (MCP-477, one PR)** — the registration and its validator
-  check, the shim and dispatcher messages with their tests and smoke, and
+- **Guard slice (MCP-477, one PR, round budget ≤2)** — the registration
+  and its validator check, the shim and dispatcher messages with their tests and smoke, and
   the records that state the guard's failure posture.
 - **Probe evidence relocation (routed 2026-10-01; a Director's ruling,
   event 9a2943d9)** — `worktree-residency.md`'s Claude Code
@@ -377,7 +383,15 @@ might not show).
 - 2026-12-22 — The owner ruled on the guard's failure posture, after its
   conflict with ADR-223 and this plan was put to him: "Yes to onFailure:
   block". The permission-ask design in the Goal, Slice 2, D1, D5 to D9,
-  D16, D17 and criteria 6 to 9 was replaced in place. Live probe on Claude
-  Code 2.1.355, a hook sleeping past a 2-second timeout: with
+  D16, D17 and criteria 6 to 9 was replaced in place. Ratified items that
+  went, beside the parts Slice 2 lists as needless: the order "opens after
+  both MCP-476 freshness landings merge", because the ruling applies now
+  and the reduced slice uses nothing from those landings; the probes of
+  `ask` in headless, bypass and subagent sessions, because nothing asks;
+  and the ADR-167 note, because the shim's one exit-0 log line is the one
+  that ADR already records. Kept: D14, the fire / no-fire probe, the first
+  Copilot session's observation, the README, matrix, research-note and
+  Copilot-plan changes, and the re-grounding of the `claude_code` row.
+  Live probe on Claude Code 2.1.355, a hook sleeping past a 2-second timeout: with
   `onFailure: "block"` the call was refused, `timed out; blocking because
   onFailure is "block"`; without it the command ran.

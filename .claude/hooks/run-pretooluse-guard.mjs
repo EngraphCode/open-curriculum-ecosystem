@@ -11,7 +11,7 @@
 //     The message names the cause and the repair.
 //   - guard NOT BUILT (artefact missing): fail OPEN (exit 0) with a loud, logged
 //     warning — blocking here would brick a fresh / branch-switched worktree by
-//     also blocking the `pnpm install` / `pnpm agent-tools:build` that recovers it.
+//     also blocking the install and the build that recover it.
 //
 // A failure this wrapper cannot answer for (it cannot start, or it runs past the
 // hook's timeout) blocks through `onFailure: "block"` in .claude/settings.json.
@@ -65,14 +65,22 @@ let resolveGuardExitCode;
 let decideMissingGuardArtifact;
 let describeGuardExit;
 let describeGuardFailure;
+let describeGuardStartFailure;
 try {
-  ({ resolveGuardExitCode, decideMissingGuardArtifact, describeGuardExit, describeGuardFailure } =
-    await import('../../agent-tools/src/hook-policy/guard-runner-decisions.ts'));
+  ({
+    resolveGuardExitCode,
+    decideMissingGuardArtifact,
+    describeGuardExit,
+    describeGuardFailure,
+    describeGuardStartFailure,
+  } = await import('../../agent-tools/src/hook-policy/guard-runner-decisions.ts'));
 } catch (error) {
   log(
     `PreToolUse guard failed: its decision logic did not load (${error.message}). ` +
-      `This tool call was blocked. To repair it, a person runs these in an ordinary terminal, ` +
-      `in ${repoRoot}: pnpm install, then pnpm agent-tools:build.`,
+      `This tool call was blocked. To repair it, a person restores ` +
+      `agent-tools/src/hook-policy/guard-runner-decisions.ts in ${repoRoot}, resolving any ` +
+      `conflict in it, and checks that Node is a version this repository supports ` +
+      `(engines in package.json).`,
   );
   process.exit(BLOCK);
 }
@@ -89,8 +97,8 @@ const guardPath = resolve(repoRoot, guardRelative);
 
 if (!existsSync(guardPath)) {
   // A not-built guard fails OPEN so a fresh / branch-switched worktree can run the
-  // build instead of being bricked (blocking here would block the very `pnpm install`
-  // / `pnpm agent-tools:build` that recovers it). existsSync is a liveness hint only,
+  // build instead of being bricked (blocking here would block the very install and
+  // build that recover it). existsSync is a liveness hint only,
   // never a security boundary: a guard that is present but crashes, is killed, or
   // races a deletion after this check still fails closed below (child exit code /
   // child.on('error')). The allow is loud — stderr plus a durable log line — so a
@@ -106,8 +114,7 @@ if (!existsSync(guardPath)) {
 const child = spawn(process.execPath, [guardPath], { stdio: 'inherit' });
 
 child.on('error', (error) => {
-  const cause = `could not start (${error.message})`;
-  log(describeGuardFailure({ guardRelative, checkout: repoRoot, cause }));
+  log(describeGuardStartFailure({ guardRelative, checkout: repoRoot, detail: error.message }));
   process.exit(BLOCK);
 });
 

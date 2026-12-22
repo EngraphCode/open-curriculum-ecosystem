@@ -141,6 +141,21 @@ describe('findMatchersNotBlockingOnFailure', () => {
     expect(findMatchersNotBlockingOnFailure(hooks)).toStrictEqual(['Edit']);
   });
 
+  it('flags a dispatcher that lacks the key beside another hook in the same matcher', () => {
+    const hooks = new Map<string, readonly RegisteredHook[]>([
+      ...allBlocking,
+      [
+        'Bash',
+        [
+          { command: 'scan.sh', onFailure: 'block' },
+          { command: routedDispatch, onFailure: undefined },
+        ],
+      ],
+    ]);
+
+    expect(findMatchersNotBlockingOnFailure(hooks)).toStrictEqual(['Bash']);
+  });
+
   it('asks nothing of a hook that is not the policy dispatcher', () => {
     const hooks = new Map<string, readonly RegisteredHook[]>([
       ...allBlocking,

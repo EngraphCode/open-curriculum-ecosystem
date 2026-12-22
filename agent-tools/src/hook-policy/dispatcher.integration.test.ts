@@ -265,19 +265,18 @@ describe('dispatchPreToolUse', () => {
     expect(stderr.chunks[0]).toContain(GUARD_REPAIR_STEPS);
   });
 
-  it('fails closed on invalid JSON stdin with the unchanged parse error', async () => {
+  it('fails closed on invalid JSON stdin without repeating any of the input', async () => {
     const stderr = collector();
     const renderer = countingRender();
 
     const result = await dispatchPreToolUse([countingRoute('bash', true).route], renderer.render, {
-      stdin: stdinFromText('not valid json {{{'),
+      stdin: stdinFromText('payload-text {{{'),
       stdout: collector(),
       stderr,
     });
 
     expect(result).toStrictEqual({ exitCode: 2 });
-    expect(stderr.chunks).toHaveLength(1);
-    expect(stderr.chunks[0]).toContain('Claude PreToolUse hook input was not valid JSON:');
+    expect(stderr.chunks).toStrictEqual(['Claude PreToolUse hook input was not valid JSON.\n']);
   });
 
   // Ported from the MCP-150 branch's router suite (PR #707 at f96149836,

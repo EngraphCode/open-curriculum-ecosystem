@@ -170,10 +170,10 @@ guard on Bash, Edit or Write that cannot start, crashes, times out or
 returns invalid output blocks the tool call, and `.claude/settings.json`
 registers each with `onFailure: "block"` (Claude Code 2.1.295 or later).
 When a built guard crashes or cannot use its policy file, the message
-names the cause and the repair. A guard that is not yet built still allows the call with a logged
-warning, so that a fresh checkout can install and build. This replaces
-"fail open and noisy for tools" for these guards and for nothing else;
-the rest of this decision stands.
+names the cause and the repair. A guard that is not yet built still
+allows the call with a logged warning, so that a fresh checkout can
+install and build. This replaces "fail open and noisy for tools" for
+these guards and for nothing else; the rest of this decision stands.
 
 ## Relationship to PDR-133 §8
 

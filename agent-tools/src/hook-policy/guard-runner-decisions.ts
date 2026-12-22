@@ -7,7 +7,8 @@
  * and stays a thin IO orchestrator. Two verdicts live here:
  * {@link resolveGuardExitCode} (a present guard's outcome — fails closed) and
  * {@link decideMissingGuardArtifact} (an unbuilt guard — fails open, loudly).
- * {@link describeGuardFailure} words the refusal a person reads.
+ * {@link describeGuardFailure} and {@link describeGuardStartFailure} word the refusal
+ * a person reads.
  *
  * @packageDocumentation
  */
@@ -47,8 +48,14 @@ export function resolveGuardExitCode(code: number | null, signal: NodeJS.Signals
   return 2;
 }
 
-/** What a person runs to repair a guard, in order, in the checkout whose guard failed. */
-export const GUARD_REPAIR_STEPS = 'pnpm install, then pnpm agent-tools:build';
+/**
+ * What a person runs to build or repair a guard, in order, in the checkout that
+ * needs it. The turbo form also builds the workspaces the guard imports, which
+ * `pnpm agent-tools:build` does not. `.agent/hooks/README.md` gives the same
+ * steps in prose (Markdown cannot import this constant).
+ */
+export const GUARD_REPAIR_STEPS =
+  'pnpm install, then pnpm exec turbo run build --filter=@oaknational/agent-tools';
 
 /**
  * Say how a guard failed, for {@link describeGuardFailure}.
@@ -92,12 +99,23 @@ export function describeGuardFailure(failure: {
 }
 
 /**
- * Rebuild hint embedded in the missing-artefact warning. The single source of
- * truth for the recovery command within this module; `.agent/hooks/README.md`
- * mirrors the same command in prose (Markdown cannot import this constant).
+ * Word the refusal for a guard whose process could not start. The repair begins
+ * with Node, because a build does not mend a missing or moved Node.
+ *
+ * @param failure - The guard's repo-relative path, the checkout it belongs to,
+ *   and the start error.
  */
-export const GUARD_REBUILD_HINT =
-  'pnpm install (postinstall builds dist) or pnpm agent-tools:build';
+export function describeGuardStartFailure(failure: {
+  readonly guardRelative: string;
+  readonly checkout: string;
+  readonly detail: string;
+}): string {
+  return (
+    `PreToolUse guard failed: ${failure.guardRelative} could not start (${failure.detail}). ` +
+    `This tool call was blocked. To repair it, a person checks that Node is on the PATH, ` +
+    `then runs these in an ordinary terminal, in ${failure.checkout}: ${GUARD_REPAIR_STEPS}.`
+  );
+}
 
 /** The shim's verdict when a guard artefact is not built. */
 export interface MissingGuardArtifactDecision {
@@ -112,7 +130,7 @@ export interface MissingGuardArtifactDecision {
  *
  * Fail OPEN (exit `0`) with a loud warning, so a fresh checkout or branch-switched
  * worktree can run the build instead of being bricked — blocking here would also
- * block the `pnpm install` / `pnpm agent-tools:build` needed to recover, an
+ * block the install and the build needed to recover, an
  * unrecoverable catch-22. This is deliberately distinct from a *present-but-broken*
  * guard (crashed, killed, or a failed module load), which still fails closed via
  * {@link resolveGuardExitCode}: a built guard that misbehaves is a more suspicious
@@ -139,6 +157,6 @@ export function decideMissingGuardArtifact(guardRelative: string): MissingGuardA
     exitCode: 0,
     warning:
       `PreToolUse guard not built: ${guardRelative} — this tool call ran UNGUARDED. ` +
-      `Rebuild: ${GUARD_REBUILD_HINT}.`,
+      `Rebuild: ${GUARD_REPAIR_STEPS}.`,
   };
 }

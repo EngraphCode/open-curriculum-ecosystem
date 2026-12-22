@@ -4,7 +4,7 @@ import {
   decideMissingGuardArtifact,
   describeGuardExit,
   describeGuardFailure,
-  GUARD_REBUILD_HINT,
+  describeGuardStartFailure,
   GUARD_REPAIR_STEPS,
   resolveGuardExitCode,
 } from './guard-runner-decisions.js';
@@ -72,6 +72,24 @@ describe('describeGuardFailure', () => {
   });
 });
 
+describe('describeGuardStartFailure', () => {
+  const message = describeGuardStartFailure({
+    guardRelative: 'dist/some-guard.js',
+    checkout: '/work/some-checkout',
+    detail: 'spawn node ENOENT',
+  });
+
+  it('says which guard could not start, why, and that the call was blocked', () => {
+    expect(message).toContain('dist/some-guard.js could not start (spawn node ENOENT)');
+    expect(message).toContain('blocked');
+  });
+
+  it('has the person check Node before the install and the build', () => {
+    expect(message).toContain('/work/some-checkout');
+    expect(message).toMatch(/Node is on the PATH.*pnpm install.*build/u);
+  });
+});
+
 describe('decideMissingGuardArtifact', () => {
   const guardRelative = 'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js';
 
@@ -91,11 +109,13 @@ describe('decideMissingGuardArtifact', () => {
     expect(decideMissingGuardArtifact(path).warning).toContain(path);
   });
 
-  it('warns loudly: embeds the rebuild hint so recovery is actionable', () => {
-    expect(decideMissingGuardArtifact(guardRelative).warning).toContain(GUARD_REBUILD_HINT);
+  it('warns loudly: gives the repair so recovery is actionable', () => {
+    expect(decideMissingGuardArtifact(guardRelative).warning).toContain(GUARD_REPAIR_STEPS);
   });
 
-  it('keeps the rebuild hint actionable: it names the build command', () => {
-    expect(GUARD_REBUILD_HINT).toContain('pnpm agent-tools:build');
+  // `pnpm agent-tools:build` builds one workspace, and fails when a package it
+  // imports is not built; the turbo form builds those first.
+  it('repairs with a build that also builds what the guard imports', () => {
+    expect(GUARD_REPAIR_STEPS).toContain('turbo run build --filter=@oaknational/agent-tools');
   });
 });
