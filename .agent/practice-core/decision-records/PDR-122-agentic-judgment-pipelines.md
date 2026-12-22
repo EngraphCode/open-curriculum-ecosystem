@@ -13,6 +13,8 @@ tier match strength, never fold; evidence inputs fail fast), from the ws1g probe
 proof review.
 **Amended**: 2026-12-10 — invariant 2 no longer says that distinct lenses make votes
 uncorrelated; the lens-correlation measurement of 2026-07-03 found that they still correlate.
+**Amended**: 2026-12-22 — invariant 1 binds in both directions, by the owner's ruling: code does not
+stand in for a judgment, as an agent does not compute an aggregate.
 **Related**:
 [PDR-035](PDR-035-agent-work-capabilities-belong-to-the-practice.md)
 (agent-work capabilities are Practice substance — this is the construction doctrine for one
@@ -62,7 +64,10 @@ Pipelines of this shape are built to six invariants.
    2026-07-03: a containment proof's headline read 86% until an independent review re-tiered it
    to 43% strict + 43% partial; the pre-banking review predicted the corrected numbers exactly).
    Evidence-input fields are validated fail-fast — a missing field in evidence input throws
-   rather than defaulting toward the favourable outcome.
+   rather than defaulting toward the favourable outcome. **The line holds in both directions**
+   (owner, 2026-12-22: "Agents don't calculate, machinery doesn't make judgements"): code computes
+   over judgments and never stands in for one. A check that can measure only a proxy reports the
+   measurement and what it did not assess, and an agent judges the thing itself.
 
 2. **Conserve by default; corroborate the irreversible disposition.** No high-stakes irreversible
    disposition (a discard / kill / withdrawal) rests on a single voter. A discard requires a

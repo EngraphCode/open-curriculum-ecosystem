@@ -209,7 +209,7 @@ procedure resumes at step 4 with step 3's attributes (author, committer,
 Work in a dedicated worktree checked out at the EXISTING carrier head —
 `git worktree add <path> -b <carrier> origin/<carrier>` on the remote-tracking
 ref step 1 fetched; the lane-cut skill's step 1 cuts a new branch from a base,
-which is not this — with the inherited commit identity verified (its step 2),
+which is not this — with the commit identity verified (its step 2),
 dependencies installed BEFORE any commit, and the local env file carried.
 Install first is a hook-integrity requirement, not a convenience: a fresh
 worktree has no `.husky/_` until install runs, so a merge commit made before
@@ -218,9 +218,9 @@ passed. Merge the default branch INTO the carrier, `--no-ff`, with a message
 that names the situation without spelling the CI-skip token anywhere in the
 message: `git merge --no-ff -F <message-file> <fork-default-tip>`. The identity
 follows `bot-identity-on-third-party-systems`: where the clone commits as the
-bot, the bot is the committer and the owner is the author, passed as
-`GIT_AUTHOR_NAME` and `GIT_AUTHOR_EMAIL` on the merge command (`git merge` has
-no author flag) and on the command that completes a conflicted one. In every case the pair
+bot, the bot is the committer and the owner is the author, both from the
+session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables; a session without them
+sets them on the merge command, which has no author flag. In every case the pair
 is read back off the commit (`git log -1 --format='%an <%ae> / %cn <%ce>'`)
 before the push. The CI-skip token matters because the host scans the whole
 head message, and a head that is upstream's release commit runs no workflow

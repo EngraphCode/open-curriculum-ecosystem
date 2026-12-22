@@ -44,14 +44,14 @@
           "match": "invocation",
           "concept": "remote-branch-deletion",
           "citation": ".agent/rules/deletions-never-ride-a-push.md",
-          "reappraisal": "An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; leave any other branch in place and report it."
+          "reappraisal": "An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it."
         },
         {
           "pattern": "git push :*",
           "match": "invocation",
           "concept": "remote-branch-deletion",
           "citation": ".agent/rules/deletions-never-ride-a-push.md",
-          "reappraisal": "A refspec that begins with a colon deletes that remote branch. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; leave any other branch in place and report it."
+          "reappraisal": "A refspec that begins with a colon deletes that remote branch. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it."
         },
         {
           "pattern": "git rebase -i",

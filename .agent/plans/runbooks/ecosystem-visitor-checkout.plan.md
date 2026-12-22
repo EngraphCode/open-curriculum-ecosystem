@@ -56,10 +56,14 @@ held here as a working name, not doctrine.
 1. `agent` — From the host root, `git clone <satellite-remote> visitors/<name>`. Verify:
    `git -C visitors/<name> rev-parse --show-toplevel` names the visitor, and the host's `git
    status --short` shows nothing under `visitors/`.
-2. `owner-held` — Bind the visitor's own commit identity and per-checkout bot configuration
-   inside `visitors/<name>` (its own `.git/config`, its own untracked bot config behind a
-   tracked example, following the host's merge-bot shape). Verify: `git -C visitors/<name>
-   config user.email` names the satellite's bot, never the host's.
+2. `owner-held` — Bind the visitor's own per-checkout bot configuration inside
+   `visitors/<name>` (untracked, behind a tracked example, following the host's merge-bot
+   shape), and the person's name and noreply address in its own `.git/config`. A session
+   launched at the host root holds the host's bot in its `GIT_COMMITTER_*` variables, so an
+   agent's commit in the visitor sets the two to the satellite's bot on the command. Verify:
+   `git -C visitors/<name> config user.email` names the person, and after an agent's first
+   commit there `git -C visitors/<name> log -1 --format='%an / %cn'` names the person, then
+   the satellite's bot, never the host's.
 3. `agent` — Add the visitor's one Practice file: a root agent entry point that says how the
    repository is worked in either placement — as a visitor when it is checked out under a
    host (sessions launch at the host root and the host's Practice applies) and standalone
