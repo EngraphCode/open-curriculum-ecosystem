@@ -34,7 +34,7 @@ In this host the terms of that answer name these things:
 
 | Thing                                    | Home                                                         | Edited by hand    |
 | ---------------------------------------- | ------------------------------------------------------------ | ----------------- |
-| The roles, checks, routing, briefs       | [`roles.md`](roles.md), a member of the Core package         | yes, by a session |
+| The roles, checks, routing, briefs       | [`roles.md`](roles.md), a member of the Core package         | yes, by the Coordinator |
 | This guidance                            | this page                                                    | yes               |
 | Which definition holds which role        | [`README.md` §Roles](README.md#roles), the register          | yes               |
 | Which reviewers exist, and when each runs | [`README.md` §Roster](README.md#roster), with the two below | yes               |
@@ -85,9 +85,9 @@ Practice change.
 
 ### Add or Change a Role
 
-1. `roles.md` is edited by a session, never a subagent: `roles.md` §Terms (Depth) keeps the
-   Practice's foundational files from subagents (PDR-003). Under a Director, that is an
-   Implementer started as a session. The role is written in the ontology's fields, and the change
+1. `roles.md` is a Practice Core file, so the Coordinator edits it, or a solo session with the
+   owner's permission, never a subagent: `roles.md` §Terms (Depth) keeps the Practice's
+   foundational files from subagents (PDR-003). The role is written in the ontology's fields, and the change
    is the owner's to ratify (`roles.md` §Owner).
 2. Add an entry to the Core `CHANGELOG.md`, which records the changes to the Core files. A change
    to what PDR-144 decides, that the roles are defined in one file, is made by amending PDR-144.
