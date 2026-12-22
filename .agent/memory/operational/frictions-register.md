@@ -3640,6 +3640,9 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   (2026-06-19); a commit blocked when a path validator crashed on a peer's tracked file mid-move
   (2026-07-14); a commit failing the pre-commit link validator on a peer's dirty README linking
   to a peer's untracked file (2026-09-14). The friction is first seen on 2026-06-19.
+- **Until the gates judge only what ships**: a seat whose commit is blocked by a peer's uncommitted
+  work names the peer and the failing file, and moves its own work to a worktree rather than
+  waiting on the peer's tree going green.
 
 ### F-223 — nothing refuses a process kill by name (2026-09-29)
 
@@ -3859,19 +3862,24 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   before any staging or gate and name the offending line; a commit refused at the hook prints
   "NOT COMMITTED: tip unchanged at <sha>".
 - **Target surface**: agent-tools CLI (`commit-queue`); `.husky/commit-msg`.
-- **Status**: open; seventeen instances: six earlier, nine in the source, two later, each listed
-  below. F-209 covers commitlint in CI, not this order.
+- **Status**: open; twenty-seven instances: sixteen earlier, nine in the source, two later, each
+  listed below. F-209 covers commitlint in CI, not this order.
 - **Owner direction status**: standing
-- **Earlier instances, 2026-08-02 to 2026-09-24** (commit-queue notes and claim closures of an
-  OCE checkout's collaboration state, six read): a header of 104 characters against 100 refused
-  by the hook and re-enqueued (2026-08-02); a push held on a footer warning (2026-09-16); a
-  header-length refusal and a subject-case refusal for a capitalised name (2026-09-20, two); a
-  commit-msg refusal with the claim closed before the re-run (2026-09-21); a wrapped line read
-  as a footer token (2026-09-24). The friction is first seen on 2026-08-02.
+- **Earlier instances, 2026-07-03 to 2026-09-24** (commit-queue notes and claim closures of an
+  OCE checkout's collaboration state, sixteen read): a subject-case refusal (2026-07-03); a
+  subject-case and a header-length refusal (2026-07-20, two); a header of 116 characters against
+  100 (2026-07-27); headers of 104 and 106 characters, on two commits (2026-08-02, two); a header
+  of 102 (2026-08-03); a body line over 100 characters (2026-08-08); a header of 109 (2026-08-10);
+  one subject refused for its case on two attempts (2026-08-11, two); a push held on a footer
+  warning (2026-09-16); a header-length refusal and a subject-case refusal for a capitalised name
+  (2026-09-20, two); a commit-msg refusal with the claim closed before the re-run (2026-09-21); a
+  wrapped line read as a footer token (2026-09-24). The friction is first seen on 2026-07-03. The
+  captured logs of nine of the eleven to 2026-08-11 show the pre-commit checks running before the
+  refusal.
 - **Further instance, 2026-10-01** (Hazel tracks Trunk): one message body with a line opening
   "rule: re-arm" was refused by OCE's `check-commit-message` as a footer with no leading
   blank line; the same day a commit chained after the check with `;` ran on a
-  refused header. Sixteen and seventeen.
+  refused header. Twenty-six and twenty-seven.
 
 ### F-235 — a stale `.git/index.lock` from a seat's own interrupted git child blocks the primary (2026-09-25)
 
