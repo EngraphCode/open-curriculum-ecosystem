@@ -15,12 +15,13 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { nodeEnvFiles } from '../src/worktree-env/env-files-node';
 import { hermeticGitEnv } from './hermetic-git-env';
 
 /**
  * The built `agent-tools worktree-env` against a throwaway repository with one
  * worktree and made-up files: what only a real disk and a real git can show,
- * namely the copy's mode, a link left alone, and git's own answer about the
+ * namely the copy's mode, an exclusive create, a link left alone, and git's own answer about the
  * names. The rules themselves are proved in `src/worktree-env/`.
  */
 
@@ -103,6 +104,15 @@ try {
   );
   assert.equal(lstatSync(join(worktree, MCP_FILE)).isSymbolicLink(), true);
   assert.equal(existsSync(join(root, 'nowhere')), false);
+
+  // The command looks before it creates, so only the create itself shows that it is exclusive.
+  assert.equal(nodeEnvFiles.openNew(join(worktree, ROOT_FILE), 0o600), 'taken');
+  assert.equal(readFileSync(join(worktree, ROOT_FILE), 'utf8'), SECRET);
+
+  put(join(primary, HUB_FILE), SECRET);
+  const noFolder = run(worktree);
+  assert.equal(noFolder.status, 1);
+  assert.ok(noFolder.out.endsWith(`failed (no such folder) ${HUB_FILE}\n`), noFolder.out);
 } finally {
   rmSync(root, { recursive: true, force: true });
 }

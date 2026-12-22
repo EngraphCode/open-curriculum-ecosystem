@@ -40,7 +40,7 @@ function diskOf(paths: readonly string[]): {
     },
     openNew: (path, mode) => {
       if (held.has(path)) {
-        return undefined;
+        return 'taken';
       }
       held.set(path, { text: '', mode });
       return opened.push(path) - 1;
@@ -147,7 +147,7 @@ describe('worktree-env leaves what is there', () => {
         ...files,
         openNew: (path) => {
           held.set(path, appearing);
-          return undefined;
+          return 'taken';
         },
       }),
     );
@@ -225,13 +225,16 @@ describe('worktree-env refuses before it writes', () => {
     const result = runWorktreeEnvCli(
       inputOver(files, {
         listCheckouts: () => {
-          throw new Error('not a git repository');
+          throw new Error(`fatal: ${SECRET}`);
         },
       }),
     );
 
-    expect(result.exitCode).toBe(1);
-    expect(result.stderr).toContain('not a git repository');
+    expect(result).toEqual({
+      exitCode: 1,
+      stdout: '',
+      stderr: "worktree-env: git could not list the repository's checkouts; nothing was written\n",
+    });
     expect([...held.keys()]).toEqual(ALL_SOURCES);
   });
 
@@ -264,6 +267,35 @@ describe('worktree-env fails without showing or leaving part of a file', () => {
     expect(result).toEqual({
       exitCode: 1,
       stdout: `failed ${ROOT_FILE}\nfailed ${SEARCH_FILE}\nfailed ${MCP_FILE}\nfailed ${HUB_FILE}\n`,
+      stderr: '',
+    });
+  });
+
+  it('fails the run when one file fails, and still copies the others', () => {
+    const { files } = diskOf(ALL_SOURCES);
+
+    const result = runWorktreeEnvCli(
+      inputOver({
+        ...files,
+        read: (path) => (path === join(PRIMARY, SEARCH_FILE) ? leakyFailure() : files.read(path)),
+      }),
+    );
+
+    expect(result).toEqual({
+      exitCode: 1,
+      stdout: `copied ${ROOT_FILE}\nfailed ${SEARCH_FILE}\ncopied ${MCP_FILE}\ncopied ${HUB_FILE}\n`,
+      stderr: '',
+    });
+  });
+
+  it('fails, saying why, a file whose folder the worktree lacks', () => {
+    const { files } = diskOf([join(PRIMARY, HUB_FILE)]);
+
+    const result = runWorktreeEnvCli(inputOver({ ...files, openNew: () => 'no folder' }));
+
+    expect(result).toEqual({
+      exitCode: 1,
+      stdout: `absent ${ROOT_FILE}\nabsent ${SEARCH_FILE}\nabsent ${MCP_FILE}\nfailed (no such folder) ${HUB_FILE}\n`,
       stderr: '',
     });
   });

@@ -23,9 +23,10 @@ A seat that needs its own checkout gets one by a single launch — `claude --wor
 — that opens resident inside a worktree cut from the repository's default branch, placed
 beside the repository, with the bot identity inherited and checked, and no approval prompt
 anywhere in the sequence. A subagent's isolated worktree inherits the same base. Removal of
-a finished worktree refuses anything not proven on the fetched default branch. Today every one of those steps is a hand-run recipe in the
-lane-cut skill, and the platform's own creation path bases a worktree on the principal's
-checked-out HEAD, a coordination-branch tip on this estate.
+a finished worktree refuses anything not proven on the fetched default branch. Today every
+one of those steps is a hand-run recipe in the lane-cut skill, and the platform's own
+creation path bases a worktree on the principal's checked-out HEAD, a coordination-branch
+tip on this estate.
 
 ## User groups and value
 
@@ -85,9 +86,9 @@ hooks make mechanical.
 - **`WorktreeRemove`**: apply `worktree-hygiene` §6's proof whole — the porcelain listing
   WITH `--ignored`, because a lane worktree holds ignored state (the create hook's install
   and build, and any `.env.local` copied on demand) that plain porcelain omits and
-  `git worktree remove` deletes with exit 0 — and refuse with the proof table when any tracked path is dirty, any ignored
-  entry lacks a disposition, or HEAD is not an ancestor of the freshly fetched default
-  branch (never `--force`; the dirty-but-proven clearing stays the seat's under §6 and the
+  `git worktree remove` deletes with exit 0 — and refuse with the proof table when any
+  tracked path is dirty, any ignored entry lacks a disposition, or HEAD is not an ancestor
+  of the freshly fetched default branch (never `--force`; the dirty-but-proven clearing stays the seat's under §6 and the
   standing grant); porcelain-clean without the ignored inventory is not proven. Otherwise
   `git worktree remove` and `git branch -d` (merged only), printing what was removed.
 - **`worktree.baseRef: head`** in any settings layer is neutralised, because the hook cuts

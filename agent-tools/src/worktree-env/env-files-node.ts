@@ -58,8 +58,12 @@ export const nodeEnvFiles: EnvFiles = {
     try {
       return openSync(path, 'wx', mode);
     } catch (error) {
-      if (error instanceof Error && errorCodeOf(error) === 'EEXIST') {
-        return undefined;
+      const code = error instanceof Error ? errorCodeOf(error) : undefined;
+      if (code === 'EEXIST') {
+        return 'taken';
+      }
+      if (code === 'ENOENT') {
+        return 'no folder';
       }
       throw error;
     }

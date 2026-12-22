@@ -15,10 +15,9 @@ import { isAbsolute, relative, sep } from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import { describeGitFailure } from '../collaboration-state/coordination-home.js';
 import type { LogSink } from '../skill-use/log-sink.js';
 
-import { copyEnvFiles, ENV_FILES, type EnvFiles } from './copy-env-files.js';
+import { copyEnvFiles, ENV_FILES, isFailure, type EnvFiles } from './copy-env-files.js';
 
 const NOTHING_WRITTEN = 'nothing was written';
 
@@ -36,14 +35,17 @@ export const WORKTREE_ENV_HELP_TEXT = [
   '',
   'It prints an outcome and the path for each file, and never any of its text:',
   '  copied               the worktree now has its own copy, readable by its',
-  '                       owner alone',
+  '                       owner alone (on Windows, only as private as its',
+  '                       folder)',
   '  kept (same)          the worktree already had this file, left as it was;',
   "                       it is the same as the primary checkout's",
-  '  kept (differs)       as above, and it is not the same',
+  '  kept (differs)       as above, and it is not the same; a copy that was',
+  '                       interrupted shows so: delete it and run again',
   '  kept (not compared)  something was already there, left as it was; it is a',
   '                       link, or one of the two files could not be read',
   '  absent               the primary checkout has no such file',
-  '  failed               it could not be copied; the others were still tried',
+  '  failed               it could not be copied, for want of its folder where',
+  '                       it says so; the others were still tried',
   '',
   'It writes nothing when run in the primary checkout, or when git does not',
   'ignore one of the paths in the worktree.',
@@ -100,7 +102,7 @@ export function runWorktreeEnvCli(input: WorktreeEnvCliInput): WorktreeEnvCliRes
   }
   const outcomes = copyEnvFiles(checkouts.value.primary, checkouts.value.worktree, input.files);
   return {
-    exitCode: outcomes.some(({ outcome }) => outcome === 'failed') ? 1 : 0,
+    exitCode: outcomes.some(({ outcome }) => isFailure(outcome)) ? 1 : 0,
     stdout: outcomes.map(({ path, outcome }) => `${outcome} ${path}\n`).join(''),
     stderr: '',
   };
@@ -116,8 +118,8 @@ function settle(input: WorktreeEnvCliInput): Result<Checkouts, string> {
   let listed: readonly string[];
   try {
     listed = input.listCheckouts();
-  } catch (error) {
-    return err(`git could not list the repository's checkouts (${describeGitFailure(error)})`);
+  } catch {
+    return err("git could not list the repository's checkouts");
   }
   const [primary] = listed;
   const worktree = checkoutHolding(input.cwd, listed);
