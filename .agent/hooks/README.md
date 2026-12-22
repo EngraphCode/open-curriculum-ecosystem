@@ -293,9 +293,9 @@ too). It splits the two artefact-failure shapes:
 - **Not built** — the artefact is missing (a fresh checkout before install, or a
   branch switch / deleted `dist`): the shim **fails open** (exit 0) and lets the
   call proceed. Blocking here would brick the worktree — it would block the very
-  install and build needed to build the guard, an unrecoverable catch-22. The allow is loud, not silent: a warning naming the
-  artefact and the rebuild command goes to stderr **and** is appended to
-  `.claude/logs/hook-errors.log` (the harness does not surface PreToolUse stderr
+  install and build needed to build the guard, an unrecoverable catch-22. The
+  allow is loud, not silent: a warning naming the artefact and the rebuild
+  commands goes to stderr **and** is appended to `.claude/logs/hook-errors.log` (the harness does not surface PreToolUse stderr
   on an allow, so the log is the durable, auditable record).
 
 ### When a guard fails
