@@ -2371,16 +2371,17 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
 - **A delegate's count reached the owner before a second reader saw it, and so did its correction.**
   Both were wrong. Counts that bear on a decision go to a reviewer first. One instance here;
   `verify-dont-trust` covers the class, and did not fire on a figure that arrived in a hand-back.
-- **Agents started by one session share its scratchpad folder, and one overwrote another's file.**
+- **Agents started by one session share its scratchpad folder, and files there were overwritten.**
   On 2026-12-22 one agent's push command wrote `body.md` over another agent's file of the same name;
-  it had a copy, and restored it. Several others had written work files there under common names,
+  it had a copy, and restored it. The same day one agent's `body.md`, about other work, replaced
+  another agent's while its push was running, and the queued command would have posted it on the
+  wrong pull request; the agent saw it and stopped the command. Several others had written work files there under common names,
   commit messages among them; every message was read back and none had crossed. A brief tells each
   agent to make a new folder of its own under the scratchpad, by a name it checks is not taken, and
-  to write nothing at the scratchpad's root. One instance of an overwrite.
+  to write nothing at the scratchpad's root. Two instances on one day.
 - **A small slice falsified a plan's price before the money was spent.** The yield of a batch had
-  been judged and not measured; three batches gave 193, 186 and 65 statements where 15 had been
-  priced. A plan whose price turns on a yield names that yield as the thing its first slice
-  measures. One instance.
+  been judged and not measured; three batches each gave several times what had been priced. A plan
+  whose price turns on a yield names that yield as the thing its first slice measures. One instance.
 - **What agents load is not what they open.** Of 20 Implementers measured, 3 opened `AGENT.md` and
   none opened more than 7 rule files, though all were given a pointer to every rule. A brief names
   the few rules its job needs. Reviewers and specialists have no Skill tool, so a rule that moves
