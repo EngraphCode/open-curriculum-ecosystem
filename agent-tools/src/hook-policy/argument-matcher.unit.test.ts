@@ -297,6 +297,30 @@ describe('parseArgvPattern — operands', () => {
   });
 });
 
+describe('matchesArgvPattern — an operand named by its beginning', () => {
+  const deletes = 'git push :*';
+
+  it('matches an operand that begins with the text before the star and goes on', () => {
+    expect(matchesArgvPattern(deletes, 'git push origin :topic')).toBe(true);
+    expect(matchesArgvPattern(deletes, "git push origin ':topic'")).toBe(true);
+    expect(matchesArgvPattern(deletes, 'git push origin main :topic')).toBe(true);
+  });
+
+  it('reads no other word as that operand', () => {
+    expect(matchesArgvPattern(deletes, 'git push origin HEAD:topic')).toBe(false);
+    expect(matchesArgvPattern(deletes, 'git push origin :')).toBe(false);
+    expect(matchesArgvPattern(deletes, 'git push -o :topic origin main')).toBe(false);
+    expect(matchesArgvPattern(deletes, 'git push origin main && echo :topic')).toBe(false);
+    expect(matchesArgvPattern(deletes, "git commit -m 'git push origin :topic'")).toBe(false);
+  });
+
+  it('reads a push with very many operands in one pass', () => {
+    const many = 'a:b '.repeat(100_000);
+    expect(matchesArgvPattern(deletes, `git push origin ${many}`)).toBe(false);
+    expect(matchesArgvPattern(deletes, `git push origin ${many}:topic`)).toBe(true);
+  });
+});
+
 describe('matchesArgvPattern — git add', () => {
   const all = 'git add --all';
   const dot = 'git add .';

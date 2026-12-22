@@ -114,7 +114,9 @@ Failure semantics:
   flag (`-Skey` is one option; `-e pattern` takes its word), a later option
   cancelling the one it overrides (a forced removal followed by the
   interactive flag is interactive), options in any position, nothing after
-  `--`. One `argv` entry therefore names a destructive MODE rather than
+  `--`. A pattern may also name an operand the invocation must carry
+  (`git add .`); one that ends in `*` is a prefix, so `git push :*` is a push
+  with a refspec that deletes a remote branch. One `argv` entry therefore names a destructive MODE rather than
   one spelling of it; the option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
   the canonical-policy test at the push gate rather than matching nothing in

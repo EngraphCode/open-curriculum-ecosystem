@@ -19,6 +19,41 @@
           "reappraisal": "History here is append-only \u2014 never overwrite or rewrite it; integrate forward with new commits and reconcile branches without force-pushing or interactive rebase."
         },
         {
+          "pattern": "git push --force-with-lease",
+          "match": "invocation",
+          "concept": "history-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the remote branch, and commits on it are lost. Merge the remote branch into yours (`git fetch`, then `git merge`) and push plainly."
+        },
+        {
+          "pattern": "git push +*",
+          "match": "invocation",
+          "concept": "history-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "A refspec that begins with a plus is a forced push of that branch. This overwrites the remote branch, and commits on it are lost. Merge the remote branch into yours (`git fetch`, then `git merge`) and push plainly."
+        },
+        {
+          "pattern": "git push --mirror",
+          "match": "invocation",
+          "concept": "history-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites or deletes every remote ref that differs from this clone. Push the one branch you mean, by name."
+        },
+        {
+          "pattern": "git push --delete",
+          "match": "invocation",
+          "concept": "remote-branch-deletion",
+          "citation": ".agent/rules/deletions-never-ride-a-push.md",
+          "reappraisal": "An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; leave any other branch in place and report it."
+        },
+        {
+          "pattern": "git push :*",
+          "match": "invocation",
+          "concept": "remote-branch-deletion",
+          "citation": ".agent/rules/deletions-never-ride-a-push.md",
+          "reappraisal": "A refspec that begins with a colon deletes that remote branch. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; leave any other branch in place and report it."
+        },
+        {
           "pattern": "git rebase -i",
           "concept": "history-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
@@ -38,15 +73,38 @@
         },
         {
           "pattern": "git reset --hard",
+          "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "This silently discards uncommitted work \u2014 including parallel agents' edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
+          "pattern": "git reset --merge",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This discards staged changes, including those of parallel agents. Undo a commit with a new one (`git revert <commit>`), and unstage a file with `git reset -- <path>`."
+        },
+        {
+          "pattern": "git reset --keep",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This drops commits from the branch and rewrites the files they changed. Undo a commit with a new one (`git revert <commit>`), and unstage a file with `git reset -- <path>`."
+        },
+        {
           "pattern": "git clean -fd",
+          "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work; never use git to remove work, make forward-going filesystem changes instead."
+        },
+        {
+          "pattern": "git clean -f",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This deletes untracked files irrecoverably, including peers' in-flight work. List them with `git clean -n`, then remove by name, with plain `rm`, only the files you made."
         },
         {
           "pattern": "git checkout --",
@@ -174,15 +232,24 @@
         },
         {
           "pattern": "git worktree remove --force",
+          "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/worktree-hygiene.md",
           "reappraisal": "The dirty-refusal of `git worktree remove` is a safety net: read the status, prove or move what it names, then remove plainly. Force discards in-flight work beyond recovery."
         },
         {
           "pattern": "git worktree remove -f",
+          "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/worktree-hygiene.md",
           "reappraisal": "The dirty-refusal of `git worktree remove` is a safety net: read the status, prove or move what it names, then remove plainly. Force discards in-flight work beyond recovery."
+        },
+        {
+          "pattern": "git branch -D",
+          "match": "invocation",
+          "concept": "branch-destruction",
+          "citation": ".agent/rules/worktree-hygiene.md",
+          "reappraisal": "This deletes a branch without proving its commits landed. Delete a merged branch with `git branch -d` or `pnpm agent-tools merge-bot retire --branch <name>`; when either refuses, read its reason; keep the branch and report it."
         },
         {
           "pattern": "for(;;)",
