@@ -26,8 +26,8 @@ mis-filed as ceremony and skipped, while the outgoing heartbeat's value
 depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
 when no consuming peer is observable (a solo session, or a live owner/coordinator
 detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
-the special case. Run both unless that exemption applies. **Skip both while every live seat you
-work with can be messaged directly** (Claude Code's `SendMessage`): move 7's `claims open` then
+the special case. Run both unless that exemption applies. **Skip both while every other live
+seat can be messaged directly** (Claude Code's `SendMessage`): move 7's `claims open` then
 takes `--direct-messaging`, and both are armed when a seat that cannot be messaged joins, such as
 a Codex one.
 
