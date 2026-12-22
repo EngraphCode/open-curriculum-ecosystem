@@ -36,6 +36,7 @@ ONBOARDING.md
 # hooks, plugin state) and must work on fresh checkout.
 # Local settings contain user-specific paths and one-off permissions.
 .claude/settings.local.json
+.claude/settings.local.json.*
 .github/copilot/settings.local.json
 # Merge-bot identity is per-checkout (each clone names its own GitHub App) and
 # never tracked; the tracked template is .github/merge-bot.json.example.

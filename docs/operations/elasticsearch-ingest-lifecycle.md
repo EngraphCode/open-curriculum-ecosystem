@@ -35,6 +35,9 @@ When running ingest in an agentic workflow:
 
 1. The agent runs all non-ingest checks and prepares exact commands.
 2. The operator runs `admin versioned-ingest` directly.
+   The operator also runs the blocks that `source` a `.env` file, because an agent session cannot
+   read it: the second block of Step 0.5 (after the first, in the same shell), Step 1.5 and the
+   incident-only salvage promote procedure. The agent asks for their output.
 3. The agent monitors output, classifies failures, and drives remediation.
 
 ## Validation and Ingest Sequence
