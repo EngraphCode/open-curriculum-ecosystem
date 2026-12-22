@@ -1,7 +1,7 @@
 import type { PolicyDecision } from './evaluate.js';
 import { parseHookInput, readStreamText } from './hook-input.js';
 import { POLICY_URL, REPO_ROOT } from './policy-loader.js';
-import { loadPolicySnapshot, type PolicySnapshot } from './policy-snapshot.js';
+import { loadPolicySnapshot, policyUnusable, type PolicySnapshot } from './policy-snapshot.js';
 import {
   diskPriorReadEdge,
   priorContentReader,
@@ -118,7 +118,7 @@ function formatGuardError(error: unknown): string {
 
 /**
  * Memoise the snapshot load so every route section unwrap in one request
- * shares a single policy read.
+ * shares a single policy read. A failed load is worded for the person who reads it.
  */
 function createSnapshotAccessor(
   loadSnapshot: (policyUrl: URL) => Promise<PolicySnapshot>,
@@ -126,7 +126,9 @@ function createSnapshotAccessor(
 ): () => Promise<PolicySnapshot> {
   let cached: Promise<PolicySnapshot> | undefined;
   return () => {
-    cached ??= loadSnapshot(policyUrl);
+    cached ??= loadSnapshot(policyUrl).catch((error: unknown) => {
+      throw policyUnusable(error);
+    });
     return cached;
   };
 }

@@ -2,16 +2,19 @@
 // Verdict wrapper for the dist-built PreToolUse guards.
 //
 // The PreToolUse guards live in agent-tools/dist (gitignored, materialised by
-// the build). Invoking `node <missing>.js` directly exits 1, which Claude Code
-// treats as a NON-BLOCKING error — so a missing/broken guard would SILENTLY let
-// the dangerous tool call proceed unguarded. This wrapper takes control of the
-// verdict and splits the two failure shapes:
+// the build). Invoking `node <missing>.js` directly exits 1, a hook FAILURE that
+// says nothing of the repair and gives no say over an unbuilt guard. This wrapper
+// takes control of the verdict and splits the two failure shapes:
 //
 //   - guard PRESENT but broken (crashes, killed, failed module load, bad args):
 //     fail CLOSED (exit 2) — a built guard that misbehaves is a suspicious signal.
+//     The message names the cause and the repair.
 //   - guard NOT BUILT (artefact missing): fail OPEN (exit 0) with a loud, logged
 //     warning — blocking here would brick a fresh / branch-switched worktree by
 //     also blocking the `pnpm install` / `pnpm agent-tools:build` that recovers it.
+//
+// A failure this wrapper cannot answer for (it cannot start, or it runs past the
+// hook's timeout) blocks through `onFailure: "block"` in .claude/settings.json.
 //
 // The security-critical decisions live in (and are unit-tested as)
 // agent-tools/src/hook-policy/guard-runner-decisions.ts — committed source that
@@ -25,7 +28,7 @@ import { appendFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BLOCK = 2; // Claude Code hook contract: only exit 2 blocks the tool call.
+const BLOCK = 2; // Claude Code hook contract: exit 2 blocks and shows this hook's stderr.
 
 const repoRoot =
   process.env.CLAUDE_PROJECT_DIR ?? resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -56,20 +59,29 @@ const appendHookErrorLog = (message) => {
 // Load the fail-closed exit-code decision from committed source, co-located with
 // this shim (the relative specifier resolves against this file, NOT
 // CLAUDE_PROJECT_DIR). Node strips the types at runtime. A dynamic import is used
-// so a load failure can be caught and made to fail closed — a static import that
-// threw would exit 1, which Claude Code treats as non-blocking (fail open).
+// so a load failure can be caught and answered with its cause and repair, worded
+// here because the module that words the others is the one that did not load.
 let resolveGuardExitCode;
 let decideMissingGuardArtifact;
+let describeGuardExit;
+let describeGuardFailure;
 try {
-  ({ resolveGuardExitCode, decideMissingGuardArtifact } =
+  ({ resolveGuardExitCode, decideMissingGuardArtifact, describeGuardExit, describeGuardFailure } =
     await import('../../agent-tools/src/hook-policy/guard-runner-decisions.ts'));
 } catch (error) {
-  log(`could not load guard decision logic: ${error.message}; blocking.`);
+  log(
+    `PreToolUse guard failed: its decision logic did not load (${error.message}). ` +
+      `This tool call was blocked. To repair it, a person runs these in an ordinary terminal, ` +
+      `in ${repoRoot}: pnpm install, then pnpm agent-tools:build.`,
+  );
   process.exit(BLOCK);
 }
 
 if (!guardRelative) {
-  log('run-pretooluse-guard: missing guard path argument; blocking.');
+  log(
+    'PreToolUse guard failed: its hook command names no guard. This tool call was blocked. ' +
+      `To repair it, a person restores that command in .claude/settings.json, in ${repoRoot}.`,
+  );
   process.exit(BLOCK);
 }
 
@@ -94,10 +106,15 @@ if (!existsSync(guardPath)) {
 const child = spawn(process.execPath, [guardPath], { stdio: 'inherit' });
 
 child.on('error', (error) => {
-  log(`failed to start guard ${guardRelative}: ${error.message}; blocking.`);
+  const cause = `could not start (${error.message})`;
+  log(describeGuardFailure({ guardRelative, checkout: repoRoot, cause }));
   process.exit(BLOCK);
 });
 
 child.on('exit', (code, signal) => {
+  const cause = describeGuardExit(code, signal);
+  if (cause !== undefined) {
+    log(describeGuardFailure({ guardRelative, checkout: repoRoot, cause }));
+  }
   process.exit(resolveGuardExitCode(code, signal));
 });

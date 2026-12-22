@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest';
 
 import {
   decideMissingGuardArtifact,
+  describeGuardExit,
+  describeGuardFailure,
   GUARD_REBUILD_HINT,
+  GUARD_REPAIR_STEPS,
   resolveGuardExitCode,
 } from './guard-runner-decisions.js';
 
@@ -29,6 +32,43 @@ describe('resolveGuardExitCode', () => {
 
   it('blocks (2) when neither a code nor a signal is available', () => {
     expect(resolveGuardExitCode(null, null)).toBe(2);
+  });
+});
+
+describe('describeGuardExit', () => {
+  it.each([0, 2])('names no failure for a verdict exit: %i', (code) => {
+    expect(describeGuardExit(code, null)).toBeUndefined();
+  });
+
+  it('names the exit code of a guard that crashed', () => {
+    expect(describeGuardExit(1, null)).toBe('exited with code 1');
+  });
+
+  it('names the signal of a guard that was killed', () => {
+    expect(describeGuardExit(null, 'SIGKILL')).toBe('was killed by SIGKILL');
+  });
+
+  it('names a failure when neither a code nor a signal is available', () => {
+    expect(describeGuardExit(null, null)).toBe('ended without an exit code');
+  });
+});
+
+describe('describeGuardFailure', () => {
+  const message = describeGuardFailure({
+    guardRelative: 'dist/some-guard.js',
+    checkout: '/work/some-checkout',
+    cause: 'exited with code 1',
+  });
+
+  it('says which guard failed, how, and that the call was blocked', () => {
+    expect(message).toContain('dist/some-guard.js exited with code 1');
+    expect(message).toContain('blocked');
+  });
+
+  it('gives a person the repair and the checkout to run it in', () => {
+    expect(message).toContain('a person');
+    expect(message).toContain('/work/some-checkout');
+    expect(message).toContain(GUARD_REPAIR_STEPS);
   });
 });
 
