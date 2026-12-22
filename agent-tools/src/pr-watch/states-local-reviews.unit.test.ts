@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { syntheticPatchId } from './content-fixture.js';
+import { noReviewerVerdict } from './local-review-verdict.js';
 import type { LocalReview, LocalReviewReading, RefusedLocalReview } from './local-reviews.js';
 import { computePrVerdict } from './states.js';
 import { COPILOT, OLD_TIP, settledReading, TIP } from './state-reading-fixture.js';
@@ -413,6 +414,19 @@ describe('computePrVerdict over a local review and a bot’s comment on a line',
     );
 
     expect(verdict.state).toBe('THREADS-OPEN');
+  });
+
+  it('does not settle over the comment while a thread is open, whatever was checked before', () => {
+    const verdict = noReviewerVerdict(
+      unreviewed({
+        localReviews: locals([localReview()]),
+        reviews: [BOT_LINE_COMMENT],
+        reviewThreads: { total: 1, unresolved: 1 },
+      }),
+    );
+
+    expect(verdict.state).toBe('UNCLASSIFIED-EVIDENCE');
+    expect(verdict.evidence[0]).toContain('by a-code-scanner');
   });
 
   it.each<[string, Partial<PrStateReading['reviews'][number]>]>([

@@ -90,10 +90,14 @@ local reviews the bot posted among them:
     arrives later is surveyed at the next checkpoint. A code-owner request
     GitHub made on its own is set aside and holds nothing. Where a reviewer on GitHub shows,
     its round decides. A review the reviewer set leaves
-    out (an approval or a change request with an empty body, a comment on a
-    line, a review by a deleted account) is never settled over: it refuses
-    as `UNCLASSIFIED-EVIDENCE`; request a review, and the pull request
-    merges as reviewed.
+    out (an approval or a change request with an empty body, a person's
+    comment on a line, a review by a deleted account) is not settled over:
+    it refuses as `UNCLASSIFIED-EVIDENCE`; request a review, and the pull
+    request merges as reviewed. One kind does not hold: a bot's comment with
+    an empty body, such as a code scanner's comment on a line, once every
+    review thread is resolved. The bot is known by GitHub's account type,
+    never by its name. A resolved thread shows that someone resolved it, not
+    that the finding was fixed.
   - **Blocking.** Among the local reviews bound to the head, the latest by
     each reviewer speaks for that reviewer, a change request winning a tie.
     A reviewer whose latest bound review states `CHANGES REQUESTED` refuses

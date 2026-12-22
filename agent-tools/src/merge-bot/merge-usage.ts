@@ -60,9 +60,9 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   reviewer set leaves out (an empty-bodied approval or change request, a
   person's comment on a line) is not settled over: request a review, and
   the pull request merges as reviewed. One kind does not hold it: a bot's
-  comment with an empty body, once every review thread is resolved. What it shows is that the report for
-  the head exists unaltered, not that the reviewer ran. A merge on one
-  posts nothing.
+  comment with an empty body, once every review thread is resolved. A
+  local review shows that the report for the head exists unaltered, not
+  that the reviewer ran. A merge on one posts nothing.
   With no review the command refuses and says so. A review is owed where
   the change's complexity justifies one: request one, or, when the change
   is simple enough to need none, pass --no-review-reason-file <path>. The
