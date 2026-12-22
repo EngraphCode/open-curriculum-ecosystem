@@ -3,7 +3,7 @@ title: 'Strategy'
 type: strategy
 doc_role: index
 status: active
-last_updated: 2026-09-03
+last_updated: 2026-12-22
 audience: 'Oak leadership (decide) and the delivery team (build)'
 derives_from:
   - VISION.md
@@ -107,12 +107,12 @@ discipline. The ID **contract** — how IDs behave (stable, additive, resolvable
 is the current governing index for its detail pages; the plan estate owns plan-node
 conformance rather than strategy content.
 
-| Stream             | Choice IDs                                                            | Status                                                |
-| ------------------ | --------------------------------------------------------------------- | ----------------------------------------------------- |
-| MCP app            | `APP-*`                                                               | Signed off (4 bets) — owner 2026-06-20                |
-| Engineering tools  | `TOOLS-*` (may decompose: `SDK-*` / `SEARCH-*` / `GRAPH-*` / `EEF-*`) | Signed off (4 bets) — owner 2026-06-20                |
-| Agentic framework  | `FRAME-*`                                                             | Signed off (4 bets) — owner 2026-06-20                |
-| Oak Innovation Kit | `KIT-*`                                                               | Owner-declared stream; 4 choices published 2026-08-30 |
+| Stream             | Choice IDs                                                            | Status                                                     |
+| ------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| MCP app            | `APP-*`                                                               | Signed off (4 bets) — owner 2026-06-20                     |
+| Engineering tools  | `TOOLS-*` (may decompose: `SDK-*` / `SEARCH-*` / `GRAPH-*` / `EEF-*`) | Signed off (4 bets) — owner 2026-06-20; `TOOLS-5` proposed |
+| Agentic framework  | `FRAME-*`                                                             | Signed off (4 bets) — owner 2026-06-20                     |
+| Oak Innovation Kit | `KIT-*`                                                               | Owner-declared stream; 4 choices published 2026-08-30      |
 
 ## Open decisions
 

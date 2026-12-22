@@ -2,7 +2,7 @@
 title: 'Strategy — Stream: the engineering tools (ecosystem)'
 type: strategy
 status: active
-last_updated: 2026-08-30
+last_updated: 2026-12-22
 derives_from:
   - VISION.md
 governed_by:
@@ -31,8 +31,8 @@ created it.
 ## How we win
 
 The bets, grounded in the diagnosis (Oak's rigour made something others can build on,
-openly) — owner-signed-off (2026-06-20); the strategy iterates as a living document
-(PDR-018). The ecosystem may decompose to SDK / search / graph / EEF.
+openly) — TOOLS-1 to TOOLS-4 owner-signed-off (2026-06-20); the strategy iterates as a living
+document (PDR-018). The ecosystem may decompose to SDK / search / graph / EEF.
 
 - **TOOLS-1 — Schema-first, typed contracts.** The SDK is generated from the API spec, so
   consumers build on guarantees, not guesses. _Advantage:_ our engineering rigour
@@ -45,6 +45,10 @@ openly) — owner-signed-off (2026-06-20); the strategy iterates as a living doc
 - **TOOLS-4 — Differentiated capability.** Semantic search and the curriculum graph as
   surfaces the ecosystem can't easily build alone. _Advantage:_ Oak's data depth plus the
   search and graph engineering.
+- **TOOLS-5 — Service robustness** (proposed 2026-12-22; not signed off). The services in
+  this stream fail safely: a failed operation says that it failed, and the version being
+  served stays available. _Advantage:_ our engineering rigour carried past the contract into
+  how the service is run, so others can depend on it.
 
 ## What we won't do
 
