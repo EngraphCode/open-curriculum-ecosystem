@@ -47,7 +47,8 @@ are fixed by the knowledge loop — **not** by owner-pre-ratification of each PD
 ## Decision
 
 In a **dedicated consolidation session**, the **primary conversation agent**
-authors and amends Practice doctrine (PDRs, rules, patterns, skills, and Core
+(for the foundational documents, only one PDR-003 lets edit them) authors and amends
+Practice doctrine (PDRs, rules, patterns, skills, and Core
 trinity surfaces) on **best effort, without owner pre-ratification of each
 change.** Mistakes are an accepted normal cost; the knowledge loop (PDR-014
 capture → distil → graduate → enforce, plus the PDR-101 graduation quorum and
@@ -57,8 +58,8 @@ Three boundaries keep this narrow and safe:
 
 1. **Sub-agent protection is unchanged (PDR-003).** Sub-agents still MUST NOT
    create, edit, delete, or rename foundational/Core documents. The best-effort
-   authority is the *primary* agent's — the one carrying the cross-session context
-   PDR-003 requires. Best-effort does not widen *who* may edit Core; it clarifies
+   authority is that agent's, never a sub-agent's: the one carrying the cross-session
+   context PDR-003 requires. Best-effort does not widen *who* may edit Core; it clarifies
    that the primary agent need not pre-clear each edit.
 2. **Action-authority and safety gates are unchanged** (the 2026-06-16 owner
    scoping that survived the `owner-gated` purge): merge, plan-promotion / PR-merge,

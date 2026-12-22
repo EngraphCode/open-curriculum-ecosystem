@@ -5,7 +5,8 @@ pdr_kind: governance
 # PDR-144: The Practice's Roles Are Defined in One Place
 
 **Status**: Accepted (owner-directed, 2026-12-20); amended 2026-12-20 — the file moves to
-`.agent/sub-agents/`, beside the agent definitions, and stays a Core member
+`.agent/sub-agents/`, beside the agent definitions, and stays a Core member; amended 2026-12-22
+(owner-directed): clause 6 names the work the Director does itself
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),
@@ -69,8 +70,11 @@ the Director as well.
 5. **Everything else cites it.** An agent definition, skill or rule that concerns a role cites the
    file and adds only what its own surface needs, such as a platform's tool list or a host's
    channel. A change to a role's contract is made in the file.
-6. **The Director carries out no work and starts its delegates.** The Director coordinates and
-   delegates (the owner, 2026-12-19). It starts Implementers and the other working roles, as
+6. **The Director delegates the work and starts its delegates.** The Director coordinates and
+   delegates (the owner, 2026-12-19); the only work it does itself is editing the foundational
+   documents (PDR-003) and writing its own checkpoint, handoff and session records (the owner,
+   2026-12-22).
+   It starts Implementers and the other working roles, as
    subagents or sessions, and every review, each for one briefed job. A subagent starts
    only runners for job cards and Cricket suites, which start none (the owner, 2026-12-20), and
    does no work on the foundational files (PDR-003).
