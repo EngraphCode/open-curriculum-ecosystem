@@ -2357,3 +2357,43 @@ is one session's observation. Its letter is
 - missed, candidate: a prompt, when several green pull requests wait on one up-to-date rule, to
   choose which merges first. 489 merged ahead of 490, and the owner waited through a second round
   of checks.
+
+## 2026-12-22 — Cinder herds Paraffin (840d04): a Coordinator's session
+
+Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.md`.
+
+- **An approval was asked for without the ruling it contradicted.** The owner approved a change to
+  how the guards fail; a delegate then found the decision record that said the reverse, by his own
+  earlier word. It was put to him again with the conflict. Before an approval is asked for on how a
+  guard, a gate or a rule behaves, the decision records are searched for the ruling it would
+  replace, and the question carries it. One instance.
+- **A delegate's count reached the owner before a second reader saw it, and so did its correction.**
+  Both were wrong. Counts that bear on a decision go to a reviewer first. One instance here;
+  `verify-dont-trust` covers the class, and did not fire on a figure that arrived in a hand-back.
+- **Delegates of one session share a scratchpad**, and several wrote files of the same names, commit
+  messages among them. Every message was read back and none had crossed. A brief that lets a
+  delegate write temporary files names a folder of its own. Seen several times in one session.
+- **A small slice falsified a plan's price before the money was spent.** The yield of a batch had
+  been judged and not measured; three batches gave 193, 186 and 65 statements where 15 had been
+  priced. A plan whose price turns on a yield names that yield as the thing its first slice
+  measures. One instance.
+- **What agents load is not what they open.** Of 20 Implementers measured, 3 opened `AGENT.md` and
+  none opened more than 7 rule files, though all were given a pointer to every rule. A brief names
+  the few rules its job needs. Reviewers and specialists have no Skill tool, so a rule that moves
+  into a skill does not reach them.
+- **The compaction observer's output was injected as instructions for the summary**, seen at a live
+  compaction. A PreCompact hook prints nothing on its standard output.
+- **Every review of a pull request, plan or design in this session found a fault in work already
+  green.** One session, and no control: the same reviewers also set the bar.
+
+### Skill use
+
+- `skill:reason` changed: used with the lenses to settle questions that would have gone to the
+  owner.
+- `skill:proportionality` changed: judging thousands of statements one at a time was stopped and
+  sent to redesign.
+- `skill:checkpoint` held: gave the handover its loss scan.
+- `skill:metacognition` missed: two contradictory findings were relayed within the hour, each on the
+  strength of its fluency.
+- `skill:step-back` missed: the first design of a model comparison was drawn before asking what
+  decision it would change, and was redrawn after the owner asked for its premise to be questioned.
