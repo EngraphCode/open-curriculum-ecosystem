@@ -10,7 +10,7 @@ exact report of what is not done. The consolidation step of a session close,
 and the graduation of one entry, are the skill body's work and do not take
 this pass.
 
-Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by finishing extraction, then deciding each entry first-hand and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps the `start-right` skill and the graduate steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like extraction finished before anything is placed, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to place lessons. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
+Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by finishing extraction, then deciding each entry and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps the `start-right` skill and the graduate steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like extraction finished before anything is placed, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, or a pass called finished with its open work moved to a list for later. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
 
 ## Purpose
 
@@ -81,9 +81,9 @@ This is deep, thoughtful work. It takes time.
 
 Extraction comes first and is finished before any lesson is placed
 ([`finish-extraction.md`](finish-extraction.md)). Several agents may share its reading, for finding
-lessons only, and they state each lesson whole: a summary of a block is not the block. Placing is
-done first hand by the seat alone. Reviewers and the Cricket panel verify and judge; they never
-place a lesson.
+lessons only, and they state each lesson whole: a summary of a block is not the block. The
+curating seat stays answerable for where each lesson goes. Reviewers and the Cricket panel verify
+and judge.
 
 Do not rush. Knowledge curation, conservation of insight, they are all that matters.
 
@@ -330,7 +330,7 @@ Never do these to satisfy the goal:
   that no mind has understood. The owner stopped a consolidation session over this on 2026-06-16, after three corrections had each changed the
   output and left the reflex, and affirmed the lesson. A rich harness invites orchestration,
   so once the plan and the inventory name the sources (§Work Loop), the next act is to open one
-  raw source and read it. Agents that share the extraction find lessons and place none
+  raw source and read it. Agents that share the extraction find lessons only
   (§Approach); where the owner asks for reviewers or a Cricket panel, they judge the seat's
   output.
 

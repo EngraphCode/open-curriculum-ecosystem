@@ -18,5 +18,4 @@ Extraction is finished when all four hold:
 Extraction does not judge whether a lesson is new or already said: that belongs to placing. No
 lesson is dropped because its home is not known.
 
-Several agents may share the reading, for finding lessons only. Placing is not shared: the seat
-decides each lesson itself.
+Several agents may share the reading, for finding lessons only.

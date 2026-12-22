@@ -53,7 +53,7 @@ without this deep pass.
 This is deep, thoughtful work. It takes time.
 
 **Finish extraction before any lesson is placed.** Both modes require it, as
-[`references/finish-extraction.md`](../../../.agent/skills/knowledge/graduate/references/finish-extraction.md) defines it. Placing is done first hand.
+[`references/finish-extraction.md`](../../../.agent/skills/knowledge/graduate/references/finish-extraction.md) defines it.
 
 Do not rush. Knowledge curation, conservation of insight, they are all that matters.
 

@@ -130,13 +130,11 @@ The repeatable operational procedure for disposition #2 (a runbook per
 embedded here in the doctrine it enacts):
 
 1. **Per entry, ask "live or finished?"** — never infer from age or fitness status.
-   Every entry is read before anything moves. The reading is the curating seat's own: a surface
-   too large for one context is split into pieces the seat reads in turn with its notes kept as
-   it goes, never dispatched to readers (the owner, 2026-10-11: "Consolidation sessions are
-   single agent only, work via subagents loses all direct understand and therefore loses
-   lessons", withdrawing the set-of-readers reading of 2026-09-20), because a summary of a block
-   is not the block and the understanding that makes a lesson homeable is formed only in the
-   reading. The join checks (every cross-reference resolves, every id occurs once, a status
+   Every entry is read before anything moves. A surface too large for
+   one context is split into pieces. Several agents may share the reading, for finding lessons
+   only, and each lesson is stated whole with its source, because a summary of a block is not
+   the block. The curating seat stays answerable for where each lesson goes (`graduate`,
+   `references/finish-extraction.md`). The join checks (every cross-reference resolves, every id occurs once, a status
    stated in another entry agrees) run at the seams between pieces; the split method and its
    checks are step 7 of the dedicated pass (`graduate`, `references/until-done.md`).
 2. **Route by disposition.** Finished and insight-homed → the entry joins the range to
