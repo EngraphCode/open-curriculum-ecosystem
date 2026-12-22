@@ -124,6 +124,16 @@ function readReviews(input: HarvestTarget) {
   });
 }
 
+// The review threads, read after the reviews (`readPrStateReading`).
+function readReviewThreads({ run, prNumber, repo }: HarvestTarget) {
+  return parseReviewThreadPages(
+    parseGhJson(
+      run('gh', reviewThreadsArgs(prNumber, repo), GH_EXEC_OPTIONS),
+      'api graphql reviewThreads',
+    ),
+  );
+}
+
 // The other full-history harvests the reading composes from.
 function readHarvests(input: HarvestTarget) {
   return {
@@ -184,12 +194,6 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
 
   let view = readMergeabilityComputedView({ run, viewArgs, prNumber });
   for (let attempt = 0; attempt < TIP_CONSISTENT_ATTEMPTS; attempt += 1) {
-    const reviewThreads = parseReviewThreadPages(
-      parseGhJson(
-        run('gh', reviewThreadsArgs(prNumber, repo), GH_EXEC_OPTIONS),
-        'api graphql reviewThreads',
-      ),
-    );
     const harvests = readHarvests({ run, prNumber, repo });
     const reviewRuns = readReviewRunsLeg({ run, prNumber: number, prUrl: view.url });
     // The confirm read closes the race window; on a match it is also the
@@ -201,6 +205,11 @@ export function readPrStateReading(options: ReadPrStateOptions): PrStateReading 
       // a review posted before the check completed must be in the harvest
       // the legs read, or the round would read ended with nothing bound.
       const { reviews, viewer } = readReviews({ run, prNumber, repo });
+      // Read after the reviews: a review can land between the two reads, and
+      // a local review settles over a bot's comment only when no thread is
+      // open (`local-review-verdict.ts`). In this order every review the
+      // reading holds has its threads in the count.
+      const reviewThreads = readReviewThreads({ run, prNumber, repo });
       return composeReading({
         view: confirm,
         ...harvests,

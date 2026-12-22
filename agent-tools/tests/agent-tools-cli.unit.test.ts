@@ -9,6 +9,7 @@ import {
   runAgentToolsCli,
 } from '../src/bin/agent-tools-cli';
 import { SKILL_USE_HELP_TEXT } from '../src/skill-use/cli-help';
+import { WORKTREE_ENV_HELP_TEXT } from '../src/worktree-env/cli';
 
 describe('agent-tools unified CLI', () => {
   it('dispatches agent-identity through the single entrypoint', async () => {
@@ -131,6 +132,16 @@ describe('agent-tools unified CLI', () => {
     expect(result).toEqual({ exitCode: 0, stdout: `${SKILL_USE_HELP_TEXT}\n`, stderr: '' });
   });
 
+  it('dispatches worktree-env through the single entrypoint to its own help', async () => {
+    const result = await runAgentToolsCli({
+      argv: ['worktree-env', '--help'],
+      env: {},
+      cwd: '/repo',
+    });
+
+    expect(result).toEqual({ exitCode: 0, stdout: `${WORKTREE_ENV_HELP_TEXT}\n`, stderr: '' });
+  });
+
   it('uses one error shape for unknown topics', async () => {
     const result = await runAgentToolsCli({
       argv: ['unknown-topic'],
@@ -161,6 +172,7 @@ describe('agent-tools unified CLI', () => {
         '  skill-evals',
         '  skill-use',
         '  spawn',
+        '  worktree-env',
         '',
         'Error: unknown topic: unknown-topic',
         '',
@@ -200,6 +212,7 @@ describe('agent-tools unified CLI', () => {
           '  skill-evals',
           '  skill-use',
           '  spawn',
+          '  worktree-env',
           '',
           `Error: unknown topic: ${protoKey}`,
           '',

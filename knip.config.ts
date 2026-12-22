@@ -161,6 +161,10 @@ const config: KnipConfig = {
         // `agent-tools:pr-throughput` package script (`pnpm exec tsx`), not
         // imported.
         'src/pr-throughput/cli.ts',
+        // Env example comparison CLI: invoked via the
+        // `agent-tools:compare-env-examples` package script (`pnpm exec tsx`),
+        // not imported.
+        'src/env-example-comparison/cli.ts',
         // Corpus-analysis workflow stage entries: consumed by esbuild as string
         // entry points in workflows/build/workflow-builder.ts (bundled into
         // self-contained harness artefacts), which knip cannot trace as imports.
