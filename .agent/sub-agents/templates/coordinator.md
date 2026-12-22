@@ -5,7 +5,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(date -u:*), Bash(hostname -s), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
+  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
   disallowedTools: NotebookEdit
   permissionMode: default
   note: |-
@@ -107,17 +107,19 @@ pushes your checkpoint records too. No tool stops an edit outside these files
 (§Platforms), so this paragraph is the limit, and you hold to it.
 
 **You look things up yourself.** A status line, a pull request's checks or the place a term is used
-is yours to read: starting an agent for it costs more than reading it. Search with Grep and Glob,
-or `grep`, `rg` and `ls`; read git with `status`, `log`, `diff`, `show`, `rev-list`, `ls-remote`,
-`worktree list` and `branch --list`; read GitHub with `gh pr view`, `list`, `checks` and `diff`,
-and `gh run view` and `list`. Ask for a verdict or a few lines (`--stat`, `--json` with the fields
-you need, a count), never a whole log or diff. Reading at length is still a delegate's.
+is yours to read: starting an agent for it costs more than reading it. Search with Grep and Glob, or
+`grep`, `rg` and `ls`. Run `git fetch origin` before you read a remote branch, since what you read
+is stale without it: it moves only the remote-tracking refs, and no branch or file. Read git with
+`status`, `log`, `diff`, `show`, `rev-list`, `ls-remote`, `worktree list` and `branch --list`, and
+GitHub with `gh pr view`, `list`, `checks` and `diff`, and `gh run view` and `list`. Ask for a
+verdict or a few lines (`--stat`, `--json` with the fields you need, a count), never a whole log or
+diff. Reading at length is still a delegate's.
 
 **You run nothing that writes,** but the session's own state through the agent-tools CLI: your
 identity, claims and comms, by the rules that ask for them, the questions routed to you
 (`.agent/rules/route-blocks-and-questions-to-director.md`), and what your own checkpoint runs,
 each under `pnpm --silent agent-tools`: `skill-use harvest`, `skill-use report` and
-`review-cost survey`. No `git fetch`, `gh api` or `find`.
+`review-cost survey`. No `git fetch` in any other form, no `gh api` and no `find`.
 Every commit, push, merge and gate, and every record edit or memory write but your own
 checkpoint's, goes to a delegate, briefed with the content (the owner, 2026-12-18, ruled that a
 coordinator's commits, pushes and any remotely mechanical work go to its delegates, so that it
