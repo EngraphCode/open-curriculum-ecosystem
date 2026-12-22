@@ -10,7 +10,7 @@ exact report of what is not done. The consolidation step of a session close,
 and the graduation of one entry, are the skill body's work and do not take
 this pass.
 
-Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by reading each entry first-hand, deciding it and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps the `start-right` skill and the graduate steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like raw sources read by the seat itself, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, a pass called finished with its open work moved to a list for later, or sub-agents sent to do the reading. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
+Run a dedicated Oak knowledge-curation pass to its end: the curation buffers in scope drained by finishing extraction, then deciding each entry and homing its insight where it will be read, with the scope set by the owner's measure of done. It wraps the `start-right` skill and the graduate steps. Use when the owner starts or resumes a dedicated consolidation ("consolidate until done", "drain the buffers", "finish the consolidation"). Good looks like extraction finished before anything is placed, every piece of the plan completed or closed, and each decision made and reported. Bad looks like content moved, split or archived to change a fitness reading, or a pass called finished with its open work moved to a list for later. Fitness is a signal that routes work, never a completion gate or a reason to trim, archive, split, shard, or rename.
 
 ## Purpose
 
@@ -77,16 +77,13 @@ doubt, and the two disciplines are one.
 
 ## Approach
 
-This is deep, thoughtful work. It takes time. It must be done first hand.
+This is deep, thoughtful work. It takes time.
 
-Secondhand knowledge is not enough. A consolidation is single-agent: the seat reads every
-piece itself and no sub-agent reads for it. The owner, 2026-10-11, verbatim: "Consolidation
-sessions are single agent only, work via subagents loses all direct understand and therefore
-loses lessons" (seventeen analysts over the notebooks, the stream and the memories were
-stopped at the word, and their output was not read as a substitute). A summary of a block is
-not the block: the understanding that makes a lesson homeable is formed only in the reading,
-and a seat that reads summaries homes plausible artefacts it has not understood. Reviewers and
-the Cricket panel verify and judge; they never read for the seat.
+Extraction comes first and is finished before any lesson is placed
+([`finish-extraction.md`](finish-extraction.md)). Several agents may share its reading, for finding
+lessons only, and they state each lesson whole: a summary of a block is not the block. The
+curating seat stays answerable for where each lesson goes. Reviewers and the Cricket panel verify
+and judge.
 
 Do not rush. Knowledge curation, conservation of insight, they are all that matters.
 
@@ -175,9 +172,8 @@ Before substantive work:
    giant files, pick one file, split it, analyse the pieces separately, then analyse the
    analyses to find what was lost by splitting, repeat"): split at entry or section
    boundaries; the seat reads one piece at a time and keeps its notes per entry as it goes
-   (the status line verbatim, its class, its cross-references, the cure surface it names),
-   never dispatching a piece to an analyst (the owner's word of 2026-10-11 in §Approach; a
-   fleet sent on this clause's earlier wording was stopped at the word); then it runs the join
+   (the status line verbatim, its class, its cross-references, the cure surface it names);
+   another agent may take a piece for finding lessons only (§Approach); then the seat runs the join
    checks over the whole file by grep (every cross-reference resolves, every id occurs once, a
    status stated in another entry agrees), because the join is where a split loses
    information. Worked instance (2026-09-20): two records of 3,794 and 4,612 lines read whole
@@ -329,16 +325,14 @@ give it.
 Never do these to satisfy the goal:
 
 - Substitute orchestration for curation. Curation is first-hand cognition: a mind reads the
-  raw material and understands it. A layer of orchestration over it (sub-agents sent to
-  discover, filing systems read before anything is found, placement decided before any insight
-  exists) yields plausible artefacts that no mind has understood. The owner stopped a
-  consolidation session over this on 2026-06-16, after three corrections had each changed the
+  material and understands it. A layer of orchestration over it (filing systems read before
+  anything is found, placement decided before any insight exists) yields plausible artefacts
+  that no mind has understood. The owner stopped a consolidation session over this on 2026-06-16, after three corrections had each changed the
   output and left the reflex, and affirmed the lesson. A rich harness invites orchestration,
   so once the plan and the inventory name the sources (§Work Loop), the next act is to open one
-  raw source and read it. No fleet reads for
-  a consolidation (the owner's word of 2026-10-11, §Approach); where the owner asks for
-  reviewers or a Cricket panel, they judge the seat's output, and the seat still reads every
-  raw source itself and writes each lesson in its own words.
+  raw source and read it. Agents that share the extraction find lessons only
+  (§Approach); where the owner asks for reviewers or a Cricket panel, they judge the seat's
+  output.
 
 - Move content to an archive, backup, split file, shard, or differently named
   surface merely to change the fitness report.
@@ -366,8 +360,8 @@ whose lifecycle the substrate manifest declares as retention, is not a buffer an
 drain.) That holds for the consolidation's own working lists. A list of writes still to make is a
 buffer, and a session that ends with the list closed, grouped and unlanded has moved the
 knowledge from one buffer to another. Count the list's open and landed items in every
-report, beside the contract's own counts, and land the memory-surface items as they are found: they need no pull request of
-their own, since a records commit on the coordination branch rides its fold (2026-10-02, a list
+report, beside the contract's own counts, and land the memory-surface items as soon as extraction
+is finished: they need no pull request of their own, since a records commit on the coordination branch rides its fold (2026-10-02, a list
 of 105 with none landed).
 
 ## Pre-Archive Verification Gate
@@ -421,7 +415,9 @@ the seat worked in. Then repeat this loop until the pass has ended:
    reading under which "Graduate, then archive" was ruled because the seat asked
    first). "Pointer-linked" there means that a link a reader follows still reaches each
    entry: it is navigation, and not the provenance pointer the closeout forbids. The homing
-   of a lesson (step 4) is not a bulk act and is never owner-routed.
+   of a lesson (step 4) is not a bulk act and is never owner-routed. Then finish extraction over
+   every source in scope ([`finish-extraction.md`](finish-extraction.md)): the steps below place
+   what it found.
 2. **Choose the next real item.** The organising axis is the **knowledge loop**
    (sources → field notes → distilled → pending-graduations → permanent homes;
    PDR-046's staircase, walked **bottom-up**), NOT the fitness report's
