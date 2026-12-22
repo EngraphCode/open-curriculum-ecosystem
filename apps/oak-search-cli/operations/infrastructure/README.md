@@ -8,16 +8,19 @@ Index lifecycle management is handled by the SDK's `IndexLifecycleService`, expo
 
 ### CLI Commands
 
+Run these from `apps/oak-search-cli`. Read
+[Before you run a command that writes](../../README.md#before-you-run-a-command-that-writes) first, above all before using `--subject-filter`.
+
 ```bash
 # Full blue/green ingest cycle: create versioned indexes, ingest, verify, swap aliases, clean up
 # (--include-restricted is rejected for index-producing runs until restricted lessons are labelled in results — ADR-224)
-oak-search admin versioned-ingest --bulk-dir <path> [--subject-filter <subjects...>] [--version <version>] [--min-doc-count <count>] [--include-restricted] [-v]
+pnpm exec tsx bin/oaksearch.ts admin versioned-ingest --bulk-dir <path> [--subject-filter <subjects...>] [--min-doc-count <count>] [--include-restricted] [-v]
 
 # Roll back to the previous index version recorded in metadata
-oak-search admin rollback
+pnpm exec tsx bin/oaksearch.ts admin rollback
 
 # Check health of all curriculum aliases
-oak-search admin validate-aliases
+pnpm exec tsx bin/oaksearch.ts admin validate-aliases
 ```
 
 ### Blue/Green Deployment Pattern

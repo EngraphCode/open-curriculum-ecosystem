@@ -7,7 +7,7 @@ The rollup process produces unit-level documents in `oak_unit_rollup` that power
 ## Objectives
 
 - Provide lesson-planning snippets that summarise each unit without duplicating full transcripts.
-- Populate `rollup_text`, `unit_semantic`, completion payloads, and canonical URLs.
+- Populate `unit_content`, `unit_content_semantic`, `unit_structure_semantic`, completion payloads, and canonical URLs.
 - Support cache invalidation and telemetry after each rebuild.
 
 ## Inputs
@@ -32,8 +32,8 @@ The rollup process produces unit-level documents in `oak_unit_rollup` that power
    - Join snippets with double newlines to aid highlight readability.
 
 4. **Populate rollup document**
-   - Set `rollup_text` to concatenated snippets.
-   - Copy combined text into `unit_semantic` (`semantic_text`) via `copy_to` or explicit field.
+   - Set `unit_content` to concatenated snippets.
+   - Write the same text to `unit_content_semantic`, and the unit summary text to `unit_structure_semantic` (both `semantic_text`).
    - Update metadata fields: `lesson_ids`, `lesson_count`, `unit_topics`, `years`, canonical URLs.
    - Refresh completion payload: `title_suggest` with contexts (subject, key_stage, sequence).
 
@@ -50,7 +50,7 @@ The rollup process produces unit-level documents in `oak_unit_rollup` that power
 ## Testing & validation
 
 - Unit tests: verify snippet selection logic prioritises lesson-planning data and trims correctly.
-- Integration tests: ensure ES documents include `rollup_text`, canonical URLs, completion payloads, and semantic fields.
+- Integration tests: ensure ES documents include `unit_content`, canonical URLs, completion payloads, and semantic fields.
 - Observability: confirm logs include version, snippet sources, and zero-hit baseline resets.
 
 ## Troubleshooting

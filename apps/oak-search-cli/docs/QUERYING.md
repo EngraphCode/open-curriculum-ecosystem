@@ -24,11 +24,11 @@ Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relev
             "misconceptions_and_common_mistakes",
             "teacher_tips",
             "content_guidance",
-            "transcript_text"
+            "lesson_content"
           ]
         }
       },
-      { "semantic": { "field": "lesson_semantic", "query": "mountain formation" } }
+      { "semantic": { "field": "lesson_content_semantic", "query": "mountain formation" } }
     ]
   },
   "query": {
@@ -45,7 +45,7 @@ Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relev
     "order": "score",
     "boundary_scanner": "sentence",
     "fields": {
-      "transcript_text": {
+      "lesson_content": {
         "fragment_size": 160,
         "number_of_fragments": 2,
         "pre_tags": ["<mark>"],
@@ -79,10 +79,10 @@ Notes:
           "query": "glaciation",
           "type": "best_fields",
           "tie_breaker": 0.2,
-          "fields": ["unit_title^3", "rollup_text", "unit_topics^1.5"]
+          "fields": ["unit_title^3", "unit_content", "unit_topics^1.5"]
         }
       },
-      { "semantic": { "field": "unit_semantic", "query": "glaciation" } }
+      { "semantic": { "field": "unit_content_semantic", "query": "glaciation" } }
     ]
   },
   "query": {
@@ -98,7 +98,7 @@ Notes:
     "type": "unified",
     "boundary_scanner": "sentence",
     "fields": {
-      "rollup_text": {
+      "unit_content": {
         "fragment_size": 160,
         "number_of_fragments": 2,
         "pre_tags": ["<mark>"],

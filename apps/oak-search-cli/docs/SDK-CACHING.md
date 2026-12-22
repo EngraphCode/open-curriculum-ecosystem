@@ -6,9 +6,9 @@ This document describes the optional Redis-based caching system for Oak SDK API 
 
 ## Overview
 
-The ingestion CLI in API mode (`pnpm es:ingest -- --api`) makes many API calls to the Oak Curriculum API to fetch lesson and unit data. During development, repeated ingestion runs can be slow due to these API calls.
+SDK response caching stores three kinds of API response in Redis: unit summaries, lesson summaries and lesson transcripts.
 
-SDK response caching stores API responses in Redis, dramatically speeding up subsequent runs by avoiding redundant network requests.
+`pnpm es:ingest` takes this content from bulk download files. The API calls it still makes, for subject details and sequence units, are not cached. Enabling the cache therefore does not speed up an ingest today, and no CLI option controls it.
 
 ## Key Features
 
@@ -45,16 +45,6 @@ SDK_CACHE_ENABLED=true
 # SDK_CACHE_TTL_DAYS=14
 ```
 
-### 3. Run Ingestion
-
-```bash
-# First run: cache miss for all requests (normal speed)
-pnpm es:ingest -- --api --subject maths --dry-run --verbose
-
-# Second run: cache hits (much faster!)
-pnpm es:ingest -- --api --subject maths --dry-run --verbose
-```
-
 ## Configuration
 
 | Environment Variable  | Default                  | Description                      |
@@ -64,13 +54,6 @@ pnpm es:ingest -- --api --subject maths --dry-run --verbose
 | `SDK_CACHE_TTL_DAYS`  | `14`                     | Base cache TTL in days (±jitter) |
 
 ## Cache Invalidation
-
-### Clear via CLI Flag
-
-```bash
-# Clear cache before running ingestion (API mode)
-pnpm es:ingest -- --api --subject maths --clear-cache --dry-run
-```
 
 ### Clear via Redis CLI
 
@@ -106,18 +89,6 @@ List endpoints (e.g., `getUnitsByKeyStageAndSubject`) are **not cached** as they
 Many Oak resources are optional. For example, lessons without video have no transcript, and the API returns 404 for these requests. Without special handling, these 404s would be re-fetched on every run, preventing 100% cache hit rates.
 
 **The solution**: When a transcript request returns 404, the cache stores an empty fallback value (`{ transcript: '', vtt: '' }`). Subsequent runs get a cache hit for these "missing" resources.
-
-This is critical for achieving true 100% cache hit rates:
-
-```bash
-# First run: 127 hits (from prior runs), 99 misses (new fetches + 404s)
-pnpm es:ingest -- --api --subject history --key-stage ks2 --dry-run
-# Cache: 127 hits, 99 misses
-
-# Second run: 100% cache hits (including cached 404 fallbacks)
-pnpm es:ingest -- --api --subject history --key-stage ks2 --dry-run
-# Cache: 226 hits, 0 misses
-```
 
 ## Cache Stampede Prevention
 
@@ -179,20 +150,9 @@ This means caching is enabled but Redis isn't running or isn't reachable.
 
 **Solution**: Start Redis with `docker compose up -d`
 
-### Cache Not Speeding Up Runs
-
-1. Check that `SDK_CACHE_ENABLED=true` is set
-2. Verify Redis is running: `docker compose ps`
-3. Check cache stats in CLI output at end of run
-
 ### Stale Data
 
-If you suspect cached data is out of date:
-
-```bash
-# Clear cache and re-run (API mode)
-pnpm es:ingest -- --api --subject maths --clear-cache --dry-run
-```
+If you suspect cached data is out of date, clear it as in [Cache Invalidation](#cache-invalidation).
 
 ## Docker Compose Reference
 
@@ -219,17 +179,6 @@ pnpm redis:reset
 # Check Redis status
 pnpm redis:status
 ```
-
-## Performance Impact
-
-Typical performance improvement with warm cache:
-
-| Scenario       | Cold Cache | Warm Cache | Improvement |
-| -------------- | ---------- | ---------- | ----------- |
-| Maths (all KS) | ~10 min    | ~30 sec    | ~20x faster |
-| History KS2    | ~2 min     | ~10 sec    | ~12x faster |
-
-_Note: Actual times depend on network conditions and API response times._
 
 ## Related ADRs
 

@@ -210,7 +210,7 @@ Consult `docs/ARCHITECTURE.md` for the full system diagram.
    Runtime behaviour:
    - `pnpm es:ingest` (alias for `oaksearch admin versioned-ingest`) reads required values from `process.env`.
    - If `apps/oak-search-cli/.env.local` or `apps/oak-search-cli/.env` exists, it is loaded automatically, and existing process values override it.
-   - `pnpm es:ingest -- --help` exits successfully without env validation.
+   - `pnpm es:ingest --help` exits successfully without env validation.
 
 3. **Run the standard quality gates**
 
@@ -220,6 +220,8 @@ Consult `docs/ARCHITECTURE.md` for the full system diagram.
    ```
 
 4. **Bootstrap Elasticsearch (mappings, synonyms, indices)**
+
+   Read [Before you run a command that writes](#before-you-run-a-command-that-writes) first.
 
    ```bash
    cd apps/oak-search-cli
@@ -253,7 +255,8 @@ Consult `docs/ARCHITECTURE.md` for the full system diagram.
 
 - Monitor structured logs for ingestion retries, zero-hit counts, and cache version rotation.
 - Update `SEARCH_INDEX_VERSION` whenever ingestion/rollup runs.
-- Keep `scripts/synonyms.json` fresh; rerun `es:setup` after synonym or mapping changes.
+- After a synonym change, run `pnpm build` at the repository root, then `pnpm exec tsx bin/oaksearch.ts admin synonyms`.
+- After a mapping change, run `pnpm sdk-codegen` and `pnpm build` at the repository root, then re-ingest with `pnpm es:ingest`. `pnpm es:setup` only creates missing indexes; it leaves the mappings of existing ones as they are.
 
 For deeper explanations see:
 
@@ -267,6 +270,14 @@ Maintain this README alongside code changes to keep onboarding concise and accur
 ## CLI Reference — Bulk Ingestion
 
 The bulk ingestion CLI provides commands for managing Elasticsearch indices and ingesting curriculum data from bulk download files.
+
+### Before you run a command that writes
+
+- **Commands act on `primary`, the indexes that live search reads, unless `SEARCH_INDEX_TARGET=sandbox` is set.** These commands ignore that setting: `pnpm sandbox:ingest` uses the sandbox unless given `--target primary`; `pnpm ingest:verify` and `pnpm ingest:field-readback-audit` only read, from the primary indexes; `pnpm diagnose:elser` writes to the primary indexes.
+- **Use `--subject-filter` only on the sandbox.** On `primary`, a filtered `versioned-ingest`, or a filtered `stage` and then `promote`, can replace live search with that subject alone. The check before the switch is only a minimum document count per index, 1 by default.
+- **`setup` and `synonyms` replace the `oak-syns` synonym set, which both targets use.** Run on either target, they change live search, and `rollback` does not restore the earlier set.
+- **`versioned-ingest`, `promote` and `rollback` overwrite one metadata record, in `oak_meta`, which both targets use.** After one of them runs on the sandbox, all three refuse on `primary`, because the record no longer matches the live version. `versioned-ingest` refuses only after building its new indexes, which it leaves behind. `admin meta set` writes the same record on either target; `stage` does not write it.
+- **Do not run `cleanup-orphans --confirm` when the live version's record is missing or names another version.** Compare `admin meta get` with `admin validate-aliases` first. Only the record protects the version kept for rollback, so without it the command deletes that version.
 
 ### Index Status
 
@@ -295,7 +306,7 @@ Structural alias health (see [docs/INDEXING.md](./docs/INDEXING.md) — `validat
 | Flag                             | Description                                                                                                                                                                                                                                         |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--bulk-dir <path>`              | Path to bulk download directory (overrides `BULK_DOWNLOAD_DIR`)                                                                                                                                                                                     |
-| `--subject-filter <subjects...>` | Restrict ingestion to specific subjects                                                                                                                                                                                                             |
+| `--subject-filter <subjects...>` | Restrict ingestion to specific subjects; sandbox only, see [above](#before-you-run-a-command-that-writes)                                                                                                                                           |
 | `--min-doc-count <count>`        | Minimum expected docs per index during validation                                                                                                                                                                                                   |
 | `--verbose`                      | Detailed lifecycle logging                                                                                                                                                                                                                          |
 | `--include-restricted`           | Retain restricted lessons (default: exclude). Rejected for index-producing runs until restricted lessons are labelled in results (ADR-224) — index families carry the same data, and unmarked restricted lessons are not licence-compliant to serve |
@@ -324,11 +335,8 @@ Resolution precedence is:
 ### Evaluation Commands
 
 ```bash
-# Run diagnostic queries
-pnpm eval:diagnostic
-
-# Run retriever ablation tests
-pnpm vitest run --config vitest.smoke.config.ts four-retriever-ablation
+# Run ground truth benchmarks
+pnpm benchmark
 ```
 
 ## Elasticsearch Development Gotchas

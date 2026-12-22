@@ -84,20 +84,21 @@ These enable queries like "how to solve equations with x squared" to match lesso
 
 1. **Define**: Add/edit synonyms in `ontologyData.synonyms` in the SDK
 2. **Export**: The SDK's `buildElasticsearchSynonyms()` generates ES-compatible format
-3. **Deploy**: Run `elastic:setup` to push the `oak-syns` synonym set to ES
+3. **Deploy**: Run `pnpm exec tsx bin/oaksearch.ts admin synonyms` in `apps/oak-search-cli` to replace the `oak-syns` synonym set in ES
 4. **Apply**: The `oak_text_search` analyser uses `synonym_graph` filter at query time
 
 ### Workflow to Update Synonyms
 
+Step 3 changes live search at once, whichever target is set.
+
 ```bash
-# 1. Edit the SDK ontology data
-vim packages/sdks/oak-curriculum-sdk/src/mcp/ontology-data.ts
+# 1. Edit the synonyms in packages/sdks/oak-sdk-codegen/src/synonyms/
 
-# 2. Rebuild the SDK
-pnpm -C packages/sdks/oak-curriculum-sdk build
+# 2. Rebuild, from the repository root
+pnpm build
 
-# 3. Push updated synonyms to Elasticsearch
-pnpm -C apps/oak-search-cli elastic:setup
+# 3. Replace the synonym set in Elasticsearch, for both targets
+pnpm -C apps/oak-search-cli exec tsx bin/oaksearch.ts admin synonyms
 
 # 4. Verify the update
 curl "${ELASTICSEARCH_URL}/_synonyms/oak-syns" \
@@ -184,12 +185,12 @@ Expected output should include both the original terms and expanded synonyms.
 
 2. **Verify the category is exported**: Check `synonym-export.ts` includes the group
 
-3. **Rerun elastic:setup**: The synonym set may need updating
+3. **Deploy the synonyms again**: Run `pnpm exec tsx bin/oaksearch.ts admin synonyms`
 
 ### New Synonyms Not Working
 
 1. Rebuild the SDK after editing `ontologyData.synonyms`
-2. Run `elastic:setup` to push to ES
+2. Run `pnpm exec tsx bin/oaksearch.ts admin synonyms` to push to ES
 3. Clear any query caches (restart dev server)
 
 ### Performance Considerations

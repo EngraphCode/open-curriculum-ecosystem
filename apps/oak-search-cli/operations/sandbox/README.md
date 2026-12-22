@@ -15,16 +15,16 @@ Ingests fixture data into Elasticsearch for local development and testing.
 pnpm sandbox:ingest
 
 # Specify custom fixture directory
-tsx operations/sandbox/ingest.ts --fixture path/to/fixtures
+pnpm sandbox:ingest --fixture path/to/fixtures
 
 # Dry run
-tsx operations/sandbox/ingest.ts --dry-run
+pnpm sandbox:ingest --dry-run
 
 # Verbose output
-tsx operations/sandbox/ingest.ts --verbose
+pnpm sandbox:ingest --verbose
 
-# Target specific environment
-tsx operations/sandbox/ingest.ts --target sandbox
+# Name the index target
+pnpm sandbox:ingest --target sandbox
 ```
 
 **Purpose**: Local development and integration testing with controlled fixture data.
@@ -39,7 +39,7 @@ tsx operations/sandbox/ingest.ts --target sandbox
 
 **CLI Flags**:
 
-- `--target <env>` - Target environment (sandbox|primary)
+- `--target <env>` - Index target (`sandbox` or `primary`; default: `sandbox`). `--target primary` writes the fixtures into the indexes that live search reads
 - `--fixture <path>` - Path to fixture directory (default: `fixtures/sandbox`)
 - `--dry-run` - Validate fixtures without ingesting
 - `--verbose` - Enable detailed logging
@@ -75,16 +75,13 @@ Each fixture file should contain valid curriculum data matching the SDK types.
 ### Local Development Setup
 
 ```bash
-# 1. Start local ES
-docker compose up -d
+# 1. Create any missing sandbox indexes; this also replaces the synonym set that live search uses
+SEARCH_INDEX_TARGET=sandbox pnpm es:setup
 
-# 2. Set up indices
-pnpm es:setup
-
-# 3. Ingest fixture data
+# 2. Ingest fixture data
 pnpm sandbox:ingest
 
-# 4. Verify
+# 3. Verify
 pnpm es:status
 ```
 
@@ -95,7 +92,7 @@ pnpm es:status
 # Edit fixtures/sandbox/*.json
 
 # 2. Dry run to validate
-tsx operations/sandbox/ingest.ts --dry-run --verbose
+pnpm sandbox:ingest --dry-run --verbose
 
 # 3. Ingest if valid
 pnpm sandbox:ingest

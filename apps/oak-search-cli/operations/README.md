@@ -44,21 +44,22 @@ Simple utility scripts in `utilities/` are allowed to:
 
 ## Running Operations Scripts
 
-Use the npm scripts defined in `package.json`:
+Use the npm scripts defined in `package.json`. Read
+[Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first:
 
 ```bash
 # Ingestion
-pnpm es:ingest -- --api --all     # Ingest all subjects/keystages (API mode)
-pnpm ingest:verify               # Validate ingested data
+pnpm es:ingest --bulk-dir <path> # Ingest all subjects and make them live
+pnpm ingest:verify               # Check one subject and key stage
 pnpm es:status                   # Check index counts
 
 # Observability
-pnpm zero-hit:purge              # Clean up zero-hit analytics events
+pnpm zero-hit:purge --force      # Delete old zero-hit analytics events
 
 # Infrastructure (ADR-130 blue/green lifecycle)
-oak-search admin versioned-ingest --bulk-dir <path>  # Full blue/green ingest cycle
-oak-search admin rollback                            # Roll back to previous version
-oak-search admin validate-aliases                    # Check alias health
+pnpm exec tsx bin/oaksearch.ts admin versioned-ingest --bulk-dir <path>  # The same as pnpm es:ingest
+pnpm exec tsx bin/oaksearch.ts admin rollback                            # Roll back to previous version
+pnpm exec tsx bin/oaksearch.ts admin validate-aliases                    # Check alias health
 
 # Development
 pnpm sandbox:ingest              # Ingest fixture data for testing
