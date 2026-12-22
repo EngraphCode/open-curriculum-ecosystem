@@ -37,7 +37,7 @@ import { OAK_LESSONS_MAPPING } from '@oaknational/curriculum-sdk/elasticsearch.j
 **Adding a field?**
 
 1. Add to field definitions in SDK
-2. Run `pnpm sdk-codegen` from repo root
+2. Run `pnpm sdk-codegen`, then `pnpm build`, from repo root
 3. Re-ingest with `pnpm es:ingest` in `apps/oak-search-cli`, which creates new curriculum indexes from the current mappings and moves the live aliases to them
 
 ## Field expectations
@@ -148,7 +148,7 @@ async function indexDocuments({
 
 ## Post-ingestion steps
 
-1. Swap aliases via `oaksearch admin versioned-ingest` (or manually via `oaksearch admin validate-aliases` then the SDK lifecycle service) so read aliases point at the fresh versioned indices. See [ADR-130](../../../docs/architecture/architectural-decisions/130-blue-green-index-swapping.md).
+1. Swap aliases via `oaksearch admin versioned-ingest` (or via `oaksearch admin stage` then `oaksearch admin promote --target-version <version>`) so read aliases point at the fresh versioned indices. See [ADR-130](../../../docs/architecture/architectural-decisions/130-blue-green-index-swapping.md).
 2. Increment and persist `SEARCH_INDEX_VERSION` (environment variable or config store) -- the app will not mutate this automatically.
 3. Call `revalidateTag` for the new version to flush cached search/suggestion results.
 4. Trigger rollup rebuild (`GET /api/rebuild-rollup`) if not already part of the ingest run.

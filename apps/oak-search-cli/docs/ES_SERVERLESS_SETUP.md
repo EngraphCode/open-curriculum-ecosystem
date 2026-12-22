@@ -63,20 +63,12 @@ ELASTICSEARCH_API_KEY=your_elasticsearch_api_key_here
 
 ## Step 6: Verify Connection
 
-Run the E2E connection test to verify your setup:
+Show the connection and list the indexes. The CLI needs its other required variables too:
+see [SETUP.md](./SETUP.md#1-configure-environment-variables).
 
 ```bash
 cd apps/oak-search-cli
-pnpm test:e2e:es
-```
-
-Expected output:
-
-```text
-✓ should have ELASTICSEARCH_URL configured
-✓ should have ELASTICSEARCH_API_KEY configured
-✓ should connect to Elasticsearch cluster
-✓ should have proper API key permissions (can list indices)
+pnpm es:status
 ```
 
 ## Step 7: Create Indexes (Phase 0.3)
@@ -84,10 +76,7 @@ Expected output:
 Once the connection is verified, create the required indexes:
 
 ```bash
-# Run the elastic setup script
-ELASTICSEARCH_URL=https://your-elasticsearch-url-here
-ELASTICSEARCH_API_KEY=your_elasticsearch_api_key_here
-pnpm elastic:setup
+pnpm es:setup
 ```
 
 This will create:

@@ -254,7 +254,7 @@ pnpm es:setup
 
 # Option B: Update synonyms ONLY (no reindexing required - RECOMMENDED)
 cd apps/oak-search-cli
-pnpm es:setup synonyms
+pnpm exec tsx bin/oaksearch.ts admin synonyms
 
 # Run test — should now pass
 pnpm vitest run -c vitest.smoke.config.ts synonym-coverage
@@ -268,7 +268,7 @@ production environments:
 
 ```bash
 cd apps/oak-search-cli
-pnpm es:setup synonyms
+pnpm exec tsx bin/oaksearch.ts admin synonyms
 ```
 
 **How it works:**

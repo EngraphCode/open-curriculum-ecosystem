@@ -61,7 +61,7 @@ Establish a repeatable ingestion workflow that exercises the full indexing pipel
 - Convenience script: `pnpm es:ingest` delegates to `oaksearch admin versioned-ingest`.
 - Common flags:
   - `--bulk-dir <path>` – override `BULK_DOWNLOAD_DIR`.
-  - `--subject-filter <subjects...>` – restrict ingest scope.
+  - `--subject-filter <subjects...>` – restrict ingest scope; sandbox only, see [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes).
   - `--min-doc-count <count>` – minimum docs per index validation.
   - `--verbose` – enable detailed logging.
   - `--include-restricted` – retain restricted lessons (default: exclude);

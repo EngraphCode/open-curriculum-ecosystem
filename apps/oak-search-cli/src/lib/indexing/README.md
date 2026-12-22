@@ -129,30 +129,17 @@ const result = await uploadAllChunks(es, chunks, logger, 1000, {
 
 ## Configuration
 
-### CLI Flags
-
-The ingestion CLI supports retry configuration:
-
-```bash
-# Default retry behavior (bulk mode; 3 retries, 5s base delay)
-pnpm es:ingest
-
-# Custom retry configuration
-pnpm es:ingest -- --bulk-dir ./bulk-downloads --max-retries 5 --retry-delay 10000
-
-# Disable document-level retry (fail fast)
-pnpm es:ingest -- --no-retry
-```
-
 ### Configuration Options
 
-| Option                 | CLI Flag        | Default | Description                        |
-| ---------------------- | --------------- | ------- | ---------------------------------- |
-| `chunkDelayMs`         | -               | 8000    | Delay between chunks (ms)          |
-| `maxRetries`           | -               | 3       | HTTP-level retry attempts          |
-| `documentRetryEnabled` | `--no-retry`    | true    | Enable document-level retry        |
-| `documentMaxRetries`   | `--max-retries` | 4       | Document-level retry attempts      |
-| `documentRetryDelayMs` | `--retry-delay` | 5000    | Base delay for document retry (ms) |
+These are set in code. The ingestion CLI has no option for any of them.
+
+| Option                 | Default | Description                        |
+| ---------------------- | ------- | ---------------------------------- |
+| `chunkDelayMs`         | 8000    | Delay between chunks (ms)          |
+| `maxRetries`           | 3       | HTTP-level retry attempts          |
+| `documentRetryEnabled` | true    | Enable document-level retry        |
+| `documentMaxRetries`   | 4       | Document-level retry attempts      |
+| `documentRetryDelayMs` | 5000    | Base delay for document retry (ms) |
 
 ### Optimised Constants (Updated 2026-02-28)
 

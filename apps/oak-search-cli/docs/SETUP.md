@@ -59,18 +59,14 @@ pnpm test:e2e
 
 ```bash
 cd apps/oak-search-cli
-
-ELASTICSEARCH_URL=https://your-elasticsearch-url-here
-ELASTICSEARCH_API_KEY=your_elasticsearch_api_key_here
 pnpm es:setup
 ```
 
 This script:
 
-- Creates/updates the `oak-syns` synonym set
-- Applies index templates/settings (analysers, normalisers, `highlight.max_analyzed_offset`)
-- Creates all seven indices: `oak_lessons`, `oak_unit_rollup`, `oak_units`, `oak_threads`, `oak_sequences`, `oak_sequence_facets`, `oak_meta`
-- Verifies completion contexts and `semantic_text` mappings
+- Replaces the `oak-syns` synonym set, which both targets use
+- Creates any of the seven indices that are missing, with their settings and mappings: `oak_lessons`, `oak_unit_rollup`, `oak_units`, `oak_threads`, `oak_sequences`, `oak_sequence_facets`, `oak_meta`
+- Leaves the mappings of existing indices as they are
 
 ---
 
@@ -79,15 +75,14 @@ This script:
 ```bash
 cd apps/oak-search-cli
 
-# Ingest specific subject (API mode)
-pnpm es:ingest -- --api --subject maths --key-stage ks4
+# Download the bulk data that ingestion reads
+pnpm bulk:download
 
-# Ingest all subjects (API mode)
-pnpm es:ingest -- --api --all
-
-# Dry run to preview (API mode)
-pnpm es:ingest -- --api --subject maths --dry-run
+# Ingest every subject and make the result live
+pnpm es:ingest --bulk-dir ./bulk-downloads
 ```
+
+Read [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first.
 
 ---
 

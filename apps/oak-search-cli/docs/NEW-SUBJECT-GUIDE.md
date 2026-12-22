@@ -42,22 +42,19 @@ pnpm es:status
 
 ## Step 1: Ingest Data
 
-Ingest the new subject/keystage from the live Oak API:
+Ingestion reads the bulk download files. Read
+[Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first.
 
 ```bash
 cd apps/oak-search-cli
+pnpm bulk:download
 
-# Single subject/keystage (API mode)
-pnpm es:ingest -- --api --subject science --key-stage ks3
+# Try the new subject on the sandbox, without moving any alias
+SEARCH_INDEX_TARGET=sandbox pnpm exec tsx bin/oaksearch.ts admin stage --bulk-dir ./bulk-downloads --subject-filter science
 
-# Multiple keystages (API mode)
-pnpm es:ingest -- --api --subject science --key-stage ks3 --key-stage ks4
-
-# Dry run to preview (API mode)
-pnpm es:ingest -- --api --subject science --key-stage ks3 --dry-run
+# Ingest every subject, the new one included, and make the result live
+pnpm es:ingest --bulk-dir ./bulk-downloads
 ```
-
-**Duration**: 5-15 minutes depending on content volume.
 
 ---
 
@@ -313,12 +310,12 @@ Re-run ingestion with latest code:
 
 ```bash
 git pull && pnpm build
-pnpm es:ingest -- --api --subject [subject] --key-stage [keystage]
+pnpm -C apps/oak-search-cli es:ingest --bulk-dir ./bulk-downloads
 ```
 
 ### Synonyms Not Working
 
-1. Verify synonyms deployed: `pnpm es:setup`
+1. Deploy the synonyms: `pnpm exec tsx bin/oaksearch.ts admin synonyms`
 2. Check synonym set exists in ES
 3. Clear query caches (restart dev server)
 

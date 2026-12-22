@@ -4,46 +4,22 @@ Data loading, validation, and monitoring tools for the semantic search indices.
 
 ## Canonical Ingestion Process
 
-The canonical way to ingest curriculum data is via the main CLI:
+The canonical way to ingest curriculum data is via the main CLI, from
+`apps/oak-search-cli`. It reads bulk download files, builds new indexes and moves
+the live aliases to them. Read
+[Before you run a command that writes](../../README.md#before-you-run-a-command-that-writes) first.
 
 ```bash
-# Full curriculum ingestion (API mode; all 17 subjects)
-pnpm es:ingest -- --api --all --verbose
+# Full curriculum ingestion
+pnpm es:ingest --bulk-dir ./bulk-downloads --verbose
 
-# Specific subject (API mode)
-pnpm es:ingest -- --api --subject maths --verbose
-
-# Specific subject and keystage (API mode)
-pnpm es:ingest -- --api --subject maths --key-stage ks4 --verbose
-
-# Dry run (preview without indexing)
-pnpm es:ingest -- --api --all --dry-run
-
-# Incremental mode (skip existing, useful for resuming)
-pnpm es:ingest -- --api --all --incremental
+# One subject, on the sandbox, without moving any alias
+SEARCH_INDEX_TARGET=sandbox pnpm exec tsx bin/oaksearch.ts admin stage --bulk-dir ./bulk-downloads --subject-filter maths
 ```
 
-### CLI Flags
-
-| Flag                  | Description                                          |
-| --------------------- | ---------------------------------------------------- |
-| `--all`               | Ingest all 17 subjects                               |
-| `--subject <slug>`    | Ingest specific subject(s), can be repeated          |
-| `--key-stage <slug>`  | Filter by key stage (ks1, ks2, ks3, ks4)             |
-| `--index <kind>`      | Filter to specific index kind (lessons, units, etc.) |
-| `--verbose`           | Enable detailed logging                              |
-| `--dry-run`           | Preview without indexing                             |
-| `--incremental`       | Skip existing documents (default: overwrite)         |
-| `--bypass-cache`      | Skip Redis cache requirement                         |
-| `--clear-cache`       | Clear SDK response cache before ingestion            |
-| `--ignore-cached-404` | Ignore cached 404s for transcripts (re-fetch)        |
-
-### Incremental vs Force Mode
-
-- **Incremental**: Uses ES `create` action and skips existing documents.
-  Enable with `--incremental` for resumable ingestion.
-- **Overwrite (default)**: Uses ES `index` action. Overwrites existing documents.
-  Use for full re-index or schema changes.
+There is no API mode, dry run, key stage filter or incremental mode. The options
+are listed under [Flags](../../README.md#flags). `--bulk-dir` can be left out when
+`BULK_DOWNLOAD_DIR` is set.
 
 ---
 
@@ -64,9 +40,9 @@ pnpm ingest:verify --subject maths --key-stage ks4
 
 **What it validates**:
 
-- Document counts match expected values from bulk download
-- Missing lessons identified
-- Per-subject/keystage coverage analysis
+- The lessons of one subject and key stage in the bulk download, `maths` and `ks4`
+  unless given, are in the primary `oak_lessons` index
+- Missing lessons are listed
 
 **Related files**:
 
@@ -80,31 +56,27 @@ pnpm ingest:verify --subject maths --key-stage ks4
 ### Full Ingestion & Validation
 
 ```bash
-# 1. Ensure ES is running and indices are set up
+# 1. Create any missing indexes, and replace the synonym set
 pnpm es:setup
 
-# 2. Ensure Redis is running (for caching)
-pnpm redis:up
+# 2. Download the bulk data
+pnpm bulk:download
 
-# 3. Ingest all curriculum data (API mode)
-pnpm es:ingest -- --api --all --verbose
+# 3. Ingest all curriculum data
+pnpm es:ingest --bulk-dir ./bulk-downloads --verbose
 
-# 4. Validate after completion
-pnpm ingest:verify
+# 4. Check one subject and key stage (repeat for others)
+pnpm ingest:verify --subject maths --key-stage ks4
 
 # 5. Check index status
 pnpm es:status
 ```
 
-### Resumable Ingestion
+### Interrupted Ingestion
 
-If ingestion is interrupted, simply re-run the same command:
-
-```bash
-pnpm es:ingest -- --api --all --incremental --verbose
-```
-
-With `--incremental`, the CLI skips already-indexed documents, allowing resumption.
+An ingest cannot be resumed. Re-run the same command: it builds a new version from
+the start, and the aliases move only when every document is indexed. An interrupted
+`es:ingest` leaves its unfinished indexes behind; `pnpm exec tsx bin/oaksearch.ts admin list-orphans` lists them.
 
 ### Re-indexing After Schema Changes
 
@@ -114,7 +86,8 @@ pnpm es:ingest --verbose
 ```
 
 `es:ingest` does not update synonyms. If they changed, also run `pnpm build` at
-the repository root, then `pnpm exec tsx bin/oaksearch.ts admin synonyms` here.
+the repository root, then `pnpm exec tsx bin/oaksearch.ts admin synonyms` in
+`apps/oak-search-cli`.
 This changes live search at once, even with the target set to sandbox, because
 both targets share one synonym set.
 
@@ -146,7 +119,7 @@ them. Common stale-index symptoms:
 - `lesson_url` values use an older URL pattern from before the Oak URL rename.
 
 These are not code bugs when fresh documents emit the current shape; they clear
-after overwrite-mode ingestion.
+after a re-ingest.
 
 The `thread_url` field remains optional in the Elasticsearch mapping and Zod
 schema for backward compatibility with existing indexed documents. The generated
@@ -159,23 +132,19 @@ After deploying document-building or URL-generation changes, run this workflow
 from the `apps/oak-search-cli` workspace:
 
 ```bash
-# 1. Ensure Redis is running (required for SDK response caching)
-pnpm redis:status
-pnpm redis:up
-
-# 2. Re-download bulk data from the upstream API
+# 1. Re-download bulk data from the upstream API
 pnpm bulk:download
 
-# 3. Regenerate codegen artefacts from fresh bulk data
+# 2. Regenerate codegen artefacts from fresh bulk data
 pnpm bulk:codegen
 
-# 4. Re-ingest all subjects into new curriculum indexes and move the live aliases to them
+# 3. Re-ingest all subjects into new curriculum indexes and move the live aliases to them
 pnpm es:ingest --verbose
 
-# 5. Verify document counts and coverage
-pnpm ingest:verify
+# 4. Verify lesson coverage for one subject and key stage (repeat for others)
+pnpm ingest:verify --subject maths --key-stage ks4
 
-# 6. Check index health
+# 5. Check index health
 pnpm es:status
 ```
 
@@ -184,7 +153,8 @@ If synonyms changed, also update them as in
 
 Validation checklist after re-ingest:
 
-1. Run `pnpm ingest:verify` and confirm all subjects report expected counts.
+1. Run `pnpm ingest:verify` for each subject and key stage you need to check, and
+   confirm no lessons are missing.
 2. Run `pnpm es:status` and confirm indices are green with expected document
    counts.
 3. Spot-check search results for `thread_url`; the field should be absent from
@@ -196,35 +166,29 @@ Validation checklist after re-ingest:
 
 When `thread_url` is made optional in thread index documents, existing
 `oak_threads` records may still contain old values from previous ingestions.
-Re-index threads to refresh documents without stale `thread_url` values:
+A full ingest builds new indexes without them:
 
 ```bash
-# Re-index only threads (bulk ingestion mode)
-pnpm es:ingest -- --index threads --verbose
+pnpm es:ingest --bulk-dir ./bulk-downloads --verbose
 ```
 
 Notes:
 
 - Requires bulk download files in `./bulk-downloads` (run `pnpm bulk:download` first).
-- Existing thread documents keep old `thread_url` values until they are re-indexed.
-- Do not add `--incremental`; overwrite mode (default) is required for cleanup.
+- Threads cannot be re-indexed on their own.
 - This is safe because `thread_url` is optional in the schema.
-- Re-indexing threads rewrites documents from current source data. Thread builders
-  never emit `thread_url`, so stale values are removed on overwrite.
+- Thread builders never emit `thread_url`, so the new indexes hold no stale values.
 
 ### Refreshing Transcripts
 
-Many lessons legitimately have no transcript (art, PE, etc.). These 404 responses
-are cached to avoid repeated API calls. To re-check for newly added transcripts:
+Many lessons legitimately have no transcript (art, PE, etc.). Ingestion reads
+transcripts from the bulk download files, so to pick up newly added ones, download
+the files again and re-ingest:
 
 ```bash
-# Re-fetch transcripts that were previously 404 (API mode)
-pnpm es:ingest -- --api --all --ignore-cached-404 --verbose
+pnpm bulk:download
+pnpm es:ingest --bulk-dir ./bulk-downloads --verbose
 ```
-
-**Note**: This does NOT clear the entire cache, only bypasses cached 404s for
-transcript endpoints. See [ADR-066](../../../../docs/architecture/architectural-decisions/066-sdk-response-caching.md)
-for details on negative caching.
 
 ---
 
