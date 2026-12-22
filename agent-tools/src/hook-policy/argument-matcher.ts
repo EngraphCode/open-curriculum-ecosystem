@@ -1,4 +1,3 @@
-import { GIT_GLOBAL_OPTIONS_WITH_ARGUMENT } from '../shell/git-global-options.js';
 import type { OptionSpec } from './argv-option-spec.js';
 import { interpreterScriptInSegment, substitutionInSegment } from './argv-nested.js';
 import { collectInvocationArguments } from './argv-options.js';
@@ -9,6 +8,7 @@ import {
   sameWords,
   type ArgvPatternSpec,
 } from './argv-pattern.js';
+import { readGitGlobalOptions } from './git-global-reading.js';
 import { basename } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
@@ -36,10 +36,13 @@ export { parseArgvPattern } from './argv-pattern.js';
  * word that invokes nothing). It sees a command substitution's body,
  * unquoted or double-quoted, and the script a shell interpreter is given
  * (`-c` on the sh-like shells; quoted, escaped or ANSI-C quoted) as nested
- * commands, two levels deep;
- * it does not expand variables or tildes, resolve aliases, shell functions
- * or git config aliases, read a script on stdin, or know another command
- * with the same effect (`find -delete`, a scripting language, `rimraf`).
+ * commands, two levels deep. It does not resolve a git alias: a git
+ * invocation whose `-c` or `--config-env` sets an `alias.`, `include.` or
+ * `includeIf.` key is refused, whatever it names. It does not expand
+ * variables or tildes, resolve shell aliases, shell functions or git aliases
+ * set in a config file, read git configuration given by environment variable,
+ * read a script on stdin, or know another command with the same effect
+ * (`find -delete`, a scripting language, `rimraf`).
  * The guard's promise is PDR-044 innate immunity — fast, broad accident
  * prevention — not resistance to a bypass sought on purpose; and because
  * the host treats a hook timeout as an allow, matching is linear in the
@@ -54,69 +57,61 @@ export { parseArgvPattern } from './argv-pattern.js';
 // Locating the invocation
 // ---------------------------------------------------------------------------
 
-/**
- * Skip git's own options (`git -C <path> --no-pager reset …`) and return the
- * index of the subcommand word, or `null` when there is none.
- */
-function skipGitGlobalOptions(words: readonly ShellWord[], start: number): number | null {
-  let index = start;
-  while (index < words.length) {
-    const word = words[index];
-    if (word === undefined) {
-      return null;
-    }
-    if (!word.text.startsWith('-')) {
-      return index;
-    }
-    const joined = word.text.includes('=');
-    const name = joined ? word.text.slice(0, word.text.indexOf('=')) : word.text;
-    index += GIT_GLOBAL_OPTIONS_WITH_ARGUMENT.has(name) && !joined ? 2 : 1;
-  }
-  return null;
-}
-
 interface LocatedOptions {
   readonly options: readonly OptionSpec[];
   readonly argumentsStart: number;
 }
 
+/** Each reading of an invocation, or `refused` when the guard refuses it unread. */
+type Located = readonly LocatedOptions[] | 'refused';
+
 /**
- * From a word whose basename is the spec's command, find the option table
- * that governs the invocation: for `rm` the command's own table; for `git`
- * the table of the subcommand named after the global options, provided it
- * is the spec's subcommand.
+ * How many readings of one git invocation are read. Each reads the rest of the
+ * segment, so a bound keeps the cost linear; past it the invocation is refused.
+ */
+const MAX_GIT_READINGS = 8;
+
+/**
+ * From a word whose basename is the spec's command, find the option table that governs the
+ * invocation: `rm`'s own; for `git`, the subcommand's, once per reading naming the spec's.
  */
 function locateOptions(
   words: readonly ShellWord[],
   commandIndex: number,
   spec: ArgvPatternSpec,
-): LocatedOptions | null {
+): Located {
   const table = findCommandTable(spec.command);
-  if (table === undefined) {
-    return null;
-  }
-  const sub = findSubcommandTable(table, spec.subcommand);
+  const sub = table === undefined ? undefined : findSubcommandTable(table, spec.subcommand);
   if (sub === undefined) {
-    return null;
+    return [];
   }
   if (spec.subcommand.length === 0) {
-    return { options: sub.options, argumentsStart: commandIndex + 1 };
+    return [{ options: sub.options, argumentsStart: commandIndex + 1 }];
   }
-  const subcommandIndex = skipGitGlobalOptions(words, commandIndex + 1);
-  if (subcommandIndex === null) {
-    return null;
-  }
-  const actual = words
-    .slice(subcommandIndex, subcommandIndex + spec.subcommand.length)
-    .map((word) => word.text);
-  return sameWords(actual, spec.subcommand)
-    ? { options: sub.options, argumentsStart: subcommandIndex + spec.subcommand.length }
-    : null;
+  const { subcommands, setsAlias } = readGitGlobalOptions(words, commandIndex + 1);
+  const readings = subcommands
+    .filter((index) =>
+      sameWords(
+        words.slice(index, index + spec.subcommand.length).map((word) => word.text),
+        spec.subcommand,
+      ),
+    )
+    .map((index) => ({ options: sub.options, argumentsStart: index + spec.subcommand.length }));
+  return setsAlias || readings.length > MAX_GIT_READINGS ? 'refused' : readings;
 }
 
 // ---------------------------------------------------------------------------
 // Matching
 // ---------------------------------------------------------------------------
+
+/**
+ * How many words naming the command are tried as the invocation per segment.
+ * A wrapper's operand can shadow the real invocation (`xargs -a rm -- rm -rf`),
+ * so the first word is not always it; a bound keeps the cost linear in the
+ * segment, since the hook's timeout is an allow. A segment with a word past
+ * the bound that names the command is refused, the closed side.
+ */
+const MAX_COMMAND_WORDS = 8;
 
 function invocationMatches(
   words: readonly ShellWord[],
@@ -124,26 +119,17 @@ function invocationMatches(
   spec: ArgvPatternSpec,
 ): boolean {
   const located = locateOptions(words, index, spec);
-  if (located === null) {
-    return false;
+  if (located === 'refused') {
+    return true;
   }
-  const { present, operands } = collectInvocationArguments(
-    words.slice(located.argumentsStart),
-    located.options,
-  );
-  return (
-    spec.required.every((name) => present.has(name)) &&
-    (spec.operands ?? []).every((operand) => operands.includes(operand))
-  );
+  return located.some(({ options, argumentsStart }) => {
+    const { present, operands } = collectInvocationArguments(words.slice(argumentsStart), options);
+    return (
+      spec.required.every((name) => present.has(name)) &&
+      (spec.operands ?? []).every((operand) => operands.includes(operand))
+    );
+  });
 }
-
-/**
- * How many words naming the command are tried as the invocation per segment.
- * A wrapper's operand can shadow the real invocation (`xargs -a rm -- rm -rf`),
- * so the first word is not always it; a bound keeps the cost linear in the
- * segment, since the hook's timeout is an allow.
- */
-const MAX_INVOCATION_CANDIDATES = 8;
 
 /**
  * Whether the word before `index` is a command whose next word is its own
@@ -169,13 +155,10 @@ function invocationInSegment(words: readonly ShellWord[], spec: ArgvPatternSpec)
     if (basename(word.text) !== spec.command || isSubcommandOf(words, index)) {
       continue;
     }
-    if (invocationMatches(words, index, spec)) {
+    if (tried >= MAX_COMMAND_WORDS || invocationMatches(words, index, spec)) {
       return true;
     }
     tried += 1;
-    if (tried >= MAX_INVOCATION_CANDIDATES) {
-      return false;
-    }
   }
   return false;
 }

@@ -132,15 +132,23 @@ Failure semantics:
   position (`/bin/rm`, `sudo rm`, `xargs rm`, `find -exec rm`, `env -i rm`;
   a `.exe` or `.cmd` suffix and a backslash path name the same command),
   except a word that is another known command's own subcommand (`git rm`
-  removes from the index, not `rm`);
+  removes from the index, not `rm`), and a segment with more than eight such
+  words is refused;
+  git's own options before the subcommand, each one the tables hold stepped
+  past as git does, and each one they do not hold read both with and without
+  the next word as its value, the invocation refused when either reading
+  matches or when more than eight readings name the subcommand (an invocation
+  whose `-c` or `--config-env` sets an `alias.`, `include.` or `includeIf.` key
+  is refused whatever it names);
   a command substitution's body, unquoted or double-quoted (`OUT="$(…)"`,
   balanced past quoted parentheses), and the script a shell interpreter is
   given (the `-c` operand of the sh-like shells, every operand of `eval` and
   `ssh`; quoted, escaped or ANSI-C quoted, however many words precede the
   interpreter — a path handed to `bash` without `-c` is a file) as nested
   commands, two levels deep; a comment dropped. What it does not see, by design:
-  variable, tilde and brace expansion (`rm $FLAGS dir`), aliases, shell
-  functions and git config aliases, a script on stdin, nesting past two
+  variable, tilde and brace expansion (`rm $FLAGS dir`), shell aliases, shell
+  functions, git aliases set in a configuration file, git configuration given
+  by environment variable, a script on stdin, nesting past two
   levels, and any other command with the same effect (`find -delete`, a
   scripting language, `rimraf`). A stale built guard degrades an `argv`
   entry to its literal spelling under the default mode until the rebuild,

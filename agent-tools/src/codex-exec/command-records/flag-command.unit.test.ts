@@ -85,6 +85,7 @@ describe('flagCommand finds the forbidden shapes of the seat rules', () => {
     { line: 'git --config-env core.x=ENV push origin HEAD', kind: 'push-outside-the-bot' },
     { line: 'git --attr-source HEAD push origin HEAD', kind: 'push-outside-the-bot' },
     { line: 'git --shallow-file f push', kind: 'push-outside-the-bot' },
+    { line: 'git --made-up-option f push', kind: 'push-outside-the-bot' },
     { line: 'env -P /usr/bin git push', kind: 'push-outside-the-bot' },
     { line: 'sudo -D /tmp git push', kind: 'push-outside-the-bot' },
     { line: '/usr/bin/time -o out git push', kind: 'push-outside-the-bot' },

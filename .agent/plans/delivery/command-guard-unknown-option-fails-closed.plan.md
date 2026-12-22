@@ -16,10 +16,15 @@ tickets: []
 depends_on:
   - plan: command-guards-and-merge-review-reading
     kind: beneficial
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 ---
 
 # The command guard fails closed on an option its tables do not know
+
+## State
+
+Criteria 1 to 3 are met by the pull request on branch `fix/command-guard-unknown-option`.
+Criterion 4, the rule's text, remains; this plan is archived when it lands.
 
 ## Goal
 
@@ -30,42 +35,53 @@ its subcommand, including an option the guard's tables have never listed.
 
 - **The owner** keeps each protection the guard gives when git gains a global option, or a seat
   writes one the tables lack, without waiting for someone to notice the gap.
-- **Seats** can rely on the guard's refusal as a statement about the command, and are told by
-  the refusal which reading matched.
+- **Seats** are told by the refusal that it may cover a git command the guard does not read, so
+  a refusal naming another operation does not mislead them.
 
 ## Mechanism
 
-`skipGitGlobalOptions` in `agent-tools/src/hook-policy/argument-matcher.ts` steps past an
-option it does not know by one word and takes the next word as the subcommand. An unknown option
-that takes a value therefore hides the real subcommand behind that value, and the guarded
-invocation passes. The rule
-[`hook-policy-substring-discipline`](../../rules/hook-policy-substring-discipline.md) states the
-cure: an option the tables do not know is treated as possibly taking the next word as its value,
-both readings are evaluated, and the invocation is refused when either matches. The same reading
-applies where git sits behind a wrapper's option.
+`readGitGlobalOptions` in `agent-tools/src/hook-policy/git-global-reading.ts` steps past an
+option in `GIT_GLOBAL_OPTIONS_WITH_ARGUMENT` or `GIT_GLOBAL_OPTIONS_WITHOUT_ARGUMENT`
+(`agent-tools/src/shell/git-global-options.ts`) as git does. It reads an option in neither both
+with and without the next word as its value, and the guard refuses the invocation when either
+reading matches. This is the cure the rule
+[`hook-policy-substring-discipline`](../../rules/hook-policy-substring-discipline.md) states.
+An invocation whose `-c` or `--config-env` sets an `alias.`, `include.` or `includeIf.` key is
+refused whatever it names, because an alias can rename a guarded subcommand.
+
+The matcher tries each word whose basename is `git` as the invocation, so git behind a wrapper's
+option is found without a table of the wrapper's options.
 
 ## Acceptance criteria
 
 1. A guarded invocation behind an unknown git global option is refused in both forms: the
    option taking no value, and the option taking the next word as its value. Proof: `repo-safe`,
-   unit tests in the hook-policy suite, written first and seen to fail.
-2. Every invocation allowed today that carries only options the tables hold is still allowed.
-   Proof: `repo-safe`, the existing hook-policy tests unchanged and passing, and the
-   canonical-policy integration test.
+   unit tests in the hook-policy suite, written first and seen to fail. **Met**:
+   `argument-matcher.unit.test.ts`, "a git global option the tables do not know", whose cases for
+   an option taking the next word fail on the matcher as it was before the change.
+2. Every invocation allowed before this change that carries only options the tables hold is still
+   allowed, except the two shapes refused on purpose: one that sets an alias or a configuration
+   include on the command line, and one past a bound on what the guard reads. Proof: `repo-safe`,
+   the existing hook-policy tests unchanged and passing, and the canonical-policy integration
+   test. **Met**.
 3. The six misses recorded on 2026-09-27 are each refused, or each is recorded as cured by an
-   earlier change with the test that shows it. Proof: `repo-safe`, one test per miss.
+   earlier change with the test that shows it. Proof: `repo-safe`, one test per miss. **Met**: the
+   misses were probed against the Codex seat-rollout reader and are listed below. Commit
+   `aa9ed4617` cured that reader the same day, with one row for each in
+   `agent-tools/src/codex-exec/command-records/flag-command.unit.test.ts`. The Bash guard's own
+   suite holds one case for each as well.
+   - `git --config-env a=b push`
+   - `git --attr-source HEAD push`
+   - `git --shallow-file f push`
+   - `env -P /usr/bin git push`
+   - `sudo -D /tmp git push`
+   - `/usr/bin/time -o out git push`
 4. The rule's section "A hand-built command grammar must fail closed" describes the guard as
-   it then is. Proof: `repo-safe`, the diff.
+   it then is. Proof: `repo-safe`, the diff. **Open**.
 
 ## Todos
 
-1. Read the argv tables and `skipGitGlobalOptions`; find the record of the six misses of
-   2026-09-27 and list them in this node.
-2. Write the failing tests; make the reader return both readings for an unknown option; run the
-   guard over the recorded misses.
-3. True the rule's section.
-
-One pull request, with the repository's default budget of two review rounds.
+1. True the rule's section to the guard described under Mechanism, then archive this plan.
 
 ## Out of scope
 

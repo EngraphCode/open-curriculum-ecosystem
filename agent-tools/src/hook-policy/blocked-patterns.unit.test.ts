@@ -387,6 +387,16 @@ describe('buildPreToolUseDenyResponse', () => {
     expect(reason).toContain('Citation: .agent/rules/never-use-git-to-remove-work.md');
   });
 
+  it('says an entry matched on arguments also refuses a git command the guard does not read', () => {
+    const entry = { pattern: 'git push --force', concept: 'history-destruction' };
+    const note = 'sets an alias or a configuration include';
+    const byArguments = buildPreToolUseDenyResponse({ ...entry, match: 'invocation' });
+    const byTokens = buildPreToolUseDenyResponse(entry);
+
+    expect(byArguments.hookSpecificOutput.permissionDecisionReason).toContain(note);
+    expect(byTokens.hookSpecificOutput.permissionDecisionReason).not.toContain(note);
+  });
+
   it('falls back to a default reappraisal when a concept entry omits its own', () => {
     const reason = buildPreToolUseDenyResponse({
       pattern: 'git clean -fd',
