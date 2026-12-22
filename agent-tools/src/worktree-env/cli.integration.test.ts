@@ -4,6 +4,8 @@
  * file it could copy holds {@link SECRET}, so a line of output that carried
  * any of a file's text would show it.
  */
+import { join } from 'node:path';
+
 import { describe, expect, it } from 'vitest';
 
 import { runWorktreeEnvCli, type WorktreeEnvCliInput } from './cli.js';
@@ -74,18 +76,16 @@ function leakyFailure(): never {
   throw new Error(`could not handle ${SECRET}`);
 }
 
-const ALL_SOURCES = [ROOT_FILE, SEARCH_FILE, MCP_FILE, HUB_FILE].map(
-  (file) => `${PRIMARY}/${file}`,
-);
+const ALL_SOURCES = [ROOT_FILE, SEARCH_FILE, MCP_FILE, HUB_FILE].map((file) => join(PRIMARY, file));
 
-const ALL_TARGETS = [ROOT_FILE, SEARCH_FILE, MCP_FILE, HUB_FILE].map(
-  (file) => `${WORKTREE}/${file}`,
+const ALL_TARGETS = [ROOT_FILE, SEARCH_FILE, MCP_FILE, HUB_FILE].map((file) =>
+  join(WORKTREE, file),
 );
 const NONE_COMPARED = `kept (not compared) ${ROOT_FILE}\nkept (not compared) ${SEARCH_FILE}\nkept (not compared) ${MCP_FILE}\nkept (not compared) ${HUB_FILE}\n`;
 
 describe('worktree-env copies', () => {
   it('copies each listed file the primary has, private to its owner, and names the rest absent', () => {
-    const { held, files } = diskOf([`${PRIMARY}/${ROOT_FILE}`, `${PRIMARY}/${SEARCH_FILE}`]);
+    const { held, files } = diskOf([join(PRIMARY, ROOT_FILE), join(PRIMARY, SEARCH_FILE)]);
 
     const result = runWorktreeEnvCli(inputOver(files));
 
@@ -94,17 +94,20 @@ describe('worktree-env copies', () => {
       stdout: `copied ${ROOT_FILE}\ncopied ${SEARCH_FILE}\nabsent ${MCP_FILE}\nabsent ${HUB_FILE}\n`,
       stderr: '',
     });
-    expect(held.get(`${WORKTREE}/${ROOT_FILE}`)).toEqual({ text: SECRET, mode: 0o600 });
-    expect(held.get(`${WORKTREE}/${SEARCH_FILE}`)).toEqual({ text: SECRET, mode: 0o600 });
+    expect(held.get(join(WORKTREE, ROOT_FILE))).toEqual({ text: SECRET, mode: 0o600 });
+    expect(held.get(join(WORKTREE, SEARCH_FILE))).toEqual({ text: SECRET, mode: 0o600 });
     expect(held.size).toBe(4);
   });
 
   it('copies nothing outside its list', () => {
-    const { held, files } = diskOf([`${PRIMARY}/.env`, `${PRIMARY}/apps/other/.env.local`]);
+    const { held, files } = diskOf([join(PRIMARY, '.env'), join(PRIMARY, 'apps/other/.env.local')]);
 
     runWorktreeEnvCli(inputOver(files));
 
-    expect([...held.keys()]).toEqual([`${PRIMARY}/.env`, `${PRIMARY}/apps/other/.env.local`]);
+    expect([...held.keys()]).toEqual([
+      join(PRIMARY, '.env'),
+      join(PRIMARY, 'apps/other/.env.local'),
+    ]);
   });
 
   it('fills the worktree it is run in when run from a folder below its root', () => {
@@ -113,7 +116,7 @@ describe('worktree-env copies', () => {
     const result = runWorktreeEnvCli(inputOver(files, { cwd: `${WORKTREE}/apps/oak-search-cli` }));
 
     expect(result.exitCode).toBe(0);
-    expect(held.has(`${WORKTREE}/${ROOT_FILE}`)).toBe(true);
+    expect(held.has(join(WORKTREE, ROOT_FILE))).toBe(true);
   });
 });
 
@@ -123,7 +126,7 @@ describe('worktree-env leaves what is there', () => {
     ['differs', `${SECRET}-changed`],
   ])('keeps an existing file as it stands and says no more than: %s', (word, text) => {
     const { held, files } = diskOf(ALL_SOURCES);
-    held.set(`${WORKTREE}/${ROOT_FILE}`, { text, mode: 0o640 });
+    held.set(join(WORKTREE, ROOT_FILE), { text, mode: 0o640 });
 
     const result = runWorktreeEnvCli(inputOver(files));
 
@@ -132,7 +135,7 @@ describe('worktree-env leaves what is there', () => {
       stdout: `kept (${word}) ${ROOT_FILE}\ncopied ${SEARCH_FILE}\ncopied ${MCP_FILE}\ncopied ${HUB_FILE}\n`,
       stderr: '',
     });
-    expect(held.get(`${WORKTREE}/${ROOT_FILE}`)).toEqual({ text, mode: 0o640 });
+    expect(held.get(join(WORKTREE, ROOT_FILE))).toEqual({ text, mode: 0o640 });
   });
 
   it('keeps a file that appears between the look and the create', () => {
@@ -151,7 +154,7 @@ describe('worktree-env leaves what is there', () => {
 
     expect(result.exitCode).toBe(0);
     expect(result.stdout).toContain(`kept (differs) ${ROOT_FILE}\n`);
-    expect(held.get(`${WORKTREE}/${ROOT_FILE}`)).toEqual(appearing);
+    expect(held.get(join(WORKTREE, ROOT_FILE))).toEqual(appearing);
   });
 
   it('keeps a link without comparing what it leads to', () => {
