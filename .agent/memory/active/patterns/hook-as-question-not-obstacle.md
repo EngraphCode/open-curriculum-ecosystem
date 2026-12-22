@@ -24,10 +24,9 @@ A hook fires. Three response shapes are available:
 
 1. **Understand and address**: read the hook's actual output, identify
    what it is flagging, fix the underlying issue.
-2. **Understand and dismiss with rationale**: hook fired on a known
-   pre-existing condition or false positive; record why bypass is safe
-   and what makes this specific instance different from the rule's
-   target.
+2. **Understand and correct the hook**: the hook is wrong for this
+   case; fix the hook or its configuration so that it still fires on
+   real violations.
 3. **Understand and stop**: hook is flagging that the working tree is
    in a state I should not be committing on top of. Audit before
    continuing.
@@ -57,9 +56,9 @@ signal is "the working tree is not shippable from multiple
 dimensions independent of my changes." That signal cannot fire if
 each hook is treated as an isolated ratchet.
 
-`--no-verify` authorisation requests should arise from completed
-understanding (I know exactly what is being bypassed and why it is
-safe) — never from accumulated friction.
+A failure that cannot be fixed now is surfaced to the owner with the
+reason, the hook output and the tree state, and the commit attempt
+stops. Only the owner initiates a bypass; an agent never asks for one.
 
 ## Resolution
 
@@ -71,8 +70,8 @@ When a hook fails:
 3. If three hooks fire in sequence on a single commit attempt, treat
    the composite as a stop signal. Audit working-tree state before
    continuing.
-4. `--no-verify` authorisation requests arise from completed
-   understanding, never from accumulated friction.
+4. If the cause cannot be fixed now, surface it to the owner and stop
+   the commit attempt.
 
 ## Evidence
 

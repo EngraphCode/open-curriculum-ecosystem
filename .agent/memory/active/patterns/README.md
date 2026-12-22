@@ -108,7 +108,7 @@ A pattern is admitted only when **all four criteria** are met:
 | Criterion | Meaning |
 |---|---|
 | **Broadly applicable** | Not domain-specific; applies across codebases |
-| **Proven by implementation** | Backed by real shipped code, not theoretical. *Amended 2026-09-02 (routed off PR #915's review at owner word):* for patterns whose subject is a decision or a working practice rather than code, the implementation is an executed decision or sitting with a recorded outcome — the existing precedents (Different-Lens Reviewer Divergence cites a session; Start One More Implementer When Team Capacity Is Short by One cites a single instance, and remains provisional) stand as admitted — and, for admissions from this date on, `proven_in` names the sitting or decision, its date, and who ruled it. |
+| **Proven by implementation** | Backed by real shipped code, not theoretical. *Amended 2026-09-02 (routed off PR #915's review at owner word):* for patterns whose subject is a decision or a working practice rather than code, the implementation is an executed decision or sitting with a recorded outcome — the existing precedents (Different-Lens Reviewer Divergence cites a session; Coordinator as Slice Runner cites a single instance, and remains provisional) stand as admitted — and, for admissions from this date on, `proven_in` names the sitting or decision, its date, and who ruled it. |
 | **Prevents a recurring mistake** | Addresses a problem likely to recur. "Occurred more than once" is the default heuristic, **not a gate**: per [PDR-100](../../../practice-core/decision-records/PDR-100-decision-debt-as-a-first-class-pillar.md) a single-instance lesson graduates when the lenses (long-term architectural excellence / strict-everywhere / improve-DX) give a clear answer — provenance and adaptation are the safety net, not a second instance. |
 | **Stable** | Not expected to change soon |
 
@@ -462,8 +462,8 @@ drift. After adding or changing a pattern file, regenerate with
 
 ### Coordination (2)
 
+- **Coordinator as Slice Runner When Team Capacity Is Short by One** *(general)* -- Use this when: Never as guidance: superseded on 2026-12-22 by `.agent/sub-agents/roles.md`. → [coordinator-as-slice-runner-short-by-one.md](coordinator-as-slice-runner-short-by-one.md)
 - **Routing Broadcast Needs Paired Claim Action** *(general)* → [routing-broadcast-needs-paired-claim-action.md](routing-broadcast-needs-paired-claim-action.md)
-- **Start One More Implementer When Team Capacity Is Short by One** *(general)* → [coordinator-as-slice-runner-short-by-one.md](coordinator-as-slice-runner-short-by-one.md)
 
 ### Coordination Architecture (1)
 
