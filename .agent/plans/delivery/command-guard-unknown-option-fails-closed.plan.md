@@ -35,8 +35,8 @@ its subcommand, including an option the guard's tables have never listed.
 
 - **The owner** keeps each protection the guard gives when git gains a global option, or a seat
   writes one the tables lack, without waiting for someone to notice the gap.
-- **Seats** can rely on the guard's refusal as a statement about the command, and are told by
-  the refusal which reading matched.
+- **Seats** are told by the refusal that it may cover a git command the guard does not read, so
+  a refusal naming another operation does not mislead them.
 
 ## Mechanism
 
