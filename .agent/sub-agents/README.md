@@ -114,7 +114,7 @@ triggers and paths), carry the invocation policy:
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of
-  `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
+  `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator --allowedTools Grep`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, a limit held in prose, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
