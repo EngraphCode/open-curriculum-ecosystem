@@ -10,7 +10,7 @@ Practice for each lesson before it was kept. Times are UTC, from the session's t
 The session took over a plan for placing lessons, finished the extraction that the plan depended on,
 removed a dangerous command from the search tool, settled who edits what, and handed the role on after
 outside agents had tested the handover. The day's results are in its pull requests; its observations
-are in the field notes of the same date.
+are in the field notes of the same date, on the coordination branch until it is folded.
 
 ## Why it went wrong where it did
 
@@ -30,9 +30,9 @@ So no further general rule is proposed. Each lesson below goes to the text open 
 ## What would have gone right
 
 The same day holds the comparison. Where the look was built into the work, it caught the fault before
-the owner did: agents that had not written the handover pages found four wrong answers and about twenty
-untrue live texts in them, and a finish test that read the files, not the agents' own counts, found a
-source read only once. Where it rested on the Coordinator remembering, the owner was the check.
+the owner did. An agent answering questions from the handover pages got four answers wrong. A second
+agent, searching for live texts that the day's rulings had made untrue, found about twenty. A finish
+test that read the files, not the agents' own counts, found a source read only once. Where it rested on the Coordinator remembering, the owner was the check.
 
 ## What went well
 
@@ -44,7 +44,7 @@ request, with no change to a live service.
 
 | Lesson | Its evidence | Its home | It is wrong if |
 | --- | --- | --- | --- |
-| A reviewer's remedy is set against the owner's agreed order before it is adopted | A review advised one piece "end to end, first"; the planner was told so at 17:28:55, and a later re-read passed it. The owner had already agreed that extraction finishes before placing | the coordinator template, §Checks | a mended plan reaches the owner again out of his agreed order |
+| A mend made after a review is new design: the remedy is set against the owner's agreed order before it is adopted, and a `goal` reader, given that order, re-reads the mended plan | A review advised one piece "end to end, first"; the planner was told so at 17:28:55, and a later re-read passed it. The owner, at 18:21:58: "As we already agreed extracting into a safe file is a separate stage from placing them" | the coordinator template, §Checks | a mended plan reaches the owner again out of his agreed order |
 | What the owner must decide or do is a question card | He never saw steps given in a message (22:43:17). The rule existed, and nothing in the Coordinator's texts pointed to it | the coordinator template, §The Role: a pointer | a Coordinator again repeats a question in prose |
 | Each listed source says whether it can vanish, and when | A tool was found, by chance, to delete its old session files after 30 days, the first of them the next morning | `graduate`, `finish-extraction.md` | the note is filled in and never changes the order of reading |
 | A price rests on a counted inventory | A price from a measured unit and a partial list nearly doubled once the list was made (18:22:34, 18:45:12) | already said by the rule `fleet-design-review-before-expensive-fleets` ("Estimate after scripting, never before"): recorded here as an instance, no text changed | inventories cost more than the errors they prevent |

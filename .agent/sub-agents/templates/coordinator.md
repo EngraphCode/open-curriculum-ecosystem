@@ -199,6 +199,10 @@ call. Your own are the Director's (§Director, **Checks**) and the integral chec
 `implementer` carries them to their record. A review's exit runs before the merge it guards: pass,
 or one mend and one re-read, then the merge.
 
+**A mend made after a review is new design.** Set the reviewer's remedy against the owner's agreed
+order before you adopt it. The re-read of a mended plan is a `goal` reader's, given that order in his
+own words, and asks whether the plan still follows it.
+
 ## Platforms
 
 Claude Code runs an agent as the main session with

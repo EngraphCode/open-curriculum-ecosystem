@@ -88,11 +88,10 @@ acknowledgement. Where one seat cannot be messaged, both moments are broadcast. 
 successor who is not yet live, such as a pending handoff's announcement or a forced retirement's, is
 always broadcast, so that there is something to find (PDR-064, the 2026-12-22 amendment).
 
-**The successor is started last.** A session keeps the agent definition it started with, its tool
-list included, and on Claude Code a resumed session keeps it too (tested on 2.1.356). So finish the
-reviews of the handover, merge what they change, bring the primary checkout up to date and build it,
-and only then have the successor started. A cold start by a session that will not take the role is a
-good review of the start pages before that.
+**The successor is started last.** On Claude Code a resumed session keeps the agent definition it
+started with (tested on 2.1.356). So finish the reviews of the handover, merge what they change,
+bring the primary checkout up to date and build it, and only then have the successor started. A cold
+start by a session that will not take the role is a good review of the start pages before that.
 
 **Moment 1 — Pre-positioning (information transfer only).** The
 outgoing coordinator broadcasts a `narrative` event with the
