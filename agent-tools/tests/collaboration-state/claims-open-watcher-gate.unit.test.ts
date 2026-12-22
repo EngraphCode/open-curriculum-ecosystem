@@ -9,7 +9,9 @@
  * - another live agent present + an absent/aged watcher throws (the founding
  *   failure: a blind claim into a populated registry);
  * - a same-routing-key (own duplicate) claim does NOT count as "other";
- * - an active commit-queue entry from another agent DOES count as "other".
+ * - an active commit-queue entry from another agent DOES count as "other";
+ * - a `--direct-messaging` declaration passes with another live agent present,
+ *   and the refusal without it names the flag.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -18,6 +20,8 @@ import {
   assertNotBlindWithOtherAgents,
   resolveWatcherVerdict,
 } from '../../src/collaboration-state/claims-open-watcher-gate';
+import { resolveOpenClaimWatcherGate } from '../../src/collaboration-state/cli-claim-open-gate';
+import { parseOptions } from '../../src/collaboration-state/cli-options';
 import {
   type CollaborationAgentId,
   type CollaborationClaim,
@@ -190,5 +194,31 @@ describe('claims-open watcher gate (resolve + assert)', () => {
     await expect(
       run({ registry: registry({ queue: [queueEntry] }), io: io('missing') }),
     ).rejects.toThrow(/blind to comms/);
+  });
+
+  it('passes on a --direct-messaging declaration when another agent is live', async () => {
+    // An empty runtime: the declaration settles the verdict before any IO.
+    const watcherVerdict = await resolveOpenClaimWatcherGate({
+      options: parseOptions(['claims', 'open', '--direct-messaging']),
+      identity: self,
+      runtime: {},
+    });
+    const { registry: claims, commitQueue } = registry({ claims: [claimOf(other, 'c-other')] });
+
+    expect(() => {
+      assertNotBlindWithOtherAgents({
+        registry: claims,
+        commitQueue,
+        nowIso,
+        selfIdentity: self,
+        watcherVerdict,
+      });
+    }).not.toThrow();
+  });
+
+  it('names the --direct-messaging declaration in the refusal', async () => {
+    await expect(
+      run({ registry: registry({ claims: [claimOf(other, 'c-other')] }), io: io('missing') }),
+    ).rejects.toThrow(/--direct-messaging/);
   });
 });
