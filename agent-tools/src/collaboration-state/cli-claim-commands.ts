@@ -4,7 +4,11 @@ import { unwrapOrThrow } from '@oaknational/result';
 
 import { archiveStaleClaims } from './claims.js';
 import { areaFromOptions } from './cli-claim-areas.js';
-import { resolveOpenClaimWatcherGate, runLockedClaimOpen } from './cli-claim-open-gate.js';
+import {
+  declaresDirectMessaging,
+  resolveOpenClaimWatcherGate,
+  runLockedClaimOpen,
+} from './cli-claim-open-gate.js';
 import { fail } from './cli-fail.js';
 import { resolveIdentity } from './cli-identity.js';
 import { optional, required, valueOrDefault, type Options } from './cli-options.js';
@@ -53,6 +57,7 @@ export function createClaimFromOptions(
   options: Options,
   identity: CollaborationAgentId,
 ): CollaborationClaim {
+  const notes = claimNotesFromOptions(options);
   return {
     claim_id: valueOrDefault(options, 'claim-id', randomUUID()),
     agent_id: identity,
@@ -63,8 +68,25 @@ export function createClaimFromOptions(
     sidebar_open: false,
     ...(optional(options, 'role') === undefined ? {} : { role: required(options, 'role') }),
     intent: required(options, 'intent'),
-    ...(optional(options, 'notes') === undefined ? {} : { notes: required(options, 'notes') }),
+    ...(notes === undefined ? {} : { notes }),
   };
+}
+
+/**
+ * The claim's notes: the opener's `--notes` text, then its direct-messaging
+ * declaration when it makes one. The declaration goes in this existing field,
+ * and not one of its own, because the registry is shared by checkouts at
+ * different commits and each validates every write against its own schema: a
+ * new field would make an older checkout refuse to write the whole registry.
+ */
+function claimNotesFromOptions(options: Options): string | undefined {
+  const notes = optional(options, 'notes');
+  if (!declaresDirectMessaging(options)) {
+    return notes;
+  }
+  const declaration =
+    'Opened with --direct-messaging: the opener can message every live session directly.';
+  return notes === undefined ? declaration : `${notes} ${declaration}`;
 }
 
 export function formatOpenClaimResult(claim: CollaborationClaim): string {

@@ -362,7 +362,10 @@ PRACTICE_AGENT_IDENTITY_OVERRIDE="Frolicking Toast" pnpm agent-tools agent-ident
 - `claims open|heartbeat|close|archive-stale` — mutate active and closed
   claim state through the JSON transaction helper. `claims open` prints the
   generated or supplied `claim_id` as JSON and refuses live identity-route
-  collisions.
+  collisions. While another agent is live it also refuses a session with no
+  live comms watcher, unless the session passes `--direct-messaging`: its
+  declaration that it can message every live session directly, which the
+  claim's `notes` record.
 - `claims list|mine|show|status|active-agents` — inspect active claims,
   active-agent routing tuples, and freshness from `heartbeat_at ?? claimed_at`
   plus the claim TTL.

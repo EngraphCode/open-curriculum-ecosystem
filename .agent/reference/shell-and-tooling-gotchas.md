@@ -696,7 +696,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   the exit code, never by searching the output for the word "error" (a misread result caused
   duplicate events; 2026-09-25).
 - **`claims open` can refuse as blind to comms while a gate runs**: under gate load the
-  watcher's heartbeat lags past its 90-second bound. Re-run after the gate (2026-09-25).
+  watcher's heartbeat lags past its 90-second bound. Re-run after the gate (2026-09-25). A session
+  that runs no watcher because it can message every live session directly declares that with
+  `--direct-messaging`.
 - **The cited-paths validator checks paths, not record numbers**: a citation of a decision
   record by number is verified by reading the record's title at the target (2026-09-13).
 - **The pending-graduations counter reads one entry shape**: only an inline-bracket entry is
