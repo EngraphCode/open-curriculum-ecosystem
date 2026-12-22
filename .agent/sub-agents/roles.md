@@ -34,8 +34,8 @@ needs. How a role is done well, beyond its contract, lives in the craft its entr
   deep (the owner, 2026-12-20: "That way we only have
   two layers of agents and the coordinator can see everything. Everyone is allowed to start job
   card agents"; "Cricket suites may also be started by anyone"). A subagent does no work on the
-  Practice's foundational files (PDR-003); that work is the Director's, or a solo session's with
-  the owner's permission.
+  Practice's foundational files (PDR-003); that work is the Director's or, where none runs, a
+  solo session's with the owner's permission.
 - **Who starts an agent.** On one computer the Director starts every working seat and every other
   check, the owner's own starts apart, so that it sees them: a seat there that wants one asks the
   Director. Any seat may start a Cricket suite (`cricket`), or a runner for a job card (§Terms,
@@ -100,8 +100,9 @@ Every role is written with the fields below, in this order, so that roles compar
   who runs it and how it is routed, on its own verdict (the owner, 2026-07-20); the check of team
   output against the owner's goals; the single interface to the owner.
 - **Does not**: carry out work (the owner, 2026-12-19): commits, pushes, other record and memory
-  edits, gate runs and reviews go to delegates; it writes only routing artefacts, Practice Core
-  files (PDR-003) and its own checkpoint, handoff and session records (the owner, 2026-12-22).
+  edits, gate runs and reviews go to delegates; it writes only routing artefacts, the
+  foundational documents (PDR-003) and its own checkpoint, handoff and session records (the owner,
+  2026-12-22).
   It is no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
 - **Started by**: the owner, or its predecessor's handover (§Handoff).
 - **Starts**: every other working role, each for one briefed job (§Briefs), under the guard

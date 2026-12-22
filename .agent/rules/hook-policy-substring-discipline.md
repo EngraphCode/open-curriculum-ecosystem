@@ -221,5 +221,6 @@ value, evaluate both readings, and refuse the invocation when either
 matches. This repository's Bash guard does this for git's global options: it
 steps past each option its tables hold as git does, reads one they lack both
 with and without the next word as its value, and refuses an invocation whose
-`-c` or `--config-env` sets an `alias.`, `include.` or `includeIf.` key. The probe of a changed guard includes an invocation that carries
+`-c` or `--config-env` sets an `alias.`, `include.` or `includeIf.` key.
+The probe of a changed guard includes an invocation that carries
 an option its tables do not hold.

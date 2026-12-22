@@ -97,12 +97,14 @@ the Sonar signal.)
 ### The Claude Code entry is hosted or local
 
 For Claude Code, the user-scope server entry named `sonarqube` (the name the
-plugin's tools and this rule expect) is one of two servers, and `claude mcp
-list` shows which. The hosted one is SonarQube Cloud's endpoint over HTTP,
-signed in by OAuth or a user token; it has a fixed, smaller set of tools,
-without `analyze_file_list` and `toggle_automatic_analysis`. The local one,
-`sonar run mcp`, needs a container runtime running and the CLI set to the
-fork's organisation. This describes that one entry only: the Docker MCP gateway in
+plugin's tools and this rule expect) is SonarQube Cloud's hosted endpoint or
+the CLI's command; `claude mcp list` shows which. The hosted endpoint is
+reached over HTTP and signed in by OAuth or a user token; it has a fixed,
+smaller set of tools, without `analyze_file_list` and
+`toggle_automatic_analysis`. The CLI's, `sonar run mcp`, uses the hosted
+server where it can; `--transport stdio` forces the local one, which needs a
+container runtime. The CLI is set to the fork's organisation. This describes
+that one entry only: the Docker MCP gateway in
 the section above remains the Codex-session fallback exactly as the
 quality-tooling coupling document states. A failing entry can be wrong on
 two counts at once (a gateway daemon not running; the organisation pinned to

@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: Keep edits to the foundational Practice surfaces with the Director, or a solo session with the owner's permission
+description: Keep edits to the foundational Practice surfaces with the Director or, where none runs, a solo session with the owner's permission
 trigger: surface:AGENTS.md,CLAUDE.md,.agent/practice-core/**/*,.agent/directives/**/*,.agent/rules/**/*,.agent/sub-agents/roles.md,.claude/rules/**/*
 globs:
   - AGENTS.md
@@ -62,8 +62,8 @@ If a sub-agent discovers that a rule is wrong, missing, or needs updating:
 
 This rule applies only to sub-agents — agents spawned via the Agent tool with
 `run_in_background: true` or `isolation: "worktree"`, and scoped reviewers
-dispatched for narrow tasks. Only the Director edits these files, or a solo
-session with the owner's permission (PDR-003), subject to the owner's in-loop
+dispatched for narrow tasks. Only the Director edits these files or, where
+none runs, a solo session with the owner's permission (PDR-003), subject to the owner's in-loop
 consent for substantive edits. An edit that only records a ruling of the
 owner's, or corrects a fact, has that consent; the Director lists it to the
 owner after it merges (the owner, 2026-12-22). A sub-agent may run the

@@ -11,7 +11,8 @@ Practice Core package.
   PDR-144 clause 6 and `.agent/sub-agents/roles.md` say what work the Director does itself: those
   edits, and its own checkpoint, handoff and session records. An edit that only records a ruling
   of the owner's, or corrects a fact, has the owner's consent and is listed to the owner after it
-  merges.
+  merges. PDR-003's set names the canonical rules and the roles file. PDR-104 follows, and the
+  label "owner-edited foundations" becomes "protected foundations".
 - **Why.** The owner, 2026-12-22: "only the Coordinator can edit Practice Core files, or a solo
   session with permission"; and "the coordinator must be able to run their own checkpoints".
 - **What a receiving repo does.** Adopt the text, add `.agent/sub-agents/roles.md` to the files its
