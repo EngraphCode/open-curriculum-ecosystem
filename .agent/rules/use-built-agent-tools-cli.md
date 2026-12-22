@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Invoking any agent-tools CLI (agent-identity, collaboration-state, commit-queue, context-cost, and peers): bind to the built dist artefact via the pnpm agent-tools:* shortcuts, never rebuild per invocation; rebuild once after editing source, merging main, or a branch switch. Sequence CLI calls after any running check/build chain — a half-written dist kills the loader; a stale dist makes hooks fail open. A missing affordance is a friction to record, never a licence to fork. Failure shape: per-invocation rebuilds resolving one session seed to different agent names mid-conversation."
+description: "Invoking any agent-tools CLI (agent-identity, collaboration-state, commit-queue, context-cost, and peers): bind to the built dist artefact via the pnpm agent-tools:* shortcuts, never rebuild per invocation; rebuild once after editing source, merging main, or a branch switch. Sequence CLI calls after any running check/build chain — a half-written dist kills the loader; a stale dist makes validators and gates misbehave. A missing affordance is a friction to record, never a licence to fork. Failure shape: per-invocation rebuilds resolving one session seed to different agent names mid-conversation."
 trigger: tool:agent-tools-cli
 ---
 
@@ -123,9 +123,10 @@ lookups entirely). The cure is structural: bind to the built artefact,
 not to the in-progress source.
 
 The built-artefact contract has a staleness dual — the **build/dist
-inversion** (three instances, late July 2026): validators, gates, and
-PreToolUse hooks that import an unbuilt or STALE dist silently misbehave or
-fail OPEN — a hook that cannot load its guard blocks nothing. Consequences:
+inversion** (three instances, late July 2026): validators and gates that
+import an unbuilt or STALE dist silently misbehave, and a PreToolUse guard
+that is not built lets the call through with a logged warning (one that is
+built but cannot load refuses it). Consequences:
 gate chains order the Turbo build before dist-importing checks, and **the
 primary's dist is rebuilt immediately after merging main** — main may name
 artefacts the old dist lacks, and every dist-binding surface degrades

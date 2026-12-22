@@ -5,6 +5,7 @@ paths:
   - .agent/practice-core/**/*
   - .agent/directives/**/*
   - .agent/rules/**/*
+  - .agent/sub-agents/roles.md
   - .claude/rules/**/*
 ---
 

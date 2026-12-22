@@ -458,7 +458,7 @@ ephemeral exchange outbound). Cross-cutting canonical
 contracts (agent artefact architecture, quality-gate naming,
 specialist capability pattern, continuity surfaces, ecosystem dev
 tooling) make the bidirectional flows coherent across the Practice
-network. Defensive integrations (owner-edited foundations, pedagogical
+network. Defensive integrations (protected foundations, pedagogical
 reinforcement, explorations tier) protect against specific failure
 modes. See
 [PDR-024](decision-records/PDR-024-vital-integration-surfaces.md)
