@@ -23,7 +23,7 @@ import {
   type IndexResolverFn,
 } from '../internal/index-resolver.js';
 import { readIndexMeta, writeIndexMeta } from './index-meta.js';
-import { createAllIndexes, deleteAllIndexes } from './admin-index-operations.js';
+import { createAllIndexes } from './admin-index-operations.js';
 import { verifyDocCounts } from './verify-doc-counts.js';
 
 /**
@@ -46,7 +46,7 @@ const SYNONYM_SET_ID = 'oak-syns';
  * @param esClient - Elasticsearch client for all admin operations
  * @param config - SDK configuration (index target, version, etc.)
  * @param logger - Optional structured logger for debug/info output
- * @returns AdminService with setup, reset, verifyConnection, listIndexes, updateSynonyms, getIndexMeta, setIndexMeta, verifyDocCounts
+ * @returns AdminService with setup, verifyConnection, listIndexes, updateSynonyms, getIndexMeta, setIndexMeta, verifyDocCounts
  *
  * @example
  * ```typescript
@@ -63,7 +63,6 @@ export function createAdminService(
 
   return {
     setup: () => runSetup(esClient, resolveIndex, logger),
-    reset: () => runReset(esClient, resolveIndex, logger),
     verifyConnection: () => verifyConnection(esClient),
     listIndexes: () => listIndexes(esClient),
     updateSynonyms: () => upsertSynonyms(esClient, logger),
@@ -99,30 +98,6 @@ async function runSetup(
       synonymCount: synonymResult.value.count,
       indexResults,
     });
-  } catch (error: unknown) {
-    return err(toAdminError(error));
-  }
-}
-
-/**
- * Run reset: delete all indexes, then run setup.
- *
- * @param client - Elasticsearch client
- * @param resolveIndex - Index name resolver
- * @param logger - Optional logger
- * @returns Result with synonyms count and index results
- */
-async function runReset(
-  client: Client,
-  resolveIndex: IndexResolverFn,
-  logger: Logger | undefined,
-): Promise<Result<SetupResult, AdminError>> {
-  try {
-    const deleteResult = await deleteAllIndexes(client, resolveIndex, logger);
-    if (!deleteResult.ok) {
-      return deleteResult;
-    }
-    return runSetup(client, resolveIndex, logger);
   } catch (error: unknown) {
     return err(toAdminError(error));
   }

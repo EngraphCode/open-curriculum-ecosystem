@@ -10,7 +10,6 @@ import type { AdminService } from '@oaknational/oak-search-sdk/admin';
 import { ok } from '@oaknational/result';
 import {
   handleSetup,
-  handleReset,
   handleStatus,
   handleSynonyms,
   handleGetMeta,
@@ -21,13 +20,6 @@ import {
 function createMockAdmin(): AdminService {
   return {
     setup: vi.fn().mockResolvedValue(
-      ok({
-        synonymsCreated: true,
-        synonymCount: 42,
-        indexResults: [],
-      }),
-    ),
-    reset: vi.fn().mockResolvedValue(
       ok({
         synonymsCreated: true,
         synonymCount: 42,
@@ -81,16 +73,6 @@ describe('handleSetup', () => {
     if (result.ok) {
       expect(result.value).toEqual({ synonymsCreated: true, synonymCount: 42, indexResults: [] });
     }
-  });
-});
-
-describe('handleReset', () => {
-  it('calls admin.reset', async () => {
-    const admin = createMockAdmin();
-
-    await handleReset(admin);
-
-    expect(admin.reset).toHaveBeenCalledOnce();
   });
 });
 

@@ -43,6 +43,12 @@ describe('unknownValueOptions — claims open dispatch allowlist', () => {
     expect(unknownValueOptions(options, claimsOpenSpec)).toEqual([]);
   });
 
+  it('accepts --direct-messaging', () => {
+    const options = parseOptions(claimsOpenArgv(['--direct-messaging']));
+
+    expect(unknownValueOptions(options, claimsOpenSpec)).toEqual([]);
+  });
+
   it('reports an option the command spec does not declare', () => {
     const options = parseOptions(claimsOpenArgv(['--role', 'director', '--undeclared', 'x']));
 
