@@ -1853,6 +1853,15 @@ named; not checked on Fable.
   in every list at once: read too broadly, it deleted the exchange capability; read as
   substitution, it relabelled. A few sample items, finished whole and read against the owner's
   intent, show the reading before the fleet runs. One instance.
+- **A scripted cutter over-cuts by class.** In the first run (its commits are on the kept branch
+  `docs/remove-sibling-references`, commit `ac99e9648`), one agent cut history archives by script.
+  A later agent found whole classes of false positives: "port line", "ported from",
+  "merge-back", and a sentence span that ran past its end. It restored them from the base commit.
+  A cutter's log is checked class by class before its output is trusted. One instance.
+- **A hunk read is not a whole read.** In the same run, the memory agents changed files totalling
+  about 74,000 lines. They could not hold each file whole, so they read each hunk with its passage.
+  A seam outside a hunk can therefore remain, and a change too large to read whole says which
+  reading it had. One instance.
 
 ### Skill use (from `skill-use report`, session 6710e6c9)
 
