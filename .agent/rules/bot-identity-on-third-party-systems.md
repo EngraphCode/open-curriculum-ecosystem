@@ -163,11 +163,15 @@ the first hop. Confirm the id from the API, never from prose:
   local or `--global`: it would name the bot on the person's own commits.
 
   Verify from any worktree, in the session, with `git var GIT_AUTHOR_IDENT`
-  and `git var GIT_COMMITTER_IDENT`. The `prepare-commit-msg` hook refuses an
-  agent's commit whose committer is not a bot, in a clone whose merge-bot
-  config is in place (`.husky/refuse-person-as-agent-committer.sh`): an agent
-  whose platform or session was not given the variables is stopped there, and
-  never commits silently as the person. A `--worktree`-scoped `user.*`
+  and `git var GIT_COMMITTER_IDENT`. The `prepare-commit-msg` and
+  `applypatch-msg` hooks refuse an agent's commit whose committer is not a bot,
+  in a clone whose merge-bot config is in place
+  (`.husky/refuse-person-as-agent-committer.sh`): an agent whose platform or
+  session was not given the variables is stopped there, and never commits
+  silently as the person. The hooks do not check the author, so an agent
+  passes `--author` where `git var GIT_AUTHOR_IDENT` does not name the person.
+  On Codex the variables go under `[shell_environment_policy.set]` in its
+  `config.toml`. A `--worktree`-scoped `user.*`
   override is a second copy of a single fact and is removed with
   `git config --worktree --unset-all user.name` (likewise `user.email`).
 
