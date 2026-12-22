@@ -17,14 +17,14 @@ last_updated: 2026-12-22
 
 # Search robustness
 
-## Initiative
+This plan is the search initiative, and it holds the sketch of search's known fragilities.
 
-### Outcome
+## Outcome
 
 An operator who runs any search admin command knows what it did, to which target, and how to go
 back. A command that fails says so, and leaves the version being served as it was.
 
-### User groups and value
+## User groups and value
 
 - **People searching Oak's curriculum**, in an assistant or through the SDK, keep getting results
   from a complete, correctly built index while the next one is prepared.
@@ -32,38 +32,42 @@ back. A command that fails says so, and leaves the version being served as it wa
   touching what people use.
 - **The owner** can see what is fragile, in order, and choose what to allow.
 
-### The bet
+## The bet
 
-Search is rebuilt by hand-run commands, so its weak point is the moment an operator acts. Making
-each command honest and bounded, one small change at a time, costs less than recovering from one
-that was not. Not done here: new search capability, relevance work, or a new operating design.
+Search is rebuilt by hand-run commands, so its weak point is the moment an operator acts. Fixing
+the commands one at a time costs less than repairing search after one goes wrong. Not done here: new search capability, relevance work, or a new operating design.
 
 [`oce-search-delivery-design`](../delivery/oce-search-delivery-design.plan.md) holds the design
 question of which names two instances may share; the rows below that depend on it say so.
 [`maintenance`](maintenance.plan.md) holds analyser findings; none of these is one.
 
-### Success looks like
+## Success looks like
 
 Each row below is cured, or kept by the owner's decision. This node claims nothing about faults not
 yet found, or about the state of any running service.
 
 ## Known fragilities
 
-Read in the code on 2026-12-22; nothing was run. The order is the proposed order of work. "Remote
-change" asks whether a cure must alter a running Elasticsearch instance; merging any other cure
-alters only what a later hand-run command does. `SDK/` is `packages/sdks/oak-search-sdk/src/` and
-`CLI/` is `apps/oak-search-cli/`.
+Read in the code on 2026-12-22; nothing was run. "Remote change" asks whether a cure must alter a
+running Elasticsearch instance; merging any other cure alters only what a later hand-run command does.
 
-| # | Fragility, and who it hurts | Evidence | Remote change | Owner's word |
-| --- | --- | --- | --- | --- |
-| 1 | The docs mislead operators: they show options the CLI refuses, say to rerun `es:setup` after a mapping change, omit the build that makes new mappings take effect, say "here" for a directory they do not name, and claim a mapping check before the swap that the code lacks. | `CLI/docs/INGESTION-GUIDE.md:100`; `CLI/README.md:256`; `CLI/docs/INDEXING.md:40` and the typegen search `README.md:154`; `CLI/operations/ingestion/README.md:117`; ADR-130 | No | No |
-| 2 | Any 400 or 409 on creating an index is read as "exists", and `setup` prints "complete" even when an index failed. An ingest could then write to a missing index, which Elasticsearch by default creates with guessed mappings, and move live search onto it. Whether every document would index that way is not established. | `SDK/admin/es-error-guards.ts:24-27`; `SDK/admin/create-admin-service.ts:95`; `CLI/src/cli/admin/admin-sdk-commands.ts:68`; `CLI/src/lib/indexing/retry/http-retry.ts:88` | No | Yes |
-| 3 | The mapping for `oak_meta`, the index that records the live version, names a normaliser it does not define, so a new cluster is not expected to get that index. | generated `oak-meta.ts:39`; `es-mapping-generators-minimal.ts:115` | No, for an index that exists | Yes |
-| 4 | Commands that write act on the primary target unless told otherwise, and most ask for no confirmation, so one forgotten setting changes live search. | `CLI/src/env.ts:47` | No | Yes |
-| 5 | `versioned-ingest` checks the record against the live aliases only after ingesting. With versioned aliases live and no record it refuses before the swap, after a full ingest, and leaves the new indexes behind. | `SDK/admin/index-lifecycle-service.ts:183,189`; `SDK/admin/lifecycle-ingest-swap.ts:41` | No | Yes |
-| 6 | With no record, the swap goes ahead only when no alias is bound to a version. If plain indexes then hold the alias names, the swap deletes them; if writing the record also fails, there is no way back. | `SDK/admin/lifecycle-swap-builders.ts:67,92`; `SDK/admin/alias-operations.ts:39` | No | Yes |
-| 7 | Primary and sandbox share one `oak_meta` record. After a sandbox write, primary's ingest, promote and rollback refuse, and its rollback version loses its protection from cleanup. | `SDK/internal/index-resolver.ts:41`; `SDK/admin/lifecycle-meta-alias-coherence.ts:83` | Yes; design in `oce-search-delivery-design` | Yes |
-| 8 | Primary and sandbox share one synonym set, so a sandbox `setup` or `synonyms` run changes live search. | `SDK/admin/create-admin-service.ts:41,188` | Yes; design in `oce-search-delivery-design` | Yes |
+Order of work: the documents first, because they need no code. Then false success, because it hides
+other faults, and the `oak_meta` mapping, which that change exposes. Then faults that can change or lose
+live search, then wasted runs. Last, the two that need a design and a change to a running instance.
+
+Row 1 needs only ordinary review. Every other row needs the owner's go-ahead. Rows 7 and 8 fall outside
+the present bounds of this work, because they change a running instance.
+
+| # | Fragility, and who it hurts | Remote change |
+| --- | --- | --- |
+| 1 | The docs mislead operators: they show options the CLI refuses, say to rerun `es:setup` after a mapping change, omit the build that makes new mappings take effect, say "here" for a directory they do not name, and claim a mapping check before the swap that the code lacks. | No |
+| 2 | Any 400 or 409 on creating an index is read as "exists", and `setup` prints "complete" even when an index failed. An ingest could then write to a missing index, which Elasticsearch by default creates with guessed mappings, and move live search onto it. Whether every document would index that way is not established. | No |
+| 3 | The mapping for `oak_meta`, the index that records the live version, refers to a text-handling setting that it never defines, so a new cluster is not expected to get that index. | No |
+| 4 | Commands that write act on the primary target unless told otherwise, and most ask for no confirmation, so one forgotten setting changes live search. | No |
+| 5 | If the record of the live version is missing and no alias is bound to a version, `versioned-ingest` goes live. Where plain indexes hold the alias names, going live deletes them; if writing the record then fails, there is no way back. | No |
+| 6 | If the record of the live version is missing while versioned aliases are live, `versioned-ingest` ingests everything, then refuses to go live and leaves the new indexes behind. | No |
+| 7 | Primary and sandbox share one `oak_meta` record. After a sandbox write, primary's ingest, promote and rollback refuse, and its rollback version loses its protection from cleanup. | Yes; design in `oce-search-delivery-design` |
+| 8 | Primary and sandbox share one synonym set, so a sandbox `setup` or `synonyms` run changes live search. | Yes; design in `oce-search-delivery-design` |
 
 ## Delivery
 
