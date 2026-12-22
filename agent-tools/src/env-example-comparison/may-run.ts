@@ -1,5 +1,5 @@
 /**
- * Who may run the comparison: a person at a terminal, and no agent.
+ * Whether the comparison was started by a person at a terminal, as a guard against accident.
  */
 
 /** Where the command was started from. */

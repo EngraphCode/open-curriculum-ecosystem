@@ -1,59 +1,116 @@
 /**
- * Finds each tracked env example and the real files beside it, and reports how they differ.
+ * Finds each committed env example and the real files beside it, and reports how they differ.
  */
-import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { posix } from 'node:path';
 
-import { compareEnvFiles, type ComparisonOptions } from './compare-env-files.js';
-import { publishedWords } from './published-words.js';
+import { compareEnvFiles } from './compare-env-files.js';
+import { parseEnvFile } from './parse-env-file.js';
 
 const REAL_FILES = ['.env', '.env.local'] as const;
-const PUBLISHED_FILES = ['*.md', '*.ts', '*.json', '*.env.example', ':!.agent', ':!**/tests/**'];
-const GIT_OUTPUT_LIMIT = 256 * 1024 * 1024;
+const EXAMPLE_FILE = '.env.example';
+const LINK_MODE = '120000';
+/** A variable read from an `env` object, in quotes, or before `=` or `:`. */
+const NAMED_VARIABLE =
+  /\benv\.([A-Z][A-Z0-9_]+)\b|["'`]([A-Z][A-Z0-9_]+)["'`]|\b([A-Z][A-Z0-9_]+)\s?[=:]/g;
 
-/** The output of a git command over the repository's tracked files. */
-function git(root: string, args: readonly string[]): string {
-  return execFileSync('git', ['-C', root, ...args], {
-    encoding: 'utf8',
-    maxBuffer: GIT_OUTPUT_LIMIT,
-  });
+/** What the report reads of a checkout; every path is relative to its root. */
+export interface Checkout {
+  /** The files of `HEAD`, as `git ls-tree -r -z` lists them. */
+  readonly tree: string;
+  /** The code and docs of `HEAD`, as one text. */
+  readonly sources: string;
+  /** The text of a file at `HEAD`. */
+  committed(path: string): string;
+  /** The text of a file on disk, or undefined when there is none; throws when it cannot be read. */
+  real(path: string): string | undefined;
 }
 
-/** The lines for one folder: each real file against the example, or the one that is missing. */
-function reportFolder(root: string, folder: string, options: ComparisonOptions): readonly string[] {
-  const example = join(folder, '.env.example');
-  const reals = REAL_FILES.map((file) => join(folder, file)).filter((path) =>
-    existsSync(join(root, path)),
+/** The lines to show, and whether every file was read. */
+interface Report {
+  readonly lines: readonly string[];
+  readonly complete: boolean;
+}
+
+/** The names that `sources` names as a variable. */
+function namedVariables(sources: string): readonly string[] {
+  return [...sources.matchAll(NAMED_VARIABLE)].flatMap(
+    ([, read, quoted, assigned]) => read ?? quoted ?? assigned ?? [],
   );
-  const hasExample = existsSync(join(root, example));
-  if (hasExample && reals.length === 0) {
-    return [`${example}: no real file beside it`];
+}
+
+/** The path and mode of each file in a `git ls-tree -r -z` listing. */
+function filesOf(tree: string): ReadonlyMap<string, string> {
+  return new Map(
+    tree.split('\0').map((entry) => {
+      const [about = '', path = ''] = entry.split('\t');
+      return [path, about.split(' ')[0] ?? ''];
+    }),
+  );
+}
+
+/** The report on one real file, or nothing when there is none. */
+function reportReal(
+  checkout: Checkout,
+  path: string,
+  example: string | undefined,
+  known: ReadonlySet<string>,
+): Report | undefined {
+  let real: string | undefined;
+  try {
+    real = checkout.real(path);
+  } catch {
+    // The error's own text holds the absolute path, so it is not shown.
+    return { lines: [`${path}: could not be read`], complete: false };
   }
-  const exampleText = hasExample ? readFileSync(join(root, example), 'utf8') : '';
-  return reals.flatMap((real) => [
-    hasExample ? `${real} against ${example}` : `${real}: no example beside it`,
-    ...compareEnvFiles(
-      { example: exampleText, real: readFileSync(join(root, real), 'utf8') },
-      options,
-    ),
-  ]);
+  if (real === undefined) {
+    return undefined;
+  }
+  const title =
+    example === undefined
+      ? `${path}: no example beside it`
+      : `${path} against ${posix.join(posix.dirname(path), EXAMPLE_FILE)}`;
+  return {
+    lines: [title, ...compareEnvFiles({ example: example ?? '', real }, known)],
+    complete: true,
+  };
 }
 
 /**
- * The lines for every folder that is a workspace or holds an example.
+ * The report for every folder that is a workspace or holds an example.
  *
- * @param root - The repository's root
- * @param withComments - Whether to list the comments that differ
+ * @param checkout - The checkout to read
  */
-export function reportEnvExamples(root: string, withComments: boolean): readonly string[] {
-  const tracked = git(root, ['ls-files', '--', 'package.json', '*/package.json', '*.env.example']);
-  const folders = new Set(
-    tracked
-      .trim()
-      .split('\n')
-      .map((path) => dirname(path)),
+export function reportEnvExamples(checkout: Checkout): Report {
+  const files = filesOf(checkout.tree);
+  const examples = new Map(
+    [...files]
+      .filter(([path, mode]) => posix.basename(path) === EXAMPLE_FILE && mode !== LINK_MODE)
+      .map(([path]) => [path, checkout.committed(path)]),
   );
-  const published = publishedWords(git(root, ['grep', '-Ihe', '', '--', ...PUBLISHED_FILES]));
-  return [...folders].flatMap((folder) => reportFolder(root, folder, { published, withComments }));
+  const known = new Set([
+    ...namedVariables(checkout.sources),
+    ...[...examples.values()].flatMap((text) => parseEnvFile(text).names.map(({ name }) => name)),
+  ]);
+  const folders = new Set(
+    [...files.keys()]
+      .filter((path) => ['package.json', EXAMPLE_FILE].includes(posix.basename(path)))
+      .map((path) => posix.dirname(path)),
+  );
+  const reports = [...folders].flatMap((folder): readonly Report[] => {
+    const path = posix.join(folder, EXAMPLE_FILE);
+    if (files.get(path) === LINK_MODE) {
+      return [{ lines: [`${path}: a link, so it was not read`], complete: false }];
+    }
+    const example = examples.get(path);
+    const reals = REAL_FILES.flatMap(
+      (file) => reportReal(checkout, posix.join(folder, file), example, known) ?? [],
+    );
+    return reals.length === 0 && example !== undefined
+      ? [{ lines: [`${path}: no real file beside it`], complete: true }]
+      : reals;
+  });
+  return {
+    lines: reports.flatMap(({ lines }) => lines),
+    complete: reports.every(({ complete }) => complete),
+  };
 }

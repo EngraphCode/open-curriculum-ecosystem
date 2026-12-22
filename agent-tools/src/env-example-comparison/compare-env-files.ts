@@ -2,20 +2,11 @@
  * What a real env file lacks, holds in another place, or has that its example does not name.
  */
 import { NO_SECTION, parseEnvFile, type EnvName, type EnvOutline } from './parse-env-file.js';
-import { maskUnpublished } from './published-words.js';
 
 /** One example and the real file beside it, as text. */
 export interface EnvFilePair {
   readonly example: string;
   readonly real: string;
-}
-
-/** How the comparison is shown. */
-export interface ComparisonOptions {
-  /** The words that may be shown when they come from the real file. */
-  readonly published: ReadonlySet<string>;
-  /** Whether to list the comments that only one of the files holds. */
-  readonly withComments: boolean;
 }
 
 /** Each name, and where its file holds it, in the file's order. */
@@ -66,7 +57,7 @@ function sectionTitle(section: string): string {
 function namesInOneFile(
   inExample: NamePlaces,
   inReal: NamePlaces,
-  published: ReadonlySet<string>,
+  known: ReadonlySet<string>,
 ): readonly string[] {
   const missing = [...inExample.values()].filter(({ name }) => !inReal.has(name));
   const unnamed = [...inReal.values()].filter(({ name }) => !inExample.has(name));
@@ -81,7 +72,7 @@ function namesInOneFile(
     ...group(
       'The example does not name:',
       unnamed.map(({ name, line }) => {
-        const shown = published.has(name) ? name : 'a name that no tracked file holds';
+        const shown = known.has(name) ? name : 'a name the repository does not know';
         return `${shown}, line ${String(line)}`;
       }),
     ),
@@ -119,28 +110,6 @@ function namesInBothFiles(inExample: NamePlaces, inReal: NamePlaces): readonly s
   ];
 }
 
-/** The groups that compare comments; a word of the real file's that is not published is masked. */
-function compareComments(
-  example: EnvOutline,
-  real: EnvOutline,
-  published: ReadonlySet<string>,
-): readonly string[] {
-  const inExample = new Set(example.comments.map(({ text }) => text));
-  const inReal = new Set(real.comments.map(({ text }) => text));
-  return [
-    ...group(
-      'Comments the real file lacks:',
-      [...inExample].filter((text) => !inReal.has(text)),
-    ),
-    ...group(
-      'Comments only the real file holds (read them before you pass them on):',
-      real.comments
-        .filter(({ text }) => !inExample.has(text))
-        .map(({ text, line }) => `line ${String(line)}: ${maskUnpublished(text, published)}`),
-    ),
-  ];
-}
-
 /** The groups that say which lines of the real file were not read, by number alone. */
 function unreadLines({ unread, stoppedAt }: EnvOutline): readonly string[] {
   return [
@@ -159,18 +128,17 @@ function unreadLines({ unread, stoppedAt }: EnvOutline): readonly string[] {
  * The differences between an example and the real file beside it, as lines to show.
  *
  * @param pair - The text of the two files
- * @param options - What may be shown
- * @returns Lines that hold no value, and no word of the real file that is not published
+ * @param known - The names of the real file that may be shown
+ * @returns Lines that hold no value, no comment and no name that is not known
  */
-export function compareEnvFiles(pair: EnvFilePair, options: ComparisonOptions): readonly string[] {
+export function compareEnvFiles(pair: EnvFilePair, known: ReadonlySet<string>): readonly string[] {
   const example = parseEnvFile(pair.example);
   const real = parseEnvFile(pair.real);
   const inExample = byName(example.names);
   const inReal = byName(real.names);
   const differences = [
-    ...namesInOneFile(inExample, inReal, options.published),
+    ...namesInOneFile(inExample, inReal, known),
     ...namesInBothFiles(inExample, inReal),
-    ...(options.withComments ? compareComments(example, real, options.published) : []),
     ...unreadLines(real),
   ];
   return differences.length === 0 ? ['  No difference.'] : differences;
