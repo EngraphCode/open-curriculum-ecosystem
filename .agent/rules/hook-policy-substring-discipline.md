@@ -225,8 +225,5 @@ not hold, or git behind a wrapper's option. Six such misses were probed
 live on 2026-09-27. The cure is to make the gap fail closed: treat an
 option the tables do not know as possibly taking the next word as its
 value, evaluate both readings, and refuse the invocation when either
-matches. As read on 2026-12-21 the guard does not do this:
-`skipGitGlobalOptions` in `agent-tools/src/hook-policy/argument-matcher.ts`
-reads one way only, so a git global option missing from
-`GIT_GLOBAL_OPTIONS_WITH_ARGUMENT` fails open. The probe of a changed guard
-includes an invocation that carries an option its tables do not hold.
+matches. The probe of a changed guard includes an invocation that carries
+an option its tables do not hold.

@@ -269,9 +269,9 @@ leg on a cheaper tier with a twelve-call cap):
    `.agent/reports/agentic-engineering/large-corpus-analysis-tooling/burn-analysis-2026-07-02.md`
    counts it. The figure a harness prints when an agent stops is the context of
    its last turn: it is recorded under that label and never scaled into a price.
-   Figures elsewhere in this rule were recorded before this unit was fixed; each
-   is in an unknown unit until summed from its run record, and none is used to
-   calibrate an estimate. No fixed factor converts one to the other, because the
+   The figures measured from the 2026-09-06/07 runs above are in an unknown
+   unit until summed from their run records, and none is used to calibrate an
+   estimate. No fixed factor converts one to the other, because the
    ratio follows the number of turns (a reader of 40 files printed 195,317;
    over its 100 turns the four components came
    to 21,085,499, of which 20,486,557 were cache reads and 598,942 the other three
