@@ -559,6 +559,8 @@ not a retirement signal:
     registration, no heartbeat cron, no claim** — its incoming-visibility
     watcher and its registration broadcast are its liveness signal, and the
     PDR-063 handoff handshake confirms it is live at the moment it adopts.
+    Where every live seat can be messaged directly, it arms no watcher either
+    (`comms-all-channels-watcher`).
     (This also matches the tooling reality that heartbeat mode requires a
     `--claim-id` a standby does not hold — frictions-register F-73 — so the
     two reasons converge: a standby neither needs nor can emit a heartbeat.)

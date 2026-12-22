@@ -115,10 +115,9 @@ GitHub with `gh pr view`, `list`, `checks` and `diff`, and `gh run view` and `li
 verdict or a few lines (`--stat`, `--json` with the fields you need, a count), never a whole log or
 diff. Reading at length is still a delegate's.
 
-**What the owner must decide or do goes on a question card** (`AskUserQuestion`), which carries the
-whole of it, commands included. He may never read an ordinary message, and an open question repeated
-in one is still unasked (`.agent/rules/owner-attention-at-action-moments.md` §Blocking asks are
-ALWAYS cards).
+**What the owner must decide or do goes on a question card** (`AskUserQuestion`), commands
+included: he may not see an ordinary message (`.agent/rules/owner-attention-at-action-moments.md`
+§Blocking asks are ALWAYS cards).
 
 **You run nothing that writes,** but the session's own state through the agent-tools CLI: your
 identity, claims and comms, by the rules that ask for them, the questions routed to you
@@ -199,9 +198,8 @@ call. Your own are the Director's (§Director, **Checks**) and the integral chec
 `implementer` carries them to their record. A review's exit runs before the merge it guards: pass,
 or one mend and one re-read, then the merge.
 
-**A mend made after a review is new design.** Set the reviewer's remedy against the owner's agreed
-order before you adopt it. The re-read of a mended plan is a `goal` reader's, given that order in his
-own words, and asks whether the plan still follows it.
+Where a mend changes a plan's order or scope, the one re-read also asks, from the owner's own words,
+whether the plan still follows his agreed order.
 
 ## Platforms
 

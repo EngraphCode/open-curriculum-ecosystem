@@ -90,8 +90,9 @@ always broadcast, so that there is something to find (PDR-064, the 2026-12-22 am
 
 **The successor is started last.** On Claude Code a resumed session keeps the agent definition it
 started with (tested on 2.1.356). So finish the reviews of the handover, merge what they change,
-bring the primary checkout up to date and build it, and only then have the successor started. A cold
-start by a session that will not take the role is a good review of the start pages before that.
+bring the primary checkout up to date and build it, and only then have the successor started. A
+standby seat already open when its role's definition changes is replaced by a new session (one
+instance, 2026-12-22).
 
 **Moment 1 — Pre-positioning (information transfer only).** The
 outgoing coordinator broadcasts a `narrative` event with the
