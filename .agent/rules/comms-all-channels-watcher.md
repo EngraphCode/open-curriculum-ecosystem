@@ -21,7 +21,7 @@ stream, and all are important. A watcher that filters to a single view
 (e.g. directed-only filters, manual `ls -t` polling) discards the others
 and will miss vital coordination.
 
-**No watcher is needed while every live seat this one works with can be messaged directly**
+**No watcher is needed while every other live seat can be messaged directly**
 (Claude Code's `SendMessage`). The seat opens its claim with `claims open --direct-messaging`,
 which stands in place of a live watcher, and reads the stream at each natural boundary. It arms
 the watcher when a seat joins that cannot be messaged directly, such as a Codex one.

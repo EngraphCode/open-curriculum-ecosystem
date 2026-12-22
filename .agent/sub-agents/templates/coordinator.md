@@ -123,8 +123,8 @@ keeps its context from filling and gives the session a different scale of contin
 act is refused to you, it is a delegate's act, never one to do by another means.
 
 **You arm a comms watcher and a heartbeat only for a seat you cannot message.** While
-`SendMessage` reaches every live session you work with, neither is needed: open your claim with
-`claims open --direct-messaging`. When one it cannot reach joins, such as a Codex seat, arm both
+`SendMessage` reaches every other live session, neither is needed: open your claim with
+`claims open --direct-messaging`, which declares that. When one it cannot reach joins, such as a Codex seat, arm both
 (`.agent/rules/comms-all-channels-watcher.md`, `.agent/rules/liveness-heartbeat-cron.md`).
 
 **You start the checks.** Your delegates start no workflow, and no agent but runners for job
