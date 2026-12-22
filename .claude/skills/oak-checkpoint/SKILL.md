@@ -85,8 +85,8 @@ Read the file for the point you are at, in full, before acting at that point.
    these modes wearing a sequence, and every claim below carries its
    warrant.
 2. **Verify work safety with evidence.** WORK IS SAFE only when committed
-   AND pushed AND on a PR: state whether HEAD is on the remote, read as
-   `references/session-handoff.md` says, for every touched branch, verbatim, the branches enumerated from `git worktree
+   AND pushed AND on a PR: state whether HEAD is on the remote for
+   every touched branch, verbatim, the branches enumerated from `git worktree
    list` and each worktree's status, never from memory (a wrap named three
    branches where the list held five, two with unpushed or unpruned work,
    2026-09-25) — never the bare words "all pushed". The push read-back
