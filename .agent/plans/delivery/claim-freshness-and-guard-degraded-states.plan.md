@@ -2,7 +2,7 @@
 id: claim-freshness-and-guard-degraded-states
 node_type: delivery
 name: "Claim freshness pilot and guard degraded-state evolution"
-overview: "Perishable platform claims carry dated freshness metadata and a closed pin declaration under a clock-free integrity validator; a separately carried SessionStart landing will enforce expiry and pin drift. The PreToolUse guard's availability failures degrade to a permission ask with a durable log, never a silent allow or a bricked session."
+overview: "Perishable platform claims carry dated freshness metadata and a closed pin declaration under a clock-free integrity validator; a separately carried SessionStart landing will enforce expiry and pin drift. A PreToolUse guard that fails or times out blocks the tool call; a guard not yet built allows it with a logged warning."
 status: ratified
 ratified_by: Jim Cresswell
 ratified_date: 2026-08-11
@@ -14,7 +14,7 @@ tickets:
   - MCP-476
   - MCP-477
 depends_on: []
-last_updated: 2026-10-02
+last_updated: 2026-12-22
 ---
 
 # Claim freshness pilot and guard degraded-state evolution
@@ -26,10 +26,13 @@ perishable claims carry a decay model in metadata plus a validator; the
 review-value horizon is a convolution of falsification likelihood and
 reliance risk, ~100% at 30 days for the fast class; and the failure
 posture — **"fail open and noisy for tools, fail hard and fast and
-noisy for product code so we can fix it."** Scope note, load-bearing:
-the tools arm governs a tool's *availability* failures, never its
-*verdicts* — a matched blocked pattern, a doctrine block, or a
-deliberate arbitration refusal still denies hard.
+noisy for product code so we can fix it."**
+
+**The guard's posture was ruled again on 2026-12-22.** The owner: "Yes to
+onFailure: block". For the PreToolUse guards this replaces the tools arm
+above, and for nothing else: a guard that fails or times out blocks the
+tool call (ADR-223, guard-failure amendment). Every part of this plan that
+concerns the guard states that ruling.
 
 ## Goal
 
@@ -40,13 +43,13 @@ when it must be re-verified. Landing 1 makes that record structurally
 complete and exposes its monitoring inventory, but does **not** yet
 prevent invisible expiry: the separately carried landing 2 adds the
 SessionStart consumer and enforcement. (2) The
-PreToolUse guard's availability failures — missing or broken artefact,
-unreadable or malformed policy file, unreadable hook input, an
-unrecognisable payload with no tool-call shape — surface as a
-permission **ask** with a fixed instructive reason and a durable log
-line, so a human can wave through the very command that repairs the
-guard. Verdicts and refusals of recognisable-but-malformed tool
-payloads stay hard.
+PreToolUse guard's failures — a broken artefact, an unreadable or
+malformed policy file, unreadable hook input, a payload no route
+recognises, a timeout — block the tool call. Where the guard's own code
+refuses, the message says why, and for a broken artefact or an unusable
+policy file it names the repair a person runs. A guard that is not built
+allows the call with a warning and a durable log line, so that a fresh
+checkout can install and build.
 
 ## Mechanism
 
@@ -139,92 +142,37 @@ but any prose claiming a current pin must either match the canonical
 expiry and pin drift are not enforced and the landing-1 inventory is
 informational only.
 
-**Slice 2 — guard degraded states (MCP-477).** Child-process + dist
-architecture retained (D11). Changes:
+**Slice 2 — guard failure (MCP-477).** Child-process + dist
+architecture retained (D11). The slice is:
 
-- **Dispatcher**: failures are classified by a **closed set of tagged
-  error types thrown at their source** — `PolicyUnavailableError`
-  (snapshot read/parse/schema), `HookInputUnreadableError` (stdin
-  stream/JSON failure),
-  `NoRouteError` with the **fail-closed default inverted round-3-wise**:
-  a zero-route payload REFUSES hard (exit 2 — the two pinned Copilot
-  lifecycle-batch tests keep their assertions and comment) unless it is
-  **provably actionless** by a closed predicate: not a JSON object, or
-  an object carrying no string value under any command/content/path-ish
-  key (`command`, `content`, `new_string`, `new_source`, `file_text`,
-  `file_path`, `path`, `args`, `arguments`, `edits`) in any
-  tool-argument container — only that actionless class is availability
-  drift → ask, because every PreToolUse payload IS a tool call and an
-  unrecognised envelope is the vendor-drift case, not a non-tool case.
-  `PolicyUnavailableError` is tagged at BOTH failure sites — the
-  read/`JSON.parse` arm inside `loadPolicySnapshot` AND the schema
-  rethrow in `unwrapPolicySection` — with message text preserved. The
-  catch boundary tests `instanceof`; **any untagged throw defaults
-  fail-closed (exit 2)** — message inspection never classifies.
-  Availability classes write their durable record through an injected
-  `appendDegradedLog` seam on `RunPreToolUseDispatchOptions`. Availability outcomes render as
-  one `ask` decision line with a **fixed, hand-written, per-class
-  reason** (class + repair instruction; the policy-load reason names
-  the tamper hypothesis: "the hook policy failed to load — the guard is
-  down; check for an unexpected edit to .agent/hooks/policy.json before
-  approving"); raw diagnostics go only to the durable log,
-  path-redacted to repo-relative. The renderer/dispatcher stdout seam
-  carries a written-flag: the catch boundary emits its ask only when no
-  decision byte has been written; otherwise stderr + exit 2.
-- **Shim** (`run-pretooluse-guard.mjs`, name and PreToolUse wiring
-  unchanged): spawns with `stdio: ['inherit','pipe','inherit']`,
-  buffers the child's stdout, and applies a **content predicate, not a
-  byte count**: a decision is present when the buffer ends in a newline
-  and its last line parses as JSON — present ⇒ forward verbatim and
-  exit 0 regardless of child exit/signal; absent (zero bytes or a
-  partial/unparseable buffer) ⇒ discard the partial bytes and emit
-  exactly one shim ask line + log + exit 0. The dispatch entry point
-  gains flush discipline (`process.exitCode` + drain, never a hard exit
-  racing a piped stdout write). The pure surface is
-  `decideShimEmission({ bufferedStdout, code, signal })`; spawn wiring
-  is proven at smoke tier only.
-  Every shim exit is enumerated with a posture: missing artefact ⇒
-  ask + log; missing argv ⇒ ask + log; spawn error ⇒ ask + log; child
-  signal/exit-1 (or any exit outside {0,2}) ⇒ ask + log; child exit 0/2
-  with output ⇒ pass-through. The degraded-decision functions stay in
-  committed, unit-tested TS, but the shim carries an **inline literal
-  last-resort ask** in its import catch, so the failure path performs
-  no type stripping and no repo imports (D7 made true). The ADR-167
-  durable log write is retained on every degraded path; reasons remain
-  payload-free (redaction proven with secret-shaped discriminating
-  fixtures on the TWO inputs that can carry hostile text — the child
-  `error.message`, and the stdin JSON-parse diagnostic, whose V8
-  message quotes the input head, so the stdin class logs a fixed line
-  plus non-content facts only — never the parse error text — alongside
-  the child
-  `error.message`).
-- **`.claude/settings.json` changes are scoped and named**: the
-  SessionStart registrations (freshness landing 2) and, if the D8
-  timeout probe confirms discard-and-proceed, a raised PreToolUse
-  `timeout` with the measured cold-start margin. The PreToolUse matcher
-  **commands** do not change.
+- **Registration**: `onFailure: "block"` on the Bash, Edit and Write
+  PreToolUse hooks in `.claude/settings.json`, held there by
+  `validate-pretooluse-guard-routing`.
+- **Shim** (`run-pretooluse-guard.mjs`): a built guard that crashes, is
+  killed or cannot start exits 2, with a message naming the guard, how it
+  failed, the checkout, and the repair a person runs in an ordinary
+  terminal. A guard that is not built stays an exit-0 allow with a loud
+  warning and a durable log line.
+- **Dispatcher**: a policy file that cannot be read, parsed or validated
+  exits 2, with a message naming the file, the cause and the repair. Hook
+  input that is not valid JSON exits 2 with a fixed line, because the
+  parser's own message quotes the input (D14). Every other failure exits 2
+  with its own error.
 
-Consumers re-cut in-slice: dispatcher integration tests (tagged-type
-discrimination via the injected `loadSnapshot`/route seams, which must
-reject with UNTAGGED production-shaped errors so the proof exercises
-production's tagging sites, never the mock's),
-`policy-snapshot.integration.test.ts` (its error-identity and
-`SyntaxError` assertions re-cut in the same commit as the tagged
-types), shim decision unit tests, the cold-start smoke (pass-through fidelity: reads
-one live `pattern` from the policy file at spawn — no policy content
-hardcoded — plus the degraded case asserting one ask line AND one
-appended `hook-errors.log` entry under a `mkdtemp`
-`CLAUDE_PROJECT_DIR`), hook README (failure semantics AND the porting
-contract's zero/multi-route clause), ADR-167 Limitation §6, surface
-matrix, hook-activation research note, `claude_code` row re-ground, and
-a dated supersession note in
-`first-class-copilot-cli-policy-enforcement.plan.md`.
+The rest of the slice as ratified served the permission ask, and is
+needless now that every failure blocks: the tagged error types and the
+actionless-payload predicate (they chose which failures asked), the
+renderer's ask line with its fixed reasons, the tamper wording among them
+(they told a person what an approval would let through), the piped child
+stdout with its content predicate and flush discipline (they kept the ask to one line), and
+the degraded-log seam (it recorded an ask that a host might not show). The
+rule that no caller payload enters a reason stands (D14).
 
 ## Decision record (decision-complete)
 
-- **D1 — posture mapping.** Availability → open + noisy (ask + durable
-  log); record/product defects at edit time → hard + fast + noisy.
-  Owner ruling 2026-08-03.
+- **D1 — posture mapping.** A PreToolUse guard that fails blocks, by the
+  owner's ruling of 2026-12-22; record/product defects at edit time →
+  hard, fast and noisy, by his ruling of 2026-08-03.
 - **D2 — explicit dates; registry-held classification; no decay
   engine.**
 - **D3 — expiry is a session-open concern, never a gate concern.**
@@ -236,53 +184,25 @@ a dated supersession note in
 - **D4 — verdicts never degrade.** Deny, multi-route ambiguity,
   matched-route extraction failures, and tool-shaped zero-route
   refusals all stay hard.
-- **D5 — broken guard becomes ask, not block** (supersedes the
-  fail-closed-broken posture here and its proof row in the Copilot
-  enforcement plan, dated note there). Owner ruling (tools arm).
-- **D6 — availability taxonomy, honest producibility.** Ask classes:
-  policy snapshot load failure, hook stdin unreadable, shapeless
-  zero-route, and the shim's own environmental exits (missing artefact
-  / argv / spawn error / child crash). Producibility stated honestly:
-  policy-load failure can also be produced by a repo edit the guard
-  permits — the compensating controls are the ask interlock, the
-  tamper-naming reason, the durable log, and the session instrument.
-  Classification is by tagged error type at the source; **untagged
-  throws default fail-closed**.
-- **D7 — vendor hook contract (v2.1.220, dated 2026-08-03, one clause
-  CONTESTED).** `permissionDecision` ∈ {allow, deny, ask, defer}; `ask`
-  floors auto-mode to a prompt (changelog 2.1.218). Exit 1: proceeds,
-  and per ADR-167 is effectively silent — hence the durable log and the
-  shim's plain-`.mjs`, zero-import failure path. **Timeout: docs say
-  blocks; the installed harness carries "hook timed out — output
-  discarded", implying proceed.** Contested → probed in D8; until
-  probed, treated as a possible silent-allow availability residual.
-- **D8 — pre-merge probes with pre-agreed outcome mapping.** Probe
-  `ask` under (a) headless `claude -p`, (b) `bypassPermissions`, (c) a
-  Task subagent, and (d) the timeout behaviour (slow hook + blocked
-  command). Mapping, agreed now: ask ≡ silent allow somewhere → merge
-  proceeds, durable log + health probe are the named compensating
-  record, posture noted to the owner at the ratification gate; ask ≡
-  refusal in unattended contexts → merge proceeds with ONE class
-  re-split: missing-artefact reverts to today's loud logged allow (the
-  install/rebuild catch-22 argument is untouched and the tools arm
-  points open), remaining ask classes accept unattended refusal (rare,
-  tamper-suspicious, durably logged); timeout ≡ discard-and-proceed →
-  raise the PreToolUse timeout with measured margin and record the
-  residual. Any outcome outside this mapping (ask errors, hangs) →
-  Slice 2 holds and a conditional owner gate is added. All results
-  dated in the verification record and on the `claude_code` row pin.
-- **D9 — Copilot CLI, corrected exposure.** Degraded ask on a host
-  that ignores the field = allow + log. For Copilot that reproduces
-  today's behaviour for the missing-artefact class but moves the
-  policy-load / stdin / shapeless-zero-route classes from block to
-  allow+log — as do the shim's own classes (spawn error, child
-  crash/signal/non-{0,2} exit, decision-module import failure). That is
-  the tools arm applied to Copilot, recorded here as an owner-visible
-  choice at the ratification gate, and the README failure-semantics
-  rewrite carries the same per-host exposure; zero-route refusals
-  (including the actual observed Copilot lifecycle batches)
-  stay exit-2. First Copilot session after landing records observed
-  handling in the surface matrix.
+- **D5 — a failed guard blocks.** Owner ruling 2026-12-22, replacing the
+  tools arm of 2026-08-03 for the PreToolUse guards.
+- **D6 — one exception, the unbuilt guard.** Policy load failure,
+  unreadable stdin, an unrecognised payload, a missing guard path, a spawn
+  error, a crash and a timeout all block. A guard that is not built allows
+  the call, loudly and logged, because blocking would refuse the install
+  and build that cure it.
+- **D7 — vendor hook contract (read 2026-12-22).** Exit 2 blocks. A
+  command hook that cannot start, exits with a code other than 0 or 2,
+  times out or prints invalid output has failed, and the call proceeds
+  unless its registration sets `onFailure: "block"` (Claude Code 2.1.295
+  or later; [hooks reference](https://code.claude.com/docs/en/hooks)).
+- **D8 — timeout: 5 seconds, blocking.** Measured 2026-12-22: the slowest
+  run took 0.77 s, with 64 guards at once on one machine, which leaves
+  about 6.5 times margin there. The probes of `ask` are needless: nothing asks.
+- **D9 — Copilot CLI.** The dispatcher and the shim refuse with exit 2
+  there as on Claude Code. `onFailure` is Claude Code's key, so this plan
+  makes no claim about a timeout on Copilot. The first Copilot session
+  after landing records observed handling in the surface matrix.
 - **D10 — PDR-133 §8 alignment** (pins, honest holes, drift
   short-circuit; ADR-223 cites it).
 - **D11 — source-direct execution: considered and falsified**
@@ -300,32 +220,31 @@ a dated supersession note in
 - **D15 — one generic SessionStart drift shim, parameterised**, two
   registrations in landing 2 (consolidate-at-second-consumer applied
   at the second consumer, migrating the first).
-- **D16 — single-decision-line invariant by mechanism** (piped child
-  stdout + zero-byte condition at the shim; written-flag at the
-  dispatcher catch).
-- **D17 — fixed per-class reason strings**; diagnostics only in the
-  durable log, repo-relative; never an interpolated raw
-  `error.message` in a reason.
+- **D16 — needless since 2026-12-22.** It kept an ask to a single
+  decision line; a failed guard now writes no decision line.
+- **D17 — the repair is fixed text, addressed to a person**, because a
+  failed guard also refuses the agent's own commands. The cause beside it
+  is the guard's own error.
 
 ## First-principles check (plan-body-first-principles-check)
 
 1. **Shape** — pure rule/outcome/decision functions over literal
    fixtures (no `.agent/**` reads in tests); dispatcher integration
-   tests discriminate by tagged type through injected seams; spawn
+   tests reach each failure through injected seams; spawn
    proofs at smoke tier; no wall-clock ceilings in gated tests (the
    cold-start timing is a one-off measured record); discriminating
    fixtures named (malformed dates `'2026-02-30'`, `'2026-8-3'`,
-   `'2026-13-01'`; secret-shaped redaction fixture; two-key/two-pin
+   `'2026-13-01'`; two-key/two-pin
    notice fixtures; adversarial collector stdout).
 2. **Landing path** — validator in `repo-validators:check`; smokes in
    `agent-tools/smoke-tests/` wired via `test:e2e`
    (`codex-session-alert-bootstrap.smoke.ts` shape for the SessionStart
    shim: build, spawn against a `mkdtemp` fixture root); shim stays
    `.mjs` thin IO with decision logic in tested TS.
-3. **Vendor literal / locus** — D7 values dated and one clause marked
-   contested with its probe; PDR-133 §8 / ADR-167 / the pinned Copilot
+3. **Vendor literal / locus** — D7 values dated, the timeout clause
+   probed live (criterion 9); PDR-133 §8 / ADR-167 / the pinned Copilot
    tests read first-hand; artefact/command constants unchanged.
-4. **Optionality** — probe outcomes pre-mapped (D8); follow-ups are
+4. **Optionality** — one probe, its outcome recorded (criterion 9); follow-ups are
    named pointers; no bare deferrals.
 5. **Record consumer** — in landing 1, freshness metadata is read by
    the gate validator and row editors; the gate changes the decision
@@ -339,7 +258,7 @@ a dated supersession note in
    `never-disable-checks`; `replace-dont-bridge`;
    `no-escape-hatches-in-enforcement`; `validators-must-recompute`;
    `test-immediate-fails`; `hook-policy-substring-discipline` (fire/no-
-   fire probe A9); **`consolidate-at-second-consumer`** (D15).
+   fire probe, criterion 9); **`consolidate-at-second-consumer`** (D15).
 
 ## Acceptance criteria (each with a proof)
 
@@ -371,36 +290,25 @@ a dated supersession note in
    clock; plus a mirror-census fixture proving that dated historical
    version evidence is accepted while a mismatched unqualified current
    pin fails with the residual surface named.
-6. Dispatcher taxonomy — **repo-safe**: re-cut integration tests via
-   injected seams: snapshot load failure ⇒ one ask line + exit 0;
-   unreadable stdin ⇒ ask; provably-actionless zero-route ⇒ ask; unrecognised tool-shaped
-   zero-route — both pinned Copilot envelopes, a
-   `{tool_name, tool_input:{notebook_path, new_source}}` payload, and a
-   `{sessionId, tool_name:'create', tool_input:{path, file_text}}`
-   payload — ⇒ exit 2 with no ask line and comments intact; multi-route ⇒ exit 2; malformed `apply_patch` on the
-   matched compat route ⇒ exit 2; an injected **untagged** evaluator
-   throw ⇒ exit 2, no ask line; deny unchanged; each availability class emits exactly one captured
-   record through the injected `appendDegradedLog` seam with
-   repo-relative paths; ask reasons and log lines proven payload-free
-   and path-free against secret-bearing stdin, secret-bearing command,
-   and home-path fixtures.
-7. Shim decisions — **repo-safe**: unit tests: every enumerated exit
-   maps to its posture (missing artefact/argv, spawn error, signal,
-   exit-1, exit 0/2 pass-through); child-writes-then-dies ⇒ forwarded
-   line, no second line; zero-bytes ⇒ exactly one shim ask line;
-   redaction proven on the child-error-message path with a
-   secret-shaped fixture.
-8. Cold-start and degraded smoke — **repo-safe** (smoke tier,
-   `test:e2e`): pass-through fidelity against a `mkdtemp` fixture root (sentinel
-   `pnpm-workspace.yaml` + fixture policy file with a fixture deny
-   pattern — zero live-tree reads, zero live policy content); the
-   degraded arm names its class (shim missing-artefact) and asserts one
-   ask line + exit 0 **and** exactly one appended `hook-errors.log`
-   entry under the fixture root.
-9. Live-harness probe — **owner-visible, recorded on the MCP-477 PR
-   before merge**: fire / no-fire / degraded-ask dialog in a fresh
-   session, plus the D8 probe set (headless, bypass, subagent,
-   timeout) with outcomes mapped per D8.
+6. Dispatcher failures — **repo-safe**: integration tests via injected
+   seams: snapshot load failure and a malformed section ⇒ exit 2, naming
+   the policy file, the cause and the repair; stdin that is not valid JSON
+   ⇒ exit 2 with a fixed line that repeats none of it; unrecognised
+   payloads (both pinned Copilot envelopes among them), multi-route and malformed `apply_patch` ⇒ exit 2; deny unchanged.
+7. Shim decisions — **repo-safe**: unit tests: missing artefact ⇒ warned
+   allow; signal, exit 1 and any exit outside {0,2} ⇒ block with a message
+   naming the guard, the cause, the checkout and the repair; exit 0/2 ⇒
+   pass-through.
+8. Cold-start and crash smokes — **repo-safe** (smoke tier, `test:e2e`):
+   the built artefact answers a benign payload with one allow; a
+   throwaway copy of the shim exits 2 and names the repair for a crashing
+   guard, a command that names no guard, and absent decision logic.
+   `validate-pretooluse-guard-routing` fails when a dispatcher's
+   registration lacks `onFailure: "block"`.
+9. Live-harness probe — **owner-visible, recorded on the pull request**: a
+   hook that outruns its timeout blocks the call with
+   `onFailure: "block"`, and does not without it; and fire / no-fire in a
+   fresh session once the registration has landed.
 10. Gates green on both PRs — **repo-safe**: CI.
 11. Owner ratification — **owner-held**: the frontmatter gate.
 
@@ -418,15 +326,9 @@ a dated supersession note in
   residual-mirror census + tests + smoke. This is the sole expiry/pin-drift enforcement
   consumer and must land before the goal may claim invisible decay is
   prevented.
-- **Guard slice (MCP-477, one PR, round budget ≤2; opens after both
-  MCP-476 freshness landings merge)** — commits, each green: (1) tagged
-  error types + dispatcher discriminated outcome + written-flag +
-  renderer ask + fixed reasons + re-cut integration tests; (2) shim
-  revision (piped stdout, enumerated exits, inline last-resort, log
-  retention) + unit tests + smoke re-cut; (3) docs (README failure
-  semantics + porting contract, ADR-167 note, matrix, research note,
-  Copilot-plan supersession) + `claude_code` row re-ground; then D8
-  probes + A9, recorded before merge.
+- **Guard slice (MCP-477, one PR, round budget ≤2)** — the registration
+  and its validator check, the shim and dispatcher messages with their tests and smoke, and
+  the records that state the guard's failure posture.
 - **Probe evidence relocation (routed 2026-10-01; a Director's ruling,
   event 9a2943d9)** — `worktree-residency.md`'s Claude Code
   version-and-date probe evidence (2.1.206 to 2.1.263) moves into a dated
@@ -478,5 +380,18 @@ a dated supersession note in
   `<owner>/mcp-476-claim-freshness-session-instrument` carries the
   sole expiry/pin-drift consumer and enforcement. No freshness-
   prevention claim is valid before that successor lands.
-- Pending (Slice 2, pre-merge): D8 probe set with pre-agreed mapping;
-  A9; one-off cold-start timing against the configured timeout.
+- 2026-12-22 — The owner ruled on the guard's failure posture, after its
+  conflict with ADR-223 and this plan was put to him: "Yes to onFailure:
+  block". The permission-ask design in the Goal, Slice 2, D1, D5 to D9,
+  D16, D17 and criteria 6 to 9 was replaced in place. Ratified items that
+  went, beside the parts Slice 2 lists as needless: the order "opens after
+  both MCP-476 freshness landings merge", because the ruling applies now
+  and the reduced slice uses nothing from those landings; the probes of
+  `ask` in headless, bypass and subagent sessions, because nothing asks;
+  and the ADR-167 note, because the shim's one exit-0 log line is the one
+  that ADR already records. Kept: D14, the fire / no-fire probe, the first
+  Copilot session's observation, the README, matrix, research-note and
+  Copilot-plan changes, and the re-grounding of the `claude_code` row.
+  Live probe on Claude Code 2.1.355, a hook sleeping past a 2-second timeout: with
+  `onFailure: "block"` the call was refused, `timed out; blocking because
+  onFailure is "block"`; without it the command ran.
