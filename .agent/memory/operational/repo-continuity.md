@@ -382,6 +382,12 @@ moved for the Practice: the owner's statement of the layers of Capability Founda
 1228 owes once he decides, the observation that two loaded rules against precedent taken as
 warrant did not fire, and a formation letter.
 
+Coordination branches, 2026-12-22. The branch `coordination/2026-12-22-27468b` folded by pull request
+502, merged as `44ae60d34` at 2026-12-22T18:45:16Z. Its successor is `coordination/2026-12-22-44ae60`,
+cut from that merge. Moved for teachers: nothing directly. Moved for the Practice: a Coordinator
+session's closing records, with its lessons as field notes, its review costs and skill use, and one
+new friction, F-322.
+
 Two sketch plan nodes start nothing until the owner ratifies them:
 `statusline-saves-account-allowance` (2026-11-30: each session's status line saves its allowance
 figures where its seat can read them) and `skills-within-the-standard` (2026-12-04: every skill
