@@ -3,11 +3,14 @@ name: Coordinator as Slice Runner When Team Capacity Is Short by One
 polarity: pattern
 category: coordination
 layer: general
-status: provisional
+status: superseded
+use_this_when: "Never as guidance: superseded on 2026-12-22 by `.agent/sub-agents/roles.md`"
 discovered: 2026-05-21
 proven_in: "Single instance 2026-05-21: 4-peer pool minus one closeout, leaving 3 peers against 4 file-disjoint slices. Coordinator took the smallest/freshest slice as a concurrent responsibility (Slice B, graph-stack plan, ~2 edits). Coordinator load remained manageable because other slices were parallel and slice-completion events were event-driven. Total ~2 edits in the coordinator's own slice. Second instance in a different team session would strengthen the pattern."
 ---
 
+> **Superseded, 2026-12-22.** [`roles.md`](../../../sub-agents/roles.md) replaces this pattern: the Director does not carry out work, and an Implementer carries one bounded job. A spare slice is one more Implementer's job, started when `pr-lifecycle` phase 7 allows new work. The text below records the session of 2026-05-21 and is not guidance.
+>
 > **POLARITY: PATTERN.** When the team is short by exactly one peer, the coordinator can take the smallest/freshest slice rather than forcing a peer to double up.
 
 # Coordinator as Slice Runner (Short by One)
