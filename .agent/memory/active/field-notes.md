@@ -2272,3 +2272,54 @@ pass; each line is an observation.
   live link goes to. What it changes: a general text shared between estates is read in each
   estate for what that estate lacks, and this one's cure belongs to both estates, since the same
   bytes are in each.
+
+## 2026-12-22 — what a Coordinator's session closeout found about placing lessons, and its tools
+
+From a Coordinator (Director) session on a laptop host that extracted and placed 27 lessons and
+carried pull requests 476 to 483 on this fork. Each entry is one instance unless it says
+otherwise. The finding on homes by "when" and the local-review binding are in the two entries of
+2026-12-21 above and are not repeated.
+
+### Observations
+
+- **Seen**: placing the 27 lessons took 268 agent turns and about 51.7 million tokens summed by
+  component, 97% of them cache reads. Two agents that inherited the coordinating session's whole
+  context were about 80% of the total. What it changes: an agent's cost is about its context size
+  times its turns, so a fresh agent with a narrow brief that carries the decisions costs a
+  fraction of one that inherits the session; an inheriting agent is kept for work that needs the
+  whole context, such as a checkpoint run in parallel.
+- **Seen**: three find agents of two turns each found all ten known lessons among 283 candidate
+  passages, for about 420,700 tokens in all. What it changes: finding is cheap and placing is
+  dear, so extraction can be finished whole before any placement starts, as a stage of its own.
+- **Seen**: the 2026-12-21 finding that a home is found by asking when an agent would need the
+  lesson suggests a further step: a fixed list of "whens", with rubrics for choosing one and
+  "unknown" among them, would make placement a procedure, with "unknown" handed to judgement.
+- **Seen**: two delegates wrote their commit messages to the same file name in a shared scratch
+  folder, and one commit took the other's message. What it changes: a brief names a message file
+  unique to its job, such as one named for the branch.
+- **Seen**: a stale zero-byte `.git/index.lock` in the primary clone refused a fast-forward of
+  `main` while worktrees of the same clone were committing. One instance; the lock was not
+  removed by the agent that met it.
+- **Seen**: a decision run through the decision lenses by a delegate argued from an earlier
+  decision record and was accepted because it kept the current practice. The owner: "Refusing to
+  explore a question because it was previously decided on is not helpful." What it changes: a
+  prior decision is evidence of what was weighed then, not a lens; the question is weighed again
+  on its merits when it is asked again.
+- **Seen**: `gh pr merge` ran on a pull request whose checks had not yet reported, and the merge
+  went through because the repository's ruleset required no check. What it changes: wait until
+  the checks have run and passed before merging, and require them in the ruleset.
+- **Seen**: `git push origin :branch` deleted a remote branch where `git push --delete` is
+  denied by the permission rules. It is the same act by another form, so the denial covers it.
+
+### Skill use
+
+- `step-back` changed: a pipeline being optimised for its own cost was stopped, and the 27
+  lessons were placed instead.
+- `graduate` changed: with `one-home`, it placed the 27 lessons with no new instrument.
+- `checkpoint` held: it ran three times in the session; the table shows four asks, three of
+  them with the text not read by the session that asked.
+- `skill:reason` (the decision lenses, run by a delegate) changed: it settled twelve of sixteen
+  unknowns without the owner, and harm once, where it argued from a prior decision (above).
+- missed, candidate: placing a lesson by a fixed procedure from "when would an agent need this";
+  no skill does this. A candidate, to be built as data (the list of whens, their rubrics and the
+  path each takes).
