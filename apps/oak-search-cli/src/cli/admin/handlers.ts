@@ -46,17 +46,6 @@ export async function handleSetup(admin: AdminService): Promise<Result<SetupResu
 }
 
 /**
- * Delete and recreate all indexes with fresh mappings.
- *
- * @param admin - The SDK admin service
- * @returns `ok` with setup result, or `err` with an `AdminError`
- */
-export async function handleReset(admin: AdminService): Promise<Result<SetupResult, AdminError>> {
-  adminLogger.debug('Handling admin reset command', { capability: 'admin_reset' });
-  return admin.reset();
-}
-
-/**
  * Get Elasticsearch connection status and index listing.
  *
  * Combines two SDK calls. If either fails, the first error is returned.

@@ -109,12 +109,14 @@ With `--incremental`, the CLI skips already-indexed documents, allowing resumpti
 ### Re-indexing After Schema Changes
 
 ```bash
-# 1. Reset indices
-pnpm es:setup reset
-
-# 2. Re-index all data (API mode; bulk is default)
-pnpm es:ingest -- --api --all --verbose
+# Create new curriculum indexes from the current mappings, ingest all data and move the live aliases to them
+pnpm es:ingest --verbose
 ```
+
+`es:ingest` does not update synonyms. If they changed, also run `pnpm build` at
+the repository root, then `pnpm exec tsx bin/oaksearch.ts admin synonyms` here.
+This changes live search at once, even with the target set to sandbox, because
+both targets share one synonym set.
 
 ### Search URL Field Reindex Boundary
 
@@ -167,18 +169,18 @@ pnpm bulk:download
 # 3. Regenerate codegen artefacts from fresh bulk data
 pnpm bulk:codegen
 
-# 4. Reset indices and re-create mappings from current schema
-pnpm es:reset
+# 4. Re-ingest all subjects into new curriculum indexes and move the live aliases to them
+pnpm es:ingest --verbose
 
-# 5. Full re-ingest all subjects (API mode)
-pnpm es:ingest -- --api --all --verbose
-
-# 6. Verify document counts and coverage
+# 5. Verify document counts and coverage
 pnpm ingest:verify
 
-# 7. Check index health
+# 6. Check index health
 pnpm es:status
 ```
+
+If synonyms changed, also update them as in
+[Re-indexing After Schema Changes](#re-indexing-after-schema-changes).
 
 Validation checklist after re-ingest:
 

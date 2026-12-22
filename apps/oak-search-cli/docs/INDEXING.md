@@ -38,8 +38,7 @@ import { OAK_LESSONS_MAPPING } from '@oaknational/curriculum-sdk/elasticsearch.j
 
 1. Add to field definitions in SDK
 2. Run `pnpm sdk-codegen` from repo root
-3. Reset the index
-4. Re-ingest data
+3. Re-ingest with `pnpm es:ingest` in `apps/oak-search-cli`, which creates new curriculum indexes from the current mappings and moves the live aliases to them
 
 ## Field expectations
 
