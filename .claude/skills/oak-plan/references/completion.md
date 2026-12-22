@@ -5,7 +5,9 @@ Part of [the `plan` skill](../SKILL.md). Read this before claiming a plan comple
 ## Completion and Archival
 
 A delivery plan completes when its acceptance criteria are proven at
-their declared proof types; it then moves to `archive/` with its
+their declared proof types and, where it has the section "What this change
+makes untrue", that section's search, run again, finds only dated history;
+it then moves to `archive/` with its
 disposition recorded (`status: archived`, or `superseded` with the named
 successor). Completion claims follow the proof contract — a landed
 slice, session close, or green gate is not completion unless the

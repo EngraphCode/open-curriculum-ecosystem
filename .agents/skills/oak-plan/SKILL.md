@@ -167,15 +167,20 @@ Every non-trivial plan MUST define:
    boilerplate rather than decision-bearing content, the requirement has
    become ceremony and must be reshaped, not deleted silently.
 3. **Mechanism** — why the named means produce that outcome.
-4. **Acceptance criteria, each with a proof** — outcome-measuring, not
+4. **What this change makes untrue** (delivery plans) — the search for
+   everything that names or relies on what is changing, made before work
+   starts, and when each place found is corrected. The
+   [delivery-plan template](../../../.agent/plans/templates/delivery-plan-template.md)
+   carries the rule.
+5. **Acceptance criteria, each with a proof** — outcome-measuring, not
    activity-measuring, and each proof typed (`repo-safe` for
    test/CI-provable, citing the instrument; `owner-held` for a state
    the repository cannot attest — an external console, dashboard or
    service — naming who verifies it, the owner or a seat reading that
    system at the owner's word, and where the dated observation is
    recorded; the schema's definition governs).
-5. **Out of scope** — what the plan explicitly will not do (YAGNI).
-6. **Todos** — sliced at pickup by the implementer, each slice a
+6. **Out of scope** — what the plan explicitly will not do (YAGNI).
+7. **Todos** — sliced at pickup by the implementer, each slice a
    single-story PR within its round budget
    ([PDR-132](../../../.agent/practice-core/decision-records/PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md):
    round budgets bind at authoring time; slicing at plan time is free,

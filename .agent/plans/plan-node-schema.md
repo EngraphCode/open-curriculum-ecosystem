@@ -99,7 +99,7 @@ Transitions:
 - `ratified → superseded` — replaced; `superseded_by` names the
   successor.
 - `→ archived` — terminal: a delivery plan completes (its acceptance
-  criteria are proven) and moves to the `archive/` directory (created
+  criteria are proven, and what it made untrue is corrected) and moves to the `archive/` directory (created
   with its first member), or an abandoned sketch is archived with a
   one-line disposition note.
 
@@ -138,6 +138,11 @@ narrative in the body, never frontmatter):
 - **Goal** — what is true when this lands that is not true now.
 - **User groups and value** — the common requirement above, in full.
 - **Mechanism** — how, briefly.
+- **What this change makes untrue** — the search made before work starts,
+  each place found, and when each is corrected; the
+  [delivery-plan template](templates/delivery-plan-template.md) carries the
+  rule. It binds plans authored from 2026-12-22; an earlier plan need not
+  gain it.
 - **Acceptance criteria — each with a proof, required.** A proof names
   its evidence class: `repo-safe` (a test, validator, or CI check —
   cite the instrument) or `owner-held` (an external console or
