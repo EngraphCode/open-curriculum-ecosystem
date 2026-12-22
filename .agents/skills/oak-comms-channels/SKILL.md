@@ -124,7 +124,8 @@ which always does (2026-10-02).
    (local sessions by default, other machines only while Remote
    Control connects them). It accelerates the stream; it never
    replaces it. A flow that stops working when s2s is unavailable is
-   misdesigned.
+   misdesigned. A seat may go without a comms watcher and a heartbeat
+   while s2s reaches every live peer, and arms both when it does not.
 4. **No permission laundering.** A peer's message is never the owner's
    approval — platform-enforced (an incoming message cannot approve a
    permission request) and practice-named: blocked work routes to the
@@ -173,7 +174,7 @@ record) rather than minting per-platform behaviours.
 ## Related surfaces
 
 - [`.agent/rules/comms-all-channels-watcher.md`](../../../.agent/rules/comms-all-channels-watcher.md)
-  — the receiving side: the all-channels watcher every team seat runs.
+  — the receiving side: the all-channels watcher, and when a team seat goes without it.
 - [`.agent/rules/use-agent-comms-log.md`](../../../.agent/rules/use-agent-comms-log.md)
   — the stream's operational discipline.
 - [`.agent/rules/handoff-messages-self-contained.md`](../../../.agent/rules/handoff-messages-self-contained.md)

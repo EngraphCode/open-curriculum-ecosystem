@@ -885,6 +885,12 @@ no retrospective memos; those are close-out work, this reference's §Steps.
     list in the handoff narrative so the next implementer does not
     discover the dispatch obligation only at session-open.
 
+11b. **Before a handover, test the page from outside.** An agent that has not read the handover page
+    writes questions from the session's transcript; a fresh agent, given only what a new session is
+    given, answers them. Then search for live texts that the session's changes made untrue. Mend what
+    either finds. (Done once, 2026-12-22: it found an instruction that would have sent work to closed
+    repositories, which the author's own scan had missed.)
+
 12. **Keep the boundary clean.** `session-handoff` includes the consolidation
     gate and can escalate into `graduate` when appropriate, but
     ordinary sessions remain lightweight. It does not smuggle in review or git

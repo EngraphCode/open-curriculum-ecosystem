@@ -55,7 +55,7 @@ canonical comms watcher covers shared comms and the directed inbox; it does
 not watch claims, the commit queue, conversations, or escalations. Keep those
 surfaces on the manual/polled cadence unless a separate event-driven monitor
 has been proved for them. Keep the canonical watcher running alongside any
-ArcAngel tail. The two watchers are paired, always (`team-bootstrap.md` First Moves move 1).
+ArcAngel tail, unless every other live seat can be messaged directly (`team-bootstrap.md` First Moves).
 
 A push slot is a turn, never a notice. A message naming a sequencing point
 ("tell me before you push", a shared port, a gate the host can run once) is a

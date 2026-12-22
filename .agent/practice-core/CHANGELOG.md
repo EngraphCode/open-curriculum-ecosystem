@@ -4,6 +4,30 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
+
+- **The change.** PDR-064: where the successor is live and every live seat can be messaged
+  directly, both moments of a handover are direct messages and count the same. `.agent/sub-agents/roles.md`: a Director's main
+  session starts with its definition where its platform allows. The rule
+  `downstream-checkout-never-writes-upstream-surfaces` says that the ban on writing to this host's
+  upstream repositories is in force.
+- **Why.** The owner, 2026-12-22, made the comms watcher optional where sessions message each other
+  directly, so a broadcast could wait for a reader it does not have. The owner, 2026-12-19, moved
+  all work to the fork; the rule still said that the ban was lifted.
+- **What a receiving repo does.** Adopt PDR-064 and the roles text. In the rule, state its own
+  upstream's position.
+
+## [open-curriculum-ecosystem] 2026-12-22 — the Director looks things up, and direct messages replace the watcher
+
+- **The change.** `.agent/sub-agents/roles.md` §Director and PDR-144 clause 6: the Director looks
+  things up itself, with searches and read-only commands; commits, pushes, merges, gates and other
+  edits stay a delegate's. PDR-078 §4 and PDR-082: no comms watcher and no heartbeat are needed
+  while every live seat can be messaged directly, and both are armed when one joins that cannot be.
+- **Why.** The owner approved it on 2026-12-22. A Director had to start an agent to read one status
+  line, and was told to arm processes whose work direct messages already did.
+- **What a receiving repo does.** Adopt the text, and name the read-only commands in its
+  coordinator definition.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — `frontier` is the most capable model the host uses
 
 - **The change.** `.agent/sub-agents/roles.md` §Terms: `frontier` is the most capable model the

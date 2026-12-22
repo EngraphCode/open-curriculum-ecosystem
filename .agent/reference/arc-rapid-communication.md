@@ -40,11 +40,11 @@ of 2026-08-03 in OCE.
   ARC complements the canonical comms-event stream; it never replaces it
   (§Relationship to the canonical channels). Any session tailing an ARC
   channel MUST also be running the all-channels canonical comms watcher
-  (`.agent/rules/comms-all-channels-watcher.md`). The ARC channel carries
+  (`.agent/rules/comms-all-channels-watcher.md`), unless every other live
+  seat can be messaged directly (that rule's exemption). The ARC channel carries
   dialogue only; claims, heartbeats, commit intents, owner gates, and the
   team-coordination events that bootstrap the session all live on the
-  canonical stream, and an agent watching only ARC is blind to them. The
-  two watchers are paired, always.
+  canonical stream, and an agent watching only ARC is blind to them.
 - **Where both seats can use native session messaging (s2s), that is the
   dialogue channel** (owner-directed 2026-09-13; the `comms-channels` skill).
   ARC keeps its place for a pair s2s cannot reach and for a dialogue whose

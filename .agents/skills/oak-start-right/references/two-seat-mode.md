@@ -21,7 +21,8 @@ registration broadcast suffices); **keep the state line**: during a long turn
 each seat sends its partner one state line at least every 120 seconds and the
 lead reads silence past that as unknown, never as work (PDR-082 §Amendment
 Log, 2026-09-14); **retain** identity preflight, the
-all-channels comms watcher, claims on substantive source/doctrine edits,
+all-channels comms watcher (not needed while every other live seat can be messaged directly,
+`team-bootstrap.md` §First Moves), claims on substantive source/doctrine edits,
 commit-queue intents, the substantive cross-agent broadcasts (tree-green,
 push-landed, gate-state, merge-ready, blocker), mid-cycle retirement,
 closeout broadcasts, and your own state line to your partner: at least every

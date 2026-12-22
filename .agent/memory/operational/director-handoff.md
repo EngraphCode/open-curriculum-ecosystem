@@ -43,30 +43,23 @@ successor lands on; the readiness gate is what the failed takeover lacked.
 
 ## The work you direct
 
-The Director directs a **guiding plan**, not this file. The current effort's plan
-is named in `CURRENT HANDOFF STATE`. The strategic root is the
-worktree-per-agent transition (move from one-dev-many-agents on a single shared
-checkout to many-checkouts / variable-agent-density with an author-agnostic
-substrate); the operating model under trial is the Director + ephemeral-Implementer
-contract itself. The current effort's **adjudication obligation, if any** — for
-example whether this arc's acceptance must test the operating model rather than
-merely whether the lanes shipped — is stated in the guiding plan named in
-`CURRENT HANDOFF STATE`, not here; this brief stays plan-agnostic so it sticks to
-the seat, not to any one pilot.
+The Director directs a **guiding plan**, not this file. Where the instructions you were given name a
+project's own records, start there for the current plan and what its acceptance must test; otherwise
+look where [`repo-continuity.md`](repo-continuity.md) §Where the Present Is says, or ask the owner.
+This brief names no plan, so that it stays true from one effort to the next.
 
 ## How to take the Director seat
 
 1. **Read this brief end to end**, then `.agent/sub-agents/roles.md` (route, do not execute; single
    owner-interface; the Implementer→Director→owner routing), `start-right`'s
    `director-craft.md` (minimum action) and the Standing Lessons below.
-2. **Rehydrate the live state** from the `CURRENT HANDOFF STATE` section and the
-   surfaces it names — the guiding plan (work detail), the comms stream (recent
-   events), `active-claims.json`, `repo-continuity.md`, and the napkin's recent
-   entries.
+2. **Rehydrate the live state** from the outgoing Director's pre-positioning message or handoff
+   record, where there is one; the places `repo-continuity.md` §Where the Present Is lists; the
+   guiding plan (work detail); the comms stream (recent events); and the field notes' recent entries.
 3. **Readiness gate — BEFORE you claim authority** (the gate the failed takeover
    lacked). The five questions below are the context you must be able to answer
    from rehydration, not assumption — but **answering them in prose is not the
-   gate; the mechanical liveness check is.** You may only broadcast a Moment-2
+   gate; the mechanical liveness check is.** You may only give a Moment-2
    acknowledgement after BOTH (a) you can answer all five and (b) you have run the
    mechanical liveness check and pasted its output.
    - Who are the live implementers, what lane is each on, and which claims do
@@ -81,35 +74,16 @@ the seat, not to any one pilot.
      or the owner's word? A stopped heartbeat is not one (`.agent/sub-agents/roles.md`
      §Handoff).
 
-   **Mechanical liveness check (MANDATORY — paste its output before Moment-2).**
-   Do NOT compute the outgoing Director's last-event age by hand and do NOT read
-   any local clock. Run the tool and let it compute the age in UTC against a UTC
-   `--now`:
-
-   ```bash
-   # The tool parses claimed_at (bumped on every heartbeat) and --now as UTC
-   # epoch-ms and emits age_seconds + freshness_status itself — no local clock,
-   # no mental arithmetic. Source: claim-reports.ts age_seconds = nowMs −
-   # Date.parse(claimed_at), both UTC.
-   pnpm agent-tools:collaboration-state -- claims active-agents \
-     --active .agent/state/collaboration/active-claims.json \
-     --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
-   ```
-
-   Read the outgoing Director's `freshness_status` and `fresh_until` from the
-   tool's output. Neither reading licenses the takeover: a `stale` row, or a
-   heartbeat you have confirmed stopped, does not show a stand-down (a heartbeat
-   can be suspended under PDR-078 §4 while the seat is live), and a `fresh` row
-   is a reason not to act. Moment 2 rests on the outgoing Director's explicit
-   written stand-down (its pre-positioning or retirement event) or the owner's
-   word (`.agent/sub-agents/roles.md` §Handoff). If you ever need a single claim's age,
-   `claims status --active <path> --now <utc-iso>` prints the same UTC-computed
-   `age_seconds` / `fresh_until` per claim. **Never** compare a `…Z` timestamp
-   against a local wall-clock: on 2026-06-25 a successor read a `07:52Z`
-   pre-position against an `~08:50` local-BST clock, computed a false 58-minute
-   coordinator-less gap, and broadcast a premature Moment-2 — yet `07:52Z` _is_
-   `08:52` BST. The tool's UTC-to-UTC computation makes that error structurally
-   impossible; mental arithmetic does not.
+   **Mechanical liveness check (MANDATORY — paste its output before Moment-2).** Run
+   `pnpm agent-tools:collaboration-state -- claims active-agents --active
+   .agent/state/collaboration/active-claims.json --now <the output of date -u +%Y-%m-%dT%H:%M:%SZ>`
+   and read the outgoing Director's `freshness_status` and `fresh_until`. The tool computes the
+   age in UTC; never do it by hand or against a local clock (on 2026-06-25 a successor read
+   `07:52Z` against `08:50` BST, saw a gap of 58 minutes that was not there, and took the seat
+   early). Neither reading licenses the takeover: a `stale` row does not show a stand-down, and
+   a `fresh` one is a reason not to act (`.agent/sub-agents/roles.md` §Handoff). Where the registry
+   file does not exist, as in a new clone, say so and paste the written stand-down or the owner's
+   word instead; with neither, ask the owner.
 
    If you cannot answer all five questions, or the check is not pasted, you are
    **not ready** — keep rehydrating; do not acknowledge. A premature
@@ -117,22 +91,17 @@ the seat, not to any one pilot.
    gets the **highest** verification bar: ground the load-bearing fact first-hand
    before acting, most strictly when the premise conveniently licenses the action.
 4. **Take authority (PDR-064 Moment 2).** Open your own Director claim (replacing
-   the retained one named in `CURRENT HANDOFF STATE`), broadcast the
-   active-acknowledgement, and re-arm awareness: the all-channels comms watcher
-   as **move 1, before any coordination** (it is constitutive team-membership,
-   not discretionary — it recurs on a drain-timeout, so keep a foreground-sweep
-   fallback), and a heartbeat loop **with an exit criterion**. The outgoing
-   Director's heartbeat legitimately runs until this moment (PDR-064: the seat
-   never goes dark between the two moments) and the outgoing Director stops it
-   after transfer (step 7); stop it yourself only as a backstop if it is still
-   emitting well after authority has transferred.
+   the outgoing Director's, where the registry holds one), give the active-acknowledgement,
+   and arm what §Standing processes asks for. The two moments, how each is sent, and what
+   the outgoing Director keeps running between them are in `start-right`'s
+   [`handoffs.md`](../../skills/start-right/references/handoffs.md) §Coordinator Handoff.
 5. **Operate the seat.** Live routing is the seat's first duty: a monitor
    event carrying an implementer team-start, routing request, or decision is a
    **pre-emption signal, not background** — pause the current process-task and
    route (or at least acknowledge with a next step) before continuing.
    Continuity paperwork (seeds, task lists, consolidation) happens in the gaps
-   between live coordination, never ahead of it; if you cannot keep up, that
-   is the hand-off-to-a-fresh-Director signal, not a push-through. Route
+   between live coordination, never ahead of it; if you cannot keep up, tell the
+   owner, who decides whether the seat changes hands. Route
    durable **lanes**; do not choreograph individual pickups (implementers
    self-organise faster than fine-grained routing — and that routing races
    them). Before routing to a specific agent, **verify its current
@@ -149,32 +118,19 @@ the seat, not to any one pilot.
    parked with a durable handoff, every team-doable item done, only owner-gated
    items remaining. At completion, pause and **wind down your own heartbeat
    explicitly** — its exit is COMPLETION, not N-idle.
-7. **Hand off when your context deepens — and hand off BEFORE your own
-   closeout, never after** (owner direction 2026-06-28: optimise for team
-   continuity and health, not any one session's tidiness — a sequencing and
-   altitude instruction, not a speed one). When the PDR-063 80% /
-   post-commit re-evaluation fires, the FIRST wind-down move is to start the
-   handover: refresh `CURRENT HANDOFF STATE` below; pre-position your
-   successor (PDR-064 Moment 1); require the successor's readiness gate
-   (step 3, including the pasted mechanical check) before its Moment-2; and
-   keep your own heartbeat running until the successor's Moment-2 lands —
-   the seat never goes dark between the two moments (PDR-064; the liveness
-   rule) — stopping it only once authority has transferred. **Handover
-   artefacts on tracked surfaces (this brief's refresh, napkin entries,
-   continuity rows) are written locally and land BATCHED into the next
-   substantive or consolidation PR — NEVER a dedicated handover branch or
-   PR (owner ruling 2026-07-15). The handoff record itself is instance-tier
-   coordination state, untracked-by-design (ADR-199/PDR-094): it is
-   preserved on the primary checkout's disk and never lands in git at
-   all.** The handoff is complete when the record is written, the comms
-   events are posted, and the successor acknowledges; the successor reads
-   the record from the filesystem, not from a merge. (The comms stream
-   carries the pointers, so nothing load-bearing rides on the landing
-   latency.) Only AFTER the successor holds authority
-   do you run your own team-member closeout; do not begin closeout
-   housekeeping (consolidation, final summary) while still holding the live
-   seat with no successor landed. At a genuine arc-end where the whole cast
-   dissolves there is no successor — closeout is the terminal act.
+7. **Hand over when the owner calls it, and before your own closeout, never after.** The
+   owner starts every handover, and a context reading never stops a seat or starts one
+   (`handoffs.md`; PDR-063). When it is called: refresh `CURRENT HANDOFF STATE` below; test
+   the page from outside (`checkpoint`'s `session-handoff.md`, step 11b); pre-position your
+   successor (Moment 1); require its readiness gate (step 3, the pasted check included); and
+   hold the seat until its Moment 2 reaches you. **OCE's own handover artefacts on tracked
+   surfaces (this brief's refresh, field notes, continuity rows) land batched into the next
+   substantive or consolidation pull request, never a dedicated handover branch or pull request
+   (owner ruling 2026-07-15). Another repository's records follow that repository's rules.** The
+   handoff record itself is untracked by design (ADR-203, PDR-094): it stays on the disk of the
+   computer that wrote it, and the successor reads it there. Only after the successor holds
+   authority do you run your own closeout. Where the whole cast dissolves there is no successor,
+   and closeout is the last act.
 
 ## Standing processes of the seat (arming commands, on any checkout)
 
@@ -185,52 +141,31 @@ background-process tool; the two scheduled prompts run under the platform's sche
 platform names its own). Instrument scripts that restate these as one-liners are session
 conveniences, never the only home.
 
-1. **The all-channels comms watcher**, persistent, re-armed on its hourly exit — on the PRINCIPAL checkout:
-   `timeout 3600 pnpm --silent agent-tools:collaboration-state -- comms watch --platform <platform> --model <model>
-   --supervisor-pid "$PPID" --step-timeout-ms 120000 --max-events-per-drain 100 --exclude-tag heartbeat`, then
-   `pnpm --silent agent-tools:collaboration-state -- comms assert-watcher-live --platform <platform> --model
-   <model>`. A seat RESIDENT IN A LINKED WORKTREE cannot pass `$PPID` (the platform's worktree isolation refuses
-   the runtime expression): it arms the fully literal form in the `comms-all-channels-watcher` rule's
-   worktree-isolation section — the `cd` rooted at the worktree, the timeout binary by its resolved name, the
-   supervisor pid written as a literal. That rule is canonical for both forms.
-2. **The liveness heartbeat**, a persistent loop every 240 seconds bumping BOTH surfaces each tick, per the
-   `liveness-heartbeat-cron` rule's canonical invocation: the comms heartbeat event (`comms send --tag heartbeat`
-   with `--title` and the four typed state arguments `--claim-id`, `--intent-id`, `--branch`,
-   `--current-cycle-label`) and the registry heartbeat `date -u +%Y-%m-%dT%H:%M:%SZ | xargs -I{} pnpm --silent
-   agent-tools:collaboration-state -- claims heartbeat --active .agent/state/collaboration/active-claims.json
-   --claim-id <claim-id> --now {}`, each leg with its own `|| echo` so a half-dead heartbeat reports itself; read
-   `heartbeat_at` back off the claim row after arming. The registry-only hourly loop (the second leg alone, `sleep
-   3600`) is NOT this heartbeat: it is the PDR-078 §4 consumer-absent form — n=2 owner-visible per PDR-082, or a
-   claimless standby — and a seat running it declares that exemption on the stream and re-arms the full loop the
-   moment a consuming peer appears.
-3. **The peer-liveness poll**: the `comms peer-liveness` delta poll against the PRIMARY
-   coordination home's comms directory, per the heartbeat rule's F-75 recipe (`active` under
-   four minutes, `offline` to ten, `retired` past ten — input to verify, never a verdict). The
-   watcher's heartbeat exclusion REQUIRES this pairing. A 20-minute read of
-   `.agent/state/collaboration/active-claims.json` with jq's `now` builtin (emitting on a change
-   in the peer set or a peer quiet past 90 minutes) is only the coarse fallback while every peer
-   runs under the exemption above and emits no heartbeat; claim freshness cannot see a silent
-   retirement.
-4. **The PR poll**, every two minutes over the open set — number, draft flag, `mergeStateStatus`,
+1. **The comms watcher, the liveness heartbeat and the peer-liveness poll**, none of them armed
+   while every live seat can be messaged directly. The commands, and when each is needed, are in
+   the rules [`comms-all-channels-watcher`](../../rules/comms-all-channels-watcher.md) and
+   [`liveness-heartbeat-cron`](../../rules/liveness-heartbeat-cron.md).
+2. **The PR poll**, every two minutes over the open set — number, draft flag, `mergeStateStatus`,
    head, unresolved review threads, check rollup (the pr-lifecycle state machine's item-1
    selection) — emitting only lines that changed.
-5. **The wrap cadence**: a recurring scheduled prompt at `41 1-23/2 * * *` (local time; 41 past
+3. **The wrap cadence**: a recurring scheduled prompt at `41 1-23/2 * * *` (local time; 41 past
    odd hours) whose text names the non-terminal wrap — `date -u` first; work safety (status,
    fetch, unpushed refs, the queue); the seat's continuity sweep by pathspec, owner-authored with
-   the session trailers; a retrospective paragraph on the napkin; the board recomputed
+   the session trailers; a retrospective paragraph in the field notes; the board recomputed
    first-hand; the processes verified by id; owner items held for the record while the owner is
    absent; then drive on.
-6. **The fold wake**: a one-shot scheduled prompt seven minutes past the next UTC rollover
-   (`7 0 <day> <month> *` when the scheduler runs in UTC, else the local equivalent) whose text
+4. **The fold wake**: a one-shot scheduled prompt at the rotation trigger the
+   [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md) rule sets, whose text
    names the coordination branch and its pull request, says `date -u` first and recompute before
-   acting, and runs the `coordination-fold` skill's ceremony from the primary with plain calls;
+   acting, and runs the `coordination-fold` skill's ceremony, with plain calls, from the checkout
+   that holds the branch;
    when the fold has already run earlier in the branch's landing slot, the wake only verifies
    that the successor branch, its draft PR and the next wake exist.
-7. **A settle watch on the landing-slot holder**: required checks green by name
+5. **A settle watch on the landing-slot holder**: required checks green by name
    (`run-quality-gates`, `CodeQL`), no requested review unfinished (pr-lifecycle's state
-   machine, item 5), zero unresolved review threads, then `CLEAN`; it stops loud on every terminal state (closed, head moved, a check
-   failed, threads unresolved, not clean) and never merges — the merge is the seat's own act at
-   the recomputed gate (pr-lifecycle §Phase 7).
+   machine, item 5), zero unresolved review threads, then `CLEAN`; it stops loud on every
+   terminal state (closed, head moved, a check failed, threads unresolved, not clean) and never
+   merges — the merge is the seat's own act at the recomputed gate (pr-lifecycle §Phase 7).
 
 ## Standing lessons (this Director lineage)
 
@@ -255,8 +190,8 @@ only constitutive residue (product intent, values, external commitments); an
 "owner-approval step" is manufactured ceremony, and "the team is awaiting
 approval" is a fluent frame to test. The Director drives to a checkable
 Definition of Done, authoring one when the plan lacks it; never parks or
-retires a lane mid-session while work remains (a context-limited seat hands
-to a successor who picks up at once); and cuts owner-facing narration, since
+retires a lane mid-session while work remains (a handover the owner calls passes
+it to a successor who picks up at once); and cuts owner-facing narration, since
 the owner should see the team delivering, not the Director reporting.
 
 **The durable role doctrine is
@@ -265,8 +200,8 @@ method in `start-right`'s
 [`director-craft.md`](../../skills/start-right/references/director-craft.md): minimum action
 and context economy (stay silent on routine signals), the guard (read a seat's state before
 routing to it, never route to a closing-out agent), and takeover evidence (registry
-freshness counts only against a takeover; §Handoff). Read those for that; the lessons below are the **operational craft** of running the seat in
-this repo that the roles file does not carry.
+freshness counts only against a takeover; §Handoff). Read those for that; the lessons below are the
+**operational craft** of running the seat in this repo that the roles file does not carry.
 
 Seven of the pilot's lessons now live in rules and are read there, not here: arm the
 comms watcher as move 1 (`comms-all-channels-watcher`, with the reserve-seat
@@ -318,9 +253,15 @@ on `claims open` exist since PR #225: frictions F-94 and F-95.)
 
 ## CURRENT HANDOFF STATE
 
-No Director is seated and no effort is under direction, so there is no handoff state. The blocks this
-section held, the newest dated 2026-11-04, are byte-identical in
-`archive/director-handoff-current-handoff-state-2026-11-24.md`;
-they describe the fork line before the reunification of 2026-11-18. Live state is in
-[`repo-continuity.md`](repo-continuity.md) and the thread records. A Director who takes the seat writes
-the first block here.
+This section holds no block, and an empty section does not say whether a Director is seated. Find out:
+
+- the claims registry on your computer, for a claim with the role `director`: the `claims
+  active-agents` command in step 3 above;
+- the live sessions, where your platform lists them (Claude Code's `ListAgents`), and ask;
+- the newest coordination branch, whose records can be ahead of `main`
+  ([`repo-continuity.md`](repo-continuity.md) §Where the Present Is);
+- the owner.
+
+A registry on one computer does not show a seat on another. A Director who takes the seat, or hands
+it over, writes the block here. The earlier blocks are in
+`archive/director-handoff-current-handoff-state-2026-11-24.md`, and none of them describes the present.

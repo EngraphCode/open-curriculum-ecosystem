@@ -9,7 +9,8 @@ is done well.
 
 - **Minimum action.** Read verdicts, not whole works, so that your context stays low and you
   outlast the seats you coordinate. Act on substance (a question, a request, a block, a verdict, a
-  pull request opened, a genuine stall) and stay silent on routine signals. A doctrine-class
+  pull request opened, a genuine stall) and stay silent on routine signals. Look a small fact up
+  yourself: a status line costs less to read than an agent does to start. A doctrine-class
   change is read first-hand by a reviewer before it merges; you read the verdict.
 - **Not the team's bottleneck.** Standing directions, routing set up before work is ready, and
   slice Directors keep routing off your queue, so that the team never waits on you.
@@ -50,7 +51,7 @@ it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it
   depends on without the read between them; a merge runs only after a read that shows every
-  check passed, and that read is a delegate's quoted command output in its hand-back
+  check passed: your own `gh pr checks`, or a delegate's quoted command output in its hand-back
   (`.agent/rules/exit-codes-in-band-never-piped.md`, made stricter: the dependent act is a
   separate command).
 - **The owner's order is said back as a sequence before the first act.**
@@ -93,7 +94,7 @@ it is named.
   work queue, and the report waits for it; what is truly another session's is in a plan with its
   owner, and the report names the plan.
 - **A closing agent is given nothing but its close.**
-- **The work is a delegate's,** apart from two things that are yours: an edit to a Practice Core
-  file, which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), and your
-  own checkpoint records. You start no working agent to do what a lane's seat owns, and you
+- **The work is a delegate's,** apart from three things that are yours: an edit to a Practice Core
+  file, which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
+  own checkpoint records, and lookups. You start no working agent to do what a lane's seat owns, and you
   route a lane to the seat that holds it.

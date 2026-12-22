@@ -882,8 +882,8 @@ every surface as it is touched, not a one-off migration: test each
 design against three readers — another user on their own machine, the
 current user on a new machine, and a cold clone with no local state.
 Concretely: no named person where a role or derivation belongs
-(resolve the collaborating human per the start-right skill's
-§Collaborating Human ladder), no machine-local paths
+(resolve the collaborating human per the ladder in the start-right skill's
+`references/human-and-host.md`), no machine-local paths
 ([safety-and-security.md §Machine-local paths](../../docs/governance/safety-and-security.md#machine-local-paths)), no
 state that only exists because an earlier session happened to leave it
 ([important-state-not-in-temp-files](../rules/important-state-not-in-temp-files.md)),

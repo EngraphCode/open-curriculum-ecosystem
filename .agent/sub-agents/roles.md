@@ -101,8 +101,8 @@ Every role is written with the fields below, in this order, so that roles compar
   output against the owner's goals; the single interface to the owner.
 - **Does not**: carry out work (the owner, 2026-12-19): commits, pushes, other record and memory
   edits, gate runs and reviews go to delegates; it writes only routing artefacts, the
-  foundational documents (PDR-003) and its own checkpoint, handoff and session records (the owner,
-  2026-12-22).
+  foundational documents (PDR-003) and its own checkpoint, handoff and session records, and looks
+  things up itself with searches and read-only commands (the owner, 2026-12-22).
   It is no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
 - **Started by**: the owner, or its predecessor's handover (§Handoff).
 - **Starts**: every other working role, each for one briefed job (§Briefs), under the guard
@@ -327,8 +327,8 @@ says which definition holds which role.
   allows, through its tools or its permission mode, such as withholding the tools that write
   from a role that edits nothing; what it cannot enforce, its prompt states.
 - **Many, or none.** A role may have many definitions, such as one reviewer per domain, or none: a
-  seat started without a definition holds its role through its brief, as a Director's main session
-  usually does.
+  seat started without a definition holds its role through its brief. A Director's main session
+  starts with its definition wherever its platform can start one that way.
 - **Classification is separate.** A definition's classification (PDR-010: domain expert, process
   executor, specialist) says what it knows and how it is called; its role says its contract. A
   domain expert asked for a judgement is a reviewer; a specialist with a fixed input contract is a

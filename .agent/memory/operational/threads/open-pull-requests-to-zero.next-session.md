@@ -9,6 +9,11 @@ merge_class: index-narrative-tables
 ---
 # Thread: open-pull-requests-to-zero
 
+**Oak's repositories are closed to work since 19 December 2026**, by the owner's word and until further
+notice: all work on OCE is on the Engraph fork (`../repo-continuity.md` §Current State). Every step
+below that pushes, opens, comments or merges on Oak's repository, as Oak's bot or otherwise, waits for
+his word. What it says of a checkout's remotes and bot was true on the date it gives.
+
 **Purpose**: land or close every open pull request on this repository through the front door, after
 a full-surface harvest, a triage of every finding and a usefulness verdict; then give the merge-bot
 the writes it lacked; then start the analyser plan's units. Owning plans:
@@ -1402,8 +1407,8 @@ inside a rule name).
     there frames the ordinary as a special case.
   - 2026-11-02: no ledger of justifications per change. The change carries what, the commit
     carries why; an audit anchors the content it proves, never the file.
-  - 2026-11-02: Oak's repositories and other Oak systems are permitted again, replacing a
-    read-only ruling of 2026-10-13.
+  - 2026-11-02: Oak's other systems are permitted again. The same word opened Oak's repositories,
+    which have been closed to work again since 2026-12-19.
   - 2026-11-03: for a harmless warning, "leave it until there is evidence" is an option to
     offer. The turbo environment warnings on the deployment platform stand by that ruling. A
     list of follow-ups is a list of observations, not of lanes.

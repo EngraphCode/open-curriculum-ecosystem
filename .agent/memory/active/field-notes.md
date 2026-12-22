@@ -2105,13 +2105,11 @@ roles (`.agent/sub-agents/templates/coordinator.md` and its delegates).
 - **A narrow Bash grant names each script, never the CLI's prefix.** `Bash(pnpm agent-tools:*)`
   would also admit `agent-tools:codex-exec` (which starts a Codex agent),
   `agent-tools:claude-agent-ops`, the build, the tests and the gate slot (the root
-  `package.json` scripts). The coordinator's session and comms rules need only
-  `pnpm agent-tools:agent-identity`, `pnpm agent-tools:collaboration-state` (also under
-  `timeout 3600`, the watcher's one-line form) and `date -u`, so those are the patterns granted.
-  The rules' commands outside them (the watcher's `cd`/`set --`/`exec` script, the heartbeat's
-  `while`/`sleep` loop, and a comms body needing `--body-file`) are listed as known limits in the
-  template; whether a `Bash(<pattern>)` entry in a main session's `tools` field confines Bash is
-  untested.
+  `package.json` scripts). The coordinator's `tools` line names each command it needs in that way:
+  its identity, claims and comms, the clock, read-only git and GitHub lookups, a fetch of `origin`,
+  searches, and what its checkpoint runs. What the patterns leave out is under Platforms in its
+  template. A `Bash(<pattern>)` entry in a main session's `tools` field does not confine Bash: a
+  later print-mode run (2026-12-22, Claude Code 2.1.356) ran `wc` and `uname` outside the list.
 - **This container's default Node (22) fails two zstd tests that pass on the supported Node.**
   `agent-tools/src/skill-use/zstd-text.integration.test.ts` fails on Node 22.23.5 and passes on
   26.15.1 (`engines.node` is `24.x || 26.x`); gates here run with `/opt/node26/bin` first on
