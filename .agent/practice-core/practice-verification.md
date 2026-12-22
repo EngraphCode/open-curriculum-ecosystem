@@ -149,7 +149,7 @@ consolidation, and transplantation close.
 
 ### Category E — Defensive
 
-- **Owner-edited foundations** (PDR-003): a host rule enforces that
+- **Protected foundations** (PDR-003): a host rule enforces that
   sub-agents cannot edit Core files.
 - **Pedagogical reinforcement** (PDR-002): consolidation discipline
   does not mechanically deduplicate deliberate cross-document

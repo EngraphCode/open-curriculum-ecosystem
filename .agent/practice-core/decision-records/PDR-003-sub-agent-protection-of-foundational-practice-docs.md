@@ -1,6 +1,7 @@
 # PDR-003: Sub-Agent Protection of Foundational Practice Docs
 
-**Status**: Accepted
+**Status**: Accepted; amended 2026-12-22 (owner-directed): only the Director or, where none
+runs, a solo session with the owner's permission, edits the foundational documents
 **Date**: 2026-04-17
 **Related**: [PDR-002](PDR-002-pedagogical-reinforcement-in-foundational-practice-docs.md)
 (substantive doctrine this PDR operationalises).
@@ -70,10 +71,12 @@ rules can cite this PDR as their justification:
    shape have comparable pedagogical weight. They do not.
 
 Therefore: **sub-agents MUST NOT create, edit, delete, or
-rename files in the foundational Practice document set**. The
-primary conversation agent — the one the human is actively
-working with — retains full authority over these documents. In dedicated
-consolidation sessions the primary agent authors and amends on **best effort
+rename files in the foundational Practice document set**. Only
+the Director edits these documents or, where none runs, a solo
+session with the owner's permission (the owner, 2026-12-22). An edit that
+only records a ruling of the owner's, or corrects a fact, has the owner's
+consent and is listed to the owner after it merges. In dedicated
+consolidation sessions whoever may edit them authors and amends on **best effort
 without per-change owner pre-ratification**
 ([PDR-104](PDR-104-best-effort-doctrine-authoring-in-consolidation.md)); the
 owner's review runs through the knowledge loop (PDR-014) and the kept
@@ -81,10 +84,11 @@ action-authority / safety gates, not a pre-approval of each substantive edit. Th
 sub-agent prohibition above is unchanged by that policy.
 
 The foundational document set for this PDR's purpose includes:
-the Practice Core plasmid trinity and its verification companion,
+every file of the Practice Core package,
 the agent entry point, the principles document, the
-testing-strategy document, and any directive document that
-operates at the same authoritative layer.
+testing-strategy document, any directive document that
+operates at the same authoritative layer, the canonical rules,
+and the roles file `.agent/sub-agents/roles.md`.
 
 ## Rationale
 
@@ -116,8 +120,8 @@ in a portable PDR ensures that:
   substantive justification rather than restating the rationale.
 - Consolidation commands dispatching sub-agent workers MUST
   exclude foundational documents from the sub-agent's writable
-  scope. The consolidation workflow itself is performed by the
-  primary conversation agent.
+  scope. The consolidation workflow itself is performed by a
+  session that may edit them (§Decision).
 
 **Forbidden**:
 
@@ -138,6 +142,7 @@ The boundary between **sub-agent** and **primary conversation
 agent** is the Practice's cleanest authority line. The primary
 agent is visible to the human, part of the conversation loop, and
 subject to the consent protocol that attends every substantive
-edit. The sub-agent is background, autonomous, and scoped. The
+edit. Of primary agents, only those §Decision names edit these
+documents. The sub-agent is background, autonomous, and scoped. The
 authority asymmetry is intentional and should be preserved in
 any evolution of the Practice's delegation model.

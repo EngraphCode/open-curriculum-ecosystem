@@ -20,7 +20,7 @@ pdr_kind: governance
 [PDR-002](PDR-002-pedagogical-reinforcement-in-foundational-practice-docs.md)
 (deliberate cross-document reinforcement — a defensive integration);
 [PDR-003](PDR-003-sub-agent-protection-of-foundational-practice-docs.md)
-(owner-edited foundations — a safety integration).
+(protected foundations — a safety integration).
 
 ## Context
 
@@ -192,7 +192,7 @@ Mechanisms that protect the Practice from specific failure modes.
 
 | Surface | Codified in | Protects against |
 |---|---|---|
-| **Owner-edited foundations** | PDR-003 | Sub-agents damaging dense, cross-referenced foundational docs via scoped edits |
+| **Protected foundations** | PDR-003 | Sub-agents damaging dense, cross-referenced foundational docs via scoped edits |
 | **Deliberate cross-document reinforcement** | PDR-002 | Consolidation/fitness passes mechanically deduplicating intentional pedagogical repetition |
 | **Explorations tier** | PDR-004 | Design-space work being lost between session-ephemeral (field notes) and committed (ADR/PDR) |
 
