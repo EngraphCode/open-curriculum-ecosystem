@@ -9,3 +9,6 @@
 GUARD_BRANCH=""
 GUARD_HINT="Abort this apply (git am --abort), then re-run it on a branch (git switch -c <branch>)."
 . .husky/refuse-commit-on-main.sh
+
+# Refuse an agent's git am that names a person as its committer.
+. .husky/refuse-person-as-agent-committer.sh

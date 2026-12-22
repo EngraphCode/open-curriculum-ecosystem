@@ -189,7 +189,8 @@ direct CLI commands for inspection and recovery.
 
    The queue's `git commit` inherits the session's environment, so its
    `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables name the commit's author and
-   committer, as the bot-identity rule requires.
+   committer, as the bot-identity rule requires. The command has no `--author`: where
+   `git var GIT_AUTHOR_IDENT` does not name the person, set the variables first.
 
    The two verify-staged checks book-end the advisory orchestrator so
    tree-widening during the advisory pass is caught before history is

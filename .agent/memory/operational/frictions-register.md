@@ -3150,7 +3150,8 @@ commit SHA and the closing plan reference.
 - **Status**: closed 2026-12-22, not built. The command needs no `--author`: its `git commit`
   inherits the session's environment, whose `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables name
   the person and the bot on every commit (`bot-identity-on-third-party-systems`). Where a session
-  was not given them, the `prepare-commit-msg` hook refuses a commit whose committer is a person.
+  was not given them, the commit hooks refuse an agent's commit whose committer is a person; they
+  do not check the author.
 
 ### F-200 — the commit tool read an empty staged set seconds after `git add` filled it, three dates, cause unread
 

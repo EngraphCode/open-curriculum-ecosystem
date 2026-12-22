@@ -177,7 +177,7 @@ message file, run the checker on it, and chain the launch after the checker with
 gated on the checker's exit code and never on the file existing: a file that
 exists can still hold a message the hook refuses.
 
-The session's `GIT_*` variables name author and committer: pass no `--author`.
+Pass `--author` only where `git var GIT_AUTHOR_IDENT` does not name the person.
 
 **A message says what the change does, all of it.** A commit that restores text and also
 strengthens it says so; "verbatim" is written only when every restored line is unchanged.

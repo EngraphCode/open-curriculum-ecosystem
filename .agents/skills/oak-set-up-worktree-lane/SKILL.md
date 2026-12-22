@@ -118,8 +118,8 @@ the clone's merge-bot config names, each with a noreply address. If either is wr
 mend the session's settings as that rule directs, and start the session again. Never
 write `user.*` to put it right: a clone's value changes the person's own commits, and
 a `--worktree` value is a second copy that outlives the next correction. A commit an
-agent makes with any committer but a bot is refused by the `prepare-commit-msg` hook,
-in a clone whose merge-bot config is in place.
+agent makes with any committer but a bot is refused by the commit hooks,
+in a clone whose merge-bot config is in place; they do not check the author.
 
 ### 3. Make the worktree buildable
 
