@@ -123,6 +123,17 @@ describe('matchesArgvPattern — a git global option the tables do not know', ()
     expect(matchesArgvPattern(force, 'git --shallow-file push status --force')).toBe(false);
   });
 
+  it.each([
+    'git --config-env a=b push --force',
+    'git --attr-source HEAD push --force',
+    'git --shallow-file f push --force',
+    'env -P /usr/bin git push --force',
+    'sudo -D /tmp git push --force',
+    '/usr/bin/time -o out git push --force',
+  ])('refuses %s, behind a git or wrapper option that takes the next word', (command) => {
+    expect(matchesArgvPattern(force, command)).toBe(true);
+  });
+
   it('reads the forms git rejects as unknown options, read both ways', () => {
     expect(matchesArgvPattern(force, 'git --made-up=value push --force')).toBe(true);
     expect(matchesArgvPattern(force, 'git -- push --force')).toBe(true);
