@@ -87,7 +87,7 @@ try {
   const copied = run(worktree);
   assert.equal(
     copied.out,
-    `copied ${ROOT_FILE}\ncopied ${SEARCH_FILE}\nkept ${MCP_FILE}\nabsent ${HUB_FILE}\n`,
+    `copied ${ROOT_FILE}\ncopied ${SEARCH_FILE}\nkept (not compared) ${MCP_FILE}\nabsent ${HUB_FILE}\n`,
   );
   assert.equal(copied.status, 0);
   for (const file of [ROOT_FILE, SEARCH_FILE]) {
@@ -96,6 +96,11 @@ try {
     assert.equal(stat.mode & 0o777, 0o600);
     assert.equal(readFileSync(join(worktree, file), 'utf8'), SECRET);
   }
+  writeFileSync(join(worktree, SEARCH_FILE), 'changed\n');
+  assert.equal(
+    run(worktree).out,
+    `kept (same) ${ROOT_FILE}\nkept (differs) ${SEARCH_FILE}\nkept (not compared) ${MCP_FILE}\nabsent ${HUB_FILE}\n`,
+  );
   assert.equal(lstatSync(join(worktree, MCP_FILE)).isSymbolicLink(), true);
   assert.equal(existsSync(join(root, 'nowhere')), false);
 } finally {

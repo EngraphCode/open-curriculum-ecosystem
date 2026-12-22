@@ -20,7 +20,13 @@ import type { EnvFiles } from './copy-env-files.js';
 
 /** The real binding. `wx` creates exclusively: it refuses any entry already there, a link included. */
 export const nodeEnvFiles: EnvFiles = {
-  entryExists: (path) => lstatSync(path, { throwIfNoEntry: false }) !== undefined,
+  entryAt: (path) => {
+    const stat = lstatSync(path, { throwIfNoEntry: false });
+    if (stat === undefined) {
+      return 'absent';
+    }
+    return stat.isFile() ? 'file' : 'other';
+  },
   read: (path) => {
     const stat = statSync(path, { throwIfNoEntry: false });
     if (stat === undefined) {

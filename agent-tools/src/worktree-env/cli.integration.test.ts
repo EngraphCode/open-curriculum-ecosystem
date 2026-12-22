@@ -31,7 +31,7 @@ function diskOf(paths: readonly string[]): {
   const held = new Map(paths.map((path) => [path, { text: SECRET, mode: 0o644 }]));
   const opened: string[] = [];
   const files: EnvFiles = {
-    entryExists: (path) => held.has(path),
+    entryAt: (path) => (held.has(path) ? 'file' : 'absent'),
     read: (path) => {
       const file = held.get(path);
       return file === undefined ? undefined : Buffer.from(file.text);
@@ -78,6 +78,11 @@ const ALL_SOURCES = [ROOT_FILE, SEARCH_FILE, MCP_FILE, HUB_FILE].map(
   (file) => `${PRIMARY}/${file}`,
 );
 
+const ALL_TARGETS = [ROOT_FILE, SEARCH_FILE, MCP_FILE, HUB_FILE].map(
+  (file) => `${WORKTREE}/${file}`,
+);
+const NONE_COMPARED = `kept (not compared) ${ROOT_FILE}\nkept (not compared) ${SEARCH_FILE}\nkept (not compared) ${MCP_FILE}\nkept (not compared) ${HUB_FILE}\n`;
+
 describe('worktree-env copies', () => {
   it('copies each listed file the primary has, private to its owner, and names the rest absent', () => {
     const { held, files } = diskOf([`${PRIMARY}/${ROOT_FILE}`, `${PRIMARY}/${SEARCH_FILE}`]);
@@ -113,24 +118,65 @@ describe('worktree-env copies', () => {
 });
 
 describe('worktree-env leaves what is there', () => {
-  it('keeps an existing target as it stands, and names it', () => {
+  it.each([
+    ['same', SECRET],
+    ['differs', `${SECRET}-changed`],
+  ])('keeps an existing file as it stands and says no more than: %s', (word, text) => {
     const { held, files } = diskOf(ALL_SOURCES);
-    held.set(`${WORKTREE}/${ROOT_FILE}`, { text: 'mine', mode: 0o640 });
+    held.set(`${WORKTREE}/${ROOT_FILE}`, { text, mode: 0o640 });
 
     const result = runWorktreeEnvCli(inputOver(files));
 
-    expect(result.stdout).toContain(`kept ${ROOT_FILE}\n`);
-    expect(held.get(`${WORKTREE}/${ROOT_FILE}`)).toEqual({ text: 'mine', mode: 0o640 });
+    expect(result).toEqual({
+      exitCode: 0,
+      stdout: `kept (${word}) ${ROOT_FILE}\ncopied ${SEARCH_FILE}\ncopied ${MCP_FILE}\ncopied ${HUB_FILE}\n`,
+      stderr: '',
+    });
+    expect(held.get(`${WORKTREE}/${ROOT_FILE}`)).toEqual({ text, mode: 0o640 });
   });
 
-  it('keeps a target that appears between the look and the create', () => {
+  it('keeps a file that appears between the look and the create', () => {
     const { held, files } = diskOf(ALL_SOURCES);
-    held.set(`${WORKTREE}/${ROOT_FILE}`, { text: 'mine', mode: 0o640 });
+    const appearing = { text: 'mine', mode: 0o640 };
 
-    const result = runWorktreeEnvCli(inputOver({ ...files, entryExists: () => false }));
+    const result = runWorktreeEnvCli(
+      inputOver({
+        ...files,
+        openNew: (path) => {
+          held.set(path, appearing);
+          return undefined;
+        },
+      }),
+    );
 
-    expect(result.stdout).toContain(`kept ${ROOT_FILE}\n`);
-    expect(held.get(`${WORKTREE}/${ROOT_FILE}`)).toEqual({ text: 'mine', mode: 0o640 });
+    expect(result.exitCode).toBe(0);
+    expect(result.stdout).toContain(`kept (differs) ${ROOT_FILE}\n`);
+    expect(held.get(`${WORKTREE}/${ROOT_FILE}`)).toEqual(appearing);
+  });
+
+  it('keeps a link without comparing what it leads to', () => {
+    const { held, files } = diskOf([...ALL_SOURCES, ...ALL_TARGETS]);
+
+    const result = runWorktreeEnvCli(inputOver({ ...files, entryAt: () => 'other' }));
+
+    expect(result).toEqual({ exitCode: 0, stdout: NONE_COMPARED, stderr: '' });
+    expect([...held.keys()]).toEqual([...ALL_SOURCES, ...ALL_TARGETS]);
+  });
+
+  it('keeps without comparing when a file cannot be read, and shows nothing of the failure', () => {
+    const { files } = diskOf([...ALL_SOURCES, ...ALL_TARGETS]);
+
+    const result = runWorktreeEnvCli(inputOver({ ...files, read: leakyFailure }));
+
+    expect(result).toEqual({ exitCode: 0, stdout: NONE_COMPARED, stderr: '' });
+  });
+
+  it('keeps without comparing when the primary checkout has no such file', () => {
+    const { files } = diskOf(ALL_TARGETS);
+
+    const result = runWorktreeEnvCli(inputOver(files));
+
+    expect(result).toEqual({ exitCode: 0, stdout: NONE_COMPARED, stderr: '' });
   });
 });
 
@@ -201,13 +247,13 @@ describe('worktree-env refuses before it writes', () => {
 
 describe('worktree-env fails without showing or leaving part of a file', () => {
   it.each<[string, Partial<EnvFiles>]>([
-    ['the look at the target', { entryExists: leakyFailure }],
+    ['the look at the target', { entryAt: leakyFailure }],
     ['the read', { read: leakyFailure }],
     ['the create', { openNew: leakyFailure }],
     ['the write', { write: leakyFailure }],
     ['the close', { close: leakyFailure }],
     ['the write and then the removal', { write: leakyFailure, remove: leakyFailure }],
-  ])('names the files by path and one word when %s fails', (_step, failure) => {
+  ])('names the files by path and outcome alone when %s fails', (_step, failure) => {
     const { files } = diskOf(ALL_SOURCES);
 
     const result = runWorktreeEnvCli(inputOver({ ...files, ...failure }));

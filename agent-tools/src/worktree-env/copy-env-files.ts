@@ -4,7 +4,8 @@
  *
  * @remarks
  * The files hold secrets, so nothing here returns or throws any of a file's
- * text, or an error that could carry it: each file's outcome is one word.
+ * text, or an error that could carry it: each file's outcome is one of a few
+ * fixed words, and a file kept is said to be the same or not and no more.
  * A copy is created exclusively and private to its owner from the moment it
  * exists, so it never replaces an entry, never follows a link and is at no
  * moment readable by anyone else.
@@ -25,10 +26,16 @@ export const ENV_FILES: readonly string[] = [
 const OWNER_ONLY = 0o600;
 
 /**
- * What became of one file: `copied`; `kept`, the worktree already has an
- * entry there; `absent`, the primary checkout has none; `failed`.
+ * What was kept, against the primary checkout's file. `not compared`: it is
+ * no plain file (a link, say), or one of the two could not be read.
  */
-type Outcome = 'copied' | 'kept' | 'absent' | 'failed';
+type Kept = 'kept (same)' | 'kept (differs)' | 'kept (not compared)';
+
+/**
+ * What became of one file: `copied`; kept, the worktree already has an entry
+ * there; `absent`, the primary checkout has none; `failed`.
+ */
+type Outcome = 'copied' | Kept | 'absent' | 'failed';
 
 /** One listed file and what became of it. */
 export interface EnvFileOutcome {
@@ -38,8 +45,8 @@ export interface EnvFileOutcome {
 
 /** The file operations the copy is made of. Any of them may throw. */
 export interface EnvFiles {
-  /** Whether anything lies at a path, a link included, dangling or not. */
-  readonly entryExists: (path: string) => boolean;
+  /** What lies at a path, never following a link: a link, dangling or not, is `other`. */
+  readonly entryAt: (path: string) => 'file' | 'other' | 'absent';
   /** A file's bytes; `undefined` when there is no file. */
   readonly read: (path: string) => Uint8Array | undefined;
   /** Create a file that must not exist, with a mode; `undefined` when something lies there. */
@@ -71,21 +78,37 @@ export function copyEnvFiles(
 
 function copyOne(source: string, target: string, files: EnvFiles): Outcome {
   try {
-    if (files.entryExists(target)) {
-      return 'kept';
+    if (files.entryAt(target) !== 'absent') {
+      return keep(source, target, files);
     }
     const content = files.read(source);
     if (content === undefined) {
       return 'absent';
     }
     const descriptor = files.openNew(target, OWNER_ONLY);
-    return descriptor === undefined ? 'kept' : fill(descriptor, target, content, files);
+    return descriptor === undefined
+      ? keep(source, target, files)
+      : fill(descriptor, target, content, files);
   } catch {
     return 'failed';
   }
 }
 
-/** Fill the file just created, or take it away: part of a file would read as `kept` on the next run. */
+/** Compare the entry left in place with the primary checkout's file. */
+function keep(source: string, target: string, files: EnvFiles): Kept {
+  try {
+    const theirs = files.entryAt(target) === 'file' ? files.read(target) : undefined;
+    const ours = files.read(source);
+    if (theirs === undefined || ours === undefined) {
+      return 'kept (not compared)';
+    }
+    return Buffer.from(theirs).equals(ours) ? 'kept (same)' : 'kept (differs)';
+  } catch {
+    return 'kept (not compared)';
+  }
+}
+
+/** Fill the file just created, or take it away: part of a file would be kept by the next run. */
 function fill(descriptor: number, target: string, content: Uint8Array, files: EnvFiles): Outcome {
   try {
     try {

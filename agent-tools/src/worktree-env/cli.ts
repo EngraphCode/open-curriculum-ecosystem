@@ -5,8 +5,8 @@
  * @remarks
  * Everything is settled before the first write: which checkout is the source
  * and which the target, and that git ignores every name the command could
- * create. The output is a word and a path for each file, and no text of any
- * file, in a failure included.
+ * create. The output is an outcome and a path for each file, and no text
+ * of any file, in a failure included.
  *
  * @packageDocumentation
  */
@@ -34,11 +34,16 @@ export const WORKTREE_ENV_HELP_TEXT = [
   'checkout has one:',
   ...ENV_FILES.map((path) => `  ${path}`),
   '',
-  'It prints one word and the path for each file, and never any of its text:',
-  '  copied   the worktree now has its own copy, readable by its owner alone',
-  '  kept     the worktree already had an entry there, left as it was',
-  '  absent   the primary checkout has no such file',
-  '  failed   it could not be copied; the other files were still tried',
+  'It prints an outcome and the path for each file, and never any of its text:',
+  '  copied               the worktree now has its own copy, readable by its',
+  '                       owner alone',
+  '  kept (same)          the worktree already had this file, left as it was;',
+  "                       it is the same as the primary checkout's",
+  '  kept (differs)       as above, and it is not the same',
+  '  kept (not compared)  something was already there, left as it was; it is a',
+  '                       link, or one of the two files could not be read',
+  '  absent               the primary checkout has no such file',
+  '  failed               it could not be copied; the others were still tried',
   '',
   'It writes nothing when run in the primary checkout, or when git does not',
   'ignore one of the paths in the worktree.',
