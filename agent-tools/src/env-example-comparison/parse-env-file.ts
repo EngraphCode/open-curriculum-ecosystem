@@ -17,7 +17,7 @@ export interface EnvName {
 }
 
 /** A comment's text without its `#`, and its line. */
-export interface EnvComment {
+interface EnvComment {
   readonly text: string;
   readonly line: number;
 }

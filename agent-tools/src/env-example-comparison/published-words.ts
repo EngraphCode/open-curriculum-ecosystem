@@ -9,7 +9,7 @@
  */
 
 /** Stands in place of a word that no tracked file holds. */
-export const MASK = '[masked]';
+const MASK = '[masked]';
 
 /** A word without the punctuation prose puts round it. */
 function bare(word: string): string {
