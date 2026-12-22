@@ -7,10 +7,10 @@ git operations colliding, that is not necessary for work in separate worktrees")
 The queue and the bare `git:index/head` window serialise the SHARED PRIMARY
 checkout only. A lane in its own worktree (`.agent/sub-agents/roles.md`) commits by plain pathspec —
 `git add -- <paths>` then `git commit -F <message> -- <paths>` — hooks running,
-the author and committer as the estate's committer identity rule sets them (the
-lane-setup skill checks the inherited identity; where that rule names an author
-other than the worktree's `user.*`, the `--author` flag goes on every commit,
-since an omitted flag yields a commit authored by the worktree's identity), with
+the author and committer as the estate's committer identity rule sets them, from
+the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables (the lane-setup skill
+checks them; where `git var GIT_AUTHOR_IDENT` does not name the person, `--author`
+goes on every commit), with
 an audit line in the message naming the worktree and that the queue was not
 used; it opens no queue intent and no window claim (F-132, F-139 and F-169 are
 superseded by scope). The audit line is true of the PATH that produced the

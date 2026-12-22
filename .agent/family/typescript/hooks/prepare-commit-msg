@@ -9,3 +9,6 @@
 GUARD_BRANCH=""
 GUARD_HINT="Abort first (git cherry-pick --abort / git revert --abort), then re-run on a branch."
 . .husky/refuse-commit-on-main.sh
+
+# Refuse an agent's commit that names a person as its committer.
+. .husky/refuse-person-as-agent-committer.sh
