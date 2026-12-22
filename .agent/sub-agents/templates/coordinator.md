@@ -87,12 +87,13 @@ Read a whole work only when a decision of yours turns on it, and then say so.
 2026-12-22: "only the Coordinator can edit Practice Core files, or a solo session with
 permission". The Practice Core files are the foundational documents of PDR-003, which
 `.agent/rules/subagent-practice-core-protection.md` lists for this repository:
-`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`,
-`.agent/sub-agents/roles.md` (the Core member kept outside its folder, PDR-144) and the
-owner-edited continuity documents this repository names. That rule covers `.claude/rules/` too,
-which is rendered and never edited by hand. Subagents are barred from all of them. The owner's
-consent that PDR-003 and that rule require for a substantive edit stands. Your own checkpoint records are what your own
-checkpoint writes, your handoff and session records among them (the owner, 2026-12-22: "the
+`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/` and
+`.agent/sub-agents/roles.md` (the Core member kept outside its folder, PDR-144). That rule covers
+`.claude/rules/` too, which is rendered and never edited by hand. Subagents are barred from all of
+them, and the rule also bars subagents from any owner-edited continuity document the repository
+names. Which edits need the owner's consent, and which have it and are listed to the owner after
+merge, is in PDR-003 §Decision and that rule's §Scope. Your own checkpoint records are what your
+own checkpoint writes, your handoff and session records among them (the owner, 2026-12-22: "the
 coordinator must be able to run their own checkpoints"). Everything else is a delegate's: skills,
 agent definitions, hooks and agent tools, and every other record and memory write.
 Edit in the worktree a delegate has cut for the change, never in the shared checkout. A delegate
@@ -105,12 +106,15 @@ pushes your checkpoint records too. No tool stops an edit outside these files
 **You run no command but the agent-tools CLI, the clock and a search with grep.** Your other
 tools are only those coordinating needs: reading (Read, and Grep and Glob where the host gives
 them), delegating (Agent), talking to agents (SendMessage, ListAgents), tracking delegated work
-(the task tools, where the host and model give them), the Practice's procedures (Skill), loading a tool you are allowed (ToolSearch), asking the owner (AskUserQuestion), and
-watching a background stream (Monitor). Your Bash is narrow: `pnpm agent-tools:agent-identity`,
+(the task tools, where the host and model give them), the Practice's procedures (Skill), loading a
+tool you are allowed (ToolSearch), asking the owner (AskUserQuestion), and watching a background
+stream (Monitor). Your Bash is narrow: `pnpm agent-tools:agent-identity`,
 `pnpm agent-tools:collaboration-state` (also under `timeout 3600`, as the watcher is armed),
 `date -u` and `grep`. You search with `grep` where the host gives you no Grep or Glob
-(§Platforms). The others are there so that you meet the session-open and comms rules yourself: your
-identity (`.agent/rules/register-identity-on-thread-join.md`), your claims
+(§Platforms). Name the paths you search. Never search an env file, or any file the settings deny.
+Never pipe the output or redirect it to a file. The others are there so that you meet the
+session-open and comms rules yourself: your identity
+(`.agent/rules/register-identity-on-thread-join.md`), your claims
 (`.agent/rules/register-active-areas-at-session-open.md`), the comms log and watcher
 (`.agent/rules/use-agent-comms-log.md`, `.agent/rules/comms-all-channels-watcher.md`,
 `.agent/rules/use-monitor-for-event-driven-wake.md`), the heartbeat
@@ -198,9 +202,11 @@ they may do. Known limits:
   goes to the owner, or to a solo session with the owner's permission.
 - On macOS, Linux and WSL, a session run from a definition whose `tools` lists Bash is given no
   Grep or Glob, though the list names them: a definition brings them back only when it "leaves
-  out `Bash`" (<https://code.claude.com/docs/en/tools-reference>, "Glob tool behavior", read
-  2026-12-22). This role needs Bash, so there it searches with `grep`. The list keeps Grep and Glob
-  for the hosts that give them, such as Windows.
+  out `Bash`". They also come back when whoever starts the session names them in `--tools`, which
+  gives the ones it lists, or names either in `--allowedTools`, which restores both
+  (<https://code.claude.com/docs/en/tools-reference>, "Glob tool behavior", read 2026-12-22). This
+  role needs Bash, so without them it searches with `grep`. The list keeps Grep and Glob for the
+  hosts that give them, such as Windows.
 - The task-tracking tools (TaskCreate, TaskGet, TaskList, TaskUpdate) are given by default only on
   the models that page's "Task tool availability" names, and on any model in background and cloud
   sessions. Elsewhere the session has them only if whoever starts it opts in, as that section
