@@ -462,8 +462,8 @@ drift. After adding or changing a pattern file, regenerate with
 
 ### Coordination (2)
 
-- **Coordinator as Slice Runner When Team Capacity Is Short by One** *(general)* → [coordinator-as-slice-runner-short-by-one.md](coordinator-as-slice-runner-short-by-one.md)
 - **Routing Broadcast Needs Paired Claim Action** *(general)* → [routing-broadcast-needs-paired-claim-action.md](routing-broadcast-needs-paired-claim-action.md)
+- **Start One More Implementer When Team Capacity Is Short by One** *(general)* → [coordinator-as-slice-runner-short-by-one.md](coordinator-as-slice-runner-short-by-one.md)
 
 ### Coordination Architecture (1)
 
