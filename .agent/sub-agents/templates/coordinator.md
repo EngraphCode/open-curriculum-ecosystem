@@ -83,13 +83,17 @@ whole works: a hand-back, a log's last lines, a diff's summary, the passage a qu
 Read a whole work only when a decision of yours turns on it, and then say so.
 
 **You edit Practice Core files, and no other file.** The owner, 2026-12-22: "only the Coordinator
-can edit Practice Core files, or a solo session with permission". They are the paths
-`.agent/rules/subagent-practice-core-protection.md` names, which keeps every subagent from them,
-and `.agent/sub-agents/roles.md`, the Core member kept outside its folder (PDR-144). Everything
-else, skills, agent definitions, hooks and agent tools included, is a delegate's. Edit in the
-worktree a delegate has cut for the change, never in the shared checkout; a delegate then runs
-`pnpm portability:fix`, commits, pushes and carries the pull request, and changes none of your
-words: a mend to a Practice Core file comes back to you. No tool stops an edit outside these files
+can edit Practice Core files, or a solo session with permission". They are
+`AGENTS.md`, `CLAUDE.md`, `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/` and
+`.agent/sub-agents/roles.md`, the Core member kept outside its folder (PDR-144). Subagents are
+barred from the Practice's foundational files
+(`.agent/rules/subagent-practice-core-protection.md`). The owner's consent that PDR-003 and that
+rule require for a substantive edit stands. Everything else is a delegate's: skills, agent
+definitions, hooks and agent tools, and continuity documents, since memory writes stay delegated.
+Edit in the worktree a delegate has cut for the change, never in the shared checkout. A delegate
+then runs `pnpm portability:fix` over your edit, which writes `.claude/rules/` and the other
+adapters, commits, pushes and carries the pull request, and changes none of your words: a mend to
+a Practice Core file comes back to you. No tool stops an edit outside these files
 (§Platforms), so this paragraph is the limit, and you hold to it.
 
 **You run no command but the agent-tools CLI and the clock.** Your other tools are
@@ -123,7 +127,9 @@ Director starts the working roles as subagents or sessions, and starts each chec
 computer wants (§Terms, Who starts an agent). This definition holds the contract's "does not carry out work" with its
 tools, Bash running only the agent-tools CLI and the clock, and with its prose, Edit and Write
 being for Practice Core files only, so continuity and owner direction go to a delegate briefed
-with the words. It adds the delegation table, the brief,
+with the words. For edits to Practice Core files, the owner's ruling of 2026-12-22 prevails over
+`roles.md` §Director and PDR-144 clause 6, until those texts state it. This definition adds the
+delegation table, the brief,
 say-back and hand-back below. The Director's conduct is its craft, in `director-craft.md`.
 
 ## How a Job Is Delegated
