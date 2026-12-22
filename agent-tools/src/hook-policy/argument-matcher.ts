@@ -4,6 +4,7 @@ import { collectInvocationArguments } from './argv-options.js';
 import {
   findCommandTable,
   findSubcommandTable,
+  meetsOperand,
   parseArgvPattern,
   sameWords,
   type ArgvPatternSpec,
@@ -126,7 +127,7 @@ function invocationMatches(
     const { present, operands } = collectInvocationArguments(words.slice(argumentsStart), options);
     return (
       spec.required.every((name) => present.has(name)) &&
-      (spec.operands ?? []).every((operand) => operands.includes(operand))
+      (spec.operands ?? []).every((wanted) => operands.some((given) => meetsOperand(wanted, given)))
     );
   });
 }
