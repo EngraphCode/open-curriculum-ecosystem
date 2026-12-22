@@ -2410,3 +2410,41 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
   session, at the owner's word.
 - `skill:step-back` missed: the first design of a model comparison was drawn before asking what
   decision it would change, and was redrawn after the owner asked for its premise to be questioned.
+
+## 2026-12-22 — Jackal binds Quietude (bf21f7): a handover tested from outside
+
+- **The author's own check of a handover missed what outsiders found** (this day, one handover). An
+  agent wrote 36 questions from the transcripts without reading the handover pages, and a fresh agent
+  answered them from the pages: 20 right, 12 partly, 4 wrong. A second agent searched for live texts
+  that the day's rulings had made untrue and found about 20. The worst said that the upstream's
+  repositories were open for writing again, a ruling replaced three days before; two core rules said
+  the same and were found later, by two more readers. After one round of mends, a new session had 23
+  of 26 answers right, ten of the questions being new to the author, and none wrong.
+- **A subagent is not a fresh reader.** It inherits the instructions its parent loaded, and in the
+  first round it reported contradictions that were already gone from the files. The retest was run as
+  a new process (`claude -p --agent coordinator`), and another in a plain clone.
+- **A handover page for each session made each one win over the last**: five in two days, each saying
+  "start here". One page corrected in place took their work.
+- **A rule that asks to be remembered failed on most commits.** The rule that the human is the author
+  and the agent the committer was right, written and settled several times; it rested on a flag passed
+  at each commit, and 27 of the last 40 commits on `main` named the bot as both. The owner,
+  2026-12-22: "no agent, and indeed no engineer of any persuasion, biological or silicon
+  (germanium?) should have to remember to always do the right thing, that is just bad engineering". A
+  test for each rule in the overhaul: what happens if nobody remembers it, and can a tool make the
+  right thing the default?
+- **What a tool may check, and what needs judgement.** After the seat proposed a check for
+  contradictions between texts, the owner drew the line (2026-12-22): "we must carefully delineate
+  what can be measured by tooling, and what requires an agent's judgement to assess. Agents don't
+  calculate, machinery doesn't make judgements". For this case: a tool can list every text that
+  names a changed thing, a dead link, a missing file, a stale state or a count; whether two texts
+  contradict each other, and which one governs, is an agent's to judge from that list.
+- **A Coordinator gave the owner a retired command**, because an instruction loaded at the start of
+  its session still named it, after the text on disk had changed. The records of the day held the
+  truth, and it had not read them first.
+- **A scratchpad is shared by all agents of a session**: two delegates overwrote each other's files.
+  A folder for each, named in its brief, ended it.
+- **Skills judged.** `checkpoint` named the outside test's need but had no step for it; it has one now
+  (session-handoff step 11b). `concept-exploration` with `step-back` turned "write a better handover"
+  into "find what a new reader gets wrong". Reviews with one mend and one re-read ended each time.
+- `skill:experiment` missed: the owner named it in mid-session for a question about a model, and at
+  this harvest its text had not been read; whoever takes that question up opens it first.
