@@ -1,15 +1,16 @@
 ---
 classification: core
-description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (one whose estimated spend, priced from its pilot in point 1's unit, exceeds the estimated cost of its own design review priced the same way, unless it repeats a shape that has run before without a design defect) also has its design reviewed by a smaller adversarial fleet before the owner prices it, and the review's verdicts travel with the plan to the ratification ask.
+description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (one whose estimated spend, priced from its pilot in the unit that point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the estimated cost of its own design review priced the same way, unless it repeats a shape that has run before without a design defect) also has its design reviewed by a smaller adversarial fleet before the owner prices it, and the review's verdicts travel with the plan to the ratification ask.
 ---
 
 # Fleet design review before expensive fleets
 
 Owner-directed standing practice (2026-08-11): any potentially expensive
-fleet — one whose estimated spend, priced from its pilot in point 1's
-unit, exceeds the estimated cost of its own design review priced the same
-way, unless it repeats a shape that has run before without a design
-defect — has its DESIGN reviewed by a smaller fleet before the owner prices it,
+fleet — one whose estimated spend, priced from its pilot in the unit that
+point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the
+estimated cost of its own design review priced the same way, unless it
+repeats a shape that has run before without a design defect — has its
+DESIGN reviewed by a smaller fleet before the owner prices it,
 and the design review's verdicts travel with the plan to the
 ratification ask. Before ANY fleet launches (owner word 2026-09-07): an
 ahead-of-time cost estimate from one measured pilot leg per phase, each times
@@ -270,9 +271,9 @@ leg on a cheaper tier with a twelve-call cap):
    `.agent/reports/agentic-engineering/large-corpus-analysis-tooling/burn-analysis-2026-07-02.md`
    counts it. The figure a harness prints when an agent stops is the context of
    its last turn: it is recorded under that label and never scaled into a price.
-   The figures measured from the 2026-09-06/07 runs above are in an unknown
-   unit until summed from their run records, and none is used to calibrate an
-   estimate. No fixed factor converts one to the other, because the
+   The earlier figures in this rule (the PR 846 review and the 2026-09-06/07
+   runs) are in an unknown unit until summed from their run records, and none
+   is used to calibrate an estimate. No fixed factor converts one to the other, because the
    ratio follows the number of turns (a reader of 40 files printed 195,317;
    over its 100 turns the four components came
    to 21,085,499, of which 20,486,557 were cache reads and 598,942 the other three
