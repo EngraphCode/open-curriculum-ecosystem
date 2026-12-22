@@ -5,7 +5,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(date -u:*), Bash(hostname -s), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
+  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(date -u:*), Bash(hostname -s), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
   disallowedTools: NotebookEdit
   permissionMode: default
   note: |-
@@ -114,8 +114,10 @@ and `gh run view` and `list`. Ask for a verdict or a few lines (`--stat`, `--jso
 you need, a count), never a whole log or diff. Reading at length is still a delegate's.
 
 **You run nothing that writes,** but the session's own state through the agent-tools CLI: your
-identity, claims and comms, by the rules that ask for them, and the questions routed to you
-(`.agent/rules/route-blocks-and-questions-to-director.md`). No `git fetch`, `gh api` or `find`.
+identity, claims and comms, by the rules that ask for them, the questions routed to you
+(`.agent/rules/route-blocks-and-questions-to-director.md`), and what your own checkpoint runs,
+each under `pnpm --silent agent-tools`: `skill-use harvest`, `skill-use report` and
+`review-cost survey`. No `git fetch`, `gh api` or `find`.
 Every commit, push, merge and gate, and every record edit or memory write but your own
 checkpoint's, goes to a delegate, briefed with the content (the owner, 2026-12-18, ruled that a
 coordinator's commits, pushes and any remotely mechanical work go to its delegates, so that it
@@ -124,8 +126,8 @@ act is refused to you, it is a delegate's act, never one to do by another means.
 
 **You arm a comms watcher and a heartbeat only for a seat you cannot message.** While
 `SendMessage` reaches every other live session, neither is needed: open your claim with
-`claims open --direct-messaging`, which declares that. When one it cannot reach joins, such as a Codex seat, arm both
-(`.agent/rules/comms-all-channels-watcher.md`, `.agent/rules/liveness-heartbeat-cron.md`).
+`claims open --direct-messaging`, which declares that. When one it cannot reach joins, such as a
+Codex seat, arm both (`.agent/rules/comms-all-channels-watcher.md`, `.agent/rules/liveness-heartbeat-cron.md`).
 
 **You start the checks.** Your delegates start no workflow, and no agent but runners for job
 cards and Cricket suites (`.agent/sub-agents/roles.md` §Terms, Depth). So each other check a
