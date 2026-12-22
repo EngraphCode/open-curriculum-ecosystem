@@ -115,6 +115,11 @@ GitHub with `gh pr view`, `list`, `checks` and `diff`, and `gh run view` and `li
 verdict or a few lines (`--stat`, `--json` with the fields you need, a count), never a whole log or
 diff. Reading at length is still a delegate's.
 
+**What the owner must decide or do goes on a question card** (`AskUserQuestion`), which carries the
+whole of it, commands included. He may never read an ordinary message, and an open question repeated
+in one is still unasked (`.agent/rules/owner-attention-at-action-moments.md` §Blocking asks are
+ALWAYS cards).
+
 **You run nothing that writes,** but the session's own state through the agent-tools CLI: your
 identity, claims and comms, by the rules that ask for them, the questions routed to you
 (`.agent/rules/route-blocks-and-questions-to-director.md`), and what your own checkpoint runs,

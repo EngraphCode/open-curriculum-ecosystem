@@ -15,10 +15,17 @@ Extraction is finished when all four hold:
    In a dedicated pass the owner's measure sets the scope ([`until-done.md`](until-done.md)). In a
    `session-completion` pass the scope is the sources that hold the session's fresh learning, and
    the buffers left out are named.
+   Each source also says whether it can vanish, and when: many tools delete their own logs and
+   session files after a set time. Copy what would go first before you read anything else.
 2. Every source has been read, and a script has checked that each one has a verdict: it holds
    lessons, it holds none, or it is identical to a named source.
+   Before paying to read again what held no lesson, search the whole set for a sample of what the
+   first reading missed: the same lesson is often told in several sources, so a high miss rate in
+   one source can mean almost nothing lost.
 3. Every lesson is stated whole, with its source: what to do or know, why, and when an agent would
-   need it.
+   need it. A quote is tested by script against its source. Line numbers are put into the text before
+   an agent is given it, since the reading tool numbers what it shows, which may be a part of the
+   source.
 4. All of this is stored as data, somewhere private enough for text that nobody has assessed.
 
 Extraction does not judge whether a lesson is new or already said: that belongs to placing. No

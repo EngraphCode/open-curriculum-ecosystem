@@ -41,7 +41,10 @@ The **`standby` / successor-in-waiting** seat has a defined liveness
 contract: **watcher + team-start registration, no heartbeat cron, no
 claim** — it is a worked instance of the PDR-078 §4 consumer-absent
 exemption (a standby holds no claim, so its retirement rebalances nothing,
-so its heartbeat has no consumer). It flips to active — adopting the
+so its heartbeat has no consumer). Where every live seat can be messaged
+directly, it arms no watcher either
+([`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md)).
+It flips to active — adopting the
 retained claim and arming a heartbeat — only at the PDR-063 handoff. See
 [`liveness-heartbeat-cron` §Exemptions](../../../rules/liveness-heartbeat-cron.md).
 
