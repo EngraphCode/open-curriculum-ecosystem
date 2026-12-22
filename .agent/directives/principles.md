@@ -92,8 +92,9 @@ but bring real critical thinking to the question each time.
   doesn't make judgements" (owner, 2026-12-22). To list, count, compare exactly, price or read a
   clock is a tool's work. What a text means, whether two texts contradict each other, which ruling
   governs and whether a finding matters are an agent's to judge. A tool reports what it found and
-  what it cannot see, never that all is well; an agent judges from that list, and never makes the
-  list or the sum by eye.
+  what it cannot see, never that all is well; a computed pass or fail is a measurement, good for
+  exactly what was checked. An agent judges from that list, and never makes the list or the sum
+  by eye.
 - **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
   hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
   read, enumerate, compare or check item by item, the steps a program can decide go to a script,

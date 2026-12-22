@@ -295,8 +295,8 @@ Used in review mode; informative for active-workflow mode.
 ### Perceivable (WCAG Principle 1)
 
 - [ ] Text alternatives for non-text content (1.1.1)
-- [ ] Colour contrast meets 4.5:1 for text, 3:1 for large text (1.4.3)
-- [ ] Non-text contrast meets 3:1 for UI components (1.4.11)
+- [ ] Colour contrast, computed by a tool, meets 4.5:1 for text, 3:1 for large text (1.4.3)
+- [ ] Non-text contrast, computed by a tool, meets 3:1 for UI components (1.4.11)
 - [ ] Content reflows at 320px without horizontal scroll (1.4.10)
 - [ ] No information conveyed by colour alone (1.4.1)
 

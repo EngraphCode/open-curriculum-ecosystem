@@ -147,7 +147,8 @@ side is ever dropped to fit a structure or a limit.**
    `distilled.md` emptied by a drain on one side vs full on the other), not the ones that
    raised a conflict. For each memory file in the merge: (a) **heading/entry set-diff** —
    diff the entry headings of every clean side against the chosen result; an *empty
-   miss-set* proves only that no heading was lost; step 4's reading judges the text; (b) **merge-base
+   miss-set* proves only that no heading was lost, so read each clean side's changed entries
+   against the result; (b) **merge-base
    diff** — `git diff $(git merge-base HEAD <other-ref>) <other-ref> -- <file>` to detect
    post-divergence additions the other side could not have drained. If a side appears to
    have *removed* entries (a drain), confirm each removed entry is live in its permanent

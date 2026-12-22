@@ -19,9 +19,11 @@ exact standing `HUSKY=0` ruling recorded in
    list, the 100-character header and body-line limits, the subject and footer
    rules and the two `footer-leading-blank` traps) and its step 5
    accidental-major-version indicator for version-bearing changes. Measure the two
-   length limits with a text tool the host already has
-   (`awk 'length > 100 {print FNR": "length}' <file>` prints each line over the limit),
-   never by eye. Read
+   length limits with a tool the host already has, never by eye, and one that counts
+   characters: `awk` can count bytes, and then reports an accented line as too long. This
+   prints the number and length of each line over the limit:
+   `python3 -c 'import sys; [print(n, len(l)) for n, l in enumerate(open(sys.argv[1], encoding="utf-8").read().split("\n"), 1) if len(l) > 100]' <file>`.
+   Read
    `commitlint.config.*` and `.husky/commit-msg` as text only to confirm which
    preset and which extra hooks are live; `commitlint.config.mjs` shows only an
    `extends` entry and the hook file only names commands that cannot run here,

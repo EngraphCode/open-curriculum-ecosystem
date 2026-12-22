@@ -38,6 +38,11 @@ accumulation signal).
 
 ## Amendment Log
 
+- **2026-12-22 — a step's calculation is a tool's.** The markdown step
+  stays the default form in which a tripwire fires. What the step
+  counts, dates or compares exactly goes to a tool, by the owner's
+  ruling of that day (PDR-122 invariant 1).
+
 - **2026-12-04 — platform parity trued to Claude Code and Codex.** The
   owner narrowed the platforms this estate renders adapters for:
   "We should reduce the target platforms to cover Claude and Codex, and in both
@@ -346,10 +351,14 @@ step that names the authoritative source to read and instructs
 the agent to do so before proceeding.** The enforcement force
 comes from the ritual's *"do not proceed until X"* obligation,
 carrying the same authority as an `exit(1)` without platform
-coupling. Code is **one possible implementation**, reserved for
-work an agent cannot reasonably perform by reading markdown
-(e.g. heavy cross-repo aggregation, complex parsing beyond
-human readability). The default — and the requirement for
+coupling. Code is **one possible implementation**, for work an agent
+cannot reasonably perform by reading markdown (e.g. heavy
+cross-repo aggregation, complex parsing beyond human readability),
+and it is what a step uses for anything it counts, dates or
+compares exactly: the step fires, names its source and asks for the
+judgement in markdown, and a tool does the calculation (owner,
+2026-12-22: "Agents don't calculate, machinery doesn't make
+judgements"). The default — and the requirement for
 platform parity — is the markdown-ritual form.
 
 **Structural enumeration** (e.g. the Class A.2 Layer 2 "MUST

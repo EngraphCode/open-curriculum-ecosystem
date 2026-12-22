@@ -2,11 +2,11 @@
 
 Part of [the `graduate` skill](../SKILL.md). Read this at steps 7c and 7d, when auditing the thread register, or claims, commit intents, conversations and escalations.
 
-   **7c. Audit thread-register freshness** <a id="thread-register-freshness"></a> (Family-A Class-A.2 operational layer per [PDR-029](../../../../.agent/practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md), as amended 2026-04-21 to make documentation-first the canonical shape). Walk these six checks over the thread identity register. Each check is performed by reading markdown from authoritative sources — no code, no platform-specific tooling. Findings surface as a numbered list for owner action; the audit itself does not mutate surfaces.
+   **7c. Audit thread-register freshness** <a id="thread-register-freshness"></a> (Family-A Class-A.2 operational layer per [PDR-029](../../../../.agent/practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md), as amended 2026-04-21 to make documentation-first the canonical shape). Walk these six checks over the thread identity register. Each check names its authoritative markdown source. A script reads that source and lists what the check asks for: the rows, the dates and their ages, the empty tables, the missing fields, the repeated tuples and the names that do not match. You judge what each finding means, and never make the list or work out a date by eye. Use no platform-specific tooling; keep a script that is useful again in [`.agent/scratchpad/`](../../../../.agent/scratchpad/README.md). Findings surface as a numbered list for owner action; the audit itself does not mutate surfaces.
 
    The six checks:
 
-   1. **Stale `last_session`** — for every active thread listed in [`.agent/memory/operational/repo-continuity.md § Active threads`](../../../../.agent/memory/operational/repo-continuity.md#active-threads), open the thread's next-session record and compute today's date minus each identity row's `last_session`. Flag any identity row on a still-active thread where `last_session` is older than 14 days (the `IDENTITY_STALENESS_DAYS` threshold named in PDR-029).
+   1. **Stale `last_session`** — for every active thread listed in [`.agent/memory/operational/repo-continuity.md § Active threads`](../../../../.agent/memory/operational/repo-continuity.md#active-threads), have the script read the thread's next-session record and compute today's date minus each identity row's `last_session`. Flag any identity row on a still-active thread where `last_session` is older than 14 days (the `IDENTITY_STALENESS_DAYS` threshold named in PDR-029).
    2. **Orphan threads** — flag any active thread whose `Participating agent identities` table is empty.
    3. **Missing required identity fields** — flag any row missing one of `agent_name`, `platform`, `model`, `session_id_prefix`, `role`, `first_session`, `last_session` (per the PDR-027 identity schema).
    4. **Duplicate identity rows** — flag any thread where two rows share the same platform + model + `agent_name` tuple (additive-identity violation per PDR-027 — two visits should have coalesced into one row with an updated `last_session`, not accumulated).
@@ -75,8 +75,9 @@ Part of [the `graduate` skill](../SKILL.md). Read this at steps 7c and 7d, when 
    6. **Decision-thread snapshot**: scan
       `.agent/state/collaboration/conversations/*.json`. Report
       `[decision-thread] <conversation_id> <status> <thread>: <title>`.
-      Open threads whose latest entry is more than 7 days old are stale
-      unresolved threads; surface them as owner-review noise, not blockers.
+      A script works out the age of each open thread's latest entry, and the
+      date comparisons of the two snapshots below. Open threads whose latest
+      entry is more than 7 days old are stale unresolved threads; surface them as owner-review noise, not blockers.
       Open threads with a `decision_request` and no later `decision` or
       `resolution` are unresolved decisions.
    7. **Sidebar snapshot**: within each open conversation, group
