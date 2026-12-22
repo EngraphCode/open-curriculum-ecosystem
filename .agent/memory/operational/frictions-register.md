@@ -1255,7 +1255,7 @@ resolvable from this file, because doctrine cites frictions by id.
 | F-85 | `claims` commands required `--active` | cured 2026-06-28 (PR #274): `claim-active-path.ts` defaults to the coordination home |
 | F-89 | `claims open` required `--now` | cured 2026-06-28 (PR #276): `claim-now-default.ts`; the CLI-wide defaulting audit is F-109's |
 | F-94 | no `claims adopt` or `set-handoff` | cured 2026-06-25 (`e95fb9594`, PR #225) |
-| F-95 | no watcher-presence gate | cured 2026-06-25 (`e95fb9594`, PR #225): `comms assert-watcher-live` and the `claims open` backstop; F-104 and F-174 record the gate's own defects |
+| F-95 | no watcher-presence gate | cured 2026-06-25 (`e95fb9594`, PR #225): `comms assert-watcher-live` and the `claims open` backstop; F-104 and F-174 record the gate's own defects; `claims open --direct-messaging` lifts the backstop for a session that declares it can message every live session directly |
 | F-108 | `--closed` had no coordination-home default | cured 2026-06-28 (PR #285, `7d8a1db3a`); this id was assigned inside F-72 and F-85 and never had an entry of its own |
 | F-112 | `commit-queue commit` died at the depcruise→turbo handover | cured 2026-07-03 (`b2ae96898`) and, on the push path, 2026-08-07: file-backed child stdio (`agent-tools/src/core/file-backed-child.ts`; pattern `file-backed-stdio-for-spawned-gate-children`) |
 | F-132 | guard rejected `git:index/head@<worktree>` | superseded by scope (owner ruling 2026-09-07: worktree lanes do not use the queue; the commit skill carries it) |

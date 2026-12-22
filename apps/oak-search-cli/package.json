@@ -20,7 +20,6 @@
     "postbulk:download": "pnpm bulk:codegen",
     "bulk:codegen": "pnpm exec tsx bin/oaksearch.ts eval codegen",
     "es:setup": "pnpm exec tsx bin/oaksearch.ts admin setup",
-    "es:reset": "pnpm exec tsx bin/oaksearch.ts admin setup --reset",
     "es:status": "pnpm exec tsx bin/oaksearch.ts admin status",
     "es:ingest": "pnpm exec tsx bin/oaksearch.ts admin versioned-ingest",
     "diagnose:elser": "pnpm exec tsx bin/oaksearch.ts admin diagnose-elser",

@@ -11,7 +11,6 @@
  * @example
  * ```bash
  * oaksearch admin setup
- * oaksearch admin setup --reset
  * oaksearch admin status
  * oaksearch admin synonyms
  * oaksearch admin meta get

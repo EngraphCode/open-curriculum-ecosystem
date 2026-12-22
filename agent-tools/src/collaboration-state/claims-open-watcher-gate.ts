@@ -19,6 +19,10 @@
  *
  * Solo-safe by construction: a session with no OTHER live agent in the locked
  * snapshot passes regardless of watcher state (the bootstrap fast-path).
+ *
+ * The other way past the refusal is a declaration, never an inference: the
+ * opener passes `--direct-messaging` to state that it can message every live
+ * session directly, so it is not blind to them without a watcher.
  */
 import { err, unwrapOrThrow } from '@oaknational/result';
 
@@ -37,6 +41,13 @@ import {
 } from './watcher-presence.js';
 import { detectStaleWatcher, type WatcherStalenessIo } from './watcher-staleness.js';
 import { productionWatcherStalenessIo } from './watcher-staleness-io.js';
+
+/**
+ * How a claim opener can reach the other live sessions: through its own comms
+ * watcher (or not, when `blind`), or by the direct messaging it declared.
+ */
+export type OpenClaimReachVerdict =
+  WatcherPresenceVerdict | { readonly kind: 'direct-messaging-declared' };
 
 /**
  * Whether any live agent (a fresh claim or an active commit-queue entry) other
@@ -117,9 +128,9 @@ export function assertNotBlindWithOtherAgents(input: {
   readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly nowIso: string;
   readonly selfIdentity: CollaborationAgentId;
-  readonly watcherVerdict: WatcherPresenceVerdict;
+  readonly watcherVerdict: OpenClaimReachVerdict;
 }): void {
-  if (input.watcherVerdict.kind === 'present') {
+  if (input.watcherVerdict.kind !== 'blind') {
     return;
   }
   if (!hasOtherLiveAgents(input.registry, input.commitQueue, input.nowIso, input.selfIdentity)) {
@@ -130,7 +141,8 @@ export function assertNotBlindWithOtherAgents(input: {
       new Error(
         `refusing to open a claim while blind to comms: ${input.watcherVerdict.reason}. Other agents ` +
           `are live in the registry; arm the all-channels comms watcher as start-right's team bootstrap move 1 ` +
-          `first (see .agent/rules/comms-all-channels-watcher.md).`,
+          `first (see .agent/rules/comms-all-channels-watcher.md), or, only if this session can message ` +
+          `every live session directly, declare that with --direct-messaging.`,
       ),
     ),
   );

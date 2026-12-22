@@ -120,6 +120,9 @@ identity, claims and comms, by the rules that ask for them, the questions routed
 (`.agent/rules/route-blocks-and-questions-to-director.md`), and what your own checkpoint runs,
 each under `pnpm --silent agent-tools`: `skill-use harvest`, `skill-use report` and
 `review-cost survey`. No `git fetch` in any other form, no `gh api` and no `find`.
+On the commands you may run, the options that write a file or run a program are barred: `--output`
+on `git diff`, `log` and `show`, `--upload-pack` on `git ls-remote`, `--pre` on `rg`, and any like
+them.
 Every commit, push, merge and gate, and every record edit or memory write but your own
 checkpoint's, goes to a delegate, briefed with the content (the owner, 2026-12-18, ruled that a
 coordinator's commits, pushes and any remotely mechanical work go to its delegates, so that it
@@ -128,8 +131,10 @@ act is refused to you, it is a delegate's act, never one to do by another means.
 
 **You arm a comms watcher and a heartbeat only for a seat you cannot message.** While
 `SendMessage` reaches every other live session, neither is needed: open your claim with
-`claims open --direct-messaging`, which declares that. When one it cannot reach joins, such as a
-Codex seat, arm both (`.agent/rules/comms-all-channels-watcher.md`, `.agent/rules/liveness-heartbeat-cron.md`).
+`claims open --direct-messaging`, which declares that. Then read the comms stream (`comms inbox`,
+all channels) and refresh your claim (`claims heartbeat`) at each natural boundary, since nothing
+else announces a Codex seat that joins. When a seat that `SendMessage` cannot reach joins, arm both
+(`.agent/rules/comms-all-channels-watcher.md`, `.agent/rules/liveness-heartbeat-cron.md`).
 
 **You start the checks.** Your delegates start no workflow, and no agent but runners for job
 cards and Cricket suites (`.agent/sub-agents/roles.md` §Terms, Depth). So each other check a
@@ -233,6 +238,8 @@ the delegates, whose own definitions set what they may do. Known limits:
   bound it to the coordination roles and the roster, is untested.
 - The coordinator's file is listed to other sessions' Agent tool, like every agent definition,
   and is guarded from being started as a subagent by its description only.
+- The heartbeat's `while`/`sleep` loop matches no listed pattern, so arming it may ask for
+  permission.
 - A comms body with code spans, paths or globs goes through `--body-file`, a file outside the ones
   this role edits. Your comms bodies are plain text; a delegate posts anything that needs a file.
 

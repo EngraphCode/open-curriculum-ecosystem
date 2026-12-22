@@ -1,16 +1,15 @@
 /**
- * Admin index operations — create, delete, and mapping extraction.
+ * Admin index operations — create and mapping extraction.
  *
- * Encapsulates the bulk index lifecycle operations (create all,
- * delete all) and the low-level helpers for individual index
- * creation, deletion, and mapping parameter extraction.
+ * Encapsulates the bulk index creation operation and the low-level
+ * helpers for individual index creation and mapping parameter extraction.
  *
- * Used by `createAdminService` for `setup()` and `reset()` flows.
+ * Used by `createAdminService` for `setup()`, and by `buildLifecycleDeps`
+ * to create the versioned indexes.
  */
 
 import type { Client, estypes } from '@elastic/elasticsearch';
 import type { Logger } from '@oaknational/logger';
-import { ok, err, type Result } from '@oaknational/result';
 import {
   OAK_LESSONS_MAPPING,
   OAK_UNIT_ROLLUP_MAPPING,
@@ -21,10 +20,10 @@ import {
   OAK_META_MAPPING,
 } from '@oaknational/sdk-codegen/search';
 
-import type { AdminError, IndexSetupResult } from '../types/admin-types.js';
+import type { IndexSetupResult } from '../types/admin-types.js';
 import type { IndexResolverFn } from '../internal/index-resolver.js';
 import { INDEX_META_INDEX } from '../internal/index-resolver.js';
-import { isResourceExistsError, isNotFoundError } from './es-error-guards.js';
+import { isResourceExistsError } from './es-error-guards.js';
 
 /**
  * Index definitions for all curriculum content types.
@@ -41,17 +40,6 @@ const INDEX_DEFINITIONS = [
   { kind: 'sequence_facets' as const, mapping: OAK_SEQUENCE_FACETS_MAPPING },
   { kind: 'threads' as const, mapping: OAK_THREADS_MAPPING },
 ] as const;
-
-/**
- * Convert an unknown caught error into an `AdminError`.
- *
- * @param error - The caught error value
- * @returns A typed `AdminError` with `es_error` type
- */
-function toAdminError(error: unknown): AdminError {
-  const message = error instanceof Error ? error.message : String(error);
-  return { type: 'es_error', message };
-}
 
 /**
  * Create all curriculum indexes and the meta index.
@@ -77,62 +65,6 @@ export async function createAllIndexes(
   }
   results.push(await createIndex(client, INDEX_META_INDEX, OAK_META_MAPPING, logger));
   return results;
-}
-
-/**
- * Delete all curriculum indexes and the meta index.
- *
- * Deletes each index in sequence. A 404 (index not found) is treated
- * as success — deleting a non-existent index is not an error.
- * Returns early on the first real failure.
- *
- * @param client - Elasticsearch client
- * @param resolveIndex - Resolves index kind to concrete index name
- * @param logger - Optional logger for debug output
- * @returns Ok on success, or the first AdminError encountered
- */
-export async function deleteAllIndexes(
-  client: Client,
-  resolveIndex: IndexResolverFn,
-  logger?: Logger,
-): Promise<Result<void, AdminError>> {
-  logger?.info('Deleting search indexes', { totalIndexes: INDEX_DEFINITIONS.length + 1 });
-  for (const def of INDEX_DEFINITIONS) {
-    const result = await safeDeleteIndex(client, resolveIndex(def.kind), logger);
-    if (!result.ok) {
-      return result;
-    }
-  }
-  return safeDeleteIndex(client, INDEX_META_INDEX, logger);
-}
-
-/**
- * Delete an index if it exists; treat 404 as success.
- *
- * This is the correct semantics for a "delete if exists" operation:
- * the goal is for the index to not exist afterwards, which is
- * already true if it doesn't exist now.
- *
- * @param client - Elasticsearch client
- * @param indexName - Concrete index name to delete
- * @param logger - Optional logger for debug output
- * @returns Ok on success (including not-found), or AdminError
- */
-async function safeDeleteIndex(
-  client: Client,
-  indexName: string,
-  logger?: Logger,
-): Promise<Result<void, AdminError>> {
-  try {
-    await client.indices.delete({ index: indexName });
-    logger?.debug('Deleted index', { index: indexName });
-    return ok(undefined);
-  } catch (error: unknown) {
-    if (isNotFoundError(error)) {
-      return ok(undefined);
-    }
-    return err(toAdminError(error));
-  }
 }
 
 /**

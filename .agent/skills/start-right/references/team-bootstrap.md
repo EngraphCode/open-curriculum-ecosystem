@@ -37,12 +37,13 @@ a Codex one.
    event the team emits). **An ArcAngel / rapid-comms channel watcher
    never substitutes for this canonical watcher: any session that opens a
    watcher on an ArcAngel channel MUST also be running this all-channels
-   canonical comms watcher.** ArcAngel carries dialogue only. Heartbeats,
+   canonical comms watcher, unless the direct-messaging exemption above
+   applies.** ArcAngel carries dialogue only. Heartbeats,
    comms-carried commit intents, owner gates, and team-bootstrap events live
    on the canonical stream; claims and commit-queue state are separate
    canonical coordination surfaces that still require their own reads. A
    session tailing only ArcAngel is therefore blind to coordination that
-   matters. The two watchers are paired, always (see
+   matters (see
    [`.agent/reference/arc-rapid-communication.md`](../../../reference/arc-rapid-communication.md)
    §Protocol). After arming the watcher, confirm it mechanically:
    `pnpm agent-tools:collaboration-state -- comms assert-watcher-live
