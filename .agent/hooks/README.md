@@ -158,9 +158,9 @@ Failure semantics:
   innate immunity — fast, broad accident prevention that "never silently
   misses a known pathogen" — not resistance to a bypass sought on purpose; a
   seat that wants a destructive effect and hides it behind an expansion has
-  left the class the guard exists for. A guard that runs
-  past its timeout refuses the call, so matching is linear in the command
-  line: its cost is never driven by the input it judges. Adoption prices each entry's false
+  left the class the guard exists for. Claude Code refuses a call whose guard
+  runs past its timeout, so matching is linear in the command line: its cost
+  is never driven by the input it judges. Adoption prices each entry's false
   positives (PDR-044 licenses them): an `rm -rf` entry also blocks
   `pnpm rm -r --force <pkg>`, a real package-manager command.
 
@@ -281,18 +281,19 @@ pattern is unenforced until the next build.
 
 The shim `.claude/hooks/run-pretooluse-guard.mjs` takes control of the verdict
 when the artefact does not run cleanly — something a direct `node <guard>.js`
-cannot do (a direct `node <missing>.js` exits 1, a hook failure that names no
-repair). It splits the two artefact-failure shapes:
+cannot do (a direct `node <missing>.js` exits 1, a hook failure, which these
+registrations turn into a refusal: it names no repair, and it refuses the build
+too). It splits the two artefact-failure shapes:
 
 - **Present but broken** — the guard is built but crashes, is killed, fails its
   module load, or is called with no path: the shim **fails closed** (exit 2),
   blocking the tool call. A built guard that misbehaves is a suspicious signal.
-  The message names the guard, how it failed and the repair.
+  The message names the guard, where one was given, how it failed and the
+  repair.
 - **Not built** — the artefact is missing (a fresh checkout before install, or a
   branch switch / deleted `dist`): the shim **fails open** (exit 0) and lets the
   call proceed. Blocking here would brick the worktree — it would block the very
-  `pnpm install` / `pnpm agent-tools:build` needed to build the guard, an
-  unrecoverable catch-22. The allow is loud, not silent: a warning naming the
+  install and build needed to build the guard, an unrecoverable catch-22. The allow is loud, not silent: a warning naming the
   artefact and the rebuild command goes to stderr **and** is appended to
   `.claude/logs/hook-errors.log` (the harness does not surface PreToolUse stderr
   on an allow, so the log is the durable, auditable record).
@@ -304,16 +305,26 @@ the tool call (owner ruling, 2026-12-22; ADR-223, guard-failure amendment). The
 Bash, Edit and Write registrations carry `"onFailure": "block"`, which needs
 Claude Code 2.1.295 or later, and `validate-pretooluse-guard-routing` fails when
 one lacks it. The guard also refuses the agent's own commands, so a person makes
-the repair, in an ordinary terminal in the checkout whose guard failed:
+the repair, in an ordinary terminal in the checkout whose guard failed. Where
+the list says to rebuild, run these two commands in order:
 
-- **The message says the guard failed, or says `failed; blocking because
-  onFailure is "block"`** — run `pnpm install`, then `pnpm agent-tools:build`.
+```bash
+pnpm install
+pnpm exec turbo run build --filter=@oaknational/agent-tools
+```
+
+- **The message says `PreToolUse guard failed`** — do the repair it names.
+- **The message says `failed; blocking because onFailure is "block"`** — the
+  shim did not run, or the hook's output was invalid. Read the error after it. If
+  Node was not found, put it on the PATH. If
+  `.claude/hooks/run-pretooluse-guard.mjs` is missing, restore it from git.
+  Otherwise rebuild.
 - **The message says `timed out; blocking because onFailure is "block"`** — the
   guard ran past its 5 seconds. Let the agent try the call once more. If it times
-  out again, run the same two commands, and look for what is loading the machine:
-  a run normally takes about 0.1 s.
+  out again, rebuild, and look for what is loading the machine: a run normally
+  takes about 0.1 s.
 - **The message names `.agent/hooks/policy.json`** — correct that file. If the
-  file is right, the built guard is older than it: run the same two commands.
+  file is right, the built guard is older than it: rebuild.
 
 The Read / `UserPromptSubmit` secrets-scan hooks (via
 `.claude/hooks/_lib/log-hook-errors.sh`) are deliberately **best-effort /

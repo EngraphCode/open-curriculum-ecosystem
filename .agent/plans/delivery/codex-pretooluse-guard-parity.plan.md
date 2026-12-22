@@ -128,7 +128,7 @@ turns into a silent allow. This is the second step of the Codex membership progr
 2. **The Codex renderer and input adapter**, test-first, over the probe's recorded payload
    shapes. Reviews: code-expert before and after; test-expert and security-expert, focused.
 3. **The hook adapter, the wiring and the validator**, with the live run recorded. The guard
-   doctrine (ADR-167's platform list, the degraded-state plan's porting note) names Codex.
+   doctrine (ADR-167's platform list, the hooks README's porting section) names Codex.
 
 ## Out of scope
 
