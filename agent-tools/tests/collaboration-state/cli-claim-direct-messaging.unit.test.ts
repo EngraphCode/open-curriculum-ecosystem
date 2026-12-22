@@ -1,8 +1,8 @@
 /**
  * Covers `--direct-messaging` on `claims open`: the opened claim's notes carry
  * the declaration, after any `--notes` text, and a claim opened without the
- * flag carries no such note. Built through `parseOptions`, so the cases also
- * prove that the flag takes no value.
+ * flag carries no such note. The flag takes no value: a bare word after it
+ * stays a positional, which the dispatcher rejects.
  *
  * What the declaration does to the F-95 refusal is covered by
  * `claims-open-watcher-gate.unit.test.ts`.
@@ -57,5 +57,11 @@ describe('claims open --direct-messaging', () => {
   it('leaves the notes alone when the flag is not passed', () => {
     expect(notesOfClaimOpenedWith([])).toBeUndefined();
     expect(notesOfClaimOpenedWith(['--notes', 'Back by noon.'])).toBe('Back by noon.');
+  });
+
+  it('takes no value, leaving a bare word after it as a positional', () => {
+    const options = parseOptions(['claims', 'open', '--direct-messaging', 'false']);
+
+    expect(options.positionals).toEqual(['false']);
   });
 });
