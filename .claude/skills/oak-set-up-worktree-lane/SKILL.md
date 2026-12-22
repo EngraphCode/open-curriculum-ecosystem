@@ -12,7 +12,7 @@ description: "Create and verify a lane worktree: branch cut from origin, inherit
 
 ## Applicability
 
-Create and verify a lane worktree: the branch cut explicitly from origin/<base>, the inherited commit identity verified with no worktree-scoped override, deps, the pinned shellcheck and the end-to-end gate's browser installed, .env.local carried, a draft PR at first push; in a detected ChatGPT Work cloud host, static branch/base checks only with execution routed to draft-PR CI. Use for a new lane or a misbehaving worktree (commits attributed to nobody, missing env, hook failures). Not for switching branches in place, changing session residency alone, or disposing of a worktree. Wrong looks like: EnterWorktree fresh mode basing the branch on the principal's coordination HEAD so the lane PR ships foreign commits; a worktree-scoped identity override that outlives the next correction.
+Create and verify a lane worktree: the branch cut explicitly from origin/<base>, the inherited commit identity verified with no worktree-scoped override, deps, the pinned shellcheck and the end-to-end gate's browser installed, a draft PR at first push; in a detected ChatGPT Work cloud host, static branch/base checks only with execution routed to draft-PR CI. Use for a new lane or a misbehaving worktree (commits attributed to nobody, missing env, hook failures). Not for switching branches in place, changing session residency alone, or disposing of a worktree. Wrong looks like: EnterWorktree fresh mode basing the branch on the principal's coordination HEAD so the lane PR ships foreign commits; a worktree-scoped identity override that outlives the next correction.
 
 **Governance**: the procedure that composes three rules at the one moment they all
 apply — [`worktree-residency`](../../../.agent/rules/worktree-residency.md) (where you work and
@@ -156,10 +156,12 @@ run `pnpm --dir <path> prepare` before the first commit if the directory is miss
 (2026-09-27).
 
 Run all four before any gate, work or entry. Why each line is scoped, and what each writes
-and a gate then reads: [`references/buildable-lines.md`](../../../.agent/skills/set-up-worktree-lane/references/buildable-lines.md). A fresh worktree has **no `.env.local`** — copy it from
-a worktree that has one when the lane runs anything env-dependent (codegen, ingest, a
-local server). Data directories that are gitignored (bulk downloads) do not travel
-either; fetch them per the owning workflow rather than copying, so their manifest
+and a gate then reads: [`references/buildable-lines.md`](../../../.agent/skills/set-up-worktree-lane/references/buildable-lines.md). A fresh worktree has
+**no `.env.local`**, and the install, build, commit and push gates need none. A lane that
+runs the search CLI against its services, or a local MCP server, does: a session cannot copy
+that file, so ask a person to run
+`cp <primary>/apps/<app>/.env.local <path>/apps/<app>/.env.local`. Data directories that are
+gitignored (bulk downloads) do not travel; fetch them per the owning workflow rather than copying, so their manifest
 vintage stays honest.
 
 ### 4. Establish residency — or decide not to enter
