@@ -1,14 +1,15 @@
 ---
 classification: core
-description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (over the default workflow size guideline or ~500k estimated tokens) also has its design reviewed by a smaller adversarial fleet before the owner prices it, and the review's verdicts travel with the plan to the ratification ask.
+description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (one whose estimated spend, priced from its pilot in point 1's unit, exceeds the estimated cost of its own design review priced the same way, unless it repeats a shape that has run before without a design defect) also has its design reviewed by a smaller adversarial fleet before the owner prices it, and the review's verdicts travel with the plan to the ratification ask.
 ---
 
 # Fleet design review before expensive fleets
 
 Owner-directed standing practice (2026-08-11): any potentially expensive
-fleet — as a working line, one that would exceed the session's default
-workflow size guideline, or whose estimated spend crosses ~500k tokens —
-has its DESIGN reviewed by a smaller fleet before the owner prices it,
+fleet — one whose estimated spend, priced from its pilot in point 1's
+unit, exceeds the estimated cost of its own design review priced the same
+way, unless it repeats a shape that has run before without a design
+defect — has its DESIGN reviewed by a smaller fleet before the owner prices it,
 and the design review's verdicts travel with the plan to the
 ratification ask. Before ANY fleet launches (owner word 2026-09-07): an
 ahead-of-time cost estimate from one measured pilot leg per phase, each times
@@ -310,7 +311,7 @@ leg on a cheaper tier with a twelve-call cap):
    tier only where judgement is the product; `log()`
    dropped coverage; a stop condition that is not the owner noticing.
 7. **The launch record carries the numbers**: estimate, pilot, yield sample,
-   tier per phase, budget — and, above the ~500k threshold, this rule's design
+   tier per phase, budget — and, where this rule's trigger fires, this rule's design
    review with its verdict. Runs report tokens, calls, mean and max per phase
    from the run record when they end (a tally row, as the Cricket tally does per
    leg).
