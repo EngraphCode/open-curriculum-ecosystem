@@ -16,8 +16,8 @@ Practice Core package.
 
 ## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
 
-- **The change.** PDR-064: where every live seat can be messaged directly, both moments of a
-  handover are direct messages and count the same. `.agent/sub-agents/roles.md`: a Director's main
+- **The change.** PDR-064: where the successor is live and every live seat can be messaged
+  directly, both moments of a handover are direct messages and count the same. `.agent/sub-agents/roles.md`: a Director's main
   session starts with its definition where its platform allows. The rule
   `downstream-checkout-never-writes-upstream-surfaces` says that the ban on writing to this host's
   upstream repositories is in force.
