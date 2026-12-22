@@ -50,6 +50,23 @@ so in one line and name where the value routes.>
 <How, briefly. Mechanism only: anything internal rides the linked
 ticket.>
 
+## What this change makes untrue
+
+<Before work starts, search for everything that names or relies on what
+is changing: instructions that sessions load, skills, rules, guides,
+templates, scripts, settings, other plans and generated copies. Record
+the search used, and list each place found.
+
+For each place, say when it is corrected:
+
+- **Now:** it would mislead someone before the work is finished. Correct
+  it, or mark it as changing, as soon as the decision is made.
+- **With the change:** it goes in the same pull request.
+- **After:** name the step and who does it.
+
+To finish, run the same search again. The work is done when only dated
+history is left.>
+
 ## Acceptance criteria (each with a proof — required)
 
 Each criterion names its proof and the proof's evidence class:
@@ -79,5 +96,6 @@ from this template when a review loop was cured by seat judgement instead
 not, each with one clause of why.>
 ```
 
-At completion — acceptance criteria proven — the plan moves to
+At completion — acceptance criteria proven, and only dated history left
+by the search in "What this change makes untrue" — the plan moves to
 `archive/` with `status: archived`.

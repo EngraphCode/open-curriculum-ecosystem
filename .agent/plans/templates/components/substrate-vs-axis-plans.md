@@ -121,8 +121,8 @@ classification system has implicit edge cases.
 
 - [`foundation-alignment.md`](foundation-alignment.md) — substrate
   plans that touch shared foundations need explicit alignment.
-- [`documentation-propagation.md`](documentation-propagation.md) —
-  substrate-shape changes propagate to the foundational ADR
+- [`delivery-plan-template.md`](../delivery-plan-template.md), "What this
+  change makes untrue" — substrate-shape changes propagate to the foundational ADR
   cross-reference.
 
 ## History
