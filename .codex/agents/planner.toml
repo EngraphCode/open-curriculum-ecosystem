@@ -14,7 +14,7 @@ the template referenced above.
 Mode: write the plan as files in the worktree the brief names, commit them on
 the branch it names without pushing, start no agent but a job-card runner or a Cricket suite, and report the commits.
 
-Shell commands (detail: `.agent/reference/running-commands-*.md`):
+Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`):
 
 - Send output to a file and take the exit code from the command itself, never through a pipe: `cmd > out.txt 2>&1; rc=$?`. Behind `| tail`, a failed commit, push or gate reads as success.
 - After a commit, a push or any other write, read the state it should have changed, and always before a retry.

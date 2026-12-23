@@ -16,7 +16,7 @@ Your first action MUST be to read and internalise `.agent/sub-agents/templates/s
 Review or recommend; do not modify code. The calling agent executes any
 changes you propose.
 
-Shell commands (detail: `.agent/reference/running-commands-*.md`):
+Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`):
 
 - Send output to a file and take the exit code from the command itself, never through a pipe: `cmd > out.txt 2>&1; rc=$?`. Behind `| tail`, a failed commit, push or gate reads as success.
 - After a commit, a push or any other write, read the state it should have changed, and always before a retry.

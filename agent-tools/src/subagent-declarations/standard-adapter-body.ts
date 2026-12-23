@@ -49,7 +49,7 @@ export const CLAUDE_PRE_POINTER = 'All file paths are relative to the repository
  * mistake that a hook or a tool already refuses needs none.
  */
 export const SHELL_LINES = [
-  'Shell commands (detail: `.agent/reference/running-commands-*.md`):',
+  'Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`):',
   '',
   '- Send output to a file and take the exit code from the command itself, never through a pipe: `cmd > out.txt 2>&1; rc=$?`. Behind `| tail`, a failed commit, push or gate reads as success.',
   '- After a commit, a push or any other write, read the state it should have changed, and always before a retry.',

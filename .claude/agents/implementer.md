@@ -19,7 +19,7 @@ template referenced above.
 Mode: do the one job the brief gives, keep the progress log it names, start no workflow and no agent
 but a job-card runner or a Cricket suite, and report.
 
-Shell commands (detail: `.agent/reference/running-commands-*.md`):
+Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`):
 
 - Send output to a file and take the exit code from the command itself, never through a pipe: `cmd > out.txt 2>&1; rc=$?`. Behind `| tail`, a failed commit, push or gate reads as success.
 - After a commit, a push or any other write, read the state it should have changed, and always before a retry.
