@@ -56,8 +56,8 @@ address given as a context is refused.
 - **A limit.** Under a numbered item, a fence that opens and closes at different
   indents can be misread.
 - **Groups.** A field that the context gives fields of its own, by a scoped
-  `@context` and no `@type`, takes those fields. A text, a number, `true` or
-  `false` in its place, or in a list of such groups, is refused.
+  `@context` and no `@type`, takes those fields. A text, a number, `true`,
+  `false` or an empty map in its place, or in a list of such groups, is refused.
 - **Types.** `type: Plna` is not refused: a word that the context lacks becomes an
   address under the base. So a rule has to list the types that are allowed.
 - **A group where a text or a link belongs is not refused** when the context has

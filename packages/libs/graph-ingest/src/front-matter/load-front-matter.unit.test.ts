@@ -141,10 +141,10 @@ describe('loadFrontMatter, on files with no fault', () => {
   });
 
   it('says where a part with no field of its own came from', async () => {
-    const { quads, origins } = await graphOf(plan(ONE, 'closed: {}', 'criteria: [{ id: "#c1" }]'));
-    const closed = quads.find((quad) => quad.predicate.value === `${TERM}closed`);
+    const { quads, origins } = await graphOf(plan(ONE, 'serves: {}', 'criteria: [{ id: "#c1" }]'));
+    const serves = quads.find((quad) => quad.predicate.value === `${TERM}serves`);
 
-    expect(origins.get(closed?.object.value ?? '')?.path).toBe('1.md');
+    expect(origins.get(serves?.object.value ?? '')?.path).toBe('1.md');
     expect(origins.get(`${BASE}${ONE}#c1`)?.path).toBe('1.md');
   });
 
@@ -225,6 +225,10 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a boolean where a group belongs', 'closed: true', 'bad-value', 'closed'],
     ['a text in a list of groups', 'criteria: [{ text: One }, Two]', 'bad-value', 'criteria'],
     ['such a text, nested', 'criteria: [{ id: "#c1", proofs: seen }]', 'bad-value', 'proofs'],
+    ['an empty map where a group belongs', 'taken_by: {}', 'bad-value', 'taken_by'],
+    ['an empty map where a list of groups belongs', 'criteria: {}', 'bad-value', 'criteria'],
+    ['an empty map in a list of groups', 'criteria: [{ text: One }, {}]', 'bad-value', 'criteria'],
+    ['such a map, nested', 'criteria: [{ id: "#c1", proofs: {} }]', 'bad-value', 'proofs'],
     ['a value left empty', 'closed:', 'bad-value', 'closed'],
     ['an empty list that leaves no trace', 'closed: []', 'bad-value', 'closed'],
     ['such a list, nested', 'criteria: [{ id: "#c1", proofs: [] }]', 'bad-value', 'proofs'],
@@ -260,6 +264,11 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],
     ['a time without a zone', 'taken_at: 2026-12-20T13:21:47', 'write the zone, such as Z'],
     ['an empty list', 'closed: []', 'write at least one entry, or leave the field out where'],
+    [
+      'an empty map',
+      'taken_by: {}',
+      'such as role and agent: write each with its value, and not {}',
+    ],
     ['a day typed for a time', 'taken_at: 2026-12-20', '"2026-12-20" is not a real date and time'],
   ])('names the value, and says what is wrong with it, for %s', async (_name, field, said) => {
     const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
