@@ -184,7 +184,7 @@ const DEFAULT_BASH_REAPPRAISAL =
 const UNREAD_INVOCATION_NOTE =
   ' This entry also refuses a git command the guard does not read: one that sets an alias or a ' +
   'configuration include with -c or --config-env, or one with too many words or options to follow. ' +
-  'Where a shell is in the line, its text is read as commands too: write such text with the file tool.';
+  'Where a shell or chmod is in the line, its text is read as commands too: write such text with the file tool.';
 
 /**
  * Build the deny reason for a matched Bash pattern.

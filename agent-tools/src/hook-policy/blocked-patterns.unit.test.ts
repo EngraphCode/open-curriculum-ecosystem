@@ -185,6 +185,16 @@ describe('findBlockedPattern', () => {
     },
   );
 
+  it('reads the text of a line that makes a script executable', () => {
+    const removal = { pattern: 'rm -rf', match: 'invocation' as const };
+    const script = "cat > x.sh <<'EOT'\nrm -rf a\nEOT\n";
+
+    expect(findBlockedPattern(`${script}chmod +x x.sh && ./x.sh`, [removal])).toStrictEqual(
+      removal,
+    );
+    expect(findBlockedPattern(`${script}ls x.sh`, [removal])).toBeNull();
+  });
+
   it('regex-mode fails open on an invalid pattern instead of bricking the guard', () => {
     const invalidRegex = { pattern: '(unclosed', match: 'regex' as const };
 
