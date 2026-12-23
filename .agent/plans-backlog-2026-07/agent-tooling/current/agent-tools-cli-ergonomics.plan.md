@@ -53,8 +53,8 @@ todos:
 
 > **Superseded 2026-12-23** by the strategic node
 > [`agent-tools-that-cost-no-wrong-turns`](../../../plans/strategic/agent-tools-that-cost-no-wrong-turns.plan.md),
-> on the owner's decision. None of the steps below was started, and none is to be, except F-135, which the node
-> carries. The convention it asked for is
+> on the owner's decision. None of the steps below was started, and none is to be.
+> The convention it asked for is
 > [the shared rules for agent tools](../../../../docs/engineering/agent-tools-rules.md).
 
 ## End Goal
@@ -134,12 +134,6 @@ Bounded design work, first-hand, producing a decision — not open-ended analysi
 `--active`/`--closed`/`--comms-dir` (and any sibling state-path flag the audit finds)
 resolve canonical `.agent/state/collaboration/...` locations by default across **every**
 command that takes them; they remain optional overrides.
-
-**Owner-priority insertion (2026-07-08, F-135)**: `comms inbox --since <iso>` — the
-watcher rule's mandated post-arm gap sweep has no compliant tool shape (inbox rejects
-`--since`, exit 2; fallbacks are a full replay or the hand-rolled jq filter class the
-rule warns against). Owner-directed PRIORITY (comms event d84ebf3a);
-execute ahead of the general workstream order.
 
 ### WS2 — Derive identity / now from env (surface-wide)
 

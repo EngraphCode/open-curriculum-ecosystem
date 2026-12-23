@@ -1602,26 +1602,21 @@ commit SHA and the closing plan reference.
 - **Status**: open.
 - **Owner direction status**: standing (record-all-frictions).
 
-### F-135 — `comms inbox` rejects `--since`; the watcher rule's mandated gap sweep has no compliant tool shape (OWNER PRIORITY)
+### F-135 — `comms inbox` rejects `--since`; the watcher rule's gap sweep named no command that could do it
 
-- **Source**: owner directive 2026-07-08 (comms event d84ebf3a).
+- **Source**: comms event d84ebf3a, 2026-07-08.
 - **Observed**: the comms-all-channels-watcher rule mandates a post-arm foreground sweep
-  "covering the window from BEFORE session open" via an inbox-shaped read, but
-  `comms inbox` rejects `--since` (exit 2). The compliant fallbacks are a full-history
-  replay or a hand-rolled jq time-filter — the exact hand-rolled-filter class the rule
-  itself warns against.
-- **Expected**: `pnpm agent-tools:collaboration-state -- comms inbox --since <iso>` lists
-  every event (all channels, self-excluded) since the timestamp.
-- **Candidate cure**: add `--since` to the inbox command; the owning lane is the strategic
-  node `agent-tools-that-cost-no-wrong-turns` (`.agent/plans/strategic/`), which carries this
-  friction as the owner's priority. No delivery plan holds it yet.
-- **Target surface**: `agent-tools/src/collaboration-state/` (inbox command).
-- **Status**: open — OWNER PRIORITY. Second instance 2026-09-03 (Buzzard lifts
-  Eyrie, 326bcb, relayed at a boundary): the post-arm gap sweep had to read the
-  whole inbox or rely on the seen-file cursor; the ask now includes
-  `comms list --since` parity (folded here from a duplicate entry at the
-  2026-09-06 consolidation).
-- **Owner direction status**: owner-directed 2026-07-08.
+  "covering the window from BEFORE session open", and sent the reader to an inbox-shaped read;
+  `comms inbox` rejects `--since` (exit 2). Second instance 2026-09-03 (Buzzard lifts Eyrie,
+  326bcb, relayed at a boundary): the sweep had to read the whole inbox or rely on the
+  seen-file cursor.
+- **Expected**: the rule names a command that lists every event since a given time.
+- **Target surface**: the watcher rule (docs).
+- **Status**: closed 2026-12-23, not built. `comms list --since <iso> --tail <n>` does the job
+  (`agent-tools/src/collaboration-state/cli-comms-query.ts`, `listComms`), and the watcher rule
+  now gives it, so `comms inbox` gets no `--since`.
+- **Owner direction status**: an agent recorded the flag on 2026-07-08 as an owner directive and
+  a priority; the owner's own words are not on record.
 
 ### F-136 — practice-core CONTENT has no portability scanner (`portability:check` covers adapters only)
 
@@ -1759,14 +1754,14 @@ commit SHA and the closing plan reference.
 - **Candidate cure**: separate transport delivery, foreground delivery, and explicit
   acknowledgement at the CLI boundary. `watch` advances only transport state; `inbox`
   advances only foreground-delivery state; a distinct acknowledgement action advances
-  cognition state only after the caller confirms inspection. F-135's `--since` sweep
+  cognition state only after the caller confirms inspection. A `comms list --since` sweep
   selects the foreground review set but does not itself acknowledge it; the caller applies
   the explicit acknowledgement action after reviewing that set. Derive and document all
   canonical state paths from the agent identity so callers do not hand-roll cursor names.
 - **Target surface**: `agent-tools/src/collaboration-state/cli-comms-watch.ts`,
   `agent-tools/src/collaboration-state/cli-comms-inbox.ts`, cursor-path helpers,
   and the watcher rule invocation.
-- **Status**: open — first observed instance; compose the cure with F-135.
+- **Status**: open — first observed instance.
 - **Owner direction status**: session-scoped Director route under the standing
   record-all-frictions direction.
 
