@@ -46,13 +46,13 @@ regexes = ['''^AZ[0-9A-Za-z_-]{18}\.?$''']
 # in collaboration content (comms events, shared-comms-log, claim notes,
 # handoff records, napkin entries, plans, threads). The prefix is the
 # agent's discipline marker declaring intent; gitleaks honours it.
-# The entry matches the finding of the generic API-key rule that holds the
-# prefixed hash as a whole word, not its line.
+# The entry excuses findings of the generic API-key rule on a line that holds
+# the prefixed hash as a whole word; every other rule applies.
 # See `.agent/rules/sha-prefix-in-collaboration-content.md`.
 [[allowlists]]
 description = "SHA-prefixed git commit hashes are audit references, not credentials"
 targetRules = ["generic-api-key"]
-regexTarget = "match"
+regexTarget = "line"
 regexes = ['''SHA: ?[0-9a-f]{7,40}(?:[^\w=-]|$)''']
 
 # Reproducible integration reports pin the inspected `oak-openapi` source with
