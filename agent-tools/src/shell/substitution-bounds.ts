@@ -25,11 +25,43 @@ function skipOpaque(command: string, index: number): number | null {
   return char === '"' || char === "'" ? skipQuotedSpan(command, index) : null;
 }
 
+/** The opening of a substitution that hands `cat` a here-document with a quoted delimiter. */
+const LITERAL_DOCUMENT = /\(cat <<'(\w+)'\n/uy;
+
+/**
+ * The index of the `)` closing `$(cat <<'EOF' … EOF)`, whose `(` is at
+ * `start`: the first `)` after the document's own end, whatever quotes and
+ * parentheses its text holds. `null` when the substitution is anything else.
+ */
+function literalDocumentClose(command: string, start: number): number | null {
+  LITERAL_DOCUMENT.lastIndex = start;
+  const opening = LITERAL_DOCUMENT.exec(command);
+  if (opening === null) {
+    return null;
+  }
+  const lastLine = `\n${opening[1] ?? ''}\n`;
+  const end = command.indexOf(lastLine, LITERAL_DOCUMENT.lastIndex - 1);
+  if (end === -1) {
+    return null;
+  }
+  let close = end + lastLine.length;
+  while (/\s/u.test(command[close] ?? '')) {
+    close += 1;
+  }
+  return command[close] === ')' ? close : null;
+}
+
 /**
  * The index of the `)` closing a `$(` opened at `start`, honouring nesting,
- * quoted spans and escapes inside the body; the line's end when unclosed.
+ * quoted spans and escapes inside the body, and reading a literal document as
+ * `literalDocumentClose` does; the line's end when unclosed.
  */
 export function findSubstitutionClose(command: string, start: number): number {
+  return literalDocumentClose(command, start) ?? findBalancedClose(command, start);
+}
+
+/** The index of the `)` that balances the `(` at `start`, past quoted spans and escapes. */
+function findBalancedClose(command: string, start: number): number {
   let depth = 0;
   let index = start;
   while (index < command.length) {
@@ -56,4 +88,10 @@ export function findBacktickClose(command: string, start: number): number {
     index += command[index] === '\\' ? 2 : 1;
   }
   return index;
+}
+
+/** The index of the newline that ends a comment, or the end of the line's text. */
+export function findCommentEnd(command: string, index: number): number {
+  const newline = command.indexOf('\n', index);
+  return newline === -1 ? command.length : newline;
 }
