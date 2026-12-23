@@ -244,8 +244,9 @@ shared worktree changes hands,
    log: per
    `permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`)
    the commit and the permanent docs are the record that the session happened.
-   Continuity refreshes ride the next substantive or consolidation commit —
-   never a dedicated handover commit, and never a handover PR (owner ruling
+   Continuity refreshes land in their own commit, at any time, the session's end included
+   (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`)).
+   No commit is made only to mark a handover, and no handover PR is opened (owner ruling
    2026-07-15, verbatim: "handover commits are not necessary, and handover
    PRs are banned as a memetic pathogen"; each rotation that mints one
    breeds review treadmills that outlive their purpose). A seat transfer is
@@ -253,12 +254,7 @@ shared worktree changes hands,
    the owner rules a shared handoff BRANCH for a day's uncommitted records
    (2026-09-02, `handoff/jim-september`), that branch is the owner's
    instrument, not a licence for per-seat handover PRs — a seat's own draft
-   continuity PR was withdrawn the same day under this ruling. A checkpoint run
-   because the owner has asked for a clean tree before compaction lands
-   as its own `chore(continuity)` commit
-   (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`));
-   the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
-   stands unchanged. A
+   continuity PR was withdrawn the same day under this ruling. A
    checkpoint or continuity record goes, by pathspec, on the branch of the work
    it belongs to (owner, 2026-12-13, verbatim: "records can be recorded in any
    OCE branch"), or else on the day-stamped coordination branch, in its worktree,
@@ -677,8 +673,8 @@ shared worktree changes hands,
       date per the additive-identity rule at
       `threads/README.md` (`.agent/memory/operational/threads/README.md`)
       and `PDR-027` (`.agent/practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md`).
-      If you are a new identity on the thread (different platform /
-      model / `agent_name`), add a new row instead of updating.
+      If no row matches you on that rule's key, add a new row
+      instead of updating.
    2. **Repo-continuity identity summary** — refresh the identity
       summary column for each touched thread in
       `repo-continuity.md § Active threads` (`.agent/memory/operational/repo-continuity.md` §active-threads).
@@ -724,7 +720,7 @@ shared worktree changes hands,
       `Next-session record` path listed in the Active threads row
       (canonical `threads/<slug>.next-session.md`).
    3. Confirm the `Participating agent identities` row matching
-      your platform / model / `agent_name` has `last_session`
+      you on the PDR-027 key has `last_session`
       equal to today's date (per the additive-identity rule in
       `PDR-027` (`.agent/practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md`)).
       If you are a new identity on the thread, add a new row.

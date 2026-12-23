@@ -21,9 +21,9 @@ Moves 1 and 2 install the team's visibility surface — incoming (the comms
 watcher) and outgoing (the heartbeat). Their _value_ is context-contingent
 per
 [`collaboration-is-value-contingent`](../../../rules/collaboration-is-value-contingent.md):
-the incoming-awareness monitor is near-universally justified and must not be
-mis-filed as ceremony and skipped, while the outgoing heartbeat's value
-depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
+[`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md) says when
+the monitor is needed, and a needed one is not skipped as ceremony; the outgoing
+heartbeat's value depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
 when no consuming peer is observable (a solo session, or a live owner/coordinator
 detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
 the special case. Run both unless that exemption applies. **Skip both while every other live
@@ -71,8 +71,10 @@ a Codex one.
    status, intended boundary, inherited working-tree status, heartbeat
    cron status, and any preferred cycle). The boundary the report states
    is derived from the owner's words, whatever channel delivered them (a
-   coordinator's relay of the owner's directive carries the owner's
-   authority and is the standing default, PDR-064 §Relayed directives), and
+   coordinator's relay that quotes the owner, with its place and date, is
+   acted on as the standing default and gives way to the owner's own word,
+   PDR-064 §Owner-probe semantics; it is never the owner's permission for an
+   act that needs it), and
    from nothing else: a peer's own routing can narrow that boundary, never
    widen it, and a peer confirming a seat's reading of the owner's words is
    not evidence for the reading (a seat spent fifteen minutes on a widened

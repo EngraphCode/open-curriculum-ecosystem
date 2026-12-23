@@ -8,10 +8,10 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
 
    1. **Stale `last_session`** — for every active thread listed in [`.agent/memory/operational/repo-continuity.md § Active threads`](../../../../memory/operational/repo-continuity.md#active-threads), have the script read the thread's next-session record and compute today's date minus each identity row's `last_session`. Flag any identity row on a still-active thread where `last_session` is older than 14 days (the `IDENTITY_STALENESS_DAYS` threshold named in PDR-029).
    2. **Orphan threads** — flag any active thread whose `Participating agent identities` table is empty.
-   3. **Missing required identity fields** — flag any row missing one of `agent_name`, `platform`, `model`, `session_id_prefix`, `role`, `first_session`, `last_session` (per the PDR-027 identity schema).
-   4. **Duplicate identity rows** — flag any thread where two rows share the same platform + model + `agent_name` tuple (additive-identity violation per PDR-027 — two visits should have coalesced into one row with an updated `last_session`, not accumulated).
+   3. **Missing required identity fields** — flag any row missing one of `agent_name`, `id` (a row written before the rule asked for it may lack one), `platform`, `model`, `session_id_prefix`, `role`, `first_session`, `last_session` (per the PDR-027 identity schema).
+   4. **Duplicate identity rows** — flag any thread where two rows share the same `(agent_name, id)`, or the same `(agent_name, session_id_prefix)` where they have no `id` (additive-identity violation per PDR-027 — two visits should have coalesced into one row with an updated `last_session`, not accumulated).
    5. **Thread tables ↔ next-session record correspondence** — for every thread listed in `§ Active threads`, confirm a file exists at the declared `Next-session record` path (canonical `threads/<slug>.next-session.md`), and for every thread listed in `§ Paused Threads`, confirm its file is under `threads/paused/`. Compare each table with its folder by name in both directions. Flag any mismatch, and flag any record or row whose own text says the thread is retired while it sits in a live folder or table.
-   6. **Retired-record banner hygiene** — checks 1–5 verify that *live* threads (active or paused) have well-formed records; this check covers the *retired* case. For every `*.next-session.md` file under [`threads/`](../../../../memory/operational/threads/), confirm the thread appears in either [`repo-continuity.md § Active Threads`](../../../../memory/operational/repo-continuity.md#active-threads) or `§ Paused Threads`. A record present on disk but absent from **both** indexes is a retired or completed thread (its work has concluded — e.g. a merged single-PR closure thread). Flag any such record whose top lacks a **retirement banner** per the convention in [`threads/README.md`](../../../../memory/operational/threads/README.md#retirement-banner-convention) (a leading blockquote naming the retired/completed state, the conclusion date, and where the work concluded). Unlike checks 1–5, this check's remedy is a small edit: apply the missing banner as a follow-on consolidation diff (the same way 7d's archival edits land), not merely a flag — a retired record left unbannered silently reads as live to the next agent who opens it.
+   6. **Retired-record banner hygiene** — checks 1–5 verify that *live* threads (active or paused) have well-formed records; this check covers the *retired* case. For every `*.next-session.md` file under [`threads/`](../../../../memory/operational/threads/), confirm the thread appears in either [`repo-continuity.md § Active Threads`](../../../../memory/operational/repo-continuity.md#active-threads) or `§ Paused Threads`. A record present on disk but absent from **both** indexes is a retired or completed thread (its work has concluded — e.g. a merged single-PR closure thread). Flag any such record whose top lacks a **retirement banner** per the convention in [`threads/README.md`](../../../../memory/operational/threads/README.md#retirement-banner-convention) (a leading blockquote naming the retired/completed state, the conclusion date, and where the work concluded). Unlike checks 1–5, this check's remedy is a small edit: apply the missing banner as a follow-on consolidation diff, not merely a flag — a retired record left unbannered silently reads as live to the next agent who opens it.
 
    Record each finding as `[thread-slug-or-path]: <observed state> (<what the rule says it should be>)`. Present the aggregated list to the owner at consolidation close. The audit's enforcement force is that this step is part of this workflow (`graduate`) — any agent running the consolidation ritual is obligated to walk the six checks, not remember them. The "do not silently skip" posture is the same authority as earlier steps (7a ADR/PDR scan, 7b graduation application).
 
@@ -47,13 +47,11 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       signals, not blockers. Do not clear them unless this consolidation
       deliberately records the cleanup and cites evidence.
    3. **Stale entries**: any claim whose `freshness_status` is `stale`.
-      Move each stale entry to
-      `closed-claims.archive.json`,
-      preserving the entry verbatim and adding `archived_at` plus
-      `closure.kind: "stale"`, `closure.closed_at`, `closure.closed_by`,
-      `closure.summary`, and one or more `closure.evidence[]`
-      references. Remove the entry from `active-claims.json`. Archive, do
-      not delete — conversation files, field notes, and
+      Run `pnpm agent-tools:collaboration-state claims archive-stale
+      --active <path> --now <iso> --platform <platform> --model <model>`,
+      the path as in item 1 and the time read from the clock. It moves every
+      stale entry to `closed-claims.archive.json` with its closure; never
+      edit either file by hand. Archive, do not delete — conversation files, field notes, and
       shared-communication-log entries may cite archived `claim_id` values
       permanently. A stale commit-window claim is a high-signal interrupted
       staging/commit attempt; archive it as stale and surface the summary.
@@ -123,8 +121,7 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       files-first non-goal); the audit relies on the consolidator running
       `node -e 'JSON.parse(...)'` or a similar inline check.
 
-   Findings surface alongside the 7a–7c findings; archival edits land as
-   normal consolidation diffs. New cross-thread coordination signals
+   Findings surface alongside the 7a–7c findings. New cross-thread coordination signals
    (e.g. an unclosed claim from an agent on another thread) flow up to
    `repo-continuity.md § Active threads` if they affect another thread's
    next safe step.
