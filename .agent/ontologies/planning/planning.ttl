@@ -331,7 +331,7 @@ plan:steeringOfWork a plan:KindOfFact ;
 
 plan:jobToDo a plan:KindOfFact ;
   rdfs:label "job to do"@en ;
-  skos:definition "What one Implementer is to do, what it needs and waits for before it can start, and what it changes."@en .
+  skos:definition "What one Implementer is to do, what it needs and waits for before it can start, what it changes, and how it alone is reviewed."@en .
 
 plan:progressOfJob a plan:KindOfFact ;
   rdfs:label "progress of a job"@en ;
