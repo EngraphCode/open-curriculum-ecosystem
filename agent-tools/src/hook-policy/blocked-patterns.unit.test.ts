@@ -174,11 +174,16 @@ describe('findBlockedPattern', () => {
     expect(findBlockedPattern('git add src/a.ts && cp dist/a.js .', patterns)).toBeNull();
   });
 
-  it('argv-mode fails open on a pattern the tables cannot parse instead of bricking the guard', () => {
-    const unknown = { pattern: 'git frobnicate --hard', match: 'argv' as const };
+  it.each(['argv', 'invocation'] as const)(
+    'matches an %s entry that the option tables cannot parse by its words',
+    (match) => {
+      const unknown = { pattern: 'git frobnicate --hard', match };
 
-    expect(findBlockedPattern('git frobnicate --hard', [unknown])).toBeNull();
-  });
+      expect(findBlockedPattern('git frobnicate main --hard', [unknown])).toStrictEqual(unknown);
+      expect(findBlockedPattern('git frobnicate main', [unknown])).toBeNull();
+      expect(findBlockedPattern('git status', [unknown])).toBeNull();
+    },
+  );
 
   it('regex-mode fails open on an invalid pattern instead of bricking the guard', () => {
     const invalidRegex = { pattern: '(unclosed', match: 'regex' as const };

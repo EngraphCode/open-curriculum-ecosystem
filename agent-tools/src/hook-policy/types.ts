@@ -153,10 +153,9 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   'regex',
   'argv',
   // The argument-aware matcher at the grammar that reads operands and the
-  // `git add` table. A build that does not know this kind reads the entry in the
-  // default mode, so there the entry is enforced before a rebuild. A build that
-  // knows the kind needs the entry's table, so a table is built before the policy
-  // names it.
+  // `git add` table. A build that does not know this kind, or lacks the entry's
+  // option table, reads the entry in the default mode, so there its words are
+  // enforced before a rebuild.
   'invocation',
   // A command that would print an env file's contents. The pattern is its plain
   // spelling, which a build that predates the kind matches in the default mode.

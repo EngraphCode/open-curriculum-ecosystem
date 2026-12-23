@@ -167,10 +167,13 @@ function invocationInSegment(words: readonly ShellWord[], spec: ArgvPatternSpec)
   return false;
 }
 
-/** The test an `argv`-mode pattern makes of one simple command; one that does not parse matches nothing. */
-export function invocationTest(pattern: string): SegmentTest {
+/**
+ * The test an `argv`-mode pattern makes of one simple command; `null` for a pattern that the option
+ * tables of this build cannot parse, whose words the guard then matches instead.
+ */
+export function invocationTest(pattern: string): SegmentTest | null {
   const spec = parseArgvPattern(pattern);
-  return (words) => spec !== null && invocationInSegment(words, spec);
+  return spec === null ? null : (words) => invocationInSegment(words, spec);
 }
 
 /**
@@ -179,9 +182,11 @@ export function invocationTest(pattern: string): SegmentTest {
  * basename, in any position — after `sudo`, `xargs`, `find -exec`) with the
  * pattern's subcommand and every one of its required options present under
  * any accepted spelling; a command substitution's body, and a script handed
- * to a shell interpreter, are read as nested commands two levels deep. A
- * pattern that does not parse matches nothing.
+ * to a shell interpreter, are read as nested commands two levels deep. This
+ * reading finds nothing for a pattern that does not parse; the guard matches
+ * such an entry by its words (`blocked-patterns.ts`).
  */
 export function matchesArgvPattern(pattern: string, command: string): boolean {
-  return someCommand(segmentCommand(command), invocationTest(pattern));
+  const test = invocationTest(pattern);
+  return test !== null && someCommand(segmentCommand(command), test);
 }
