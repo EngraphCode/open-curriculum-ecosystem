@@ -1,0 +1,268 @@
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The rules of a work plan: its own fields and its own sections. What is inside a part, such as a
+# criterion or an edge, is checked in ../shared.ttl, whose head says how the two divide the work.
+#
+# - The rule work-plan-takes-slot-of is a query, since it asks whether any delivery plan is live:
+#   ../../queries/rules/work-plan-takes-slot-of.rq.
+# - A work plan that restores has no delivery plan above it, also when it takes the slot of one, so it
+#   states its own `kind` and its own `reviews`.
+# - The subject of every finding is the work plan. The shape rule:work-plan only gathers the rules that
+#   look at one field or section, and is no rule.
+
+rule:work-plan a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:property
+    rule:work-plan-title ,
+    rule:work-plan-themes ,
+    rule:work-plan-serves ,
+    rule:work-plan-criteria ,
+    rule:work-plan-edges ,
+    rule:work-plan-writes ,
+    rule:work-plan-estimate-minutes ,
+    rule:work-plan-taken-by ,
+    rule:work-plan-closed ,
+    rule:work-plan-section-job ,
+    rule:work-plan-section-inputs ,
+    rule:work-plan-section-proof-first ,
+    rule:work-plan-section-who-gains ,
+    rule:work-plan-section-when-it-stops ,
+    rule:work-plan-section-settled-here ,
+    rule:work-plan-section-generated .
+
+# ================================================================ what it is, and what it is for
+
+rule:work-plan-title a sh:PropertyShape ;
+  sh:path plan:title ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "A work plan has exactly one `title`, in words. Put one that is all digits in quotes." .
+
+# Either parent, or a slot, calls for a number. One with a wrong type is still there, and its own rule
+# says what is wrong with it.
+rule:work-plan-number a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:or (
+        [ sh:path plan:serves ; sh:minCount 1 ]
+        [ sh:path plan:takesSlotOf ; sh:minCount 1 ]
+      ) ;
+      sh:property [ sh:path plan:number ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ]
+    [ sh:property
+        [ sh:path plan:serves ; sh:maxCount 0 ] ,
+        [ sh:path plan:takesSlotOf ; sh:maxCount 0 ] ,
+        [ sh:path plan:number ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "A work plan with `serves` or `takes_slot_of` has exactly one `number`, a whole number from 1 up, without quotes, and one with neither has none. Add it, mend it or take it out." .
+
+# A name that is not on the list is an address, and is the fault of theme-not-listed.
+rule:work-plan-themes a sh:PropertyShape ;
+  sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+  sh:nodeKind sh:IRI ;
+  sh:message "One of the `themes` is no name of a theme. Write each as a word from the list of themes of this repository, or take it out." .
+
+# That one of `serves` and `restores` is there is held by work-plan-parent.
+rule:work-plan-serves a sh:PropertyShape ;
+  sh:path plan:serves ;
+  sh:maxCount 1 ;
+  sh:class plan:DeliveryPlan ;
+  sh:message "The `serves` of a work plan is the `id` of one delivery plan, and of nothing else. Look for a second one, for a plan of another tier, or for a file name in its place." .
+
+rule:work-plan-parent a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:xone (
+    [ sh:path plan:serves ; sh:minCount 1 ]
+    [ sh:path plan:restores ; sh:minCount 1 ]
+  ) ;
+  sh:message "A work plan has either `serves`, the delivery plan that it belongs to, or `restores`, what it puts right, and not both. Add the one that is true, or take out the other." .
+
+# Where the work plan states no `kind`, work-plan-kind says so. What it restores is then only checked to
+# be one of the two things that some kind allows.
+rule:work-plan-restores a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:path plan:restores ; sh:maxCount 0 ]
+    [ sh:property
+        [ sh:path plan:workKind ; sh:hasValue plan:bugFix ] ,
+        [ sh:path plan:restores ; sh:maxCount 1 ; sh:node _:acceptedCriterion ] ]
+    [ sh:or (
+        [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
+        [ sh:path plan:workKind ; sh:maxCount 0 ]
+      ) ;
+      sh:property
+        [ sh:path plan:restores ; sh:maxCount 1 ;
+          sh:or (
+            [ sh:node _:acceptedCriterion ]
+            [ sh:nodeKind sh:IRI ;
+              sh:pattern "^(pkg:.|https?://(?!example\\.org/oce/planning/).)" ]
+          ) ] ]
+  ) ;
+  sh:message "Only a work plan of `kind: bug fix` or `kind: critical advisory` has `restores`, and it restores one thing: a criterion of a strategic plan with `accepted: true`, as that plan's `id`, `#` and its own, or, for an advisory, a thing that we run, as a package URL (pkg:...) or a web address." .
+
+_:acceptedCriterion a sh:NodeShape ;
+  sh:property
+    [ sh:path ( [ sh:inversePath plan:hasCriterion ] rdf:type ) ; sh:hasValue plan:StrategicPlan ] ,
+    [ sh:path plan:accepted ; sh:hasValue true ] .
+
+# ================================================================ the kind of work
+
+# A kind that the delivery plan gives wrongly still counts as given: the fault is in that plan.
+rule:work-plan-kind a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:node [ sh:property [ sh:path plan:workKind ; sh:maxCount 1 ; sh:class plan:WorkKind ] ] ;
+  sh:or (
+    [ sh:path plan:workKind ; sh:minCount 1 ]
+    [ sh:property
+        [ sh:path plan:restores ; sh:maxCount 0 ] ,
+        [ sh:path plan:serves ;
+          sh:qualifiedValueShape
+            [ sh:class plan:DeliveryPlan ; sh:property [ sh:path plan:workKind ; sh:minCount 1 ] ] ;
+          sh:qualifiedMinCount 1 ] ]
+  ) ;
+  sh:message "A work plan has one `kind`: new work, critical advisory, bug fix or maintenance. One with `restores` states its own, and one with `serves` may leave it to its delivery plan, if that gives one. Add it here, or mend it." .
+
+# It reads the kind that this same plan states, and never that of its delivery plan. On a kind that is
+# not on the list it says nothing, since work-plan-kind does.
+rule:work-plan-upkeep a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:or (
+        [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
+        [ sh:path plan:workKind ; sh:hasValue plan:maintenance ]
+      ) ;
+      sh:property [ sh:path plan:upkeepReason ; sh:minCount 1 ; sh:maxCount 1 ] ]
+    [ sh:or (
+        [ sh:path plan:workKind ; sh:hasValue plan:newWork ]
+        [ sh:path plan:workKind ; sh:hasValue plan:bugFix ]
+        [ sh:path plan:workKind ; sh:maxCount 0 ]
+      ) ;
+      sh:property [ sh:path plan:upkeepReason ; sh:maxCount 0 ] ]
+    [ sh:property
+        [ sh:path plan:workKind ; sh:minCount 1 ] ,
+        [ sh:path plan:workKind ;
+          sh:qualifiedValueShape [ sh:class plan:WorkKind ] ; sh:qualifiedMaxCount 0 ] ]
+  ) ;
+  sh:message "A work plan that itself states `kind: critical advisory` or `kind: maintenance` has one `upkeep`, its reason. One that states another kind, or leaves the kind to its delivery plan, has none. Add it, or take it out." .
+
+# ================================================================ the work, and its reviews
+
+rule:work-plan-criteria a sh:PropertyShape ;
+  sh:path plan:hasCriterion ;
+  sh:minCount 1 ;
+  sh:message "A work plan has no `criteria`. Give it at least one, with its `id`, its `text` and its `proofs`." .
+
+rule:work-plan-reviews a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:path plan:restores ; sh:maxCount 0 ]
+    [ sh:path plan:hasReview ; sh:minCount 1 ]
+  ) ;
+  sh:message "A work plan with `restores` states its own `reviews`, since it has no delivery plan above it to state them. Add at least one, with its `perspective`, `reviewer` and `moment`." .
+
+# An empty list is there, and says that this plan states no edge.
+rule:work-plan-edges a sh:PropertyShape ;
+  sh:path plan:hasEdge ;
+  sh:minCount 1 ;
+  sh:message "A work plan has no `edges`. List what it waits for or shares with other work, or write `edges: []` where there is nothing." .
+
+rule:work-plan-writes a sh:PropertyShape ;
+  sh:path plan:writes ;
+  sh:minCount 1 ;
+  sh:message "A work plan has no `writes`. List each place that it changes, with its `repository` and its `path` or `search`." .
+
+rule:work-plan-estimate-minutes a sh:PropertyShape ;
+  sh:path plan:estimateMinutes ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:integer ;
+  sh:minInclusive 1 ;
+  sh:message "A work plan has exactly one `estimate_minutes`, a whole number from 1 up, without quotes, such as 20." .
+
+# ================================================================ its progress
+
+rule:work-plan-taken-by a sh:PropertyShape ;
+  sh:path plan:takenBy ;
+  sh:maxCount 1 ;
+  sh:message "A work plan is carried out by one agent, and this one has more than one `taken_by`. Keep the one that does the work." .
+
+# That neither of `taken_by` and `taken_at` stands without the other is held here alone.
+rule:work-plan-taken-at a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:takenBy ; sh:minCount 1 ] ,
+        [ sh:path plan:takenAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ]
+    [ sh:property
+        [ sh:path plan:takenBy ; sh:maxCount 0 ] ,
+        [ sh:path plan:takenAt ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "`taken_by` and `taken_at` stand together, or neither does. Write both when the work is taken, with one time and its zone in `taken_at`, such as 2026-12-23T12:28:40Z." .
+
+rule:work-plan-closed a sh:PropertyShape ;
+  sh:path plan:closing ;
+  sh:maxCount 1 ;
+  sh:message "A work plan ends once, and this one has more than one `closed`. Keep the one that is true." .
+
+# ================================================================ the sections of its page
+
+rule:work-plan-section-job a sh:PropertyShape ;
+  sh:path plan:job ;
+  sh:minCount 1 ;
+  sh:node _:filled ;
+  sh:message "A work plan has the heading `## Job` with text under it: what is to be done. Add the heading, or write what belongs there." .
+
+rule:work-plan-section-inputs a sh:PropertyShape ;
+  sh:path plan:inputs ;
+  sh:minCount 1 ;
+  sh:node _:filled ;
+  sh:message "A work plan has the heading `## Inputs` with text under it: what the work starts from, each by its path. Add the heading, or write what belongs there." .
+
+rule:work-plan-section-proof-first a sh:PropertyShape ;
+  sh:path plan:proofFirst ;
+  sh:minCount 1 ;
+  sh:node _:filled ;
+  sh:message "A work plan has the heading `## Proof first` with text under it: the proof that is written before the work. Add the heading, or write what belongs there." .
+
+rule:work-plan-section-who-gains a sh:PropertyShape ;
+  sh:path plan:whoGains ;
+  sh:minCount 1 ;
+  sh:node _:filled ;
+  sh:message "A work plan has the heading `## Who gains` with text under it: each user, and what they can then do. Add the heading, or write what belongs there." .
+
+rule:work-plan-section-when-it-stops a sh:PropertyShape ;
+  sh:path plan:whenItStops ;
+  sh:minCount 1 ;
+  sh:node _:filled ;
+  sh:message "A work plan has the heading `## When it stops` with text under it: what would end the work early, or why nothing would. Add the heading, or write what belongs there." .
+
+rule:work-plan-section-settled-here a sh:PropertyShape ;
+  sh:path plan:settledHere ;
+  sh:node _:filled ;
+  sh:message "The heading `## Settled here` has nothing under it. Write what this plan decides, each with its reason, or take out the heading." .
+
+rule:work-plan-section-generated a sh:PropertyShape ;
+  sh:path plan:generated ;
+  sh:node _:filled ;
+  sh:message "The heading `## Generated` has nothing under it. Have the list written again, or take out the heading." .
+
+_:filled a sh:NodeShape ;
+  sh:property [ sh:path plan:empty ; sh:hasValue false ] .
+
+# ================================================================ nothing else
+
+rule:work-plan-no-other a sh:NodeShape ;
+  sh:targetClass plan:WorkPlan ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:title plan:number plan:hasTheme plan:serves plan:restores plan:takesSlotOf plan:workKind
+    plan:upkeepReason plan:hasCriterion plan:hasReview plan:hasEdge plan:writes plan:estimateMinutes
+    plan:takenBy plan:takenAt plan:closing
+    plan:job plan:inputs plan:proofFirst plan:whoGains plan:whenItStops plan:settledHere plan:generated
+  ) ;
+  sh:message "This work plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `number`, `themes`, `serves`, `restores`, `takes_slot_of`, `kind`, `upkeep`, `criteria`, `reviews`, `edges`, `writes`, `estimate_minutes`, `taken_by`, `taken_at` and `closed`; its headings are Job, Inputs, Proof first, Who gains, When it stops, Settled here and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .

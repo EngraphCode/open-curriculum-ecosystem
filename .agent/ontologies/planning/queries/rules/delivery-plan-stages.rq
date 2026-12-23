@@ -1,0 +1,40 @@
+# The stages of a delivery plan: one list or two, each of work plans that serve this plan. A work plan
+# that only takes its slot does not serve it. An empty list is rdf:nil, which has no first member.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan .
+  {
+    ?subject a plan:DeliveryPlan .
+    FILTER NOT EXISTS { ?subject plan:stages ?stages }
+    FILTER NOT EXISTS {
+      ?subject plan:state plan:named .
+      FILTER NOT EXISTS {
+        ?subject plan:state ?other .
+        FILTER(?other != plan:named)
+      }
+    }
+    BIND("A delivery plan that is more than named has `stages`: a list with one list of work plans for each stage." AS ?message)
+  } UNION {
+    ?subject plan:stages rdf:nil .
+    BIND("The list `stages` is empty. Give it one stage or two, each a list of the `id`s of this plan's work plans." AS ?message)
+  } UNION {
+    ?subject plan:stages/rdf:rest/rdf:rest/rdf:first ?third .
+    BIND("A delivery plan has at most two `stages`, and this one has more. Join two of them, or move work to another delivery plan." AS ?message)
+  } UNION {
+    ?subject plan:stages/rdf:rest*/rdf:first ?stage .
+    FILTER NOT EXISTS { ?stage rdf:first ?member }
+    BIND("Each of the `stages` is itself a list of at least one work plan, and one of them is empty or is no list. Write [[<id>, <id>]] for one stage, and [[<id>], [<id>]] for two." AS ?message)
+  } UNION {
+    ?subject plan:stages/rdf:rest*/rdf:first/rdf:rest*/rdf:first ?member .
+    FILTER NOT EXISTS {
+      ?member a plan:WorkPlan ;
+        plan:serves ?subject .
+    }
+    BIND("One of the entries in `stages` is not a work plan that serves this delivery plan. Write the `id` of a work plan whose `serves` is this plan, or take the entry out." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}

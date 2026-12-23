@@ -1,0 +1,100 @@
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The rules of the initiative: its fields, its sections, and nothing of another tier. What is inside a part,
+# such as a review, is in ../shared.ttl.
+
+rule:initiative a sh:NodeShape ;
+  sh:targetClass plan:Initiative ;
+  sh:property
+    rule:initiative-title ,
+    rule:initiative-themes ,
+    rule:initiative-state ,
+    rule:initiative-priority ,
+    rule:initiative-reviews ,
+    rule:initiative-agreed ,
+    rule:initiative-section-the-change-wanted ,
+    rule:initiative-section-for-whom ,
+    rule:initiative-section-how-it-would-be-seen ,
+    rule:initiative-section-generated .
+
+# ================================================================ the front matter
+
+rule:initiative-title a sh:PropertyShape ;
+  sh:path plan:title ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "An initiative has exactly one `title`, in words. Put one that is all digits in quotes." .
+
+# Whether a name is on the list is the rule theme-not-listed.
+rule:initiative-themes a sh:PropertyShape ;
+  sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+  sh:nodeKind sh:IRI ;
+  sh:message "One of the `themes` is not a name. Write each as a name from the repository's list of themes, or take it out." .
+
+rule:initiative-state a sh:PropertyShape ;
+  sh:path plan:state ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:class plan:InitiativeState ;
+  sh:message "An initiative has exactly one `state`: active, inactive, met or retired." .
+
+rule:initiative-priority a sh:PropertyShape ;
+  sh:path plan:priority ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:integer ;
+  sh:minInclusive 1 ;
+  sh:message "An initiative has exactly one `priority`, a whole number from 1 up: its place in the order of initiatives." .
+
+rule:initiative-reviews a sh:PropertyShape ;
+  sh:path plan:hasReview ;
+  sh:minCount 1 ;
+  sh:message "An initiative has no `reviews`. Give it at least one, with its `perspective`, `reviewer` and `moment`." .
+
+rule:initiative-agreed a sh:PropertyShape ;
+  sh:path plan:agreed ;
+  sh:maxCount 1 ;
+  sh:message "An initiative has at most one `agreed`. Keep the one that holds now." .
+
+# ================================================================ the sections of the page
+
+rule:initiative-section-the-change-wanted a sh:PropertyShape ;
+  sh:path plan:changeWanted ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## The change wanted` is missing, or nothing stands under it. Write there what is to be different." .
+
+rule:initiative-section-for-whom a sh:PropertyShape ;
+  sh:path plan:forWhom ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## For whom` is missing, or nothing stands under it. Write there the people whom the change is for." .
+
+rule:initiative-section-how-it-would-be-seen a sh:PropertyShape ;
+  sh:path plan:howSeen ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## How it would be seen` is missing, or nothing stands under it. Write there what would show that the change has come about." .
+
+rule:initiative-section-generated a sh:PropertyShape ;
+  sh:path plan:generated ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "Nothing stands under the heading `## Generated`. Write there the list that a program makes, between its markers, or take the heading out." .
+
+# ================================================================ nothing else
+
+# What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
+rule:initiative-no-other a sh:NodeShape ;
+  sh:targetClass plan:Initiative ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:title plan:hasTheme plan:state plan:priority plan:hasReview plan:agreed
+    plan:changeWanted plan:forWhom plan:howSeen plan:generated
+  ) ;
+  sh:message "An initiative holds a field or a heading of another tier. It has `title`, `themes`, `state`, `priority`, `reviews` and `agreed`, and the headings The change wanted, For whom, How it would be seen and Generated. Take out whatever else is there." .
