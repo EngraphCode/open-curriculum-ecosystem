@@ -74,7 +74,7 @@ const LIMIT: ValueKind = {
 };
 
 /** A part of a shape that the reader has to follow. */
-export type Followed = 'shape' | 'path';
+type Followed = 'shape' | 'path';
 
 /** One term that a shape may hold. */
 export interface Row {
@@ -105,7 +105,7 @@ const TARGETS: ReadonlyMap<string, Row> = new Map([
 ]);
 
 /** Every term that a shape may hold, by its name in SHACL. */
-export const ROWS: ReadonlyMap<string, Row> = new Map<string, Row>([
+const ROWS: ReadonlyMap<string, Row> = new Map<string, Row>([
   ...TARGETS,
   ['severity', TARGET],
   ['message', { value: { holds: isText, said: 'a text' }, many: true, quiet: true }],
