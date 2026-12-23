@@ -110,7 +110,7 @@ export function specsOf(declaration: SubagentDeclaration): readonly AdapterSpec[
  * list naming Bash, whole or scoped. The Codex adapter follows the same reading, since a Codex
  * declaration lists no tools.
  */
-export function hasShell(spec: AdapterSpec): boolean {
+function hasShell(spec: AdapterSpec): boolean {
   const tools = spec.claude?.tools ?? (spec.fillDefaults ? CLAUDE_DEFAULTS.tools : 'inherit');
   return tools === 'inherit' || /\bBash\b/u.test(tools);
 }
