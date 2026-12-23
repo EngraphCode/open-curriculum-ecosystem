@@ -8,12 +8,12 @@
 import { isErr } from '@oaknational/result';
 
 import { cleanUpAgentWorktrees, type AgentWorktrees } from './claude-agent-ops-cleanup.js';
-import { HELP_TEXT, parseCliArgs, type CliArgs, type CliCommand } from './claude-agent-ops-cli.js';
+import { HELP_TEXT, parseCliArgs, type CliCommand } from './claude-agent-ops-cli.js';
 
 /** The actions whose work is done outside this file. */
 export type InjectedCommand = Exclude<CliCommand, 'help' | 'cleanup'>;
 
-export type CliHandler = (args: CliArgs) => void | Promise<void>;
+export type CliHandler = () => void | Promise<void>;
 
 export interface ClaudeAgentOpsCollaborators {
   /** Called only for `cleanup`, so that asking for help reads nothing. */
@@ -49,6 +49,6 @@ export async function runClaudeAgentOps(
     report.lines.forEach((line) => writeLine(line));
     return report.failed ? 1 : 0;
   }
-  await handlers[args.command](args);
+  await handlers[args.command]();
   return 0;
 }

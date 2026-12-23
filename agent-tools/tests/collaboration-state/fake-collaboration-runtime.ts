@@ -1,7 +1,6 @@
 import { err, ok, unwrapOrThrow } from '@oaknational/result';
 
 import { createCommsEvent } from '../../src/collaboration-state';
-import { migrateLegacyCommsDirectories } from '../../src/collaboration-state/comms-migration';
 import {
   type CliRuntime,
   type CollaborationStateCliIo,
@@ -36,7 +35,6 @@ interface FakeCollaborationRuntimeInput {
   readonly closedClaims?: ClosedClaimsArchive;
   readonly comms?: Readonly<Record<string, readonly CommsEvent[]>>;
   readonly worktrees?: readonly GitWorktree[];
-  readonly legacyComms?: Readonly<Record<string, readonly unknown[]>>;
   readonly onWaitForCommsChange?: () => void;
   readonly onWaitForCollaborationStateChange?: () => void;
   /** Fake supervisor-liveness probe (F-101). Defaults to always-alive. */
@@ -62,7 +60,6 @@ interface FakeRuntimeState {
   readonly commsByDir: Map<string, Map<string, CommsEvent>>;
   readonly seenByFile: Map<string, string[]>;
   readonly textByPath: Map<string, string>;
-  readonly legacyByDir: Map<string, readonly unknown[]>;
   readonly activeClaims: CollaborationRegistry;
   readonly commitQueue: readonly CollaborationCommitQueueEntry[];
   readonly activeClaimsPaths: string[];
@@ -107,7 +104,6 @@ function initialFakeRuntimeState(input: FakeCollaborationRuntimeInput): FakeRunt
     commsByDir: new Map(),
     seenByFile: new Map(),
     textByPath: new Map(),
-    legacyByDir: legacyByDir(input.legacyComms ?? {}),
     activeClaims: input.activeClaims ?? emptyActiveClaims,
     commitQueue: input.commitQueue ?? [],
     activeClaimsPaths: [],
@@ -155,7 +151,6 @@ function createFakeIo(state: FakeRuntimeState): CollaborationStateCliIo {
       const key = posixPath(seenFile);
       state.seenByFile.set(key, [...(state.seenByFile.get(key) ?? []), ...eventIds]);
     },
-    migrateLegacyCommsDirectories: async (input) => migrateLegacyComms(state, input),
     ensureDirectory: async (directoryPath) => {
       state.ensuredDirectories.add(directoryPath);
     },
@@ -174,17 +169,6 @@ function seedComms(
   for (const directory in comms) {
     state.commsByDir.set(posixPath(directory), new Map((comms[directory] ?? []).map(toEventEntry)));
   }
-}
-
-function legacyByDir(
-  legacyComms: Readonly<Record<string, readonly unknown[]>>,
-): Map<string, readonly unknown[]> {
-  const entries = new Map<string, readonly unknown[]>();
-  for (const directory in legacyComms) {
-    entries.set(directory, legacyComms[directory] ?? []);
-  }
-
-  return entries;
 }
 
 function ids(state: FakeRuntimeState, commsDir: string): readonly string[] {
@@ -217,24 +201,6 @@ function directory(state: FakeRuntimeState, commsDir: string): Map<string, Comms
   state.commsByDir.set(key, created);
 
   return created;
-}
-
-function migrateLegacyComms(
-  state: FakeRuntimeState,
-  input: {
-    readonly eventsDir: string;
-    readonly lifecycleDir: string;
-    readonly messagesDir: string;
-    readonly commsDir: string;
-  },
-): Promise<number> {
-  return migrateLegacyCommsDirectories(input, {
-    ensureDirectory: async () => undefined,
-    readLegacyRecords: async (directoryName) => state.legacyByDir.get(directoryName) ?? [],
-    writeCommsEvent: async ({ commsDir, event }) => {
-      writeCommsEvent(state, commsDir, event);
-    },
-  });
 }
 
 function toEventEntry(event: CommsEvent): readonly [string, CommsEvent] {

@@ -150,21 +150,6 @@ export async function renderComms(
   return `wrote shared comms log to ${outputPath}\n`;
 }
 
-export async function migrateComms(
-  options: Options,
-  _env: CollaborationStateEnvironment,
-  runtime: CliRuntime,
-): Promise<string> {
-  const migrated = await cliIo(runtime).migrateLegacyCommsDirectories({
-    eventsDir: required(options, 'events-dir'),
-    lifecycleDir: required(options, 'lifecycle-dir'),
-    messagesDir: required(options, 'messages-dir'),
-    commsDir: required(options, 'comms-dir'),
-  });
-
-  return `migrated ${migrated} comms events\n`;
-}
-
 /**
  * Enforce the comms concept gate (owner-ratified 2026-07-02) at the CLI
  * write boundary: the gate itself is Result-typed (ADR-088), and this is

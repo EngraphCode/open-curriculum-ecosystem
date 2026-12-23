@@ -4,7 +4,6 @@ import { renderSharedCommsLog } from '../../src/collaboration-state/comms';
 import { deriveOverrideCollaborationIdentity } from '../../src/collaboration-state/identity';
 import {
   createDirectedCommsMessage,
-  migrateLegacyCommsRecordCollections,
   renderCommsLog,
   replyToDirectedCommsMessage,
   writeCommsEventWithReadback,
@@ -15,8 +14,8 @@ import {
   type CommsEvent,
 } from '../../src/collaboration-state/types';
 
-// Legacy-shape constants — used for the migration test that asserts the
-// migrator preserves verbatim legacy data on disk (no id by construction).
+// Legacy-shape constants: agents with no id, as in events written before ids
+// were required, which can still be on disk.
 const sender: CollaborationAgentId = {
   agent_name: 'Wooded Spreading Thicket',
   platform: 'claude-code',
@@ -295,61 +294,6 @@ describe('comms use cases', () => {
 
     expect(rendered).toContain('Narrative one');
     expect(writes).toStrictEqual([rendered]);
-  });
-
-  it('migrates legacy record collections without directory traversal', () => {
-    const migrated = migrateLegacyCommsRecordCollections({
-      narratives: [
-        {
-          event_id: 'narrative-one',
-          created_at: '2026-05-13T09:40:00Z',
-          author: sender,
-          title: 'Narrative one',
-          body: 'Narrative body.',
-        },
-      ],
-      lifecycles: [],
-      directed: [
-        {
-          schema_version: '1.0.0',
-          event_id: 'directed-one',
-          created_at: '2026-05-13T09:42:00Z',
-          kind: 'coordination-update',
-          from: sender,
-          to: recipient,
-          subject: 'Directed one',
-          body: 'Directed body.',
-        },
-      ],
-    });
-
-    // Migration preserves the verbatim legacy shape — directed events on
-    // disk pre-Phase 0 lack ids and the migrator MUST NOT synthesise them.
-    // The expected output uses a direct DirectedCommsMessage literal rather
-    // than createDirectedCommsMessage because the factory now enforces the
-    // write-side id contract (PDR-076a) which legacy data does not satisfy.
-    expect(migrated).toStrictEqual([
-      {
-        schema_version: '2.0.0',
-        event_id: 'directed-one',
-        created_at: '2026-05-13T09:42:00Z',
-        kind: 'directed',
-        message_kind: 'coordination-update',
-        from: sender,
-        to: recipient,
-        subject: 'Directed one',
-        body: 'Directed body.',
-      },
-      {
-        schema_version: '2.0.0',
-        event_id: 'narrative-one',
-        created_at: '2026-05-13T09:40:00Z',
-        kind: 'narrative',
-        author: sender,
-        title: 'Narrative one',
-        body: 'Narrative body.',
-      },
-    ]);
   });
 });
 

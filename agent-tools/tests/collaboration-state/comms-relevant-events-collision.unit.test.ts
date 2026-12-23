@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
 import { classifyEventForAgent } from '../../src/collaboration-state/comms-use-cases';
-import { migrateLegacyCommsRecordCollections } from '../../src/collaboration-state/comms-migration-records';
 import {
   type CollaborationAgentId,
   type DirectedCommsMessage,
@@ -19,10 +18,6 @@ import {
  * The PDR-076a Phase 3 sunset (2026-05-29) removed the legacy
  * `(agent_name, session_id_prefix)` routing fallback, so disambiguation is
  * by `id` alone — see the falsifiability block below.
- *
- * The migration test covers legacy string-form `addressed_to`/`audience`
- * being projected to tuples with `'unknown'` placeholders by
- * `migrateLegacyCommsRecordCollections`.
  */
 
 const sender: CollaborationAgentId = {
@@ -156,59 +151,5 @@ describe('PDR-076a §Falsifiability — same name + same prefix + different id',
 
     expect(classifyEventForAgent({ event, self: agentAlpha })).toBe('observed');
     expect(classifyEventForAgent({ event, self: agentBeta })).toBe('observed');
-  });
-});
-
-describe('migrateLegacyCommsRecordCollections — legacy string-form addressed_to', () => {
-  it('projects legacy string-form addressed_to to a tuple with unknown session_id_prefix placeholder', () => {
-    const legacyNarrative = {
-      event_id: 'legacy-001',
-      created_at: '2026-04-01T00:00:00Z',
-      author: sender,
-      title: 'legacy fixture',
-      body: 'legacy body',
-      addressed_to: 'Mistbound Drifting Vow',
-    };
-
-    const result = migrateLegacyCommsRecordCollections({
-      narratives: [legacyNarrative],
-      lifecycles: [],
-      directed: [],
-    });
-
-    expect(result).toHaveLength(1);
-    expect(result[0]).toMatchObject({
-      kind: 'narrative',
-      addressed_to: {
-        agent_name: 'Mistbound Drifting Vow',
-        session_id_prefix: 'unknown',
-      },
-    });
-  });
-
-  it('projects legacy string-form audience entries to tuples with unknown session_id_prefix placeholders', () => {
-    const legacyNarrative = {
-      event_id: 'legacy-002',
-      created_at: '2026-04-01T00:00:00Z',
-      author: sender,
-      title: 'legacy fixture with audience',
-      body: 'legacy body',
-      audience: ['Mistbound Drifting Vow', 'Foamy Charting Fjord'],
-    };
-
-    const result = migrateLegacyCommsRecordCollections({
-      narratives: [legacyNarrative],
-      lifecycles: [],
-      directed: [],
-    });
-
-    expect(result).toHaveLength(1);
-    expect(result[0]).toMatchObject({
-      kind: 'narrative',
-      audience: [
-        { agent_name: 'Mistbound Drifting Vow', session_id_prefix: 'unknown' },
-        { agent_name: 'Foamy Charting Fjord', session_id_prefix: 'unknown' },
-      ],
-    });
   });
 });
