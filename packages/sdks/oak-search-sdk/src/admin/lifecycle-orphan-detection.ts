@@ -13,6 +13,7 @@ import { BASE_INDEX_NAMES, SEARCH_INDEX_KINDS } from '../internal/index.js';
 import {
   extractVersionFromIndexName,
   identifyOrphanedVersions,
+  requireExactVersion,
   type OrphanedVersion,
 } from './lifecycle-version-identity.js';
 
@@ -46,9 +47,9 @@ export type DeletionValidation =
 /**
  * Validate that a version is safe to delete.
  *
- * Refuses if the version is currently serving live aliases. Blocks
- * if the version is the rollback target (previous_version) unless
- * `force` is true.
+ * Refuses text that is not one exact version name, and a version that
+ * is currently serving live aliases, whatever `force` says. Blocks if the
+ * version is the rollback target (previous_version) unless `force` is true.
  *
  * @param deps - Alias lifecycle deps for alias resolution and metadata
  * @param version - Version string to validate for deletion
@@ -61,6 +62,10 @@ export async function validateVersionDeletion(
   force: boolean,
 ): Promise<DeletionValidation> {
   deps.logger?.debug('Validating version deletion', { version, force });
+  const exactVersion = requireExactVersion(version);
+  if (!exactVersion.ok) {
+    return { blocked: true, message: exactVersion.error.message };
+  }
   const aliasResult = await deps.resolveCurrentAliasTargets();
   if (!aliasResult.ok) {
     return { blocked: true, message: `Cannot resolve alias targets: ${aliasResult.error.message}` };
@@ -74,18 +79,23 @@ export async function validateVersionDeletion(
     };
   }
 
-  if (!force) {
-    const metaResult = await deps.readIndexMeta();
-    if (metaResult.ok && metaResult.value?.previous_version === version) {
-      return {
-        blocked: true,
-        message:
-          `Version ${version} is the rollback target (previous_version). ` +
-          `Use --force to delete anyway.`,
-      };
-    }
-  }
+  return force ? { blocked: false } : validateNotRollbackTarget(deps, version);
+}
 
+/** Block the version that the metadata record names for rollback. */
+async function validateNotRollbackTarget(
+  deps: AliasLifecycleDeps,
+  version: string,
+): Promise<DeletionValidation> {
+  const metaResult = await deps.readIndexMeta();
+  if (metaResult.ok && metaResult.value?.previous_version === version) {
+    return {
+      blocked: true,
+      message:
+        `Version ${version} is the rollback target (previous_version). ` +
+        `Use --force to delete anyway.`,
+    };
+  }
   return { blocked: false };
 }
 
