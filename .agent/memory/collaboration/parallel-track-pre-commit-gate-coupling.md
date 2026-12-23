@@ -64,9 +64,9 @@ response is:
    - **Wait for the parallel agent's clean commit** (preferred when the
      parallel agent is active and the gap will close in minutes/hours);
    - **Coordinate a sequenced commit** (parallel agent commits first,
-     you rebase);
-   - **Authorise `--no-verify` for this specific commit** (rare;
-     fresh per-commit authorisation; never carry-forward).
+     you rebase).
+
+   Never put a hook bypass among the options: only the owner may start one.
 4. **Document the coordination event** in the relevant continuity
    surfaces (next-session record, shared communication log) so the parallel agent
    knows on resume what happened and the next agent has the trace.

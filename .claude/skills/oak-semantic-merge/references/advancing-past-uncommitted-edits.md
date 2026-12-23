@@ -7,9 +7,32 @@ Part of [the `semantic-merge` skill](../SKILL.md). Read this when uncommitted me
 Do not reach for `git stash`, `git reset`, or `git checkout -- <file>` to clear the working
 tree here: `git checkout -- <file>` discards uncommitted work (forbidden by
 `never-use-git-to-remove-work`), `git stash` is owner-disfavoured, and `git reset` needs
-owner consent. To advance past
-uncommitted memory edits onto a moved base instead: create a branch that carries the
-uncommitted edits (`git switch -c`), commit them, then `git merge origin/main`. The
-conflict markers land exactly on the divergent entries — resolve them as a concept union,
-then review the whole file. This is the path that surfaces the divergence for hand-merge
-rather than hiding it behind a silent auto-merge.
+owner consent. What to do instead depends on whose checkout holds the edits.
+
+**A worktree in which you alone run git**, on the branch the edits belong on: commit them
+there, then `git merge origin/main`. The conflict markers land exactly on the divergent
+entries — resolve them as a concept union, then review the whole file. This is the path that
+surfaces the divergence for hand-merge rather than hiding it behind a silent auto-merge. The
+coordination worktree is this case for the one seat that runs git in it
+(`coordination-branch-rotation` clause 5).
+
+**The primary checkout, or any other that seats share:** never switch its branch or start a
+merge in it (`worktree-hygiene` §5). Carry the edits as a patch to the worktree that holds the
+branch they belong on:
+
+```bash
+git diff --binary HEAD -- <paths> > <patch>   # in the checkout that holds the edits
+git apply --3way <patch>                      # in the worktree
+```
+
+- Never copy a tracked file over: the copy removes, with no conflict, every entry the branch has
+  gained since the other checkout's commit.
+- An untracked file is not in the patch. Copy it only where the branch has no file of that name;
+  where it has one, write the union by hand.
+- Exit 1 with conflict markers means that both sides changed one place: resolve it as a concept
+  union.
+- Before the commit, read every removed line of `git diff HEAD -- <paths>` in the worktree. Each
+  must be a removal that the edits meant.
+
+The edits also stay where they were. Once they have landed, the standing grant in
+`never-use-git-to-remove-work` says how a proven path is cleared.

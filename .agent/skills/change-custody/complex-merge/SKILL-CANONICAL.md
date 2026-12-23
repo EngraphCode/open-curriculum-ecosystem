@@ -64,11 +64,25 @@ gap analysis, add it to the session field notes as a process improvement.
 ## Handoff-Safe Abort
 
 When a session must close mid-merge (owner-directed close, budget boundary),
-a fragile mid-merge index is the worst possible handoff. The deliberate move:
-conserve the authored resolution artefacts and the full conflict analysis to
-`.agent/state/collaboration/handoffs/` (with reusable resolution content under
-`handoffs/assets/`), then `git merge --abort` to a clean tree. The successor
-replays the conserved resolution against a recomputed merge — remembering that
+a fragile mid-merge index is the worst possible handoff. The deliberate move is
+to commit what you wrote, abort, and push before the session closes:
+
+1. Cut a second worktree at the merging branch's tip, from the primary checkout
+   (`git worktree add --no-track .claude/worktrees/<lane>-handoff -b <branch>-handoff <branch>`),
+   made buildable as [`set-up-worktree-lane`](../../set-up-worktree-lane/SKILL-CANONICAL.md)
+   step 3 says, so that its commit hooks run. It is needed because git refuses to commit
+   part of a merge, and the abort discards what is only staged or resolved in the tree.
+2. Commit there, in a tracked folder, the full conflict analysis with the two commits being
+   merged (`git rev-parse HEAD MERGE_HEAD`, read in the merging worktree) and a copy of each
+   resolution you wrote, its name ending `.txt` so that no check reads it as Markdown or code.
+   `.agent/state/collaboration/handoffs/` is not such a folder: git ignores it.
+3. Compare each committed copy with its original. Only then, in the merging worktree,
+   `git merge --abort` to a clean tree and `git merge --ff-only <branch>-handoff`.
+4. Push the merging branch and read its remote tip back. The session closes only when the
+   remote holds the commit; the second worktree and its branch are then retired.
+
+The successor replays the conserved resolution against a recomputed merge, and deletes the
+copies in that merge's pull request — remembering that
 conserved enumerated sets are the generating commands, not cached results
 (`substrate-pointer-read-as-current-state`, analysis-artefact variants).
 Worked instance 2026-07-07: a mid-merge close conserved a union README

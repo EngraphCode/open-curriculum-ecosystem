@@ -38,7 +38,7 @@ PR — CI passing, no unresolved comments — merges without owner approval**,
 and any resulting problem makes recurrence-prevention the immediate
 priority. At genuinely-settled (the full merge gate, item 5 of the state machine
 reference), the seat
-executes the merge itself under bot identity (REST merge-commit method,
+executes the merge itself under bot identity (`merge-bot merge`,
 never squash). Freeze-bound surfaces and anything a rule explicitly
 reserves to the owner remain outside this grant. The dual discipline: a
 gate nobody can NAME is an INVENTED gate — a reviewer listed on a Linear

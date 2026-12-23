@@ -89,9 +89,10 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    risk, a local review where one can be made). Each finding is
    dispositioned before the merge: an over-bar finding cures on the fold, a
    below-bar one is rejected with rationale or routed.
-8. Bot REST merge at the FETCHED full head sha — fetched at merge time,
-   never typed from memory, never expanded from an abbreviation — with
-   `merge_method=merge`, never squash.
+8. Merge with `pnpm agent-tools merge-bot merge --pr <n>`, which judges the
+   pull request and pins the head it judged, always by a merge commit
+   ([`running-a-merge.md`](../../../../.agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md)).
+   On a refusal go back to step 7; never call the merge endpoint yourself.
 9. Retire the folded branch. No successor is cut at the fold: the next branch is cut,
    in a worktree, when a session has records and no branch of work to put them on
    ([`cutting-the-branch.md`](cutting-the-branch.md)). Until then, records go on the
