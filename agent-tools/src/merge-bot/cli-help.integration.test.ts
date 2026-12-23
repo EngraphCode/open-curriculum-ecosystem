@@ -29,6 +29,9 @@ async function run(...args: readonly string[]): Promise<{
     args,
     env: {},
     repoRoot: '/repo',
+    readConfigFileImpl: () => {
+      throw new Error('the bot configuration must not be read for help');
+    },
     stdout: { write: (chunk: string) => ((out += chunk), true) },
     stderr: { write: (chunk: string) => ((err += chunk), true) },
     runGitImpl: () => {
@@ -67,6 +70,12 @@ describe('merge-bot --help', () => {
       expect(own.out).toContain('--json');
     },
   );
+
+  it('shows the pull request number that merge needs', async () => {
+    const general = await run('--help');
+
+    expect(linesNaming('merge', general.out)[0]).toContain('--pr');
+  });
 
   it.each(typeSafeKeys(VALUE_FLAGS))(
     'lists the pull-request verb %s once, with every flag it needs',
