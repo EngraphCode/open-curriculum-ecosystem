@@ -78,6 +78,10 @@ function readDelimiterWord(command: string, cursor: number): [string, boolean, n
   let literal = false;
   let index = cursor;
   while (index < command.length && !DELIMITER_END.test(command[index] ?? '')) {
+    if (command.startsWith('\\\n', index)) {
+      index += 2;
+      continue;
+    }
     const [text, quoted, next] = readDelimiterPart(command, index);
     delimiter += text;
     literal = literal || quoted;
@@ -99,20 +103,43 @@ export function readHeredocOperator(command: string, index: number): [Heredoc, n
   }
   const stripTabs = command[index + 2] === '-';
   let cursor = index + (stripTabs ? 3 : 2);
-  while (command[cursor] === ' ' || command[cursor] === '\t') {
-    cursor += 1;
+  while (/^(?:[ \t]|\\\n)/u.test(command.slice(cursor, cursor + 2))) {
+    cursor += command[cursor] === '\\' ? 2 : 1;
   }
   const [delimiter, literal, next] = readDelimiterWord(command, cursor);
   return [{ delimiter, literal, stripTabs }, next];
+}
+
+/** Whether the text ends in a backslash that no backslash escapes. */
+function endsWithEscape(text: string): boolean {
+  let start = text.length;
+  while (text[start - 1] === '\\') {
+    start -= 1;
+  }
+  return (text.length - start) % 2 === 1;
+}
+
+/** The body line starting at `start` and the index of the newline that ends it; a body the shell expands joins a line ended by an unescaped backslash to the next. */
+function readBodyLine(command: string, start: number, literal: boolean): [string, number] {
+  let line = '';
+  let from = start;
+  for (;;) {
+    const newline = command.indexOf('\n', from);
+    const end = newline === -1 ? command.length : newline;
+    const part = command.slice(from, end);
+    if (literal || newline === -1 || !endsWithEscape(part)) {
+      return [line + part, end];
+    }
+    line += part.slice(0, -1);
+    from = end + 1;
+  }
 }
 
 /** The body of one here-document starting at `start`: its end, and the index after its delimiter line (the end of input when no delimiter line comes). */
 function findHeredocBody(command: string, start: number, heredoc: Heredoc): [number, number] {
   let lineStart = start;
   while (lineStart < command.length) {
-    const newline = command.indexOf('\n', lineStart);
-    const lineEnd = newline === -1 ? command.length : newline;
-    const line = command.slice(lineStart, lineEnd);
+    const [line, lineEnd] = readBodyLine(command, lineStart, heredoc.literal);
     if ((heredoc.stripTabs ? line.replace(/^\t+/u, '') : line) === heredoc.delimiter) {
       return [lineStart, Math.min(lineEnd + 1, command.length)];
     }

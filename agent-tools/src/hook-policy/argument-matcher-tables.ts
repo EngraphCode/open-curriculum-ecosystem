@@ -11,6 +11,7 @@ import {
   gitWorktreePrune,
   gitWorktreeRemove,
 } from './argv-tables-git.js';
+import { gitCheckout, gitSwitch } from './argv-tables-git-branches.js';
 import type { OptionSpec } from './argv-option-spec.js';
 
 /**
@@ -77,6 +78,8 @@ export const ARGV_COMMAND_TABLES: readonly CommandTable[] = [
       { words: ['push'], options: gitPush },
       { words: ['clean'], options: gitClean },
       { words: ['branch'], options: gitBranch },
+      { words: ['checkout'], options: gitCheckout },
+      { words: ['switch'], options: gitSwitch },
       { words: ['worktree', 'add'], options: gitWorktreeAdd },
       { words: ['worktree', 'remove'], options: gitWorktreeRemove },
       { words: ['worktree', 'move'], options: gitWorktreeMove },
