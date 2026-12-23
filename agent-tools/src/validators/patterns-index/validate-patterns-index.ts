@@ -19,8 +19,8 @@ import {
  * pattern file's frontmatter and checks the committed README matches. Run with
  * `--fix` to regenerate the section in place.
  *
- * **Blocking.** The index is generated, so a mismatch (a new pattern file with no
- * entry, a stale count, a hand-edit) is a real drift and fails the gate — the
+ * **Blocking.** The index is generated, so a mismatch (a missing entry, a stale
+ * count, a hand-edit) is a real drift and fails the gate — the
  * structural cure for an index that previously drifted by hand. The fix is
  * mechanical (`--fix`), never manual transcription.
  *

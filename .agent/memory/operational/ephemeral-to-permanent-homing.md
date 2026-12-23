@@ -48,12 +48,12 @@ of these:
 | Host-repo architectural decisions                              | ADRs in `docs/architecture/architectural-decisions/`                            |
 | Practice-governance decisions (review/planning/etc.)           | PDRs in `.agent/practice-core/decision-records/` (portable; travels with Core)  |
 | General abstract engineering patterns (ecosystem-agnostic)     | PDR with `pdr_kind: pattern` in `.agent/practice-core/decision-records/` (per PDR-007 amendment 2026-04-29; Core `patterns/` directory retired) |
-| Specific engineering pattern instances (ecosystem-grounded)    | `.agent/memory/active/patterns/` (repo-local; primary pattern home)             |
+| Specific engineering lessons (ecosystem-grounded)              | The skill, role template, check or code that is open when it matters (`.agent/memory/active/patterns/` is closed to new patterns) |
 | System behaviour documentation                                 | READMEs in the relevant workspace                                               |
 | Technical reference (data shapes, APIs, edge cases)            | TSDoc in source files or workspace READMEs                                      |
 | Operator runbooks, deployment context, on-call material        | `docs/operations/*.md` (host-local operations docs)                             |
 | Cross-session refined rules not yet at permanent stature       | `.agent/memory/active/distilled.md` (staging only; graduates further later)     |
-| **Learned doctrine** awaiting its permanent home (settled; home not yet written) | `.agent/memory/operational/pending-graduations.md` (flow-control register — graduate into the rule/PDR/ADR/pattern/doc, then remove the entry; never a home for future work, proposals, or questions) |
+| **Learned doctrine** awaiting its permanent home (settled; home not yet written) | `.agent/memory/operational/pending-graduations.md` (flow-control register — graduate into the rule/PDR/ADR/skill/role template/check/code/doc, then remove the entry; never a home for future work, proposals, or questions) |
 | **Strategic, genuinely-open** architectural / design question (lenses do not resolve it; not blocking) | `.agent/memory/operational/open-questions.md` (flow-control register — answered/withdrawn entries are removed, the answer lives in its home) |
 | **Future work** / a build to do later (including trigger-gated "do X when Y") | a `.agent/plans/` entry (`future/` with a promotion trigger) — NOT pending-graduations |
 | **Operational "what next" / where-are-we** | `.agent/memory/operational/repo-continuity.md` (Next Safe Steps) or the owning thread record — NOT open-questions |

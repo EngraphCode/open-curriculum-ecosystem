@@ -666,7 +666,7 @@
         "PDR-049-memory-and-state-file-merge-semantics"
       ],
       "lifecycle": "live pattern library",
-      "writer_or_write_api": "AGENT pattern lookup guidance and consolidation edits; new files by exclusive creation",
+      "writer_or_write_api": "AGENT pattern lookup guidance and consolidation edits; closed to new files",
       "entry_identity": "pattern filename slug",
       "merge_class": "index-narrative-tables",
       "schema_or_parser": "directory README index plus per-file markdown frontmatter conventions",
@@ -688,7 +688,7 @@
       ],
       "repair_path": [
         {
-          "action": "add missing README index entry for unambiguous new pattern",
+          "action": "add missing README index entry for an existing pattern file",
           "repair_class": "deterministic"
         },
         {

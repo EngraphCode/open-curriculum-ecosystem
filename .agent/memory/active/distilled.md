@@ -3,7 +3,7 @@ fitness_line_target: 120
 fitness_line_limit: 180
 fitness_char_limit: 12000
 fitness_line_length: 100
-drain_strategy: "Extract settled entries to permanent docs (ADRs, PDRs, governance, READMEs, patterns)"
+drain_strategy: "Extract settled entries to permanent docs (ADRs, PDRs, governance, READMEs, skills, role templates, checks, code)"
 merge_class: curated-learning-register
 fitness_content_role: drainable-buffer
 fitness_rationale: >-
@@ -19,8 +19,8 @@ fitness_rationale: >-
 A brief staging surface for cross-session lessons between a field-notes rotation and
 their promotion to a permanent home. An entry lands here only when a rotation
 surfaces a lesson that is not immediately homed; it is **promoted on the next
-consolidation by judgment** — to a `patterns/` file, a rule, a PDR/ADR, or a
-governance doc.
+consolidation by judgment** — to the skill, role template, check or code that is open when it
+matters, a rule, a PDR/ADR, or a governance doc.
 
 **Promote on the first instance.** We do not hold a lesson here waiting for a
 second sighting; we promote it and trust the Practice to invalidate a wrong
