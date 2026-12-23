@@ -281,6 +281,28 @@ describe('canonical policy: a removal by git that keeps its check', () => {
   });
 });
 
+describe('canonical policy: a busy loop', () => {
+  it.each([
+    'node -e "for(;;){Math.sqrt(Math.random())}"',
+    'for i in $(seq 14); do node -e "for (;;) {}" & done; echo "exit $?"',
+    "node -e 'while ( 1 );' &",
+    "node <<'EOT'\nfor (;;) {\n  x += 1;\n}\nEOT",
+    "node -e 'for(;;){for(let i=0;i<9;i++){}}' & for n in 1 2 3; do pnpm test || break; done",
+  ])('refuses %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
+      concept: 'host-dos-unbounded-load',
+    });
+  });
+
+  it.each([
+    "cat > a.ts <<'EOT'\nfor (;;) {\n  const next = read();\n  if (next === undefined) {\n    return kept;\n  }\n}\nEOT",
+    "cat > a.c <<'EOT'\nwhile (1) { if (step()) break; }\nEOT",
+    "git commit -m 'docs: why for(;;) is refused'",
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
 describe('canonical policy: an env file', () => {
   it.each([
     'cat .env',

@@ -274,18 +274,11 @@
           "reappraisal": "This would print an env file, and the keys in it, into the transcript. Read `.env.example` for the names, count matches with `grep -c`, or load the file without printing it with `set -a; . ./.env; set +a`."
         },
         {
-          "pattern": "for(;;)",
+          "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/rules/no-unbounded-host-load.md",
-          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
-          "match": "substring"
-        },
-        {
-          "pattern": "while(1)",
-          "concept": "host-dos-unbounded-load",
-          "citation": ".agent/rules/no-unbounded-host-load.md",
-          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census.",
-          "match": "substring"
+          "reappraisal": "The host is a shared substrate — unbounded load is a denial of service against the owner and every session. Provoke effects in-process (an injected clock or scheduler, injected delays); if load is truly needed it must be timeout-bounded, niced, announced, and reaped with a verified census. Write source text that holds such a loop with the file tool.",
+          "match": "regex"
         },
         {
           "pattern": ":(){ :|:&",

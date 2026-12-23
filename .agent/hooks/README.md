@@ -98,7 +98,7 @@ Failure semantics:
   among the command's tokens, so `git push --force` catches
   `git push origin HEAD --force`.
 - `substring` — a whitespace-stripped, case-insensitive substring, for shapes
-  that hide inside one quoted token (an inline busy-loop).
+  that hide inside one quoted token (a fork bomb).
 - `regex` — a case-insensitive regular expression over the raw command, for
   fingerprints that must anchor on a token boundary.
 - `argv` — the invocation's PARSED options: the pattern names a command, its
