@@ -2712,3 +2712,62 @@ The seat's own judgement.
 - `experiment` ended in a reasoned decision not to run one.
 - `plan` did not stop the seat from planning before the owner had decided anything. Its design gate
   was read as asking about the design, and not about whether to act.
+
+## 2026-12-23 — Pelican hunts Offing (94a043), Coordinator: lessons sorted, and a day of handing work on
+
+A session of a night and a day. It coordinated the sorting of 26,764 extracted lessons, the landing
+of other seats' pull requests, and its own handover. Written by the Coordinator from its dialogue.
+
+### Mistakes Made
+
+- **A number was passed on before anyone asked what it was a number of.** The seat told the owner
+  that 33 constraints were "fully covered", from one reader. A second reader found 7 of them wrong.
+  Another count would have marked 1,576 lessons as covered by a note that had been written from 560.
+- **"Offer to keep it, just in case" was put to the owner as an answer.** Asked what should become
+  of the lessons, the seat proposed to let them go and to delete nothing. The owner: "I think we
+  should either finish the processing, or delete them, not hedge". A recommendation that leaves
+  everything as it was is not one.
+- **Work was called assigned when only the sender knew of it.** The seat told the owner that an
+  agent would build a guard next. The agent had never received the message, and said so an hour
+  later, when asked to stop. An outside reader of the transcript found the same gap. What was
+  missing was the reply: a job is handed over when its holder says it back.
+- **A pull request was sent to merge with no review of its last mend.** The owner had approved the
+  merge, and the seat took that for the review. The agent landing it refused to write one in a
+  reviewer's name. The review was then run, and it passed.
+- **"In parallel" stood in the records as a plan.** Nothing said what would start the work, so
+  nothing did. A peer found it.
+
+### What worked
+
+- **Checking 60 of the most promising lessons against today's code before acting on any.** 40 were
+  already in the code or the text, 12 were general craft, 6 were no longer true, one was a small
+  ruling and one was a real loss. Old lessons age faster than they look.
+- **Asking what a list was before deciding its fate.** 420 lessons known as "picks" were taken for
+  the best. The script that made them showed that they were every lesson from two files.
+- **A question on a card that carried the uncomfortable number.**
+- **An agent that had not read the handover page wrote the test questions from the transcript.** It
+  also returned five promises to the owner that looked unkept.
+
+### Seen, one instance each
+
+- **The command guard reads a whole shell script as one command.** Writing a page that mentioned
+  separate git words was refused twice. The file-writing tool is the right instrument for such text.
+- **Reports from sub-agents overlap at a full stop.** Eight were running when the owner asked for
+  one. Asking each to finish, hand back what only it knew, and start nothing else took longer than
+  any of their jobs. A seat that expects to stop starts fewer.
+
+### Skill use
+
+The seat's own judgement. The report for this session shows `checkpoint`, `reason`,
+`concept-exploration` and `metacognition`, each asked for by the owner and loaded twice.
+
+- `checkpoint` changed the work: its promises pass is what sent an outside reader to the transcript.
+- `reason` changed the order: records are written beside the landings, and not after them.
+- The second loading of the four skills, with their text already in context, added nothing.
+- Wanted, and not there: a skill for deciding what to delete. `graduate` finds homes, and nothing
+  asks whether a thing deserves one.
+
+### What this scan cannot see
+
+It covers what the seat remembers after one compaction, and its transcript. Sub-agents' accounts
+are theirs, except where the seat read the change itself. A further pass found only these again.
