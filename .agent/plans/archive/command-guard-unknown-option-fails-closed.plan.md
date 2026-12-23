@@ -5,7 +5,7 @@ name: 'The command guard fails closed on an option its tables do not know'
 overview: >-
   Make the command guard refuse a guarded git invocation that sits behind an option its tables
   do not hold, by reading the invocation both ways and refusing when either reading matches.
-status: sketch
+status: archived
 ratified_by: null
 ratified_date: null
 ratified_where: null
@@ -16,15 +16,16 @@ tickets: []
 depends_on:
   - plan: command-guards-and-merge-review-reading
     kind: beneficial
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # The command guard fails closed on an option its tables do not know
 
-## State
+## Disposition (archived 2026-12-23)
 
-Criteria 1 to 3 are met by the pull request on branch `fix/command-guard-unknown-option`.
-Criterion 4, the rule's text, remains; this plan is archived when it lands.
+Completed: every acceptance criterion is proven on the default branch. Criteria 1 to 3 landed
+with commits `74c21504b` and `1f106c990`, and criterion 4 with `f86fdbe84`, which describes the
+guard in the rule's section "A hand-built command grammar must fail closed".
 
 ## Goal
 
@@ -77,11 +78,7 @@ option is found without a table of the wrapper's options.
    - `sudo -D /tmp git push`
    - `/usr/bin/time -o out git push`
 4. The rule's section "A hand-built command grammar must fail closed" describes the guard as
-   it then is. Proof: `repo-safe`, the diff. **Open**.
-
-## Todos
-
-1. True the rule's section to the guard described under Mechanism, then archive this plan.
+   it then is. Proof: `repo-safe`, the diff. **Met**.
 
 ## Out of scope
 
