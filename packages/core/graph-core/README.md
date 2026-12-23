@@ -39,6 +39,7 @@ pnpm --filter @oaknational/graph-core type-check
 pnpm --filter @oaknational/graph-core lint
 pnpm --filter @oaknational/graph-core test
 pnpm --filter @oaknational/graph-core build
+pnpm --filter @oaknational/graph-core test:e2e
 ```
 
 ## License
