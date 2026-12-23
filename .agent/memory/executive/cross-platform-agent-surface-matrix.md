@@ -36,7 +36,7 @@ evidenced platform limit justifies divergence.
 | Path-scoped instructions | Generated `.github/instructions/**/*.instructions.md` projections, each with an explicit `cloud-shared` or `cloud-excluded` intent and, where excluded, the documented `excludeAgent: "cloud-agent"` frontmatter — see the `excludeAgent` note below for what that does and does not achieve | **No** |
 | Skills | Use `.agents/skills/` under documented `.github/skills` → `.agents/skills` → `.claude/skills` first-found precedence | **Partial** — the portable wrappers exist; clean local Copilot CLI discovery/invocation is not yet an acceptance gate |
 | Custom agents | Generated, schema-valid, cloud-safe `.github/agents/*.agent.md` projections from canonical specialists, with `disable-model-invocation: true` unless automatic cloud selection is separately accepted | **No** |
-| Policy hooks | Existing inherited PascalCase `PreToolUse` activation feeds exactly one closed Claude/Copilot dispatcher and one canonical policy evaluation | **Partial** — the inherited activation and guards now evaluate Copilot CLI 1.0.75 string-form `apply_patch` payloads with explicit allow/deny decisions; the ratified closed dispatcher, complete schemas, per-host rendering, and acceptance proof remain unwired |
+| Policy hooks | Existing inherited PascalCase `PreToolUse` activation feeds exactly one closed Claude/Copilot dispatcher and one canonical policy evaluation | **Partial** — the inherited activation and guards now evaluate Copilot CLI 1.0.75 string-form `apply_patch` payloads, refusing with an explicit deny and passing with empty stdout; the ratified closed dispatcher, complete schemas, per-host rendering, and acceptance proof remain unwired |
 | Settings | `.github/copilot/settings.json` only for documented, tested project settings | **No** |
 | Repository MCP | Establish a canonical secret-free server manifest from total dispositions over tracked platform candidates, then generate the Copilot repository projection | **No** — no canonical manifest or tracked Copilot projection exists |
 | Communications | Existing local comms substrate plus native wake, re-arm, drain recovery, handoff, and retirement | **No** — the substrate exists, but no Copilot notification/lifecycle projection is wired |
@@ -132,9 +132,10 @@ Status by platform:
   Claude/Copilot dispatcher. That activation
   now feeds the wired canonical core and dispatcher: the
   `copilot-compat-string` route evaluates the raw string-form `apply_patch`
-  payload observed live on CLI 1.0.75 (2026-07-25) with explicit allow/deny
-  decisions. The Copilot-native renderer, supported-version capability probe,
-  complete schema acceptance, and end-to-end proof remain unwired.
+  payload observed live on CLI 1.0.75 (2026-07-25). A refusal is an
+  explicit deny; a pass with empty stdout has not been observed there. The
+  Copilot-native renderer, supported-version capability probe, complete schema
+  acceptance, and end-to-end proof remain unwired.
 - **Codex**: lifecycle hooks are stable in Codex CLI `0.145.0`. The tracked
   `.codex/config.toml` enables hooks and registers a soft `SessionStart`
   identity-context adapter. The official event surface includes

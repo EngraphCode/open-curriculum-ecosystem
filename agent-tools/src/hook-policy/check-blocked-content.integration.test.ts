@@ -45,7 +45,7 @@ const BLOCKED_MARKER = 'FORBIDDEN-TEST-MARKER';
 const BLOCKED_PATCH = `*** Begin Patch\n*** Add File: files/hook-write-test.txt\n+contains ${BLOCKED_MARKER} here\n*** End Patch\n`;
 
 describe('runPreToolUseDispatch', () => {
-  it('allows the observed clean Copilot string-form payload with an explicit decision', async () => {
+  it('passes the observed clean Copilot string-form payload with stdout empty', async () => {
     const stdout = collector();
     const stderr = collector();
 
@@ -59,13 +59,7 @@ describe('runPreToolUseDispatch', () => {
     });
 
     expect(exitCode).toBe(0);
-    expect(JSON.parse(stdout.text())).toEqual({
-      hookSpecificOutput: {
-        hookEventName: 'PreToolUse',
-        permissionDecision: 'allow',
-        permissionDecisionReason: 'no policy match',
-      },
-    });
+    expect(stdout.text()).toBe('');
   });
 
   it('denies a Copilot string-form payload whose added lines match policy', async () => {
@@ -105,7 +99,7 @@ describe('runPreToolUseDispatch', () => {
     expect(stderr.text()).toContain('apply_patch payload was invalid');
   });
 
-  it('keeps Claude object payload behaviour: clean write allows explicitly', async () => {
+  it('keeps Claude object payload behaviour: a clean write leaves stdout empty', async () => {
     const stdout = collector();
     const stderr = collector();
 
@@ -124,9 +118,7 @@ describe('runPreToolUseDispatch', () => {
     });
 
     expect(exitCode).toBe(0);
-    expect(JSON.parse(stdout.text())).toMatchObject({
-      hookSpecificOutput: { permissionDecision: 'allow' },
-    });
+    expect(stdout.text()).toBe('');
   });
 
   it('keeps Claude object payload behaviour: blocked addition denies', async () => {

@@ -71,8 +71,12 @@ interface HookOutputWriter {
   write(text: string): void;
 }
 
-/** Render one canonical decision into a host's stdout contract. */
-export type RenderPolicyDecision = (decision: PolicyDecision, stdout: HookOutputWriter) => void;
+/** Render one canonical decision into a host's output contract. */
+export type RenderPolicyDecision = (
+  decision: PolicyDecision,
+  stdout: HookOutputWriter,
+  stderr: HookOutputWriter,
+) => void;
 
 /**
  * Injectable seams for the unified PreToolUse dispatcher (testing +
@@ -158,8 +162,8 @@ function selectRoute(routes: readonly PolicyRoute[], hookInput: unknown): Policy
  * contract.
  *
  * Exit code semantics stay the closed runner set:
- * - `0`: hook completed; stdout carries exactly one decision line (deny or
- *   explicit allow).
+ * - `0`: hook completed; the renderer wrote the refusal or the pass in the
+ *   host's output contract.
  * - `2`: hook failed closed; stderr explains why the host should stop.
  *
  * Any failure — parse, arbitration, extraction, evaluation, or rendering —
@@ -184,7 +188,7 @@ export async function dispatchPreToolUse(
       readPriorContent: seams.readPriorContent,
       isInOtherRepository: seams.isInOtherRepository,
     });
-    render(decision, seams.stdout);
+    render(decision, seams.stdout, seams.stderr);
     return { exitCode: 0 };
   } catch (error) {
     seams.stderr.write(`${formatGuardError(error)}\n`);
