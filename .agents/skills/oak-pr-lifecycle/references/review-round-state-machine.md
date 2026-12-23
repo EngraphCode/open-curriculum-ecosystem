@@ -595,7 +595,8 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    read) is a positive result, not missing evidence (owner ruling,
    2026-09-16). **The front door reads the reviewers from the pull request
    and is told none: a review in progress is waited for, one review of any
-   commit exists, and every review is dealt with.** A reviewer is a bot or a
+   commit exists or the seat states its reason for none, and every review is
+   dealt with.** A reviewer is a bot or a
    person a review is requested of, or the author of a real review. A reviewer whose review of an earlier commit is
    in owes nothing on a later tip until a round is asked of them. A
    subagent review of any kind,
@@ -755,7 +756,8 @@ create` on such a branch exits non-zero with "a pull request for branch …
    every reported check green, required by the base branch's rules or not
    (a review running as a check is waited for); on the bot's own pull
    request, every context those rules require green BY NAME, read from the
-   rules at run time; zero unresolved threads; one review of any commit;
+   rules at run time; zero unresolved threads; one review of any commit,
+   or the seat's stated reason for none;
    no requested review unfinished (the first condition above). The two
    non-bot shapes remain: the explicit
    `gh pr merge --merge` command, open only to a credential that cannot
