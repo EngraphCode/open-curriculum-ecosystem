@@ -3,7 +3,10 @@
  * CLI for ELSER ingestion failure diagnostics.
  *
  * Usage:
- *   pnpm diagnose:elser [--limit N] [--subject SUBJECT]
+ *   SEARCH_INDEX_TARGET=sandbox pnpm diagnose:elser [--limit N] [--subject SUBJECT]
+ *
+ * Writes documents to the sandbox indexes. It refuses, before it creates a
+ * client, to run against primary or with an option it does not recognise.
  *
  * @see .agent/research/elasticsearch/methods/elser-ingestion-scaling.md
  */
@@ -22,9 +25,10 @@ import {
   MAX_CHUNK_SIZE_BYTES,
   DEFAULT_CHUNK_DELAY_MS,
 } from '../src/lib/indexing/bulk-chunk-utils';
-import { buildDiagnosticReport, processChunk } from '../src/lib/diagnostics';
+import { buildDiagnosticReport, planDiagnosticRun, processChunk } from '../src/lib/diagnostics';
 import type {
   DiagnosticReport,
+  DiagnosticRunPlan,
   ChunkStats,
   DocumentFailure,
   DocumentSuccess,
@@ -34,30 +38,9 @@ import type { BulkOperationEntry } from '../src/lib/indexing/bulk-operation-type
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const LESSONS_INDEX = 'oak_lessons';
-const UNITS_INDEX = 'oak_units';
-const UNIT_ROLLUP_INDEX = 'oak_unit_rollup';
-
 /** Sleep for a specified duration. */
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-/** Parse command line arguments. */
-function parseArgs(): { limit: number | undefined; subject: string | undefined } {
-  const args = process.argv.slice(2);
-  let limit: number | undefined;
-  let subject: string | undefined;
-  for (let i = 0; i < args.length; i++) {
-    if (args[i] === '--limit' && args[i + 1]) {
-      limit = Number.parseInt(args[i + 1] ?? '', 10);
-      i++;
-    } else if (args[i] === '--subject' && args[i + 1]) {
-      subject = args[i + 1];
-      i++;
-    }
-  }
-  return { limit, subject };
 }
 
 /** Read validated environment config. */
@@ -86,7 +69,7 @@ async function loadBulkFiles(bulkDir: string, subjectFilter?: string) {
 async function prepareBulkOperations(
   files: Awaited<ReturnType<typeof readAllBulkFiles>>,
   config: OakClientEnv,
-  limit?: number,
+  { limit, indexNames }: DiagnosticRunPlan,
 ): Promise<{ ops: BulkOperationEntry[]; oakClient: Awaited<ReturnType<typeof createOakClient>> }> {
   const oakClient = await createOakClient({ env: config });
   const ops: BulkOperationEntry[] = [];
@@ -97,7 +80,11 @@ async function prepareBulkOperations(
       continue;
     }
     const source = sourceResult.value;
-    const opsResult = source.toBulkOperations(LESSONS_INDEX, UNITS_INDEX, UNIT_ROLLUP_INDEX);
+    const opsResult = source.toBulkOperations(
+      indexNames.lessons,
+      indexNames.units,
+      indexNames.unitRollup,
+    );
     if (!opsResult.ok) {
       console.error(
         `Rollup build failed for ${fileResult.data.sequenceSlug}: ${opsResult.error.message}`,
@@ -158,14 +145,12 @@ function printAndSaveReport(report: DiagnosticReport, outputDir: string): void {
   console.log(`Report: ${outputFile}`);
 }
 
-/** Main diagnostic function. */
-async function main(): Promise<void> {
-  const config = loadConfigOrExit({
-    processEnv: process.env,
-    startDir: __dirname,
-  }).env;
+/** The validated environment a run works with. */
+type DiagnosticConfig = ReturnType<typeof loadConfigOrExit>['env'];
 
-  const { limit, subject } = parseArgs();
+/** Write the planned documents and report what failed. */
+async function runDiagnostics(config: DiagnosticConfig, plan: DiagnosticRunPlan): Promise<void> {
+  const { limit, subject } = plan;
   const esCredentials = getEsCredentials(config);
   const esClient = new Client({
     node: esCredentials.esUrl,
@@ -177,7 +162,7 @@ async function main(): Promise<void> {
   console.log(`ELSER Diagnostics [${runId}] limit=${limit ?? 'none'} subject=${subject ?? 'all'}`);
 
   const files = await loadBulkFiles(bulkDir, subject);
-  const { ops: operations, oakClient } = await prepareBulkOperations(files, config, limit);
+  const { ops: operations, oakClient } = await prepareBulkOperations(files, config, plan);
   const totalDocuments = Math.floor(operations.length / 2);
   const chunks = chunkOperations(operations, MAX_CHUNK_SIZE_BYTES);
   console.log(`Loaded ${files.length} files, ${totalDocuments} documents, ${chunks.length} chunks`);
@@ -203,6 +188,21 @@ async function main(): Promise<void> {
     await oakClient.disconnect();
     await esClient.close();
   }
+}
+
+/** Load the config, decide whether the run may start, and only then start it. */
+async function main(): Promise<void> {
+  const config = loadConfigOrExit({
+    processEnv: process.env,
+    startDir: __dirname,
+  }).env;
+  const plan = planDiagnosticRun(process.argv.slice(2), config.SEARCH_INDEX_TARGET);
+  if (!plan.ok) {
+    console.error(plan.error.message);
+    process.exitCode = 1;
+    return;
+  }
+  await runDiagnostics(config, plan.value);
 }
 
 try {

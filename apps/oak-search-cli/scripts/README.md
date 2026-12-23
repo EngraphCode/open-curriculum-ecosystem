@@ -21,12 +21,14 @@ and other ingestion documentation.
 ### `diagnose-elser-failures.ts`
 
 Run ELSER ingestion failure diagnostics. Writes a JSON
-report to `diagnostics/`. To do so it indexes documents into `oak_lessons`,
-`oak_units` and `oak_unit_rollup`, the names live search reads, whatever
-`SEARCH_INDEX_TARGET` says.
+report to `diagnostics/`. To do so it indexes documents, restricted lessons
+included, into the sandbox lessons, units and unit rollup indexes. It refuses
+to run when `SEARCH_INDEX_TARGET` is `primary`, the default, because live
+search reads those indexes, and it refuses an option or value it does not
+recognise.
 
 ```bash
-pnpm diagnose:elser [--limit N] [--subject SUBJECT]
+SEARCH_INDEX_TARGET=sandbox pnpm diagnose:elser [--limit N] [--subject SUBJECT]
 ```
 
 ### `analyze-elser-failures.ts`
