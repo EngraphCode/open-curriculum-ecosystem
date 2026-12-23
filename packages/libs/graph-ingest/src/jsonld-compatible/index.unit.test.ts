@@ -98,6 +98,26 @@ describe('parseJsonLdCompatible', () => {
     expect(result.error.message).toContain(`Refused to load ${REMOTE_CONTEXT}`);
   });
 
+  it('names the address of a remote context that it refuses inside a scoped context', async () => {
+    const result = await parseJsonLdCompatible({
+      '@context': {
+        knows: { '@id': 'https://schema.org/knows', '@context': { '@import': REMOTE_CONTEXT } },
+      },
+      '@id': EX_ADA,
+      knows: { '@id': EX_ADA },
+    });
+
+    expect(result.ok).toBe(false);
+    if (result.ok) {
+      return;
+    }
+    expect(result.error.kind).toBe('jsonld-to-rdf-failed');
+    if (result.error.kind !== 'jsonld-to-rdf-failed') {
+      return;
+    }
+    expect(result.error.message).toContain(REMOTE_CONTEXT);
+  });
+
   it('populates sourceMap with a json-pointer entry for every emitted quad of the root @id', async () => {
     const result = await parseJsonLdCompatible(PERSON_JSONLD_FIXTURE);
 

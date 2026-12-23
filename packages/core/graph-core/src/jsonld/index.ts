@@ -24,4 +24,5 @@ export {
   type JsonLdProcessorResult,
   type JsonLdValue,
 } from './processor.js';
+export { jsonLdFailureMessage } from './failure-message.js';
 export { noRemoteDocumentLoader } from './runtime.js';
