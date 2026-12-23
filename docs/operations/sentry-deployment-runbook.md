@@ -54,16 +54,16 @@ Set the following **per app** in the deployment platform:
 
 In the [Vercel dashboard](https://vercel.com/oak-national-academy/poc-oak-open-curriculum-mcp/settings/environment-variables) under Settings > Environment Variables:
 
-| Variable                    | Value                | Notes                                                                                                                                                                           |
-| --------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SENTRY_MODE`               | `sentry`             | Turns Sentry on. The default is `off`: with it unset, the server starts and the build passes, but no errors, traces or logs reach Sentry; the build still registers the release |
-| `OBSERVABILITY_SINKS`       | `["sentry"]`         | Records the selection, and must list `sentry` if it lists `posthog`. It does not turn Sentry on                                                                                 |
-| `SENTRY_DSN`                | `https://public@...` | HTTP server project DSN from Step 1                                                                                                                                             |
-| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                | Start at 1.0, reduce if volume is high                                                                                                                                          |
-| `SENTRY_AUTH_TOKEN`         | `sntrys-...`         | Organisation auth token. Required at **build time** by `@sentry/esbuild-plugin`. See ADR-163 §6 (amended 2026-04-21).                                                           |
-| `SENTRY_ORG`                | Sentry org slug      | Build-time plugin identity; required, no source literal fallback                                                                                                                |
-| `SENTRY_PROJECT`            | Sentry project slug  | Build-time plugin identity; required, no source literal fallback                                                                                                                |
-| `SENTRY_REPO_SLUG`          | `owner/repo`         | Commit attribution repo slug; falls back only to Vercel Git metadata when available                                                                                             |
+| Variable                    | Value                | Notes                                                                                                                                                                                                                                   |
+| --------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SENTRY_MODE`               | `sentry`             | Turns Sentry on. The default is `off`: with it unset, the server starts and the build passes, but no errors, traces or logs reach Sentry; the build still registers the release                                                         |
+| `OBSERVABILITY_SINKS`       | `["sentry"]`         | Records the selection, and must list `sentry` if it lists `posthog`. It does not turn Sentry on                                                                                                                                         |
+| `SENTRY_DSN`                | `https://public@...` | HTTP server project DSN from Step 1                                                                                                                                                                                                     |
+| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                | Start at 1.0, reduce if volume is high                                                                                                                                                                                                  |
+| `SENTRY_AUTH_TOKEN`         | `sntrys-...`         | Organisation auth token. Read at **build time** by `@sentry/esbuild-plugin`. Without it, a production build from `main` fails; a preview build passes and skips the release and source-map upload. See ADR-163 §6 (amended 2026-04-21). |
+| `SENTRY_ORG`                | Sentry org slug      | Build-time plugin identity; required, no source literal fallback                                                                                                                                                                        |
+| `SENTRY_PROJECT`            | Sentry project slug  | Build-time plugin identity; required, no source literal fallback                                                                                                                                                                        |
+| `SENTRY_REPO_SLUG`          | `owner/repo`         | Commit attribution repo slug; falls back only to Vercel Git metadata when available                                                                                                                                                     |
 
 Auto-resolved (no need to set on Vercel):
 
@@ -135,9 +135,12 @@ Sentry-side state.
 
 Local evidence generation: set
 `SENTRY_RELEASE_REGISTRATION_OVERRIDE=1` plus
-`SENTRY_RELEASE_OVERRIDE=<version>` (and a valid `SENTRY_AUTH_TOKEN`)
-and run `pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http
-build`. The composition root will exercise the same sequence the
+`SENTRY_RELEASE_OVERRIDE=<version>`, a valid `SENTRY_AUTH_TOKEN`,
+`SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_REPO_SLUG` and
+`VERCEL_GIT_COMMIT_SHA`, and run
+`pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http build`.
+Without any one of the last four, the build fails with an error that names
+what is missing. The composition root will exercise the same sequence the
 Vercel Build Command uses. Leaving the override pair unset in dev skips
 the plugin entirely and just produces `dist/` with hidden source-maps.
 
