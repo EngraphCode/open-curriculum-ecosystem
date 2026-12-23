@@ -74,6 +74,10 @@ ruleTester.run('no-agent-substrate-access', noAgentSubstrateAccessRule, {
     },
     {
       filename: APP_PRODUCT_FILE,
+      code: `const docs = 'http://localhost:3000/.agent/rules/index.md';`,
+    },
+    {
+      filename: APP_PRODUCT_FILE,
       code: `const skills = '.agents/skills/index.md';`,
     },
   ],

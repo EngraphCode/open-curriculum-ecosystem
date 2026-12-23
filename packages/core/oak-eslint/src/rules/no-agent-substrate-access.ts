@@ -69,9 +69,6 @@ type MessageId = 'agentSubstratePath' | 'agentSubstrateRead' | 'agentSubstrateUr
 
 const AGENT_SUBSTRATE_SEGMENT = /(?:^|\/)\.agent\//u;
 
-// A whole value that is a path to the substrate or into it, and no web address.
-const AGENT_SUBSTRATE_PATH = /^(?!https?:)(?:\S*\/)?\.agent(?:\/\S*)?$/u;
-
 const TEST_OR_TOOL_CONFIG_FILE = /\.(?:test|spec|config(?:\.base)?)\.[cm]?[jt]sx?$/u;
 
 // Module specifiers whose imports bind the Node filesystem API.
@@ -126,6 +123,12 @@ function literalText(node: TSESTree.Node): string | undefined {
     return node.quasis.map((quasi) => quasi.value.cooked).join('/');
   }
   return undefined;
+}
+
+/** Whether the whole value is a path to the substrate or into it, and no web address. */
+function isSubstratePath(text: string): boolean {
+  if (/\s/u.test(text) || text.startsWith('http:') || text.startsWith('https:')) return false;
+  return text.split('/').includes('.agent');
 }
 
 function findSubstrateArg(
@@ -184,7 +187,7 @@ const noAgentSubstrateAccessRule: RuleWithReappraisingMessages<MessageId> = {
     function reportHeldPath(node: TSESTree.Literal | TSESTree.TemplateLiteral): void {
       if (TEST_OR_TOOL_CONFIG_FILE.test(posixPath) || reportedArgs.has(node)) return;
       const text = literalText(node);
-      if (text === undefined || !AGENT_SUBSTRATE_PATH.test(text)) return;
+      if (text === undefined || !isSubstratePath(text)) return;
       context.report({ node, messageId: 'agentSubstratePath', data: { path: text } });
     }
 
