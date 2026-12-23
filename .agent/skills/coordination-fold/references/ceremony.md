@@ -43,16 +43,23 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    one block joint that the markdownlint hook refused (MD032/MD022) — read the
    printed order before committing. Continuity records are edited in the
    coordination worktree by every seat while the fold snapshots them: each later
-   edit re-dirties it, and the successor's worktree starts from the merged default
-   branch and holds no uncommitted edit, so the closing seat commits the continuity
-   records LAST, and a later edit is committed on the folded branch and carried
-   across at step 9. A settings file the harness rewrites is
+   edit re-dirties it, so the closing seat commits the continuity records LAST, and
+   an edit made after the merge goes by a lane pull request. A settings file the harness rewrites is
    held out of the sweep until its contract is verified or the owner rules on it;
    each hold is its own — a later harness rewrite is a new hold, never a
    continuation of an earlier one — and the hold's outcome (verified, or ruled and
    landed) is recorded on the live snapshot in the Director's handoff, never here.
-5. Push with a 600s timeout; exit codes in-band and unpiped — a piped
-   `$?` reads the pipe's tail, not the push.
+5. Commit the fold entry on the folding branch, by pathspec, then push with a 600s
+   timeout; exit codes in-band and unpiped — a piped `$?` reads the pipe's tail,
+   not the push.
+   The fold entry is a dated block under Next Safe Steps in the tracked continuity
+   index (`.agent/memory/operational/repo-continuity.md`), the pickup path for any
+   checkout, since the machine-local record is finer grain that a seat elsewhere
+   cannot read (a reviewer found the pickup map unreachable when the journal had
+   stopped two days earlier, 2026-09-08). It is a few lines of state, the fold's
+   pull request and the product-gravity line, and never a narrative of the fold:
+   every sentence written here is a claim the fold's reviewers price. It carries no
+   merge sha, which does not exist when it is written.
 6. Mark the branch's draft PR ready as the fold PR, under BOT identity
    (mint per merge-bot discipline).
    The body carries the **product-gravity line** (rule Action 3):
@@ -85,37 +92,24 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
 8. Bot REST merge at the FETCHED full head sha — fetched at merge time,
    never typed from memory, never expanded from an abbreviation — with
    `merge_method=merge`, never squash.
-9. Cut the successor coordination branch per
-   [`references/cutting-the-branch.md`](../references/cutting-the-branch.md):
-   resolve post-fold `origin/<default>` ONCE and pass the same full sha to
-   both the mint and the cut — two separate resolutions race a
-   concurrent fetch, so the name records one tip while the branch
-   starts at another and the lineage the name carries is false from
-   birth. Run it in the coordination worktree that holds the folded branch:
+9. Retire the folded branch. No successor is cut at the fold: the next branch is cut,
+   in a worktree, when a session has records and no branch of work to put them on
+   ([`cutting-the-branch.md`](cutting-the-branch.md)). Until then, records go on the
+   branch of the work they belong to.
+   In the coordination worktree, which holds the folded branch, read its name and
+   the default branch's tip after the merge:
 
    ```bash
    FOLDED="$(git branch --show-current)"
-   PRIMARY="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
    NAME="$(git ls-remote --symref origin HEAD | sed -n 's#^ref: refs/heads/\(.*\)\tHEAD$#\1#p')"
    git fetch origin "${NAME}:refs/remotes/origin/${NAME}"
    git remote set-head origin --auto
    DEFAULT="$(git symbolic-ref --short refs/remotes/origin/HEAD)"
    BASE="$(git rev-parse "$DEFAULT")"
-   NEXT="$(pnpm --silent agent-tools coordination successor-name --base "$BASE")"
-   NEXT_TREE="$PRIMARY/.claude/worktrees/$(printf '%s' "$NEXT" | tr / -)"
-   git worktree add --no-track "$NEXT_TREE" -b "$NEXT" "$BASE"
-   # Make the new worktree buildable (set-up-worktree-lane, step 3), then push from it.
-   git -C "$NEXT_TREE" push -u origin HEAD
    ```
 
-   Never mint by transcription (the sha6 suffix is deliberate
-   collision policy and the tool is its single source; F-161 records
-   the break a hand-carried form caused). The successor sits in a coordination
-   worktree of its own, and the primary checkout stays on the default branch.
-   The new worktree starts clean, so a record still uncommitted in the old one
-   is committed there by pathspec, on the folded branch, and carried across as
-   an unmerged tip is, below. The folded branch (`$FOLDED`) is deleted at the
-   cut once its local tip and its remote tip each read merged. The fetch
+   The folded branch (`$FOLDED`) is deleted once its local tip and its remote
+   tip each read merged. The fetch
    above reads only the default branch, so probe the folded branch on the
    remote first, and fetch its tip into its tracking ref immediately before
    the proof and the delete:
@@ -141,35 +135,37 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    The probe exits 0 when the branch is on the remote, 2 when it is gone,
    and anything else on a failed read; the `if` captures that status, so a
    shell with errexit set still reaches the absent path. The block exits 0
-   only when the proof holds, and any other status stops the cut. A branch gone
+   only when the proof holds, and any other status stops the deletion. A branch gone
    from the remote counts as deleted: its stale tracking ref is pruned, and
-   only the local proof runs. Then, with every seat moved to
-   the successor's worktree, retire the folded branch's worktree
-   (`worktree-hygiene` §6), since git refuses to delete a branch that is checked
-   out; delete the branch locally by plain branch deletion, and, when the probe
-   found it, remotely by the bot's API delete
+   only the local proof runs. The coordination worktree still holds the folded
+   branch, and git refuses to delete a branch that is checked out, so once the
+   proof holds, and immediately before the delete, that worktree detaches:
+   `git switch --detach "$BASE"`, run in it. The detach is announced on the stream
+   first and made when no seat has said it is mid-commit there. It carries
+   uncommitted files across, and refuses rather than overwrite one. Then delete
+   the branch locally by plain branch deletion, and, when the probe found it,
+   remotely by the bot's API delete
    (`DELETE repos/{owner}/{repo}/git/refs/heads/<branch>`; a
    `git push --delete` runs the full pre-push gate), each read back
    absent. A tip that reads unmerged holds commits made after the merge:
-   surface it, never delete it. Carry them into the successor by a merge
-   commit, so they land at its fold, and only then delete the folded branch
-   (four record commits reached a folded branch after the owner merged its
+   surface it, never delete it. They go by a lane pull request, from a branch
+   cut at that tip, and the folded branch is deleted once that has merged and
+   the proof holds (four record commits reached a folded branch after the owner merged its
    fold PR by hand, 2026-09-26; one instance). After the merge, nothing is
    pushed to the folded NAME, whatever became of the ref: where the host
    deleted it at the merge, a push recreates it one commit beyond the fold,
    where it reads folded on the pull request and live on the remote and costs
    a second fold pull request (299 for one records commit, 2026-10-02); where
    the ref survived, it is retired through the proof above, and a push would
-   only add to what the proof must carry. The successor is cut first and
-   records go there. A foreign index lock in the coordination worktree holds only the
-   commits made there: the pull request's landing (records pass, ready-mark,
-   review, settlement, the bot's merge) touches no local index, the successor's
-   worktree has an index of its own, and both proceed.
+   only add to what the proof must carry. The detached worktree is retired by
+   `worktree-hygiene` §6 once it holds no uncommitted file.
+   A foreign index lock in the coordination worktree holds only the commits and
+   the detach made there: the pull request's landing (records pass, ready-mark,
+   review, settlement, the bot's merge) touches no local index and proceeds.
    GitHub's auto-delete of a merged head is
    not relied on: both folded heads of 2026-09-27 survived their merges
-   (`worktree-hygiene` §3). If the default branch moves again during or just after the ceremony (a
-   lane PR merging mid-rotation), merge `origin/<default>` into the successor. After
-   the fold merges, and after each such move, bring the primary checkout up to date
+   (`worktree-hygiene` §3). After the fold merges, and again if the default branch
+   moves during or just after the ceremony, bring the primary checkout up to date
    (`git merge --ff-only origin/<default>`, run there) and rebuild it promptly: until
    then, the primary's dist and its generated read models run the
    earlier contract. Two things reach the primary at different moments: a
@@ -181,52 +177,21 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    tooling (renders, watchers, sends) is one contract behind — cosmetic for
    render-time formats, load-bearing the day a change alters event files (worked
    instance 2026-08-01: cross-branch format skew read as read-model drift).
-10. **Refresh every branch-labelled surface**, working from the successor's
-    worktree: stop and re-arm the heartbeat loop with the new `--branch` label;
-    append the fold entry
-    (with the same product-gravity line) to the Director seated block,
-    where a Director is seated, AND as a dated entry under Next Safe Steps
-    in the tracked continuity index
-    (`.agent/memory/operational/repo-continuity.md`) — the pickup path for any checkout, since the machine-local
-    record is finer grain a successor elsewhere cannot read (a reviewer
-    found the pickup map unreachable when the journal had stopped two days
-    earlier, 2026-09-08); commit the fold entry by pathspec as the
-    successor's first records commit, push it, then open the successor's
-    draft PR under BOT identity (GitHub refuses a pull request with no
-    commits ahead of its base, so the draft cannot open at the cut,
-    2026-09-27); broadcast the rotation on the canonical comms
-    stream so every seat re-homes. Then read the fold's clock from the API,
-    never from the seat's sense of time:
-    `pnpm --silent agent-tools coordination fold-clock --pr <fold PR> --successor <the successor's pushed sha>`
+10. **Refresh every branch-labelled surface**: stop the heartbeat loop that carries
+    the folded branch's `--branch` label, and re-arm it with the branch the seat
+    works on next; append the fold entry, now with the merge sha, to the Director
+    seated block, where a Director is seated; broadcast the fold on the canonical
+    comms stream, so that every seat knows the branch is gone and where its records
+    go. Then read the fold's clock from the API, never from the seat's sense of time:
+    `pnpm --silent agent-tools coordination fold-clock --pr <fold PR>`
     prints one line (the ready-mark, checks green on the same required
-    contexts the door reads, each vendor round, the merge, the successor's
-    arrival on CI, every interval in minutes from the ready-mark); paste it into the fold's
+    contexts the door reads, each vendor round, the merge, every interval in
+    minutes from the ready-mark); paste it into the fold's
     review-cost ledger row's Notes (a seat's reading of the push gate was
     wrong by three times, the retrospective of 2026-10-10; the owner's bound
-    on a fold is ten minutes of wall time, his word of that day). A fold entry is a few lines of state (the
-    merge sha, the successor's name, the gravity line), never a narrative of
-    the fold: every sentence written here is a claim the next fold's reviewers
-    price. A broadcast filled from a template by substitution is re-read whole
+    on a fold is ten minutes of wall time, his word of that day). The ledger row
+    goes with the seat's next records, on the branch of its work. A
+    broadcast filled from a template by substitution is re-read whole
     before posting, not only at its placeholders; a template keeps every
     sentence that was true when it was written ("one review round" survived
     into a fold that took three, caught before posting, 2026-09-17).
-
-**A fold that cuts no successor.** Where the owner's word is that no successor is cut, step 9
-ends at the folded branch's merge proof and deletion: no name is minted, no branch is cut and
-no draft opens. The coordination worktree still holds the folded branch, and git refuses to
-delete a branch still checked out, so once the merge proof holds, and immediately before the
-delete, that worktree detaches at the tip step 9 resolves (`git switch --detach "$BASE"`, run
-in it, with `FOLDED` and `BASE` read as there, `FOLDED` before the switch). The detach is
-announced on the stream first and made when no seat has said it is mid-commit there. It
-carries uncommitted files across, and refuses rather than overwrite one. A tip that reads unmerged is
-surfaced and never deleted; with no successor to carry its commits, they go by a lane pull
-request. Step 10 keeps two acts, the fold entry and the fold clock. The fold entry is a dated block under Next Safe Steps
-in `repo-continuity.md`, saying that no successor is cut and on whose word. It is committed on the folding branch before the ready-mark, because no successor exists to
-carry it, and that block is the fold entry. It carries no merge sha, which does not exist when
-it is written: it names the fold's pull request and the word, both true before and after the
-merge, so it is not a sentence the merge makes false. The fold clock is read without `--successor`. Until a coordination
-branch is cut again, records go to a lane branch by pull request. Four instances: the folds of
-oaknational#1113 (2026-11-30), and #1231, #1232 and #1233 (2026-12-12). The second of these was
-at the owner's word: "Update and merge the OCE coordination branch, don't cut another one". Prediction: the next fold
-that cuts no successor follows these steps without improvising; falsifier: such a fold again
-invents where its fold entry goes.

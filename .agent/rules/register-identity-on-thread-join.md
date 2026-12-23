@@ -1,11 +1,11 @@
 ---
 classification: core
-description: Before any edit in a session, register the session's agent identity on every thread it will touch by updating or adding the identity row in the thread's next-session record per the additive-identity rule.
+description: With a session's first records commit, register its agent identity on every thread it touches by updating or adding the identity row in the thread's next-session record per the additive-identity rule.
 ---
 
 # Register Identity On Thread Join
 
-Before any edit in this session, list every thread this session will touch.
+With a session's first records commit, list every thread the session touches.
 For each thread, open its next-session record at
 `.agent/memory/operational/threads/<slug>.next-session.md` and **either**:
 
@@ -23,7 +23,8 @@ For each thread, open its next-session record at
   (free-form short label), `first_session` (today's date), `last_session`
   (today's date).
 
-**Do not proceed to any other edit until the identity row is written.** A Director's row is one
+The row goes on the branch of the session's work, with its first records commit there. A session
+whose work has no thread writes no row: its claim carries its identity (owner, 2026-12-23). A Director's row is one
 of its own session records (`.agent/sub-agents/roles.md` §Director): it writes the row itself, in
 the worktree a delegate cut for its records.
 
@@ -81,8 +82,8 @@ is load-bearing for multi-agent continuity: it is how the system records
 convention lived as passive prose in a README — agent-recall-dependent under
 context pressure, the exact failure mode of
 `passive-guidance-loses-to-artefact-gravity`.
-This rule converts the convention from passive guidance into an active,
-always-applied tripwire at session open.
+This rule ties the convention to a commit that the session makes anyway, and the
+session-close gate below checks it.
 
 It is the first layer of the Family-A Class-A.2 tripwire cluster in
 [PDR-029](../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md).

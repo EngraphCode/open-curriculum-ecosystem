@@ -666,7 +666,9 @@ shared worktree changes hands,
      items; update them*.
 
    **7b. Update thread-record identity rows AND the repo-continuity
-   identity summary.** Two edits, both required:
+   identity summary.** Two edits, both required for each thread the
+   session's work is on, and made on the branch of that work. A session
+   whose work has no thread writes no row: its claim carries its identity.
 
    1. **Thread next-session record** — for every thread this
       session touched
@@ -689,10 +691,10 @@ shared worktree changes hands,
       table during routine handoff. The summary must reflect the thread record
       or the audit in `graduate` step 7c will flag a mismatch.
 
-   This is the session-close counterpart to the session-open
-   registration step in
+   This is the session-close counterpart to the registration that goes with
+   the session's first records commit, in
    `threads/README.md § Starting a session on a thread` (`.agent/memory/operational/threads/README.md` §starting-a-session-on-a-thread)
-   — together with the session-open rule at
+   — together with the rule at
    `.agent/rules/register-identity-on-thread-join.md` (`.agent/rules/register-identity-on-thread-join.md`)
    they form the Family-A Class-A.2 rule layer per PDR-029.
 
@@ -718,8 +720,7 @@ shared worktree changes hands,
       counter per the
       `passive-guidance-loses-to-artefact-gravity`
       pattern).
-   2. For each thread the session touched (by edit, read-and-
-      reference, or commit), open its next-session record at the
+   2. For each thread the session's work is on, open its next-session record at the
       `Next-session record` path listed in the Active threads row
       (canonical `threads/<slug>.next-session.md`).
    3. Confirm the `Participating agent identities` row matching

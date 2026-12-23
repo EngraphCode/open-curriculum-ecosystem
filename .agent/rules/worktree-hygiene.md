@@ -12,7 +12,7 @@ the first Write/Edit outside `.agent/`-class coordination surfaces, answer
 is a straight error that blocks the whole team (owner word, 2026-07-27,
 after a seat's product edits sat uncommitted on the shared tree: whole-tree
 gates held hostage, pathspec commits hazarded for every seat). The primary
-checkout is shared fleet surface — coordination docs and fleet state only;
+checkout is shared fleet surface — untracked fleet state only, on the default branch;
 a fresh worktree off `origin/<base>` (the repository's default branch,
 derived at the moment of use as `downstream-checkout-never-writes-upstream-surfaces`
 specifies — the remote HEAD refreshed with `git remote set-head origin

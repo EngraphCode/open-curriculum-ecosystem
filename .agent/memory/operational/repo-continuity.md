@@ -30,8 +30,8 @@ given name a project's own records, start there.** Then, or where they name none
 
 1. **Open pull requests**: `gh pr list --repo EngraphCode/open-curriculum-ecosystem --state open`.
 2. **What landed last**: `git fetch origin`, then `git log --merges -20 origin/main`.
-3. **The coordination branch**: `git branch -r --list 'origin/coordination/*'`; the one an open pull
-   request carries is live. Its records can be ahead of `main`:
+3. **The coordination branch**, when there is one: `git branch -r --list 'origin/coordination/*'`;
+   the one an open pull request carries is live. Its records can be ahead of `main`:
    `git diff origin/main...origin/<branch> -- .agent/memory`.
 4. **The claims**, for the seats on this computer only: `.agent/state/collaboration/active-claims.json`.
 5. **The plans**: a node in [`.agent/plans/`](../../plans/README.md) governs work once it is `ratified`;

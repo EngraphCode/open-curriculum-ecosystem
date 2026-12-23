@@ -1,7 +1,7 @@
 ---
 name: coordination-fold
 classification: active
-description: "Fold the coordination branch to main and rotate to a successor, or cut one by its minted name. Use at the 72-hour rotation trigger, before a boundary that needs the coordination record on main, at the owner's word, or for a recovery or first cut."
+description: "Fold the coordination branch to main, or cut one by its minted name. Use at the 72-hour trigger, before a boundary that needs the coordination record on main, at the owner's word, or when a session has records and no branch of work to put them on."
 ---
 
 # Coordination Fold
@@ -11,9 +11,9 @@ description: "Fold the coordination branch to main and rotate to a successor, or
 
 ## Applicability
 
-Fold the live coordination branch to main and rotate — the full converge-and-rotate ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line, full-condition merge, day-stamped successor cut, branch-labelled surface refresh, rotation broadcast, and a checkpoint-not-closeout loss scan. Invoked when the rotation rule's 72-hour trigger is reached and rotating now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold and rotate", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
+Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, broadcast, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the rotation rule's 72-hour trigger is reached and folding now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
-Executes the converge-and-rotate shape whose doctrine lives in
+Executes the fold whose doctrine lives in
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
 — the rule owns WHAT and WHEN; this skill owns the ceremony's HOW. The
 seat running it is normally the Director/principal, working in the
@@ -22,10 +22,8 @@ checkout stays on the default branch.
 
 A coordination branch is always cut and named by the recipe in
 [`references/cutting-the-branch.md`](references/cutting-the-branch.md),
-with the name the tool mints and never one typed by hand. Step 9 of the
-ceremony uses it for the successor. A cut outside a fold — a recovery after
-a broken rotation, or a first branch where the remote has none — is that
-recipe alone: it folds nothing and deletes nothing.
+with the name the tool mints and never one typed by hand. A cut is that
+recipe alone, and no part of a fold: it folds nothing and deletes nothing.
 
 A fold past ten minutes is a finding, never read as normal. The owner,
 2026-10-10, verbatim: "an HOUR is a ridiculous typical time for a fold,
@@ -50,7 +48,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
 1. Confirm that the coordination worktree (`git worktree list` names it)
    sits on the live coordination branch, that the primary checkout sits on
    the default branch, and that the coordination branch's draft PR, opened
-   at the branch's first records push (step 10), is the
+   at the branch's first records push, is the
    one PR open for it (`gh pr list --repo <owner>/<name> --state open --head
    <branch>`). The listing names the branch: an unfiltered one returns every
    author's pull requests and stops at thirty, so on a repository other
@@ -67,7 +65,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    branch from the default branch in a worktree, with its own pull request
    counted toward the WIP limit, and the Practice agents decide whether it
    needs changes before it merges.
-   Immediately before each push from a coordination worktree (steps 5, 9 and 10),
+   Immediately before each push from the coordination worktree (step 5, and each settlement push),
    check by name each tracked file dirty at that moment
    (`git diff --name-only --diff-filter=d HEAD`), with
    `pnpm exec prettier --check --ignore-unknown -- <files>` and
@@ -83,9 +81,9 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    since a fixer's rewrite races the peer's next write; a class (a) file is
    cured and folded with its authorship named.
 3. **A records pass before the ready-mark.** Once the fold PR is under
-   review, a seat's records commit waits for the successor branch cut after
-   the merge (with no successor cut, the records go as the ceremony's
-   no-successor passage says): "a push now would move the verdicted tip and restart the round"
+   review, a seat's records commit goes on the branch of its work and not on
+   the folding branch; a seat with no branch of work waits for the merge and
+   then cuts the next coordination branch: "a push now would move the verdicted tip and restart the round"
    (a Director's ruling, 2026-09-25; one instance). Every finding of the 2026-09-28
    rollover fold's review was a records slip; before the fold PR is marked
    ready, a read-only reviewer checks every carried record against the day's
@@ -143,13 +141,13 @@ Steps 3 to 10 of the ceremony are in one reference file. Read it in full at the 
 
 | Read | When |
 | --- | --- |
-| [`references/ceremony.md`](references/ceremony.md) | Before the first commit of a fold (step 3), once the preconditions hold, and again on reaching each step from 4 to 10: the steps are here whole, and "step 5", "step 9" and "step 10" above mean this file. Read it before the sweep is committed: step 4 holds a settings file the harness rewrites out of the sweep, and says which records are committed last. Open it again when a foreign index lock appears in the coordination worktree; when the default branch moves during or just after the ceremony; before any push once the fold PR has merged (nothing goes to the folded name); and when the folded branch's tip reads unmerged at the cut. Step 11, below, follows step 10 |
+| [`references/ceremony.md`](references/ceremony.md) | Before the first commit of a fold (step 3), once the preconditions hold, and again on reaching each step from 4 to 10: the steps are here whole, and "step 5" above means this file. Read it before the sweep is committed: step 4 holds a settings file the harness rewrites out of the sweep, and says which records are committed last. Open it again when a foreign index lock appears in the coordination worktree; when the default branch moves during or just after the ceremony; before any push once the fold PR has merged (nothing goes to the folded name); and when the folded branch's tip reads unmerged after the merge. Step 11, below, follows step 10 |
 
 ## Checkpoint-not-closeout
 
 11. The ceremony doubles as the durability checkpoint at a NON-terminal
     boundary: finish with a loss scan — `git status` clean, no unpushed
-    refs, the successor's draft PR open (where one is cut), field notes and seated block current —
+    refs, field notes and seated block current —
     with monitors up and the
     seat live. A terminal boundary (seat or session ending) is
     [`checkpoint`](../checkpoint/SKILL-CANONICAL.md)'s moment instead, which this

@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — a coordination branch only when needed, and the identity row with the records
+
+- **The change.** The rule `coordination-branch-rotation`: the branch sits in a worktree of its own,
+  the primary checkout stays on the default branch, and a fold cuts no successor; the next branch is
+  cut when a session has records and no branch of work to put them on. The rules
+  `no-parallel-long-lived-branches` and `worktree-hygiene` follow it. The rule
+  `register-identity-on-thread-join`, PDR-027 and PDR-029: the identity row goes with a session's
+  first records commit, and a session whose work has no thread writes none.
+- **Why.** The owner, 2026-12-11, moved the coordination branch out of the primary checkout, and on
+  2026-12-23 agreed to the rest. A branch was cut at every fold, and a tracked file changed by every
+  session, whether or not there was anything to record.
+- **What a receiving repo does.** Adopt PDR-027 and PDR-029, and the text of the four rules.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — the two circumstances in which an agent deletes a remote branch
 
 - **The change.** The rules `worktree-hygiene` and `deletions-never-ride-a-push`: an agent deletes a
