@@ -2,11 +2,17 @@
 /**
  * CLI for ELSER ingestion failure diagnostics.
  *
+ * Writes real curriculum documents to the sandbox lessons, units and unit
+ * rollup indexes, and replaces documents with the same ids. It starts without
+ * asking. Unlike `admin versioned-ingest`, it includes restricted lessons,
+ * leaves out category data and does not check the age of the bulk files.
+ * `--limit` and `--subject` reduce how much it writes.
+ *
+ * It refuses, before it creates a client, to run when `SEARCH_INDEX_TARGET`
+ * is `primary`, the default, or with an option or value it does not recognise.
+ *
  * Usage:
  *   SEARCH_INDEX_TARGET=sandbox pnpm diagnose:elser [--limit N] [--subject SUBJECT]
- *
- * Writes documents to the sandbox indexes. It refuses, before it creates a
- * client, to run against primary or with an option it does not recognise.
  *
  * @see .agent/research/elasticsearch/methods/elser-ingestion-scaling.md
  */
