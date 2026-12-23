@@ -16,7 +16,7 @@ This repo is the system's only surface. Owner ruling 2026-08-12: "there is no
 studio sync, the design system lives in this repo and this repo only." The Claude
 Design studio project that once served as a second working surface is gone, and the
 design-sync runbook that described exchanging files with it no longer describes
-anything — every change lands here as a normal reviewed PR.
+anything — every change lands here as a normal PR.
 
 **Repo-specific notes:**
 
