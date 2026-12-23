@@ -1,7 +1,9 @@
 /**
- * `@oaknational/graph-validate` root barrel.
+ * `@oaknational/graph-validate`: checks a graph against rules that the caller
+ * hands over as data.
  *
- * Reserved; the README states the contract that the product code will meet.
+ * @packageDocumentation
  */
 
-export {};
+export { check, type CheckInput } from './check.js';
+export type { Finding, GraphError, GraphErrorKind, Severity } from './types.js';

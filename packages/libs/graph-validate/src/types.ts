@@ -1,0 +1,49 @@
+/**
+ * What the package gives back: findings, rows and errors.
+ */
+
+import type { BlankNode, Literal, NamedNode } from '@oaknational/graph-core/term';
+
+/**
+ * How serious a finding is: `sh:Violation` is an error, `sh:Warning` a warning.
+ */
+export type Severity = 'error' | 'warning';
+
+/**
+ * One place where the data breaks a rule.
+ */
+export interface Finding {
+  /** The whole address of the rule: a shape's own, or the one handed over with a query. */
+  readonly rule: string;
+  readonly severity: Severity;
+  /** The node that breaks the rule. */
+  readonly subject: NamedNode | BlankNode;
+  /** The rule's own message, as its author wrote it. */
+  readonly message: string;
+  /** The property at fault, where the shape's path is a single address. */
+  readonly path?: string;
+  /** The value at fault, where the engine names one. */
+  readonly value?: NamedNode | BlankNode | Literal;
+}
+
+/**
+ * Why a check or a query was refused, or could not finish.
+ *
+ * - `bad-term`: a term that an engine cannot hold, such as an address with a
+ *   space in it, or a triple used as a term.
+ * - `unnamed-rule`: a shape that can report has no address.
+ * - `no-message`: a shape that can report has not exactly one `sh:message`.
+ * - `unknown-severity`: a severity other than `sh:Violation` and `sh:Warning`.
+ * - `engine-failed`: an engine threw; `cause` holds what it threw.
+ */
+export type GraphErrorKind =
+  'bad-term' | 'unnamed-rule' | 'no-message' | 'unknown-severity' | 'engine-failed';
+
+/**
+ * An error of this package. The message says what to change.
+ */
+export interface GraphError {
+  readonly kind: GraphErrorKind;
+  readonly message: string;
+  readonly cause?: Error;
+}

@@ -1,0 +1,72 @@
+import type { Quad } from '@oaknational/graph-core/term';
+import { ok } from '@oaknational/result';
+import { describe, expect, it } from 'vitest';
+
+import { check } from './check.js';
+import { ex, turtle } from './test-helpers/turtle.js';
+
+const plan = turtle('ex:a a ex:Plan .');
+
+/** The kind of error that `check` gives for these shapes, with what it says. */
+async function refusal(shapes: readonly Quad[]): Promise<string> {
+  const result = await check({ data: plan, shapes });
+  return result.ok ? 'accepted' : `${result.error.kind}: ${result.error.message}`;
+}
+
+describe('the shapes that check refuses, whatever the data', () => {
+  it.each([
+    ['with a target', '[] a sh:NodeShape ; sh:targetClass ex:None ; sh:message "said" .'],
+    [
+      'that is reached through sh:property, at any depth',
+      `rule:top a sh:NodeShape ; sh:targetClass ex:None ; sh:message "top" ; sh:property rule:next .
+       rule:next sh:path ex:serves ; sh:message "next" ;
+         sh:property [ sh:path ex:name ; sh:minCount 1 ; sh:message "said" ] .`,
+    ],
+  ])('refuses a shape with no address %s, and quotes it', async (_, shapes) => {
+    expect(await refusal(turtle(shapes))).toMatch(/^unnamed-rule: .*"said"/u);
+  });
+
+  it.each([
+    ['no message', ''],
+    ['two messages', 'sh:message "one", "two" ;'],
+  ])('refuses a rule with %s, and names it', async (_, message) => {
+    const shapes = turtle(`rule:x a sh:NodeShape ; ${message} sh:targetClass ex:None .`);
+
+    expect(await refusal(shapes)).toMatch(/^no-message: .*\/rules\/x /u);
+  });
+
+  it.each([['sh:Info'], ['ex:Grave'], ['sh:Warning , sh:Violation']])(
+    'refuses a rule of severity %s, and names it',
+    async (severity) => {
+      const shapes = turtle(`
+        rule:x a sh:NodeShape ; sh:targetClass ex:None ; sh:message "x" ; sh:severity ${severity} .
+      `);
+
+      expect(await refusal(shapes)).toMatch(/^unknown-severity: .*\/rules\/x /u);
+    },
+  );
+
+  it('accepts a shape with no address and no message inside another', async () => {
+    const shapes = turtle(`
+      rule:x a sh:NodeShape ; sh:targetClass ex:Plan ; sh:message "x" ;
+        sh:node [ sh:nodeKind sh:IRI ] ;
+        sh:not [ sh:nodeKind sh:Literal ] ;
+        sh:or ( [ sh:nodeKind sh:Literal ] [ sh:property [ sh:path ex:name ; sh:maxCount 1 ] ] ) ;
+        sh:and ( [ sh:nodeKind sh:IRI ] ) ;
+        sh:xone ( [ sh:nodeKind sh:IRI ] ) ;
+        sh:property rule:served .
+      rule:served sh:path [ sh:inversePath ex:serves ] ; sh:message "served" ;
+        sh:qualifiedValueShape [ sh:nodeKind sh:IRI ] ; sh:qualifiedMaxCount 1 .
+    `);
+
+    expect(await check({ data: plan, shapes })).toStrictEqual(ok([]));
+  });
+
+  it('takes a shape that is also a class as a rule on the members of the class', async () => {
+    const shapes = turtle(`
+      ex:Plan a sh:NodeShape , rdfs:Class ; sh:message "a plan is text" ; sh:nodeKind sh:Literal .
+    `);
+
+    expect(await check({ data: plan, shapes })).toMatchObject(ok([{ rule: ex('Plan') }]));
+  });
+});

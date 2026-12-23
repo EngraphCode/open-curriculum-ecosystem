@@ -6,25 +6,22 @@ reads no file and prints nothing.
 
 ## Status
 
-Empty. The package, its registrations and its dependencies are in place; the
-two functions below have not landed.
+`check` runs shapes. Rule queries, and `select`, have not landed.
 
 ## Contract
 
-What the two functions will do. The change that builds each one proves it, and
-moves it from here to its TSDoc.
+What the package's two functions do, or will do.
 
-- **`validate(data, shapes)`** checks a graph against SHACL shapes. Each result
-  names its rule, its severity, its subject and its message. The engine's
-  `conforms` is not passed on, because engines disagree on it where a severity
-  is not one of SHACL's own.
+- **`check`** checks a graph against its rules. Each finding names its rule, its
+  severity, its subject and its message. The engine's `conforms` is not passed
+  on, because engines disagree on it where a severity is not one of SHACL's own.
 - **`select(data, query, values)`** runs a SPARQL query with values bound, and
   returns its rows.
 - **A constraint has one home.** What SHACL Core can say is a shape. What needs
   SPARQL is a query that returns the offenders.
 - **A constraint written as a query says what it is in its columns.** Beside the
-  offender it returns `?rule`, `?severity` and `?message`. Nothing is read from
-  a query's comments.
+  offender it returns `?severity` and `?message`. The caller hands over the
+  rule's address with the query, and nothing is read from a query's comments.
 - **`sh:sparql` in a shape is refused**, with a message that says to write the
   constraint as a query. The SHACL engine here implements SHACL Core only.
 
