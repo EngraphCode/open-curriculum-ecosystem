@@ -4255,7 +4255,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Candidate cure**: classify the UNKNOWN reading as a wait, retried from poll 1, leaving other
   first-poll failures to fail fast.
 - **Target surface**: agent-tools CLI (`merge-bot`).
-- **Status**: open; two instances, one seat.
+- **Status**: closed 2026-12-23 by the candidate cure: the UNKNOWN reading is an error class of its
+  own (`merge-reading.ts`), which the loop outwaits from poll 1.
 - **Owner direction status**: standing
 
 ### F-267 — the harness's auto-mode classifier refuses the persistent comms watcher (2026-09-29)

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type { PrStateReading } from '../pr-watch/state-types.js';
-import { ReadingUnavailableError, runMergeExecution } from './merge.js';
+import { ReadingUnavailableError } from './merge-reading.js';
+import { runMergeExecution } from './merge.js';
 import {
   makeDoorPort,
   mergeAsked,

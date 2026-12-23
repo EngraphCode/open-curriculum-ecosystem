@@ -58,10 +58,15 @@ export interface ReadPrStateOptions {
   readonly localReviewAccount: string | null;
 }
 
-// `mergeable: UNKNOWN` means GitHub has not computed mergeability yet — a
-// documented transient computed over seconds, so an immediate retry is a
-// no-op. Fail loud once rather than let a green reading settle over an
-// uncomputed conflict state.
+/**
+ * `mergeable: UNKNOWN`: GitHub has not computed mergeability yet, a documented transient
+ * computed over seconds. A class of its own, so that a caller able to wait can tell it from a
+ * reading that failed.
+ */
+export class MergeabilityNotComputedError extends Error {}
+
+// An immediate retry is a no-op. Fail loud once rather than let a green
+// reading settle over an uncomputed conflict state.
 function readMergeabilityComputedView(input: {
   readonly run: GhCommandExecutor;
   readonly viewArgs: readonly string[];
@@ -74,7 +79,7 @@ function readMergeabilityComputedView(input: {
   // returns UNKNOWN for) merged/closed PRs, whose terminal verdicts must
   // remain reachable — including a PR that closes mid-compound-read.
   if (view.state === 'OPEN' && view.mergeable === 'UNKNOWN') {
-    throw new Error(
+    throw new MergeabilityNotComputedError(
       `PR #${input.prNumber}: mergeability not yet computed (mergeable=UNKNOWN) — re-run in a few seconds`,
     );
   }
