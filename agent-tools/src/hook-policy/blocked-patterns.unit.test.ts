@@ -20,6 +20,22 @@ describe('findBlockedPattern', () => {
     });
   });
 
+  it.each(['ls *(#q.); rm -rf "$D"', "echo $(#a) don't\n rm -rf x\n)"])(
+    'reads a hash after a parenthesis both as a glob flag and as a note: %s',
+    (command) => {
+      const removal = { pattern: 'rm -rf', match: 'invocation' as const };
+
+      expect(findBlockedPattern(command, [removal])).toStrictEqual(removal);
+      expect(findBlockedPattern(command.replace('-rf', '-r'), [removal])).toBeNull();
+    },
+  );
+
+  it('leaves a hash after a parenthesis in a message alone', () => {
+    const removal = { pattern: 'rm -rf', match: 'invocation' as const };
+
+    expect(findBlockedPattern('git commit -m "a (#1)\n\nno rm -rf x"', [removal])).toBeNull();
+  });
+
   it('returns null when no blocked pattern matches', () => {
     expect(findBlockedPattern('pnpm lint', ['git push --force'])).toBeNull();
   });
