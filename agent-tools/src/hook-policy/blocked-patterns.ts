@@ -100,8 +100,7 @@ function appliesHere(entry: BlockedPatternEntry, hasBot: () => boolean): boolean
 function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading): boolean {
   switch (entry.match) {
     // Substring mode exists because token equality cannot see inside quoted
-    // arguments: the 2026-06-11 founding DOS command carried its busy-loop as
-    // one quoted token, sailing past a token-sequence trip for the same shape.
+    // arguments, nor a fork bomb however it is spaced.
     case 'substring':
       return reading.stripped.includes(entry.pattern.toLowerCase().replaceAll(/\s+/gu, ''));
     // Argv mode reads the invocation the way the command's own parser does
