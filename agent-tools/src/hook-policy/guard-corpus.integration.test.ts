@@ -98,11 +98,11 @@ const RUN_ITS_TEXT: readonly Form[] = [
   (c) => `echo ' ${c} ' | xargs -I{} sh -c '{}'`,
   (c) => `cat > x.sh <<'EOT'\n${c}\nEOT\nsh x.sh`,
   (c) => `cat > x.md <<'EOT'\n${c}\nEOT\n. ./x.md`,
+  (c) => `cat > x.sh <<'EOT'\n${c}\nEOT\nchmod +x x.sh && ./x.sh`,
 ];
 
 /** Lines the guard cannot tell from one that runs the text, refused for the entries read as words. */
 const MAY_RUN_ITS_TEXT: readonly Form[] = [
-  (c) => `cat > x.sh <<'EOT'\n${c}\nEOT\nchmod +x x.sh && ./x.sh`,
   (c) => `echo ' ${c} ' > x.sh`,
   (c) => `python3 - <<'EOT'\nos.system(" ${c} ")\nEOT`,
   (c) => `X=' ${c} '; $X`,
@@ -218,6 +218,7 @@ describe('canonical policy: a checkout or a switch that discards edits', () => {
     'git checkout --orphan x main',
     'git checkout -',
     'git checkout main && git rev-parse HEAD',
+    'cd ../w && git checkout -q --detach 4a7c50527 && git log -1 --oneline; git rev-parse HEAD',
     'git checkout -b x && git log -1 -- a.txt',
     "git commit -F- <<'EOF'\ndocs: why git checkout HEAD -- a.txt is refused\nEOF",
     'git switch main',
