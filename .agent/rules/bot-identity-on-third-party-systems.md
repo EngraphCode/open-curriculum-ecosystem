@@ -21,8 +21,8 @@ guard's `owner-credential-write` entry refuses a `gh` command that is not a
 listed read or a review submission and has no non-empty `GH_TOKEN` on it or
 exported before it. A token minted inside the assignment counts as none, and
 so does one minted into a variable whose length (`${#token}`) the line has not
-read. The guard reads the command text only and cannot tell whose token it is,
-so the credential-selection step and the preflight below still bind.
+read. The guard takes the place of neither the credential-selection step nor the
+preflight below: both still bind.
 
 Owner ruling (agreed ~2026-07-21; re-asserted verbatim 2026-07-23): "if we
 have a bot identity created to represent us on that system, then we MUST

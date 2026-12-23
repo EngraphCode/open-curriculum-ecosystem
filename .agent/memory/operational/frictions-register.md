@@ -1102,11 +1102,9 @@ records a cure, its Status line says so.
   line does not read before the write, because a failed mint leaves it empty and the write
   falls back to the owner; and nothing is refused in a clone with no merge-bot config, which has
   no other route.
-- **Still open**: the guard reads the command text only. It cannot tell a bot token from any
-  other non-empty value, and it does not see a token that is empty at run time, a plain
-  `git push`, the GitHub MCP tools, or a Codex or Cursor seat. There the cure is the
-  discipline the rule carries: the credential-selection step, and the preflight that proves
-  the credential before the first write.
+- **Still open**: the guard does not take the place of the discipline the rule carries: the
+  credential-selection step, and the preflight that proves the credential before the first
+  write.
 - **Target surface**: `bot-identity-on-third-party-systems` (the arming-time check)
 - **Status**: open
 - **Owner direction status**: standing (bot identity for all pushes, PRs and comments;
