@@ -2819,11 +2819,12 @@ readings in the delegates' own transcripts were not swept. A further pass found 
 
 ## 2026-12-23 — a rule's scan that linted nothing reported no violations
 
-- A one-off script went through every tracked code file outside `.agent/`, and gave the 527 whose text
-  holds `.agent` to ESLint's `Linter` with one rule and `files: ['**/*']`. It printed zero reports and
-  exited 0. ESLint had answered "No matching configuration found" for each of the 527: that pattern
-  alone brings no such file into a configuration, and one that names the extensions does. The script counted files not linted, which
-  is what showed it. A scan is believed once it finds the known case on the unmended tree.
+- A one-off script went through every tracked code file outside `.agent/`, and gave those whose text
+  holds `.agent` to ESLint's `Linter` with one rule and `files: ['**/*']`. It printed zero reports
+  and exited 0. ESLint had answered "No matching configuration found" for the 527 TypeScript files
+  whose text holds `.agent`: that pattern alone brings no such file into a configuration, and one
+  that names the extensions does. The script counted files not linted, which is what showed it. A
+  scan is believed once it finds the known case on the unmended tree.
 
 ## 2026-12-23 — two skills' evaluation cases had their scenarios in the skills' own texts
 
@@ -2835,8 +2836,8 @@ readings in the delegates' own transcripts were not swept. A further pass found 
   free service for teachers: the skill's worked instance of the dependency sweep. An answer written
   with the skill can repeat its text, so a pass shows no judgement.
 - **The answers named their arm.** Each case's prompt asks for the skill by name. All six stored
-  answers written without it, three for each case, open by saying that it is not available, so a judge
-  given them blind knows which arm it reads. The run was not made.
+  answers written without it, three for each case, say near the start that it is not available, so a
+  judge given them blind knows which arm it reads. No later run is stored beside either skill.
 - What it changes: search the skill's text, its references included, for a case's scenario before the
   case is kept, and read a few blinded answers before paying for the rest.
 
