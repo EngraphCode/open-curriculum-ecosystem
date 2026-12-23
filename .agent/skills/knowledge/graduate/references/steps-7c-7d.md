@@ -51,7 +51,7 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       --active <path> --now <iso> --platform <platform> --model <model>`,
       the path as in item 1 and the time read from the clock. It moves every
       stale entry to `closed-claims.archive.json` with its closure; never
-      edit either file by hand. Archive, do not delete — conversation files, field notes, and
+      move a stale entry by hand. Archive, do not delete — conversation files, field notes, and
       shared-communication-log entries may cite archived `claim_id` values
       permanently. A stale commit-window claim is a high-signal interrupted
       staging/commit attempt; archive it as stale and surface the summary.

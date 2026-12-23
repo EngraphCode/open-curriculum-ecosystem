@@ -71,10 +71,10 @@ a Codex one.
    status, intended boundary, inherited working-tree status, heartbeat
    cron status, and any preferred cycle). The boundary the report states
    is derived from the owner's words, whatever channel delivered them (a
-   coordinator's relay that quotes the owner, with its place and date, is
-   acted on as the standing default and gives way to the owner's own word,
-   PDR-064 §Owner-probe semantics; it is never the owner's permission for an
-   act that needs it), and
+   coordinator's relay of the owner's words is acted on as the standing
+   default and gives way to the owner's own word, PDR-064 §Owner-probe
+   semantics; it is never the owner's permission for an act that needs it,
+   [`precedence-is-not-approval`](../../../../.agent/rules/precedence-is-not-approval.md)), and
    from nothing else: a peer's own routing can narrow that boundary, never
    widen it, and a peer confirming a seat's reading of the owner's words is
    not evidence for the reading (a seat spent fifteen minutes on a widened
