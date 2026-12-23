@@ -87,12 +87,12 @@ at startup to prevent accidental PII collection.
 
 Set in the execution environment (CI, local `.env.local`, or shell):
 
-| Variable                    | Value                                        |
-| --------------------------- | -------------------------------------------- |
-| `SENTRY_MODE`               | `sentry` (the default, `off`, sends nothing) |
-| `SENTRY_DSN`                | Search CLI project DSN from Step 1           |
-| `SENTRY_RELEASE`            | Set explicitly (no Vercel auto-resolution)   |
-| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                                        |
+| Variable                    | Value                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `SENTRY_MODE`               | `sentry` (the default, `off`, sends nothing)                                           |
+| `SENTRY_DSN`                | Search CLI project DSN from Step 1                                                     |
+| `SENTRY_RELEASE_OVERRIDE`   | The release name. Without it, the release is `local-dev`; `SENTRY_RELEASE` is not read |
+| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                                                                                  |
 
 **Note**: Search CLI Sentry adoption is complete (2026-04-12). Local
 `.env.local` credentials provisioned. The Search CLI has no Vercel
