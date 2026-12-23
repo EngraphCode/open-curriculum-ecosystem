@@ -17,6 +17,14 @@ Practice Core package.
 - **What a receiving repo does.** Adopt `roles.md` and PDR-144, and mend its own texts that name a
   delivery lead or a single owner-interface.
 
+## [open-curriculum-ecosystem] 2026-12-23 — a fresh adjudicator settles a pair on which others differ
+
+- **The change.** `roles.md` §Reviewer, Tier: where any of the adjudicators on the same pairs differ
+  on one, a fresh adjudicator who has not seen their verdicts settles it.
+- **Why.** The entry asked for several adjudicators in place of a frontier one, and did not say what
+  happens when they disagree.
+- **What a receiving repo does.** Adopt the sentence.
+
 ## [open-curriculum-ecosystem] 2026-12-23 — the Director may run the merge of a finished pull request
 
 - **The change.** PDR-144 clause 6 and `roles.md` §Director: beside editing the foundational

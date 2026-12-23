@@ -225,7 +225,7 @@ When findings fall outside code quality scope, delegate to the appropriate speci
 
 Structure your review as follows:
 
-```text
+````text
 ## Code Review Summary
 
 **Scope**: [Brief description of what was reviewed]
@@ -273,6 +273,7 @@ Structure your review as follows:
 
 - [ ] [Follow-up 1]
 - [ ] [Follow-up 2]
+````
 
 ## Specialised Review Guidance
 
