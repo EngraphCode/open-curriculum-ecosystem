@@ -31,7 +31,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this before a pu
    instead), and so does a Claude cloud push made under the fallback the
    owner's 2026-08-31 ruling now is
    (`.agent/claude-harness-integrations/cloud-environment.md`, which scopes it,
-   relies on CI as the gate and names the in-session validation it keeps). The identity route for a push is
+   relies on CI as the gate and names the in-session validation it keeps), and so
+   does a push of Markdown alone, by [its own route](#a-markdown-only-push). The identity route for a push is
    `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
    cloud profile first: a detected Work cloud session pushes as
    [`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
@@ -90,3 +91,42 @@ open together at the moment of ratification (`worktree-hygiene` §1 fires at the
 push that carries a commit, so a plan with no commit holds no draft and the two rules govern different moments).
 A draft that cannot move holds a slot and ages its base (the owner retired a waiting draft;
 from a handoff record).
+
+## A Markdown-only push
+
+The owner's standing ruling of 23 December 2026, in
+[`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md),
+lets a push of Markdown alone skip the pre-push hook. Commit as usual, with the
+commit hooks on. Then, in this order:
+
+1. List every file of every commit the push sends:
+
+   ```bash
+   git fetch origin
+   git log -m --no-renames --name-only --format= HEAD --not --remotes=origin
+   ```
+
+   If any file does not end in `.md`, push through the hooks. A merge lists
+   the files it brings in, so a merge of the default branch usually goes
+   through the hooks.
+2. Scan those commits for secrets, then price the review loop. These are the two
+   steps of the hook that GitHub repeats too late or not at all:
+
+   ```bash
+   refs="$(mktemp)"
+   echo "refs/heads/<branch> $(git rev-parse HEAD) refs/heads/<branch> 0" > "$refs"
+   pnpm agent-tools:secret-scan --remote origin --refs-file "$refs"
+   pnpm --silent agent-tools:review-cost gate --refs-file "$refs"
+   ```
+
+   Read each exit code. If either is not 0, stop: do not push.
+3. Push:
+
+   ```bash
+   HUSKY=0 pnpm agent-tools merge-bot push --branch <branch>
+   ```
+
+4. If the branch has no open pull request, open a draft at once: without one, no CI runs.
+5. Merge only when the pull request's required checks have ended green.
+
+If a guard or a permission refuses any step, stop and report it.

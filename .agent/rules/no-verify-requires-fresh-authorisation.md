@@ -27,10 +27,10 @@ syntax used to achieve the skip is the agent's responsibility, and any mechanism
 above counts as a skip whether the owner's authorisation language named that
 specific spelling or not.
 
-**A standing owner ruling may narrow this rule's scope for a named session
-class** (authority model: PDR-025 §Gate binding and policy authority — the
+**A standing owner ruling may narrow this rule's scope for a named class of
+session or of change** (authority model: PDR-025 §Gate binding and policy authority — the
 agent is bound absolutely; policy change is the owner's power alone). Where the owner has recorded such a ruling in the repository's
-operational surfaces — naming the session class, the substitute gates that
+operational surfaces — naming the class, the substitute gates that
 carry every check the skipped hooks provided, and the condition that
 re-opens the decision — the standing ruling *is* the owner authorisation
 within that exact scope. The ruling itself and its mechanics live in the
@@ -66,6 +66,20 @@ checks, its push cadence and the defects that invoke it live in
 The decision re-opens when CI's coverage narrows relative to the local gates.
 This ruling authorises only `HUSKY=0`; `--no-verify`, alternate environment
 variables and hook-path manipulation still require fresh owner initiation.
+
+**Standing owner ruling — Markdown-only pushes, 23 December 2026.** The owner:
+"for low-risk pushes, such as markdown files only, we run the formatter, then
+commit and push with HUSKY=0 and let the GitHub CI checks be the guards". When
+and only when every file in every commit that the push sends is Markdown,
+`HUSKY=0` is authorised for it, with the substitute checks run first. The
+route and those checks live in the `pr-lifecycle` skill,
+[`phase-1-before-opening.md`](../skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push).
+A change with any other file in it goes through the hooks, generated copies
+included. Nothing merges until the pull request's required checks have ended
+green. The decision re-opens when CI's coverage narrows relative to the local
+gates. This ruling authorises only `HUSKY=0`; `--no-verify`, alternate
+environment variables and hook-path manipulation still require fresh owner
+initiation.
 
 If a hook is failing:
 
