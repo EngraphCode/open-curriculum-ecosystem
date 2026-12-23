@@ -174,7 +174,8 @@ PRs are merged to `main` after:
 
 1. CI passes
 2. A review, where the change's complexity or risk justifies one ([Review request policy](../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md)), and any approval that the branch's rules require of whoever merges
-3. No unresolved review comments
+3. The sign-off that the change's class requires ([Production change sign-off](./production-change-sign-off.md)): a change to a trust, privacy or request-path boundary always has a specialist review, then the repository owner's explicit go-ahead on that pull request
+4. No unresolved review comments
 
 When a feature branch has diverged significantly from `main` (100+ files
 changed on either side, 10+ conflicts in a dry-run merge), follow the
