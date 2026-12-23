@@ -73,12 +73,14 @@ export const TOKEN_SCOPES = {
    *
    * WIDER THAN SOME OF ITS USES, knowingly. Per GitHub's endpoint→permission
    * metadata, PR create/edit and reviewer requests need `pull_requests: write`
-   * alone; only merge, push and update-branch need the other two. The
+   * alone. Merge, push and update-branch need `contents: write`, and so does a
+   * ready mark other than the one on `pull-request-conversation` below; push
+   * and update-branch need `workflows` where they change a workflow file. The
    * conversation writes — comments, review replies, thread resolution, the
-   * ready mark, the close — are `pull-request-conversation` below since
-   * 2026-10-29: the MCP-391 split, made at the review of the writes command
-   * and proved on that command's own pull request. This set stays the honest
-   * one for the span as named.
+   * close — are `pull-request-conversation` since 2026-10-29: the
+   * MCP-391 split, made at the review of the writes command and proved on that
+   * command's own pull request. This set stays the honest one for the span as
+   * named.
    */
   'pull-request-work': {
     pull_requests: 'write',
@@ -88,15 +90,17 @@ export const TOKEN_SCOPES = {
 
   /**
    * The bot's writes on a pull request's CONVERSATION — an issue comment, a
-   * review reply, a thread resolution, the ready mark, the close — each of
-   * which needs `pull_requests: write` alone: the REST calls by GitHub's
-   * endpoint→permission metadata, the two GraphQL mutations by the same
-   * permission on the pull request they mutate. What `merge-bot pull-request`
-   * mints for those verbs: a comment has no business holding contents and
-   * workflows write for its one call. `open` stays on `pull-request-work`,
-   * since its branch read needs `contents`. The ready mark is here for the
-   * bot's own draft in a public repository; any other needs `contents: write`
-   * too, so `merge-bot gh` mints `pull-request-merge` for it.
+   * review reply, a thread resolution, the close — each of which needs
+   * `pull_requests: write` alone: the REST calls by GitHub's
+   * endpoint→permission metadata, the thread resolution, a GraphQL mutation,
+   * by the same permission on the pull request it mutates. What
+   * `merge-bot pull-request` mints for those verbs: a comment has no business
+   * holding contents and workflows write for its one call. `open` stays on
+   * `pull-request-work`, since its branch read needs `contents`.
+   *
+   * `merge-bot pull-request ready` mints it too, for the bot's own draft in a
+   * public repository, where it is enough. GitHub has been seen to refuse it
+   * for any other draft, so `merge-bot gh` mints `pull-request-merge` there.
    */
   'pull-request-conversation': {
     pull_requests: 'write',
@@ -105,9 +109,10 @@ export const TOKEN_SCOPES = {
   /**
    * The MERGE act: what the settlement-gated `merge-bot merge` command mints,
    * and `merge-bot gh` for a merge, a create and a ready mark. As a rule a
-   * merge needs nothing wider, `workflows` included (PR #557, above), and `workflows: write` is the repository's highest-value write: it
-   * must not sit in process memory for a 50-minute poll budget that never uses
-   * it (security D3, 2026-08-06). `pull-request-work` remains the scope for the
+   * merge needs nothing wider, `workflows` included (PR #557, above), and
+   * `workflows: write` is the repository's highest-value write: it must not
+   * sit in process memory for a 50-minute poll budget that never uses it
+   * (security D3, 2026-08-06). `pull-request-work` remains the scope for the
    * update-branch/push callers that genuinely need `workflows`.
    *
    * The exception, seen once (2026-12-23): where the branch and its base had

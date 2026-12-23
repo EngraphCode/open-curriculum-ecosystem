@@ -267,9 +267,11 @@ permissions investigation.
   lane routes the mechanical key-turn to the Director as proxy — judgment
   stays with the lane seat.
 
-`pull-request-work` is wider than PR create needs: only merge, push and
-update-branch need `contents`/`workflows`. The conversation writes (comments,
-review replies, thread resolution, the ready mark, the close, a local
+`pull-request-work` is wider than several of its uses need. Merge, push and
+update-branch need `contents: write`, and so does a ready mark, except on the
+bot's own draft in a public repository. Push and update-branch need
+`workflows: write` where they change a workflow file. The conversation
+writes (comments, review replies, thread resolution, the close, a local
 review, a pull request's edit) are `pull-request-conversation`, `pull_requests: write` alone,
 since 2026-10-29: the MCP-391 split, made at the review of `merge-bot pull-request` and proved
 on that command's own pull request, the GraphQL mutations included. Read
@@ -694,7 +696,7 @@ begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
   not on the list for the same reason, and because it can make any write.
 - **The scope is fixed by the command.** There is no `--scope`; the help shows
   the scope of each command. `pr ready` holds `contents: write` beside
-  `pull_requests: write`: GitHub's `markPullRequestReadyForReview` needs both,
+  `pull_requests: write`: GitHub has been seen to refuse the second alone,
   except for the bot's own draft in a public repository.
 - **A view of a private repository names its fields**, as in
   `pr view <n> --json title,body,files`. The view's token reads pull requests
@@ -770,7 +772,10 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 - Each verb mints the scope it needs and no wider (`token-scopes.ts`):
   `open` the `pull-request-work` span (its branch read needs `contents`);
   `comment`, `reply`, `resolve`, `ready`, `close` and `local-review` the
-  `pull-request-conversation` scope, `pull_requests: write` alone.
+  `pull-request-conversation` scope, `pull_requests: write` alone. That is
+  enough for `ready` on the bot's own draft in a public repository. GitHub has
+  been seen to refuse it in a private repository, and on a draft that somebody
+  else opened.
 - `local-review` posts a reviewer's report under the fixed head the merge
   command reads as a local review (a first line
   `**Local review (agent comment)**`, the reviewer, `**Reviewed commit:**`
