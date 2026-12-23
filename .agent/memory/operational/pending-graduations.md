@@ -42,8 +42,8 @@ fitness_content_role: drainable-buffer
 The canonical register of **learned doctrine awaiting its permanent home** —
 a lesson, pattern, or decision that is *already settled* and simply not yet
 written into the rule / PDR / ADR / skill / role template / check / code /
-governance doc where it will live and fire. Every live entry is decision-debt (`status: pending/due/overdue`),
-drained by **graduating** it (write it into its home, verify, then remove the
+governance doc where it will live and fire. Every live entry is decision-debt
+(`status: pending/due/overdue`), drained by **graduating** it (write it into its home, verify, then remove the
 entry) or **rejecting** it (decided not worth a home, with the reason). The
 target is empty (`fitness_item_count_target: 0`); provenance and adaptation are
 the safety net for a wrong call.
@@ -91,8 +91,8 @@ An entry belongs ONLY if all three hold:
 - **A tooling gap** → the frictions register.
 
 The test: if you cannot name the *exact* rule / PDR / ADR / skill / role template /
-check / code / doc section the entry will be written into, it is probably not a graduation — find its real
-home above. An item only remains live decision-debt when it is genuinely settled
+check / code / doc section the entry will be written into, it is probably not a
+graduation — find its real home above. An item only remains live decision-debt when it is genuinely settled
 doctrine, has a doctrine home, and that home just has not been authored yet. An entry
 leaves this file by its exact title: the five bullets above share the entry shape, so a
 removal by shape takes them too (2026-10-14).

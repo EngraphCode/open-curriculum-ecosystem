@@ -455,8 +455,8 @@ shared worktree changes hands,
    `.agent/memory/operational/open-questions.md` (`.agent/memory/operational/open-questions.md`)
    using the `Q-NNN` entry shape. Do **not** duplicate questions already owned
    by an active plan, ADR, or PDR; link to the owning artefact instead. Urgent
-   owner-direction questions stay in chat or directed comms. ADR/PDR/pattern
-   candidates stay under step 6b and pending-graduations; cross-link only when
+   owner-direction questions stay in chat or directed comms. ADR/PDR
+   candidates and reusable lessons stay under step 6b and pending-graduations; cross-link only when
    a candidate is blocked on an unresolved question.
 
    **6c. Subjective experience — strictly voluntary.**
