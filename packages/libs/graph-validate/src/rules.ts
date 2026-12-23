@@ -16,7 +16,7 @@ import { demands } from './shape-table.js';
 import type { GraphError, Severity } from './types.js';
 
 /** What a rule says of itself. */
-export interface Rule {
+interface Rule {
   readonly severity: Severity;
   readonly message: string;
 }
