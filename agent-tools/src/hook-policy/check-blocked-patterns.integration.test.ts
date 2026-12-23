@@ -350,7 +350,7 @@ describe('canonical policy: ripgrep clustered-replace fingerprint', () => {
       }
       if (typeof raw !== 'string' && (raw.match === 'argv' || raw.match === 'invocation')) {
         // The same bargain for argv mode: a pattern the option tables cannot
-        // parse matches nothing at run time, so it fails HERE instead.
+        // parse is matched only by its words at run time, so it fails HERE.
         expect(parseArgvPattern(raw.pattern)).not.toBeNull();
       }
     }

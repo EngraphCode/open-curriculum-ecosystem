@@ -86,7 +86,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
    also checked against every condition the record itself states.
 
 **No draft waits for a ratification.** Work whose premise awaits the owner's word waits on
-its ticket with no commit on a worktree branch; the branch, its first commit and its draft
+its ticket (on the Engraph fork, its plan node) with no commit on a worktree branch; the branch, its first commit and its draft
 open together at the moment of ratification (`worktree-hygiene` §1 fires at the first
 push that carries a commit, so a plan with no commit holds no draft and the two rules govern different moments).
 A draft that cannot move holds a slot and ages its base (the owner retired a waiting draft;

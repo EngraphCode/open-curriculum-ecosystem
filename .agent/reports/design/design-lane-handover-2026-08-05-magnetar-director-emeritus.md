@@ -100,7 +100,7 @@ the routing seat:
   the observable record at time of use; new public wording goes to the
   owner as rendered options.
 - Sizing reframe (2026-08-03, in part): "I reject that adding some
-  coloured dots will take days, the foundations are in place".
+  coloured dots will take days, the foundations are in place [...]".
   Foundations-adjacent work is
   PORT-speed with working examples, deliberate quality — not
   design-from-scratch estimates.

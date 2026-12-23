@@ -103,9 +103,9 @@ function collectRequired(
  * carry, and the operands it must carry. Returns `null` when the command,
  * subcommand or any option is unknown to the tables, or when neither an
  * option nor an operand is named, unless the table lists no options
- * (`git restore`): such a subcommand is matched whole. An entry that does not
- * parse matches nothing, and the canonical-policy test makes that a
- * commit-time failure rather than a silent gap.
+ * (`git restore`): such a subcommand is matched whole. The guard
+ * matches an entry that does not parse by its words, as a build older than the
+ * policy must, and the canonical-policy test fails on one at commit time.
  */
 export function parseArgvPattern(pattern: string): ArgvPatternSpec | null {
   const [command, ...rest] = pattern.trim().split(/\s+/u).filter(Boolean);

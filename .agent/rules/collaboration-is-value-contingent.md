@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Every piece of collaboration functionality (monitor, heartbeat, broadcast, claim, commit-queue ceremony, directed event) is justified only by the value it provides in the current context. Monitors are awareness — keep them; repetitive low-value emission is ceremony — drop it. Name the consumer that relies on the output before reaching for the mechanism.
+description: Every piece of collaboration functionality (monitor, heartbeat, broadcast, claim, commit-queue ceremony, directed event) is justified only by the value it provides in the current context. A monitor is awareness — keep it while it has a consumer; repetitive low-value emission is ceremony — drop it. Name the consumer that relies on the output before reaching for the mechanism.
 ---
 
 # Collaboration Functionality Is Value-Contingent
@@ -16,9 +16,10 @@ on what the functionality produces, here and now.
 
 - **Awareness** is passively knowing the team's state: the all-channels
   comms watcher, a working-tree watcher, a git-state watcher. Awareness is
-  the cheap precondition for responding in time. It is near-universally
-  justified and is **never** ceremony. A role whose value depends on timely
-  response (the commit warden) is blind without it.
+  the cheap precondition for responding in time: a role whose value depends
+  on timely response (the commit warden) is blind without it. When the comms
+  watcher is needed is
+  [`comms-all-channels-watcher`](comms-all-channels-watcher.md)'s to say.
 - **Behaviour** is the valuable response to what awareness surfaces: gate
   and commit a ready bundle, flag a dangerous git state, route work, raise a
   blocker. This is where collaboration delivers value.
@@ -40,11 +41,9 @@ rotating cast).
 Name the **consumer** that relies on this functionality's output in the
 current context. No consumer means no value; do not do it.
 
-- Awareness monitors almost always have a consumer (you, needing to respond
-  in time) — keep them. The comms watcher has none while every live peer can be
-  messaged directly ([`comms-all-channels-watcher`](comms-all-channels-watcher.md)). Do NOT mis-file a monitor as ceremony and drop it;
-  that blinds the role. Keeping one assumes work it serves: the owner,
-  2026-08-14, to OCE's Director, "any agent that has no active work for an
+- An awareness monitor's consumer is you, needing to respond in time. While
+  you do, keep it: dropping it as ceremony blinds the role. Keeping one
+  assumes work it serves: the owner, 2026-08-14, to OCE's Director, "any agent that has no active work for an
   hour should go into cold pause. This is to prevent the monitors draining
   tokens for no value".
 - Outgoing periodic emission is the contingent surface. A liveness
@@ -61,7 +60,7 @@ current context. No consumer means no value; do not do it.
   registry showing no consumer; it must not be claimed once a consuming peer
   is present.
 - An owner direction to "minimise ceremony" trims the ceremony surface
-  (repetitive low-value emission), never the awareness monitors.
+  (repetitive low-value emission), never a monitor that has a consumer.
 - **Self-limits are gated on asking, never silent** (owner instruction,
   standing, 2026-07-28 — verbatim: *"that quota was for a specific situation
   and no longer applies, please do not silently limit yourself, always
@@ -110,9 +109,8 @@ parenting PDR-082/080/066 — authored at that second instance, not pre-emptivel
 
 - [PDR-082 (n=2 collaboration mode)](../practice-core/decision-records/PDR-082-n2-collaboration-mode.md)
   — **Status: Adopted** (2026-06-15). The value-contingency principle applied
-  at one scale: drop the heartbeats and message-sweeps the owner sees directly,
-  retain the all-channels watcher. This rule names the general principle;
-  PDR-082's team-size framing was the founding instance, and the
+  at one scale: drop the heartbeats and message-sweeps the owner sees directly.
+  This rule names the general principle; PDR-082's team-size framing was the founding instance, and the
   consumer-presence generalisation it hypothesised graduated to PDR-078 §4 (the
   consumer-absent exemption) on its second instance.
 - [PDR-080 (coordination-event absorption is signal-driven)](../practice-core/decision-records/PDR-080-coordination-event-absorption-is-signal-driven.md)
@@ -124,8 +122,8 @@ parenting PDR-082/080/066 — authored at that second instance, not pre-emptivel
   — collaboration mechanisms are knowledge-providing tripwires for reasoning
   peers, not ceremony.
 - [`comms-all-channels-watcher.md`](comms-all-channels-watcher.md) and
-  [`liveness-heartbeat-cron.md`](liveness-heartbeat-cron.md) — the awareness
-  surface (always-value) and the outgoing-emission surface (contingent).
+  [`liveness-heartbeat-cron.md`](liveness-heartbeat-cron.md) — when the
+  comms watcher is needed, and the outgoing-emission surface.
 
 ## Enforcement
 

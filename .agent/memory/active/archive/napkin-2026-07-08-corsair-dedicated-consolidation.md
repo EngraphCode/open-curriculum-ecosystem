@@ -144,7 +144,7 @@ New session observations append below.
   tokens/reviewer; the tranche-1 three-layer chain (code+test+security) produced 17+5 real
   findings incl. two S1-blockers and a security class the builders missed — every layer paid.
   Adversarial review of freshly-built detector tooling is not optional overhead; it is where
-  most of the truth arrived (matches the donor's measured result).
+  most of the truth arrived.
 - **Watcher hourly backstop cadence**: the canonical `timeout 3600` guard kills the watcher
   every hour (exit 124, SIGTERM relay) — designed; the response is re-arm on the same
   seen-file + one inbox-shaped gap sweep. Five arms this session, zero missed events.

@@ -15,12 +15,14 @@ vulnerability scanning gate);
 
 ## Context
 
-`main` is protected by a repository ruleset requiring three status checks —
-`CodeQL`, `SonarCloud Code Analysis`, and `run-quality-gates` — plus a
-`required_deployments: [Preview]` rule and code-owner review. Without
-`strict_required_status_checks_policy`, two independently-green PRs can merge
-into a `main` that neither tested together (semantic merge skew: "both green,
-`main` breaks").
+`main` is protected by a repository ruleset. When this was decided, the ruleset
+required three status checks — `CodeQL`, `SonarCloud Code Analysis`, and
+`run-quality-gates` — plus a `required_deployments: [Preview]` rule and
+code-owner review. The ruleset is the authority on what is required now, and it
+differs by repository; `gh api repos/<owner>/<repo>/rules/branches/main` reads
+it. Without `strict_required_status_checks_policy`, two independently-green PRs
+can merge into a `main` that neither tested together (semantic merge skew: "both
+green, `main` breaks").
 
 GitHub offers two mechanisms to close that gap:
 
@@ -36,8 +38,8 @@ repo's integrations (see "Why not a merge queue").
 ## Decision
 
 Use **require-branches-up-to-date** (`strict_required_status_checks_policy:
-true`). Do **not** use a merge queue. Keep the three required status checks,
-`required_deployments: [Preview]`, and code-owner review.
+true`). Do **not** use a merge queue. Keep the three status checks required when
+this was decided, `required_deployments: [Preview]`, and code-owner review.
 
 ## Why this approach (require branches up to date)
 
@@ -60,9 +62,9 @@ true`). Do **not** use a merge queue. Keep the three required status checks,
 ## Why not a merge queue
 
 A merge queue requires **every** required gate to report a status (or
-deployment) against the temporary `merge_group` ref. None of the three required
-checks does so as currently configured, and the route to fix each is heavy or
-self-contradicting:
+deployment) against the temporary `merge_group` ref. None of the three
+checks required when this was decided does so as currently configured, and the
+route to fix each is heavy or self-contradicting:
 
 - **CodeQL (default setup)** does not run on the `merge_group` event and cannot
   report in a queue. This is a long-standing, unresolved GitHub limitation:
@@ -136,3 +138,14 @@ on: (a) migrating CodeQL to advanced setup with a `merge_group` trigger;
   The decision to require branches up to date and not use a merge queue stands;
   its decisive reason is now that the required check cannot report on a queue
   ref, rather than that the advanced-setup precondition is unmet.
+- **2026-12-23 — the required checks are read from the ruleset.** Read on this
+  date from each repository's ruleset, the required status checks were
+  `run-quality-gates`, `secret-scan` and `static-checks` in
+  `EngraphCode/open-curriculum-ecosystem`, and `CodeQL`,
+  `SonarCloud Code Analysis`, `run-quality-gates` and `Vercel` in
+  `oaknational/oak-open-curriculum-ecosystem`. Neither ruleset had a
+  `required_deployments` rule. Code-owner review was required in
+  `oaknational/oak-open-curriculum-ecosystem` and not in
+  `EngraphCode/open-curriculum-ecosystem`. The decisive reason in the 2026-09-26
+  entry applies only where `CodeQL` is a required check. Context, Decision and "Why
+  not a merge queue" now date the set they name.

@@ -108,11 +108,10 @@ at the top. Fields:
   untagged platform session id on cloud seats; the harness session id
   otherwise — PDR-027, 2026-08-24 amendment), if available; `unknown`
   otherwise.
-- `agent_name` — optional persistent name for the agent-on-this-
-  thread; chosen by the owner or a descriptive default. The name
-  carries across sessions so a resuming agent can take the existing
-  identity (same agent, new session) or add a new identity (a
-  second agent joining).
+- `agent_name` — optional name for the agent-on-this-thread; chosen
+  by the owner or a descriptive default.
+- `id` — the session's full UUID. With `agent_name` it is the identity
+  key; the rule below says when a row is updated and when one is added.
 - `role` — free-form short label (e.g. `drafter`, `executor`,
   `reviewer`, `initiator`).
 - `first_session` / `last_session` — dates the identity first
@@ -232,9 +231,8 @@ are next touched — not a mass rewrite.)
   work, with its first records commit there. A session whose work has no
   thread writes no row: its claim carries its identity. Add your row to the thread's
   `Participating agent identities` table per the additive-identity
-  rule above. If you match an existing row's
-  platform/model/agent_name, update `last_session` on that row
-  instead.
+  rule above, or update `last_session` on the row that rule says is
+  yours.
 
 ### Before any edits
 

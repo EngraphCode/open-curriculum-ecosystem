@@ -96,7 +96,9 @@ branch carrying work is in a pull request or deleted (owner, 2026-09-24, two mes
 "Standing rule, with aim for zero open PRs on balance , no work in remote branches that is not in a PR, and  work is not delivered until it is merged" and
 "do not assume that a branch existing on the remote means that it should be merged, assess each one first. I suspect most have been assessed before. Any that should not be merged get deleted. A branch on the remote is NOT a compromise, they are not safe, they are not a backup option, they should be in PRs, or they should be deleted. That is a rule, remember it").
 §6 carries the assessment, and the two circumstances in which an agent deletes a remote
-branch. The default branch is not a work branch, and
+branch. A branch whose pull request was closed out is the one exception: it stands with
+none until §6 lets it be deleted, and no new draft is opened for it unless a session takes
+the work up again. The default branch is not a work branch, and
 neither is a mirror of an upstream's default branch that a fork sync lands on. The firing
 moment is the FIRST PUSH THAT CARRIES A COMMIT, as for a worktree above (GitHub refuses a pull request with no commits ahead of its base, so a push that carries
 none has no pull request to open). The coordination branch opens its fold PR as a draft
@@ -161,11 +163,14 @@ HEAD under everyone sharing the checkout, so their next commits land on the wron
 (worked failure 2026-06-29: an unauthorised `checkout -b` put the owner's next two
 commits on an agent's feature branch). The mirror discipline: in a shared checkout,
 verify `git branch --show-current` before **each** commit — a peer can move the branch
-under you mid-session. When commits do land on the wrong branch, recover without loss
-and without destructive ops: `git branch -f <intended> <tip>` (fast-forward the intended
-branch to the commits), `git switch <intended>` (content-identical, so uncommitted work
-carries over), then `git branch -f <other> <its-clean-base>` to re-point the polluted
-branch. No reset, no rebase, no force-push.
+under you mid-session. When commits do land on the wrong branch, first keep both tips
+(`git branch keep-<date>-<name> <tip>` for each), then read `git log <intended>..<tip>` and
+`git log <tip>..<intended>`. If the second is empty and the first holds only
+your own commits, `git fetch . <tip>:<intended>` moves
+the intended branch, and refuses anything but a fast-forward; where that branch is checked out in
+a worktree, run `git merge --ff-only <tip>` there instead. Otherwise, cherry-pick your
+commits onto the intended branch in that branch's own worktree. The other branch stays as it
+is until its owner agrees to move it. No `git branch -f`, no reset, no rebase, no force-push.
 
 **A peer's untracked file is not evidence of abandonment.** Before committing another
 session's untracked file "to conserve in-flight work", check it is not being actively
@@ -300,7 +305,7 @@ under a `preserve/` tag on owner ruling; branch removed same day).
 
 **No PR is kept open to preserve work.** When no session is working on it, it is merged
 or closed out (`pr-lifecycle`; owner, 2026-12-23). Its branch may then stand with no pull
-request, the one case that §1 allows: it is reported, and deleted once one of the two
+request, the one exception to §1: it is reported, and deleted once one of the two
 circumstances above holds.
 
 **"Orphaned" is a RECORD-BINDING question, never a git-state question**
@@ -337,8 +342,9 @@ the primary path passed explicitly (`comms list/watch/inbox --comms-dir`, `claim
 --active`); only `comms send` auto-anchors to the primary, and a relative path silently
 lands worktree-local. Switching branches with dirty doctrine files carries a broken
 validator state into the next branch's hook run (two failed ceremonies of about eight
-minutes each, 2026-09-06): commit or leave a dirty file before switching, never carry it;
-an untracked file parks in the session scratchpad and the index is regenerated. Per-seat
+minutes each, 2026-09-06): commit a dirty file before switching, and if it is not yours to
+commit, do not switch. Commit an untracked file of yours by name first; leave one that is not
+yours where it is and ask its owner; then regenerate the index. Per-seat
 stderr sinks and scratch output live in the session scratchpad, never under
 `.agent/state/collaboration/` (the coordination home holds durable cross-agent
 artefacts only; 2026-09-06).

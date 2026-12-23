@@ -59,12 +59,17 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     Posts the file as an issue comment, then closes the pull request.
     Refuses before either write when it is not open, or when the file
     opens with the local review head.
-  local-review --pr <n> --reviewer <name> --file <path>
+  local-review --pr <n> --reviewer <name> --commit <full-id> --file <path>
     Posts a reviewer's report, from a review run off GitHub, as one comment
     the merge tool reads as a local review leg: a first line "Local review
     (agent comment)", the reviewer, "**Reviewed commit:**" with the full sha
-    of the commit HEAD names in this checkout (uncommitted changes are not
-    detected: commit what the reviewer read first), then the report whole.
+    given as --commit, then the report whole. --commit is the commit the
+    reviewer read, all forty hex digits, noted when the reading began and
+    never taken from HEAD when posting: a mend committed since was not
+    read. Commit what the reviewer is to read before the review starts: no
+    commit id is true of uncommitted work. Of an earlier commit of the pull
+    request the review is posted as that, the done line naming the head
+    too; it counts for the head only if the content is the same.
     Each run posts one comment; the latest by each reviewer speaks. Bound
     to the head, it settles a pull request no reviewer on GitHub is asked
     for or reviewing (merge-bot merge), once no review run is live and the
@@ -81,11 +86,14 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     return, a Unicode line or paragraph separator, a zero-width character
     or an HTML comment opener; no verdict line last, or a value outside
     the set; another line with the word "verdict" and a member of the
-    set; a comment that would not read back as a review of HEAD; a pull
-    request that is not open or whose head is not HEAD. What it shows is
-    that a report for the head exists unaltered, posted by the bot, not
-    that the reviewer ran. Before posting, read the report for anything
-    else private: it is posted whole.
+    set; a comment that would not read back as a review of that commit; a
+    pull request that is not open, or does not hold the commit. Where
+    GitHub's listing of the commits is cut short (it gives 250 at most) and
+    the commit is neither in it nor the head, exit is 1 and nothing is
+    posted. What it shows
+    is that a report for the commit exists unaltered, posted by the bot,
+    not that the reviewer ran or read that commit. Before posting, read the
+    report for anything else private: it is posted whole.
   dispatch-workflow --workflow <file-name>
     Dispatches the workflow at .github/workflows/<file-name> on the
     repository's default branch, under a token minted at the

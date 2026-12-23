@@ -114,18 +114,18 @@ governed by
 Commit mechanism scales to contention. The full commit-queue ceremony
 (enqueue, guard, record-staged) is for multi-writer contention; a sole
 warden with no contending `git:index/head` claim or queue entry uses the
-lean explicit-pathspec path (`git add -- <paths>` then commit by pathspec) —
+lean explicit-pathspec path (`git add -- <paths>` then commit by pathspec, on the terms of
+[`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)) —
 the same value-contingency discipline applied to the commit window.
 
 The warden also owns **coordination-substrate hygiene** (owner direction
-2026-05-23): accumulated comms event files, comms-seen files, the rendered
-shared log, claims and queue archives, handoff records whose claims have
-closed, and memory-state files not under another agent's open claim are
-queued and committed opportunistically when tree-green permits and no
-higher-priority cycle waits. Coordination by-products have no other owner;
-without active warden hygiene they pile up across the session (the founding
-instance: 140+ untracked comms events accumulating while every agent's
-bundle stayed scoped to its own product work).
+2026-05-23): tracked memory-state files not under another agent's open claim
+are queued and committed opportunistically when tree-green permits and no
+higher-priority cycle waits. They have no other owner; without active warden
+hygiene they pile up across the session. Comms, comms-seen, claims, queue and
+handoff files and the rendered shared log are untracked by design (ADR-199):
+never force one into git. What must last from a handoff record is written into
+the tracked thread record.
 
 **The Director and the other roles.** The Practice's roles — owner,
 Director (also called the coordinator), planner, delivery lead,

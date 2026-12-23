@@ -33,13 +33,8 @@ resolution is sufficient.
 
 ## Phase 1: Measure the Divergence
 
-```bash
-git fetch origin main
-git merge-base HEAD origin/main          # find the fork point
-git rev-list HEAD..origin/main --count   # commits behind
-git rev-list origin/main..HEAD --count   # commits ahead
-git diff --stat HEAD..origin/main | tail -3  # files changed on main
-```
+Run the commands in [Phase 1 of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-1-measure-the-divergence),
+which measure each side from the fork point.
 
 Understand the scale before planning. A 10-file merge and a 700-file merge
 need different levels of rigour.
@@ -59,22 +54,14 @@ modify/delete conflicts.
 
 ### 2b. Find files changed on both sides
 
-```bash
-git diff --name-only $(git merge-base HEAD origin/main)..HEAD > tmp/branch.txt
-git diff --name-only $(git merge-base HEAD origin/main)..origin/main > tmp/main.txt
-comm -12 <(sort tmp/branch.txt) <(sort tmp/main.txt)
-```
+List them with the command in [2b of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2b-files-changed-on-both-sides).
 
 Files in this intersection are the risk zone — even if they auto-merge, they
 may have semantic conflicts.
 
 ### 2c. Find files the other branch deleted
 
-```bash
-git diff --name-only --diff-filter=D \
-  $(git merge-base HEAD origin/main)..origin/main \
-  -- 'path/to/workspace/src/'
-```
+List them with the command in [2c of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2c-deleted-file-cascade-analysis).
 
 For each deleted file, grep your branch for imports of it. Files that
 auto-merge cleanly but import a deleted module will fail at type-check time
@@ -111,17 +98,7 @@ own but break when combined**.
 
 ### 4a. Deleted-file import cascade
 
-For every file the other branch deleted, grep your branch for imports:
-
-```bash
-for deleted in $(git diff --name-only --diff-filter=D \
-  $(git merge-base HEAD origin/main)..origin/main -- 'src/'); do
-  basename=$(basename "$deleted" .ts)
-  grep -rn "$basename" src/ --include='*.ts' | grep import
-done
-```
-
-Any match is a type-check failure waiting to happen after merge.
+For every path listed in 2c, grep your branch for imports of it. Any match is a type-check failure waiting to happen after merge.
 
 ### 4b. Interface signature changes in auto-merged files
 
@@ -143,10 +120,10 @@ auto-merge cleanly from the other branch.
 List the other branch's new files that call your changed interfaces:
 
 ```bash
-git diff --name-only --diff-filter=A \
-  $(git merge-base HEAD origin/main)..origin/main -- 'src/' |
-while read f; do
-  git show origin/main:"$f" | grep -l 'yourFunction' && echo "$f"
+git diff --name-only --no-renames --diff-filter=A \
+  $(git merge-base HEAD origin/main)..origin/main |
+while read -r f; do
+  git show origin/main:"$f" | grep -q 'yourFunction' && echo "$f"
 done
 ```
 
@@ -161,7 +138,7 @@ that it never needs deciding: upstream's sequence is authoritative; the
 fork's colliding record is renumbered to the next free number in the
 same commit as the sync, with every citation updated and the index rows
 confirmed; the fork never reserves a block of numbers, because a block
-is estate identity carried in the tree (ADR-228).
+is estate identity carried in the tree (ADR-231).
 
 ### 4e. Dependency version conflicts
 
@@ -274,8 +251,7 @@ Work in dependency order:
    parameters added
 6. **Stale file cleanup** — delete files, fix imports, renumber collisions
 7. **Regenerate lockfile** — `pnpm install`
-8. **Verify** — `pnpm type-check` first (catches most merge errors), then
-   full `pnpm check`
+8. **Verify** — `pnpm type-check` catches most merge errors
 
 ## Phase 7: Verify and Review
 
@@ -284,7 +260,9 @@ Work in dependency order:
 2. Run `pnpm lint:fix` — catches structural issues
 3. Run `pnpm test` — catches behavioural regressions
 4. Run characterisation tests — confirms your branch's wiring survived
-5. Run `pnpm check` — build + full verification
+5. Run `pnpm check` — build + full verification. It is run by hand here because
+   no hook has run yet, and a red merge would waste the reviewers' reading. The
+   verdict on the merge is still the push hook's `pnpm check`
 6. Invoke specialist reviewers on the merge result
 7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows the
    expected two parents and `git merge-base --is-ancestor origin/main HEAD`

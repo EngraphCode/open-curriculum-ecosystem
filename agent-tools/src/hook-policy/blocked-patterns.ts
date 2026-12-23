@@ -106,14 +106,12 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
     // Argv mode reads the invocation the way the command's own parser does
     // and matches on the resolved options, so one entry names a destructive
     // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
-    // `-r --force`, the flag after the operand). A pattern the tables cannot
-    // parse matches nothing (fail-open, like an invalid regex); the
-    // canonical-policy integration test makes that a commit-time failure.
+    // `-r --force`, the flag after the operand).
     // `invocation` is the same matcher under the kind name an older build does
     // not know, so that build reads the entry in the default mode (`types.ts`).
     case 'argv':
     case 'invocation':
-      return carriesCommand(reading, invocationTest(entry.pattern));
+      return matchesInvocation(entry, reading);
     case 'env-file-print':
       return carriesCommand(reading, printsEnvFile);
     case 'gh-owner-write':
@@ -121,6 +119,19 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
     default:
       return matchesText(entry, reading);
   }
+}
+
+/**
+ * Match an entry on the invocation's arguments, or by its words where the option
+ * tables cannot parse it: a policy newer than the build names a table the build
+ * lacks, and its entry is enforced in the default mode until the rebuild. The
+ * canonical-policy integration test fails on such an entry at commit time.
+ */
+function matchesInvocation(entry: BlockedPatternEntry, reading: CommandReading): boolean {
+  const test = invocationTest(entry.pattern);
+  return test === null
+    ? matchesTokenSubsequence(entry.pattern, reading.tokens)
+    : carriesCommand(reading, test);
 }
 
 /** Match the two modes that read the command as text. */
@@ -173,7 +184,7 @@ const DEFAULT_BASH_REAPPRAISAL =
 const UNREAD_INVOCATION_NOTE =
   ' This entry also refuses a git command the guard does not read: one that sets an alias or a ' +
   'configuration include with -c or --config-env, or one with too many words or options to follow. ' +
-  'Where a shell is in the line, its text is read as commands too: write such text with the file tool.';
+  'Where a shell or chmod is in the line, its text is read as commands too: write such text with the file tool.';
 
 /**
  * Build the deny reason for a matched Bash pattern.

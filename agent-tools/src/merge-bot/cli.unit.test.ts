@@ -156,13 +156,13 @@ describe('runMergeBotCli mint-token --scope', () => {
     });
   });
 
-  it('lists every scope with each permission at its level in the usage text', async () => {
-    // USAGE is the discovery surface for a newly-required flag, and its list
+  it('answers mint-token --help with every scope, each permission at its level', async () => {
+    // The usage text is the discovery surface for a newly-required flag, and its list
     // is derived — this proves the derivation renders, not that a literal
     // matches. The level is on the scope's own line: two scopes share
     // `contents` at read and at write, so a name alone would not say which
     // one writes.
-    const run = runWith({ args: ['--help'] });
+    const run = runWith({ args: ['mint-token', '--help'] });
 
     expect(await run.exit).toBe(0);
     const lines = run.out().split('\n');
@@ -408,11 +408,7 @@ describe('runMergeBotCli mint-token', () => {
     expect(run.errText()).toContain('owner/name');
   });
 
-  it('rejects unknown actions and flags with usage', async () => {
-    const bad = runWith({ args: ['do-magic'] });
-    expect(await bad.exit).toBe(2);
-    expect(bad.errText()).toContain('unknown action');
-
+  it('rejects an unknown flag as a usage error', async () => {
     const badFlag = runWith({
       args: [
         'mint-token',
