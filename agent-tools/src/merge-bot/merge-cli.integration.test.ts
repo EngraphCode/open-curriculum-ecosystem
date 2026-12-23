@@ -369,6 +369,20 @@ describe('runMergeBotCli merge', () => {
     expect(run.errText()).not.toContain(TOKEN);
   });
 
+  it('stops at a refused merge call after a wait, though a second call would have merged', async () => {
+    const github = mergeFetch();
+    const refusals = [{ status: 409, json: () => Promise.resolve({ message: 'moved' }) }];
+    const fetchImpl: GithubApiFetch = (url, init) => {
+      const refusal = url.endsWith('/pulls/42/merge') ? refusals.shift() : undefined;
+      return refusal === undefined ? github.fetchImpl(url, init) : Promise.resolve(refusal);
+    };
+    const readings = [runningChecksReading(), settledReading()] as const;
+    const run = runMerge({ args: [...PR_ARGS], readings, overrides: { fetchImpl } });
+
+    expect(await run.exit).toBe(1);
+    expect(run.errText()).toContain('409');
+  });
+
   it('rejects a reviewer list as a usage error before any call', async () => {
     const run = runMerge({
       args: ['--pr', '42', '--expect', 'copilot-pull-request-reviewer'],
