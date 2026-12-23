@@ -5,20 +5,48 @@
  *
  * The unit tests import from `src`, so an entry that the build leaves out of
  * `dist`, or that plain `node` cannot link, passes them all and fails only at
- * its first consumer. An entry added to `exports` is added here.
+ * its first consumer. `published` has a key for each entry, and an entry of
+ * `exports` that it lacks fails the test by name.
  */
 import assert from 'node:assert/strict';
 
-import '@oaknational/graph-core';
-import '@oaknational/graph-core/term';
-import '@oaknational/graph-core/data-factory';
-import '@oaknational/graph-core/dataset';
-import '@oaknational/graph-core/canon';
-import '@oaknational/graph-core/vocab';
-import '@oaknational/graph-core/graph-view';
+import { createDataset as createDatasetFromRoot } from '@oaknational/graph-core';
+import { canonicalize } from '@oaknational/graph-core/canon';
+import { namedNode } from '@oaknational/graph-core/data-factory';
+import { createDataset } from '@oaknational/graph-core/dataset';
+import { createGraphView } from '@oaknational/graph-core/graph-view';
 import { createJsonLdProcessor } from '@oaknational/graph-core/jsonld';
+import { equals } from '@oaknational/graph-core/term';
+import { byIri } from '@oaknational/graph-core/vocab';
 
-const expanded = await createJsonLdProcessor().expand({
+import manifest from '../package.json' with { type: 'json' };
+
+const published = {
+  '.': createDatasetFromRoot,
+  './term': equals,
+  './data-factory': namedNode,
+  './dataset': createDataset,
+  './jsonld': createJsonLdProcessor,
+  './canon': canonicalize,
+  './vocab': byIri,
+  './graph-view': createGraphView,
+};
+
+const missing: string[] = [];
+for (const entry in manifest.exports) {
+  if (!Object.hasOwn(published, entry)) {
+    missing.push(entry);
+  }
+}
+const extra: string[] = [];
+for (const entry in published) {
+  if (!Object.hasOwn(manifest.exports, entry)) {
+    extra.push(entry);
+  }
+}
+assert.deepEqual({ missing, extra }, { missing: [], extra: [] });
+
+const expanded = await published['./jsonld']().expand({
   '@id': 'urn:a',
   'urn:b': { '@id': 'urn:c' },
 });
