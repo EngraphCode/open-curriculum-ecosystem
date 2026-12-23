@@ -174,8 +174,8 @@ guards or relocations**, and several report stale or silently-green results:
 - knip ignores root-level entries unless `workspaces['.']` is configured.
 - knip runs in `pnpm check` / pre-push but NOT the pre-commit hook, so a new
   tsx-spawned or CLI entry file unregistered in `knip.config.ts` passes commit
-  and goes red only at closeout — register every new entry point with the
-  scaffold, or full-tree knip blocks the next committer.
+  and goes red only at push — register every new entry point with the
+  scaffold.
 - `rg` / `fd` skip dotdirs by default — pass `--hidden` when sweeping
   `.agent/` or other dot-directories, and mind `rg -r` (replace) vs `-n`.
   The replace flag also hides inside clusters at ANY position: `-riln`
@@ -371,10 +371,10 @@ to a file and read the end for the actual error.
 
 ### Pre-Commit Blocks Partial Fixes
 
-The hook runs full `type-check lint test` across all packages.
-On lint-red branches, fix ALL lint errors before attempting
-any commit — partial fixes will still be blocked by errors
-elsewhere.
+The hook lints every workspace changed since `HEAD`, and the workspaces
+that depend on them. On a lint-red branch, fix all the lint errors in
+those workspaces before you commit: a partial fix is still blocked by
+the errors that remain in them.
 
 ### ESLint Complexity Threshold on Short Functions
 

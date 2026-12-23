@@ -260,8 +260,10 @@ this file, and the ADR diverged silently until the 2026-06-05 reconciliation). S
 [ADR-121](../architecture/architectural-decisions/121-quality-gate-surfaces.md)
 for the matrix, the per-check rationale, and the verify-vs-mutate rule.
 
-**Key principle**: pre-push and CI run the same check set. A CI-only failure
-indicates an environmental or configuration issue, not a missing check.
+**Key principle**: pre-push and CI run the same check set, apart from the checks
+that run only on GitHub, which ADR-121's first design principle names. Any other
+CI-only failure indicates an environmental or configuration issue, not a missing
+check.
 A required check's verdict depends only on the head: a build that fetches from
 the network (Google fonts inside `next build`) fails on the network, and a pure
 sync went red twice in three hours and green on re-run (2026-09-28, F-208).
@@ -417,18 +419,16 @@ pnpm test:field-integrity
 
 ### `pnpm agent-tools:gate-slot` - The host bound on full gates
 
-Each hook's turbo step runs under a host gate slot (`no-unbounded-host-load`
-item 6): the pre-commit's `build type-check lint test` run and the pre-push's
-`sdk-codegen build type-check lint test test:e2e test:ui` run. At most two full
-gates hold a slot on the host at once, counted across every estate that uses the
-slot's ports, and one at a time in a working tree. A blocked commit or push waits
-and names the gates it waits for, and `pnpm agent-tools:gate-slot status` lists
-the holders. A waiting commit holds its worktree's index lock. A wait gives up
-after an hour, and a step that holds a slot past thirty minutes is stopped and
-fails. The rest of each hook (the staged-file checks, `repo-validators:check`
-with its embedded codegen build, depcruise and knip) runs outside the slot. The
-slot needs POSIX process groups, so a gate on a native Windows host is refused;
-commit and push from WSL.
+The pre-push hook runs the whole of `pnpm check` inside a host gate slot
+(`no-unbounded-host-load` item 6). A commit takes no slot: its hook runs only the
+staged-file checks and the lint of changed workspaces. At most two full gates
+hold a slot on the host at once, counted across every estate that uses the
+slot's ports, and one at a time in a working tree. A blocked push waits and names
+the gates it waits for, and `pnpm agent-tools:gate-slot status` lists the
+holders. A wait gives up after an hour, and a gate that holds a slot past thirty
+minutes is stopped and fails. The secret scan of the pushed commits and the
+review cost gate run before the slot is taken. The slot needs POSIX process
+groups, so a gate on a native Windows host is refused; push from WSL.
 
 ### Practice health commands
 

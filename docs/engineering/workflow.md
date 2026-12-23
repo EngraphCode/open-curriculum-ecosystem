@@ -135,15 +135,21 @@ brief.
 
 **Key principle**: pre-push runs `pnpm check`, and CI runs every check in it. A
 CI-only failure indicates an environmental or configuration issue, not a missing
-check; the one exception is CI's `windows-basic` job, which builds and tests
-agent-tools on Windows.
+check, unless it is one of the checks that run only on GitHub:
+
+- `windows-basic`, which builds and unit-tests agent-tools on a Windows runner
+- SonarCloud's analysis
+- CodeQL's code scanning
+- `dependency-review`, which reads the dependencies a pull request changes
+- `preview-serves`, which probes a preview deployment once it is up
+- the advisory `schema-drift` report
 
 Both surfaces cover secrets, build, formatting, markdown, shell scripts, sub-agents, portability,
 skills adapters, encoding, knip (unused code detection), depcruise (circular deps, orphans, layer
 violations), workspace-owned repo validators, documentation validators, lint, type-check, unit and
 integration tests, the mutation tests of the foundations, and the E2E, UI, widget and a11y tests.
 
-Pre-push adds the review cost gate, and CI adds an advisory schema-drift report.
+Pre-push adds the review cost gate.
 On a Markdown-only pull request, CI skips `build`, the test, knip and depcruise
 jobs that need it, `schema-drift` and `windows-basic`.
 `pnpm check` applies no fixes; `pnpm fix` does.

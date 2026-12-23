@@ -176,11 +176,10 @@ E2E checks, not in `*.unit.test.ts` files. Today an E2E check is a
 `*.e2e.test.ts` file that the `test:e2e` runner reaches: both names are
 defects under the IO invariant that the recovery plan retires, and until it
 does a new check goes where that live runner sees it (testing-strategy.md
-§Development Workflow). The pre-commit hook runs
-type-check, lint, and the `test` task, so red in-process specs block commits
-until they go green. E2E specs are outside pre-commit, but pre-push and CI run
-`test:e2e`; they must be green before push/merge unless the owner explicitly
-authorises staged WIP.
+§Development Workflow). The pre-commit hook runs no
+tests and no type-check, so a red spec can be committed. The pre-push hook and CI
+run the `test` task and `test:e2e` alike, so every spec must be green before
+push/merge unless the owner explicitly authorises staged WIP.
 
 ### Validate Test Discovery
 
@@ -310,7 +309,7 @@ Per [Testing Strategy §Rules](../../.agent/directives/testing-strategy.md#rules
 _validation scripts requiring external resources are standalone scripts, not
 tests_. A vitest file that walks the real repo file system
 and asserts a property of repo state is running a validator, not testing
-code behaviour. The vitest harness carries pre-commit gating semantics
+code behaviour. The vitest harness carries the gating semantics of the `test` task
 that do not match what the file is actually doing.
 
 Wrong shape (validator wearing a vitest harness):

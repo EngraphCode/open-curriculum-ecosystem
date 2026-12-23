@@ -46,7 +46,7 @@ Mechanisms by firing moment:
 | Hooks | `.agent/hooks/policy.json` | Write-time (innate immunity) |
 | Sub-agents / specialist reviewers | `.agent/sub-agents/`, rendered to the host's platform adapters (P1) | Review-time (adaptive immunity) |
 | ESLint custom plugins | the host's ESLint standards plugin (P19) | Lint-time |
-| Quality gates | `pnpm check`, `pnpm test`, etc. | Pre-commit + CI |
+| Quality gates | `pnpm check`, `pnpm test`, etc. | Pre-push + CI |
 | Skills | `.agent/skills/*` | Workflow-time |
 | ADRs | the host's decision-record directory (P7) | Architectural-decision record |
 | PDRs | `.agent/practice-core/decision-records/` | Practice-decision record |
