@@ -2397,3 +2397,369 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
   session, at the owner's word.
 - `skill:step-back` missed: the first design of a model comparison was drawn before asking what
   decision it would change, and was redrawn after the owner asked for its premise to be questioned.
+
+## 2026-12-22 — Jackal binds Quietude (bf21f7): a handover tested from outside
+
+- **The author's own check of a handover missed what outsiders found** (this day, one handover). An
+  agent wrote 36 questions from the transcripts without reading the handover pages, and a fresh agent
+  answered them from the pages: 20 right, 12 partly, 4 wrong. A second agent searched for live texts
+  that the day's rulings had made untrue and found about 20. The worst said that the upstream's
+  repositories were open for writing again, a ruling replaced three days before; two core rules said
+  the same and were found later, by two more readers. After one round of mends, a new session had 23
+  of 26 answers right, ten of the questions being new to the author, and none wrong.
+- **A subagent is not a fresh reader.** It inherits the instructions its parent loaded, and in the
+  first round it reported contradictions that were already gone from the files. The retest was run as
+  a new process (`claude -p --agent coordinator`), and another in a plain clone.
+- **A handover page for each session made each one win over the last**: five in two days, each saying
+  "start here". One page corrected in place took their work.
+- **A rule that asks to be remembered failed on most commits.** The rule that the human is the author
+  and the agent the committer was right, written and settled several times; it rested on a flag passed
+  at each commit, and 27 of the last 40 commits on `main` named the bot as both. The owner,
+  2026-12-22: "no agent, and indeed no engineer of any persuasion, biological or silicon
+  (germanium?) should have to remember to always do the right thing, that is just bad engineering". A
+  test for each rule in the overhaul: what happens if nobody remembers it, and can a tool make the
+  right thing the default?
+- **What a tool may check, and what needs judgement.** After the seat proposed a check for
+  contradictions between texts, the owner drew the line (2026-12-22): "we must carefully delineate
+  what can be measured by tooling, and what requires an agent's judgement to assess. Agents don't
+  calculate, machinery doesn't make judgements". For this case: a tool can list every text that
+  names a changed thing, a dead link, a missing file, a stale state or a count; whether two texts
+  contradict each other, and which one governs, is an agent's to judge from that list.
+- **A Coordinator gave the owner a retired command**, because an instruction loaded at the start of
+  its session still named it, after the text on disk had changed. The records of the day held the
+  truth, and it had not read them first.
+- **A scratchpad is shared by all agents of a session**: two delegates overwrote each other's files.
+  A folder for each, named in its brief, ended it.
+- **What the owner must do goes in a question.** The seat gave him steps to follow in an ordinary
+  message, and he never saw them: "if there is critical information I need a push notification or a
+  user question".
+- **A resumed Claude Code session keeps the agent definition it started with**, `--agent` on the
+  command included: tested twice each on Haiku and Opus with version 2.1.356. The owner suspected
+  it, and the seat had told him the opposite untested. A new session gets the new definition.
+- **Settings changed in the `env` of a local settings file reach a running session's shells**: seen
+  in four sessions and agents.
+- **Skills judged.** `checkpoint` named the outside test's need but had no step for it; it has one now
+  (session-handoff step 11b). `concept-exploration` with `step-back` turned "write a better handover"
+  into "find what a new reader gets wrong". Reviews with one mend and one re-read ended each time.
+- `skill:metacognition` and `skill:free-play` changed: they turned the handoff's design from the
+  seat's own check into a test by strangers.
+- `skill:reason` none: it was read for the same design and changed no decision.
+- `skill:experiment` missed: the owner named it in mid-session for a question about a model, and at
+  this harvest its text had not been read; whoever takes that question up opens it first.
+
+### Skill use, pull request 520
+
+Written by an Implementer from the seat's own account.
+
+- `skill:retrospective` changed: its question "why was that possible" turned a list of mistakes into
+  one cause, so no general rule was added.
+- `skill:graduate` changed: looking for what is already said cut the list of lessons.
+
+## 2026-12-22 — Lapwing hunts Cirrus (7fa8d2): a successor started before the role had settled
+
+A session started as the Coordinator's successor. It grounded, waited, never held the role, and was
+closed at the owner's word because the agent definitions had changed: "we had to update the agent
+definitions, so we need a new coordinator".
+
+### Observations
+
+- **The successor was started while its own definition was still being changed.** It announced
+  itself at 21:17:08Z. The first commit that changed the Coordinator's definition was made at
+  21:32:08Z and reached `main` at 22:36:41Z (pull request 513). A running session keeps the
+  definition and tool list it started with, so it had to be replaced. The order that avoids this:
+  finish the reviews, merge what they change, bring the primary tree up to date, then start the
+  successor. No OCE handover text gives that order. One instance. candidate: a line in
+  `start-right`'s `handoffs.md` under Moment 1, and in the Director brief's step 7.
+- **A cold start by the successor was still a useful test.** Following the start instructions as
+  written found ten faults before any handover page was opened: contradictions between live texts,
+  commands the role was both told to run and forbidden to run, and a tool that the definition named
+  and the session did not have. A cold start belongs among the reviews, by a session that is not
+  expected to take the role.
+- **Rechecked against `main` at 966f8905a, eight of the ten are cured**: whether a Director is
+  seated; who starts a handover; handover pull requests in another repository; the start commands
+  the role could not run; the missing Grep (a fallback is now written); the watcher's 30-minute
+  limit; the heartbeat loop, not needed where every seat can be messaged; and the page a new
+  Coordinator is sent to.
+- **Two are not fully cured.** No thread row or record covers a Coordinator's own work, and the
+  `search-robustness` thread that a live claim names has none either, so
+  `register-identity-on-thread-join` cannot be followed as written. The platform label now reads
+  `claude-code` in the claims reference; whether every start page still fits in one read was not
+  rechecked.
+- **The recheck found one more, since cured by pull request 520.** The standby seat's contract asked
+  for a watcher, in `liveness-heartbeat-cron` §Exemptions and in `start-right`'s
+  `team-responsibilities.md`, while `comms-all-channels-watcher` said that none is needed where
+  every live seat can be messaged.
+- **The standby's context was compacted before it did any work.** It had only grounded and
+  exchanged messages. One instance, and a second reason to start a successor last.
+
+### Mistakes Made
+
+- The seat's team-start event (`21ab5370`) says that its watcher is live. The watcher was stopped
+  later at the owner's word, and only the two live peers were told, by direct message. The event
+  stream still holds the old statement.
+
+### Tool feedback
+
+- The guard hook refused a shell command that only wrote these notes to a scratch folder, naming a
+  git command that the text did not contain in that form. The file tool wrote them.
+
+### Skill use
+
+- `skill:start-right` changed: following it literally is what exposed the ten faults.
+- `skill:checkpoint` changed: checking each fault again before recording it kept eight cured
+  faults from being written down as open.
+
+## 2026-12-22 — Cedar herds Loam (211d4a): reviews held against the wrong contract
+
+A Coordinator's session on the search tool's safety and its plans: pull requests 509, 517, 518 and
+519. Written by its Implementer from the Coordinator's account.
+
+### Mistakes Made
+
+- **A review checks work against the contract it is given. It cannot find that the contract is the
+  wrong one.** A planning job used "theme" and "initiative" wrongly (517, closed unmerged). The plan
+  skill did not lead to the planning ontology that defines them, and a delegate reported that there
+  was no such type. The Coordinator took that as fact, had the plans reviewed against the same
+  schema, and put them to the owner, who asked whether it had read the ontology. Before a plan is
+  briefed, find what defines its terms; when a report says that something does not exist, ask where
+  it looked. 518 puts the link in the plan skill.
+- **Correcting an unsafe instruction in most places makes the rest more dangerous**, because the
+  reader then trusts the page. In 519 the ingest runbook had three blocks that load an env file,
+  which can overwrite the chosen target. The first correction mended two and missed the other;
+  the specialist's reading found it. When one block is mended, check every like block.
+
+### What worked
+
+- **A premise review given only the goal found what reading the work had not.** Three rounds of
+  reading by the author and a specialist had missed a danger in the search tool, the subject filter.
+  The review that asked "what else could defeat this outcome?" found it. Give one reviewer the
+  goal and not the list.
+- **Meet the merge door's need before asking for a go-ahead.** The door needs a recorded review.
+  Have it made and posted for the exact head first, so that the go-ahead covers a head that can
+  merge.
+
+### Skill use
+
+- `skill:step-back` changed: used before the 519 review, it changed what the review asked.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: how much old notes still have to teach
+
+A session that drew lessons from notes not yet read for them. Written by its Implementer from the
+Coordinator's account.
+
+### What worked
+
+- **One batch spread across a large old source, judged for newness, showed what reading it whole
+  would bring.** Of 150 lessons sampled from the first batches, 8 were useful and new, counting those
+  said only in a rule file, so the full reading was not advised. Before reading a large old source
+  for lessons, read one such batch and judge a sample of it.
+- **A lead found in the rows that suggested it was not evidence.** "Newer entries are better" stood at
+  6 useful of 15. With the rule written down first and fresh rows drawn, it was 3 of 40.
+- **Readers told that a quoted passage must hold every fact in its statement had fewer ranges
+  corrected afterwards**: 9 of 234, against 22 of 115 for the reader before them. Two readers and no
+  control, so an observation.
+
+### Mistakes Made
+
+- **A privacy mark that meant "true only of this one project" was read as meaning OCE.** It would have
+  kept lessons about OCE's own commands out of OCE. Name the project in a privacy mark.
+- **The Coordinator told the owner that a doubtful lesson was held when only a report said so.** A
+  hold is real when it is in the file that the next worker reads.
+
+### Tool feedback
+
+- The shell guard refused a script because lesson text inside it held words like a barred git
+  command; the script ran no such command. The file-writing tool wrote the same text. The fault is
+  the guard's match on quoted text, and a refusal of the act itself still stands. Lapwing's entry
+  above has a second instance.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: a study of the agent tools, and a contract for them
+
+A session that read the complaints about this repository's tools and wrote a plan from them. Written
+by its Implementer from the Coordinator's account.
+
+### Mistakes Made
+
+- **A fleet's design left out the accepted decision on its own subject, PDR-055, and the two plans
+  that were to carry it out.** The Coordinator had found the decision and one of the plans that same
+  morning. Each of three design reviewers caught it. Finding an earlier record is not using it: name
+  it in the design as an input.
+- **The Coordinator told the owner that a rule waited for a merge which had landed five weeks
+  before.** The comment beside `no-throw-statement` still gave the old reason, and
+  `repo-continuity.md` had the fact. Read a condition quoted from a ruling against today before
+  relaying it.
+- **A failed `claims close` was read through `tail -5`, which hid the reason**, by a seat that was
+  counting how often agents do that. The flag left out was `--now`.
+
+### What worked
+
+- **Second readers were sent to break a survey's leading claims.** Most of the 36 had the form "none
+  found" or "nothing breaks". 6 failed and 11 held only in part.
+
+### Owner's words
+
+- On checks, 2026-12-23: "Only putting in checks once code is compatible is one approach, but it
+  needs to go hand in hand with a measure of what complies, and a commitment to being all code into
+  alignment now. The easiest way to do that is to turn the rule on and fix the issues. So it's not
+  really about when the check is enabled, it's about committing to the work".
+
+### Skill use
+
+- `structured-inquiry` and `step-back` changed the work: a smaller first reading, and two checks cut
+  near the spending limit. The step back's search for earlier work came after the first design, and
+  it belongs before it. `plan` was read, and no plan node is written yet.
+
+## 2026-12-23 — Cedar herds Loam (211d4a), Coordinator: the search commands and the search design
+
+The rest of the session whose first entry is dated 2026-12-22 above: pull requests 523, 524, 527,
+528, 533 and 534, and a verdict on the search design. Written by its Implementer from the
+Coordinator's account.
+
+### Mistakes Made
+
+- **Naming an embedding model was put to the owner as a setting, and it was a trust boundary.** A
+  vendor's hosted endpoint receives the text of every document and every search. The specialist
+  approved the endpoint, and its price, before anybody asked where the text went. An old decision
+  record, ADR-074, gave it away by saying "Data never leaves our cluster". Before a vendor's
+  endpoint is proposed, ask what is sent, where it goes, whether it is kept and what it costs;
+  class C of `production-change-sign-off` then applies.
+- **A reviewer's approval was recorded before they had read the final wording** (523). They read
+  it after the merge and approved, and a correction is posted there. Record only a verdict that
+  was given, with the head that was read.
+- **Recovery steps in the documents were wrong several times, and the last fault was in no text**:
+  new documents beside an old build. Where a command runs built files, its instruction names the
+  build.
+- **Two agents shared one scratch folder, and one published the other's text.** Name a separate
+  folder in each brief.
+- **A first verdict on a design claimed more than its evidence, and redesigned before there was a
+  way to judge a redesign.** An independent challenge caught both.
+- **A promise to place small findings had reached no page until the close**, when the promises were
+  read back from the transcript. They were a missing measurement, two tests of our own
+  configuration, and what a vendor's region limits do. Write a finding on its page when promising
+  to place it.
+
+### What worked
+
+- **One design review read our code, and another worked from users' needs without seeing it.**
+  Where they agreed, the core stood; where they differed, the choice was plain.
+- **Each protection was removed in turn, to see its test fail.** One guard, on deleting the live
+  version, had no test that noticed (527).
+- **The implementer landing 534 stopped at the sign-off rubric and asked**, with the claim written
+  out ready for the owner.
+- **An implementer's report section "found and left" held the most important finding of the day.**
+  Read that section first.
+
+### Skill use
+
+- `skill:reason` changed: evaluation was put before redesign in the search verdict.
+- `skill:metacognition` changed: the count of risky commands became a review of the whole toolset.
+- `skill:concept-exploration` held: the tools were framed as one interface, as the owner had
+  asked.
+- `skill:plan` harm: on 22 December it led to a plan in the older node form, past the ontology
+  that defines its terms; 518 has since put the ontology in the skill.
+- `skill:checkpoint` held: the promises read back from the transcript matched the page that a
+  successor starts from.
+- `skill:cricket` missed: the panel was not run on the search plans; whoever resumes them runs it.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: the tools proposal and its review
+
+The rest of the session whose entry on the study of the agent tools is above: a proposal, its
+review, and the first of the approved fixes. Written by its Implementer from the Coordinator's
+account.
+
+### Mistakes Made
+
+- **A plan built from four surveys of the code missed a gate that fixes what it meant to change.**
+  `.agent/family/typescript/practice-operations.json` pins the order of `check` and a set of root
+  scripts, 13 of which call the agent tools, and `validate-family-conformance` refuses any other. A
+  search for readers of a file had not found it. Asking which validator would refuse the change
+  would have.
+- **"Nothing was found that needs it" was untrue of some commands.** Three plans in the backlog name
+  `claude-agent-ops cleanup`, two of them to extend it, and the manifest of shared state names
+  `collaboration-state check` as a validator. The search had covered code, docs and skills, and not
+  old plans, thread records or manifests.
+- **The seat turned a survey that the owner had asked for into a plan, and took one "yes to all" for
+  the whole.** He wrote: "I haven't decided what the resulting actions should be yet".
+
+### What worked
+
+- **A reviewer given the owner's words and the files, and not the planner's conclusions, found the
+  gate that the plan had missed.**
+- **Three separate questions on a card, each saying what a yes covered, each got a clear answer**,
+  where the one "yes to all" had not settled what was approved.
+- **An implementer's say-back found a fault before any code was written.** The
+  command `claude-agent-ops cleanup` treated a failed `git status` as a clean worktree, since its
+  git helper returns an empty string on failure, and then removed the worktree by force. The survey
+  and the review had both read the file.
+
+### Skill use
+
+The seat's own judgement.
+
+- `step-back` changed the work: from a contract first to untrue answers and wasted runs first.
+- `experiment` ended in a reasoned decision not to run one.
+- `plan` did not stop the seat from planning before the owner had decided anything. Its design gate
+  was read as asking about the design, and not about whether to act.
+
+## 2026-12-23 — Pelican hunts Offing (94a043), Coordinator: lessons sorted, and a day of handing work on
+
+A session of a night and a day. It coordinated the sorting of 26,764 extracted lessons, the landing
+of other seats' pull requests, and its own handover. Written by the Coordinator from its dialogue.
+
+### Mistakes Made
+
+- **A number was passed on before anyone asked what it was a number of.** The seat told the owner
+  that 33 constraints were "fully covered", from one reader. A second reader found 7 of them wrong.
+  Another count would have marked 1,576 lessons as covered by a note that had been written from 560.
+- **"Offer to keep it, just in case" was put to the owner as an answer.** Asked what should become
+  of the lessons, the seat proposed to let them go and to delete nothing. The owner: "I think we
+  should either finish the processing, or delete them, not hedge". A recommendation that leaves
+  everything as it was is not one.
+- **Work was called assigned when only the sender knew of it.** The seat told the owner that an
+  agent would build a guard next. The agent had never received the message, and said so an hour
+  later, when asked to stop. An outside reader of the transcript found the same gap. What was
+  missing was the reply: a job is handed over when its holder says it back.
+- **A pull request was sent to merge with no review of its last mend.** The owner had approved the
+  merge, and the seat took that for the review. The agent landing it refused to write one in a
+  reviewer's name. The review was then run, and it passed.
+- **"In parallel" stood in the records as a plan.** Nothing said what would start the work, so
+  nothing did. A peer found it.
+
+### What worked
+
+- **Checking 60 of the most promising lessons against today's code before acting on any.** 40 were
+  already in the code or the text, 12 were general craft, 6 were no longer true, one was a small
+  ruling and one was a real loss. Old lessons age faster than they look.
+- **Asking what a list was before deciding its fate.** 420 lessons known as "picks" were taken for
+  the best. The script that made them showed that they were every lesson from two files.
+- **An agent that had not read the handover page wrote the test questions from the transcript.** It
+  also returned five promises to the owner that looked unkept.
+- **An outgoing coordinator's successor reviewed the handover before taking it.** Ten findings, all
+  taken: a lane with a new holder that the pages called free, a list of acts that left out its first
+  job, readings shown as the owner's words, and a limit that the page never stated. A fresh agent
+  answering questions from the same pages had found none of these: it was asked what the pages say,
+  and the successor what it would have to do.
+
+### Seen, one instance each
+
+- **The command guard reads a whole shell script as one command.** Writing a page that mentioned
+  separate git words was refused twice. The file-writing tool is the right instrument for such text.
+- **Reports from sub-agents overlap at a full stop.** Eight were running when the owner asked for
+  one. Asking each to finish, hand back what only it knew, and start nothing else took longer than
+  any of their jobs. A seat that expects to stop starts fewer.
+
+### Skill use
+
+The seat's own judgement. The report for this session shows `checkpoint`, `reason`,
+`concept-exploration` and `metacognition`, each asked for by the owner and loaded twice.
+
+- `checkpoint` changed the work: its promises pass is what sent an outside reader to the transcript.
+- `reason` changed the order: records are written beside the landings, and not after them.
+- The second loading of the four skills, with their text already in context, added nothing.
+- Wanted, and not there: a skill for deciding what to delete. `graduate` finds homes, and nothing
+  asks whether a thing deserves one.
+
+### What this scan cannot see
+
+It covers what the seat remembers after one compaction, and its transcript. Sub-agents' accounts
+are theirs, except where the seat read the change itself. A further pass found only these again.
