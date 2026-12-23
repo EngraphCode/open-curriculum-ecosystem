@@ -211,6 +211,8 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['an address with two hashes', 'serves: "a#b#c"', 'bad-value', 'serves'],
     ['an address with a port of letters', 'serves: "http://a:port/"', 'bad-value', 'serves'],
     ['a character for private use', String.raw`serves: "a\ue000b"`, 'bad-value', 'serves'],
+    ['a tag character of plane 14', String.raw`serves: "a\U000E0067"`, 'bad-value', 'serves'],
+    ['a code that is no character', String.raw`serves: "a\uFDD0"`, 'bad-value', 'serves'],
     ['a square bracket after a question mark', 'serves: "a?b[1]"', 'bad-value', 'serves'],
     ['such an address in a list', 'themes: [a, "b[1]"]', 'bad-value', 'themes'],
     ['the name of a nameless part', 'serves: _:b0', 'bad-value', 'serves'],

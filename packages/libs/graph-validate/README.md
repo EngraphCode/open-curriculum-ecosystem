@@ -42,14 +42,21 @@ reads no file and prints nothing.
   look for your file by that label. A text or a number is a subject where a shape
   checks a value: look for the statements of your graph that hold it. A rule query
   may return a node with no address, and not a text or a number.
-- **A fault in a plan file never ends the check, but for a list of about 2,000
-  members; a fault in the shapes or the queries does.** That holds for the graph
-  that the front-matter loader of `graph-ingest` gives.
+- **A fault in a plan file never ends the check, but for a long list or a long
+  chain of links; a fault in the shapes or the queries does.** That holds for the
+  graph that the front-matter loader of `graph-ingest` gives. How long is too long
+  is under [Limits](#limits).
 - **A finding with `notFilled` is a fault in a rule's query, and not in the data.**
   The query gave a row with something else in a column than it has to hold, as
   `CONCAT("Mend ", ?title)` does where a title is a number. It is always an error,
   and its message names the column. Write `STR(?title)`, and test `isBlank` where
   a value may be a part with no address.
+  - A row that holds a triple is the exception: it ends the check with `bad-row`.
+  - The message shows a number or a boolean in quotes, as it does a text.
+  - A text in the place of a subject stands in the message whole and as it was
+    written, line breaks included, so escape a message before you print it.
+  - Rows without a subject give one finding together, where the same is wrong with
+    each.
 - **With no shapes and no rule queries, `check` gives no findings** and no error.
 
 A graph comes in as an array of `graph-core` quads, and all its graphs are read
@@ -107,9 +114,12 @@ The members of a list are reached by
 - **`sh:minInclusive` and `sh:maxInclusive` compare as JavaScript numbers and
   dates.** Whole numbers above 9007199254740991, decimals with more than about 15
   digits, and parts of a millisecond may be taken as equal when they are not.
-- **A long list can be too much for the engine.** A list reached by
-  `sh:zeroOrMorePath rdf:rest` was seen to work with up to 1,500 members. At 2,000
-  the whole check ends with an error, and never passes in silence.
+- **A long list or a long chain of links can be too much for the engine**, where
+  `sh:zeroOrMorePath` follows it. One of 1,000 is safe. How much longer it may be
+  depends on the process. Past that the whole check ends with an error, and never
+  passes in silence.
+- **Map no field to `rdfs:subClassOf` in a context.** Two plans that point to each
+  other by it can end the check. That is a fault of the context, and not of a plan.
 - **Keep shapes and classes apart.** A shape that is also a class may not carry
   `rdfs:subClassOf` or a definition: both are refused on a shape.
 

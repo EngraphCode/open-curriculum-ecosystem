@@ -35,7 +35,8 @@ address given as a context is refused.
   that judge the graph.
 - **Addresses.** A value that is to be an address and cannot be one is refused, as
   `plan[1].md`, `50%` and `a#b#c` are. So is a host that is a number in square
-  brackets.
+  brackets. White space that cannot be seen, such as `\ufeff` or a no-break space,
+  is accepted, as the query engine accepts it.
 - **Headings.** One form counts: a line that starts with `##`, as Markdown reads
   one, outside a fenced block and an HTML comment. Text underlined with `---` is
   not seen as a heading. A fenced block or a comment that is never closed is

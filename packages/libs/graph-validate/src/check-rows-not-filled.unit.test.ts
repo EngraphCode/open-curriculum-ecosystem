@@ -52,6 +52,17 @@ describe('a row that a rule query cannot fill', () => {
     expect(finding?.message).toContain('No subject can be named');
   });
 
+  it('says so where its subject is a node with no address', async () => {
+    const [finding] = await findingsOf(
+      'ex:a ex:part [ ex:title 2026 ] .',
+      `SELECT ?subject (sh:Violation AS ?severity) (?title AS ?message) {
+        ?subject ex:title ?title }`,
+    );
+
+    expect(finding).toMatchObject({ subject: { termType: 'BlankNode' }, notFilled: true });
+    expect(finding?.message).toContain('could not fill a row about a node with no address.');
+  });
+
   it.each([
     ['a text as its subject', row('"a"', 'sh:Violation', '"m"'), literal('a'), '?subject is "a"'],
     [
