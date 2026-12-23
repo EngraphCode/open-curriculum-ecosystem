@@ -15,13 +15,14 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import Callable, Dict, List
+from urllib.parse import unquote
 
 
 ROOT_HELP = "Project root directory. Defaults to the current working directory."
 
 MANAGER_COMMANDS = {
     "npm": {
-        "outdated": ["npm", "outdated", "--json", "--depth=0", "--loglevel=http"],
+        "outdated": ["npm", "outdated", "--json", "--depth=0", "--loglevel=http", "--no-color"],
         "apply": ["npm", "update"],
         "apply_major": ["npx", "npm-check-updates", "-u"],
         "post_apply": ["npm", "install"],
@@ -39,9 +40,10 @@ MANAGER_COMMANDS = {
 }
 
 
-NPM_REFUSED = re.compile(r"^npm http fetch GET 40[34] ", re.MULTILINE)
+NPM_REFUSED = re.compile(r"^npm http fetch GET 40[34] \S*/(\S+)", re.MULTILINE)
 
 Runner = Callable[[List[str], Path], "subprocess.CompletedProcess[str]"]
+Resolver = Callable[[Path], Path]
 
 
 def run_command(
@@ -190,8 +192,16 @@ def output_report_json(
     print(json.dumps(payload, indent=2))
 
 
+def is_on_disk(name: str, root: Path, resolve: Resolver) -> bool:
+    """Whether node_modules links the package to a directory outside it.
+
+    npm links a workspace member this way, so the registry need not know it.
+    """
+    return "node_modules" not in resolve(root / "node_modules" / name).parts
+
+
 def run_outdated_check(
-    manager: str, root: Path, run: Runner
+    manager: str, root: Path, run: Runner, resolve: Resolver
 ) -> List[Dict[str, str]]:
     command = MANAGER_COMMANDS[manager]["outdated"]
     result = run(command, root)
@@ -205,8 +215,10 @@ def run_outdated_check(
             raise CheckFailed("it named no outdated package")
         # npm leaves out a package that the registry answers with 403 or 404, and
         # still exits 0.
-        if manager == "npm" and not records and NPM_REFUSED.search(result.stderr):
-            raise CheckFailed("it could not read every package")
+        if manager == "npm" and not records:
+            for name in map(unquote, NPM_REFUSED.findall(result.stderr)):
+                if not is_on_disk(name, root, resolve):
+                    raise CheckFailed(f"the registry refused '{name}'")
     except CheckFailed as failure:
         sys.stderr.write(result.stdout)
         sys.stderr.write(result.stderr)
@@ -255,10 +267,14 @@ def parse_args(argv: List[str]) -> argparse.Namespace:
 
 
 def check_dependencies(
-    manager: str, root: Path, args: argparse.Namespace, run: Runner
+    manager: str,
+    root: Path,
+    args: argparse.Namespace,
+    run: Runner,
+    resolve: Resolver,
 ) -> int:
     try:
-        records = run_outdated_check(manager, root, run)
+        records = run_outdated_check(manager, root, run, resolve)
     except CheckFailed as failure:
         sys.stderr.write(f"[ERROR] {failure}\n")
         return 2
@@ -317,7 +333,7 @@ def main() -> int:
         sys.stderr.write(f"[ERROR] {manager} CLI not found on PATH.\n")
         return 2
 
-    return check_dependencies(manager, root, args, run_command)
+    return check_dependencies(manager, root, args, run_command, Path.resolve)
 
 
 def exit_code_of(work: Callable[[], int]) -> int:

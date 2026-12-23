@@ -42,9 +42,17 @@ def yarn_table(rows: List[List[str]]) -> str:
 
 
 def check(
-    manager: str, code: int, stdout: str, *flags: str, stderr: str = ""
+    manager: str,
+    code: int,
+    stdout: str,
+    *flags: str,
+    stderr: str = "",
+    links: Tuple[Tuple[Path, Path], ...] = (),
 ) -> Tuple[int, str, str]:
-    """The exit code, stdout and stderr of a check whose every command answers alike."""
+    """The exit code, stdout and stderr of a check whose every command answers alike.
+
+    `links` pairs each symbolic link in the project with the directory it leads to.
+    """
     out, err = io.StringIO(), io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
         exit_code = CHECKER.check_dependencies(
@@ -54,6 +62,7 @@ def check(
             lambda command, _cwd: subprocess.CompletedProcess(
                 command, code, stdout, stderr
             ),
+            lambda path: dict(links).get(path, path),
         )
     return exit_code, out.getvalue(), err.getvalue()
 
@@ -89,6 +98,12 @@ class FailedCheckTests(unittest.TestCase):
                 self.assertEqual(out, "")
                 self.assertIn(log, err)
 
+    def test_a_refused_package_in_a_linked_store_is_not_clean(self) -> None:
+        store = ROOT / "node_modules/.store/a@1.0.0/node_modules/a"
+        log = "npm http fetch GET 404 https://registry.example/a 9ms"
+        links = ((ROOT / "node_modules/a", store),)
+        self.assertEqual(check("npm", 0, "{}", stderr=log, links=links)[0], FAILED)
+
     def test_a_crash_exits_as_failed(self) -> None:
         def crash(error: Exception) -> int:
             raise error
@@ -120,6 +135,18 @@ class ReportTests(unittest.TestCase):
     def test_npm_is_clean_when_the_registry_answered_for_every_package(self) -> None:
         log = "npm http fetch GET 200 https://registry.example/a 404ms"
         self.assertEqual(check("npm", 0, "{}", stderr=log)[0], CLEAN)
+
+    def test_npm_is_clean_when_only_a_workspace_member_was_refused(self) -> None:
+        member = "npm http fetch GET 404 https://registry.example/@me%2fb 9ms"
+        links = ((ROOT / "node_modules/@me/b", ROOT / "packages/b"),)
+        self.assertEqual(check("npm", 0, "{}", stderr=member, links=links)[0], CLEAN)
+        both = f"{member}\nnpm http fetch GET 404 https://registry.example/a 9ms"
+        self.assertEqual(check("npm", 0, "{}", stderr=both, links=links)[0], FAILED)
+
+    def test_npm_reports_what_it_found_when_another_package_was_refused(self) -> None:
+        log = "npm http fetch GET 404 https://registry.example/a 9ms"
+        report = json.dumps({"is-odd": ENTRY})
+        self.assertEqual(check("npm", 1, report, stderr=log)[0], OUTDATED)
 
     def test_the_outdated_packages_of_each_manager_are_reported(self) -> None:
         row = ["is-odd", "2.0.0", "2.0.0", "3.0.1", "dependencies", "https://x"]
