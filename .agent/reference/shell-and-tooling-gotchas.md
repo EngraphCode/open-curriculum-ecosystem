@@ -139,9 +139,8 @@ guides: [writing the command](running-commands-writing-the-command.md),
 
 ## Git craft
 
-- **Cut-branch roll-ups from the primary use the UNBUNDLED form**
-  (2026-07-21, owned violation): `git branch <name>` (pointer only, no
-  switch) + `git push origin <name>` + `gh pr create --head <name>`.
+- **A branch is never cut in the primary with `checkout -b`; use
+  `git worktree add --no-track`** (2026-07-21, owned violation).
   The muscle-memory `checkout -b` bundles create+switch and moves the
   shared primary; `git branch --show-current` after every
   branch-affecting command is the cheap tripwire.

@@ -399,8 +399,7 @@ worked was `EnterWorktree` with `path` set to an existing worktree under
 agent's uncommitted edits in the shared primary fail the push gate (the gate
 reads the working tree: a link into an untracked directory, an unformatted
 file), the committed shas are pushed from a clean detached worktree cut at
-the branch's tip, and the primary's tree is never touched; the successor
-branch is then cut by hand from the pushed tip (2026-09-28).
+the branch's tip, and the primary's tree is never touched (2026-09-28).
 
 **Every remote work branch is in a pull request or deleted** (owner, 2026-09-24;
 the default branch and an upstream mirror are not work branches, §1). Assess

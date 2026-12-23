@@ -115,6 +115,8 @@ well.
    push on MD032).
    The fold's pre-push check (`coordination-fold` precondition 2) is this
    clause at the fold. The coordination branch sits in a worktree of its own;
+   one seat at a time runs git there, and any other seat writes its file, runs
+   no git, and names the paths to that seat;
    the primary checkout stays on the default branch and is kept up to date (owner, 2026-12-11,
    verbatim: "The primary checkout stays on main and is kept up to date, the
    coordination branch can sit in a coordination worktree"). A seat never

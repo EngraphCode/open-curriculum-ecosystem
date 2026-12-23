@@ -85,8 +85,8 @@ owner is at the keyboard.
    the lane worktree**: fresh mode documents branching from the
    remote's default branch, but a `worktree.baseRef` of `"head"` in
    any settings layer bases the new branch on the launching checkout's
-   HEAD — on this estate a coordination-branch tip — so lane PRs ship
-   with coordination commits riding under the story (PR #673 lost a
+   HEAD, whatever branch that is, so a lane PR can ship another
+   branch's commits under the story (PR #673 lost a
    close-and-succeed cycle to exactly this; #674 is its clean
    successor; 2026-07-31, twice at one seat). Create with the explicit
    start point — `git fetch origin && git worktree add --no-track <path> -b

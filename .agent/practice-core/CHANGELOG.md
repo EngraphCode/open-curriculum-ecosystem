@@ -12,11 +12,13 @@ Practice Core package.
   `no-parallel-long-lived-branches` and `worktree-hygiene` follow it: the first no longer asks for a
   branch cut from the tip to carry a fold, which lands by its own pull request. The rule
   `register-identity-on-thread-join`, PDR-027 and PDR-029: the identity row goes with a session's
-  first records commit, and a session whose work has no thread writes none.
+  first records commit, and a session whose work has no thread writes none. The rule
+  `use-agent-comms-log` no longer asks for a current identity row before the first edit.
 - **Why.** The owner, 2026-12-11, moved the coordination branch out of the primary checkout, and on
   2026-12-23 agreed to the rest. A branch was cut at every fold, and a tracked file changed by every
   session, whether or not there was anything to record.
-- **What a receiving repo does.** Adopt PDR-027 and PDR-029, and the text of the four rules.
+- **What a receiving repo does.** Adopt PDR-027 and PDR-029, and the text of those four rules and
+  of `use-agent-comms-log`.
 
 ## [open-curriculum-ecosystem] 2026-12-22 — the two circumstances in which an agent deletes a remote branch
 

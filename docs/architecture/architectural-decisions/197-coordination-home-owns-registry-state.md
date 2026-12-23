@@ -69,10 +69,10 @@ the registry wins, never the branch's.**
 
 - One checkout per team session is the coordination home: the Director's primary checkout. It
   stays on the default branch and is kept up to date. It holds the live registry state under
-  `.agent/state/`, which is untracked
-  ([ADR-199](199-comms-event-rotation-phenotype.md)).
-- Tracked records, such as those under `.agent/memory/`, are not written in the home. They are
-  committed on the branch of the work they belong to, or on a coordination branch in a worktree of
+  `.agent/state/collaboration/`, which is untracked
+  ([ADR-199](199-comms-event-rotation-phenotype.md)'s instance tier).
+- Tracked records, such as those under `.agent/memory/` and the decision threads in
+  `.agent/state/collaboration/conversations/`, are not written in the home. They are committed on the branch of the work they belong to, or on a coordination branch in a worktree of
   its own (the rule `coordination-branch-rotation`).
 - Collaboration tooling must resolve shared-state operations to the coordination home by default,
   regardless of which linked worktree invokes it. A deliberate alternate home remains an
@@ -108,8 +108,8 @@ copy of any registry file is stale residue by definition. Therefore:
 ### Scope
 
 The convention governs any multi-checkout (worktree-team) operation. A single-checkout session
-satisfies it trivially — the one checkout is the coordination home — and continues to use the
-commit-skill canonical's residue exception for self-contained collaboration-state commits.
+satisfies it trivially — the one checkout is the coordination home — and commits its tracked
+records on the branch of its work, never on the default branch.
 
 ## Consequences
 
@@ -152,8 +152,8 @@ commit-skill canonical's residue exception for self-contained collaboration-stat
 - 2026-12-23 — The coordination home stays the Director's primary checkout, because the untracked
   registry state lives there, and the branch it is on becomes the default branch. The owner,
   2026-12-11: "The primary checkout stays on main and is kept up to date, the coordination branch
-  can sit in a coordination worktree". §The coordination home, §Pure-diff implementer PRs and
-  §Registry conflicts are corrected to match. Context, Consequences and Alternatives keep the
+  can sit in a coordination worktree". §The coordination home, §Pure-diff implementer PRs,
+  §Registry conflicts and §Scope are corrected to match. Context, Consequences and Alternatives keep the
   account of June 2026, when the registries were tracked and the home had a branch of its own.
 - 2026-09-04 — Context corrected for registry schema 1.4.0 (PR #38, MCP-612): the commit queue
   is no longer carried by `active-claims.json`; it is the per-intent `commit-queue/` store beside

@@ -181,7 +181,7 @@ routing 2026-05-29.
 ## Self-application
 
 The session that installs this rule MUST itself register an identity row on
-the `memory-feedback` thread before writing the rule file — proving the rule
+the `memory-feedback` thread in the commit that installs it — proving the rule
 is applicable at install time, not merely documented.
 
 ## Related surfaces

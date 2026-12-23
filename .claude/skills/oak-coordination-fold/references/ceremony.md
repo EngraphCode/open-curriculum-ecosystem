@@ -157,8 +157,10 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    where it reads folded on the pull request and live on the remote and costs
    a second fold pull request (299 for one records commit, 2026-10-02); where
    the ref survived, it is retired through the proof above, and a push would
-   only add to what the proof must carry. The detached worktree is retired by
-   `worktree-hygiene` §6 once it holds no uncommitted file.
+   only add to what the proof must carry. Nothing is committed in
+   the detached worktree: a commit there is on no branch. A file still uncommitted
+   there goes, by its writer, to the branch of that writer's work, or to the next
+   coordination branch. The worktree is then retired by `worktree-hygiene` §6.
    A foreign index lock in the coordination worktree holds only the commits and
    the detach made there: the pull request's landing (records pass, ready-mark,
    review, settlement, the bot's merge) touches no local index and proceeds.
