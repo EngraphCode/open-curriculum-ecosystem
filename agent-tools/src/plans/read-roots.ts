@@ -9,6 +9,7 @@ import path from 'node:path';
 import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
+import { errorCodeOf } from '../core/error-code.js';
 import { readFolder, readTree, type PlanFileSystem, type ReadError } from './file-system.js';
 
 /** A repository's name, and the folder that holds its plans. */
@@ -47,8 +48,29 @@ export function judgeNames(repositories: readonly string[]): Result<undefined, R
   return ok(undefined);
 }
 
+/** What a root may hold beside its plans: words about them, and what macOS writes into a folder. */
+const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', '.DS_Store']);
+
 const isPlan = (name: string): boolean =>
-  name.toLowerCase().endsWith('.md') && name !== 'README.md';
+  name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name);
+
+/** Why something in a root is refused, when it is no plan and is not passed over. */
+const whyNoPlan = (name: string): string | undefined =>
+  PASSED_OVER.has(name)
+    ? undefined
+    : 'is no plan, which is a file whose name ends in .md. Rename it if it is a plan, or move it out of the root.';
+
+/** Say of a root that is no folder whose it is, and what to give in its place. */
+function asRootError(repository: string, error: ReadError): ReadError {
+  const code = error.cause === undefined ? undefined : errorCodeOf(error.cause);
+  return code === 'ENOENT' || code === 'ENOTDIR'
+    ? {
+        ...error,
+        name: 'missing-root',
+        message: `The root "${repository}": ${error.message} Give the folder that holds its plans.`,
+      }
+    : error;
+}
 
 async function readRoot(
   { repository, folder }: Root,
@@ -56,22 +78,16 @@ async function readRoot(
 ): Promise<Result<readonly PlanText[], ReadError>> {
   const there = await readFolder(fileSystem, folder);
   if (!there.ok) {
-    const { error } = there;
-    return error.name === 'missing-file'
-      ? err({
-          ...error,
-          name: 'missing-root',
-          message: `The root "${repository}": ${error.message}`,
-        })
-      : there;
+    return err(asRootError(repository, there.error));
   }
-  const files = await readTree(fileSystem, folder, isPlan);
+  const files = await readTree(fileSystem, folder, isPlan, whyNoPlan);
   return files.ok ? ok(files.value.map((file) => ({ repository, ...file }))) : files;
 }
 
 /**
  * Read every plan under each root: each file, at any depth, whose name ends in
- * `.md` in any capitals, but a `README.md`.
+ * `.md` in any capitals, but a `README.md`. A `.DS_Store` is passed over too, and
+ * anything else is refused, since it may be a plan saved under another ending.
  *
  * The names of the roots are judged before anything is read. The first root or
  * file that cannot be read ends the reading, since a part of the plans would be

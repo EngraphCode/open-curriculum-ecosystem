@@ -23,7 +23,8 @@ type Subject = NamedNode | BlankNode | Literal;
 export interface Place {
   /**
    * `<repository>/<path>`; a repository's name alone; `all plans`, for a class;
-   * or `in no plan (<value>)`, with the value as written.
+   * or `in no plan (<value>)`, with the value as written, for what no plan holds
+   * and for what the ontology itself describes, such as a theme.
    */
   readonly place: string;
   /** The title of the plan, where the subject has no address and the plan holds it. */
@@ -92,9 +93,13 @@ function hasType(address: string, type: string, { quads }: PlanningGraph): boole
   );
 }
 
+const inNoPlan = (value: string): string => `in no plan (${value})`;
+
 /**
  * The place of an address: the file of a plan or of a part of one, a repository
- * that was read, or a class. A repository that a plan only names is a value.
+ * that was read, or a class. Any other address that the graph describes is
+ * described by the ontology or by the data of a case, so the fault is there, and
+ * not in the plans that carry it. A repository that a plan only names is a value.
  */
 function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): string | undefined {
   const origin = graph.origins.get(value);
@@ -104,7 +109,10 @@ function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): string | un
   if (hasType(value, `${PLAN}Repository`, graph)) {
     return value.slice(REPOSITORY_BASE.length);
   }
-  return hasType(value, OWL_CLASS, graph) ? 'all plans' : undefined;
+  if (hasType(value, OWL_CLASS, graph)) {
+    return 'all plans';
+  }
+  return graph.quads.some(({ subject }) => subject.value === value) ? inNoPlan(value) : undefined;
 }
 
 /**
@@ -123,5 +131,5 @@ export function placesOf(subject: Subject, graph: PlanningGraph): readonly Place
     return holders;
   }
   const value = subject.termType === 'BlankNode' ? 'a part with no name' : subject.value;
-  return [{ place: `in no plan (${value})` }];
+  return [{ place: inNoPlan(value) }];
 }

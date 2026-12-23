@@ -54,11 +54,13 @@ export interface TextFile {
  *
  * - `bad-root-name`: a root's name cannot be the last part of a repository's
  *   address, or two roots have one name.
- * - `missing-root`: a root's folder is not there.
+ * - `missing-root`: a root's folder is not there, or a file is in its place.
  * - `missing-file`: another folder or file that has to be there is not.
- * - `unreadable`: a file or a folder is there and could not be read.
+ * - `unreadable`: a file or a folder is there and could not be read, or a file
+ *   is in the place of a folder.
  * - `link`: a folder that is read holds a symbolic link. None is followed.
- * - `stray-file`: a case holds something that is no part of a case.
+ * - `stray-file`: a case holds something that is no part of a case, a root
+ *   holds something that is no plan, or a folder of rules something that is no rule.
  */
 export interface ReadError {
   readonly name:
@@ -97,7 +99,10 @@ export async function readFolder(
 ): Promise<Result<readonly FolderEntry[], ReadError>> {
   const entries = await attempt(folder, fileSystem.readdir(folder));
   if (!entries.ok) {
-    return entries;
+    const { cause } = entries.error;
+    return cause !== undefined && errorCodeOf(cause) === 'ENOTDIR'
+      ? err({ name: 'unreadable', message: `${folder} is not a folder.`, cause })
+      : entries;
   }
   const sorted = entries.value.toSorted((a, b) => (a.name < b.name ? -1 : 1));
   const link = sorted.find(({ isLink }) => isLink);
@@ -120,13 +125,20 @@ export async function readOne(
   return text.ok ? ok({ path: relative, text: text.value }) : text;
 }
 
-/** Read every wanted file under a folder, at any depth, in the order of the names. */
+/**
+ * Read every wanted file under a folder, at any depth, in the order of the names.
+ *
+ * @param whyStray - Why a thing of this name, which is not wanted, is refused as
+ *   a `stray-file`: words that follow its path. Nothing, when it is passed over.
+ *   Without this, everything that is not wanted is passed over.
+ */
 export async function readTree(
   fileSystem: PlanFileSystem,
   folder: string,
   isWanted: (name: string) => boolean,
+  whyStray: (name: string) => string | undefined = () => undefined,
 ): Promise<Result<readonly TextFile[], ReadError>> {
-  const paths = await findFiles(fileSystem, folder, isWanted, '');
+  const paths = await findFiles(fileSystem, folder, { isWanted, whyStray }, '');
   if (!paths.ok) {
     return paths;
   }
@@ -141,11 +153,33 @@ export async function readTree(
   return ok(files);
 }
 
+/** What to do with what is no folder, by its name. */
+interface Sieve {
+  readonly isWanted: (name: string) => boolean;
+  readonly whyStray: (name: string) => string | undefined;
+}
+
+/** The path of an entry that is no folder, when it is a wanted file; nothing, when it is passed over. */
+function sift(
+  { name, isFile }: FolderEntry,
+  folder: string,
+  relative: string,
+  { isWanted, whyStray }: Sieve,
+): Result<readonly string[], ReadError> {
+  if (isFile && isWanted(name)) {
+    return ok([relative]);
+  }
+  const why = whyStray(name);
+  return why === undefined
+    ? ok([])
+    : err({ name: 'stray-file', message: `${path.join(folder, relative)} ${why}` });
+}
+
 /** The path of every wanted file from `folder`, of those inside its folder `within`. */
 async function findFiles(
   fileSystem: PlanFileSystem,
   folder: string,
-  isWanted: (name: string) => boolean,
+  sieve: Sieve,
   within: string,
 ): Promise<Result<readonly string[], ReadError>> {
   const entries = await readFolder(fileSystem, path.join(folder, within));
@@ -153,16 +187,15 @@ async function findFiles(
     return entries;
   }
   const paths: string[] = [];
-  for (const { name, isDirectory, isFile } of entries.value) {
-    const relative = path.posix.join(within, name);
-    if (isFile && isWanted(name)) {
-      paths.push(relative);
+  for (const entry of entries.value) {
+    const relative = path.posix.join(within, entry.name);
+    const found = entry.isDirectory
+      ? await findFiles(fileSystem, folder, sieve, relative)
+      : sift(entry, folder, relative, sieve);
+    if (!found.ok) {
+      return found;
     }
-    const inside = isDirectory ? await findFiles(fileSystem, folder, isWanted, relative) : ok([]);
-    if (!inside.ok) {
-      return inside;
-    }
-    paths.push(...inside.value);
+    paths.push(...found.value);
   }
   return ok(paths);
 }

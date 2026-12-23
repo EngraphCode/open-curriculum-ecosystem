@@ -37,9 +37,11 @@ const OWN_ROOT = { repository: 'open-curriculum-ecosystem', folder: '.agent/plan
 const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]...
 
 Checks plan files against the rules of the planning ontology, and prints what is wrong.
-A plan is a file whose name ends in .md. A README.md is passed over, and a symbolic link in a
-root is refused.
-The rules are read from ${ONTOLOGY_FOLDER} in the repository that the command is run in.
+A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md. A
+README.md and a .DS_Store are passed over. Any other file in a root is refused, and so is a
+symbolic link.
+The rules and the themes are read from ${ONTOLOGY_FOLDER} in the repository that the command is
+run in.
 
 Options (none is required):
   --root <repository>=<folder>  A repository's name, and the folder that holds its plans, from the

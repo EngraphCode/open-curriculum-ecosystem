@@ -11,6 +11,8 @@ const two = namedNode('https://example.org/oce/planning/two');
 const criterion = namedNode(`${one.value}#c1`);
 const wasRead = namedNode(`${REPOSITORY_BASE}alpha`);
 const onlyNamed = namedNode(`${REPOSITORY_BASE}ALPHA`);
+const theme = namedNode('https://example.org/oce/theme/soil');
+const onlyCarried = namedNode('https://example.org/oce/theme/gone');
 const part = blankNode('part');
 const cell = blankNode('cell');
 const lastCell = blankNode('last-cell');
@@ -20,6 +22,10 @@ const graph = {
   quads: [
     quad(one, term('title'), literal('One')),
     quad(two, term('title'), literal('Two')),
+    quad(theme, term('definition'), literal('What seeds grow in')),
+    quad(one, term('hasTheme'), theme),
+    quad(two, term('hasTheme'), theme),
+    quad(two, term('hasTheme'), onlyCarried),
     quad(wasRead, namedNode(RDF_TYPE), term('Repository')),
     quad(one, term('heldIn'), wasRead),
     quad(one, term('repository'), onlyNamed),
@@ -73,6 +79,16 @@ describe('placesOf', () => {
       'a repository that was only named, by the field that names it',
       onlyNamed,
       [{ place: 'alpha/one.md', title: 'One', heldBy: 'repository' }],
+    ],
+    [
+      'a theme that the ontology describes, in no plan, though two plans carry it',
+      theme,
+      [{ place: `in no plan (${theme.value})` }],
+    ],
+    [
+      'a theme that nothing describes, by the plan that carries it',
+      onlyCarried,
+      [{ place: 'beta/two.md', title: 'Two', heldBy: 'hasTheme' }],
     ],
     ['a part with an address, by its file alone', criterion, [{ place: 'alpha/one.md' }]],
     [

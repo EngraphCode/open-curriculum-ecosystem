@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { runCaseCommand } from './case-command.js';
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
+import type { PlanFileSystem } from './file-system.js';
 import {
   deliveryPlanText,
   NOW,
@@ -21,6 +22,7 @@ const ontology: Readonly<Record<string, string>> = Object.fromEntries(
   [
     ontologyFiles.context,
     ...ontologyFiles.terms,
+    { path: 'themes.ttl', text: '' },
     ...ontologyFiles.shapes.map(({ path, text }) => ({ path: `shapes/${path}`, text })),
     ...ontologyFiles.ruleQueries.map(({ path, text }) => ({ path: `queries/rules/${path}`, text })),
   ].map(({ path, text }): [string, string] => [`${ONTOLOGY}/${path}`, text]),
@@ -29,6 +31,8 @@ const ontology: Readonly<Record<string, string>> = Object.fromEntries(
 const ontologyWithNoRule = Object.fromEntries(
   Object.entries(ontology).filter(([file]) => !/\/(?:shapes|queries)\//u.test(file)),
 );
+const withoutThemes = (files: Readonly<Record<string, string>>): Readonly<Record<string, string>> =>
+  Object.fromEntries(Object.entries(files).filter(([file]) => !file.endsWith('/themes.ttl')));
 const plans = {
   '/plans/delivery-plan.md': deliveryPlanText,
   '/plans/work-plan.md': workPlanText(),
@@ -157,6 +161,25 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
     });
   });
 
+  it('does not say that there are no plans where a file stands in the place of their folder', async () => {
+    const fileSystem: PlanFileSystem = {
+      ...treeOf({}),
+      readdir: async () => {
+        throw Object.assign(new Error('not a directory'), { code: 'ENOTDIR' });
+      },
+    };
+
+    const { exitCode, errors } = await runPlansCommand({
+      argv: [],
+      cwd: '/repo',
+      fileSystem,
+      now: NOW,
+    });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^missing-root: .* is not a folder\. /u);
+  });
+
   it('reads the plans of its own repository when no root is given', async () => {
     const files = { ...ontology, '/repo/.agent/plans/tiers/bad.md': 'no front matter' };
 
@@ -168,6 +191,12 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
   it.each([
     ['no rule', { ...ontologyWithNoRule, ...plans }, ['--root', 'alpha=/plans'], 'no-rule: '],
     ['a root that is not there', ontology, ['--root', 'alpha=/gone'], 'missing-root: '],
+    [
+      'a root that holds a file with another ending',
+      { ...ontology, ...plans, '/plans/late.txt': deliveryPlanText },
+      ['--root', 'alpha=/plans'],
+      'stray-file: /plans/late.txt ',
+    ],
     ['two roots with one name', {}, ['--root', 'a=/one', '--root', 'a=/two'], 'bad-root-name: '],
     ['a root with a bad name', ontology, ['--root', 'al pha=/plans'], 'bad-root-name: '],
     ['no rules beside the plans', plans, ['--root', 'alpha=/plans'], 'missing-file: '],
@@ -176,6 +205,18 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       { ...ontology, ...plans, [`${ONTOLOGY}/shapes/bad.ttl`]: 'ps:' },
       ['--root', 'alpha=/plans'],
       'bad-turtle: bad.ttl: ',
+    ],
+    [
+      'no list of themes',
+      withoutThemes({ ...ontology, ...plans }),
+      ['--root', 'alpha=/plans'],
+      `missing-file: ${ONTOLOGY}/themes.ttl `,
+    ],
+    [
+      'themes that are not Turtle',
+      { ...ontology, ...plans, [`${ONTOLOGY}/themes.ttl`]: 'theme:' },
+      ['--root', 'alpha=/plans'],
+      'bad-turtle: themes.ttl: ',
     ],
     ['a flag it does not know', {}, ['--rot', 'alpha=/plans'], 'Invalid flags: '],
     ['a root with no folder', {}, ['--root', 'alpha'], 'Invalid flags: '],
@@ -209,7 +250,10 @@ async function run(
 
 describe('the run of the cases', () => {
   const own = `${ONTOLOGY}/cases/rules/a-bad-proof`;
-  const base = { [`${ONTOLOGY}/cases/base/alpha/delivery-plan.md`]: deliveryPlanText };
+  const base = {
+    [`${ONTOLOGY}/cases/base/themes.ttl`]: '',
+    [`${ONTOLOGY}/cases/base/alpha/delivery-plan.md`]: deliveryPlanText,
+  };
   const caseFiles = (rule: string, folder = own): Readonly<Record<string, string>> => ({
     [`${folder}/case.json`]: JSON.stringify({
       rows: [],
@@ -302,7 +346,6 @@ describe('the run of the cases', () => {
   it.each([
     ['a plan beside the repositories', 'work-plan.md', 'stray-file'],
     ['a file it does not know', 'notes.txt', 'stray-file'],
-    ['more data, which is not built yet', 'extra.ttl', 'stray-file'],
     ['a folder that cannot name a repository', 'my repo/a.md', 'bad-root-name'],
   ])('names the case that holds %s', async (_, file, name) => {
     const files = { ...base, ...caseFiles('proof-kind'), [`${own}/${file}`]: '' };
@@ -346,7 +389,7 @@ describe('the run of the cases', () => {
     ['there is no folder of cases', {}, 'missing-file: '],
     [
       'the folder holds no case',
-      { ...base, [`${ONTOLOGY}/cases/rules/notes.md`]: '' },
+      { ...base, [`${ONTOLOGY}/cases/rules/.DS_Store`]: '' },
       'no-case: ',
     ],
     ['there is no base set', caseFiles('proof-kind'), 'missing-file: '],
