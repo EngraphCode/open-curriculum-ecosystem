@@ -180,10 +180,12 @@ Failure semantics:
   command substitution gives in place (`GH_TOKEN="$(…)" gh …`) does not count,
   since a failed mint leaves it empty; one given to a variable
   (`token=$(…)`) counts once the line has read its length (`${#token}`).
-  `gh auth token` passes only as the whole value of an assignment that stands
-  alone (`op=$(gh auth token …)`), and what prints the stored credential is
-  refused. `gh` counts only as the command word,
-  after assignments, shell keywords and wrappers such as `env` and `xargs`.
+  A `gh auth` command is judged the same whatever token is set, and is refused
+  where it would print the stored credential: `gh auth token` passes only as the
+  whole value of an assignment that stands alone (`op=$(gh auth token …)`).
+  `gh config get oauth_token` is not a listed read. `gh` counts only as the
+  command word, after assignments, shell keywords and wrappers such as `env` and
+  `xargs`.
   Nothing is refused in a clone with no `.github/merge-bot.json` at its primary
   checkout, which has no bot to write as. The pattern is a label, which an older
   build finds in no command.

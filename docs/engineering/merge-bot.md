@@ -199,6 +199,7 @@ title or body, update-branch, a reviewer request), mint a token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
+[ ${#token} -ge 20 ] || exit 1
 ```
 
 **Assign the token first; never use the `GH_TOKEN=$(…) gh …` prefix form.** A
@@ -208,7 +209,8 @@ string, and `gh` treats an empty `GH_TOKEN` as _unset_ and falls back to the
 keyring. The command then runs as the signed-in human, who may be
 bypass-capable, which is the owner-credential fallback
 [`bot-identity-on-third-party-systems`](../../.agent/rules/bot-identity-on-third-party-systems.md)
-bans outright. A separate assignment with `|| exit 1` stops there instead.
+bans outright. A separate assignment with `|| exit 1` stops there instead, and
+the length check stops a mint that exits 0 with nothing.
 
 Each minted token is scoped at mint time to this repository and to exactly
 the permissions of the `--scope` you name — least-privilege by construction,
@@ -490,6 +492,7 @@ review threads, resolving threads, requesting reviewers, arming, merging.
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
+[ ${#token} -ge 20 ] || exit 1
 GH_TOKEN="$token" gh pr edit <n> --body-file …
 GH_TOKEN="$token" gh api …/comments/<id>/replies -f body=…
 ```

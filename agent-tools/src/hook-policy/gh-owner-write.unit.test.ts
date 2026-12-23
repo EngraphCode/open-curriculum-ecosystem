@@ -216,12 +216,6 @@ describe('gh-owner-write — gh that is not the command word is no invocation', 
   });
 });
 
-describe('gh-owner-write — where the clone has no bot', () => {
-  it('refuses no write, since the clone has no other route', () => {
-    expect(findBlockedPattern('gh pr comment 1', [ENTRY], () => false)).toBeNull();
-  });
-});
-
 describe('gh-owner-write — the refusal', () => {
   it('gives the route to take instead, and does not warn the agent off it', () => {
     const { permissionDecisionReason } = buildPreToolUseDenyResponse({

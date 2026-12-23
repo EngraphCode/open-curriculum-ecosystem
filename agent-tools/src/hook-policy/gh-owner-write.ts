@@ -17,6 +17,8 @@ import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
  * person signed in to `gh`. The default is closed: every `gh` invocation is
  * such a write unless a non-empty `GH_TOKEN` stands on its own command or is
  * exported before it, or the tables list it as a read or a review submission.
+ * A minted token counts once its length is read (`minted-names.ts`), and `auth`
+ * commands are judged whatever the token.
  *
  * @packageDocumentation
  */
@@ -75,11 +77,16 @@ function awaitsValue(words: readonly ShellWord[], command: CommandWord): boolean
   return command.name === '' && /^\w+=$/u.test(words.at(-1)?.text ?? '');
 }
 
+/** Whether a token excuses the command: `gh auth` can print the stored credential whatever token is set. */
+function isExcused({ token, args }: CommandWord): boolean {
+  return token && args[0]?.text !== 'auth';
+}
+
 function levelWrites(segments: Segments, outer: Level): boolean {
   let level: Level = { ...outer, names: namesWithin(outer.names) };
   for (const words of segments) {
     const command = readCommandWord(words, level);
-    const writes = command.name === 'gh' && !command.token && !passes(command, level);
+    const writes = command.name === 'gh' && !isExcused(command) && !passes(command, level);
     if (writes || nestedWrites(words, command, level)) {
       return true;
     }

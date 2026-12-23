@@ -52,9 +52,11 @@ describe('gh-owner-write — a gh api read, a review submission or a token passe
     'gh api -X POST repos/o/r/pulls/5/reviews -f event=COMMENT -f body=x',
     'gh api "repos/$R/pulls/$n/reviews" --input review.json',
     'gh api --help',
+    'echo 1 | xargs gh api repos/o/r/pulls/1',
     `${MINT}GH_TOKEN="$token" gh api -X PUT repos/o/r/pulls/1/merge -f sha=abc`,
     'GH_TOKEN="$op" gh api -X POST repos/o/r/pulls/1/requested_reviewers -f "reviewers[]=copilot-pull-request-reviewer[bot]"',
     'gh api "repos/$o/pulls" --jq \'.[] | select(.a == "b")\'; bash x.sh',
+    'gh api "repos/$R/pulls/$n/reviews" -f event=COMMENT; bash x.sh',
   ])('%s', (command) => {
     expect(isRefused(command)).toBe(false);
   });

@@ -24,12 +24,22 @@ export function namesWithin(outer: MintedNames | null): MintedNames {
 
 const ASSIGNED = /^([A-Za-z_]\w*)\+?=/u;
 
-/** Whether the words end at an assignment's `=`: read as text, the parenthesis of the substitution after it has ended the segment. */
-function endsAtEquals(words: readonly ShellWord[], at: number): boolean {
-  return at === words.length - 1 && words[at]?.text.endsWith('=') === true;
+/** Whether the assignment `word` gives its name an unread mint: a substitution, or a variable that holds one. */
+function givesUnreadMint(
+  names: MintedNames,
+  word: ShellWord,
+  next: ShellWord | undefined,
+  reading: LineReading,
+): boolean {
+  const value = word.text.slice(word.text.indexOf('=') + 1);
+  if (reading === 'line' || value !== '') {
+    return word.nested.length > 0 || isUnreadMint(names, value, reading);
+  }
+  // Read as text, a quoted value is the next word, and a substitution's parenthesis has ended the segment.
+  return next === undefined || isUnreadMint(names, next.text, reading);
 }
 
-/** Follow the assignment at `at`, if one stands there: a value given by a substitution is an unread mint. */
+/** Follow the assignment at `at`, if one stands there. */
 export function followAssignment(
   names: MintedNames,
   words: readonly ShellWord[],
@@ -38,10 +48,9 @@ export function followAssignment(
 ): void {
   const word = words[at];
   const name = ASSIGNED.exec(word?.text ?? '')?.[1];
-  if (word === undefined || name === undefined) {
-    return;
+  if (word !== undefined && name !== undefined) {
+    names.own.set(name, givesUnreadMint(names, word, words[at + 1], reading));
   }
-  names.own.set(name, word.nested.length > 0 || (reading === 'text' && endsAtEquals(words, at)));
 }
 
 /** Whether a value is one variable that holds an unread mint. */
