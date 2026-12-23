@@ -46,9 +46,11 @@ given as a context is refused.
   zone, where the context gives the field that type.
 - **Comments.** YAML ends an unquoted text at a space and `#`, so
   `title: Mend issue #12` is refused: put the text in quotes. A comment has a
-  space after its `#`, and stands on a line of its own or after a value in quotes.
-  `#` with text hard against it, as in `#12`, is refused wherever YAML would take
-  it for a comment.
+  space after its `#`, and stands on a line of its own, after a value in quotes,
+  or straight after `key:` or `|` when the value goes on below. So a text meant to
+  begin with `#` and a space goes in quotes too: `title: # 12 is mended`, with
+  `and more` on the next line, is held as "and more". `#` with text hard against
+  it, as in `#12`, is refused wherever YAML would take it for a comment.
 
 The names of the faults are the type `PlanFileErrorName`, in
 [`src/front-matter/types.ts`](src/front-matter/types.ts).

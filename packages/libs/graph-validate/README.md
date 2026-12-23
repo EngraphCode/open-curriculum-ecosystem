@@ -72,7 +72,8 @@ The members of a list are reached by
 - Hand over all the shapes together: one that no shape with a target leads to is
   refused, and `owl:imports` fetches nothing and is refused.
 - Every fault in the form of the shapes is named in one run, each on a line of
-  the message.
+  the message. These are still named one at a time: a missing address, a missing
+  message, `sh:sparql`, and a shape that no target leads to.
 
 ### Limits
 
@@ -87,6 +88,11 @@ The members of a list are reached by
 - **`sh:minInclusive` and `sh:maxInclusive` compare as JavaScript numbers and
   dates.** Whole numbers above 9007199254740991, decimals with more than about 15
   digits, and parts of a millisecond may be taken as equal when they are not.
+- **A long list can be too much for the engine.** A list reached by
+  `sh:zeroOrMorePath rdf:rest` worked with 1,000 members, and is an error at
+  2,000.
+- **Keep shapes and classes apart.** A shape that is also a class may not carry
+  `rdfs:subClassOf` or a definition: both are refused on a shape.
 
 ## Architectural decisions
 

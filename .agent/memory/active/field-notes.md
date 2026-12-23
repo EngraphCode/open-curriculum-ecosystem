@@ -2816,3 +2816,98 @@ Coordinator from its dialogue.
 
 It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
 readings in the delegates' own transcripts were not swept. A further pass found only these again.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: the front-matter mode of `graph-ingest`
+
+Seen with `jsonld` 9.0.0, `yaml` 2.9.1 and `n3` 2.13.12.
+
+### Seen, one instance each
+
+- **jsonld's safe mode let several losses through in silence.** It refused an unknown key and a
+  relative address with a space in it. It raised nothing for a `null`, for an empty array outside
+  an `@list`, for a prefixed key such as `ex:foo`, or for a key named `__proto__`, and none of
+  these but `ex:foo` left a statement. An empty string where the context asked for an address
+  became the document's own address, so a plan would have served itself.
+- **The expanded form shows a lost list.** `jsonld.expand` kept an empty array as an empty
+  property, and an `@list` one as `{"@list": []}`. The loader told the two apart there, with no
+  field named in the code and no reading of the context.
+- **YAML 1.2 read some names as numbers.** `57e10234` became `Infinity`, `007` became `7`, and a
+  number of twenty digits lost its last ones. Comparing the scalar's `source` with `String(value)`
+  found all three, and also refused `4.0`. It did not find `1e-7`, which reads back as typed and
+  which `jsonld` then writes as `0`: a value is kept only if it comes through the last step, not
+  the first.
+- **A parser gives a lost comment to the next key, so look for the text and not for the value that
+  lost it.** `yaml` takes `#518` for a comment when a wrapped text goes on with it. It hung that
+  comment on the value, on the value after it, on the next key, on a list or on the document, by
+  where the line stood. A check of each value's own line missed the wrapped forms, which a second
+  review found; the mend proposed for those would have missed the left margin. Reading the lexer's
+  pieces for a `#` with text hard against it found every place in one loop, with its exact line.
+  In the 6,729 tracked Markdown files this occurred 13 times in front matter, and all 13 were text
+  cut short.
+
+### What worked
+
+- **Trying the libraries in a scratch script before saying the job back.** Three short scripts
+  found the losses above before any code was written, and most of them became rules and tests of
+  the loader.
+- **Trying each value alone once the whole had failed.** The processor stops at its first fault
+  and names no key for some. Expanding each value by itself laid the fault on the right field, and
+  named every unknown key of a file in one run. It replaced a search for the field by its text,
+  which could not choose between two fields that held the same words.
+- **Counting in the real files before choosing a rule.** Refusing every `#word` looked too strict
+  until the count showed no true comment written that way here.
+- **A mutant that no test caught had two meanings.** One showed a guard that nothing needed, and
+  the guard was removed. The other showed a test too short to fail: a wrong count of places still
+  fell on the last line. Each had to be read before it was answered.
+- **Running a reviewer's scripts on the old build and the new one, and reading the difference.**
+  It showed each change of behaviour, and that nothing else had moved.
+
+### Mistakes
+
+- **A message was made from a rule and not read as its author would read it.** Advice to use
+  quotes was given for a number with a note beside it, where quotes would have made it a text, and
+  for a tab used as an indent. Printing every message for a list of real slips showed these; the
+  tests, which asked for the name of the fault, did not.
+- **Linting one Markdown file linted them all.** `markdownlint-cli2 <file>` added the repository's
+  own globs to the file named, and read 2,282 files on a loaded computer. With `--no-globs` it
+  read the one file.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: the graph functions
+
+- **A list of what is wrong had one more hole each time; a closed table of what is right shut
+  them together.** `graph-validate` first refused the shapes that its author had seen the SHACL
+  engine pass over. A security reader then found about twenty more forms that passed in
+  silence: a shape that was not there, broken lists, `"true"` as a text, two paths. The mend
+  was not twenty more refusals. A table came to hold every term that a shape may use, with the
+  kind of its value; one walk read the shapes by it from those with a target; and whatever
+  speaks of SHACL and was not read is refused. The reader's second pass found few holes, and
+  each was a row that was too loose, such as a list with an address taken for a path. The table
+  and its walk came to about twice the lines they replaced, much of it messages that tell an
+  author what to write. Scope: one package, two readings, this day.
+- **The SHACL engine missed a fault that `sh:and` beside `sh:path` should have found**
+  (`rdf-validate-shacl` 0.7.0, a probe this day). A property shape held a path and an `sh:and`
+  whose member was a property shape. On data with one fault the engine gave no result and no
+  error. The same constraint written as `sh:node [ sh:and ( ... ) ]` gave the one result on
+  that data and none on data that kept the rule. `sh:or`, `sh:xone`, `sh:not`, `sh:node` and
+  `sh:qualifiedValueShape` in the same place were right. What found it was a probe for each
+  construct with data known to break it: a run that reports no fault looked the same as a rule
+  that never ran. Scope: this version of the engine.
+- **The query engine answered `SERVICE SILENT` with one empty row and no error** (`oxigraph`
+  0.5.14 for JavaScript, a probe this day). This build cannot make the call. Without `SILENT`
+  it threw, but only when the clause was evaluated, so a query over data that never reached it
+  passed. A caught error was therefore no guard, and `select` refuses the clause from the
+  query's text before it runs. Scope: this version and build.
+- **A generated comparison with the engine missed what its generator never wrote.** 748,800
+  queries showed no `SERVICE` that got past the reader of the text. The security reader then
+  found one: the engine accepts `PREFIXex:` with no space, the generator always wrote the
+  space, and the undeclared prefix hid the word. The later comparison varied the declarations
+  too, and used a better oracle: put a word that is no keyword where the keyword stood, and if
+  the engine no longer reads the query, it was a keyword there. Scope: one reader, this day.
+- **Breaking the code on purpose showed what the count of tests did not.** With every test
+  green, two of eleven deliberate breaks were caught by none. One had no test. Looking into
+  the other showed a real fault: a declared prefix `urn` made `<urn:value:now>` plain text. In
+  a later round the counts of failing tests were too high, because a slow test had run out of
+  time on a loaded computer; it would have made an uncaught break look caught. Printing the
+  names of the failing tests, and not their number, told the two apart. A break that makes a
+  loop endless also needs a time limit of its own, with the file put back whatever happens:
+  one such run was cut short and left the broken file in the tree until it was put back.

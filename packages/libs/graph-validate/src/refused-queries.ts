@@ -62,7 +62,7 @@ const UNCLEAR: GraphError = {
 export function otherForm(word: string): GraphError {
   return {
     name: 'not-a-select',
-    message: `The query is not a SELECT: it begins with ${word}. A query here only reads, and gives rows.`,
+    message: `The query is not a SELECT: it begins with ${word}, or a prefix has no whole address. A query here only reads, and gives rows.`,
   };
 }
 
