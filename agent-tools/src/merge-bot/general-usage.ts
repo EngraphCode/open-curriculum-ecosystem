@@ -29,6 +29,10 @@ const ACTION_LINES = {
     form: 'merge --pr <n>',
     does: 'merge once checks and reviews have settled, or refuse',
   },
+  gh: {
+    form: 'gh -- <gh command>',
+    does: 'run gh as the bot: a short list of commands, in any repository of the bot',
+  },
   retire: {
     form: 'retire --branch <name>',
     does: 'delete a merged branch, here and on GitHub',
