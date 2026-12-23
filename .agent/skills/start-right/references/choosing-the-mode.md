@@ -16,7 +16,7 @@ names; the rest remains background.
   expectation (`regrounding.md` §Continuation Pointer Contract, item 4). The seat is solo
   only while all three reads of the claims registry and the comms stream
   show no other live seat:
-  1. at grounding (the core's §Non-Negotiable Foundation, step 3);
+  1. at grounding (the core's reading order, step 4);
   2. again immediately before it records its claim;
   3. again straight after recording it, because seats opened at the same
      moment cannot see each other at grounding and the claim is what makes
@@ -27,7 +27,7 @@ names; the rest remains background.
   before any source edit. It keeps the claim it already holds and widens
   or narrows that one at move 7; it never opens a second claim for the
   same work. A solo seat:
-  - runs the core's §"Non-Negotiable Foundation" in full;
+  - follows the core's reading order in full;
   - records its claim and makes the rename suggestion;
   - arms no comms watcher and no heartbeat, posts no team-start report,
     waits for no peer, elects no gate-runner and makes no closing
@@ -46,7 +46,7 @@ names; the rest remains background.
 - **team-closeout-owner**: the agent named to own the full session
   handoff. Run every team reference (`team-bootstrap.md`, `inherited-tree.md`, `team-responsibilities.md`, `team-cadence.md`, `handoffs.md`, `closeout.md`) end-to-end including `closeout.md`'s natural-boundary closeout AND the consolidator role inside `team-responsibilities.md` §3.
 - **team-member-non-closeout-owner**: participating agent not owning the
-  closeout. Run the core's §"Non-Negotiable Foundation" and `team-bootstrap.md` §"First Moves" in full, participate in `team-responsibilities.md` §3 temporary-responsibility coordination, and close out per `closeout.md` "Team member closeout" (the boundary-scoped
+  closeout. Follow the core's reading order and run `team-bootstrap.md` §"First Moves" in full, participate in `team-responsibilities.md` §3 temporary-responsibility coordination, and close out per `closeout.md` "Team member closeout" (the boundary-scoped
   synthesis, not the full handoff workflow) while a named closeout owner is
   live to read it. With no such owner, close your own boundary with
   `checkpoint` (`closeout.md`, the table).

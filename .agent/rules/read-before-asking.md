@@ -103,6 +103,13 @@ not authorisation to act**. Even when the read makes the next move
 authorisation comes from the owner, separately, after the
 information has been rendered.
 
+That authorisation may already have been given: work that the human
+engineer gave the agent carries it, except for the acts on the
+ask-first list in the `start-right` skill, §Working with the human
+engineer, line 3, and class C and D changes
+(`production-change-sign-off`). Those still need the word of the person
+whose decision they are, however obvious the read makes them.
+
 The rule biases toward *investigation* (reading is reversible). It
 does **not** bias toward *execution*. An agent that reads an
 artefact and then takes a destructive or shared-state-modifying
@@ -131,6 +138,11 @@ If the agent finds itself reaching for *the path is named, applying*
 or *the principles have settled this, acting* — that vocabulary
 belongs to the quarantined doctrine, not this rule. Surface to the
 owner.
+
+Work that the agent has already been given is different. There, the
+`start-right` skill, §Working with the human engineer, line 2, governs:
+what the Decision Lenses settle is acted on and reported, unless line 3
+names it or it is a class C or D change (`production-change-sign-off`).
 
 ## Worked Example
 
