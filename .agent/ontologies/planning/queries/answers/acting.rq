@@ -2,7 +2,9 @@
 #
 # `stale`: a work plan, of any delivery plan or of none, taken for more than 60 minutes and not closed. At
 # 60 minutes to the second it is not yet stale. It is taken when it has `taken_by`, and without a
-# `taken_at` nothing says for how long. Where a rule is broken and it has two times, the later counts.
+# `taken_at` nothing says for how long. Where a rule is broken and it has two times, the later counts. One
+# whose `taken_at` lies ahead of the present is stale too: that time is a slip, and by the 60 minutes alone
+# it would stay hidden until an hour after it. Taken at the present moment, it is not stale.
 #
 # `no-live-plan`: an active strategic plan that no live delivery plan serves. One that restores a criterion
 # of it does not serve it.
@@ -23,7 +25,7 @@ WHERE {
       }
       GROUP BY ?plan
     }
-    FILTER(<urn:value:now> - ?takenAt > "PT60M"^^xsd:dayTimeDuration)
+    FILTER(<urn:value:now> - ?takenAt > "PT60M"^^xsd:dayTimeDuration || ?takenAt > <urn:value:now>)
     ?plan plan:takenBy ?holder .
     OPTIONAL { ?holder plan:agent ?agent }
     OPTIONAL { ?holder plan:role ?role }
