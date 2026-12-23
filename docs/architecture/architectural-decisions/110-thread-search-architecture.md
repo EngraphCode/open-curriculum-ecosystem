@@ -92,8 +92,8 @@ array field handles multi-subject threads transparently.
 2. **Consistent consumer API** — `searchThreads` follows the same
    `SearchParamsBase` → `Result<ThreadsSearchResult, RetrievalError>`
    pattern as all other retrieval methods
-3. **Measurable quality** — 8 ground truths across 5 subjects
-   provide real baselines (MRR=0.938, NDCG@10=0.902)
+3. **Queries to measure with** — 8 ground truths across 5 subjects.
+   Scores from these early tests are not relied on
 4. **Appropriate complexity** — Two-way RRF matches the data surface
    without over-engineering
 
@@ -142,4 +142,5 @@ array field handles multi-subject threads transparently.
 - **2026-12-23 — sequence parity brought up to date.** Neutral
   consequence 2 now describes sequence retrieval as the code performs it:
   `sequence_semantic` is populated at indexing and sequence search is 2-way
-  RRF. The decision is unchanged.
+  RRF. Positive consequence 3 no longer cites scores from early search tests,
+  which were of low quality. The decision is unchanged.

@@ -177,6 +177,7 @@ function collectPhrases(group: SynonymGroup, phrases: Set<string>): void {
  * vocab.has('trigonometry');      // false (single word)
  * ```
  *
+ * @see https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter
  * @see {@link detectCurriculumPhrases} in search app for consumer
  * @see `.agent/plans/semantic-search/part-1-search-excellence.md` Phase B.5
  */

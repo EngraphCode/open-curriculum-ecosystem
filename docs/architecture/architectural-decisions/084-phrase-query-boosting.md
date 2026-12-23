@@ -11,9 +11,9 @@ The search system uses **two complementary mechanisms** for vocabulary support, 
 1. **ES Synonym Expansion** — Single-word and multi-word terms are expanded at query time via the `synonym_graph` filter
 2. **Phrase Detection + Boosting** — Multi-word terms are detected and boosted via `match_phrase` queries
 
-This ADR documents the phrase boosting mechanism, which serves ranking. Elasticsearch splits the synonym rules into tokens in the same way as the query, so a rule for a multi-word term like "straight line" matches those words in a row and widens what the query can find. Phrase boosting then raises the score of documents that contain the exact phrase.
+This ADR documents the phrase boosting mechanism, which serves ranking. Multi-word synonyms expand at query time: Elastic's [synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter) handles them, and the index settings put that filter in the search analyser. Expansion widens what a query for a term like "straight line" can find. Phrase boosting then raises the score of documents that contain the exact phrase.
 
-Diagnostic analysis (18 queries) revealed that approximately 40% of SDK synonyms are multi-word phrases:
+More than a third of the SDK synonym terms are multi-word phrases:
 
 | Pattern             | Mechanism                                              | Purpose                                            |
 | ------------------- | ------------------------------------------------------ | -------------------------------------------------- |
@@ -114,8 +114,7 @@ Key benefits:
 
 ### Positive
 
-- Phrase synonyms now get a phrase boost (they scored 0.000 MRR before it)
-- Elastic's documentation and the index settings say that multi-word synonyms also expand at query time; this record holds no measurement of that expansion
+- Documents that contain a detected multi-word term score higher in the BM25 queries: each matching `match_phrase` clause adds to the score
 - Follows existing architectural patterns
 - No index changes required
 - SDK remains single source of truth for vocabulary
@@ -144,9 +143,9 @@ Files changed:
 
 ## Amendment Log
 
-- **2026-12-23 — the reason for phrase boosting corrected.** The Context,
-  the Rationale and the Consequences now say that the
-  `synonym_graph` filter expands multi-word terms, and that phrase boosting is
-  there for ranking. This rests on the index settings and on
-  Elastic's [synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
-  The decision is unchanged.
+- **2026-12-23 — the reason for phrase boosting corrected.** The Context and
+  the Rationale now say that multi-word synonyms expand at query time, on the
+  authority of Elastic's documentation and the index settings. They and the
+  Consequences say that phrase boosting is there for ranking. Scores from early
+  search tests are removed: those tests were of low quality and are not relied
+  on. The decision is unchanged.
