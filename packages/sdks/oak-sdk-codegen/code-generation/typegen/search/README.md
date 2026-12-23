@@ -43,6 +43,7 @@ export const MY_NEW_INDEX_FIELD_OVERRIDES = {
 - `normalizer: 'oak_lower'` - Lowercase normalization for case-insensitive matching
 - `index: false` - Don't index this field
 - `type: 'text'` - Full-text search instead of keyword
+- `SEMANTIC_TEXT_FIELD` (from `es-field-overrides/common.ts`) - Semantic search. It names the embedding model for every semantic field; a `semantic_text` field that names no model does not type-check
 
 ### 3. Generate ES Mapping
 

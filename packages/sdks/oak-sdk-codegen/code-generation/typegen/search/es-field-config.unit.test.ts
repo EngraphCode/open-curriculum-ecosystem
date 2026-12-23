@@ -127,12 +127,10 @@ describe('buildEsFieldMapping', () => {
 
   it('applies field override when provided', () => {
     const descriptor: ZodTypeDescriptor = { type: 'string' };
-    const override: EsFieldMapping = { type: 'semantic_text' };
+    const override: EsFieldMapping = { type: 'semantic_text', inference_id: 'some-endpoint' };
     const result = buildEsFieldMapping(descriptor, override);
 
-    expect(result).toEqual({
-      type: 'semantic_text',
-    });
+    expect(result).toEqual(override);
   });
 
   it('applies text field with analyzers when override specifies text type', () => {
@@ -184,9 +182,7 @@ describe('buildEsSettings', () => {
 
 describe('LESSONS_FIELD_OVERRIDES', () => {
   it('defines semantic_text for lesson_content_semantic field (Phase 3 nomenclature)', () => {
-    expect(LESSONS_FIELD_OVERRIDES.lesson_content_semantic).toEqual({
-      type: 'semantic_text',
-    });
+    expect(LESSONS_FIELD_OVERRIDES.lesson_content_semantic.type).toBe('semantic_text');
   });
 
   it('defines text with analyzers for lesson_title field', () => {
@@ -223,9 +219,7 @@ describe('UNITS_FIELD_OVERRIDES', () => {
 
 describe('UNIT_ROLLUP_FIELD_OVERRIDES', () => {
   it('defines semantic_text for unit_content_semantic field (Phase 3 nomenclature)', () => {
-    expect(UNIT_ROLLUP_FIELD_OVERRIDES.unit_content_semantic).toEqual({
-      type: 'semantic_text',
-    });
+    expect(UNIT_ROLLUP_FIELD_OVERRIDES.unit_content_semantic.type).toBe('semantic_text');
   });
 
   it('defines text with term_vector for unit_content field (Phase 3 nomenclature)', () => {

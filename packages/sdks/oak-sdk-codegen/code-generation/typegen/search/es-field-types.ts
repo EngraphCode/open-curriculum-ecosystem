@@ -20,8 +20,33 @@ export interface ZodTypeDescriptor {
 /**
  * Elasticsearch field mapping configuration.
  * Supports all ES field types used in the search indexes.
+ *
+ * A `semantic_text` field has its own member, so that one which names no
+ * inference endpoint does not type-check.
  */
-export interface EsFieldMapping {
+export type EsFieldMapping = EsNonSemanticFieldMapping | EsSemanticTextFieldMapping;
+
+/**
+ * A `semantic_text` field, whose embeddings an Elasticsearch inference endpoint makes.
+ */
+export interface EsSemanticTextFieldMapping {
+  readonly type: 'semantic_text';
+  /**
+   * The inference endpoint, and so the embedding model, that the field uses.
+   *
+   * Required here although Elasticsearch makes it optional: a field that leaves it
+   * out takes whatever Elastic's default is when it is mapped, so making new
+   * indexes could change the model with nobody choosing it.
+   *
+   * @see https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/semantic-text-reference
+   */
+  readonly inference_id: string;
+}
+
+/**
+ * Configuration of every field type that needs no inference endpoint.
+ */
+export interface EsNonSemanticFieldMapping {
   readonly type:
     | 'keyword'
     | 'text'
@@ -29,7 +54,6 @@ export interface EsFieldMapping {
     | 'long'
     | 'boolean'
     | 'date'
-    | 'semantic_text'
     | 'completion'
     | 'search_as_you_type'
     | 'object'
