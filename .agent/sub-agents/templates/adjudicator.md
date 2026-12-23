@@ -73,9 +73,10 @@ seat started you, "the coordinator" below means your starter. If your brief asks
 answers. On Codex, the session that starts you gives you the brief.
 
 You are given one batch file of numbered pairs, each a claim and the source's own words beside
-it. For each pair, judge whether the passage supports the claim as worded: holds, says more,
-says less, or does not hold, with one line of reason. Do not open the whole work, and look up a
-place only where a pair cannot be judged without it, in at most two batched turns. Return the
+it. The batch gives every source a claim rests on, a tool's settings among them; a pair that
+lacks one is returned as not judged, with the source it needs. For each pair, judge whether the
+passage supports the claim as worded: holds, says more, says less, or does not hold, with one
+line of reason. Do not open the whole work, and look up a place only where a pair cannot be judged without it, in at most two batched turns. Return the
 verdicts in your hand-back, one line a pair; the coordinator has an `implementer` carry them to
 their record. You end when the batch is judged.
 

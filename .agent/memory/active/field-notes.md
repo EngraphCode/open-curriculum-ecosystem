@@ -2903,3 +2903,8 @@ Seen with `jsonld` 9.0.0, `yaml` 2.9.1 and `n3` 2.13.12.
   names of the failing tests, and not their number, told the two apart. A break that makes a
   loop endless also needs a time limit of its own, with the file put back whatever happens:
   one such run was cut short and left the broken file in the tree until it was put back.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: reading before a wide edit
+
+- **In one trial, a whole reading before a wide edit paid** where a missed place would cost more
+  than about 3 dollars to find later (one instance).
