@@ -28,9 +28,10 @@ the question. A partial first page is navigation, not evidence.
 
 The same discipline applies BEFORE the read: every check, gate, validator,
 build, or state-changing command redirects its FULL output to an untracked
-scratch file, OVERWRITE (no historic accumulation), with the exit echoed
-in-band — `cmd > <scratch>/<name>.log 2>&1; echo "EXIT: $?"` — then the
-file is read and grepped. Never pipe the first run through `tail`/`head`:
+scratch file, OVERWRITE (no historic accumulation):
+`cmd > <scratch>/<name>.log 2>&1`. In a direct call, read the exit code that
+the tool reports; in a script file, capture it in-band, as the rule named
+below shows. Then the file is read and grepped. Never pipe the first run through `tail`/`head`:
 a tail hides the result and forces a re-run of what the first invocation
 already printed. Owner-settled and re-fired three times (2026-07-08 "you
 ran the full expensive check, decided the tail didn't count, and ran it

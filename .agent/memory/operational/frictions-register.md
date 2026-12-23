@@ -904,8 +904,9 @@ records a cure, its Status line says so.
 - **Observed**: (a) sandboxed `cat`/`grep` on those paths return **0 lines with exit 0 — no error**;
   `ls` (metadata) and the Read tool are unaffected, so the failure looks like empty files.
   (b) The shell is **zsh**: unquoted `$var` does NOT word-split (`cat $files` passes one joined
-  string → "No such file"), and `local -n` namerefs are unsupported; cures are zsh arrays and
-  `${(P)name}`.
+  string → "No such file"), and `local -n` namerefs are unsupported; write the items out,
+  split with `${=var}`, or put a `while read` loop in a script file made with the Write tool and
+  run that file by one plain command.
 - **Expected**: content reads either succeed or fail loudly; shell snippets behave per POSIX/bash
   assumptions or the dialect is surfaced.
 - **Workaround (verified)**: use the Read tool for those paths, or pass
