@@ -97,47 +97,44 @@ from a handoff record).
 The owner's standing ruling of 23 December 2026, in
 [`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md),
 lets a push of Markdown alone skip the pre-push hook. Commit as usual, with the
-commit hooks on. Then, in this order, with steps 1 and 2 in one shell:
+commit hooks on. Then run this block whole, as one command, at the root of the
+worktree and on the branch to push:
 
-1. List every file of every commit the push sends, then print those that are
-   not Markdown:
+```bash
+bash -c '
+set -euo pipefail
+branch="$(git branch --show-current)"
+git fetch origin
+head="$(git rev-parse HEAD)"
+tip="$(git ls-remote origin "refs/heads/${branch:?}")"
+base="${tip%%[[:space:]]*}"
+[ -n "$base" ] || base="$(git rev-parse --verify origin/HEAD)"
 
-   ```bash
-   git fetch origin
-   base="$(git ls-remote origin refs/heads/<branch> | cut -f1)"
-   [ -n "$base" ] || base="$(git rev-parse origin/HEAD)"
-   files="$(mktemp)"
-   git log -m --no-renames --name-only --format= HEAD --not "$base" origin/HEAD > "$files"
-   grep -v '\.md$' "$files"
-   ```
+files="$(mktemp)"
+git log -m --no-renames --name-only --format= "$head" --not "$base" origin/HEAD > "$files"
+[ -s "$files" ] || { echo "STOP: no file to push."; exit 1; }
+others="$(sed "/[.]md\$/d" "$files")"
+[ -z "$others" ] || { echo "$others"; echo "STOP: not Markdown. Push through the hooks."; exit 1; }
 
-   Read the exit codes of `git fetch` and `git log`. If either fails, or the
-   list is empty, stop: do not push. If `grep` prints any file, push through
-   the hooks. A symlink or a submodule is not Markdown, whatever its name. A
-   merge lists the files it brings in, so a merge of the default branch usually
-   goes through the hooks.
-2. Scan those commits for secrets, then price the review loop. After a merge
-   the scan reads more commits than the list, never fewer:
+refs="$(mktemp)"
+echo "refs/heads/$branch $head refs/heads/$branch ${base:?}" > "$refs"
+pnpm agent-tools:secret-scan --remote origin --refs-file "$refs"
+pnpm --silent agent-tools:review-cost gate --refs-file "$refs"
 
-   ```bash
-   refs="$(mktemp)"
-   echo "refs/heads/<branch> $(git rev-parse HEAD) refs/heads/<branch> $base" > "$refs"
-   pnpm agent-tools:secret-scan --remote origin --refs-file "$refs"
-   pnpm --silent agent-tools:review-cost gate --refs-file "$refs"
-   ```
+[ "$(git rev-parse HEAD)" = "$head" ] || { echo "STOP: HEAD moved."; exit 1; }
+HUSKY=0 pnpm agent-tools merge-bot push --branch "$branch"
+'
+```
 
-   Read each exit code. If either is not 0, stop: do not push. GitHub repeats
-   the first too late, after the commits have left, and the second not at all.
-   On a Markdown-only pull request it also skips the code legs of `pnpm check`
-   (build, type-check, lint, the other test suites, knip and depcruise), which
-   do not judge Markdown; they run on the push to `main`.
-3. Push:
+If it stops, nothing was pushed: push through the hooks, or find out why. A merge
+of the default branch usually stops it, because the list holds the files the
+merge brings in. A symlink or a submodule is not Markdown, whatever its name.
 
-   ```bash
-   HUSKY=0 pnpm agent-tools merge-bot push --branch <branch>
-   ```
+The scan and the review cost gate are here because GitHub repeats the first too
+late, after the commits have left, and the second not at all. On a Markdown-only
+pull request it also skips the code legs of `pnpm check` (build, type-check,
+lint, the other test suites, knip and depcruise), which do not judge Markdown;
+they run on the push to `main`.
 
-4. If the branch has no open pull request, open a draft at once: without one, no CI runs.
-5. Merge only when the pull request's required checks have ended green.
-
-If a guard or a permission refuses any step, stop and report it.
+If the branch has no open pull request, open a draft at once: without one, no CI
+runs. Merge only when the pull request's required checks have ended green.
