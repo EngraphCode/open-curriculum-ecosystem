@@ -54,16 +54,16 @@ Set the following **per app** in the deployment platform:
 
 In the [Vercel dashboard](https://vercel.com/oak-national-academy/poc-oak-open-curriculum-mcp/settings/environment-variables) under Settings > Environment Variables:
 
-| Variable                    | Value                | Notes                                                                                                                 |
-| --------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `OBSERVABILITY_SINKS`       | `["sentry"]`         | Enables the Sentry sink in the orthogonal observability config                                                        |
-| `OBSERVABILITY_FIXTURES`    | `false`              | Fixture tee disabled for production live Sentry                                                                       |
-| `SENTRY_DSN`                | `https://public@...` | HTTP server project DSN from Step 1                                                                                   |
-| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                | Start at 1.0, reduce if volume is high                                                                                |
-| `SENTRY_AUTH_TOKEN`         | `sntrys-...`         | Organisation auth token. Required at **build time** by `@sentry/esbuild-plugin`. See ADR-163 §6 (amended 2026-04-21). |
-| `SENTRY_ORG`                | Sentry org slug      | Build-time plugin identity; required, no source literal fallback                                                      |
-| `SENTRY_PROJECT`            | Sentry project slug  | Build-time plugin identity; required, no source literal fallback                                                      |
-| `SENTRY_REPO_SLUG`          | `owner/repo`         | Commit attribution repo slug; falls back only to Vercel Git metadata when available                                   |
+| Variable                    | Value                | Notes                                                                                                                    |
+| --------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `SENTRY_MODE`               | `sentry`             | Turns Sentry on. The default is `off`: with it unset, the server starts and the build passes, but nothing reaches Sentry |
+| `OBSERVABILITY_SINKS`       | `["sentry"]`         | Records the selection, and must list `sentry` if it lists `posthog`. It does not turn Sentry on                          |
+| `SENTRY_DSN`                | `https://public@...` | HTTP server project DSN from Step 1                                                                                      |
+| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                | Start at 1.0, reduce if volume is high                                                                                   |
+| `SENTRY_AUTH_TOKEN`         | `sntrys-...`         | Organisation auth token. Required at **build time** by `@sentry/esbuild-plugin`. See ADR-163 §6 (amended 2026-04-21).    |
+| `SENTRY_ORG`                | Sentry org slug      | Build-time plugin identity; required, no source literal fallback                                                         |
+| `SENTRY_PROJECT`            | Sentry project slug  | Build-time plugin identity; required, no source literal fallback                                                         |
+| `SENTRY_REPO_SLUG`          | `owner/repo`         | Commit attribution repo slug; falls back only to Vercel Git metadata when available                                      |
 
 Auto-resolved (no need to set on Vercel):
 
@@ -87,13 +87,12 @@ at startup to prevent accidental PII collection.
 
 Set in the execution environment (CI, local `.env.local`, or shell):
 
-| Variable                    | Value                                      |
-| --------------------------- | ------------------------------------------ |
-| `OBSERVABILITY_SINKS`       | `["sentry"]`                               |
-| `OBSERVABILITY_FIXTURES`    | `false`                                    |
-| `SENTRY_DSN`                | Search CLI project DSN from Step 1         |
-| `SENTRY_RELEASE`            | Set explicitly (no Vercel auto-resolution) |
-| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                                      |
+| Variable                    | Value                                        |
+| --------------------------- | -------------------------------------------- |
+| `SENTRY_MODE`               | `sentry` (the default, `off`, sends nothing) |
+| `SENTRY_DSN`                | Search CLI project DSN from Step 1           |
+| `SENTRY_RELEASE`            | Set explicitly (no Vercel auto-resolution)   |
+| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                                        |
 
 **Note**: Search CLI Sentry adoption is complete (2026-04-12). Local
 `.env.local` credentials provisioned. The Search CLI has no Vercel
@@ -297,9 +296,16 @@ contract for troubleshooting:
 
 ## Rollback
 
-Remove `SENTRY_DSN` or deploy with the observability runtime configured for its
-noop path and redeploy. The runtime creates a noop observability bundle with no
-Sentry network calls. No code change required.
+Set `SENTRY_MODE=off`, or remove it, and redeploy. The runtime creates a noop
+observability bundle with no Sentry network calls. No code change required.
+
+On the HTTP MCP server, if `OBSERVABILITY_SINKS` lists `posthog`, take `posthog`
+out in the same change: the server refuses to start with `posthog` selected and
+Sentry off.
+
+Do not remove `SENTRY_DSN` alone. With `SENTRY_MODE=sentry` and no DSN, the HTTP
+MCP server's build fails; the Search CLI prints a warning and runs without
+Sentry.
 
 ## Vercel Log Drains as an Alternative
 
@@ -320,11 +326,11 @@ This is a future evaluation, not a current recommendation.
 
 ## What the Code Does in Each Mode
 
-| Mode      | Sentry SDK           | Logger sinks             | Error capture           | Spans                    | Flush                     |
-| --------- | -------------------- | ------------------------ | ----------------------- | ------------------------ | ------------------------- |
-| `off`     | Not initialised      | stdout only              | Noop                    | Synthetic (context only) | Noop                      |
-| `fixture` | Not initialised      | stdout + in-memory store | In-memory store         | Synthetic (context only) | Noop                      |
-| `sentry`  | Initialised with DSN | stdout + Sentry logger   | Live `captureException` | Real OTel spans          | Bounded flush at shutdown |
+| `SENTRY_MODE` | Sentry SDK           | Logger sinks             | Error capture           | Spans                    | Flush                     |
+| ------------- | -------------------- | ------------------------ | ----------------------- | ------------------------ | ------------------------- |
+| `off`         | Not initialised      | stdout only              | Noop                    | Synthetic (context only) | Noop                      |
+| `fixture`     | Not initialised      | stdout + in-memory store | In-memory store         | Synthetic (context only) | Noop                      |
+| `sentry`      | Initialised with DSN | stdout + Sentry logger   | Live `captureException` | Real OTel spans          | Bounded flush at shutdown |
 
 ## Observability Boundary
 
