@@ -170,10 +170,23 @@ Failure semantics:
   `.env.template` are allowed, and so are
   loading, copying and listing an env file and counting its lines
   (`grep -c`, `wc -l`). The pattern is the plain spelling, for an older build.
+- `gh-owner-write` — a `gh` command that could write to GitHub with no token of
+  its own, so that the write would appear under the name of the person signed in
+  to `gh`. The default is closed: a `gh` command is refused unless a non-empty
+  `GH_TOKEN` stands on it or is exported before it in the same line, or it is a
+  read or a review submission. The reads are listed in
+  `agent-tools/src/hook-policy/gh-reads.ts`; a `gh api` request is read by its
+  method, fields and GraphQL document (`gh-api-request.ts`). A token that a
+  command substitution gives in place (`GH_TOKEN="$(…)" gh …`) does not count,
+  since a failed mint leaves it empty. `gh` counts only as the command word,
+  after assignments, shell keywords and wrappers such as `env` and `xargs`.
+  Nothing is refused in a clone with no `.github/merge-bot.json` at its primary
+  checkout, which has no bot to write as. The pattern is a label, which an older
+  build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
-(a shell, `eval`, `ssh`, `su`, `source`, `trap`), the `argv`, `invocation` and
-`env-file-print` entries also read all of the line's text as commands: quoted
+(a shell, `eval`, `ssh`, `su`, `source`, `trap`), the `argv`, `invocation`,
+`env-file-print` and `gh-owner-write` entries also read all of the line's text as commands: quoted
 strings, here-strings and here-document bodies. So a script on a shell's
 standard input is refused as the same command typed plainly is, and so is a
 script written to a file and run by a shell in the same line.

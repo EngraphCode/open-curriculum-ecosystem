@@ -710,7 +710,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   register reads empty while holding it (found 2026-09-13).
 - **`comms send --tag heartbeat-end` is refused**: the tag namespace is `failure-mode`,
   `behaviour-note` and `heartbeat`. Put `heartbeat-end:` at the start of the title (found by a spot check on 2026-10-02).
-- **`gh pr create` needs the head branch on the remote**: push first, and read the push back,
+- **Opening a pull request needs the head branch on the remote**: push first, and read the push back,
   before the create call (a thread record of September 2026).
 - **`comms send --body` is refused over 1,500 characters**, before anything is written (exit
   2; `MAX_COMMS_BODY_LENGTH` in the CLI, read on 2026-10-02). Pass a longer
@@ -762,7 +762,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   (2026-09-17 to 2026-09-23).
 - **Profile a gate before optimising it**: `turbo run --summarize` and a timing line per gate
   step name the quickest win (2026-09-29).
-- **`gh pr create --draft` fails on a branch with no commit beyond its base** (2026-06-28).
+- **A draft pull request cannot be opened on a branch with no commit beyond its base** (2026-06-28).
 - **Copilot's automatic review may not bind a tip that is only a merge commit of the base**:
   after a "merge the base in, then land" push, read the reviews for a review on that tip before
   waiting for one (one record, 2026-09-02, carried as received and not reproduced; frictions

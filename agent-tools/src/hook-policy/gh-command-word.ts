@@ -171,11 +171,11 @@ function step(cursor: Cursor): boolean {
 
 /** Step from `find` to the command it runs on each file, if it runs one. */
 function stepFind(cursor: Cursor, name: string): boolean {
-  const runs =
-    name === 'find'
-      ? cursor.words.findIndex((word, at) => at > cursor.at && FIND_RUNS.test(word.text))
-      : -1;
-  if (runs === -1) {
+  let runs = cursor.at + 1;
+  while (runs < cursor.words.length && !FIND_RUNS.test(wordAt(cursor, runs))) {
+    runs += 1;
+  }
+  if (name !== 'find' || runs === cursor.words.length) {
     return false;
   }
   cursor.at = runs + 1;

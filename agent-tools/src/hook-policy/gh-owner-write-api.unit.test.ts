@@ -75,6 +75,7 @@ describe('gh-owner-write — a GraphQL request that writes, or cannot be read, i
     'gh api graphql -F query=@query.graphql',
     'gh api graphql -f query="$q"',
     'gh api graphql -f query="$(cat q.graphql)"',
+    'gh api graphql -f query="query{a} $(cat q.graphql)"',
     'gh api graphql --input body.json',
     'gh api graphql',
     'gh api /graphql -f query="mutation{x}"',
@@ -97,6 +98,7 @@ describe('gh-owner-write — a GraphQL query, a review mutation or a token passe
     'gh api graphql -f query=\'mutation{addPullRequestReview(input:{pullRequestId:"X",event:COMMENT}){pullRequestReview{id}}}\'',
     'gh api graphql -f query=\'mutation{submitPullRequestReview(input:{pullRequestReviewId:"X",event:APPROVE}){pullRequestReview{id}}}\'',
     "gh api graphql -f query='mutation($i:ID!){r: addPullRequestReview(input:{pullRequestId:$i}) @include(if:true) {clientMutationId}}'",
+    'gh api graphql -f query=\'mutation{addPullRequestReview(input:{body:"a) } b"}){clientMutationId}}\'',
     'GH_TOKEN="$token" gh api graphql -f query=\'mutation{x}\'',
     'gh api graphql -f query=\'query{repository(owner:"o",name:"r"){id}}\'; bash x.sh',
   ])('%s', (command) => {
