@@ -28,8 +28,8 @@ matches no old-path pathspec and the add fails silently (2026-09-26). A deletion
 `git rm` fails the same `git add`, and an untrack by `git rm --cached` is undone by it:
 [`primary-queue.md`](primary-queue.md), the staging step, has both and their cures. The separate host bound
 — two, at most three, simultaneous full local gates — is engineered as a
-semaphore, not declared (`no-unbounded-host-load` item 6): each hook's full gate
-holds a host gate slot, so it waits while two gates run on the host or one runs
+semaphore, not declared (`no-unbounded-host-load` item 6): the push hook's full
+gate, `pnpm check`, holds a host gate slot (a commit takes none), so it waits while two gates run on the host or one runs
 in its own worktree, and `pnpm agent-tools:gate-slot status` names the holders
 (owner, 2026-09-20: "two parallel gate runs are fine as long as they are in
 different work trees").

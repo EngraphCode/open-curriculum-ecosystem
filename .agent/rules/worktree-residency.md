@@ -325,9 +325,9 @@ from its operate-from-a-worktree clause.
 
 ## Why residency also protects the commit path
 
-The primary checkout's pre-commit and pre-push hooks gate the WHOLE working
-tree, so any seat's dirty or failing file blocks every seat's commits and
-pushes from the primary — a resident lane commits and pushes from its own
+The primary checkout's pre-push hook gates the WHOLE working tree, and its
+pre-commit hook lints every workspace changed in it, so any seat's dirty or
+failing file can block every seat's commits and pushes from the primary — a resident lane commits and pushes from its own
 worktree instead, and the contention class disappears. Operational note for
 worktree pushes: give the push a 600s timeout — the 120s default kills the
 hook suite mid-run and produces an ambiguous write.

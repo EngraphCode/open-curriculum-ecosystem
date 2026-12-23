@@ -14,7 +14,7 @@ enter version control (owner directive, 2026-07-21: this care is
 The fence has three layers; all three bind, always:
 
 1. **Mechanical** — `validate-notion-fence` (in
-   `repo-validators:check`, so pre-commit, pre-push, and CI) blocks
+   `repo-validators:check`, so pre-push and CI) blocks
    Notion workspace-page hosts (`app.notion.com`, `notion.so`) from
    every tracked file, and blocks the strategy page's ID via a stored
    SHA-256 — the fence's own config never carries the ID it fences, so

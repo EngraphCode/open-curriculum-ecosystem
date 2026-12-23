@@ -119,8 +119,9 @@ ownership before `git commit`, and clear the queue entry after success. If
 another fresh `git:index/head` claim exists, coordinate rather than racing the
 git lock.
 
-The queue verifies the staged bundle. The real pre-commit hook still checks the
-whole working tree; if it fails, fix small whole-tree issues immediately or
+The queue verifies the staged bundle. The real pre-commit hook still lints the
+changed workspaces as they stand in the working tree, and the pre-push hook
+checks the whole tree; if either fails, fix small whole-tree issues immediately or
 abandon the queue with a named highest-priority recovery plan for larger
 breakage.
 

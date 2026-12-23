@@ -284,7 +284,7 @@ Work in dependency order:
 2. Run `pnpm lint:fix` — catches structural issues
 3. Run `pnpm test` — catches behavioural regressions
 4. Run characterisation tests — confirms your branch's wiring survived
-5. Run `pnpm check` — full clean rebuild + verification
+5. Run `pnpm check` — build + full verification
 6. Invoke specialist reviewers on the merge result
 7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows the
    expected two parents and `git merge-base --is-ancestor origin/main HEAD`

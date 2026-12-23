@@ -215,7 +215,8 @@ direct CLI commands for inspection and recovery.
    advisory signal is wanted.
 
    The verify-staged checks protect the authorial bundle — they do
-   not replace the repository's whole-tree quality gates. Full-tree
+   not replace the repository's whole-tree quality gates, which run at
+   push. Full-tree
    gating is intentional and correct (owner-settled 2026-05-22): the
    worst bugs are emergent outside the changed files, so never propose
    staged-only gating or `lint-staged`-style scope-narrowing as a cure
