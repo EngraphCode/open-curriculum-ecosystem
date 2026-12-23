@@ -208,7 +208,6 @@ describe('merge-bot gh, a command that is not on the list', () => {
     ['a second number', ['view', '7', '8']],
     ['a field list that is not one', ['view', '7', '--json', 'number --jq']],
     ['an option with no value', ['edit', '7', '--title']],
-    ['an option given twice', ['edit', '7', '--title', 'a', '--title', 'b']],
     ['a value for a switch', ['view', '7', '--comments=x']],
     ['a body from standard input', ['comment', '7', '--body-file', '-']],
     ['a create that would push', ['create', '--base', 'main', ...TEXTS]],
@@ -217,6 +216,8 @@ describe('merge-bot gh, a command that is not on the list', () => {
     ['a create with no base', ['create', '--head', 'b', ...TEXTS]],
     ['a create with no body', CREATE],
     ['an edit of nothing', ['edit', '7']],
+    ['an empty title', ['edit', '7', '--title=']],
+    ['a blank title', ['edit', '7', '--title', ' \n']],
     ['a quoted reviewer', ['edit', '7', '--add-reviewer', '"@copilot"']],
     ['a merge past the rules', ['merge', '7', '--admin', '--merge', '--match-head-commit', SHA]],
     ['a merge bound to no head', ['merge', '7', '--merge']],
@@ -242,12 +243,23 @@ describe('merge-bot gh, a command that is not on the list', () => {
     expect(run.err).toContain(`${flag}=`);
   });
 
-  it('says that several labels go in one value', async () => {
-    const labels = ['--add-label', 'a', '--add-label', 'b'];
-    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', ...labels], { mint: NO_MINT });
+  it.each([
+    ['--add-label', 'several labels go in one value'],
+    ['--add-reviewer', 'several logins go in one value'],
+  ])('says of %s given twice that %s', async (flag, hint) => {
+    const twice = [flag, 'a', flag, 'b'];
+    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', ...twice], { mint: NO_MINT });
 
     expect(run.exit).toBe(2);
-    expect(run.err).toContain('commas');
+    expect(run.err).toContain(hint);
+  });
+
+  it('says of a title given twice that it is given twice, and no more', async () => {
+    const twice = ['--title', 'a', '--title', 'b'];
+    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', ...twice], { mint: NO_MINT });
+
+    expect(run.exit).toBe(2);
+    expect(run.err).toContain('--title is given more than once\n');
   });
 
   it.each([

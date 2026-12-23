@@ -12,7 +12,7 @@ import type { TokenScopeName } from './token-scopes.js';
  */
 
 /**
- * What an option's value may be: any text; a branch; the path of a file sent
+ * What an option's value may be: a text; a branch; the path of a file sent
  * whole; labels or logins with commas between them; a list of field names; a
  * full commit id; or no value at all.
  */
