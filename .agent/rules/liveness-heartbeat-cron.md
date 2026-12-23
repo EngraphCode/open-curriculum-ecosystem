@@ -419,31 +419,40 @@ violation the recipe claimed to satisfy).
 
 ```bash
 # Emits ONLY peers newly crossing the threshold; verify before acting (never a verdict).
-# Exit criteria (loop-exit-criteria-required): session close, or MAX_IDLE consecutive
-# polls with no NEW retirement — reachable, because `idle` advances on a quiet delta
-# rather than on an empty bucket.
+# Exit criteria (loop-exit-criteria-required): session close, MAX_IDLE consecutive
+# polls with no NEW retirement (reachable, because `idle` advances on a quiet delta
+# rather than on an empty bucket), or three failed polls in a row.
 COORD_HOME="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 if [ -z "$COORD_HOME" ] || { [ ! -d "$COORD_HOME/.git" ] && [ ! -f "$COORD_HOME/.git" ]; }; then
   echo "STOP: PRIMARY coordination home not derived — peer-liveness is not armed" >&2
   exit 1
 fi
 COMMS_DIR="$COORD_HOME/.agent/state/collaboration/comms"
-PREV=$(mktemp); CUR=$(mktemp)
-extract() { grep '^retired' | sed -E 's/^retired[[:space:]]+[0-9.]+m ago[[:space:]]+(.*)[[:space:]]+last_heartbeat=.*/\1/'; }
-pnpm agent-tools:collaboration-state -- comms peer-liveness \
-  --comms-dir "$COMMS_DIR" 2>/dev/null | extract | sort > "$PREV" || true
-idle=0; MAX_IDLE=60
+PREV=$(mktemp); CUR=$(mktemp); RAW=$(mktemp); ERR=$(mktemp)
+extract() { sed -nE '/^retired/{s/^retired[[:space:]]+[0-9.]+m ago[[:space:]]+(.*)[[:space:]]+last_heartbeat=.*/\1/;p;}' "$1"; }
+# Fails when any step fails (no pipe, which would hide it), so that a dead read is never taken for a quiet one.
+read_retired() {
+  pnpm agent-tools:collaboration-state -- comms peer-liveness \
+    --comms-dir "$COMMS_DIR" > "$RAW" 2> "$ERR" || return 1
+  extract "$RAW" > "$1" && sort -o "$1" "$1"
+}
+if ! read_retired "$PREV"; then
+  echo "STOP: first poll failed — peer-liveness is not armed: $(cat "$ERR" "$RAW")" >&2
+  exit 1
+fi
+idle=0; failed=0; MAX_IDLE=60
 while [ "$idle" -lt "$MAX_IDLE" ]; do
   sleep 120
-  pnpm agent-tools:collaboration-state -- comms peer-liveness \
-    --comms-dir "$COMMS_DIR" 2>/dev/null | extract | sort > "$CUR" || true
-  # An EMPTY read is transport failure, never "everyone came back": skip the cycle
-  # rather than resetting the baseline on a dead read.
-  if [ -s "$CUR" ]; then
-    new=$(comm -13 "$PREV" "$CUR")
-    if [ -n "$new" ]; then echo "NEWLY RETIRED: $(echo "$new" | tr '\n' '|')"; idle=0; else idle=$((idle + 1)); fi
-    cp "$CUR" "$PREV"
+  if ! read_retired "$CUR"; then
+    failed=$((failed + 1))
+    echo "POLL FAILED ($failed in a row): $(cat "$ERR" "$RAW" | tr '\n' ' ')"
+    if [ "$failed" -ge 3 ]; then exit 1; fi
+    continue
   fi
+  failed=0
+  new=$(comm -13 "$PREV" "$CUR")
+  if [ -n "$new" ]; then echo "NEWLY RETIRED: $(echo "$new" | tr '\n' '|')"; idle=0; else idle=$((idle + 1)); fi
+  cp "$CUR" "$PREV"
 done
 ```
 

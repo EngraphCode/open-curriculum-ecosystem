@@ -74,16 +74,19 @@ blind `markdownlint --fix` then silently rewrites it to `-`, **corrupting the
 sentence's meaning before commit**. (`&amp;` is wrong for raw-read agent Markdown —
 it renders as the literal five characters.) The load-bearing half is process: when
 MD004 (or any structural lint) fires on a prose line, **reword the line; never blind
-`--fix` a prose-bearing file** — review an auto-fixer's diff before trusting it. Use
-the check-only gate `pnpm markdownlint-check:root` to find these; `pnpm markdownlint:root`
-mutates. (Owner-surfaced 2026-06-14; same family as the unlanguaged-fence hazard above —
+`--fix` a prose-bearing file** — review an auto-fixer's diff before trusting it. To find
+these, lint the files you edited and no others:
+`pnpm exec markdownlint-cli2 --no-globs -- <files>`; the hooks run the gate. (Owner-surfaced 2026-06-14; same family as the unlanguaged-fence hazard above —
 soft guidance loses to artefact gravity, so the gate plus a reword discipline is the cure.)
 
 ## Enforcement
 
 - Markdownlint MD040 is enabled explicitly in `.markdownlint.json`.
-- `pnpm markdownlint-check:root` and `pnpm markdownlint:root` are the
-  project gates for this rule.
+- `pnpm markdownlint-check:root` is the gate for this rule, and the push hook
+  runs it. `pnpm markdownlint:root` is not a gate: it rewrites tracked Markdown
+  files across the repository, and
+  [`stage-by-explicit-pathspec`](stage-by-explicit-pathspec.md) says when it
+  may run.
 - Platform adapters must remain thin pointers back to this canonical
   rule so the behaviour stays platform-agnostic.
 
