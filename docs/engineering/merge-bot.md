@@ -25,8 +25,8 @@ your credential:
   direct `--merge` is banned; land work by **arming auto-merge at a settled
   review** (the arm path never exercises bypass), or by **merging as the
   merge bot**, which every rule GitHub enforces physically binds, except a
-  code-owner review gate where the ruleset has one and the bot's bypass of it
-  (next section).
+  code-owner review gate held in a separate ruleset that lists the bot as a
+  bypass actor (next section).
 
 ## How the bot works
 
@@ -35,9 +35,9 @@ created from [`.github/merge-bot.json.example`](../../.github/merge-bot.json.exa
 is installed on the repository and is **deliberately absent from the bypass
 list of the ruleset that holds the required checks** — GitHub itself stops its
 token at any unmet requirement there: the required checks, the review threads
-and, where the ruleset has them, code scanning, code quality, a Copilot review
-rule and the rule that a branch is up to date with the default branch. Where
-the ruleset has a **code-owner review gate** and the bot's bypass of it, that is
+and, where the ruleset has them, code scanning, code quality and the rule that
+a branch is up to date with the default branch. Where a **separate ruleset
+holds a code-owner review gate** and lists the bot as a bypass actor, that is
 the bot's ONE bypass: an approving review is not required for a bot merge, while
 every other rule GitHub enforces still binds. (The owner ruled so on 2026-07-21
 for a repository with that gate, and it was verified there against the rulesets
@@ -56,8 +56,8 @@ always, the VERDICTED tip's sha pinned in the call (a moved tip answers
 other merge is of a pull request nobody has reviewed, on the seat's stated
 reason (below). What the command asks for itself is the same in every
 repository, whatever GitHub's ruleset there requires: every reported check green, required
-or not; no requested review unfinished; no change request standing; and one
-review, or a stated reason for none. The command
+or not; every review thread resolved; no requested review unfinished; no
+change request standing; and one review, or a stated reason for none. The command
 takes no reviewer list. It reads the reviews from the pull request, the
 local reviews the bot posted among them:
 
@@ -197,9 +197,9 @@ carries the tool's own contract and the verdict names.
 **Why the REST endpoint, not the `gh pr merge` client** (the command does
 this for you): client-side `gh pr merge` refuses on a
 BLOCKED/viewer-independent mergeability state, and GitHub auto-merge does
-NOT apply ruleset bypass grants — yet where the ruleset has a code-owner
-review gate and the bot's bypass of it, that bypass IS honoured at the REST
-layer. So at genuinely-settled the command merges via
+NOT apply ruleset bypass grants — yet where a separate ruleset holds a
+code-owner review gate and lists the bot as a bypass actor, that bypass IS
+honoured at the REST layer. So at genuinely-settled the command merges via
 `PUT /repos/{owner}/{repo}/pulls/{n}/merge` (merge-commit method, never
 squash), recomputing the whole settlement verdict — checks, threads,
 per-reviewer legs, requested reviews — inside the same invocation, because a
@@ -372,7 +372,9 @@ Whether re-runs should be a routine bot act travels with the MCP-391 scope split
 
 Creating and installing a GitHub App on an organisation repository requires
 admin rights on the organisation, so an organisation admin sets the bot up.
-Who needs the bot is said at the top of this page.
+Who needs the bot for a merge is said at the top of this page; an agent's
+writes to a pull request use it whatever the credential (§Agent actions run as
+the bot).
 
 1. `https://github.com/organizations/<org>/settings/apps/new` — name it,
    untick **Webhook → Active**.
@@ -423,8 +425,9 @@ Who needs the bot is said at the top of this page.
 6. Create this clone's `.github/merge-bot.json` from
    `.github/merge-bot.json.example`, naming the app (the file is per-checkout
    and never tracked; a clone whose bot changes edits its own copy), and
-   **never add the app to the bypass actors of the ruleset that holds the
-   required checks** — a bypass-capable bot is the disease this design cures.
+   **never add the app to the bypass actors of any ruleset that can stop a
+   merge into the default branch, except a separate one that holds only the
+   code-owner review gate** — a bypass-capable bot is the disease this design cures.
 7. Prove it: `pnpm agent-tools merge-bot mint-token --scope pull-request-work` exits 0 and prints a
    token; a merge attempt against a PR with a red required check must be
    REFUSED — that refusal is the feature.
