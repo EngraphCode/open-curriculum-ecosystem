@@ -96,7 +96,7 @@ export interface FrontMatterScalar {
   readonly value: string | number | boolean;
 }
 
-export interface FrontMatterList {
+interface FrontMatterList {
   readonly kind: 'list';
   /** The line of the file on which the list starts, counted from 1. */
   readonly line: number;

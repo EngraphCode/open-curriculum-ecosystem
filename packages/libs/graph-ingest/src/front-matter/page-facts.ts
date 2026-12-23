@@ -17,7 +17,7 @@ import { err, ok, type Result } from '@oaknational/result';
 import { readPageLines, type PageLine } from './page-lines.js';
 import type { PlanFault } from './types.js';
 
-export interface SectionFacts {
+interface SectionFacts {
   readonly heading: string;
   /** True when it holds only blank lines, lower headings and comments. */
   readonly empty: boolean;
