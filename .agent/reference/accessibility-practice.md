@@ -8,11 +8,13 @@ split_strategy: 'Extract axe-core rule reference to a companion file if rule-spe
 
 # Accessibility Practice
 
-This document defines the accessibility testing practice for
-UI-shipping workspaces in this repository. It is the durable reference
-that workspace READMEs and reviewer reading requirements link to. The
-site's own accessibility decisions are in the ADR index
-(`docs/architecture/decision-records/`).
+This document is the Practice's accessibility testing practice for
+UI-shipping workspaces. The decision behind it here is
+[ADR-147](../../docs/architecture/architectural-decisions/147-browser-accessibility-as-blocking-quality-gate.md).
+What is particular to this repository, the MCP App test levels included,
+is in
+[`docs/governance/accessibility-practice.md`](../../docs/governance/accessibility-practice.md),
+which the directives and reviewer reading requirements link to.
 
 ## Target Standard
 
@@ -85,14 +87,14 @@ Two structural requirements keep the scoping honest:
    upstream artefact disappears, so the measurement-bug half of the
    rationale cannot silently outlive its cause.
 
-The worked form came from OCE's embeddable-widget suite. Any
-forced-colours project added to this estate meets the identical facts and
-uses this same pattern.
+The worked form is in the MCP App's widget suite
+(`apps/oak-curriculum-mcp-streamable-http/tests/widget/oak-banner.spec.ts`).
+Any other forced-colours project meets the identical facts and uses this
+same pattern.
 
 ### CI Requirements
 
-- Tests must avoid real network calls — GitHub Actions runners do not
-  have internet access for test execution
+- Tests must avoid real network calls
 - Use Playwright's headless mode with Chromium (default)
 - Cache Playwright browsers in CI for performance
 
@@ -115,11 +117,13 @@ for (const theme of ['light', 'dark']) {
 
 ## Gate Position
 
-The axe assertions run inside the site's Playwright suite (`pnpm test:e2e`,
-against a production build, in the light and dark theme projects), which
-the pre-push hook and CI both run; the host's rendered-proof instrument (this
-estate's visual-regression harness) carries the rendered-proof side. The
-gate list is the gates skill (`.agent/skills/change-custody/gates/`).
+The axe assertions run in two Playwright suites, which the pre-push hook
+and CI both run: `pnpm test:a11y`, the design showcase against its
+production build, and `pnpm test:widget:a11y`, the MCP App's widget
+against its Vite dev server in light, dark and forced-colours projects.
+Rendered proof is the visual-verification skill's
+(`.agent/skills/domain-craft/ui-design/visual-verification/`). The gate
+list is the gates skill (`.agent/skills/change-custody/gates/`).
 
 ## References
 
