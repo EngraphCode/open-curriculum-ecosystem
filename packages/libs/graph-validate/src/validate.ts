@@ -30,10 +30,10 @@ function toFinding(result: EngineResult, rules: HeldRules): Result<Finding, Grap
   const address = result.sourceShape.value;
   const rule = rules.get(address);
   const subject = fromEngineTerm(result.focusNode);
-  if (rule === undefined || subject === undefined || subject.termType === 'Literal') {
+  if (rule === undefined || subject === undefined) {
     return err({
       name: 'engine-failed',
-      message: `The engine gave a result that has no rule or no node as its subject: shape ${address}, subject ${result.focusNode.value}.`,
+      message: `The engine gave a result that has no rule, or a subject that no finding can hold: shape ${address}, subject ${result.focusNode.value}.`,
     });
   }
   // The engine gives null for a path or a value that a result does not have.
@@ -64,7 +64,7 @@ function describeFailure(error: unknown, data: Store, shapes: Store): string {
   }
   const ring = findRing(data) ?? findRing(shapes);
   return ring === undefined
-    ? 'The shapes could not be run to an end. Look for a shape that uses itself, or for shapes that are nested very deep'
+    ? 'The shapes could not be run to an end. Look for a list with very many members in the data, or for shapes that are nested very deep'
     : `The shapes could not be run to an end. The class ${ring} is a subclass of itself, directly or through others`;
 }
 

@@ -95,7 +95,11 @@ const LIMIT: ValueKind = {
   said: 'a number, a date or a time of a day, in the form of its type',
 };
 
-/** A part of a shape that the reader has to follow. */
+/**
+ * A part of a shape that the reader has to follow. A shape that a new `'shape'`
+ * row leads to reports nothing of its own, unless `reportingShapes` in `rules.ts`
+ * follows that row too.
+ */
 type Followed = 'shape' | 'path';
 
 /** One term that a shape may hold. */
@@ -129,7 +133,7 @@ const TARGETS: ReadonlyMap<string, Row> = new Map([
 /** Every term that a shape may hold, by its name in SHACL. */
 const ROWS: ReadonlyMap<string, Row> = new Map<string, Row>([
   ...TARGETS,
-  ['severity', TARGET],
+  ['severity', { value: ADDRESS, many: true, quiet: true }],
   ['message', { value: { holds: isText, said: 'a text' }, many: true, quiet: true }],
   ['path', { value: 'path', quiet: true }],
   ['minCount', PER_PATH],

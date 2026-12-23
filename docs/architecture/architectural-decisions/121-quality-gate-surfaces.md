@@ -135,14 +135,13 @@ make surfaces may mutate.**
 
 ### Secret scanning scope
 
-All routine gate surfaces use branch-scope scanning (`secrets:scan`),
-which examines branch tips and tags. This catches new secrets introduced
-by new commits.
+All routine gate surfaces use `secrets:scan`, which reads every commit
+reachable from `HEAD`, any branch or any tag, and what each two-parent merge
+commit itself changed. In CI the job fails when the scan meets an error or reads no commit.
 
-Full-history scanning (`secrets:scan:all`) is retained as a bootstrap
-and audit action. It is idempotent after the first clean run — unless
-someone rewrites history (which is prohibited), re-scanning full history
-adds no enforcement value. It is not part of any routine gate surface.
+`secrets:scan:all` reads the same commits with git's `--full-history`, and is
+retained as a bootstrap and audit action. It is not part of any routine gate
+surface.
 
 ### Pinned system binaries
 
@@ -281,7 +280,7 @@ and the existing splits stay.
   over the workspaces changed since `HEAD` and their dependents).
 - Pre-push runs, on a push that sends commits: the secret scan of those commits,
   the review cost gate, then `pnpm check` under a host gate slot.
-- CI runs as parallel jobs gated by a `run-quality-gates` fan-in (the single
+- CI runs as parallel jobs gated by a `run-quality-gates` fan-in (a
   required status check; it fails unless every job succeeded — failed, cancelled,
   and skipped results all block — so each job blocks merge without a ruleset
   change): `secret-scan` (pinned, checksummed
@@ -312,7 +311,8 @@ and the existing splits stay.
   that is not Markdown, run every gate. The pre-push hook runs the whole set on
   every push it runs on. By the owner's ruling of 2026-12-23, a push of Markdown
   alone may skip it, with the secret scan and the review cost gate run by hand
-  first (the `pr-lifecycle` skill, "A Markdown-only push").
+  first (the `pr-lifecycle` skill, "A Markdown-only push"). A merge of the default
+  branch without a conflict may be in it.
 - `pnpm check` runs the full verify-only set; it does not clean first.
 - `pnpm check:docs` runs root Prettier and Markdownlint checks plus the
   documentation-specific reference-direction, machine-local-path, internal-link,
@@ -356,3 +356,5 @@ and the existing splits stay.
 | 2026-12-21 | Added §Trust model for `pull_request` workflows: a collaborator with push rights already holds every permission a `pull_request` workflow can declare, so a compute and publish job split is not a security boundary against a same-repository collaborator. First recorded from a review finding of 2026-09-06.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 2026-12-23 | Corrected the whole record, which had not followed the light-commit, full-push change of 2026-10-05 (the owner's rulings of 2026-09-12 and 2026-10-04). Pre-commit runs only the staged format and Markdown checks and the lint of changed workspaces: `sdk-codegen`, `build`, `type-check`, `test`, `knip`, `depcruise`, `repo-validators` and `lint:shell` do not run there, and the 2026-06-05 case for running a build, knip and depcruise at commit is retired. Pre-push runs the whole of `pnpm check`, so the widget and a11y tests run there too, and it no longer runs the schema-drift advisory. `pnpm check` runs no `clean`, so the clean-rebuild guarantee is retired. Added the rows `docs-validators`, `lint:runtime-only`, review cost gate, `windows-basic`, CodeQL, Vercel deployment and `preview-serves`, and named every check that runs only on GitHub in design principle 1. This entry corrects the record; it changes no gate.                                                 |
 | 2026-12-23 | A push whose every file is Markdown may skip the pre-push hook, by the owner's ruling of that day, with the secret scan and the review cost gate run by hand before it. The CI gate set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 2026-12-23 | A push of Markdown alone that skips the pre-push hook may also hold a merge of the default branch, by the owner's ruling of that day, when the merge had no conflict, nothing was edited in it and the branch itself changes only Markdown. The CI gate set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 2026-12-23 | Restated §Secret scanning scope: `secrets:scan` reads every commit reachable from `HEAD`, a branch or a tag, each two-parent merge's own changes included, and CI's `secret-scan` fails when the scan meets an error or reads no commit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |

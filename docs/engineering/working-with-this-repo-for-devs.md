@@ -181,7 +181,7 @@ platform adapters alongside (for example `.claude/skills/`); these are the every
 | `/oak-start-right`    | Ground a session, solo or in a team                     |
 | `/oak-under-the-hood` | Orientation lens — answers, overviews, or a guided tour |
 | `/oak-checkpoint`     | Safe closeout at every session end                      |
-| `/oak-gates`          | Run all quality gates and fix issues                    |
+| `/oak-gates`          | Read a failed quality gate and fix what it names        |
 | `/oak-commit`         | Well-formed conventional commit with validation         |
 | `/oak-pr-lifecycle`   | Open a PR and shepherd it to a truly green merge        |
 

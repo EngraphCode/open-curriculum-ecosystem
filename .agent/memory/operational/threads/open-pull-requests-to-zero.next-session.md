@@ -1940,7 +1940,7 @@ it; the hand-on entry of the earlier seat is the order of work they answer.
   minutes; CI took eight to fourteen, once twenty-five with one job slow to start. One pull
   request from push to merge was fifteen to thirty minutes. `merge-bot merge` exits at once when GitHub has not yet
   computed mergeability for a new tip, and waits as usual on a second run a minute later.
-  Run through `pnpm`, a typed refusal (exit 3) is reported by the wrapper as exit 1; the
+  Run through `pnpm`, a typed refusal (exit 3) is reported as exit 3 since 2026-12-23, 1 before; the
   refusal's own line is the reading. The session's background-task monitor ends at thirty
   minutes, so the comms watcher was re-armed six times in an afternoon.
 - **How the afternoon was sized, since the estimates held.** The owner asked whether the
@@ -2840,7 +2840,7 @@ security label for the Linear team and did not take it up.
 
 **Facts a successor would otherwise work out again.**
 
-- The merge tool exits 1 with the verdict THREADS-OPEN when a review thread is unresolved.
+- The merge tool exits 3 (1 before 2026-12-23) with the verdict THREADS-OPEN when a review thread is unresolved.
   Its last lines are the package manager's failure text; the verdict is higher in the log.
 - Linear turns a bare `#1094` in a description into a link to a pull request of another
   repository in the workspace. Write the full address.

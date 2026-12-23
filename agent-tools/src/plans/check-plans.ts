@@ -32,20 +32,20 @@ export interface PlanCheck {
   readonly faults: readonly PlanFault[];
 }
 
-/** The rules or the context cannot be used, which is no fault of a plan. */
+/** The rules, the context or a repository's name cannot be used, which is no fault of a plan. */
 export interface RulesError {
-  readonly name: GraphError['name'] | 'bad-context';
+  readonly name: GraphError['name'] | 'bad-context' | 'bad-repository';
   readonly message: string;
   readonly cause?: Error;
 }
 
-/** The faults of files that could not be read, or the fault in the context. */
+/** The faults of files that could not be read, or the one that belongs to no file. */
 function toLoaderFaults(
   errors: readonly FrontMatterError[],
 ): Result<readonly PlanFault[], RulesError> {
   const faults: PlanFault[] = [];
   for (const error of errors) {
-    if (error.name === 'bad-context') {
+    if (error.name === 'bad-context' || error.name === 'bad-repository') {
       return err({ name: error.name, message: error.message });
     }
     const { name, repository, path, message, key } = error;

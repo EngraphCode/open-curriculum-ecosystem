@@ -15,9 +15,15 @@ implementations have not landed.
 ## Front matter
 
 `loadFrontMatter` takes the text of Markdown files whose YAML front matter
-describes them, with a JSON-LD context, and returns one graph, or every fault
-with its file and its key. It reads no file and fetches nothing: a web address
-given as a context is refused.
+describes them, with a JSON-LD context, and returns one graph, or the faults,
+each with its file and its key. It reads no file and fetches nothing: a web
+address given as a context is refused.
+
+- **Stages.** The context, the base address and the repositories' names are
+  checked first, and a fault there is returned alone. Then each file is read in
+  stages: its YAML and its page, its ids, and last its fields against the context.
+  A file with a fault in one stage does not reach the next, so mending it can show
+  more. Links are looked up only once the ids of every file can be read.
 
 - **Ids.** A file's `id` is a random UUID in lower case. A part inside it has an
   `id` such as `"#c1"`, in quotes. Another file reaches the first by its bare
@@ -27,6 +33,10 @@ given as a context is refused.
   such id, such as an id short of one character or a file's name, reaches the
   graph as an address: whether a field points to a plan at all is for the rules
   that judge the graph.
+- **Addresses.** A value that is to be an address and cannot be one is refused, as
+  `plan[1].md`, `50%` and `a#b#c` are. So is a host that is a number in square
+  brackets. White space that cannot be seen, such as `\ufeff` or a no-break space,
+  is accepted, as the query engine accepts it.
 - **Headings.** One form counts: a line that starts with `##`, as Markdown reads
   one, outside a fenced block and an HTML comment. Text underlined with `---` is
   not seen as a heading. A fenced block or a comment that is never closed is
@@ -36,24 +46,38 @@ given as a context is refused.
 - **Generated lists** stand between `<!-- generated:start -->` and
   `<!-- generated:end -->`, each on a line of its own. They are left out of the
   page's size and of its digests. A `##` heading between the two is refused.
-  Capitals make no difference to a marker, and words may follow its name.
+  Capitals make no difference to a marker, and words may follow its name. A
+  section that holds only a generated list with nothing in it counts as empty.
 - **A limit.** Under a numbered item, a fence that opens and closes at different
   indents can be misread.
-- **Values.** Nothing is changed or dropped without a word. These are refused: a
-  value left empty; an empty list that would leave no statement; a number that
+- **Groups.** A field that the context gives fields of its own, by a scoped
+  `@context` and no `@type`, takes those fields. A text, a number, `true` or
+  `false` in its place, or in a list of such groups, is refused.
+- **Types.** `type: Plna` is not refused: a word that the context lacks becomes an
+  address under the base. So a rule has to list the types that are allowed.
+- **A group where a text or a link belongs is not refused** when the context has
+  its fields: `title: {}`, `serves: {}` and `title: { title: x }` each leave a part
+  with no name in the graph. So a rule has to check the kind of value of each field.
+- **Values.** A value reaches the graph as it was typed, or the file is refused,
+  but for the comments below. These are refused: a value left empty; an empty list that would leave no statement; a number that
   would not come back as it was typed (`007`, `4.0`, `1e-7`); an anchor, an alias
   or a tag of YAML; and a date or a time that there is not, or a time without its
   zone, where the context gives the field that type.
 - **Comments.** YAML ends an unquoted text at a space and `#`, so
-  `title: Mend issue #12` is refused: put the text in quotes. A comment has a
-  space after its `#`, and stands on a line of its own, after a value in quotes,
-  or straight after `key:` or `|` when the value goes on below. So a text meant to
-  begin with `#` and a space goes in quotes too: `title: # 12 is mended`, with
-  `and more` on the next line, is held as "and more". `#` with text hard against
-  it, as in `#12`, is refused wherever YAML would take it for a comment.
+  `title: Mend issue #12` is refused: put the text in quotes. `#` with text hard
+  against it, as in `#12`, is refused wherever YAML would take it for a comment. A
+  comment has a space after its `#`, and stands on a line of its own, after a
+  value in quotes, or straight after `key:` or `|` when the value goes on below.
+  So two kinds of text are dropped without a word, unless they are in quotes:
+  - after `key:`, when the value goes on below: `title: # 12 is mended`, with
+    `and more` on the next line, is held as "and more";
+  - a later line that begins with `#` and a space: `title: Mended in`, with
+    `# 12` on the next line, is held as "Mended in".
 
-The names of the faults are the type `PlanFileErrorName`, in
-[`src/front-matter/types.ts`](src/front-matter/types.ts).
+The names of the faults are in
+[`src/front-matter/types.ts`](src/front-matter/types.ts). A fault's `cause`, where
+it has one, is what a library reported underneath. It may hold text of the file,
+so print it only where the file itself may be shown.
 
 ## Architectural decisions
 

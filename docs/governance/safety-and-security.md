@@ -57,8 +57,8 @@ third-party examples.
 
 Escalation path:
 
-- `pnpm secrets:scan` for routine local commit/branch checks
-- `pnpm secrets:scan:all` for bootstrap and audit scans across branches/tags
+- `pnpm secrets:scan` for routine checks: every commit reachable from `HEAD`, a branch or a tag
+- `pnpm secrets:scan:all` for bootstrap and audit scans of the same commits with `--full-history`
 - `pnpm secrets:scan:all-refs` for repository forensics
 
 ### Configuration Examples

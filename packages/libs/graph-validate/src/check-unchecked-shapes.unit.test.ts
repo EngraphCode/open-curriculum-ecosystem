@@ -72,6 +72,26 @@ describe('the shapes that the engine would accept and not check', () => {
   });
 
   it.each([
+    ['at once', 'sh:path ex:serves ; sh:property rule:x', ''],
+    [
+      'through another',
+      'sh:path ex:serves ; sh:node rule:y',
+      'rule:y sh:not [ sh:property rule:x ] .',
+    ],
+    ['through a list', 'sh:path ex:serves ; sh:or ( [ sh:nodeKind sh:IRI ] rule:x )', ''],
+  ])('refuses a shape that leads back to itself %s', async (_, use, more) => {
+    const said = await refusal(`${TARGETED} ; ${use} . ${more}`);
+
+    expect(said).toMatch(/^unchecked-shape: .*\/rules\/x leads back to itself/u);
+  });
+
+  it('accepts a shape that two others lead to', async () => {
+    const shapes = `${NODE_RULE} ; sh:node rule:y , [ sh:node rule:y ] . rule:y sh:nodeKind sh:IRI .`;
+
+    expect(await refusal(shapes)).toBe('accepted');
+  });
+
+  it.each([
     ['no list', 'sh:and [ sh:nodeKind sh:IRI ] .'],
     ['an empty list', 'sh:and () .'],
     ['a list with no end', 'sh:in _:l . _:l rdf:first ex:a .'],

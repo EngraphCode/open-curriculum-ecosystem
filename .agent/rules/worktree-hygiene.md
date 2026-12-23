@@ -76,7 +76,9 @@ refuses a pull request with no commits ahead of its base. The PR is the worktree
 to its durable home: it makes the work **visible** (it appears on the PR list, not "on
 a branch somewhere"), **reviewable**, and **on a committed, trackable path to `main`**.
 A worktree carrying commits with no PR is an orphan by construction. A draft PR is
-low-cost — it requests no review until marked ready. **There is no acceptable state in
+low-cost — it requests no review until marked ready. It lasts only while a session is
+working on it: when the lane pauses or ends, the PR is merged or closed out as
+`pr-lifecycle` says (owner, 2026-12-23). **There is no acceptable state in
 which a worktree holds PUSHED work and has no PR.** The work-in-progress
 limit in `pr-lifecycle` is read before the worktree is cut (owner, 2026-12-21); work that is
 done is pushed and gets its draft at once.
@@ -94,7 +96,9 @@ branch carrying work is in a pull request or deleted (owner, 2026-09-24, two mes
 "Standing rule, with aim for zero open PRs on balance , no work in remote branches that is not in a PR, and  work is not delivered until it is merged" and
 "do not assume that a branch existing on the remote means that it should be merged, assess each one first. I suspect most have been assessed before. Any that should not be merged get deleted. A branch on the remote is NOT a compromise, they are not safe, they are not a backup option, they should be in PRs, or they should be deleted. That is a rule, remember it").
 §6 carries the assessment, and the two circumstances in which an agent deletes a remote
-branch. The default branch is not a work branch, and
+branch. A branch whose pull request was closed out is the one exception: it stands with
+none until §6 lets it be deleted, and no new draft is opened for it unless a session takes
+the work up again. The default branch is not a work branch, and
 neither is a mirror of an upstream's default branch that a fork sync lands on. The firing
 moment is the FIRST PUSH THAT CARRIES A COMMIT, as for a worktree above (GitHub refuses a pull request with no commits ahead of its base, so a push that carries
 none has no pull request to open). The coordination branch opens its fold PR as a draft
@@ -296,17 +300,10 @@ pins the whole lineage at zero loss, and the
 branch, once explicitly abandoned, then deletes cleanly (worked instance 2026-07-20: a held spike branch preserved
 under a `preserve/` tag on owner ruling; branch removed same day).
 
-**An OWNED preservation PR must carry a LIVE DISCHARGE PATH** (owner rulings,
-2026-07-26, #556/#567): a named condition, checkable by anyone, whose
-satisfaction retires it — or it is not owned, merely parked, and
-parked-indefinitely is a third state the owner rejects alongside unmerged and
-unclosed. PR #556 was the negative instance (a preservation draft whose
-single file targeted a path no longer on main, its substance already
-conserved elsewhere — a wrapper around nothing that no event could ever
-discharge); PR #567 the positive (same form, but every part of its body
-names what retires it). The test for any preservation surface: **can a
-stranger read the artefact alone and say what event deletes it?** If not,
-it is parked, whatever its label says.
+**No PR is kept open to preserve work.** When no session is working on it, it is merged
+or closed out (`pr-lifecycle`; owner, 2026-12-23). Its branch may then stand with no pull
+request, the one exception to §1: it is reported, and deleted once one of the two
+circumstances above holds.
 
 **"Orphaned" is a RECORD-BINDING question, never a git-state question**
 (sweep generator lesson, 2026-07-25): dirty/unpushed does not mean orphaned —

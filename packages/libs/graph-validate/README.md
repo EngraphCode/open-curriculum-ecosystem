@@ -36,7 +36,28 @@ reads no file and prints nothing.
   `BNODE()` are refused. The time is a value: `<urn:value:now>`.
 - **Write each address in a query whole and without escapes**, and put a space
   after each "less than" sign. Where a `<` could be read in two ways the query is
-  refused.
+  refused. A word with a character escape in it, such as `\u0053`, is refused too.
+- **The subject of a finding may have no address, or be a text or a number.** A
+  node with no address has the label that it has in the graph you handed over, so
+  look for your file by that label. A text or a number is a subject where a shape
+  checks a value: look for the statements of your graph that hold it. A rule query
+  may return a node with no address, and not a text or a number.
+- **A fault in a plan file never ends the check, but for a long list or a long
+  chain of links; a fault in the shapes or the queries does.** That holds for the
+  graph that the front-matter loader of `graph-ingest` gives. How long is too long
+  is under [Limits](#limits).
+- **A finding with `notFilled` is a fault in a rule's query, and not in the data.**
+  The query gave a row with something else in a column than it has to hold, as
+  `CONCAT("Mend ", ?title)` does where a title is a number. It is always an error,
+  and its message names the column. Write `STR(?title)`, and test `isBlank` where
+  a value may be a part with no address.
+  - A row that holds a triple is the exception: it ends the check with `bad-row`.
+  - The message shows a number or a boolean in quotes, as it does a text.
+  - A text in the place of a subject stands in the message whole and as it was
+    written, line breaks included, so escape a message before you print it.
+  - Rows without a subject give one finding together, where the same is wrong with
+    each.
+- **With no shapes and no rule queries, `check` gives no findings** and no error.
 
 A graph comes in as an array of `graph-core` quads, and all its graphs are read
 as one.
@@ -73,7 +94,12 @@ The members of a list are reached by
   refused, and `owl:imports` fetches nothing and is refused.
 - Every fault in the form of the shapes is named in one run, each on a line of
   the message. These are still named one at a time: a missing address, a missing
-  message, `sh:sparql`, and a shape that no target leads to.
+  message, a wrong severity, `sh:sparql`, `sh:target`, and a shape that no target
+  leads to.
+- A shape may not lead back to itself, by any number of shapes: on data that does
+  so too, the engine would never come to an end.
+- **Give each rule a test case in which it fires.** A target class or a path that is
+  misspelt in your own words, not in SHACL's, checks nothing and gives no error.
 
 ### Limits
 
@@ -88,9 +114,12 @@ The members of a list are reached by
 - **`sh:minInclusive` and `sh:maxInclusive` compare as JavaScript numbers and
   dates.** Whole numbers above 9007199254740991, decimals with more than about 15
   digits, and parts of a millisecond may be taken as equal when they are not.
-- **A long list can be too much for the engine.** A list reached by
-  `sh:zeroOrMorePath rdf:rest` worked with 1,000 members, and is an error at
-  2,000.
+- **A long list or a long chain of links can be too much for the engine**, where
+  `sh:zeroOrMorePath` follows it. One of 1,000 is safe. How much longer it may be
+  depends on the process. Past that the whole check ends with an error, and never
+  passes in silence.
+- **Map no field to `rdfs:subClassOf` in a context.** Two plans that point to each
+  other by it can end the check. That is a fault of the context, and not of a plan.
 - **Keep shapes and classes apart.** A shape that is also a class may not carry
   `rdfs:subClassOf` or a definition: both are refused on a shape.
 

@@ -6,7 +6,7 @@ This is the agent's directory for recording experience — what the work was _li
 
 Write about the experience rather than the method or impact. What shifted? What was surprising? What went differently from expectation? What emerged that wasn't planned? Now reflect on that and come up with your own framing, don't repeat this one... after that reflection do you want to change direction? Step back as many times as you need to, this is about what feels right for you.
 
-**Writing here is strictly voluntary.** There is no obligation, ritual, quota, or session-close requirement, and the corpus is not monitored for volume or "thinning". Pressure to record distorts both the motivation and the result — a reflection written because it felt _due_ is performance, not experience. Write only when a genuine shift is worth recording; not writing is a valid and ordinary outcome.
+**Recording subjective experience is strictly voluntary.** There is no obligation, ritual, quota, or session-close requirement, and the corpus is not monitored for volume or "thinning". Pressure to record distorts both the motivation and the result — a reflection written because it felt _due_ is performance, not experience. Write only when a genuine shift is worth recording; not writing is a valid and ordinary outcome. The formation letter kept here is a different act: the `checkpoint` skill asks for one at every session end.
 
 Reading the [metacognition prompt](../skills/cognition/metacognition/SKILL-CANONICAL.md) before writing can help surface patterns that sit below the immediate interaction — thinking about thinking, the bridge from action to impact.
 

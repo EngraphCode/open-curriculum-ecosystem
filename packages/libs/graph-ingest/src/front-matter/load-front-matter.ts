@@ -10,6 +10,7 @@ import { loadPlan, type LoadedPlan, type ReadPlan } from './load-plan.js';
 import { addressesOf, readPlanIds } from './plan-ids.js';
 import { readContext } from './read-context.js';
 import { readFrontMatter } from './read-front-matter.js';
+import { badRepositories } from './repositories.js';
 import type {
   FrontMatterError,
   FrontMatterGraph,
@@ -36,6 +37,10 @@ export async function loadFrontMatter(
   const context = await readContext(options);
   if (!context.ok) {
     return context;
+  }
+  const unnameable = badRepositories(files);
+  if (unnameable.length > 0) {
+    return err(unnameable);
   }
   const read = files.map((file) => readPlan(file, options.headings));
   const plans = valuesOf(read);

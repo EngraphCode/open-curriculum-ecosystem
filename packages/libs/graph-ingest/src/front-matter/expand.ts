@@ -22,6 +22,7 @@ import { err, ok, type Result } from '@oaknational/result';
 // `import-x/no-named-as-default-member` warn at each use of a `jsonld` member.
 import { default as jsonld } from 'jsonld';
 
+import { toError } from '../to-error.js';
 import { unrealDate } from './real-dates.js';
 import type { FrontMatterMap, FrontMatterNode } from './types.js';
 
@@ -48,6 +49,7 @@ export interface ExpandFailure {
   readonly unknownKey?: string;
   /** True where the fault is a word that can be made into no address. */
   readonly losesAWord: boolean;
+  readonly cause: Error;
 }
 
 type Json = string | number | boolean | Json[] | JsonMap;
@@ -136,7 +138,7 @@ function membersOf(value: unknown, key: string): readonly (readonly [string, unk
   return members;
 }
 
-function isJsonLdObject(value: unknown): value is JsonLdObject {
+export function isJsonLdObject(value: unknown): value is JsonLdObject {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
@@ -152,6 +154,7 @@ function failureOf(error: unknown): ExpandFailure {
   const failure = {
     message: jsonLdFailureMessage(error),
     losesAWord: WORD_EVENTS.has(event?.code),
+    cause: toError(error),
   };
   const details = event?.code === 'invalid property' ? event.details : undefined;
   const unknownKey = isDetails(details) ? details.property : undefined;

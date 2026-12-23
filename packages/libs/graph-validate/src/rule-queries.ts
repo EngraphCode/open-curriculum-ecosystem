@@ -7,17 +7,19 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { listOnce } from './findings.js';
 import { openGraph, type OpenGraph } from './open-graph.js';
-import { toSeverity, type HeldRules } from './rules.js';
-import { columnsOf, prepareSelect, runSelect, type Row } from './select.js';
-import type { Finding, GraphError, Severity } from './types.js';
+import { toFinding } from './rule-rows.js';
+import type { HeldRules } from './rules.js';
+import { columnsOf, prepareSelect, runSelect } from './select.js';
+import type { Finding, GraphError } from './types.js';
 import type { QueryValues } from './values.js';
 
 /**
  * A rule that SHACL Core cannot say, as a SPARQL query that returns the nodes
  * that break it.
  *
- * It returns exactly three columns: `?subject`, the address of the node;
- * `?severity`, `sh:Violation` or `sh:Warning`; and `?message`, a text.
+ * It returns exactly three columns: `?subject`, the node, which may be one with
+ * no address; `?severity`, `sh:Violation` or `sh:Warning`; and `?message`, a text.
+ * A row that has something else in one of them is a finding too, with `notFilled`.
  */
 export interface RuleQuery {
   /** The rule's whole address. */
@@ -27,10 +29,6 @@ export interface RuleQuery {
 }
 
 const COLUMNS = ['?subject', '?severity', '?message'];
-const TEXTS: ReadonlySet<string> = new Set([
-  'http://www.w3.org/2001/XMLSchema#string',
-  'http://www.w3.org/1999/02/22-rdf-syntax-ns#langString',
-]);
 
 /** Say which rule an error is about. */
 function ofRule(rule: string, error: GraphError): GraphError {
@@ -98,35 +96,6 @@ export function prepareRules(
   return ok(prepared);
 }
 
-function readSeverity(row: Row): Result<Severity, GraphError> {
-  const term = row.get('severity');
-  const severity = term?.termType === 'NamedNode' ? toSeverity(term.value) : undefined;
-  return severity === undefined
-    ? err({
-        name: 'unknown-severity',
-        message: `it returns ${term?.value ?? 'nothing'} as a ?severity. Return sh:Violation or sh:Warning.`,
-      })
-    : ok(severity);
-}
-
-function toFinding(rule: string, row: Row): Result<Finding, GraphError> {
-  const subject = row.get('subject');
-  if (subject?.termType !== 'NamedNode') {
-    return err({ name: 'bad-row', message: 'it returns a ?subject that is not an address.' });
-  }
-  const message = row.get('message');
-  if (message?.termType !== 'Literal' || !TEXTS.has(message.datatype.value)) {
-    return err({
-      name: 'bad-row',
-      message: `it returns a ?message for ${subject.value} that is not a text.`,
-    });
-  }
-  const severity = readSeverity(row);
-  return severity.ok
-    ? ok({ rule, severity: severity.value, subject, message: message.value })
-    : severity;
-}
-
 function runRule(
   graph: OpenGraph,
   { rule, text }: RuleQuery,
@@ -135,15 +104,7 @@ function runRule(
   if (!rows.ok) {
     return rows;
   }
-  const findings: Finding[] = [];
-  for (const row of rows.value) {
-    const finding = toFinding(rule, row);
-    if (!finding.ok) {
-      return finding;
-    }
-    findings.push(finding.value);
-  }
-  return ok(listOnce(findings));
+  return ok(listOnce(rows.value.map((row) => toFinding(rule, row))));
 }
 
 /** Run rule queries that have been prepared, over one graph opened once. */

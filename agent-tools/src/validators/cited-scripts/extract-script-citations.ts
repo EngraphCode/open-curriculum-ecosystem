@@ -5,9 +5,11 @@
  * spans are read, so a noun phrase such as "pnpm workspaces" in prose never
  * counts as a command. Each `pnpm` token starts a small tokenizer that skips
  * pass-through flags, consumes `--filter` and `run`, and stops at a shell
- * terminator; invocations that cannot be resolved to one scope (a `-C`
- * directory, a recursive run, a path or glob filter, a placeholder name, an
- * unfiltered pnpm built-in) are omitted rather than guessed at. A filtered
+ * terminator; invocations that cannot be resolved to one scope (a recursive
+ * run, a path or glob filter, a placeholder name, an unfiltered pnpm
+ * built-in) are omitted rather than guessed at. So is a `-C` call in prose,
+ * whose folder may stand in any checkout; a command surface's is kept
+ * (`shell-command-citations.ts`). A filtered
  * built-in is kept so its filter is checked, and a `pnpm` that an `echo` or
  * `printf` prints is text, not a command. Inside a fenced block a `cd` line
  * makes its directory current for the lines that follow (`command-context.ts`),
@@ -35,7 +37,12 @@ export interface ScriptCitation {
   readonly scriptName: string;
   /** The `--filter` target when the command names a workspace. */
   readonly workspaceFilter?: string;
-  /** Set when the command is a pnpm built-in: only its filter is checked, never a script. */
+  /**
+   * The folder `-C`, `--dir` or `--prefix` names: as written from the word
+   * reader, and repo-relative once `shell-command-citations.ts` has read it.
+   */
+  readonly folder?: string;
+  /** Set when the command is a pnpm built-in: only its scope is checked, never a script. */
   readonly builtin?: true;
   /**
    * The repo-relative directory a preceding `cd` in the same block made
@@ -45,23 +52,17 @@ export interface ScriptCitation {
   readonly workingDirectory?: string;
 }
 
-/** Flags that consume the next token. */
-const FLAGS_WITH_VALUE: ReadonlySet<string> = new Set([
-  '--filter',
-  '-F',
-  '-C',
-  '--dir',
-  '--prefix',
+/** Flags that name a scope and consume the next token, each with the field its value fills. */
+const SCOPE_FLAGS: ReadonlyMap<string, 'workspaceFilter' | 'folder'> = new Map([
+  ['--filter', 'workspaceFilter'],
+  ['-F', 'workspaceFilter'],
+  ['-C', 'folder'],
+  ['--dir', 'folder'],
+  ['--prefix', 'folder'],
 ]);
 
 /** Flags after which the invocation cannot be resolved to one scope. */
-const UNRESOLVABLE_FLAGS: ReadonlySet<string> = new Set([
-  '-C',
-  '--dir',
-  '--prefix',
-  '-r',
-  '--recursive',
-]);
+const UNRESOLVABLE_FLAGS: ReadonlySet<string> = new Set(['-r', '--recursive']);
 
 /** The terminators, split off a token they touch (`check&&echo`); `||` before `|`. */
 const TERMINATOR_SPLIT = /(&&|\|\||\||;)/;
@@ -162,7 +163,7 @@ function citationsInCommandText(
       continue;
     }
     const citation = parseInvocation(tokens, index + 1, line);
-    if (citation !== undefined) {
+    if (citation !== undefined && citation.folder === undefined) {
       citations.push(inDirectory(citation, state.context));
     }
   }
@@ -178,6 +179,7 @@ function inDirectory(citation: ScriptCitation, context: CommandContext): ScriptC
 
 interface ParseState {
   readonly workspaceFilter?: string;
+  readonly folder?: string;
   readonly unresolvable: boolean;
 }
 
@@ -194,7 +196,7 @@ function parseInvocation(
     }
     if (token.startsWith('-')) {
       state = applyFlag(state, token, tokens[index + 1]);
-      if (FLAGS_WITH_VALUE.has(token)) {
+      if (SCOPE_FLAGS.has(token)) {
         index += 1;
       }
       continue;
@@ -213,13 +215,12 @@ function applyFlag(state: ParseState, flag: string, value: string | undefined): 
   if (UNRESOLVABLE_FLAGS.has(flagName)) {
     return { ...state, unresolvable: true };
   }
-  if (flagName === '--filter' || flagName === '-F') {
-    const filter = inlineValue ?? value;
-    return filter === undefined
-      ? { ...state, unresolvable: true }
-      : { ...state, workspaceFilter: filter };
+  const field = SCOPE_FLAGS.get(flagName);
+  if (field === undefined) {
+    return state;
   }
-  return state;
+  const scope = inlineValue ?? value;
+  return scope === undefined ? { ...state, unresolvable: true } : { ...state, [field]: scope };
 }
 
 function citationFor(
@@ -228,20 +229,19 @@ function citationFor(
   state: ParseState,
   line: number,
 ): ScriptCitation | undefined {
-  if (state.unresolvable || !SCRIPT_NAME_PATTERN.test(token)) {
+  const { unresolvable, ...scope } = state;
+  if (unresolvable || !SCRIPT_NAME_PATTERN.test(token)) {
     return undefined;
   }
-  if (state.workspaceFilter !== undefined && !isPackageName(state.workspaceFilter)) {
+  if (scope.workspaceFilter !== undefined && !isPackageName(scope.workspaceFilter)) {
     return undefined;
   }
-  if (PNPM_BUILTINS.has(token)) {
-    return state.workspaceFilter === undefined
-      ? undefined
-      : { line, match, scriptName: token, workspaceFilter: state.workspaceFilter, builtin: true };
+  const citation = { line, match, scriptName: token, ...scope };
+  if (!PNPM_BUILTINS.has(token)) {
+    return citation;
   }
-  return state.workspaceFilter === undefined
-    ? { line, match, scriptName: token }
-    : { line, match, scriptName: token, workspaceFilter: state.workspaceFilter };
+  const scoped = scope.workspaceFilter !== undefined || scope.folder !== undefined;
+  return scoped ? { ...citation, builtin: true } : undefined;
 }
 
 /** A `--filter` value that names a package rather than a path, a glob, a placeholder or an expansion. */

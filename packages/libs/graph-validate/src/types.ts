@@ -16,14 +16,24 @@ export interface Finding {
   /** The whole address of the rule: a shape's own, or the one handed over with a query. */
   readonly rule: string;
   readonly severity: Severity;
-  /** The node that breaks the rule. */
-  readonly subject: NamedNode | BlankNode;
+  /**
+   * What breaks the rule. A node with no address has the label that it has in the
+   * data. It is a text or a number where a shape checks one. For a row that has no
+   * subject it is the rule itself: see `notFilled`.
+   */
+  readonly subject: NamedNode | BlankNode | Literal;
   /** The rule's own message, as its author wrote it. */
   readonly message: string;
   /** The property at fault, where the shape's path is a single address. */
   readonly path?: string;
   /** The value at fault, where the engine names one. */
   readonly value?: NamedNode | BlankNode | Literal;
+  /**
+   * The rule's query gave a row that it could not fill, so the fault is in the
+   * query, and not in the data. The severity is then always `error`, whatever the
+   * query says. No other finding has this.
+   */
+  readonly notFilled?: true;
 }
 
 /**
@@ -39,19 +49,20 @@ export interface Finding {
  * - `unnamed-rule`: a shape that can report has no address, or a rule query is
  *   given without a whole one.
  * - `no-message`: a shape that can report has not exactly one `sh:message`.
- * - `unknown-severity`: a severity other than `sh:Violation` and `sh:Warning`.
+ * - `unknown-severity`: a shape has a severity other than `sh:Violation` and `sh:Warning`.
  * - `rule-held-twice`: a rule is in a shape and in a query, or in two queries.
  * - `service-refused`: a query asks another server.
  * - `graph-refused`: a query chooses among graphs, by `GRAPH` or `FROM`.
  * - `unrepeatable-query`: a query reads the clock, or asks for chance.
  * - `unclear-query`: a query has a `<` that may open an address or mean "less
- *   than", or an address with an escape in it.
+ *   than", or an address or a word with a character escape in it, such as
+ *   `\u0053`.
  * - `not-a-select`: a query is of another form than `SELECT`.
  * - `unbound-value`: a query asks for a value that is not given, or misspells the
  *   address that asks for one.
  * - `unused-value`: a value is given that no query asks for.
  * - `bad-row`: a query returns a triple as a value; or a rule query returns
- *   other columns than its three, or something else in them than they hold.
+ *   other columns than its three.
  * - `engine-failed`: an engine threw, for a query that it cannot read as for any
  *   other reason; `cause` holds what it threw.
  */

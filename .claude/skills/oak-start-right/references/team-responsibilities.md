@@ -114,7 +114,8 @@ governed by
 Commit mechanism scales to contention. The full commit-queue ceremony
 (enqueue, guard, record-staged) is for multi-writer contention; a sole
 warden with no contending `git:index/head` claim or queue entry uses the
-lean explicit-pathspec path (`git add -- <paths>` then commit by pathspec) —
+lean explicit-pathspec path (`git add -- <paths>` then commit by pathspec, on the terms of
+[`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)) —
 the same value-contingency discipline applied to the commit window.
 
 The warden also owns **coordination-substrate hygiene** (owner direction

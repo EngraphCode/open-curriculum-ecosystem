@@ -5,8 +5,10 @@
  * this with `--remote <destination> --refs-file <path>`, the destination as git
  * names it (a remote name, or a URL or path verbatim). This is the thin IO adapter
  * around the pure {@link computePushScanRanges}: it resolves the ranges to scan,
- * runs gitleaks over each, and exits non-zero if any range reports a leak. The
- * full `--branches --tags` history scan stays in CI (`pnpm secrets:scan`).
+ * runs gitleaks over each, and exits non-zero if any range reports a leak or an
+ * error. The full history scan stays in CI (`pnpm secrets:scan`). Both read what a
+ * two-parent merge commit itself changed (`--remerge-diff`), as well as ordinary
+ * commits.
  *
  * A file path (rather than a multi-line `--refs` value) is used so the ref text
  * survives pnpm's shell-command argument handling as a single clean token.
@@ -143,13 +145,47 @@ function scanRangeWithGitleaks(gitleaks: string): (range: string) => boolean {
   return (range) => scanRange(gitleaks, range);
 }
 
-/** One gitleaks run over `range`: true when clean, false on a leak or a launch failure. */
+/**
+ * Whether one gitleaks run passes. Its exit code speaks of leaks alone: a git
+ * failure under it shows only in the log, as a line of level `ERR` or, at debug
+ * level, as the message `command aborted`. Both are matched at their place in the
+ * line, after the time, in colour or not. A range with no commit in it logs neither
+ * and passes: a push may have nothing new to scan.
+ */
+export function gitleaksRunPasses(status: number | null, log: string): boolean {
+  return status === 0 && !/^\S+ \S*(?:ERR\b|DBG\S* \S*command aborted)/mu.test(log);
+}
+
+/**
+ * The lines of a gitleaks log that may be shown: its own report on the run. The
+ * debug level also logs text decoded from the scanned files, so of its lines only
+ * `command aborted` is let through.
+ */
+export function printableLog(log: string): string {
+  return log
+    .split('\n')
+    .filter((line) => /^\S+ \S*(?:(?:INF|WRN|ERR|FTL)\b|DBG\S* \S*command aborted)/u.test(line))
+    .map((line) => `${line}\n`)
+    .join('');
+}
+
+/** One gitleaks run over `range`: true when clean, false on a leak, an error or a launch failure. */
 function scanRange(gitleaks: string, range: string): boolean {
   const result = spawnSync(
     gitleaks,
-    ['detect', '--redact=100', '--source', '.', `--log-opts=${range}`],
+    [
+      'detect',
+      '--redact=100',
+      '--log-level=debug',
+      '--source',
+      '.',
+      `--log-opts=--remerge-diff --no-color ${range}`,
+    ],
     {
-      stdio: ['ignore', 'inherit', 'inherit'],
+      encoding: 'utf8',
+      // The debug log grows with the range; node's default limit would end a long scan.
+      maxBuffer: Number.POSITIVE_INFINITY,
+      stdio: ['ignore', 'inherit', 'pipe'],
       env: {
         ...process.env,
         GIT_CONFIG_COUNT: '1',
@@ -162,7 +198,8 @@ function scanRange(gitleaks: string, range: string): boolean {
     process.stderr.write(`gitleaks failed to run: ${result.error.message}\n`);
     return false;
   }
-  return result.status === 0;
+  process.stderr.write(printableLog(result.stderr));
+  return gitleaksRunPasses(result.status, result.stderr);
 }
 
 const currentFilePath = fileURLToPath(import.meta.url);

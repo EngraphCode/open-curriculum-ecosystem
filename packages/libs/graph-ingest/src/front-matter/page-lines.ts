@@ -76,7 +76,7 @@ function splitLines(page: string): readonly string[] {
 function markerIn(text: string, line: number, open: OpenBlock | undefined): Marker | undefined {
   const trimmed = text.trim();
   const [, kind] = MARKER.exec(trimmed) ?? [];
-  const isWhole = trimmed.indexOf('-->') === trimmed.length - '-->'.length;
+  const isWhole = trimmed.endsWith('-->') && !trimmed.slice(0, -'-->'.length).includes('-->');
   return kind !== undefined && isWhole && open === undefined
     ? { kind: kind.toLowerCase(), line }
     : undefined;

@@ -12,6 +12,7 @@ import { Store, type Quad } from 'n3';
 import { imported, refuseSparql } from './foreign-shapes.js';
 import { readList, readPath } from './shape-lists.js';
 import { nameOf, type ShapeNode } from './shape-names.js';
+import { usesItself } from './shape-rings.js';
 import { demands, isShacl, isTarget, rowOf, sh, type Row } from './shape-table.js';
 import type { GraphError } from './types.js';
 
@@ -189,6 +190,19 @@ function unread({ shapes, read }: Reading): readonly string[] {
       ];
 }
 
+/** Name each shape on which the engine might never come to an end. */
+function endless({ shapes, met }: Reading): readonly string[] {
+  return [...met.values()]
+    .filter((shape) => usesItself(shapes, shape))
+    .map((shape) =>
+      fault(
+        shapes,
+        shape,
+        'leads back to itself, so on data that does so too it would never end. Write its steps out, or make the rule a query.',
+      ),
+    );
+}
+
 /** Walk from the shapes with a target, and say all that is wrong. */
 function findFaults(shapes: Store, roots: readonly ShapeNode[]): readonly string[] {
   const met = new Map(roots.map((shape) => [shape.id, shape]));
@@ -200,8 +214,10 @@ function findFaults(shapes: Store, roots: readonly ShapeNode[]): readonly string
       faults.push(said);
     }
   }
-  if (faults.length > 0) {
-    return faults;
+  // A shape is followed to the shapes it uses only once each is known to be one.
+  const left = faults.length > 0 ? faults : endless(reading);
+  if (left.length > 0) {
+    return left;
   }
   return roots.length === 0 && shapes.size > 0
     ? [...unread(reading), 'The graph of shapes holds no rule.']

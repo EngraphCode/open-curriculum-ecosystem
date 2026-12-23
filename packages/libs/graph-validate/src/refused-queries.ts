@@ -55,7 +55,7 @@ const REFUSED_WORDS: readonly RefusedWord[] = [
 const UNCLEAR: GraphError = {
   name: 'unclear-query',
   message:
-    'The query has a "<" that may open an address or mean "less than", or an address with an escape in it. Write each address whole and without escapes, and put a space after each "less than" sign.',
+    'The query has a "<" that may open an address or mean "less than", or an address or a word with a character escape in it. Write each address and each word whole and without such escapes, and put a space after each "less than" sign.',
 };
 
 /** The error for a query that begins with another word than `SELECT`. */
@@ -104,9 +104,17 @@ function refuseForm(code: readonly QueryPart[]): GraphError | undefined {
   return form === undefined || /^select/i.test(form.text) ? undefined : otherForm(form.text);
 }
 
+/**
+ * Whether a part is unclear, as a word is that has a character escape in it: the
+ * word that it stands for is not worked out here.
+ */
+function isUnclear({ kind, text }: QueryPart): boolean {
+  return kind === 'unclear' || (kind === 'word' && /\\u/i.test(text));
+}
+
 /** Refuse a query for the first thing in it that is not allowed. */
 export function refuseQuery(parts: readonly QueryPart[]): GraphError | undefined {
-  if (parts.some(({ kind }) => kind === 'unclear')) {
+  if (parts.some((part) => isUnclear(part))) {
     return UNCLEAR;
   }
   const code = parts.filter(({ kind }) => kind !== 'aside');
