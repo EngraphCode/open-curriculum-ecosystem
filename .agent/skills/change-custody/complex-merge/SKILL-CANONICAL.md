@@ -52,7 +52,7 @@ Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and en
 4. Invoke specialist reviewers before and after the merge:
    - **Before**: Have reviewers validate the merge plan (intentions, not code)
    - **After**: Full code review of the merge result
-5. Commit the merge, then push it. The pre-push hook runs `pnpm check`, which is the final
+5. Push the merge commit that Phase 7 made. The pre-push hook runs `pnpm check`, which is the final
    verification gate; do not run it by hand again first.
 
 ## Failure Handling

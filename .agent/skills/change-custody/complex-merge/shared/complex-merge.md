@@ -148,7 +148,7 @@ Resolve conflicts inside that in-progress merge. Do not reproduce the content
 by copying files, cherry-picking the other branch, or committing a hand-built
 single-parent snapshot. The merge commit itself is part of the artefact because
 Git's parent links, merge-base calculations, and future conflict resolution
-depend on it.
+depend on it. The merge stays open, with nothing committed, until Phase 7 step 7.
 
 ### Resolution order
 
@@ -177,8 +177,22 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
    hook has run yet, and a red merge would waste the reviewers' reading. The
    verdict on the merge is still the push hook's `pnpm check`
 6. Invoke specialist reviewers on the merge result
-7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows two
-   parents and `git merge-base --is-ancestor origin/main HEAD` exits 0
+7. Commit the merge. Stage by path every fix made since the conflicts were
+   resolved, then read:
+
+   ```bash
+   git rev-parse HEAD MERGE_HEAD   # the two commits that will be the parents
+   git diff --name-only            # prints nothing: no open conflict, no unstaged fix
+   git diff --cached --check       # reports no leftover conflict marker
+   git status --short              # every path belongs to the merge
+   ```
+
+   If `MERGE_HEAD` does not resolve, stop: the merge is no longer open, and a
+   commit now would have one parent. Otherwise run `git commit -F <message-file>`
+   with no path, since git refuses to commit part of a merge. The rest of the
+   procedure is [`commit`'s page on merge commits](../../commit/references/merge.md)
+8. Verify merge topology: `git log -1 --format=%P` prints the same two ids, in
+   that order, and `git merge-base --is-ancestor origin/main HEAD` exits 0
 
 ## Post-Merge
 

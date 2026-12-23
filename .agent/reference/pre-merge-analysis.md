@@ -264,9 +264,9 @@ Work in dependency order:
    no hook has run yet, and a red merge would waste the reviewers' reading. The
    verdict on the merge is still the push hook's `pnpm check`
 6. Invoke specialist reviewers on the merge result
-7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows the
-   expected two parents and `git merge-base --is-ancestor origin/main HEAD`
-   exits 0
+7. Commit the merge, then verify its two parents, as steps 7 and 8 of
+   [the workflow's Phase 7](../skills/change-custody/complex-merge/shared/complex-merge.md#phase-7-verify-and-review)
+   say
 
 ## Checklist
 
@@ -297,4 +297,5 @@ Use this checklist to ensure nothing is missed:
 - [ ] Regenerated lockfile
 - [ ] Ran full verification suite
 - [ ] Invoked specialist reviewers on the merge result
+- [ ] Committed the merge, with no path given
 - [ ] Verified merge commit parent shape and target-branch ancestry
