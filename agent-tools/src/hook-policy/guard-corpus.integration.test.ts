@@ -30,6 +30,7 @@ const REFUSED = [
   'git checkout -f',
   'git switch -f main',
   'git switch --discard-changes main',
+  'git rm -rf src',
   'git rebase -i HEAD~2',
   'git restore a.txt',
   'git restore --staged a.txt',
@@ -270,6 +271,12 @@ describe('canonical policy: an interactive rebase', () => {
     "git rebase origin/main && sed -i '' s/a/b/ a.md",
     'git rebase -q origin/main && git grep -n -i word',
   ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
+describe('canonical policy: a removal by git that keeps its check', () => {
+  it.each(['git rm -r src', 'git rm -r --cached node_modules'])('allows %s', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });
 });

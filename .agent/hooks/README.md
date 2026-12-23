@@ -131,9 +131,9 @@ Failure semantics:
   first few words in a segment whose basename is the command, in any
   position (`/bin/rm`, `sudo rm`, `xargs rm`, `find -exec rm`, `env -i rm`;
   a `.exe` or `.cmd` suffix and a backslash path name the same command),
-  except a word that is another known command's own subcommand (`git rm`
-  removes from the index, not `rm`), and a segment with more than eight such
-  words is refused;
+  except a word that is another known command's own subcommand (`git rm` is
+  read by git's table, as an entry of its own), and a segment with more than
+  eight such words is refused;
   git's own options before the subcommand, each one the tables hold stepped
   past as git does, and each one they do not hold read both with and without
   the next word as its value, the invocation refused when either reading
