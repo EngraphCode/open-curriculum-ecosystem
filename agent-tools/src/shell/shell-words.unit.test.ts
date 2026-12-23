@@ -133,6 +133,15 @@ b"`),
     expect(texts('echo a#b "#c"')).toStrictEqual([['echo', 'a#b', '#c']]);
   });
 
+  it('reads on past a zsh glob flag, whose hash opens no comment', () => {
+    expect(texts('ls **/*(#q.); rm -rf dist')).toStrictEqual([
+      ['ls', '**/*'],
+      ['#q.'],
+      ['rm', '-rf', 'dist'],
+    ]);
+    expect(texts('(# note) rm -rf dist\nls)')).toStrictEqual([['ls']]);
+  });
+
   it('drops a here-document body, keeping only the substitutions an unquoted delimiter lets the shell run', () => {
     expect(texts("cat > note.md <<'EOT'\nNever run rm -rf here.\nEOT\necho done")).toStrictEqual([
       ['cat', '>', 'note.md', '<<EOT'],

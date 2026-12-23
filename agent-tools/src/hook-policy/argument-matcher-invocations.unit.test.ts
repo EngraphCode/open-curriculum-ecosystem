@@ -58,6 +58,14 @@ describe('matchesArgvPattern — a command that find runs', () => {
   });
 });
 
+describe('matchesArgvPattern — a command after a zsh glob flag', () => {
+  it('reads the command, and still drops a comment', () => {
+    expect(matchesArgvPattern('git reset --hard', 'ls (#i)a*; git reset --hard')).toBe(true);
+    expect(matchesArgvPattern('git reset --hard', 'ls (#i)a*; git reset --soft')).toBe(false);
+    expect(matchesArgvPattern('git reset --hard', 'ls a* # git reset --hard')).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — a redirection', () => {
   it('reads no redirection or its target as an operand', () => {
     expect(matchesArgvPattern('git checkout /*', 'git checkout main 2> /dev/null')).toBe(false);
