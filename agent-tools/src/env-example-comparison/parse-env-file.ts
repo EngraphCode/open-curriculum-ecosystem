@@ -21,7 +21,10 @@ export interface EnvOutline {
   readonly names: readonly EnvName[];
   /** Lines that could not be read, by number. */
   readonly unread: readonly number[];
-  /** The line of a value whose opening quote never closes; nothing after it was read. */
+  /**
+   * The line of a value whose opening quote never closes, or closes on a later line with more text
+   * after it, as when the next quoted value closes it; nothing after it was read.
+   */
   readonly stoppedAt: number | undefined;
 }
 
@@ -34,19 +37,24 @@ const COMMENT_OR_BLANK = /^\s*(?:#|$)/;
 const RULE_LINE = /^\s*#\s*[-=]{4,}\s*$/;
 const QUOTES: readonly string[] = ['"', "'", '`'];
 
-/** Whether `text` holds the closing `quote`, not counting one a backslash escapes. */
-function closes(text: string, quote: string): boolean {
-  return text.replaceAll(/\\./g, '').includes(quote);
+/** What `text` holds after the closing `quote`, not counting one a backslash escapes. */
+function afterClose(text: string, quote: string): string | undefined {
+  const [, ...rest] = text.replaceAll(/\\./g, '').split(quote);
+  return rest.length === 0 ? undefined : rest.join(quote);
 }
 
-/** The last line of the assignment at `start`; `start` for any other line, -1 if it never ends. */
+/** The last line of the assignment at `start`; `start` for any other line, -1 if its end is lost. */
 function lastLineAt(lines: readonly string[], start: number): number {
   const text = lines[start] ?? '';
   const value = ASSIGNMENT.test(text) ? text.replace(ASSIGNMENT, '') : '';
   const quote = QUOTES.find((mark) => value.startsWith(mark));
-  return quote === undefined || closes(value.slice(1), quote)
-    ? start
-    : lines.findIndex((line, index) => index > start && closes(line, quote));
+  if (quote === undefined || afterClose(value.slice(1), quote) !== undefined) {
+    return start;
+  }
+  const end = lines.findIndex(
+    (line, index) => index > start && afterClose(line, quote) !== undefined,
+  );
+  return COMMENT_OR_BLANK.test(afterClose(lines[end] ?? '', quote) ?? '') ? end : -1;
 }
 
 /** The name that `text` assigns, or has commented out. */

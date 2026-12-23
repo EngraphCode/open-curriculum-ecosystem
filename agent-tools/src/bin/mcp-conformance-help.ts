@@ -13,9 +13,9 @@
  * line and have it work. Both operations get one, since the flags compose
  * differently for each.
  */
-export const HELP_TEXT = `Usage: pnpm -s mcp:conformance --target <url> [options]
-(the -s keeps stdout pure JSON: without it, pnpm's own failure reporter
-appends to stdout when a failing run exits 1)
+export const HELP_TEXT = `Usage: pnpm mcp:conformance --target <url> [options]
+(stdout holds the run's own output: pnpm 12.17.0 writes its echo and its
+failure lines to stderr)
 
 Runs MCPJam conformance suites (lockfile-installed @mcpjam/cli) against a
 deployed MCP surface. Each suite runs once per MCP protocol revision it is
@@ -79,9 +79,9 @@ no --suite/--unattended (it enumerates from the server); needs
 The wrapper's aggregate report goes to stdout AND <report-dir>/summary.json.
 
 Examples (verdict, seed, then drive):
-  pnpm -s mcp:conformance --target https://mcp.example.test/mcp --unattended
-  pnpm -s mcp:conformance --target https://mcp.example.test/mcp --unattended --seed
-  pnpm -s mcp:conformance --target https://mcp.example.test/mcp --drive --credentials-file tmp/creds.json
+  pnpm mcp:conformance --target https://mcp.example.test/mcp --unattended
+  pnpm mcp:conformance --target https://mcp.example.test/mcp --unattended --seed
+  pnpm mcp:conformance --target https://mcp.example.test/mcp --drive --credentials-file tmp/creds.json
 
 Options:
   --target <url>             MCP server URL (required), e.g. https://<host>/mcp

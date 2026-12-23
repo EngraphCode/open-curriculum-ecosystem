@@ -1003,9 +1003,12 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`git pull --ff-only` compares the working file with the index, not with the incoming
   content**: it refuses over a modified file even when the file already equals the incoming
   commit's version (2026-11-22).
-- **A `pnpm --filter` script turns every non-zero exit code into 1 and prints its own command
-  line on stdout.** A caller that reads a verdict from stdout, or tells one exit code from
-  another, calls the script with `pnpm exec` (2026-11-24).
+- **A `pnpm --filter` script turns every non-zero exit code into 1.** A caller that tells one
+  exit code from another calls the tool with `pnpm exec` (2026-11-24), or through a root script
+  that starts it with `pnpm -C agent-tools run`, which keeps the tool's own code;
+  `package.json` shows which form a script uses. In both forms pnpm prints its echo of the
+  command and its failure lines on stderr, and stdout is the tool's. `--silent` hides the outer
+  pnpm's lines and not those of a nested one; `-s` hid nothing (pnpm 12.17.0, 2026-12-23).
 - **A second branch checked out in a worktree while its push hook runs fails the push**: the
   hook proves the working tree. Leave the tree alone until the push returns, and take a second
   look in a second worktree (2026-11-23).
@@ -1025,10 +1028,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   request**; write the full reference (2026-11-23).
 - **Deleting a head branch bumps its closed pull request's update time**, so a
   `review-cost survey` by date lists pull requests the window never touched (2026-11-24).
-- **`merge-bot merge` exits at once when GitHub has not yet computed mergeability for a new
-  tip**; a second run a minute later waits as usual. A second concurrent call on one pull
-  request waits as the first does, so one caller in one loop is enough (2026-11-21;
-  2026-11-22).
+- **A second concurrent `merge-bot merge` on one pull request waits as the first does**, so one
+  caller in one loop is enough (2026-11-21; 2026-11-22).
 - **A lint limit on one function that refuses a rearrangement twice is asking for a named
   helper**: each rearrangement moved the count from the statement limit to the line limit
   (2026-11-22).

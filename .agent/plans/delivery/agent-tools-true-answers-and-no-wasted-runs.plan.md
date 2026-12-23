@@ -85,7 +85,8 @@ because some rests on one note, and no cost in time was measured.
 - **Change.** "Not worked out yet" becomes a kind of its own, which the first poll waits for within the limit
   that exists. Any other first failure still stops at once.
 - **Files.** `pr-watch/state-gh.ts`, `merge-bot/merge.ts`, `merge-bot/merge-cli.ts`,
-  `merge-bot/merge-usage.ts`, and their tests.
+  `merge-bot/merge-usage.ts`, the new `merge-bot/merge-reading.ts` and `merge-bot/merge-retry.ts`, and their
+  tests.
 
 ### 4. A local review carries the commit that was read
 
@@ -104,16 +105,19 @@ because some rests on one note, and no cost in time was measured.
 
 ### 5. A tool's exit code and last words reach the caller
 
-- **Fault.** Root scripts start tools with `pnpm --filter`, which turns every failure into 1 and prints its own
-  error after the tool's. `merge-bot` already gives 2 for a wrong call and 3 for a refusal, and neither reaches
-  the caller.
-- **Evidence.** Tried: an unknown action of `merge-bot` gives exit 1 through the root script and exit 2 when
-  started in the workspace. Three entries of the friction register (F-71, F-86, F-312).
+- **Fault.** The root scripts started their tools with `pnpm --filter`, which turns every failure into 1 and
+  prints its own error after the tool's. `merge-bot` gave 2 for a wrong call and 3 for a refusal, and neither
+  reached the caller. The same form also passes in silence: when the workspace's name is mistyped, it runs
+  nothing and exits 0.
+- **Evidence.** Tried: an unknown action of `merge-bot` gave exit 1 through the root script and exit 2 when
+  started in the workspace. A `--filter` with a mistyped workspace name gives exit 0 and "No projects matched the
+  filters". Three entries of the friction register (F-71, F-86, F-312).
 - **Change.** The 30 root scripts that this repository owns alone use `pnpm -C agent-tools run`. Among them are
   `agent-tools`, which starts `merge-bot`, and those of `collaboration-state` and `check-commit-message`. That
-  form keeps the code, and fails if the script does not exist. Command names stay. pnpm still adds one closing
-  line.
-- **Left as they are.** 13 more scripts have the same fault, and the family manifest
+  form keeps the code, and fails if the folder or the script does not exist. Command names stay. After the
+  tool's own last words pnpm still adds up to two closing lines that repeat the code: one for each pnpm in the
+  chain that is not run with `--silent`.
+- **Left as they are.** 13 more scripts keep the old form and its fault, and the family manifest
   `.agent/family/typescript/practice-operations.json` fixes their text. They change only with the family.
 - **Files.** Root `package.json`, `agent-tools/src/validators/cited-scripts/` and its tests, which read the old
   form, and any other reader of that form that the search finds.
@@ -142,10 +146,11 @@ because some rests on one note, and no cost in time was measured.
 
 ### Order
 
-Slice 6 waits for slice 1, because they change the same files. The others do not depend on each other. Slices
-2, 3 and 4 share `merge-bot` files and are done one at a time. Pull request 532, which changed
-`merge-bot/merge-report.ts` and a test of the merge, is merged, so slice 3 starts from `main`. Pull request 529,
-on the command guard, is merged, and 531 was closed without merging. No slice touches the guard.
+Slices 1 and 6 are on `main`. They changed the same files, so 6 waited for 1. The others do not depend on each
+other and are built side by side, each in its own worktree. Slices 2, 3 and 4 all work in `merge-bot`, so each
+of its source files has one slice that changes it: slice 2 has `cli.ts`, apart from the lines that slice 4 no
+longer needs; slice 3 has the merge and its reading; slice 4 has the `pull-request` files. Where two slices
+change one shared text, the later to merge brings `main` in first. No slice touches the command guard.
 
 ## What this change makes untrue
 
