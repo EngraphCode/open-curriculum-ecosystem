@@ -63,7 +63,7 @@ Establish a repeatable ingestion workflow that exercises the full indexing pipel
   - `--bulk-dir <path>` – override `BULK_DOWNLOAD_DIR`.
   - `--subject-filter <subjects...>` – restrict ingest scope; sandbox only, see [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes).
   - `--min-doc-count <count>` – minimum docs per index validation.
-  - `--verbose` – enable detailed logging.
+  - `--verbose` – accepted, with no effect at present.
   - `--include-restricted` – retain restricted lessons (default: exclude);
     rejected for index-producing runs, before bulk verification and lease
     acquisition, until restricted lessons are labelled in results (ADR-224).
@@ -71,7 +71,7 @@ Establish a repeatable ingestion workflow that exercises the full indexing pipel
 
 #### Fixture ingestion CLI
 
-- Script: `operations/sandbox/ingest.ts`, wired via `pnpm sandbox:ingest`.
+- Script: `operations/sandbox/ingest.ts`, wired via `pnpm sandbox:ingest`. It does not run at present, with or without `--dry-run`.
 - Flags:
   - `--target <primary|sandbox>` – override the index target for a single run.
   - `--dry-run` – skip the Elasticsearch `_bulk` request while still producing summary logs.
@@ -94,6 +94,8 @@ Establish a repeatable ingestion workflow that exercises the full indexing pipel
 - Additional CLI integration coverage can be layered if future work requires end-to-end invocation checks.
 
 ## Manual drill
+
+Steps 3 to 6 need `pnpm sandbox:ingest`, which does not run at present.
 
 1. Provision an Elasticsearch Serverless project and capture the URL + API key.
 2. Export env vars (including `SEARCH_INDEX_TARGET=sandbox` and fixture path if customised).

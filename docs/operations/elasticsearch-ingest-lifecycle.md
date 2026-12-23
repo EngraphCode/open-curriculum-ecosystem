@@ -151,7 +151,10 @@ Success criteria:
 
 ### Step 2a — Optional staged-then-promote flow
 
-Use when you need a controlled checkpoint between ingest and promotion:
+Use when you need a controlled checkpoint between ingest and promotion. Before `promote`, check that
+at most one version is newer than the one you promote, as
+[Before you run a command that writes](../../apps/oak-search-cli/README.md#before-you-run-a-command-that-writes)
+explains:
 
 ```bash
 pnpm tsx bin/oaksearch.ts admin stage --bulk-dir ./bulk-downloads

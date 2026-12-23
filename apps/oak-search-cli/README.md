@@ -54,12 +54,12 @@ The workspace uses **ELSER** (Elastic Learned Sparse EncodeR) to generate semant
 
 ## CLI Commands (`oaksearch`)
 
-| Command Group       | Subcommands                                                                                                                                                                                       | SDK Service            |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
-| `oaksearch search`  | lessons, units, sequences, threads, suggest, facets                                                                                                                                               | `RetrievalService`     |
-| `oaksearch admin`   | setup, status, synonyms, meta, count, versioned-ingest, stage, promote, rollback, validate-aliases, inspect-lease, release-lease, delete-version, list-orphans, cleanup-orphans, verify, download | `AdminService`         |
-| `oaksearch eval`    | benchmark (all/lessons/units/threads/sequences), validate, codegen                                                                                                                                | Pass-through           |
-| `oaksearch observe` | telemetry, summary, purge                                                                                                                                                                         | `ObservabilityService` |
+| Command Group       | Subcommands                                                                                                                                                                                                                                                   | SDK Service            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| `oaksearch search`  | lessons, units, sequences, threads, suggest, facets                                                                                                                                                                                                           | `RetrievalService`     |
+| `oaksearch admin`   | setup, status, synonyms, meta, count, versioned-ingest, stage, promote, rollback, validate-aliases, inspect-lease, release-lease, delete-version, list-orphans, cleanup-orphans, verify, download, sandbox-ingest, cache-reset, diagnose-elser, analyze-elser | `AdminService`         |
+| `oaksearch eval`    | benchmark (all/lessons/units/threads/sequences), validate, codegen                                                                                                                                                                                            | Pass-through           |
+| `oaksearch observe` | telemetry, summary, purge                                                                                                                                                                                                                                     | `ObservabilityService` |
 
 See the [CLI Reference section](#cli-reference--bulk-ingestion) below for detailed usage.
 
@@ -273,11 +273,21 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 
 ### Before you run a command that writes
 
-- **Commands act on `primary`, the indexes that live search reads, unless `SEARCH_INDEX_TARGET=sandbox` is set.** These commands ignore that setting: `pnpm sandbox:ingest` uses the sandbox unless given `--target primary`; `pnpm ingest:verify` and `pnpm ingest:field-readback-audit` only read, from the primary indexes; `pnpm diagnose:elser` writes to the primary indexes.
+- **Commands act on `primary`, the indexes that live search reads, unless `SEARCH_INDEX_TARGET=sandbox` is set.** These commands ignore that setting: `pnpm sandbox:ingest` uses the sandbox unless given `--target primary`, and does not run at present; `pnpm ingest:verify` and `pnpm ingest:field-readback-audit` only read, from the primary indexes; `pnpm diagnose:elser` writes to the primary indexes.
+- **`pnpm diagnose:elser` writes real curriculum documents to the indexes that live search reads, and starts without asking.** It replaces documents that have the same ids. Unlike `versioned-ingest`, it includes restricted lessons, leaves out category data and does not check the age of the bulk files. `--limit` and `--subject` reduce how much it writes.
 - **Use `--subject-filter` only on the sandbox.** On `primary`, a filtered `versioned-ingest`, or a filtered `stage` and then `promote`, can replace live search with that subject alone. The check before the switch is only a minimum document count per index, 1 by default.
-- **`setup` and `synonyms` replace the `oak-syns` synonym set, which both targets use.** Run on either target, they change live search, and `rollback` does not restore the earlier set.
-- **`versioned-ingest`, `promote` and `rollback` overwrite one metadata record, in `oak_meta`, which both targets use.** After one of them runs on the sandbox, all three refuse on `primary`, because the record no longer matches the live version. `versioned-ingest` refuses only after building its new indexes, which it leaves behind. `admin meta set` writes the same record on either target; `stage` does not write it.
-- **Do not run `cleanup-orphans --confirm` when the live version's record is missing or names another version.** Compare `admin meta get` with `admin validate-aliases` first. Only the record protects the version kept for rollback, so without it the command deletes that version.
+- **`setup` and `synonyms` replace the `oak-syns` synonym set, which both targets use.** Run on either target, they change live search, and `rollback` does not restore the earlier set. To go back, run `admin synonyms` from the earlier code. `setup` also creates missing indexes and leaves existing ones as they are.
+- **`versioned-ingest`, `promote` and `rollback` overwrite one metadata record, in `oak_meta`, which both targets use.** After one of them runs on the sandbox, all three refuse on `primary`, because the record no longer matches the live version. `versioned-ingest` refuses only after building its new indexes, which it leaves behind. `stage` does not write the record. Save the output of `admin meta get` before a sandbox run, and put it back afterwards with `admin meta set`.
+- **`admin meta set` overwrites that whole record, on either target, without asking.** Its `version` must be the live version, or `versioned-ingest`, `promote` and `rollback` refuse; its `previous_version` is the version `rollback` returns to. Save the output of `admin meta get` first.
+- **Before every `promote`, check that at most one version is newer than the one you promote.** `promote` changes live search at once, then keeps the two newest versions and the previously live one and deletes the rest. With two or more newer versions, that includes the version just promoted. `admin status` lists every index, so count the newer versions of the same target there (sandbox names contain `_sandbox_v`); `admin list-orphans` leaves out the live and previous versions. Remove unwanted newer versions first with `admin delete-version`.
+- **Do not promote the version that is already live.** It is then recorded as its own previous version, and `rollback` no longer has the earlier one.
+- **To return to the previous version, run `admin rollback` once, not `promote`.** It changes live search at once, and a second run switches forward again.
+- **If a promoted version has been deleted, `rollback` refuses.** Promote one of the two newest versions if it is good. Otherwise delete unwanted newer versions until at most one is newer than the version you want, then promote that.
+- **Do not run `cleanup-orphans --confirm` when the live version's record is missing or names another version.** Compare `admin meta get` with `admin validate-aliases` first. Only the record protects the version kept for rollback, so without it the command deletes that version. With the record in place, the command deletes every version that is neither live nor the recorded previous one, staged versions included.
+- **`admin delete-version` permanently deletes the six indexes of one version.** It refuses the live version. It also refuses the version `rollback` would return to, unless given `--force` or the metadata record cannot be read; after that deletion `rollback` has nothing to return to.
+- **After `setup`, `delete-version` or `cleanup-orphans`, check the result with `admin status`.** Each can print success after some indexes failed.
+- **`admin release-lease` removes the lease that stops two lifecycle commands running on one target at once, whoever holds it.** Run `admin inspect-lease` first, and release only when the holder has stopped. An expired lease needs no release: the next lifecycle command takes it over.
+- **`pnpm zero-hit:purge --force` permanently deletes zero-hit events older than `--older-than-days`.** The default is `ZERO_HIT_INDEX_RETENTION_DAYS`, or 30. An unrecognised `--target` is ignored and the configured target used; an invalid number of days is ignored and the default used. Check both before you run it.
 
 ### Index Status
 
@@ -308,13 +318,13 @@ Structural alias health (see [docs/INDEXING.md](./docs/INDEXING.md) — `validat
 | `--bulk-dir <path>`              | Path to bulk download directory (overrides `BULK_DOWNLOAD_DIR`)                                                                                                                                                                                     |
 | `--subject-filter <subjects...>` | Restrict ingestion to specific subjects; sandbox only, see [above](#before-you-run-a-command-that-writes)                                                                                                                                           |
 | `--min-doc-count <count>`        | Minimum expected docs per index during validation                                                                                                                                                                                                   |
-| `--verbose`                      | Detailed lifecycle logging                                                                                                                                                                                                                          |
+| `--verbose`                      | Accepted, with no effect at present                                                                                                                                                                                                                 |
 | `--include-restricted`           | Retain restricted lessons (default: exclude). Rejected for index-producing runs until restricted lessons are labelled in results (ADR-224) — index families carry the same data, and unmarked restricted lessons are not licence-compliant to serve |
 
 ### Refresh Bulk Data
 
 ```bash
-# Download fresh bulk data from Oak API
+# Download fresh bulk data from Oak API, overwriting the earlier snapshot in place
 pnpm bulk:download
 ```
 

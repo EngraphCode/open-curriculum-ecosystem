@@ -2,6 +2,13 @@
 /**
  * CLI for ELSER ingestion failure diagnostics.
  *
+ * Writes real curriculum documents to `oak_lessons`, `oak_units` and
+ * `oak_unit_rollup`, the names live search reads, whatever
+ * `SEARCH_INDEX_TARGET` says, and replaces documents with the same ids. It
+ * starts without asking. Unlike `admin versioned-ingest`, it includes
+ * restricted lessons, leaves out category data and does not check the age of
+ * the bulk files. `--limit` and `--subject` reduce how much it writes.
+ *
  * Usage:
  *   pnpm diagnose:elser [--limit N] [--subject SUBJECT]
  *

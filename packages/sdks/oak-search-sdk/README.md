@@ -34,6 +34,7 @@ const threads = await retrieval.searchThreads({
 // threads.ok → { scope: 'threads', results: ThreadResult[], total, took, timedOut }
 
 // Admin operations
+// setup() replaces the synonym set that both targets share, so it changes live search
 await admin.setup();
 const status = await admin.verifyConnection();
 ```
@@ -79,13 +80,14 @@ const lifecycle = createIndexLifecycleService(deps);
 // Full blue/green cycle: create versioned indexes → ingest → verify → swap aliases → clean up
 const result = await lifecycle.versionedIngest({ bulkDir: '/path/to/bulk', verbose: true });
 
-// Or stage and promote separately — inspect before going live
+// Or stage and promote separately — inspect before going live.
+// promote() then keeps the two newest versions and the previously live one, and deletes the rest
 const staged = await lifecycle.stage({ bulkDir: '/path/to/bulk', verbose: true });
 if (staged.ok) {
   const promoted = await lifecycle.promote(staged.value.version);
 }
 
-// Roll back to previous version
+// Switch back to the previous version; a second call switches forward again
 const rollback = await lifecycle.rollback();
 
 // Check alias health
@@ -95,7 +97,7 @@ const validation = await lifecycle.validateAliases();
 Key properties:
 
 - **Atomic swap**: All six curriculum aliases swapped in a single `POST /_aliases` request
-- **Single-level rollback**: `previous_version` metadata enables instant revert
+- **Single-level rollback**: `previous_version` metadata enables instant revert of the indexes; the synonym set is not restored
 - **Admin-layer only**: Retrieval consumers are unaffected — they query alias names as before
 - **DI-based**: `buildLifecycleDeps` wires SDK functions into an `IndexLifecycleDeps` interface for testability
 
