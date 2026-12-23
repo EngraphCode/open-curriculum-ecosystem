@@ -2666,3 +2666,43 @@ Coordinator's account.
 - `skill:checkpoint` held: the promises read back from the transcript matched the page that a
   successor starts from.
 - `skill:cricket` missed: the panel was not run on the search plans; whoever resumes them runs it.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: the tools proposal and its review
+
+The rest of the session whose entry on the study of the agent tools is above: a proposal, its
+review, and the first of the approved fixes. Written by its Implementer from the Coordinator's
+account.
+
+### Mistakes Made
+
+- **A plan built from four surveys of the code missed a gate that fixes what it meant to change.**
+  `.agent/family/typescript/practice-operations.json` pins the order of `check` and a set of root
+  scripts, 13 of which call the agent tools, and `validate-family-conformance` refuses any other. A
+  search for readers of a file had not found it. Asking which validator would refuse the change
+  would have.
+- **"Nothing was found that needs it" was untrue of some commands.** Three plans in the backlog rest
+  on `claude-agent-ops cleanup`, and the manifest of shared state names `collaboration-state check`
+  as a validator. The search had covered code, docs and skills, and not old plans, thread records or
+  manifests.
+- **The seat turned a survey that the owner had asked for into a plan, and took one "yes to all" for
+  the whole.** He wrote: "I haven't decided what the resulting actions should be yet".
+
+### What worked
+
+- **A reviewer given the owner's words and the files, and not the planner's conclusions, found the
+  gate that the plan had missed.**
+- **Three separate questions on a card, each saying what a yes covered, each got a clear answer**,
+  where the one "yes to all" had not settled what was approved.
+- **An implementer's say-back found a fault before any code was written.** The
+  command `claude-agent-ops cleanup` treated a failed `git status` as a clean worktree, since its git
+  helper returns an empty string on failure, and then removed the worktree by force. The survey and
+  the review had both read the file.
+
+### Skill use
+
+The seat's own judgement.
+
+- `step-back` changed the work: from a contract first to untrue answers and wasted runs first.
+- `experiment` ended in a reasoned decision not to run one.
+- `plan` did not stop the seat from planning before the owner had decided anything. Its design gate
+  was read as asking about the design, and not about whether to act.
