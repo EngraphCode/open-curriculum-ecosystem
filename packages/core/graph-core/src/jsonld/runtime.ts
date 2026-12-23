@@ -56,7 +56,7 @@ export const jsonLdRuntime: JsonLdRuntime = {
 // Every call to jsonld in the graph packages passes this one loader, because
 // jsonld's default loader fetches any remote `@context` it meets.
 export const noRemoteDocumentLoader: JsonLdDocumentLoader = (url: string): Promise<never> =>
-  Promise.reject(new Error(`Refused to load ${url}: a program that reads files never fetches.`));
+  Promise.reject(new Error(`Refused to load ${url}: the graph packages load no remote document.`));
 
 export const noRemoteExpandOptions = {
   documentLoader: noRemoteDocumentLoader,
