@@ -146,7 +146,7 @@ describe('promote', () => {
     expect(new Set(deleted)).toEqual(new Set(indexNamesOf(OLDEST)));
   });
 
-  it('never names the promoted version as its own rollback version, even if the record did', async () => {
+  it('keeps the promoted version and names no rollback version when the record names it as its own previous version', async () => {
     const { deps, deleted } = createCollectingDeps(
       record(MIDDLE, MIDDLE),
       switching(NO_ALIAS_TARGETS, MIDDLE),
