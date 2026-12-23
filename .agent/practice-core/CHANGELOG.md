@@ -15,6 +15,17 @@ Practice Core package.
 - **What a receiving repo does.** Adopt PDR-014. Decide whether its own pattern surface is open, and
   adopt the text of the rules and the directive only if it closes it.
 
+## [open-curriculum-ecosystem] 2026-12-22 — planners start from the planning ontology
+
+- **The change.** `.agent/sub-agents/roles.md`: §Planner names the planning ontology as its craft,
+  read whole before a tier is chosen, and §Terms takes the plan tiers from it, no longer from
+  PDR-121. The ontology is a draft, held in the plan skill's references.
+- **Why.** The owner, 2026-12-22: "the planner role and subagent should include a link to that
+  ontology, even if it is a draft". A planner that had not met it wrote a theme as a strategic
+  choice.
+- **What a receiving repo does.** Adopt the roles text with the plan skill and its reference, and
+  point its planner definition at the reference.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — the two circumstances in which an agent deletes a remote branch
 
 - **The change.** The rules `worktree-hygiene` and `deletions-never-ride-a-push`: an agent deletes a
