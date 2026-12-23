@@ -24,7 +24,7 @@ last_updated: 2026-12-23
 
 Completed: the five fixes and the six removals are done, one pull request for each slice. In the order of the
 slices they are 535, 559, 551, the pull request that archives this plan, 556 and 547. Each acceptance criterion
-below names the proof that stands. The proof of criterion 4 is in two tests, and not in the one that was first
+below names the proof that stands. The proof of criterion 4 is in three tests, and not in the one that was first
 planned.
 
 ## Goal
@@ -190,9 +190,10 @@ reader to the first of them as work to do: `agent-experience-improvement.plan.md
 3. (Slice 3) A merge whose first reading is "not worked out yet" goes on to merge when the next is sound.
    `repo-safe`: tests with injected readings.
 4. (Slice 4) After a review of commit A and a mend B that changes the diff, the merge does not count that
-   review for B. `repo-safe`, in two halves: what the verb posts is read back as a review of A
-   (`pull-request-local-review.integration.test.ts`), and a review of an earlier commit whose content differs
-   from the head's does not bind (`content-binding.unit.test.ts`).
+   review for B. `repo-safe`, in three parts: what the verb posts is read back as a review of A
+   (`pull-request-local-review.integration.test.ts`); a review of an earlier commit whose content differs
+   from the head's does not bind (`content-binding.unit.test.ts`); and the merge refuses where a push has
+   unbound the local review (`merge-local-review.integration.test.ts`).
 5. (Slice 5) A refusal by `merge-bot` reaches a caller of the root script as 3, and a wrong call as 2.
    `repo-safe`: a smoke test that starts the root script with an unknown action and reads the code, and a unit
    test of the refusal.
