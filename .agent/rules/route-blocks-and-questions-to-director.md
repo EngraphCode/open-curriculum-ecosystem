@@ -63,13 +63,14 @@ Lenses do not resolve locally, or the impulse to ask the owner anything.
    can come to me via push notification").
 3. Never ask the owner for in-session intervention ("one word in <seat>'s
    session"). Per-session consent isolation is real — and it does not need
-   owner curing: the cure is bundle re-routing (the WORK moves to a session
-   that can act). A platform refusal is NEVER overridden or bypassed: the
-   refused action stays refused in the refusing session, no matter whose
-   verdict says otherwise — a Director verdict re-routes work, it never
-   licenses the refused action. A refusal that blocks EVERY capable session
-   is a matrix survivor and DOES surface to the owner, refusal text
-   verbatim.
+   owner curing: where this session lacks the tool, the credential or the
+   access, the cure is bundle re-routing (the WORK moves to a session that has
+   it). A refusal is NEVER overridden or bypassed: an act that a permission
+   layer, a hook or a classifier refused is refused for every session, no
+   matter whose verdict says otherwise — a Director verdict re-routes work, it
+   never licenses the refused act, and no other session does it instead. The
+   rest of the bundle goes on, and the Director puts the refusal text,
+   verbatim, and the exact command to the owner.
 4. The GATE TEST precedes all of this: no citable forcing fact = no gate =
    act now. This rule governs REAL blocks only; it is not a licence to
    manufacture escalations.
