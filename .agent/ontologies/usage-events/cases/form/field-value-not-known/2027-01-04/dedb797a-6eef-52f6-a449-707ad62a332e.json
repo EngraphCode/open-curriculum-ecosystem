@@ -30,7 +30,7 @@
   "web_searches": 0,
   "web_fetches": 2,
   "host": "not known",
-  "harness": "not known",
+  "harness": "claude-code",
   "harness_versions": ["2.1.0"],
   "ended": "not known",
   "counts": "complete",
