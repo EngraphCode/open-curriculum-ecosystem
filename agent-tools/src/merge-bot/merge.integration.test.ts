@@ -4,7 +4,8 @@ import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import type { GithubApiFetch } from './mint-installation-token.js';
-import { ReadingUnavailableError, runMergeExecution, type MergeExecutionInput } from './merge.js';
+import { ReadingUnavailableError } from './merge-reading.js';
+import { runMergeExecution, type MergeExecutionInput } from './merge.js';
 import { makeInput } from './test-helpers/merge-execution-input.js';
 import { settledReading, SETTLED_HEAD_OID } from './test-helpers/pr-state-reading.js';
 import { makeDoorPort } from './test-helpers/door-port.js';
@@ -366,7 +367,7 @@ describe('runMergeExecution — unreadable responses and reading failures (secur
       ...input,
       seams: {
         ...input.seams,
-        readReading: () => err(new ReadingUnavailableError('mergeable UNKNOWN — transient')),
+        readReading: () => err(new ReadingUnavailableError('head moved — transient')),
       },
     };
 

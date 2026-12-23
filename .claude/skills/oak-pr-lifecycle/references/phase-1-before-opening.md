@@ -31,7 +31,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
    instead), and so does a Claude cloud push made under the fallback the
    owner's 2026-08-31 ruling now is
    (`.agent/claude-harness-integrations/cloud-environment.md`, which scopes it,
-   relies on CI as the gate and names the in-session validation it keeps). The identity route for a push is
+   relies on CI as the gate and names the in-session validation it keeps), and so
+   does a push of Markdown alone, by [its own route](#a-markdown-only-push). The identity route for a push is
    `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
    cloud profile first: a detected Work cloud session pushes as
    [`cloud-environment-routing.md`](../../../../.agent/skills/references/cloud-environment-routing.md#chatgpt-work-cloud-profile)
@@ -90,3 +91,52 @@ open together at the moment of ratification (`worktree-hygiene` §1 fires at the
 push that carries a commit, so a plan with no commit holds no draft and the two rules govern different moments).
 A draft that cannot move holds a slot and ages its base (the owner retired a waiting draft;
 from a handoff record).
+
+## A Markdown-only push
+
+The owner's standing ruling of 23 December 2026, in
+[`no-verify-requires-fresh-authorisation`](../../../../.agent/rules/no-verify-requires-fresh-authorisation.md),
+lets a push of Markdown alone skip the pre-push hook. Commit as usual, with the
+commit hooks on. Then run this block whole, as one command, at the root of the
+worktree and on the branch to push:
+
+```bash
+bash -c '
+set -euo pipefail
+branch="$(git branch --show-current)"
+git fetch origin
+head="$(git rev-parse HEAD)"
+tip="$(git ls-remote origin "refs/heads/${branch:?}")"
+base="${tip%%[[:space:]]*}"
+[ -n "$base" ] || base="$(git rev-parse --verify origin/HEAD)"
+
+files="$(mktemp)"
+git log -m --no-renames --name-only --format= "$head" --not "$base" origin/HEAD > "$files"
+[ -s "$files" ] || { echo "STOP: no file to push."; exit 1; }
+others="$(sed "/[.]md\$/d" "$files")"
+[ -z "$others" ] || { echo "$others"; echo "STOP: not Markdown. Push through the hooks."; exit 1; }
+modes="$(git log -m --no-renames --raw --format= "$head" --not "$base" origin/HEAD | sed -E "/^:[0-7]+ (100644|100755|000000) /d")"
+[ -z "$modes" ] || { echo "$modes"; echo "STOP: a symlink or a submodule. Push through the hooks."; exit 1; }
+
+refs="$(mktemp)"
+echo "refs/heads/$branch $head refs/heads/$branch ${base:?}" > "$refs"
+pnpm agent-tools:secret-scan --remote origin --refs-file "$refs"
+pnpm --silent agent-tools:review-cost gate --refs-file "$refs"
+
+[ "$(git rev-parse HEAD)" = "$head" ] || { echo "STOP: HEAD moved."; exit 1; }
+HUSKY=0 pnpm agent-tools merge-bot push --branch "$branch"
+'
+```
+
+If it stops, nothing was pushed: push through the hooks, or find out why. A merge
+of the default branch usually stops it, because the list holds the files the
+merge brings in. A symlink or a submodule is not Markdown, whatever its name.
+
+The scan and the review cost gate are here because GitHub repeats the first too
+late, after the commits have left, and the second not at all. On a Markdown-only
+pull request it also skips the code legs of `pnpm check` (build, type-check,
+lint, the other test suites, knip and depcruise), which do not judge Markdown;
+they run on the push to `main`.
+
+If the branch has no open pull request, open a draft at once: without one, no CI
+runs. Merge only when the pull request's required checks have ended green.

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { textHasher } from './content-fixture.js';
 import { graphqlPayload, HEAD, PR_URL, viewPayload } from './test-helpers/state-gh-payloads.js';
-import { readPrStateReading } from './state-gh.js';
+import { MergeabilityNotComputedError, readPrStateReading } from './state-gh.js';
 import type { GhCommandExecutor } from './gh.js';
 
 /**
@@ -497,31 +497,24 @@ describe('readPrStateReading', () => {
     expect(listCall).toContain('100');
   });
 
-  it('fails loud on mergeable UNKNOWN (never settles over uncomputed conflicts)', () => {
-    const unknownView = viewPayload(HEAD, {
-      mergeable: 'UNKNOWN',
-      mergeStateStatus: 'UNKNOWN',
-      statusCheckRollup: [],
-      reviewRequests: [],
-    });
-    const calls: string[][] = [];
-    expect(() =>
-      readPrStateReading({
-        target: { number: 461 },
-        ...ghSeam,
-        execFileSync: (_file, args) => {
-          calls.push([...args]);
-          if (args[0] === 'pr') {
-            return unknownView;
-          }
-          throw new Error('should not reach other legs');
-        },
-      }),
-    ).toThrow(/mergeability not yet computed/);
-    // No blind immediate retries: mergeability computes over seconds, so the
-    // boundary fails loud on the single read.
-    expect(calls.filter((args) => args[0] === 'pr')).toHaveLength(1);
-  });
+  it.each([
+    ['the first view', ['UNKNOWN', 'MERGEABLE']],
+    ['the confirming view', ['MERGEABLE', 'UNKNOWN']],
+  ])(
+    'fails as "not worked out yet" when %s has no mergeability (never settles over uncomputed conflicts)',
+    (_which, answers) => {
+      const views = answers.map((mergeable) => viewPayload(HEAD, { mergeable }));
+      const otherLegs = makeExecutor({}, []);
+      expect(() =>
+        readPrStateReading({
+          target: { number: 461 },
+          ...ghSeam,
+          execFileSync: (file, args, options) =>
+            args[0] === 'pr' ? (views.shift() ?? viewPayload()) : otherLegs(file, args, options),
+        }),
+      ).toThrow(MergeabilityNotComputedError);
+    },
+  );
 
   it('a MERGED PR with mergeable UNKNOWN composes terminal-ready — the refusal binds OPEN PRs only (r6 regression)', () => {
     // GitHub stops computing mergeability post-merge/close; refusing there

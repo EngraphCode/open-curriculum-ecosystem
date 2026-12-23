@@ -1,7 +1,7 @@
 /**
- * The process-level helpers of `claude-agent-ops`: running one pnpm gate in
- * a repository, and waiting between dashboard refreshes. Split from the bin
- * at the file limit.
+ * The process-level helper of `claude-agent-ops`: running one pnpm gate in a
+ * repository. It is apart from the bin so that a smoke test can start a gate
+ * without running the command line.
  *
  * @packageDocumentation
  */
@@ -14,8 +14,4 @@ import { sync as crossSpawnSync } from 'cross-spawn';
  */
 export function runPnpmGate(gate: string, root: string): boolean {
   return crossSpawnSync('pnpm', [gate], { cwd: root, stdio: 'ignore' }).status === 0;
-}
-/** A promise that settles after `milliseconds`. */
-export function waitMs(milliseconds: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }

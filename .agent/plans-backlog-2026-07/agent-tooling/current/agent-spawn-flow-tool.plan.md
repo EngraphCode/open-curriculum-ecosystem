@@ -63,9 +63,9 @@ tool both operate in its worktree natively; no agent hand-rolls `git worktree ad
 
 ### Phase 1 — `agent spawn` nucleation CLI (the core; friction-sliced, TDD per slice)
 
-Extend `agent-tools/src/bin/claude-agent-ops.ts` (today it only lists/removes — **worktree creation is
-absent**, verified first-hand: `core/agent-ops.ts` holds only `detectPhaseFromEvents`/`resolveDiffCwd`/
-`isValidAgentId`). Each slice describes a system state; test + code land atomically; use the git DI seam.
+Extend `agent-tools/src/bin/claude-agent-ops.ts` (today its only worktree command is `cleanup`,
+which lists and removes — **worktree creation is absent**). Each slice describes a system state;
+test + code land atomically; use the git DI seam.
 
 - **1A · create worktree + branch + identity** (cures F-87). `git worktree add <path> -b <branch>
   <base>`; fresh PDR-027 identity via `deriveCollaborationIdentity`; loud-fail if branch exists / base
@@ -178,7 +178,7 @@ The owner had to correct each of these. They are the real reason this was handed
 
 `deriveCollaborationIdentity()` (PDR-027 identity) · `resolveCoordinationHome()` (primary home per
 machine) · the claims + comms CLIs (`agent-tools/src/collaboration-state/*`) · `claude-agent-ops.ts`
-list/health/preflight + its `cleanup` (only manages `.claude/worktrees/agent-*`). The statusline already
+health/preflight + its `cleanup` (only manages `.claude/worktrees/agent-*`). The statusline already
 derives the binding from cwd — **no statusline code change is needed for the binding.**
 
 ## Verification

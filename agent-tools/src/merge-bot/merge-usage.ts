@@ -34,6 +34,13 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   naming the deadline) once the wall clock reaches five minutes before the
   minted token's own stated expiry — no merge call is ever fired in a round
   that could straddle it.
+  A pull request whose mergeability GitHub is still working out (UNKNOWN) is
+  waited for from the first poll; one that is never worked out is waited for
+  through the whole poll budget, and then the command exits 1. Any other
+  failed reading of the pull request, or of its base branch's rules, stops
+  the command at once (exit 1) until one poll has reached a verdict, and is
+  retried after that. A failed read of the repository's merge settings, or a
+  failed merge call, always stops it.
   Each poll line names the checks it read as not finished: reported checks
   still pending, or, on the bot's own PR once its verdict would otherwise
   merge, required contexts the tip has not reported. A refusal says the
@@ -41,11 +48,13 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   notReported list is empty wherever the rules were not read.
   The reviews are read from the pull request, and the command is told
   none: a review in progress is waited for (a running review check, a live
-  agent run, a round asked of a bot or a person), one review of any commit of the pull request must exist (a
-  skip notice is not a review), and every review thread must be resolved.
+  agent run, a round asked of a bot or a person), a review of any commit of
+  the pull request counts (a skip notice is not a review), and every review
+  thread must be resolved. Where none exists, see the reason for no review
+  below.
   A local review counts as one: a reviewer's report posted by the bot with
-  merge-bot pull-request local-review, unedited, not minimised, naming the
-  commit HEAD named where it was posted, ending with its one verdict line.
+  merge-bot pull-request local-review, unedited, not minimised, naming in
+  full the commit it is of, ending with its one verdict line.
   On a pull request the bot itself opened, the bot's comment is the
   review. Bound to the head (exactly, or by content), it settles a pull
   request no reviewer on GitHub is asked for or reviewing, once no review

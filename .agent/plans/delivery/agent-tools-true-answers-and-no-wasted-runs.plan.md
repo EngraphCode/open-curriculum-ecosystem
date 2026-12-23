@@ -50,8 +50,9 @@ because some rests on one note, and no cost in time was measured.
 
 - **Fault.** `parseCliArgs` in `claude-agent-ops-cli.ts` reads help only as the first word, so
   `claude-agent-ops cleanup --help` runs the clean-up. `printCleanup` in `claude-agent-ops.ts` then removes by
-  force every `agent-*` worktree that shows no uncommitted change. **Until this slice is on `main`, do not run
-  that command, with `--help` or without.**
+  force every `agent-*` worktree that shows no uncommitted change. **This slice is on `main`. A
+  checkout older than pull request 535 still has the old command: do not run it there, with `--help` or
+  without.**
 - **Evidence.** Read in the code. No loss is recorded, and no run was counted.
 - **Change.** `--help` or `-h` in any place prints help and does nothing else. `cleanup` lists what it would
   remove, and removes only with `--remove`. The owner was asked only that the clean-up no longer deletes when
@@ -84,7 +85,8 @@ because some rests on one note, and no cost in time was measured.
 - **Change.** "Not worked out yet" becomes a kind of its own, which the first poll waits for within the limit
   that exists. Any other first failure still stops at once.
 - **Files.** `pr-watch/state-gh.ts`, `merge-bot/merge.ts`, `merge-bot/merge-cli.ts`,
-  `merge-bot/merge-usage.ts`, and their tests.
+  `merge-bot/merge-usage.ts`, the new `merge-bot/merge-reading.ts` and `merge-bot/merge-retry.ts`, and their
+  tests.
 
 ### 4. A local review carries the commit that was read
 
@@ -128,11 +130,11 @@ because some rests on one note, and no cost in time was measured.
   `start-right-team-singleton-lane-remediation`, already asks for `comms migrate` to go. The owner decided
   knowing that use on his other computers could not be seen.
 - **Change.** Each command goes with its handler, its help, its tests and any code that only it uses.
-  `claude-agent-ops` keeps `health`, `preflight` and `cleanup`. With no action given it starts `status` today
-  (`parseCliArgs`), so it prints its help instead. A removed name is refused as any unknown one is.
+  `claude-agent-ops` keeps `health`, `preflight` and `cleanup`. With no action given it started `status`, and now
+  prints its help. A removed name is refused as any unknown one is.
 - **Look before cutting.** `preflight` shares the exclusion of `.claude/worktrees` with `diff` and
-  `commit-ready`, and the tests of the messages use some of the migration's helpers. What a kept command or test
-  still needs stays.
+  `commit-ready`. No kept command or test needs the migration's helpers. What a kept command or test still
+  needs stays.
 - **Files.** `claude-agent-ops.ts`, `claude-agent-ops-cli.ts` and what only they import;
   `collaboration-state/cli-specs.ts`, `cli-spec-help.ts`, `cli-comms-commands.ts`, `cli-io-production.ts`,
   `comms-migration.ts`, `comms-migration-records.ts` and `comms-use-cases.ts`, which exports one of the
@@ -141,10 +143,11 @@ because some rests on one note, and no cost in time was measured.
 
 ### Order
 
-Slice 6 waits for slice 1, because they change the same files. The others do not depend on each other. Slices
-2, 3 and 4 share `merge-bot` files and are done one at a time. Open pull request 532 changes
-`merge-bot/merge-report.ts` and a test of the merge: slice 3 starts from `main` after 532 is merged or closed.
-Pull requests 529 and 531 own the command guard, which no slice touches.
+Slices 1 and 6 are on `main`. They changed the same files, so 6 waited for 1. The others do not depend on each
+other and are built side by side, each in its own worktree. Slices 2, 3 and 4 all work in `merge-bot`, so each
+of its source files has one slice that changes it: slice 2 has `cli.ts`, apart from the lines that slice 4 no
+longer needs; slice 3 has the merge and its reading; slice 4 has the `pull-request` files. Where two slices
+change one shared text, the later to merge brings `main` in first. No slice touches the command guard.
 
 ## What this change makes untrue
 
@@ -190,12 +193,12 @@ reader to the first of them as work to do: `agent-experience-improvement.plan.md
 
 One pull request for each slice. The budget is PDR-132's default.
 
-- [ ] 1: the clean-up is safe to ask (code)
+- [x] 1: the clean-up is safe to ask (code)
 - [ ] 2: the short general help (code)
 - [ ] 3: the merge waits at its first look (code)
 - [ ] 4: the commit that was read (code and docs)
 - [ ] 5: exit codes and last words (code)
-- [ ] 6: the six removals (code and docs), after 1
+- [x] 6: the six removals (code and docs), after 1
 
 ## Out of scope
 

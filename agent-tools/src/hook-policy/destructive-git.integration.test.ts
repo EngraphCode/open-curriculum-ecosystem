@@ -106,7 +106,7 @@ describe('canonical policy: destructive git commands', () => {
     "git commit -F- <<'EOT'\ndocs: name git push origin :topic\nEOT",
     "git log --grep 'git clean -fd'",
     'git log -S push -- +notes.md',
-    "gh pr comment 1 --body 'use git branch -d, not git branch -D topic'",
+    'GH_TOKEN="$token" gh pr comment 1 --body "use git branch -d, not git branch -D topic"',
   ])('allows %s', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });

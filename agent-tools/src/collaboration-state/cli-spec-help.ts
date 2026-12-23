@@ -85,10 +85,6 @@ export const commsPeerLivenessHelp =
   'the identity column renders the visual-disambiguator token — display-only, ' +
   'never the --to-session-prefix value)';
 
-export const commsMigrateHelp =
-  'comms migrate --events-dir <dir> --lifecycle-dir <dir> ' +
-  '--messages-dir <dir> --comms-dir <dir>';
-
 export const commsValidateHelp = 'comms validate [--repo-root <path>]';
 
 export const commsInboxHelp =

@@ -14,7 +14,7 @@ import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 export type SegmentTest = (words: readonly ShellWord[]) => boolean;
 
 /** How deep a quoted script is re-read (`sh -c "bash -c '…'"`). */
-const MAX_NESTED_SCAN_DEPTH = 2;
+export const MAX_NESTED_SCAN_DEPTH = 2;
 
 /** The nested command texts one segment carries. */
 function nestedCommands(words: readonly ShellWord[]): readonly string[] {
