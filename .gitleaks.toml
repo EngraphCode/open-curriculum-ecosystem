@@ -4,10 +4,11 @@ minVersion = "8.30.0"
 [extend]
 useDefault = true
 
-# `.agent/reference/**` is third-party reference material. It can contain
-# example tokens/keys that look like secrets; we intentionally ignore it.
+# `.agent/reference/**` is reference material. It can contain example values
+# that the generic API-key rule takes for secrets; every other rule applies.
 [[allowlists]]
-description = "Ignore third-party reference docs (.agent/reference/**)"
+description = "Generic API-key matches in reference documents (.agent/reference/**)"
+targetRules = ["generic-api-key"]
 paths = ['''^\.agent/reference/''']
 
 # Clerk publishable keys (`pk_test_...`, `pk_live_...`) are designed to be
@@ -20,29 +21,39 @@ regexes = ['''pk_test_[A-Za-z0-9]+''', '''pk_live_[A-Za-z0-9]+''']
 
 # Test fixture API keys in unit/integration tests are not real secrets.
 # Pattern: 'oak-key-12345', 'elastic-key-12345', 'search-key-12345' etc.
+# The entry matches findings of the generic API-key rule; every other rule
+# applies, so a fixture that a vendor's rule would report is built at run time.
 [[allowlists]]
-description = "Test fixture keys in test files"
+description = "Generic API-key matches in test files (*.test.ts)"
+targetRules = ["generic-api-key"]
 paths = ['''\.test\.ts$''']
 
 # SonarCloud issue/hotspot keys (e.g. `AZ3PzDg2qR2lgcKGwtUx`) are public
 # identifiers used to reference Sonar findings via the Sonar MCP and REST
 # APIs. They appear in collaboration-state records and plan-body
 # documentation when describing Sonar interactions. They cannot
-# authenticate API calls or access private data.
+# authenticate API calls or access private data. The entry matches an issue
+# key as a whole word, in findings of the generic API-key rule: `AZ` and 18
+# characters are all of the value found, with at most the full stop that ends
+# its sentence.
 [[allowlists]]
 description = "SonarCloud issue/hotspot keys are public identifiers"
-regexTarget = "match"
-regexes = ['''AZ[0-9A-Za-z_-]{15,30}''']
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^AZ[0-9A-Za-z_-]{18}\.?$''']
 
 # Git commit SHAs explicitly prefixed with `SHA:` are audit references
 # in collaboration content (comms events, shared-comms-log, claim notes,
 # handoff records, napkin entries, plans, threads). The prefix is the
 # agent's discipline marker declaring intent; gitleaks honours it.
+# The entry matches the finding of the generic API-key rule that holds the
+# prefixed hash as a whole word, not its line.
 # See `.agent/rules/sha-prefix-in-collaboration-content.md`.
 [[allowlists]]
 description = "SHA-prefixed git commit hashes are audit references, not credentials"
-regexTarget = "line"
-regexes = ['''SHA: ?[0-9a-f]{7,40}\b''']
+targetRules = ["generic-api-key"]
+regexTarget = "match"
+regexes = ['''SHA: ?[0-9a-f]{7,40}(?:[^\w=-]|$)''']
 
 # Reproducible integration reports pin the inspected `oak-openapi` source with
 # a full Git commit SHA in YAML front matter. The `oak_openapi` key name makes
@@ -57,11 +68,12 @@ regexes = ['''^\s*oak_openapi: [0-9a-f]{40}$''']
 # Commit-specific allowlist for the 2026-05-23 owner-directed wide-sweep
 # commit. The wide-sweep landed pre-existing collaboration content that
 # pre-dates the SHA-prefix rule; this allowlist narrowly exempts that
-# single commit from the gitleaks scan so the push completes without a
+# single commit from the generic API-key rule so the push completes without a
 # history rewrite. Subsequent commits authored under the new rule use
 # the `SHA:` prefix and are honoured by the regex allowlist above.
 [[allowlists]]
 description = "Wide-sweep commit (SHA:1ea4e2e15e1abc4ac2790d3e01632e6622f8ed8a) pre-dates SHA-prefix rule"
+targetRules = ["generic-api-key"]
 commits = ["1ea4e2e15e1abc4ac2790d3e01632e6622f8ed8a"]
 
 # MCP-103 anchors publish SHA-256 audit digests by design. Keep the exception

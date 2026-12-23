@@ -49,8 +49,8 @@ SHA already visible in `git log`.
 
 The `SHA:` prefix is the agent's discipline marker declaring "this is
 an audit reference, not a credential." The gitleaks allowlist matches
-`SHA: <hex>` on the line and skips the finding. Bare-prefix patterns
-keep tripping — preserving the rule's reach for actual credentials.
+`SHA: <hex>` inside a finding and skips that finding alone. Bare-prefix
+patterns keep tripping — preserving the rule's reach for actual credentials.
 
 ## What to Write
 
@@ -76,9 +76,10 @@ this repo-wide line as its follow-on; landed 2026-09-21).
 
 The discipline is operationalised at gitleaks config:
 
-- `.gitleaks.toml` — `[[allowlists]]` with `regexTarget = "line"` +
-  regex `'''SHA: ?[0-9a-f]{7,40}\b'''`. Future revisions of this rule
-  should keep the canonical regex in sync with the toml entry.
+- `.gitleaks.toml` — `[[allowlists]]` with
+  `targetRules = ["generic-api-key"]`, `regexTarget = "match"` and the
+  regex `'''SHA: ?[0-9a-f]{7,40}(?:[^\w=-]|$)'''`. Future revisions of this
+  rule should keep the canonical regex in sync with the toml entry.
 
 There is no write-time hook for this rule — failure surfaces at
 `pnpm secrets:scan` and `.husky/pre-push`. Push is the enforcement
