@@ -215,7 +215,7 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `pull-request-work`    | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create (what `merge-bot pull-request open` mints) |
 | `pull-request-conversation` | `pull_requests: write` | comment, review reply, thread resolution, the ready mark, the close, a local review (what `merge-bot pull-request` mints for those verbs); a pull request's edit (`merge-bot gh -- pr edit`) |
 | `pull-request-read`    | `pull_requests: read`                                         | reading a pull request and its conversation (what `merge-bot gh -- pr view` mints) |
-| `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge` and `merge-bot gh -- pr create`                     |
+| `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge`, `merge-bot gh -- pr create` and `merge-bot gh -- pr ready`                     |
 | `code-scanning-alerts` | `security_events: read`                                       | reading code-scanning alerts                                                  |
 | `workflow-dispatch`    | `actions: write`                                              | dispatching a workflow; re-running a failed job                               |
 | `branch-retire`        | `contents: write`                                             | deleting a merged branch ref (what `merge-bot retire` mints itself)           |
@@ -693,7 +693,9 @@ begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
   else: `--jq` can read `gh`'s environment, which holds the token. `gh api` is
   not on the list for the same reason, and because it can make any write.
 - **The scope is fixed by the command.** There is no `--scope`; the help shows
-  the scope of each command.
+  the scope of each command. `pr ready` holds `contents: write` beside
+  `pull_requests: write`: GitHub's `markPullRequestReadyForReview` needs both,
+  except for the bot's own draft in a public repository.
 - **A view of a private repository names its fields**, as in
   `pr view <n> --json title,body,files`. The view's token reads pull requests
   alone, and there GitHub refuses it the commits and the state of the checks,

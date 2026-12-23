@@ -91,8 +91,14 @@ export const GH_COMMANDS = {
     required: ['--body-file'],
     ownCommand: `${PULL_REQUEST} comment`,
   },
+  /**
+   * GitHub documents no permission for `markPullRequestReadyForReview`. It
+   * refused `pull_requests: write` alone on the bot's own draft in a private
+   * repository (2026-12-23), and it is reported to refuse `contents: read`
+   * beside it and to accept `contents: write` (cli/cli#8910).
+   */
   'pr ready': {
-    scope: 'pull-request-conversation',
+    scope: 'pull-request-merge',
     numbered: true,
     options: {},
     required: [],

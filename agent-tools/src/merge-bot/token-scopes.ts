@@ -94,16 +94,18 @@ export const TOKEN_SCOPES = {
    * permission on the pull request they mutate. What `merge-bot pull-request`
    * mints for those verbs: a comment has no business holding contents and
    * workflows write for its one call. `open` stays on `pull-request-work`,
-   * since its branch read needs `contents`.
+   * since its branch read needs `contents`. The ready mark is here for the
+   * bot's own draft in a public repository; any other needs `contents: write`
+   * too, so `merge-bot gh` mints `pull-request-merge` for it.
    */
   'pull-request-conversation': {
     pull_requests: 'write',
   },
 
   /**
-   * The MERGE act alone: what the settlement-gated `merge-bot merge` command
-   * mints. As a rule a merge needs nothing wider, `workflows` included (PR #557,
-   * above), and `workflows: write` is the repository's highest-value write: it
+   * The MERGE act: what the settlement-gated `merge-bot merge` command mints,
+   * and `merge-bot gh` for a merge, a create and a ready mark. As a rule a
+   * merge needs nothing wider, `workflows` included (PR #557, above), and `workflows: write` is the repository's highest-value write: it
    * must not sit in process memory for a 50-minute poll budget that never uses
    * it (security D3, 2026-08-06). `pull-request-work` remains the scope for the
    * update-branch/push callers that genuinely need `workflows`.
