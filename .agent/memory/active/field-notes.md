@@ -2645,6 +2645,10 @@ Coordinator's account.
   folder in each brief.
 - **A first verdict on a design claimed more than its evidence, and redesigned before there was a
   way to judge a redesign.** An independent challenge caught both.
+- **A promise to place small findings had reached no page until the close**, when the promises were
+  read back from the transcript. They were a missing measurement, two tests of our own
+  configuration, and what a vendor's region limits do. Write a finding on its page when promising
+  to place it.
 
 ### What worked
 
@@ -2654,6 +2658,8 @@ Coordinator's account.
   version, had no test that noticed (527).
 - **The implementer landing 534 stopped at the sign-off rubric and asked**, with the claim written
   out ready for the owner.
+- **An implementer's report section "found and left" held the most important finding of the day.**
+  Read that section first.
 
 ### Skill use
 
