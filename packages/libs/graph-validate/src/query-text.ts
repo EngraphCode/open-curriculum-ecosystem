@@ -26,14 +26,9 @@ export interface QueryPart {
 /** What the address that stands for a value begins with. */
 export const PLACE = '<urn:value:';
 
-const ASIDES: readonly RegExp[] = [
-  /\s+/y,
-  /#[^\n\r]*/y,
-  /"""(?:(?!""")[^\\]|\\[^])*"""/y,
-  /'''(?:(?!''')[^\\]|\\[^])*'''/y,
-  /"(?:[^"\\\n\r]|\\[^])*"/y,
-  /'(?:[^'\\\n\r]|\\[^])*'/y,
-];
+const SPACE_OR_COMMENT = /\s+|#[^\n\r]*/y;
+/** What may open a text. Three marks are tried before one. */
+const QUOTES = ['"""', "'''", '"', "'"] as const;
 const BRACKETED = /<[^<>"{}|^`]*>/y;
 const WHOLE_ADDRESS = /^<([a-z][a-z0-9+.-]*):/i;
 const VARIABLE_OR_LANGUAGE = /[?$][\p{L}\p{N}\p{M}\p{Pc}\u00B7\u200C-\u200D]+|@[a-z0-9-]+/iuy;
@@ -44,6 +39,34 @@ const WORD =
 function matchAt(pattern: RegExp, query: string, at: number): string | undefined {
   pattern.lastIndex = at;
   return pattern.exec(query)?.[0];
+}
+
+/**
+ * Where the text that a quote opens ends, or `undefined` where nothing closes it.
+ * A backslash takes the next character with it, whatever that is. Only a text in
+ * three marks may hold a line break.
+ */
+function endOfText(quote: string, query: string, start: number): number | undefined {
+  let at = start + quote.length;
+  while (at < query.length && !query.startsWith(quote, at)) {
+    const character = query.charAt(at);
+    if (quote.length === 1 && /[\n\r]/.test(character)) {
+      return undefined;
+    }
+    at += character === '\\' ? 2 : 1;
+  }
+  return at < query.length ? at + quote.length : undefined;
+}
+
+/** The comment, the text or the white space that begins here, if one does. */
+function asideAt(query: string, at: number): string | undefined {
+  for (const quote of QUOTES) {
+    const end = query.startsWith(quote, at) ? endOfText(quote, query, at) : undefined;
+    if (end !== undefined) {
+      return query.slice(at, end);
+    }
+  }
+  return matchAt(SPACE_OR_COMMENT, query, at);
 }
 
 /** Whether a text holds white space or a control character, which no address does. */
@@ -81,11 +104,9 @@ function readBracket(query: string, at: number, prefixes: ReadonlySet<string>): 
 }
 
 function readPart(query: string, at: number, prefixes: ReadonlySet<string>): QueryPart {
-  for (const pattern of ASIDES) {
-    const text = matchAt(pattern, query, at);
-    if (text !== undefined) {
-      return { kind: 'aside', text };
-    }
+  const aside = asideAt(query, at);
+  if (aside !== undefined) {
+    return { kind: 'aside', text: aside };
   }
   if (query[at] === '<') {
     return readBracket(query, at, prefixes);
