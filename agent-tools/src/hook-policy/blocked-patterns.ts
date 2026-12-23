@@ -4,6 +4,7 @@ import { invocationTest } from './argument-matcher.js';
 import { someCommand, type SegmentTest } from './argv-nested.js';
 import { readCommand, tokenizeCommand, type CommandReading } from './command-reading.js';
 import { printsEnvFile } from './env-file-print.js';
+import { writesAsOwner } from './gh-owner-write.js';
 import {
   PRE_TOOL_USE_EVENT_NAME,
   type BlockedPatternEntry,
@@ -58,7 +59,8 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * `match: 'substring'`, by case-insensitive regex over the raw command for
  * entries with `match: 'regex'`, by the invocation's parsed options for
  * entries with `match: 'argv'`, or by whether the command would print an env
- * file for entries with `match: 'env-file-print'`.
+ * file (`match: 'env-file-print'`) or make a `gh` write that carries no token
+ * (`match: 'gh-owner-write'`).
  *
  * Token subsequence catches reordered Git arguments such as
  * `git push origin HEAD --force` for the policy pattern `git push --force`;
@@ -69,23 +71,29 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * matching inside `xorg -restart`). Each entry may be a bare pattern
  * string or an object carrying a doctrinal citation; the citation is surfaced
  * in the deny payload so the agent learns *why* the pattern is forbidden, not
- * only *that* it is.
+ * only *that* it is. `hasBot` says whether the clone has a bot identity.
  */
 export function findBlockedPattern(
   command: string,
   blockedPatterns: readonly RawBlockedPattern[],
+  hasBot: () => boolean = () => true,
 ): BlockedPatternEntry | null {
   const reading = readCommand(command);
 
   for (const blockedPattern of blockedPatterns) {
     const entry = normaliseEntry(blockedPattern);
 
-    if (entryMatchesCommand(entry, reading)) {
+    if (entryMatchesCommand(entry, reading) && appliesHere(entry, hasBot)) {
       return entry;
     }
   }
 
   return null;
+}
+
+/** A `gh` write has another route only where the clone has a bot; the disk is asked once such a write is found. */
+function appliesHere(entry: BlockedPatternEntry, hasBot: () => boolean): boolean {
+  return entry.match !== 'gh-owner-write' || hasBot();
 }
 
 /** Dispatch one entry to its match strategy. */
@@ -109,6 +117,8 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
       return carriesCommand(reading, invocationTest(entry.pattern));
     case 'env-file-print':
       return carriesCommand(reading, printsEnvFile);
+    case 'gh-owner-write':
+      return writesAsOwner(reading.commands());
     default:
       return matchesText(entry, reading);
   }
@@ -184,6 +194,10 @@ function buildBlockedPatternReason(entry: BlockedPatternEntry): string {
   }
   const reappraisal = entry.reappraisal ?? DEFAULT_BASH_REAPPRAISAL;
   const citation = entry.citation === undefined ? '' : ` Citation: ${entry.citation}.`;
+  if (entry.match === 'gh-owner-write') {
+    // The cure here is the other route the reappraisal names, so the warning off siblings below would mislead.
+    return `Blocked by repo hook policy: ${entry.concept}. ${reappraisal}${citation}`;
+  }
   const unread =
     entry.match === 'argv' || entry.match === 'invocation' ? UNREAD_INVOCATION_NOTE : '';
   return (

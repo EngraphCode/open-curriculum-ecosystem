@@ -52,7 +52,7 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   standard path; at each merge the next PR auto-retargets via
   cascading rebase, so its tip MOVES — full re-settle and recount
   before its grant, and prefer the local `gh stack rebase` under bot
-  identity over the server-side cascade (a server rebase rewrites
+  identity (the minted token on the command) over the server-side cascade (a server rebase rewrites
   committer identity). State reachability at the
   right rung: a package in a production dependency chain is a
   "production dependency"; PRODUCTION-REACHABLE additionally requires
