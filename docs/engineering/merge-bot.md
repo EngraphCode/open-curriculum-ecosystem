@@ -1,8 +1,8 @@
 # The merge bot — who needs one, and how to set one up
 
-This repo's merges are protected by a ruleset (required checks, review-thread
-resolution). The rest of the ruleset differs by repository. This command lists
-the rules in force on the default branch; it does not show who may bypass them:
+This repo's merges are protected by a ruleset. What it requires differs by
+repository and can change, so read it live. This command lists the rules in
+force on the default branch; it does not show who may bypass them:
 
 ```bash
 gh api repos/<owner>/<repo>/rules/branches/main
@@ -14,12 +14,18 @@ the ban on `--admin`). Whether GitHub's rules physically bind you depends on
 your credential:
 
 - **Most contributors are not bypass-capable.** Your plain `gh pr merge` and
-  the GitHub UI merge button are already blocked by red required checks and
-  open threads. **You do not need a merge bot.** Merge normally; arming auto-merge
-  at a settled review (`gh pr merge <n> --auto --merge`) is always allowed
-  and recommended.
-- **Bypass-capable credentials (org admins, and any actor on the ruleset's
-  bypass list) silently skip required checks on DIRECT merges** — no flag,
+  the GitHub UI merge button are already blocked by whatever the ruleset
+  requires, such as a green required check. **You do not need a merge bot.**
+  Merge normally; arming auto-merge at a settled review
+  (`gh pr merge <n> --auto --merge`) is always allowed and recommended.
+  **Open review threads block you only where the ruleset requires them
+  resolved** (`required_review_thread_resolution` is `true` in the output of
+  the command above). Where it does not, open threads stop neither a plain
+  merge, nor the button, nor an armed auto-merge. There, merge with
+  `merge-bot merge` (next section), which refuses open threads itself; with no
+  bot set up, resolve every thread before you merge or arm.
+- **Bypass-capable credentials (any actor on the ruleset's bypass list, which
+  can include admins) silently skip required checks on DIRECT merges** — no flag,
   no warning (a plain merge once landed behind a red Sonar gate this way).
   For these credentials the Practice's standing rules are: `--admin` is always banned;
   direct `--merge` is banned; land work by **arming auto-merge at a settled
@@ -34,11 +40,11 @@ A GitHub App (this clone's is named in its per-checkout `.github/merge-bot.json`
 created from [`.github/merge-bot.json.example`](../../.github/merge-bot.json.example))
 is installed on the repository and is **deliberately absent from the bypass
 list of the ruleset that holds the required checks** — GitHub itself stops its
-token at any unmet requirement there: the required checks, the review threads
-and, where the ruleset has them, code scanning, code quality, a Copilot review
-rule and the rule that a branch is up to date with the default branch. Where
-the ruleset has a **code-owner review gate** and the bot's bypass of it, that is
-the bot's ONE bypass: an approving review is not required for a bot merge, while
+token at any unmet requirement there: the required checks and, where the
+ruleset has them, resolved review threads, code scanning, code quality, a
+Copilot review rule and the rule that a branch is up to date with the default
+branch. Where the ruleset has a **code-owner review gate** and the bot's bypass
+of it, that is the bot's ONE bypass: an approving review is not required for a bot merge, while
 every other rule GitHub enforces still binds. (The owner ruled so on 2026-07-21
 for a repository with that gate, and it was verified there against the rulesets
 API on 2026-07-31.)
@@ -168,10 +174,11 @@ local reviews the bot posted among them:
   the pull request has not been reviewed. A review can still arrive between
   the reading and the merge call, as on every merge by the command: the
   call is pinned to the commit, not to the reviews.
-- **Every review is dealt with.** Every review thread is resolved, which
-  GitHub's ruleset requires and the command checks too (`THREADS-OPEN`). The
-  Practice has the merging seat read and disposition a review body's
-  findings before it calls the command.
+- **Every review is dealt with.** Every review thread is resolved. The
+  command refuses open threads (`THREADS-OPEN`) by its own rule, whether or not
+  GitHub's ruleset requires them resolved. The Practice has the
+  merging seat read and disposition a review body's findings before it calls
+  the command.
 
 A reviewer's result has two transports and the tool reads both: the review
 object, and a completion comment on the conversation naming the commit
@@ -371,8 +378,8 @@ Whether re-runs should be a routine bot act travels with the MCP-391 scope split
 ## Setting up a bot (requires org-admin rights)
 
 Creating and installing a GitHub App on an organisation repository requires
-admin rights on the org — which is exactly why the bot is only _required_
-for admin credentials, and optional for everyone else.
+admin rights on the organisation, so an organisation admin sets the bot up.
+Who needs the bot is said at the top of this page.
 
 1. `https://github.com/organizations/<org>/settings/apps/new` — name it,
    untick **Webhook → Active**.
@@ -551,8 +558,8 @@ it is the repository the push goes to, over `https` or ssh (an origin read
 over plain `http` is not trusted). That read is a snapshot a fetch
 does not move, so after the repository's default branch changes, run
 `git remote set-head origin --auto`. Where the configured repository's
-ruleset on the default branch binds the bot, as this repository's does,
-GitHub refuses a direct push either way. An unreadable default branch,
+ruleset on the default branch binds the bot, GitHub refuses a
+direct push either way. An unreadable default branch,
 or an `origin` that is not that one repository, fails the push (exit 1)
 rather than guessing. So does a checkout that changes branch while the
 target is settled: with no `--branch`, the branch and the commit are one
