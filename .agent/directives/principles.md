@@ -95,6 +95,12 @@ but bring real critical thinking to the question each time.
   what it cannot see, never that all is well; a computed pass or fail is a measurement, good for
   exactly what was checked. An agent judges from that list, and never makes the list or the sum
   by eye.
+- **A signal is not the fact it stands for** — A tool's verdict, a reviewer's finding, a single
+  instance, a name, a count passed on by someone else and a sign that a process is running each
+  stand for a fact, and each can be wrong about it. Before acting on a signal, or writing it into
+  a durable record, read the fact itself where it can be read. Where it cannot, say what the signal
+  stands for, what it is compared with and what would show it wrong. The instances are in the
+  pattern `signal-read-as-fact`.
 - **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
   hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
   read, enumerate, compare or check item by item, the steps a program can decide go to a script,

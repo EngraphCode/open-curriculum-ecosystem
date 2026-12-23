@@ -145,8 +145,6 @@ repository's default branch and each scheduled run of them reads skipped (read 2
 - **F-189**, the ecosystem-wide gate-script names (the seat's verdict is in the F-189 entry).
 - **F-181** (the relative statusline log path) and the stray `.logs/statusline.log` in
   `visitors/pedagogy-library` (untouched).
-- **The slow-lane row** for "A signal is not the fact it stands for" (review 2026-12-15), in
-  `pending-graduations.md`.
 - **The directives-tier placement** (from Efreet guards Patina's review, 2026-09-10): whether
   `cloud-environment-routing` and `editorial-tone` move to the rules tier under situational
   triggers; whether `validation-strategy` is a stub, a directive, or a decision record; and the
