@@ -430,12 +430,12 @@ if [ -z "$COORD_HOME" ] || { [ ! -d "$COORD_HOME/.git" ] && [ ! -f "$COORD_HOME/
 fi
 COMMS_DIR="$COORD_HOME/.agent/state/collaboration/comms"
 PREV=$(mktemp); CUR=$(mktemp); RAW=$(mktemp); ERR=$(mktemp)
-extract() { grep '^retired' | sed -E 's/^retired[[:space:]]+[0-9.]+m ago[[:space:]]+(.*)[[:space:]]+last_heartbeat=.*/\1/'; }
-# Fails when the command fails, so that a dead read is never taken for a quiet one.
+extract() { sed -nE '/^retired/{s/^retired[[:space:]]+[0-9.]+m ago[[:space:]]+(.*)[[:space:]]+last_heartbeat=.*/\1/;p;}' "$1"; }
+# Fails when any step fails (no pipe, which would hide it), so that a dead read is never taken for a quiet one.
 read_retired() {
   pnpm agent-tools:collaboration-state -- comms peer-liveness \
     --comms-dir "$COMMS_DIR" > "$RAW" 2> "$ERR" || return 1
-  extract < "$RAW" | sort > "$1"
+  extract "$RAW" > "$1" && sort -o "$1" "$1"
 }
 if ! read_retired "$PREV"; then
   echo "STOP: first poll failed — peer-liveness is not armed: $(cat "$ERR" "$RAW")" >&2

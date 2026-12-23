@@ -160,9 +160,8 @@ same kind of defect as omitting the gateway review.
 
 Owner-directed 2026-05-22; worked-instance evidence Shaded Whispering
 Dusk Lane A Cycle 6 (broadcast 2026-05-22T12:40:27Z — pre-execution
-reviewer dispatched as plan-mandated gateway, reviewer called FIX vs
-FALSE_POSITIVE per S7787 site with rationale before any implementer
-fan-out ran).
+reviewer dispatched as plan-mandated gateway, reviewer gave a verdict and
+its rationale per S7787 site before any implementer fan-out ran).
 
 **Two-dispatch-shape amendment (2026-05-22, Mistbound Slipping Night)**:
 graduated from `.agent/memory/operational/pending-graduations.md`

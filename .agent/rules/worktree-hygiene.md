@@ -166,7 +166,8 @@ verify `git branch --show-current` before **each** commit — a peer can move th
 under you mid-session. When commits do land on the wrong branch, first keep both tips
 (`git branch keep-<date>-<name> <tip>` for each), then read `git log <intended>..<tip>` and
 `git log <tip>..<intended>`. If the second is empty, `git fetch . <tip>:<intended>` moves
-the intended branch, and refuses anything but a fast-forward. If it is not, cherry-pick your
+the intended branch, and refuses anything but a fast-forward; where that branch is checked out in
+a worktree, run `git merge --ff-only <tip>` there instead. If it is not empty, cherry-pick your
 commits onto the intended branch in that branch's own worktree. The other branch stays as it
 is until its owner agrees to move it. No `git branch -f`, no reset, no rebase, no force-push.
 
