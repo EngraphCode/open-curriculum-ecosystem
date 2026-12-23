@@ -34,6 +34,7 @@ const REFUSED = [
   'git restore --staged a.txt',
   'cat .env',
   'grep KEY .env.local',
+  'rm -rf x',
 ];
 
 const REFUSED_BY_WORDS = [
@@ -253,6 +254,15 @@ describe('canonical policy: a restore', () => {
   ])('allows %s', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });
+});
+
+describe('canonical policy: a forced recursive removal', () => {
+  it.each(['rm -r a && tail -f log', "git commit -F- <<'EOF'\ndocs: why rm -rf is refused\nEOF"])(
+    'allows %s',
+    async (command) => {
+      expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+    },
+  );
 });
 
 describe('canonical policy: an env file', () => {
