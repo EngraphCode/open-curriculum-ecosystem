@@ -6,9 +6,10 @@
  * The unit tests import from `src`, so an entry that the build leaves out of
  * `dist`, or that plain `node` cannot link, passes them all and fails only at
  * its first consumer. `published` has a key for each entry, and an entry of
- * `exports` that it lacks fails the test by name.
+ * `exports` that it lacks, or whose file was not built, fails the test by name.
  */
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 
 import { createDataset as createDatasetFromRoot } from '@oaknational/graph-core';
 import { canonicalize } from '@oaknational/graph-core/canon';
@@ -33,7 +34,11 @@ const published = {
 };
 
 const missing: string[] = [];
+const unbuilt: string[] = [];
 for (const entry in manifest.exports) {
+  if (!existsSync(new URL(import.meta.resolve(`${manifest.name}${entry.slice(1)}`)))) {
+    unbuilt.push(entry);
+  }
   if (!Object.hasOwn(published, entry)) {
     missing.push(entry);
   }
@@ -44,7 +49,7 @@ for (const entry in published) {
     extra.push(entry);
   }
 }
-assert.deepEqual({ missing, extra }, { missing: [], extra: [] });
+assert.deepEqual({ missing, extra, unbuilt }, { missing: [], extra: [], unbuilt: [] });
 
 const expanded = await published['./jsonld']().expand({
   '@id': 'urn:a',
