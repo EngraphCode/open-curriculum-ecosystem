@@ -155,9 +155,11 @@ export const OAK_LESSONS_MAPPING = {
       },
       lesson_content_semantic: {
         type: 'semantic_text',
+        inference_id: '.elser-2-elastic',
       },
       lesson_structure_semantic: {
         type: 'semantic_text',
+        inference_id: '.elser-2-elastic',
       },
       lesson_url: {
         type: 'keyword',

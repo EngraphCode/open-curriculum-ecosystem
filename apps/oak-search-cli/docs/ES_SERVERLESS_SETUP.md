@@ -80,13 +80,20 @@ Read [Before you run a command that writes](../README.md#before-you-run-a-comman
 pnpm es:setup
 ```
 
-This will create:
+This creates each of these indexes that does not exist yet, and leaves existing ones as they are:
 
 - `oak_lessons` - Lesson documents with embeddings
 - `oak_units` - Unit documents
 - `oak_unit_rollup` - Aggregated unit data
 - `oak_sequences` - Sequence documents
-- Synonym sets for curriculum terminology
+- `oak_sequence_facets` - Sequence facet data
+- `oak_threads` - Thread documents
+- `oak_meta` - Index version record, shared by both targets
+
+With `SEARCH_INDEX_TARGET=sandbox`, every name except `oak_meta` ends in `_sandbox`.
+
+It also replaces the `oak-syns` synonym set, which both targets use. On a project that already
+serves search, this changes live search at once.
 
 ## Troubleshooting
 

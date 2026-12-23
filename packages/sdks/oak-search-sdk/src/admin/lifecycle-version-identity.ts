@@ -2,9 +2,13 @@
  * Pure version-identity functions for the blue/green lifecycle (ADR-130).
  *
  * Leaf module with no lifecycle imports — provides version extraction,
- * orphan identification, and the `OrphanedVersion` type. Both cleanup
- * and orphan-detection modules import from here.
+ * the check that text is one exact version, orphan identification, and the
+ * `OrphanedVersion` type.
  */
+
+import type { Result } from '@oaknational/result';
+import { ok, err } from '@oaknational/result';
+import type { AdminError } from '../types/admin-types.js';
 
 /** A version that is not pointed to by any alias or by the metadata previous_version. */
 export interface OrphanedVersion {
@@ -25,6 +29,30 @@ export interface OrphanedVersion {
 export function extractVersionFromIndexName(indexName: string): string | null {
   const match = /_(v\d{4}-\d{2}-\d{2}-\d{6})$/.exec(indexName);
   return match?.[1] ?? null;
+}
+
+/**
+ * Require text to be one exact version name, as the lifecycle generates it.
+ *
+ * Elasticsearch reads an index name as an expression, so a wildcard, a comma
+ * list or a `sandbox_` prefix in place of a version reaches indexes that a
+ * comparison with the live version does not see. An operation that takes a
+ * version from its caller checks it here before it reads or changes anything.
+ *
+ * @param version - Text given as a version
+ * @returns `ok` for one exact version, or a `validation_error`
+ */
+export function requireExactVersion(version: string): Result<void, AdminError> {
+  if (extractVersionFromIndexName(`_${version}`) === version) {
+    return ok(undefined);
+  }
+  return err({
+    type: 'validation_error',
+    message:
+      `${JSON.stringify(version)} is not an exact version name. Give one full version, ` +
+      `vYYYY-MM-DD-HHmmss (for example v2026-03-07-143022), with no wildcard, list or prefix. ` +
+      `Nothing was changed.`,
+  });
 }
 
 /**

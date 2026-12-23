@@ -168,9 +168,10 @@ pnpm es:setup   # Creates indexes and deploys oak-syns synonym set
 #### Domain 3 — Phrase Detection and Boosting (search quality)
 
 `buildPhraseVocabulary()` extracts all multi-word terms (containing spaces)
-into a `Set<string>`. Critical because ES synonym filters apply after
-tokenisation — multi-word synonyms like "straight line" → "linear" cannot
-expand via the synonym filter. ~40% of current synonyms are multi-word.
+into a `Set<string>`. It serves ranking: the `synonym_graph` filter already
+expands multi-word synonyms, and phrase detection adds a boost for documents
+that contain the phrase or a synonym of it (ADR-084). More than a third of
+current synonyms are multi-word.
 
 Consumer chain: `synonyms/index.ts` → `synonym-export.ts` →
 `@oaknational/sdk-codegen/synonyms` → search SDK `detect-curriculum-phrases.ts`

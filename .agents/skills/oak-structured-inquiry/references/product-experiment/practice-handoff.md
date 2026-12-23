@@ -29,7 +29,7 @@ scope: products, surfaces, populations, periods, and platforms to which it may t
 scale_context: assignment, exposure, measurement, inference, rollout, and outcome scales
 confidence: low | medium | high
 urgency: immediate | next-consolidation | portfolio-review
-proposed_destination: active-field-notes | operational | distilled-candidate | pattern-candidate | skill-eval
+proposed_destination: active-field-notes | operational | distilled-candidate | lesson-candidate | skill-eval
 proposed_change: optional and never automatic
 revisit_when: evidence or date that should reopen the lesson
 ```
@@ -41,7 +41,7 @@ In an Oak-style Practice, propose routing to:
 - `.agent/memory/active/field-notes.md` for fresh learning;
 - `.agent/memory/operational/` for an active rollout, incident, or monitoring obligation;
 - `.agent/memory/active/distilled.md` only after consolidation;
-- `.agent/memory/active/patterns/` for grounded recurring cases;
+- the skill, role template, check or code that is open when it matters, for grounded recurring cases;
 - the skill's own or cross-stage evals for invocation, composition, and behaviour regressions.
 
 Do not write memory without host authorisation. Do not patch a canonical skill from one experiment. Consolidate across evidence, propose a versioned change, compare with a baseline, run regressions, obtain review, and test whether later product outcomes improve.

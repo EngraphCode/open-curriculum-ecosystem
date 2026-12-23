@@ -51,7 +51,7 @@ the next "since last marker" pass starts. The report records:
 - `Routing decisions` — destination and status for each finding.
 
     Findings then route through the ordinary destinations: `distilled.md`, the
-    pending-graduations register, host pattern instances, ADRs, PDRs (including
+    pending-graduations register, role templates, checks, code, ADRs, PDRs (including
     `pdr_kind: pattern` for ecosystem-agnostic abstractions), rules, skills,
     or permanent docs. Source archived field notes are evidence; do not rewrite
     them.

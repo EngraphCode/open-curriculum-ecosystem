@@ -5309,7 +5309,7 @@ consolidating seat has not reproduced any of them.
   compaction summary.
 - **Expected**: an observer that never decides adds nothing to what the summary is told.
 - **Candidate cure**: print nothing on standard output, exit 0, log failures, and correct
-  `.agent/hooks/README.md` §PreCompact observer and ADR-167, which describe the present answer.
+  `.agent/hooks/README.md` §PreCompact observer and ADR-167.
 - **Target surface**: the PreCompact observer, `.agent/hooks/README.md`, ADR-167.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-23 by the candidate cure; `answers.ts` is gone.
 - **Owner direction status**: unsolicited.

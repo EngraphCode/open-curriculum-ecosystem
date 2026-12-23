@@ -7,16 +7,15 @@ import {
   inMemoryFileSystem,
   type InMemoryFileSystem,
 } from '../../core/test-helpers/in-memory-owner-only-append-fs.js';
-import { failOpenAnswer, probeAnswer } from './answers.js';
 import { buildPreCompactObservation, type PreCompactRawMeasurements } from './observation.js';
-import { observePreCompact, type PreCompactObserveInput } from './observe.js';
+import { observePreCompact, reportThrown, type PreCompactObserveInput } from './observe.js';
 import type { StdinRead } from './payload.js';
 import type { SiblingEntry } from './siblings.js';
 
 /**
  * The PreCompact observer's orchestration, proven against the in-memory file
- * system from `core/test-helpers/`: each test reads the answer and the
- * world's resulting entries, never the calls the fake received (ADR-078).
+ * system from `core/test-helpers/`: each test reads the failure left
+ * unlogged, if any, and the world's resulting entries, never the calls the fake received (ADR-078).
  * The fake keys its entries by POSIX path on every platform. The no-uid case
  * passes measurements that throw, so taking one would end the call in a throw
  * rather than the refusal.
@@ -103,12 +102,12 @@ function symlinkTo(target: string): FakeEntry {
 const WRAPPER_LOGGED = { [HOOK_ERRORS]: file(0o644, 'a wrapper entry\n') };
 
 describe('observePreCompact: recording the observation', () => {
-  it('in a fresh project, writes one line at 0o600 in a directory made at 0o700, and answers with its marker', () => {
+  it('in a fresh project, writes one line at 0o600 in a directory made at 0o700, and leaves no failure to report', () => {
     const world = inMemoryFileSystem();
 
-    const answer = observePreCompact(INPUT, world.fs);
+    const unlogged = observePreCompact(INPUT, world.fs);
 
-    expect(answer).toBe(probeAnswer(buildPreCompactObservation(MEASURED).marker));
+    expect(unlogged).toBeUndefined();
     expect(world.entries.get(OBSERVATIONS)).toEqual(file(0o600, recordLine(MEASURED)));
     expect(world.entries.get(LOG_DIRECTORY)).toEqual(directory(0o700));
     expect(world.entries.has(HOOK_ERRORS)).toBe(false);
@@ -187,27 +186,27 @@ describe('observePreCompact: without an absolute project directory', () => {
       environment: { CLAUDE_PROJECT_DIR: 'work/project' },
       reason: 'CLAUDE_PROJECT_DIR is not an absolute path',
     },
-  ])('answers fail-open and writes nothing when it is $label', ({ environment, reason }) => {
+  ])('returns the reason and writes nothing when it is $label', ({ environment, reason }) => {
     const world = inMemoryFileSystem(WRAPPER_LOGGED);
 
-    const answer = observePreCompact({ ...INPUT, environment }, world.fs);
+    const unlogged = observePreCompact({ ...INPUT, environment }, world.fs);
 
-    expect(answer).toBe(failOpenAnswer(reason));
+    expect(unlogged).toBe(reason);
     expect(world.entries).toEqual(inMemoryFileSystem(WRAPPER_LOGGED).entries);
   });
 });
 
 describe('observePreCompact: when the observation log cannot be written', () => {
-  it('names the refused step and code, leaves the symlink target as it was, and appends the refusal after the wrapper entries, at 0o600', () => {
+  it('leaves the symlink target as it was, and logs the refused step and code after the wrapper entries, at 0o600', () => {
     const world = inMemoryFileSystem({
       ...WRAPPER_LOGGED,
       [OBSERVATIONS]: symlinkTo(THEIRS),
       [THEIRS]: file(0o644, 'theirs\n'),
     });
 
-    const answer = observePreCompact(INPUT, world.fs);
+    const unlogged = observePreCompact(INPUT, world.fs);
 
-    expect(answer).toBe(failOpenAnswer('observation log append failed at open: ELOOP'));
+    expect(unlogged).toBeUndefined();
     expect(world.entries.get(THEIRS)).toEqual(file(0o644, 'theirs\n'));
     expect(world.entries.get(HOOK_ERRORS)).toEqual(
       file(
@@ -217,7 +216,7 @@ describe('observePreCompact: when the observation log cannot be written', () => 
     );
   });
 
-  it('answers with both failures when hook-errors.log is a symlink too', () => {
+  it('returns both failures when hook-errors.log is a symlink too', () => {
     const world = inMemoryFileSystem({
       [OBSERVATIONS]: symlinkTo(THEIRS),
       [THEIRS]: file(0o644, 'theirs\n'),
@@ -225,13 +224,11 @@ describe('observePreCompact: when the observation log cannot be written', () => 
       [THEIRS_TOO]: file(0o644, 'theirs too\n'),
     });
 
-    const answer = observePreCompact(INPUT, world.fs);
+    const unlogged = observePreCompact(INPUT, world.fs);
 
-    expect(answer).toBe(
-      failOpenAnswer(
-        'observation log append failed at open: ELOOP; ' +
-          'hook-errors log append failed at open: ELOOP',
-      ),
+    expect(unlogged).toBe(
+      'observation log append failed at open: ELOOP; ' +
+        'hook-errors log append failed at open: ELOOP',
     );
     expect(world.entries.get(THEIRS)).toEqual(file(0o644, 'theirs\n'));
     expect(world.entries.get(THEIRS_TOO)).toEqual(file(0o644, 'theirs too\n'));
@@ -251,12 +248,42 @@ describe('observePreCompact: when the observation log cannot be written', () => 
       },
     };
 
-    const answer = observePreCompact(
+    const unlogged = observePreCompact(
       { ...INPUT, ...measuringThrows },
       { ...world.fs, uid: undefined },
     );
 
-    expect(answer).toBe(failOpenAnswer('observation log append failed at uid: NO_POSIX_OWNERSHIP'));
+    expect(unlogged).toBe('observation log append failed at uid: NO_POSIX_OWNERSHIP');
+    expect(world.entries).toEqual(inMemoryFileSystem(WRAPPER_LOGGED).entries);
+  });
+});
+
+describe('reportThrown', () => {
+  /** An error whose message quotes a path, as a `node:fs` error's does. */
+  const THROWN = Object.assign(new Error(`ENOENT: no such file, uv_cwd '${THEIRS}'`), {
+    code: 'ENOENT',
+  });
+
+  it('logs the code and never the message, after the wrapper entries', () => {
+    const world = inMemoryFileSystem(WRAPPER_LOGGED);
+
+    const unlogged = reportThrown(THROWN, INPUT, world.fs);
+
+    expect(unlogged).toBeUndefined();
+    expect(world.entries.get(HOOK_ERRORS)).toEqual(
+      file(
+        0o600,
+        `a wrapper entry\n[${TIME}] pre-compact-observe fail-open\n  step: thrown\n  code: ENOENT\n\n`,
+      ),
+    );
+  });
+
+  it('returns the failure, and writes nothing, without a project directory', () => {
+    const world = inMemoryFileSystem(WRAPPER_LOGGED);
+
+    const unlogged = reportThrown(THROWN, { time: TIME, environment: {} }, world.fs);
+
+    expect(unlogged).toBe('observer threw: ENOENT; CLAUDE_PROJECT_DIR is unset');
     expect(world.entries).toEqual(inMemoryFileSystem(WRAPPER_LOGGED).entries);
   });
 });
