@@ -829,7 +829,7 @@ shared worktree changes hands,
     handover with their owner, and a red one blocks the close: a handoff
     never reads green over a suite that has not finished. A session that
     landed no commit has nothing to gate.
-    The outcome routes one of three ways:
+    The outcome routes one of these ways:
 
     - **Green** — handoff may complete. Record the green run in the landed
       outcome or as a no-landing-session closeout artefact.
@@ -838,6 +838,9 @@ shared worktree changes hands,
       complete, naming each pending check and its owner, and records the
       outcome as pending, never green. The owner reads the checks when they
       finish and routes a red one to its lane.
+    - **Landed but not pushed** — not Green: the full gate has not run on the
+      commit. Push it before the close, or name it in the handover as
+      ungated.
     - **Red on this session's work** — fix before declaring complete. The
       `local-broken-code-never-leaves` (`.agent/rules/local-broken-code-never-leaves.md`)
       rule applies; the

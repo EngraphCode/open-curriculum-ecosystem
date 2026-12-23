@@ -141,6 +141,7 @@ check, unless it is one of the checks that run only on GitHub:
 - SonarCloud's analysis
 - CodeQL's code scanning
 - `dependency-review`, which reads the dependencies a pull request changes
+- Vercel's deployment status, which says that the preview has built and deployed
 - `preview-serves`, which probes a preview deployment once it is up
 - the advisory `schema-drift` report
 
