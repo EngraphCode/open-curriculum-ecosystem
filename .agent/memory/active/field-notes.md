@@ -1605,7 +1605,8 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
   only ones to contradict the frame.
 - **Review-cost reading for pull request 1234** (the Coordinator's survey since 2026-12-12): open,
   rounds 1, settlement cost 0, budget 40 with 2 pushes, within; the survey priced head 294da2d61
-  while the branch head was d5ea6200a.
+  while the branch head was d5ea6200a (both commits are in EngraphCode pull request 442:
+  `git fetch origin refs/pull/442/head`).
 - **Skill use, the Coordinator's session 28a23a**: 30 skills, 16 with a line in scope; asks:
   checkpoint 4, concept-exploration 3, cricket 1, metacognition 7, plan 2, reason 8, start-right 1,
   structured-inquiry 2. The seat's judgement: metacognition and reason were asked for by the owner
@@ -2197,8 +2198,8 @@ one-turn agents. Each entry is one instance unless it says otherwise.
 ## 2026-12-21 — what a planner learned framing how knowledge reaches its home
 
 From a planner sub-agent that framed how knowledge reaches its home (pull request 477, closed
-unmerged on 2026-12-21 and reopened on 2026-12-22; GitHub holds its present state; its branch
-`docs/knowledge-reaches-its-home-plan` keeps the inquiry). One instance.
+unmerged on 2026-12-21 and reopened on 2026-12-22; GitHub holds its present state; the inquiry is
+at commit `ac3e3db2d`: `git fetch origin refs/pull/477/head`, from EngraphCode). One instance.
 
 ### Surprise: a lesson's kind does not say where it goes
 

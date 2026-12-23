@@ -17,7 +17,7 @@ impact_areas:
 tickets:
   - MCP-661
 depends_on: []
-last_updated: 2026-10-10
+last_updated: 2026-12-23
 ---
 
 # Publish the toolkit from this repository at one version
@@ -91,10 +91,14 @@ Use the explicitly authorised scope and repository release version.
   publish: the release job already grants `id-token: write` for Turbo OIDC; bind the actual npm trusted-publisher/provenance path before publishing, and AC1 checks the attestation on the registry.
   Nothing publishes live until the installability smoke below is green for
   every package in the set.
-- **Installability.** The packed-form smoke the curriculum SDK already runs
-  generalises to every publishable package and installs under a real pnpm
-  store layout, not only from a tarball: module-load path arithmetic that
-  reaches the monorepo root passes a tarball check and fails an install.
+- **Installability.** One packed-form smoke is to cover every publishable
+  package, installed under a real pnpm store layout, not only from a tarball:
+  module-load path arithmetic that reaches the monorepo root passes a tarball
+  check and fails an install. No such smoke was on `main` on 2026-12-23. One to
+  adapt is `packages/core/workspace-config/src/packed-smoke.ts` in EngraphCode
+  pull request 442, commit `d5ea6200a` (`git fetch origin refs/pull/442/head`);
+  as written it throws on a wildcard `exports` key, which the curriculum SDK
+  has, needs a root entry, and type-checks no consumer.
 - **Consumers and the release-age floor.** A consumer keeps its
   minimum-release-age floor in force for the authorised scope — a
   compromised first-party publish is exactly what the floor's detection
@@ -128,7 +132,7 @@ Use the explicitly authorised scope and repository release version.
 ## Todos
 
 1. **P1** The validated-tip assertion on the release job. Proof: AC2.
-2. **P2** The packed-form smoke generalised to every publishable package
+2. **P2** One packed-form smoke covering every publishable package
    under a pnpm store layout, run in CI on every change; green is the
    precondition of any live publish, because consumers may already hold a published version and the supported correction is a new release. Proof: AC3.
 3. **P3** The stamping step, topological publish with provenance,
