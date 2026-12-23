@@ -144,7 +144,8 @@ Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
 | `docs/architecture/architectural-decisions/078-dependency-injection-for-testability.md` | DI expectations for sinks, adapters, and init helpers |
 | `docs/architecture/architectural-decisions/128-stdio-workspace-retirement-and-http-transport-consolidation.md` | Runtime scope boundary |
 | `docs/architecture/architectural-decisions/143-coherent-structured-fan-out-for-observability.md` | Chosen observability foundation |
-| `.agent/plans/architecture-and-infrastructure/active/sentry-otel-integration.execution.plan.md` | Current implementation intent and success criteria |
+| `docs/architecture/architectural-decisions/162-observability-first.md` | Implementation intent and success criteria: the five axes, vendor independence and the test gate (read its status: parts are not yet built) |
+| `apps/oak-curriculum-mcp-streamable-http/docs/observability.md` | Current implementation in the HTTP MCP server |
 
 ### Consult-If-Relevant
 
@@ -152,11 +153,10 @@ Load only the documents relevant to the work area:
 
 | Document | Load when |
 |----------|-----------|
-| `.agent/plans/architecture-and-infrastructure/future/observability-and-quality-metrics.plan.md` | Reviewing or planning milestone/gate alignment |
-| `.agent/plans/agentic-engineering-enhancements/current/sentry-specialist-capability.plan.md` | Reviewing or planning discoverability or capability rollout |
+| `.agent/plans/strategic/first-major-release.plan.md` | Reviewing or planning milestone, gate or release-blocker alignment |
+| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Reviewing or planning discoverability or capability rollout |
 | `docs/agent-guidance/archive/sentry-guidance.md` | Historical Sentry patterns |
 | `docs/governance/safety-and-security.md` | Reviewing or planning privacy, PII, or retention implications |
-| `.agent/plans/user-experience/public-alpha-experience-contract.md` | Reviewing or planning public-alpha blocker alignment |
 
 ## Core Philosophy
 

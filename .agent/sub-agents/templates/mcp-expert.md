@@ -200,9 +200,9 @@ When the task concerns the OpenAI App to MCP Apps migration, also read:
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/plans/sdk-and-mcp-enhancements/roadmap.md` | Migration sequencing, Domain C ordering, and non-goals |
-| `.agent/plans/sdk-and-mcp-enhancements/active/mcp-app-extension-migration.plan.md` | Primary session-anchor plan for MCP Apps migration (WS1–WS4) |
-| `.agent/plans/sdk-and-mcp-enhancements/mcp-apps-support.research.md` | MCP Apps standards evidence and host compatibility findings |
+| `docs/architecture/architectural-decisions/141-mcp-apps-standard-primary.md` | The decision that governs the migration: what replaces each OpenAI key, what is deleted, and no dual paths |
+| `.agent/plans-backlog-2026-07/sdk-and-mcp-enhancements/active/mcp-app-extension-migration.plan.md` | The migration's own plan (WS1–WS4), conserved from before the July 2026 plan reset: history, not current status |
+| `.agent/plans-backlog-2026-07/sdk-and-mcp-enhancements/mcp-apps-support.research.md` | MCP Apps standards evidence, conserved from the same reset: check it against the live specification |
 
 If the upstream `modelcontextprotocol/ext-apps` skills are installed locally
 (via `npx skills add modelcontextprotocol/ext-apps`), each appears at
