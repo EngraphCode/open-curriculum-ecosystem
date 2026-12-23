@@ -39,8 +39,8 @@ export interface ExpandedPlan {
   readonly losses: ReadonlySet<Loss>;
 }
 
-/** An empty list; a word that was made into no address; a date, or a date and time, that there is not. */
-export type Loss = 'list' | 'word' | 'date' | 'time';
+/** An empty list; a word that was made into no address; a date, or a date and time, that there is not; a time with no zone. */
+export type Loss = 'list' | 'word' | 'date' | 'time' | 'zone';
 
 export interface ExpandFailure {
   readonly message: string;

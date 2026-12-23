@@ -105,7 +105,7 @@ describe('readPageFacts', () => {
   });
 
   it('counts lines, and characters as a reader does, without a generated list', () => {
-    const list = ['<!-- generated:start -->', '- one', '<!--generated:end-->'];
+    const list = ['<!-- generated:start -->', '- one', '<!--Generated:END by plans-->'];
     const counted = readPageFacts(pageText('## Job', 'A 🌳.'), HEADINGS);
 
     expect(counted).toMatchObject({ ok: true, value: { lines: 2, characters: 11 } });
@@ -140,6 +140,12 @@ describe('readPageFacts', () => {
 
     expect(result).toMatchObject({ ok: false, error: [{ name: 'unclosed-marker' }] });
     expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 2: /u);
+  });
+
+  it('says where to close a fence that opens on the line of a list item', () => {
+    const result = readPageFacts(pageText('## Job', '- ```', '  x', '```'), HEADINGS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain('at the indent of its item');
   });
 
   it('refuses a heading in a generated list, though a page may have it', () => {

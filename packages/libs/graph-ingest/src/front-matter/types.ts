@@ -53,7 +53,7 @@ export type FrontMatterError =
  *
  * `bad-value` is a value left empty, an empty list that would leave no trace,
  * one that YAML or the processor would change or cut short, a date or a time
- * that there is not, or text that cannot be an address where the context asks
+ * that there is not, a time without a zone, or text that cannot be an address where the context asks
  * for one. A value that reads back as typed and is of the wrong kind, such as
  * `1234567` for a name, is not refused here: it reaches the graph as a number,
  * for the field's own rule to refuse.

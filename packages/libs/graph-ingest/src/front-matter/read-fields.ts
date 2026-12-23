@@ -20,16 +20,20 @@ import type {
   FrontMatterScalar,
   PlanFault,
 } from './types.js';
-import { lossIn } from './yaml-losses.js';
+import { HASH_TEXT_LOST, hashTextsIn, isHashText, lossIn } from './yaml-losses.js';
 
 const QUOTES_HELP =
   'A text goes in quotes when it holds a colon and a space, or starts with a quote, a bracket or a mark such as @, * or a backtick.';
+/** The faults of YAML that quotes do not mend. */
+const INDENT_FAULTS: ReadonlySet<string> = new Set(['TAB_AS_INDENT', 'BAD_INDENT']);
 
 /** What the walk carries: the source, its lines, the page's headings, and the faults so far. */
 interface Walk {
   readonly yaml: string;
   readonly lineOf: (offset: number) => number;
   readonly headings: ReadonlySet<string>;
+  /** Every key, in the order of the file. */
+  readonly keys: Holder[];
   readonly faults: PlanFault[];
 }
 
@@ -56,7 +60,8 @@ export function readFields(
   const document = parseDocument(yaml, { lineCounter, prettyErrors: false, uniqueKeys: false });
   const problem = document.errors[0] ?? document.warnings[0];
   if (problem !== undefined) {
-    const message = `Line ${lineOf(problem.pos[0])}: the YAML cannot be read (${problem.code}). ${QUOTES_HELP}`;
+    const help = INDENT_FAULTS.has(problem.code) ? '' : ` ${QUOTES_HELP}`;
+    const message = `Line ${lineOf(problem.pos[0])}: the YAML cannot be read (${problem.code}).${help}`;
     return err([{ name: 'bad-front-matter', message }]);
   }
   const { contents } = document;
@@ -67,9 +72,23 @@ export function readFields(
     const message = 'The front matter must be fields, each a key and its value.';
     return err([{ name: 'bad-front-matter', message }]);
   }
-  const walk: Walk = { yaml, lineOf, headings: new Set(headings), faults: [] };
+  const walk: Walk = { yaml, lineOf, headings: new Set(headings), keys: [], faults: [] };
   const fields = readMap(contents, walk);
+  refuseHashTexts(walk);
   return walk.faults.length === 0 ? ok(fields) : err(walk.faults);
+}
+
+/** Lay each comment that reads as text on the last key before it, whose value it may belong to. */
+function refuseHashTexts(walk: Walk): void {
+  for (const line of hashTextsIn(walk.yaml).map(walk.lineOf)) {
+    const holder = walk.keys.findLast((key) => key.line <= line);
+    if (holder === undefined) {
+      const message = `Line ${line}: the front matter ${HASH_TEXT_LOST}.`;
+      walk.faults.push({ name: 'bad-value', message });
+    } else {
+      refuse(walk, 'bad-value', { key: holder.key, line }, HASH_TEXT_LOST);
+    }
+  }
 }
 
 function readMap(map: YAMLMap, walk: Walk): FrontMatterMap {
@@ -101,6 +120,7 @@ function readKey(node: unknown, walk: Walk): Holder | undefined {
     });
     return undefined;
   }
+  walk.keys.push(holder);
   const fault = keyFault(holder.key, walk.headings) ?? lossFault(node, walk);
   if (fault !== undefined) {
     refuse(walk, fault.name, holder, fault.message);
@@ -144,7 +164,9 @@ function readNode(node: unknown, field: Holder, walk: Walk): FrontMatterNode | u
 function readScalar(node: unknown, holder: Holder, walk: Walk): FrontMatterNode | undefined {
   const value = isScalar(node) ? node.value : undefined;
   if (isLeftEmpty(value)) {
-    refuse(walk, 'bad-value', holder, 'is left empty: give it a value, or leave the field out');
+    if (!isScalar(node) || !isHashText(node)) {
+      refuse(walk, 'bad-value', holder, emptiness(node));
+    }
     return undefined;
   }
   if (!isScalarValue(value)) {
@@ -152,6 +174,14 @@ function readScalar(node: unknown, holder: Holder, walk: Walk): FrontMatterNode 
     return undefined;
   }
   return { kind: 'scalar', line: holder.line, value };
+}
+
+/** An author who typed `null` or `~` is not told that nothing is there. */
+function emptiness(node: unknown): string {
+  const typed = isScalar(node) && node.value === null ? node.source : undefined;
+  return typed
+    ? `has no value, since ${typed} is written there: give it a value, or leave the field out`
+    : 'is left empty: give it a value, or leave the field out';
 }
 
 function isLeftEmpty(value: unknown): boolean {

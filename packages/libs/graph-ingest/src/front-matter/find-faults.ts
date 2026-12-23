@@ -61,6 +61,7 @@ const LOSSES: readonly (readonly [Loss, string])[] = [
   ['list', 'is an empty list: leave the field out'],
   ['date', 'is not a real date, written as 2026-12-20 is'],
   ['time', 'is not a real date and time, written as 2026-12-20T13:21:47Z is'],
+  ['zone', 'has no zone: write the zone, such as Z'],
   ['word', NO_ADDRESS],
 ];
 

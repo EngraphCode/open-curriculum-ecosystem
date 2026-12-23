@@ -36,14 +36,19 @@ given as a context is refused.
 - **Generated lists** stand between `<!-- generated:start -->` and
   `<!-- generated:end -->`, each on a line of its own. They are left out of the
   page's size and of its digests. A `##` heading between the two is refused.
+  Capitals make no difference to a marker, and words may follow its name.
+- **A limit.** Under a numbered item, a fence that opens and closes at different
+  indents can be misread.
 - **Values.** Nothing is changed or dropped without a word. These are refused: a
   value left empty; an empty list that would leave no statement; a number that
   would not come back as it was typed (`007`, `4.0`, `1e-7`); an anchor, an alias
-  or a tag of YAML; and a date or a time that there is not, where the context
-  gives the field that type.
+  or a tag of YAML; and a date or a time that there is not, or a time without its
+  zone, where the context gives the field that type.
 - **Comments.** YAML ends an unquoted text at a space and `#`, so
-  `title: Mend issue #12` is refused: put the text in quotes. A comment stands on
-  a line of its own, or after a value in quotes.
+  `title: Mend issue #12` is refused: put the text in quotes. A comment has a
+  space after its `#`, and stands on a line of its own or after a value in quotes.
+  `#` with text hard against it, as in `#12`, is refused wherever YAML would take
+  it for a comment.
 
 The names of the faults are the type `PlanFileErrorName`, in
 [`src/front-matter/types.ts`](src/front-matter/types.ts).

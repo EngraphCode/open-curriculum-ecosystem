@@ -33,7 +33,8 @@ interface Marker {
   readonly line: number;
 }
 
-const MARKER = /^<!--\s*generated:(start|end)\s*-->$/u;
+/** Words may follow the name of a marker, up to the end of its comment and of its line. */
+const MARKER = /^<!--\s*generated:(start|end)(?=\s|-->)/iu;
 const LIST_ITEM = /^ {0,3}(?:(?:[-+*]|\d{1,9}[.)]) {1,4})+/u;
 const FENCE = /^ {0,3}(`{3,}|~{3,})/u;
 const COMMENT = /^ {0,3}<!--/u;
@@ -73,8 +74,12 @@ function splitLines(page: string): readonly string[] {
 
 /** A marker in an open block is part of that block's text. */
 function markerIn(text: string, line: number, open: OpenBlock | undefined): Marker | undefined {
-  const [, kind] = MARKER.exec(text.trim()) ?? [];
-  return kind === undefined || open !== undefined ? undefined : { kind, line };
+  const trimmed = text.trim();
+  const [, kind] = MARKER.exec(trimmed) ?? [];
+  const isWhole = trimmed.indexOf('-->') === trimmed.length - '-->'.length;
+  return kind !== undefined && isWhole && open === undefined
+    ? { kind: kind.toLowerCase(), line }
+    : undefined;
 }
 
 function unclosed(open: OpenBlock | undefined): readonly PlanFault[] {
@@ -82,7 +87,9 @@ function unclosed(open: OpenBlock | undefined): readonly PlanFault[] {
     return [];
   }
   const what = open.kind === 'fence' ? 'fenced block' : 'comment';
-  const message = `Line ${open.line}: the ${what} that opens here is never closed.`;
+  const isInItem = open.kind === 'fence' && open.indent > 0;
+  const help = isInItem ? ': close it at the indent of its item' : '';
+  const message = `Line ${open.line}: the ${what} that opens here is never closed${help}.`;
   return [{ name: 'unclosed-marker', message }];
 }
 

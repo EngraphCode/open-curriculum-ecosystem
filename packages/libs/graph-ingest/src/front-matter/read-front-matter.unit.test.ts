@@ -123,10 +123,52 @@ describe('readFrontMatter', () => {
     ['a text that YAML splits at its colon', 'title: Search: the plan', 'in quotes'],
     ['a number typed with more than it needs', 'number: 8.0', 'write 8, or put it in quotes'],
     ['a number that has no such form', 'number: 1e-7', 'put it in quotes'],
+    ['a number with a note beside it', 'number: 8 # a guess', 'move the comment to a line'],
+    ['a value typed as null', 'called_by: null', 'null is written there'],
   ])('says how to mend %s', (_name, line, advice) => {
     const result = readFrontMatter(planText(line), HEADINGS);
 
     expect(result.ok ? '' : result.error[0]?.message).toContain(advice);
+  });
+
+  it.each([
+    ['a tab', 'agreed:\n\tat: a'],
+    ['a wrong indent', 'agreed:\n  at: a\n where: b'],
+  ])('gives no advice on quotes for %s', (_name, lines) => {
+    const result = readFrontMatter(planText(lines), HEADINGS);
+
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'bad-front-matter' }] });
+    expect(result.ok ? '' : result.error[0]?.message).not.toContain('quotes');
+  });
+
+  it.each([
+    ['on the last line of a text', ['title: merged in', '  #518'], 'title', 3],
+    ['on the first line of a text', ['title: #12 is mended', '  and more'], 'title', 2],
+    ['on the opening line of a block of text', ['title: | #12', '  is mended'], 'title', 2],
+    ['at the left margin', ['title: merged in', '#518', 'number: 8'], 'title', 3],
+    ['after other fields', ['type: Plan', 'state: live', 'title: merged in', '  #518'], 'title', 5],
+    ['between two items of a list', ['advances:', '  - one', '  #c1', '  - two'], 'advances', 4],
+  ])('refuses text that starts with "#" %s', (_name, lines, key, line) => {
+    const result = readFrontMatter(planText(...lines), HEADINGS);
+
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'bad-value', key }] });
+    expect(result.ok ? '' : result.error[0]?.message).toContain(`Line ${line}: ${key} `);
+  });
+
+  it('keeps a "#" that is inside a text', () => {
+    const lines = ['title: "merged in', '  #518"', 'result: |', '  #518 is merged'];
+
+    expect(readFrontMatter(planText(...lines), HEADINGS)).toMatchObject({
+      ok: true,
+      value: {
+        frontMatter: {
+          fields: [
+            { value: { value: 'merged in #518' } },
+            { value: { value: '#518 is merged\n' } },
+          ],
+        },
+      },
+    });
   });
 
   it('gives a fault in a list the line of the value, and not of the field', () => {

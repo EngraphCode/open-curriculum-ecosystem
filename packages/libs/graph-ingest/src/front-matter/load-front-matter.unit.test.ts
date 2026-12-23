@@ -155,7 +155,6 @@ describe('loadFrontMatter, on files with no fault', () => {
       'taken_at: 2026-12-20T13:21:47.5+01:00',
       /^takenAt 2026-12-20T13:21:47\.5\+01:00$/u,
     ],
-    ['a time without a zone', 'taken_at: 2026-12-20T13:21:47', 'takenAt 2026-12-20T13:21:47'],
     ['a list that the context keeps as a list, and that is empty', 'themes: []', /^themes .*nil$/u],
   ])('leaves %s to the rules', async (_name, field, statement) => {
     const { quads } = await graphOf(plan(ONE, field));
@@ -226,6 +225,7 @@ describe('loadFrontMatter, on files with a fault', () => {
       'type "Work Plan" is on no list',
     ],
     ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],
+    ['a time without a zone', 'taken_at: 2026-12-20T13:21:47', 'write the zone, such as Z'],
     ['a day typed for a time', 'taken_at: 2026-12-20', '"2026-12-20" is not a real date and time'],
   ])('names the value, and says what is wrong with it, for %s', async (_name, field, said) => {
     const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
