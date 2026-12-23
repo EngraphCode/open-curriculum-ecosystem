@@ -572,13 +572,17 @@ not a retirement signal:
   paused by word ("prepare for compaction … then stop all processes";
   "acknowledge then stop"; an overnight "stand down"; a declared
   week-sleep) stops its heartbeat and its watcher BY INTENT, emits a final
-  heartbeat-end event naming the owner's word and the stand-down, and
+  heartbeat-end event naming the owner's word and the stand-down where that
+  word asks for an acknowledgement or a record (on a bare stop it posts
+  nothing: `start-right`, §Working with the human engineer, line 10), and
   RETAINS its claim (with a handoff record attached when work is in
   flight). For every reader of the stream, staleness past that event is
   the declared state, not a retirement signal: a peer who has read the
   heartbeat-end does not treat the silence as retirement and does not
   adopt the claim, and the seat resumes only at the owner's next word,
-  re-arming watcher then heartbeat before its first act. That word is
+  re-arming watcher then heartbeat before its first act. After a bare stop
+  there is no such event, so the exemption does not apply and peers read
+  the silence by the ordinary threshold (PDR-078). That word is
   given in the paused seat's own session: a pause the owner gives inside
   one session is held by that session's permission layer against every
   relayed authority, so a coordinator's wake, a relayed owner directive
@@ -605,8 +609,8 @@ not a retirement signal:
   sleep, never retirement"); an owner-word pause of a second seat on
   2026-09-03; the Director's and the consolidation seat's compaction
   stand-downs of 2026-09-05 and 2026-09-06. This composes with
-  `silence-is-never-liveness`: the stand-down is announced before it
-  begins, which is what makes it not silence. The seat states the estate
+  `silence-is-never-liveness`: a stand-down announced before it
+  begins is not silence; a bare stop is. The seat states the estate
   names, for the record: active; standby (no claim, and a watcher only where one is needed); paused
   at owner word (claim held, monitors down; the compaction drill is one);
   handing off mid-cycle at the owner's call (PDR-063); dissolved into a
