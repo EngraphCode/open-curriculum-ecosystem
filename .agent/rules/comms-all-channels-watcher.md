@@ -637,8 +637,7 @@ thin pointer naming the rule (First Moves move 1,
   the rule below).
 - [`collaboration-is-value-contingent`](collaboration-is-value-contingent.md)
   — the value-contingency discipline. The all-channels watcher is the
-  *awareness* surface and the high-value end of the spectrum:
-  near-universally justified, never ceremony.
+  *awareness* surface, kept while it has a consumer.
 - [`.agent/reference/comms-watch-mechanism.md`](../reference/comms-watch-mechanism.md)
   — identity discipline and self-exclusion contract.
 - [PDR-133](../practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md)

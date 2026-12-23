@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Before authoring tests, implementations, or doctrine prescribed by a plan body, run the three-clause first-principles check (shape, landing-path, vendor-literal) and surface any failure to the owner before writing.
+description: Before authoring a plan, acceptance criterion, outcome or status, or the tests, implementations or doctrine a plan body prescribes, run the six-clause first-principles check (shape, landing-path, vendor-literal, optionality-surface, record-consumer, rules-tier) and surface any failure to the owner before writing.
 ---
 
 # Plan-Body First-Principles Check
@@ -82,11 +82,6 @@ catch it.
    readiness reviewers; only the owner caught it — the review checked
    assumptions and proportionality but never the rules tier.
 
-This rule is the first installed Family-A tripwire in the perturbation-
-mechanism bundle. It is front-loaded in Session 1 Task 1.4 of the staged
-doctrine-consolidation plan to cover Sessions 2–3 before the full bundle
-lands.
-
 ## Why this rule exists
 
 The `inherited-framing-without-first-principles-check` pattern names a
@@ -104,14 +99,14 @@ pattern's Heath-brothers tripwire framing.
 A plan binds at or above its source, never below: "a plan may be stricter than the policy it cites,
 never looser", so a sequenced landing orders its steps to keep that direction between them, and
 "findings on files outside its story are pointers on the next PR in the sequence, never absorbed" (a
-Director's ruling, 2026-09-08, event 4681f525).
+Director's ruling, 2026-09-08).
 
 A plan whose instrument is a probe states the probe's threat model in its body, so review tests one
 stated adversary instead of supplying a new one each round: Blazar lifts Corona found on the Codex
 dialogues node that "Each finding was right under an adversarial-interlocutor model, but the node
 never states a threat model" and asked to "state the threat model rather than let each review round
 supply one"; "a probe whose exit criterion cannot be reached on the owner's model is not an
-instrument" (the seat's reading of 2026-09-24, event 071a8257).
+instrument" (the seat's reading of 2026-09-24).
 
 ## Related surfaces
 
