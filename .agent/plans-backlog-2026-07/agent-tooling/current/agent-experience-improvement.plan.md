@@ -16,7 +16,7 @@ controlling_doctrine:
   - ".agent/practice-core/decision-records/PDR-098-doctrine-traction-firing-detection-response.md"
 evidence_report: "../../../reports/agent-experience-cause-class-analysis-2026-06-21.md"
 driven_plans:
-  - "./agent-tools-cli-ergonomics.plan.md"
+  - "../../../plans/strategic/agent-tools-that-cost-no-wrong-turns.plan.md"
   - "./comms-watch-hang-hardening.plan.md"
   - "./coordination-watcher-canonicalisation.plan.md"
 deferred_plans:
@@ -66,7 +66,7 @@ todos:
     status: pending
   # WS-1 / WS-2 — DRIVE (reference + sequence; cycles live in the driven plans)
   - id: ws1-drive-cli-ergonomics
-    content: "WS-1 DRIVE: execute `agent-tools-cli-ergonomics.plan.md` (WS0→WS6, WS6 = the PDR-055 clause-10 conformance guard). This retires Cause-Class A (~19 frictions). The umbrella sequences it; it owns its own cycles. Run on the owner's priority cadence."
+    content: "WS-1 (amended 2026-12-23): `agent-tools-cli-ergonomics.plan.md` is superseded by the strategic node `agent-tools-that-cost-no-wrong-turns`, which owns Cause-Class A (~19 frictions) and its own delivery plans. The umbrella starts nothing here."
     status: pending
   - id: ws2-drive-watchers
     content: "WS-2 DRIVE: execute `comms-watch-hang-hardening.plan.md` and `coordination-watcher-canonicalisation.plan.md` (Cause-Class C). The umbrella sequences; the plans own their cycles."
@@ -85,8 +85,8 @@ owner-directed as "one umbrella plan driving all moves." Operationalises
 The 82-entry friction register is the AX backlog (PDR-060). Its frictions collapse
 into eight cause-classes (see the report). The highest-count cure (a CLI-ergonomics
 conformance guard) is **already doctrine** (PDR-055 clauses 7–10) and **already
-homed** ([`agent-tools-cli-ergonomics.plan.md`](./agent-tools-cli-ergonomics.plan.md),
-WS6); watcher cures are similarly homed. So the leverage is NOT in re-planning those
+homed** (since 2026-12-23 in
+[`agent-tools-that-cost-no-wrong-turns`](../../../plans/strategic/agent-tools-that-cost-no-wrong-turns.plan.md)); watcher cures are similarly homed. So the leverage is NOT in re-planning those
 — it is in (a) **driving** them on cadence, and (b) closing the genuinely-unhomed
 gaps: the **invisible, un-mechanised drain** (frictions read `open` while their cure
 is mid-flight elsewhere; nothing detects a no-home or stale-disposition entry),
@@ -113,7 +113,7 @@ blocking commit gate).
 
 | WS | Mode | Scope | Frictions | Home |
 |----|------|-------|-----------|------|
-| WS-1 | DRIVE | CLI ergonomics + discoverability | A (~19) | `agent-tools-cli-ergonomics.plan.md` |
+| WS-1 | HOMED (2026-12-23) | CLI ergonomics + discoverability | A (~19) | `agent-tools-that-cost-no-wrong-turns.plan.md` |
 | WS-2 | DRIVE | Watcher liveness + canonicalisation | C | `comms-watch-hang-hardening` + `coordination-watcher-canonicalisation` |
 | WS-3 | OWN | F-41 path-safety (safety-critical) | D (F-41) | B1 landed (b5408291d); B2 deferred → `../future/coordination-home-explicit-targeting-migration.plan.md` |
 | WS-4 | OWN | Structural drain-fix validator + index | meta/drain | this plan |

@@ -1720,9 +1720,9 @@ commit SHA and the closing plan reference.
   itself warns against.
 - **Expected**: `pnpm agent-tools:collaboration-state -- comms inbox --since <iso>` lists
   every event (all channels, self-excluded) since the timestamp.
-- **Candidate cure**: add `--since` to the inbox command; the owning lane is the
-  CLI-ergonomics plan (`agent-tools-cli-ergonomics.plan.md`) — this friction is that
-  plan's highest-priority item by owner direction.
+- **Candidate cure**: add `--since` to the inbox command; the owning lane is the strategic
+  node `agent-tools-that-cost-no-wrong-turns` (`.agent/plans/strategic/`), which carries this
+  friction as the owner's priority. No delivery plan holds it yet.
 - **Target surface**: `agent-tools/src/collaboration-state/` (inbox command).
 - **Status**: open — OWNER PRIORITY. Second instance 2026-09-03 (Buzzard lifts
   Eyrie, 326bcb, relayed at a boundary): the post-arm gap sweep had to read the
