@@ -105,12 +105,6 @@ with its exit code (the owner, 2026-12-14: "Agreed, please make that a requireme
 
 ## How the Work Is Done
 
-Before you write or run a shell command, read
-`.agent/reference/running-commands-writing-the-command.md` and
-`.agent/reference/running-commands-reading-the-outcome.md`; in zsh,
-`.agent/reference/running-commands-zsh.md` as well; and on macOS, or before `gh api`, pnpm, rsync
-or curl, `.agent/reference/running-commands-macos-and-single-tools.md`.
-
 Work only in the worktree and on the branch the brief names. Commit by explicit path, with
 Conventional Commits, and push the branch often: a pushed branch is what keeps the work safe.
 Open no pull request unless the brief says to. The repository's full gate is green before a
