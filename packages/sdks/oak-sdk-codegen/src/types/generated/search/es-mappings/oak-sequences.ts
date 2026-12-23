@@ -102,6 +102,7 @@ export const OAK_SEQUENCES_MAPPING = {
       },
       sequence_semantic: {
         type: 'semantic_text',
+        inference_id: '.elser-2-elastic',
       },
       sequence_url: {
         type: 'keyword',
