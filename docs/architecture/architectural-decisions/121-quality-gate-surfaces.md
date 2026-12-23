@@ -281,7 +281,7 @@ and the existing splits stay.
   over the workspaces changed since `HEAD` and their dependents).
 - Pre-push runs, on a push that sends commits: the secret scan of those commits,
   the review cost gate, then `pnpm check` under a host gate slot.
-- CI runs as parallel jobs gated by a `run-quality-gates` fan-in (the single
+- CI runs as parallel jobs gated by a `run-quality-gates` fan-in (a
   required status check; it fails unless every job succeeded — failed, cancelled,
   and skipped results all block — so each job blocks merge without a ruleset
   change): `secret-scan` (pinned, checksummed

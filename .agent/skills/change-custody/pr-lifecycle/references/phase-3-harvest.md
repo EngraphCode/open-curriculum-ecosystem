@@ -70,9 +70,11 @@ live tickets where the platform is in use.
    `sonarqube-mcp-instructions` rule) and read each flagged site. The gate
    summary names conditions; only the issue list names the work. Sonar on
    this repository is automatic analysis (server-side, fired by the push
-   webhook; no CI scan step), so the required "SonarCloud Code Analysis"
-   check can stay absent forever when the webhook drops: the ruleset shows
-   it "expected", the merge endpoint refuses, and everything else is green
+   webhook; no CI scan step), so where the ruleset requires the "SonarCloud
+   Code Analysis" check (`gh api repos/<owner>/<repo>/rules/branches/<base>`
+   lists what it requires), that check can stay absent forever when the
+   webhook drops: the ruleset shows it "expected", the merge endpoint
+   refuses, and everything else is green
    (PR #465, 2026-07-21). Docs-only PRs are analysed too, so absence never
    means not-applicable. A settle watch therefore checks BOTH that no check
    is pending AND that Sonar's public API reports a verdict for the PR

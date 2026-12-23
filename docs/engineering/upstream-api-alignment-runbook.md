@@ -156,8 +156,8 @@ file:
 
 Gates green, then commit by **explicit pathspec** (never `git add .`), open a draft PR to
 `main`, drive it green, resolve **every** review conversation in GitHub's state (a reply is
-not a resolve — an unresolved conversation blocks merge), then owner code-owner merge, then
-remove the worktree.
+not a resolve — an unresolved conversation blocks merge), then merge, with a code
+owner's review where the ruleset requires one, then remove the worktree.
 
 ## Schema-drift observability (the second obligation)
 

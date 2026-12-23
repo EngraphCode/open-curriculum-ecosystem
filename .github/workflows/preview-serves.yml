@@ -56,7 +56,7 @@ name: preview-serves
 #     the rejected URL is never echoed) — a prior success cannot stand;
 #   - the deployment was created by vercel[bot] (the creator gate below).
 # A deployment that reports failure/error produces no status here; the
-# required `Vercel` check already covers that case red.
+# `Vercel` check already covers that case red.
 #
 # Sequencing note: `preview-serves` joins the branch ruleset's required
 # checks only AFTER it has been observed reporting a PASSING result on a
@@ -66,8 +66,8 @@ name: preview-serves
 # Actions — the plan's verification step orders this deliberately. The
 # ruleset change lands with its paired doc changes in the same PR: an
 # ADR-121 coverage-matrix row and change-log entry, and an ADR-204
-# required-check-set update (ADR-204 has separately drifted from the
-# live ruleset — reconcile it there). The same step must adjudicate the
+# required-check-set update (ADR-204 names the live ruleset as the
+# authority on that set). The same step must adjudicate the
 # trusted-publisher question raised in PR #743's review: this workflow
 # runs from branch-controlled code, so a PR can edit its own copy to
 # publish success — before the status becomes REQUIRED, publication
