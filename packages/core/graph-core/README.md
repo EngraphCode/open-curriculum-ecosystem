@@ -2,7 +2,8 @@
 
 RDF/JS-aligned graph primitives: `Term`, `Dataset`, JSON-LD 1.1 wrappers,
 RDF dataset canonicalisation, and a vocabulary registry. Transport-agnostic;
-consumed by `graph-ingest`, `graph-project`, and `graph-corpus-sdk`.
+consumed by `graph-ingest`, `graph-project`, `graph-validate`, and
+`graph-corpus-sdk`.
 
 ## Status
 

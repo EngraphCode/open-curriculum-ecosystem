@@ -107,6 +107,8 @@ export default {
           // graph-project subpath-export barrels consumed via package.json "exports"
           'graph-project/src/index\\.ts$',
           'graph-project/src/(property-graph|projection|adjacency)/index\\.ts$',
+          // graph-validate's package entry, consumed via package.json "exports"
+          'graph-validate/src/index\\.ts$',
           // graph-corpus-sdk subpath-export barrels consumed via package.json "exports"
           'graph-corpus-sdk/src/index\\.ts$',
           'graph-corpus-sdk/src/(eef-strands|threads)/index\\.ts$',
