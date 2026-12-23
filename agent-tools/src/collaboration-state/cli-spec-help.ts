@@ -199,7 +199,7 @@ export const claimsOpenHelp =
   'location; solo sessions are exempt; no path override, by design; ' +
   '--direct-messaging, declaring you can message every live session directly, lifts the refusal)';
 
-export const claimsHeartbeatHelp = 'claims heartbeat --active <path> --claim-id <id> --now <iso>';
+export const claimsHeartbeatHelp = 'claims heartbeat --active <path> --claim-id <id> [--now <iso>]';
 
 export const claimsAdoptHelp =
   'claims adopt --active <path> --claim-id <id> --platform <platform> --model <model> ' +
@@ -211,7 +211,7 @@ export const claimsSetHandoffHelp =
 
 export const claimsCloseHelp =
   'claims close --active <path> [--closed <path>] --claim-id <id> ' +
-  '--summary <text> --now <iso> --platform <platform> --model <model> ' +
+  '--summary <text> --platform <platform> --model <model> [--now <iso>] ' +
   '[--closure-summary <text> alias for --summary]';
 
 export const claimsArchiveStaleHelp =

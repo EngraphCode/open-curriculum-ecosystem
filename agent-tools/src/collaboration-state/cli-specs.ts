@@ -163,7 +163,7 @@ export const specs: Readonly<Record<string, CommandSpec>> = {
   'claims:heartbeat': commandSpec({
     help: claimsHeartbeatHelp,
     options: ['active', 'claim-id', 'now', 'repo-root'],
-    handler: withResolvedActive(heartbeatClaim),
+    handler: withResolvedActive(withResolvedNow(heartbeatClaim)),
   }),
   'claims:adopt': commandSpec({
     help: claimsAdoptHelp,
@@ -178,7 +178,7 @@ export const specs: Readonly<Record<string, CommandSpec>> = {
   'claims:close': commandSpec({
     help: claimsCloseHelp,
     options: claimsCloseOptions,
-    handler: withResolvedActive(withResolvedClosed(closeClaim)),
+    handler: withResolvedActive(withResolvedClosed(withResolvedNow(closeClaim))),
   }),
   'claims:archive-stale': commandSpec({
     help: claimsArchiveStaleHelp,

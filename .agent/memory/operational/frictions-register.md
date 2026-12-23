@@ -823,10 +823,10 @@ records a cure, its Status line says so.
   `closed-claims.archive.json`); make `--summary` optional with a derived default; emit an
   actionable usage line on exit 2. Same F-41/F-85 relative-path + discoverability class.
 - **Corroboration (2026-07-02, Rosemary stirs Bracken)**: two further asymmetries in the same
-  surface — `claims close` requires `--now` while `claims open` defaults it (the F-89 fix landed
-  one-sided), and a `--summary` containing an apostrophe exits 2 through the pnpm wrapper (no
-  `--summary-file` escape; use apostrophe-free summaries meanwhile). Fold both into the cure:
-  default `--now` on close as on open; add a `--summary-file` option or fix the wrapper quoting.
+  surface — `claims close` required `--now` while `claims open` defaulted it (since cured: both
+  default it), and a `--summary` containing an apostrophe exits 2 through the pnpm wrapper (no
+  `--summary-file` escape; use apostrophe-free summaries meanwhile). Fold the second into the
+  cure: add a `--summary-file` option or fix the wrapper quoting.
 - **Target surface**: `agent-tools/src/collaboration-state/` claims-close arg-parsing + path
   defaulting.
 - **Status**: open.
@@ -3588,20 +3588,16 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Status**: open
 - **Owner direction status**: standing
 
-### F-220 — `claims close` requires `--now` and the directed comms commands require both paths, where their siblings default them (2026-10-01)
+### F-220 — the directed comms commands require both paths, where their siblings default them (2026-10-01)
 
 - **Source**: a review finding on the coordination fold and Crucible binds Slag's first-hand
   runs, 2026-10-01.
-- **Surface**: `agent-tools/README.md`; `collaboration-state -- comms direct`, `comms reply`,
-  `claims close`.
+- **Surface**: `agent-tools/README.md`; `collaboration-state -- comms direct`, `comms reply`.
 - **Observed**: `comms direct` and `comms reply` require `--active` and `--comms-dir`; only
   `comms send`, `comms watch` and `comms validate` resolve the coordination home, as the README
-  says since the fold. The README's sentence "`--now` defaults to the wall clock" is unscoped:
-  `claims open` defaults it and `claims close` requires it. Read in the source on 2026-10-01.
-- **Expected**: the directed commands and `claims close` take the same defaults as `comms send`
-  and `claims open`.
-- **Candidate cure**: wire the send defaults into the directed commands and default `--now` on
-  every claims command, test first; until then the README scopes the sentence.
+  says since the fold. Read in the source on 2026-10-01.
+- **Expected**: the directed commands take the same defaults as `comms send`.
+- **Candidate cure**: wire the send defaults into the directed commands, test first.
 - **Target surface**: agent-tools CLI (`collaboration-state`).
 - **Status**: open
 - **Owner direction status**: standing
@@ -5060,7 +5056,7 @@ has not read the code behind any of them.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited (a seat's observation).
 
-### F-306 — `claims heartbeat` requires `--now`, and its failure is easy to miss (2026-11-28)
+### F-306 — `claims heartbeat` required `--now`, and its failure is easy to miss (2026-11-28)
 
 - **Source**: Leopard seeks Whisper (89d5c1), first-hand.
 - **Surface**: `agent-tools collaboration-state claims heartbeat`.
@@ -5071,8 +5067,8 @@ has not read the code behind any of them.
 - **Expected**: `--now` defaults to the clock.
 - **Candidate cure**: default it; keep the flag for tests.
 - **Target surface**: agent-tools `collaboration-state`.
-- **Status**: open (one instance; this entry first said `--active` was required too, which
-  the code does not support).
+- **Status**: cured 2026-12-23: `claims heartbeat` and `claims close` take `withResolvedNow`, as
+  `claims open` does (`cli-specs.ts`); `smoke-tests/claims-now-default.smoke.ts` proves it.
 - **Owner direction status**: unsolicited (a seat's observation).
 
 ### F-307 — two cases of the MCP host's `robots.txt` integration test timed out on a CI runner (2026-11-28)
