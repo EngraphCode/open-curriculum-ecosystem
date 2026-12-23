@@ -125,16 +125,11 @@ function invocationMatches(
     return true;
   }
   return located.some(({ options, argumentsStart }) => {
-    const { present, operands, received } = collectInvocationArguments(
-      words.slice(argumentsStart),
-      options,
-    );
+    const { present, operands } = collectInvocationArguments(words.slice(argumentsStart), options);
     const named = spec.operands ?? [];
-    // Only a pattern that any operand meets turns on how many the command receives.
-    const counts = named.includes('*');
     return (
       spec.required.every((name) => present.has(name)) &&
-      (!counts || received >= named.length) &&
+      operands.length >= named.length &&
       named.every((wanted) => operands.some((given) => meetsOperand(wanted, given)))
     );
   });

@@ -115,20 +115,20 @@ export const END_OF_OPTIONS = '--';
 export interface InvocationArguments {
   readonly present: ReadonlySet<string>;
   readonly operands: readonly string[];
-  /** How many operands the command receives once the shell has taken its redirections. */
-  readonly received: number;
 }
 
 /**
  * Walk the words after the command (or subcommand) and collect the canonical
  * names of the options present and the operands, consuming option values so
  * they are read as neither. Options may appear in any position; `--` ends
- * option parsing, and every word after it is an operand.
+ * option parsing, and every word after it is an operand. A redirection and its
+ * target are the shell's, and are read as neither.
  */
 export function collectInvocationArguments(
-  words: readonly ShellWord[],
+  given: readonly ShellWord[],
   table: readonly OptionSpec[],
 ): InvocationArguments {
+  const words = receivedWords(given);
   const present = new Set<string>();
   const operands: ShellWord[] = [];
   let index = 0;
@@ -151,11 +151,7 @@ export function collectInvocationArguments(
       ? parseLongWord(word.text, index, table, present)
       : parseShortCluster(word.text, index, table, present);
   }
-  return {
-    present,
-    operands: operands.map((word) => word.text),
-    received: receivedWords(operands).length,
-  };
+  return { present, operands: operands.map((word) => word.text) };
 }
 
 function resolveShortLetters(
