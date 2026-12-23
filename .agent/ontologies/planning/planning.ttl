@@ -359,7 +359,7 @@ plan:title a owl:DatatypeProperty ;
 
 plan:number a owl:DatatypeProperty ;
   rdfs:label "number"@en ;
-  skos:definition "The number by which other pages cite a work plan within its delivery plan. It is a name, and says nothing of the order of work."@en ;
+  skos:definition "The number by which other pages cite a work plan within the delivery plan that it serves or whose slot it takes. A work plan with neither has no number, and is known by its `id`. The number is a name, and says nothing of the order of work."@en ;
   rdfs:domain plan:WorkPlan ; rdfs:range xsd:integer .
 
 plan:hasTheme a owl:ObjectProperty ;
