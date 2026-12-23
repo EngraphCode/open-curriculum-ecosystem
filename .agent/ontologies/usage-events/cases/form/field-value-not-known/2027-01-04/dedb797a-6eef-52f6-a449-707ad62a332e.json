@@ -33,6 +33,6 @@
   "harness": "not known",
   "harness_versions": ["2.1.0"],
   "ended": "not known",
-  "counts": "not known",
+  "counts": "complete",
   "not_known": []
 }
