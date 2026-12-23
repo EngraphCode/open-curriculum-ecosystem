@@ -245,6 +245,7 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | scope                      | permissions                                                   | for                                                                                                                                                                   |
 | -------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pull-request-work`        | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create/edit, comment, review reply, thread resolution                                                                                         |
+| `pull-request-read`        | `pull_requests: read`                                         | reading a pull request and its conversation (what `merge-bot gh -- pr view` mints)                                                                                    |
 | `pull-request-merge`       | `pull_requests: write`, `contents: write`                     | the merge act alone (what `merge-bot merge` mints itself)                                                                                                             |
 | `code-scanning-alerts`     | `security_events: read`                                       | reading code-scanning alerts                                                                                                                                          |
 | `workflow-dispatch`        | `actions: write`                                              | dispatching the upstream carrier workflow; re-running a failed job                                                                                                    |
@@ -687,6 +688,10 @@ begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
   not on the list for the same reason, and because it can make any write.
 - **The scope is fixed by the command.** There is no `--scope`; the help shows
   the scope of each command.
+- **A view of a private repository names its fields**, as in
+  `pr view <n> --json title,body,files`. The view's token reads pull requests
+  alone, and there GitHub refuses it the commits and the state of the checks,
+  which the plain view asks for.
 - **The text that was checked is the text sent.** The body file is read once,
   and `gh` gets a copy of that text in a private directory. The caller's path
   never reaches `gh`.

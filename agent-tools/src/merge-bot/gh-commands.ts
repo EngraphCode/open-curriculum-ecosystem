@@ -42,7 +42,7 @@ export const COPILOT_REVIEW_COMMAND = `${PULL_REQUEST} request-review`;
 
 export const GH_COMMANDS = {
   'pr view': {
-    scope: 'pull-request-conversation',
+    scope: 'pull-request-read',
     numbered: true,
     options: { '--json': 'fields', '--comments': 'switch' },
     required: [],

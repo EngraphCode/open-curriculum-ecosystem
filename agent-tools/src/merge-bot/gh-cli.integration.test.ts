@@ -22,7 +22,7 @@ describe('merge-bot gh, a command on the list', () => {
 
     expect(run.exit).toBe(0);
     expect(run.mints).toMatchObject([
-      { owner: 'acme', repoName: 'widgets', scope: 'pull-request-conversation' },
+      { owner: 'acme', repoName: 'widgets', scope: 'pull-request-read' },
     ]);
     expect(run.calls).toHaveLength(1);
     expect(run.calls[0]?.args).toEqual([
