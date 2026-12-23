@@ -1,3 +1,4 @@
+import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { claudePolicyRoutes } from './claude-adapter.js';
@@ -24,9 +25,10 @@ export async function runPreToolUseDispatch(
   return dispatchPreToolUse(claudePolicyRoutes, renderClaudeDecision, options);
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
+const entryPath = process.argv[1];
+const modulePath = fileURLToPath(import.meta.url);
 
-if (process.argv[1] === currentFilePath) {
+if (entryPath !== undefined && realpathSync(entryPath) === realpathSync(modulePath)) {
   const { exitCode } = await runPreToolUseDispatch();
   process.exit(exitCode);
 }
