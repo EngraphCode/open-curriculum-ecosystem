@@ -103,7 +103,8 @@ Every role is written with the fields below, in this order, so that roles compar
   edits, gate runs and reviews go to delegates; it writes only routing artefacts, the
   foundational documents (PDR-003) and its own checkpoint, handoff and session records, looks
   things up itself with searches and read-only commands (the owner, 2026-12-22), and runs the
-  host's own merge command once for a finished pull request (the owner, 2026-12-23).
+  host's own merge command, where it waits for the checks and refuses when one
+  fails, once for a finished pull request (the owner, 2026-12-23).
   It is no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
 - **Started by**: the owner, or its predecessor's handover (§Handoff).
 - **Starts**: every other working role, each for one briefed job (§Briefs), under the guard

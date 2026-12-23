@@ -37,8 +37,8 @@ is done well.
 - **Done is landed.** A delegate's "done" is not its pull request landed: an armed merge or
   monitor is a named next job with its closing action. Where branches must be up to date, updates
   are serialised, the next pull request after each merge. Propose the landing points; a delegate
-  lands them, or opens the pull request and ends, and you run the merge command
-  (`.agent/sub-agents/templates/coordinator.md`).
+  lands them, or ends once the pull request is ready and its review posted, and you run the merge
+  command (`.agent/sub-agents/templates/coordinator.md`).
 - **Seat count follows parallel work.** When the critical path narrows to one gated blocker, fold
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
   through its arc is preferred to two that hand each other work. Name the count of open threads

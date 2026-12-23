@@ -75,7 +75,8 @@ the Director as well.
    delegates (the owner, 2026-12-19); the only work it does itself is editing the foundational
    documents (PDR-003), writing its own checkpoint, handoff and session records, looking
    things up with searches and read-only commands (the owner, 2026-12-22), and running the
-   host's own merge command once for a finished pull request (the owner, 2026-12-23).
+   host's own merge command, where it waits for the checks and refuses when one
+   fails, once for a finished pull request (the owner, 2026-12-23).
    It starts Implementers and the other working roles, as
    subagents or sessions, and every review, each for one briefed job. A subagent starts
    only runners for job cards and Cricket suites, which start none (the owner, 2026-12-20), and

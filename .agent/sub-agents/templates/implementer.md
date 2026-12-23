@@ -105,8 +105,9 @@ the wait, start one background waiter, its output written to a named file beside
 committed with it, and its command and that file named in your log at once and in your next
 report, so the coordinator can inspect it, take no turn until it ends, and do not poll.
 
-Where the brief says that your job ends once the pull request is open, report and end then: do not
-wait for its checks or merge it. The coordinator runs the merge.
+Where the brief ends your job before the merge, the job ends once the pull request is marked ready
+and its review is posted, or where the brief says. Report and end then: do not wait for its checks
+or merge it. The coordinator runs the merge.
 
 ## How the Work Is Done
 
