@@ -17,8 +17,9 @@ export interface CommandReading {
   readonly stripped: string;
   /**
    * The line's commands, and its text as commands where something in it may run
-   * that text. The order is a contract: the first is always the line as the shell
-   * reads it, and any after it is text with its quoting blanked.
+   * that text. The order is a contract: the first holds the line as a shell may read
+   * it, with a hash after a parenthesis read each way, and any after it is text with
+   * its quoting blanked.
    */
   readonly commands: () => readonly Segments[];
 }
