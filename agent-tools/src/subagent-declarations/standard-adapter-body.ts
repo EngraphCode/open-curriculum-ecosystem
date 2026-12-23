@@ -9,7 +9,8 @@
  * not declared, and is the generator's to hold (closure item 6, 2b-ii). A declaration
  * carries only deviations from what is here. A Claude adapter whose body is
  * its template's System prompt block carries no title, pre-pointer line or pointer, and
- * closes with the provenance comment here in place of the standard closing.
+ * closes with the provenance comment here in place of the standard closing. The shell lines
+ * here follow the closing on every pointer adapter whose agent has a shell.
  *
  * @packageDocumentation
  */
@@ -39,6 +40,24 @@ export const STANDARD_CLOSINGS: Readonly<Record<SubagentPlatform, string>> = {
  * declaration has no place to carry one.
  */
 export const CLAUDE_PRE_POINTER = 'All file paths are relative to the repository root.';
+
+/**
+ * What every pointer adapter whose agent has a shell carries after its closing prose. It is
+ * here, and not in a component a template points to, because the adapter is the agent's own
+ * prompt: nothing has to be opened to meet it. Every such agent carries every line on every
+ * run, so a line earns its place by the cost and the frequency of the mistake it names, and a
+ * mistake that a hook or a tool already refuses needs none.
+ */
+export const SHELL_LINES = [
+  'Shell commands (detail: `.agent/reference/running-commands-*.md`):',
+  '',
+  '- Send output to a file and take the exit code from the command itself, never through a pipe: `cmd > out.txt 2>&1; rc=$?`. Behind `| tail`, a failed commit, push or gate reads as success.',
+  '- After a commit, a push or any other write, read the state it should have changed, and always before a retry.',
+  '- In a script of several steps, make each step depend on the one before (`&&` or `set -e`), so that nothing runs on after a failure.',
+  '- In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.',
+  '- Pass text that holds backticks or `$` in a file (`--body-file`, `git commit -F`), never inside double quotes, where the shell runs it.',
+  '- Stop a process only by the id you recorded when you started it, never by name (`pkill`): other sessions share the machine.',
+].join('\n');
 
 /**
  * The closing a Claude adapter carries after its System prompt body: an HTML comment naming

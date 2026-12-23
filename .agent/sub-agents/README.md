@@ -58,6 +58,11 @@ codex:
 ---
 ```
 
+Every pointer adapter whose agent has a shell also carries a few lines on running commands, after
+its closing prose. They are written once, as `SHELL_LINES` in
+`agent-tools/src/subagent-declarations/standard-adapter-body.ts`, and rendered into each adapter
+because an agent always has its adapter and may not open a component its template names.
+
 A template or a variant may name a `capability` in place of a platform `model`: one of
 `frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
 then carries the model that `.agent/sub-agents/capabilities.json` gives that tier on its

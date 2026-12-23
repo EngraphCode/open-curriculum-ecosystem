@@ -11,7 +11,8 @@
 
 import type { Capability } from './capabilities.js';
 import type { ClaudeFields } from './claude-fields.js';
-import { canonicalAdapterTitle } from './standard-adapter-body.js';
+import { CLAUDE_DEFAULTS } from './adapter-defaults.js';
+import { canonicalAdapterTitle, SHELL_LINES, STANDARD_CLOSINGS } from './standard-adapter-body.js';
 import { SUBAGENT_PLATFORMS, type SubagentPlatform } from './declaration-scalars.js';
 import type { CodexFields, SubagentDeclaration, SubagentVariant } from './subagent-declaration.js';
 
@@ -101,6 +102,23 @@ export function specsOf(declaration: SubagentDeclaration): readonly AdapterSpec[
       systemPrompt: declaration.systemPrompt,
     },
   ];
+}
+
+/**
+ * Whether the agent a spec renders has a shell, read from its Claude tools: every tool where
+ * none are listed (`inherit`, or a variant that declares none), a role's default list, or a
+ * list naming Bash, whole or scoped. The Codex adapter follows the same reading, since a Codex
+ * declaration lists no tools.
+ */
+export function hasShell(spec: AdapterSpec): boolean {
+  const tools = spec.claude?.tools ?? (spec.fillDefaults ? CLAUDE_DEFAULTS.tools : 'inherit');
+  return tools === 'inherit' || /\bBash\b/u.test(tools);
+}
+
+/** What a pointer adapter closes with: its note or the standard prose, then the shell lines for an agent that has a shell. */
+export function pointerClosing(platform: SubagentPlatform, spec: AdapterSpec): string {
+  const closing = spec[platform]?.note ?? STANDARD_CLOSINGS[platform];
+  return hasShell(spec) ? `${closing}\n\n${SHELL_LINES}` : closing;
 }
 
 /**

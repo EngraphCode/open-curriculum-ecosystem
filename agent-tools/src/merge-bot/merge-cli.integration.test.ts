@@ -149,6 +149,19 @@ function runMerge(input: {
 
 const PR_ARGS = ['--pr', '42'] as const;
 
+describe('runMergeBotCli merge, after the merge', () => {
+  it('says what is left to do after a merge that landed, and only then, with stdout the object alone under --json', async () => {
+    const merged = runMerge({ args: [...PR_ARGS, '--json'], readings: [settledReading()] });
+    expect(await merged.exit).toBe(0);
+    expect(merged.errText()).toContain('next: ');
+    expect(merged.out()).not.toContain('next: ');
+
+    const failed = runMerge({ args: ['--pr', 'nonsense'], readings: [settledReading()] });
+    expect(await failed.exit).not.toBe(0);
+    expect(failed.errText()).not.toContain('next: ');
+  });
+});
+
 describe('runMergeBotCli merge', () => {
   it('merges a settled PR: exit 0, sha on stdout, sweep note and grounds on stderr, token in neither stream', async () => {
     const run = runMerge({ args: [...PR_ARGS], readings: [settledReading()] });
