@@ -30,10 +30,10 @@ function toFinding(result: EngineResult, rules: HeldRules): Result<Finding, Grap
   const address = result.sourceShape.value;
   const rule = rules.get(address);
   const subject = fromEngineTerm(result.focusNode);
-  if (rule === undefined || subject === undefined || subject.termType === 'Literal') {
+  if (rule === undefined || subject === undefined) {
     return err({
       name: 'engine-failed',
-      message: `The engine gave a result that has no rule or no node as its subject: shape ${address}, subject ${result.focusNode.value}.`,
+      message: `The engine gave a result that has no rule, or a subject that no finding can hold: shape ${address}, subject ${result.focusNode.value}.`,
     });
   }
   // The engine gives null for a path or a value that a result does not have.

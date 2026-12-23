@@ -16,8 +16,11 @@ export interface Finding {
   /** The whole address of the rule: a shape's own, or the one handed over with a query. */
   readonly rule: string;
   readonly severity: Severity;
-  /** The node that breaks the rule. */
-  readonly subject: NamedNode | BlankNode;
+  /**
+   * What breaks the rule. A node with no address has the label that it has in the
+   * data. It is a text or a number where a shape checks one.
+   */
+  readonly subject: NamedNode | BlankNode | Literal;
   /** The rule's own message, as its author wrote it. */
   readonly message: string;
   /** The property at fault, where the shape's path is a single address. */
@@ -45,7 +48,8 @@ export interface Finding {
  * - `graph-refused`: a query chooses among graphs, by `GRAPH` or `FROM`.
  * - `unrepeatable-query`: a query reads the clock, or asks for chance.
  * - `unclear-query`: a query has a `<` that may open an address or mean "less
- *   than", or an address with an escape in it.
+ *   than", or an address or a word with a character escape in it, such as
+ *   `\u0053`.
  * - `not-a-select`: a query is of another form than `SELECT`.
  * - `unbound-value`: a query asks for a value that is not given, or misspells the
  *   address that asks for one.

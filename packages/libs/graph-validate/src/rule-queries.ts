@@ -16,8 +16,8 @@ import type { QueryValues } from './values.js';
  * A rule that SHACL Core cannot say, as a SPARQL query that returns the nodes
  * that break it.
  *
- * It returns exactly three columns: `?subject`, the address of the node;
- * `?severity`, `sh:Violation` or `sh:Warning`; and `?message`, a text.
+ * It returns exactly three columns: `?subject`, the node, which may be one with
+ * no address; `?severity`, `sh:Violation` or `sh:Warning`; and `?message`, a text.
  */
 export interface RuleQuery {
   /** The rule's whole address. */
@@ -111,8 +111,8 @@ function readSeverity(row: Row): Result<Severity, GraphError> {
 
 function toFinding(rule: string, row: Row): Result<Finding, GraphError> {
   const subject = row.get('subject');
-  if (subject?.termType !== 'NamedNode') {
-    return err({ name: 'bad-row', message: 'it returns a ?subject that is not an address.' });
+  if (subject === undefined || subject.termType === 'Literal') {
+    return err({ name: 'bad-row', message: 'it returns a ?subject that is a text, or none.' });
   }
   const message = row.get('message');
   if (message?.termType !== 'Literal' || !TEXTS.has(message.datatype.value)) {

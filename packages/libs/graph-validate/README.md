@@ -36,7 +36,13 @@ reads no file and prints nothing.
   `BNODE()` are refused. The time is a value: `<urn:value:now>`.
 - **Write each address in a query whole and without escapes**, and put a space
   after each "less than" sign. Where a `<` could be read in two ways the query is
-  refused.
+  refused. A word with a character escape in it, such as `\u0053`, is refused too.
+- **The subject of a finding may have no address, or be a text or a number.** A
+  node with no address has the label that it has in the graph you handed over, so
+  look for your file by that label. A text or a number is a subject where a shape
+  checks a value: look for the statements of your graph that hold it. A rule query
+  may return a node with no address, and not a text or a number.
+- **With no shapes and no rule queries, `check` gives no findings** and no error.
 
 A graph comes in as an array of `graph-core` quads, and all its graphs are read
 as one.
@@ -73,7 +79,10 @@ The members of a list are reached by
   refused, and `owl:imports` fetches nothing and is refused.
 - Every fault in the form of the shapes is named in one run, each on a line of
   the message. These are still named one at a time: a missing address, a missing
-  message, `sh:sparql`, and a shape that no target leads to.
+  message, a wrong severity, `sh:sparql`, `sh:target`, and a shape that no target
+  leads to.
+- **Give each rule a test case in which it fires.** A target class or a path that is
+  misspelt in your own words, not in SHACL's, checks nothing and gives no error.
 
 ### Limits
 

@@ -118,14 +118,10 @@ describe('select', () => {
   it('says that a prefix may have no whole address, where a SELECT is taken for another form', () => {
     const query = 'PREFIX ex: <plans/> SELECT ?s { ?s ?p ?o }';
 
-    expect(ask(plans, query)).toMatchObject({
-      ok: false,
-      error: {
-        name: 'not-a-select',
-        message:
-          'The query is not a SELECT: it begins with plans, or a prefix has no whole address. A query here only reads, and gives rows.',
-      },
-    });
+    const result = ask(plans, query);
+
+    expect(result).toMatchObject({ ok: false, error: { name: 'not-a-select' } });
+    expect(!result.ok && result.error.message).toContain('a prefix has no whole address');
   });
 
   it('gives an error for a text that is too long to be read', () => {

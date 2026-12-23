@@ -71,6 +71,40 @@ describe('a query where it is unclear what a "less than" sign opens', () => {
     expect(outcome(body)).toBe('unclear-query');
   });
 
+  it.each([
+    ['SERVICE', String.raw`{ \u0053ERVICE SILENT <urn:s> {} }`],
+    ['SERVICE, inside the word', String.raw`{ S\u0045RVICE SILENT <urn:s> {} }`],
+    ['SERVICE, after a number', String.raw`{ ?s ?p 1\u0053ERVICE SILENT <urn:s> {} }`],
+    ['GRAPH', String.raw`{ \u0047RAPH ?g {} }`],
+    ['NOW()', String.raw`{ BIND(\u004eOW() AS ?x) }`],
+    ['NOW(), in the long form', String.raw`{ BIND(N\U0000004fW() AS ?x) }`],
+    ['RAND()', String.raw`{ BIND(\u0052AND() AS ?x) }`],
+    ['UUID()', String.raw`{ BIND(\u0055UID() AS ?x) }`],
+    ['STRUUID()', String.raw`{ BIND(STR\u0055UID() AS ?x) }`],
+    ['BNODE()', String.raw`{ BIND(\u0042NODE() AS ?x) }`],
+    ['a prefix', String.raw`{ ?s e\u0078:p ?o }`],
+    ['a variable', String.raw`{ ?\u0073 ?p ?o }`],
+  ])('is refused, with the escape of a character in %s', (_, body) => {
+    expect(outcome(body)).toBe('unclear-query');
+  });
+
+  it('is refused, with the escape of a character in FROM', () => {
+    const query = String.raw`SELECT * \u0046ROM <urn:g> { ?s ?p ?o }`;
+
+    expect(outcomeOf(query)).toBe('unclear-query');
+  });
+
+  it.each([
+    ['a text', String.raw`{ ?s ?p ?o FILTER(?o != "\u0053ERVICE") }`],
+    ['a comment', String.raw`{ ?s ?p ?o } # \u0053ERVICE`],
+  ])('is accepted, with the escape of a character in %s', (_, body) => {
+    expect(outcome(body)).toBe('accepted');
+  });
+
+  it('is accepted, with a sign in a name that is written with a stroke before it', () => {
+    expect(outcome(String.raw`{ ?s ?p ?o FILTER(?o != ex:it\'s) }`)).toBe('accepted');
+  });
+
   it('is refused where the prefix stands straight after its keyword', () => {
     const body = 'FILTER(true||1 <ex:a)SERVICE#>\nSILENT ex:s{}';
 
