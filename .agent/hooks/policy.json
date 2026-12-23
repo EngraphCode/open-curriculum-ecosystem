@@ -229,7 +229,7 @@
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Force drops the check by which git keeps a file whose edits are not committed, so those edits are lost, parallel agents' included. Use `git rm -r` without force; where it stops at a file, that file holds uncommitted work: leave it until whoever made the edits has committed them."
+          "reappraisal": "Force drops the check by which git keeps a file whose edits are not committed, so those edits are lost, parallel agents' included. Use `git rm -r` without force; where it stops at a file, that file holds uncommitted work: leave it until whoever made the edits has committed them. To take files out of the index alone, with `--cached`, leave out the force option."
         },
         {
           "pattern": "rm -rf",
