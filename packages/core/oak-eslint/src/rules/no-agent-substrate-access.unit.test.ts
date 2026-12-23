@@ -7,6 +7,7 @@ import { ruleTester } from '../test-support/rule-tester.js';
 const APP_TEST_FILE = '/repo/apps/oak-search-cli/src/lib/indexing/example.integration.test.ts';
 const APP_PRODUCT_FILE = '/repo/apps/oak-search-cli/src/lib/indexing/loader.ts';
 const APP_CONFIG_FILE = '/repo/apps/oak-search-cli/vitest.config.ts';
+const SHARED_CONFIG_FILE = '/repo/packages/core/workspace-config/src/vitest.config.base.ts';
 const AGENT_TOOLS_FILE = '/repo/agent-tools/src/repo-check/repo-check.ts';
 
 ruleTester.run('no-agent-substrate-access', noAgentSubstrateAccessRule, {
@@ -47,6 +48,11 @@ ruleTester.run('no-agent-substrate-access', noAgentSubstrateAccessRule, {
     {
       filename: APP_CONFIG_FILE,
       code: `export default { exclude: ['../../.agent/reference/**'] };`,
+    },
+    // The same in a configuration base that others extend.
+    {
+      filename: SHARED_CONFIG_FILE,
+      code: `export const exclude = ['../../.agent/reference/**'];`,
     },
     // Prose that names a substrate path: a message, a report's text, a comment.
     {

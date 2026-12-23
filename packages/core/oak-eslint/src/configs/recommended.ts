@@ -239,8 +239,9 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     // agent-tools/ (the substrate operator) is exempt inside the rule. The
     // companion IMPORT boundary is enforced by the depcruise
     // `no-import-from-agent-substrate` forbidden rule. Strict (PDR-126): it
-    // sits at `error` with no violation behind it. Doctrine: owner 2026-06-22,
-    // .agent/directives/testing-strategy.md.
+    // sits at `error` with no violation behind it. The ban on reading is owner
+    // doctrine, 2026-06-22, .agent/directives/testing-strategy.md; covering a
+    // held path, one that is written to included, is the rule's own step.
     '@oaknational/no-agent-substrate-access': 'error',
     // Bans `throw` in favour of the Result pattern (ADR-088 /
     // use-result-pattern). The owner's ruling of 2026-09-08 on the rule's

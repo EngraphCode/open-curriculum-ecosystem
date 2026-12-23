@@ -21,7 +21,9 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
  * The doctrine, made checkable: an app does not depend on that folder. The sole
  * sanctioned substrate operator is `agent-tools/` (the tooling whose job IS to
  * manage `.agent/`); files under `agent-tools/` are exempt. There is no
- * per-path allowlist: the prohibition is absolute (owner doctrine 2026-06-22).
+ * per-path allowlist. The ban on reading the substrate is owner doctrine of
+ * 2026-06-22, and absolute. That this rule covers a path held in product code,
+ * one that is written to included, is the rule's own step from it.
  *
  * Two checks carry it:
  *
@@ -30,10 +32,11 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
  *    wherever it stands: a constant, a default, an argument to `join` or
  *    `resolve`. The path is the dependency, whatever is done with it, so a path
  *    that is written to counts as well as one that is read. Test files
- *    (`*.test.*`, `*.spec.*`) and tool configuration (`*.config.*`) are outside
- *    this check: they hold such paths as sample values and ignore patterns.
- *    Prose that mentions `.agent/`, and a web address that contains it, are not
- *    paths.
+ *    (`*.test.*`, `*.spec.*`) and tool configuration (`*.config.*`,
+ *    `*.config.base.*`) are outside this check: they hold such paths as sample
+ *    values and ignore patterns. Set-up and support files count as product code.
+ *    Prose that mentions `.agent/` is no path, nor is a web address written
+ *    whole, from `http:` or `https:`.
  * 2. **A direct access**, in every file, tests and configuration included: a
  *    literal that contains a `.agent/` segment, given to `new URL(...)` or to a
  *    filesystem read bound to a `node:fs` import, by a named import
@@ -69,7 +72,7 @@ const AGENT_SUBSTRATE_SEGMENT = /(?:^|\/)\.agent\//u;
 // A whole value that is a path to the substrate or into it, and no web address.
 const AGENT_SUBSTRATE_PATH = /^(?!https?:)(?:\S*\/)?\.agent(?:\/\S*)?$/u;
 
-const TEST_OR_TOOL_CONFIG_FILE = /\.(?:test|spec|config)\.[cm]?[jt]sx?$/u;
+const TEST_OR_TOOL_CONFIG_FILE = /\.(?:test|spec|config(?:\.base)?)\.[cm]?[jt]sx?$/u;
 
 // Module specifiers whose imports bind the Node filesystem API.
 const FS_MODULE_SOURCES = new Set<string>(['fs', 'node:fs', 'fs/promises', 'node:fs/promises']);
