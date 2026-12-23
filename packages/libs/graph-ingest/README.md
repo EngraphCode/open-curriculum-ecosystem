@@ -51,6 +51,9 @@ address given as a context is refused.
   `false` in its place, or in a list of such groups, is refused.
 - **Types.** `type: Plna` is not refused: a word that the context lacks becomes an
   address under the base. So a rule has to list the types that are allowed.
+- **A group where a text or a link belongs is not refused** when the context has
+  its fields: `title: {}`, `serves: {}` and `title: { title: x }` each leave a part
+  with no name in the graph. So a rule has to check the kind of value of each field.
 - **Values.** A value reaches the graph as it was typed, or the file is refused,
   but for the comments below. These are refused: a value left empty; an empty list that would leave no statement; a number that
   would not come back as it was typed (`007`, `4.0`, `1e-7`); an anchor, an alias
