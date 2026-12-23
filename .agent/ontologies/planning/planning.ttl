@@ -1,0 +1,856 @@
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The planning and delivery ontology: what each word that a plan uses means.
+#
+# - What a valid set of plans looks like (how many, which are required, what is forbidden) is a rule,
+#   and rules are shapes and queries, never definitions here.
+# - context.jsonld, beside this file, maps the spelling of each front-matter field and each heading
+#   of a page to its term here. The label of a section is its exact heading, and the label of a value
+#   in a closed list is its exact spelling in a plan file.
+# - `id` and `type` in the front matter are RDF's own: a thing's address, and its class.
+# - A closed list is every value declared in this file to be of the list's class. Each value is
+#   written once, and a rule reads the list by its class, so there is no owl:oneOf to keep in step.
+# - A field whose order matters, or which must be seen to be empty, has an RDF list as its range. The
+#   definition says what the list holds. This is outside OWL DL, which nothing here relies on.
+# - The namespace is a placeholder until the ontology is published at an address of its own.
+
+<https://example.org/oce/planning>
+  a owl:Ontology ;
+  rdfs:label "Planning and delivery ontology"@en ;
+  skos:definition "The plans that work is steered by, what each holds, and how they relate."@en ;
+  owl:versionInfo "0.1.0" .
+
+# ================================================================ classes
+
+# ---------------------------------------------------------------- the six tiers of plan
+
+plan:Plan a owl:Class ;
+  rdfs:label "Plan"@en ;
+  skos:definition "Anything at one of the six tiers. Not used on its own: every plan is exactly one tier."@en ;
+  owl:equivalentClass [ a owl:Class ;
+    owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] .
+
+plan:Vision a owl:Class ; rdfs:subClassOf plan:Plan ;
+  rdfs:label "Vision"@en ;
+  skos:definition "What a repository is for: standing inspiration and guidance, simple and bold. It holds no bets."@en .
+
+plan:Initiative a owl:Class ; rdfs:subClassOf plan:Plan ;
+  rdfs:label "Initiative"@en ;
+  skos:definition "One impact intent: the change wanted, for named people, and how it would be seen to happen. It is long-lived, and ends when the owner judges the impact met or retires it."@en .
+
+plan:StrategicPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
+  rdfs:label "Strategic plan"@en ;
+  skos:definition "A bet that can be completed: one outcome, pursued because it is expected to serve an initiative."@en .
+
+plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
+  rdfs:label "Delivery plan"@en ;
+  skos:definition "The steering of a set of work plans. It delivers a result its users can use, or evidence that changes the decision to continue, reshape or stop its strategic plan."@en .
+
+plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
+  rdfs:label "Work plan"@en ;
+  skos:definition "The execution of one job by one Implementer, the role that does a single bounded piece of work. Every decision the job needs is already made."@en .
+
+plan:JobCard a owl:Class ; rdfs:subClassOf plan:Plan ;
+  rdfs:label "Job card"@en ;
+  skos:definition "A closed list of steps for the least capable agent that can follow one. It may ask for something to be recognised, and never for a choice. It is replaced and not edited."@en .
+
+# The link upwards is deliberately not an owl:FunctionalProperty. Shown two parents, a reasoner
+# would conclude that they are one thing and merge them. A rule reports two parents as an error.
+[] a owl:AllDisjointClasses ;
+   owl:members ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) .
+
+# ---------------------------------------------------------------- what a plan holds or points to
+
+plan:Criterion a owl:Class ;
+  rdfs:label "Criterion"@en ;
+  skos:definition "A statement that is true once the work is complete. For discovery, it is a question that has then been answered."@en .
+
+plan:Proof a owl:Class ;
+  rdfs:label "Proof"@en ;
+  skos:definition "The means by which a criterion is shown to be met."@en .
+
+plan:Review a owl:Class ;
+  rdfs:label "Review"@en ;
+  skos:definition "A judgement of a plan or of its work, made from one perspective by a reviewer who is named beforehand."@en .
+
+plan:Agreement a owl:Class ;
+  rdfs:label "Agreement"@en ;
+  skos:definition "The owner's agreement to a plan, identified by its time and by where the owner's words are kept."@en .
+
+plan:Edge a owl:Class ;
+  rdfs:label "Edge"@en ;
+  skos:definition "A relation that bears on when two pieces of work can run: from the plan that states it to another plan, or to a pull request."@en .
+
+plan:PullRequest a owl:Class ;
+  rdfs:label "Pull request"@en ;
+  skos:definition "One set of changes to one repository, reviewed and merged together."@en .
+
+plan:WriteTarget a owl:Class ;
+  rdfs:label "Write target"@en ;
+  skos:definition "A place that the work changes."@en .
+
+plan:UpkeepReason a owl:Class ;
+  rdfs:label "Reason for upkeep"@en ;
+  skos:definition "The fact that calls for upkeep: a published advisory, something that changed outside, or something that nothing uses."@en .
+
+plan:AgentInRole a owl:Class ;
+  rdfs:label "Agent in a role"@en ;
+  skos:definition "One agent, together with the role in which it does the work."@en .
+
+plan:Closing a owl:Class ;
+  rdfs:label "Closing"@en ;
+  skos:definition "The event of a work plan ending: when it ended, and how."@en .
+
+plan:Step a owl:Class ;
+  rdfs:label "Step"@en ;
+  skos:definition "One action of a job card, with what must hold before it and what is expected after it."@en .
+
+plan:ScriptedPart a owl:Class ;
+  rdfs:label "Scripted part"@en ;
+  skos:definition "The part of a recognition that is exact, and so is done by a program and not by the agent."@en .
+
+plan:RunThing a owl:Class ;
+  rdfs:label "Thing we run"@en ;
+  skos:definition "Something in use about which a security advisory can be published, such as a package or a service."@en .
+
+plan:Repository a owl:Class ;
+  rdfs:label "Repository"@en ;
+  skos:definition "A version-controlled store of files, in which plans are kept or which their work changes."@en .
+
+plan:Section a owl:Class ;
+  rdfs:label "Section"@en ;
+  skos:definition "The text of a plan's page under one of its fixed headings. The graph holds whether there is any and a digest of it, and never the text."@en .
+
+plan:KindOfFact a owl:Class ;
+  rdfs:label "Kind of fact"@en ;
+  skos:definition "A sort of statement that has one home among the types of document, so that nothing is stated in two places."@en .
+
+# ---------------------------------------------------------------- the classes of the closed lists
+
+plan:State a owl:Class ;
+  rdfs:label "State"@en ;
+  skos:definition "Where a plan is in its life, as far as only a person or an agent can know it. What can be worked out from other plans, such as whether work is ready, is not a state."@en .
+
+plan:InitiativeState a owl:Class ; rdfs:subClassOf plan:State ;
+  rdfs:label "State of an initiative"@en ;
+  skos:definition "A state that an initiative can be in."@en .
+
+plan:StrategicPlanState a owl:Class ; rdfs:subClassOf plan:State ;
+  rdfs:label "State of a strategic plan"@en ;
+  skos:definition "A state that a strategic plan can be in."@en .
+
+plan:DeliveryPlanState a owl:Class ; rdfs:subClassOf plan:State ;
+  rdfs:label "State of a delivery plan"@en ;
+  skos:definition "A state that a delivery plan can be in."@en .
+
+plan:WorkPlanEnding a owl:Class ; rdfs:subClassOf plan:State ;
+  rdfs:label "Ending of a work plan"@en ;
+  skos:definition "A state in which a work plan can close. It is the only state a work plan states: until then, whether it is taken says the rest."@en .
+
+plan:WorkKind a owl:Class ;
+  rdfs:label "Kind of work"@en ;
+  skos:definition "Whether work is new or is upkeep, and which sort of upkeep. Upkeep keeps a delivered thing doing what it was accepted to do, without changing its intent or its acceptance criteria."@en .
+
+plan:ProofKind a owl:Class ;
+  rdfs:label "Kind of proof"@en ;
+  skos:definition "The means by which a proof is decided, chosen to fit the claim."@en .
+
+plan:EdgeKind a owl:Class ;
+  rdfs:label "Kind of edge"@en ;
+  skos:definition "What it is about two pieces of work that bears on when each can run."@en .
+
+plan:Checkpoint a owl:Class ;
+  rdfs:label "Checkpoint"@en ;
+  skos:definition "A moment set beforehand at which whoever steers the work steps back and asks whether it is still the right work."@en .
+
+plan:Risk a owl:Class ;
+  rdfs:label "Risk"@en ;
+  skos:definition "How much harm a mistake in a change could do. It decides the depth of review."@en .
+
+# ================================================================ values of the closed lists
+
+# ---------------------------------------------------------------- states
+
+plan:active a plan:InitiativeState , plan:StrategicPlanState ;
+  rdfs:label "active"@en ;
+  skos:definition "Chosen to be pursued now."@en .
+
+plan:inactive a plan:InitiativeState ;
+  rdfs:label "inactive"@en ;
+  skos:definition "Kept, and not pursued now."@en .
+
+plan:met a plan:InitiativeState ;
+  rdfs:label "met"@en ;
+  skos:definition "Ended, because the owner judged that the impact had come about."@en .
+
+plan:retired a plan:InitiativeState ;
+  rdfs:label "retired"@en ;
+  skos:definition "Ended by the owner without a judgement that the impact had come about."@en .
+
+plan:sketch a plan:StrategicPlanState ;
+  rdfs:label "sketch"@en ;
+  skos:definition "Written down as a possible next bet, and not yet pursued."@en .
+
+# The word "closed" is also the field of a work plan, whose term is plan:closing.
+plan:closedState a plan:StrategicPlanState ;
+  rdfs:label "closed"@en ;
+  skos:definition "The bet has ended, whether or not its outcome was reached."@en .
+
+plan:named a plan:DeliveryPlanState ;
+  rdfs:label "named"@en ;
+  skos:definition "Placed in its strategic plan's order with a one-line intent, and not yet written in full."@en .
+
+plan:written a plan:DeliveryPlanState ;
+  rdfs:label "written"@en ;
+  skos:definition "Written in full, and not started."@en .
+
+plan:live a plan:DeliveryPlanState ;
+  rdfs:label "live"@en ;
+  skos:definition "Started, and not ended."@en .
+
+plan:done a plan:DeliveryPlanState , plan:WorkPlanEnding ;
+  rdfs:label "done"@en ;
+  skos:definition "Ended with every one of its criteria met."@en .
+
+plan:abandoned a plan:DeliveryPlanState , plan:WorkPlanEnding ;
+  rdfs:label "abandoned"@en ;
+  skos:definition "Ended without every one of its criteria met, for whatever reason."@en .
+
+# ---------------------------------------------------------------- kinds of work
+
+plan:newWork a plan:WorkKind ;
+  rdfs:label "new work"@en ;
+  skos:definition "Work that changes what a thing is for, or what its users can do, agents and maintainers included."@en .
+
+plan:criticalAdvisory a plan:WorkKind ;
+  rdfs:label "critical advisory"@en ;
+  skos:definition "Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure."@en .
+
+plan:bugFix a plan:WorkKind ;
+  rdfs:label "bug fix"@en ;
+  skos:definition "Upkeep that restores behaviour accepted before the plan began. Putting right the plan's own work is not a bug fix."@en .
+
+plan:maintenance a plan:WorkKind ;
+  rdfs:label "maintenance"@en ;
+  skos:definition "Upkeep that answers a change outside, made after the thing was accepted, or that removes what nothing uses."@en .
+
+# ---------------------------------------------------------------- kinds of proof
+
+plan:test a plan:ProofKind ;
+  rdfs:label "test"@en ;
+  skos:definition "A program decides it, by passing or failing."@en .
+
+plan:measurement a plan:ProofKind ;
+  rdfs:label "measurement"@en ;
+  skos:definition "A count, a time or a comparison is taken, and set against what the criterion asks."@en .
+
+plan:reading a plan:ProofKind ;
+  rdfs:label "reading"@en ;
+  skos:definition "A named reader judges, against criteria written beforehand."@en .
+
+plan:ownerProof a plan:ProofKind ;
+  rdfs:label "owner"@en ;
+  skos:definition "Only the owner can decide it."@en .
+
+# ---------------------------------------------------------------- kinds of edge
+
+plan:ordering a plan:EdgeKind ;
+  rdfs:label "ordering"@en ;
+  skos:definition "This work needs a result of the other before it can start."@en .
+
+plan:interface a plan:EdgeKind ;
+  rdfs:label "interface"@en ;
+  skos:definition "One of the two provides a contract that the other uses, so both hold to it."@en .
+
+plan:conflict a plan:EdgeKind ;
+  rdfs:label "conflict"@en ;
+  skos:definition "Both change the same files or resources, so they cannot run at the same time."@en .
+
+# ---------------------------------------------------------------- checkpoints
+
+plan:afterFirstWorkPlan a plan:Checkpoint ;
+  rdfs:label "first work plan"@en ;
+  skos:definition "When the first work plan has ended, taken as a sample of the rest."@en .
+
+plan:atTripwire a plan:Checkpoint ;
+  rdfs:label "tripwire"@en ;
+  skos:definition "When a limit that was set as a warning is passed, such as an estimate."@en .
+
+plan:atMidpoint a plan:Checkpoint ;
+  rdfs:label "midpoint"@en ;
+  skos:definition "When the point set as the middle of the delivery plan is reached."@en .
+
+plan:beforePullRequest a plan:Checkpoint ;
+  rdfs:label "pull request"@en ;
+  skos:definition "When a pull request is ready, and before it opens."@en .
+
+# ---------------------------------------------------------------- risks
+
+plan:plain a plan:Risk ;
+  rdfs:label "plain"@en ;
+  skos:definition "A plain fix, whose effect can be seen whole."@en .
+
+plan:ordinary a plan:Risk ;
+  rdfs:label "ordinary"@en ;
+  skos:definition "Neither a plain fix nor a change that much else relies on."@en .
+
+plan:high a plan:Risk ;
+  rdfs:label "high"@en ;
+  skos:definition "A change on which much else relies, so that a mistake would spread."@en .
+
+# ---------------------------------------------------------------- kinds of fact
+
+# A starting list, which the first real use of the ontology may change. What every plan says of
+# itself, such as its title, its state and who gains, is not on it: such a fact is about that plan
+# alone, and is stated there.
+
+plan:purposeOfRepository a plan:KindOfFact ;
+  rdfs:label "purpose of a repository"@en ;
+  skos:definition "What a repository is for."@en .
+
+plan:impactWanted a plan:KindOfFact ;
+  rdfs:label "impact wanted"@en ;
+  skos:definition "A change wanted in the world, for whom, and how much it matters beside others."@en .
+
+plan:betMade a plan:KindOfFact ;
+  rdfs:label "bet made"@en ;
+  skos:definition "The outcome that is bet on, what is left out of it, and how much may be spent on it."@en .
+
+plan:divisionOfWork a plan:KindOfFact ;
+  rdfs:label "division of work"@en ;
+  skos:definition "How a piece of delivery is divided into work plans and pull requests, and in what order they go."@en .
+
+plan:steeringOfWork a plan:KindOfFact ;
+  rdfs:label "steering of work"@en ;
+  skos:definition "Who briefs the agents of a piece of delivery, how the work is reviewed, and when it is stepped back from."@en .
+
+plan:jobToDo a plan:KindOfFact ;
+  rdfs:label "job to do"@en ;
+  skos:definition "What one Implementer is to do, what it needs to start, and what it changes."@en .
+
+plan:progressOfJob a plan:KindOfFact ;
+  rdfs:label "progress of a job"@en ;
+  skos:definition "Which agent has taken a job, and whether the job has ended."@en .
+
+plan:stepsOfRoutine a plan:KindOfFact ;
+  rdfs:label "steps of a routine"@en ;
+  skos:definition "The exact steps by which a routine piece of work is carried out."@en .
+
+plan:Vision plan:isHomeOf plan:purposeOfRepository .
+plan:Initiative plan:isHomeOf plan:impactWanted .
+plan:StrategicPlan plan:isHomeOf plan:betMade .
+plan:DeliveryPlan plan:isHomeOf plan:divisionOfWork , plan:steeringOfWork .
+plan:WorkPlan plan:isHomeOf plan:jobToDo , plan:progressOfJob .
+plan:JobCard plan:isHomeOf plan:stepsOfRoutine .
+
+# ================================================================ properties: the front matter
+
+# ---------------------------------------------------------------- identity, place and state
+
+plan:title a owl:DatatypeProperty ;
+  rdfs:label "title"@en ;
+  skos:definition "The name by which people know the plan. It is held here and not repeated on the page."@en ;
+  rdfs:domain plan:Plan ; rdfs:range xsd:string .
+
+plan:number a owl:DatatypeProperty ;
+  rdfs:label "number"@en ;
+  skos:definition "The number by which other pages cite a work plan within its delivery plan. It is a name, and says nothing of the order of work."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range xsd:integer .
+
+plan:hasTheme a owl:ObjectProperty ;
+  rdfs:label "has theme"@en ;
+  skos:definition "The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves."@en ;
+  rdfs:domain plan:Plan ; rdfs:range rdf:List .
+
+plan:themesOf a owl:ObjectProperty ;
+  rdfs:label "themes of"@en ;
+  skos:definition "The repository whose plans take their themes from this list."@en ;
+  rdfs:domain skos:ConceptScheme ; rdfs:range plan:Repository .
+
+plan:repository a owl:ObjectProperty ;
+  rdfs:label "repository"@en ;
+  skos:definition "The repository concerned: the one a vision is for, the one a pull request is made to, or the one a changed place is in."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:PullRequest plan:WriteTarget ) ] ;
+  rdfs:range plan:Repository .
+
+plan:state a owl:ObjectProperty ;
+  rdfs:label "state"@en ;
+  skos:definition "Where the plan is in its life now."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan ) ] ;
+  rdfs:range plan:State .
+
+plan:priority a owl:DatatypeProperty ;
+  rdfs:label "priority"@en ;
+  skos:definition "How early an initiative's work is chosen when there is a choice between initiatives. The initiative numbered 1 is chosen first."@en ;
+  rdfs:domain plan:Initiative ; rdfs:range xsd:integer .
+
+plan:place a owl:DatatypeProperty ;
+  rdfs:label "place"@en ;
+  skos:definition "The plan's position in the order in which its parent's plans are taken up, counted from 1."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan ) ] ;
+  rdfs:range xsd:integer .
+
+plan:appetite a owl:DatatypeProperty ;
+  rdfs:label "appetite"@en ;
+  skos:definition "How much the bet is worth, as the number of delivery plans that may be started for it, those later abandoned included."@en ;
+  rdfs:domain plan:StrategicPlan ; rdfs:range xsd:integer .
+
+# ---------------------------------------------------------------- links upwards
+
+plan:serves a owl:ObjectProperty ;
+  rdfs:label "serves"@en ;
+  skos:definition "The plan's parent, at the tier above, for the sake of which it exists. What a plan is served by is worked out from these links and never written."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] .
+
+plan:restores a owl:ObjectProperty ;
+  rdfs:label "restores"@en ;
+  skos:definition "What a bug fix or a critical advisory puts right, in place of a parent: a criterion that had been accepted or, for an advisory, the thing in use that is exposed."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( plan:Criterion plan:RunThing ) ] .
+
+plan:takesSlotOf a owl:ObjectProperty ;
+  rdfs:label "takes slot of"@en ;
+  skos:definition "The delivery plan against whose limits a work plan that restores something is counted. It is not that work plan's parent."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range plan:DeliveryPlan .
+
+# ---------------------------------------------------------------- the kind of work
+
+plan:workKind a owl:ObjectProperty ;
+  rdfs:label "kind of work"@en ;
+  skos:definition "Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:range plan:WorkKind .
+
+plan:upkeepReason a owl:ObjectProperty ;
+  rdfs:label "reason for upkeep"@en ;
+  skos:definition "The fact that calls for this upkeep."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:range plan:UpkeepReason .
+
+plan:advisorySource a owl:DatatypeProperty ;
+  rdfs:label "source of the advisory"@en ;
+  skos:definition "Where the advisory is published."@en ;
+  rdfs:domain plan:UpkeepReason ; rdfs:range xsd:string .
+
+plan:advisoryRating a owl:DatatypeProperty ;
+  rdfs:label "rating of the advisory"@en ;
+  skos:definition "The severity that the advisory's publisher gave it."@en ;
+  rdfs:domain plan:UpkeepReason ; rdfs:range xsd:string .
+
+plan:changedOutside a owl:DatatypeProperty ;
+  rdfs:label "changed outside"@en ;
+  skos:definition "What changed, beyond the control of those who maintain the thing, after it was accepted."@en ;
+  rdfs:domain plan:UpkeepReason ; rdfs:range xsd:string .
+
+plan:unused a owl:DatatypeProperty ;
+  rdfs:label "unused"@en ;
+  skos:definition "What the work removes because nothing uses it."@en ;
+  rdfs:domain plan:UpkeepReason ; rdfs:range xsd:string .
+
+# ---------------------------------------------------------------- criteria and their proofs
+
+plan:hasCriterion a owl:ObjectProperty ;
+  rdfs:label "has criterion"@en ;
+  skos:definition "A criterion by which the plan is judged complete."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:Criterion .
+
+plan:text a owl:DatatypeProperty ;
+  rdfs:label "text"@en ;
+  skos:definition "The words of the criterion."@en ;
+  rdfs:domain plan:Criterion ; rdfs:range xsd:string .
+
+plan:accepted a owl:DatatypeProperty ;
+  rdfs:label "accepted"@en ;
+  skos:definition "Whether the criterion has been judged met. Behaviour that breaks after that is a bug, and not unfinished work."@en ;
+  rdfs:domain plan:Criterion ; rdfs:range xsd:boolean .
+
+plan:hasProof a owl:ObjectProperty ;
+  rdfs:label "has proof"@en ;
+  skos:definition "A proof that the criterion needs before it counts as met."@en ;
+  rdfs:domain plan:Criterion ; rdfs:range plan:Proof .
+
+plan:proofKind a owl:ObjectProperty ;
+  rdfs:label "kind of proof"@en ;
+  skos:definition "How the proof is decided."@en ;
+  rdfs:domain plan:Proof ; rdfs:range plan:ProofKind .
+
+plan:shows a owl:DatatypeProperty ;
+  rdfs:label "shows"@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins."@en ;
+  rdfs:domain plan:Proof ; rdfs:range xsd:string .
+
+plan:reader a owl:DatatypeProperty ;
+  rdfs:label "reader"@en ;
+  skos:definition "The role whose judgement decides a proof that is a reading."@en ;
+  rdfs:domain plan:Proof ; rdfs:range xsd:string .
+
+plan:advances a owl:ObjectProperty ;
+  rdfs:label "advances"@en ;
+  skos:definition "A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Criterion .
+
+# ---------------------------------------------------------------- reviews and agreement
+
+plan:hasReview a owl:ObjectProperty ;
+  rdfs:label "has review"@en ;
+  skos:definition "A review of this plan, or of the work it covers."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:Review .
+
+plan:hasWorkPlanReview a owl:ObjectProperty ;
+  rdfs:label "has review of each work plan"@en ;
+  skos:definition "A review that every work plan of the delivery plan has, stated once here and not on each."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Review .
+
+plan:perspective a owl:DatatypeProperty ;
+  rdfs:label "perspective"@en ;
+  skos:definition "The question that the review asks, or the standpoint it takes."@en ;
+  rdfs:domain plan:Review ; rdfs:range xsd:string .
+
+plan:reviewer a owl:DatatypeProperty ;
+  rdfs:label "reviewer"@en ;
+  skos:definition "The role that makes the review and, where it matters, how capable an agent holds it."@en ;
+  rdfs:domain plan:Review ; rdfs:range xsd:string .
+
+plan:moment a owl:DatatypeProperty ;
+  rdfs:label "moment"@en ;
+  skos:definition "The point in the work at which the review is made."@en ;
+  rdfs:domain plan:Review ; rdfs:range xsd:string .
+
+plan:pullRequest a owl:ObjectProperty ;
+  rdfs:label "pull request"@en ;
+  skos:definition "The pull request concerned: the only one that a review is of, or the one at the far end of an edge."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Review plan:Edge ) ] ;
+  rdfs:range plan:PullRequest .
+
+plan:agreed a owl:ObjectProperty ;
+  rdfs:label "agreed"@en ;
+  skos:definition "The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan ) ] ;
+  rdfs:range plan:Agreement .
+
+plan:agreedAt a owl:DatatypeProperty ;
+  rdfs:label "agreed at"@en ;
+  skos:definition "The time at which the owner agreed, read from the record of the words."@en ;
+  rdfs:domain plan:Agreement ; rdfs:range xsd:dateTime .
+
+plan:agreedWhere a owl:DatatypeProperty ;
+  rdfs:label "agreed where"@en ;
+  skos:definition "The place in which the owner's words of agreement are kept, so that they can be read."@en ;
+  rdfs:domain plan:Agreement ; rdfs:range xsd:string .
+
+# ---------------------------------------------------------------- steering
+
+plan:briefedBy a owl:DatatypeProperty ;
+  rdfs:label "briefed by"@en ;
+  skos:definition "The role that briefs each agent working under the delivery plan, and makes every step back."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range xsd:string .
+
+plan:hasCheckpoint a owl:ObjectProperty ;
+  rdfs:label "has checkpoint"@en ;
+  skos:definition "A checkpoint the delivery plan keeps, beyond the step back that follows each work plan."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Checkpoint .
+
+plan:stages a owl:ObjectProperty ;
+  rdfs:label "stages"@en ;
+  skos:definition "The parts into which the delivery plan's work falls, in order: a list with one list of work plans for each. The boundary between two stages is the midpoint."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range rdf:List .
+
+plan:midpoint a owl:ObjectProperty ;
+  rdfs:label "midpoint"@en ;
+  skos:definition "In a delivery plan of one stage, the work plan whose end is the middle of the work."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range plan:WorkPlan .
+
+plan:pullRequests a owl:ObjectProperty ;
+  rdfs:label "pull requests"@en ;
+  skos:definition "The pull requests by which the delivery plan's work is merged: a list, in the order of merging."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range rdf:List .
+
+plan:risk a owl:ObjectProperty ;
+  rdfs:label "risk"@en ;
+  skos:definition "The risk of the changes that the pull request carries."@en ;
+  rdfs:domain plan:PullRequest ; rdfs:range plan:Risk .
+
+plan:containsWorkPlan a owl:ObjectProperty ;
+  rdfs:label "contains work plan"@en ;
+  skos:definition "A work plan whose changes the pull request carries."@en ;
+  rdfs:domain plan:PullRequest ; rdfs:range plan:WorkPlan .
+
+plan:hasEdge a owl:ObjectProperty ;
+  rdfs:label "has edge"@en ;
+  skos:definition "The edges from this plan, as a list of edges. An empty list says that there are none, which is not the same as saying nothing."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range rdf:List .
+
+plan:edgeKind a owl:ObjectProperty ;
+  rdfs:label "kind of edge"@en ;
+  skos:definition "Which of the relations the edge states."@en ;
+  rdfs:domain plan:Edge ; rdfs:range plan:EdgeKind .
+
+plan:edgePlan a owl:ObjectProperty ;
+  rdfs:label "plan at the far end"@en ;
+  skos:definition "The delivery plan or work plan to which the edge runs."@en ;
+  rdfs:domain plan:Edge ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] .
+
+plan:edgeResult a owl:DatatypeProperty ;
+  rdfs:label "result"@en ;
+  skos:definition "What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict."@en ;
+  rdfs:domain plan:Edge ; rdfs:range xsd:string .
+
+# ---------------------------------------------------------------- a work plan's reach, size and progress
+
+plan:writes a owl:ObjectProperty ;
+  rdfs:label "writes"@en ;
+  skos:definition "A place the work is allowed to change. What is not named is not to be changed."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
+  rdfs:range plan:WriteTarget .
+
+plan:path a owl:DatatypeProperty ;
+  rdfs:label "path"@en ;
+  skos:definition "The file or folder changed, from the root of its repository."@en ;
+  rdfs:domain plan:WriteTarget ; rdfs:range xsd:string .
+
+plan:search a owl:DatatypeProperty ;
+  rdfs:label "search"@en ;
+  skos:definition "How the places to change will be found, where they cannot be listed beforehand."@en ;
+  rdfs:domain plan:WriteTarget ; rdfs:range xsd:string .
+
+plan:estimateMinutes a owl:DatatypeProperty ;
+  rdfs:label "estimate in minutes"@en ;
+  skos:definition "How long the implementation is expected to take, from the agent's start until the work plan's own proofs pass where it works."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range xsd:integer .
+
+plan:takenBy a owl:ObjectProperty ;
+  rdfs:label "taken by"@en ;
+  skos:definition "The one agent to which the work plan has been given, so that no other takes it."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range plan:AgentInRole .
+
+plan:role a owl:DatatypeProperty ;
+  rdfs:label "role"@en ;
+  skos:definition "The name of the role the agent holds, as the roles are defined where it works."@en ;
+  rdfs:domain plan:AgentInRole ; rdfs:range xsd:string .
+
+plan:agent a owl:DatatypeProperty ;
+  rdfs:label "agent"@en ;
+  skos:definition "The identifier by which the agent can be found and asked."@en ;
+  rdfs:domain plan:AgentInRole ; rdfs:range xsd:string .
+
+plan:takenAt a owl:DatatypeProperty ;
+  rdfs:label "taken at"@en ;
+  skos:definition "The time, read from a clock, at which the work plan was last given to its agent or confirmed to be still with it."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range xsd:dateTime .
+
+plan:closing a owl:ObjectProperty ;
+  rdfs:label "closed"@en ;
+  skos:definition "The end of the work plan. A work plan has finished when it has this, and only then, whoever has taken it."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range plan:Closing .
+
+plan:closedAt a owl:DatatypeProperty ;
+  rdfs:label "closed at"@en ;
+  skos:definition "The time, read from a clock, at which the work plan ended."@en ;
+  rdfs:domain plan:Closing ; rdfs:range xsd:dateTime .
+
+plan:closedAs a owl:ObjectProperty ;
+  rdfs:label "closed as"@en ;
+  skos:definition "Whether the work plan ended with its criteria met."@en ;
+  rdfs:domain plan:Closing ; rdfs:range plan:WorkPlanEnding .
+
+# ---------------------------------------------------------------- the job card
+
+plan:calledBy a owl:DatatypeProperty ;
+  rdfs:label "called by"@en ;
+  skos:definition "The role that gives the job card out, and judges what comes back."@en ;
+  rdfs:domain plan:JobCard ; rdfs:range xsd:string .
+
+plan:capabilityTier a owl:DatatypeProperty ;
+  rdfs:label "capability tier"@en ;
+  skos:definition "How capable an agent the job card needs, by the name of a class of models and not of one model."@en ;
+  rdfs:domain plan:JobCard ; rdfs:range xsd:string .
+
+plan:steps a owl:ObjectProperty ;
+  rdfs:label "steps"@en ;
+  skos:definition "The whole of what the job card asks for: a list of steps, in the order in which they are carried out."@en ;
+  rdfs:domain plan:JobCard ; rdfs:range rdf:List .
+
+plan:precondition a owl:DatatypeProperty ;
+  rdfs:label "precondition"@en ;
+  skos:definition "What must be true before the step. Where it is not, the run stops and reports."@en ;
+  rdfs:domain plan:Step ; rdfs:range xsd:string .
+
+plan:action a owl:DatatypeProperty ;
+  rdfs:label "action"@en ;
+  skos:definition "What the agent does in the step."@en ;
+  rdfs:domain plan:Step ; rdfs:range xsd:string .
+
+plan:expected a owl:DatatypeProperty ;
+  rdfs:label "expected"@en ;
+  skos:definition "The state the step should leave, named in advance so that the caller can compare."@en ;
+  rdfs:domain plan:Step ; rdfs:range xsd:string .
+
+plan:evidence a owl:DatatypeProperty ;
+  rdfs:label "evidence"@en ;
+  skos:definition "What the agent returns from the step for the caller to judge. It is not a verdict."@en ;
+  rdfs:domain plan:Step ; rdfs:range xsd:string .
+
+plan:scriptedPart a owl:ObjectProperty ;
+  rdfs:label "scripted part"@en ;
+  skos:definition "The part of the job card's recognition that a program does."@en ;
+  rdfs:domain plan:JobCard ; rdfs:range plan:ScriptedPart .
+
+plan:script a owl:DatatypeProperty ;
+  rdfs:label "script"@en ;
+  skos:definition "The program that is run."@en ;
+  rdfs:domain plan:ScriptedPart ; rdfs:range xsd:string .
+
+plan:match a owl:DatatypeProperty ;
+  rdfs:label "match"@en ;
+  skos:definition "What the program returns for each thing it found."@en ;
+  rdfs:domain plan:ScriptedPart ; rdfs:range xsd:string .
+
+plan:matchPlace a owl:DatatypeProperty ;
+  rdfs:label "place of a match"@en ;
+  skos:definition "How the program says where each match is, so that it can be checked at its source."@en ;
+  rdfs:domain plan:ScriptedPart ; rdfs:range xsd:string .
+
+plan:replaces a owl:ObjectProperty ;
+  rdfs:label "replaces"@en ;
+  skos:definition "The earlier job card in whose stead this one is used."@en ;
+  rdfs:domain plan:JobCard ; rdfs:range plan:JobCard .
+
+# ================================================================ properties: the sections of a page
+
+plan:theVision a owl:ObjectProperty ;
+  rdfs:label "The vision"@en ;
+  skos:definition "The words that inspire and guide everything done in the repository."@en ;
+  rdfs:domain plan:Vision ; rdfs:range plan:Section .
+
+plan:changeWanted a owl:ObjectProperty ;
+  rdfs:label "The change wanted"@en ;
+  skos:definition "What would be different in the world."@en ;
+  rdfs:domain plan:Initiative ; rdfs:range plan:Section .
+
+plan:forWhom a owl:ObjectProperty ;
+  rdfs:label "For whom"@en ;
+  skos:definition "The named people for whom the change is wanted."@en ;
+  rdfs:domain plan:Initiative ; rdfs:range plan:Section .
+
+plan:howSeen a owl:ObjectProperty ;
+  rdfs:label "How it would be seen"@en ;
+  skos:definition "What could be observed if the change had happened."@en ;
+  rdfs:domain plan:Initiative ; rdfs:range plan:Section .
+
+plan:outcome a owl:ObjectProperty ;
+  rdfs:label "Outcome"@en ;
+  skos:definition "The one result on which the strategic plan bets."@en ;
+  rdfs:domain plan:StrategicPlan ; rdfs:range plan:Section .
+
+plan:notDone a owl:ObjectProperty ;
+  rdfs:label "Not done"@en ;
+  skos:definition "What a reader could expect of the strategic plan and which is left out on purpose."@en ;
+  rdfs:domain plan:StrategicPlan ; rdfs:range plan:Section .
+
+plan:whoGains a owl:ObjectProperty ;
+  rdfs:label "Who gains"@en ;
+  skos:definition "Each user, among them the people and agents who work on the thing, and what that user can do once the work is complete."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:Section .
+
+plan:whenItStops a owl:ObjectProperty ;
+  rdfs:label "When it stops"@en ;
+  skos:definition "What would end the work before its criteria are met, or the reason that nothing would."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:Section .
+
+plan:intent a owl:ObjectProperty ;
+  rdfs:label "Intent"@en ;
+  skos:definition "What the delivery plan sets out to bring about."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Section .
+
+plan:riskiestAssumption a owl:ObjectProperty ;
+  rdfs:label "Riskiest assumption"@en ;
+  skos:definition "The belief that would do most to undo the delivery plan if it were wrong, and the work plan that tests it."@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Section .
+
+plan:job a owl:ObjectProperty ;
+  rdfs:label "Job"@en ;
+  skos:definition "What the Implementer is to do."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range plan:Section .
+
+plan:inputs a owl:ObjectProperty ;
+  rdfs:label "Inputs"@en ;
+  skos:definition "What the job is done from: each source by its path, with every number and decision the job needs."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range plan:Section .
+
+plan:proofFirst a owl:ObjectProperty ;
+  rdfs:label "Proof first"@en ;
+  skos:definition "What is made before the rest of the work so that success can be recognised, such as a test that fails or a list to compare with."@en ;
+  rdfs:domain plan:WorkPlan ; rdfs:range plan:Section .
+
+plan:whyNotScript a owl:ObjectProperty ;
+  rdfs:label "Why it is not a script"@en ;
+  skos:definition "What in the job card needs an understanding of language, so that a program could not do it all."@en ;
+  rdfs:domain plan:JobCard ; rdfs:range plan:Section .
+
+plan:settledHere a owl:ObjectProperty ;
+  rdfs:label "Settled here"@en ;
+  skos:definition "Decisions that this plan makes, each with its reason."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
+  rdfs:range plan:Section .
+
+plan:generated a owl:ObjectProperty ;
+  rdfs:label "Generated"@en ;
+  skos:definition "Lists that a program made from their home and put here for a reader. They are copies, never edited by hand."@en ;
+  rdfs:domain plan:Plan ; rdfs:range plan:Section .
+
+# ================================================================ properties: what a program adds
+
+# No author writes these in a plan. A program reads the first five from the files; the last three
+# are said of a tier, in this file.
+
+plan:empty a owl:DatatypeProperty ;
+  rdfs:label "empty"@en ;
+  skos:definition "Whether the heading has no text under it."@en ;
+  rdfs:domain plan:Section ; rdfs:range xsd:boolean .
+
+plan:digest a owl:DatatypeProperty ;
+  rdfs:label "digest"@en ;
+  skos:definition "A short value computed from the section's text, its white space evened out, so that a change in the text can be seen without holding it."@en ;
+  rdfs:domain plan:Section ; rdfs:range xsd:string .
+
+plan:lineCount a owl:DatatypeProperty ;
+  rdfs:label "line count"@en ;
+  skos:definition "How many lines the plan's file has, its front matter and generated lists left out."@en ;
+  rdfs:domain plan:Plan ; rdfs:range xsd:integer .
+
+plan:characterCount a owl:DatatypeProperty ;
+  rdfs:label "character count"@en ;
+  skos:definition "How many characters the plan's file has, its front matter and generated lists left out."@en ;
+  rdfs:domain plan:Plan ; rdfs:range xsd:integer .
+
+plan:heldIn a owl:ObjectProperty ;
+  rdfs:label "held in"@en ;
+  skos:definition "The repository in which the plan's file is kept, which need not be the one its work changes."@en ;
+  rdfs:domain plan:Plan ; rdfs:range plan:Repository .
+
+plan:maxLines a owl:DatatypeProperty ;
+  rdfs:label "maximum lines"@en ;
+  skos:definition "The line count above which a plan of this tier is too long."@en ;
+  rdfs:domain owl:Class ; rdfs:range xsd:integer .
+
+plan:maxCharacters a owl:DatatypeProperty ;
+  rdfs:label "maximum characters"@en ;
+  skos:definition "The character count above which a plan of this tier is too long."@en ;
+  rdfs:domain owl:Class ; rdfs:range xsd:integer .
+
+plan:isHomeOf a owl:ObjectProperty ;
+  rdfs:label "is home of"@en ;
+  skos:definition "A kind of fact that is stated in documents of this type and cited from everywhere else. A copy is generated from its home."@en ;
+  rdfs:domain owl:Class ; rdfs:range plan:KindOfFact .
