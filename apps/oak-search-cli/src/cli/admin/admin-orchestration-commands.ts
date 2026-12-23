@@ -52,7 +52,7 @@ export function registerOrchestrationCmds(parent: Command, cliEnvLoader: SearchC
   registerPassThrough(
     parent,
     'diagnose-elser',
-    'Write real curriculum documents to the primary indexes, whichever target is set, and report the ones that fail',
+    'Write real curriculum documents to the sandbox indexes, and report the ones that fail; refuses the primary target',
     'scripts/diagnose-elser-failures.ts',
     { cliEnvLoader },
   );

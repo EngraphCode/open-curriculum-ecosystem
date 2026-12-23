@@ -39,8 +39,8 @@ a settled decision is a statement plus default-continue
 **Read the governing text before a ruling or a new home.** A status is
 ruled from the template that governs that file's line, not from a schema's
 general clause; a divergence is called after the file's open pull requests
-are read, since one may already carry the convergence; and a new rule or
-pattern file is authored after the candidate homes' headings are read, since
+are read, since one may already carry the convergence; and a new rule
+is authored after the candidate homes' headings are read, since
 a phrase search misses the home that already answers (three instances,
 2026-09-27 and 09-28).
 

@@ -30,7 +30,7 @@ scope: where the lesson may and may not transfer
 scale_context: relevant assignment, measurement, inference, and outcome scales
 confidence: low | medium | high
 urgency: immediate | next-consolidation | portfolio-review
-proposed_destination: active-field-notes | operational | distilled-candidate | pattern-candidate | skill-eval
+proposed_destination: active-field-notes | operational | distilled-candidate | lesson-candidate | skill-eval
 proposed_change: optional, never applied automatically
 revisit_when: evidence or date that should reopen the lesson
 ```
@@ -42,7 +42,7 @@ If the embedding Practice follows the Oak layout, propose rather than assume rou
 - `.agent/memory/active/field-notes.md` for fresh learning;
 - `.agent/memory/operational/` for live continuity and monitored outcomes;
 - `.agent/memory/active/distilled.md` after cross-case consolidation;
-- `.agent/memory/active/patterns/` for grounded recurring instances;
+- the skill, role template, check or code that is open when it matters, for grounded recurring instances;
 - the skill's own or cross-stage evals for invocation and behaviour regressions.
 
 Do not write memory unless authorised by the host workflow. Do not edit a canonical skill from a single signal. Improvement requires consolidation, a versioned proposal, baseline comparison, regression evaluation, review, and later world-return evidence.

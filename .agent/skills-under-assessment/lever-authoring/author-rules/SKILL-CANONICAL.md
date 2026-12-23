@@ -26,8 +26,8 @@ differ.
    invariant. A multi-step procedure is a skill (`author-skills`). A procedure that must
    always be in force lands as a skill and a paired rule, each pointing at the other.
 2. **Check that it is a new rule.** Follow `.agent/rules/new-rule-vs-pdr-clause.md`.
-   Where two homes look plausible, the cheaper comes first: a pattern file, then a clause
-   in an existing decision record, then a new rule, then a new decision record.
+   Where two homes look plausible, the cheaper comes first: the skill, role template,
+   check or code that is open when it matters, then a clause in an existing decision record, then a new rule, then a new decision record.
 3. **Check that no rule says it already.** Search `RULES_INDEX.md` and the rule bodies.
    Sharpen the rule that exists in place of adding a second.
 

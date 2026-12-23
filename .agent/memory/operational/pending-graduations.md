@@ -18,9 +18,9 @@ access_pattern: >-
   consolidation-pass-only — read at consolidations and drain sessions; not
   loaded every session by every agent
 drain_strategy: >-
-  Drain by DECIDING: graduate (write the doctrine into its rule/PDR/ADR/pattern/
-  governance-doc home, then remove the entry) or reject (decided not worth a
-  home, with the reason). The decision-debt count falls only through a recorded
+  Drain by DECIDING: graduate (write the doctrine into its rule/PDR/ADR/skill/
+  role-template/check/code/governance-doc home, then remove the entry) or reject
+  (decided not worth a home, with the reason). The decision-debt count falls only through a recorded
   terminal disposition — never by deleting an undecided item and never by raising
   a limit. Do not split, shard, or hide buffer depth.
 fitness_rationale: >-
@@ -41,9 +41,9 @@ fitness_content_role: drainable-buffer
 
 The canonical register of **learned doctrine awaiting its permanent home** —
 a lesson, pattern, or decision that is *already settled* and simply not yet
-written into the rule / PDR / ADR / pattern file / governance doc where it will
-live and fire. Every live entry is decision-debt (`status: pending/due/overdue`),
-drained by **graduating** it (write it into its home, verify, then remove the
+written into the rule / PDR / ADR / skill / role template / check / code /
+governance doc where it will live and fire. Every live entry is decision-debt
+(`status: pending/due/overdue`), drained by **graduating** it (write it into its home, verify, then remove the
 entry) or **rejecting** it (decided not worth a home, with the reason). The
 target is empty (`fitness_item_count_target: 0`); provenance and adaptation are
 the safety net for a wrong call.
@@ -55,16 +55,17 @@ An entry belongs ONLY if all three hold:
 1. **It is learned doctrine** — a settled lesson, pattern, or decision, validated
    by implementation, by surviving at least one later session uncorrected, or by
    an owner correction. Not a hypothesis, not a proposal, not a question.
-2. **Its home is a doctrine surface** — a rule, PDR, ADR, `patterns/` file, or
-   governance doc. (If the natural home is a *plan* or a *report*, the item is
-   future work or a proposal, not a graduation — see below.)
+2. **Its home is a doctrine surface** — a rule, PDR, ADR, skill, role template,
+   check, code, or governance doc. (If the natural home is a *plan* or a
+   *report*, the item is future work or a proposal, not a graduation — see below.)
 3. **It is not yet written there** — the only outstanding act is authoring it
    into that home.
 
 **Belongs** (worked shapes):
 
 - *"The prove-the-checker-with-a-negative-control lesson is stable across three
-  instances and has no pattern file yet."* → graduates to a `patterns/` file.
+  instances and is in no skill yet."* → graduates to the skill that is open when a checker is
+  written.
 - *"The decision-locus doctrine (product scope is the owner's; engineering is
   collaborative) is settled and uncorrected, but lives only in the napkin."* →
   graduates to a `user-collaboration.md` section.
@@ -89,9 +90,9 @@ An entry belongs ONLY if all three hold:
   section reserves for the owner is asked at the moment it gates the work.
 - **A tooling gap** → the frictions register.
 
-The test: if you cannot name the *exact* rule / PDR / ADR / pattern / doc section
-the entry will be written into, it is probably not a graduation — find its real
-home above. An item only remains live decision-debt when it is genuinely settled
+The test: if you cannot name the *exact* rule / PDR / ADR / skill / role template /
+check / code / doc section the entry will be written into, it is probably not a
+graduation — find its real home above. An item only remains live decision-debt when it is genuinely settled
 doctrine, has a doctrine home, and that home just has not been authored yet. An entry
 leaves this file by its exact title: the five bullets above share the entry shape, so a
 removal by shape takes them too (2026-10-14).
@@ -111,8 +112,9 @@ backtick-wrapped inline `[…]` block (may wrap across lines) with pipe-separate
 `agent-tools/src/practice-fitness/item-count.ts`). Every field name carries a
 colon (`captured: …`, `trigger: …`). The bracket must NOT be fenced — a fenced
 or unwrapped block is silently uncounted (it raises a malformed finding).
-`target` must name a doctrine surface (rule / PDR / ADR / pattern / governance
-doc); if it names a plan or report, the item belongs elsewhere. **After ANY
+`target` must name a doctrine surface (rule / PDR / ADR / skill / role template /
+check / code / governance doc); if it names a plan or report, the item belongs
+elsewhere. **After ANY
 append, run the parser's own readout** (`pnpm practice:fitness:informational`,
 the Live decision-debt line) **and verify the count MOVED** — colon-less
 fields once left four items reading as a clean register (vacuous-green in a
@@ -122,12 +124,11 @@ debt register, 2026-07-08).
 
 - **A self-set binding names its exception**
   `[captured: 2026-12-21 | source: an earlier checkout's local records, placed by the graduation
-  batch of 2026-12-21 | target: pattern file
-  .agent/memory/active/patterns/self-set-binding-names-its-exception.md, category agent, polarity
-  pattern, related PDR-140 | trigger: one recorded application of the shape that held, with the
-  sitting, its date and who ruled it, which meets the patterns barrier's proven-by-implementation
-  criterion; or a second failure record independent of the first | size: one pattern file and its
-  index line | status: pending]`
+  batch of 2026-12-21 | target: the skill
+  .agent/skills/change-custody/pr-lifecycle/, open when a seat limits its own pushes or rounds;
+  related PDR-140 | trigger: one recorded application of the shape that held, with the
+  sitting, its date and who ruled it, which proves the shape by implementation; or
+  a second failure record independent of the first | size: one clause | status: pending]`
   **The shape.** A binding a seat sets on itself ("no further push", "no further round", "I will
   not touch this again"), where the owner has not set the limit, names its own exception at the
   moment it is made, or it is made the owner's. "No further push unless a required check fails"
@@ -142,9 +143,8 @@ debt register, 2026-07-08).
   no-push binding that named no exception did not hold (2026-09-05), and the same finding in a
   consolidation audit of 2026-09-06. The audit may report the event; their independence is not
   established, so the count is one failure (`n = 1`), and no application of the shape is
-  recorded. It is a cure shape, which claims nothing about frequency. Of the patterns barrier it
-  meets broadly applicable, prevents a recurring mistake and stable, and it does not yet meet
-  proven by implementation.
+  recorded. It is a cure shape, which claims nothing about frequency. It is broadly
+  applicable and stable and prevents a recurring mistake; it is not yet proven by implementation.
   **Relationship.**
   [PDR-140](../../practice-core/decision-records/PDR-140-review-response-pricing.md) names the
   exception for one self-set limit, a review-round budget. This is the general form: any limit

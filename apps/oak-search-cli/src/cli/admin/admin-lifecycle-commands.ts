@@ -199,7 +199,7 @@ export function registerVersionedIngestCmd(
   parent
     .command('versioned-ingest')
     .description(
-      'Build new indexes from the bulk data, switch the target to them and delete older versions; on primary, the default, this changes live search. Not for the sandbox: it overwrites the metadata record that primary uses',
+      'Build new indexes from the bulk data, switch the target to them and delete older versions; on primary, the default, this changes live search. Run "pnpm install" and "pnpm build" at the repository root first. Not for the sandbox: it overwrites the metadata record that primary uses',
     )
     .option(
       '--bulk-dir <path>',

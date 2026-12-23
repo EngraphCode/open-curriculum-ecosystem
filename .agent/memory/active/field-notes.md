@@ -1163,12 +1163,9 @@ cross-session messages, the owner away for the evening. Pull requests: 1228 (sta
 The owner, at 21:47 UK when he sent it (the transcript's queue line), verbatim: "The primary checkout stays on
 main and is kept up to date, the coordination branch can sit in a coordination worktree". On
 this host the primary checkout stays on `main`, and `coordination/2026-12-11-25ccfd` sits in the
-worktree `.claude/worktrees/coordination`. This departs from the owner's word of 2026-08-06,
+worktree `.claude/worktrees/coordination`. It supersedes the owner's word of 2026-08-06,
 "the coordination branch shouldn't be a worktree, it should be the branch in the primary
-checkout, always", as the rule `coordination-branch-rotation` (Action 5) and the
-repo-continuity block of 2026-12-01 carry it, and supersedes them for this host. Owed: an OCE
-pull request correcting the rule's text and that block, for the owner's card; not made on
-2026-12-11.
+checkout, always".
 
 ### Skill use
 
@@ -2263,14 +2260,6 @@ pass; each line is an observation.
   lesson is `.agent/memory/collaboration/draft-blind-then-compare.md`. What it changes: when a
   lesson has no home, read the home's entry bar against the rule it cites before concluding
   that the home is missing.
-- **Seen**: `.agent/reference/accessibility-practice.md`, the general text shared with the
-  sibling estate, reads as that estate's own: it points to the site's accessibility decisions at
-  `docs/architecture/decision-records/`, a path this repository does not have, and names
-  `pnpm test:e2e` as the suite the axe assertions run in, a command of the other repository.
-  What is true of this repository is in `docs/governance/accessibility-practice.md`, which every
-  live link goes to. What it changes: a general text shared between estates is read in each
-  estate for what that estate lacks, and this one's cure belongs to both estates, since the same
-  bytes are in each.
 
 ## 2026-12-22 — what a Coordinator's session closeout found about placing lessons, and its tools
 

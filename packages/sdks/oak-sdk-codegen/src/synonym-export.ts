@@ -159,13 +159,13 @@ function collectPhrases(group: SynonymGroup, phrases: Set<string>): void {
  * Extracts all multi-word terms from SDK synonym data.
  *
  * Returns a set of lowercased phrases (terms containing spaces) that should
- * be matched as phrases rather than individual tokens. Used by the search app
+ * be matched as phrases rather than individual tokens. Used by the Search SDK
  * for phrase detection during query preprocessing.
  *
- * ES synonym filters apply after tokenization, so phrase synonyms like
- * `straight line => linear` cannot expand via the synonym filter. This vocabulary
- * enables phrase detection, a complementary mechanism that adds `match_phrase`
- * boosting to the RRF retriever for exact phrase matches.
+ * The `synonym_graph` filter expands multi-word terms such as `straight line` as
+ * well as single words, which widens what a query can match. This vocabulary
+ * serves ranking: it enables phrase detection, a complementary mechanism that adds
+ * `match_phrase` boosting to the BM25 retrievers for the phrase or a synonym of it.
  *
  * @returns ReadonlySet of multi-word curriculum terms
  *
@@ -177,8 +177,8 @@ function collectPhrases(group: SynonymGroup, phrases: Set<string>): void {
  * vocab.has('trigonometry');      // false (single word)
  * ```
  *
- * @see {@link detectCurriculumPhrases} in search app for consumer
- * @see `.agent/plans/semantic-search/part-1-search-excellence.md` Phase B.5
+ * @see https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter
+ * @see {@link detectCurriculumPhrases} in the Search SDK for the consumer
  */
 export function buildPhraseVocabulary(): ReadonlySet<string> {
   const phrases = new Set<string>();

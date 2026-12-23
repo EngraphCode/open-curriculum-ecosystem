@@ -56,7 +56,7 @@ fitness target or limit are:
    structural pressure.
 2. **Thoughtful, holistic promotion of mature concepts and knowledge**
    out of the file to permanent homes — ADRs, PDRs, principles, rules,
-   patterns, READMEs, governance docs — applying the
+   skills, role templates, checks, code, READMEs, governance docs — applying the
    [`graduate`](../../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md)
    graduation scan (step 7) to specific entries that are stable and
    have a natural permanent home. This is the deeper response: not
@@ -113,14 +113,18 @@ too. Write to it whenever you learn something worth recording:
 - **You re-read the field notes mid-task** because you are about to
   do something you have gotten wrong before. Good. Do this.
 
-On a primary checkout that several seats share, capture stays immediate
+The primary checkout holds the default branch, so no capture is written there:
+it goes at once in the worktree of the session's work, or in the coordination
+worktree when one is live. An append made in the primary has no carrier and
+stops its next fast-forward (2026-12-10). Prediction: no fast-forward of the
+primary stops on an append; falsifier: one such stop.
+
+In a coordination worktree that several seats share, capture stays immediate
 (the file is the buffer) and the commit stays batched: a candidate rides
 whichever seat's records commit next stages the file by pathspec, and
 that commit's message names the blocks it carries with their authors,
 the committing seat's own and its peers' alike. Lint the append before a
-push (one unlinted append stopped a fold's push, 2026-09-27). While the primary holds `main`, no seat commits there, so an append made there has no
-carrier and stops the next fast-forward: the capture is still made, in a lane (2026-12-10). Prediction: no fast-forward of the primary stops on an append;
-falsifier: one such stop.
+push (one unlinted append stopped a fold's push, 2026-09-27).
 
 ## What to Log
 
@@ -193,8 +197,8 @@ When something surprises you, capture it with this shape:
 ```
 
 Use this for both negative and positive surprise. If a surprise keeps
-reappearing, it is a candidate for `distilled.md`, a reusable pattern, a
-governance update, or an ADR.
+reappearing, it is a candidate for `distilled.md`, the skill, role template, check or
+code that is open when it matters, a governance update, or an ADR.
 
 ### Cross-Plane Origin Tag (optional)
 

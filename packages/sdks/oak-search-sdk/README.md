@@ -54,11 +54,11 @@ part of the public `/read` surface and may be reused by admin consumers via publ
 
 The SDK service families are exposed via those capability surfaces:
 
-| Service                  | Purpose                                                                                                                                                                                                                                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **RetrievalService**     | Hybrid BM25 + ELSER search (lessons, units, threads) plus current lexical-only sequence retrieval, suggestions, and facets. Lessons/units use 4-way RRF; threads use 2-way RRF; sequences stay lexical-only until `sequence_semantic` is populated ([ADR-110](../../../docs/architecture/architectural-decisions/110-thread-search-architecture.md)) |
-| **AdminService**         | ES setup, connection, synonyms, index metadata                                                                                                                                                                                                                                                                                                       |
-| **ObservabilityService** | Zero-hit event recording, ES persistence, telemetry queries                                                                                                                                                                                                                                                                                          |
+| Service                  | Purpose                                                                                                                                                                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RetrievalService**     | Hybrid BM25 + ELSER search (lessons, units, threads, sequences), plus suggestions and facets. Lessons/units use 4-way RRF; threads and sequences use 2-way RRF ([ADR-110](../../../docs/architecture/architectural-decisions/110-thread-search-architecture.md)) |
+| **AdminService**         | ES setup, connection, synonyms, index metadata                                                                                                                                                                                                                   |
+| **ObservabilityService** | Zero-hit event recording, ES persistence, telemetry queries                                                                                                                                                                                                      |
 
 ### Blue/Green Index Lifecycle (ADR-130)
 
@@ -81,7 +81,7 @@ const lifecycle = createIndexLifecycleService(deps);
 const result = await lifecycle.versionedIngest({ bulkDir: '/path/to/bulk', verbose: true });
 
 // Or stage and promote separately — inspect before going live.
-// promote() then keeps the two newest versions and the previously live one, and deletes the rest
+// promote() then keeps the promoted version, the one it replaced and the two newest, and deletes the rest
 const staged = await lifecycle.stage({ bulkDir: '/path/to/bulk', verbose: true });
 if (staged.ok) {
   const promoted = await lifecycle.promote(staged.value.version);

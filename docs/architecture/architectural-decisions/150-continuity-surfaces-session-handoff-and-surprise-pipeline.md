@@ -240,7 +240,7 @@ inside the programme.
 ### 2. Deep convergence stays in `graduate`
 
 Keep `graduate` as the convergence workflow for graduation,
-distillation, pattern extraction, practice exchange, and fitness management.
+distillation, practice exchange, and fitness management.
 
 Run it only when one or more explicit triggers hold, whether invoked directly
 or reached through the `session-handoff` consolidation gate:
@@ -249,7 +249,7 @@ or reached through the `session-handoff` consolidation gate:
 - settled doctrine or design rationale exists only in ephemeral artefacts
 - practice exchange needs processing
 - field notes/distilled/pattern fitness pressure requires action
-- repeated surprises or corrections suggest a new rule, pattern, ADR, or
+- repeated surprises or corrections suggest a new rule, skill change, ADR, or
   governance change
 - documentation drift or stale cross-references need graduation
 

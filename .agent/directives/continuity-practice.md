@@ -73,7 +73,7 @@ work this content describes?". Two dispositions:
 2. **The work is finished** — landed, abandoned, or superseded.
    **Graduate, then archive** (owner decision, 2026-09-17): first, every
    entry that would change a reader's behaviour is written into its
-   permanent home (ADR, PDR, governance doc, plan, pattern, rule, or — for
+   permanent home (ADR, PDR, governance doc, plan, skill, rule, or — for
    a still-live operational fact — the compact current-state surface), and
    the home is read back to confirm it holds the substance; then the
    finished history moves whole to a dated archive beside the surface
@@ -218,10 +218,10 @@ Triggers include:
 - settled doctrine or design rationale stranded in ephemeral artefacts;
 - practice exchange that needs processing;
 - field notes, distilled, pattern, or fitness pressure that requires action;
-- repeated surprises suggesting a rule, pattern, ADR, or PDR;
+- repeated surprises suggesting a rule, skill change, check, ADR, or PDR;
 - documentation drift or stale cross-references that need graduation.
 
-Deep consolidation owns graduation, pattern extraction, field notes
+Deep consolidation owns graduation, field notes
 rotation, fitness management, and practice exchange.
 
 ## Continuity Contract
@@ -297,12 +297,12 @@ The pipeline is:
 `capture -> distil -> graduate -> enforce`
 
 - **Capture** surprises and corrections in the field notes as they happen.
-- **Distil** recurring or high-signal observations into `distilled.md`
-  or a pattern candidate.
-- **Graduate** stable understanding into an ADR, PDR, governance doc,
+- **Distil** recurring or high-signal observations into `distilled.md`.
+- **Graduate** stable understanding into the skill, role template, check or
+  code that is open when it matters, or an ADR, PDR, governance doc,
   README, TSDoc, or rule.
 - **Enforce** recurring failure modes through a command boundary,
-  pattern, rule, quality gate, or amended decision record.
+  skill, rule, quality gate, or amended decision record.
 
 Use the field-notes surprise shape: expected, actual, why the expectation
 failed, and behaviour change.
