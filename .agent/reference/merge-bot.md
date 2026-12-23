@@ -183,8 +183,11 @@ The bot's writes on a pull request's conversation are one typed command,
 opening a draft, commenting, replying on a review thread, resolving a
 thread, marking a draft ready, closing with a reason. Pushes where the
 estate's identity contract names the bot as the transport are
-`merge-bot push`. For the bot writes no typed command carries yet (editing a
-title or body, update-branch, a request to a human reviewer), mint a token and use it:
+`merge-bot push`. Editing a title, a body or labels, requesting a person's
+review, and a write in another repository the bot is installed on are
+`merge-bot gh` (§Running a gh command as the bot below). For the bot writes no
+command carries yet (update-branch, a standalone inline review comment), mint a
+token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
@@ -420,13 +423,15 @@ Any PR mutation performed **by an agent** runs under the bot token, so the
 platform record itself says which actions were a human's and which were an
 agent's: opening PRs, editing titles/descriptions, commenting, replying to
 review threads, resolving threads, requesting reviewers, arming, merging.
-The conversation writes are the typed command, which mints the token itself:
+The conversation writes and the edits are typed commands, which mint the token
+themselves:
 
 ```bash
 pnpm agent-tools merge-bot pull-request open --branch <name> --title <text> --body-file <path>
 pnpm agent-tools merge-bot pull-request reply --pr <n> --comment <id> --body-file <path>
 pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
 pnpm agent-tools merge-bot pull-request request-review --pr <n>
+pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
 ```
 
 Reads may use any credential — attribution matters for writes. Agents keep
@@ -663,6 +668,47 @@ pnpm agent-tools merge-bot retire --branch <name>
   other circumstance in which an agent may delete a remote branch
   (`worktree-hygiene` §6), is refused here and deleted singly, its tip
   recorded and read again just before, as §6 says.
+
+## Running a gh command as the bot
+
+`merge-bot gh` runs one `gh` command as the bot, in one plain line with no
+command substitution:
+
+```bash
+pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
+pnpm agent-tools merge-bot gh --repo <owner>/<name> -- pr comment <n> --body-file <path>
+```
+
+It mints the token itself, for the one repository, and gives it to `gh` alone.
+Without `--repo` the repository is the clone's own. Once `gh` has run, its
+output and its exit code are the command's. If `gh` was not run, a line that
+begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
+2 when the command was typed wrongly and 3 when it is refused here.
+
+- **A closed list.** It runs `pr view`, `pr create`, `pr edit`, `pr comment`,
+  `pr ready` and `pr merge`, each with its own list of options, written in
+  full. `merge-bot gh --help` prints both, from the list the parser reads. The
+  options are listed because an allowed command has options that do something
+  else: `--jq` can read `gh`'s environment, which holds the token. `gh api` is
+  not on the list for the same reason, and because it can make any write.
+- **The scope is fixed by the command.** There is no `--scope`; the help shows
+  the scope of each command.
+- **The text that was checked is the text sent.** The body file is read once,
+  and `gh` gets a copy of that text in a private directory. The caller's path
+  never reaches `gh`.
+- **Never the signed-in person.** A value without a token's shape stops before
+  `gh` starts, and `gh` gets a fresh configuration directory of its own, where
+  it finds no login. Of the caller's environment it gets the paths, the locale
+  and the network settings, and no other token, host or debug switch.
+- **The other actions come first.** In the clone's own repository `pr create`,
+  `pr comment`, `pr ready`, `pr merge` and a review request to Copilot are
+  refused, each with the name of the `merge-bot` action that does it. That
+  action makes checks that `gh` does not make.
+- **A merge elsewhere** needs `--merge` and `--match-head-commit` with the full
+  id of the commit that was judged, so a later push is not merged with it. The
+  rulesets of that repository bind the bot as they do for any merge.
+- **One pull request, by its number.** An address or a branch could name
+  another repository.
 
 ## Writing on a pull request's conversation
 
