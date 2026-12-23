@@ -100,7 +100,7 @@ but bring real critical thinking to the question each time.
   stand for a fact, and each can be wrong about it. Before acting on a signal, or writing it into
   a durable record, read the fact itself where it can be read. Where it cannot, say what the signal
   stands for, what it is compared with and what would show it wrong. The instances are in the
-  pattern [`signal-read-as-fact`](../memory/active/patterns/signal-read-as-fact.md).
+  pattern `signal-read-as-fact`.
 - **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
   hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
   read, enumerate, compare or check item by item, the steps a program can decide go to a script,
