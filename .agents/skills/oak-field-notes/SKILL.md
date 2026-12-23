@@ -56,7 +56,7 @@ fitness target or limit are:
    structural pressure.
 2. **Thoughtful, holistic promotion of mature concepts and knowledge**
    out of the file to permanent homes — ADRs, PDRs, principles, rules,
-   patterns, READMEs, governance docs — applying the
+   skills, role templates, checks, code, READMEs, governance docs — applying the
    [`graduate`](../../../.agent/skills/knowledge/graduate/SKILL-CANONICAL.md)
    graduation scan (step 7) to specific entries that are stable and
    have a natural permanent home. This is the deeper response: not
@@ -193,8 +193,8 @@ When something surprises you, capture it with this shape:
 ```
 
 Use this for both negative and positive surprise. If a surprise keeps
-reappearing, it is a candidate for `distilled.md`, a reusable pattern, a
-governance update, or an ADR.
+reappearing, it is a candidate for `distilled.md`, the skill, role template, check or
+code that is open when it matters, a governance update, or an ADR.
 
 ### Cross-Plane Origin Tag (optional)
 

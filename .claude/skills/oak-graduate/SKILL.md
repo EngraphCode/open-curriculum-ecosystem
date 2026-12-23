@@ -1,6 +1,6 @@
 ---
 name: oak-graduate
-description: "Graduate what has built up across sessions into durable homes: patterns, distilled entries, the field notes, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (checkpoint)."
+description: "Graduate what has built up across sessions into durable homes: lessons, distilled entries, the field notes, Practice Core drift. Use when a session close's gate fires, or for a dedicated pass run until done. Not for session capture (checkpoint)."
 ---
 
 <!-- Generated from `.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -19,7 +19,7 @@ proof.
 
 **Scope**: **THREAD-SCOPED** (cross-session). This skill acts on
 artefacts that accumulate across multiple sessions on one or more
-threads — pattern candidates ready to graduate (single-instance
+threads — reusable lessons ready to graduate (single-instance
 suffices per PDR-100; there is no repeats bar), distilled
 entries reaching stability, field notes reaching their rotation threshold,
 Practice Core drifting from current practice, fitness pressure
@@ -67,8 +67,8 @@ Run `graduate` when one or more of these is true:
 - settled doctrine or design rationale exists only in ephemeral artefacts
 - practice-box incoming or outgoing needs processing
 - field notes, distilled, pattern, or fitness pressure now needs convergence work
-- repeated surprises or corrections suggest a new rule, pattern, ADR, or
-  governance change
+- repeated surprises or corrections suggest a new rule or ADR, a governance change, or
+  a change to a skill, role template, check or code
 - `.agent/memory/operational/open-questions.md` has more than ten open entries
   or the owner asks for unresolved questions to be drained
 - a repeated pattern spans multiple field-notes rotations, the owner requests
@@ -152,7 +152,7 @@ which sweeps platform-specific entry points (`CLAUDE.md`, `AGENTS.md`,
 
 ## Deferral-honesty discipline applies throughout
 
-Consolidation routinely produces deferrals: pattern candidates kept
+Consolidation routinely produces deferrals: reusable lessons kept
 in Pending rather than promoted, fitness items deferred to a later
 pass, Practice Core refinement queued for owner approval, register
 items left unactioned. Every deferral surfaced or recorded by this
@@ -165,7 +165,7 @@ whether the constraint or trade-off held). Convenience phrasings
 — *"budget consumed"*, *"out of scope"*, *"for later"*, *"next
 session"*, *"ran out of time"* — are not acceptable; replace with
 the underlying constraint or trade-off and the falsifiability
-check. This applies in particular to step 5 (pattern candidates
+check. This applies in particular to step 5 (reusable lessons
 kept in Pending), step 7 (graduation outcomes deferred), step 9
 (fitness items deferred), and step 10 (incoming/outgoing items
 held over).
@@ -217,7 +217,7 @@ The rows are in step order. Read the file for the step you are at, in full, befo
 | [`references/finish-extraction.md`](../../../.agent/skills/knowledge/graduate/references/finish-extraction.md) | In either mode, before the first source is read |
 | [`references/steps-1-3.md`](../../../.agent/skills/knowledge/graduate/references/steps-1-3.md) | At steps 1 to 3: documentation, plans, the ephemeral-surface sweep. When a plan is completed, narrowed or superseded |
 | [`references/step-3a.md`](../../../.agent/skills/knowledge/graduate/references/step-3a.md) | At step 3a, before a comms event moves to the archive or a declared watermark is trusted |
-| [`references/steps-4-5a.md`](../../../.agent/skills/knowledge/graduate/references/steps-4-5a.md) | At steps 4 to 5a: the experience audit, pattern extraction, skills read against their use |
+| [`references/steps-4-5a.md`](../../../.agent/skills/knowledge/graduate/references/steps-4-5a.md) | At steps 4 to 5a: the experience audit, reusable lessons, skills read against their use |
 | [`references/step-6.md`](../../../.agent/skills/knowledge/graduate/references/step-6.md) | At step 6, when the field notes pass about 500 lines, before extracting or moving them. With `buffers.md` |
 | [`references/steps-6a-6b.md`](../../../.agent/skills/knowledge/graduate/references/steps-6a-6b.md) | At step 6a, when historical synthesis is triggered; at 6b, when a continuity surface carries finished history. With `buffers.md` |
 | [`references/step-7.md`](../../../.agent/skills/knowledge/graduate/references/step-7.md) | At step 7 (7a, 7b, 7b.1 the open-questions register), before an entry is graduated, deferred or left. Before writing or amending a rule or skill |
