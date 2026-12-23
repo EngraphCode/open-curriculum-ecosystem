@@ -114,8 +114,10 @@ Failure semantics:
   interactive flag is interactive), options in any position, nothing after
   `--`. A pattern may also name an operand the invocation must carry
   (`git add .`); one that ends in `*` is a prefix, so `git push :*` is a push
-  with a refspec that deletes a remote branch. One `argv` entry therefore names a destructive MODE rather than
-  one spelling of it; the option tables live beside the matcher in
+  with a refspec that deletes a remote branch. A subcommand whose option table
+  is empty is matched whole, by its name alone (`git restore`). One `argv`
+  entry therefore names a destructive MODE rather than one spelling of it; the
+  option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
   the canonical-policy test at the push gate rather than matching nothing in
   production.
@@ -150,9 +152,10 @@ Failure semantics:
   functions, git aliases set in a configuration file, git configuration given
   by environment variable, nesting past two
   levels, and any other command with the same effect (`find -delete`, a
-  scripting language, `rimraf`). A stale built guard degrades an `argv`
-  entry to its literal spelling under the default mode until the rebuild,
-  the same window every match kind has. The guard's promise is PDR-044's
+  scripting language, `rimraf`). A built guard that does not know an entry's
+  kind reads its literal spelling under the default mode until the rebuild; one
+  that knows the kind needs the entry's option table, so a table is built before
+  the policy names it. The guard's promise is PDR-044's
   innate immunity — fast, broad accident prevention that "never silently
   misses a known pathogen" — not resistance to a bypass sought on purpose; a
   seat that wants a destructive effect and hides it behind an expansion has
@@ -166,10 +169,11 @@ Failure semantics:
   build reads as the default mode.
 - `env-file-print` — a command that would print the contents of an env file
   (`.env`, `.env.local`, …): one that prints the files it is given, or one
-  that reads the file as its input. `.env.example`, `.env.sample` and
-  `.env.template` are allowed, and so are
-  loading, copying and listing an env file and counting its lines
-  (`grep -c`, `wc -l`). The pattern is the plain spelling, for an older build.
+  that reads the file as its input. A template is allowed (a name that ends in
+  `.example`, `.sample` or `.template`), and so are a git exclusion pathspec
+  (`:!*/.env*`), which names no file to read, and loading, copying and listing
+  an env file and counting its lines (`grep -c`, `wc -l`). The pattern is the
+  plain spelling, for an older build.
 - `gh-owner-write` — a `gh` command that could write to GitHub with no token of
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty
@@ -182,20 +186,20 @@ Failure semantics:
   (`token=$(…)`) counts once the line has read its length (`${#token}`).
   A `gh auth` command is judged the same whatever token is set, and is refused
   where it would print the stored credential: `gh auth token` passes only as the
-  whole value of an assignment that stands alone (`op=$(gh auth token …)`).
-  `gh config get oauth_token` is not a listed read. `gh` counts only as the
-  command word, after assignments, shell keywords and wrappers such as `env` and
-  `xargs`.
-  Nothing is refused in a clone with no `.github/merge-bot.json` at its primary
-  checkout, which has no bot to write as. The pattern is a label, which an older
-  build finds in no command.
+  whole value of an assignment that stands alone (`op=$(gh auth token …)`). Of
+  `gh auth`, only `status` and a `token` captured so pass: any other is for the
+  signed-in person to run. `gh config get oauth_token` is not a listed read.
+  `gh` counts only as the command word, after assignments, shell keywords and
+  wrappers such as `env` and `xargs`. Nothing is refused in a clone with no
+  `.github/merge-bot.json` at its primary checkout, which has no bot to write
+  as. The pattern is a label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), the `argv`, `invocation`,
-`env-file-print` and `gh-owner-write` entries also read all of the line's text as commands: quoted
-strings, here-strings and here-document bodies. So a script on a shell's
-standard input is refused as the same command typed plainly is, and so is a
-script written to a file and run by a shell in the same line.
+`env-file-print` and `gh-owner-write` entries also read all of the line's text
+as commands: quoted strings, here-strings and here-document bodies. So a script
+on a shell's standard input is refused as the same command typed plainly is,
+and so is a script written to a file and run by a shell in the same line.
 
 The three string kinds stay beside `argv`; which entries move onto it is a
 policy decision taken entry by entry.
