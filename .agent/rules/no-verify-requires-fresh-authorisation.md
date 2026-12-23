@@ -72,10 +72,12 @@ variables and hook-path manipulation still require fresh owner initiation.
 commit and push with HUSKY=0 and let the GitHub CI checks be the guards". When
 and only when every file in every commit that the push sends is Markdown,
 `HUSKY=0` is authorised for it, with the substitute checks run first. The same
-day the owner added one kind of commit, a merge of the default branch without a
-conflict: it may bring in any file, so long as nothing was edited in the merge
-and the branch itself changes Markdown alone. The route and those checks live in
-the `pr-lifecycle` skill,
+day the owner said yes to "May a push that changes only Markdown still skip the
+local checks when main has been merged into the branch without conflicts?" So a
+merge of the default branch may be among the commits, and may bring in any file,
+so long as it had no conflict, nothing was edited in it, and the branch itself
+changes Markdown alone. The route and those checks live in the `pr-lifecycle`
+skill,
 [`phase-1-before-opening.md`](../skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push).
 A push that changes any other file, a generated one included, goes through the
 hooks. Nothing merges until the pull request's required checks have ended

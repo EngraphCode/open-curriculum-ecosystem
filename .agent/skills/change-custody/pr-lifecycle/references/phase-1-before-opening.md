@@ -97,28 +97,31 @@ from a handoff record).
 The owner's standing ruling of 23 December 2026, in
 [`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md),
 lets a push of Markdown alone skip the pre-push hook. Commit as usual, with the
-commit hooks on. Then run this block whole, as one command, at the root of the
-worktree and on the branch to push:
+commit hooks on. Then run this block whole, as one command, in the worktree
+and on the branch to push:
 
 ```bash
 bash -c '
 set -euo pipefail
+export GIT_NO_REPLACE_OBJECTS=1
 stop() { echo "STOP: $1. Push through the hooks."; exit 1; }
 other_files() { sed -E "/^:(000000|100644|100755) (000000|100644|100755) .*[.]md\$/d"; }
 
+cd "$(git rev-parse --show-toplevel)"
 branch="$(git branch --show-current)"
 git fetch origin
+git remote set-head origin --auto
 head="$(git rev-parse HEAD)"
 tip="$(git ls-remote origin "refs/heads/${branch:?}")"
 base="${tip%%[[:space:]]*}"
 [ -n "$base" ] || base="$(git rev-parse --verify origin/HEAD)"
 [ -n "$(git rev-list "$head" --not "$base" origin/HEAD)" ] || stop "no commit to push"
 
-found="$(git log --no-merges --no-renames --raw --format= "$head" --not "$base" origin/HEAD | other_files)"
+found="$(git log --no-merges --no-renames --ignore-submodules=none --raw --format= "$head" --not "$base" origin/HEAD | other_files)"
 [ -z "$found" ] || stop "a commit changes more than Markdown: $found"
 
 merges="$(git rev-list --merges "$head" --not "$base" origin/HEAD)"
-found="$(git diff --no-renames --raw "origin/HEAD...$head" | other_files)"
+found="$(git diff --no-renames --ignore-submodules=none --raw "origin/HEAD...$head" | other_files)"
 [ -z "$merges" ] || [ -z "$found" ] || stop "a merge is sent and the branch changes more than Markdown: $found"
 for merge in $merges; do
   [ "$(git rev-parse "$merge^@" | wc -l)" -eq 2 ] || stop "$merge has more than two parents"
@@ -139,8 +142,10 @@ HUSKY=0 pnpm agent-tools merge-bot push --branch "$branch"
 
 If it stops, nothing was pushed: push through the hooks, or find out why. A merge
 of the default branch passes only as git makes it by itself: without a conflict,
-and with nothing edited into it. A merge of any other branch stops the block. A
-symlink or a submodule is not Markdown, whatever its name.
+and with nothing edited into it. With a merge in the push, the whole branch must
+be Markdown, the commits already pushed included. A merge of a branch not yet in
+the default branch stops the block. A symlink or a submodule is not Markdown,
+whatever its name.
 
 The scan and the review cost gate are here because GitHub repeats the first too
 late, after the commits have left, and the second not at all. On a Markdown-only
