@@ -14,7 +14,7 @@ tickets:
   - MCP-476
   - MCP-477
 depends_on: []
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # Claim freshness pilot and guard degraded-state evolution
@@ -48,8 +48,8 @@ malformed policy file, unreadable hook input, a payload no route
 recognises, a timeout — block the tool call. Where the guard's own code
 refuses, the message says why, and for a broken artefact or an unusable
 policy file it names the repair a person runs. A guard that is not built
-allows the call with a warning and a durable log line, so that a fresh
-checkout can install and build.
+allows the call with a warning that the person and the agent both see, and
+a durable log line, so that a fresh checkout can install and build.
 
 ## Mechanism
 
@@ -151,8 +151,10 @@ architecture retained (D11). The slice is:
 - **Shim** (`run-pretooluse-guard.mjs`): a built guard that crashes, is
   killed or cannot start exits 2, with a message naming the guard, how it
   failed, the checkout, and the repair a person runs in an ordinary
-  terminal. A guard that is not built stays an exit-0 allow with a loud
-  warning and a durable log line.
+  terminal. A guard that is not built stays an exit-0 allow with a
+  durable log line and a warning in one JSON object on stdout:
+  `systemMessage` for the person, `additionalContext` for the agent, and no
+  `permissionDecision`.
 - **Dispatcher**: a policy file that cannot be read, parsed or validated
   exits 2, with a message naming the file, the cause and the repair. Hook
   input that is not valid JSON exits 2 with a fixed line, because the
@@ -201,7 +203,10 @@ rule that no caller payload enters a reason stands (D14).
   about 6.5 times margin there. The probes of `ask` are needless: nothing asks.
 - **D9 — Copilot CLI.** The dispatcher and the shim refuse with exit 2
   there as on Claude Code. `onFailure` is Claude Code's key, so this plan
-  makes no claim about a timeout on Copilot. The first Copilot session
+  makes no claim about a timeout on Copilot, nor about what Copilot does with
+  the unbuilt guard's JSON: GitHub's
+  [hooks reference](https://docs.github.com/en/copilot/reference/hooks-reference)
+  (read 2026-12-23) names neither of its fields for `preToolUse`. The first Copilot session
   after landing records observed handling in the surface matrix.
 - **D10 — PDR-133 §8 alignment** (pins, honest holes, drift
   short-circuit; ADR-223 cites it).
@@ -295,8 +300,9 @@ rule that no caller payload enters a reason stands (D14).
    the policy file, the cause and the repair; stdin that is not valid JSON
    ⇒ exit 2 with a fixed line that repeats none of it; unrecognised
    payloads (both pinned Copilot envelopes among them), multi-route and malformed `apply_patch` ⇒ exit 2; deny unchanged.
-7. Shim decisions — **repo-safe**: unit tests: missing artefact ⇒ warned
-   allow; signal, exit 1 and any exit outside {0,2} ⇒ block with a message
+7. Shim decisions — **repo-safe**: unit tests: missing artefact ⇒ allow,
+   with the warning for the person and for the agent and no permission
+   decision; signal, exit 1 and any exit outside {0,2} ⇒ block with a message
    naming the guard, the cause, the checkout and the repair; exit 0/2 ⇒
    pass-through.
 8. Cold-start and crash smokes — **repo-safe** (smoke tier, `test:e2e`):
@@ -395,3 +401,12 @@ rule that no caller payload enters a reason stands (D14).
   Live probe on Claude Code 2.1.355, a hook sleeping past a 2-second timeout: with
   `onFailure: "block"` the call was refused, `timed out; blocking because
   onFailure is "block"`; without it the command ran.
+- 2026-12-23 — Criterion 9, fire / no-fire: in a fresh session on a checkout
+  pulled and built after pull request 529, eleven discarding `git checkout`
+  and `git switch` forms and barred edits were refused, and nine ordinary git
+  commands and edits were allowed, run between 16:37:47 and 16:38:28 UTC.
+- 2026-12-23 — Channel trial, Claude Code 2.1.357, for a `PreToolUse` hook at
+  exit 0: `systemMessage` reaches the person,
+  `hookSpecificOutput.additionalContext` reaches the model, in subagents too,
+  stderr and plain stdout reach neither, and none of them changes the
+  permission decision.

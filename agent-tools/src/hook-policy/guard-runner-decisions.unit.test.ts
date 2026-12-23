@@ -113,6 +113,17 @@ describe('decideMissingGuardArtifact', () => {
     expect(decideMissingGuardArtifact(guardRelative).warning).toContain(GUARD_REPAIR_STEPS);
   });
 
+  // The strict match is the proof that no `permissionDecision` is sent: one would
+  // skip the person's own permission prompt.
+  it('gives the warning to the person and to the agent, and makes no permission decision', () => {
+    const { hookOutput, warning } = decideMissingGuardArtifact(guardRelative);
+
+    expect(hookOutput).toStrictEqual({
+      systemMessage: warning,
+      hookSpecificOutput: { hookEventName: 'PreToolUse', additionalContext: warning },
+    });
+  });
+
   // `pnpm agent-tools:build` builds one workspace, and fails when a package it
   // imports is not built; the turbo form builds those first.
   it('repairs with a build that also builds what the guard imports', () => {

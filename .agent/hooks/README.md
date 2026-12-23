@@ -309,9 +309,14 @@ too). It splits the two artefact-failure shapes:
   branch switch / deleted `dist`): the shim **fails open** (exit 0) and lets the
   call proceed. Blocking here would brick the worktree — it would block the very
   install and build needed to build the guard, an unrecoverable catch-22. The
-  allow is loud, not silent: a warning naming the artefact and the rebuild
-  commands goes to stderr **and** is appended to `.claude/logs/hook-errors.log` (the harness does not surface PreToolUse stderr
-  on an allow, so the log is the durable, auditable record).
+  allow is loud, not silent: the shim prints one JSON object, alone on stdout,
+  with a warning that names the artefact and the rebuild commands. Claude Code
+  shows its `systemMessage` to the person and gives its
+  `hookSpecificOutput.additionalContext` to the agent, subagents included. It
+  never carries a `permissionDecision`, so the person's permission prompt stands.
+  The warning is also appended to `.claude/logs/hook-errors.log`, the durable,
+  auditable record, and written to stderr, which Claude Code shows to neither on
+  an allow. What Copilot CLI does with this output has not been observed.
 
 ### When a guard fails
 
