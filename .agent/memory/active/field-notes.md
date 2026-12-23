@@ -2620,3 +2620,49 @@ by its Implementer from the Coordinator's account.
 - `structured-inquiry` and `step-back` changed the work: a smaller first reading, and two checks cut
   near the spending limit. The step back's search for earlier work came after the first design, and
   it belongs before it. `plan` was read, and no plan node is written yet.
+
+## 2026-12-23 — Cedar herds Loam (211d4a), Coordinator: the search commands and the search design
+
+The rest of the session whose first entry is dated 2026-12-22 above: pull requests 523, 524, 527,
+528, 533 and 534, and a verdict on the search design. Written by its Implementer from the
+Coordinator's account.
+
+### Mistakes Made
+
+- **Naming an embedding model was put to the owner as a setting, and it was a trust boundary.** A
+  vendor's hosted endpoint receives the text of every document and every search. The specialist
+  approved the endpoint, and its price, before anybody asked where the text went. An old decision
+  record, ADR-074, gave it away by saying "Data never leaves our cluster". Before a vendor's
+  endpoint is proposed, ask what is sent, where it goes, whether it is kept and what it costs;
+  class C of `production-change-sign-off` then applies.
+- **A reviewer's approval was recorded before they had read the final wording** (523). They read
+  it after the merge and approved, and a correction is posted there. Record only a verdict that
+  was given, with the head that was read.
+- **Recovery steps in the documents were wrong several times, and the last fault was in no text**:
+  new documents beside an old build. Where a command runs built files, its instruction names the
+  build.
+- **Two agents shared one scratch folder, and one published the other's text.** Name a separate
+  folder in each brief.
+- **A first verdict on a design claimed more than its evidence, and redesigned before there was a
+  way to judge a redesign.** An independent challenge caught both.
+
+### What worked
+
+- **One design review read our code, and another worked from users' needs without seeing it.**
+  Where they agreed, the core stood; where they differed, the choice was plain.
+- **Each protection was removed in turn, to see its test fail.** One guard, on deleting the live
+  version, had no test that noticed (527).
+- **The implementer landing 534 stopped at the sign-off rubric and asked**, with the claim written
+  out ready for the owner.
+
+### Skill use
+
+- `skill:reason` changed: evaluation was put before redesign in the search verdict.
+- `skill:metacognition` changed: the count of risky commands became a review of the whole toolset.
+- `skill:concept-exploration` held: the tools were framed as one interface, as the owner had
+  asked.
+- `skill:plan` harm: on 22 December it led to a plan in the older node form, past the ontology
+  that defines its terms; 518 has since put the ontology in the skill.
+- `skill:checkpoint` held: the promises read back from the transcript matched the page that a
+  successor starts from.
+- `skill:cricket` missed: the panel was not run on the search plans; whoever resumes them runs it.
