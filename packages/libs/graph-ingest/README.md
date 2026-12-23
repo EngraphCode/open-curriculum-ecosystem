@@ -37,10 +37,15 @@ address given as a context is refused.
   `plan[1].md`, `50%` and `a#b#c` are. So is a host that is a number in square
   brackets. White space that cannot be seen, such as `\ufeff` or a no-break space,
   is accepted, as the query engine accepts it.
+- **One front matter.** A `---` that is the first line with anything on it after
+  the front matter is refused, as `second-front-matter`, since the fields after it
+  would be lost. So a page cannot begin with a line across it, written as `---`. A
+  second block that comes after some text is not looked for.
 - **Headings.** One form counts: a line that starts with `##`, as Markdown reads
-  one, outside a fenced block and an HTML comment. Text underlined with `---` is
-  not seen as a heading. A fenced block or a comment that is never closed is
-  refused, since it would hide every heading after it.
+  one, outside a fenced block and an HTML comment. **Text underlined with `---` is
+  not seen as a heading**, so one that is on no list is not refused. A fenced block
+  or a comment that is never closed is refused, since it would hide every heading
+  after it.
 - **Text before the first heading** is in the page's size, and in no section and
   no digest.
 - **Generated lists** stand between `<!-- generated:start -->` and

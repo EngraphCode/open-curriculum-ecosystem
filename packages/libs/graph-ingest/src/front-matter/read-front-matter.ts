@@ -39,10 +39,35 @@ export function readFrontMatter(
     return err([{ name: 'bad-front-matter', message }]);
   }
   const fields = readFields(lines.slice(1, end).join('\n'), headings);
-  // The page starts on the line after the closing mark, and lines are counted from 1.
-  const page = readPageFacts(lines.slice(end + 1).join('\n'), headings, end + 2);
+  const page = readPage(lines, end + 1, headings);
   if (!fields.ok || !page.ok) {
     return err([...(fields.ok ? [] : fields.error), ...(page.ok ? [] : page.error)]);
   }
   return ok({ frontMatter: fields.value, page: page.value });
+}
+
+/** Read the page, which starts on the line after the closing mark. */
+function readPage(
+  lines: readonly string[],
+  start: number,
+  headings: readonly string[],
+): Result<PageFacts, readonly PlanFault[]> {
+  const second = secondFrontMatter(lines, start);
+  if (second !== undefined) {
+    return err([second]);
+  }
+  // The lines of a file are counted from 1.
+  return readPageFacts(lines.slice(start).join('\n'), headings, start + 1);
+}
+
+/** The fields of a second front matter would be read by nothing, and be lost. */
+function secondFrontMatter(lines: readonly string[], start: number): PlanFault | undefined {
+  const first = lines.findIndex((line, index) => index >= start && line.trim() !== '');
+  if (lines[first]?.trimEnd() !== MARK) {
+    return undefined;
+  }
+  const what = `Line ${first + 1}: a second front matter opens here, and its fields would be lost`;
+  const cure = 'Put them into the one front matter at the top';
+  const rule = `If this ${MARK} is only a line across the page, take it out`;
+  return { name: 'second-front-matter', message: `${what}. ${cure}. ${rule}.` };
 }

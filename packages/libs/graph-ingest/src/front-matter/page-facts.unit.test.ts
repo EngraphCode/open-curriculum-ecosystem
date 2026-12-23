@@ -56,6 +56,7 @@ describe('readPageFacts', () => {
   it.each([
     ['a space before it', ' ## Job'],
     ['a tab after it', '##\tJob'],
+    ['hashes at its end', '## Job ##'],
   ])('reads a heading with %s as Markdown does', (_name, line) => {
     expect(readPageFacts(pageText(line, 'Build it.'), HEADINGS)).toMatchObject({
       ok: true,
