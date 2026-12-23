@@ -313,6 +313,15 @@ executes the previously-compiled artefact. A stale guard still reads the current
 kind the guard already knows. A new match kind is read as the default kind, and
 a change to the guard's own code has no effect, until the next build.
 
+A guard answers in one of two ways when it runs cleanly, both with exit 0. A
+refusal is one JSON line on stdout with `permissionDecision: "deny"` and its
+reason. A pass leaves stdout empty: it makes no permission decision, so the
+host's own rules, prompt and automatic check apply. A pass also writes
+`[hook-policy] no policy match` to stderr, as a sign that the guard ran. Claude
+Code shows that line to neither the person nor the agent; it keeps it in its debug
+log and in the session's transcript file. What Copilot CLI does with an empty
+stdout has not been observed.
+
 The shim `.claude/hooks/run-pretooluse-guard.mjs` takes control of the verdict
 when the artefact does not run cleanly — something a direct `node <guard>.js`
 cannot do (a direct `node <missing>.js` exits 1, a hook failure, which these

@@ -5,12 +5,11 @@ import type { PolicyDecision } from './evaluate.js';
 /**
  * Claude-contract rendering of canonical policy decisions.
  *
- * The output lines are byte-identical to the two runners this renderer
- * supersedes: bash denies go through the Bash deny builder in
- * `blocked-patterns.ts`, content denies through the content deny builder in
- * `content-deny-response.ts`, and every clean evaluation writes the explicit
- * allow decision. The two deny builders stay deliberately un-unified — they
- * have independent threat models and distinct reason strings.
+ * A refusal is one JSON line on stdout: bash denies go through the Bash deny
+ * builder in `blocked-patterns.ts`, content denies through the content deny
+ * builder in `content-deny-response.ts`. A pass leaves stdout empty. The two deny
+ * builders stay deliberately un-unified — they have independent threat models and
+ * distinct reason strings.
  *
  * @packageDocumentation
  */
@@ -43,34 +42,28 @@ function renderScopedBlockDeny(
 }
 
 /**
- * Write the explicit allow decision. Silence-means-allow is a Claude-only
- * convention; an inheriting host (Copilot CLI's compat route) needs the
- * decision stated. Explicit output is contract-valid for Claude too, so
- * every clean evaluation ends with a stated verdict rather than an implied
- * one (strict-and-complete).
+ * What a pass writes on stderr: a sign that the guard ran and matched nothing.
+ * On exit 0 Claude Code reads only stdout for a decision, and shows a hook's stderr
+ * to neither the person nor the agent.
  */
-function renderAllowDecision(stdout: DecisionWriter): void {
-  stdout.write(
-    `${JSON.stringify({
-      hookSpecificOutput: {
-        hookEventName: 'PreToolUse',
-        permissionDecision: 'allow',
-        permissionDecisionReason: 'no policy match',
-      },
-    })}\n`,
-  );
-}
+const PASS_SIGN = '[hook-policy] no policy match\n';
 
 /**
- * Render one canonical {@link PolicyDecision} into Claude's PreToolUse stdout
- * contract, writing exactly one newline-terminated JSON line. An exhaustive
- * switch with a `never` guard makes adding a future decision kind a
- * compile-time error rather than a silent fall-through.
+ * Render one canonical {@link PolicyDecision} into Claude's PreToolUse output
+ * contract. A refusal is exactly one newline-terminated JSON line on stdout. A pass
+ * leaves stdout empty, which makes no permission decision, so the host's own
+ * permission flow applies (https://code.claude.com/docs/en/hooks); its sign goes to
+ * stderr. An exhaustive switch with a `never` guard makes adding a future decision
+ * kind a compile-time error rather than a silent fall-through.
  */
-export function renderClaudeDecision(decision: PolicyDecision, stdout: DecisionWriter): void {
+export function renderClaudeDecision(
+  decision: PolicyDecision,
+  stdout: DecisionWriter,
+  stderr: DecisionWriter,
+): void {
   switch (decision.kind) {
     case 'allow':
-      renderAllowDecision(stdout);
+      stderr.write(PASS_SIGN);
       return;
     case 'deny-bash-pattern':
       stdout.write(`${JSON.stringify(buildBashDenyResponse(decision.entry))}\n`);

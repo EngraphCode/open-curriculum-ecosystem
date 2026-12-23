@@ -46,8 +46,9 @@ alignment (MCP-462, PR #735).
    2026-08-03).
 3. **Upstream falsehoods route out, not in.** A wrong upstream
    description or behaviour is corrected locally through the override
-   layers AND reported upstream as a plainly-worded, agent-marked
-   ticket (MCP-464 is the precedent). Local validation is never
+   layers AND reported by the route for your checkout's line, which
+   [`update-bulk-download-schema`](../update-bulk-download-schema/SKILL-CANONICAL.md)
+   step 2 gives. Local validation is never
    loosened to make drift pass (`strict-validation-at-boundary`).
 4. **Re-attest the agent-facing content audit.** Regeneration moves
    served text, so the MCP content-audit record must be re-trued in the

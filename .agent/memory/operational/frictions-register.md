@@ -3809,16 +3809,18 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Observed**: staging a shared file by pathspec took a peer's uncommitted edits with it: the
   napkin (OCE, 2026-09-25) and the review-cost ledger and napkin (OCE, 2026-09-27). The rule says "staging a file captures its
   WHOLE uncommitted state"; F-222 holds the other face, a peer's hunk failing a gate.
-- **Expected**: a commit carries only what its author's own change produced.
-- **Candidate cure**: records and commit scripts stage from the patch they applied, with
-  `git apply --cached`; the commit path checks the message
+- **Expected**: in a file that is not a shared record, a commit carries only what its author's own
+  change produced. A shared record is committed whole on purpose (PDR-056).
+- **Candidate cure**: for files that are not shared records, commit scripts stage from the patch they
+  applied, with `git apply --cached`, and commit with no path; the commit path checks the message
   before any `git add`; a pre-commit check refuses an index holding paths outside the commit's
-  pathspec and lists any staged hunk in a shared live file the seat's patch did not produce (the
-  rule's Structural-Enforcement Candidate, shape 1).
+  pathspec and lists any staged hunk in such a file the seat's patch did not produce (shape
+  (a) of ADR-177).
 - **Target surface**: agent-tools CLI (`commit-queue`); hooks; `stage-by-explicit-pathspec`.
-- **Status**: open; two instances.
-- **Owner direction status**: standing; the rule marks its structural-enforcement choice as
-  owner-direction-shaped
+- **Status**: open; one instance shows the harm: on 2026-08-17 the commit `1104d5128`, whose message
+  says that it moved one line wrap in a plan, also carried a peer's edits to that plan (43 lines added,
+  7 removed). The two instances observed above are shared records.
+- **Owner direction status**: standing; ADR-177 holds the choice of enforcement
 
 ### F-237 — commit and push chains report an outcome not read from the repository (2026-09-26)
 

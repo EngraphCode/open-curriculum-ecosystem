@@ -48,8 +48,8 @@ turns into a silent allow. This is the second step of the Codex membership progr
     existing shim's fail-closed handling still applies. Claude Code's `onFailure: "block"`, which
     refuses the call on such a failure, is that host's own key.
   - **Difference 1:** `permissionDecision: "allow"` without `updatedInput` is refused as
-    unsupported. The hook is marked failed and the tool runs. The Claude renderer answers every
-    allowed call that way, so a direct port would log a hook failure on every allowed call.
+    unsupported. The hook is marked failed and the tool runs. The Claude renderer leaves stdout
+    empty on a pass, which is the output Codex needs too.
   - **Difference 2:** `permissionDecision: "ask"` is refused as unsupported, and the tool runs.
     The guard never answers "ask": one that cannot decide refuses with exit 2, on either host.
   - **Difference 3:** `continue: false`, `stopReason` and `suppressOutput` are refused as

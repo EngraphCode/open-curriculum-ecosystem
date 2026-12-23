@@ -69,8 +69,10 @@ fi
 echo "🛡️ Running secret scan (pushed commits only; CI scans full history)..."
 # The tested range logic lives in agent-tools/src/secret-scan/; here we only
 # hand the captured ref lines to the scanner, which scans ONLY the pushed
-# commits. The CI secret-scan job runs the full `--branches --tags` scan as the
-# comprehensive backstop, so no history goes unscanned.
+# commits, each two-parent merge's own changes included, and refuses the push
+# when gitleaks reports an error. The CI secret-scan job runs `pnpm secrets:scan`,
+# which reads every commit reachable from the checked-out commit, a branch or a
+# tag, as the comprehensive backstop.
 secret_scan_status=0
 pnpm agent-tools:secret-scan --remote "$1" --refs-file "$pushed_refs" || secret_scan_status=$?
 if [ "$secret_scan_status" -ne 0 ]; then

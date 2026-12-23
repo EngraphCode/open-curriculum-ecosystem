@@ -48,9 +48,9 @@ because some rests on one note, and no cost in time was measured.
 
 ### 1. Asking the clean-up for help is safe, and removal is asked for
 
-- **Fault.** `parseCliArgs` in `claude-agent-ops-cli.ts` reads help only as the first word, so
-  `claude-agent-ops cleanup --help` runs the clean-up. `printCleanup` in `claude-agent-ops.ts` then removes by
-  force every `agent-*` worktree that shows no uncommitted change. **This slice is on `main`. A
+- **Fault.** `parseCliArgs` in `claude-agent-ops-cli.ts` read help only as the first word, so
+  `claude-agent-ops cleanup --help` ran the clean-up. `printCleanup` in `claude-agent-ops.ts` then removed by
+  force every `agent-*` worktree that showed no uncommitted change. **This slice is on `main`. A
   checkout older than pull request 535 still has the old command: do not run it there, with `--help` or
   without.**
 - **Evidence.** Read in the code. No loss is recorded, and no run was counted.
@@ -65,20 +65,21 @@ because some rests on one note, and no cost in time was measured.
 
 ### 2. The general help of `merge-bot` is a short list
 
-- **Fault.** `merge-bot --help` prints the help of every command, 286 lines. An unknown action prints its
+- **Fault.** `merge-bot --help` printed the help of every command, 285 lines. An unknown action printed its
   error first and then all of that after it (`runMergeBotCli` in `merge-bot/cli.ts`).
 - **Evidence.** 293 requests. Of 244 looked at again, the next `merge-bot` command within ten calls was `push`
   in 100, `pull-request open` in 29 and `mint-token` in 28.
 - **Change.** The general help gives one line for each action and verb, and how to ask for its own help. The
-  full texts stay where they are. `mint-token --help`, which is refused, is answered. An unknown action prints
+  full texts stay where they are. `mint-token --help`, which was refused, is answered. An unknown action prints
   the list and then the error, last.
-- **Files.** `merge-bot/cli.ts` and its tests; `docs/engineering/merge-bot.md` and
+- **Files.** `merge-bot/cli.ts`, `merge-bot/mint-token-cli.ts`, the new `merge-bot/general-usage.ts`, the list
+  of verbs in `merge-bot/pull-request-request.ts`, and their tests; `docs/engineering/merge-bot.md` and
   `.agent/reference/merge-bot.md` where they describe the help.
 
 ### 3. A merge waits at its first look, as it does later
 
-- **Fault.** `retryLabel` in `merge-bot/merge-cli.ts` waits for a reading that is not ready only after the
-  first poll. A merge fails at once while the hosting service is still working out whether the branch can
+- **Fault.** `retryLabel`, then in `merge-bot/merge-cli.ts`, waited for a reading that was not ready only after
+  the first poll. A merge failed at once while the hosting service was still working out whether the branch could
   merge (`readMergeabilityComputedView` in `pr-watch/state-gh.ts`).
 - **Evidence.** One field note and one entry of the friction register. `merge-bot merge` was run 390 times,
   and 21 of those calls failed; how many for this reason is not known.
@@ -146,11 +147,9 @@ because some rests on one note, and no cost in time was measured.
 
 ### Order
 
-Slices 1 and 6 are on `main`. They changed the same files, so 6 waited for 1. The others do not depend on each
-other and are built side by side, each in its own worktree. Slices 2, 3 and 4 all work in `merge-bot`, so each
-of its source files has one slice that changes it: slice 2 has `cli.ts`, apart from the lines that slice 4 no
-longer needs; slice 3 has the merge and its reading; slice 4 has the `pull-request` files. Where two slices
-change one shared text, the later to merge brings `main` in first. No slice touches the command guard.
+Slice 4 is the one left: the others are on `main`. It changes the `pull-request` files of `merge-bot`, and takes
+out of `cli.ts` the lines it no longer needs. It brings `main` in before it merges, because the slices before it
+changed texts that it changes too. A flag it adds to a verb goes in `VALUE_FLAGS`, and the general help follows.
 
 ## What this change makes untrue
 
@@ -179,7 +178,7 @@ reader to the first of them as work to do: `agent-experience-improvement.plan.md
 1. (Slice 1) No call of `claude-agent-ops` that asks for help removes anything, and `cleanup` without
    `--remove` removes nothing. `repo-safe`: unit tests with an injected remover.
 2. (Slice 2) An agent finds any action from a general help of at most 40 lines, and an unknown action ends with
-   its error. `repo-safe`: unit test that every action and verb is listed once.
+   its error. `repo-safe`: integration tests of what the command prints, every action and verb listed once.
 3. (Slice 3) A merge whose first reading is "not worked out yet" goes on to merge when the next is sound.
    `repo-safe`: tests with injected readings.
 4. (Slice 4) After a review of commit A and a mend B that changes the diff, the merge does not count that
@@ -197,10 +196,10 @@ reader to the first of them as work to do: `agent-experience-improvement.plan.md
 One pull request for each slice. The budget is PDR-132's default.
 
 - [x] 1: the clean-up is safe to ask (code)
-- [ ] 2: the short general help (code)
-- [ ] 3: the merge waits at its first look (code)
+- [x] 2: the short general help (code)
+- [x] 3: the merge waits at its first look (code)
 - [ ] 4: the commit that was read (code and docs)
-- [ ] 5: exit codes and last words (code)
+- [x] 5: exit codes and last words (code)
 - [x] 6: the six removals (code and docs), after 1
 
 ## Out of scope
@@ -212,5 +211,5 @@ One pull request for each slice. The budget is PDR-132's default.
   the count may refuse new breaches while old ones remain, which PDR-126 forbids today.
 - **Converting any tool to the shared rules.** These slices mend faults. They follow the rules where they touch,
   and build no shared core.
-- **The command guard.** Open pull requests hold it.
+- **The command guard.** It is other work, and no slice touches it.
 - **Other commands that agents did not run.** Low use alone is no reason to remove one.

@@ -724,8 +724,6 @@ skills, not from their text.
 - **`merge-bot retire` exited 1 after the merge of 1205 and I did not capture its message.**
   The remote branch was gone when read. My reading, not observed: the platform deleted it at
   the merge. The claim's closing summary says "branch retired", which is more than I saw.
-- **`merge-bot mint-token --help` is refused as an unknown flag.** The scope form used all
-  session (`--scope pull-request-work`) works.
 - **The owner's decisions of 2026-12-08, in session.** MCP-1026 "in place, unclaimed", to be
   taken up "only when a higher priority security issues requires it, or when we are changing
   a dep for our own work" (also on the ticket). Codex: "we will cover at a later date". The
@@ -2816,6 +2814,16 @@ Coordinator from its dialogue.
 
 It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
 readings in the delegates' own transcripts were not swept. A further pass found only these again.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), Implementer: a procedure in a document, settled by running it
+
+- **A procedure written as commands in a document was settled by running it, not by reading it**
+  (pull requests 549 and 555, 2026-12-23). The Markdown-only push began as steps in prose and
+  became one block that stops at the first thing wrong. Each rule in it was then run against a
+  case that must pass and a case that must stop. One rule turned out too wide: it stopped a push
+  the ruling allows, and only a must-pass case could show that. Two runs of the test script had
+  proved nothing, because of mistakes in the script itself. What worked: for each condition, one
+  case on each side, and a check that each case failed or passed for the reason it was written for.
 
 ## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: the front-matter mode of `graph-ingest`
 
