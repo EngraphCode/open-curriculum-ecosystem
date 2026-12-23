@@ -1,5 +1,5 @@
 /**
- * What `repo-validators:check` runs for the planning ontology: the cases, and the
+ * What `planning-ontology:check` runs for the planning ontology: the cases, and the
  * list of themes against its page, in one process with one exit code.
  *
  * @packageDocumentation
@@ -12,8 +12,9 @@ import { checkThemes } from './themes.js';
 
 /** Both results as one, with the higher exit code. */
 function join(one: CommandResult, other: CommandResult): CommandResult {
+  const { exitCode } = one.exitCode > other.exitCode ? one : other;
   return {
-    exitCode: one.exitCode > other.exitCode ? one.exitCode : other.exitCode,
+    exitCode,
     output: [...one.output, ...other.output],
     errors: [...one.errors, ...other.errors],
   };

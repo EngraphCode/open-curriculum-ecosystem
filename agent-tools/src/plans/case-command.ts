@@ -1,5 +1,5 @@
 /**
- * The run of the cases, as `repo-validators:check` starts it: every rule of the
+ * The run of the cases, as `planning-ontology:check` starts it: every rule of the
  * planning ontology against the plans that were written to break it.
  *
  * @packageDocumentation
