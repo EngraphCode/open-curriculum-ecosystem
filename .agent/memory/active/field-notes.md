@@ -2512,3 +2512,36 @@ definitions, so we need a new coordinator".
 - `skill:start-right` changed: following it literally is what exposed the ten faults.
 - `skill:checkpoint` changed: checking each fault again before recording it kept eight cured
   faults from being written down as open.
+
+## 2026-12-22 — Cedar herds Loam (211d4a): reviews held against the wrong contract
+
+A Coordinator's session on the search tool's safety and its plans: pull requests 509, 517, 518 and
+519. Written by its Implementer from the Coordinator's account.
+
+### Mistakes Made
+
+- **A review checks work against the contract it is given. It cannot find that the contract is the
+  wrong one.** A planning job used "theme" and "initiative" wrongly (517, closed unmerged). The plan
+  skill did not lead to the planning ontology that defines them, and a delegate reported that there
+  was no such type. The Coordinator took that as fact, had the plans reviewed against the same
+  schema, and put them to the owner, who asked whether it had read the ontology. Before a plan is
+  briefed, find what defines its terms; when a report says that something does not exist, ask where
+  it looked. 518 puts the link in the plan skill.
+- **Correcting an unsafe instruction in most places makes the rest more dangerous**, because the
+  reader then trusts the page. In 519 the ingest runbook had three blocks that load an env file,
+  which can overwrite the chosen target. The first correction mended two and missed the other;
+  the specialist's reading found it. When one block is mended, check every like block.
+
+### What worked
+
+- **A premise review given only the goal found what reading the work had not.** Three rounds of
+  reading by the author and a specialist had missed a danger in the search tool, the subject filter.
+  The review that asked "what else could defeat this outcome?" found it. Give one reviewer the
+  goal and not the list.
+- **Meet the merge door's need before asking for a go-ahead.** The door needs a recorded review.
+  Have it made and posted for the exact head first, so that the go-ahead covers a head that can
+  merge.
+
+### Skill use
+
+- `skill:step-back` changed: used before the 519 review, it changed what the review asked.
