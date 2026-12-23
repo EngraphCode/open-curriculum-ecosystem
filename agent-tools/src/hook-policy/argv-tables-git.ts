@@ -171,9 +171,12 @@ export const gitRebase: readonly OptionSpec[] = [
   { name: 'rebase-merges', short: 'r', arg: 'optional' },
 ];
 
-/** What bears on reading `-r` and `--force`: no other option shares a prefix with them or a short value. */
+/**
+ * What bears on reading `-r` and `--force`: no other option shares a prefix with them or a short value.
+ * `-R` and `--recursive` are not git's but those of `rm`, which `sudo -u git rm` runs.
+ */
 export const gitRm: readonly OptionSpec[] = [
-  { name: 'r', short: 'r', shortOnly: true },
+  { name: 'recursive', short: 'rR' },
   { name: 'force', short: 'f' },
 ];
 

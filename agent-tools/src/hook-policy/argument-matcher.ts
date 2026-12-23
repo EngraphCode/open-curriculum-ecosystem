@@ -138,11 +138,12 @@ function invocationMatches(
 /**
  * Whether the word before `index` is a command whose next word is its own
  * subcommand (`git rm`), so the candidate at `index` invokes that command,
- * not the one it is named after.
+ * not the one it is named after. A word the command has no table for is read
+ * as a command of its own (`sudo -u git git restore`).
  */
 function isSubcommandOf(words: readonly ShellWord[], index: number): boolean {
   const previous = index > 0 ? findCommandTable(basename(words[index - 1]?.text ?? '')) : undefined;
-  return previous?.subcommands.some((table) => table.words.length > 0) ?? false;
+  return previous?.subcommands.some((table) => table.words[0] === words[index]?.text) ?? false;
 }
 
 /**

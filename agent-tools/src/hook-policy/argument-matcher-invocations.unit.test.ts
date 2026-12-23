@@ -41,6 +41,25 @@ describe('matchesArgvPattern — git rm', () => {
     expect(matchesArgvPattern('git rm -rf', 'git rm -r --cached src')).toBe(false);
     expect(matchesArgvPattern('git rm -rf', 'git rm -f a.txt')).toBe(false);
   });
+
+  it.each(['sudo -u git rm -Rf src', 'sudo -u git rm --recursive --force src'])(
+    'matches the spellings of rm itself after a user named git: %s',
+    (command) => {
+      expect(matchesArgvPattern('git rm -rf', command)).toBe(true);
+    },
+  );
+
+  it('leaves a removal by a user named git that is recursive alone', () => {
+    expect(matchesArgvPattern('git rm -rf', 'sudo -u git rm -R src')).toBe(false);
+    expect(matchesArgvPattern('rm -rf', 'sudo -u git rm -R src')).toBe(false);
+  });
+});
+
+describe('matchesArgvPattern — git run by a user named git', () => {
+  it('reads the command that the user runs', () => {
+    expect(matchesArgvPattern('git restore', 'sudo -u git git restore a.txt')).toBe(true);
+    expect(matchesArgvPattern('git restore', 'sudo -u git git log -- restore')).toBe(false);
+  });
 });
 
 describe('matchesArgvPattern — a command that find runs', () => {
