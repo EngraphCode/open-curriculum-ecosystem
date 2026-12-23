@@ -42,6 +42,14 @@ reads no file and prints nothing.
   look for your file by that label. A text or a number is a subject where a shape
   checks a value: look for the statements of your graph that hold it. A rule query
   may return a node with no address, and not a text or a number.
+- **A fault in a plan file never ends the check, but for a list of about 2,000
+  members; a fault in the shapes or the queries does.** That holds for the graph
+  that the front-matter loader of `graph-ingest` gives.
+- **A finding with `notFilled` is a fault in a rule's query, and not in the data.**
+  The query gave a row with something else in a column than it has to hold, as
+  `CONCAT("Mend ", ?title)` does where a title is a number. It is always an error,
+  and its message names the column. Write `STR(?title)`, and test `isBlank` where
+  a value may be a part with no address.
 - **With no shapes and no rule queries, `check` gives no findings** and no error.
 
 A graph comes in as an array of `graph-core` quads, and all its graphs are read
@@ -81,6 +89,8 @@ The members of a list are reached by
   the message. These are still named one at a time: a missing address, a missing
   message, a wrong severity, `sh:sparql`, `sh:target`, and a shape that no target
   leads to.
+- A shape may not lead back to itself, by any number of shapes: on data that does
+  so too, the engine would never come to an end.
 - **Give each rule a test case in which it fires.** A target class or a path that is
   misspelt in your own words, not in SHACL's, checks nothing and gives no error.
 
@@ -98,8 +108,8 @@ The members of a list are reached by
   dates.** Whole numbers above 9007199254740991, decimals with more than about 15
   digits, and parts of a millisecond may be taken as equal when they are not.
 - **A long list can be too much for the engine.** A list reached by
-  `sh:zeroOrMorePath rdf:rest` worked with 1,000 members, and is an error at
-  2,000.
+  `sh:zeroOrMorePath rdf:rest` was seen to work with up to 1,500 members. At 2,000
+  the whole check ends with an error, and never passes in silence.
 - **Keep shapes and classes apart.** A shape that is also a class may not carry
   `rdfs:subClassOf` or a definition: both are refused on a shape.
 

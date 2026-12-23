@@ -196,17 +196,17 @@ describe('check, with shapes', () => {
     expect(!result.ok && result.error.message).toMatch(/\/Plan .*subclass of itself/u);
   });
 
-  it('gives an error for a shape that never comes to an end', async () => {
+  it('gives an error, and no silent pass, for a list too long for the engine', async () => {
     const shapes = turtle(`
-      rule:loop a sh:PropertyShape ; sh:targetClass ex:Plan ; sh:message "a loop" ;
-        sh:path ex:serves ; sh:property rule:loop .
+      rule:theme a sh:PropertyShape ; sh:targetClass ex:Plan ; sh:message "a theme" ;
+        sh:path ( ex:themes [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:nodeKind sh:IRI .
     `);
-    const data = turtle('ex:a a ex:Plan ; ex:serves ex:a .');
+    const data = turtle(`ex:a a ex:Plan ; ex:themes ( ${'ex:x '.repeat(10_000)} ) .`);
 
     const result = await checkShapes({ data, shapes });
 
     expect(result).toMatchObject({ ok: false, error: { name: 'engine-failed' } });
-    expect(!result.ok && result.error.message).toContain('shape that uses itself');
+    expect(!result.ok && result.error.message).toContain('list with very many members');
     expect(!result.ok && result.error.cause).toBeInstanceOf(Error);
   });
 

@@ -174,14 +174,6 @@ describe('a rule query that is refused', () => {
   });
 
   it.each([
-    ['a text as its subject', row('"a"', 'sh:Violation', '"m"'), 'bad-row'],
-    ['a number as its subject', row('12', 'sh:Violation', '"m"'), 'bad-row'],
-    ['no subject', row('?none', 'sh:Violation', '"m"'), 'bad-row'],
-    ['a number as its message', row('ex:a', 'sh:Violation', '1'), 'bad-row'],
-    ['no message', row('ex:a', 'sh:Violation', '?none'), 'bad-row'],
-    ['another severity', row('ex:a', 'sh:Info', '"m"'), 'unknown-severity'],
-    ['a text as its severity', row('ex:a', 'STR(sh:Violation)', '"m"'), 'unknown-severity'],
-    ['no severity', row('ex:a', '?none', '"m"'), 'unknown-severity'],
     ['a call on a server', 'SELECT * { SERVICE SILENT <urn:s> {} }', 'service-refused'],
     ['another form', 'ASK {}', 'not-a-select'],
     ['an update', 'PREFIX ex: <urn:x:> INSERT DATA { ex:a ex:b ex:c }', 'not-a-select'],

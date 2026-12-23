@@ -64,7 +64,7 @@ function describeFailure(error: unknown, data: Store, shapes: Store): string {
   }
   const ring = findRing(data) ?? findRing(shapes);
   return ring === undefined
-    ? 'The shapes could not be run to an end. Look for a shape that uses itself, or for shapes that are nested very deep'
+    ? 'The shapes could not be run to an end. Look for a list with very many members in the data, or for shapes that are nested very deep'
     : `The shapes could not be run to an end. The class ${ring} is a subclass of itself, directly or through others`;
 }
 
