@@ -315,8 +315,17 @@ merge touches `.github/workflows/**` without it. The upstream mirror workflow
 needs it too: it mints an App token with it in the run, for a fast-forward
 whose range changes a workflow file. Together these are why the setup steps
 below treat Workflows as non-optional. Merging a pull request does not
-need it; the observations behind that, and behind every other scope member,
-live in `token-scopes.ts` beside the decisions they justify.
+need it as a rule; the observations behind that, and behind every other scope
+member, live in `token-scopes.ts` beside the decisions they justify.
+
+One merge has been refused for want of it (seen once, 2026-12-23): the branch
+and `main` had both changed the same workflow file, and GitHub answered `403`,
+"refusing to allow a GitHub App to create or update workflow … without
+`workflows` permission". What worked: fetch, merge `origin/main` into the branch
+(never rebase), so that the merged file equals the branch's own, push, let the
+checks run, have the new head reviewed (a local review is posted with
+`--commit <new head>`), then run the same merge command again. Nobody widens the
+token for it or merges under a person's name.
 
 `.github/merge-bot.json` is the **single authority** for which app is this
 clone's bot (`appSlug`, `appId`, `repo`). It is **per-checkout and never
