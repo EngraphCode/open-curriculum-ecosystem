@@ -135,15 +135,15 @@ Team member closeout:
 - Outcome:
 - Evidence:
 - Claims / queue / git state:
-- Open pull requests owned (each merged, or its claim retained with its next step and the seat that takes it named):
+- Open pull requests owned (each merged, closed out, or taken on by a named session, with its next step):
 - Surprise or changed understanding:
 - Blockers or risks:
 - Handoff needed:
 ```
 
 Then clean up any claims, queue entries, or comms obligations you own, except the
-claim of an open pull request, which `start-right` §Closeout Contract (`references/closeout.md`)
-retains until the pull request merges. Stop there unless the owner or closeout
+claim of an open pull request that another session has taken on, which `start-right` §Closeout
+Contract (`references/closeout.md`) retains. Stop there unless the owner or closeout
 owner gives a further assignment.
 
 ### Team Member, No Live Closeout Owner
@@ -748,8 +748,8 @@ shared worktree changes hands,
    1. Read `.agent/state/collaboration/active-claims.json` and find
       claims matching your PDR-027 identity and any thread touched this
       session.
-   2. For every matching claim except an open pull request's claim
-      (which stays active until the pull request merges, named per
+   2. For every matching claim except that of an open pull request
+      another session has taken on (which stays active, named per
       `start-right` §Closeout Contract (`references/closeout.md`)), copy the full claim entry into
       `.agent/state/collaboration/closed-claims.archive.json`, add
       `archived_at`, and add `closure.kind: "explicit"`,
