@@ -38,7 +38,7 @@ rule:delivery-plan-state a sh:PropertyShape ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:class plan:DeliveryPlanState ;
-  sh:message "A delivery plan has exactly one `state`: named, written, live, done or abandoned." .
+  sh:message "A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, a work plan that takes a slot of this plan is reported too." .
 
 # ================================================================ its parent, and its place there
 
@@ -95,7 +95,7 @@ rule:delivery-plan-place a sh:NodeShape ;
     [ sh:property [ sh:path plan:serves ; sh:minCount 1 ] , [ sh:path plan:place ; sh:minCount 1 ] ]
     [ sh:property [ sh:path plan:serves ; sh:maxCount 0 ] , [ sh:path plan:place ; sh:maxCount 0 ] ]
   ) ;
-  sh:message "A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it or take it out." .
+  sh:message "A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it, take it out, or write the `serves` that is missing." .
 
 # ================================================================ the kind of work
 
@@ -288,4 +288,4 @@ rule:delivery-plan-no-other a sh:NodeShape ;
     plan:pullRequests plan:hasEdge
     plan:intent plan:whoGains plan:riskiestAssumption plan:whenItStops plan:settledHere plan:generated
   ) ;
-  sh:message "A delivery plan holds a field or a section of another tier, such as `estimate_minutes`, `priority` or `## Job`. Take it out, or move it to the plan that it belongs to." .
+  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests` and `edges`; its headings are Intent, Who gains, Riskiest assumption, When it stops, Settled here and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .

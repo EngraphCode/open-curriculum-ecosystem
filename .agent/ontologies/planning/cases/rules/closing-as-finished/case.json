@@ -6,7 +6,7 @@
     "closing-as": {
       "severity": "error",
       "places": [
-        "alpha/work-plan-5.md [closing]"
+        "alpha/work-plan-5.md [closed]"
       ]
     }
   }

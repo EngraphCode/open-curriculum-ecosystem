@@ -4,7 +4,7 @@
     "scripted-part-no-other": {
       "severity": "error",
       "places": [
-        "alpha/job-card-2.md [scriptedPart]"
+        "alpha/job-card-2.md [scripted_part]"
       ]
     }
   }

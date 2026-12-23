@@ -326,8 +326,8 @@ rule:pull-request-repository a sh:PropertyShape ;
   sh:path plan:repository ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
-  sh:pattern "^https://example\\.org/oce/repository/." ;
-  sh:message "Each of the `pull_requests` has exactly one `repository`, by its name alone, such as open-curriculum-ecosystem." .
+  sh:pattern "^https://example\\.org/oce/repository/[A-Za-z0-9][A-Za-z0-9._-]*$" ;
+  sh:message "Each of the `pull_requests` has exactly one `repository`, by its name alone, with no owner before it, such as open-curriculum-ecosystem." .
 
 rule:pull-request-risk a sh:PropertyShape ;
   sh:path plan:risk ;
@@ -421,8 +421,8 @@ rule:write-repository a sh:PropertyShape ;
   sh:path plan:repository ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
-  sh:pattern "^https://example\\.org/oce/repository/." ;
-  sh:message "Each place in `writes` has exactly one `repository`, by its name alone, such as open-curriculum-ecosystem." .
+  sh:pattern "^https://example\\.org/oce/repository/[A-Za-z0-9][A-Za-z0-9._-]*$" ;
+  sh:message "Each place in `writes` has exactly one `repository`, by its name alone, with no owner before it, such as open-curriculum-ecosystem." .
 
 # That a place has exactly one of `path` and `search` is held here alone.
 rule:write-path a sh:NodeShape ;

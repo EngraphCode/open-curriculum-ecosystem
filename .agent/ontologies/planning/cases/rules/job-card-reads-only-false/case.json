@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "job-card-reads-only": {
+      "severity": "error",
+      "places": [
+        "alpha/job-card-2.md"
+      ]
+    }
+  }
+}

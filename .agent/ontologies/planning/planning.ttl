@@ -613,6 +613,11 @@ plan:writes a owl:ObjectProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:WriteTarget .
 
+plan:readsOnly a owl:DatatypeProperty ;
+  rdfs:label "reads only"@en ;
+  skos:definition "That the routine changes no place at all. It is said, and always as true, where a job card names no place that it writes."@en ;
+  rdfs:domain plan:JobCard ; rdfs:range xsd:boolean .
+
 plan:path a owl:DatatypeProperty ;
   rdfs:label "path"@en ;
   skos:definition "The file or folder changed, from the root of its repository."@en ;
@@ -812,8 +817,8 @@ plan:generated a owl:ObjectProperty ;
 
 # ================================================================ properties: what a program adds
 
-# No author writes these in a plan. A program reads the first five from the files; the last three
-# are said of a tier, in this file.
+# No author writes these in a plan. A program reads the first five from the files; the last is said
+# of a tier, in this file.
 
 plan:empty a owl:DatatypeProperty ;
   rdfs:label "empty"@en ;
@@ -839,16 +844,6 @@ plan:heldIn a owl:ObjectProperty ;
   rdfs:label "held in"@en ;
   skos:definition "The repository in which the plan's file is kept, which need not be the one its work changes."@en ;
   rdfs:domain plan:Plan ; rdfs:range plan:Repository .
-
-plan:maxLines a owl:DatatypeProperty ;
-  rdfs:label "maximum lines"@en ;
-  skos:definition "The line count above which a plan of this tier is too long."@en ;
-  rdfs:domain owl:Class ; rdfs:range xsd:integer .
-
-plan:maxCharacters a owl:DatatypeProperty ;
-  rdfs:label "maximum characters"@en ;
-  skos:definition "The character count above which a plan of this tier is too long."@en ;
-  rdfs:domain owl:Class ; rdfs:range xsd:integer .
 
 plan:isHomeOf a owl:ObjectProperty ;
   rdfs:label "is home of"@en ;

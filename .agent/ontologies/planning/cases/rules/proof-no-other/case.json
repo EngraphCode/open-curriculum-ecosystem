@@ -4,7 +4,7 @@
     "proof-no-other": {
       "severity": "error",
       "places": [
-        "alpha/work-plan-5.md [hasProof]"
+        "alpha/work-plan-5.md [proofs]"
       ]
     }
   }

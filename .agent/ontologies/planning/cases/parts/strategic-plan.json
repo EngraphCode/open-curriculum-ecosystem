@@ -190,7 +190,7 @@
     "part": "criteria.0.id",
     "change": "remove",
     "breaks": {
-      "criterion-id": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasCriterion]"] }
+      "criterion-id": { "severity": "error", "places": ["beta/strategic-plan-4.md [criteria]"] }
     }
   },
   {
@@ -246,7 +246,7 @@
     "part": "criteria.0.proofs.0.kind",
     "change": "remove",
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasProof]"] }
+      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
     }
   },
   {
@@ -254,7 +254,7 @@
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": "guess" },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasProof]"] }
+      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
     }
   },
   {
@@ -262,7 +262,7 @@
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": ["test", "measurement"] },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasProof]"] }
+      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
     }
   },
   {
@@ -270,7 +270,7 @@
     "part": "criteria.0.proofs.0.shows",
     "change": "remove",
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasProof]"] }
+      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
     }
   },
   {
@@ -278,7 +278,7 @@
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": 7 },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasProof]"] }
+      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
     }
   },
   {
@@ -286,7 +286,7 @@
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasProof]"] }
+      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
     }
   },
   {
@@ -294,7 +294,7 @@
     "part": "criteria.1.proofs.0.reader",
     "change": "remove",
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [hasProof]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [proofs]"] }
     }
   },
   {
@@ -302,7 +302,7 @@
     "part": "criteria.1.proofs.0.reader",
     "change": { "set": 7 },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [hasProof]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [proofs]"] }
     }
   },
   {
@@ -310,7 +310,7 @@
     "part": "criteria.1.proofs.0.reader",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [hasProof]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [proofs]"] }
     }
   },
   {
@@ -350,7 +350,7 @@
     "part": "reviews.0.perspective",
     "change": "remove",
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -358,7 +358,7 @@
     "part": "reviews.0.perspective",
     "change": { "set": 7 },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -366,7 +366,7 @@
     "part": "reviews.0.perspective",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -374,7 +374,7 @@
     "part": "reviews.0.reviewer",
     "change": "remove",
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -382,7 +382,7 @@
     "part": "reviews.0.reviewer",
     "change": { "set": 7 },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -390,7 +390,7 @@
     "part": "reviews.0.reviewer",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -398,7 +398,7 @@
     "part": "reviews.0.moment",
     "change": "remove",
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -406,7 +406,7 @@
     "part": "reviews.0.moment",
     "change": { "set": 7 },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -414,7 +414,7 @@
     "part": "reviews.0.moment",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -422,7 +422,7 @@
     "part": "reviews.0.pull_request",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
@@ -430,7 +430,7 @@
     "part": "reviews.0.pull_request",
     "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plan-4.md [hasReview]"] }
+      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
     }
   },
   {
