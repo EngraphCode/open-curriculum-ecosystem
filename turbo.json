@@ -609,6 +609,17 @@
         "$TURBO_ROOT$/packages/foundations/layers.json"
       ]
     },
+    "@oaknational/agent-tools#validate-planning-ontology": {
+      "dependsOn": ["^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        // Every file outside this package that the run reads: an edit to one must run it again.
+        "$TURBO_ROOT$/.agent/ontologies/planning/**",
+        "$TURBO_ROOT$/.agent/plans/impact-areas.md"
+      ]
+    },
     "mutate": {
       "dependsOn": ["^build"],
       "cache": false,
