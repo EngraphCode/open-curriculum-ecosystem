@@ -35,7 +35,7 @@ validity domain, defeaters, and reopen conditions.
    selection effects, survivorship, and counterfactual explanations. State attribution uncertainty.
 7. **Challenge the lesson.** Ask whether it is validated by real work, likely to prevent a recurring
    mistake, stable enough to retain, and supported beyond a single memorable case.
-8. **Choose a disposition.** Use `capture`, `distil`, `pattern-candidate`, `change-proposal`,
+8. **Choose a disposition.** Use `capture`, `distil`, `lesson-candidate`, `change-proposal`,
    `reopen-inquiry`, `reject`, or `insufficient`. Emit a proposed Practice handoff with its intended
    destination. Persist it only when the user or an explicit host workflow grants write authority;
    otherwise return the proposal as an artifact with `write_authority: not-granted`.

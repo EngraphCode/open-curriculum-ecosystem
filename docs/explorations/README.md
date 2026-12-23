@@ -25,7 +25,8 @@ decisions (`docs/architecture/architectural-decisions/`).
 - **Execution instructions** — those are plans (`.agent/plans/**`).
 - **Session observations** — those are field notes
   (`.agent/memory/active/field-notes.md`) distilled into rules
-  (`.agent/memory/active/distilled.md`) and patterns (`.agent/memory/active/patterns/`).
+  (`.agent/memory/active/distilled.md`) and the skill, role template, check or code that is
+  open when it matters.
 - **Reference documentation** — those are READMEs and TSDoc.
 
 ## Document shape
@@ -78,7 +79,7 @@ field notes (ephemeral observations)
    ↓ distil
 distilled.md (refined rules)
    ↓ graduate (if stable + has natural home)
-patterns / ADRs / governance docs / plans
+skills / role templates / checks / code / ADRs / governance docs / plans
 ```
 
 Explorations sit alongside this pipeline, not inside it:

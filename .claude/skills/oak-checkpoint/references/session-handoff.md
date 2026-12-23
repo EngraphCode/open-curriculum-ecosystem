@@ -12,7 +12,7 @@ Lightweight end-of-session continuity update with a conditional consolidation ga
 single session and acts on session-scoped artefacts — the session's
 surprises, the session's subjective experience, ADR/PDR candidates
 surfaced during the session, the thread record the session touched.
-Cross-session convergence (pattern extraction, doctrine graduation,
+Cross-session convergence (placing reusable lessons, doctrine graduation,
 field-notes rotation, fitness management) belongs to
 `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`), which is
 thread-scoped.
@@ -172,7 +172,7 @@ Additive only, never rewrites: append a short comms entry under the session's
 identity (commits landed, decisions, next step); light-append the touched
 thread record's current waypoint and SHAs; refresh a claim only if its scope
 materially changed. Do NOT run consolidation moves at this cadence — no
-field notes/distilled promotion, no pattern graduation, no plan lifecycle moves,
+field notes/distilled promotion, no lesson graduation, no plan lifecycle moves,
 no retrospective memos; those are close-out work, this reference's §Steps.
 
 ## Steps
@@ -455,8 +455,8 @@ shared worktree changes hands,
    `.agent/memory/operational/open-questions.md` (`.agent/memory/operational/open-questions.md`)
    using the `Q-NNN` entry shape. Do **not** duplicate questions already owned
    by an active plan, ADR, or PDR; link to the owning artefact instead. Urgent
-   owner-direction questions stay in chat or directed comms. ADR/PDR/pattern
-   candidates stay under step 6b and pending-graduations; cross-link only when
+   owner-direction questions stay in chat or directed comms. ADR/PDR
+   candidates and reusable lessons stay under step 6b and pending-graduations; cross-link only when
    a candidate is blocked on an unresolved question.
 
    **6c. Subjective experience — strictly voluntary.**
@@ -479,8 +479,8 @@ shared worktree changes hands,
    work was like, not what was done.** Texture, shifts, surprises,
    what went differently from expectation, what emerged that was
    not planned. Applied technical patterns and settled doctrine
-   belong elsewhere: cross-session lessons in `distilled.md`, pattern
-   candidates in `.agent/memory/active/patterns/`, PDR/ADR
+   belong elsewhere: cross-session lessons in `distilled.md`, a reusable
+   lesson in the skill, role template, check or code that is open when it matters, PDR/ADR
    candidates surfaced under step 6b above, permanent docs in
    `docs/` or workspace READMEs. If a session produces both
    subjective reflection and technical insight, split them — write

@@ -2263,14 +2263,6 @@ pass; each line is an observation.
   lesson is `.agent/memory/collaboration/draft-blind-then-compare.md`. What it changes: when a
   lesson has no home, read the home's entry bar against the rule it cites before concluding
   that the home is missing.
-- **Seen**: `.agent/reference/accessibility-practice.md`, the general text shared with the
-  sibling estate, reads as that estate's own: it points to the site's accessibility decisions at
-  `docs/architecture/decision-records/`, a path this repository does not have, and names
-  `pnpm test:e2e` as the suite the axe assertions run in, a command of the other repository.
-  What is true of this repository is in `docs/governance/accessibility-practice.md`, which every
-  live link goes to. What it changes: a general text shared between estates is read in each
-  estate for what that estate lacks, and this one's cure belongs to both estates, since the same
-  bytes are in each.
 
 ## 2026-12-22 — what a Coordinator's session closeout found about placing lessons, and its tools
 

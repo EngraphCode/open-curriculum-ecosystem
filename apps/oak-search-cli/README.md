@@ -81,14 +81,14 @@ Field-integrity tooling:
 - shared index resolver primitives are canonical on SDK `/read`; admin modules consume them via
   SDK `/admin` re-exports (not direct `/read` imports), and never through transitive internal paths
 
-This policy is enforced by lint in `apps/oak-search-cli/eslint.config.ts` and
-fixture-backed integration tests in `apps/oak-search-cli/eslint-boundary.integration.test.ts`.
+This policy is enforced by `pnpm lint`, through `apps/oak-search-cli/eslint.config.ts` and
+`apps/oak-search-cli/eslint.boundary-rules.ts`.
 
 ---
 
 ## Features and Possibilities
 
-**Hybrid Search with Reciprocal Rank Fusion** — Combines traditional keyword matching (BM25) with semantic search via sparse embeddings (ELSER). Lessons and units use 4-way RRF (BM25 + ELSER on both Content and Structure field groups); threads use 2-way RRF; sequence retrieval is currently lexical-only while `sequence_semantic` remains unpopulated.
+**Hybrid Search with Reciprocal Rank Fusion** — Combines traditional keyword matching (BM25) with semantic search via sparse embeddings (ELSER). Lessons and units use 4-way RRF (BM25 + ELSER on both Content and Structure field groups); threads and sequences use 2-way RRF (BM25 + ELSER).
 
 **Curriculum-Aware Vocabulary** — Every lesson includes expert-curated keyword definitions, which are used to improve the relevance of the search results.
 
@@ -275,7 +275,7 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 
 #### Every command
 
-- **Commands act on `primary`, the indexes that live search reads, unless `SEARCH_INDEX_TARGET=sandbox` is set.** These commands ignore that setting: `pnpm sandbox:ingest` uses the sandbox unless given `--target primary`, and does not run at present; `pnpm ingest:verify` and `pnpm ingest:field-readback-audit` only read, from the primary indexes; `pnpm diagnose:elser` writes to the primary indexes.
+- **Commands act on `primary`, the indexes that live search reads, unless `SEARCH_INDEX_TARGET=sandbox` is set.** These commands ignore that setting: `pnpm sandbox:ingest` uses the sandbox unless given `--target primary`, and does not run at present; `pnpm ingest:verify` and `pnpm ingest:field-readback-audit` only read, from the primary indexes. `pnpm diagnose:elser` obeys the setting, and refuses to run on `primary`.
 - **On the sandbox, build only with `stage`. Do not run `versioned-ingest`, `promote` or `rollback` there.** They overwrite one metadata record, in `oak_meta`, which both targets use. Afterwards all three refuse on `primary` (`versioned-ingest` only after building its new indexes, which it leaves behind), and nothing protects the primary's rollback version from deletion.
 - **If one of them has been run on the sandbox, correct the record before any other lifecycle command on `primary`.** First make sure that no lifecycle command is running on either target. Run `admin validate-aliases` on `primary` to see which version is live now. Take the output of `admin meta get`, change `version` to that version, and remove `previous_version`: the overwritten record no longer holds the right one. Set `previous_version` only if a saved record, or the output of the last command that changed live search, shows which version was live before; never guess it from `admin status`, which also lists staged versions. Write the whole record with `admin meta set` and read it back with `admin meta get`. Without `previous_version`, `rollback` refuses until the next `promote` or `versioned-ingest`, and you must not run `cleanup-orphans --confirm` before then.
 - **Use `--subject-filter` only with `stage` on the sandbox.** On `primary`, a filtered `versioned-ingest`, or a filtered `stage` and then `promote`, can replace live search with that subject alone. The check before the switch is only a minimum document count per index, 1 by default.
@@ -310,7 +310,7 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 
 - **`admin meta set` overwrites the whole metadata record, on either target, without asking.** Its `version` must be the live version of `primary`, or `versioned-ingest`, `promote` and `rollback` refuse there; its `previous_version` is the version `rollback` returns to. Save the output of `admin meta get` first.
 - **`admin release-lease` removes the lease that stops two lifecycle commands running on one target at once, whoever holds it.** Run `admin inspect-lease` first, and release only when the holder has stopped. A command that fails keeps its lease until the lease expires. An expired lease needs no release: the next lifecycle command takes it over.
-- **`pnpm diagnose:elser` writes real curriculum documents to the indexes that live search reads, and starts without asking.** It replaces documents that have the same ids. Unlike `versioned-ingest`, it includes restricted lessons, leaves out category data and does not check the age of the bulk files. `--limit` and `--subject` reduce how much it writes. Give each value after a space (`--limit 10`): a form it does not recognise is ignored, and it then writes everything.
+- **`pnpm diagnose:elser` writes real curriculum documents to the sandbox indexes, and starts without asking.** It runs only with `SEARCH_INDEX_TARGET=sandbox`, and refuses `primary`. It replaces documents that have the same ids. Unlike `versioned-ingest`, it includes restricted lessons, leaves out category data and does not check the age of the bulk files. `--limit` and `--subject` reduce how much it writes. It refuses an option or value it does not recognise, before it writes anything.
 - **`pnpm zero-hit:purge --force` permanently deletes zero-hit events older than `--older-than-days`.** The default is `ZERO_HIT_INDEX_RETENTION_DAYS`, or 30. An unrecognised `--target` is ignored and the configured target used; an invalid number of days is ignored and the default used. Check both before you run it.
 
 ### Index Status
