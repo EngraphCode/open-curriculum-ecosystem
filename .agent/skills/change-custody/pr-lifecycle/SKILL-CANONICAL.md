@@ -143,7 +143,7 @@ into the permanent record):
   gives the reason and names the head commit. The branch follows
   `worktree-hygiene` §6. A lane that another running session has taken on has
   not ended (our reading of the owner's word).
-  The earlier form of the same ruling (owner, 2026-07-26, on a "preservation
+  Earlier (owner, 2026-07-26, on a "preservation
   draft" PR that went from frozen reference to conflicting to owner card in one
   day): "work sitting on a branch is not 'preserved', merged work is preserved,
   if it is valuable we find a way to merge it, if not we delete it." A branch
