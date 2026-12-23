@@ -108,6 +108,8 @@ describe('select', () => {
   it.each([
     ['an ASK', 'ASK { ?s ?p ?o }'],
     ['a CONSTRUCT that gives nothing', 'CONSTRUCT { ?s ?p ?o } { ?s <urn:none> ?o . ?s ?p ?o }'],
+    ['an INSERT', 'INSERT DATA { <urn:a> <urn:b> <urn:c> }'],
+    ['a DROP', 'BASE <urn:b> DROP ALL'],
     ['a DESCRIBE', 'PREFIX select: <urn:x:> DESCRIBE select:a'],
   ])('refuses %s', (_, query) => {
     expect(ask(plans, query)).toMatchObject({ ok: false, error: { name: 'not-a-select' } });

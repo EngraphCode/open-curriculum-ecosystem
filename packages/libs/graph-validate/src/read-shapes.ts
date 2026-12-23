@@ -9,15 +9,17 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { Store, type Quad } from 'n3';
 
+import { imported, refuseSparql } from './foreign-shapes.js';
 import { readList, readPath } from './shape-lists.js';
-import { isShacl, isTarget, rowOf, sh, type Row } from './shape-table.js';
+import { nameOf, type ShapeNode } from './shape-names.js';
+import { demands, isShacl, isTarget, rowOf, sh, type Row } from './shape-table.js';
 import type { GraphError } from './types.js';
 
 const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
-const RDFS_CLASS = 'http://www.w3.org/2000/01/rdf-schema#Class';
+const RDFS = 'http://www.w3.org/2000/01/rdf-schema#';
 
-/** A node of the shapes graph that is a shape. */
-export type ShapeNode = Quad['subject'];
+/** What a shape may say that is no word of SHACL. */
+const PLAIN: ReadonlySet<string> = new Set([RDF_TYPE, `${RDFS}label`, `${RDFS}comment`]);
 
 /** What the reading has come to. */
 interface Reading {
@@ -32,30 +34,9 @@ function show(term: Quad['object']): string {
   return term.termType === 'BlankNode' ? 'a node with no address' : `"${term.value}"`;
 }
 
-function nameOf(shape: ShapeNode): string {
-  return shape.termType === 'NamedNode' ? `The shape ${shape.value}` : 'A shape with no address';
-}
-
-/** Refuse the two terms by which a shape would call on SPARQL. */
-function refuseSparql(shapes: Store): GraphError | undefined {
-  const [constraint] = shapes.getSubjects(sh('sparql'), null, null);
-  if (constraint !== undefined) {
-    return {
-      name: 'sparql-in-shape',
-      message: `${nameOf(constraint)} holds sh:sparql, which is not run here. Write the constraint as a rule query.`,
-    };
-  }
-  const [target] = shapes.getSubjects(sh('target'), null, null);
-  return (
-    target && {
-      name: 'target-in-shape',
-      message: `${nameOf(target)} holds sh:target, which is not run here. Write sh:targetClass, sh:targetNode, sh:targetSubjectsOf or sh:targetObjectsOf, or write the rule as a rule query.`,
-    }
-  );
-}
-
-function fault(shape: ShapeNode, said: string): GraphError {
-  return { name: 'unchecked-shape', message: `${nameOf(shape)} ${said}` };
+/** What is wrong with a shape, with the shape it is about. */
+function fault(shapes: Store, shape: ShapeNode, said: string): string {
+  return `${nameOf(shapes, shape)} ${said}`;
 }
 
 /** Meet a shape, to be read in its turn. */
@@ -107,36 +88,36 @@ function misplaced(row: Row, count: number, holds: (name: string) => boolean): s
   return missing && `and not sh:${missing.join(' or sh:')}, which it needs.`;
 }
 
-function readStatement(reading: Reading, shape: ShapeNode, quad: Quad): GraphError | undefined {
+function readStatement(reading: Reading, shape: ShapeNode, quad: Quad): string | undefined {
   const { predicate, object } = quad;
   const row = rowOf(predicate.value);
   if (row === undefined) {
-    return fault(shape, `holds ${predicate.value}, which is not supported here.`);
+    return `holds ${predicate.value}, which is not supported here on a shape.`;
   }
   const count = (term: string): number => reading.shapes.countQuads(shape, term, null, null);
   const place = misplaced(row, count(predicate.value), (name) => count(sh(name)) > 0);
   if (place !== undefined) {
-    return fault(shape, `holds ${predicate.value} ${place}`);
+    return `holds ${predicate.value} ${place}`;
   }
   const said = readValues(reading, object, row);
   if (said !== undefined) {
-    return fault(shape, `has ${show(object)} as its ${predicate.value}. It has to be ${said}.`);
+    return `has ${show(object)} as its ${predicate.value}. It has to be ${said}.`;
   }
   reading.read.addQuad(quad);
   return undefined;
 }
 
-/** Whether a shape is one of these: a type it has, or a value of `sh:property`. */
-function refuseForm({ shapes, read }: Reading, shape: ShapeNode): GraphError | undefined {
+/** Say what is wrong with the type of a shape, beside its path. */
+function misformed({ shapes, read }: Reading, shape: ShapeNode): string | undefined {
   const isA = (type: string): boolean => shapes.countQuads(shape, RDF_TYPE, sh(type), null) > 0;
   const hasPath = shapes.countQuads(shape, sh('path'), null, null) > 0;
   const isProperty =
     isA('PropertyShape') || shapes.countQuads(null, sh('property'), shape, null) > 0;
   if (isProperty && !hasPath) {
-    return fault(shape, 'is a property shape and has no sh:path. Give it one.');
+    return 'is a property shape and has no sh:path. Give it one.';
   }
   if (isA('NodeShape') && hasPath) {
-    return fault(shape, 'is a sh:NodeShape and has a sh:path. Make it a sh:PropertyShape.');
+    return 'is a sh:NodeShape and has a sh:path. Make it a sh:PropertyShape.';
   }
   for (const type of ['NodeShape', 'PropertyShape'].map(sh)) {
     read.addQuads(shapes.getQuads(shape, RDF_TYPE, type, null));
@@ -144,32 +125,36 @@ function refuseForm({ shapes, read }: Reading, shape: ShapeNode): GraphError | u
   return undefined;
 }
 
-/** Whether a statement of a shape demands anything of a node. */
-function demands({ predicate, object }: Quad): boolean {
-  const row = rowOf(predicate.value);
-  const isOff = predicate.value === sh('closed') && object.value === 'false';
-  return row !== undefined && row.quiet !== true && !isOff;
-}
-
-function readShape(reading: Reading, shape: ShapeNode): GraphError | undefined {
-  const said = reading.shapes
-    .getQuads(shape, null, null, null)
-    .filter(({ predicate }) => isShacl(predicate.value));
-  for (const quad of said) {
-    const refusal = readStatement(reading, shape, quad);
-    if (refusal !== undefined) {
-      return refusal;
-    }
+/** Say that a shape is not there, or that it demands nothing. */
+function idle(shapes: Store, shape: ShapeNode): string | undefined {
+  const said = shapes.getQuads(shape, null, null, null);
+  if (said.length === 0) {
+    return 'is used, and is not among the shapes. Hand it over with them, or mend its name.';
   }
   return said.some(demands)
-    ? refuseForm(reading, shape)
-    : fault(shape, 'is not among the shapes, or demands nothing of a node.');
+    ? undefined
+    : 'demands nothing of a node. If it is there so that a closed shape allows a field, name the field in the sh:ignoredProperties of that shape.';
+}
+
+/** Read a shape, and say all that is wrong with it. */
+function readShape(reading: Reading, shape: ShapeNode): readonly string[] {
+  const { shapes } = reading;
+  const nothing = idle(shapes, shape);
+  const faults = [
+    ...shapes
+      .getQuads(shape, null, null, null)
+      .filter(({ predicate }) => !PLAIN.has(predicate.value))
+      .map((quad) => readStatement(reading, shape, quad)),
+    // A shape that is not there has no form either.
+    nothing ?? misformed(reading, shape),
+  ];
+  return faults.flatMap((said) => (said === undefined ? [] : [fault(shapes, shape, said)]));
 }
 
 /** The shapes with a target. A shape that is also a class has its members. */
 function findRoots(shapes: Store): readonly ShapeNode[] {
   const isClass = (node: ShapeNode): boolean =>
-    shapes.countQuads(node, RDF_TYPE, RDFS_CLASS, null) > 0;
+    shapes.countQuads(node, RDF_TYPE, `${RDFS}Class`, null) > 0;
   const roots = new Map<string, ShapeNode>();
   for (const { subject, predicate, object } of shapes.getQuads(null, null, null, null)) {
     const isTyped = object.value === sh('NodeShape') || object.value === sh('PropertyShape');
@@ -180,27 +165,52 @@ function findRoots(shapes: Store): readonly ShapeNode[] {
   return [...roots.values()];
 }
 
-/** Refuse the first statement that speaks of SHACL and was not read. */
-function refuseUnread({ shapes, read }: Reading): GraphError | undefined {
+/** Whether a statement speaks of SHACL, or was meant to. */
+function speaksOfShapes({ subject, predicate, object }: Quad): boolean {
+  const isWord = [subject, predicate, object].some(
+    ({ termType, value }) => termType === 'NamedNode' && isShacl(value),
+  );
+  return isWord || (predicate.value === RDF_TYPE && /(?:Node|Property)Shape$/.test(object.value));
+}
+
+/** Say which statement speaks of SHACL and was not read. */
+function unread({ shapes, read }: Reading): readonly string[] {
   const left = shapes
     .getQuads(null, null, null, null)
-    .find(
-      (quad) =>
-        [quad.subject, quad.predicate, quad.object].some(
-          ({ termType, value }) => termType === 'NamedNode' && isShacl(value),
-        ) && !read.has(quad),
-    );
-  return (
-    left &&
-    fault(
-      left.subject,
-      `says ${left.predicate.value} ${show(left.object)}, which nothing here would read: no shape with a target leads to it, or SHACL has no such word there. A rule needs a target, such as sh:targetClass.`,
-    )
-  );
+    .find((quad) => speaksOfShapes(quad) && !read.has(quad));
+  return left === undefined
+    ? []
+    : [
+        fault(
+          shapes,
+          left.subject,
+          `says ${left.predicate.value} ${show(left.object)}, which nothing here would read: no shape with a target leads to it, or SHACL has no such word there. A rule needs a target, such as sh:targetClass.`,
+        ),
+      ];
+}
+
+/** Walk from the shapes with a target, and say all that is wrong. */
+function findFaults(shapes: Store, roots: readonly ShapeNode[]): readonly string[] {
+  const met = new Map(roots.map((shape) => [shape.id, shape]));
+  const reading: Reading = { shapes, read: new Store(), met };
+  const faults = [...imported(shapes)];
+  // A map gives the entries that are added while it is walked, each one time.
+  for (const shape of met.values()) {
+    for (const said of readShape(reading, shape)) {
+      faults.push(said);
+    }
+  }
+  if (faults.length > 0) {
+    return faults;
+  }
+  return roots.length === 0 && shapes.size > 0
+    ? [...unread(reading), 'The graph of shapes holds no rule.']
+    : unread(reading);
 }
 
 /**
- * Read a graph of shapes, and return those with a target.
+ * Read a graph of shapes, and return those with a target, or every fault in
+ * them, each on a line of the message.
  */
 export function readShapes(shapes: Store): Result<readonly ShapeNode[], GraphError> {
   const sparql = refuseSparql(shapes);
@@ -208,20 +218,8 @@ export function readShapes(shapes: Store): Result<readonly ShapeNode[], GraphErr
     return err(sparql);
   }
   const roots = findRoots(shapes);
-  const met = new Map(roots.map((shape) => [shape.id, shape]));
-  const reading: Reading = { shapes, read: new Store(), met };
-  // A map gives the entries that are added while it is walked, each one time.
-  for (const shape of met.values()) {
-    const refusal = readShape(reading, shape);
-    if (refusal !== undefined) {
-      return err(refusal);
-    }
-  }
-  const unread = refuseUnread(reading);
-  if (unread !== undefined) {
-    return err(unread);
-  }
-  return roots.length === 0 && shapes.size > 0
-    ? err({ name: 'unchecked-shape', message: 'The graph of shapes holds no rule.' })
-    : ok(roots);
+  const faults = findFaults(shapes, roots);
+  return faults.length === 0
+    ? ok(roots)
+    : err({ name: 'unchecked-shape', message: faults.join('\n') });
 }

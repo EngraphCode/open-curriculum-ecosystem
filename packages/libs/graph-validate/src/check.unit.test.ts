@@ -143,16 +143,18 @@ describe('check, with shapes', () => {
     expect(result).toMatchObject(ok([{ subject: blankNode('b') }]));
   });
 
-  it('follows no import that the shapes ask for', async () => {
+  it.each([
+    ['of itself', 'ex:Plan rdfs:subClassOf ex:Plan .'],
+    ['of a class below it', 'ex:Plan rdfs:subClassOf ex:B . ex:B rdfs:subClassOf ex:Plan .'],
+  ])('names a class that is a subclass %s', async (_, classes) => {
     const shapes = turtle(`
-      <https://example.test/shapes> owl:imports <https://example.test/more> .
       rule:x a sh:NodeShape ; sh:targetClass ex:Plan ; sh:message "x" ; sh:nodeKind sh:IRI .
     `);
 
-    const result = await checkShapes({ data: plan, shapes });
+    const result = await checkShapes({ data: turtle(`ex:a a ex:Plan . ${classes}`), shapes });
 
     expect(result).toMatchObject({ ok: false, error: { name: 'engine-failed' } });
-    expect(!result.ok && result.error.cause).toBeInstanceOf(Error);
+    expect(!result.ok && result.error.message).toMatch(/\/Plan .*subclass of itself/u);
   });
 
   it('gives an error for a shape that never comes to an end', async () => {
@@ -162,10 +164,11 @@ describe('check, with shapes', () => {
     `);
     const data = turtle('ex:a a ex:Plan ; ex:serves ex:a .');
 
-    expect(await checkShapes({ data, shapes })).toMatchObject({
-      ok: false,
-      error: { name: 'engine-failed' },
-    });
+    const result = await checkShapes({ data, shapes });
+
+    expect(result).toMatchObject({ ok: false, error: { name: 'engine-failed' } });
+    expect(!result.ok && result.error.message).toContain('shape that uses itself');
+    expect(!result.ok && result.error.cause).toBeInstanceOf(Error);
   });
 
   it('refuses a triple used as a term', async () => {

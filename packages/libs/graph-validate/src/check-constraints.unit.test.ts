@@ -53,7 +53,7 @@ describe('sh:pattern', () => {
     ['a text', '"a plan"', '^a', []],
     ['a text, in the middle, without a ^', '"not a plan"', 'a plan', []],
     ['a text in other letters', '"A plan"', '^a', [ex('plan')]],
-    ['a node with no address, which never matches', '[]', '', [ex('plan')]],
+    ['a node with no address, which never matches', '[]', '.*', [ex('plan')]],
   ])('matches %s', async (_, value, pattern, subjects) => {
     expect(await broken(`ex:plan a ex:Plan ; ex:at ${value} .`, starts(pattern))).toStrictEqual(
       subjects,

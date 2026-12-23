@@ -6,9 +6,10 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { Store } from 'n3';
 import SHACLValidator from 'rdf-validate-shacl';
 
+import { findRing } from './class-rings.js';
 import { engineFailure } from './engine-failure.js';
 import { listOnce } from './findings.js';
-import type { Rule } from './rules.js';
+import type { HeldRules } from './rules.js';
 import { fromEngineTerm } from './terms.js';
 import type { Finding, GraphError } from './types.js';
 
@@ -25,10 +26,7 @@ type EngineResult = EngineReport['results'][number];
  */
 const ENGINE_OPTIONS = { allowNamedNodeInList: false, maxNodeChecks: 0 };
 
-function toFinding(
-  result: EngineResult,
-  rules: ReadonlyMap<string, Rule>,
-): Result<Finding, GraphError> {
+function toFinding(result: EngineResult, rules: HeldRules): Result<Finding, GraphError> {
   const address = result.sourceShape.value;
   const rule = rules.get(address);
   const subject = fromEngineTerm(result.focusNode);
@@ -46,7 +44,7 @@ function toFinding(
 
 function toFindings(
   report: EngineReport,
-  rules: ReadonlyMap<string, Rule>,
+  rules: HeldRules,
 ): Result<readonly Finding[], GraphError> {
   const findings: Finding[] = [];
   for (const result of report.results) {
@@ -59,6 +57,17 @@ function toFindings(
   return ok(listOnce(findings));
 }
 
+/** Say what the engine could not do, and why where that can be told. */
+function describeFailure(error: unknown, data: Store, shapes: Store): string {
+  if (!(error instanceof RangeError)) {
+    return 'The shapes could not be run';
+  }
+  const ring = findRing(data) ?? findRing(shapes);
+  return ring === undefined
+    ? 'The shapes could not be run to an end. Look for a shape that uses itself, or for shapes that are nested very deep'
+    : `The shapes could not be run to an end. The class ${ring} is a subclass of itself, directly or through others`;
+}
+
 /**
  * Check a graph against shapes, and give each fault once.
  *
@@ -69,12 +78,12 @@ function toFindings(
 export async function validate(
   data: Store,
   shapes: Store,
-  rules: ReadonlyMap<string, Rule>,
+  rules: HeldRules,
 ): Promise<Result<readonly Finding[], GraphError>> {
   try {
     const report = await new SHACLValidator(shapes, ENGINE_OPTIONS).validate(data);
     return toFindings(report, rules);
   } catch (error) {
-    return err(engineFailure(error, 'The shapes could not be run'));
+    return err(engineFailure(error, describeFailure(error, data, shapes)));
   }
 }

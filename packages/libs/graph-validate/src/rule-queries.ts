@@ -7,7 +7,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { listOnce } from './findings.js';
 import { openGraph, type OpenGraph } from './open-graph.js';
-import { toSeverity, type Rule } from './rules.js';
+import { toSeverity, type HeldRules } from './rules.js';
 import { columnsOf, prepareSelect, runSelect, type Row } from './select.js';
 import type { Finding, GraphError, Severity } from './types.js';
 import type { QueryValues } from './values.js';
@@ -40,7 +40,7 @@ function ofRule(rule: string, error: GraphError): GraphError {
 /** Refuse a rule that has no address, or that is held in two places. */
 export function refuseNames(
   ruleQueries: readonly RuleQuery[],
-  shapeRules: ReadonlyMap<string, Rule>,
+  shapeRules: HeldRules,
 ): GraphError | undefined {
   const held = new Set(shapeRules.keys());
   for (const { rule } of ruleQueries) {

@@ -11,7 +11,8 @@ import { SHACL } from '@oaknational/graph-core/vocab';
 import { err, ok, type Result } from '@oaknational/result';
 import type { Store } from 'n3';
 
-import type { ShapeNode } from './read-shapes.js';
+import { nameOf, type ShapeNode } from './shape-names.js';
+import { demands } from './shape-table.js';
 import type { GraphError, Severity } from './types.js';
 
 /** What a rule says of itself. */
@@ -19,6 +20,13 @@ export interface Rule {
   readonly severity: Severity;
   readonly message: string;
 }
+
+/**
+ * The rules that shapes hold, by address. A shape that demands nothing but the
+ * shapes of its properties has no more than its name here, since the engine
+ * never gives it as the source of a result.
+ */
+export type HeldRules = ReadonlyMap<string, Rule | undefined>;
 
 /** The shapes that can report: those with a target, and those they lead to by `sh:property`. */
 function reportingShapes(shapes: Store, roots: readonly ShapeNode[]): Iterable<ShapeNode> {
@@ -42,50 +50,68 @@ export function toSeverity(address: string): Severity | undefined {
   return address === SHACL.Warning.value ? 'warning' : undefined;
 }
 
-function describeUnnamed(messages: readonly string[]): GraphError {
+function describeUnnamed(shapes: Store, shape: ShapeNode, messages: readonly string[]): GraphError {
   const said =
-    messages.length === 0 ? 'it has no sh:message' : `it says "${messages.join('", "')}"`;
+    messages.length === 0 ? 'It has no sh:message' : `It says "${messages.join('", "')}"`;
   return {
     name: 'unnamed-rule',
-    message: `A shape that can report has no address (${said}). Give it one: the address is the rule's name.`,
+    message: `${nameOf(shapes, shape)} has no address of its own, so nothing names it in a finding. ${said}. Give it an address, which is the rule's name.`,
   };
 }
 
-function toRule(shapes: Store, shape: ShapeNode): Result<Rule, GraphError> {
+function readSeverity(
+  shape: ShapeNode,
+  severities: readonly string[],
+): Result<Severity, GraphError> {
+  const severity = toSeverity(severities[0] ?? SHACL.Violation.value);
+  return severity === undefined || severities.length > 1
+    ? err({
+        name: 'unknown-severity',
+        message: `The shape ${shape.value} has the severity ${severities.join(' and ')}. Give it sh:Violation or sh:Warning, or none, which is sh:Violation.`,
+      })
+    : ok(severity);
+}
+
+/** Whether a shape demands no more than the shapes of its properties. */
+function onlyGroups(shapes: Store, shape: ShapeNode): boolean {
+  return shapes
+    .getQuads(shape, null, null, null)
+    .every((quad) => quad.predicate.value === SHACL.property.value || !demands(quad));
+}
+
+function toRule(shapes: Store, shape: ShapeNode): Result<Rule | undefined, GraphError> {
   const read = (term: string): readonly string[] =>
     shapes.getObjects(shape, term, null).map(({ value }) => value);
   const messages = read(SHACL.message.value);
   if (shape.termType !== 'NamedNode') {
-    return err(describeUnnamed(messages));
+    return err(describeUnnamed(shapes, shape, messages));
+  }
+  const severity = readSeverity(shape, read(SHACL.severity.value));
+  if (!severity.ok) {
+    return severity;
   }
   const [message] = messages;
-  if (message === undefined || messages.length > 1) {
-    return err({
-      name: 'no-message',
-      message: `The shape ${shape.value} can report and has ${messages.length} sh:message. Give it exactly one.`,
-    });
+  if (message === undefined && onlyGroups(shapes, shape)) {
+    return ok(undefined);
   }
-  const severities = read(SHACL.severity.value);
-  const severity = toSeverity(severities[0] ?? SHACL.Violation.value);
-  if (severity === undefined || severities.length > 1) {
-    return err({
-      name: 'unknown-severity',
-      message: `The shape ${shape.value} has the severity ${severities.join(' and ')}. Give it sh:Violation or sh:Warning, or none, which is sh:Violation.`,
-    });
-  }
-  return ok({ severity, message });
+  return message === undefined || messages.length > 1
+    ? err({
+        name: 'no-message',
+        message: `The shape ${shape.value} can report and has ${messages.length} sh:message. Give it exactly one.`,
+      })
+    : ok({ severity: severity.value, message });
 }
 
 /**
  * Read every rule of a graph of shapes, by its address, from the shapes with a
- * target, and refuse the shapes
- * when one of them can report and does not say what it is.
+ * target, and refuse the shapes when one of them can report and does not say
+ * what it is.
  */
 export function readRules(
   shapes: Store,
   roots: readonly ShapeNode[],
-): Result<ReadonlyMap<string, Rule>, GraphError> {
-  const rules = new Map<string, Rule>();
+): Result<HeldRules, GraphError> {
+  const rules = new Map<string, Rule | undefined>();
   for (const shape of reportingShapes(shapes, roots)) {
     const rule = toRule(shapes, shape);
     if (!rule.ok) {

@@ -97,6 +97,7 @@ describe('a query that would not answer the same way twice', () => {
     ['the time straight after a number', '{ FILTER(1<2&&2=1||?x<now ( )) }'],
     ['RAND()', '{ BIND(RAND() AS ?x) }'],
     ['UUID()', '{ BIND(UUID() AS ?x) }'],
+    ['BNODE()', '{ BIND(BNODE() AS ?x) }'],
     ['STRUUID()', '{ BIND(StrUUID() AS ?x) }'],
   ])('is refused, by %s', (_, body) => {
     expect(outcome(body)).toBe('unrepeatable-query');

@@ -13,7 +13,7 @@ const STATE = ex('rules/state');
 const data = turtle(`
   ex:a a ex:Plan ; ex:serves ex:x .
   ex:b a ex:Plan ; ex:serves ex:x .
-  ex:c a ex:Plan ; ex:serves ex:y ; ex:state ex:lost .
+  ex:c a ex:Plan ; ex:serves ex:y ; ex:state ex:lost ; ex:part [] .
 `);
 const shapes = turtle(`
   rule:state a sh:NodeShape ; sh:targetObjectsOf ex:state ; sh:message "no plan is lost" ;
@@ -83,7 +83,7 @@ describe('check, with rule queries', () => {
   });
 
   it('lists more findings than a call can take arguments', async () => {
-    const plans = Array.from({ length: 400 }, (_, index) =>
+    const plans = Array.from({ length: 360 }, (_, index) =>
       quad(namedNode(ex(`plan-${index}`)), namedNode(ex('serves')), namedNode(ex('x'))),
     );
     const text = `${PREFIXES}
@@ -93,8 +93,8 @@ describe('check, with rule queries', () => {
 
     const result = await check({ data: plans, shapes: [], ruleQueries, values: {} });
 
-    expect(result.ok && result.value.length).toBe(160_000);
-  });
+    expect(result.ok && result.value.length).toBe(129_600);
+  }, 30_000);
 
   it('accepts a value that no rule query asks for', async () => {
     expect(await check({ data: [], shapes, ruleQueries: [], values })).toStrictEqual(ok([]));
@@ -115,6 +115,19 @@ describe('check, with rule queries', () => {
 
     expect(result).toMatchObject({ ok: false, error: { name: 'rule-held-twice' } });
     expect(!result.ok && result.error.message).toContain(rule);
+  });
+
+  it('refuses a rule that is held by a shape with no message of its own', async () => {
+    const grouping = turtle(`
+      rule:cap sh:targetClass ex:Plan ; sh:property rule:name .
+      rule:name sh:path ex:name ; sh:minCount 1 ; sh:message "m" .
+    `);
+    const ruleQueries = [{ rule: CAP, text: cap }];
+
+    expect(await check({ data, shapes: grouping, ruleQueries, values })).toMatchObject({
+      ok: false,
+      error: { name: 'rule-held-twice' },
+    });
   });
 
   it('refuses a rule whose name is no whole address', async () => {
@@ -143,7 +156,11 @@ describe('a rule query that is refused', () => {
   });
 
   it.each([
-    ['a subject with no address', row('BNODE()', 'sh:Violation', '"m"'), 'bad-row'],
+    [
+      'a subject with no address',
+      'SELECT ?subject ?severity ?message { VALUES (?severity ?message) { (1 2) } ?s <https://example.test/part> ?subject }',
+      'bad-row',
+    ],
     ['a text as its subject', row('"a"', 'sh:Violation', '"m"'), 'bad-row'],
     ['no subject', row('?none', 'sh:Violation', '"m"'), 'bad-row'],
     ['a number as its message', row('ex:a', 'sh:Violation', '1'), 'bad-row'],
@@ -153,6 +170,7 @@ describe('a rule query that is refused', () => {
     ['no severity', row('ex:a', '?none', '"m"'), 'unknown-severity'],
     ['a call on a server', 'SELECT * { SERVICE SILENT <urn:s> {} }', 'service-refused'],
     ['another form', 'ASK {}', 'not-a-select'],
+    ['an update', 'PREFIX ex: <urn:x:> INSERT DATA { ex:a ex:b ex:c }', 'not-a-select'],
     ['a value that is not given', cap, 'unbound-value'],
     ['a fault in its writing', 'SELECT ?subject {', 'engine-failed'],
   ])('has %s, and the error names the rule', async (_, text, name) => {

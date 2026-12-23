@@ -47,10 +47,32 @@ function isText(term: Term): boolean {
   return hasType(term, `${XSD}string`) || (term.termType === 'Literal' && term.language !== '');
 }
 
+const DAY = String.raw`\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\d|3[01])`;
+const TIME = String.raw`(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?`;
+const ZONE = String.raw`(?:Z|[+-]\d\d:\d\d)?`;
+const NUMBER = String.raw`[+-]?(?:\d+(?:\.\d*)?|\.\d+)`;
+const EXPONENT = String.raw`(?:[eE][+-]?\d+)?`;
+
+/** The types that a bound may have, each with the form of its values. */
+const BOUNDS: ReadonlyMap<string, RegExp> = new Map(
+  [
+    ['integer', String.raw`[+-]?\d+`],
+    ['decimal', NUMBER],
+    ['double', NUMBER + EXPONENT],
+    ['float', NUMBER + EXPONENT],
+    ['date', DAY + ZONE],
+    ['dateTime', `${DAY}T${TIME}${ZONE}`],
+  ].map(([type, form]) => [`${XSD}${type}`, new RegExp(`^${form}$`)]),
+);
+
+function isBound(term: Term): boolean {
+  return term.termType === 'Literal' && BOUNDS.get(term.datatype.value)?.test(term.value) === true;
+}
+
 /** The engine tries `u` first, and reads a pattern that fails with it in another way. */
 function isPattern({ value }: Term): boolean {
   try {
-    return new RegExp(value, 'u').source !== '';
+    return value !== '' && new RegExp(value, 'u').unicode;
   } catch {
     return false;
   }
@@ -69,8 +91,8 @@ const COUNT: ValueKind = {
   said: 'a whole number',
 };
 const LIMIT: ValueKind = {
-  holds: (term) => term.termType === 'Literal' && !isText(term),
-  said: 'a number, a date or a time',
+  holds: isBound,
+  said: 'a number, a date or a time of a day, in the form of its type',
 };
 
 /** A part of a shape that the reader has to follow. */
@@ -120,7 +142,7 @@ const ROWS: ReadonlyMap<string, Row> = new Map<string, Row>([
     'nodeKind',
     {
       value: {
-        holds: ({ value }) => NODE_KINDS.has(value),
+        holds: ({ termType, value }) => termType === 'NamedNode' && NODE_KINDS.has(value),
         said: 'sh:IRI, sh:Literal, sh:BlankNode, or two of them, such as sh:BlankNodeOrIRI',
       },
     },
@@ -132,7 +154,7 @@ const ROWS: ReadonlyMap<string, Row> = new Map<string, Row>([
     {
       value: {
         holds: (term) => isText(term) && isPattern(term),
-        said: 'a text that is a regular expression',
+        said: 'a text that is a regular expression, and not empty',
       },
     },
   ],
@@ -177,4 +199,11 @@ export function isTarget(address: string): boolean {
 /** The row of an address, where it has one. */
 export function rowOf(address: string): Row | undefined {
   return address.startsWith(SH) ? ROWS.get(address.slice(SH.length)) : undefined;
+}
+
+/** Whether a statement of a shape demands anything of a node. */
+export function demands({ predicate, object }: Quad): boolean {
+  const row = rowOf(predicate.value);
+  const isOff = predicate.value === sh('closed') && object.value === 'false';
+  return row !== undefined && row.quiet !== true && !isOff;
 }

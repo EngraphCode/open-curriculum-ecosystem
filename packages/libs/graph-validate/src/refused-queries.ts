@@ -42,12 +42,12 @@ const REFUSED_WORDS: readonly RefusedWord[] = [
     },
   },
   {
-    word: /rand|uuid/i,
+    word: /rand|uuid|bnode/i,
     takesName: false,
     error: {
       name: 'unrepeatable-query',
       message:
-        'The query asks for chance, by RAND(), UUID() or STRUUID(), so it would answer another way each time.',
+        'The query asks for chance, by RAND(), UUID(), STRUUID() or BNODE(), so it would answer another way each time.',
     },
   },
 ];
@@ -58,10 +58,13 @@ const UNCLEAR: GraphError = {
     'The query has a "<" that may open an address or mean "less than", or an address with an escape in it. Write each address whole and without escapes, and put a space after each "less than" sign.',
 };
 
-export const OTHER_FORM: GraphError = {
-  name: 'not-a-select',
-  message: 'The query is not a SELECT, so it gives no rows.',
-};
+/** The error for a query that begins with another word than `SELECT`. */
+export function otherForm(word: string): GraphError {
+  return {
+    name: 'not-a-select',
+    message: `The query is not a SELECT: it begins with ${word}. A query here only reads, and gives rows.`,
+  };
+}
 
 /**
  * Whether a word of a query holds a refused word.
@@ -87,17 +90,18 @@ function refuseMisspelt(text: string): GraphError | undefined {
     : undefined;
 }
 
-const FORM = /^(select|ask|construct|describe)/i;
+/** What may stand before the word that says what a query is. */
+const PROLOGUE = /^(base|prefix|version)$/i;
 
 function refusePart({ kind, text }: QueryPart, after: string): GraphError | undefined {
   return kind === 'word' ? refuseWord(text, after) : refuseMisspelt(text);
 }
 
-function isOtherForm(code: readonly QueryPart[]): boolean {
+function refuseForm(code: readonly QueryPart[]): GraphError | undefined {
   const form = code.find(
-    ({ kind, text }) => kind === 'word' && !text.includes(':') && FORM.test(text),
+    ({ kind, text }) => kind === 'word' && !text.includes(':') && !PROLOGUE.test(text),
   );
-  return form !== undefined && !/^select/i.test(form.text);
+  return form === undefined || /^select/i.test(form.text) ? undefined : otherForm(form.text);
 }
 
 /** Refuse a query for the first thing in it that is not allowed. */
@@ -112,5 +116,5 @@ export function refuseQuery(parts: readonly QueryPart[]): GraphError | undefined
       return refusal;
     }
   }
-  return isOtherForm(code) ? OTHER_FORM : undefined;
+  return refuseForm(code);
 }

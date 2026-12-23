@@ -13,9 +13,9 @@ const NIL = `${RDF}nil`;
 const NOWHERE = DataFactory.namedNode(NIL);
 
 /**
- * The members of a list, or `undefined` for one that is empty, is broken or
- * comes back to itself: the engine finds no fault for the first two, and never
- * ends on the third.
+ * The members of a list, or `undefined` for one that is empty, is broken, has an
+ * address or comes back to itself: the engine finds no fault for the first three,
+ * and never ends on the last.
  */
 export function readList(shapes: Store, head: Term): readonly Term[] | undefined {
   const members: Term[] = [];
@@ -25,10 +25,10 @@ export function readList(shapes: Store, head: Term): readonly Term[] | undefined
     const firsts = shapes.getObjects(node, `${RDF}first`, null);
     const rests = shapes.getObjects(node, `${RDF}rest`, null);
     const [[first], [rest]] = [firsts, rests];
-    if (first === undefined || rest === undefined || firsts.length + rests.length !== 2) {
+    if (node.termType !== 'BlankNode' || seen.has(node.id)) {
       return undefined;
     }
-    if (seen.has(node.id)) {
+    if (first === undefined || rest === undefined || firsts.length + rests.length !== 2) {
       return undefined;
     }
     seen.add(node.id);
@@ -38,13 +38,22 @@ export function readList(shapes: Store, head: Term): readonly Term[] | undefined
   return members.length === 0 ? undefined : members;
 }
 
+function isList(shapes: Store, term: Term): boolean {
+  return ['first', 'rest'].some((part) => shapes.countQuads(term, RDF + part, null, null) > 0);
+}
+
+/** Whether a term is the address of a property, and not of a list. */
+function isProperty(shapes: Store, term: Term): boolean {
+  return term.termType === 'NamedNode' && term.value !== NIL && !isList(shapes, term);
+}
+
 /** Whether a term is one step: a property, or one of these on a property. */
 function readStep(shapes: Store, term: Term, kinds: readonly string[], read: Store): boolean {
   if (term.termType !== 'BlankNode') {
-    return term.termType === 'NamedNode' && term.value !== NIL;
+    return isProperty(shapes, term);
   }
   const [step, ...others] = shapes.getQuads(term, null, null, null);
-  if (step === undefined || others.length > 0 || step.object.termType !== 'NamedNode') {
+  if (step === undefined || others.length > 0 || !isProperty(shapes, step.object)) {
     return false;
   }
   read.addQuad(step);
@@ -57,7 +66,7 @@ function readStep(shapes: Store, term: Term, kinds: readonly string[], read: Sto
  * number of times.
  */
 export function readPath(shapes: Store, term: Term, read: Store): boolean {
-  if (shapes.countQuads(term, `${RDF}first`, null, null) === 0) {
+  if (!isList(shapes, term)) {
     return readStep(shapes, term, ['inversePath'], read);
   }
   const steps = readList(shapes, term) ?? [NOWHERE];

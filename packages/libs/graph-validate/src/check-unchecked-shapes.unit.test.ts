@@ -39,7 +39,12 @@ describe('the shapes that the engine would accept and not check', () => {
     ['sh:pattern ex:a', 'regular expression'],
     ['sh:closed "true"', 'true or false'],
     ['sh:closed "1"^^xsd:boolean', 'true or false'],
+    ['sh:pattern ""', 'regular expression'],
+    ['sh:nodeKind "http://www.w3.org/ns/shacl#IRI"', 'sh:IRI'],
     ['sh:nodeKind sh:Iri', 'sh:IRI'],
+    ['sh:maxInclusive "x"^^xsd:integer', 'number'],
+    ['sh:maxInclusive "2026-13-01"^^xsd:date', 'date'],
+    ['sh:minInclusive "2026-12-01 10:00"^^xsd:dateTime', 'date'],
     ['sh:targetClass "Plan"', 'address'],
     ['sh:class [ sh:nodeKind sh:IRI ]', 'address'],
     ['sh:hasValue []', 'address'],
@@ -71,6 +76,7 @@ describe('the shapes that the engine would accept and not check', () => {
     ['an empty list', 'sh:and () .'],
     ['a list with no end', 'sh:in _:l . _:l rdf:first ex:a .'],
     ['a list with two ends', 'sh:in _:l . _:l rdf:first ex:a ; rdf:rest () , ( ex:b ) .'],
+    ['a list with an address', 'sh:in ex:l . ex:l rdf:first ex:a ; rdf:rest () .'],
     ['a list that comes back to itself', 'sh:in _:l . _:l rdf:first ex:a ; rdf:rest _:l .'],
   ])('refuses %s where a list has to be', async (_, use) => {
     expect(await refusal(`${NODE_RULE} ; ${use}`)).toMatch(/^unchecked-shape: .*list/u);
@@ -80,9 +86,13 @@ describe('the shapes that the engine would accept and not check', () => {
     ['an empty list', '()'],
     ['a text', '"name"'],
     ['two steps at one place', '( [ sh:inversePath ex:p ; sh:zeroOrMorePath ex:q ] )'],
+    ['a list taken backwards', '[ sh:inversePath () ]'],
     ['a step that goes nowhere', '[ sh:inversePath [] ]'],
     ['a step that is not supported', '( ex:p [ sh:zeroOrOnePath ex:q ] )'],
     ['sh:zeroOrMorePath outside a sequence', '[ sh:zeroOrMorePath ex:p ]'],
+    ['a list with an address', 'ex:l . ex:l rdf:first ex:name ; rdf:rest ()'],
+    ['the rest of a list with an address', 'ex:l . ex:l rdf:rest ( ex:name )'],
+    ['a list with an address inside another', '( ex:l ) . ex:l rdf:first ex:p ; rdf:rest ()'],
     ['a path that comes back to itself', '_:p . _:p sh:inversePath _:p'],
   ])('refuses %s as a path', async (_, path) => {
     const shapes = `${TARGETED} ; sh:minCount 1 ; sh:path ${path} .`;
@@ -110,8 +120,49 @@ describe('the shapes that the engine would accept and not check', () => {
     ['in a ring', 'rule:y sh:node rule:z . rule:z sh:node rule:y .'],
     ['of a kind that SHACL does not have', 'ex:g a sh:PropertyGroup .'],
     ['under a misspelt address', 'rule:y <https://www.w3.org/ns/shacl#nodeKind> ex:C .'],
+    ['of a type that is misspelt', 'rule:y a <http://www.w3.org/ns/shacle#NodeShape> .'],
+    ['of a type of another vocabulary', 'rule:y a ex:PropertyShape .'],
   ])('refuses a shape beside the rules %s', async (_, more) => {
     expect(await refusal(`${NODE_RULE} . ${more}`)).toMatch(/^unchecked-shape: .*sh:targetClass/u);
+  });
+
+  it.each([
+    ['another vocabulary', '<http://www.w3.org/ns/shacle#minLength> 3'],
+    ['no vocabulary of shapes', 'ex:note "n"'],
+  ])('refuses a word of %s on a shape', async (_, use) => {
+    expect(await refusal(`${NODE_RULE} ; ${use} .`)).toMatch(/^unchecked-shape: .*supported/u);
+  });
+
+  it('says where a shape with no address is, and what to do with a field that is only allowed', async () => {
+    const said = await refusal(`${NODE_RULE} ; sh:closed true ;
+      sh:or ( [ sh:property [ sh:path ex:name ] ] ) .`);
+
+    expect(said).toContain('/name');
+    expect(said).toContain('/rules/x');
+    expect(said).toContain('demands nothing');
+    expect(said).toContain('sh:ignoredProperties');
+  });
+
+  it('says that a shape is not there, apart from one that demands nothing', async () => {
+    expect(await refusal(`${NODE_RULE} ; sh:node rule:typo .`)).toMatch(
+      /rule.*\/typo .*not among/u,
+    );
+  });
+
+  it('names every fault of the shapes in one run', async () => {
+    const said = await refusal(
+      `${NODE_RULE} ; sh:order 1 ; sh:pattern "(" ; sh:node [ sh:flags "i" ] .`,
+    );
+
+    expect(said).toContain('shacl#order');
+    expect(said).toContain('shacl#pattern');
+    expect(said).toContain('shacl#flags');
+  });
+
+  it('asks for the shapes that owl:imports would fetch', async () => {
+    const said = await refusal(`${NODE_RULE} . ex:shapes owl:imports ex:more .`);
+
+    expect(said).toMatch(/^unchecked-shape: .*\/more.*owl:imports.*Hand over/u);
   });
 
   it('refuses a graph of shapes that holds no rule', async () => {
@@ -119,7 +170,8 @@ describe('the shapes that the engine would accept and not check', () => {
   });
 
   it('accepts what is said beside the rules in other words than those of SHACL', async () => {
-    const shapes = turtle(`${NODE_RULE} ; rdfs:label "a plan" . ex:Plan a rdfs:Class .`);
+    const shapes = turtle(`${NODE_RULE} ; rdfs:label "a plan" ; rdfs:comment "c" .
+      ex:Plan a rdfs:Class ; rdfs:subClassOf ex:Thing ; ex:note "n" .`);
 
     expect(await checkShapes({ data: plan, shapes })).toStrictEqual(ok([]));
   });

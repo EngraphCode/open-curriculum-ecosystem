@@ -52,6 +52,36 @@ describe('the shapes that check refuses, whatever the data', () => {
     },
   );
 
+  it('says where the shape with no address is', async () => {
+    const shapes = turtle(`
+      rule:top sh:targetClass ex:None ; sh:property [ sh:path ex:name ; sh:minCount 1 ] .
+    `);
+
+    expect(await refusal(shapes)).toMatch(
+      /^unnamed-rule: .*\/name .*\/rules\/top .*nothing names/u,
+    );
+  });
+
+  it('asks for no message where a shape only holds the shapes of its properties', async () => {
+    const shapes = turtle(`
+      rule:top sh:targetClass ex:Plan ; sh:property rule:name .
+      rule:name sh:path ex:name ; sh:minCount 1 ; sh:message "a plan has a name" .
+    `);
+
+    expect(await checkShapes({ data: plan, shapes })).toMatchObject(
+      ok([{ rule: ex('rules/name'), message: 'a plan has a name' }]),
+    );
+  });
+
+  it('asks such a shape for an address all the same', async () => {
+    const shapes = turtle(`
+      [] sh:targetClass ex:Plan ; sh:property rule:name .
+      rule:name sh:path ex:name ; sh:minCount 1 ; sh:message "a plan has a name" .
+    `);
+
+    expect(await refusal(shapes)).toMatch(/^unnamed-rule: /u);
+  });
+
   it('accepts a shape with no address and no message inside another', async () => {
     const shapes = turtle(`
       rule:x a sh:NodeShape ; sh:targetClass ex:Plan ; sh:message "x" ;

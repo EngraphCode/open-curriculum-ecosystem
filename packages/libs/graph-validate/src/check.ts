@@ -9,7 +9,7 @@ import type { Store } from 'n3';
 import { engineFailure } from './engine-failure.js';
 import { prepareRules, refuseNames, runRules, type RuleQuery } from './rule-queries.js';
 import { readShapes } from './read-shapes.js';
-import { readRules, type Rule } from './rules.js';
+import { readRules, type HeldRules } from './rules.js';
 import { toShapeGraph } from './shape-graph.js';
 import type { Finding, GraphError } from './types.js';
 import { validate } from './validate.js';
@@ -32,7 +32,7 @@ export interface CheckInput {
 /** The rules, read and ready to run. */
 interface ReadyRules {
   readonly shapes: Store;
-  readonly shapeRules: ReadonlyMap<string, Rule>;
+  readonly shapeRules: HeldRules;
   readonly queries: readonly RuleQuery[];
 }
 

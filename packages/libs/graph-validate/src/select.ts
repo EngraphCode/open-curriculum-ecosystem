@@ -8,7 +8,7 @@ import { Store } from 'oxigraph';
 import { engineFailure } from './engine-failure.js';
 import { OpenGraph } from './open-graph.js';
 import { readQuery, type QueryPart } from './query-text.js';
-import { OTHER_FORM, refuseQuery } from './refused-queries.js';
+import { otherForm, refuseQuery } from './refused-queries.js';
 import { fromEngineTerm, type PlainTerm } from './terms.js';
 import type { GraphError } from './types.js';
 import { namesOfValues, putValues, refuseUnused, type QueryValues } from './values.js';
@@ -63,7 +63,7 @@ export function columnsOf(query: string): Result<readonly string[], GraphError> 
     const table = new Store().query(query, { results_format: 'tsv' });
     return typeof table === 'string'
       ? ok(table.split('\n', 1).join('').split('\t'))
-      : err(OTHER_FORM);
+      : err(otherForm('another word'));
   } catch (error) {
     return err(engineFailure(error, 'The query could not be read'));
   }
@@ -74,7 +74,7 @@ export function runSelect(graph: OpenGraph, query: string): Result<readonly Row[
   try {
     const answers = OpenGraph.storeOf(graph).query(query);
     if (!Array.isArray(answers)) {
-      return err(OTHER_FORM);
+      return err(otherForm('another word'));
     }
     const rows: Row[] = [];
     for (const answer of answers) {

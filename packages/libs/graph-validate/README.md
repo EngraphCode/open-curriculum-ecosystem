@@ -21,7 +21,8 @@ reads no file and prints nothing.
 - **A constraint has one home.** What SHACL Core can say is a shape. What needs
   SPARQL is a query that returns the offenders. A rule with two homes is refused.
 - **A shape that can report says what it is.** It has an address, which is the
-  rule's name, and one `sh:message`. Its severity is `sh:Violation`, an error, or
+  rule's name, and one `sh:message`. A shape that holds no more than a target and
+  `sh:property` needs the address alone, since its property shapes report. Its severity is `sh:Violation`, an error, or
   `sh:Warning`; with none written it is an error.
 - **A constraint written as a query says what it is in its columns.** It returns
   `?subject`, `?severity` and `?message`, and nothing else. The caller hands over the rule's
@@ -31,8 +32,8 @@ reads no file and prints nothing.
   the shapes are first read by a closed table of terms, and a statement that
   speaks of SHACL and is not in its place there is refused.
 - **A query reads the graph it is given, and answers the same way each time.**
-  `SERVICE`, `GRAPH`, `FROM`, `NOW()`, `RAND()`, `UUID()` and `STRUUID()` are
-  refused. The time is a value: `<urn:value:now>`.
+  `SERVICE`, `GRAPH`, `FROM`, `NOW()`, `RAND()`, `UUID()`, `STRUUID()` and
+  `BNODE()` are refused. The time is a value: `<urn:value:now>`.
 - **Write each address in a query whole and without escapes**, and put a space
   after each "less than" sign. Where a `<` could be read in two ways the query is
   refused.
@@ -63,8 +64,15 @@ The members of a list are reached by
   `sh:node [ sh:and ( ... ) ]`.
 - `sh:property` needs a shape that demands something. A field that a closed shape
   only allows is named in `sh:ignoredProperties`.
+- `sh:minInclusive` and `sh:maxInclusive` take an `xsd:integer`, `xsd:decimal`,
+  `xsd:double`, `xsd:float`, `xsd:date` or `xsd:dateTime`.
+- Beside these terms a shape may have a type, an `rdfs:label` and an
+  `rdfs:comment`. Any other word on a shape is refused, since it may be a term
+  that is misspelt. What is said of other nodes is left alone.
 - Hand over all the shapes together: one that no shape with a target leads to is
-  refused.
+  refused, and `owl:imports` fetches nothing and is refused.
+- Every fault in the form of the shapes is named in one run, each on a line of
+  the message.
 
 ### Limits
 
