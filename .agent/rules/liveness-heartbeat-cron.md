@@ -166,9 +166,10 @@ fails loud, and arming the loop cost one seat two re-arms discovering them
   body is composed from them, so none is optional. It **also requires `--title`**,
   which the heartbeat-mode help text does not list among the mode's requirements
   (2026-08-06, first-hand: a third re-arm).
-- `claims heartbeat` requires an explicit `--now <iso>`. It has **no F-89-style
-  current-time default**, unlike `claims open` — the asymmetry between the two
-  commands is the trap.
+- `claims heartbeat` requires `--claim-id`. Its `--active` defaults to the primary
+  checkout's registry, and its `--now` to the current time, as on `claims open` and
+  `claims close`; pass `--now` when one tick feeds several commands ("One timestamp
+  per tick", below).
 - `claims heartbeat` takes **ONLY** `--active`, `--claim-id`, `--now`. It
   **REJECTS `--platform` and `--model`** (exit 2, `unknown option`), unlike every
   sibling `claims`/`comms` command that requires them. So the ellipsis cuts BOTH

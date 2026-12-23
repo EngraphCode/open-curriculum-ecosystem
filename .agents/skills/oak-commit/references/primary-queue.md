@@ -243,8 +243,7 @@ direct CLI commands for inspection and recovery.
      --closed .agent/state/collaboration/closed-claims.archive.json \
      --claim-id "<claim-id>" \
      --summary "commit <SHA>: <subject>" \
-     --platform <platform> --model <model> \
-     --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+     --platform <platform> --model <model>
    ```
 
 ### Collaboration-state commit residue exception

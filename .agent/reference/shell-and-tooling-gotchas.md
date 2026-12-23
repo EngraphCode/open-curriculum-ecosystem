@@ -92,9 +92,9 @@ guides: [writing the command](running-commands-writing-the-command.md),
 - **`claims adopt` requires the FULL claim UUID** (2026-07-21): the
   8-char prefix used throughout records and doctrine is rejected with
   "no active claim matches".
-- **`claims heartbeat` and `claims close` require explicit `--now`**
-  while `claims open` defaults it (three instances, 2026-07-20..23) —
-  the per-command now-defaulting inconsistency, F-89 family.
+- **`claims open`, `claims heartbeat` and `claims close` take the time
+  from the clock**: leave `--now` out. `claims archive-stale`,
+  `comms append` and `identity audit` still require it.
 
 - **`merge-bot mint-token` has no direct-run bootstrap** (2026-07-25, two
   seats): BOTH direct node entries (tsx on source and node on the built

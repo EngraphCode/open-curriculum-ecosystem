@@ -202,8 +202,9 @@ pnpm agent-tools:collaboration-state comms direct \
   --active .agent/state/collaboration/active-claims.json
 ```
 
-The CLI owns its own mechanics: `--now` defaults to the wall clock, the sender identity derives from
-the platform session seed, and on `comms send`, `comms watch` and `comms validate` the registry and
+The CLI owns its own mechanics: `--now` defaults to the wall clock (only `claims archive-stale`,
+`comms append` and `identity audit` still require it), the sender identity derives from the platform
+session seed, and on `comms send`, `comms watch` and `comms validate` the registry and
 stream paths resolve to the primary coordination home, so an agent never copies timestamps, ids or
 registry paths between commands. On those commands the explicit flags stay for deterministic tests,
 recovery and replay, never as the normal path (OCE friction F-19, settled 2026-06-28). `comms
