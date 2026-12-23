@@ -178,18 +178,7 @@
         },
         {
           "pattern": "git restore",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git restore --worktree",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git restore --staged",
+          "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."

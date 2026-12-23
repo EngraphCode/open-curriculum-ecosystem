@@ -30,6 +30,8 @@ const REFUSED = [
   'git checkout -f',
   'git switch -f main',
   'git switch --discard-changes main',
+  'git restore a.txt',
+  'git restore --staged a.txt',
   'cat .env',
   'grep KEY .env.local',
 ];
@@ -38,8 +40,6 @@ const REFUSED_BY_WORDS = [
   'git rebase -i HEAD~2',
   'git commit --no-verify -m x',
   'git commit --no-gpg-sign -m x',
-  'git restore a.txt',
-  'git restore --staged a.txt',
   'git stash drop',
   'git stash clear',
 ];
@@ -242,6 +242,16 @@ describe('canonical policy: a checkout or a switch that discards edits', () => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
       concept: 'worktree-destruction',
     });
+  });
+});
+
+describe('canonical policy: a restore', () => {
+  it.each([
+    'git add a.md && pnpm restore a.md',
+    "git commit -F- <<'EOF'\ndocs: restore the note, and say why git restore a.txt is refused\nEOF",
+    'git log -1 -- restore',
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });
 });
 
