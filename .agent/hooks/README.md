@@ -310,7 +310,7 @@ too). It splits the two artefact-failure shapes:
   call proceed. Blocking here would brick the worktree — it would block the very
   install and build needed to build the guard, an unrecoverable catch-22. The
   allow is loud, not silent: the shim prints one JSON object, alone on stdout,
-  with a warning that names the artefact and the rebuild commands. Claude Code
+  with a warning that names the artefact, the checkout and the rebuild commands. Claude Code
   shows its `systemMessage` to the person and gives its
   `hookSpecificOutput.additionalContext` to the agent, subagents included. It
   never carries a `permissionDecision`, so the person's permission prompt stands.

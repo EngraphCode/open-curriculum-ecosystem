@@ -308,7 +308,9 @@ rule that no caller payload enters a reason stands (D14).
 8. Cold-start and crash smokes — **repo-safe** (smoke tier, `test:e2e`):
    the built artefact answers a benign payload with one allow; a
    throwaway copy of the shim exits 2 and names the repair for a crashing
-   guard, a command that names no guard, and absent decision logic.
+   guard, a command that names no guard, and absent decision logic; with the
+   guard not built it exits 0 with the warning on stdout, and exits 0 when
+   nobody reads its output.
    `validate-pretooluse-guard-routing` fails when a dispatcher's
    registration lacks `onFailure: "block"`.
 9. Live-harness probe — **owner-visible, recorded on the pull request**: a

@@ -106,7 +106,16 @@ if (!existsSync(guardPath)) {
   // on stdout that Claude Code shows to the person and gives to the agent. The object
   // must be alone on stdout to be read. Claude Code shows stderr to neither on exit 0;
   // it is kept for a host that does.
-  const { exitCode, warning, hookOutput } = decideMissingGuardArtifact(guardRelative);
+  const { exitCode, warning, hookOutput } = decideMissingGuardArtifact({
+    guardRelative,
+    checkout: repoRoot,
+  });
+  // A host that has closed its end of either stream makes the write fail with EPIPE,
+  // which unhandled ends this process with exit 1, and `onFailure: "block"` would then
+  // refuse the install and the build. The allow does not depend on who is reading.
+  for (const stream of [process.stdout, process.stderr]) {
+    stream.on('error', () => {});
+  }
   log(warning);
   appendHookErrorLog(warning);
   // Wait for the write, so that the exit cannot cut the object short.
