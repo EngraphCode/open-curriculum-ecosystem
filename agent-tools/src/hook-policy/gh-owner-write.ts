@@ -1,4 +1,5 @@
 import { MAX_NESTED_SCAN_DEPTH } from './argv-nested.js';
+import { isApiReadOrReview } from './gh-api-request.js';
 import {
   exportedAfter,
   readCommandWord,
@@ -30,8 +31,11 @@ interface Level {
   readonly reading: LineReading;
 }
 
-function passes(command: CommandWord, captured: boolean): boolean {
+function passes(command: CommandWord, { captured, reading }: Level): boolean {
   const args = command.args.map((word) => word.text);
+  if (args[0] === 'api' && args[1] !== '--help') {
+    return isApiReadOrReview(command.args.slice(1), reading);
+  }
   // Bare `gh` prints its help, but with words added by `xargs` it is any command.
   return args.length === 0 ? !command.appendsArgs : isListedRead(args, captured);
 }
@@ -57,7 +61,7 @@ function levelWrites(segments: Segments, level: Level): boolean {
   let { exported } = level;
   for (const words of segments) {
     const command = readCommandWord(words, exported, level.reading);
-    const writes = command.name === 'gh' && !command.token && !passes(command, level.captured);
+    const writes = command.name === 'gh' && !command.token && !passes(command, level);
     if (writes || nestedWrites(words, command, { ...level, exported })) {
       return true;
     }
