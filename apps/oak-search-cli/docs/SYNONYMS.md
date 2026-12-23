@@ -16,41 +16,67 @@ Location: `packages/sdks/oak-sdk-codegen/src/synonyms/`
 
 The synonyms are organised into themed modules:
 
-| Module          | Content                              |
-| --------------- | ------------------------------------ |
-| `subjects.ts`   | Subject name variations              |
-| `key-stages.ts` | Key stage aliases                    |
-| `numbers.ts`    | Number words and mathematical terms  |
-| `geography.ts`  | Geography concepts                   |
-| `history.ts`    | History periods                      |
-| `maths.ts`      | Maths operations                     |
-| `english.ts`    | English terms                        |
-| `science.ts`    | Science topics                       |
-| `education.ts`  | Generic and educational acronyms     |
-| `index.ts`      | Barrel file exporting `synonymsData` |
+| Module                   | Content                              |
+| ------------------------ | ------------------------------------ |
+| `subjects.ts`            | Subject name variations              |
+| `key-stages.ts`          | Key stage aliases                    |
+| `numbers.ts`             | Number words and mathematical terms  |
+| `geography.ts`           | Geography concepts                   |
+| `history.ts`             | History periods                      |
+| `maths.ts`               | Maths operations                     |
+| `english.ts`             | English terms                        |
+| `science.ts`             | Science topics                       |
+| `education.ts`           | Generic and educational acronyms     |
+| `art.ts`                 | Art concepts                         |
+| `citizenship.ts`         | Citizenship concepts                 |
+| `computing.ts`           | Computing concepts                   |
+| `cooking-nutrition.ts`   | Cooking and nutrition concepts       |
+| `design-technology.ts`   | Design and technology concepts       |
+| `exam-boards.ts`         | Exam board names                     |
+| `french.ts`              | French concepts                      |
+| `german.ts`              | German concepts                      |
+| `music.ts`               | Music concepts                       |
+| `physical-education.ts`  | Physical education concepts          |
+| `religious-education.ts` | Religious education concepts         |
+| `rshe-pshe.ts`           | RSHE and PSHE concepts               |
+| `spanish.ts`             | Spanish concepts                     |
+| `index.ts`               | Barrel file exporting `synonymsData` |
 
-This ensures synonyms are consistent across:
+They are used for:
 
-- MCP tools (natural language understanding)
 - Elasticsearch (query-time synonym expansion)
-- Any other consumer needing term normalisation
+- Phrase detection in the search SDK
+- Any other consumer needing term normalisation, through `buildSynonymLookup()`
 
 ## Synonym Categories
 
-The ontology defines these synonym groups:
+`synonymsData` holds these synonym groups:
 
-| Category              | Purpose                             | Examples                                  |
-| --------------------- | ----------------------------------- | ----------------------------------------- |
-| `subjects`            | Subject name variations             | maths → math, mathematics                 |
-| `keyStages`           | Key stage aliases                   | ks4 → key stage 4, gcse, year 10, year 11 |
-| `numbers`             | Number words and mathematical terms | squared → quadratic, quadratic equation   |
-| `geographyThemes`     | Geography concepts                  | climate → climate change, global warming  |
-| `historyTopics`       | History periods                     | world-war-1 → ww1, first world war        |
-| `mathsConcepts`       | Maths operations                    | addition → add, plus, sum                 |
-| `englishConcepts`     | English terms                       | grammar → syntax                          |
-| `scienceConcepts`     | Science topics                      | photosynthesis → chlorophyll              |
-| `generic`             | General educational terms           | assessment → quiz, test, exam             |
-| `educationalAcronyms` | UK education acronyms               | sen → special educational needs           |
+| Category                     | Purpose                             | Examples                                  |
+| ---------------------------- | ----------------------------------- | ----------------------------------------- |
+| `subjects`                   | Subject name variations             | maths → math, mathematics                 |
+| `keyStages`                  | Key stage aliases                   | ks4 → key stage 4, gcse, year 10, year 11 |
+| `numbers`                    | Number words and mathematical terms | squared → quadratic, quadratic equation   |
+| `geographyThemes`            | Geography concepts                  | climate → climate change, global warming  |
+| `historyTopics`              | History periods                     | world-war-1 → ww1, first world war        |
+| `mathsConcepts`              | Maths operations                    | addition → add, plus, sum                 |
+| `englishConcepts`            | English terms                       | grammar → syntax                          |
+| `scienceConcepts`            | Science topics                      | photosynthesis → chlorophyll              |
+| `generic`                    | General educational terms           | assessment → quiz, test, exam             |
+| `educationalAcronyms`        | UK education acronyms               | sen → special educational needs           |
+| `examBoards`                 | Exam board names                    | see `exam-boards.ts`                      |
+| `artConcepts`                | Art concepts                        | see `art.ts`                              |
+| `citizenshipConcepts`        | Citizenship concepts                | see `citizenship.ts`                      |
+| `computingConcepts`          | Computing concepts                  | see `computing.ts`                        |
+| `cookingNutritionConcepts`   | Cooking and nutrition concepts      | see `cooking-nutrition.ts`                |
+| `designTechnologyConcepts`   | Design and technology concepts      | see `design-technology.ts`                |
+| `frenchConcepts`             | French concepts                     | see `french.ts`                           |
+| `germanConcepts`             | German concepts                     | see `german.ts`                           |
+| `musicConcepts`              | Music concepts                      | see `music.ts`                            |
+| `physicalEducationConcepts`  | Physical education concepts         | see `physical-education.ts`               |
+| `religiousEducationConcepts` | Religious education concepts        | see `religious-education.ts`              |
+| `rshePsheConcepts`           | RSHE and PSHE concepts              | see `rshe-pshe.ts`                        |
+| `spanishConcepts`            | Spanish concepts                    | see `spanish.ts`                          |
 
 ## Key Mathematical Synonyms
 
@@ -72,6 +98,7 @@ cubed: [
   'cube root',
   'cubic',
   'cubic equation',
+  'cubed',
   'power of three',
   'raised to the power of three',
   'third power',
@@ -82,7 +109,7 @@ These enable queries like "how to solve equations with x squared" to match lesso
 
 ## How Synonyms Reach Elasticsearch
 
-1. **Define**: Add/edit synonyms in `ontologyData.synonyms` in the SDK
+1. **Define**: Add/edit synonyms in the modules of `packages/sdks/oak-sdk-codegen/src/synonyms/`
 2. **Export**: The SDK's `buildElasticsearchSynonyms()` generates ES-compatible format
 3. **Deploy**: Run `pnpm exec tsx bin/oaksearch.ts admin synonyms` in `apps/oak-search-cli` to replace the `oak-syns` synonym set in ES
 4. **Apply**: The `oak_text_search` analyser uses `synonym_graph` filter at query time
@@ -123,7 +150,7 @@ The synonym set is used via the `oak_text_search` analyser:
       "oak_text_search": {
         "type": "custom",
         "tokenizer": "standard",
-        "filter": ["lowercase", "asciifolding", "oak_syns_filter"]
+        "filter": ["lowercase", "oak_syns_filter"]
       }
     }
   }
@@ -135,21 +162,19 @@ Key points:
 - `updateable: true` allows synonym updates without reindexing
 - Synonyms are applied at **query time**, not index time
 - The `oak_text_search` analyser is used for search queries
-- The `oak_text` analyser (without synonyms) is used at index time
+- The `oak_text_index` analyser (without synonyms) is used at index time
 
 ## Adding New Synonyms
 
-1. Identify the appropriate category in `ontologyData.synonyms`
+1. Choose the module in `packages/sdks/oak-sdk-codegen/src/synonyms/` for the category
 2. Add the canonical term as a key with alternatives as an array
-3. Ensure the `synonym-export.ts` includes the category in both:
-   - `buildElasticsearchSynonyms()` for ES export
-   - `buildSynonymLookup()` for programmatic lookups
-4. Run quality gates and redeploy
+3. Add a new module to `synonymsData` in `synonyms/index.ts`; the exports in `synonym-export.ts` cover every category there, so they need no change
+4. Run quality gates, then follow [Workflow to Update Synonyms](#workflow-to-update-synonyms)
 
 ### Example: Adding a New Mathematical Term
 
 ```typescript
-// In ontologyData.synonyms.numbers
+// In numbers.ts
 'x-squared': [
   'x²',
   'x to the power of 2',
@@ -183,15 +208,14 @@ Expected output should include both the original terms and expanded synonyms.
    curl "${ELASTICSEARCH_URL}/_synonyms/oak-syns"
    ```
 
-2. **Verify the category is exported**: Check `synonym-export.ts` includes the group
+2. **Verify the category is exported**: Check `synonymsData` in `synonyms/index.ts` includes the group
 
 3. **Deploy the synonyms again**: Run `pnpm exec tsx bin/oaksearch.ts admin synonyms`
 
 ### New Synonyms Not Working
 
-1. Rebuild the SDK after editing `ontologyData.synonyms`
+1. Rebuild the SDK after editing the synonym modules
 2. Run `pnpm exec tsx bin/oaksearch.ts admin synonyms` to push to ES
-3. Clear any query caches (restart dev server)
 
 ### Performance Considerations
 
@@ -223,7 +247,7 @@ After tokenization: ["straight", "line", "equations"]
 Synonym rule: "straight line => linear" — never matches (already tokenized)
 ```
 
-Approximately 40% of the SDK synonyms are multi-word phrases. These use a complementary mechanism: phrase detection + boosting.
+Many of the SDK synonyms are multi-word phrases. These use a complementary mechanism: phrase detection + boosting.
 
 ### How Phrase Boosting Works
 
@@ -241,10 +265,10 @@ const cleanedText = removeNoisePhrases(text); // B.4
 const detectedPhrases = detectCurriculumPhrases(cleanedText); // B.5
 
 // Detected phrases are passed to retriever builders
-createLessonRetriever(cleanedText, filters, detectedPhrases);
+buildFourWayRetriever(cleanedText, filters, detectedPhrases, 'lesson');
 ```
 
-When phrases like "straight line" are detected, the BM25 query structure changes:
+When phrases like "straight line" are detected, each BM25 query gains a `match_phrase` clause for every field it searches. With two of those fields:
 
 ```json
 {
@@ -264,7 +288,7 @@ The phrase vocabulary is automatically derived from SDK synonyms:
 
 - Any synonym term **containing a space** is considered a phrase
 - The SDK's `buildPhraseVocabulary()` extracts all such terms
-- Detection uses longest-match-first (greedy) to avoid partial matches
+- Detection returns every vocabulary phrase found as whole words, in order of appearance; phrases may overlap
 
 ### Adding New Phrase Synonyms
 
@@ -284,16 +308,10 @@ No additional configuration is needed — the phrase detection system picks up a
 
 ### Verifying Phrase Detection
 
-Run the unit tests:
-
-```bash
-pnpm test -- detect-curriculum-phrases
-```
-
-Or check manually in code:
+Check in code, from `packages/sdks/oak-search-sdk/src/retrieval/`:
 
 ```typescript
-import { detectCurriculumPhrases } from './lib/query-processing';
+import { detectCurriculumPhrases } from './query-processing/detect-curriculum-phrases.js';
 
 detectCurriculumPhrases('straight line equations');
 // Returns: ['straight line']
