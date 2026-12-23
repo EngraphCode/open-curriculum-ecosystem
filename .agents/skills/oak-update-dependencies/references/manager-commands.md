@@ -28,5 +28,12 @@ Use this as a quick map when reporting or manually applying updates.
 
 ## Exit behavior
 
-- Script exits non-zero when outdated dependencies are detected in check mode.
-- Script returns zero if no outdated dependencies are found.
+In check mode:
+
+- 0: the package manager ran and named no outdated dependency.
+- 1: it named at least one.
+- 2: the check could not run or its output could not be read, so nothing is known. The
+  package manager's own words are on stderr.
+
+With `--apply`: 0 when there was nothing to apply or the update was applied, 2 when the check
+could not run or `npx` is missing, and otherwise the exit code of the update command that failed.
