@@ -2,7 +2,7 @@
 
 Read and apply all Principles all the time.
 
-<repository_root>/.agent/directives/principles.md
+`.agent/directives/principles.md`
 
 ## Scratch Files
 

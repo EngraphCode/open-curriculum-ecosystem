@@ -146,6 +146,7 @@ Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
 | `docs/architecture/architectural-decisions/143-coherent-structured-fan-out-for-observability.md` | Chosen observability foundation |
 | `docs/architecture/architectural-decisions/162-observability-first.md` | Implementation intent and success criteria: the five axes, vendor independence and the test gate (read its status: parts are not yet built) |
 | `apps/oak-curriculum-mcp-streamable-http/docs/observability.md` | Current implementation in the HTTP MCP server |
+| `packages/libs/sentry-node/README.md` | Shared modes, redaction and sinks for both runtimes; the Search CLI has no Sentry guide of its own |
 
 ### Consult-If-Relevant
 
@@ -153,7 +154,9 @@ Load only the documents relevant to the work area:
 
 | Document | Load when |
 |----------|-----------|
-| `.agent/plans/strategic/first-major-release.plan.md` | Reviewing or planning milestone, gate or release-blocker alignment |
+| `.agent/plans/strategic/first-major-release.plan.md` | Reviewing or planning release gates or blockers; milestone state is in Linear |
+| `docs/operations/sentry-deployment-runbook.md` | Reviewing or planning alerting, releases or source maps |
+| `docs/architecture/architectural-decisions/207-dora-delivery-metrics-as-a-structural-property.md` | Reviewing or planning delivery metrics |
 | `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Reviewing or planning discoverability or capability rollout |
 | `docs/agent-guidance/archive/sentry-guidance.md` | Historical Sentry patterns |
 | `docs/governance/safety-and-security.md` | Reviewing or planning privacy, PII, or retention implications |

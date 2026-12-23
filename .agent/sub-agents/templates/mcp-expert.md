@@ -167,7 +167,7 @@ spec evolves and the latest version is the authority.
 
 | Source | Use for |
 |--------|---------|
-| `.agent/research/mcp-*.md` (all four files) | Investigation findings on auth, inspector, SDK types, schema flow |
+| `.agent/research/mcp-*.md` | Investigation findings on auth, inspector, SDK types, schema flow |
 
 Use WebFetch or WebSearch to consult the live documentation above. The URLs
 are starting points — follow links within them for specific protocol areas.
@@ -339,7 +339,6 @@ This repo's decisions (ADR-112):
 
 - Stateless HTTP mode uses per-request `McpServer` +
   `StreamableHTTPServerTransport` factory
-- STDIO transport is a separate app with different lifecycle
 
 ### Schema Generation Pipeline
 

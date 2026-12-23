@@ -1,3 +1,8 @@
+/**
+ * Proves the source: the surface reader and the citation check together report
+ * a wrong path in a sub-agent template. The tree is in memory, so a green run
+ * says nothing about the real templates; the validator itself reads those.
+ */
 import { describe, expect, it } from 'vitest';
 
 import type { AuthoredSurfaceFs } from '../../core/authored-surfaces.js';
