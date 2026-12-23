@@ -122,7 +122,7 @@ again.**
    first ([`never-use-git-to-remove-work`](never-use-git-to-remove-work.md)):
    move only what is your own, to the session scratchpad; leave any other
    where it is, and push your own commits from a clean worktree
-   ([`worktree-hygiene`](worktree-hygiene.md) §8). Report the path, size, age
+   ([`worktree-hygiene`](worktree-hygiene.md) §8, "A foreign dirty primary"). Report the path, size, age
    and origin of either. Never delete one.
    Read the process family
    (`ps -o pid,ppid,comm`) before any kill; a kill by name can take a
