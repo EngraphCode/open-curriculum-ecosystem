@@ -236,6 +236,8 @@ describe('canonical policy: bare-git stash-park fingerprint (MCP-227)', () => {
     expect(findBlockedPattern('git stash list', patterns)).toBeNull();
     expect(findBlockedPattern('git stash show -p', patterns)).toBeNull();
     expect(findBlockedPattern('git stash branch rescue', patterns)).toBeNull();
+    // `create` writes a commit object and leaves the working tree and the stash list as they are.
+    expect(findBlockedPattern('git stash create', patterns)).toBeNull();
     // The same permission holds through global-flag interposition.
     expect(findBlockedPattern('git -C /repo stash pop', patterns)).toBeNull();
     expect(findBlockedPattern('git -C /repo stash list', patterns)).toBeNull();
