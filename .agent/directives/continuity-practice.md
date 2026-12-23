@@ -90,7 +90,7 @@ work this content describes?". Two dispositions:
    move commit's parent); and the live surface
    keeps only the live state and a one-line pointer to the archive (the path
    written inline as code: the link validator's target set excludes archive
-   directories, and the commit gate refuses a markdown link into one). Git retains the literal
+   directories, and the gate that runs it refuses a markdown link into one). Git retains the literal
    record either way; the archive keeps it readable without a checkout of history.
 
 "Appropriate handling" of a record has three outcomes, not one: curated
