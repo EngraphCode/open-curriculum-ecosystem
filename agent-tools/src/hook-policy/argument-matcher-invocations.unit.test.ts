@@ -43,6 +43,15 @@ describe('matchesArgvPattern — git rm', () => {
   });
 });
 
+describe('matchesArgvPattern — a command that find runs', () => {
+  it.each([
+    String.raw`find . -name a -exec rm -rf {} \; -print`,
+    'find . -name a -exec rm -rf {} + -print',
+  ])('reads the options of the command find runs, and none of find itself: %s', (command) => {
+    expect(matchesArgvPattern('rm -rf', command)).toBe(true);
+  });
+});
+
 describe('matchesArgvPattern — a redirection', () => {
   it('reads no redirection or its target as an operand', () => {
     expect(matchesArgvPattern('git checkout /*', 'git checkout main 2> /dev/null')).toBe(false);

@@ -117,18 +117,27 @@ export interface InvocationArguments {
   readonly operands: readonly string[];
 }
 
+/** The words up to the end of a command that `find -exec` runs: a word `;`, or the `+` that follows `{}`. */
+function wordsOfCommand(words: readonly ShellWord[]): readonly ShellWord[] {
+  const end = words.findIndex(
+    ({ text }, index) => text === ';' || (text === '+' && words[index - 1]?.text === '{}'),
+  );
+  return end === -1 ? words : words.slice(0, end);
+}
+
 /**
  * Walk the words after the command (or subcommand) and collect the canonical
  * names of the options present and the operands, consuming option values so
  * they are read as neither. Options may appear in any position; `--` ends
  * option parsing, and every word after it is an operand. A redirection and its
- * target are the shell's, and are read as neither.
+ * target are the shell's, and are read as neither; what follows the end of a
+ * command that `find -exec` runs is find's.
  */
 export function collectInvocationArguments(
   given: readonly ShellWord[],
   table: readonly OptionSpec[],
 ): InvocationArguments {
-  const words = receivedWords(given);
+  const words = wordsOfCommand(receivedWords(given));
   const present = new Set<string>();
   const operands: ShellWord[] = [];
   let index = 0;
