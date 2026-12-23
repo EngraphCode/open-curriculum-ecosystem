@@ -36,6 +36,16 @@ describe('evaluateBashCommand', () => {
     expect(decision).toEqual({ kind: 'allow' });
   });
 
+  it('allows a gh write with no token in a clone that has no bot', () => {
+    const decision = evaluateBashCommand(
+      'gh pr comment 1',
+      [{ pattern: 'gh <write>', match: 'gh-owner-write' }],
+      () => false,
+    );
+
+    expect(decision).toEqual({ kind: 'allow' });
+  });
+
   it('returns the normalised matched entry for a reordered-argument match', () => {
     const decision = evaluateBashCommand('git push origin HEAD --force', ['git push --force']);
 

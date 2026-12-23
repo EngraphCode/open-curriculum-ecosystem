@@ -227,9 +227,6 @@ function filesystemIo(): CollaborationStateCliIo {
     readTextFile: readText,
     readSeenIds: async () => new Set(),
     appendSeenMessageIds: async () => undefined,
-    migrateLegacyCommsDirectories: async () => {
-      throw new Error('migration is not used in this test');
-    },
     ensureDirectory: async () => undefined,
   };
 }

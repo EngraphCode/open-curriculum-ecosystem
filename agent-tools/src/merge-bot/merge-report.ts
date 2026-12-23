@@ -78,6 +78,16 @@ function writeEvidence(evidence: readonly string[], streams: MergeStreams): void
   }
 }
 
+/**
+ * What is left to do once the merge has landed, said here because every agent that merges
+ * reads this command's output. On stderr, so that `--json` still leaves the object alone on
+ * stdout.
+ */
+const AFTER_MERGE_LINES = [
+  'next: read the pull request once more for reviews and comments that arrived late; cure a real finding on a new branch.',
+  'next: tell the owner it has merged; if the lane is yours, remove its worktree by .agent/rules/worktree-hygiene.md (ignored files first), then run merge-bot retire --branch <name>.',
+] as const;
+
 function writeMerged(
   outcome: Extract<MergeOutcome, { kind: 'merged' }>,
   json: boolean,
@@ -85,10 +95,13 @@ function writeMerged(
 ): void {
   if (json) {
     streams.stdout.write(`${JSON.stringify(outcome)}\n`);
-    return;
+  } else {
+    streams.stdout.write(`merged: merge commit ${outcome.sha}\n`);
+    writeEvidence(outcome.evidence, streams);
   }
-  streams.stdout.write(`merged: merge commit ${outcome.sha}\n`);
-  writeEvidence(outcome.evidence, streams);
+  for (const line of AFTER_MERGE_LINES) {
+    streams.stderr.write(`${line}\n`);
+  }
 }
 
 function writeRefusal(

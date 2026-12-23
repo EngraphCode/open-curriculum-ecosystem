@@ -121,8 +121,25 @@ export function describeGuardStartFailure(failure: {
 export interface MissingGuardArtifactDecision {
   /** Always `0` (allow): a not-built guard fails OPEN, not closed. */
   readonly exitCode: 0;
-  /** Loud warning naming the missing artefact and the rebuild command. */
+  /** Loud warning naming the missing artefact, and the repair with the checkout it runs in. */
   readonly warning: string;
+  /** What the shim prints on stdout: the warning, for the person and for the agent. */
+  readonly hookOutput: UnbuiltGuardHookOutput;
+}
+
+/**
+ * The hook output that carries the unbuilt-guard warning on an exit-`0` allow.
+ *
+ * Claude Code shows `systemMessage` to the person and gives `additionalContext` to
+ * the model (https://code.claude.com/docs/en/hooks). There is no
+ * `permissionDecision`: `allow` would skip the person's own permission prompt.
+ */
+interface UnbuiltGuardHookOutput {
+  readonly systemMessage: string;
+  readonly hookSpecificOutput: {
+    readonly hookEventName: 'PreToolUse';
+    readonly additionalContext: string;
+  };
 }
 
 /**
@@ -136,27 +153,42 @@ export interface MissingGuardArtifactDecision {
  * {@link resolveGuardExitCode}: a built guard that misbehaves is a more suspicious
  * signal than one that simply is not built yet.
  *
- * The "loud" warning is the observability guarantee: on an exit-`0` allow the harness
- * does not surface the hook's stderr, so the caller persists this to a durable log.
+ * The warning reaches the person and the agent through `hookOutput`, which the caller
+ * prints as the only thing on stdout: on an exit-`0` allow Claude Code shows neither of
+ * them the hook's stderr. The caller also persists the warning to a durable log.
  *
- * Takes only the artefact path — never the guarded command or edited content — so no
- * caller payload (and thus no PII) can leak into the warning or the log.
+ * Takes only the artefact path and the checkout — never the guarded command or edited
+ * content — so no caller payload can leak into the warning, the hook output or the log.
  *
- * @param guardRelative - The repo-relative path of the guard artefact that is missing.
- * @returns An allow verdict (`exitCode: 0`) plus the loud warning to emit.
+ * @param missing - The guard artefact's repo-relative path, and the checkout it is
+ *   missing from, which may not be the one the agent is working in.
+ * @returns An allow verdict (`exitCode: 0`), the warning, and the hook output carrying it.
  *
  * @example
  *
  * ```ts
- * decideMissingGuardArtifact('agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js');
- * // { exitCode: 0, warning: 'PreToolUse guard not built: … ran UNGUARDED. Rebuild: …' }
+ * decideMissingGuardArtifact({
+ *   guardRelative: 'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js',
+ *   checkout: '/work/some-checkout',
+ * });
+ * // { exitCode: 0,
+ * //   warning: 'PreToolUse guard not built: … is UNGUARDED. The repair, in …, is: …',
+ * //   hookOutput: { systemMessage: <warning>, hookSpecificOutput: { … } } }
  * ```
  */
-export function decideMissingGuardArtifact(guardRelative: string): MissingGuardArtifactDecision {
+export function decideMissingGuardArtifact(missing: {
+  readonly guardRelative: string;
+  readonly checkout: string;
+}): MissingGuardArtifactDecision {
+  const warning =
+    `PreToolUse guard not built: ${missing.guardRelative} — this tool call is UNGUARDED. ` +
+    `The repair, in ${missing.checkout}, is: ${GUARD_REPAIR_STEPS}.`;
   return {
     exitCode: 0,
-    warning:
-      `PreToolUse guard not built: ${guardRelative} — this tool call ran UNGUARDED. ` +
-      `Rebuild: ${GUARD_REPAIR_STEPS}.`,
+    warning,
+    hookOutput: {
+      systemMessage: warning,
+      hookSpecificOutput: { hookEventName: 'PreToolUse', additionalContext: warning },
+    },
   };
 }

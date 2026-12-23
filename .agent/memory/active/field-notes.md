@@ -1163,12 +1163,9 @@ cross-session messages, the owner away for the evening. Pull requests: 1228 (sta
 The owner, at 21:47 UK when he sent it (the transcript's queue line), verbatim: "The primary checkout stays on
 main and is kept up to date, the coordination branch can sit in a coordination worktree". On
 this host the primary checkout stays on `main`, and `coordination/2026-12-11-25ccfd` sits in the
-worktree `.claude/worktrees/coordination`. This departs from the owner's word of 2026-08-06,
+worktree `.claude/worktrees/coordination`. It supersedes the owner's word of 2026-08-06,
 "the coordination branch shouldn't be a worktree, it should be the branch in the primary
-checkout, always", as the rule `coordination-branch-rotation` (Action 5) and the
-repo-continuity block of 2026-12-01 carry it, and supersedes them for this host. Owed: an OCE
-pull request correcting the rule's text and that block, for the owner's card; not made on
-2026-12-11.
+checkout, always".
 
 ### Skill use
 
@@ -1608,7 +1605,8 @@ pull request 1234 and the plan around it; Opus-only where it came from Opus seat
   only ones to contradict the frame.
 - **Review-cost reading for pull request 1234** (the Coordinator's survey since 2026-12-12): open,
   rounds 1, settlement cost 0, budget 40 with 2 pushes, within; the survey priced head 294da2d61
-  while the branch head was d5ea6200a.
+  while the branch head was d5ea6200a (both commits are in EngraphCode pull request 442:
+  `git fetch origin refs/pull/442/head`).
 - **Skill use, the Coordinator's session 28a23a**: 30 skills, 16 with a line in scope; asks:
   checkpoint 4, concept-exploration 3, cricket 1, metacognition 7, plan 2, reason 8, start-right 1,
   structured-inquiry 2. The seat's judgement: metacognition and reason were asked for by the owner
@@ -2194,14 +2192,12 @@ one-turn agents. Each entry is one instance unless it says otherwise.
   reads that message as a wrong scope. The same verb then marked ready a pull request the bot
   itself had opened, so on these two observations the refusal follows the pull request's author
   and not the scope. The first was marked ready with `gh pr ready` under the signed-in account.
-- `merge-bot merge` exits 1 with "mergeability not yet computed (mergeable=UNKNOWN)" when the base
-  branch has just moved. A second call after GitHub has computed it merges.
 
 ## 2026-12-21 — what a planner learned framing how knowledge reaches its home
 
 From a planner sub-agent that framed how knowledge reaches its home (pull request 477, closed
-unmerged on 2026-12-21 and reopened on 2026-12-22; GitHub holds its present state; its branch
-`docs/knowledge-reaches-its-home-plan` keeps the inquiry). One instance.
+unmerged on 2026-12-21 and reopened on 2026-12-22; GitHub holds its present state; the inquiry is
+at commit `ac3e3db2d`: `git fetch origin refs/pull/477/head`, from EngraphCode). One instance.
 
 ### Surprise: a lesson's kind does not say where it goes
 
@@ -2400,6 +2396,521 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
   session, at the owner's word.
 - `skill:step-back` missed: the first design of a model comparison was drawn before asking what
   decision it would change, and was redrawn after the owner asked for its premise to be questioned.
+
+## 2026-12-22 — Jackal binds Quietude (bf21f7): a handover tested from outside
+
+- **The author's own check of a handover missed what outsiders found** (this day, one handover). An
+  agent wrote 36 questions from the transcripts without reading the handover pages, and a fresh agent
+  answered them from the pages: 20 right, 12 partly, 4 wrong. A second agent searched for live texts
+  that the day's rulings had made untrue and found about 20. The worst said that the upstream's
+  repositories were open for writing again, a ruling replaced three days before; two core rules said
+  the same and were found later, by two more readers. After one round of mends, a new session had 23
+  of 26 answers right, ten of the questions being new to the author, and none wrong.
+- **A subagent is not a fresh reader.** It inherits the instructions its parent loaded, and in the
+  first round it reported contradictions that were already gone from the files. The retest was run as
+  a new process (`claude -p --agent coordinator`), and another in a plain clone.
+- **A handover page for each session made each one win over the last**: five in two days, each saying
+  "start here". One page corrected in place took their work.
+- **A rule that asks to be remembered failed on most commits.** The rule that the human is the author
+  and the agent the committer was right, written and settled several times; it rested on a flag passed
+  at each commit, and 27 of the last 40 commits on `main` named the bot as both. The owner,
+  2026-12-22: "no agent, and indeed no engineer of any persuasion, biological or silicon
+  (germanium?) should have to remember to always do the right thing, that is just bad engineering". A
+  test for each rule in the overhaul: what happens if nobody remembers it, and can a tool make the
+  right thing the default?
+- **What a tool may check, and what needs judgement.** After the seat proposed a check for
+  contradictions between texts, the owner drew the line (2026-12-22): "we must carefully delineate
+  what can be measured by tooling, and what requires an agent's judgement to assess. Agents don't
+  calculate, machinery doesn't make judgements". For this case: a tool can list every text that
+  names a changed thing, a dead link, a missing file, a stale state or a count; whether two texts
+  contradict each other, and which one governs, is an agent's to judge from that list.
+- **A Coordinator gave the owner a retired command**, because an instruction loaded at the start of
+  its session still named it, after the text on disk had changed. The records of the day held the
+  truth, and it had not read them first.
+- **A scratchpad is shared by all agents of a session**: two delegates overwrote each other's files.
+  A folder for each, named in its brief, ended it.
+- **What the owner must do goes in a question.** The seat gave him steps to follow in an ordinary
+  message, and he never saw them: "if there is critical information I need a push notification or a
+  user question".
+- **A resumed Claude Code session keeps the agent definition it started with**, `--agent` on the
+  command included: tested twice each on Haiku and Opus with version 2.1.356. The owner suspected
+  it, and the seat had told him the opposite untested. A new session gets the new definition.
+- **Settings changed in the `env` of a local settings file reach a running session's shells**: seen
+  in four sessions and agents.
+- **Skills judged.** `checkpoint` named the outside test's need but had no step for it; it has one now
+  (session-handoff step 11b). `concept-exploration` with `step-back` turned "write a better handover"
+  into "find what a new reader gets wrong". Reviews with one mend and one re-read ended each time.
+- `skill:metacognition` and `skill:free-play` changed: they turned the handoff's design from the
+  seat's own check into a test by strangers.
+- `skill:reason` none: it was read for the same design and changed no decision.
+- `skill:experiment` missed: the owner named it in mid-session for a question about a model, and at
+  this harvest its text had not been read; whoever takes that question up opens it first.
+
+### Skill use, pull request 520
+
+Written by an Implementer from the seat's own account.
+
+- `skill:retrospective` changed: its question "why was that possible" turned a list of mistakes into
+  one cause, so no general rule was added.
+- `skill:graduate` changed: looking for what is already said cut the list of lessons.
+
+## 2026-12-22 — Lapwing hunts Cirrus (7fa8d2): a successor started before the role had settled
+
+A session started as the Coordinator's successor. It grounded, waited, never held the role, and was
+closed at the owner's word because the agent definitions had changed: "we had to update the agent
+definitions, so we need a new coordinator".
+
+### Observations
+
+- **The successor was started while its own definition was still being changed.** It announced
+  itself at 21:17:08Z. The first commit that changed the Coordinator's definition was made at
+  21:32:08Z and reached `main` at 22:36:41Z (pull request 513). A running session keeps the
+  definition and tool list it started with, so it had to be replaced. The order that avoids this:
+  finish the reviews, merge what they change, bring the primary tree up to date, then start the
+  successor. No OCE handover text gives that order. One instance. candidate: a line in
+  `start-right`'s `handoffs.md` under Moment 1, and in the Director brief's step 7.
+- **A cold start by the successor was still a useful test.** Following the start instructions as
+  written found ten faults before any handover page was opened: contradictions between live texts,
+  commands the role was both told to run and forbidden to run, and a tool that the definition named
+  and the session did not have. A cold start belongs among the reviews, by a session that is not
+  expected to take the role.
+- **Rechecked against `main` at 966f8905a, eight of the ten are cured**: whether a Director is
+  seated; who starts a handover; handover pull requests in another repository; the start commands
+  the role could not run; the missing Grep (a fallback is now written); the watcher's 30-minute
+  limit; the heartbeat loop, not needed where every seat can be messaged; and the page a new
+  Coordinator is sent to.
+- **Two are not fully cured.** No thread row or record covers a Coordinator's own work, and the
+  `search-robustness` thread that a live claim names has none either, so
+  `register-identity-on-thread-join` cannot be followed as written. The platform label now reads
+  `claude-code` in the claims reference; whether every start page still fits in one read was not
+  rechecked.
+- **The recheck found one more, since cured by pull request 520.** The standby seat's contract asked
+  for a watcher, in `liveness-heartbeat-cron` §Exemptions and in `start-right`'s
+  `team-responsibilities.md`, while `comms-all-channels-watcher` said that none is needed where
+  every live seat can be messaged.
+- **The standby's context was compacted before it did any work.** It had only grounded and
+  exchanged messages. One instance, and a second reason to start a successor last.
+
+### Mistakes Made
+
+- The seat's team-start event (`21ab5370`) says that its watcher is live. The watcher was stopped
+  later at the owner's word, and only the two live peers were told, by direct message. The event
+  stream still holds the old statement.
+
+### Tool feedback
+
+- The guard hook refused a shell command that only wrote these notes to a scratch folder, naming a
+  git command that the text did not contain in that form. The file tool wrote them.
+
+### Skill use
+
+- `skill:start-right` changed: following it literally is what exposed the ten faults.
+- `skill:checkpoint` changed: checking each fault again before recording it kept eight cured
+  faults from being written down as open.
+
+## 2026-12-22 — Cedar herds Loam (211d4a): reviews held against the wrong contract
+
+A Coordinator's session on the search tool's safety and its plans: pull requests 509, 517, 518 and
+519. Written by its Implementer from the Coordinator's account.
+
+### Mistakes Made
+
+- **A review checks work against the contract it is given. It cannot find that the contract is the
+  wrong one.** A planning job used "theme" and "initiative" wrongly (517, closed unmerged). The plan
+  skill did not lead to the planning ontology that defines them, and a delegate reported that there
+  was no such type. The Coordinator took that as fact, had the plans reviewed against the same
+  schema, and put them to the owner, who asked whether it had read the ontology. Before a plan is
+  briefed, find what defines its terms; when a report says that something does not exist, ask where
+  it looked. 518 puts the link in the plan skill.
+- **Correcting an unsafe instruction in most places makes the rest more dangerous**, because the
+  reader then trusts the page. In 519 the ingest runbook had three blocks that load an env file,
+  which can overwrite the chosen target. The first correction mended two and missed the other;
+  the specialist's reading found it. When one block is mended, check every like block.
+
+### What worked
+
+- **A premise review given only the goal found what reading the work had not.** Three rounds of
+  reading by the author and a specialist had missed a danger in the search tool, the subject filter.
+  The review that asked "what else could defeat this outcome?" found it. Give one reviewer the
+  goal and not the list.
+- **Meet the merge door's need before asking for a go-ahead.** The door needs a recorded review.
+  Have it made and posted for the exact head first, so that the go-ahead covers a head that can
+  merge.
+
+### Skill use
+
+- `skill:step-back` changed: used before the 519 review, it changed what the review asked.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: how much old notes still have to teach
+
+A session that drew lessons from notes not yet read for them. Written by its Implementer from the
+Coordinator's account.
+
+### What worked
+
+- **One batch spread across a large old source, judged for newness, showed what reading it whole
+  would bring.** Of 150 lessons sampled from the first batches, 8 were useful and new, counting those
+  said only in a rule file, so the full reading was not advised. Before reading a large old source
+  for lessons, read one such batch and judge a sample of it.
+- **A lead found in the rows that suggested it was not evidence.** "Newer entries are better" stood at
+  6 useful of 15. With the rule written down first and fresh rows drawn, it was 3 of 40.
+- **Readers told that a quoted passage must hold every fact in its statement had fewer ranges
+  corrected afterwards**: 9 of 234, against 22 of 115 for the reader before them. Two readers and no
+  control, so an observation.
+
+### Mistakes Made
+
+- **A privacy mark that meant "true only of this one project" was read as meaning OCE.** It would have
+  kept lessons about OCE's own commands out of OCE. Name the project in a privacy mark.
+- **The Coordinator told the owner that a doubtful lesson was held when only a report said so.** A
+  hold is real when it is in the file that the next worker reads.
+
+### Tool feedback
+
+- The shell guard refused a script because lesson text inside it held words like a barred git
+  command; the script ran no such command. The file-writing tool wrote the same text. The fault is
+  the guard's match on quoted text, and a refusal of the act itself still stands. Lapwing's entry
+  above has a second instance.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: a study of the agent tools, and a contract for them
+
+A session that read the complaints about this repository's tools and wrote a plan from them. Written
+by its Implementer from the Coordinator's account.
+
+### Mistakes Made
+
+- **A fleet's design left out the accepted decision on its own subject, PDR-055, and the two plans
+  that were to carry it out.** The Coordinator had found the decision and one of the plans that same
+  morning. Each of three design reviewers caught it. Finding an earlier record is not using it: name
+  it in the design as an input.
+- **The Coordinator told the owner that a rule waited for a merge which had landed five weeks
+  before.** The comment beside `no-throw-statement` still gave the old reason, and
+  `repo-continuity.md` had the fact. Read a condition quoted from a ruling against today before
+  relaying it.
+- **A failed `claims close` was read through `tail -5`, which hid the reason**, by a seat that was
+  counting how often agents do that. The flag left out was `--now`.
+
+### What worked
+
+- **Second readers were sent to break a survey's leading claims.** Most of the 36 had the form "none
+  found" or "nothing breaks". 6 failed and 11 held only in part.
+
+### Owner's words
+
+- On checks, 2026-12-23: "Only putting in checks once code is compatible is one approach, but it
+  needs to go hand in hand with a measure of what complies, and a commitment to being all code into
+  alignment now. The easiest way to do that is to turn the rule on and fix the issues. So it's not
+  really about when the check is enabled, it's about committing to the work".
+
+### Skill use
+
+- `structured-inquiry` and `step-back` changed the work: a smaller first reading, and two checks cut
+  near the spending limit. The step back's search for earlier work came after the first design, and
+  it belongs before it. `plan` was read, and no plan node is written yet.
+
+## 2026-12-23 — Cedar herds Loam (211d4a), Coordinator: the search commands and the search design
+
+The rest of the session whose first entry is dated 2026-12-22 above: pull requests 523, 524, 527,
+528, 533 and 534, and a verdict on the search design. Written by its Implementer from the
+Coordinator's account.
+
+### Mistakes Made
+
+- **Naming an embedding model was put to the owner as a setting, and it was a trust boundary.** A
+  vendor's hosted endpoint receives the text of every document and every search. The specialist
+  approved the endpoint, and its price, before anybody asked where the text went. An old decision
+  record, ADR-074, gave it away by saying "Data never leaves our cluster". Before a vendor's
+  endpoint is proposed, ask what is sent, where it goes, whether it is kept and what it costs;
+  class C of `production-change-sign-off` then applies.
+- **A reviewer's approval was recorded before they had read the final wording** (523). They read
+  it after the merge and approved, and a correction is posted there. Record only a verdict that
+  was given, with the head that was read.
+- **Recovery steps in the documents were wrong several times, and the last fault was in no text**:
+  new documents beside an old build. Where a command runs built files, its instruction names the
+  build.
+- **Two agents shared one scratch folder, and one published the other's text.** Name a separate
+  folder in each brief.
+- **A first verdict on a design claimed more than its evidence, and redesigned before there was a
+  way to judge a redesign.** An independent challenge caught both.
+- **A promise to place small findings had reached no page until the close**, when the promises were
+  read back from the transcript. They were a missing measurement, two tests of our own
+  configuration, and what a vendor's region limits do. Write a finding on its page when promising
+  to place it.
+
+### What worked
+
+- **One design review read our code, and another worked from users' needs without seeing it.**
+  Where they agreed, the core stood; where they differed, the choice was plain.
+- **Each protection was removed in turn, to see its test fail.** One guard, on deleting the live
+  version, had no test that noticed (527).
+- **The implementer landing 534 stopped at the sign-off rubric and asked**, with the claim written
+  out ready for the owner.
+- **An implementer's report section "found and left" held the most important finding of the day.**
+  Read that section first.
+
+### Skill use
+
+- `skill:reason` changed: evaluation was put before redesign in the search verdict.
+- `skill:metacognition` changed: the count of risky commands became a review of the whole toolset.
+- `skill:concept-exploration` held: the tools were framed as one interface, as the owner had
+  asked.
+- `skill:plan` harm: on 22 December it led to a plan in the older node form, past the ontology
+  that defines its terms; 518 has since put the ontology in the skill.
+- `skill:checkpoint` held: the promises read back from the transcript matched the page that a
+  successor starts from.
+- `skill:cricket` missed: the panel was not run on the search plans; whoever resumes them runs it.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: the tools proposal and its review
+
+The rest of the session whose entry on the study of the agent tools is above: a proposal, its
+review, and the first of the approved fixes. Written by its Implementer from the Coordinator's
+account.
+
+### Mistakes Made
+
+- **A plan built from four surveys of the code missed a gate that fixes what it meant to change.**
+  `.agent/family/typescript/practice-operations.json` pins the order of `check` and a set of root
+  scripts, 13 of which call the agent tools, and `validate-family-conformance` refuses any other. A
+  search for readers of a file had not found it. Asking which validator would refuse the change
+  would have.
+- **"Nothing was found that needs it" was untrue of some commands.** Three plans in the backlog name
+  `claude-agent-ops cleanup`, two of them to extend it, and the manifest of shared state names
+  `collaboration-state check` as a validator. The search had covered code, docs and skills, and not
+  old plans, thread records or manifests.
+- **The seat turned a survey that the owner had asked for into a plan, and took one "yes to all" for
+  the whole.** He wrote: "I haven't decided what the resulting actions should be yet".
+
+### What worked
+
+- **A reviewer given the owner's words and the files, and not the planner's conclusions, found the
+  gate that the plan had missed.**
+- **Three separate questions on a card, each saying what a yes covered, each got a clear answer**,
+  where the one "yes to all" had not settled what was approved.
+- **An implementer's say-back found a fault before any code was written.** The
+  command `claude-agent-ops cleanup` treated a failed `git status` as a clean worktree, since its
+  git helper returns an empty string on failure, and then removed the worktree by force. The survey
+  and the review had both read the file.
+
+### Skill use
+
+The seat's own judgement.
+
+- `step-back` changed the work: from a contract first to untrue answers and wasted runs first.
+- `experiment` ended in a reasoned decision not to run one.
+- `plan` did not stop the seat from planning before the owner had decided anything. Its design gate
+  was read as asking about the design, and not about whether to act.
+
+## 2026-12-23 — Pelican hunts Offing (94a043), Coordinator: lessons sorted, and a day of handing work on
+
+A session of a night and a day. It coordinated the sorting of 26,764 extracted lessons, the landing
+of other seats' pull requests, and its own handover. Written by the Coordinator from its dialogue.
+
+### Mistakes Made
+
+- **A number was passed on before anyone asked what it was a number of.** The seat told the owner
+  that 33 constraints were "fully covered", from one reader. A second reader found 7 of them wrong.
+  Another count would have marked 1,576 lessons as covered by a note that had been written from 560.
+- **"Offer to keep it, just in case" was put to the owner as an answer.** Asked what should become
+  of the lessons, the seat proposed to let them go and to delete nothing. The owner: "I think we
+  should either finish the processing, or delete them, not hedge". A recommendation that leaves
+  everything as it was is not one.
+- **Work was called assigned when only the sender knew of it.** The seat told the owner that an
+  agent would build a guard next. The agent had never received the message, and said so an hour
+  later, when asked to stop. An outside reader of the transcript found the same gap. What was
+  missing was the reply: a job is handed over when its holder says it back.
+- **A pull request was sent to merge with no review of its last mend.** The owner had approved the
+  merge, and the seat took that for the review. The agent landing it refused to write one in a
+  reviewer's name. The review was then run, and it passed.
+- **"In parallel" stood in the records as a plan.** Nothing said what would start the work, so
+  nothing did. A peer found it.
+
+### What worked
+
+- **Checking 60 of the most promising lessons against today's code before acting on any.** 40 were
+  already in the code or the text, 12 were general craft, 6 were no longer true, one was a small
+  ruling and one was a real loss. Old lessons age faster than they look.
+- **Asking what a list was before deciding its fate.** 420 lessons known as "picks" were taken for
+  the best. The script that made them showed that they were every lesson from two files.
+- **An agent that had not read the handover page wrote the test questions from the transcript.** It
+  also returned five promises to the owner that looked unkept.
+- **An outgoing coordinator's successor reviewed the handover before taking it.** Ten findings, all
+  taken: a lane with a new holder that the pages called free, a list of acts that left out its first
+  job, readings shown as the owner's words, and a limit that the page never stated. A fresh agent
+  answering questions from the same pages had found none of these: it was asked what the pages say,
+  and the successor what it would have to do.
+
+### Seen, one instance each
+
+- **The command guard reads a whole shell script as one command.** Writing a page that mentioned
+  separate git words was refused twice. The file-writing tool is the right instrument for such text.
+- **Reports from sub-agents overlap at a full stop.** Eight were running when the owner asked for
+  one. Asking each to finish, hand back what only it knew, and start nothing else took longer than
+  any of their jobs. A seat that expects to stop starts fewer.
+
+### Skill use
+
+The seat's own judgement. The report for this session shows `checkpoint`, `reason`,
+`concept-exploration` and `metacognition`, each asked for by the owner and loaded twice.
+
+- `checkpoint` changed the work: its promises pass is what sent an outside reader to the transcript.
+- `reason` changed the order: records are written beside the landings, and not after them.
+- The second loading of the four skills, with their text already in context, added nothing.
+- Wanted, and not there: a skill for deciding what to delete. `graduate` finds homes, and nothing
+  asks whether a thing deserves one.
+
+### What this scan cannot see
+
+It covers what the seat remembers after one compaction, and its transcript. Sub-agents' accounts
+are theirs, except where the seat read the change itself. A further pass found only these again.
+
+## 2026-12-23 — Triton holds Vastness (c5132d), Coordinator: how work is cut, and which model does it
+
+A session of one afternoon. It asked how to cut work into jobs, which are code's, and which model does
+the rest. What it found about the work itself is in the project's own records. Written by the
+Coordinator from its dialogue.
+
+### Mistakes Made
+
+- **A tool was built beside one that existed.** A landing command reached 619 lines, with two reviews
+  finding ways it could report a wrong merge as a landing, before it was compared with
+  `merge-bot merge`. The brief had named that command. The owner called the step back.
+- **What could be scored chose the question.** The owner asked five things about how work is cut. Two
+  designs in a row tested one of them, on made-up jobs, because those have an answer key. He asked why.
+  Each of his questions set beside the design, with "no" where it does not answer, takes a minute.
+- **The models being compared chose the questions.** Each checked the other's answer key, and what they
+  disputed was thrown out. Both then scored 59 or 60 of 60, and the test ended as too easy. The
+  `experiment` skill asks that a score separate good from bad on known cases; it does not ask who
+  removed cases, or how many.
+- **A brief sent a subagent to `.agent/rules/`.** A brief for a correction across the repository names
+  the folders that only a Coordinator edits.
+- **A surprising word from the owner was relayed before it was checked with him.** He had typed "not" for
+  "now"; the session he named stopped its work on the relay. The records of that hour contradicted him.
+
+### What worked
+
+- **Searching for the copies of a false statement.** One page said that tests run at commit. The same
+  statement stood in more than thirty hand-written files, and the last copy was found on the third pass.
+- **An Opus review of the local commit, then one push.** Two rounds of findings on that change cost no
+  push and no run of the checks on GitHub.
+- **A stop rule written before the run.** It ended the test at a quarter of its jobs, with no argument.
+
+### Seen, one instance each
+
+- **An agent told that its brief is all it needs still loads the project's instructions.** A definition
+  with `omitClaudeMd: true`, or a session started with `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, does not.
+- **Candidate for the `experiment` skill:** its page has no line for the owner's own questions, each
+  with whether this run answers it, and none for what was left out of the cases, and by whom.
+
+### Skill use
+
+- `skill:step-back` changed: the landing command was dropped for the command that existed.
+- `skill:experiment` changed: the first comparison was withdrawn, since its few cases could show nothing.
+- `skill:experiment` missed: the design passed its questions and still answered one of the owner's five.
+- `skill:metacognition` held: the owner asked for it five times, and the turns that followed it were the
+  ones that changed the plan.
+- `skill:free-play` changed: laying the filtered claims beside the past jobs that had landed showed one
+  shape, a sample of those that passed. Discarded as forced: rules copied from page to page as a cause
+  of the cost of loading context.
+
+### What this scan cannot see
+
+It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
+readings in the delegates' own transcripts were not swept. A further pass found only these again.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: the front-matter mode of `graph-ingest`
+
+Seen with `jsonld` 9.0.0, `yaml` 2.9.1 and `n3` 2.13.12.
+
+### Seen, one instance each
+
+- **jsonld's safe mode let several losses through in silence.** It refused an unknown key and a
+  relative address with a space in it. It raised nothing for a `null`, for an empty array outside
+  an `@list`, for a prefixed key such as `ex:foo`, or for a key named `__proto__`, and none of
+  these but `ex:foo` left a statement. An empty string where the context asked for an address
+  became the document's own address, so a plan would have served itself.
+- **The expanded form shows a lost list.** `jsonld.expand` kept an empty array as an empty
+  property, and an `@list` one as `{"@list": []}`. The loader told the two apart there, with no
+  field named in the code and no reading of the context.
+- **YAML 1.2 read some names as numbers.** `57e10234` became `Infinity`, `007` became `7`, and a
+  number of twenty digits lost its last ones. Comparing the scalar's `source` with `String(value)`
+  found all three, and also refused `4.0`. It did not find `1e-7`, which reads back as typed and
+  which `jsonld` then writes as `0`: a value is kept only if it comes through the last step, not
+  the first.
+- **A parser gives a lost comment to the next key, so look for the text and not for the value that
+  lost it.** `yaml` takes `#518` for a comment when a wrapped text goes on with it. It hung that
+  comment on the value, on the value after it, on the next key, on a list or on the document, by
+  where the line stood. A check of each value's own line missed the wrapped forms, which a second
+  review found; the mend proposed for those would have missed the left margin. Reading the lexer's
+  pieces for a `#` with text hard against it found every place in one loop, with its exact line.
+  In the 6,729 tracked Markdown files this occurred 13 times in front matter, and all 13 were text
+  cut short.
+
+### What worked
+
+- **Trying the libraries in a scratch script before saying the job back.** Three short scripts
+  found the losses above before any code was written, and most of them became rules and tests of
+  the loader.
+- **Trying each value alone once the whole had failed.** The processor stops at its first fault
+  and names no key for some. Expanding each value by itself laid the fault on the right field, and
+  named every unknown key of a file in one run. It replaced a search for the field by its text,
+  which could not choose between two fields that held the same words.
+- **Counting in the real files before choosing a rule.** Refusing every `#word` looked too strict
+  until the count showed no true comment written that way here.
+- **A mutant that no test caught had two meanings.** One showed a guard that nothing needed, and
+  the guard was removed. The other showed a test too short to fail: a wrong count of places still
+  fell on the last line. Each had to be read before it was answered.
+- **Running a reviewer's scripts on the old build and the new one, and reading the difference.**
+  It showed each change of behaviour, and that nothing else had moved.
+
+### Mistakes
+
+- **A message was made from a rule and not read as its author would read it.** Advice to use
+  quotes was given for a number with a note beside it, where quotes would have made it a text, and
+  for a tab used as an indent. Printing every message for a list of real slips showed these; the
+  tests, which asked for the name of the fault, did not.
+- **Linting one Markdown file linted them all.** `markdownlint-cli2 <file>` added the repository's
+  own globs to the file named, and read 2,282 files on a loaded computer. With `--no-globs` it
+  read the one file.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: the graph functions
+
+- **A list of what is wrong had one more hole each time; a closed table of what is right shut
+  them together.** `graph-validate` first refused the shapes that its author had seen the SHACL
+  engine pass over. A security reader then found about twenty more forms that passed in
+  silence: a shape that was not there, broken lists, `"true"` as a text, two paths. The mend
+  was not twenty more refusals. A table came to hold every term that a shape may use, with the
+  kind of its value; one walk read the shapes by it from those with a target; and whatever
+  speaks of SHACL and was not read is refused. The reader's second pass found few holes, and
+  each was a row that was too loose, such as a list with an address taken for a path. The table
+  and its walk came to about twice the lines they replaced, much of it messages that tell an
+  author what to write. Scope: one package, two readings, this day.
+- **The SHACL engine missed a fault that `sh:and` beside `sh:path` should have found**
+  (`rdf-validate-shacl` 0.7.0, a probe this day). A property shape held a path and an `sh:and`
+  whose member was a property shape. On data with one fault the engine gave no result and no
+  error. The same constraint written as `sh:node [ sh:and ( ... ) ]` gave the one result on
+  that data and none on data that kept the rule. `sh:or`, `sh:xone`, `sh:not`, `sh:node` and
+  `sh:qualifiedValueShape` in the same place were right. What found it was a probe for each
+  construct with data known to break it: a run that reports no fault looked the same as a rule
+  that never ran. Scope: this version of the engine.
+- **The query engine answered `SERVICE SILENT` with one empty row and no error** (`oxigraph`
+  0.5.14 for JavaScript, a probe this day). This build cannot make the call. Without `SILENT`
+  it threw, but only when the clause was evaluated, so a query over data that never reached it
+  passed. A caught error was therefore no guard, and `select` refuses the clause from the
+  query's text before it runs. Scope: this version and build.
+- **A generated comparison with the engine missed what its generator never wrote.** 748,800
+  queries showed no `SERVICE` that got past the reader of the text. The security reader then
+  found one: the engine accepts `PREFIXex:` with no space, the generator always wrote the
+  space, and the undeclared prefix hid the word. The later comparison varied the declarations
+  too, and used a better oracle: put a word that is no keyword where the keyword stood, and if
+  the engine no longer reads the query, it was a keyword there. Scope: one reader, this day.
+- **Breaking the code on purpose showed what the count of tests did not.** With every test
+  green, two of eleven deliberate breaks were caught by none. One had no test. Looking into
+  the other showed a real fault: a declared prefix `urn` made `<urn:value:now>` plain text. In
+  a later round the counts of failing tests were too high, because a slow test had run out of
+  time on a loaded computer; it would have made an uncaught break look caught. Printing the
+  names of the failing tests, and not their number, told the two apart. A break that makes a
+  loop endless also needs a time limit of its own, with the file put back whatever happens:
+  one such run was cut short and left the broken file in the tree until it was put back.
 
 ## 2026-12-23: Brazier turns Scorch (18bec3), coordinating the planning and delivery framework
 

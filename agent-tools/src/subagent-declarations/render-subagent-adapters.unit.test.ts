@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { CapabilityModels } from './capabilities.js';
 import { renderSubagentAdapters } from './render-subagent-adapters.js';
+import { SHELL_LINES } from './standard-adapter-body.js';
 import type { FanOutDeclaration, RoleDeclaration } from './subagent-declaration.js';
 
 /**
@@ -46,6 +47,8 @@ const CLAUDE_ALPHA = [
   '',
   'Mode: Observe, analyse and report. Do not modify code.',
   '',
+  SHELL_LINES,
+  '',
 ].join('\n');
 
 const CODEX_ALPHA = [
@@ -62,6 +65,8 @@ const CODEX_ALPHA = [
   'the template referenced above.',
   '',
   'Mode: Observe, analyse and report. Do not modify code.',
+  '',
+  SHELL_LINES,
   '"""',
   '',
 ].join('\n');
@@ -103,6 +108,8 @@ const CLAUDE_PROSE = [
   'Review and report only. Do not modify files. The calling agent executes any',
   'rewrite you recommend.',
   '',
+  SHELL_LINES,
+  '',
 ].join('\n');
 
 const CODEX_PROSE = [
@@ -117,6 +124,8 @@ const CODEX_PROSE = [
   'Read and follow `.agent/sub-agents/templates/prose.md` Then stop.',
   '',
   'Codex prose note.',
+  '',
+  SHELL_LINES,
   '"""',
   '',
 ].join('\n');
@@ -380,6 +389,18 @@ describe('renderSubagentAdapters', () => {
         'cricket-high: rendered by more than one declaration (a role and a fan-out variant, or two fan-outs); refusing to render the sub-agent adapters',
     });
   });
+
+  it.each([
+    { tools: 'Read, Bash(git log:*)', carried: true },
+    { tools: 'inherit', carried: true },
+    { tools: 'Read, Grep', carried: false },
+  ])(
+    'gives the shell lines to an agent whose Claude tools are $tools on both platforms: $carried',
+    ({ tools, carried }) => {
+      const texts = [...textsOf([{ ...ALPHA, claude: { tools } }]).values()];
+      expect(texts.map((text) => text.includes(SHELL_LINES))).toStrictEqual([carried, carried]);
+    },
+  );
 
   it('renders a role only on the platforms it names', () => {
     const claudeOnly: RoleDeclaration = { ...ALPHA, platforms: ['claude'] };

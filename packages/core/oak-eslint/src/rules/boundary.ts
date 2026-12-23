@@ -232,6 +232,7 @@ export const FOUNDATION_LIB_PACKAGES = [
   'fidelity-review',
   'graph-ingest',
   'graph-project',
+  'graph-validate',
   'logger',
   'search-contracts',
 ] as const;

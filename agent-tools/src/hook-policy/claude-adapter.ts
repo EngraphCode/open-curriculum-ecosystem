@@ -2,6 +2,7 @@ import { isAbsolute, resolve } from 'node:path';
 
 import { isJsonObject } from '../core/json.js';
 
+import { cloneHasBot } from './bot-presence.js';
 import { extractBashCommand } from './blocked-patterns.js';
 import type { PolicyRoute, PolicyRouteContext } from './dispatcher.js';
 import { evaluateBashCommand, evaluateContentChanges, type PolicyDecision } from './evaluate.js';
@@ -97,7 +98,7 @@ async function evaluateBashRoute(context: PolicyRouteContext): Promise<PolicyDec
   const command = extractBashCommand(context.hookInput);
   const patterns =
     context.bashPatterns ?? unwrapPolicySection((await context.getSnapshot()).bashPatterns);
-  return evaluateBashCommand(command, patterns);
+  return evaluateBashCommand(command, patterns, () => cloneHasBot(REPO_ROOT));
 }
 
 /**

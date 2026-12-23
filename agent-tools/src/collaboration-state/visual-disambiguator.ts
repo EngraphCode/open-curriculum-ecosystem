@@ -11,7 +11,7 @@ import { type CollaborationAgentId } from './types.js';
  * token is neither fixed-width nor hyphen-parseable. The id is likewise used
  * verbatim: stored ids are the canonical lowercase UUIDv5 string, and a block
  * parsed from external JSON may carry uppercase hex, rendered as-is. A block
- * with no `id` (legacy rows, migration output, relay blocks that omitted it)
+ * with no `id` (legacy rows, relay blocks that omitted it)
  * returns undefined: the id-less case is the derivation's honest domain, not
  * an error, so no Result type applies and the renderer shows the bare prefix.
  */

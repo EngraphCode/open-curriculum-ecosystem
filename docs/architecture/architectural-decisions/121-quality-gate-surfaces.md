@@ -2,7 +2,7 @@
 
 **Status**: Accepted
 **Date**: 2026-02-25
-**Updated**: 2026-12-17
+**Updated**: 2026-12-23
 **Related**: [ADR-013 (Husky and lint-staged)](013-husky-and-lint-staged.md), [ADR-043 (Type Generation in Build and CI)](043-codegen-in-build-and-ci.md), [ADR-111 (Secret Scanning Quality Gate)](111-secret-scanning-quality-gate.md), [ADR-147 (Browser Accessibility)](147-browser-accessibility-as-blocking-quality-gate.md), [ADR-161 (Network-Free PR Checks)](161-network-free-pr-check-ci-boundary.md), [ADR-174 (Dependency Vulnerability Scanning)](174-dependency-vulnerability-scanning-quality-gate.md), [ADR-204 (Merge-Gate Strategy)](204-merge-gate-strategy-require-up-to-date-not-merge-queue.md)
 
 ## Context
@@ -41,92 +41,89 @@ The five surfaces are:
 Each surface has a defined purpose and a specific set of checks. The
 governing principle is: **pre-push and CI run the same check set**, so a
 CI-only failure is immediately diagnostic — it indicates an environmental
-or configuration issue, never a missing check. The one exception is a
-Markdown-only pull request: CI runs only the Markdown gate set (see the CI
-bullet below), and pre-push still runs everything.
+or configuration issue, never a missing check. There are two exceptions. Some
+checks run only on GitHub (design principle 1 names them). And on a
+Markdown-only pull request CI runs only the Markdown gate set (see the CI
+bullet below), while the pre-push hook still runs everything, unless the push
+skips it by the owner's ruling on Markdown-only pushes.
 
 ### Coverage matrix
 
-| Check              | pre-commit | pre-push | CI workflow | pnpm check                    |
-| ------------------ | ---------- | -------- | ----------- | ----------------------------- |
-| secrets:scan       | --         | Yes      | Yes         | Yes                           |
-| clean              | --         | --       | --          | Yes                           |
-| sdk-codegen        | via build  | Yes      | Yes         | Yes                           |
-| build              | Yes        | Yes      | Yes         | Yes                           |
-| format-check       | Yes        | Yes      | Yes         | Yes (format-check:root)       |
-| markdownlint       | Staged     | Yes      | Yes         | Yes (markdownlint-check:root) |
-| subagents:check    | --         | Yes      | Yes         | Yes                           |
-| portability:check  | --         | Yes      | Yes         | Yes                           |
-| skills:check       | --         | Yes      | Yes         | Yes                           |
-| encoding:check     | --         | Yes      | Yes         | Yes                           |
-| knip (knip:gate)   | Yes        | Yes      | Yes         | Yes                           |
-| depcruise          | Yes        | Yes      | Yes         | Yes                           |
-| repo-validators    | Yes        | Yes      | Yes         | Yes                           |
-| type-check         | Yes        | Yes      | Yes         | Yes                           |
-| lint               | Yes        | Yes      | Yes         | Yes (lint)                    |
-| lint:shell         | Yes        | Yes      | Yes         | Yes                           |
-| test               | Yes        | Yes      | Yes         | Yes                           |
-| mutate:foundations | --         | Yes      | Yes         | Yes                           |
-| test:widget        | --         | --       | Yes         | Yes                           |
-| test:widget:ui     | --         | --       | Yes         | Yes                           |
-| test:widget:a11y   | --         | --       | Yes         | Yes                           |
-| test:e2e           | --         | Yes      | Yes         | Yes                           |
-| test:ui            | --         | Yes      | Yes         | Yes                           |
-| test:a11y          | --         | --       | Yes         | Yes                           |
-| SonarCloud         | --         | --       | PR analysis | --                            |
-| dependency-review  | --         | --       | PR advisory | --                            |
-| schema-drift       | --         | advisory | advisory    | --                            |
+| Check              | pre-commit         | pre-push | CI workflow  | pnpm check                    |
+| ------------------ | ------------------ | -------- | ------------ | ----------------------------- |
+| secrets:scan       | --                 | Yes      | Yes          | Yes                           |
+| sdk-codegen        | --                 | Yes      | Yes          | Yes                           |
+| build              | --                 | Yes      | Yes          | Yes                           |
+| format-check       | Staged files       | Yes      | Yes          | Yes (format-check:root)       |
+| markdownlint       | Staged files       | Yes      | Yes          | Yes (markdownlint-check:root) |
+| subagents:check    | --                 | Yes      | Yes          | Yes                           |
+| portability:check  | --                 | Yes      | Yes          | Yes                           |
+| skills:check       | --                 | Yes      | Yes          | Yes                           |
+| encoding:check     | --                 | Yes      | Yes          | Yes                           |
+| knip (knip:gate)   | --                 | Yes      | Yes          | Yes                           |
+| depcruise          | --                 | Yes      | Yes          | Yes                           |
+| repo-validators    | --                 | Yes      | Yes          | Yes                           |
+| docs-validators    | --                 | Yes      | Yes          | Yes                           |
+| type-check         | --                 | Yes      | Yes          | Yes                           |
+| lint               | Changed workspaces | Yes      | Yes          | Yes                           |
+| lint:shell         | --                 | Yes      | Yes          | Yes                           |
+| lint:runtime-only  | --                 | Yes      | Yes          | Yes                           |
+| test               | --                 | Yes      | Yes          | Yes                           |
+| mutate:foundations | --                 | Yes      | Yes          | Yes                           |
+| test:widget        | --                 | Yes      | Yes          | Yes                           |
+| test:widget:ui     | --                 | Yes      | Yes          | Yes                           |
+| test:widget:a11y   | --                 | Yes      | Yes          | Yes                           |
+| test:e2e           | --                 | Yes      | Yes          | Yes                           |
+| test:ui            | --                 | Yes      | Yes          | Yes                           |
+| test:a11y          | --                 | Yes      | Yes          | Yes                           |
+| review cost gate   | --                 | Yes      | --           | --                            |
+| windows-basic      | --                 | --       | Yes          | --                            |
+| SonarCloud         | --                 | --       | PR analysis  | --                            |
+| CodeQL             | --                 | --       | Own workflow | --                            |
+| dependency-review  | --                 | --       | PR advisory  | --                            |
+| Vercel deployment  | --                 | --       | PR status    | --                            |
+| preview-serves     | --                 | --       | Own workflow | --                            |
+| schema-drift       | --                 | --       | advisory     | --                            |
 
 ### Rationale for exclusions
 
-- **The schema-cache drift signal is advisory on every surface, by design.**
+- **The schema-cache drift signal is advisory, by design, and runs only in CI.**
   `ci-schema-drift-check` compares the committed OpenAPI schema cache with the
   live upstream spec and renders one verdict onto the step summary, a
   `::warning` annotation, and an informational commit status
-  (`schema-drift (advisory)`); pre-push runs it under `|| true`, and in CI the
+  (`schema-drift (advisory)`). The
   `schema-drift` / `schema-drift-status` pair never fails on its verdict, so the
   `run-quality-gates` fan-in that needs both blocks only on a broken job and no
   PR or push check depends on the upstream fetch (ADR-161's boundary holds: a
   stale cache is a signal to refresh, never a merge gate).
 
-- **Pre-commit catches what it cheaply can; it excludes only the genuinely
-  expensive or network-bound surfaces** (secret scanning and the heavier
-  `test:e2e`/`test:ui`/widget/a11y tiers). The earlier "pre-commit
-  excludes build/codegen — too slow" rule is **retired** (2026-06-05): Turbo
-  caching makes `build` sub-second when warm (measured ~0.75s for the cached
-  `build type-check lint test` step), and `type-check` requires built
-  dependencies (`^build`), so build belongs at pre-commit rather than being
-  deferred. `sdk-codegen` runs transitively as a `build` dependency for the SDK
-  packages. `knip` (~1.7s) and `depcruise` (~1.9s) are cheap and catch
-  unused-code and dependency-direction defects at the earliest gate; omitting
-  them lets those classes slip to pre-push (the failure mode observed when
-  tsx-spawned validator entry files reached `main` unregistered in
-  `knip.config.ts`, caught only by `pnpm check`).
+- **Pre-commit is light, by the owner's ruling.** The owner ruled "light commit,
+  full push" on 2026-09-12 and confirmed it on 2026-10-04 as the convention of
+  the TypeScript family's repositories; the hooks follow it from
+  2026-10-05. A commit checks the format and the Markdown of its staged files
+  and lints the workspaces changed since `HEAD`, with their dependents. Every
+  other check waits for the push: `sdk-codegen`, `build`, `type-check`, `test`,
+  `knip`, `depcruise` and the validators run there, inside `pnpm check`. So an
+  unused export, a wrong dependency direction or a type error can be committed,
+  and is refused at the push.
 - **Pre-commit excludes `mutate:foundations`.** It runs the mutation tests of
   `packages/foundations` alone, where a mutant the tests miss fails the gate. It is
   never cached and takes some seconds whatever a change touches, so the commit
   hook, which every commit waits for, does not run it. Pre-push runs it within
   `pnpm check`, and CI runs it in `unit-tests`.
-- **Pre-push and CI exclude test:widget, test:widget:ui, test:widget:a11y,
-  and test:a11y**: widget tests and browser accessibility tests are not yet
-  promoted to these surfaces. `pnpm check` covers them locally. Promotion
-  is tracked in the quality gate hardening plan (item 0d); when promoted,
-  they will be added to both pre-push and CI simultaneously to preserve
-  equality.
-- **Pre-commit markdownlint is staged-only**: the repo still requires full
-  markdownlint in pre-push, CI, and `pnpm check`, while pre-commit limits this
-  one check to staged Markdown files to keep the hook proportional.
+- **Pre-commit formatting and markdownlint are staged-only**: pre-push, CI and
+  `pnpm check` read every tracked file, while pre-commit limits these two checks
+  to the staged files to keep the hook proportional.
+- **No surface proves a clean rebuild.** `pnpm check` ran `pnpm clean` first until
+  2026-10-05, to prove that the tree builds from a clean state. That guarantee is
+  retired: `pnpm check` builds on whatever output and cache the tree holds.
 - **SonarCloud is a remote quality surface**: Sonar analysis runs outside local
   hooks and is governed by the Sonar disposition policy. It is not reproduced
   by pre-push today.
-- **`pnpm check` includes clean**: the canonical aggregate gate
-  intentionally proves clean rebuild readiness instead of relying on an
-  already-built working tree.
 
 ### Verify vs Mutate
 
-`pnpm check` is a developer workflow that produces a clean state then
-verifies it. Its formatting, Markdown, and lint stages are verify-only:
+`pnpm check` verifies the working tree and does not clean it first. Its formatting, Markdown, and lint stages are verify-only:
 `format-check:root`, `markdownlint-check:root`, and `lint`.
 
 Pre-commit, pre-push, and CI also use check/verify-only commands. They never
@@ -180,29 +177,35 @@ such a step sits outside its boundary.
 
 1. **Pre-push === CI is the target invariant** — pre-push and CI should run the same check set wherever the check is locally reproducible. A
    CI-only failure indicates an environmental or configuration issue,
-   not a missing check. Current exceptions are SonarCloud and the
-   dependency-review gate — both CI-only networked external analyses that
-   cannot run locally (dependency-review needs the PR base/head diff and
-   GitHub's dependency-graph API) — and must stay visible in this ADR until
-   reconciled.
+   not a missing check, unless it is one of the checks that run only on
+   GitHub, which must stay visible in this ADR:
+   - `windows-basic`, which builds and unit-tests agent-tools on a Windows
+     runner;
+   - SonarCloud's analysis;
+   - CodeQL's code scanning (`.github/workflows/codeql.yml`);
+   - `dependency-review`, which needs the PR base/head diff and GitHub's
+     dependency-graph API;
+   - Vercel's deployment status, which its Git integration reports once the
+     preview has built and deployed;
+   - `preview-serves`, which probes a preview deployment once it is up
+     (`.github/workflows/preview-serves.yml`);
+   - the advisory `schema-drift` report.
+
    (`lint:shell` was a former exception; it is now at pre-push === CI parity —
    `.husky/pre-push` and `.github/workflows/ci.yml` both run it — and is no
    longer an open exception.)
-2. **Pre-commit is fast and catches what it cheaply can** — format, markdown,
-   repo-validators, shell-lint, knip (via `knip:gate`), depcruise, build, type-check, lint, and
-   unit tests. Turbo caching, not the surface tier, bounds the cost: build is
-   sub-second when warm and is required for type-check (`^build`). The
-   speed budget (< 60s warm) is the constraint; within it, the goal is maximal
-   defect-catch at the earliest gate.
-3. **Pre-push is comprehensive** — secret scan, full build chain, all
-   non-widget test suites, sub-agent and portability validation.
-4. **`pnpm check` is exhaustive** — the only surface that runs every
-   check including clean rebuild, widget tests, and a11y tests.
-5. **No CI-only checks except the networked external analyses named in
-   principle #1** — every other CI check is reproducible locally via pre-push,
-   so a developer who passes pre-push knows CI will pass (assuming equivalent
-   environment). The sole exceptions are SonarCloud and the dependency-review
-   gate, which cannot run locally (see principle #1).
+
+2. **Pre-commit is light** — the format and Markdown of the staged files, and
+   the lint of the workspaces changed since `HEAD`. It runs no code generation,
+   build, type-check, test, knip, depcruise or repository validator (the
+   owner's ruling, §Rationale for exclusions).
+3. **Pre-push is comprehensive** — secret scan of the pushed commits, the
+   review cost gate, then the whole of `pnpm check`.
+4. **`pnpm check` is the full aggregate** — every blocking check that runs
+   locally on the tree, widget and a11y tests included. It does not clean first.
+5. **No GitHub-only checks except those principle #1 names** — every other CI
+   check is reproducible locally via pre-push, so a developer who passes
+   pre-push knows those will pass (assuming equivalent environment).
 6. **Check surfaces verify; explicit fix surfaces may mutate** — see
    §Verify vs Mutate above.
 
@@ -260,8 +263,9 @@ and the existing splits stay.
 
 - Clear documentation of what runs where eliminates "CI" ambiguity.
 - The coverage matrix makes gaps visible and auditable.
-- Pre-push === CI means a CI failure is always a diagnostic signal
-  (environment/config), never "you didn't run that check."
+- Pre-push === CI means a CI failure is a diagnostic signal
+  (environment/config), never "you didn't run that check", outside the
+  checks that run only on GitHub (design principle 1).
 - The verify-vs-mutate distinction is explicit and intentional.
 
 ### Negative
@@ -269,23 +273,14 @@ and the existing splits stay.
 - Pre-push is slower than it was when it ran a subset of CI. Mitigation:
   Turbo caching makes repeated runs fast, and pushes are less frequent
   than commits.
-- test:widget, test:a11y, and widget browser tests remain pnpm-check-only
-  until promoted. Mitigation: promotion is planned and will add them to
-  both surfaces simultaneously.
 
 ## Implementation
 
-- Pre-commit runs: `repo-check prettier-staged`, `repo-check
-markdownlint-staged`, `repo-validators:check`, `lint:shell`, Turbo
-  (`build type-check lint test`), then `depcruise` and `knip:gate` — both
-  resolve package exports through built `dist` files, so they run after
-  the build (matching CI's restore-build-outputs-first order).
-- Pre-push runs: `secrets:scan`, `format-check:root`,
-  `markdownlint-check:root`, `subagents:check`, `portability:check`,
-  `skills:check`, `repo-validators:check`, `lint:shell`, Turbo (`sdk-codegen build
-type-check lint test test:e2e test:ui`), then `depcruise`,
-  `knip:gate` (after the build, for the same dist-resolution reason as
-  pre-commit), and `encoding:check`.
+- Pre-commit runs: the default-branch guard, then `repo-check prettier-staged`,
+  `repo-check markdownlint-staged` and `repo-check lint-changed` (Turbo `lint`
+  over the workspaces changed since `HEAD` and their dependents).
+- Pre-push runs, on a push that sends commits: the secret scan of those commits,
+  the review cost gate, then `pnpm check` under a host gate slot.
 - CI runs as parallel jobs gated by a `run-quality-gates` fan-in (the single
   required status check; it fails unless every job succeeded — failed, cancelled,
   and skipped results all block — so each job blocks merge without a ruleset
@@ -314,9 +309,11 @@ type-check lint test test:e2e test:ui`), then `depcruise`,
   and `unit-tests`, `knip-depcruise`, `browser-tests` and `schema-drift-status`
   skip with them. The fan-in accepts each of those skips by the job's name and
   only under that verdict. Pushes to `main`, and any pull request with one path
-  that is not Markdown, run every gate. Pre-push runs the whole set on every
-  push, a Markdown-only one included.
-- `pnpm check` runs the broadest verify-only set after a clean rebuild.
+  that is not Markdown, run every gate. The pre-push hook runs the whole set on
+  every push it runs on. By the owner's ruling of 2026-12-23, a push of Markdown
+  alone may skip it, with the secret scan and the review cost gate run by hand
+  first (the `pr-lifecycle` skill, "A Markdown-only push").
+- `pnpm check` runs the full verify-only set; it does not clean first.
 - `pnpm check:docs` runs root Prettier and Markdownlint checks plus the
   documentation-specific reference-direction, machine-local-path, internal-link,
   patterns-index, and ratified-list validators. It runs no builds, product tests,
@@ -357,3 +354,5 @@ type-check lint test test:e2e test:ui`), then `depcruise`,
 | 2026-12-16 | Added `mutate:foundations` to `pnpm check` and to the CI `unit-tests` job: the mutation tests of `packages/foundations`, with its threshold at 100. The mutation tests of every other workspace stay on demand and gate nothing.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 2026-12-17 | A Markdown-only pull request (every changed path a `.md` file, at any depth) runs only the Markdown gates in CI: `secret-scan`, `install`, `static-checks` and `change-scope`. `build`, `schema-drift` and `windows-basic` need `change-scope` and skip under its verdict, and the jobs that need them skip with them; `run-quality-gates` accepts each skip by job name only under that verdict. `static-checks` gains the agent-tools unit tests, which read the repository's Markdown. Corrected the record of the `schema-drift` pair: both are in the fan-in's needs and advisory because their verdict never fails them. Pushes to `main` and pre-push run every gate.                                                                                                                                                                                                                                                                                                                            |
 | 2026-12-21 | Added §Trust model for `pull_request` workflows: a collaborator with push rights already holds every permission a `pull_request` workflow can declare, so a compute and publish job split is not a security boundary against a same-repository collaborator. First recorded from a review finding of 2026-09-06.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| 2026-12-23 | Corrected the whole record, which had not followed the light-commit, full-push change of 2026-10-05 (the owner's rulings of 2026-09-12 and 2026-10-04). Pre-commit runs only the staged format and Markdown checks and the lint of changed workspaces: `sdk-codegen`, `build`, `type-check`, `test`, `knip`, `depcruise`, `repo-validators` and `lint:shell` do not run there, and the 2026-06-05 case for running a build, knip and depcruise at commit is retired. Pre-push runs the whole of `pnpm check`, so the widget and a11y tests run there too, and it no longer runs the schema-drift advisory. `pnpm check` runs no `clean`, so the clean-rebuild guarantee is retired. Added the rows `docs-validators`, `lint:runtime-only`, review cost gate, `windows-basic`, CodeQL, Vercel deployment and `preview-serves`, and named every check that runs only on GitHub in design principle 1. This entry corrects the record; it changes no gate.                                                 |
+| 2026-12-23 | A push whose every file is Markdown may skip the pre-push hook, by the owner's ruling of that day, with the secret scan and the review cost gate run by hand before it. The CI gate set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |

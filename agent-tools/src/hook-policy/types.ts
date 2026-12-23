@@ -157,6 +157,12 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   // default mode, so an entry carrying it is still enforced before a rebuild;
   // an `argv` entry such a build cannot parse would match nothing there.
   'invocation',
+  // A command that would print an env file's contents. The pattern is its plain
+  // spelling, which a build that predates the kind matches in the default mode.
+  'env-file-print',
+  // A `gh` write with no token of its own. The pattern is a label: a build that
+  // predates the kind finds it in no command.
+  'gh-owner-write',
 ] as const;
 
 /**

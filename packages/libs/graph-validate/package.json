@@ -1,0 +1,70 @@
+{
+  "name": "@oaknational/graph-validate",
+  "version": "0.0.0-development",
+  "private": true,
+  "description": "Graph validation with SHACL and queries with SPARQL, over RDF datasets",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist/**/*",
+    "src/**/*",
+    "!**/*.test.ts",
+    "!**/*.integration.test.ts"
+  ],
+  "scripts": {
+    "build": "tsup && tsc --emitDeclarationOnly --project tsconfig.build.json",
+    "clean": "rm -rf dist .turbo",
+    "lint": "eslint .",
+    "lint:fix": "eslint --fix .",
+    "type-check": "tsc -p tsconfig.lint.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "node smoke-tests/published-subpaths.smoke.ts",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@oaknational/graph-core": "workspace:*",
+    "@oaknational/result": "workspace:*",
+    "n3": "^2.2.0",
+    "oxigraph": "^0.5.14",
+    "rdf-validate-shacl": "^0.7.0"
+  },
+  "devDependencies": {
+    "@oaknational/eslint-plugin-standards": "workspace:*",
+    "@oaknational/workspace-config": "workspace:*",
+    "@types/n3": "^1.26.1",
+    "@types/node": "^24.13.3",
+    "eslint": "^10.8.1",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oaknational/oak-open-curriculum-ecosystem.git",
+    "directory": "packages/libs/graph-validate"
+  },
+  "bugs": {
+    "url": "https://github.com/oaknational/oak-open-curriculum-ecosystem/issues"
+  },
+  "homepage": "https://github.com/oaknational/oak-open-curriculum-ecosystem/tree/main/packages/libs/graph-validate#readme",
+  "keywords": [
+    "rdf",
+    "graph",
+    "shacl",
+    "sparql",
+    "validation"
+  ],
+  "author": {
+    "name": "Oak National Academy",
+    "email": "help@thenational.academy",
+    "url": "https://www.thenational.academy"
+  },
+  "license": "MIT"
+}

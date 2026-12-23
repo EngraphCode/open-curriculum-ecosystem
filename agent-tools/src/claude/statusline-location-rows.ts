@@ -36,7 +36,7 @@ export interface LocationParts {
 
 const DIRTY_MARK = '*';
 /** Label prefixing the primary checkout's branch when the session is in a worktree. */
-const COORDINATION_LABEL = 'coord:';
+const PRIMARY_LABEL = 'primary:';
 
 /**
  * Build the git-location rows from the resolved parts.
@@ -45,9 +45,9 @@ const COORDINATION_LABEL = 'coord:';
  * checkout: its name on one row, its branch on the next (or just the name outside
  * a repository). With a coordination branch resolved the session sits in a linked
  * worktree, so three rows: the shared primary checkout's name, then its branch
- * prefixed `coord:`, then this worktree's name and branch together. The branch the
+ * prefixed `primary:`, then this worktree's name and branch together. The branch the
  * session is ON (the lone primary branch, or the worktree branch) is bold blue
- * (where you are); the primary-as-context coord branch is non-bold (where you are
+ * (where you are); the primary-as-context branch is non-bold (where you are
  * not). The coordination branch resolves to a value exactly when linked worktrees
  * exist AND it diverges from the working branch — which, because git forbids the
  * same branch in two worktrees, distinguishes "in a worktree" from "in the
@@ -62,7 +62,7 @@ export function buildLocationRows(parts: LocationParts): readonly string[] {
   }
   return compactRows([
     parts.coordinationPlace === undefined ? undefined : placeName(parts.coordinationPlace),
-    `${DIM}${COORDINATION_LABEL}${RESET} ${formatContextBranch(parts.coordinationBranch)}`,
+    `${DIM}${PRIMARY_LABEL}${RESET} ${formatContextBranch(parts.coordinationBranch)}`,
     withEffort(worktreeRow(parts), parts.effortLevel),
   ]);
 }

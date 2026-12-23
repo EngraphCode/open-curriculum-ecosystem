@@ -4,7 +4,9 @@ Read this before you write or run a shell command. The other parts: [writing the
 
 An item marked "once" rests on one source: weigh it as an observation.
 
-- Never read a command's exit code through a pipe: a pipeline reports its last stage, so a failed commit, push, gate or guard reads as success, and later steps run on a false green. Redirect first and filter after, with the code bound to the command itself: `rc=0; cmd > tmp/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; cat tmp/out` (`.agent/rules/exit-codes-in-band-never-piped.md`). Shape the command this way when you compose it; vigilance alone has not stopped this recurring.
+The agent adapters carry a short form of these lines, rendered from `SHELL_LINES` in `agent-tools/src/subagent-declarations/standard-adapter-body.ts`, so a change to one is made to both.
+
+- Never read a command's exit code through a pipe: a pipeline reports its last stage, so a failed commit, push, gate or guard reads as success, and later steps run on a false green. Redirect first and filter after, with the code bound to the command itself: `rc=0; cmd > tmp/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; cat tmp/out; (exit $rc)` (`.agent/rules/exit-codes-in-band-never-piped.md`). Shape the command this way when you compose it; vigilance alone has not stopped this recurring.
 - After a command that commits, pushes, sends or changes state, read its own success line and then the state itself, such as whether HEAD moved or the remote ref holds the commit. Re-read that state before any retry. A close command failed for lack of a required flag, its error was lost in a filter, and two claims stayed open for about forty minutes.
 - Run a state-changing command bare first, and parse its output in a second step. Piped into a parser with stderr suppressed, a failed write looks like a clean no-op. (once, 2026-06)
 - Do not pipe command output through `tail` or `head` (the owner's ruling, 2026-09-03). Capture it whole to a file and print it whole: any cut can remove the line that decides the verdict. Where a search would print too much, narrow its pattern or its paths, not its output.

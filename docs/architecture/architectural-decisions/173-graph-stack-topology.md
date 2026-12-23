@@ -22,7 +22,8 @@ the graph stack; integration of new foundations preserves those contracts.
 **Date**: 2026-05-07; amended 2026-05-10; amended 2026-05-11; amended 2026-05-21;
 amended 2026-06-01; amended 2026-07-05 (§The estate is plural by design —
 owner-corrected doctrine, 2026-06-22: graphs are a method, not one artefact);
-amended 2026-09-08 (implementation origin — ADR-230)
+amended 2026-09-08 (implementation origin — ADR-230); amended 2026-12-23
+(SPARQL engine — `graph-validate`)
 
 **2026-05-11 amendment summary** (Flamebright Burning Lava session,
 reviewer absorption against architecture-expert-betty,
@@ -199,7 +200,10 @@ once. Increment sequencing is owned by the implementing plan.
    `RelationshipRecord` discipline. **Activates in Inc.2 (second-wave
    substrate); the adapter seam ships from Inc.1 inside `graph-core`.**
 4. `packages/libs/graph-validate/` — JSON Schema (raw shape) + SHACL
-   (graph meaning). **Activates in Inc.2 (second-wave substrate); the
+   (graph meaning), and SPARQL queries over the same graph. SHACL Core runs on
+   `rdf-validate-shacl`, which does not implement SHACL-SPARQL; a constraint
+   that needs SPARQL is a query that returns the offenders, run on `oxigraph`
+   (2026-12-23 amendment). **Activates in Inc.2 (second-wave substrate); the
    adapter seam ships from Inc.1 inside `graph-core`.**
 5. `packages/libs/graph-project/` — property-graph projection, adjacency,
    neighbours/match/traverse primitives, visualisation/export hooks.
@@ -373,9 +377,21 @@ that work separately.
 
 **Negative / cost accepted**:
 
-- Three external dependencies are adopted (`jsonld.js`, `rdf-canonize`,
-  `rdf-validate-shacl`); each is behind a versioned adapter so it is
-  replaceable, but the dependency surface grows.
+- Six external dependencies are adopted (`jsonld.js`, `rdf-canonize`, `n3`,
+  `yaml`, `rdf-validate-shacl`, `oxigraph`), so the dependency surface grows.
+  `graph-core` puts `jsonld.js` expansion, compaction and framing behind a
+  versioned adapter, and `rdf-canonize` behind one module that pins RDFC-1.0, so
+  that each is replaceable there. `graph-ingest` uses `n3`, `yaml` and
+  `jsonld.js`'s conversion to RDF directly, and the last two are for
+  `graph-validate` alone. `oxigraph` is a SPARQL engine compiled to WebAssembly,
+  with no dependencies of its own. The alternative was one engine for both,
+  `shacl-engine`, whose SPARQL support
+  runs on Comunica. Measured on 2026-12-23 by package name, that would bring 347
+  packages new to the lockfile, with 14 high-severity audit findings, against 17
+  and none for `rdf-validate-shacl` with `oxigraph`, themselves counted. (Those 17
+  are 18 lockfile entries: `rdf-canonize` 3.4.0 is a second version of a package
+  already there.) The price is that a constraint written as a query is not seen by
+  other SHACL processors.
 - The deferred `graph-future` workspace is a deliberate gap — adapter seams
   exist from day one, but consumers requiring RDF 1.2 / JSON-LD 1.2 wire
   formats will need to author the workspace before those adapters can ship.
@@ -403,7 +419,7 @@ sweep.**
 | 4   | **SPARQL 1.2 reaches W3C Recommendation**                                     | SPARQL 1.2 Query Language WD → REC                                                                                                                                               | `graph-future` activates                                                                                              | Author SPARQL 1.2 export/query adapter behind versioned interface                                                                                                                                                                                                                                                                 |
 | 5   | **RDF 1.2 itself reaches W3C Recommendation**                                 | RDF 1.2 Concepts / Semantics CR → REC. **Cross-reference tripwire #2**: REC may land before RDF/JS WG publishes the data-model extension; #5 review must explicitly re-check #2. | Documentation and package metadata; revisit `graph-core` `TripleTerm` shape against finalised RDF 1.2 abstract syntax | Update declared spec version; pre-Recommendation risk window closes; if RDF/JS WG has not yet acted, retain bespoke `TripleTerm` and continue watching #2                                                                                                                                                                         |
 | 6   | **Triple-term ingestion contract test fails**                                 | Continuous contract test in `graph-ingest` asserts triple-term inputs round-trip preserving annotations; test failure is the trigger                                             | `graph-ingest`, `graph-validate`, `graph-enhance`                                                                     | Diagnose ingestion regression; verify SHACL shape constraints; verify provenance for triple-term derivations. Reformulated 2026-05-11 from deferred-tripwire to continuous-contract-test per assumptions-expert review.                                                                                                           |
-| 7   | **Adapter implementation diverges from targeted spec**                        | Contract test failure on `jsonld.js`, `rdf-canonize`, `rdf-validate-shacl`, or any future adapter; includes RDF Dataset Canonicalization 1.0 → 2.0                               | The diverging adapter only                                                                                            | Pin to last-known-good version, file upstream issue, evaluate alternatives; intervention point is always the version/profile discriminator                                                                                                                                                                                        |
+| 7   | **Adapter implementation diverges from targeted spec**                        | Contract test failure on `jsonld.js`, `rdf-canonize`, `rdf-validate-shacl`, `oxigraph`, or any future adapter; includes RDF Dataset Canonicalization 1.0 → 2.0                   | The diverging adapter only                                                                                            | Pin to last-known-good version, file upstream issue, evaluate alternatives; intervention point is always the version/profile discriminator                                                                                                                                                                                        |
 | 8   | **`oaknational/oak-curriculum-ontology` upstream introduces breaking change** | Upstream commit between pinned revisions renames a predicate, deprecates an IRI, or restructures the source-file globs `graph-corpus-sdk` relies on                              | `graph-corpus-sdk` Threads adapter; `graph-core/vocab` registry; pinned-import manifest                               | Re-pin revision; map the breaking change inside the adapter (or refuse migration with a named plan); surface in the import manifest; assess downstream cross-corpus joins. Added 2026-05-11 per assumptions-expert review — higher-probability near-term risk than spec REC tripwires given ontology IRIs are canonical identity. |
 
 **Tripwire discipline (proposed for ratification)**:

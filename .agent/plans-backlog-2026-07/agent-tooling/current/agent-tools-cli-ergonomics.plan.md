@@ -2,7 +2,8 @@
 plan_id: agent-tools-cli-ergonomics
 collection: agent-tooling
 lane: current
-status: READY FOR EXECUTION (Phase 0 first; implementation scope ratified at the Phase-0 gate)
+status: superseded
+superseded_by: agent-tools-that-cost-no-wrong-turns
 created: 2026-06-16
 owner_thread: agentic-engineering-enhancements
 problem_origin: >-
@@ -49,6 +50,12 @@ todos:
 ---
 
 # Agent-Tools CLI Ergonomics
+
+> **Superseded 2026-12-23** by the strategic node
+> [`agent-tools-that-cost-no-wrong-turns`](../../../plans/strategic/agent-tools-that-cost-no-wrong-turns.plan.md),
+> on the owner's decision. None of the steps below was started, and none is to be, except F-135, which the node
+> carries. The convention it asked for is
+> [the shared rules for agent tools](../../../../docs/engineering/agent-tools-rules.md).
 
 ## End Goal
 

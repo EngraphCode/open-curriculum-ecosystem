@@ -89,8 +89,8 @@ it — by a merge when the parent landed by merge commit, by a re-cut with the c
 commits cherry-picked across when it landed by squash (its commits are not ancestors then).
 The explicit `origin/<base>` is load-bearing. `EnterWorktree`'s fresh mode documents
 branching from the remote's default branch but, with `worktree.baseRef` set to `"head"`
-in any settings layer, bases the branch on the **principal's checked-out HEAD** — a
-coordination-branch tip on this estate — so the lane PR ships coordination commits
+in any settings layer, bases the branch on the **principal's checked-out HEAD**,
+whatever branch that is, so the lane PR can ship another branch's commits
 riding under the story. That cost a close-and-recreate cycle once already
 (PR #673 → #674).
 

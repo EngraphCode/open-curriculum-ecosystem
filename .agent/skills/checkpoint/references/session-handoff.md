@@ -258,9 +258,11 @@ shared worktree changes hands,
    as its own `chore(continuity)` commit
    (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`));
    the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
-   stands unchanged. The home of
-   every checkpoint and continuity record is the primary checkout's day-stamped
-   coordination branch, by pathspec, riding its fold; no seat mints a private
+   stands unchanged. A
+   checkpoint or continuity record goes, by pathspec, on the branch of the work
+   it belongs to (owner, 2026-12-13, verbatim: "records can be recorded in any
+   OCE branch"), or else on the day-stamped coordination branch, in its worktree,
+   and rides that branch's pull request; no seat mints a private
    records branch (owner, 2026-09-15, verbatim: "the whole point of
    coordination branches is to have a common home for things like wraps").
    Cadence, reconciled with the ruling above: commit records at each state
@@ -664,7 +666,9 @@ shared worktree changes hands,
      items; update them*.
 
    **7b. Update thread-record identity rows AND the repo-continuity
-   identity summary.** Two edits, both required:
+   identity summary.** Two edits, both required for each thread the
+   session's work is on, and made on the branch of that work. A session
+   whose work has no thread writes no row: its claim carries its identity.
 
    1. **Thread next-session record** — for every thread this
       session touched
@@ -687,10 +691,10 @@ shared worktree changes hands,
       table during routine handoff. The summary must reflect the thread record
       or the audit in `graduate` step 7c will flag a mismatch.
 
-   This is the session-close counterpart to the session-open
-   registration step in
+   This is the session-close counterpart to the registration that goes with
+   the session's first records commit, in
    `threads/README.md § Starting a session on a thread` (`.agent/memory/operational/threads/README.md` §starting-a-session-on-a-thread)
-   — together with the session-open rule at
+   — together with the rule at
    `.agent/rules/register-identity-on-thread-join.md` (`.agent/rules/register-identity-on-thread-join.md`)
    they form the Family-A Class-A.2 rule layer per PDR-029.
 
@@ -716,8 +720,7 @@ shared worktree changes hands,
       counter per the
       `passive-guidance-loses-to-artefact-gravity`
       pattern).
-   2. For each thread the session touched (by edit, read-and-
-      reference, or commit), open its next-session record at the
+   2. For each thread the session's work is on, open its next-session record at the
       `Next-session record` path listed in the Active threads row
       (canonical `threads/<slug>.next-session.md`).
    3. Confirm the `Participating agent identities` row matching
@@ -812,30 +815,32 @@ shared worktree changes hands,
 11. **Verify the cleanliness gate — from the commit, never a separate run.**
     A sole-contributor session or team handoff-owner closeout cannot be
     marked complete while the gate is red or carries warnings. The local
-    gate evidence is the landed commit's own pre-commit run: the hook runs
-    Prettier and markdownlint on the staged files, the repo validators, the
-    shell lint, and the whole-tree build, type-check, lint and unit tests
-    (`.turbo/last-gate.log`). That is OCE's hook. The wider suites that `pnpm check` also
-    aggregates (widget, e2e, ui and a11y) run on the pull request's checks,
-    which the front door verdicts before any merge. Owner ruling,
+    gate evidence is the hooks' own runs. In OCE the commit hook runs
+    Prettier and markdownlint on the staged files and lints the changed
+    workspaces, and the push hook runs the whole of `pnpm check`: a commit
+    not yet pushed has only the light gate behind it. The pull request's
+    checks run on GitHub, and the front door verdicts them before any merge. Owner ruling,
     2026-09-14, verbatim: "the commit triggers the gates, there is no point
     and a fair amount of cost running the gates separately as well, never,
     ever do that." So a closing seat never runs `pnpm check` (or any
-    whole-repo gate) after or beside a commit: read the commit's gate log
-    and the commit's landing, note that the pull request's checks carry the
+    whole-repo gate) after or beside a commit or a push: read the hooks' output
+    and the landing of the commit and the push, note that the pull request's checks carry the
     rest, and record that. Pending pull-request checks are named in the
     handover with their owner, and a red one blocks the close: a handoff
     never reads green over a suite that has not finished. A session that
     landed no commit has nothing to gate.
-    The outcome routes one of three ways:
+    The outcome routes one of these ways:
 
     - **Green** — handoff may complete. Record the green run in the landed
       outcome or as a no-landing-session closeout artefact.
-    - **Pending on the pull request** — the landed commit's local gate is
+    - **Pending on the pull request** — the local gate of the landed commit and its push is
       green, and pull-request checks are still running. The handoff may
       complete, naming each pending check and its owner, and records the
       outcome as pending, never green. The owner reads the checks when they
       finish and routes a red one to its lane.
+    - **Landed but not pushed** — not Green: the full gate has not run on the
+      commit. Push it before the close, or name it in the handover as
+      ungated.
     - **Red on this session's work** — fix before declaring complete. The
       `local-broken-code-never-leaves` (`.agent/rules/local-broken-code-never-leaves.md`)
       rule applies; the
@@ -852,8 +857,9 @@ shared worktree changes hands,
     § `pnpm check` - Canonical full gate): session-handoff is not complete
     in the individual-contributor or handoff-owner sense unless the full
     gate completes with no errors or warnings. Since the owner's ruling of
-    2026-09-14, that evidence is the landed commit's own hook run, never a
-    separate `pnpm check`. The suites the hook does not run are the pull
+    2026-09-14, that evidence is the hooks' own runs, the push hook's
+    `pnpm check` for the full gate, never a separate `pnpm check`. The checks
+    the hooks do not run are the pull
     request's checks: one still running at the close does not hold it, and
     is named with its owner under the Pending outcome above; one already red
     blocks it. This step makes the standing direction structurally enforced

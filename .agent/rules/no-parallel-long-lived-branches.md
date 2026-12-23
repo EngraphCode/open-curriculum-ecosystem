@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Main is the sole integration point; branches are short-lived, single-ticket, and die at merge. One sanctioned rolling coordination branch only, kept current by re-merging main.
+description: Main is the sole integration point; branches are short-lived, single-ticket, and die at merge. At most one sanctioned rolling coordination branch, kept current by re-merging main.
 ---
 
 # No Parallel Long-Lived Branches
@@ -34,7 +34,7 @@ day or any second coordination-shaped branch.
   or a re-cut when the parent lands, and it lives no longer than the parent's
   landing plus its own — a short-lived single-story branch whose start point
   happens to be a sibling's tip, never a chain.
-- **Exactly ONE sanctioned rolling branch exists**: the current coordination
+- **At most ONE sanctioned rolling branch exists**: the current coordination
   branch (`coordination/<name>`), which carries the live coordination-surface
   estate (session records, continuity documents, reports) to `main` through
   normal PRs. It is kept CURRENT, not divergent: after every `main` update it
@@ -45,16 +45,6 @@ day or any second coordination-shaped branch.
   coordinates AROUND the one sanctioned rolling branch — scope claims,
   reconciliation, comms sweeps; it does not license additional long-lived
   branches, and any reading of it that would is superseded by this rule.
-- **Estate roll-up PRs are cut as short-lived branches from the coordination
-  tip, never opened from the rolling branch itself.** A PR whose head is the
-  living coordination branch re-triggers a fresh bot review round on every
-  later push to that branch — including pushes after the PR merges — and the
-  merged PR becomes a review treadmill (worked instance 2026-07-17: a
-  rolling-head roll-up accumulated 109 review threads; the cut-branch
-  equivalent the same day closed at 5). Cut a branch at the tip, PR it, and
-  delete it at merge under the `worktree-hygiene` branch-deletion contract
-  (owner-authorised, content-verified — merge itself is the content proof
-  for a cut branch whose tip the merge commit carries).
 - **Whole-repo judgements bind only on `main`.** Unused-code verdicts, Sonar
   cures, knip entries, dead-file deletions, and consolidations made from a
   branch's view are void for any file whose consumers may live elsewhere —

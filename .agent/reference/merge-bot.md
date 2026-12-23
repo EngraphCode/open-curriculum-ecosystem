@@ -1,37 +1,47 @@
 # The merge bot — who needs one, and how to set one up
 
 This repo's merges are protected by a ruleset (required checks, review-thread
-resolution). Whether those protections physically bind you depends on your
-credential:
+resolution). The rest of the ruleset differs by repository. This command lists
+the rules in force on the default branch; it does not show who may bypass them:
+
+```bash
+gh api repos/<owner>/<repo>/rules/branches/main
+```
+
+Three things can stop a merge: a rule that GitHub enforces, a check that the
+`merge-bot` command makes for itself, and a ban that the Practice sets (such as
+the ban on `--admin`). Whether GitHub's rules physically bind you depends on
+your credential:
 
 - **Most contributors are not bypass-capable.** Your plain `gh pr merge` and
-  the GitHub UI merge button are already blocked by red checks and open
-  threads. **You do not need a merge bot.** Merge normally; arming auto-merge
+  the GitHub UI merge button are already blocked by red required checks and
+  open threads. **You do not need a merge bot.** Merge normally; arming auto-merge
   at a settled review (`gh pr merge <n> --auto --merge`) is always allowed
   and recommended.
-- **Bypass-capable credentials (org admins, and any actor on the ruleset's
-  bypass list) silently skip required checks on DIRECT merges** — no flag,
+- **Bypass-capable credentials (any actor on the ruleset's bypass list, which
+  can include admins) silently skip required checks on DIRECT merges** — no flag,
   no warning (a plain merge once landed behind a red Sonar gate this way).
-  For these credentials the standing rules are: `--admin` is always banned;
+  For these credentials the Practice's standing rules are: `--admin` is always banned;
   direct `--merge` is banned; land work by **arming auto-merge at a settled
   review** (the arm path never exercises bypass), or by **merging as the
-  merge bot**, which every protection except the code-owner review gate
-  physically binds (next section).
+  merge bot**, which every rule GitHub enforces physically binds, except a
+  code-owner review gate held in a separate ruleset that lists the bot as a
+  bypass actor (next section).
 
 ## How the bot works
 
 A GitHub App (this clone's is named in its per-checkout `.github/merge-bot.json`,
 created from [`.github/merge-bot.json.example`](../../.github/merge-bot.json.example))
-is installed on the repository and is **deliberately absent from the
-protections ruleset's bypass list** ("Protect default branch": required
-checks, threads, code scanning, code quality, Copilot review) — GitHub
-itself stops its token at any unmet requirement there. Its ONE bypass,
-verified against the rulesets API 2026-07-31, is the separate
-**"Code-owner review gate" ruleset (bot-exempt by owner ruling
-2026-07-21)**: an approving review is not required for a bot merge, while
-everything else still binds. (Trued 2026-07-31 — this doc previously
-claimed the bot had no bypass at all, which contradicted the live ruleset
-split and the standing no-approving-review practice.)
+is installed on the repository and is **deliberately absent from the bypass
+list of the ruleset that holds the required checks** — GitHub itself stops its
+token at any unmet requirement there: the required checks, the review threads
+and, where the ruleset has them, code scanning, code quality and the rule that
+a branch is up to date with the default branch. Where a **separate ruleset
+holds a code-owner review gate** and lists the bot as a bypass actor, that is
+the bot's ONE bypass: an approving review is not required for a bot merge, while
+every other rule GitHub enforces still binds. (The owner ruled so on 2026-07-21
+for a repository with that gate, and it was verified there against the rulesets
+API on 2026-07-31.)
 
 **The sanctioned bot-merge path is the front-door command** (MCP-508):
 
@@ -44,7 +54,10 @@ settlement verdict, and merges on SETTLE-READY — merge-commit method
 always, the VERDICTED tip's sha pinned in the call (a moved tip answers
 409), refusing by verdict name on everything else with exit 3. The one
 other merge is of a pull request nobody has reviewed, on the seat's stated
-reason (below). The command
+reason (below). What the command asks for itself is the same in every
+repository, whatever GitHub's ruleset there requires: every reported check green, required
+or not; every review thread resolved; no requested review unfinished; no
+change request standing; and one review, or a stated reason for none. The command
 takes no reviewer list. It reads the reviews from the pull request, the
 local reviews the bot posted among them:
 
@@ -63,12 +76,13 @@ local reviews the bot posted among them:
   deleted account's also ends with its dismissal. Only a person who owns,
   belongs to or collaborates on the repository, a bot or a deleted account
   holds the merge so.
-- **One review of any commit of the pull request exists.** A reviewer who
-  reviewed an earlier commit owes nothing on a later tip until a round is
-  asked of them. A skip notice, a vendor's failed-run body and an
-  empty-bodied review (the API creates one per thread reply) are not
-  reviews. With no review the verdict is `SILENT-WAIT-NO-REVIEWER` and the
-  command refuses.
+- **One review of any commit of the pull request exists, or the seat states
+  its reason for none.** A reviewer who reviewed an earlier commit owes
+  nothing on a later tip until a round is asked of them. A skip notice, a
+  vendor's failed-run body and an empty-bodied review (the API creates one per
+  thread reply) are not reviews. With no review the verdict is
+  `SILENT-WAIT-NO-REVIEWER` and the command refuses, unless it is given that
+  reason (below).
 - **A local review is a review.** A reviewer run off GitHub (a sub-agent
   reviewer in the seat's own session) leaves its report with
   `merge-bot pull-request local-review --pr <n> --reviewer <name> --file <report>`,
@@ -142,18 +156,20 @@ local reviews the bot posted among them:
   to the reviews. Once a review is requested, or a connector has commented,
   the reason does not apply and the review is waited for. Reviews after the
   first are requested on their value, never by default.
-- **Every review is dealt with.** Every review thread is resolved, and the
-  merging seat reads and dispositions a review body's findings before it
-  calls the command.
+- **Every review is dealt with.** Every review thread is resolved, which
+  GitHub's ruleset requires and the command checks too (`THREADS-OPEN`). The
+  Practice has the merging seat read and disposition a review body's
+  findings before it calls the command.
 
-A bot whose round ended with no review of the tip reads `SETTLED-NO-REVIEW`, which
+A bot whose round ended unanswered reads `SETTLED-NO-REVIEW`, which
 refuses, until a round is asked again and answered. `merge-bot merge --help`
 carries the tool's own contract and the verdict names.
 
 **Why the REST endpoint, not the `gh pr merge` client** (the command does
 this for you): client-side `gh pr merge` refuses on a
 BLOCKED/viewer-independent mergeability state, and GitHub auto-merge does
-NOT apply ruleset bypass grants — yet the bot's code-owner-gate bypass IS
+NOT apply ruleset bypass grants — yet where a separate ruleset holds a
+code-owner review gate and lists the bot as a bypass actor, that bypass IS
 honoured at the REST layer. So at genuinely-settled the command merges via
 `PUT /repos/{owner}/{repo}/pulls/{n}/merge` (merge-commit method, never
 squash), recomputing the whole settlement verdict — checks, threads,
@@ -169,7 +185,7 @@ opening a draft, commenting, replying on a review thread, resolving a
 thread, marking a draft ready, closing with a reason. Pushes where the
 estate's identity contract names the bot as the transport are
 `merge-bot push`. For the bot writes no typed command carries yet (editing a
-title or body, update-branch, a reviewer request), mint a token and use it:
+title or body, update-branch, a request to a human reviewer), mint a token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
@@ -325,8 +341,12 @@ routine bot act travels with the MCP-391 scope split.
 ## Setting up a bot (requires org-admin rights)
 
 Creating and installing a GitHub App on an organisation repository requires
-admin rights on the org — which is exactly why the bot is only _required_
-for admin credentials, and optional for everyone else.
+admin rights on the organisation, so an organisation admin sets the bot up.
+Who needs the bot for a merge is said at the top of this page; an agent's
+writes to a pull request use it whatever the credential, apart from the
+exceptions in the rule
+[`bot-identity-on-third-party-systems`](../rules/bot-identity-on-third-party-systems.md)
+(§Agent actions run as the bot).
 
 1. `https://github.com/organizations/<org>/settings/apps/new` — name it,
    untick **Webhook → Active**.
@@ -376,8 +396,9 @@ for admin credentials, and optional for everyone else.
 6. Create this clone's `.github/merge-bot.json` from
    `.github/merge-bot.json.example`, naming the app (the file is per-checkout
    and never tracked; a clone whose bot changes edits its own copy), and
-   **never add the app to the ruleset's bypass actors** — a bypass-capable
-   bot is the disease this design cures.
+   **never add the app to the bypass actors of any ruleset that can stop a
+   merge into the default branch, except a separate one that holds only the
+   code-owner review gate** — a bypass-capable bot is the disease this design cures.
 7. Prove it: `pnpm agent-tools merge-bot mint-token --scope pull-request-work` exits 0 and prints a
    token; a merge attempt against a PR with a red required check must be
    REFUSED — that refusal is the feature.
@@ -417,12 +438,12 @@ without a Copilot license to use Copilot code review in GitHub.com", which
 is off by default and whose state the API does not show. With the policy
 off (observed 2026-11-22) the endpoint answers 422 under the bot's token,
 its text naming both causes, a missing "Copilot license that includes code
-review" and the organisation's policy; the base branch's automatic review
-rule (`copilot_code_review`) requests nothing for a pull request the bot
-opened, because GitHub makes that request in the name of the pull
+review" and the organisation's policy; where the ruleset has a Copilot review
+rule (`copilot_code_review`), that rule requests nothing for a pull request the
+bot opened, because GitHub makes that request in the name of the pull
 request's author, and nothing says that it did not; and a comment by the
 bot reading "@copilot please review" drew no reaction, review or run in
-five minutes. With the policy on (observed the same day) the automatic
+five minutes. With the policy on (observed the same day) that rule's automatic
 request at open is made in the bot's name (the bot opens every pull
 request as a draft), and each review is billed to the organisation. Two other routes
 exist and differ: a `requested_reviewers` POST for
@@ -430,11 +451,11 @@ exist and differ: a `requested_reviewers` POST for
 the pull request (verified live, 2026-09-13), and where an API call names
 the reviewer its login is `copilot-pull-request-reviewer[bot]`, the
 `[bot]` suffix required (2026-08-12); a person's own sign-in registers the
-request within a minute (`gh pr edit <n> --add-reviewer @copilot`), under
-that person's name on the timeline, unless the previous request's review
+request within a minute (`gh pr edit <n> --add-reviewer @copilot`, run by
+that person), under that person's name on the timeline, unless the previous request's review
 is still in flight. GitHub documents that an account on a ruleset's bypass
-list is given no automatic review by that ruleset; observed here on
-2026-11-22, two pushes by the bot were each reviewed automatically while
+list is given no automatic review by that ruleset; in the repository where
+this was observed on 2026-11-22, two pushes by the bot were each reviewed automatically while
 its app was on the bypass list of the one ruleset reviewing on push, and
 the cause is not found. So a ruleset's bypass list is read as
 configuration, and whether a push was reviewed is read from the pull

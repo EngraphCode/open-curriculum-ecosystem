@@ -5,7 +5,9 @@ Part of [the `commit` skill](../SKILL.md). Read this before staging, when the co
 **Scope (owner ruling 2026-09-07, verbatim: "The commit queue was created to stop
 git operations colliding, that is not necessary for work in separate worktrees").**
 The queue and the bare `git:index/head` window serialise the SHARED PRIMARY
-checkout only. A lane in its own worktree (`.agent/sub-agents/roles.md`) commits by plain pathspec —
+checkout only. The coordination worktree is shared too, and has no queue: one seat
+at a time runs git in it, and any other seat writes its file there, runs no git, and
+names the paths to that seat. A lane in its own worktree (`.agent/sub-agents/roles.md`) commits by plain pathspec —
 `git add -- <paths>` then `git commit -F <message> -- <paths>` — hooks running,
 the author and committer as the estate's committer identity rule sets them, from
 the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables (the lane-setup skill
@@ -26,8 +28,8 @@ matches no old-path pathspec and the add fails silently (2026-09-26). A deletion
 `git rm` fails the same `git add`, and an untrack by `git rm --cached` is undone by it:
 [`primary-queue.md`](primary-queue.md), the staging step, has both and their cures. The separate host bound
 — two, at most three, simultaneous full local gates — is engineered as a
-semaphore, not declared (`no-unbounded-host-load` item 6): each hook's full gate
-holds a host gate slot, so it waits while two gates run on the host or one runs
+semaphore, not declared (`no-unbounded-host-load` item 6): the push hook's full
+gate, `pnpm check`, holds a host gate slot (a commit takes none), so it waits while two gates run on the host or one runs
 in its own worktree, and `pnpm agent-tools:gate-slot status` names the holders
 (owner, 2026-09-20: "two parallel gate runs are fine as long as they are in
 different work trees").

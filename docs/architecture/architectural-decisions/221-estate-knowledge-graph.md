@@ -120,7 +120,10 @@ graph name is the seam (§4) — so the data model is emphatically
 triple-shaped. What is rejected is a store _service_: files are the
 database, the in-memory dataset is the query engine, and
 canonicalisation gives deterministic diffs so graph changes review
-like code. A store server is a scale decision nothing here forecloses.
+like code. A query library that loads the dataset into its own memory, in
+process and for one run, is part of that query engine and not a store service:
+`graph-validate` runs SPARQL so (ADR-173, 2026-12-23 amendment). A store server
+is a scale decision nothing here forecloses.
 `graph-core` gains only thin additive combinators for the seam's two
 operations — mount (dataset union) and strip (graph-name restriction)
 — plus concise-bounded-description extraction with per-node canonical

@@ -27,7 +27,8 @@ accepts, and the drift is invisible until a write fails (or worse, succeeds
 while exiting non-zero). Recorded instances, each a frictions-register row or
 napkin capture: `--help` omitting a required identity `--id` on write commands;
 `claims heartbeat` rejecting the `--platform`/`--model` args every sibling
-command requires while requiring a `--now` its siblings default (F-89); the
+command requires, and, until the default reached it, requiring a `--now` that
+`claims open` defaulted (F-89); the
 commit-queue guard rejecting the `index/head@<worktree>` label the commit skill
 itself prescribes (F-116 family); heartbeat mode requiring a `--claim-id` that
 pre-claim roles cannot hold (F-73); `claims open` writing no `status` field and

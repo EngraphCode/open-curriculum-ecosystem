@@ -1,0 +1,61 @@
+/**
+ * The caller's context, tried once before any file is read, so that no author
+ * is told of a fault that is the context's.
+ *
+ * @packageDocumentation
+ */
+
+import type { JsonLdContext } from '@oaknational/graph-core/jsonld';
+import { err, ok, type Result } from '@oaknational/result';
+
+import { expandPlan, type PlanContext } from './expand.js';
+import { addedByProgram } from './program-keys.js';
+import type { FrontMatterError, FrontMatterOptions } from './types.js';
+
+/** Read the context, and expand with it everything that the program itself adds. */
+export async function readContext(
+  options: FrontMatterOptions,
+): Promise<Result<PlanContext, readonly FrontMatterError[]>> {
+  const context = parseContext(options.context);
+  if (!context.ok) {
+    return badContext(context.error);
+  }
+  if (!options.base.endsWith('/')) {
+    return badContext('The base address must end in a slash.');
+  }
+  const planContext = { context: context.value, base: options.base };
+  const page = {
+    lines: 0,
+    characters: 0,
+    sections: options.headings.map((heading) => ({ heading, empty: true, digest: 'none' })),
+  };
+  const added = addedByProgram('none', page);
+  const tried = await expandPlan('none', { kind: 'map', fields: [] }, planContext, added);
+  if (!tried.ok) {
+    const { message, unknownKey } = tried.error;
+    return badContext(unknownKey === undefined ? message : `It has no term for "${unknownKey}".`);
+  }
+  return ok(planContext);
+}
+
+function badContext(reason: string): Result<never, readonly FrontMatterError[]> {
+  return err([{ name: 'bad-context', message: `The context cannot be used. ${reason}` }]);
+}
+
+function parseContext(text: string): Result<JsonLdContext, string> {
+  try {
+    const document: unknown = JSON.parse(text);
+    if (typeof document === 'object' && document !== null && '@context' in document) {
+      const context = document['@context'];
+      return isContext(context) ? ok(context) : err('Its @context must be an object.');
+    }
+    return err('It must be a JSON object with an @context.');
+  } catch (error) {
+    return err(`It is not JSON: ${error instanceof Error ? error.message : String(error)}`);
+  }
+}
+
+/** An object is taken for a context here, and the processor judges what is in it. */
+function isContext(value: unknown): value is JsonLdContext {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}

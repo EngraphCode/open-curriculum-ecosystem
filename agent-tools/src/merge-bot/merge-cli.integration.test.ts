@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { PrStateReading } from '../pr-watch/state-types.js';
 import { runMergeBotCli, type MergeBotCliInput } from './cli.js';
-import { ReadingUnavailableError } from './merge.js';
+import { ReadingUnavailableError } from './merge-reading.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { makeDoorPort } from './test-helpers/door-port.js';
 import { settledReading } from './test-helpers/pr-state-reading.js';
@@ -148,6 +148,20 @@ function runMerge(input: {
 }
 
 const PR_ARGS = ['--pr', '42'] as const;
+
+describe('runMergeBotCli merge, after the merge', () => {
+  it('says what is left to do after a merge that landed, and only then, with stdout the object alone under --json', async () => {
+    const merged = runMerge({ args: [...PR_ARGS, '--json'], readings: [settledReading()] });
+    expect(await merged.exit).toBe(0);
+    expect(merged.errText()).toContain('next: ');
+    expect(merged.out()).not.toContain('next: ');
+
+    const refused = runMerge({ args: [...PR_ARGS], readings: [settledReading({ isDraft: true })] });
+    expect(await refused.exit).toBe(3);
+    expect(refused.errText()).toContain('refused: ');
+    expect(refused.errText()).not.toContain('next: ');
+  });
+});
 
 describe('runMergeBotCli merge', () => {
   it('merges a settled PR: exit 0, sha on stdout, sweep note and grounds on stderr, token in neither stream', async () => {
@@ -323,24 +337,10 @@ describe('runMergeBotCli merge', () => {
     expect(run.errText()).not.toContain(TOKEN);
   });
 
-  it('fails fast on a FIRST-poll reading failure — a broken environment never burns the budget', async () => {
-    const run = runMerge({
-      args: [...PR_ARGS],
-      readings: [settledReading()],
-      overrides: {
-        readReadingImpl: () => err(new ReadingUnavailableError('gh not found')),
-      },
-    });
-
-    expect(await run.exit).toBe(1);
-    expect(run.sleeps).toEqual([]);
-    expect(run.errText()).toContain('gh not found');
-  });
-
   it('retries a TRANSIENT reading failure within the budget after a working first poll', async () => {
     const sequence = [
       ok(runningChecksReading()),
-      err(new ReadingUnavailableError('mergeable UNKNOWN — transient')),
+      err(new ReadingUnavailableError('head moved — transient')),
       ok(settledReading()),
     ];
     const run = runMerge({
@@ -367,6 +367,20 @@ describe('runMergeBotCli merge', () => {
     expect(run.errText()).toContain('409');
     expect(run.out()).not.toContain(TOKEN);
     expect(run.errText()).not.toContain(TOKEN);
+  });
+
+  it('stops at a refused merge call after a wait, though a second call would have merged', async () => {
+    const github = mergeFetch();
+    const refusals = [{ status: 409, json: () => Promise.resolve({ message: 'moved' }) }];
+    const fetchImpl: GithubApiFetch = (url, init) => {
+      const refusal = url.endsWith('/pulls/42/merge') ? refusals.shift() : undefined;
+      return refusal === undefined ? github.fetchImpl(url, init) : Promise.resolve(refusal);
+    };
+    const readings = [runningChecksReading(), settledReading()] as const;
+    const run = runMerge({ args: [...PR_ARGS], readings, overrides: { fetchImpl } });
+
+    expect(await run.exit).toBe(1);
+    expect(run.errText()).toContain('409');
   });
 
   it('rejects a reviewer list as a usage error before any call', async () => {

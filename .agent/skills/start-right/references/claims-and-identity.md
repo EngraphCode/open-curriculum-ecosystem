@@ -37,7 +37,9 @@ joint decision, open or close an escalation, or ask the owner. A seat whose live
 be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
 ([`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md)).
 
-When registering your PDR-027 identity row, use an existing owner-assigned
+Your PDR-027 identity row goes on the branch of the session's work, with its first
+records commit there. A session whose work has no thread writes no row: its claim
+carries its identity. When you write the row, use an existing owner-assigned
 `agent_name` if one matches. Otherwise derive a session display name with
 `pnpm agent-tools:agent-identity --platform <label> --format display`, the label
 your platform (`claude-code`, `codex`, or another harness's label). This command and

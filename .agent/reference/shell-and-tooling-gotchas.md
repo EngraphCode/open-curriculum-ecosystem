@@ -92,9 +92,9 @@ guides: [writing the command](running-commands-writing-the-command.md),
 - **`claims adopt` requires the FULL claim UUID** (2026-07-21): the
   8-char prefix used throughout records and doctrine is rejected with
   "no active claim matches".
-- **`claims heartbeat` and `claims close` require explicit `--now`**
-  while `claims open` defaults it (three instances, 2026-07-20..23) —
-  the per-command now-defaulting inconsistency, F-89 family.
+- **`claims open`, `claims heartbeat` and `claims close` take the time
+  from the clock**: leave `--now` out. `claims archive-stale`,
+  `comms append` and `identity audit` still require it.
 
 - **`merge-bot mint-token` has no direct-run bootstrap** (2026-07-25, two
   seats): BOTH direct node entries (tsx on source and node on the built
@@ -139,9 +139,8 @@ guides: [writing the command](running-commands-writing-the-command.md),
 
 ## Git craft
 
-- **Cut-branch roll-ups from the primary use the UNBUNDLED form**
-  (2026-07-21, owned violation): `git branch <name>` (pointer only, no
-  switch) + `git push origin <name>` + `gh pr create --head <name>`.
+- **A branch is never cut in the primary with `checkout -b`; use
+  `git worktree add --no-track`** (2026-07-21, owned violation).
   The muscle-memory `checkout -b` bundles create+switch and moves the
   shared primary; `git branch --show-current` after every
   branch-affecting command is the cheap tripwire.
@@ -711,7 +710,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   register reads empty while holding it (found 2026-09-13).
 - **`comms send --tag heartbeat-end` is refused**: the tag namespace is `failure-mode`,
   `behaviour-note` and `heartbeat`. Put `heartbeat-end:` at the start of the title (found by a spot check on 2026-10-02).
-- **`gh pr create` needs the head branch on the remote**: push first, and read the push back,
+- **Opening a pull request needs the head branch on the remote**: push first, and read the push back,
   before the create call (a thread record of September 2026).
 - **`comms send --body` is refused over 1,500 characters**, before anything is written (exit
   2; `MAX_COMMS_BODY_LENGTH` in the CLI, read on 2026-10-02). Pass a longer
@@ -763,7 +762,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   (2026-09-17 to 2026-09-23).
 - **Profile a gate before optimising it**: `turbo run --summarize` and a timing line per gate
   step name the quickest win (2026-09-29).
-- **`gh pr create --draft` fails on a branch with no commit beyond its base** (2026-06-28).
+- **A draft pull request cannot be opened on a branch with no commit beyond its base** (2026-06-28).
 - **Copilot's automatic review may not bind a tip that is only a merge commit of the base**:
   after a "merge the base in, then land" push, read the reviews for a review on that tip before
   waiting for one (one record, 2026-09-02, carried as received and not reproduced; frictions
@@ -1026,10 +1025,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   request**; write the full reference (2026-11-23).
 - **Deleting a head branch bumps its closed pull request's update time**, so a
   `review-cost survey` by date lists pull requests the window never touched (2026-11-24).
-- **`merge-bot merge` exits at once when GitHub has not yet computed mergeability for a new
-  tip**; a second run a minute later waits as usual. A second concurrent call on one pull
-  request waits as the first does, so one caller in one loop is enough (2026-11-21;
-  2026-11-22).
+- **A second concurrent `merge-bot merge` on one pull request waits as the first does**, so one
+  caller in one loop is enough (2026-11-21; 2026-11-22).
 - **A lint limit on one function that refuses a rearrangement twice is asking for a named
   helper**: each rearrangement moved the count from the statement limit to the line limit
   (2026-11-22).

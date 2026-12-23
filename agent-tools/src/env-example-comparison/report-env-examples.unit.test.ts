@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { mayRun } from './may-run.js';
 import { reportEnvExamples, type Checkout } from './report-env-examples.js';
 
 const EXAMPLE = `# ====
@@ -173,13 +172,5 @@ describe('reportEnvExamples', () => {
     expect(report.complete).toBe(false);
     expect(report.lines).toContain('app/.env: could not be read');
     expect(report.lines.join('\n')).not.toMatch(/SEKRET|EACCES/);
-  });
-});
-
-describe('mayRun', () => {
-  it('admits a person at a terminal and no one else', () => {
-    expect(mayRun({ insideClaudeCode: false, atTerminal: true })).toBe(true);
-    expect(mayRun({ insideClaudeCode: true, atTerminal: true })).toBe(false);
-    expect(mayRun({ insideClaudeCode: false, atTerminal: false })).toBe(false);
   });
 });

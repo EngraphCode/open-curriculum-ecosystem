@@ -91,8 +91,9 @@ broadcast (PDR-081 §Amendment Log).
 
 **The `marshal` / commit-warden runs the team's awareness surface.**
 In a multi-agent window only ONE agent owns `git:index/head`, runs the
-full pre-commit gate once per round, and commits the team's bundles by
-explicit pathspec (the gatekeeper-specialisation discipline). Monitoring
+light pre-commit gate once per round, and commits the team's bundles by
+explicit pathspec (the gatekeeper-specialisation discipline). The full
+gate, `pnpm check`, runs in the push hook. Monitoring
 is not an optional extra of this role — it IS the role. The warden runs
 event-driven monitors for the lifetime of the role:
 

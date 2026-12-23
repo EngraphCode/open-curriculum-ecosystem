@@ -421,7 +421,7 @@ At natural session boundaries:
 
 ### 10. Push
 
-Push as the change-custody skills route it: `pr-lifecycle` Phase 1 and `bot-identity-on-third-party-systems` name the push route, and the pre-push gates run on every push whose hook runs; a `HUSKY=0` push (the ChatGPT Work cloud profile, and Claude cloud sessions by the owner's 2026-08-31 ruling) runs none and proves nothing local. `--no-verify` needs fresh owner authorisation each time (`no-verify-requires-fresh-authorisation`).
+Push as the change-custody skills route it: `pr-lifecycle` Phase 1 and `bot-identity-on-third-party-systems` name the push route, and the pre-push gates run on every push whose hook runs; a `HUSKY=0` push (the ChatGPT Work cloud profile, Claude cloud sessions by the owner's 2026-08-31 ruling, and [a Markdown-only push](../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push)) runs none and proves nothing local. `--no-verify` needs fresh owner authorisation each time (`no-verify-requires-fresh-authorisation`).
 
 ---
 

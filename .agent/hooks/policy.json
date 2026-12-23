@@ -125,6 +125,76 @@
           "reappraisal": "This overwrites every in-flight edit in the tree \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
+          "pattern": "git checkout --",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout .",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout .*",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout :*",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout /*",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout * *",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout --pathspec-from-file",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout --force",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
+        },
+        {
+          "pattern": "git switch --force",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
+        },
+        {
+          "pattern": "git switch --discard-changes",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
+        },
+        {
           "pattern": "git restore",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
@@ -252,6 +322,20 @@
           "reappraisal": "This deletes a branch without proving its commits landed. Delete a merged branch with `git branch -d` or `pnpm agent-tools merge-bot retire --branch <name>`; when either refuses, read its reason; keep the branch and report it."
         },
         {
+          "pattern": "gh <write>",
+          "match": "gh-owner-write",
+          "concept": "owner-credential-write",
+          "citation": ".agent/rules/bot-identity-on-third-party-systems.md",
+          "reappraisal": "This `gh` command is not a listed read and carries no token that counts, so what it writes to GitHub would appear under the name of the person signed in to `gh`. If it would print the stored credential, it is refused for that instead: `gh auth status` shows who is signed in without it. On a pull request of this clone's repository, run `pnpm agent-tools merge-bot pull-request <verb>` (open, comment, reply, resolve, ready, close, request-review); merge with `pnpm agent-tools merge-bot merge --pr <n>`; push with `pnpm agent-tools merge-bot push`. For any other write, such as editing a title or body, mint a token first, check it, then pass it: `token=$(pnpm --silent agent-tools merge-bot mint-token --scope <scope>) || exit 1; [ ${#token} -ge 20 ] || exit 1; GH_TOKEN=\"$token\" gh ...`, or export it with the value on the `export` itself, `export GH_TOKEN=\"$token\"`; add `--repo <owner>/<name>` to the mint for another repository. A token minted inside `GH_TOKEN=\"$(...)\"`, or minted into a variable whose length the line does not then check, does not count, since a failed mint leaves it empty. If the mint fails, stop and report it; never use the signed-in person's token instead. A real pull-request review needs no token; a comment is not a review. For a read, use a listed one, or write the GraphQL query on the command line, on one line if the command also runs a shell. `gh event listen` is refused because the subscription it makes outlives it on that person's account: wait with `gh pr checks <n> --watch`, or read `pnpm agent-tools pr state <n>` at a slow interval."
+        },
+        {
+          "pattern": "cat .env",
+          "match": "env-file-print",
+          "concept": "secret-disclosure",
+          "citation": "docs/governance/safety-and-security.md",
+          "reappraisal": "This would print an env file, and the keys in it, into the transcript. Read `.env.example` for the names, count matches with `grep -c`, or load the file without printing it with `set -a; . ./.env; set +a`."
+        },
+        {
           "pattern": "for(;;)",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/rules/no-unbounded-host-load.md",
@@ -287,13 +371,10 @@
           "match": "regex"
         }
       ],
-      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify`, `git --no-gpg-sign`); `worktree-destruction` (`git reset --hard`, `git clean -fd`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/rules/unattended-seats-never-prompt.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at commit-time. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
+      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify`, `git --no-gpg-sign`); `worktree-destruction` (`git reset --hard`, `git clean -fd`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `owner-credential-write` (a `gh` command that could write to GitHub and carries no token, so the write would appear under the signed-in person's name); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/rules/unattended-seats-never-prompt.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at push and in CI, through `pnpm check`. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
     },
     "preToolUseContent": {
-      "blocked_patterns": [
-        "-- jc:",
-        "-- JC:"
-      ],
+      "blocked_patterns": ["-- jc:", "-- JC:"],
       "scoped_blocks": [
         {
           "concept": "expediency-hedging",
@@ -372,9 +453,7 @@
         {
           "concept": "sha-in-permanent-doc",
           "kind": "regex",
-          "patterns": [
-            "\\b(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\\b"
-          ],
+          "patterns": ["\\b(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\\b"],
           "include_paths": [
             ".agent/practice-core/",
             ".agent/sub-agents/roles.md",
@@ -383,17 +462,9 @@
             "principles.md",
             "testing-strategy.md"
           ],
-          "exclude_paths": [
-            "provenance.yml",
-            "archive/",
-            "fixtures/",
-            "/tests/",
-            ".test.ts"
-          ],
+          "exclude_paths": ["provenance.yml", "archive/", "fixtures/", "/tests/", ".test.ts"],
           "excludes_inline_code": true,
-          "excludes_lines_with": [
-            "(historical reference)"
-          ],
+          "excludes_lines_with": ["(historical reference)"],
           "citation": "Moving targets do not belong in permanent docs (PDR-079 portable surfaces only \u2014 ADRs are repo-bound and out of scope)",
           "reappraisal": "State the durable fact rather than this pointer; if a genuine historical reference is needed, mark it explicitly as one. The fix removes the dependence on a moving target."
         },
@@ -440,11 +511,7 @@
         {
           "concept": "menu-framing",
           "kind": "literal",
-          "patterns": [
-            "for owner verdict",
-            "for owner decision",
-            "for owner ratification"
-          ],
+          "patterns": ["for owner verdict", "for owner decision", "for owner ratification"],
           "include_paths": [
             ".agent/practice-core/",
             ".agent/sub-agents/roles.md",
@@ -480,9 +547,7 @@
             "/private/var/folders",
             "/var/folders"
           ],
-          "include_paths": [
-            ""
-          ],
+          "include_paths": [""],
           "exclude_paths": [
             "important-state-not-in-temp-files.md",
             "./.agent/hooks/policy.json",
@@ -492,7 +557,7 @@
           "reappraisal": "Use a repo-root-relative path for in-repo targets, or a platform-provided variable / tilde form (~/...) for per-user surfaces. A user-home or machine-temp absolute path resolves only on one machine and often leaks a username (PII). Portable system paths (/usr/bin, /opt/homebrew/bin) are fine; placeholder forms (/Users/<user>/) are fine."
         }
       ],
-      "description": "Block agents from writing into Edit/Write content. Two surfaces: (blocked_patterns) the owner-approval marker, path-agnostic, which only the project owner may author; (scoped_blocks) path-scoped doctrine block GROUPS per PDR-044 \u00a7Innate immunity. Each group gathers the surface patterns for one concept and carries the doctrinal `citation` PLUS a `reappraisal` \u2014 the positive direction the firing signals \u2014 so a block teaches the agent to step back and re-assess the concept rather than to reword around the wall (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). `kind` and the `excludes_*` options are group-level: every pattern in a group shares them. The six concepts: (literal) `expediency-hedging` \u2014 language that means 'I know the rule applies, but this situation is special' rejected on doctrine surfaces (PDRs, plans, ADRs, governance), with doctrine-defining surfaces excluded so principles.md, distilled.md, PDR-043/044/047 may catalogue the words they forbid; (literal) `acceptance-euphemism` \u2014 the owner-graduated acceptance-shaped euphemisms (labels that dress a known defect as handled without a routed fix or ratified policy), scoped to operational records (.agent/memory/operational/, .agent/reports/) in addition to doctrine surfaces because the graduating instances lived in continuity records, with the field notes out of scope as the first-capture observation buffer and no-hedging-vocabulary.md excluded as the cataloguing home; (regex) `sha-in-permanent-doc` \u2014 7- to 40-character hex tokens with at least one a-f character on portable-permanent-doc paths (practice-core, rules, memory/active/patterns, principles.md, testing-strategy.md; ADRs are repo-bound and out of scope per PDR-079), with fenced code blocks, inline-code spans, and `(historical reference)` marker lines excluded; (regex) `indefinite-deferral` \u2014 deferral-to-nowhere vocabulary (owner-directed 2026-06-10) rejected on doctrine and operational-memory surfaces: work is a live deliverable with named gates or it is removed by owner decision, never left in an unagreed holding state; word-boundary regex so substrings inside names (e.g. agent display names containing 'Sparking') never false-positive, with no-hedging-vocabulary.md excluded as the cataloguing home; (literal) `menu-framing` \u2014 owner-decision phrasings rejected on architectural surfaces so menu-shaped option-sets do not slip past the re-apply-first-question-at-elaboration-boundaries discipline (the rule file itself is excluded so it may catalogue the phrases it forbids); (regex) `machine-local-path` — user-home and machine-temp absolute paths blocked EVERYWHERE (owner-directed invariant: the repo MUST NOT contain machine-local paths, ever; a user-home path also leaks a username = PII), with the pattern-defining surfaces (important-state-not-in-temp-files.md, this policy file) excluded so they may name the patterns (the teaching homes — principles.md §No machine-local paths and safety-and-security.md §Machine-local paths — carry the shapes defanged and need no exclusion); portable system paths and placeholder forms (slash-user-placeholder) are exempt by construction (the regex requires a concrete segment); the same invariant is enforced over all tracked files at commit/CI by the `validate-no-machine-local-paths` repo-validator, which single-sources its pattern set from this block. `reappraisal` is enforced present at commit-time by the `validate-policy-reappraisal` repo validator; it is optional at load time so a missing value never fails the guard closed. PDR-044 names false positives as a design property of the innate layer."
+      "description": "Block agents from writing into Edit/Write content. Two surfaces: (blocked_patterns) the owner-approval marker, path-agnostic, which only the project owner may author; (scoped_blocks) path-scoped doctrine block GROUPS per PDR-044 \u00a7Innate immunity. Each group gathers the surface patterns for one concept and carries the doctrinal `citation` PLUS a `reappraisal` \u2014 the positive direction the firing signals \u2014 so a block teaches the agent to step back and re-assess the concept rather than to reword around the wall (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). `kind` and the `excludes_*` options are group-level: every pattern in a group shares them. The six concepts: (literal) `expediency-hedging` \u2014 language that means 'I know the rule applies, but this situation is special' rejected on doctrine surfaces (PDRs, plans, ADRs, governance), with doctrine-defining surfaces excluded so principles.md, distilled.md, PDR-043/044/047 may catalogue the words they forbid; (literal) `acceptance-euphemism` \u2014 the owner-graduated acceptance-shaped euphemisms (labels that dress a known defect as handled without a routed fix or ratified policy), scoped to operational records (.agent/memory/operational/, .agent/reports/) in addition to doctrine surfaces because the graduating instances lived in continuity records, with the field notes out of scope as the first-capture observation buffer and no-hedging-vocabulary.md excluded as the cataloguing home; (regex) `sha-in-permanent-doc` \u2014 7- to 40-character hex tokens with at least one a-f character on portable-permanent-doc paths (practice-core, rules, memory/active/patterns, principles.md, testing-strategy.md; ADRs are repo-bound and out of scope per PDR-079), with fenced code blocks, inline-code spans, and `(historical reference)` marker lines excluded; (regex) `indefinite-deferral` \u2014 deferral-to-nowhere vocabulary (owner-directed 2026-06-10) rejected on doctrine and operational-memory surfaces: work is a live deliverable with named gates or it is removed by owner decision, never left in an unagreed holding state; word-boundary regex so substrings inside names (e.g. agent display names containing 'Sparking') never false-positive, with no-hedging-vocabulary.md excluded as the cataloguing home; (literal) `menu-framing` \u2014 owner-decision phrasings rejected on architectural surfaces so menu-shaped option-sets do not slip past the re-apply-first-question-at-elaboration-boundaries discipline (the rule file itself is excluded so it may catalogue the phrases it forbids); (regex) `machine-local-path` — user-home and machine-temp absolute paths blocked EVERYWHERE (owner-directed invariant: the repo MUST NOT contain machine-local paths, ever; a user-home path also leaks a username = PII), with the pattern-defining surfaces (important-state-not-in-temp-files.md, this policy file) excluded so they may name the patterns (the teaching homes — principles.md §No machine-local paths and safety-and-security.md §Machine-local paths — carry the shapes defanged and need no exclusion); portable system paths and placeholder forms (slash-user-placeholder) are exempt by construction (the regex requires a concrete segment); the same invariant is enforced over all tracked files at push and in CI, through `pnpm check`, by the `validate-no-machine-local-paths` repo-validator, which single-sources its pattern set from this block. `reappraisal` is enforced present at push and in CI, through `pnpm check`, by the `validate-policy-reappraisal` repo validator; it is optional at load time so a missing value never fails the guard closed. PDR-044 names false positives as a design property of the innate layer."
     },
     "sessionStart": {
       "grounding_reminder": "Read .agent/directives/AGENT.md and .agent/memory/active/distilled.md before starting work.",

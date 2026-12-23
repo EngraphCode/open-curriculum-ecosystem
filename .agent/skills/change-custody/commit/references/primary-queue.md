@@ -215,7 +215,8 @@ direct CLI commands for inspection and recovery.
    advisory signal is wanted.
 
    The verify-staged checks protect the authorial bundle — they do
-   not replace the repository's whole-tree quality gates. Full-tree
+   not replace the repository's whole-tree quality gates, which run at
+   push. Full-tree
    gating is intentional and correct (owner-settled 2026-05-22): the
    worst bugs are emergent outside the changed files, so never propose
    staged-only gating or `lint-staged`-style scope-narrowing as a cure
@@ -243,8 +244,7 @@ direct CLI commands for inspection and recovery.
      --closed .agent/state/collaboration/closed-claims.archive.json \
      --claim-id "<claim-id>" \
      --summary "commit <SHA>: <subject>" \
-     --platform <platform> --model <model> \
-     --now "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+     --platform <platform> --model <model>
    ```
 
 ### Collaboration-state commit residue exception

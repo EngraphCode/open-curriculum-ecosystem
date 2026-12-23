@@ -107,6 +107,7 @@ describe('createLibBoundaryRules', () => {
       'fidelity-review',
       'graph-ingest',
       'graph-project',
+      'graph-validate',
       'logger',
       'search-contracts',
       'posthog-node',
@@ -117,6 +118,7 @@ describe('createLibBoundaryRules', () => {
       'fidelity-review',
       'graph-ingest',
       'graph-project',
+      'graph-validate',
       'logger',
       'search-contracts',
     ]);
@@ -135,6 +137,7 @@ describe('createLibBoundaryRules', () => {
       '../fidelity-review/**',
       '../graph-ingest/**',
       '../graph-project/**',
+      '../graph-validate/**',
       '../posthog-node/**',
       '../search-contracts/**',
       '../sentry-node/**',

@@ -1,0 +1,118 @@
+import { MAX_NESTED_SCAN_DEPTH } from './argv-nested.js';
+import { isApiReadOrReview } from './gh-api-request.js';
+import {
+  exportedAfter,
+  readCommandWord,
+  type CommandWord,
+  type ShellState,
+} from './gh-command-word.js';
+import { asksForHelp, isListedRead } from './gh-reads.js';
+import { followLengths, namesWithin } from './minted-names.js';
+import { interpreterScriptWords } from '../shell/interpreter-script.js';
+import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
+
+/**
+ * Whether a command line runs a `gh` command that could write to GitHub with
+ * no token of its own, so that the write would appear under the name of the
+ * person signed in to `gh`. The default is closed: every `gh` invocation is
+ * such a write unless a non-empty `GH_TOKEN` stands on its own command or is
+ * exported before it, or the tables list it as a read or a review submission.
+ * A minted token counts once its length is read (`minted-names.ts`), and `auth`
+ * commands are judged whatever the token.
+ *
+ * @packageDocumentation
+ */
+
+type Segments = readonly (readonly ShellWord[])[];
+
+/** Where a run of segments stands: how deep it is nested, and what reaches it from outside. */
+interface Level extends ShellState {
+  readonly depth: number;
+  /** Whether what the commands print is the whole value of an assignment that stands alone. */
+  readonly captured: boolean;
+}
+
+function passes(command: CommandWord, { captured, reading }: Level): boolean {
+  const args = command.args.map((word) => word.text);
+  if (args.length === 0) {
+    // Bare `gh` prints its help, but with words added by `xargs` it is any command.
+    return !command.appendsArgs;
+  }
+  if (asksForHelp(args)) {
+    return true;
+  }
+  return args[0] === 'api'
+    ? isApiReadOrReview(command.args.slice(1), reading, command.appendsArgs)
+    : isListedRead(args, captured);
+}
+
+/** Whether a word is an assignment whose whole value one command substitution gives. */
+function isCapture({ text, nested }: ShellWord): boolean {
+  return nested.length === 1 && /^\w+=(?:\$\([^]*\)|`[^]*`)$/u.test(text);
+}
+
+/** Whether a command nested in the segment is such a write: a substitution's body, or a script a shell is given. */
+function nestedWrites(words: readonly ShellWord[], command: CommandWord, level: Level): boolean {
+  if (level.depth >= MAX_NESTED_SCAN_DEPTH) {
+    return false;
+  }
+  const depth = level.depth + 1;
+  const scripts = interpreterScriptWords(words).map((word) => word.text);
+  // A substitution runs before the assignments on its command take effect; a script runs after.
+  return (
+    words.some((word) => {
+      const captured = command.name === '' && isCapture(word);
+      return word.nested.some((body) =>
+        levelWrites(segmentCommand(body), { ...level, depth, captured }),
+      );
+    }) ||
+    scripts.some((script) =>
+      levelWrites(segmentCommand(script), { ...level, depth, exported: command.token }),
+    )
+  );
+}
+
+/** Whether a segment read as text is an assignment whose value, a substitution, is the segment after it. */
+function awaitsValue(words: readonly ShellWord[], command: CommandWord): boolean {
+  return command.name === '' && /^\w+=$/u.test(words.at(-1)?.text ?? '');
+}
+
+/** Whether a token excuses the command: `gh auth` can print the stored credential whatever token is set. */
+function isExcused({ token, args }: CommandWord): boolean {
+  return token && args[0]?.text !== 'auth';
+}
+
+function levelWrites(segments: Segments, outer: Level): boolean {
+  let level: Level = { ...outer, names: namesWithin(outer.names) };
+  for (const words of segments) {
+    const command = readCommandWord(words, level);
+    const writes = command.name === 'gh' && !isExcused(command) && !passes(command, level);
+    if (writes || nestedWrites(words, command, level)) {
+      return true;
+    }
+    followLengths(level.names, words, level.reading);
+    level = {
+      ...level,
+      exported: exportedAfter(command, level),
+      captured: level.reading === 'text' ? awaitsValue(words, command) : level.captured,
+    };
+  }
+  return false;
+}
+
+/**
+ * Whether a line runs such a write. Its first reading is the line as the shell
+ * reads it; a second, where there is one, is its text with the quoting blanked,
+ * in which a substitution's body stands beside the commands.
+ */
+export function writesAsOwner(readings: readonly Segments[]): boolean {
+  return readings.some((segments, index) =>
+    levelWrites(segments, {
+      depth: 0,
+      exported: false,
+      captured: false,
+      names: namesWithin(null),
+      reading: index > 0 ? 'text' : 'line',
+    }),
+  );
+}

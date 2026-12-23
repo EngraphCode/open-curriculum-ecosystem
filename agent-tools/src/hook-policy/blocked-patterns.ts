@@ -1,7 +1,10 @@
 import { isJsonObject } from '../core/json.js';
 
-import { matchesArgvPatternInSegments } from './argument-matcher.js';
-import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
+import { invocationTest } from './argument-matcher.js';
+import { someCommand, type SegmentTest } from './argv-nested.js';
+import { readCommand, tokenizeCommand, type CommandReading } from './command-reading.js';
+import { printsEnvFile } from './env-file-print.js';
+import { writesAsOwner } from './gh-owner-write.js';
 import {
   PRE_TOOL_USE_EVENT_NAME,
   type BlockedPatternEntry,
@@ -29,16 +32,6 @@ export function extractBashCommand(hookInput: unknown): string {
   throw new Error('Claude PreToolUse hook input did not include a Bash command.');
 }
 
-/**
- * Split a shell command into simple whitespace-delimited tokens.
- *
- * Intentionally conservative: the blocked patterns in `policy.json` are plain
- * token sequences, so a lightweight tokenizer is sufficient.
- */
-function tokenizeCommand(command: string): string[] {
-  return command.trim().split(/\s+/u).filter(Boolean);
-}
-
 /** Normalise a raw policy entry (bare string or object) into a typed entry. */
 function normaliseEntry(entry: RawBlockedPattern): BlockedPatternEntry {
   return typeof entry === 'string' ? { pattern: entry } : entry;
@@ -64,8 +57,10 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * Match a blocked pattern against a command — by token subsequence by
  * default, by case-insensitive substring for entries with
  * `match: 'substring'`, by case-insensitive regex over the raw command for
- * entries with `match: 'regex'`, or by the invocation's parsed options for
- * entries with `match: 'argv'`.
+ * entries with `match: 'regex'`, by the invocation's parsed options for
+ * entries with `match: 'argv'`, or by whether the command would print an env
+ * file (`match: 'env-file-print'`) or make a `gh` write that carries no token
+ * (`match: 'gh-owner-write'`).
  *
  * Token subsequence catches reordered Git arguments such as
  * `git push origin HEAD --force` for the policy pattern `git push --force`;
@@ -76,28 +71,19 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * matching inside `xorg -restart`). Each entry may be a bare pattern
  * string or an object carrying a doctrinal citation; the citation is surfaced
  * in the deny payload so the agent learns *why* the pattern is forbidden, not
- * only *that* it is.
+ * only *that* it is. `hasBot` says whether the clone has a bot identity.
  */
 export function findBlockedPattern(
   command: string,
   blockedPatterns: readonly RawBlockedPattern[],
+  hasBot: () => boolean = () => true,
 ): BlockedPatternEntry | null {
-  const commandTokens = tokenizeCommand(command);
-  // Substring probes are whitespace-stripped on BOTH sides so spacing cannot
-  // smuggle a shape past the trip (`for (;;)` vs `for(;;)`).
-  const strippedCommand = command.toLowerCase().replaceAll(/\s+/gu, '');
-  // Argv mode segments the command once, on first use, however many argv
-  // entries the policy carries.
-  let segments: readonly (readonly ShellWord[])[] | null = null;
-  const segmentsOf = (): readonly (readonly ShellWord[])[] => {
-    segments ??= segmentCommand(command);
-    return segments;
-  };
+  const reading = readCommand(command);
 
   for (const blockedPattern of blockedPatterns) {
     const entry = normaliseEntry(blockedPattern);
 
-    if (entryMatchesCommand(entry, command, strippedCommand, commandTokens, segmentsOf)) {
+    if (entryMatchesCommand(entry, reading) && appliesHere(entry, hasBot)) {
       return entry;
     }
   }
@@ -105,40 +91,50 @@ export function findBlockedPattern(
   return null;
 }
 
-/** Dispatch one entry to its match strategy. */
-function entryMatchesCommand(
-  entry: BlockedPatternEntry,
-  command: string,
-  strippedCommand: string,
-  commandTokens: readonly string[],
-  segmentsOf: () => readonly (readonly ShellWord[])[],
-): boolean {
-  // Substring mode exists because token equality cannot see inside quoted
-  // arguments: the 2026-06-11 founding DOS command carried its busy-loop as
-  // one quoted token, sailing past a token-sequence trip for the same shape.
-  if (entry.match === 'substring') {
-    return strippedCommand.includes(entry.pattern.toLowerCase().replaceAll(/\s+/gu, ''));
-  }
+/** A `gh` write has another route only where the clone has a bot; the disk is asked once such a write is found. */
+function appliesHere(entry: BlockedPatternEntry, hasBot: () => boolean): boolean {
+  return entry.match !== 'gh-owner-write' || hasBot();
+}
 
+/** Dispatch one entry to its match strategy. */
+function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading): boolean {
+  switch (entry.match) {
+    // Substring mode exists because token equality cannot see inside quoted
+    // arguments: the 2026-06-11 founding DOS command carried its busy-loop as
+    // one quoted token, sailing past a token-sequence trip for the same shape.
+    case 'substring':
+      return reading.stripped.includes(entry.pattern.toLowerCase().replaceAll(/\s+/gu, ''));
+    // Argv mode reads the invocation the way the command's own parser does
+    // and matches on the resolved options, so one entry names a destructive
+    // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
+    // `-r --force`, the flag after the operand). A pattern the tables cannot
+    // parse matches nothing (fail-open, like an invalid regex); the
+    // canonical-policy integration test makes that a commit-time failure.
+    // `invocation` is the same matcher under the kind name an older build does
+    // not know, so that build reads the entry in the default mode (`types.ts`).
+    case 'argv':
+    case 'invocation':
+      return carriesCommand(reading, invocationTest(entry.pattern));
+    case 'env-file-print':
+      return carriesCommand(reading, printsEnvFile);
+    case 'gh-owner-write':
+      return writesAsOwner(reading.commands());
+    default:
+      return matchesText(entry, reading);
+  }
+}
+
+/** Match the two modes that read the command as text. */
+function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boolean {
   // Regex mode probes the RAW command: whitespace is load-bearing for
   // boundary-anchored fingerprints, so no stripping here.
-  if (entry.match === 'regex') {
-    return compileRegexPattern(entry.pattern)?.test(command) === true;
-  }
+  return entry.match === 'regex'
+    ? compileRegexPattern(entry.pattern)?.test(reading.command) === true
+    : matchesTokenSubsequence(entry.pattern, reading.tokens);
+}
 
-  // Argv mode reads the invocation the way the command's own parser does
-  // and matches on the resolved options, so one entry names a destructive
-  // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
-  // `-r --force`, the flag after the operand). A pattern the tables cannot
-  // parse matches nothing (fail-open, like an invalid regex); the
-  // canonical-policy integration test makes that a commit-time failure.
-  // `invocation` is the same matcher under the kind name an older build does
-  // not know, so that build reads the entry in the default mode (`types.ts`).
-  if (entry.match === 'argv' || entry.match === 'invocation') {
-    return matchesArgvPatternInSegments(entry.pattern, segmentsOf());
-  }
-
-  return matchesTokenSubsequence(entry.pattern, commandTokens);
+function carriesCommand(reading: CommandReading, test: SegmentTest): boolean {
+  return reading.commands().some((segments) => someCommand(segments, test));
 }
 
 /** Token-subsequence match: pattern tokens appear in order among command tokens. */
@@ -177,7 +173,8 @@ const DEFAULT_BASH_REAPPRAISAL =
  */
 const UNREAD_INVOCATION_NOTE =
   ' This entry also refuses a git command the guard does not read: one that sets an alias or a ' +
-  'configuration include with -c or --config-env, or one with too many words or options to follow.';
+  'configuration include with -c or --config-env, or one with too many words or options to follow. ' +
+  'Where a shell is in the line, its text is read as commands too: write such text with the file tool.';
 
 /**
  * Build the deny reason for a matched Bash pattern.
@@ -197,6 +194,10 @@ function buildBlockedPatternReason(entry: BlockedPatternEntry): string {
   }
   const reappraisal = entry.reappraisal ?? DEFAULT_BASH_REAPPRAISAL;
   const citation = entry.citation === undefined ? '' : ` Citation: ${entry.citation}.`;
+  if (entry.match === 'gh-owner-write') {
+    // The cure here is the other route the reappraisal names, so the warning off siblings below would mislead.
+    return `Blocked by repo hook policy: ${entry.concept}. ${reappraisal}${citation}`;
+  }
   const unread =
     entry.match === 'argv' || entry.match === 'invocation' ? UNREAD_INVOCATION_NOTE : '';
   return (

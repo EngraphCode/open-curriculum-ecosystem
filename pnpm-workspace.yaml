@@ -27,6 +27,7 @@ packages:
   - packages/libs/fidelity-review
   - packages/libs/graph-ingest
   - packages/libs/graph-project
+  - packages/libs/graph-validate
   - packages/libs/logger
   - packages/libs/posthog-node
   - packages/libs/sentry-node

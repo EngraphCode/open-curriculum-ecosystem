@@ -103,10 +103,12 @@ export default {
           'graph-core/src/(term|data-factory|dataset|jsonld|canon|vocab|graph-view)/index\\.ts$',
           // graph-ingest subpath-export barrels consumed via package.json "exports"
           'graph-ingest/src/index\\.ts$',
-          'graph-ingest/src/(strict-jsonld|jsonld-compatible|plain-json-tree|records|node-edge-list|custom-mapping|turtle|source-path)/index\\.ts$',
+          'graph-ingest/src/(strict-jsonld|jsonld-compatible|plain-json-tree|records|node-edge-list|custom-mapping|turtle|front-matter|source-path)/index\\.ts$',
           // graph-project subpath-export barrels consumed via package.json "exports"
           'graph-project/src/index\\.ts$',
           'graph-project/src/(property-graph|projection|adjacency)/index\\.ts$',
+          // graph-validate's package entry, consumed via package.json "exports"
+          'graph-validate/src/index\\.ts$',
           // graph-corpus-sdk subpath-export barrels consumed via package.json "exports"
           'graph-corpus-sdk/src/index\\.ts$',
           'graph-corpus-sdk/src/(eef-strands|threads)/index\\.ts$',
