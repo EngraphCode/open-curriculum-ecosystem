@@ -170,6 +170,17 @@ describe('cleanupOldGenerations', () => {
     // 1 deletion per kind × 6 kinds = 6 total
     expect(result.deleted).toBe(6);
   });
+
+  it('never deletes an index whose name holds no version', async () => {
+    const deps = createCleanupDeps({
+      listVersionedIndexes: async () =>
+        ok(['oak_lessons_v1', 'oak_lessons_v2026-02-01-000000', 'oak_lessons_v2026-03-07-143022']),
+    });
+
+    const result = await cleanupOldGenerations(deps, LIVE_VERSION);
+
+    expect(result).toEqual({ deleted: 0, failed: 0 });
+  });
 });
 
 describe('cleanupOrphanedIndexes', () => {

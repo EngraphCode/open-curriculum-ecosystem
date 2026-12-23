@@ -147,7 +147,7 @@ describe('promote', () => {
   });
 
   it('never names the promoted version as its own rollback version, even if the record did', async () => {
-    const { deps } = createCollectingDeps(
+    const { deps, deleted } = createCollectingDeps(
       record(MIDDLE, MIDDLE),
       switching(NO_ALIAS_TARGETS, MIDDLE),
     );
@@ -155,6 +155,7 @@ describe('promote', () => {
     const result = await createIndexLifecycleService(deps).promote(MIDDLE);
 
     expect(result).toMatchObject({ ok: true, value: { version: MIDDLE, previousVersion: null } });
+    expect(new Set(deleted)).toEqual(new Set([OLDEST, OLDER].flatMap(indexNamesOf)));
   });
 
   it('refuses the version that is already live before anything changes', async () => {
