@@ -146,7 +146,12 @@ describe('readFrontMatter', () => {
     ['on the first line of a text', ['title: #12 is mended', '  and more'], 'title', 2],
     ['on the opening line of a block of text', ['title: | #12', '  is mended'], 'title', 2],
     ['at the left margin', ['title: merged in', '#518', 'number: 8'], 'title', 3],
-    ['after other fields', ['type: Plan', 'state: live', 'title: merged in', '  #518'], 'title', 5],
+    [
+      'after other fields',
+      ['type: Plan', 'state: live', 'title: merged in', '  #518', 'number: 8'],
+      'title',
+      5,
+    ],
     ['between two items of a list', ['advances:', '  - one', '  #c1', '  - two'], 'advances', 4],
   ])('refuses text that starts with "#" %s', (_name, lines, key, line) => {
     const result = readFrontMatter(planText(...lines), HEADINGS);
