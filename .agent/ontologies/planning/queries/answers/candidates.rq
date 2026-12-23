@@ -1,0 +1,95 @@
+# The candidates, in the order of priority: the work plans that could be taken up. Each is of a live
+# delivery plan, or restores something, and is neither taken nor closed. Whether one is ready is said by
+# the queries blocked-*.rq: it is, when none of them has a row for it.
+#
+# The planning framework's initiative is the active one with the lowest `priority`, and of two alike the
+# one with the lower address. The ranks:
+#   1  in it, critical advisories that restore a criterion of one of its strategic plans
+#   2  in it, bug fixes that do so
+#   3  in it, maintenance
+#   4  in it, new work
+#   5  every other critical advisory
+#   6  every other bug fix
+#   7  the other initiatives by `priority`, and in each, maintenance before new work
+#   8  what reaches no initiative, maintenance before new work
+# Within each: the strategic plan's `place`, the delivery plan's `place`, `number`, and the address. An
+# absent value comes first.
+#
+# A plan gives one row, also when a broken rule leaves it two titles or two parents: of two values the
+# lower is taken. Work with no `kind` anywhere, which is an error too, is placed as new work.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT ?plan ?title
+WHERE {
+  {
+    SELECT ?plan
+      (MIN(?oneTitle) AS ?title)
+      (MIN(?oneRank) AS ?rank)
+      (MIN(?onePriority) AS ?priority)
+      (MIN(?oneInitiative) AS ?initiativeAddress)
+      (MIN(?oneKindOrder) AS ?kindOrder)
+      (MIN(?oneStrategicPlace) AS ?strategicPlace)
+      (MIN(?oneDeliveryPlace) AS ?deliveryPlace)
+      (MIN(?oneNumber) AS ?number)
+    WHERE {
+      ?plan a plan:WorkPlan .
+      FILTER NOT EXISTS { ?plan plan:takenBy ?agent }
+      FILTER NOT EXISTS { ?plan plan:closing ?closing }
+      FILTER(
+        EXISTS { ?plan plan:restores ?restored } ||
+        EXISTS { ?plan plan:serves ?live . ?live a plan:DeliveryPlan ; plan:state plan:live }
+      )
+      OPTIONAL { ?plan plan:title ?oneTitle }
+      OPTIONAL { ?plan plan:number ?oneNumber }
+
+      # The kind is its own, or else that of the delivery plan that it serves.
+      OPTIONAL { ?plan plan:workKind ?ownKind }
+      OPTIONAL { ?plan plan:serves/plan:workKind ?parentKind }
+      BIND(COALESCE(?ownKind, ?parentKind, plan:newWork) AS ?kind)
+
+      # The delivery plan is the one that it serves or whose slot it takes.
+      OPTIONAL { ?plan (plan:serves|plan:takesSlotOf)/plan:place ?oneDeliveryPlace }
+
+      # The strategic plan is the one that its line upwards reaches, by `serves` or through a criterion.
+      OPTIONAL {
+        ?plan plan:serves?/(plan:serves|(plan:restores/^plan:hasCriterion)) ?strategicPlan .
+        ?strategicPlan a plan:StrategicPlan .
+        OPTIONAL { ?strategicPlan plan:place ?oneStrategicPlace }
+        OPTIONAL {
+          ?strategicPlan plan:serves ?initiative .
+          ?initiative a plan:Initiative .
+          OPTIONAL { ?initiative plan:priority ?initiativePriority }
+        }
+      }
+      BIND(EXISTS {
+        ?plan plan:serves?/plan:restores/^plan:hasCriterion ?strategicPlan
+      } AS ?restoresCriterion)
+
+      OPTIONAL {
+        SELECT ?framework
+        WHERE {
+          ?framework a plan:Initiative ;
+            plan:state plan:active ;
+            plan:priority ?lowest .
+          FILTER(isNumeric(?lowest))
+        }
+        ORDER BY ?lowest STR(?framework)
+        LIMIT 1
+      }
+      BIND(COALESCE(?initiative = ?framework, false) AS ?inFramework)
+
+      BIND(
+        IF(?kind = plan:criticalAdvisory, IF(?inFramework && ?restoresCriterion, 1, 5),
+        IF(?kind = plan:bugFix, IF(?inFramework && ?restoresCriterion, 2, 6),
+        IF(?inFramework, IF(?kind = plan:maintenance, 3, 4),
+        IF(BOUND(?initiative), 7, 8)))) AS ?oneRank)
+
+      # These three order the ranks 7 and 8 alone.
+      BIND(IF(?oneRank = 7, ?initiativePriority, 0) AS ?onePriority)
+      BIND(IF(?oneRank = 7, STR(?initiative), "") AS ?oneInitiative)
+      BIND(IF(?oneRank >= 7 && ?kind != plan:maintenance, 1, 0) AS ?oneKindOrder)
+    }
+    GROUP BY ?plan
+  }
+}
+ORDER BY ?rank ?priority ?initiativeAddress ?kindOrder ?strategicPlace ?deliveryPlace ?number STR(?plan)

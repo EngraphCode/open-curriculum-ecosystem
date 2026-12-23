@@ -1,0 +1,35 @@
+# What a work plan waits for: each ordering edge to a plan that is not met. One row for each.
+#
+# An edge is met when the work plan that it points to is closed as `done`, or the delivery plan has
+# `state: done`. One closed as abandoned does not meet it, and neither does an address that is no plan
+# here, which has no ?otherTitle.
+#
+# An edge of a delivery plan holds for each work plan that serves it, but for the one that the edge itself
+# points to, which cannot wait for itself. A work plan that only takes the slot does not serve it.
+#
+# The rows are of every work plan, open or not: which ones are candidates is said in candidates.rq alone.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result ?elsewhere
+WHERE {
+  ?plan a plan:WorkPlan ;
+    plan:serves? ?stating .
+  ?stating plan:hasEdge/rdf:rest*/rdf:first ?edge .
+  ?edge plan:edgeKind plan:ordering ;
+    plan:edgePlan ?other .
+  FILTER(?stating = ?plan || ?other != ?plan)
+  FILTER NOT EXISTS { ?other plan:closing/plan:closedAs plan:done }
+  FILTER NOT EXISTS { ?other a plan:DeliveryPlan ; plan:state plan:done }
+  OPTIONAL { ?other plan:title ?otherTitle }
+  OPTIONAL { ?edge plan:edgeResult ?result }
+  BIND("ordering" AS ?reason)
+  # The other plan is a live delivery plan or is in one, by serving it or by taking its slot, and that is
+  # not the delivery plan of this one.
+  BIND(EXISTS {
+    ?other (plan:serves|plan:takesSlotOf)? ?live .
+    ?live a plan:DeliveryPlan ; plan:state plan:live .
+    FILTER NOT EXISTS { ?plan plan:serves|plan:takesSlotOf ?live }
+  } AS ?elsewhere)
+}
+ORDER BY ?plan ?other ?result

@@ -8,6 +8,7 @@ import { err, map, ok, type Result } from '@oaknational/result';
 
 import { parseFlags } from '../core/parse-flags.js';
 import { TimeSchema } from './expectation.js';
+import { PRINT_FILES } from './prints.js';
 import { ALL_CASES_FOLDER, BASE_FOLDER, CASES_FOLDER } from './read-cases.js';
 import { ONTOLOGY_FOLDER, THEMES_PATH } from './read-ontology.js';
 
@@ -30,7 +31,9 @@ areas, which it has to copy.
 
 A run of every case takes in, from ${ALL_CASES_FOLDER}:
   rules/<case>/         The cases of the rules.
-  prints/<case>/        Cases that also hold what has to be printed: errors.txt, tripwires.txt.
+  prints/<case>/        Cases that also hold what has to be printed, a file for each section:
+                        ${PRINT_FILES.slice(0, 4).join(', ')},
+                        ${PRINT_FILES.slice(4).join(', ')}.
   parts/<name>.json     Lists of single changes to the base set, each a case.
   lists/stage-<n>.json  The rows and the rules that have to be proved, for stages 1 and 2. The run
                         fails when one is not, or when a rule fires that is on no list.
@@ -40,8 +43,8 @@ but for a README.md, which is passed over. Any other file there is refused, and 
 else stands in a case or beside one, and a symbolic link. A .DS_Store is passed over.
 
 Options (none is required, and each is given once). A path is from the repository's root, or a whole one:
-  --cases <case>,...    The name of each case, or the path of its folder, anywhere. A path has
-                        a / in it.
+  --cases <case>,...    The name of each case, of a rule or of a print, or the path of its folder,
+                        anywhere. A path has a / in it.
                         Default: every folder of ${CASES_FOLDER}, and the prints,
                         the parts and the lists beside it. A smaller run is held to no list.
   --shapes <file>,...   The files of the rules: .ttl for shapes, .rq for a rule that is a query.

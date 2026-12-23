@@ -4,8 +4,10 @@ import { describe, expect, it } from 'vitest';
 
 import { runCaseCommand } from './case-command.js';
 import type { CommandResult } from './command-result.js';
+import { answerQueries } from './test-helpers/answer-queries.js';
 import {
   deliveryPlanText,
+  NOW,
   ontologyFiles,
   shapesFile,
   workPlanText,
@@ -137,11 +139,11 @@ describe('the expected prints', () => {
     ]);
   });
 
-  it('are refused for a section that is not built', async () => {
-    const { exitCode, errors } = await run({ ...printCase(right), [`${folder}/map.txt`]: '' });
-
-    expect(exitCode).toBe(1);
-    expect(errors.join('\n')).toContain('map.txt cannot be compared');
+  it('are found by the name of their case, as the cases of the rules are', async () => {
+    expect(await run(printCase(right), '--cases', 'two,one')).toMatchObject({
+      exitCode: 0,
+      output: [expect.stringContaining('OK (2 case(s) as expected)')],
+    });
   });
 
   it('are refused in a case of the rules', async () => {
@@ -149,6 +151,101 @@ describe('the expected prints', () => {
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^stray-file: The case "one": errors\.txt /u);
+  });
+});
+
+describe('the expected answers', () => {
+  const folder = `${CASES}/prints/three`;
+  const queries: Tree = Object.fromEntries(
+    Object.entries(answerQueries).map(([name, text]) => [
+      `${ONTOLOGY}/queries/answers/${name}`,
+      text,
+    ]),
+  );
+  const answerCase = (expectation: object, prints: Tree): Tree => ({
+    ...queries,
+    [`${folder}/case.json`]: JSON.stringify({ rows: [], ...expectation }),
+    ...Object.fromEntries(
+      Object.entries(prints).map(([name, text]) => [`${folder}/${name}`, text]),
+    ),
+  });
+  const passes = { now: NOW, passes: true };
+  const WORK_PLAN = 'Write the terms (alpha/work-plan.md)';
+  const DELIVERY_PLAN = 'The terms (alpha/delivery-plan.md)';
+  const right: Tree = {
+    'ready.txt': `Ready (1)\n- ${WORK_PLAN}\n`,
+    'not-ready.txt': 'Not ready (0)\nnone\n',
+    'nobody-acting.txt': `Stated with nobody acting (2)
+- ${DELIVERY_PLAN}: has ready work and nothing taken
+- ${WORK_PLAN}: taken by Ash since 2026-01-01T09:00:00Z, and not closed
+`,
+    'waiting.txt': 'Waiting on work elsewhere (0)\nnone\n',
+    'map.txt': `What serves what (2)\n- Restores\n  - ${DELIVERY_PLAN}\n    - ${WORK_PLAN}\n`,
+  };
+
+  it('are compared, each section with its own file', async () => {
+    expect(await run(answerCase(passes, right))).toMatchObject({ exitCode: 0 });
+  });
+
+  it.each(Object.keys(right))('are refused for another line in %s', async (file) => {
+    const { exitCode, errors } = await run(answerCase(passes, { ...right, [file]: 'Other (0)' }));
+
+    expect(exitCode).toBe(1);
+    expect(errors.join('\n')).toContain(`${file} line 1: expected "Other (0)", and "`);
+  });
+
+  it('are asked for at the time of the case', async () => {
+    const before = { ...passes, now: '2025-01-01T09:00:00Z' };
+    const acting = `Stated with nobody acting (1)\n- ${DELIVERY_PLAN}: has ready work and nothing taken`;
+
+    expect(await run(answerCase(before, { 'nobody-acting.txt': acting }))).toMatchObject({
+      exitCode: 0,
+    });
+  });
+
+  it('are refused in a case that gives no time', async () => {
+    const { exitCode, errors } = await run(answerCase({ passes: true }, right));
+
+    expect(exitCode).toBe(1);
+    expect(errors.join('\n')).toContain('case.json has no "now"');
+  });
+
+  it('are none, not even a heading, where a plan could not be read', async () => {
+    const refused = {
+      now: NOW,
+      breaks: { 'no-front-matter': { severity: 'error', places: ['alpha/work-plan.md'] } },
+    };
+    const files = {
+      ...answerCase(refused, { 'ready.txt': 'Ready (0)' }),
+      [`${folder}/alpha/work-plan.md`]: 'no front matter',
+    };
+    const { exitCode, errors } = await run(files);
+
+    expect(exitCode).toBe(1);
+    expect(errors.slice(2)).toStrictEqual([
+      '    - ready.txt line 1: expected "Ready (0)", and nothing is printed',
+    ]);
+  });
+
+  it('cannot be compared without every answer query', async () => {
+    const files = Object.fromEntries(
+      Object.entries(answerCase(passes, right)).filter(([file]) => !file.endsWith('/serves.rq')),
+    );
+    const { exitCode, errors } = await run(files);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^missing-file: .*serves\.rq /u);
+  });
+
+  it('are refused by the name of the query that cannot be asked', async () => {
+    const files = {
+      ...answerCase(passes, right),
+      [`${ONTOLOGY}/queries/answers/serves.rq`]: 'ASK {}',
+    };
+    const { exitCode, errors } = await run(files);
+
+    expect(exitCode).toBe(1);
+    expect(errors.join('\n')).toContain('not-a-select: serves.rq: ');
   });
 });
 

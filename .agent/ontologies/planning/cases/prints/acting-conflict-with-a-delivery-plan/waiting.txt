@@ -1,0 +1,3 @@
+Waiting on work elsewhere (2)
+- Send one message (beta/work-plan-11.md): conflicts with The search itself (alpha/work-plan-2.md), which is taken: the list of towns, which both change
+- Send one message (beta/work-plan-11.md): conflicts with Labels that carry the soil (alpha/work-plan-3.md), which is taken: the list of towns, which both change

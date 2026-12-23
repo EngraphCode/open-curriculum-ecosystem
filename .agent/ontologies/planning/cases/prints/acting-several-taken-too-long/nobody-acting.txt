@@ -1,0 +1,4 @@
+Stated with nobody acting (3)
+- The search itself (alpha/work-plan-2.md): taken by sample-agent-2 (Implementer) since 2026-12-23T12:28:40Z, and not closed
+- One picture for each soil (alpha/work-plan-7.md): taken by sample-agent-7 (Implementer) since 2026-12-23T12:20:15Z, and not closed
+- Find the cold evenings (beta/work-plan-10.md): taken by sample-agent-5 (Implementer) since 2026-12-23T12:32:15Z, and not closed

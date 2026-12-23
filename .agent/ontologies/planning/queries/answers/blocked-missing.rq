@@ -1,0 +1,52 @@
+# What a work plan lacks before it can be ready: one row for each thing that is missing.
+#
+# It asks this of every work plan. Which of them are candidates is said by candidates.rq alone, and
+# whoever joins the rows leaves out those of the others.
+#
+# No other plan stands in the way here, so ?other, ?otherTitle and ?result have no value, and nothing
+# waits elsewhere.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result ?elsewhere
+WHERE {
+  {
+    ?plan a plan:WorkPlan .
+    FILTER NOT EXISTS { ?plan plan:hasCriterion ?any }
+    BIND("no-criteria" AS ?reason)
+  } UNION {
+    ?plan a plan:WorkPlan ;
+      plan:hasCriterion ?criterion .
+    FILTER NOT EXISTS { ?criterion plan:hasProof ?proof }
+    BIND("no-criteria" AS ?reason)
+  } UNION {
+    ?plan a plan:WorkPlan .
+    FILTER NOT EXISTS { ?plan plan:estimateMinutes ?minutes }
+    BIND("no-estimate" AS ?reason)
+  } UNION {
+    ?plan a plan:WorkPlan .
+    FILTER NOT EXISTS { ?plan plan:whoGains/plan:empty false }
+    BIND("no-who-gains" AS ?reason)
+  } UNION {
+    # Its line upwards runs by `serves` and, through the criterion restored, by `restores`. The delivery
+    # plan whose slot it takes is not on it. An agreement has both its parts.
+    ?plan a plan:WorkPlan .
+    FILTER NOT EXISTS {
+      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))+/plan:agreed ?agreement .
+      ?agreement plan:agreedAt ?at ;
+        plan:agreedWhere ?where .
+    }
+    # A line that ends at a thing we run, through a critical advisory, counts as agreed. Such a thing is
+    # a package URL or a web address, and never the address of a plan or of a part of one.
+    FILTER NOT EXISTS {
+      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?advisory .
+      ?advisory plan:workKind plan:criticalAdvisory ;
+        plan:restores ?thing .
+      FILTER(isIRI(?thing))
+      FILTER(REGEX(STR(?thing), "^(pkg:.|https?://.)"))
+      FILTER(!REGEX(STR(?thing), "^https?://example[.]org/oce/planning/"))
+    }
+    BIND("not-agreed" AS ?reason)
+  }
+  BIND(false AS ?elsewhere)
+}
+ORDER BY ?plan ?reason

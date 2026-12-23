@@ -1,0 +1,32 @@
+# What serves what: each plan but a vision, which nothing links to, with its class and what it serves.
+#
+# ?parent is what `serves` names, and nothing else. An initiative has none. Neither has a delivery plan or
+# a work plan that restores.
+#
+# ?order is the number that the plan has in its parent: the `priority` of an initiative, the `place` of a
+# strategic plan or a delivery plan, the `number` of a work plan. A job card has none.
+#
+# ?slot is the delivery plan whose slot a work plan takes, and is left out where it takes none.
+#
+# Each plan gives one row, or one for each parent and slot where a rule is broken and it has two of either.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT ?plan (MIN(?anyTitle) AS ?title) ?type ?parent (MIN(?anyOrder) AS ?order) ?slot
+WHERE {
+  VALUES ?type { plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard }
+  ?plan a ?type .
+  OPTIONAL { ?plan plan:title ?anyTitle }
+  OPTIONAL { ?plan plan:serves ?parent }
+  OPTIONAL { ?plan plan:takesSlotOf ?slot }
+  OPTIONAL {
+    VALUES (?type ?field) {
+      (plan:Initiative plan:priority)
+      (plan:StrategicPlan plan:place)
+      (plan:DeliveryPlan plan:place)
+      (plan:WorkPlan plan:number)
+    }
+    ?plan ?field ?anyOrder .
+  }
+}
+GROUP BY ?plan ?type ?parent ?slot
+ORDER BY ?type ?order ?plan ?parent ?slot

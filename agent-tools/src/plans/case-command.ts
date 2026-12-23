@@ -5,9 +5,10 @@
  * @packageDocumentation
  */
 
-import { err, type Result } from '@oaknational/result';
+import { err, map, ok, type Result } from '@oaknational/result';
 
 import { readCaseSet } from './all-cases.js';
+import { readAnswerQueries } from './answer-queries.js';
 import { hasRules, readOntology, type PlanningOntology } from './build-graph.js';
 import { NAME, readCaseFlags, USAGE } from './case-flags.js';
 import {
@@ -20,10 +21,12 @@ import {
 } from './command-result.js';
 import { judgeList } from './lists.js';
 import { onOneLine } from './print.js';
+import { expectsAnswer } from './prints.js';
 import { runQuery } from './query-command.js';
+import type { CaseFiles } from './read-case.js';
 import { BASE_THEMES } from './read-cases.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import { runCases, type CaseResult } from './run-cases.js';
+import { runCases, type CaseResult, type CaseRun } from './run-cases.js';
 
 const asItem = (mismatch: string): string => onOneLine(`    - ${mismatch}`);
 
@@ -61,6 +64,25 @@ async function readRules(
     : ontology;
 }
 
+/** What every case of a run is held to: the rules, and the answer queries where a print needs them. */
+type Asks = Pick<CaseRun, 'ontology' | 'answerQueries'>;
+
+async function readAsks(
+  input: CommandInput,
+  cases: readonly CaseFiles[],
+  ruleFiles: readonly string[] | undefined,
+): Promise<Result<Asks, CouldNotRunError>> {
+  const ontology = await readRules(input, ruleFiles);
+  if (!ontology.ok) {
+    return ontology;
+  }
+  if (!cases.some(({ prints = [] }) => expectsAnswer(prints))) {
+    return ok({ ontology: ontology.value });
+  }
+  const queries = await readAnswerQueries(input.cwd, input.fileSystem);
+  return map(queries, (answerQueries) => ({ ontology: ontology.value, answerQueries }));
+}
+
 async function run(
   input: CommandInput,
   asked: readonly string[] | undefined,
@@ -70,12 +92,12 @@ async function run(
   if (!set.ok) {
     return couldNotRun(set.error);
   }
-  const ontology = await readRules(input, ruleFiles);
-  if (!ontology.ok) {
-    return couldNotRun(ontology.error);
-  }
   const { held, ...cases } = set.value;
-  const results = await runCases({ ...cases, ontology: ontology.value });
+  const asks = await readAsks(input, cases.cases, ruleFiles);
+  if (!asks.ok) {
+    return couldNotRun(asks.error);
+  }
+  const results = await runCases({ ...cases, ...asks.value });
   if (!results.ok) {
     return couldNotRun(results.error);
   }

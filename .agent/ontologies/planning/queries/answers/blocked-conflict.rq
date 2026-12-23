@@ -1,0 +1,45 @@
+# What a work plan is in conflict with: each other work plan that is taken and not closed, where either of
+# the two states the conflict. One row for each.
+#
+# One plan states a conflict and it is read from both, so the query looks from each end. At either end, a
+# delivery plan stands for each work plan that serves it, and a work plan for itself. A work plan that only
+# takes the slot does not serve it.
+#
+# The rows are of every work plan, open or not: which ones are candidates is said in candidates.rq alone.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+
+SELECT DISTINCT ?plan ?reason ?other ?otherTitle ?result ?elsewhere
+WHERE {
+  {
+    ?stating plan:hasEdge/rdf:rest*/rdf:first ?edge .
+    ?edge plan:edgeKind plan:conflict ;
+      plan:edgePlan ?named .
+    ?plan a plan:WorkPlan ;
+      plan:serves? ?stating .
+    ?other a plan:WorkPlan ;
+      plan:serves? ?named .
+  } UNION {
+    ?stating plan:hasEdge/rdf:rest*/rdf:first ?edge .
+    ?edge plan:edgeKind plan:conflict ;
+      plan:edgePlan ?named .
+    ?plan a plan:WorkPlan ;
+      plan:serves? ?named .
+    ?other a plan:WorkPlan ;
+      plan:serves? ?stating .
+  }
+  FILTER(?other != ?plan)
+  FILTER EXISTS { ?other plan:takenBy ?agent }
+  FILTER NOT EXISTS { ?other plan:closing ?closing }
+  OPTIONAL { ?other plan:title ?otherTitle }
+  OPTIONAL { ?edge plan:edgeResult ?result }
+  BIND("conflict" AS ?reason)
+  # The other work plan is in a live delivery plan, by serving it or by taking its slot, and that is not
+  # the delivery plan of this one.
+  BIND(EXISTS {
+    ?other plan:serves|plan:takesSlotOf ?live .
+    ?live a plan:DeliveryPlan ; plan:state plan:live .
+    FILTER NOT EXISTS { ?plan plan:serves|plan:takesSlotOf ?live }
+  } AS ?elsewhere)
+}
+ORDER BY ?plan ?other ?result

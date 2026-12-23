@@ -1,5 +1,5 @@
 /**
- * What the `plans` command prints, word for word.
+ * What the `plans` command prints of a check, word for word, and what every print shares.
  *
  * @packageDocumentation
  */
@@ -7,6 +7,7 @@
 import type { Row } from '@oaknational/graph-validate';
 
 import type { PlanCheck, PlanFault } from './check-plans.js';
+import { inOrder } from './in-order.js';
 import { placeName } from './places.js';
 import { XSD_STRING } from './vocabulary.js';
 
@@ -43,19 +44,19 @@ function faultLine({ place, title, heldBy, rule, message, field }: PlanFault): s
   return onOneLine(`- ${plan}: ${rule}: ${message}${at}`);
 }
 
-/** By code units, which no computer's language changes. */
-function inOrder(a: string, b: string): number {
-  if (a === b) {
-    return 0;
-  }
-  return a < b ? -1 : 1;
+/** A heading with its count, and its lines, or `none` under it. */
+export function section(
+  title: string,
+  lines: readonly string[],
+  count = lines.length,
+): readonly string[] {
+  return [`${title} (${String(count)})`, ...(lines.length === 0 ? ['none'] : lines)];
 }
 
-function section(title: string, faults: readonly PlanFault[]): readonly string[] {
-  const lines = faults
+function faultLines(faults: readonly PlanFault[]): readonly string[] {
+  return faults
     .toSorted((a, b) => inOrder(a.place, b.place) || inOrder(faultLine(a), faultLine(b)))
     .map(faultLine);
-  return [`${title} (${String(faults.length)})`, ...(lines.length === 0 ? ['none'] : lines)];
 }
 
 const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
@@ -65,9 +66,9 @@ export function printCheck({ rulesRan, faults }: PlanCheck): readonly string[] {
   const errors = faults.filter(({ severity }) => severity === 'error');
   const warnings = faults.filter(({ severity }) => severity === 'warning');
   return [
-    ...section('Errors', errors),
+    ...section('Errors', faultLines(errors)),
     '',
-    ...(rulesRan ? section('Tripwires', warnings) : [NO_RULE_RUN]),
+    ...(rulesRan ? section('Tripwires', faultLines(warnings)) : [NO_RULE_RUN]),
   ];
 }
 

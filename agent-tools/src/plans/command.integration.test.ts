@@ -6,6 +6,7 @@ import { runCaseCommand } from './case-command.js';
 import type { CommandResult } from './command-result.js';
 import { runPlansCommand } from './command.js';
 import type { PlanFileSystem } from './file-system.js';
+import { answerQueries } from './test-helpers/answer-queries.js';
 import {
   deliveryPlanText,
   NOW,
@@ -25,6 +26,10 @@ const ontology: Readonly<Record<string, string>> = Object.fromEntries(
     { path: 'themes.ttl', text: '' },
     ...ontologyFiles.shapes.map(({ path, text }) => ({ path: `shapes/${path}`, text })),
     ...ontologyFiles.ruleQueries.map(({ path, text }) => ({ path: `queries/rules/${path}`, text })),
+    ...Object.entries(answerQueries).map(([name, text]) => ({
+      path: `queries/answers/${name}`,
+      text,
+    })),
   ].map(({ path, text }): [string, string] => [`${ONTOLOGY}/${path}`, text]),
 );
 /** The context and the terms alone, as before the first rule is written. */
@@ -46,7 +51,7 @@ async function runPlans(
 }
 
 describe('the plans command', () => {
-  it('prints a broken rule with its file, and ends with 1', async () => {
+  it('prints a broken rule with its file, gives the answers still, and ends with 1', async () => {
     const files = {
       ...ontology,
       ...plans,
@@ -61,9 +66,40 @@ describe('the plans command', () => {
         '',
         'Tripwires (0)',
         'none',
+        '',
+        'Ready (1)',
+        '- Write the terms (alpha/work-plan.md)',
+        '',
+        'Not ready (0)',
+        'none',
+        '',
+        'Stated with nobody acting (2)',
+        '- The terms (alpha/delivery-plan.md): has ready work and nothing taken',
+        '- Write the terms (alpha/work-plan.md): taken by Ash since 2026-01-01T09:00:00Z, and not closed',
+        '',
+        'Waiting on work elsewhere (0)',
+        'none',
       ],
       errors: [],
     });
+  });
+
+  it('prints last what serves what, where it is asked for', async () => {
+    const { exitCode, output } = await runPlans(
+      { ...ontology, ...plans },
+      '--root',
+      'alpha=/plans',
+      '--map',
+    );
+
+    expect(exitCode).toBe(0);
+    expect(output.slice(-5)).toStrictEqual([
+      '',
+      'What serves what (2)',
+      '- Restores',
+      '  - The terms (alpha/delivery-plan.md)',
+      '    - Write the terms (alpha/work-plan.md)',
+    ]);
   });
 
   it('gives the rules the time it was started at, and ends with 0 on a warning', async () => {
@@ -88,7 +124,7 @@ describe('the plans command', () => {
 
     expect(exitCode).toBe(1);
     expect(output.join('\n')).toMatch(
-      /- alpha\/work-plan\.md: no-front-matter: .*\n\nNo rule was run/u,
+      /- alpha\/work-plan\.md: no-front-matter: .*\n\nNo rule was run, and which work is ready is not known\.$/u,
     );
   });
 
@@ -217,6 +253,20 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       { ...ontology, ...plans, [`${ONTOLOGY}/themes.ttl`]: 'theme:' },
       ['--root', 'alpha=/plans'],
       'bad-turtle: themes.ttl: ',
+    ],
+    [
+      'an answer query that is not there',
+      Object.fromEntries(
+        Object.entries({ ...ontology, ...plans }).filter(([file]) => !file.endsWith('/serves.rq')),
+      ),
+      ['--root', 'alpha=/plans'],
+      `missing-file: ${ONTOLOGY}/queries/answers/serves.rq `,
+    ],
+    [
+      'an answer query that is none',
+      { ...ontology, ...plans, [`${ONTOLOGY}/queries/answers/serves.rq`]: 'ASK {}' },
+      ['--root', 'alpha=/plans'],
+      'not-a-select: serves.rq: ',
     ],
     ['a flag it does not know', {}, ['--rot', 'alpha=/plans'], 'Invalid flags: '],
     ['a root with no folder', {}, ['--root', 'alpha'], 'Invalid flags: '],
