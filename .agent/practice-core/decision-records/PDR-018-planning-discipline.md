@@ -22,10 +22,11 @@ aspirations).
 ## Amendment Log
 
 - **2026-12-23 amendment — the entry of 2026-07-23 holds of the host's plan nodes
-  alone.** The host now also has plans that its planning ontology governs. Those
-  state their own state, and work under one starts only when the line upwards
-  from it reaches something that the owner has agreed or, through a critical
-  advisory, ends at a thing the host runs.
+  alone.** The host's planning ontology now governs a second kind of plan. Plans
+  of that kind state their own state, because such a plan holds current intent,
+  and work under one starts only when the line upwards from it reaches something
+  that the owner has agreed or, through a critical advisory, ends at a thing the
+  host runs. This entry records a fact, and claims no ruling of the owner.
 
 - **2026-07-23 amendment — lifecycle-lane realisation superseded in the source
   host (Heron lifts Summit / claude / claude-fable-5; records the owner-ratified

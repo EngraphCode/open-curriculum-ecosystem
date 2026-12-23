@@ -156,9 +156,9 @@ stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
 
 ## Body Requirements
 
-What every non-trivial plan must define, what never goes in its body, and what a plan for a
-fresh session holds are in [`references/node-body.md`](../../../.agent/skills/planning/plan/references/node-body.md): read it before
-writing or revising a plan's body, and when slicing its work at pickup.
+What every non-trivial `*.plan.md` node must define, what never goes in its body, and what a
+plan for a fresh session holds are in [`references/node-body.md`](../../../.agent/skills/planning/plan/references/node-body.md): read
+it before writing or revising a plan's body, and when slicing its work at pickup.
 
 ## Authoring Disciplines (unchanged by estate structure)
 

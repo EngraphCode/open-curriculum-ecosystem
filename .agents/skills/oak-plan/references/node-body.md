@@ -4,7 +4,10 @@ Part of [the `plan` skill](../SKILL.md). Read this before writing or revising th
 
 ## Body Requirements
 
-Every non-trivial plan MUST define:
+Every non-trivial `*.plan.md` node MUST define the parts below. A plan under
+`.agent/plans/tiers/` has the fields and headings that the shapes in
+`.agent/ontologies/planning/` give its tier, and no others, so it has no
+`## Review dispositions` section.
 
 1. **Goal** — the user-impact outcome sought.
 2. **User groups and value** — the groups who will experience or consume

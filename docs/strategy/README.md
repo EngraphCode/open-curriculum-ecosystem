@@ -78,9 +78,10 @@ scoped demonstrations and the evidence discipline that lets their learning compo
 
 ## Strategic choices (the traceability spine)
 
-Every plan in the estate traces to a **strategic choice** here: each strategic node serves
-exactly one published choice, and each delivery plan serves one strategic node, inheriting
-its upward trace. Every choice traces to a vision element, and every vision element to one
+Every strategic and delivery `*.plan.md` node traces to a **strategic choice** here: each
+strategic node serves exactly one published choice, and each delivery plan serves one
+strategic node, inheriting its upward trace. A strategic plan under `.agent/plans/tiers/`
+serves an initiative instead. Every choice traces to a vision element, and every vision element to one
 of Oak's goals — so the choices are an enumerable, stable set with IDs, and the spine reads
 upward for coherence.
 

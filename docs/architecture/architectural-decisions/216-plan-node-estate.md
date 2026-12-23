@@ -140,7 +140,8 @@ This decision now governs `*.plan.md` nodes alone. As accepted, it governed
 every plan under `.agent/plans/`. Plans under `.agent/plans/tiers/` are
 governed by the shapes and rule queries in `.agent/ontologies/planning/`,
 because they state their own state and are replaced, not superseded. What
-this record decided of `*.plan.md` nodes is unchanged.
+this record decided of `*.plan.md` nodes is unchanged. This entry records a
+fact, and claims no ruling of the owner.
 
 ## Consequences
 

@@ -19,9 +19,9 @@ algorithm and data-structure foundations decision records the direction).
 not superseded, and version control holds its history, because it states
 current intent alone (§2, §The unifying schema). A decision record is
 corrected in place, with a dated entry for each change, because its reader
-needs the decision as it stands. The laws on observations and on published
-identifiers are unchanged. The owner approved the plan for this change on
-2026-12-23.
+needs the decision as it stands. The law on observations is unchanged, and the
+law on published identifiers is unchanged for everything but such a plan. The
+owner approved the plan for this change on 2026-12-23.
 
 **Related**:
 [PDR-105](PDR-105-reference-direction-invariants.md)

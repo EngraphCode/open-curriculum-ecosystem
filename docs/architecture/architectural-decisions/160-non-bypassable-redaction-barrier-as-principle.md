@@ -320,4 +320,5 @@ observability`, and (d) preserves browser-safety via a
   and a structural rule is the instrument for a structural invariant.
 - **2026-12-23** — Alternative 1 no longer cites a convention of successor
   ADRs, because a decision record is now corrected in place with a dated
-  entry. The decision and its other reason are unchanged.
+  entry. The decision and its other reason are unchanged. This entry
+  records a fact, and claims no ruling of the owner.
