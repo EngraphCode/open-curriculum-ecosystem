@@ -247,8 +247,8 @@ it.
 - Route findings surfaced but out of scope (a blind gate, a stale include,
   an architecture question) to the field notes and the plan — never widen the
   lane.
-- Run the full aggregate gate (`pnpm check`), push, and
-  land via PR. Work is not safe until pushed and on a PR.
+- Push, and land via PR. The pre-push hook runs the full aggregate gate
+  (`pnpm check`), so do not run it by hand first. Work is not safe until pushed and on a PR.
 
 ## Failure handling
 
