@@ -287,13 +287,15 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 
 #### `promote` and `rollback`
 
+- **Before `promote` or `versioned-ingest`, run `pnpm install` and `pnpm build` at the root of a checkout that contains this paragraph.** The commands run the built SDK, and an older build deletes the version it has just made live when two or more versions are newer.
 - **`promote` changes live search at once, then deletes older versions.** It keeps the version just promoted, the version it replaced and the two newest, and deletes every other version of the same target, staged ones included. `versioned-ingest` does the same.
 - `promote` takes one exact, full version name, and refuses anything else before it changes anything. It also refuses the version that is already live.
 - **To return to the previous version, run `admin rollback` once, not `promote`.** It changes live search at once, and a second run switches forward again.
 - **If the indexes of the live version have been deleted, `rollback` refuses and live search has no indexes.** Run no further lifecycle command until you have read `admin validate-aliases`, `admin meta get` and `admin status`. Then:
   1. Find the version that was live before: the record's `previous_version`. **Stop and ask for help** if the record names none or not the one you expect, or if only some of the six live names are missing: no lifecycle command repairs that.
-  2. Confirm with `admin status` that this version still has its six indexes.
-  3. Promote it. Newer versions need not be deleted first. `rollback` has nothing to return to until the next `promote` or `versioned-ingest`.
+  2. Confirm with `admin status` that this version still has its six indexes. If it does not, stop and ask for help.
+  3. Run the build described above. If you cannot, first delete newer versions with `admin delete-version`, by exact name, until `admin status` shows at most one newer than this version.
+  4. Promote it. `rollback` has nothing to return to until the next `promote` or `versioned-ingest`.
 
   After a command refuses, its lease can hold up the next one until it expires, 120 seconds by default.
 

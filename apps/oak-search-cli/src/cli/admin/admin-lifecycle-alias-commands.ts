@@ -56,7 +56,7 @@ export function registerPromoteCmd(parent: Command, cliEnvLoader: SearchCliEnvLo
   parent
     .command('promote')
     .description(
-      'Switch the target to a staged version, then delete older versions; on primary, the default, this changes live search. Not for the sandbox: it overwrites the metadata record that primary uses',
+      'Switch the target to a staged version, then delete older versions; on primary, the default, this changes live search. Run "pnpm install" and "pnpm build" at the repository root first. Not for the sandbox: it overwrites the metadata record that primary uses',
     )
     .requiredOption(
       '--target-version <version>',
