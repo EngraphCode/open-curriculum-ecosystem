@@ -225,29 +225,25 @@ Expected output should include both the original terms and expanded synonyms.
 
 ## Two Complementary Mechanisms: Synonyms and Phrases
 
-The SDK vocabulary supports **two parallel search mechanisms** — understanding this is critical for adding new terms.
+The SDK vocabulary supports **two search mechanisms** that work together. Both use every multi-word term.
 
-### ES Synonym Expansion (Single-Word Tokens)
+### ES Synonym Expansion (Single-Word and Multi-Word Terms)
 
-ES synonym filters apply **after tokenization**. This means they work for single-word synonyms:
-
-```text
-Query: "trigonometry basics"
-After tokenization: ["trigonometry", "basics"]
-Synonym filter expands: ["trigonometry", "trig", "sohcahtoa", "basics"]
-```
-
-### Phrase Detection + Boosting (Multi-Word Terms)
-
-Multi-word synonyms cannot expand via the ES synonym filter because tokenization happens first:
+The `synonym_graph` filter runs at query time, after tokenization. Elasticsearch splits the synonym rules into tokens in the same way as the query, so a rule can match one word or several words in a row:
 
 ```text
 Query: "straight line equations"
 After tokenization: ["straight", "line", "equations"]
-Synonym rule: "straight line => linear" — never matches (already tokenized)
+Synonym rule: "linear-graphs, straight line, straight line graph, ..."
+Matched: "straight line"
+Also searched: "linear graphs", "straight line graph" and the other terms in the rule
 ```
 
-Many of the SDK synonyms are multi-word phrases. These use a complementary mechanism: phrase detection + boosting.
+A synonym of several words is searched as a phrase. See Elastic's [synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
+
+### Phrase Detection + Boosting (Multi-Word Terms)
+
+Synonym expansion widens what a query can match. Phrase boosting changes the ranking: when a query contains a multi-word term from the vocabulary, documents that contain that phrase score higher than documents that only contain its separate words.
 
 ### How Phrase Boosting Works
 
@@ -300,7 +296,7 @@ When adding multi-word synonyms to the SDK, they automatically become part of th
   'straight line',        // ✅ Will be detected as phrase
   'straight line graph',  // ✅ Will be detected as phrase
   'y = mx + c',           // ✅ Will be detected as phrase
-  'gradient',             // Single word - uses ES synonym filter
+  'gradient',             // Single word: synonym expansion only, no phrase boost
 ],
 ```
 
