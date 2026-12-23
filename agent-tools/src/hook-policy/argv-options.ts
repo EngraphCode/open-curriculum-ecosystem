@@ -1,5 +1,6 @@
 import type { OptionSpec } from './argv-option-spec.js';
 import { receivedWords } from './received-words.js';
+import { basename } from '../shell/interpreter-script.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -108,11 +109,20 @@ export interface InvocationArguments {
   readonly operands: readonly string[];
 }
 
+/** The actions of `find` that run the command after them. */
+const FIND_RUNS: ReadonlySet<string> = new Set(['-exec', '-execdir', '-ok', '-okdir']);
+
+/** Whether the command that follows these words is one that `find` runs. */
+export function isRunByFind(before: readonly ShellWord[]): boolean {
+  const find = before.findIndex((word) => basename(word.text) === 'find');
+  return find !== -1 && before.slice(find).some((word) => FIND_RUNS.has(word.text));
+}
+
 /**
  * The words up to the end of a command that `find -exec` runs: a word `;`, or the `+` that follows
- * `{}`. The cut is made in every command, whether or not `find` runs it.
+ * `{}`. To any other command each of these is an operand like the rest.
  */
-function wordsOfCommand(words: readonly ShellWord[]): readonly ShellWord[] {
+function wordsUntilFindEnds(words: readonly ShellWord[]): readonly ShellWord[] {
   const end = words.findIndex(
     ({ text }, index) => text === ';' || (text === '+' && words[index - 1]?.text === '{}'),
   );
@@ -124,14 +134,16 @@ function wordsOfCommand(words: readonly ShellWord[]): readonly ShellWord[] {
  * names of the options present and the operands, consuming option values so
  * they are read as neither. Options may appear in any position; `--` ends
  * option parsing, and every word after it is an operand. A redirection and its
- * target are the shell's, and are read as neither; what follows the end of a
- * command that `find -exec` runs is find's.
+ * target are the shell's, and are read as neither; where `find -exec` runs the
+ * command, what follows its end is find's.
  */
 export function collectInvocationArguments(
   given: readonly ShellWord[],
   table: readonly OptionSpec[],
+  runByFind: boolean,
 ): InvocationArguments {
-  const words = wordsOfCommand(receivedWords(given));
+  const received = receivedWords(given);
+  const words = runByFind ? wordsUntilFindEnds(received) : received;
   const present = new Set<string>();
   const operands: ShellWord[] = [];
   let index = 0;
