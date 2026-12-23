@@ -163,8 +163,7 @@ review — promote/kill applies only to not-yet-minted concepts.**
 
 | Concept | Prediction (by review) | Falsifier | Review |
 | --- | --- | --- | --- |
-| A signal is not the fact it stands for (candidate principle; consolidation 2026-09-13, PR #143; n = 1 seat-day — seven instances at one seat on 2026-09-12/13, so an observation by `one-instance-is-an-observation`): before a seat acts on an instrument's verdict, a reviewer's finding, a single instance or a fit to the data at hand, or writes one into a durable record, it states what the signal stands for, why it is present, against what it is compared, and what would show it wrong. Foundations: `.agent/research/cognitive-systems/structured-thinking/` (experimental-design-foundations, statistical-rigour-foundations), cited never restated. The always-loaded forms landed fast-lane with PR #143: the rule, the `verify-dont-trust` instrument clause, the `reason` warrant sentence, the pattern `signal-read-as-fact`. Routed here at PR #143's round one (PDR-130 §§2/4: a directive-tier line importing research frames is constitutional-class) | By review: at least one instance of the class, recorded in the pattern's filings or the review-cost ledger, arises in a signal kind the rule and the clause do not name — evidence the general framing is needed at the directive tier; then promote the line into `principles.md` Two instances logged 2026-10-14 (one seat): a context meter reading carried across an automatic compaction and acted on as current; a judge's default verdict returned on absent input. Both are kinds the fast-lane forms already name (an instrument's reading, a verdict with no evidence); no new kind yet. | Every instance recorded by review is one the named fast-lane forms already cover, or none is recorded — the line is redundant with its fast-lane forms; kill the entry with this reasoning | 2026-12-15 (first consolidation on/after) |
-| Clocked obligations starve unclocked jobs (retrospective 2026-09-20, proposal 3): when a standing rule with a deadline (a DUE branch fold) will consume the budget of the owner's stated job, the seat puts that one collision to the owner at its first occurrence, as a question about which gives way, and does not resolve it by obeying whichever obligation is due. Provenance: `.agent/reports/agentic-engineering/why-the-register-stayed-at-twelve-for-three-days-2026-09-20.md` §The causal stack (four folds in sixty-six hours, zero register entries moved; the owner's one sentence removed the collision and the register emptied in forty minutes of directive work). The operational forms landed fast-lane in `consolidate-until-done` step 7 (price the pass, reserve the last step; 2026-09-20) and `user-collaboration.md` (report the job's measure first; 2026-09-19). Routed here because a line ranking an owner's job above standing rules is constitutional-class (PDR-130 §§2/4) | By review: the next dedicated consolidation that meets a DUE fold surfaces the collision in its first context and moves its measure in that context Evidence logged 2026-10-14: the third dedicated consolidation met a DUE fold (the coordination branch at day four); the owner ranked the job above the fold in his seating word, the seats recorded the fold as late by his ranking, and the register moved from thirty-five to zero. The prediction held in its first instance; the concept's directive line is proposed to the owner with this stage's report. | It surfaces the collision and the measure still does not move; or no such collision occurs by review and the row is killed as untested | 2026-12-20 (first consolidation on/after) |
+| No row is under review. | — | — | — |
 
 **Decided at review, 2026-11-19** (the dedicated consolidation of that date; PDR-130 keeps a decision with its reasoning).
 
@@ -179,3 +178,27 @@ review — promote/kill applies only to not-yet-minted concepts.**
   record (PDR-094). Its falsifier is a reversal-grade retention correction despite the written
   line. The curating seat read the napkin of 2026-09-29 to 2026-11-19 whole and found none after
   the refinement logged on 2026-10-14; that is one seat's reading of one surface.
+
+**Decided at review, 2026-12-23** (the dedicated consolidation of that date).
+
+- *A signal is not the fact it stands for* (review 2026-12-15): promoted, as one line of
+  `principles.md` §First Question. The prediction held: the pattern `signal-read-as-fact` files
+  instances from six seats' letters of 2026-09-21 to 25 in kinds of signal that the rule
+  `one-instance-is-an-observation` and the instrument clause of `verify-dont-trust` do not name,
+  among them a name read as its content, a relayed count and a heartbeat read as presence. The
+  falsifier, that every instance is one those forms already cover, did not fire. The two instances
+  logged on 2026-10-14 were of kinds already named, and count neither way. Prediction for the
+  line: a seat about to act on a signal of a kind no rule names reads the fact first; falsifier:
+  two instances filed against the pattern, after this date, by seats that had read the line.
+- *Clocked obligations starve unclocked jobs* (review 2026-12-20): promoted as carried, with no
+  directive line. The operating form is step 7 of the graduate skill's `until-done.md`: where a
+  standing rule with a deadline would spend the headroom reserved for the pass's directive edits,
+  the collision is put to the owner once, at its first occurrence. The prediction held in its one
+  logged instance (2026-10-14), with a limit: the owner had already ranked the job above the fold
+  when he seated the pass, so the seat's own surfacing of the collision was not tested. The pass
+  of 2026-11-28 also met a late fold, and there too the owner had ranked the job first. A
+  directive line is not added, because the only clock the concept was seen with is gone: since the
+  owner's word of 2026-12-01 the fold's trigger sets no deadline. That leaves a gap, stated here:
+  `until-done.md` covers only a dedicated pass, and `principles.md` §Owner Direction Beats Plan
+  names the plan, not a standing rule. If a rule with a deadline takes a job's budget again, that
+  is a new instance, and the reason to write the line.
