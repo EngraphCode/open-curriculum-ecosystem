@@ -103,6 +103,12 @@ not authorisation to act**. Even when the read makes the next move
 authorisation comes from the owner, separately, after the
 information has been rendered.
 
+That authorisation may already have been given: work that the human
+engineer gave the agent carries it, except for the acts on the
+ask-first list in the `start-right` skill, §Working with the human
+engineer, line 3. Those still need the word of the person whose
+decision they are, however obvious the read makes them.
+
 The rule biases toward *investigation* (reading is reversible). It
 does **not** bias toward *execution*. An agent that reads an
 artefact and then takes a destructive or shared-state-modifying
