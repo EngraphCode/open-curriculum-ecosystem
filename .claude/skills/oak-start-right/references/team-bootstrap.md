@@ -21,9 +21,9 @@ Moves 1 and 2 install the team's visibility surface — incoming (the comms
 watcher) and outgoing (the heartbeat). Their _value_ is context-contingent
 per
 [`collaboration-is-value-contingent`](../../../../.agent/rules/collaboration-is-value-contingent.md):
-the incoming-awareness monitor is near-universally justified and must not be
-mis-filed as ceremony and skipped, while the outgoing heartbeat's value
-depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
+[`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md) says when
+the monitor is needed, and a needed one is not skipped as ceremony; the outgoing
+heartbeat's value depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
 when no consuming peer is observable (a solo session, or a live owner/coordinator
 detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
 the special case. Run both unless that exemption applies. **Skip both while every other live

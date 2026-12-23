@@ -15,7 +15,8 @@ For each thread, open its next-session record at
   `id`. After a change of model, update its `model` too. Do not overwrite,
   rename, or collapse other rows.
 - **(b) Add a new identity row** if no row matches. Populate all required
-  fields: `agent_name`, `platform`, `model`, `session_id_prefix` (first 6
+  fields: `agent_name`, `id` (the session's full UUID, from identity
+  preflight), `platform`, `model`, `session_id_prefix` (first 6
   characters of the PDR-027 seed — the untagged platform session id on
   cloud seats, the harness session ID otherwise — or `unknown` if not
   exposed), `role`
@@ -133,7 +134,8 @@ Per PDR-027 and
 
 | Field | Meaning |
 | --- | --- |
-| `agent_name` | Persistent descriptive name for this agent on this thread (owner-assigned or descriptive default). Carries across sessions. |
+| `agent_name` | Descriptive name for this agent on this thread (owner-assigned or descriptive default). |
+| `id` | The canonical disambiguator: the session's full UUID. With `agent_name` it is the identity key. |
 | `platform` | `claude-code`, `codex`, or another harness's label. |
 | `model` | Canonical model id (e.g. `claude-opus-4-7-1m`). |
 | `session_id_prefix` | First 6 characters of the PDR-027 seed (the untagged platform session id on cloud seats; the harness session ID otherwise — 2026-08-24 amendment); `unknown` if not exposed. Authored cells carry this bare wire value, never the rendered visual-disambiguator token (`<prefix>-<last 3 of id>`) — a pasted token silently mis-binds the field (PDR-027, 2026-08-01 amendment). |
@@ -165,16 +167,17 @@ thread register and chat surfaces. For thread-register and continuity
 decisions (not live routing), mismatches between name and prefix still
 carry information: same prefix / different name signals tooling drift
 mid-session (attribution-by-name is suspect, substance is from the
-prefix's session); a different prefix, under the same name or another,
-signals a new identity (a new row). Treat any
+prefix's session). By PDR-027's key (2026-05-26) a different `id`, or a
+different prefix on a row with no `id`, is a new identity and a new row,
+whatever the name. Treat any
 single-coordinate mismatch as a **request-further-information** signal —
 name the divergence in any reply or coordination decision rather than
 rounding it off — and when archiving or closing claims for a "gone"
 identity whose `id` is unavailable (a historical id-less row), cite the
 **prefix** (stable) over the name (which may have wiped) so audit trails
-remain durable. Source: the owner, 2026-05-05, after the Twilit→Ashen
-drift and Asteroid identity-wipe; reconciled to PDR-076a `(name, id)`
-routing 2026-05-29.
+remain durable. Source: the owner, 2026-05-05, on reading name and prefix
+as a pair and asking for more information where they disagree; PDR-076a's
+`(name, id)` has carried routing since 2026-05-29.
 
 ## Related surfaces
 

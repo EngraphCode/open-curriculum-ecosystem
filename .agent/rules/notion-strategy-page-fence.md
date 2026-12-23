@@ -1,6 +1,6 @@
 ---
 classification: core
-description: The owner-held Notion strategy page is strictly read-only and never enters version control. Two fence layers bind — mechanical (validate-notion-fence blocks workspace hosts + hashed page ID) and construction, which the agent keeps itself (strategy material enters only via owner-added documents).
+description: The owner-held Notion strategy page is strictly read-only and never enters version control. Three fence layers — mechanical (validate-notion-fence blocks workspace hosts + hashed page ID), construction, which the agent keeps itself (strategy material enters only via owner-added documents), human (a code owner's review, where the repository's ruleset requires one).
 ---
 
 # Notion strategy-page fence
@@ -11,7 +11,7 @@ read-only to agents, and neither its content nor its location may ever
 enter version control (owner directive, 2026-07-21: this care is
 "enforced rather than simply promised").
 
-The fence has two layers; both bind, always:
+The fence has three layers; the first two bind always:
 
 1. **Mechanical** — `validate-notion-fence` (in
    `repo-validators:check`, so pre-push and CI) blocks
@@ -27,9 +27,10 @@ The fence has two layers; both bind, always:
    `.agent/reports/initial-release-supporting-docs/`). Agents never
    transcribe, summarise, or paraphrase the Notion page into tracked
    content — content invariants cure by construction, not by scanning.
+3. **Human** — a code owner's review, where the repository's ruleset
+   requires one.
 
-The agent keeps the second itself: a merge does not wait for the
-owner's eye ([`pr-lifecycle` phase 7](../skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md)).
+The agent keeps the construction itself and relies on no later layer.
 
 Agents reading the page (read-only, for context) route what they learn
 into questions and proposals for the owner, never into tracked text.

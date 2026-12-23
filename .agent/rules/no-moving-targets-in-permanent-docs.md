@@ -1,6 +1,6 @@
 ---
 classification: core
-description: No moving targets in permanent docs. Commit SHAs, deployment IDs, version numbers, and other drifting values belong in ephemeral state, not in PDRs, principles, rules or patterns. An ADR may hold repo-bound evidence such as a commit SHA.
+description: No moving targets in permanent docs. Commit SHAs, deployment IDs, version numbers, and other drifting values belong in ephemeral state, not in PDRs, principles, rules or patterns. An ADR may hold evidence such as a commit SHA.
 ---
 
 # No Moving Targets in Permanent Docs
@@ -12,7 +12,7 @@ target — neither an embedded moving value (a SHA, a count) nor a citation poin
 ephemeral surface. This rule is that axis's write-time hook. The
 write-time hook enforcement at
 `.agent/hooks/policy.json` `preToolUseContent.scoped_blocks` is the
-machine layer; this rule names the discipline. The hook now distinguishes
+machine layer; this rule names the discipline. The hook distinguishes
 prose-narrative context from data-shaped lines:
 backticked SHAs in prose fire the rule; backticked SHAs inside YAML/JSON-
 shaped data lines do not.
@@ -90,8 +90,8 @@ Per [PDR-079](../practice-core/decision-records/PDR-079-pdr-vs-adr-portability-d
 - `.agent/rules/*.md` — no SHAs, event UUIDs or plan filenames. A rule
   may name a repository path with a stable address, never a plan, thread
   record or other ephemeral item (PDR-105).
-- `.agent/memory/active/patterns/*.md` — pattern files distill
-  portable observations; same content constraints apply.
+- `.agent/memory/active/patterns/*.md` — no SHAs, repo paths,
+  plan filenames, branch prefixes or event UUIDs.
 - `.agent/directives/principles.md` — first-principles directives.
 - `.agent/directives/testing-strategy.md` — testing-strategy
   directive.
