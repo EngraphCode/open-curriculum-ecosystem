@@ -1,8 +1,7 @@
 /**
- * The one lowercase-UUID check. Several guards rest on it: a Codex thread id
- * before it reaches an argv, a runtime session id before it names a path,
- * and an event id before a status line names it. Their copies must not drift
- * apart, so each calls this.
+ * The one lowercase-UUID check. Two guards rest on it: a Codex thread id
+ * before it reaches an argv, and an event id before a status line names it.
+ * Their copies must not drift apart, so each calls this.
  *
  * @packageDocumentation
  */
