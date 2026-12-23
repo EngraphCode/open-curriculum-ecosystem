@@ -6,7 +6,8 @@ pdr_kind: governance
 
 **Status**: Accepted (owner-directed, 2026-12-20); amended 2026-12-20 — the file moves to
 `.agent/sub-agents/`, beside the agent definitions, and stays a Core member; amended 2026-12-22
-(owner-directed): clause 6 names the work the Director does itself
+(owner-directed): clause 6 names the work the Director does itself; amended 2026-12-23
+(owner-directed): clause 6 adds the merge of a finished pull request
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),

@@ -4,6 +4,18 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — the Director may run the merge of a finished pull request
+
+- **The change.** PDR-144 clause 6 and `roles.md` §Director: beside editing the foundational
+  documents, writing its own records and looking things up, the Director may run the host's own
+  merge command once for a finished pull request. Every other commit, push, merge and gate stays
+  with a delegate.
+- **Why.** The owner, 2026-12-23, asked whether Coordinators may run it themselves: "Yes, that
+  command only". A delegate that waits for the checks holds its whole context, and loads it again
+  afterwards.
+- **What a receiving repo does.** Adopt clause 6 and the Director's contract if it has a merge
+  command that waits for the checks and refuses when one fails. If it has none, a delegate merges.
+
 ## [open-curriculum-ecosystem] 2026-12-23 — a coordination branch only when needed, and the identity row with the records
 
 - **The change.** The rule `coordination-branch-rotation`: the branch sits in a worktree of its own,
