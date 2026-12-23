@@ -62,7 +62,7 @@ export function readFields(
   if (problem !== undefined) {
     const help = INDENT_FAULTS.has(problem.code) ? '' : ` ${QUOTES_HELP}`;
     const message = `Line ${lineOf(problem.pos[0])}: the YAML cannot be read (${problem.code}).${help}`;
-    return err([{ name: 'bad-front-matter', message }]);
+    return err([{ name: 'bad-front-matter', message, cause: problem }]);
   }
   const { contents } = document;
   if (contents === null) {

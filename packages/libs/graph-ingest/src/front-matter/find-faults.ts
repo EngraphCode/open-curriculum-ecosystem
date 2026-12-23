@@ -45,14 +45,14 @@ async function faultOf(
     const fault = judge(alone.value);
     return fault && { ...fault, key, message: `Line ${line}: ${said} ${fault.message}.` };
   }
-  const { unknownKey, message, losesAWord } = alone.error;
+  const { unknownKey, message, losesAWord, cause } = alone.error;
   if (unknownKey !== undefined) {
     const at = lineOfKey(leaf.alone, unknownKey) ?? line;
     const text = `Line ${at}: ${unknownKey} is not a field here.`;
-    return { name: 'unknown-key', key: unknownKey, message: text };
+    return { name: 'unknown-key', key: unknownKey, message: text, cause };
   }
   const reason = losesAWord ? `${NO_ADDRESS}.` : `cannot be read: ${message}`;
-  return { name: 'bad-value', key, message: `Line ${line}: ${said} ${reason}` };
+  return { name: 'bad-value', key, message: `Line ${line}: ${said} ${reason}`, cause };
 }
 
 const NO_ADDRESS = 'is on no list, and can be no address';

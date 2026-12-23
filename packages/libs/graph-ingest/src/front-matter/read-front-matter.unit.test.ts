@@ -184,10 +184,12 @@ describe('readFrontMatter', () => {
 
   it('names the line of broken YAML and does not quote it', () => {
     const text = planText('title: One', 'secret: a: b');
-    const printed = JSON.stringify(readFrontMatter(text, HEADINGS));
+    const result = readFrontMatter(text, HEADINGS);
+    const [fault] = result.ok ? [] : result.error;
 
-    expect(printed).toContain('Line 3');
-    expect(printed).not.toContain('secret');
+    expect(fault?.message).toContain('Line 3');
+    expect(fault?.message).not.toContain('secret');
+    expect(fault?.cause).toBeInstanceOf(Error);
   });
 
   it.each([

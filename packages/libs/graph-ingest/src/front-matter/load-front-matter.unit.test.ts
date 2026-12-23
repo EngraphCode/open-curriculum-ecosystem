@@ -29,10 +29,12 @@ const CONTEXT = {
   },
   stages: { '@id': `${TERM}stages`, '@type': '@id', '@container': '@list' },
   closed: { '@id': `${TERM}closed`, '@context': { as: `${TERM}closedAs` } },
+  taken_by: { '@id': `${TERM}takenBy`, '@context': { role: `${TERM}role`, agent: `${TERM}agent` } },
   criteria: {
     '@id': `${TERM}criteria`,
     '@context': {
       text: `${TERM}text`,
+      taken_by: `${TERM}takenByText`,
       proofs: { '@id': `${TERM}proofs`, '@context': { shows: `${TERM}shows` } },
     },
   },
@@ -162,6 +164,14 @@ describe('loadFrontMatter, on files with no fault', () => {
     expect(statementsOf(quads, `${BASE}${ONE}`)).toContainEqual(expect.stringMatching(statement));
   });
 
+  it('takes a name by its nearest meaning, where one is a group and the other is not', async () => {
+    const { quads } = await graphOf(
+      plan(ONE, 'taken_by: { role: Implementer }', 'criteria: [{ id: "#c1", taken_by: Reviewer }]'),
+    );
+
+    expect(statementsOf(quads, `${BASE}${ONE}#c1`)).toStrictEqual(['takenByText Reviewer']);
+  });
+
   it('gives an empty graph for no file', async () => {
     expect(await loadFrontMatter([], OPTIONS)).toStrictEqual({
       ok: true,
@@ -192,6 +202,11 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a day that no month has', 'taken_on: 2026-02-30', 'bad-value', 'taken_on'],
     ['a month that no year has', 'taken_at: 2026-13-01T10:00:00Z', 'bad-value', 'taken_at'],
     ['an hour that no day has', 'taken_at: 2026-12-20T25:00:00Z', 'bad-value', 'taken_at'],
+    ['a text where a group belongs', 'taken_by: Implementer', 'bad-value', 'taken_by'],
+    ['a number where a group belongs', 'closed: 5', 'bad-value', 'closed'],
+    ['a boolean where a group belongs', 'closed: true', 'bad-value', 'closed'],
+    ['a text in a list of groups', 'criteria: [{ text: One }, Two]', 'bad-value', 'criteria'],
+    ['such a text, nested', 'criteria: [{ id: "#c1", proofs: seen }]', 'bad-value', 'proofs'],
     ['a value left empty', 'closed:', 'bad-value', 'closed'],
     ['an empty list that leaves no trace', 'closed: []', 'bad-value', 'closed'],
     ['such a list, nested', 'criteria: [{ id: "#c1", proofs: [] }]', 'bad-value', 'proofs'],
@@ -231,6 +246,58 @@ describe('loadFrontMatter, on files with a fault', () => {
     const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
 
     expect(result.ok ? '' : result.error[0]?.message).toContain(said);
+  });
+
+  it('says which fields a group has, at the line of the text that stands for it', async () => {
+    const lines = ['criteria:', '  - text: One', '  - Two', 'taken_by: Implementer'];
+    const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
+
+    expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
+      expect.stringMatching(
+        /^Line 6: criteria holds fields .* such as text, taken_by and proofs.*"Two"/u,
+      ),
+      expect.stringMatching(/^Line 7: taken_by holds fields .* such as role and agent.*"Impl/u),
+    ]);
+  });
+
+  it('gives the reason when a file fails as a whole, and what failed underneath', async () => {
+    const context = { ...CONTEXT, label: '@index', note: '@index' };
+    const options = { ...OPTIONS, context: JSON.stringify({ '@context': context }) };
+    const result = await loadFrontMatter([plan(ONE, 'label: a', 'note: b')], options);
+    const [fault] = result.ok ? [] : result.error;
+
+    expect(fault).toMatchObject({ name: 'bad-value', path: '1.md' });
+    expect(fault?.message).toContain('colliding keywords');
+    expect(fault?.cause).toBeInstanceOf(Error);
+  });
+
+  it('keeps what failed underneath beside the fault of one field', async () => {
+    const result = await loadFrontMatter([plan(ONE, 'foo: 1')], OPTIONS);
+
+    expect(result.ok ? undefined : result.error[0]?.cause).toBeInstanceOf(Error);
+  });
+
+  it.each(['my repo', '', 'a:b', 'a#b'])(
+    'names the repository "%s" once, and blames no file for it',
+    async (repository) => {
+      const files = [plan(ONE), plan(TWO), plan(THREE, 'foo: 1')];
+      const named = files.map((planText) => ({ ...planText, repository }));
+      const result = await loadFrontMatter(named, OPTIONS);
+
+      const faults = result.ok ? [] : result.error;
+
+      expect(faults).toMatchObject([{ name: 'bad-repository', repository }]);
+      expect(faults[0]).not.toHaveProperty('path');
+      expect(faults[0]?.message).toContain(`"${repository}"`);
+    },
+  );
+
+  it('takes a repository named with its owner', async () => {
+    const { quads } = await graphOf({ ...plan(ONE), repository: 'owner/.git-hub_1' });
+
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain(
+      'heldIn https://example.test/repositories/owner/.git-hub_1',
+    );
   });
 
   it('names each broken link of a list, with its own line', async () => {
@@ -335,6 +402,12 @@ describe('loadFrontMatter, on a context that cannot be used', () => {
     const result = await loadFrontMatter([plan(ONE)], options);
 
     expect(result).toMatchObject({ ok: false, error: [{ name: 'bad-context' }] });
+  });
+
+  it('keeps what failed underneath a context that is no JSON', async () => {
+    const result = await loadFrontMatter([], { ...OPTIONS, context: '{' });
+
+    expect(result.ok ? undefined : result.error[0]?.cause).toBeInstanceOf(SyntaxError);
   });
 
   it('names a heading that the context does not know', async () => {

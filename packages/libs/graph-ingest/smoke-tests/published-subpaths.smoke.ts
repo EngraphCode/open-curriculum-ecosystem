@@ -1,7 +1,7 @@
 /**
  * What a consumer of this package does with it: import each entry that the
- * `exports` map offers, under plain `node`, and read a graph through the two
- * that parse.
+ * `exports` map offers, under plain `node`, and read a graph through each that
+ * parses.
  *
  * The unit tests import from `src`, so an entry that the build leaves out of
  * `dist`, or that plain `node` cannot link, passes them all and fails only at
@@ -65,3 +65,22 @@ const fromJsonLd = await published['./jsonld-compatible']({
   'urn:b': { '@id': 'urn:c' },
 });
 assert.ok(fromJsonLd.ok);
+
+const id = '11111111-1111-4111-8111-111111111111';
+const fromFrontMatter = await published['./front-matter'](
+  [{ repository: 'one', path: 'plan.md', text: `---\nid: ${id}\ntitle: One\n---\n\nText.\n` }],
+  {
+    context: JSON.stringify({
+      '@context': {
+        '@vocab': 'https://example.test/terms#',
+        id: '@id',
+        page: '@nest',
+        held_in: { '@id': 'https://example.test/terms#heldIn', '@type': '@id' },
+      },
+    }),
+    base: 'https://example.test/plans/',
+    headings: [],
+  },
+);
+assert.ok(fromFrontMatter.ok);
+assert.ok(fromFrontMatter.value.quads.some(({ object }) => object.value === 'One'));
