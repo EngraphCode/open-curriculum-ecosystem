@@ -1,4 +1,6 @@
-import { ghArgv, parseGhArgs, type GhRequest } from './gh-args.js';
+import { err, ok, type Result } from '@oaknational/result';
+
+import { BODY_FLAG, ghArgv, parseGhArgs, type GhRequest } from './gh-args.js';
 import { COPILOT_REVIEW_COMMAND } from './gh-commands.js';
 import { realGhRunner, runGhAsBot, type GhRunInput, type GhRunner } from './gh-run.js';
 import { GH_USAGE } from './gh-usage.js';
@@ -33,8 +35,8 @@ export interface GhActionInput {
   readonly mint: PushMint;
   /** What starts gh; defaults to the installed one. */
   readonly ghRunner?: GhRunner;
-  /** Makes and removes gh's private directory; defaults to the filesystem. */
-  readonly tokenFiles?: Pick<TokenFileStore, 'mkdtemp' | 'remove'>;
+  /** Makes, fills and removes gh's private directory; defaults to the filesystem. */
+  readonly tokenFiles?: TokenFileStore;
   /** The caller's environment, of which gh sees a part; defaults to this process's. */
   readonly baseEnv?: GhRunInput['baseEnv'];
   readonly readFileImpl?: (path: string) => Promise<string>;
@@ -92,31 +94,36 @@ function ownCommandStop(request: GhRequest): Stop | undefined {
       };
 }
 
-/** The refusal of a body file that cannot be read or sent. */
-async function bodyStop(
+/** The body's text, read once and checked; undefined where the command sends none. */
+async function checkedBody(
   request: GhRequest,
+  target: Target,
   readFileImpl: GhActionInput['readFileImpl'],
-): Promise<Stop | undefined> {
-  const path = request.options.find(({ name }) => name === '--body-file')?.value;
+): Promise<Result<string | undefined, Stop>> {
+  const path = request.options.find(({ name }) => name === BODY_FLAG)?.value;
   if (path === undefined) {
-    return undefined;
+    return ok(undefined);
   }
   const body = await readBody(path, readFileImpl);
   if (!body.ok) {
-    return { exit: 1, message: body.error.message };
+    return err({ exit: 1, message: body.error.message });
   }
-  const message = bodyRefusal(
-    { flag: '--body-file', path },
-    body.value,
-    request.name === 'pr comment',
-  );
-  return message === undefined ? undefined : { exit: 3, message };
+  const message = bodyRefusal({ flag: BODY_FLAG, path }, body.value, request.name === 'pr comment');
+  if (message === undefined) {
+    return ok(body.value);
+  }
+  const from =
+    target.own || body.value.trim() === ''
+      ? ''
+      : `; run that from a clone of ${nameOf(target.identity)}`;
+  return err({ exit: 3, message: `${message}${from}` });
 }
 
 /** Mint at the command's scope, for the one repository gh is told, and run gh. */
 async function mintAndRun(
   request: GhRequest,
   identity: BotIdentity,
+  body: string | undefined,
   input: GhActionInput,
 ): Promise<number | Stop> {
   const minted = await input.mint({ ...identity, scope: request.command.scope });
@@ -125,6 +132,7 @@ async function mintAndRun(
   }
   const ended = await runGhAsBot({
     args: ghArgv(request, nameOf(identity)),
+    body,
     token: minted.value.token,
     baseEnv: input.baseEnv ?? process.env,
     runner: input.ghRunner ?? realGhRunner,
@@ -152,10 +160,12 @@ async function runRequest(request: GhRequest, input: GhActionInput): Promise<num
   if ('exit' in target) {
     return target;
   }
-  const stop =
-    (target.own ? ownCommandStop(request) : undefined) ??
-    (await bodyStop(request, input.readFileImpl));
-  return stop ?? mintAndRun(request, target.identity, input);
+  const stop = target.own ? ownCommandStop(request) : undefined;
+  if (stop !== undefined) {
+    return stop;
+  }
+  const body = await checkedBody(request, target, input.readFileImpl);
+  return body.ok ? mintAndRun(request, target.identity, body.value, input) : body.error;
 }
 
 export async function runGhAction(rest: readonly string[], input: GhActionInput): Promise<number> {

@@ -1,4 +1,4 @@
-import { ok } from '@oaknational/result';
+import { err, ok } from '@oaknational/result';
 
 import { runMergeBotCli } from '../cli.js';
 import type { GhRunner } from '../gh-run.js';
@@ -20,6 +20,8 @@ export const BODY_FILE = '/srv/body.md';
 interface GhCall {
   readonly args: readonly string[];
   readonly env: Readonly<Record<string, string | undefined>>;
+  /** What stands in the file gh was told to send, if this command wrote that file. */
+  readonly body: string | undefined;
 }
 
 /** What a run varies besides argv. */
@@ -29,7 +31,10 @@ export interface GhRunOptions {
   readonly baseEnv?: Readonly<Record<string, string | undefined>>;
   /** What gh does; defaults to a silent success. */
   readonly gh?: GhRunner;
-  readonly body?: string;
+  /** What the caller's body file holds at each moment it is read. */
+  readonly body?: () => string;
+  /** Stands in for a disk that refuses a write. */
+  readonly writeError?: Error;
 }
 
 export interface GhRun {
@@ -40,9 +45,15 @@ export interface GhRun {
   readonly calls: readonly GhCall[];
   /** Every mint asked for, in order. */
   readonly mints: readonly MintConfig[];
+  /** The mode of every file written, in order. */
+  readonly modes: readonly number[];
   /** The private directories removed. */
   readonly removed: readonly string[];
 }
+
+/** A mint for the tests of a refusal: one that is reached fails, with exit code 1. */
+export const NO_MINT: PushMint = () =>
+  Promise.resolve(err(new Error('a refused command reached the mint')));
 
 const SILENT_SUCCESS: GhRunner = () => Promise.resolve(ok({ exitCode: 0, signal: null }));
 
@@ -55,6 +66,8 @@ export async function runGh(args: readonly string[], options: GhRunOptions = {})
   const calls: GhCall[] = [];
   const mints: MintConfig[] = [];
   const removed: string[] = [];
+  const modes: number[] = [];
+  const files = new Map<string, string>();
   const mint: PushMint =
     options.mint ??
     (() => Promise.resolve(ok({ token: TOKEN, expiresAt: EXPIRES_AT, installationId: 5 })));
@@ -68,13 +81,18 @@ export async function runGh(args: readonly string[], options: GhRunOptions = {})
       return mint(config);
     },
     ghRunner: (ghArgs, env, output) => {
-      calls.push({ args: ghArgs, env });
+      const sent = ghArgs.find((arg) => arg.startsWith('--body-file='));
+      calls.push({ args: ghArgs, env, body: files.get(sent?.slice(12) ?? '') });
       return (options.gh ?? SILENT_SUCCESS)(ghArgs, env, output);
     },
     tokenFiles: {
       mkdtemp: () => PRIVATE_DIR,
-      writeFile: () => {
-        throw new Error('nothing is written for gh');
+      writeFile: (path, content, mode) => {
+        if (options.writeError !== undefined) {
+          throw options.writeError;
+        }
+        files.set(path, content);
+        modes.push(mode);
       },
       remove: (dir) => {
         removed.push(dir);
@@ -82,12 +100,12 @@ export async function runGh(args: readonly string[], options: GhRunOptions = {})
     },
     readFileImpl: (path) =>
       path === BODY_FILE
-        ? Promise.resolve(options.body ?? 'The body.\n')
+        ? Promise.resolve(options.body?.() ?? 'The body.\n')
         : Promise.reject(new Error(`ENOENT: ${path}`)),
     baseEnv: options.baseEnv ?? { PATH: '/usr/bin', HOME: '/test-home' },
     readConfigFileImpl: () => CONFIG,
     repoRoot: '/srv/repo',
     runGitImpl: () => 'worktree /srv/repo\n',
   });
-  return { exit, out: out.join(''), err: errText.join(''), calls, mints, removed };
+  return { exit, out: out.join(''), err: errText.join(''), calls, mints, modes, removed };
 }

@@ -1,7 +1,7 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { BODY_FILE, PRIVATE_DIR, runGh, TOKEN } from './test-helpers/gh-cli-double.js';
+import { BODY_FILE, NO_MINT, PRIVATE_DIR, runGh, TOKEN } from './test-helpers/gh-cli-double.js';
 import { EXPIRES_AT } from './test-helpers/push-cli-double.js';
 
 /**
@@ -13,6 +13,8 @@ import { EXPIRES_AT } from './test-helpers/push-cli-double.js';
 
 const SHA = '0123456789abcdef0123456789abcdef01234567';
 const ELSEWHERE = ['--repo', 'acme/other', '--'] as const;
+const TEXTS = ['--title', 'T', '--body-file', BODY_FILE] as const;
+const CREATE = ['create', '--base', 'main', '--head', 'b', '--title', 'T'] as const;
 
 describe('merge-bot gh, a command on the list', () => {
   it('runs gh once with the minted token, in the repository of the clone', async () => {
@@ -44,7 +46,7 @@ describe('merge-bot gh, a command on the list', () => {
     [['pr', 'edit', '7', '--title', 'T'], 'pull-request-conversation'],
     [['pr', 'comment', '7', '--body-file', BODY_FILE], 'pull-request-conversation'],
     [['pr', 'ready', '7'], 'pull-request-conversation'],
-    [['pr', 'create', '--base', 'main', '--head', 'b', '--title', 'T'], 'pull-request-merge'],
+    [['pr', ...CREATE, '--body-file', BODY_FILE], 'pull-request-merge'],
     [['pr', 'merge', '7', '--merge', '--match-head-commit', SHA], 'pull-request-merge'],
   ])('mints for %j the scope %s', async (args, scope) => {
     const run = await runGh([...ELSEWHERE, ...args]);
@@ -186,14 +188,11 @@ describe('merge-bot gh, a command that is not on the list', () => {
     [['api', 'graphql', '-f', 'query=mutation{x}']],
     [['pr', 'close', '7']],
     [['pr', 'constructor', '7']],
-    [['--repo', 'acme/third', 'pr', 'view', '7']],
     [[]],
   ])('refuses %j, mints nothing and lists what it runs', async (args) => {
-    const run = await runGh([...ELSEWHERE, ...args]);
+    const run = await runGh([...ELSEWHERE, ...args], { mint: NO_MINT });
 
     expect(run.exit).toBe(2);
-    expect(run.mints).toEqual([]);
-    expect(run.calls).toEqual([]);
     expect(run.err).toContain('pr edit');
   });
 
@@ -203,8 +202,6 @@ describe('merge-bot gh, a command that is not on the list', () => {
     ['a filter joined to its name', ['view', '7', '--jq=env.GH_TOKEN']],
     ['a browser', ['view', '7', '--web']],
     ['an editor', ['comment', '7', '--editor']],
-    ['another repository', ['view', '7', '--repo', 'acme/third']],
-    ['another repository by the short name', ['view', '7', '-Racme/third']],
     ['an address', ['view', 'https://github.com/acme/third/pull/7']],
     ['a branch', ['view', 'some-branch']],
     ['no number', ['view', '--json', 'number']],
@@ -214,10 +211,13 @@ describe('merge-bot gh, a command that is not on the list', () => {
     ['an option given twice', ['edit', '7', '--title', 'a', '--title', 'b']],
     ['a value for a switch', ['view', '7', '--comments=x']],
     ['a body from standard input', ['comment', '7', '--body-file', '-']],
-    ['a create that would push', ['create', '--base', 'main', '--title', 'T']],
-    ['a create with an empty head', ['create', '--base', 'main', '--head=', '--title', 'T']],
-    ['a create with an empty base', ['create', '--base', '', '--head', 'b', '--title', 'T']],
-    ['a create with no base', ['create', '--head', 'b', '--title', 'T']],
+    ['a create that would push', ['create', '--base', 'main', ...TEXTS]],
+    ['a create with an empty head', ['create', '--base', 'main', '--head=', ...TEXTS]],
+    ['a create with an empty base', ['create', '--base', '', '--head', 'b', ...TEXTS]],
+    ['a create with no base', ['create', '--head', 'b', ...TEXTS]],
+    ['a create with no body', CREATE],
+    ['an edit of nothing', ['edit', '7']],
+    ['a quoted reviewer', ['edit', '7', '--add-reviewer', '"@copilot"']],
     ['a merge past the rules', ['merge', '7', '--admin', '--merge', '--match-head-commit', SHA]],
     ['a merge bound to no head', ['merge', '7', '--merge']],
     ['a merge bound to part of a head', ['merge', '7', '--merge', '--match-head-commit', 'abc123']],
@@ -225,41 +225,70 @@ describe('merge-bot gh, a command that is not on the list', () => {
     ['a squash', ['merge', '7', '--squash', '--match-head-commit', SHA]],
     ['a branch delete', ['merge', '7', '--merge', '--match-head-commit', SHA, '--delete-branch']],
   ])('refuses %s', async (_name, args) => {
-    const run = await runGh([...ELSEWHERE, 'pr', ...args]);
+    const run = await runGh([...ELSEWHERE, 'pr', ...args], { mint: NO_MINT });
 
     expect(run.exit).toBe(2);
-    expect(run.mints).toEqual([]);
-    expect(run.calls).toEqual([]);
   });
 
   it.each([
+    ['--title', '--body-file', BODY_FILE],
+    ['--add-label', '--remove-label', 'x'],
+  ])('takes the word after %s for a forgotten value when it is %s', async (flag, ...words) => {
+    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', flag, ...words], {
+      mint: NO_MINT,
+    });
+
+    expect(run.exit).toBe(2);
+    expect(run.err).toContain(`${flag}=`);
+  });
+
+  it('says that several labels go in one value', async () => {
+    const labels = ['--add-label', 'a', '--add-label', 'b'];
+    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', ...labels], { mint: NO_MINT });
+
+    expect(run.exit).toBe(2);
+    expect(run.err).toContain('commas');
+  });
+
+  it.each([
+    [['--', 'pr', 'view', '7', '--repo', 'acme/third']],
+    [['--', 'pr', 'view', '7', '--repo=acme/third']],
+    [['--', 'pr', 'view', '7', '-Racme/third']],
+    [['--', '--repo', 'acme/third', 'pr', 'view', '7']],
+    [['--repo=acme/third', '--', 'pr', 'view', '7']],
+  ])('says where the repository goes in %j', async (args) => {
+    const run = await runGh(args, { mint: NO_MINT });
+
+    expect(run.exit).toBe(2);
+    expect(run.err).toContain('gh --repo <owner>/<name> --');
+  });
+
+  it.each([
+    ['that ends in .git', ['--repo', 'acme/other.git', '--', 'pr', 'view', '7']],
     ['given twice', ['--repo', 'a/b', '--repo', 'c/d', '--', 'pr', 'view', '7']],
     ['with no value', ['--repo']],
     ['that is empty', ['--repo', '', '--', 'pr', 'view', '7']],
     ['that is no repository', ['--repo', 'acme', '--', 'pr', 'view', '7']],
   ])('refuses a --repo %s', async (_name, args) => {
-    const run = await runGh(args);
+    const run = await runGh(args, { mint: NO_MINT });
 
     expect(run.exit).toBe(2);
-    expect(run.mints).toEqual([]);
   });
 });
 
 describe('merge-bot gh in the repository that has the merge door', () => {
   it.each([
     ['merge-bot merge', ['merge', '7', '--merge', '--match-head-commit', SHA]],
-    ['merge-bot pull-request open', ['create', '--base', 'main', '--head', 'b', '--title', 'T']],
+    ['merge-bot pull-request open', [...CREATE, '--body-file', BODY_FILE]],
     ['merge-bot pull-request comment', ['comment', '7', '--body-file', BODY_FILE]],
     ['merge-bot pull-request ready', ['ready', '7']],
     ['merge-bot pull-request request-review', ['edit', '7', '--add-reviewer', 'a,@Copilot']],
   ])('refuses and names %s', async (command, args) => {
     for (const repo of [[], ['--repo', 'Acme/Widgets']]) {
-      const run = await runGh([...repo, '--', 'pr', ...args]);
+      const run = await runGh([...repo, '--', 'pr', ...args], { mint: NO_MINT });
 
       expect(run.exit).toBe(3);
       expect(run.err).toContain(command);
-      expect(run.mints).toEqual([]);
-      expect(run.calls).toEqual([]);
     }
   });
 
@@ -277,29 +306,66 @@ describe('merge-bot gh and the body file', () => {
     ['a body that would read as a local review', '**Local review (agent comment)**\nx'],
   ])('refuses %s before the mint', async (_name, body) => {
     const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', BODY_FILE], {
-      body,
+      body: () => body,
+      mint: NO_MINT,
     });
 
     expect(run.exit).toBe(3);
-    expect(run.mints).toEqual([]);
+  });
+
+  it('says that a local review elsewhere is posted from a clone of that repository', async () => {
+    const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', BODY_FILE], {
+      body: () => '**Local review (agent comment)**\nx',
+      mint: NO_MINT,
+    });
+
+    expect(run.err).toContain('from a clone of acme/other');
+  });
+
+  it('sends the text it checked, though the file changes during the mint', async () => {
+    let text = 'checked\n';
+    const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', BODY_FILE], {
+      body: () => text,
+      mint: () => {
+        text = 'changed\n';
+        return Promise.resolve(ok({ token: TOKEN, expiresAt: EXPIRES_AT, installationId: 5 }));
+      },
+    });
+
+    expect(run.exit).toBe(0);
+    expect(run.calls.map((call) => call.body)).toEqual(['checked\n']);
+    expect(run.calls[0]?.args.join(' ')).not.toContain(BODY_FILE);
+    expect(run.modes).toEqual([0o600]);
+    expect(run.removed).toEqual([PRIVATE_DIR]);
+  });
+
+  it('does not start gh when its copy of the body cannot be written', async () => {
+    const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', BODY_FILE], {
+      writeError: new Error('ENOSPC: the disk is full'),
+    });
+
+    expect(run.exit).toBe(1);
+    expect(run.calls).toEqual([]);
+    expect(run.err).toContain('ENOSPC');
+    expect(run.removed).toEqual([PRIVATE_DIR]);
   });
 
   it('fails before the mint on a body file it cannot read', async () => {
-    const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', '/none.md']);
+    const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', '/none.md'], {
+      mint: NO_MINT,
+    });
 
     expect(run.exit).toBe(1);
     expect(run.err).toContain('/none.md');
-    expect(run.mints).toEqual([]);
   });
 });
 
 describe('merge-bot gh --help', () => {
   it('prints every command it runs with its scope, and mints nothing', async () => {
-    const run = await runGh(['--help']);
+    const run = await runGh(['--help'], { mint: NO_MINT });
 
     expect(run.exit).toBe(0);
     expect(run.err).toBe('');
-    expect(run.mints).toEqual([]);
     for (const command of ['view', 'create', 'edit', 'comment', 'ready', 'merge']) {
       expect(run.out).toMatch(new RegExp(`pr ${command}.*pull-request-`, 'u'));
     }

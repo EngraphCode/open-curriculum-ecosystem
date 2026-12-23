@@ -29,6 +29,9 @@ export interface GhRequest {
   readonly options: readonly GivenOption[];
 }
 
+/** The option that names the file of a body. */
+export const BODY_FLAG = '--body-file';
+
 const NUMBER = /^[1-9]\d*$/u;
 
 /** What a value of each kind looks like, and how a refusal says so. */
@@ -38,6 +41,11 @@ const VALUES: Readonly<
   text: { shape: /^[^]*$/u, is: 'a value' },
   branch: { shape: /^[^\s-]\S*$/u, is: 'the name of a branch' },
   file: { shape: /^(?!-$)[^]+$/u, is: 'the path of a file (not -, standard input)' },
+  labels: { shape: /^[^]+$/u, is: 'labels with commas between them' },
+  logins: {
+    shape: /^@?[\w-]+(?:\/[\w.-]+)?(?:,@?[\w-]+(?:\/[\w.-]+)?)*$/u,
+    is: 'logins with commas between them',
+  },
   fields: { shape: /^[A-Za-z]+(?:,[A-Za-z]+)*$/u, is: 'field names with commas between them' },
   commit: { shape: /^[0-9a-f]{40}$/u, is: 'a full commit id of 40 characters' },
 };
@@ -46,20 +54,41 @@ function refusal(message: string): Result<never, Error> {
   return err(new Error(message));
 }
 
+/** Whether a word is gh's own way to name a repository, which stands elsewhere here. */
+function namesRepo(word: string): boolean {
+  return word === '--repo' || word.startsWith('--repo=') || word.startsWith('-R');
+}
+
+const REPO_PLACE =
+  'the repository is named first: merge-bot gh --repo <owner>/<name> -- <gh command>';
+
+/** What is wrong with the value of `--repo`, or undefined; its grammar is read with the identity. */
+function repoProblem(repo: string | undefined): string | undefined {
+  if (repo === undefined || repo === '' || repo.startsWith('-')) {
+    return '--repo needs a value, <owner>/<name>';
+  }
+  return repo.toLowerCase().endsWith('.git')
+    ? "--repo needs the repository's name without .git, <owner>/<name>"
+    : undefined;
+}
+
 /** Read `--repo` and the `--` that may stand before gh's own arguments. */
 function readRepo(
   args: readonly string[],
 ): Result<{ readonly repo: string | undefined; readonly rest: readonly string[] }, Error> {
   const named = args[0] === '--repo';
-  const repo = named ? args[1] : undefined;
-  if (named && (repo === undefined || repo === '' || repo.startsWith('-'))) {
-    return refusal('--repo needs a value, <owner>/<name>');
+  const problem = named ? repoProblem(args[1]) : undefined;
+  if (problem !== undefined) {
+    return refusal(problem);
   }
   const rest = args.slice(named ? 2 : 0);
-  return ok({ repo, rest: rest[0] === '--' ? rest.slice(1) : rest });
+  return ok({ repo: named ? args[1] : undefined, rest: rest[0] === '--' ? rest.slice(1) : rest });
 }
 
 function commandNamed(words: readonly string[]): Result<GhCommandName, Error> {
+  if (namesRepo(words[0] ?? '')) {
+    return refusal(REPO_PLACE);
+  }
   const name = words.slice(0, 2).join(' ');
   return typeSafeHasOwn(GH_COMMANDS, name)
     ? ok(name)
@@ -76,6 +105,9 @@ function partOption(word: string): readonly [name: string, joined: string | unde
 
 /** The kind of an option the command may carry. */
 function kindOf(name: GhCommandName, flag: string): Result<OptionKind, Error> {
+  if (namesRepo(flag)) {
+    return refusal(REPO_PLACE);
+  }
   const options: GhCommand['options'] = GH_COMMANDS[name].options;
   const kind = typeSafeHasOwn(options, flag) ? options[flag] : undefined;
   const allowed = typeSafeKeys(options).join(', ') || 'none';
@@ -84,12 +116,22 @@ function kindOf(name: GhCommandName, flag: string): Result<OptionKind, Error> {
     : ok(kind);
 }
 
-/** An option's value, once it looks like one of its kind. */
+/**
+ * An option's value, once it looks like one of its kind. A separate word that
+ * begins with `-` is a forgotten value, never one that anyone meant.
+ */
 function readValue(
   flag: string,
   kind: Exclude<OptionKind, 'switch'>,
-  value: string | undefined,
+  joined: string | undefined,
+  next: string | undefined,
 ): Result<string, Error> {
+  if (joined === undefined && next?.startsWith('-') === true) {
+    return refusal(
+      `${flag} needs a value, got "${printable(next)}"; one that begins with - is joined: ${flag}=<value>`,
+    );
+  }
+  const value = joined ?? next;
   const { shape, is } = VALUES[kind];
   return value !== undefined && shape.test(value) ? ok(value) : refusal(`${flag} needs ${is}`);
 }
@@ -109,7 +151,7 @@ function readOption(
       ? ok({ option: { name: flag, value: undefined }, used: 1 })
       : refusal(`${flag} takes no value`);
   }
-  const value = readValue(flag, kind.value, joined ?? words[1]);
+  const value = readValue(flag, kind.value, joined, words[1]);
   return value.ok
     ? ok({ option: { name: flag, value: value.value }, used: joined === undefined ? 2 : 1 })
     : value;
@@ -129,7 +171,9 @@ function readOptions(
     }
     const { option, used } = read.value;
     if (options.some((given) => given.name === option.name)) {
-      return refusal(`${option.name} is given more than once`);
+      return refusal(
+        `${option.name} is given more than once; several labels or logins go in one value, with commas between them`,
+      );
     }
     options.push(option);
     at += used;
@@ -144,6 +188,16 @@ function readNumber(name: GhCommandName, word: string | undefined): Result<strin
     : refusal(
         `"${name}" needs the pull request's number straight after it, not an address or a branch`,
       );
+}
+
+/** What the command must carry and does not, or undefined where nothing is missing. */
+function missingFrom(command: GhCommand, options: readonly GivenOption[]): string | undefined {
+  if (command.needsAnOption === true && options.length === 0) {
+    return `at least one of ${typeSafeKeys(command.options).join(', ')}`;
+  }
+  const given = new Set(options.map((option) => option.name));
+  const missing = command.required.filter((flag) => !given.has(flag));
+  return missing.length === 0 ? undefined : missing.join(' and ');
 }
 
 /** Read one gh command: its name, its number where it takes one, and its options. */
@@ -161,11 +215,10 @@ function readCommand(words: readonly string[]): Result<Omit<GhRequest, 'repo'>, 
   if (!options.ok) {
     return options;
   }
-  const given = new Set(options.value.map((option) => option.name));
-  const missing = command.required.filter((flag) => !given.has(flag));
-  return missing.length === 0
+  const missing = missingFrom(command, options.value);
+  return missing === undefined
     ? ok({ name: name.value, command, number: number.value, options: options.value })
-    : refusal(`"${name.value}" needs ${missing.join(' and ')}`);
+    : refusal(`"${name.value}" needs ${missing}`);
 }
 
 /** Read the argv of `merge-bot gh`, or say what of it is not allowed. */
@@ -180,13 +233,17 @@ export function parseGhArgs(args: readonly string[]): Result<GhRequest, Error> {
 
 /**
  * The argv gh is started with. The repository and every value stand in one
- * word with their option's name, so gh never reads a value as an option.
+ * word with their option's name, so gh never reads a value as an option. The
+ * caller's body file is left out: gh is given a copy of the text that was
+ * checked (`gh-run.ts`).
  */
 export function ghArgv(request: GhRequest, repository: string): readonly string[] {
   return [
     ...request.name.split(' '),
     ...(request.number === undefined ? [] : [request.number]),
     `--repo=github.com/${repository}`,
-    ...request.options.map(({ name, value }) => (value === undefined ? name : `${name}=${value}`)),
+    ...request.options
+      .filter(({ name }) => name !== BODY_FLAG)
+      .map(({ name, value }) => (value === undefined ? name : `${name}=${value}`)),
   ];
 }

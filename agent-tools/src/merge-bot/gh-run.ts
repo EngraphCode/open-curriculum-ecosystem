@@ -1,7 +1,10 @@
+import { join } from 'node:path';
+
 import { err, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { runFileBackedChild } from '../core/file-backed-child.js';
+import { BODY_FLAG } from './gh-args.js';
 import type { TokenFileStore } from './push-token-file.js';
 
 /**
@@ -9,8 +12,11 @@ import type { TokenFileStore } from './push-token-file.js';
  *
  * gh acts as the signed-in person whenever `GH_TOKEN` is empty. Two things
  * stand against that. A value that does not have a token's shape stops here,
- * before gh starts. And gh is given an empty configuration directory of its
+ * before gh starts. And gh is given a fresh configuration directory of its
  * own, where it finds no signed-in account, so a gh with no token stops too.
+ *
+ * A body is written into that directory from the text that was checked, and gh
+ * is given that path, so what the caller's file holds later is never sent.
  *
  * gh's environment is built from a short list of names, never filtered: no
  * other token variable, host, debug switch, pager or editor of the caller
@@ -106,14 +112,37 @@ function makeConfigDir(store: Pick<TokenFileStore, 'mkdtemp'>): Result<string, E
   }
 }
 
+/** gh's argv, with the checked body written to a file of its own where there is one. */
+function argsWithBody(
+  { args, body, store }: GhRunInput,
+  dir: string,
+): Result<readonly string[], Error> {
+  if (body === undefined) {
+    return ok(args);
+  }
+  const path = join(dir, 'body.md');
+  try {
+    store.writeFile(path, body, 0o600);
+    return ok([...args, `${BODY_FLAG}=${path}`]);
+  } catch (error) {
+    return err(
+      new Error(`cannot write the body for gh, so gh was not run: ${messageOf(error)}`, {
+        cause: error,
+      }),
+    );
+  }
+}
+
 /** What a run of gh as the bot needs. */
 export interface GhRunInput {
   readonly args: readonly string[];
+  /** The text gh sends, as it was checked; undefined where the command sends none. */
+  readonly body: string | undefined;
   readonly token: string;
   readonly baseEnv: Environment;
   readonly output: GhOutput;
   readonly runner: GhRunner;
-  readonly store: Pick<TokenFileStore, 'mkdtemp' | 'remove'>;
+  readonly store: TokenFileStore;
 }
 
 /** Run gh once as the bot; an error says that gh did not run. */
@@ -128,7 +157,11 @@ export async function runGhAsBot(input: GhRunInput): Promise<Result<GhEnd, Error
   }
   const without = (text: string): string => text.replaceAll(token, '[token]');
   try {
-    return await input.runner(input.args, ghEnvironment(input.baseEnv, token, configDir.value), {
+    const args = argsWithBody(input, configDir.value);
+    if (!args.ok) {
+      return args;
+    }
+    return await input.runner(args.value, ghEnvironment(input.baseEnv, token, configDir.value), {
       stdout: (text) => {
         output.stdout(without(text));
       },

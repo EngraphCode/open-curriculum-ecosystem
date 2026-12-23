@@ -12,9 +12,10 @@ function commandText([name, command]: readonly [string, GhCommand]): string {
     const form = kind === 'switch' ? flag : `${flag} <${kind}>`;
     return command.required.includes(flag) ? form : `[${form}]`;
   });
+  const least = command.needsAnOption === true ? '\n      at least one of these' : '';
   const own = command.ownCommand === undefined ? '' : `\n      here: ${command.ownCommand}`;
   const head = `    ${name}${command.numbered ? ' <n>' : ''} (${command.scope})`;
-  return `${head}\n      ${options.join(' ') || 'no options'}${own}`;
+  return `${head}\n      ${options.join(' ') || 'no options'}${least}${own}`;
 }
 
 export const GH_USAGE = `merge-bot gh [--repo <owner>/<name>] -- <gh command>
@@ -27,9 +28,13 @@ ${typeSafeEntries(GH_COMMANDS).map(commandText).join('\n')}
 
   A line "here:" names the command that does this in the clone's own
   repository, where merge-bot gh refuses it. The pull request is given by its
-  number. Text goes in a file. A view prints its fields with --json; filter
-  them in a second command.
+  number. Several labels or logins go in one value, with commas between them. A
+  value that begins with - is joined to its option: --title=<text>. A body goes
+  in a file; the text that was checked is the text sent. A view prints its
+  fields with --json; filter them in a second command.
 
-  gh prints as it always does, and its exit code is this command's. Before gh
-  runs: 1 operational failure (no token among them), 2 usage, 3 refusal.
+  Once gh has run, its output and its exit code are this command's. If gh was not
+  run, a line that begins "merge-bot gh:" says why, and the exit code is 1 when
+  something failed (no token, say), 2 when the command was typed wrongly, and 3
+  when it is refused here.
 `;
