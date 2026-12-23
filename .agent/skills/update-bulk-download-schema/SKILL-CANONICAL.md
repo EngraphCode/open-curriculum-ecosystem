@@ -37,10 +37,13 @@ Run each command at the repository root, in a built worktree.
 
 1. **Refresh and date the bundle first**, from a clean tree, because the
    download changes tracked files at once:
-   `pnpm --filter @oaknational/search-cli bulk:download` (it needs
-   `OAK_API_KEY`) overwrites `manifest.json` and `schema.json`, and then
-   runs `bulk:codegen`, which rewrites the ground-truth artefacts of
-   step 4. Read `manifest.json`'s `downloadedAt` before comparing anything —
+   `pnpm --filter @oaknational/search-cli bulk:download` overwrites
+   `manifest.json` and `schema.json`, and then runs `bulk:codegen`, which
+   rewrites the ground-truth artefacts of step 4. Both check the search
+   CLI's whole environment first, so they need `OAK_API_KEY`,
+   `ELASTICSEARCH_URL`, `ELASTICSEARCH_API_KEY` and `SEARCH_API_KEY`
+   (`apps/oak-search-cli/src/env.ts`). Read `manifest.json`'s
+   `downloadedAt` before comparing anything —
    checkouts silently diverge in data vintage (worked instance
    2026-08-03: June data on one checkout, August on another). Truing
    against a stale bundle trues against history.
@@ -48,7 +51,10 @@ Run each command at the repository root, in a built worktree.
    `git diff -- apps/oak-search-cli/bulk-downloads/schema.json` is the
    upstream change. Then `pnpm vocab-gen --dry-run` reads the fresh data
    through the strict gate and writes nothing; it stops at the first file
-   that fails, so run it again after each cure. Classify every failure:
+   that fails, so run it again after each cure. With no data files it also
+   passes: a pass counts only when its `Files processed` equals the number
+   of `-primary.json` and `-secondary.json` files downloaded.
+   Classify every failure:
    - **Additive drift** (`unrecognized_keys` only, no type changes):
      declare the new fields in the templates, transcribed from the
      published schema — never reconstructed from observed data.

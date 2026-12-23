@@ -74,10 +74,11 @@ holds the history.
 5. **Make one change**: delete the file whole, move the few lines, write
    the observations, and mend every live file that pointed to it so that
    each reads as though the file had never been there. A dated
-   record keeps its words. Where the link check reads it (it skips
-   archives and handoffs, for example), a broken link is refused, so the
-   link alone changes form: its text stays, followed by the old path in
-   backticks and a commit of the default branch that holds the file.
+   record keeps its words. The link check skips `archive/` folders and
+   `.agent/state/collaboration/handoffs/`; elsewhere it refuses a broken
+   link, so the link alone changes form: its text stays, followed by the
+   old path in backticks and a commit of the default branch that holds
+   the file.
 6. **Hold this skill to its own test.** A line added here is a rule in
    its one home; a line that restates another rule is deleted.
 

@@ -54,11 +54,7 @@ modify/delete conflicts.
 
 ### 2b. Find files changed on both sides
 
-```bash
-git diff --name-only $(git merge-base HEAD origin/main)..HEAD > tmp/branch.txt
-git diff --name-only $(git merge-base HEAD origin/main)..origin/main > tmp/main.txt
-comm -12 <(sort tmp/branch.txt) <(sort tmp/main.txt)
-```
+List them with the command in [2b of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2b-files-changed-on-both-sides).
 
 Files in this intersection are the risk zone — even if they auto-merge, they
 may have semantic conflicts.
@@ -124,7 +120,7 @@ auto-merge cleanly from the other branch.
 List the other branch's new files that call your changed interfaces:
 
 ```bash
-git diff --name-only --diff-filter=A \
+git diff --name-only --no-renames --diff-filter=A \
   $(git merge-base HEAD origin/main)..origin/main |
 while read -r f; do
   git show origin/main:"$f" | grep -q 'yourFunction' && echo "$f"
