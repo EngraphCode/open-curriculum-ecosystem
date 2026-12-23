@@ -1,5 +1,5 @@
 import type { OptionSpec } from './argv-option-spec.js';
-import { interpreterScriptInSegment, substitutionInSegment } from './argv-nested.js';
+import { someCommand, type SegmentTest } from './argv-nested.js';
 import { collectInvocationArguments } from './argv-options.js';
 import {
   findCommandTable,
@@ -42,8 +42,9 @@ export { parseArgvPattern } from './argv-pattern.js';
  * `includeIf.` key is refused, whatever it names. It does not expand
  * variables or tildes, resolve shell aliases, shell functions or git aliases
  * set in a config file, read git configuration given by environment variable,
- * read a script on stdin, or know another command with the same effect
- * (`find -delete`, a scripting language, `rimraf`).
+ * or know another command with the same effect (`find -delete`, a scripting
+ * language, `rimraf`). Text a shell in the line may run is the guard's own
+ * second reading (`given-text.ts`).
  * The guard's promise is PDR-044 innate immunity — fast, broad accident
  * prevention — not resistance to a bypass sought on purpose; and because
  * a hook timeout refuses the call, matching is linear in the
@@ -124,10 +125,15 @@ function invocationMatches(
     return true;
   }
   return located.some(({ options, argumentsStart }) => {
-    const { present, operands } = collectInvocationArguments(words.slice(argumentsStart), options);
+    const { present, operands, received } = collectInvocationArguments(
+      words.slice(argumentsStart),
+      options,
+    );
+    const named = spec.operands ?? [];
     return (
       spec.required.every((name) => present.has(name)) &&
-      (spec.operands ?? []).every((wanted) => operands.some((given) => meetsOperand(wanted, given)))
+      received >= named.length &&
+      named.every((wanted) => operands.some((given) => meetsOperand(wanted, given)))
     );
   });
 }
@@ -164,43 +170,10 @@ function invocationInSegment(words: readonly ShellWord[], spec: ArgvPatternSpec)
   return false;
 }
 
-function segmentMatches(
-  words: readonly ShellWord[],
-  spec: ArgvPatternSpec,
-  depth: number,
-): boolean {
-  const nested = (body: string, nestedDepth: number): boolean =>
-    commandMatches(body, spec, nestedDepth);
-  return (
-    invocationInSegment(words, spec) ||
-    substitutionInSegment(words, depth, nested) ||
-    interpreterScriptInSegment(words, depth, nested)
-  );
-}
-
-function segmentsMatch(
-  segments: readonly (readonly ShellWord[])[],
-  spec: ArgvPatternSpec,
-  depth: number,
-): boolean {
-  return segments.some((segment) => segmentMatches(segment, spec, depth));
-}
-
-function commandMatches(command: string, spec: ArgvPatternSpec, depth: number): boolean {
-  return segmentsMatch(segmentCommand(command), spec, depth);
-}
-
-/**
- * Decide whether already-segmented shell words carry an invocation matching
- * an `argv`-mode pattern — the form the guard uses so one command line is
- * segmented once however many `argv` entries the policy carries.
- */
-export function matchesArgvPatternInSegments(
-  pattern: string,
-  segments: readonly (readonly ShellWord[])[],
-): boolean {
+/** The test an `argv`-mode pattern makes of one simple command; one that does not parse matches nothing. */
+export function invocationTest(pattern: string): SegmentTest {
   const spec = parseArgvPattern(pattern);
-  return spec === null ? false : segmentsMatch(segments, spec, 0);
+  return (words) => spec !== null && invocationInSegment(words, spec);
 }
 
 /**
@@ -213,5 +186,5 @@ export function matchesArgvPatternInSegments(
  * pattern that does not parse matches nothing.
  */
 export function matchesArgvPattern(pattern: string, command: string): boolean {
-  return matchesArgvPatternInSegments(pattern, segmentCommand(command));
+  return someCommand(segmentCommand(command), invocationTest(pattern));
 }

@@ -1,4 +1,5 @@
 import type { OptionSpec } from './argv-option-spec.js';
+import { redirectionWordKind } from '../shell/redirections.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -107,10 +108,21 @@ function isOptionWord(word: ShellWord): boolean {
   return word.text.startsWith('-') && word.text !== '-';
 }
 
+/** The word that ends the options; recorded as present when an operand follows it. */
+export const END_OF_OPTIONS = '--';
+
+/** How many of the operands the command receives: a redirection and its target are the shell's. */
+function countReceived(operands: readonly string[]): number {
+  const kinds = operands.map(redirectionWordKind);
+  return kinds.filter((kind, index) => kind === 'none' && kinds[index - 1] !== 'operator').length;
+}
+
 /** What one invocation carries: its options by canonical name, and its operands as the command receives them. */
 export interface InvocationArguments {
   readonly present: ReadonlySet<string>;
   readonly operands: readonly string[];
+  /** How many operands the command receives once the shell has taken its redirections. */
+  readonly received: number;
 }
 
 /**
@@ -136,15 +148,19 @@ export function collectInvocationArguments(
       operands.push(word.text);
       continue;
     }
-    if (word.text === '--') {
-      operands.push(...words.slice(index).map((rest) => rest.text));
+    if (word.text === END_OF_OPTIONS) {
+      const rest = words.slice(index).map((later) => later.text);
+      operands.push(...rest);
+      if (countReceived(rest) > 0) {
+        present.add(END_OF_OPTIONS);
+      }
       break;
     }
     index = word.text.startsWith('--')
       ? parseLongWord(word.text, index, table, present)
       : parseShortCluster(word.text, index, table, present);
   }
-  return { present, operands };
+  return { present, operands, received: countReceived(operands) };
 }
 
 function resolveShortLetters(
