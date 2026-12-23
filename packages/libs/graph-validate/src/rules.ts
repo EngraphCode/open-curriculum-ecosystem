@@ -7,17 +7,12 @@
  * its own, so it is no rule and needs no address.
  */
 
-import { RDFS, SHACL } from '@oaknational/graph-core/vocab';
+import { SHACL } from '@oaknational/graph-core/vocab';
 import { err, ok, type Result } from '@oaknational/result';
-import type { Quad, Store } from 'n3';
+import type { Store } from 'n3';
 
-import { CONSTRAINTS, SHAPE_TYPES, TARGETS } from './shacl-terms.js';
+import type { ShapeNode } from './read-shapes.js';
 import type { GraphError, Severity } from './types.js';
-
-const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
-
-/** A node of the shapes graph that is a shape. */
-export type ShapeNode = Quad['subject'];
 
 /** What a rule says of itself. */
 export interface Rule {
@@ -25,49 +20,18 @@ export interface Rule {
   readonly message: string;
 }
 
-/** Whether a node of the shapes graph is a shape. */
-export function isShape(shapes: Store, node: ShapeNode): boolean {
-  return shapes
-    .getQuads(node, null, null, null)
-    .some(
-      ({ predicate, object }) =>
-        CONSTRAINTS.has(predicate.value) ||
-        (predicate.value === RDF_TYPE && SHAPE_TYPES.has(object.value)),
-    );
-}
-
-/**
- * Whether a shape has nodes of its own to check. A shape that is also a class
- * checks the members of that class.
- */
-export function hasTarget(shapes: Store, shape: ShapeNode): boolean {
-  return shapes
-    .getQuads(shape, null, null, null)
-    .some(
-      ({ predicate, object }) =>
-        TARGETS.has(predicate.value) ||
-        (predicate.value === RDF_TYPE && object.value === RDFS.Class.value),
-    );
-}
-
-function reportingShapes(shapes: Store): ReadonlyMap<string, ShapeNode> {
-  const found = new Map<string, ShapeNode>();
-  const waiting = shapes
-    .getSubjects(null, null, null)
-    .filter((node) => isShape(shapes, node) && hasTarget(shapes, node));
-  for (let shape = waiting.pop(); shape !== undefined; shape = waiting.pop()) {
-    if (!found.has(shape.id)) {
-      found.set(shape.id, shape);
-      waiting.push(
-        ...shapes
-          .getQuads(shape, SHACL.property.value, null, null)
-          .flatMap(({ object }) =>
-            object.termType === 'NamedNode' || object.termType === 'BlankNode' ? [object] : [],
-          ),
-      );
+/** The shapes that can report: those with a target, and those they lead to by `sh:property`. */
+function reportingShapes(shapes: Store, roots: readonly ShapeNode[]): Iterable<ShapeNode> {
+  const found = new Map(roots.map((shape) => [shape.id, shape]));
+  // A map gives the entries that are added while it is walked, each one time.
+  for (const shape of found.values()) {
+    for (const { object } of shapes.getQuads(shape, SHACL.property.value, null, null)) {
+      if (object.termType === 'NamedNode' || object.termType === 'BlankNode') {
+        found.set(object.id, object);
+      }
     }
   }
-  return found;
+  return found.values();
 }
 
 /** Read a severity, or `undefined` for one that no finding can have. */
@@ -113,12 +77,16 @@ function toRule(shapes: Store, shape: ShapeNode): Result<Rule, GraphError> {
 }
 
 /**
- * Read every rule of a graph of shapes, by its address, and refuse the shapes
+ * Read every rule of a graph of shapes, by its address, from the shapes with a
+ * target, and refuse the shapes
  * when one of them can report and does not say what it is.
  */
-export function readRules(shapes: Store): Result<ReadonlyMap<string, Rule>, GraphError> {
+export function readRules(
+  shapes: Store,
+  roots: readonly ShapeNode[],
+): Result<ReadonlyMap<string, Rule>, GraphError> {
   const rules = new Map<string, Rule>();
-  for (const shape of reportingShapes(shapes).values()) {
+  for (const shape of reportingShapes(shapes, roots)) {
     const rule = toRule(shapes, shape);
     if (!rule.ok) {
       return rule;

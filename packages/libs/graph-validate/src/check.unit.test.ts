@@ -144,9 +144,10 @@ describe('check, with shapes', () => {
   });
 
   it('follows no import that the shapes ask for', async () => {
-    const shapes = turtle(
-      '<https://example.test/shapes> owl:imports <https://example.test/more> .',
-    );
+    const shapes = turtle(`
+      <https://example.test/shapes> owl:imports <https://example.test/more> .
+      rule:x a sh:NodeShape ; sh:targetClass ex:Plan ; sh:message "x" ; sh:nodeKind sh:IRI .
+    `);
 
     const result = await checkShapes({ data: plan, shapes });
 

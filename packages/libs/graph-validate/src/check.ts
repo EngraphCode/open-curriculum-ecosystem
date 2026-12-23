@@ -7,10 +7,10 @@ import { err, ok, type Result } from '@oaknational/result';
 import type { Store } from 'n3';
 
 import { prepareRules, refuseNames, runRules, type RuleQuery } from './rule-queries.js';
+import { readShapes } from './read-shapes.js';
 import { readRules, type Rule } from './rules.js';
 import { toShapeGraph } from './shape-graph.js';
 import type { Finding, GraphError } from './types.js';
-import { refuseUnchecked } from './unchecked-shapes.js';
 import { validate } from './validate.js';
 import type { QueryValues } from './values.js';
 
@@ -35,21 +35,21 @@ interface ReadyRules {
   readonly queries: readonly RuleQuery[];
 }
 
-function readShapes(input: readonly Quad[]): Result<Omit<ReadyRules, 'queries'>, GraphError> {
+function readShapeRules(input: readonly Quad[]): Result<Omit<ReadyRules, 'queries'>, GraphError> {
   const shapes = toShapeGraph(input);
   if (!shapes.ok) {
     return shapes;
   }
-  const unchecked = refuseUnchecked(shapes.value);
-  if (unchecked !== undefined) {
-    return err(unchecked);
+  const roots = readShapes(shapes.value);
+  if (!roots.ok) {
+    return roots;
   }
-  const shapeRules = readRules(shapes.value);
+  const shapeRules = readRules(shapes.value, roots.value);
   return shapeRules.ok ? ok({ shapes: shapes.value, shapeRules: shapeRules.value }) : shapeRules;
 }
 
 function readyRules(input: CheckInput): Result<ReadyRules, GraphError> {
-  const read = readShapes(input.shapes);
+  const read = readShapeRules(input.shapes);
   if (!read.ok) {
     return read;
   }

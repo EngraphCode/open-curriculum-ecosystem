@@ -15,7 +15,10 @@ async function refusal(shapes: readonly Quad[]): Promise<string> {
 
 describe('the shapes that check refuses, whatever the data', () => {
   it.each([
-    ['with a target', '[] a sh:NodeShape ; sh:targetClass ex:None ; sh:message "said" .'],
+    [
+      'with a target',
+      '[] a sh:NodeShape ; sh:targetClass ex:None ; sh:message "said" ; sh:nodeKind sh:IRI .',
+    ],
     [
       'that is reached through sh:property, at any depth',
       `rule:top a sh:NodeShape ; sh:targetClass ex:None ; sh:message "top" ; sh:property rule:next .
@@ -30,7 +33,9 @@ describe('the shapes that check refuses, whatever the data', () => {
     ['no message', ''],
     ['two messages', 'sh:message "one", "two" ;'],
   ])('refuses a rule with %s, and names it', async (_, message) => {
-    const shapes = turtle(`rule:x a sh:NodeShape ; ${message} sh:targetClass ex:None .`);
+    const shapes = turtle(
+      `rule:x a sh:NodeShape ; ${message} sh:targetClass ex:None ; sh:nodeKind sh:IRI .`,
+    );
 
     expect(await refusal(shapes)).toMatch(/^no-message: .*\/rules\/x /u);
   });
@@ -39,7 +44,8 @@ describe('the shapes that check refuses, whatever the data', () => {
     'refuses a rule of severity %s, and names it',
     async (severity) => {
       const shapes = turtle(`
-        rule:x a sh:NodeShape ; sh:targetClass ex:None ; sh:message "x" ; sh:severity ${severity} .
+        rule:x a sh:NodeShape ; sh:targetClass ex:None ; sh:message "x" ; sh:nodeKind sh:IRI ;
+          sh:severity ${severity} .
       `);
 
       expect(await refusal(shapes)).toMatch(/^unknown-severity: .*\/rules\/x /u);

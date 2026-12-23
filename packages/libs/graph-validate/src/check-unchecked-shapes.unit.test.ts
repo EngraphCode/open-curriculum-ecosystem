@@ -5,7 +5,9 @@ import { checkShapes } from './test-helpers/check-shapes.js';
 import { turtle } from './test-helpers/turtle.js';
 
 const plan = turtle('ex:a a ex:Plan .');
-const PLAN_RULE = 'rule:x a sh:NodeShape ; sh:targetClass ex:Plan ; sh:message "x"';
+const TARGETED = 'rule:x sh:targetClass ex:Plan ; sh:message "x"';
+const NODE_RULE = `${TARGETED} ; a sh:NodeShape ; sh:class ex:Plan`;
+const NAME_RULE = `${TARGETED} ; sh:path ex:name`;
 
 /** The name of the error that `check` gives for these shapes, with what it says. */
 async function refusal(shapes: string): Promise<string> {
@@ -15,8 +17,8 @@ async function refusal(shapes: string): Promise<string> {
 
 describe('the shapes that the engine would accept and not check', () => {
   it.each([
-    ['on a rule', `${PLAN_RULE} ; sh:sparql [ sh:select "SELECT $this {}" ] .`],
-    ['deep inside one', `${PLAN_RULE} ; sh:not [ sh:sparql [ sh:select "SELECT $this {}" ] ] .`],
+    ['on a rule', `${NODE_RULE} ; sh:sparql [ sh:select "SELECT $this {}" ] .`],
+    ['deep inside one', `${NODE_RULE} ; sh:not [ sh:sparql [ sh:select "SELECT $this {}" ] ] .`],
   ])('refuses sh:sparql %s, and asks for a rule query', async (_, shapes) => {
     expect(await refusal(shapes)).toMatch(/^sparql-in-shape: .*rule query/u);
   });
@@ -28,47 +30,96 @@ describe('the shapes that the engine would accept and not check', () => {
   });
 
   it.each([
-    ['a term that SHACL Core does not have', `${PLAN_RULE} ; sh:nodeKnd sh:IRI .`, 'nodeKnd'],
-    [
-      'a rule that nothing gives a node to check',
-      'rule:x a sh:NodeShape ; sh:message "x" ; sh:nodeKind sh:IRI .',
-      'sh:targetClass',
-    ],
-    [
-      'sh:and beside a path',
-      `${PLAN_RULE} ; sh:property rule:y .
-       rule:y sh:path ex:serves ; sh:message "y" ; sh:and ( [ sh:path ex:name ; sh:minCount 1 ] ) .`,
-      'sh:node',
-    ],
-    [
-      'a qualified shape with no count',
-      `${PLAN_RULE} ; sh:property rule:y .
-       rule:y sh:path ex:serves ; sh:message "y" ; sh:qualifiedValueShape [ sh:nodeKind sh:IRI ] .`,
-      'sh:qualifiedMinCount',
-    ],
-    ['a yes or no in another spelling', `${PLAN_RULE} ; sh:closed "1"^^xsd:boolean .`, 'true'],
-    [
-      'a property with no path',
-      `${PLAN_RULE} ; sh:not [ sh:property [ sh:class ex:C ] ] .`,
-      'path',
-    ],
-    [
-      'a property with two paths',
-      `${PLAN_RULE} ; sh:not [ sh:property [ sh:path ex:p , ex:q ; sh:class ex:C ] ] .`,
-      'path',
-    ],
-  ])('refuses %s, and says what to change', async (_, shapes, advice) => {
-    const said = await refusal(shapes);
+    ['sh:nodeKnd sh:IRI', 'not supported'],
+    ['sh:deactivated true', 'not supported'],
+    ['sh:pattern "a" ; sh:flags "i"', 'not supported'],
+    ['sh:pattern "a" , "b"', 'more than one'],
+    ['sh:pattern "(a"', 'regular expression'],
+    ['sh:pattern "\\\\p{None}"', 'regular expression'],
+    ['sh:pattern ex:a', 'regular expression'],
+    ['sh:closed "true"', 'true or false'],
+    ['sh:closed "1"^^xsd:boolean', 'true or false'],
+    ['sh:nodeKind sh:Iri', 'sh:IRI'],
+    ['sh:targetClass "Plan"', 'address'],
+    ['sh:class [ sh:nodeKind sh:IRI ]', 'address'],
+    ['sh:hasValue []', 'address'],
+    ['sh:maxInclusive "5"', 'number'],
+    ['sh:ignoredProperties ( ex:p )', 'sh:closed'],
+    ['sh:minCount 1', 'sh:path'],
+  ])('refuses a rule with %s, and says what has to be there', async (use, advice) => {
+    const said = await refusal(`${NODE_RULE} ; ${use} .`);
 
-    expect(said).toMatch(/^unchecked-shape: /u);
+    expect(said).toMatch(/^unchecked-shape: .*\/rules\/x /u);
     expect(said).toContain(advice);
   });
 
-  it('accepts terms that describe a shape and check nothing', async () => {
-    const shapes = turtle(`
-      ${PLAN_RULE} ; sh:name "x" ; sh:description "a plan" ; sh:order 1 ; sh:group ex:g ;
-        sh:closed false .
-    `);
+  it.each([
+    ['in sh:node', 'sh:node rule:typo'],
+    ['in sh:not', 'sh:not rule:typo'],
+    ['in sh:property', 'sh:property rule:typo'],
+    ['in a list', 'sh:or ( [ sh:nodeKind sh:IRI ] rule:typo )'],
+    ['as a text', 'sh:property "text"'],
+    ['as a text in a list', 'sh:and ( "x" )'],
+    ['that has no more than a message', 'sh:node [ sh:message "n" ]'],
+    ['that has no more than a false', 'sh:node [ sh:closed false ]'],
+  ])('refuses a shape that is not there: %s', async (_, use) => {
+    expect(await refusal(`${NODE_RULE} ; ${use} .`)).toMatch(/^unchecked-shape: .*shape/u);
+  });
+
+  it.each([
+    ['no list', 'sh:and [ sh:nodeKind sh:IRI ] .'],
+    ['an empty list', 'sh:and () .'],
+    ['a list with no end', 'sh:in _:l . _:l rdf:first ex:a .'],
+    ['a list with two ends', 'sh:in _:l . _:l rdf:first ex:a ; rdf:rest () , ( ex:b ) .'],
+    ['a list that comes back to itself', 'sh:in _:l . _:l rdf:first ex:a ; rdf:rest _:l .'],
+  ])('refuses %s where a list has to be', async (_, use) => {
+    expect(await refusal(`${NODE_RULE} ; ${use}`)).toMatch(/^unchecked-shape: .*list/u);
+  });
+
+  it.each([
+    ['an empty list', '()'],
+    ['a text', '"name"'],
+    ['two steps at one place', '( [ sh:inversePath ex:p ; sh:zeroOrMorePath ex:q ] )'],
+    ['a step that goes nowhere', '[ sh:inversePath [] ]'],
+    ['a step that is not supported', '( ex:p [ sh:zeroOrOnePath ex:q ] )'],
+    ['sh:zeroOrMorePath outside a sequence', '[ sh:zeroOrMorePath ex:p ]'],
+    ['a path that comes back to itself', '_:p . _:p sh:inversePath _:p'],
+  ])('refuses %s as a path', async (_, path) => {
+    const shapes = `${TARGETED} ; sh:minCount 1 ; sh:path ${path} .`;
+
+    expect(await refusal(shapes)).toMatch(/^unchecked-shape: .*path/u);
+  });
+
+  it.each([
+    ['two paths', `${NAME_RULE} , ex:title ; sh:minCount 1 .`],
+    ['a count that is empty', `${NAME_RULE} ; sh:minCount "" .`],
+    ['a path missing from a property shape', `${TARGETED} ; a sh:PropertyShape ; sh:class ex:C .`],
+    ['a path missing below', `${TARGETED} ; sh:property rule:x ; sh:class ex:C .`],
+    ['a path on a node shape', `${NAME_RULE} ; a sh:NodeShape ; sh:minCount 1 .`],
+    ['nothing that it demands', `${TARGETED} .`],
+    ['sh:and beside a path', `${NAME_RULE} ; sh:and ( [ sh:path ex:p ; sh:minCount 1 ] ) .`],
+    ['a qualified count and no shape', `${NAME_RULE} ; sh:qualifiedMinCount 1 .`],
+    ['a qualified shape and no count', `${NAME_RULE} ; sh:qualifiedValueShape [ sh:class ex:C ] .`],
+  ])('refuses a rule with %s', async (_, shapes) => {
+    expect(await refusal(shapes)).toMatch(/^unchecked-shape: .*\/rules\/x /u);
+  });
+
+  it.each([
+    ['that nothing uses', 'rule:y a sh:NodeShape ; sh:message "y" ; sh:nodeKind sh:IRI .'],
+    ['that is only spoken of', 'ex:doc ex:about rule:y . rule:y sh:nodeKind sh:IRI .'],
+    ['in a ring', 'rule:y sh:node rule:z . rule:z sh:node rule:y .'],
+    ['of a kind that SHACL does not have', 'ex:g a sh:PropertyGroup .'],
+    ['under a misspelt address', 'rule:y <https://www.w3.org/ns/shacl#nodeKind> ex:C .'],
+  ])('refuses a shape beside the rules %s', async (_, more) => {
+    expect(await refusal(`${NODE_RULE} . ${more}`)).toMatch(/^unchecked-shape: .*sh:targetClass/u);
+  });
+
+  it('refuses a graph of shapes that holds no rule', async () => {
+    expect(await refusal('ex:Plan a rdfs:Class .')).toMatch(/^unchecked-shape: .*no rule/u);
+  });
+
+  it('accepts what is said beside the rules in other words than those of SHACL', async () => {
+    const shapes = turtle(`${NODE_RULE} ; rdfs:label "a plan" . ex:Plan a rdfs:Class .`);
 
     expect(await checkShapes({ data: plan, shapes })).toStrictEqual(ok([]));
   });
