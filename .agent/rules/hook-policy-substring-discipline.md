@@ -8,9 +8,8 @@ description: Hook policy substring-match discipline. Use descriptive language fo
 The repo's `PreToolUse` hook policy matches text in its content rules and
 in some of its Bash entries. There it blocks literal forbidden-pattern
 strings regardless of the surrounding natural-language context, and does
-not parse negation, hedging,
-guards, or instructional framing — *"do not use X"* and *"use X"*
-trip the same filter when *X* is on the trip-list.
+not parse negation, hedging, guards, or instructional framing — *"do not
+use X"* and *"use X"* trip the same filter when *X* is on the trip-list.
 
 This recurs across sessions and agents: comms-event bodies, dispatch
 briefs, field notes, coordinator instructions, and other
@@ -152,8 +151,10 @@ substring), never bypass justifications — use the safe form.
 - **A tool name that merely contains `git` is refused as a git command** (2026-09-06):
   `gitleaks` was blocked by the worktree-isolation guard's substring match, along with
   compound commands, `$(…)`, heredocs, and Monitor arms whose text carried computed
-  variables. The working shape was one plain `bash <scratchpad script>` that derives the
-  primary from `git worktree list` at runtime, with no `git` substring in the call itself.
+  variables. For a tool that is not git and works inside your own worktree, a scratchpad
+  script run by one plain `bash <file>` call is the working shape. A git command that the
+  guard refused is never put in a script to get past it: it goes in its literal form
+  ([`worktree-residency`](worktree-residency.md)) or is reported.
 
 ## Holding-State Vocabulary — Name the Gate, Never the Holding State
 
