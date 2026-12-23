@@ -360,7 +360,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    false statement → cure in the PR; nothing false lands. **CLASS P** —
    true and valuable, but about how the named work is EXECUTED later →
    reply naming the owning ticket and resolve WITHOUT growing the diff. A
-   Class P reply must name a real ticket — "later" with no home is
+   Class P reply must name a real ticket, or on the Engraph fork the row
+   that [phase 4](phase-4-triage.md) state 3 gives — "later" with no home is
    ignoring, not dispositioning. The durable lesson sits upstream: a round
    budget is a SIZE constraint in disguise (PDR-132 binds it at authoring
    time; single-story PRs are the generator fix) — this ruling is the
@@ -536,9 +537,13 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    empty set never settles on its own: the tool reads SILENT-WAIT-NO-REVIEWER
    and refuses. A local review settles it: a reviewer run off GitHub leaves its
    report with `merge-bot pull-request local-review --pr <n> --reviewer
-   <name> --file <report>`, posted as the bot under a fixed head naming the
-   commit HEAD names where the verb runs, the report ending with its one
-   verdict line. Bound to the head, exactly or by content, unedited and
+   <name> --commit <full id> --file <report>`, posted as the bot under a
+   fixed head naming that commit, the report ending with its one
+   verdict line. `--commit` is the commit the reviewer read: note its full
+   id when the review starts, and never take it from HEAD when posting,
+   since a mend committed after the reading was not read. A commit the
+   pull request does not hold is refused; a review of an earlier commit is
+   posted as that. Bound to the head, exactly or by content, unedited and
    not minimised, it reads SETTLE-READY once no review run is live, no team
    is asked and the runs were read in full. The latest bound local review by each
    reviewer speaks for it; a reviewer whose latest reads CHANGES REQUESTED
@@ -551,8 +556,8 @@ patch-id --verbatim` of each commit's diff from GitHub's compare
    it names none). A review on GitHub the reviewer set leaves out is not
    settled over (request a review, and the pull request merges as
    reviewed), save a bot's comment with an empty body once every review
-   thread is resolved. A local review shows that the report for the head exists unaltered,
-   not that the reviewer ran. The poster reads the report for anything
+   thread is resolved. A local review shows that the report for the commit it names exists
+   unaltered, not that the reviewer ran or read that commit. The poster reads the report for anything
    private before posting; the verb refuses a machine-local path. A
    review is owed where the change's complexity justifies one, and the
    judgement is the merging seat's: for a change simple enough to need
@@ -878,11 +883,20 @@ create` on such a branch exits non-zero with "a pull request for branch …
   structurally guaranteed to hide the recent rows — the ones being asked
   about. Bot reviewers are visible only via the GraphQL `... on Bot`
   fragment; REST `requested_reviewers` and `gh pr view` omit them.
-- **Run the merge-base deletion sweep before ANY merge**:
-  `git diff "$(git merge-base origin/<base> HEAD)" -- <touched paths> |
-grep -E "^-" | grep -v "^---"` and read every printed line — each is an
-  intended deletion or a silent revert. A stale whole-file capture
-  produces a clean, conflict-free overwrite that every gate in the chain
+- **Run the merge-base deletion sweep before ANY merge**, on the pull
+  request's head as GitHub reports it, never on whatever is checked out:
+
+  ```bash
+  git fetch origin
+  git fetch origin pull/<n>/head
+  git diff "origin/<base>...<head-sha>" | grep '^-'
+  ```
+
+  Read every printed line: each is an intended deletion or a silent revert.
+  Lines such as `--- a/<file>` are the diff's own headers. Do not filter
+  them out: a removed line that itself begins with `--` looks the same. No
+  line at all, not even a header, usually means the wrong refs, not a clean
+  sweep. A stale whole-file capture produces a clean, conflict-free overwrite that every gate in the chain
   is structurally blind to (worked instance 2026-07-28: a green docs PR
   one command from silently deleting a landed security clause; the
   stale-capture-wins class with the consequence sharpened).

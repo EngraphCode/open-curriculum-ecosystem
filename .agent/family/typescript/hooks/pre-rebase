@@ -24,7 +24,7 @@ for guard_protected in main master "$guard_default_branch"; do
     && git merge-base --is-ancestor "refs/heads/$guard_protected" "$rebased_tip" 2>/dev/null \
     && ! git merge-base --is-ancestor "refs/heads/$guard_protected" "$1" 2>/dev/null; then
     echo "❌ Refusing this rebase — local '$guard_protected' points into the range being rewritten, so the rebase could move '$guard_protected' (e.g. via --update-refs)."
-    echo "💡 If '$guard_protected' carries unpushed commits, preserve then re-home it first: git switch -c <branch> $guard_protected && git fetch origin && git branch -f $guard_protected origin/$guard_protected. If your range simply reaches past the branch point, rebase from the branch point instead (e.g. git rebase -i $guard_protected)."
+    echo "💡 If '$guard_protected' carries unpushed commits, keep them on a branch first (git branch <name> $guard_protected) and land that branch by a pull request, merged with a merge commit; this rebase stays refused until the upstream it names holds them (git fetch origin after the merge). If your range simply reaches past the branch point, rebase from the branch point instead (e.g. git rebase -i $guard_protected)."
     exit 1
   fi
 done

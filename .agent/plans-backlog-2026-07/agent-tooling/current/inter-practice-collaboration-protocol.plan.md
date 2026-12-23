@@ -24,11 +24,6 @@ related_doctrine:
   - .agent/practice-core/decision-records/PDR-076-agent-identity-tuple-and-body-file-frontmatter.md
   - .agent/rules/no-machine-local-paths.md
   - .agent/rules/practice-core-portability.md
-first_instance: >
-  2026-07-05 — the oak primary checkout @ feat/corpus_research_enhancements
-  as the worktree and the coordination home in a Practice repo; Wolf rides
-  Vigil (25ece9) ran the first live cross-Practice join manually and recorded
-  the frictions this plan cures.
 last_updated: 2026-07-13
 todos:
   - id: ws0-protocol-pdr
@@ -61,7 +56,7 @@ todos:
     content: "WS3 cycle 1: statusline displays agent name WITH session_id_prefix — failing render test + product change in one commit. DONE 2026-07-05 (Cricket lifts Echo): identityPrefix on StatuslineParts (required — compile-forced at every composer); formatIdentity renders name (prefix) with the PDR-027 unknown fallback; raw name still feeds session-shape matching; the slice(0,6) derivation consolidated to one canonical sessionIdPrefix helper across its three literal sites; live adapter run renders Cricket lifts Echo (2fffa2)."
     status: done
   - id: ws4-skill
-    content: "WS4 — Author the portable inter-practice-collaboration skill (SKILL-CANONICAL + .claude adapter): join ceremony checklist, foreign-substrate discipline, home declaration, alias mapping, worked example from the 2026-07-05 first instance."
+    content: "WS4 — Author the portable inter-practice-collaboration skill (SKILL-CANONICAL + .claude adapter): join ceremony checklist, foreign-substrate discipline, home declaration, alias mapping, worked example."
     status: done
     depends_on: [ws0-protocol-pdr]
   - id: ws6-knowledge-flow-probe
@@ -91,28 +86,26 @@ versioned protocol implemented by each repo on its own terms.
 **Why (the impact).** The Practice is an ecosystem of independently-evolving
 repos, not clones. Its whole value is horizontal knowledge flow between
 estates. Without a protocol that flow only works when an expert agent
-hand-carries it (the first live exchange hit six distinct friction classes
-doing it manually). Making inter-Practice communication first-class means any
+hand-carries it. Making inter-Practice communication first-class means any
 agent, in any freshly-transplanted Practice repo, can join a foreign estate
 and exchange safely with zero prior knowledge of it. The Practice Core models
 two modes of estate-to-estate transfer: **transformation** (dead material
 taken up at a pin: the transplant machinery) and **conjugation** (live,
 negotiated, bidirectional); this protocol is the second.
 
-On 2026-07-05 a session whose worktree was the oak primary checkout (branch
-`feat/corpus_research_enhancements`) and whose coordination home was in a
-Practice repo ran the first cross-Practice arrangement. The live join worked
-with zero code change, and surfaced exactly three frictions:
+On 2026-07-05 a session whose worktree was in one Practice repo and whose
+coordination home was in another joined with zero code change, and met three
+frictions:
 
 1. **Coordination-home resolution is repo-bound.** `resolveCoordinationHome`
    (`agent-tools/src/collaboration-state/coordination-home.ts`) resolves the
    primary checkout of the *current* git repository. A home in another repo
    requires explicit `--comms-dir`/`--active` on every call, and a relative
-   path silently lands worktree-local (the F-41 hazard, now live on every
+   path silently lands worktree-local (the F-41 hazard, on every
    invocation).
 2. **Claims and heartbeats cannot say which repo their areas live in.** Area
    patterns and `--branch` implicitly resolve against the host repo; a claim
-   on an oak branch written into the home repo's registry reads as a claim on
+   on a guest branch written into the home repo's registry reads as a claim on
    the home repo's paths.
 3. **Identity names diverge per repo.** The same session env seed resolves to
    a different name under each repo's derivation. `session_id_prefix` is the only cross-repo join key, and no
@@ -207,10 +200,7 @@ Core's exchange model. WS0b makes that explicit on the portable surfaces.
    join key, `seed_source` — the shared wire schema's required minimum
    stays the four fields), plus native-repo alias(es), the worktree
    repo-reference (origin + branch), and coordination posture. Claims opened
-   on the foreign substrate carry the repo-qualified area form. Worked
-   violation that ratified the first-read step: the 2026-07-05 join event
-   broke the home's naming doctrine, which the guest had not read;
-   self-reported on the home's stream the same session.
+   on the foreign substrate carry the repo-qualified area form.
 4. **Foreign-substrate discipline.** Write to a substrate only with that
    substrate's own tooling, schemas, and conventions. Reads from another
    repo's tooling are permitted only behind schema validation that refuses
@@ -405,8 +395,8 @@ in the PR; full suite green.
 Portable `SKILL-CANONICAL.md` (+ `.claude` adapter via the adapter
 generator): when to fire (any session whose worktree and coordination home
 are in different repos), the join ceremony checklist, foreign-substrate
-discipline, home declaration mechanics, alias declaration, and the worked
-2026-07-05 first instance. Acceptance: skill validates under
+discipline, home declaration mechanics, alias declaration, and a worked
+example. Acceptance: skill validates under
 `validate-subagents`/adapter checks; `onboarding-expert` review recorded;
 a given Practice repo can transplant it unchanged except for host-phenotype
 notes.
@@ -491,4 +481,4 @@ WS2 changes begin at the schema and flow outward.
 ## Consolidation
 
 On completion run `/oak-consolidate-docs`; the napkin already carries the
-2026-07-05 first-instance lessons for graduation.
+2026-07-05 lessons for graduation.

@@ -71,7 +71,7 @@ write /tmp/long-body.md
 
 ```text
 write /tmp/handoff-draft.md
-  → copy into .agent/state/collaboration/handoffs/...md
+  → copy into the tracked thread record
   → done                                              ✅ buffer
 ```
 
@@ -109,9 +109,9 @@ failure mode this rule prevents.
 | Comms event body composed in `/tmp/`, then emitted | Already cured — comms event is the durable home. Delete the temp file. |
 | Commit message body composed in `/tmp/`, then committed | Already cured — commit message is the durable home. Delete the temp file. |
 | Synthesis or reasoning document for ongoing reference | Move to `.agent/memory/active/` or `.agent/memory/operational/`, depending on the source plane. Update any pointers. |
-| Reviewer transcript or evidence-trail | Move to `.agent/state/collaboration/handoffs/` or the appropriate substrate dir. |
-| Handover artefact for a peer agent | Move to `.agent/state/collaboration/handoffs/`. |
-| Curator-pass working artefact (load-bearing) | Move to `.agent/state/collaboration/handoffs/` (one-shot transfer) or absorb-by-reference into routed permanent homes and delete (substance distributed). |
+| Reviewer transcript or evidence-trail | Move to a tracked report, or to the thread record. |
+| Handover artefact for a peer agent | Put its substance in the tracked thread record. A record under `.agent/state/collaboration/handoffs/` is git-ignored and local to one machine, so it is never the only copy. |
+| Curator-pass working artefact (load-bearing) | Move to a tracked report (one-shot transfer) or absorb-by-reference into routed permanent homes and delete (substance distributed). |
 | One-off draft never consumed | Delete the temp file. No substrate to migrate. |
 
 ## Safety Asks Bind the Referent Itself
@@ -221,7 +221,7 @@ structural test. Until then, the discipline is review-time.
   completes.
 - Substrate-bridge files left at `/tmp/` after the agent who composed
   them retires. The bridge artefact is durable substrate by purpose;
-  its home is `.agent/state/collaboration/handoffs/`.
+  its home is a tracked file.
 
 ## Worked Examples
 
@@ -264,8 +264,8 @@ delivered at `/tmp/<survey>.md`. The incoming curator's opening claim may
 name this `/tmp/` artefact transiently; the curator keeps no per-pass log
 (PDR-081 as amended 2026-06-14), and a claim and a broadcast are not one.
 **The artefact is acceptable only while the pass is open.** The pass's
-first concrete cycle is the migration: either copy the survey into
-`.agent/state/collaboration/handoffs/<handover-record>.md` (when the
+first concrete cycle is the migration: either copy the survey into a
+tracked report or the thread record (when the
 artefact is a one-shot role-transfer record) or absorb its substance by
 reference into routed permanent homes and delete the temp file (when the
 substance has been distributed across multiple permanent homes). The
@@ -276,9 +276,12 @@ record of where it went.
 The same custody hazard applies to UNTRACKED files inside the repo:
 durable-tier artefacts (formation letters, succession and permanent
 records) reported as "committed" while actually untracked on disk are one
-prune from loss. After writing any permanent record, run
-`git status --short <path>` — commit status is verified transport, never a
-safety classification to assert from memory (recurring instance class,
+prune from loss. After writing any permanent record, prove that it is safe
+before you delete another copy: `git ls-files --error-unmatch <path>`
+succeeds, `git status --short -- <path>` prints nothing, and the commit that
+holds the file is on the pushed branch. All three are needed: `git status` is
+as silent for a path that git ignores, or that does not exist, as for one that
+is committed. Never assert it from memory (recurring instance class,
 July 2026).
 
 ## Related

@@ -19,7 +19,7 @@ const minimalBootEnv = {
 const liveShapedSecrets = {
   OAK_API_KEY: 'oak_live_9f8e7d6c5b4a3f2e1d0c',
   ELASTICSEARCH_API_KEY: 'ZXMtbGl2ZS1rZXktaWQ6ZXMtbGl2ZS1rZXktc2VjcmV0',
-  CLERK_SECRET_KEY: 'sk_live_4eC39HqLyjWDarjtT1zdp7dc',
+  CLERK_SECRET_KEY: `sk_live_${'x'.repeat(24)}`,
   CLERK_PUBLISHABLE_KEY: 'pk_live_Y2xlcmsubGl2ZS5leGFtcGxlJA',
   SENTRY_DSN: 'https://0a1b2c3d4e5f60718293a4b5c6d7e8f9@o4500000000.ingest.sentry.io/4500000000',
   POSTHOG_PROJECT_API_KEY: 'phc_LIVEprojectKEY0123456789abcdefghijklmnop',
@@ -187,7 +187,7 @@ describe('deploy-config validation gate — output discipline', () => {
       ...minimalBootEnv,
       DANGEROUSLY_DISABLE_AUTH: 'false',
       CLERK_PUBLISHABLE_KEY: 'pk_test_dGVzdC5leGFtcGxlJA',
-      CLERK_SECRET_KEY: 'sk_test_0123456789abcdefghijklmnop',
+      CLERK_SECRET_KEY: `sk_test_${'x'.repeat(26)}`,
       OBSERVABILITY_SINKS: '["sentry","posthog"]',
       SENTRY_MODE: 'sentry',
       SENTRY_DSN: liveShapedSecrets.SENTRY_DSN,

@@ -62,7 +62,7 @@ Before reviewing, creating, or migrating subagents, you MUST also read and inter
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf for prompt architecture |
 | `.agent/directives/AGENT.md` | Project grounding and the reviewer roster lanes |
 | `.agent/directives/principles.md` | The canonical rules the wiring must respect |
-| `docs/architecture/decision-records/015-codex-adapter-model.md` | How Codex adapters and the `.codex/config.toml` registry are wired |
+| `.codex/README.md` | How Codex adapters and the `.codex/config.toml` registry are wired |
 | `.agent/practice-core/decision-records/PDR-009-canonical-first-cross-platform-architecture.md` | Canonical substance in `.agent/`; every platform file is a thin adapter |
 | `.agent/memory/executive/cross-platform-agent-surface-matrix.md` | Which platform surfaces are supported, partial or unsupported |
 

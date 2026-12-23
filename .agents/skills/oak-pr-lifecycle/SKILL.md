@@ -38,7 +38,7 @@ PR — CI passing, no unresolved comments — merges without owner approval**,
 and any resulting problem makes recurrence-prevention the immediate
 priority. At genuinely-settled (the full merge gate, item 5 of the state machine
 reference), the seat
-executes the merge itself under bot identity (REST merge-commit method,
+executes the merge itself under bot identity (`merge-bot merge`,
 never squash). Freeze-bound surfaces and anything a rule explicitly
 reserves to the owner remain outside this grant. The dual discipline: a
 gate nobody can NAME is an INVENTED gate — a reviewer listed on a Linear
@@ -57,10 +57,9 @@ boundary, after every review round is spent (measured first-hand
 endpoint answers 403 ("use the asynchronous merge endpoint") even at a
 settle-ready verdict, base edits answer 422, and the vendor's only
 stack-merge instrument is a CLI cascade under ambient credentials — which
-the bot-identity rule forbids. If PRs are stacked for review ergonomics,
-plan the merge boundary from the start as stack dissolution plus sequential
-bottom-up merges on the standard bot path; never discover the 403 at
-settle.
+the bot-identity rule forbids. So never base a PR on another's branch
+(`worktree-hygiene` §1); dissolve a stack you inherit, then merge
+bottom-up, one at a time, on the standard bot path.
 
 ## What a PR is (the intent under every phase below)
 

@@ -96,7 +96,8 @@ Use the explicitly authorised scope and repository release version.
   module-load path arithmetic that reaches the monorepo root passes a tarball
   check and fails an install. No such smoke was on `main` on 2026-12-23. One to
   adapt is `packages/core/workspace-config/src/packed-smoke.ts` in EngraphCode
-  pull request 442, commit `d5ea6200a` (`git fetch origin refs/pull/442/head`);
+  pull request 442, commit `d5ea6200a`, which the tag `kept/pr-442` names
+  (`git fetch origin tag kept/pr-442 --no-tags`);
   as written it throws on a wildcard `exports` key, which the curriculum SDK
   has, needs a root entry, and type-checks no consumer.
 - **Consumers and the release-age floor.** A consumer keeps its

@@ -7,7 +7,7 @@
 # application and lose that property). Mechanics live in the shared guard
 # (never-commit-to-main rule).
 GUARD_BRANCH=""
-GUARD_HINT="Abort this apply (git am --abort), then re-run it on a branch (git switch -c <branch>)."
+GUARD_HINT="Abort this apply (git am --abort), then re-run it on a branch. In a checkout that only you use: git switch -c <branch>. In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)"
 . .husky/refuse-commit-on-main.sh
 
 # Refuse an agent's git am that names a person as its committer.

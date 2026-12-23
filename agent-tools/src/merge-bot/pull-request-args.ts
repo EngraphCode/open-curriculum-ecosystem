@@ -7,6 +7,7 @@ import type { BranchArgSeams } from './branch-arg.js';
 import {
   branchName,
   collectFlags,
+  fullCommit,
   nodeId,
   nonBlank,
   positiveInteger,
@@ -95,7 +96,7 @@ const replyRequest: ExistingBuilder = (pr, collected) => {
   }));
 };
 
-/** The `local-review` request: the reviewer a slug, the report's path non-blank. */
+/** The `local-review` request: the reviewer a slug, the commit a full id, the report's path non-blank. */
 const localReviewRequest: ExistingBuilder = (pr, collected) => {
   const reviewer = nonBlank(collected, '--reviewer');
   if (!reviewer.ok) {
@@ -108,10 +109,15 @@ const localReviewRequest: ExistingBuilder = (pr, collected) => {
       ),
     );
   }
+  const commit = fullCommit(collected, '--commit');
+  if (!commit.ok) {
+    return commit;
+  }
   return map(nonBlank(collected, '--file'), (file) => ({
     verb: 'local-review',
     pr,
     reviewer: reviewer.value,
+    commit: commit.value,
     file,
     json: collected.json,
   }));

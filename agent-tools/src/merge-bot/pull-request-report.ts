@@ -1,3 +1,5 @@
+import { printable } from '../pr-watch/printable.js';
+
 /**
  * The outcome of `merge-bot pull-request`, one shape per verb plus the typed
  * refusal, and how it is written. Pure. The outcome is a closed union with
@@ -43,8 +45,10 @@ export type PullRequestOutcome =
   | {
       readonly kind: 'local-review-posted';
       readonly pr: number;
-      /** The full sha the comment states: the pull request's head when it was posted. */
+      /** The full sha the comment states: the commit the reviewer read. */
       readonly commit: string;
+      /** The pull request's head as read just before the comment was posted; a push may have moved it since. */
+      readonly head: string;
       readonly commentId: number;
       readonly url: string;
     }
@@ -60,6 +64,13 @@ export interface RenderedOutcome {
 /** The labels on a new pull request as the done line names them; nothing when there are none. */
 function labelsSuffix(labels: readonly string[]): string {
   return labels.length === 0 ? '' : ` labels: ${labels.join(', ')}`;
+}
+
+/** What a review of a commit other than the head, as read before posting, is worth to the head; nothing when it is of the head. */
+function otherCommitSuffix(commit: string, head: string): string {
+  return commit === head
+    ? ''
+    : ` (not the head as read before posting, ${printable(head)}: the review counts for that only if its content is the same)`;
 }
 
 /** A write that landed. */
@@ -82,7 +93,7 @@ const DONE_LINES: {
   closed: (outcome) =>
     `closed: #${String(outcome.pr)}, reason posted as comment ${String(outcome.commentId)}`,
   'local-review-posted': (outcome) =>
-    `local-review-posted: #${String(outcome.pr)} on ${outcome.commit} comment ${String(outcome.commentId)} ${outcome.url}`,
+    `local-review-posted: #${String(outcome.pr)} on ${outcome.commit} comment ${String(outcome.commentId)} ${outcome.url}${otherCommitSuffix(outcome.commit, outcome.head)}`,
   dispatched: (outcome) => `dispatched: ${outcome.workflow} on ${outcome.ref}`,
 };
 

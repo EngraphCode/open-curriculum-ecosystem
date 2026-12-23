@@ -114,6 +114,7 @@ jobs:
       - name: Scan for secrets
         shell: bash
         run: |
+          echo 'Scanning; if no report follows, the scan did not start or did not finish.'
           pnpm secrets:scan --log-level debug 2>&1 |
             grep -aE '^The secret scan |^[^ ]+ [^ ]*((INF|WRN|ERR|FTL)\b|DBG[^ ]* [^ ]*command aborted)' |
             tee "$RUNNER_TEMP/secret-scan.log"
