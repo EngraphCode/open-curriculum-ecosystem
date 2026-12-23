@@ -138,7 +138,7 @@ describe('decideMissingGuardArtifact', () => {
   // imports is not built; the turbo form builds those first.
   it('repairs with a build that also builds what the guard imports', () => {
     expect(GUARD_REPAIR_STEPS).toContain(
-      'TURBO_FORCE=true pnpm exec turbo run build --filter=@oaknational/agent-tools',
+      'pnpm exec turbo run build --force=true --filter=@oaknational/agent-tools',
     );
   });
 });
