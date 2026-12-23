@@ -1,0 +1,270 @@
+/** Proves, from source, what the two commands print and how they end, over a tree in memory. */
+
+import { describe, expect, it } from 'vitest';
+
+import { runCaseCommand } from './case-command.js';
+import type { CommandResult } from './command-result.js';
+import { runPlansCommand } from './command.js';
+import {
+  deliveryPlanText,
+  NOW,
+  ontologyFiles,
+  shapesFile,
+  workPlanText,
+} from './test-helpers/samples.js';
+import { treeOf } from './test-helpers/tree.js';
+
+const ONTOLOGY = '/repo/.agent/ontologies/planning';
+
+/** The ontology's files where the commands look for them. */
+const ontology: Readonly<Record<string, string>> = Object.fromEntries(
+  [
+    ontologyFiles.context,
+    ...ontologyFiles.terms,
+    ...ontologyFiles.shapes.map(({ path, text }) => ({ path: `shapes/${path}`, text })),
+    ...ontologyFiles.ruleQueries.map(({ path, text }) => ({ path: `queries/rules/${path}`, text })),
+  ].map(({ path, text }): [string, string] => [`${ONTOLOGY}/${path}`, text]),
+);
+const plans = {
+  '/plans/delivery-plan.md': deliveryPlanText,
+  '/plans/work-plan.md': workPlanText(),
+};
+
+async function runPlans(
+  files: Readonly<Record<string, string>>,
+  ...argv: readonly string[]
+): Promise<CommandResult> {
+  return runPlansCommand({ argv, cwd: '/repo', fileSystem: treeOf(files), now: NOW });
+}
+
+describe('the plans command', () => {
+  it('prints a broken rule with its file, and ends with 1', async () => {
+    const files = {
+      ...ontology,
+      ...plans,
+      '/plans/work-plan.md': workPlanText({ proofKind: 'hope' }),
+    };
+
+    expect(await runPlans(files, '--root', 'alpha=/plans')).toStrictEqual({
+      exitCode: 1,
+      output: [
+        'Errors (1)',
+        '- alpha/work-plan.md: proof-kind: the kind of a proof is test or reading [proofKind]',
+        '',
+        'Tripwires (0)',
+        'none',
+      ],
+      errors: [],
+    });
+  });
+
+  it('gives the rules the time it was started at, and ends with 0 on a warning', async () => {
+    const files = {
+      ...ontology,
+      ...plans,
+      '/plans/work-plan.md': workPlanText({ takenAt: '2026-01-03T09:00:00Z' }),
+    };
+
+    const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    expect(exitCode).toBe(0);
+    expect(output).toContain(
+      '- alpha/work-plan.md: taken-in-the-future: it is taken at a time that is still to come',
+    );
+  });
+
+  it('says that no rule was run when a file cannot be read', async () => {
+    const files = { ...ontology, ...plans, '/plans/work-plan.md': 'no front matter' };
+
+    const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    expect(exitCode).toBe(1);
+    expect(output.join('\n')).toMatch(
+      /- alpha\/work-plan\.md: no-front-matter: .*\n\nNo rule was run/u,
+    );
+  });
+
+  it('names a repository, and all plans, where a finding is in no file', async () => {
+    const shapes = shapesFile(
+      'whole.ttl',
+      `
+ps:one-vision a sh:PropertyShape ; sh:targetClass plan:Repository ;
+  sh:path [ sh:inversePath plan:repository ] ; sh:minCount 1 ; sh:message "it has a vision" .
+ps:any-work a sh:PropertyShape ; sh:targetNode plan:WorkPlan ;
+  sh:path plan:title ; sh:minCount 1 ; sh:message "a class has a title" .`,
+    );
+    const files = { ...ontology, ...plans, [`${ONTOLOGY}/shapes/whole.ttl`]: shapes.text };
+
+    const { output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    expect(output.slice(0, 3)).toStrictEqual([
+      'Errors (2)',
+      '- all plans: any-work: a class has a title [title]',
+      '- alpha: one-vision: it has a vision',
+    ]);
+  });
+
+  it('names the plan and the field that hold a value, and a value that no plan holds', async () => {
+    const shapes = shapesFile(
+      'values.ttl',
+      `
+ps:only-conflicts a sh:NodeShape ; sh:targetObjectsOf plan:edgeKind ;
+  sh:in ( plan:conflict ) ; sh:message "every edge is a conflict" .
+ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
+  sh:nodeKind sh:Literal ; sh:message "it is a text" .`,
+    );
+    const files = { ...ontology, ...plans, [`${ONTOLOGY}/shapes/values.ttl`]: shapes.text };
+
+    const { output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    expect(output.slice(0, 3)).toStrictEqual([
+      'Errors (2)',
+      '- alpha/work-plan.md (Write the terms): only-conflicts: every edge is a conflict [edgeKind]',
+      '- in no plan: https://example.org/elsewhere: elsewhere: it is a text',
+    ]);
+  });
+
+  it('names every file that cannot be read, in every root, at once', async () => {
+    const files = { ...ontology, '/one/a.md': 'no front matter', '/two/b.md': 'nor here' };
+
+    const { output } = await runPlans(files, '--root', 'alpha=/one', '--root', 'beta=/two');
+
+    expect(output.slice(0, 3)).toStrictEqual([
+      'Errors (2)',
+      expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
+      expect.stringMatching(/^- beta\/b\.md: no-front-matter: /u),
+    ]);
+  });
+
+  it('ends with 0 where the repository has no plans in the new form yet', async () => {
+    expect(await runPlans({})).toStrictEqual({
+      exitCode: 0,
+      output: ['There are no plans in the new form.'],
+      errors: [],
+    });
+  });
+
+  it('reads the plans of its own repository when no root is given', async () => {
+    const files = { ...ontology, '/repo/.agent/plans/tiers/bad.md': 'no front matter' };
+
+    const { output } = await runPlans(files);
+
+    expect(output[1]).toMatch(/^- open-curriculum-ecosystem\/bad\.md: no-front-matter/u);
+  });
+
+  it.each([
+    ['a root that is not there', ontology, ['--root', 'alpha=/gone'], 'missing-root: '],
+    ['two roots with one name', {}, ['--root', 'a=/one', '--root', 'a=/two'], 'bad-root-name: '],
+    ['a root with a bad name', ontology, ['--root', 'al pha=/plans'], 'bad-root-name: '],
+    ['no rules beside the plans', plans, ['--root', 'alpha=/plans'], 'missing-file: '],
+    [
+      'rules that are not Turtle',
+      { ...ontology, ...plans, [`${ONTOLOGY}/shapes/bad.ttl`]: 'ps:' },
+      ['--root', 'alpha=/plans'],
+      'bad-turtle: bad.ttl: ',
+    ],
+    ['a flag it does not know', {}, ['--rot', 'alpha=/plans'], 'Invalid flags: '],
+    ['a root with no folder', {}, ['--root', 'alpha'], 'Invalid flags: '],
+  ])('ends with 2 for %s, and says why', async (_, files, argv, said) => {
+    const { exitCode, output, errors } = await runPlans(files, ...argv);
+
+    expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
+    expect(errors.join('\n').startsWith(said)).toBe(true);
+  });
+
+  it.each([
+    ['the plans command', async () => runPlans({}, '--help')],
+    [
+      'the run of the cases',
+      async () => runCaseCommand({ argv: ['--help'], cwd: '/repo', fileSystem: treeOf({}) }),
+    ],
+  ])('tells how to use %s', async (_, start) => {
+    const { exitCode, output } = await start();
+
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).toMatch(/^Usage: /u);
+  });
+});
+
+async function run(
+  files: Readonly<Record<string, string>>,
+  ...argv: readonly string[]
+): Promise<CommandResult> {
+  return runCaseCommand({ argv, cwd: '/repo', fileSystem: treeOf({ ...ontology, ...files }) });
+}
+
+describe('the run of the cases', () => {
+  const own = `${ONTOLOGY}/cases/rules/a-bad-proof`;
+  const base = { [`${ONTOLOGY}/cases/base/alpha/delivery-plan.md`]: deliveryPlanText };
+  const caseFiles = (rule: string, folder = own): Readonly<Record<string, string>> => ({
+    [`${folder}/case.json`]: JSON.stringify({
+      rows: [],
+      now: NOW,
+      breaks: { [rule]: { severity: 'error', places: ['alpha/work-plan.md'] } },
+    }),
+    [`${folder}/alpha/work-plan.md`]: workPlanText({ proofKind: 'hope' }),
+  });
+
+  it('ends with 0 when every case is as it says', async () => {
+    const { exitCode, errors } = await run({ ...base, ...caseFiles('proof-kind') });
+
+    expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+  });
+
+  it('runs the cases it is given, wherever they are, and no other', async () => {
+    const files = {
+      ...base,
+      ...caseFiles('edge-kind'),
+      ...caseFiles('proof-kind', '/scratch/one'),
+    };
+
+    expect(await run(files, '--cases', '/scratch/one')).toMatchObject({ exitCode: 0 });
+  });
+
+  it.each([
+    ['shapes', '/scratch/proofs.ttl', ontologyFiles.shapes[1]?.text, 0],
+    ['a query', '/scratch/taken-in-the-future.rq', ontologyFiles.ruleQueries[0]?.text, 1],
+  ])('runs the rules of a file of %s alone', async (_, file, text = '', exitCode) => {
+    const files = { ...base, ...caseFiles('proof-kind'), [file]: text };
+
+    expect(await run(files, '--shapes', file)).toMatchObject({ exitCode });
+  });
+
+  it('runs no rule when it is asked for none', async () => {
+    const { exitCode, errors } = await run(
+      { ...base, ...caseFiles('proof-kind') },
+      '--shapes',
+      'none',
+    );
+
+    expect(exitCode).toBe(1);
+    expect(errors.join('\n')).toContain('expected and not found: proof-kind');
+  });
+
+  it('ends with 1 when one is not, and names it', async () => {
+    const { exitCode, errors } = await run({ ...base, ...caseFiles('edge-kind') });
+
+    expect(exitCode).toBe(1);
+    expect(errors.slice(1)).toStrictEqual([
+      '  a-bad-proof',
+      '    - expected and not found: edge-kind (error) at alpha/work-plan.md',
+      '    - found and not expected: proof-kind (error) at alpha/work-plan.md',
+    ]);
+  });
+
+  it.each([
+    ['there is no folder of cases', {}, 'missing-file: '],
+    [
+      'the folder holds no case',
+      { ...base, [`${ONTOLOGY}/cases/rules/notes.md`]: '' },
+      'no-case: ',
+    ],
+    ['there is no base set', caseFiles('proof-kind'), 'missing-file: '],
+    ['a case does not say what it breaks', { [`${own}/alpha/a.md`]: '' }, 'missing-file: '],
+  ])('ends with 2 when %s', async (_, files, said) => {
+    const { exitCode, errors } = await run(files);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n').startsWith(said)).toBe(true);
+  });
+});

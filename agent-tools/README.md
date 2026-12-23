@@ -94,6 +94,12 @@ pnpm agent-tools context-cost --glob '.agent/rules/*.md'
 pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 ```
 
+`pnpm agent-tools:plans` checks plan files against the rules of the planning
+ontology and prints what is wrong. It is a command of its own, and no topic of
+the unified entrypoint, which would otherwise load the graph engines for every
+topic. It reads the rules from `.agent/ontologies/planning` in the checkout that
+it is run in, and it needs `pnpm agent-tools:build` first. `--help` has the rest.
+
 ## CLI Norms
 
 Every agent-tools CLI command — top-level `agent-tools`, every topic

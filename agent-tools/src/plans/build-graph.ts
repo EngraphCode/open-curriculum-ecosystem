@@ -1,0 +1,140 @@
+/**
+ * The ontology's files and the plans' text, to what the rules are run over.
+ *
+ * @packageDocumentation
+ */
+
+import { namedNode, quad } from '@oaknational/graph-core/data-factory';
+import type { Quad } from '@oaknational/graph-core/term';
+import {
+  loadFrontMatter,
+  type FrontMatterError,
+  type PlanOrigin,
+} from '@oaknational/graph-ingest/front-matter';
+import { parseTurtle } from '@oaknational/graph-ingest/turtle';
+import type { RuleQuery } from '@oaknational/graph-validate';
+import { err, ok, type Result } from '@oaknational/result';
+
+import type { TextFile } from './file-system.js';
+import type { OntologyFiles } from './read-ontology.js';
+import type { PlanSet } from './read-roots.js';
+import {
+  PLAN,
+  PLAN_BASE,
+  RDF_TYPE,
+  RDFS_LABEL,
+  RDFS_RANGE,
+  REPOSITORY_BASE,
+  RULE_BASE,
+} from './vocabulary.js';
+
+/** The ontology, read once for any number of runs. */
+export interface PlanningOntology {
+  /** The text of the JSON-LD context. */
+  readonly context: string;
+  readonly terms: readonly Quad[];
+  /** Every level-two heading that a page of any tier may have. */
+  readonly headings: readonly string[];
+  readonly shapes: readonly Quad[];
+  readonly ruleQueries: readonly RuleQuery[];
+}
+
+/** A file of the ontology that is not Turtle. */
+export interface OntologyError {
+  readonly name: 'bad-turtle';
+  /** Opens with the file's path. */
+  readonly message: string;
+}
+
+/** The plans of one run as one graph, with the terms of the ontology in it. */
+export interface PlanningGraph {
+  readonly quads: readonly Quad[];
+  /** The file of every plan and of every part of one, by its value. */
+  readonly origins: ReadonlyMap<string, PlanOrigin>;
+}
+
+function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {
+  const quads: Quad[] = [];
+  for (const { path, text } of files) {
+    const parsed = parseTurtle(text);
+    if (!parsed.ok) {
+      const { error } = parsed;
+      const why =
+        error.kind === 'turtle-syntax'
+          ? error.message
+          : `a ${error.termType} cannot be the ${error.position} of a statement`;
+      return err({ name: 'bad-turtle', message: `${path}: ${why}` });
+    }
+    quads.push(...parsed.value.dataset);
+  }
+  return ok(quads);
+}
+
+/** The labels of the properties whose value is a section of the page. */
+function headingsOf(terms: readonly Quad[]): readonly string[] {
+  const sections = new Set(
+    terms
+      .filter(
+        ({ predicate, object }) =>
+          predicate.value === RDFS_RANGE &&
+          object.termType === 'NamedNode' &&
+          object.value === `${PLAN}Section`,
+      )
+      .map(({ subject }) => subject.value),
+  );
+  return terms.flatMap(({ subject, predicate, object }) =>
+    predicate.value === RDFS_LABEL && sections.has(subject.value) && object.termType === 'Literal'
+      ? [object.value]
+      : [],
+  );
+}
+
+/** A rule that is a query has the name of its file. */
+function toRuleQuery({ path, text }: TextFile): RuleQuery {
+  const name = path.slice(path.lastIndexOf('/') + 1).replace(/\.rq$/u, '');
+  return { rule: `${RULE_BASE}${name}`, text };
+}
+
+/** Read the ontology from the text of its files. */
+export function readOntology(files: OntologyFiles): Result<PlanningOntology, OntologyError> {
+  const terms = readTurtle(files.terms);
+  if (!terms.ok) {
+    return terms;
+  }
+  const shapes = readTurtle(files.shapes);
+  return shapes.ok
+    ? ok({
+        context: files.context.text,
+        terms: terms.value,
+        headings: headingsOf(terms.value),
+        shapes: shapes.value,
+        ruleQueries: files.ruleQueries.map(toRuleQuery),
+      })
+    : shapes;
+}
+
+/**
+ * Make one graph of the plans, the terms of the ontology, and a statement for
+ * each repository read, so that one with no plan is in the graph too.
+ *
+ * While any file cannot be read there is no graph: the error is every fault of
+ * every file.
+ */
+export async function buildGraph(
+  { plans, repositories }: PlanSet,
+  { context, headings, terms }: PlanningOntology,
+): Promise<Result<PlanningGraph, readonly FrontMatterError[]>> {
+  const loaded = await loadFrontMatter(plans, { context, headings, base: PLAN_BASE });
+  if (!loaded.ok) {
+    return loaded;
+  }
+  const { quads, origins } = loaded.value;
+  const roots = repositories.map((repository) =>
+    quad(
+      namedNode(`${REPOSITORY_BASE}${repository}`),
+      namedNode(RDF_TYPE),
+      namedNode(`${PLAN}Repository`),
+    ),
+  );
+  return ok({ quads: [...terms, ...roots, ...quads], origins });
+}

@@ -1,0 +1,67 @@
+/** Proves where a value with no address, or with one that is no plan's, is said to be. */
+
+import { blankNode, literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
+import { describe, expect, it } from 'vitest';
+
+import { placesOf } from './places.js';
+import { PLAN, RDF_FIRST, RDF_REST } from './vocabulary.js';
+
+const one = namedNode('https://example.org/oce/planning/one');
+const two = namedNode('https://example.org/oce/planning/two');
+const part = blankNode('part');
+const cell = blankNode('cell');
+const lastCell = blankNode('last-cell');
+const term = (name: string): ReturnType<typeof namedNode> => namedNode(`${PLAN}${name}`);
+
+const graph = {
+  quads: [
+    quad(one, term('title'), literal('One')),
+    quad(two, term('title'), literal('Two')),
+    quad(one, term('hasProof'), part),
+    quad(part, term('shows'), literal('it loads')),
+    quad(one, term('estimate'), literal('a day')),
+    quad(two, term('estimate'), literal('a day')),
+    quad(two, term('hasStage'), cell),
+    quad(cell, namedNode(RDF_REST), lastCell),
+    quad(lastCell, namedNode(RDF_FIRST), literal('the last stage')),
+  ],
+  origins: new Map([
+    [one.value, { repository: 'alpha', path: 'one.md' }],
+    [part.value, { repository: 'alpha', path: 'one.md' }],
+    [two.value, { repository: 'beta', path: 'two.md' }],
+    [cell.value, { repository: 'beta', path: 'two.md' }],
+    [lastCell.value, { repository: 'beta', path: 'two.md' }],
+  ]),
+};
+
+describe('placesOf', () => {
+  it.each([
+    [
+      'a text in a nameless part',
+      literal('it loads'),
+      [{ place: 'alpha/one.md', title: 'One', field: 'shows' }],
+    ],
+    [
+      'a text in a list, by the field that has the list',
+      literal('the last stage'),
+      [{ place: 'beta/two.md', title: 'Two', field: 'hasStage' }],
+    ],
+    [
+      'a text that two plans hold, in both',
+      literal('a day'),
+      [
+        { place: 'alpha/one.md', title: 'One', field: 'estimate' },
+        { place: 'beta/two.md', title: 'Two', field: 'estimate' },
+      ],
+    ],
+    ['a text that no plan holds', literal('gone'), [{ place: 'in no plan: gone' }]],
+    ['a nameless part, by its file alone', part, [{ place: 'alpha/one.md' }]],
+    [
+      'a nameless part of no plan, with no label',
+      blankNode('b7'),
+      [{ place: 'in no plan: a part with no name' }],
+    ],
+  ])('finds %s', (_, subject, places) => {
+    expect(placesOf(subject, graph)).toStrictEqual(places);
+  });
+});

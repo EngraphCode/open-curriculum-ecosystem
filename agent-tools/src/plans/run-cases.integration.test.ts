@@ -1,0 +1,167 @@
+/** Proves, from source and with both engines, that a case is held to what it says. */
+
+import { unwrapOrThrow } from '@oaknational/result';
+import { describe, expect, it } from 'vitest';
+
+import { readOntology } from './build-graph.js';
+import { runCases } from './run-cases.js';
+import { NOW, ontologyFiles, plansOf, shapesFile } from './test-helpers/samples.js';
+
+const ontology = unwrapOrThrow(readOntology(ontologyFiles));
+const EMPTY = { repositories: [], plans: [] };
+const WORK_PLAN = 'alpha/work/work-plan.md';
+
+/** What is said of one case: nothing, when it is accepted. */
+async function mismatchesOf(
+  expectation: unknown,
+  fields?: Parameters<typeof plansOf>[0],
+): Promise<readonly string[]> {
+  const files = {
+    name: 'a-case',
+    expectation: JSON.stringify(expectation),
+    repositories: ['alpha'],
+    plans: plansOf(fields),
+  };
+  const results = unwrapOrThrow(await runCases({ cases: [files], base: EMPTY, ontology }));
+  return results.flatMap(({ mismatches }) => mismatches);
+}
+
+const at = (severity: string, ...places: readonly string[]): object => ({ severity, places });
+const breaks = (rules: object): object => ({ rows: [], now: NOW, breaks: rules });
+
+describe('a case that says what its plans do', () => {
+  it.each([
+    [
+      'breaks a rule on a nameless part',
+      { proofKind: 'hope' },
+      { 'proof-kind': at('error', WORK_PLAN) },
+    ],
+    [
+      'breaks a rule on a member of a list',
+      { edgeKind: 'maybe' },
+      { 'edge-kind': at('error', WORK_PLAN) },
+    ],
+    [
+      'breaks a rule that asks for the time',
+      { takenAt: '2026-01-03T09:00:00Z' },
+      { 'taken-in-the-future': at('warning', WORK_PLAN) },
+    ],
+    [
+      'breaks two rules at once',
+      { proofKind: 'hope', edgeKind: 'maybe' },
+      { 'edge-kind': at('error', WORK_PLAN), 'proof-kind': at('error', WORK_PLAN) },
+    ],
+    [
+      'has a value that the loader refuses',
+      { proofKind: '""' },
+      { 'bad-value': at('error', WORK_PLAN) },
+    ],
+  ])('is accepted when it %s', async (_, fields, rules) => {
+    expect(await mismatchesOf(breaks(rules), fields)).toStrictEqual([]);
+  });
+
+  it('is accepted when it passes', async () => {
+    expect(await mismatchesOf({ rows: [], now: NOW, passes: true })).toStrictEqual([]);
+  });
+});
+
+describe('a case that says something else', () => {
+  const found = `proof-kind (error) at ${WORK_PLAN}`;
+
+  it.each([
+    ['another rule', { 'edge-kind': at('error', WORK_PLAN) }, `edge-kind (error) at ${WORK_PLAN}`],
+    [
+      'another severity',
+      { 'proof-kind': at('warning', WORK_PLAN) },
+      `proof-kind (warning) at ${WORK_PLAN}`,
+    ],
+    [
+      'another place',
+      { 'proof-kind': at('error', 'alpha/delivery-plan.md') },
+      'proof-kind (error) at alpha/delivery-plan.md',
+    ],
+  ])('is refused for %s, with both sides named', async (_, rules, wanted) => {
+    expect(await mismatchesOf(breaks(rules), { proofKind: 'hope' })).toStrictEqual([
+      `expected and not found: ${wanted}`,
+      `found and not expected: ${found}`,
+    ]);
+  });
+
+  it('is refused when it passes and a rule fires', async () => {
+    const passes = { rows: [], now: NOW, passes: true };
+
+    expect(await mismatchesOf(passes, { proofKind: 'hope' })).toStrictEqual([
+      `found and not expected: ${found}`,
+    ]);
+  });
+
+  it('is refused when a rule asks for the time and the case gives none', async () => {
+    const [said] = await mismatchesOf({ rows: [], passes: true });
+
+    expect(said).toMatch(/^unbound-value: .*taken-in-the-future/u);
+  });
+
+  it.each([
+    ['a word it does not know', { rows: [], passes: true, pases: true }],
+    ['neither a rule nor "passes"', { rows: [] }],
+    ['a list of no rules', { rows: [], breaks: {} }],
+    ['a rule with no place', { rows: [], breaks: { 'proof-kind': at('error') } }],
+    ['a time with no zone', { rows: [], now: '2026-01-02T09:00:00', passes: true }],
+  ])('is refused when it holds %s', async (_, expectation) => {
+    const [said] = await mismatchesOf(expectation);
+
+    expect(said).toMatch(/^a-case\/case\.json failed validation/u);
+  });
+});
+
+describe('a case over a base set', () => {
+  const base = { repositories: ['alpha'], plans: plansOf({ proofKind: 'hope' }) };
+  const own = { name: 'a-case', repositories: ['alpha'], plans: [] };
+  const passes = { rows: [], now: NOW, passes: true };
+
+  it.each([
+    ['puts its own plan in the place of one', { ...own, plans: plansOf() }, passes],
+    ['leaves one out', own, { ...passes, without: [WORK_PLAN] }],
+  ])('%s', async (_, files, expectation) => {
+    const cases = [{ ...files, expectation: JSON.stringify(expectation) }];
+
+    expect(await runCases({ cases, base, ontology })).toStrictEqual({
+      ok: true,
+      value: [{ name: 'a-case', mismatches: [] }],
+    });
+  });
+
+  it('is refused when it leaves out a plan that is not there', async () => {
+    const expectation = JSON.stringify({ ...passes, without: ['alpha/gone.md'] });
+    const results = unwrapOrThrow(
+      await runCases({ cases: [{ ...own, expectation }], base, ontology }),
+    );
+
+    expect(results[0]?.mismatches.join('\n')).toContain('alpha/gone.md');
+  });
+
+  it('adds a repository that holds no plan', async () => {
+    const shapes = shapesFile(
+      'vision.ttl',
+      `ps:one-vision a sh:PropertyShape ; sh:targetClass plan:Repository ;
+        sh:path plan:vision ; sh:minCount 1 ; sh:message "it has a vision" .`,
+    );
+    const visions = unwrapOrThrow(readOntology({ ...ontologyFiles, shapes: [shapes] }));
+    const expectation = JSON.stringify({
+      ...breaks({ 'one-vision': at('error', 'beta') }),
+      repositories: ['beta'],
+    });
+    const cases = [{ ...EMPTY, name: 'a-case', expectation }];
+
+    expect(await runCases({ cases, base: EMPTY, ontology: visions })).toMatchObject({
+      value: [{ mismatches: [] }],
+    });
+  });
+});
+
+it('refuses a run with no case', async () => {
+  expect(await runCases({ cases: [], base: EMPTY, ontology })).toMatchObject({
+    ok: false,
+    error: { name: 'no-case' },
+  });
+});
