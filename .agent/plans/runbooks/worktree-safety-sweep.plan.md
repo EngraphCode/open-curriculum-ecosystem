@@ -2,7 +2,7 @@
 id: worktree-safety-sweep
 node_type: runbook
 name: "Worktree safety sweep — every worktree's work committed, pushed and on a pull request"
-overview: "Scan every worktree the checkout knows, classify each by dirty files, unpushed commits, a missing remote branch and a missing pull request, and make each unsafe one safe by commit, bot push and draft pull request, without deciding its merit."
+overview: "Scan every worktree the checkout knows, classify each by dirty files, unpushed commits, a missing remote branch and a missing pull request, make each unsafe one safe by commit, bot push and draft pull request, then merge or close out each draft before the session ends."
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-09-10
+last_updated: 2026-12-23
 ---
 
 # Worktree safety sweep
@@ -31,10 +31,10 @@ patch and no remote branch).
 
 - **The owner**: every piece of work is recoverable from the remote and visible on the board,
   so a lost machine, a pruned worktree or a dead session loses nothing.
-- **The next seat**: unsafe work is on a draft pull request whose body says what it is and what
-  decides its fate, so the pickup is a read, never an archaeology.
-- **The Director**: the open-PR count rises by the number of unsafe branches, honestly — the
-  board shows the true amount of unlanded work rather than hiding it in worktrees.
+- **The next seat**: it inherits no draft from the sweep; what was worth keeping is on the default
+  branch, and each closed pull request says why and names its head commit.
+- **The Director**: the open-PR count rises by the number of unsafe branches while the sweep runs,
+  honestly, and is back down when its session ends.
 
 ## Preconditions
 
@@ -72,20 +72,24 @@ patch and no remote branch).
    authorisation.
 5. `agent` — **Open a DRAFT pull request** to the default branch as the bot for every branch
    that has none, with a body carrying: the owner word that opened the sweep, what the branch
-   holds (files, commits, dates, authors), the disposition to decide at pickup (land, semantic
-   merge, or close with the landing named), and the provenance line. A branch with an open pull
+   holds (files, commits, dates, authors), the disposition step 7 will decide (land, semantic
+   merge, or close out), and the provenance line. A branch with an open pull
    request needs only the push.
 6. `agent` — **Record.** The scan table and the per-worktree outcome go to the Director's
    tracked thread record; the pull-request numbers go to the board. Nothing else changes.
-7. `owner-held` — **Dispose.** Each draft's fate is a later, separate decision at pickup by a
-   seat with the lane's context; the sweep never merges, never closes, never prunes a worktree.
+7. `agent` — **Dispose.** Whoever runs the sweep decides what becomes of each draft it opened,
+   before that session ends: merged, or closed out as
+   [`pr-lifecycle`](../../skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md) says. A lane that
+   another session is working on is that session's to decide. The sweep never prunes a worktree.
    Verification: every draft carries a disposition row in the thread record before it closes.
 
 ## Verification
 
 Re-run step 1: every worktree reads `dirty 0`, `remote yes`, and either `ahead 0` or a pull
 request number. `git ls-remote origin refs/heads/<branch>` equals the worktree's HEAD for every
-pushed branch. The board (`gh pr list --state open`) lists every draft the sweep opened.
+pushed branch. When the session ends, the board
+(`gh pr list --state open`) lists no draft the sweep opened, but for a lane another session is
+working on.
 
 ## Rollback
 

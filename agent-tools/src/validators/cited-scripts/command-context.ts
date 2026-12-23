@@ -25,6 +25,8 @@ export interface CommandContext {
 
 export const AT_ROOT: CommandContext = { lost: false };
 const LOST: CommandContext = { lost: true };
+/** The repository root, as a repo-relative folder. */
+export const ROOT_FOLDER = '.';
 
 /** The state the reader of one line carries from word to word. */
 export interface LineState {
@@ -62,19 +64,29 @@ export function advance(state: LineState, token: string, next: string | undefine
  * (`cd ..` from a directory returns to the root), or lost when the target is
  * absent, unnameable, or climbs out of the repository.
  */
-function changeDirectory(context: CommandContext, target: string | undefined): CommandContext {
-  if (context.lost || target === undefined || COMMAND_TERMINATORS.has(target)) {
+export function changeDirectory(
+  context: CommandContext,
+  target: string | undefined,
+): CommandContext {
+  if (target === undefined || COMMAND_TERMINATORS.has(target)) {
     return LOST;
   }
-  if (UNNAMEABLE_DIRECTORY.test(target)) {
+  const folder = folderFrom(context, target);
+  if (folder === undefined || folder.startsWith('..')) {
     return LOST;
   }
-  const joined = path.posix.normalize(path.posix.join(context.directory ?? '.', target));
-  if (joined === '.') {
-    return AT_ROOT;
+  return folder === ROOT_FOLDER ? AT_ROOT : { directory: folder, lost: false };
+}
+
+/**
+ * The repo-relative folder `target` names from `context`, normalised:
+ * `ROOT_FOLDER` at the root, opening with `..` above it, and `undefined` when
+ * the text cannot name it.
+ */
+export function folderFrom(context: CommandContext, target: string): string | undefined {
+  if (context.lost || UNNAMEABLE_DIRECTORY.test(target)) {
+    return undefined;
   }
-  if (joined.startsWith('..')) {
-    return LOST;
-  }
-  return { directory: joined.replace(/\/$/, ''), lost: false };
+  const joined = path.posix.join(context.directory ?? ROOT_FOLDER, target);
+  return joined === './' ? ROOT_FOLDER : joined.replace(/\/$/, '');
 }

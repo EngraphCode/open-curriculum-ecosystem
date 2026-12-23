@@ -27,7 +27,8 @@ per-finding discipline. Every gate constraint here inherits
 The one-sentence contract: **a PR is done when it is live** — opened is not
 done, green checks are not done, "ready for review" is not done; done is
 merged with every finding genuinely settled. Standing down (closeout,
-claim-close, monitor-stop) while the work is unmerged is the error: a
+claim-close, monitor-stop) while the pull request is still open, and no other
+running session has taken it on, is the error: a
 feature branch with an open PR is one cleanup away from gone, and a merge
 gate — settled-state, or owner signoff where a surface reserves it — is a
 gate, never a handoff of ownership.
@@ -109,10 +110,10 @@ into the permanent record):
   zero open PRs for both repos via the proper quality and merge processes,
   use all appropriate skills", which the Director read as a direction and
   not a deadline, every door keeping its full process). A non-draft
-  PR is its seat's landing priority over starting the next unit; drafts are
-  inventory a seat may hold; the count is reported at every checkpoint and acted
-  on at every boundary — merged when green and clean, closed with its
-  reason, or owned with a named seat and a next step.
+  PR is its seat's landing priority over starting the next unit; a draft lasts
+  only while a session is working on it (the last bullet below); the count is
+  reported at every checkpoint and acted on at every boundary — merged when
+  green and clean, closed out, or in a session's hands with a next step.
 - **A review lane's deliverable is the review ON the PR, and a review of a PR
   lands on that PR's branch.** Post the first typed, first-hand-verified
   finding on the PR as soon as it exists and say what follows; the report,
@@ -133,21 +134,25 @@ into the permanent record):
   have you done that?").
 - **A remote branch without a PR is not safe.** Closing a PR is never a
   preservation move (owner, 2026-09-04, verbatim: "a remote branch without a
-  PR is NOT considered safe, the work will rot or be orphaned, if it is
-  worthwhile then it stays open"). The PR is the visible index and the merge
+  PR is NOT considered safe, the work will rot or be orphaned"). The PR is the visible index and the merge
   vehicle; a bare branch is invisible inventory that decays. Never present
-  "close, branch preserved" as a disposition: judge the work's worth —
-  worthwhile work stays open as an owned lane (sync, gates, first-hand review,
-  settle, merge); worthless work closes with the reason and its branch goes.
-  The earlier form of the same ruling (owner, 2026-07-26, on a "preservation
+  "close, branch preserved" as a disposition.
+  **A draft lasts only while a session is working on it** (owner, 2026-12-23).
+  When a lane pauses or ends, each of its pull requests is merged, or closed
+  out: anything worth keeping is put on the default branch first, unfinished
+  work as a record of what was found and what is left; then the closing comment
+  gives the reason and names the head commit. The branch follows
+  `worktree-hygiene` §6. A lane that another running session has taken on has
+  not ended (our reading of the owner's word).
+  Earlier (owner, 2026-07-26, on a "preservation
   draft" PR that went from frozen reference to conflicting to owner card in one
   day): "work sitting on a branch is not 'preserved', merged work is preserved,
   if it is valuable we find a way to merge it, if not we delete it." A branch
   is a decaying claim, not a home; "frozen for reference", "parked" and "kept
   for pickup" are not dispositions. At a seat's closeout a checkpoint-mandated
   tracked artefact reaches its safety floor as an open DRAFT PR (remote,
-  discoverable, merge-vehicle attached) — never local preservation — and the
-  draft still owes a merge-or-delete disposition afterwards.
+  discoverable, merge-vehicle attached) — never local preservation — and is
+  merged or closed out before the session ends.
 
 ## Where the rest is
 
