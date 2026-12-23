@@ -708,7 +708,9 @@ begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
 - **The other actions come first.** In the clone's own repository `pr create`,
   `pr comment`, `pr ready`, `pr merge` and a review request to Copilot are
   refused, each with the name of the `merge-bot` action that does it. That
-  action makes checks that `gh` does not make.
+  action makes checks that `gh` does not make. A repository asked for by an
+  earlier name is known by the name GitHub gives it in its answer to the mint,
+  and an answer that names none stops the command.
 - **A merge elsewhere** needs `--merge` and `--match-head-commit` with the full
   id of the commit that was judged, so a later push is not merged with it. The
   rulesets of that repository bind the bot as they do for any merge.

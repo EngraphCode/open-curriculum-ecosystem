@@ -1,7 +1,14 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { BODY_FILE, NO_MINT, PRIVATE_DIR, runGh, TOKEN } from './test-helpers/gh-cli-double.js';
+import {
+  BODY_FILE,
+  mintOf,
+  NO_MINT,
+  PRIVATE_DIR,
+  runGh,
+  TOKEN,
+} from './test-helpers/gh-cli-double.js';
 import { EXPIRES_AT } from './test-helpers/push-cli-double.js';
 
 /**
@@ -80,7 +87,7 @@ describe('merge-bot gh and the credential', () => {
     'does not start gh with the token %j, which is not one',
     async (token) => {
       const run = await runGh(['--', 'pr', 'view', '7'], {
-        mint: () => Promise.resolve(ok({ token, expiresAt: EXPIRES_AT, installationId: 5 })),
+        mint: mintOf(token),
       });
 
       expect(run.exit).toBe(1);
@@ -304,6 +311,31 @@ describe('merge-bot gh in the repository that has the merge door', () => {
     }
   });
 
+  it.each([
+    ['merge-bot merge', ['merge', '7', '--merge', '--match-head-commit', SHA]],
+    ['merge-bot pull-request ready', ['ready', '7']],
+    ['merge-bot pull-request request-review', ['edit', '7', '--add-reviewer', '@copilot']],
+  ])('knows it by an earlier name, and names %s before gh starts', async (command, args) => {
+    const run = await runGh(['--repo', 'former/widgets', '--', 'pr', ...args], {
+      mint: mintOf(TOKEN, 'Acme/widgets'),
+    });
+
+    expect(run.exit).toBe(3);
+    expect(run.err).toContain(command);
+    expect(run.err).toContain('former/widgets is this clone');
+    expect(run.calls).toEqual([]);
+  });
+
+  it('does not start gh when GitHub does not name the repository of the token', async () => {
+    const run = await runGh([...ELSEWHERE, 'pr', 'ready', '7'], {
+      mint: () => Promise.resolve(ok({ token: TOKEN, expiresAt: EXPIRES_AT, installationId: 5 })),
+    });
+
+    expect(run.exit).toBe(1);
+    expect(run.calls).toEqual([]);
+    expect(run.err).toContain('gh was not run');
+  });
+
   it('edits there, where no other command does', async () => {
     const run = await runGh(['--', 'pr', 'edit', '7', '--body-file', BODY_FILE]);
 
@@ -338,9 +370,9 @@ describe('merge-bot gh and the body file', () => {
     let text = 'checked\n';
     const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', BODY_FILE], {
       body: () => text,
-      mint: () => {
+      mint: (config) => {
         text = 'changed\n';
-        return Promise.resolve(ok({ token: TOKEN, expiresAt: EXPIRES_AT, installationId: 5 }));
+        return mintOf(TOKEN)(config);
       },
     });
 
