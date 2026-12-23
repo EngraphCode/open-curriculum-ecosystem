@@ -14,7 +14,8 @@ import {
 } from './merge-deadline.js';
 import { readNoReviewReason } from './merge-no-review.js';
 import { reportOutcome, reportStopBeforeReading, writeProgress } from './merge-report.js';
-import { ReadingUnavailableError, runMergeExecution, type MergeExecutionInput } from './merge.js';
+import { MergeabilityPendingError, ReadingUnavailableError } from './merge-reading.js';
+import { runMergeExecution, type MergeExecutionInput } from './merge.js';
 import { mintForConfig, type MintedToken, type MintSeams } from './mint-for-config.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import {
@@ -59,7 +60,7 @@ export interface MergeActionInput {
   readonly fetchImpl?: GithubApiFetch;
   readonly readFileImpl?: (path: string) => Promise<string>;
   readonly nowEpochSeconds?: () => number;
-  /** Reading seam (defaults to pr-watch's gh-backed reading, throw-translated, inside merge.ts). */
+  /** Reading seam (defaults to pr-watch's gh-backed reading, throw-translated in merge-reading.ts). */
   readonly readReadingImpl?: (options: ReadPrStateOptions) => Result<PrStateReading, Error>;
   readonly sleepImpl?: (ms: number) => Promise<void>;
   /** Clock seam for the poll's deadline: read once per poll, before the reading. */
@@ -223,9 +224,9 @@ async function pollUntilActionable(context: {
  * so. Two retryable shapes: a refusal the decision marked as awaiting
  * settlement (the verdict's own wait state, which resolves by time; a
  * terminal refusal such as the author fence under an empty set never polls),
- * and a failed READING after a working first poll (a transient — a
- * FIRST-poll failure is a broken environment and fails fast). Everything
- * else lands on a terminal path.
+ * and a failed READING: on any poll when GitHub is still working out the
+ * mergeability, and otherwise only after the first (a FIRST-poll failure is
+ * a broken environment and fails fast). Everything else is terminal.
  */
 function retryLabel(
   outcome: Awaited<ReturnType<typeof runMergeExecution>>,
@@ -236,8 +237,10 @@ function retryLabel(
     return undefined;
   }
   if (!outcome.ok) {
-    return outcome.error instanceof ReadingUnavailableError && poll > 1
-      ? `reading unavailable (${outcome.error.message})`
+    const { error } = outcome;
+    return error instanceof MergeabilityPendingError ||
+      (error instanceof ReadingUnavailableError && poll > 1)
+      ? `reading unavailable (${error.message})`
       : undefined;
   }
   return outcome.value.kind === 'refused' && outcome.value.awaitsSettlement

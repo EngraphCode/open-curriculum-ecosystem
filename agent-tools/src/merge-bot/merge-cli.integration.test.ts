@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { PrStateReading } from '../pr-watch/state-types.js';
 import { runMergeBotCli, type MergeBotCliInput } from './cli.js';
-import { ReadingUnavailableError } from './merge.js';
+import { ReadingUnavailableError } from './merge-reading.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { makeDoorPort } from './test-helpers/door-port.js';
 import { settledReading } from './test-helpers/pr-state-reading.js';
@@ -354,7 +354,7 @@ describe('runMergeBotCli merge', () => {
   it('retries a TRANSIENT reading failure within the budget after a working first poll', async () => {
     const sequence = [
       ok(runningChecksReading()),
-      err(new ReadingUnavailableError('mergeable UNKNOWN — transient')),
+      err(new ReadingUnavailableError('head moved — transient')),
       ok(settledReading()),
     ];
     const run = runMerge({

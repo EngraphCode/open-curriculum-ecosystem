@@ -1,12 +1,13 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import { parsePrTarget, type PrTarget } from '../pr-watch/gh.js';
-import { readPrStateReading, type ReadPrStateOptions } from '../pr-watch/state-gh.js';
+import type { ReadPrStateOptions } from '../pr-watch/state-gh.js';
 import type { PrStateReading, PrVerdict } from '../pr-watch/state-types.js';
 import { decideMergeAction, type MergeDecision } from './merge-decision.js';
 import { realFetch } from './github-fetch.js';
 import { readMergeSettings, putMerge } from './merge-github-api.js';
 import { readExecutor } from './merge-read-env.js';
+import { ReadingUnavailableError, translatedReading } from './merge-reading.js';
 import { resolveVerdict, type ResolvedVerdict } from './merge-door-checks.js';
 import { mergeGrounds, noReviewObstacle } from './merge-no-review.js';
 import { mintForConfig, type MintedToken, type MintSeams } from './mint-for-config.js';
@@ -25,18 +26,11 @@ import type { BotIdentity } from './resolve-identity.js';
  * (the never-squash ruling as behaviour).
  */
 
-/**
- * A failed PR-state reading, typed so the poll loop can classify it as retryable-within-budget
- * (security H4): pr-watch's reader throws by design on transients (mergeable UNKNOWN, a moved
- * head, a gh non-zero exit), and that throw must never escape into the usage-error exit path.
- */
-export class ReadingUnavailableError extends Error {}
-
 /** The seams a caller may inject; the CLI supplies the real composition. */
 interface MergeExecutionSeams {
   /** Mint thunk (defaults to mintForConfig at scope pull-request-merge). */
   readonly mint?: () => Promise<Result<MintedToken, Error>>;
-  /** Reading assembly (defaults to pr-watch's gh-backed reading, throw-translated). */
+  /** Reading assembly (defaults to pr-watch's gh-backed reading, throw-translated in `merge-reading.ts`). */
   readonly readReading?: (options: ReadPrStateOptions) => Result<PrStateReading, Error>;
   readonly fetchImpl?: GithubApiFetch;
   readonly mintSeams?: MintSeams;
@@ -100,7 +94,8 @@ export async function runMergeExecution(
   if (!target.ok) {
     return target;
   }
-  const readReading = input.seams.readReading ?? defaultReadReading(input.seams.baseEnv);
+  const readReading =
+    input.seams.readReading ?? translatedReading(readExecutor(input.seams.baseEnv ?? process.env));
   // The bot's own comments are read as local reviews: the account is the app's.
   const reading = readReading({ target: target.value, localReviewAccount: input.appSlug });
   if (!reading.ok) {
@@ -128,32 +123,6 @@ function mergeTarget(input: MergeExecutionInput): Result<PrTarget, Error> {
       ),
     );
   }
-}
-
-/**
- * The real reading with its throw translated at this one boundary (ADR-088):
- * pr-watch's reader throws on transients by design, and the poll loop needs
- * that failure as a typed value it can retry within the budget.
- */
-function defaultReadReading(
-  baseEnv: Readonly<Record<string, string | undefined>> | undefined,
-): (options: ReadPrStateOptions) => Result<PrStateReading, Error> {
-  return (options) => {
-    try {
-      return ok(
-        readPrStateReading({
-          ...options,
-          execFileSync: readExecutor(baseEnv ?? process.env),
-        }),
-      );
-    } catch (error) {
-      return err(
-        new ReadingUnavailableError(
-          `PR state reading failed: ${error instanceof Error ? error.message : String(error)}`,
-        ),
-      );
-    }
-  };
 }
 
 /** The decision's refusal carried as the outcome, with the verdict it fired on. */

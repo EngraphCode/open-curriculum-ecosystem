@@ -141,10 +141,11 @@ because some rests on one note, and no cost in time was measured.
 
 ### Order
 
-Slice 6 waits for slice 1, because they change the same files. The others do not depend on each other. Slices
-2, 3 and 4 share `merge-bot` files and are done one at a time. Open pull request 532 changes
-`merge-bot/merge-report.ts` and a test of the merge: slice 3 starts from `main` after 532 is merged or closed.
-Pull requests 529 and 531 own the command guard, which no slice touches.
+Slice 6 waits for slice 1, because they change the same files. The others do not depend on each other and are
+built side by side, each in its own worktree. Slices 2, 3 and 4 all work in `merge-bot`, so each of its source
+files has one slice that changes it: slice 2 has `cli.ts`, apart from the lines that slice 4 no longer needs;
+slice 3 has the merge and its reading; slice 4 has the `pull-request` files. Where two slices change one shared
+text, the later to merge brings `main` in first. No slice touches the command guard.
 
 ## What this change makes untrue
 
