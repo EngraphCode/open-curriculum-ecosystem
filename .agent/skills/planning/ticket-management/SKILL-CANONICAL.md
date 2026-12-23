@@ -22,7 +22,7 @@ What a skill sends to a ticket goes here instead:
 
 | What the ticket would hold | Where it goes on the fork |
 | --- | --- |
-| A review finding that its pull request does not cure | A dated row in the `## Review dispositions` section of the plan node that owns the work, or in the thread record where no node owns it. The reply on the thread names that row |
+| A review finding that its pull request does not cure | A dated row in the `## Review dispositions` section of the plan node that owns the work, or in the thread record where no node owns it. The reply on the thread names that row, and [PDR-140](../../../practice-core/decision-records/PDR-140-review-response-pricing.md) says which push carries it |
 | Work to be done later, such as a class D major version | The plan node that owns it, or a new sketch node where none does; its order is a `depends_on` edge |
 | Dates, milestones, versions, delivery state, public deployment addresses, the record of a ratification | The lane's thread record |
 | Anything internal | No file of this public repository. Give it to the coordinator, or to the owner where there is none |

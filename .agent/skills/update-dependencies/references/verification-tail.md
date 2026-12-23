@@ -48,9 +48,11 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   `merge-bot pull-request open` adds them at creation) and **gates green**; reachability reasoning for
   production-chain advisories recorded in the PR body (cure regardless
   — reachability prices urgency, never skips the cure).
-- **A wave of several PRs is never stacked**: each is based on the default
-  branch ([`worktree-hygiene`](../../../rules/worktree-hygiene.md) §1) and
-  they merge one at a time. Where the next one then needs the default
+- **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
+  ("where appropriate"). A later Director's ruling,
+  [`worktree-hygiene`](../../../rules/worktree-hygiene.md) §1, bases every
+  pull request on the default branch, and it is followed until he has
+  settled the two. They merge one at a time. Where the next one then needs the default
   branch, merge it in, never rebase
   ([`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md)):
   its tip moves, so settle and count it again before it merges.
