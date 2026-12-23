@@ -290,8 +290,13 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 - **Before every `promote`, check that at most one version is newer than the one you promote.** `promote` changes live search at once, then keeps the two newest versions and the previously live one and deletes the rest. With two or more newer versions, that includes the version just promoted. To count, use `admin status`: each version has up to six indexes there, so count distinct versions of the same target, by the date and time in the name (sandbox names contain `_sandbox_v`). `admin list-orphans` leaves out the live and previous versions. Remove unwanted newer versions first with `admin delete-version`.
 - **Do not promote the version that is already live.** It is then recorded as its own previous version, and `rollback` no longer has the earlier one.
 - **To return to the previous version, run `admin rollback` once, not `promote`.** It changes live search at once, and a second run switches forward again.
-- **If a promoted version has been deleted, `rollback` refuses and live search has no indexes.** The safest way back is the version that was live before, which `admin meta get` shows as `previous_version`. Delete newer versions with `admin delete-version` until at most one is newer than it, then promote it. Promoting one of the two newest versions instead deletes that earlier version if both are newer than it. Either way, `rollback` has nothing to return to until the next `promote` or `versioned-ingest`.
-- **If only some indexes of the live version have been deleted, no lifecycle command repairs it.** `admin validate-aliases` shows which aliases are missing; they must be repaired by hand.
+- **If the version just made live has been deleted, `rollback` refuses and live search has no indexes.** The clean-up in `promote` or `versioned-ingest` can do this. Run no further lifecycle command until you have read `admin validate-aliases`, `admin meta get` and `admin status`. Then:
+  1. Find the version that was live before: the record's `previous_version`. **Stop and ask for help** if the record names none or not the one you expect, or if only some of the six live names are missing: no lifecycle command repairs that.
+  2. Delete newer versions with `admin delete-version`, by exact name, until at most one is newer than it.
+  3. Confirm that with `admin status`: `delete-version` prints "Deleted" even when a deletion failed.
+  4. Only then promote it. `rollback` has nothing to return to until the next `promote` or `versioned-ingest`.
+
+  After a command refuses, its lease can hold up the next one until it expires, 120 seconds by default.
 
 #### `delete-version` and `cleanup-orphans`
 
@@ -303,7 +308,7 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 #### Other commands
 
 - **`admin meta set` overwrites the whole metadata record, on either target, without asking.** Its `version` must be the live version of `primary`, or `versioned-ingest`, `promote` and `rollback` refuse there; its `previous_version` is the version `rollback` returns to. Save the output of `admin meta get` first.
-- **`admin release-lease` removes the lease that stops two lifecycle commands running on one target at once, whoever holds it.** Run `admin inspect-lease` first, and release only when the holder has stopped. A command that fails keeps its lease until the lease expires, so the next one may have to wait. An expired lease needs no release: the next lifecycle command takes it over.
+- **`admin release-lease` removes the lease that stops two lifecycle commands running on one target at once, whoever holds it.** Run `admin inspect-lease` first, and release only when the holder has stopped. A command that fails keeps its lease until the lease expires. An expired lease needs no release: the next lifecycle command takes it over.
 - **`pnpm diagnose:elser` writes real curriculum documents to the indexes that live search reads, and starts without asking.** It replaces documents that have the same ids. Unlike `versioned-ingest`, it includes restricted lessons, leaves out category data and does not check the age of the bulk files. `--limit` and `--subject` reduce how much it writes. Give each value after a space (`--limit 10`): a form it does not recognise is ignored, and it then writes everything.
 - **`pnpm zero-hit:purge --force` permanently deletes zero-hit events older than `--older-than-days`.** The default is `ZERO_HIT_INDEX_RETENTION_DAYS`, or 30. An unrecognised `--target` is ignored and the configured target used; an invalid number of days is ignored and the default used. Check both before you run it.
 
