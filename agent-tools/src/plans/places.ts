@@ -52,7 +52,7 @@ export function placeName({ place, heldBy }: Place): string {
 export const fileOf = ({ repository, path }: PlanOrigin): string => `${repository}/${path}`;
 
 /** The part of an address after its last `#` or `/`. */
-export function lastPartOf(address: string): string {
+function lastPartOf(address: string): string {
   return address.slice(Math.max(address.lastIndexOf('#'), address.lastIndexOf('/')) + 1);
 }
 
