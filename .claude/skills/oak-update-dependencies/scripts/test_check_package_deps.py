@@ -104,6 +104,12 @@ class FailedCheckTests(unittest.TestCase):
         links = ((ROOT / "node_modules/a", store),)
         self.assertEqual(check("npm", 0, "{}", stderr=log, links=links)[0], FAILED)
 
+    def test_a_refused_package_in_linked_node_modules_is_not_clean(self) -> None:
+        log = "npm http fetch GET 404 https://registry.example/a 9ms"
+        modules, cache = ROOT / "node_modules", Path("/cache")
+        links = ((modules, cache), (modules / "a", cache / "a"))
+        self.assertEqual(check("npm", 0, "{}", stderr=log, links=links)[0], FAILED)
+
     def test_a_crash_exits_as_failed(self) -> None:
         def crash(error: Exception) -> int:
             raise error

@@ -197,7 +197,9 @@ def is_on_disk(name: str, root: Path, resolve: Resolver) -> bool:
 
     npm links a workspace member this way, so the registry need not know it.
     """
-    return "node_modules" not in resolve(root / "node_modules" / name).parts
+    modules = root / "node_modules"
+    package = resolve(modules / name)
+    return "node_modules" not in package.parts and resolve(modules) not in package.parents
 
 
 def run_outdated_check(
