@@ -13,13 +13,20 @@ impact_areas:
 tickets:
   - MCP-150
 depends_on: []
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 ---
 
 # First-class Copilot CLI policy enforcement
 
 ## Dated notes
 
+- 2026-12-23 — Correction to the text ratified on 2026-07-25, which kept the
+  Claude result and every existing allow output unchanged. The Claude renderer
+  now writes a pass as exit 0 with empty stdout, and a line on stderr; a refusal
+  is one JSON line on stdout. Mechanism 4, the Claude row of the table and the
+  first acceptance criterion say so. This note records no new ratification, and
+  the Copilot routes' text stands as ratified. What Copilot CLI does with an
+  empty stdout has not been tried.
 - 2026-07-25 (later) — RATIFIED at owner card (in-session, ~12:47Z): the
   owner_gates row cleared; status sketch → ratified. Execution is owner-routed
   to the sitting Director (Torch mends Residue, 3bb236) by named exception to
@@ -74,8 +81,9 @@ route, proven to reach Copilot CLI 1.0.75 — feeds **one closed dispatcher**:
    parse), one platform-free evaluation. Canonical decisions carry no host
    response shapes.
 4. The decision renders through the **matched host's documented output
-   contract**: the unchanged Claude result for Claude; the native top-level
-   `permissionDecision` for Copilot, with every denial carrying a reason.
+   contract**: for Claude, a `permissionDecision: "deny"` line for a refusal and
+   empty stdout for a pass; the native top-level `permissionDecision` for
+   Copilot, with every denial carrying a reason.
 5. **No second activation, no pass-through, no attestation**: every
    recognised create/edit/str_replace_editor/apply_patch change is evaluated. A
    supported-version capability probe gates *claimed* Copilot support;
@@ -92,7 +100,7 @@ state, sensitive details, and evidence that cannot be versioned safely:
 
 | Route or failure | Required result |
 | --- | --- |
-| Inherited activation, valid Claude envelope | Load one snapshot, evaluate once, render the unchanged Claude result |
+| Inherited activation, valid Claude envelope | Load one snapshot, evaluate once, render the Claude result (a refusal is a deny line, a pass is empty stdout) |
 | Inherited activation, valid documented Copilot single-tool envelope (`create`, `edit`, `str_replace_editor`, or `apply_patch`) | Load one snapshot, evaluate once, render the native top-level decision (deny carries a reason) |
 | Inherited activation, observed Copilot CLI 1.0.75 PascalCase string-form `apply_patch` envelope | Parse as Copilot, evaluate every patch change once, render the native top-level decision |
 | Inherited activation, observed Copilot batch envelope | Every recognised change evaluated exactly once; one native response for the batch |
@@ -105,9 +113,10 @@ state, sensitive details, and evidence that cannot be versioned safely:
 
 ## Acceptance criteria (each with a proof)
 
-- **The Claude baseline preserves every existing observable allow, deny,
-  error, and output behaviour while reading and parsing one policy snapshot
-  per request.** Proof: `repo-safe` — unchanged regression expectations plus
+- **The Claude baseline preserves every existing observable verdict, and its
+  deny and error output, and writes a pass as empty stdout, while reading and
+  parsing one policy snapshot per request.** Proof: `repo-safe` — regression
+  expectations plus
   injected-dependency unit and integration tests for both existing Claude
   envelope shapes.
 - **Canonical decisions contain no host response shapes; the production
