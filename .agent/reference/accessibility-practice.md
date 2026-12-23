@@ -14,7 +14,7 @@ UI-shipping workspaces. The decision behind it here is
 What is particular to this repository, the MCP App test levels included,
 is in
 [`docs/governance/accessibility-practice.md`](../../docs/governance/accessibility-practice.md),
-which workspace READMEs and reviewer reading requirements link to.
+which the directives and reviewer reading requirements link to.
 
 ## Target Standard
 

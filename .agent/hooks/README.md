@@ -434,13 +434,14 @@ decides. It records the harness's compaction contract (what Claude Code sends a
   compaction summary
   (<https://code.claude.com/docs/en/hooks#precompact-output>, read
   2026-12-23), and an observer adds nothing to them.
-- **It never blocks.** Every path it controls exits 0; it never exits 2, the
-  one code on which the harness blocks a compaction. A failed append or a
+- **It never blocks.** It exits 0 or 1 and never 2, the one code on which the
+  harness blocks a compaction. A failed append or a
   thrown Error writes a payload-free block, with the failed step and its code,
-  to `.claude/logs/hook-errors.log` (ADR-167 §Limitations 6). A failure that
-  log cannot take goes to standard error in one line: no absolute
-  `CLAUDE_PROJECT_DIR`, a platform with no uid, or a failed append to the log
-  itself. Throws are narrowed through `failureAsError` (owner ruling,
+  to `.claude/logs/hook-errors.log` (ADR-167 §Limitations 6), and exits 0. A
+  failure the observer cannot log there (no absolute `CLAUDE_PROJECT_DIR`, a
+  platform with no uid, or a failed append to that log) goes to standard error
+  in one line with exit 1, so the wrapper makes its own plain append and passes
+  the line on. Throws are narrowed through `failureAsError` (owner ruling,
   2026-07-20). A non-Error narrowed at an inner boundary (the stdin read, the
   append's file-system edge) reaches the entry as a TypeError and is logged. One that reaches the entry's catch un-narrowed crashes the hook
   with exit 1, which the wrapper logs. No path exits 2.

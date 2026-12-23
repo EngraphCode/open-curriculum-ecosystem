@@ -13,7 +13,8 @@
  * as instructions for the compaction summary. A failure is logged as a
  * three-line block, naming the step and code, in
  * `.claude/logs/hook-errors.log`. A failure that log cannot take is returned
- * as text for the entry to write to stderr:
+ * as text for the entry to write to stderr, exiting 1 so that the hook-error
+ * wrapper logs it:
  *
  * - `CLAUDE_PROJECT_DIR` unset or not absolute: there is nowhere to write;
  * - a platform without a uid, where every owner-only append would refuse: the
