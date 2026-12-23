@@ -146,7 +146,7 @@ describe('a case over a base set', () => {
   ])('%s', async (_, files, expectation) => {
     const cases = [{ ...files, expectation: JSON.stringify(expectation) }];
 
-    expect(await runCases({ cases, base, ontology })).toStrictEqual({
+    expect(await runCases({ cases, base, ontology })).toMatchObject({
       ok: true,
       value: [{ name: 'a-case', mismatches: [] }],
     });
@@ -188,6 +188,59 @@ describe('a case over a base set', () => {
     expect(await runCases({ cases, base: EMPTY, ontology: visions })).toMatchObject({
       value: [{ mismatches: [] }],
     });
+  });
+});
+
+describe('what a case holds beside its plans', () => {
+  const THEME = 'https://example.org/theme';
+  const own = { ...EMPTY, name: 'a-case' };
+  const shapes = shapesFile(
+    'states.ttl',
+    `ps:no-state a sh:NodeShape ; sh:targetSubjectsOf plan:state ; sh:nodeKind sh:Literal ;
+      sh:message "it has no state" .`,
+  );
+  const states = unwrapOrThrow(readOntology({ ...ontologyFiles, shapes: [shapes] }));
+  const extra = `<${THEME}> <https://example.org/oce/planning#state> "active" .`;
+  const passes = JSON.stringify({ rows: [], now: NOW, passes: true });
+
+  it('is data that the rules see, in that case alone', async () => {
+    const rules = { 'no-state': at('error', `in no plan (${THEME})`) };
+    const cases = [
+      { ...own, extra, expectation: JSON.stringify(breaks(rules)) },
+      { ...own, name: 'another', expectation: passes },
+    ];
+    const results = unwrapOrThrow(await runCases({ cases, base: EMPTY, ontology: states }));
+
+    expect(results.map(({ mismatches }) => mismatches)).toStrictEqual([[], []]);
+  });
+
+  it('is refused by the name of the case when it is not Turtle', async () => {
+    const cases = [{ ...own, extra: 'plan:', expectation: passes }];
+    const [result] = unwrapOrThrow(await runCases({ cases, base: EMPTY, ontology }));
+
+    expect(result?.mismatches).toStrictEqual([
+      expect.stringMatching(/^bad-turtle: a-case\/extra\.ttl: /u),
+    ]);
+  });
+});
+
+const resultOf = async (proofKind: string): Promise<unknown> => {
+  const plans = plansOf({ proofKind });
+  const expectation = JSON.stringify({ rows: [1, 2], now: NOW, passes: true });
+  const cases = [{ name: 'a-case', repositories: ['alpha'], plans, expectation }];
+  return unwrapOrThrow(await runCases({ cases, base: EMPTY, ontology }))[0];
+};
+
+describe('what a result says for the lists', () => {
+  it('is the rows of the case, and each rule that it broke with its severity', async () => {
+    expect(await resultOf('hope')).toMatchObject({
+      rows: [1, 2],
+      found: [{ rule: 'proof-kind', severity: 'error' }],
+    });
+  });
+
+  it('is no rule where the loader refused a file, since its errors are on no list', async () => {
+    expect(await resultOf('""')).toMatchObject({ rows: [1, 2], found: [] });
   });
 });
 

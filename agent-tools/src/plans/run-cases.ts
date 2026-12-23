@@ -8,50 +8,17 @@
  * @packageDocumentation
  */
 
-import { err, ok, type Result } from '@oaknational/result';
-import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
-import { z } from 'zod';
+import { err, map, mapErr, ok, type Result } from '@oaknational/result';
+import { typeSafeEntries } from '@oaknational/type-helpers';
 
-import { parseJsonTextResult } from '../core/json.js';
-import { parseWithSchema } from '../core/schema-parse.js';
-import type { PlanningOntology } from './build-graph.js';
-import { checkPlans, type PlanFault } from './check-plans.js';
-import { keyHeldTwice } from './key-held-twice.js';
+import { readOntology, type PlanningOntology } from './build-graph.js';
+import { checkPlans, type PlanCheck, type PlanFault } from './check-plans.js';
+import { ExpectationSchema, type Expectation } from './expectation.js';
 import { placeName } from './places.js';
-import type { CaseFiles } from './read-cases.js';
+import { comparePrints, sectionsOf } from './prints.js';
+import type { CaseFiles } from './read-case.js';
+import { readJson } from './read-json.js';
 import { judgeNames, type PlanSet } from './read-roots.js';
-
-const BreaksSchema = z
-  .record(
-    z.string().min(1),
-    z.strictObject({
-      severity: z.enum(['error', 'warning']),
-      places: z.array(z.string().min(1)).min(1),
-    }),
-  )
-  .refine((breaks) => typeSafeKeys(breaks).length > 0, {
-    message: 'names no rule. Write "passes": true for a case that breaks none',
-  });
-
-/** `case.json`: what a case breaks, or that it breaks nothing. */
-const ExpectationSchema = z
-  .strictObject({
-    /** The rows of the constraint record that the case proves, by number. */
-    rows: z.array(z.int().positive()),
-    breaks: BreaksSchema.optional(),
-    passes: z.literal(true).optional(),
-    /** The time that the rules are given, with its zone. */
-    now: z.iso.datetime({ offset: true }).optional(),
-    /** Plans of the base set that the case leaves out, as `<repository>/<path>`. */
-    without: z.array(z.string().min(1)).optional(),
-    /** Repositories that hold no plan. */
-    repositories: z.array(z.string()).optional(),
-  })
-  .refine(({ breaks, passes }) => (breaks === undefined) !== (passes === undefined), {
-    message: 'a case holds either "breaks" or "passes": true, and not both',
-  });
-
-type Expectation = z.output<typeof ExpectationSchema>;
 
 /** What a run of cases is made of. */
 export interface CaseRun {
@@ -61,29 +28,24 @@ export interface CaseRun {
   readonly ontology: PlanningOntology;
 }
 
+/** A rule that a case broke, wherever it did. */
+export type BrokenRule = Pick<PlanFault, 'rule' | 'severity'>;
+
 /** What came of one case. A case with no mismatch is accepted. */
 export interface CaseResult {
   readonly name: string;
   /** Each a sentence: a difference from what was expected, or why the case could not run. */
   readonly mismatches: readonly string[];
+  /** The rows that the case says it proves, none when its `case.json` cannot be read. */
+  readonly rows: readonly number[];
+  /** What the rules found. An error of the loader is no rule, and is not here. */
+  readonly found: readonly BrokenRule[];
 }
 
 /** Why no case was run. */
 export interface CaseRunError {
   readonly name: 'no-case';
   readonly message: string;
-}
-
-function readExpectation({ name, expectation }: CaseFiles): Result<Expectation, Error> {
-  const label = `${name}/case.json`;
-  const json = parseJsonTextResult(expectation, label);
-  if (!json.ok) {
-    return json;
-  }
-  const twice = keyHeldTwice(expectation);
-  return twice === undefined
-    ? parseWithSchema({ label, schema: ExpectationSchema, value: json.value })
-    : err(new Error(`${label} holds the key "${twice}" twice`));
 }
 
 const fileOf = (plan: { readonly repository: string; readonly path: string }): string =>
@@ -143,28 +105,68 @@ function compare(expected: readonly Breach[], found: readonly Breach[]): readonl
   ];
 }
 
-async function mismatchesOf(
+/** Add the data of a case's `extra.ttl` to the terms, which the rules see beside the plans. */
+function withExtra(
+  { name, extra }: CaseFiles,
+  ontology: PlanningOntology,
+): Result<PlanningOntology, Error> {
+  if (extra === undefined) {
+    return ok(ontology);
+  }
+  const read = readOntology({
+    context: { path: 'context.jsonld', text: ontology.context },
+    terms: [{ path: `${name}/extra.ttl`, text: extra }],
+    shapes: [],
+    ruleQueries: [],
+  });
+  return map(
+    mapErr(read, (error) => new Error(`${error.name}: ${error.message}`)),
+    ({ terms }) => ({ ...ontology, terms: [...ontology.terms, ...terms] }),
+  );
+}
+
+async function checkCase(
   files: CaseFiles,
+  expectation: Expectation,
   { base, ontology }: CaseRun,
-): Promise<readonly string[]> {
-  const expectation = readExpectation(files);
-  if (!expectation.ok) {
-    return [expectation.error.message];
-  }
-  const plans = layOver(base, files, expectation.value);
+): Promise<Result<PlanCheck, Error>> {
+  const plans = layOver(base, files, expectation);
   if (!plans.ok) {
-    return [plans.error.message];
+    return plans;
   }
-  const checked = await checkPlans(plans.value, ontology, expectation.value.now);
-  return checked.ok
-    ? compare(expectedOf(expectation.value), checked.value.faults.map(asNamed))
-    : [`${checked.error.name}: ${checked.error.message}`];
+  const own = withExtra(files, ontology);
+  if (!own.ok) {
+    return own;
+  }
+  const checked = await checkPlans(plans.value, own.value, expectation.now);
+  return mapErr(checked, ({ name, message }) => new Error(`${name}: ${message}`));
+}
+
+async function runCase(files: CaseFiles, run: CaseRun): Promise<CaseResult> {
+  const { name, prints = [] } = files;
+  const expectation = readJson(`${name}/case.json`, files.expectation, ExpectationSchema);
+  if (!expectation.ok) {
+    return { name, mismatches: [expectation.error.message], rows: [], found: [] };
+  }
+  const { rows } = expectation.value;
+  const checked = await checkCase(files, expectation.value, run);
+  if (!checked.ok) {
+    return { name, mismatches: [checked.error.message], rows, found: [] };
+  }
+  const { rulesRan, faults } = checked.value;
+  const mismatches = [
+    ...compare(expectedOf(expectation.value), faults.map(asNamed)),
+    ...comparePrints(prints, sectionsOf(checked.value)),
+  ];
+  const found = rulesRan ? faults.map(({ rule, severity }) => ({ rule, severity })) : [];
+  return { name, mismatches, rows, found };
 }
 
 /**
  * Run every case, each by itself, over the base set.
  *
- * The rule, the severity and the place of each fault are compared, as sets. No
+ * The rule, the severity and the place of each fault are compared, as sets, and
+ * each expected print of the case with what is printed. No
  * case at all is an error, since a run that proves nothing would read as one in
  * which everything held.
  */
@@ -174,7 +176,7 @@ export async function runCases(run: CaseRun): Promise<Result<readonly CaseResult
   }
   const results: CaseResult[] = [];
   for (const files of run.cases) {
-    results.push({ name: files.name, mismatches: await mismatchesOf(files, run) });
+    results.push(await runCase(files, run));
   }
   return ok(results);
 }

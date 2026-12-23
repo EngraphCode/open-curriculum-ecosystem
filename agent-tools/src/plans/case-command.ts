@@ -8,6 +8,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import { parseFlags } from '../core/parse-flags.js';
+import { readCaseSet } from './all-cases.js';
 import { hasRules, readOntology, type PlanningOntology } from './build-graph.js';
 import {
   couldNotRun,
@@ -17,7 +18,8 @@ import {
   type CommandResult,
   type CouldNotRunError,
 } from './command-result.js';
-import { BASE_FOLDER, CASES_FOLDER, readBase, readCases } from './read-cases.js';
+import { judgeList } from './lists.js';
+import { ALL_CASES_FOLDER, BASE_FOLDER, BASE_THEMES, CASES_FOLDER } from './read-cases.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { runCases, type CaseResult } from './run-cases.js';
 
@@ -28,17 +30,27 @@ const USAGE = `Usage: ${COMMAND} [--cases <case>,...] [--shapes <file>,...]
 
 Runs cases against the rules of the planning ontology. A case is a folder with a case.json and
 the plans of each repository in it, which are laid over ${BASE_FOLDER}.
+It may hold an extra.ttl, data that the rules see beside the plans. The themes are read from the
+themes.ttl of the base set.
 A case is refused when a rule fires that it does not name, or one that it names does not, at
 that place and with that severity.
 
-Whatever else a case folder holds is refused, but for a .DS_Store, which is passed over. In a
-repository's folder each file whose name ends in .md is a plan, but for a README.md, which is
-passed over. A symbolic link is refused.
+A run of every case takes in, from ${ALL_CASES_FOLDER}:
+  rules/<case>/         The cases of the rules.
+  prints/<case>/        Cases that also hold what has to be printed: errors.txt, tripwires.txt.
+  parts/<name>.json     Lists of single changes to the base set, each a case.
+  lists/stage-<n>.json  The rows and the rules that have to be proved, for stages 1 and 2. The run
+                        fails when one is not, or when a rule fires that is on no list.
+
+In a repository's folder, of a case or of the base set, each file whose name ends in .md is a plan,
+but for a README.md, which is passed over. Any other file there is refused, and so are whatever
+else stands in a case or beside one, and a symbolic link. A .DS_Store is passed over.
 
 Options (none is required, and each is given once). A path is from the repository's root, or a whole one:
   --cases <case>,...    The name of each case, or the path of its folder, anywhere. A path has
                         a / in it.
-                        Default: every folder of ${CASES_FOLDER}
+                        Default: every folder of ${CASES_FOLDER}, and the prints,
+                        the parts and the lists beside it. A smaller run is held to no list.
   --shapes <file>,...   The files of the rules: .ttl for shapes, .rq for a rule that is a query.
                         They have to be complete in themselves. "none" runs the loader alone.
                         Default: every file of ${ONTOLOGY_FOLDER}/shapes
@@ -50,21 +62,27 @@ Exit codes: 0 when every case is as it says, 1 when one is not, 2 when the cases
 Example:
   ${COMMAND} --cases proof-kind --shapes ${ONTOLOGY_FOLDER}/shapes/shared.ttl`;
 
-function report(results: readonly CaseResult[]): CommandResult {
+const asItem = (mismatch: string): string => `    - ${mismatch}`;
+
+function report(
+  results: readonly CaseResult[],
+  missed: readonly string[],
+  lists: readonly string[],
+): CommandResult {
   const wrong = results.filter(({ mismatches }) => mismatches.length > 0);
   const all = String(results.length);
-  if (wrong.length === 0) {
-    return { exitCode: 0, output: [`${NAME}: OK (${all} case(s) as expected).`], errors: [] };
+  if (wrong.length === 0 && missed.length === 0) {
+    const held = lists.length === 0 ? 'no list' : lists.join(' and ');
+    const said = `${NAME}: OK (${all} case(s) as expected). Held to ${held}.`;
+    return { exitCode: 0, output: [said], errors: [] };
   }
-  const lines = wrong.flatMap(({ name, mismatches }) => [
-    `  ${name}`,
-    ...mismatches.map((mismatch) => `    - ${mismatch}`),
-  ]);
-  return {
-    exitCode: 1,
-    output: [],
-    errors: [`${NAME}: ${String(wrong.length)} of ${all} case(s) not as expected:`, ...lines],
-  };
+  const errors = [
+    `${NAME}: ${String(wrong.length)} of ${all} case(s) not as expected:`,
+    ...wrong.flatMap(({ name, mismatches }) => [`  ${name}`, ...mismatches.map(asItem)]),
+    ...(missed.length === 0 ? [] : [`${NAME}: not as ${lists.join(' and ')} ask:`]),
+    ...missed.map((sentence) => `  - ${sentence}`),
+  ];
+  return { exitCode: 1, output: [], errors };
 }
 
 /** The parts of a flag's list with commas, or nothing when the flag was not given. */
@@ -82,7 +100,7 @@ async function readRules(
   { cwd, fileSystem }: CommandInput,
   ruleFiles: readonly string[] | undefined,
 ): Promise<Result<PlanningOntology, CouldNotRunError>> {
-  const files = await readOntologyFiles(cwd, fileSystem, ruleFiles);
+  const files = await readOntologyFiles(cwd, fileSystem, ruleFiles, BASE_THEMES);
   const ontology = files.ok ? readOntology(files.value) : files;
   const isNoneAsked = ruleFiles?.length === 0;
   return ontology.ok && !isNoneAsked && !hasRules(ontology.value)
@@ -95,24 +113,21 @@ async function run(
   asked: readonly string[] | undefined,
   ruleFiles: readonly string[] | undefined,
 ): Promise<CommandResult> {
-  const cases = await readCases(input.cwd, input.fileSystem, asked);
-  if (!cases.ok) {
-    return couldNotRun(cases.error);
-  }
-  const base = await readBase(input.cwd, input.fileSystem);
-  if (!base.ok) {
-    return couldNotRun(base.error);
+  const set = await readCaseSet(input, asked);
+  if (!set.ok) {
+    return couldNotRun(set.error);
   }
   const ontology = await readRules(input, ruleFiles);
   if (!ontology.ok) {
     return couldNotRun(ontology.error);
   }
-  const results = await runCases({
-    cases: cases.value,
-    base: base.value,
-    ontology: ontology.value,
-  });
-  return results.ok ? report(results.value) : couldNotRun(results.error);
+  const { held, ...cases } = set.value;
+  const results = await runCases({ ...cases, ontology: ontology.value });
+  if (!results.ok) {
+    return couldNotRun(results.error);
+  }
+  const missed = held === undefined ? [] : judgeList(held.list, results.value);
+  return report(results.value, missed, held?.files ?? []);
 }
 
 /** Run the cases of the repository at `cwd`, or those that are asked for. */
