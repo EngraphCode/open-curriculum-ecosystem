@@ -27,10 +27,13 @@ git apply --3way <patch>                      # in the worktree
 
 - Never copy a tracked file over: the copy removes, with no conflict, every entry the branch has
   gained since the other checkout's commit.
-- An untracked file is not in the patch. Copy it only where the branch has no file of that name;
-  where it has one, write the union by hand.
+- An untracked file is not in the patch. Copy it only where the worktree holds no file of that name,
+  tracked or untracked; where it holds one, write the union by hand.
 - Exit 1 with conflict markers means that both sides changed one place: resolve it as a concept
   union.
+- Exit 1 with "does not match index" means that nothing was applied, whatever else git printed:
+  the worktree has an uncommitted edit in that file. Where the file is a shared record, commit it
+  there by path first, then apply the patch again. Otherwise wait for its writer.
 - Before the commit, read every removed line of `git diff HEAD -- <paths>` in the worktree. Each
   must be a removal that the edits meant.
 

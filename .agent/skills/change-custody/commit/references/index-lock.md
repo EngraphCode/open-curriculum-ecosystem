@@ -48,6 +48,7 @@ as a patch, never as copied files, to the worktree that holds the branch they
 belong on (the branch of the work, or the live coordination branch, in whose
 worktree one seat at a time runs git), by
 [the steps for a shared checkout](../../semantic-merge/references/advancing-past-uncommitted-edits.md).
+Where no worktree holds it, cut one for it first (`set-up-worktree-lane`).
 There it commits by pathspec and pushes as the bot, touching neither
 the lock nor the primary's index (the route of 2026-10-02, three records
 commits under one lock; the owner's word of 2026-09-25: every seat pushes
