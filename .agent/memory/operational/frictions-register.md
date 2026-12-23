@@ -3811,14 +3811,15 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
   WHOLE uncommitted state"; F-222 holds the other face, a peer's hunk failing a gate.
 - **Expected**: a commit carries only what its author's own change produced.
 - **Candidate cure**: records and commit scripts stage from the patch they applied, with
-  `git apply --cached`; the commit path checks the message
+  `git apply --cached`, and commit with no path, since a commit by path takes the file whole; the
+  commit path checks the message
   before any `git add`; a pre-commit check refuses an index holding paths outside the commit's
-  pathspec and lists any staged hunk in a shared live file the seat's patch did not produce (the
-  rule's Structural-Enforcement Candidate, shape 1).
+  pathspec and lists any staged hunk in a shared live file the seat's patch did not produce (shape
+  (a) of ADR-177).
 - **Target surface**: agent-tools CLI (`commit-queue`); hooks; `stage-by-explicit-pathspec`.
-- **Status**: open; two instances.
-- **Owner direction status**: standing; the rule marks its structural-enforcement choice as
-  owner-direction-shaped
+- **Status**: open; two instances. The rule now says what each form of commit takes
+  (2026-12-23).
+- **Owner direction status**: standing; ADR-177 holds the choice of enforcement
 
 ### F-237 — commit and push chains report an outcome not read from the repository (2026-09-26)
 

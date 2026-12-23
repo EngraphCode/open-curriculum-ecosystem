@@ -30,6 +30,10 @@ the same pathspec into `git diff --cached`. The structural consequence:
   not contain — a genuine intent integrity violation. Under the scoped
   read, the error cannot fire because of peer-staged drift outside the
   intent's scope; that case is no longer surfaced.
+- **The commit takes the files whole.** The checks read the index, and the inner
+  commit, being by path, takes the working tree. A file that also holds a peer's
+  edits does not go through the queue: the last row of the table in
+  [`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md) says what to do.
 - **Empty `intent.files` short-circuits.** `runCommitWorkflow` refuses
   empty intents before any dep call, returning `{ok: false, stage:
   'git-commit'}` with a reason naming the empty list. The dep boundary is
