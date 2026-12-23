@@ -51,10 +51,11 @@ Each of these cures a mistake a Director has made. Where the Practice already ho
 it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it
-  depends on without the read between them; a merge runs only after a read that shows every
-  check passed: your own `gh pr checks`, or a delegate's quoted command output in its hand-back
-  (`.agent/rules/exit-codes-in-band-never-piped.md`, made stricter: the dependent act is a
-  separate command).
+  depends on without the read between them (`.agent/rules/exit-codes-in-band-never-piped.md`, made
+  stricter: the dependent act is a separate command). `merge-bot merge` waits for the checks itself
+  and refuses if one fails, so it may be started while they run. Every other merge runs only after a
+  read that shows every check passed: your own `gh pr checks`, or a delegate's quoted command output
+  in its hand-back.
 - **The owner's order is said back as a sequence before the first act.**
 - **A new ruling adds to the standing ones** unless the owner says it replaces one.
 - **Crossed routing is closed in one event.** When two seats each send a version of the same
