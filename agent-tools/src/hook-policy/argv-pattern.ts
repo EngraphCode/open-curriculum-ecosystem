@@ -102,9 +102,10 @@ function collectRequired(
  * subcommand words, the canonical names of the options the invocation must
  * carry, and the operands it must carry. Returns `null` when the command,
  * subcommand or any option is unknown to the tables, or when neither an
- * option nor an operand is named: an entry that would match nothing is a dead
- * entry, and the canonical-policy test makes that a commit-time failure
- * rather than a silent gap.
+ * option nor an operand is named, unless the table lists no options
+ * (`git restore`): such a subcommand is matched whole. An entry that does not
+ * parse matches nothing, and the canonical-policy test makes that a
+ * commit-time failure rather than a silent gap.
  */
 export function parseArgvPattern(pattern: string): ArgvPatternSpec | null {
   const [command, ...rest] = pattern.trim().split(/\s+/u).filter(Boolean);
@@ -114,7 +115,7 @@ export function parseArgvPattern(pattern: string): ArgvPatternSpec | null {
   }
   const [subcommand, argumentWords] = readSubcommand(table, rest);
   const sub = findSubcommandTable(table, subcommand);
-  const named = sub === undefined ? null : readArguments(argumentWords, sub.options);
+  const named = sub === undefined ? null : readArguments(argumentWords, sub);
   return named === null ? null : { command, subcommand, ...named };
 }
 
@@ -123,14 +124,17 @@ function isPatternOption(word: string): boolean {
   return word.startsWith('-') && word !== '-';
 }
 
-/** The options and operands a pattern names after its subcommand; `null` when an option is unknown or nothing is named. */
+/**
+ * The options and operands a pattern names after its subcommand; `null` when an option is unknown, or
+ * when nothing is named and the table lists options that could be.
+ */
 function readArguments(
   words: readonly string[],
-  options: readonly OptionSpec[],
+  { options }: SubcommandTable,
 ): Pick<ArgvPatternSpec, 'required' | 'operands'> | null {
   const operands = words.filter((word) => !isPatternOption(word));
   const required = collectRequired(words.filter(isPatternOption), options);
-  if (required === null || required.length + operands.length === 0) {
+  if (required === null || (words.length === 0 && options.length > 0)) {
     return null;
   }
   return operands.length === 0 ? { required } : { required, operands };

@@ -2,6 +2,47 @@ import { describe, expect, it } from 'vitest';
 
 import { matchesArgvPattern } from './argument-matcher.js';
 
+describe('matchesArgvPattern — git restore', () => {
+  it('matches the subcommand whole, with or without options and operands', () => {
+    expect(matchesArgvPattern('git restore', 'ls | xargs git restore')).toBe(true);
+    expect(matchesArgvPattern('git restore', 'git -C ../lane restore --staged a.txt')).toBe(true);
+  });
+
+  it('reads the word elsewhere as not the subcommand', () => {
+    expect(matchesArgvPattern('git restore', 'git log -- restore')).toBe(false);
+    expect(matchesArgvPattern('git restore', 'git add a && pnpm restore a')).toBe(false);
+  });
+});
+
+describe('matchesArgvPattern — git rebase', () => {
+  it.each([
+    'git rebase -i main',
+    'git rebase --int main',
+    'git rebase -qi main',
+    "git rebase -x 'pnpm test' -i main",
+  ])('matches the interactive mode: %s', (command) => {
+    expect(matchesArgvPattern('git rebase -i', command)).toBe(true);
+  });
+
+  it.each([
+    'git rebase -Xignore-space-change main',
+    'git rebase -Skeyid main',
+    'git rebase --ignore-date main',
+    'git rebase main && grep -i x a.md',
+  ])('reads no interactive mode in %s', (command) => {
+    expect(matchesArgvPattern('git rebase -i', command)).toBe(false);
+  });
+});
+
+describe('matchesArgvPattern — git rm', () => {
+  it('matches a removal that is both forced and recursive', () => {
+    expect(matchesArgvPattern('git rm -rf', 'git rm -rf src')).toBe(true);
+    expect(matchesArgvPattern('git rm -rf', 'git rm -qr --force src')).toBe(true);
+    expect(matchesArgvPattern('git rm -rf', 'git rm -r --cached src')).toBe(false);
+    expect(matchesArgvPattern('git rm -rf', 'git rm -f a.txt')).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — a redirection', () => {
   it('reads no redirection or its target as an operand', () => {
     expect(matchesArgvPattern('git checkout /*', 'git checkout main 2> /dev/null')).toBe(false);

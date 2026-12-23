@@ -158,6 +158,25 @@ export const gitBranch: readonly OptionSpec[] = [
   { name: 'format', arg: 'required' },
 ];
 
+/** What bears on reading `-i`: the options that share the prefix `--i`, and the short ones that take a value. */
+export const gitRebase: readonly OptionSpec[] = [
+  { name: 'interactive', short: 'i' },
+  { name: 'ignore-date' },
+  { name: 'ignore-whitespace' },
+  { name: 'exec', short: 'x', arg: 'required' },
+  { name: 'strategy', short: 's', arg: 'required' },
+  { name: 'strategy-option', short: 'X', arg: 'required' },
+  { name: 'C', short: 'C', arg: 'required', shortOnly: true },
+  { name: 'gpg-sign', short: 'S', arg: 'optional' },
+  { name: 'rebase-merges', short: 'r', arg: 'optional' },
+];
+
+/** What bears on reading `-r` and `--force`: no other option shares a prefix with them or a short value. */
+export const gitRm: readonly OptionSpec[] = [
+  { name: 'r', short: 'r', shortOnly: true },
+  { name: 'force', short: 'f' },
+];
+
 export const gitWorktreeAdd: readonly OptionSpec[] = [
   { name: 'force', short: 'f' },
   { name: 'detach', short: 'd' },

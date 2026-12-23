@@ -3,8 +3,10 @@ import {
   gitBranch,
   gitClean,
   gitPush,
+  gitRebase,
   gitReset,
   gitRevert,
+  gitRm,
   gitWorktreeAdd,
   gitWorktreeList,
   gitWorktreeMove,
@@ -51,7 +53,10 @@ const rm: readonly OptionSpec[] = [
   { name: 'no-preserve-root' },
 ];
 
-/** The option table for one subcommand (or, with empty `words`, for a command with no subcommands). */
+/**
+ * The option table for one subcommand (or, with empty `words`, for a command with no subcommands).
+ * A subcommand whose table lists no options is matched whole: its pattern names the subcommand alone.
+ */
 export interface SubcommandTable {
   readonly words: readonly string[];
   readonly options: readonly OptionSpec[];
@@ -78,8 +83,12 @@ export const ARGV_COMMAND_TABLES: readonly CommandTable[] = [
       { words: ['push'], options: gitPush },
       { words: ['clean'], options: gitClean },
       { words: ['branch'], options: gitBranch },
+      { words: ['rebase'], options: gitRebase },
+      { words: ['rm'], options: gitRm },
       { words: ['checkout'], options: gitCheckout },
       { words: ['switch'], options: gitSwitch },
+      // Matched in every form, so no option of it needs reading.
+      { words: ['restore'], options: [] },
       { words: ['worktree', 'add'], options: gitWorktreeAdd },
       { words: ['worktree', 'remove'], options: gitWorktreeRemove },
       { words: ['worktree', 'move'], options: gitWorktreeMove },
