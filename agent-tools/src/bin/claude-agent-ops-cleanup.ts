@@ -1,12 +1,12 @@
 /**
  * The `cleanup` action of `claude-agent-ops`: list the agent worktrees that
- * hold no change, and remove them only when removal is asked for.
+ * hold no uncommitted change, and remove them only when removal is asked for.
  *
  * @packageDocumentation
  */
 import { join } from 'node:path';
 
-import { err, isErr, map, ok, type Result } from '@oaknational/result';
+import { err, isErr, map, type Result } from '@oaknational/result';
 
 import type { GitRunner } from '../coordination/git.js';
 
@@ -25,9 +25,11 @@ export interface CleanupReport {
   readonly failed: boolean;
 }
 
-const IGNORED_FILES_NOTE =
-  'Removing a worktree also deletes its ignored files, such as .env.local, and git does not ' +
-  'refuse that. See them with: git -C .claude/worktrees/<name> status --ignored';
+const WHAT_REMOVAL_TAKES = [
+  'Read this list first: it can name worktrees of other live sessions.',
+  'Removal also loses the commits of a detached worktree that are on no branch, and ignored ' +
+    'files, such as .env.local. See the files with: git -C .claude/worktrees/<name> status --ignored',
+];
 
 /**
  * Without `remove` this only reads. A worktree that has changes, or whose
@@ -52,7 +54,7 @@ function reasonToKeep(worktrees: AgentWorktrees, name: string): string | undefin
   if (isErr(changes)) {
     return `state not read: ${describeError(changes.error)}`;
   }
-  return changes.value.length > 0 ? 'has changes' : undefined;
+  return changes.value.length > 0 ? 'has uncommitted changes' : undefined;
 }
 
 function listWorktrees(removable: readonly string[], kept: readonly string[]): CleanupReport {
@@ -60,8 +62,9 @@ function listWorktrees(removable: readonly string[], kept: readonly string[]): C
     removable.length === 0
       ? ['No worktree to remove.']
       : [
-          IGNORED_FILES_NOTE,
-          `Nothing was removed. To remove ${removable.length}: claude-agent-ops cleanup --remove`,
+          ...WHAT_REMOVAL_TAKES,
+          `Nothing was removed. To remove ${removable.length}, and prune git's records of missing ` +
+            'worktrees: pnpm agent-tools:claude-agent-ops cleanup --remove',
         ];
   return {
     lines: [...kept, ...removable.map((name) => `WOULD REMOVE ${name}`), ...next],
@@ -74,18 +77,20 @@ function removeWorktrees(
   removable: readonly string[],
   kept: readonly string[],
 ): CleanupReport {
-  const failures = removable.flatMap((name) => {
-    const removed = worktrees.remove(name);
-    return isErr(removed) ? [`FAIL ${name} (${describeError(removed.error)})`] : [];
-  });
+  const outcomes = removable.map((name) => ({ name, result: worktrees.remove(name) }));
+  const removed = outcomes.flatMap(({ name, result }) => (isErr(result) ? [] : [name]));
+  const failures = outcomes.flatMap(({ name, result }) =>
+    isErr(result) ? [`FAIL ${name} (${describeError(result.error)})`] : [],
+  );
   const pruned = worktrees.prune();
   const pruneFailure = isErr(pruned) ? [`FAIL prune (${describeError(pruned.error)})`] : [];
   return {
     lines: [
       ...kept,
+      ...removed.map((name) => `REMOVED ${name}`),
       ...failures,
       ...pruneFailure,
-      `Removed ${removable.length - failures.length} worktrees`,
+      `Removed ${removed.length} worktrees`,
     ],
     failed: failures.length + pruneFailure.length > 0,
   };
@@ -95,6 +100,12 @@ function removeWorktrees(
 function describeError(error: Error): string {
   return error.message.trim().replaceAll('\n', ': ');
 }
+
+/**
+ * A person's git config can hide untracked files. git's own refusal to remove
+ * a changed worktree then misses them too, so removal gives the setting.
+ */
+const SHOW_UNTRACKED = ['-c', 'status.showUntrackedFiles=normal'];
 
 /**
  * The agent worktrees as git sees them. Removal is never forced, so git itself
@@ -109,22 +120,34 @@ export function createAgentWorktrees(input: {
   const pathOf = (name: string) => join(root, '.claude', 'worktrees', name);
   return {
     names,
-    readChanges: (name) => readChanges(runGit, pathOf(name)),
+    readChanges: (name) =>
+      judgeChanges(
+        runGit(['rev-parse', '--show-prefix'], pathOf(name)),
+        runGit(['status', '--porcelain', '--untracked-files=normal'], pathOf(name)),
+      ),
     remove: (name) =>
-      map(runGit(['worktree', 'remove', '--', pathOf(name)], root), () => undefined),
+      map(
+        runGit([...SHOW_UNTRACKED, 'worktree', 'remove', '--', pathOf(name)], root),
+        () => undefined,
+      ),
     prune: () => map(runGit(['worktree', 'prune'], root), () => undefined),
   };
 }
 
-function readChanges(runGit: GitRunner, worktreePath: string): Result<readonly string[], Error> {
-  const prefix = runGit(['rev-parse', '--show-prefix'], worktreePath);
+/**
+ * What git's two answers for a worktree say about its changes. The prefix is
+ * empty only at the top of a worktree; elsewhere git would answer for the
+ * repository around the folder.
+ */
+export function judgeChanges(
+  prefix: Result<string, Error>,
+  status: Result<string, Error>,
+): Result<readonly string[], Error> {
   if (isErr(prefix)) {
     return prefix;
   }
   if (prefix.value.trim() !== '') {
     return err(new Error('a folder inside another checkout, not a worktree'));
   }
-  // The mode is given because a person's git config can hide untracked files.
-  const status = runGit(['status', '--porcelain', '--untracked-files=normal'], worktreePath);
-  return isErr(status) ? status : ok(status.value.split('\n').filter((line) => line !== ''));
+  return map(status, (output) => output.split('\n').filter((line) => line !== ''));
 }

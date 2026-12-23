@@ -550,13 +550,16 @@ context/usage percentages, and git location. Environment controls:
 - `commit-ready` — count changed files in the main tree and each agent worktree
 - `preflight` — run quick cleanliness plus non-mutating infrastructure checks
   (`pnpm portability:check`, `pnpm repo-validators:check`)
-- `cleanup [--remove]` — list the leftover `.claude/worktrees/agent-*` worktrees that have no
-  changes; with `--remove`, remove them. A worktree with changes, or whose state cannot be
-  read, is kept and named. Removal also deletes a worktree's ignored files, such as
-  `.env.local`, which git does not guard
+- `cleanup [--remove]` — list the leftover `.claude/worktrees/agent-*` worktrees with no
+  uncommitted change; with `--remove`, remove them, and prune git's records of missing
+  worktrees. A worktree with changes, or whose state cannot be read, is kept and named. Read
+  the list first: it can name worktrees of other live sessions. Removal also loses a worktree's
+  ignored files, such as `.env.local`, and the commits of a detached worktree that are on no
+  branch
 
 `--help` or `-h` anywhere on the line prints the help and does nothing else. An option or
-argument that a command does not take is refused before anything is done.
+argument that a command does not take is refused before anything is done: the help is printed,
+then the error, last.
 
 The `health` command is intentionally content-free by default. It reports
 structural drift across command adapters, reviewer registrations, hook Policy

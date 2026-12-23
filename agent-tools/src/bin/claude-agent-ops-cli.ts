@@ -7,8 +7,6 @@ export interface CliArgs {
   remove: boolean;
 }
 
-export type CliHandler = () => void | Promise<void>;
-
 const CLI_COMMANDS = [
   'status',
   'health',
@@ -40,8 +38,10 @@ Commands:
   commit-ready
   preflight
   cleanup [--remove]
-      List the unchanged .claude/worktrees/agent-* worktrees; with --remove, remove them.
-      Removing a worktree also deletes its ignored files, such as .env.local.
+      List the .claude/worktrees/agent-* worktrees with no uncommitted change. With --remove,
+      remove them, and prune git's records of missing worktrees. Read the list first: it can
+      name worktrees of other live sessions. Removal also loses a worktree's ignored files,
+      such as .env.local, and the commits of a detached worktree that are on no branch.
   help
 
 --help or -h anywhere prints this text and does nothing else.`;
@@ -61,7 +61,7 @@ export function parseCliArgs(argv: readonly string[]): Result<CliArgs, Error> {
   }
   const refused = findRefusedWord(name, rest);
   if (refused !== undefined) {
-    return err(new Error(`'${name}' does not take '${refused}'. See claude-agent-ops --help`));
+    return err(new Error(`'${name}' does not take '${refused}'`));
   }
   return ok({
     command: name,

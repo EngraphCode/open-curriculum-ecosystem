@@ -2,16 +2,12 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { isErr } from '@oaknational/result';
-
-import { cleanUpAgentWorktrees, createAgentWorktrees } from './claude-agent-ops-cleanup.js';
+import { createAgentWorktrees, type AgentWorktrees } from './claude-agent-ops-cleanup.js';
 import {
-  HELP_TEXT,
-  parseCliArgs,
-  type CliArgs,
-  type CliCommand,
+  runClaudeAgentOps,
   type CliHandler,
-} from './claude-agent-ops-cli.js';
+  type InjectedCommand,
+} from './claude-agent-ops-dispatch.js';
 import { realGitRunner } from '../coordination/git.js';
 import { detectPhaseFromEvents, isValidAgentId, resolveDiffCwd } from '../core/agent-ops.js';
 import { runPnpmGate, waitMs } from './claude-agent-ops-process.js';
@@ -28,27 +24,15 @@ import {
   runGit,
 } from '../core/runtime.js';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
-async function run(): Promise<void> {
-  const parsed = parseCliArgs(process.argv.slice(2));
-  if (isErr(parsed)) {
-    exitWithError(parsed.error.message);
-  }
-  const handlers = createHandlers(parsed.value);
-  await handlers[parsed.value.command]();
-}
-function createHandlers(args: CliArgs): Record<CliCommand, CliHandler> {
-  return {
-    help: () => printHelp(),
-    status: () => printStatus(args.watch),
-    health: () => printHealth(),
-    worktrees: () => printWorktrees(),
-    log: () => printLog(args.agentId),
-    diff: () => printDiff(args.agentId),
-    'commit-ready': () => printCommitReady(),
-    preflight: () => printPreflight(),
-    cleanup: () => printCleanup(args.remove),
-  };
-}
+const HANDLERS: Readonly<Record<InjectedCommand, CliHandler>> = {
+  status: (args) => printStatus(args.watch),
+  health: () => printHealth(),
+  worktrees: () => printWorktrees(),
+  log: (args) => printLog(args.agentId),
+  diff: (args) => printDiff(args.agentId),
+  'commit-ready': () => printCommitReady(),
+  preflight: () => printPreflight(),
+};
 async function printStatus(watch: boolean): Promise<void> {
   const root = repoRoot();
   const homePath = resolveHomePath();
@@ -178,21 +162,9 @@ function printPreflight(): void {
       : 'FAIL pnpm repo-validators:check',
   );
 }
-function printCleanup(remove: boolean): void {
+function openWorktrees(): AgentWorktrees {
   const root = repoRoot();
-  const worktrees = createAgentWorktrees({
-    root,
-    names: listWorktreeNames(root),
-    runGit: realGitRunner,
-  });
-  const report = cleanUpAgentWorktrees(worktrees, { remove });
-  report.lines.forEach(writeLine);
-  if (report.failed) {
-    process.exitCode = 1;
-  }
-}
-function printHelp(): void {
-  writeLine(HELP_TEXT);
+  return createAgentWorktrees({ root, names: listWorktreeNames(root), runGit: realGitRunner });
 }
 function listWorktreeNames(root: string): string[] {
   const worktreePath = join(root, '.claude', 'worktrees');
@@ -225,7 +197,12 @@ function exitWithError(message: string): never {
   process.exit(1);
 }
 try {
-  await run();
+  process.exitCode = await runClaudeAgentOps(process.argv.slice(2), {
+    openWorktrees,
+    handlers: HANDLERS,
+    writeLine,
+    writeErrorLine,
+  });
 } catch (error: unknown) {
   writeErrorLine(`Error: ${error instanceof Error ? error.message : String(error)}`);
   process.exit(1);
