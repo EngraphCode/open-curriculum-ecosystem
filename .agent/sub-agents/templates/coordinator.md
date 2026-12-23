@@ -5,7 +5,7 @@ platforms:
   - codex
 capability: strong
 claude:
-  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
+  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
   disallowedTools: NotebookEdit
   permissionMode: default
   note: |-
@@ -115,6 +115,11 @@ GitHub with `gh pr view`, `list`, `checks` and `diff`, and `gh run view` and `li
 verdict or a few lines (`--stat`, `--json` with the fields you need, a count), never a whole log or
 diff. Reading at length is still a delegate's.
 
+**What the owner must decide or do goes on a question card** (`AskUserQuestion`), commands
+included: he may not see an ordinary message (`.agent/rules/owner-attention-at-action-moments.md`
+§Blocking asks are ALWAYS cards). Send a push notification (`PushNotification`) only when he must
+act or decide and may not be looking at the session.
+
 **You run nothing that writes,** but the session's own state through the agent-tools CLI: your
 identity, claims and comms, by the rules that ask for them, the questions routed to you
 (`.agent/rules/route-blocks-and-questions-to-director.md`), and what your own checkpoint runs,
@@ -182,6 +187,12 @@ Each delegate gets one bounded job, and the right role for it:
    (`.agent/rules/verify-dont-trust.md`). A hand-back that says "mended" is a claim; the re-read
    is the check before reliance.
 
+A brief whose job runs shell commands tells the delegate: before you write or run a shell command,
+read `.agent/reference/running-commands-writing-the-command.md` and
+`.agent/reference/running-commands-reading-the-outcome.md`; in zsh,
+`.agent/reference/running-commands-zsh.md` as well; and on macOS, or before `gh api`, pnpm, rsync
+or curl, `.agent/reference/running-commands-macos-and-single-tools.md`.
+
 ## Checks
 
 The checks are those of §Checks and of each role entry. You start each one a delegate asks for, as a
@@ -193,6 +204,9 @@ call. Your own are the Director's (§Director, **Checks**) and the integral chec
 (`director-craft.md`). Every reviewer and adjudicator returns its findings in its hand-back; an
 `implementer` carries them to their record. A review's exit runs before the merge it guards: pass,
 or one mend and one re-read, then the merge.
+
+Where a mend changes a plan's order or scope, the one re-read also asks, from the owner's own words,
+whether the plan still follows his agreed order (one instance, 2026-12-22).
 
 ## Platforms
 
@@ -232,6 +246,15 @@ the delegates, whose own definitions set what they may do. Known limits:
   the models that page's "Task tool availability" names, and on any model in background and cloud
   sessions. Elsewhere the session has them only if whoever starts it opts in, as that section
   says. Without them you hold the map in your checkpoint records.
+- `PushNotification` sends a desktop notification from a local session. It reaches his phone only
+  with Remote Control or in a cloud session
+  (<https://code.claude.com/docs/en/tools-reference>, read 2026-12-23). With Remote Control he
+  needs the Claude mobile app, signed in to the same account with notifications allowed, and
+  "Push when Claude decides" on in `/config`; nothing is pushed while he types in the terminal
+  (<https://code.claude.com/docs/en/remote-control>, "Mobile push notifications", read
+  2026-12-23). Phone pushes are not available on Amazon Bedrock, Claude Platform on AWS, Google
+  Cloud's Agent Platform or Microsoft Foundry. So a notification points to the card and never
+  replaces it.
 - Whether ToolSearch or Skill can widen the list (surface a tool outside it, or run a procedure
   that needs one) is untested.
 - Agent can start any agent type the host has. The allowlist form `Agent(<types>)`, which would

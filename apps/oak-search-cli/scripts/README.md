@@ -21,7 +21,9 @@ and other ingestion documentation.
 ### `diagnose-elser-failures.ts`
 
 Run ELSER ingestion failure diagnostics. Writes a JSON
-report to `diagnostics/`.
+report to `diagnostics/`. To do so it indexes documents into `oak_lessons`,
+`oak_units` and `oak_unit_rollup`, the names live search reads, whatever
+`SEARCH_INDEX_TARGET` says.
 
 ```bash
 pnpm diagnose:elser [--limit N] [--subject SUBJECT]
@@ -40,7 +42,7 @@ pnpm analyze:elser <report-file>
 | Script                        | Reason                                                 |
 | ----------------------------- | ------------------------------------------------------ |
 | `migrate-transcript-cache.ts` | One-off Redis migration, executed and removed Feb 2026 |
-| `ingest-all-combinations.ts`  | Replaced by `pnpm es:ingest -- --api --all`            |
+| `ingest-all-combinations.ts`  | Replaced by `pnpm es:ingest`                           |
 | `check-progress.ts`           | Replaced by `pnpm es:status`                           |
 | `verify-ingestion.ts`         | Moved to `operations/ingestion/`                       |
 

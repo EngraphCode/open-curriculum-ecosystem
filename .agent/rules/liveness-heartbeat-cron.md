@@ -559,6 +559,8 @@ not a retirement signal:
     registration, no heartbeat cron, no claim** — its incoming-visibility
     watcher and its registration broadcast are its liveness signal, and the
     PDR-063 handoff handshake confirms it is live at the moment it adopts.
+    Where every live seat can be messaged directly, it arms no watcher either
+    (`comms-all-channels-watcher`).
     (This also matches the tooling reality that heartbeat mode requires a
     `--claim-id` a standby does not hold — frictions-register F-73 — so the
     two reasons converge: a standby neither needs nor can emit a heartbeat.)
@@ -604,7 +606,7 @@ not a retirement signal:
   stand-downs of 2026-09-05 and 2026-09-06. This composes with
   `silence-is-never-liveness`: the stand-down is announced before it
   begins, which is what makes it not silence. The seat states the estate
-  names, for the record: active; standby (no claim, watcher only); paused
+  names, for the record: active; standby (no claim, and a watcher only where one is needed); paused
   at owner word (claim held, monitors down; the compaction drill is one);
   handing off mid-cycle at the owner's call (PDR-063); dissolved into a
   peer by owner-directed succession (PDR-063 §Deliberate succession);

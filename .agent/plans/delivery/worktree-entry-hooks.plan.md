@@ -68,8 +68,9 @@ hooks make mechanical.
   ../<repository-directory>-worktrees/<name> -b <name> origin/<default>`, or, when a
   worktree with that path and branch already exists from a setup that failed part-way,
   RESUME it rather than re-add it (the hook is idempotent: it checks `git worktree list`
-  first and runs only the remaining steps); verify the inherited commit identity resolves
-  and no worktree-scoped `user.*` override shadows it (never re-set it);
+  first and runs only the remaining steps); verify that `git -C <path> var GIT_AUTHOR_IDENT`
+  names the person and `git -C <path> var GIT_COMMITTER_IDENT` the bot, both from the session's
+  variables, and that no worktree-scoped `user.*` override exists (never set one);
   run `pnpm --dir <path> install`,
   `pnpm --dir <path> build` and the Playwright browser installation Start Right names for
   a fresh worktree (`pnpm --dir <path> exec playwright install`, so the first browser suite

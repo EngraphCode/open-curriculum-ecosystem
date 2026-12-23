@@ -77,7 +77,7 @@ PR → review → checks → commit → release → deployment. Keys already
 exist by convention (ticket ids in branch and commit names, PR
 numbers, commit SHAs, release versions, deployment ids), and authority
 is already structural: committer = acting bot identity, commit
-`--author` = the human whose authority, model trailer = the acting
+author = the human whose authority, model trailer = the acting
 model, review approvals and required checks = the change-authority
 record. This plane is public-by-design: integration can be total.
 

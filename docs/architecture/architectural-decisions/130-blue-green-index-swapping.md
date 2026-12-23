@@ -103,7 +103,7 @@ The curriculum indexes contain `semantic_text` fields with ELSER inference pipel
 - Zero-downtime re-indexing: new index built and verified offline, alias swapped atomically
 - Instant rollback: re-run the alias swap pointing back to the previous versioned index
 - All existing consumers (retrieval, MCP, CLI) completely unaffected
-- Pre-flight validation: verify document counts and mapping correctness before swap
+- Pre-flight validation: verify document counts before swap
 - Consistent with TDD, Result pattern, and schema-first principles
 
 ### Negative

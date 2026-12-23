@@ -3147,6 +3147,11 @@ commit SHA and the closing plan reference.
   `git commit --author=… -F <message> -- <paths>`, then `complete`).
 - **Route**: a small agent-tools code cure, and one sentence in the commit skill's move 3. One
   instance by the ceremony path; four bot-authored commits in two days across two seats.
+- **Status**: closed 2026-12-22, not built. The command needs no `--author`: its `git commit`
+  inherits the session's environment, whose `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables name
+  the person and the bot on every commit (`bot-identity-on-third-party-systems`). Where a session
+  was not given them, the commit hooks refuse an agent's commit whose committer is a person; they
+  do not check the author.
 
 ### F-200 — the commit tool read an empty staged set seconds after `git add` filled it, three dates, cause unread
 
@@ -5013,10 +5018,13 @@ has not read the code behind any of them.
   branch and refuses an unmerged one, so an abandoned branch has no agent route.
 - **Expected**: a branch the owner has named as abandoned can be deleted by the seat through a
   tool that records the owner's word.
-- **Candidate cure**: a `merge-bot retire --abandoned` form that takes the pull request or the
-  owner's word as its evidence and deletes local and remote names; no guard is weakened.
-- **Target surface**: agent-tools CLI (`merge-bot retire`).
-- **Status**: open.
+- **Candidate cure**: none by a command. The owner declined a `merge-bot retire --abandoned` form:
+  "we won't build a command for abandoned branches, it is higher risk and rare, so it is best
+  handled carefully and on an individual basis" (the thread `open-pull-requests-to-zero`).
+- **Target surface**: `worktree-hygiene` §6.
+- **Status**: open for the local branch only. The remote branch has a route since the owner's
+  ruling of 2026-12-22: an explicitly abandoned one is deleted singly by the bot's API delete
+  (`worktree-hygiene` §6).
 - **Owner direction status**: unsolicited (a seat's tool friction).
 
 ### F-304 — a commit subject with the breaking-change marker passed the local version guard (2026-11-20)
@@ -5301,7 +5309,7 @@ consolidating seat has not reproduced any of them.
   compaction summary.
 - **Expected**: an observer that never decides adds nothing to what the summary is told.
 - **Candidate cure**: print nothing on standard output, exit 0, log failures, and correct
-  `.agent/hooks/README.md` §PreCompact observer and ADR-167, which describe the present answer.
+  `.agent/hooks/README.md` §PreCompact observer and ADR-167.
 - **Target surface**: the PreCompact observer, `.agent/hooks/README.md`, ADR-167.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-23 by the candidate cure; `answers.ts` is gone.
 - **Owner direction status**: unsolicited.

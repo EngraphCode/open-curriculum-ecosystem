@@ -11,12 +11,11 @@ Evaluation code is held to the same standards as `src/` but is allowed to use `c
 ```text
 evaluation/
 ├── analysis/           # Post-hoc measurement and reporting
-│   ├── analyze-diagnostic-queries.ts
-│   ├── analyze-per-category.ts
+│   ├── benchmark.ts
+│   ├── benchmark-lessons.ts
 │   └── README.md
 ├── experiments/        # Hypothesis-testing experiments
 │   ├── current/        # Active/accepted experiments
-│   ├── historical/     # Rejected/superseded experiments
 │   └── README.md
 └── README.md          # This file
 ```
@@ -26,8 +25,8 @@ evaluation/
 **Analysis scripts** (run via npm):
 
 ```bash
-pnpm eval:diagnostic      # Analyze 18 diagnostic queries by pattern
-pnpm eval:per-category    # Analyze hard query baseline by category
+pnpm benchmark                  # Run the ground truth benchmarks for every index
+pnpm benchmark:lessons --all    # Lessons only, for every subject and phase
 ```
 
 **Experiments** (run via vitest):

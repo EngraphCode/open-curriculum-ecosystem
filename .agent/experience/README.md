@@ -18,7 +18,7 @@ Reading the [metacognition prompt](../skills/cognition/metacognition/SKILL-CANON
 
 1. **Preserving the purpose.** Experiences are for subjective experience. If technical content accumulates, it displaces the texture the files are meant to hold. The audit keeps the directory faithful to its intent.
 2. **Recovering stranded insight.** If technical content does land here by accident, we do not want it trapped in a surface the rest of the Practice does not read as authoritative. The audit rescues it to a home the rest of the Practice can act on.
-3. **Surfacing emergent insight.** Observing and reflecting across many experience files — across sessions and across threads — occasionally surfaces a pattern, principle, or decision that none of the individual experiences named. The audit is when that cross-cutting reading happens and the emergent insight is named elsewhere (a pattern, a PDR candidate, an ADR candidate).
+3. **Surfacing emergent insight.** Observing and reflecting across many experience files — across sessions and across threads — occasionally surfaces a pattern, principle, or decision that none of the individual experiences named. The audit is when that cross-cutting reading happens and the emergent insight is named elsewhere (a reusable lesson, a PDR candidate, an ADR candidate).
 
 The audit is therefore **not** a salvage operation driven by expectation of technical pollution. It is a discipline that protects the subjective register, recovers stranded technical content if present, and surfaces cross-experience emergence.
 

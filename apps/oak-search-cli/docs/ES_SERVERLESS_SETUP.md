@@ -63,40 +63,37 @@ ELASTICSEARCH_API_KEY=your_elasticsearch_api_key_here
 
 ## Step 6: Verify Connection
 
-Run the E2E connection test to verify your setup:
+Show the connection and list the indexes. The CLI needs its other required variables too:
+see [SETUP.md](./SETUP.md#1-configure-environment-variables).
 
 ```bash
 cd apps/oak-search-cli
-pnpm test:e2e:es
-```
-
-Expected output:
-
-```text
-✓ should have ELASTICSEARCH_URL configured
-✓ should have ELASTICSEARCH_API_KEY configured
-✓ should connect to Elasticsearch cluster
-✓ should have proper API key permissions (can list indices)
+pnpm es:status
 ```
 
 ## Step 7: Create Indexes (Phase 0.3)
 
-Once the connection is verified, create the required indexes:
+Once the connection is verified, create the required indexes.
+Read [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first.
 
 ```bash
-# Run the elastic setup script
-ELASTICSEARCH_URL=https://your-elasticsearch-url-here
-ELASTICSEARCH_API_KEY=your_elasticsearch_api_key_here
-pnpm elastic:setup
+pnpm es:setup
 ```
 
-This will create:
+This creates each of these indexes that does not exist yet, and leaves existing ones as they are:
 
 - `oak_lessons` - Lesson documents with embeddings
 - `oak_units` - Unit documents
 - `oak_unit_rollup` - Aggregated unit data
 - `oak_sequences` - Sequence documents
-- Synonym sets for curriculum terminology
+- `oak_sequence_facets` - Sequence facet data
+- `oak_threads` - Thread documents
+- `oak_meta` - Index version record, shared by both targets
+
+With `SEARCH_INDEX_TARGET=sandbox`, every name except `oak_meta` ends in `_sandbox`.
+
+It also replaces the `oak-syns` synonym set, which both targets use. On a project that already
+serves search, this changes live search at once.
 
 ## Troubleshooting
 

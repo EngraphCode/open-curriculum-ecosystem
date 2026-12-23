@@ -54,8 +54,8 @@ matching home; do not duplicate across multiple homes.
    cost; reach for one only when an existing PDR cannot cleanly own the
    contract through amendment.
 
-4. **Cure-shape substance → pattern file under
-   `.agent/memory/active/patterns/` or
+4. **Cure-shape substance → the skill, role template, check or code that is
+   open when it matters; a multi-agent coordination cure → a file under
    `.agent/memory/collaboration/`.**
    Use when the substance is a cure shape with recorded instances and
    named cures, but it is neither an always-fired discipline (which
@@ -64,13 +64,12 @@ matching home; do not duplicate across multiple homes.
    PDR-100 and the patterns README barrier reconciliation, a
    single-instance cure shape graduates when the decision lenses give
    a clear answer (broadly applicable, proven by implementation,
-   stable). Pattern files carry worked instances, failure shapes, and
-   named cures. `patterns/` is the home for solo-work cures;
-   `collaboration/` is the home for multi-agent coordination cures.
+   stable). `.agent/memory/active/patterns/` is closed to new patterns.
 
 When two homes look plausible, prefer the lower-cost route in order:
-pattern file > existing PDR clause > new rule > new PDR. Pattern files
-are the cheapest home (no governance/contract obligations); a new PDR
+the skill, role template, check or code open when it matters > existing
+PDR clause > new rule > new PDR. The first is the cheapest home (no
+governance/contract obligations); a new PDR
 is appropriate only when no other home can encode the substance because
 the substance is structural contract rather than per-session discipline
 or multi-instance cure.
@@ -162,8 +161,7 @@ moment, regardless of which doctrine surface is being authored.
 - [`.agent/practice-core/decision-records/README.md`](../practice-core/decision-records/README.md)
   — PDR catalogue and authoring conventions.
 - [`.agent/memory/active/patterns/`](../memory/active/patterns/) —
-  pattern-class destination for multi-instance cure-shape substance that
-  is neither rule nor PDR.
+  existing patterns, to read; closed to new ones.
 - [`.agent/memory/collaboration/`](../memory/collaboration/) —
   collaboration-pattern destination (cure shapes around multi-agent
   coordination).

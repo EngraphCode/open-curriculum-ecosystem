@@ -42,13 +42,18 @@ When running ingest in an agentic workflow:
 
 ## Validation and Ingest Sequence
 
+Read [Before you run a command that writes](../../apps/oak-search-cli/README.md#before-you-run-a-command-that-writes)
+first. On the sandbox use only `admin stage`: the steps here that run `versioned-ingest` or `promote` are
+for the primary.
+
 ### Step 0.5 — Capture immutable baseline evidence pack
 
 Run from `apps/oak-search-cli`:
 
 ```bash
 RUN_TS="$(date +%Y%m%d-%H%M%S)"
-INDEX_TARGET="${INDEX_TARGET:-primary}" # set to sandbox for sandbox recovery
+INDEX_TARGET="${INDEX_TARGET:-primary}" # set to sandbox to inspect the sandbox
+export SEARCH_INDEX_TARGET="${INDEX_TARGET}" # overrides a target set in any env file
 EVIDENCE_DIR="recovery-evidence/${RUN_TS}-phase0-baseline"
 mkdir -p "${EVIDENCE_DIR}"
 pnpm tsx bin/oaksearch.ts admin validate-aliases > "${EVIDENCE_DIR}/validate-aliases.txt"
@@ -68,6 +73,7 @@ Run from repo root:
 # Run in the same shell as the first Step 0.5 block.
 : "${EVIDENCE_DIR:?Set EVIDENCE_DIR from Step 0.5 first block}"
 set -a && source ".env" && set +a
+export SEARCH_INDEX_TARGET="${INDEX_TARGET:?Set INDEX_TARGET from Step 0.5 first block}"
 curl -sS -H "Authorization: ApiKey ${ELASTICSEARCH_API_KEY}" \
   "${ELASTICSEARCH_URL}/oak_meta/_mapping" \
   > "apps/oak-search-cli/${EVIDENCE_DIR}/oak-meta-mapping.json"
@@ -114,6 +120,7 @@ Run from repository root:
 
 ```bash
 set -a && source ".env" && set +a
+export SEARCH_INDEX_TARGET="${INDEX_TARGET:?Set INDEX_TARGET from Step 0.5 first block}"
 curl -sS -H "Authorization: ApiKey ${ELASTICSEARCH_API_KEY}" \
   "${ELASTICSEARCH_URL}/oak_meta/_mapping"
 ```
@@ -134,7 +141,7 @@ Go condition:
 ### Step 2 — Operator-run ingest
 
 ```bash
-pnpm tsx bin/oaksearch.ts admin versioned-ingest
+pnpm tsx bin/oaksearch.ts admin versioned-ingest --bulk-dir ./bulk-downloads
 ```
 
 Success criteria:
@@ -145,7 +152,10 @@ Success criteria:
 
 ### Step 2a — Optional staged-then-promote flow
 
-Use when you need a controlled checkpoint between ingest and promotion:
+Use when you need a controlled checkpoint between ingest and promotion. Before `promote`, check that
+at most one version is newer than the one you promote, as
+[Before you run a command that writes](../../apps/oak-search-cli/README.md#before-you-run-a-command-that-writes)
+explains:
 
 ```bash
 pnpm tsx bin/oaksearch.ts admin stage --bulk-dir ./bulk-downloads
@@ -216,6 +226,7 @@ cd apps/oak-search-cli
 : "${EVIDENCE_DIR:?Set EVIDENCE_DIR from Step 0.5 first block}"
 STAGED_VERSION="$(awk -F': ' '/staged_version/ {print $2}' "${EVIDENCE_DIR}/baseline-summary.md")"
 set -a && source "../../.env" && set +a
+export SEARCH_INDEX_TARGET="${INDEX_TARGET:?Set INDEX_TARGET from Step 0.5 first block}"
 
 # 3) Verify staged index family counts for the candidate version
 for INDEX in $(jq -r --arg version "${STAGED_VERSION}" '.[] | .index | select(test("_" + $version + "$"))' "${EVIDENCE_DIR}/target-versioned-index-counts.json"); do

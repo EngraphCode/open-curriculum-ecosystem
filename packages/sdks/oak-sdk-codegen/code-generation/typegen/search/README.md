@@ -151,7 +151,7 @@ await esClient.indices.create({
 **Solution:**
 
 1. Add field to `field-definitions/*.ts`
-2. Run `pnpm sdk-codegen`
+2. Run `pnpm sdk-codegen`, then `pnpm build`
 3. Re-ingest with `pnpm es:ingest` in `apps/oak-search-cli`, which creates new curriculum indexes from the current mappings and moves the live aliases to them
 
 ### Zod validation error

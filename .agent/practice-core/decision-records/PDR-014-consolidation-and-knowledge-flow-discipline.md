@@ -267,6 +267,8 @@ once the durable recipe or runbook exists.
 ### Routing decision (run in order; first match wins, then check composition)
 
 1. **Failure-mode or behaviour shape with concrete instances?** →
+   the skill, role template, check or code that is open when it matters;
+   or, where the host's pattern memory surface is open to new patterns,
    host `pattern` for the concrete instance. If ≥2 instances across
    repos or ecosystems make an ecosystem-agnostic abstraction legible,
    author that general form as a PDR with `pdr_kind: pattern`; the
@@ -709,3 +711,20 @@ the knowledge flow, the learning loop and the knowledge-flow pipeline.
    of files and threads keep the words they were written with.
 
 **Scope**. A name. The stages, roles, routing and triggers are unchanged.
+
+### 2026-12-23 — A host may close its pattern surface
+
+**Context**. On 2026-12-23 the owner approved closing this repository's
+pattern memory surface with these words: "Closed to new patterns. Put a new
+lesson in the skill, role template, check or code that is open when it
+matters."
+
+**Changes**.
+
+1. §Routing decision step 1 names that home first. The host's pattern
+   surface stays a destination only where the host keeps it open.
+2. Where this record names `pattern` as a home or as part of a composition,
+   a host whose surface is closed uses the home in step 1 instead.
+
+**Scope**. Where a new lesson goes. Existing patterns stay and are still
+read. Each adopting repository decides for its own surface.

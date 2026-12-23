@@ -59,7 +59,7 @@ candidate_explanations: []
 contrary_evidence: []
 attribution_uncertainty: ""
 affected_levels: []
-disposition: "capture | distil | pattern-candidate | change-proposal | reopen-inquiry | reject | insufficient"
+disposition: "capture | distil | lesson-candidate | change-proposal | reopen-inquiry | reject | insufficient"
 practice_handoff:
   proposed_destination: ""
   proposed_record: {}

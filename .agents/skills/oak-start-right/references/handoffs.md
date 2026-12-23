@@ -2,6 +2,8 @@
 
 Part of [the `start-right` skill](../SKILL.md). Read this when the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands.
 
+Before you write a handoff record, read [what every handoff says](writing-a-handoff-what-every-handoff-says.md) and, for your kind of work, [what more it says](writing-a-handoff-what-more-it-says-for-one-kind-of-work.md). Before you send it, read [passing it over](writing-a-handoff-passing-it-over.md) and, where a claim, a role or a shared worktree changes hands, [passing that over](writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md).
+
 ## Mid-Cycle Retirement (distinct closeout mode)
 
 Mid-cycle retirement is a distinct closeout mode alongside the
@@ -87,6 +89,12 @@ content, and it counts the same: authority moves when the outgoing holder receiv
 acknowledgement. Where one seat cannot be messaged, both moments are broadcast. A message for a
 successor who is not yet live, such as a pending handoff's announcement or a forced retirement's, is
 always broadcast, so that there is something to find (PDR-064, the 2026-12-22 amendment).
+
+**The successor is started last.** On Claude Code a resumed session keeps the agent definition it
+started with (tested on 2.1.356). So finish the reviews of the handover, merge what they change,
+bring the primary checkout up to date and build it, and only then have the successor started. A
+standby seat already open when its role's definition changes is replaced by a new session (one
+instance, 2026-12-22).
 
 **Moment 1 — Pre-positioning (information transfer only).** The
 outgoing coordinator broadcasts a `narrative` event with the

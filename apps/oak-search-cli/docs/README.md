@@ -2,7 +2,7 @@
 
 **Last Updated**: 2026-01-03
 
-This directory contains authored documentation for the semantic search workspace. Generated TypeDoc output lives under `docs/api/` and must be regenerated with `pnpm -C apps/oak-search-cli doc-gen` whenever the API surface changes.
+This directory contains authored documentation for the semantic search workspace.
 
 The search workspace exists to explore hybrid semantic search as a reusable primitive alongside structured APIs, MCP and MCP Apps, and Oak knowledge graphs for curriculum-aware AI products.
 
@@ -42,7 +42,6 @@ The search workspace exists to explore hybrid semantic search as a reusable prim
 
 ## Generated Artefacts
 
-- `docs/api/` — TypeDoc output for the workspace
 - `/api/openapi.json` — Generated automatically from Zod schemas; human-readable version at `/api/docs`
 
 ---
@@ -68,8 +67,7 @@ Architectural decisions relevant to this workspace:
 ## Editing Workflow
 
 1. Update authored Markdown alongside code changes; ensure British spelling.
-2. Run `pnpm -C apps/oak-search-cli doc-gen` to regenerate TypeDoc and verify zero warnings.
-3. Run quality gates after documentation changes.
+2. Run quality gates after documentation changes.
 
 ---
 
@@ -81,7 +79,6 @@ After documentation changes:
 pnpm format:root                                             # Code and doc formatting
 pnpm markdownlint:root                                       # Markdown linting
 pnpm test                                                    # Ensure doc-related tests pass
-pnpm -C apps/oak-search-cli doc-gen                          # TypeDoc + OpenAPI regeneration
 ```
 
 Keep this README updated if new guides are added or responsibilities change.

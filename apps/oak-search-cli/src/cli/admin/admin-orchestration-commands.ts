@@ -24,21 +24,21 @@ export function registerOrchestrationCmds(parent: Command, cliEnvLoader: SearchC
   registerPassThrough(
     parent,
     'verify',
-    'Verify ingestion completeness',
+    'List the lessons of one subject and key stage in the bulk download that the primary index lacks (read-only)',
     'operations/ingestion/verify-ingestion.ts',
     { cliEnvLoader },
   );
   registerPassThrough(
     parent,
     'download',
-    'Download Oak curriculum bulk data',
+    'Download Oak curriculum bulk data, overwriting the files in bulk-downloads/',
     'scripts/download-bulk.ts',
     { cliEnvLoader },
   );
   registerPassThrough(
     parent,
     'sandbox-ingest',
-    'Ingest fixture data into sandbox index',
+    'Write fixture data to the sandbox indexes (does not run at present)',
     'operations/sandbox/ingest.ts',
     { cliEnvLoader },
   );
@@ -52,7 +52,7 @@ export function registerOrchestrationCmds(parent: Command, cliEnvLoader: SearchC
   registerPassThrough(
     parent,
     'diagnose-elser',
-    'Run ELSER ingestion failure diagnostics',
+    'Write real curriculum documents to the primary indexes, whichever target is set, and report the ones that fail',
     'scripts/diagnose-elser-failures.ts',
     { cliEnvLoader },
   );

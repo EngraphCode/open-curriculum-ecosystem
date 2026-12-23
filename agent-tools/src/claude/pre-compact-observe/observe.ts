@@ -1,6 +1,6 @@
 /**
  * The PreCompact observer's orchestration: measure, build the observation,
- * append it, and choose the answer.
+ * append it, and log a failure.
  *
  * @remarks
  * The entry reads stdin and binds the measurements to `node:fs`; this module
@@ -9,17 +9,17 @@
  *
  * The observation is appended, through `appendOwnerOnly`, to
  * `.claude/logs/pre-compact-observe/observations.jsonl` under
- * `CLAUDE_PROJECT_DIR`. Every path answers `continue: true`:
+ * `CLAUDE_PROJECT_DIR`. Nothing here is for stdout, which Claude Code takes
+ * as instructions for the compaction summary. A failure is logged as a
+ * three-line block, naming the step and code, in
+ * `.claude/logs/hook-errors.log`. A failure that log cannot take is returned
+ * as text for the entry to write to stderr, exiting 1 so that the hook-error
+ * wrapper logs it:
  *
- * - the observation appended: the probe answer, carrying its marker;
- * - `CLAUDE_PROJECT_DIR` unset or not absolute: the fail-open answer, and
- *   nothing written, because there is nowhere to write it;
- * - a platform without a uid, where the append would refuse: the fail-open
- *   answer naming that refusal once, with nothing measured and nothing
- *   written;
- * - the append failed: a three-line block naming the step and code is
- *   appended to `.claude/logs/hook-errors.log`, and the fail-open answer names
- *   the failure, and the hook-errors failure too when that append fails.
+ * - `CLAUDE_PROJECT_DIR` unset or not absolute: there is nowhere to write;
+ * - a platform without a uid, where every owner-only append would refuse: the
+ *   refusal is named once, with nothing measured and nothing written;
+ * - the append to the hook-error log failed too: both failures are named.
  *
  * The hook-errors block goes through `appendOwnerOnly` as well, so it
  * retightens that log, which the hook-error wrapper also writes, to 0o600,
@@ -28,24 +28,20 @@
  *
  * Every failure it anticipates is a Result, and a measurement that cannot be
  * taken is `undefined`, so it does not throw. A throw is a defect: the
- * entry's catch narrows it through `failureAsError` and answers fail-open
- * with `thrownReason` (`capped-read.ts`). That path writes no hook-errors
- * block, so the reason reaches only the transcript. A thrown value that is
- * not an Error crashes the entry instead (exit 1, non-blocking, logged by
- * the hook-error wrapper).
+ * entry's catch narrows it through `failureAsError` and hands it to
+ * {@link reportThrown}. A thrown value that is not an Error crashes the entry
+ * instead (exit 1, non-blocking, logged by the hook-error wrapper).
  *
  * @packageDocumentation
  */
 
 import { dirname, isAbsolute, posix } from 'node:path';
 
-import {
-  appendOwnerOnly,
-  invokingUid,
-  type OwnerOnlyFailure,
-} from '../../core/owner-only-append.js';
+import { err, ok, type Result } from '@oaknational/result';
+
+import { appendOwnerOnly, invokingUid } from '../../core/owner-only-append.js';
 import type { OwnerOnlyAppendFs } from '../../core/owner-only-append-fs.js';
-import { failOpenAnswer, probeAnswer } from './answers.js';
+import { thrownReason } from './capped-read.js';
 import { buildPreCompactObservation, type PreCompactRawMeasurements } from './observation.js';
 import { readPreCompactPayload, type StdinRead } from './payload.js';
 import type { SiblingEntry } from './siblings.js';
@@ -84,7 +80,7 @@ export interface PreCompactObserveInput extends EntryMeasurements {
 }
 
 /**
- * Observe one compaction: record it, and answer the harness.
+ * Observe one compaction: record it, or log why it could not be recorded.
  *
  * @remarks
  * Only an absolute `transcript_path` is measured; an empty or relative one
@@ -97,35 +93,73 @@ export interface PreCompactObserveInput extends EntryMeasurements {
  *   transcript measurements.
  * @param fs - The file-system surface; pass `nodeOwnerOnlyAppendFs`
  *   (`core/owner-only-append-fs.ts`) outside tests.
- * @returns The stdout line: the probe answer when the observation was
- *   appended, else the fail-open answer with the reason.
+ * @returns `undefined` when the observation, or the failure to record it, was
+ *   logged; else the failure, for stderr.
  */
-export function observePreCompact(input: PreCompactObserveInput, fs: OwnerOnlyAppendFs): string {
+export function observePreCompact(
+  input: PreCompactObserveInput,
+  fs: OwnerOnlyAppendFs,
+): string | undefined {
   const { measureTranscriptBytes, listDirectory, ...measured } = input;
-  const projectDirectory = measured.environment.CLAUDE_PROJECT_DIR;
-  if (projectDirectory === undefined) {
-    return failOpenAnswer('CLAUDE_PROJECT_DIR is unset');
-  }
-  if (!isAbsolute(projectDirectory)) {
-    return failOpenAnswer('CLAUDE_PROJECT_DIR is not an absolute path');
+  const project = readProjectDirectory(measured.environment);
+  if (!project.ok) {
+    return project.error;
   }
   const owner = invokingUid(fs);
   if (!owner.ok) {
-    return failOpenAnswer(describeFailure('observation log', owner.error));
+    return describeFailure('observation log', owner.error);
   }
   const observation = buildPreCompactObservation({
     ...measured,
     ...measureTranscript(measured.stdin, measureTranscriptBytes, listDirectory),
   });
   const appended = appendOwnerOnly(
-    posix.join(projectDirectory, OBSERVATION_LOG),
+    posix.join(project.value, OBSERVATION_LOG),
     `${JSON.stringify(observation)}\n`,
     fs,
   );
   if (appended.ok) {
-    return probeAnswer(observation.marker);
+    return undefined;
   }
-  return failOpenAnswer(reportAppendFailure(projectDirectory, measured.time, appended.error, fs));
+  const unlogged = logFailure(project.value, measured.time, appended.error, fs);
+  return unlogged === undefined
+    ? undefined
+    : `${describeFailure('observation log', appended.error)}; ${unlogged}`;
+}
+
+/**
+ * Log an error the entry caught, by its code or name and never its message,
+ * which can name a path.
+ *
+ * @param thrown - The error, narrowed through `failureAsError`.
+ * @param run - The run's time and environment.
+ * @param fs - The file-system surface, as for {@link observePreCompact}.
+ * @returns `undefined` when the error was logged; else the failure, for stderr.
+ */
+export function reportThrown(
+  thrown: Error,
+  run: Pick<PreCompactObserveInput, 'time' | 'environment'>,
+  fs: OwnerOnlyAppendFs,
+): string | undefined {
+  const code = thrownReason(thrown);
+  const project = readProjectDirectory(run.environment);
+  const unlogged = project.ok
+    ? logFailure(project.value, run.time, { step: 'thrown', code }, fs)
+    : project.error;
+  return unlogged === undefined ? undefined : `observer threw: ${code}; ${unlogged}`;
+}
+
+/** The project directory the logs go under, or why there is none. */
+function readProjectDirectory(
+  environment: PreCompactObserveInput['environment'],
+): Result<string, string> {
+  const projectDirectory = environment.CLAUDE_PROJECT_DIR;
+  if (projectDirectory === undefined) {
+    return err('CLAUDE_PROJECT_DIR is unset');
+  }
+  return isAbsolute(projectDirectory)
+    ? ok(projectDirectory)
+    : err('CLAUDE_PROJECT_DIR is not an absolute path');
 }
 
 /**
@@ -147,29 +181,29 @@ function measureTranscript(
   };
 }
 
+/** A failure as the hook-error log records it: the step that failed, and its code. */
+type LoggedFailure = Readonly<Record<'step' | 'code', string>>;
+
 /**
- * Append the failure's block to the hook-error log, and describe the
- * failure; and the hook-error log's own failure too, when that append fails.
+ * Append a failure's block to the hook-error log.
+ *
+ * @returns `undefined` when it was appended; else that append's own failure.
  */
-function reportAppendFailure(
+function logFailure(
   projectDirectory: string,
   time: string,
-  failure: OwnerOnlyFailure,
+  failure: LoggedFailure,
   fs: OwnerOnlyAppendFs,
-): string {
-  const observationFailure = describeFailure('observation log', failure);
+): string | undefined {
   const logged = appendOwnerOnly(
     posix.join(projectDirectory, HOOK_ERROR_LOG),
     `[${time}] pre-compact-observe fail-open\n  step: ${failure.step}\n  code: ${failure.code}\n\n`,
     fs,
   );
-  if (logged.ok) {
-    return observationFailure;
-  }
-  return `${observationFailure}; ${describeFailure('hook-errors log', logged.error)}`;
+  return logged.ok ? undefined : describeFailure('hook-errors log', logged.error);
 }
 
-/** One failed append, as the answer names it: the log, the step and the code. */
-function describeFailure(log: string, failure: OwnerOnlyFailure): string {
+/** One failed append, as stderr names it: the log, the step and the code. */
+function describeFailure(log: string, failure: LoggedFailure): string {
   return `${log} append failed at ${failure.step}: ${failure.code}`;
 }

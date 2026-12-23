@@ -4,6 +4,17 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — a repository may close its patterns folder
+
+- **The change.** PDR-014 §Routing decision, step 1: a new lesson goes to the skill, role template,
+  check or code that is open when it matters, and to the host's pattern surface only where the host
+  keeps it open. The rules `new-rule-vs-pdr-clause`, `no-warning-toleration`,
+  `per-user-memory-is-a-buffer` and `read-before-asking`, and the directive `continuity-practice`, no longer send new lessons to
+  patterns, because this repository has closed its own folder to new ones.
+- **Why.** The owner, 2026-12-23, approved closing this repository's folder.
+- **What a receiving repo does.** Adopt PDR-014. Decide whether its own pattern surface is open, and
+  adopt the text of the rules and the directive only if it closes it.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — planners start from the planning ontology
 
 - **The change.** `.agent/sub-agents/roles.md`: §Planner names the planning ontology as its craft,
@@ -14,6 +25,26 @@ Practice Core package.
   choice.
 - **What a receiving repo does.** Adopt the roles text with the plan skill and its reference, and
   point its planner definition at the reference.
+
+## [open-curriculum-ecosystem] 2026-12-22 — the two circumstances in which an agent deletes a remote branch
+
+- **The change.** The rules `worktree-hygiene` and `deletions-never-ride-a-push`: an agent deletes a
+  remote branch only when its content is already in the default branch, or when it is explicitly
+  abandoned, which means that somebody with the standing to abandon it has said so in a place that
+  can be cited.
+- **Why.** The owner, 2026-12-22, set the two circumstances. The rule had let an agent delete a
+  branch on its own judgement that it was not wanted.
+- **What a receiving repo does.** Adopt the text of both rules.
+
+## [open-curriculum-ecosystem] 2026-12-22 — machinery calculates, agents judge
+
+- **The change.** `principles.md` §First Question gains the principle. PDR-122 invariant 1 and the
+  rule `agentic-judgment-conserve-by-default` bind in both directions: an agent computes no
+  aggregate, and code stands in for no judgement. PDR-029 keeps the markdown step as the form in
+  which a tripwire fires, and gives what the step calculates to a tool.
+- **Why.** The owner, 2026-12-22: "Agents don't calculate, machinery doesn't make judgements". The
+  texts held the first half and implied the second.
+- **What a receiving repo does.** Adopt the text of all four.
 
 ## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
 

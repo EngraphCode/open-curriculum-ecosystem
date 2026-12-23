@@ -42,22 +42,19 @@ pnpm es:status
 
 ## Step 1: Ingest Data
 
-Ingest the new subject/keystage from the live Oak API:
+Ingestion reads the bulk download files. Read
+[Before you run a command that writes](../README.md#before-you-run-a-command-that-writes) first.
 
 ```bash
 cd apps/oak-search-cli
+pnpm bulk:download
 
-# Single subject/keystage (API mode)
-pnpm es:ingest -- --api --subject science --key-stage ks3
+# Try the new subject on the sandbox, without moving any alias
+SEARCH_INDEX_TARGET=sandbox pnpm exec tsx bin/oaksearch.ts admin stage --bulk-dir ./bulk-downloads --subject-filter science
 
-# Multiple keystages (API mode)
-pnpm es:ingest -- --api --subject science --key-stage ks3 --key-stage ks4
-
-# Dry run to preview (API mode)
-pnpm es:ingest -- --api --subject science --key-stage ks3 --dry-run
+# Ingest every subject, the new one included, and make the result live
+pnpm es:ingest --bulk-dir ./bulk-downloads
 ```
-
-**Duration**: 5-15 minutes depending on content volume.
 
 ---
 
@@ -89,28 +86,28 @@ curl -s -X GET "$ELASTICSEARCH_URL/oak_lessons/_count" \
   -d '{"query":{"exists":{"field":"lesson_content_semantic"}}}' | jq '.count'
 ```
 
-This count should equal the total lesson count. If it's 0, ELSER embeddings were not generated — see [INGESTION-GUIDE.md](./INGESTION-GUIDE.md#troubleshooting).
+Only lessons with a transcript have this field, so the count can be lower than the total lesson count. If it's 0, ELSER embeddings were not generated — see [INGESTION-GUIDE.md](./INGESTION-GUIDE.md#troubleshooting).
 
 ---
 
 ## Step 3: Establish Quality Baseline
 
-Run the hard query baseline tests to measure current performance:
+Run the ground truth benchmarks to measure current performance:
 
 ```bash
 # Ensure you have ground truth queries for this subject
 # If not, create them first in src/lib/search-quality/ground-truth/
 
-pnpm vitest run -c vitest.smoke.config.ts hard-query-baseline
+pnpm benchmark:lessons --subject science --phase secondary
+pnpm benchmark:units --subject science --phase secondary
 ```
 
 Record the baseline metrics:
 
-| Metric          | Value   |
-| --------------- | ------- |
-| Lesson Hard MRR | [value] |
-| Unit Hard MRR   | [value] |
-| Standard MRR    | [value] |
+| Metric     | Value   |
+| ---------- | ------- |
+| Lesson MRR | [value] |
+| Unit MRR   | [value] |
 
 **Important**: If no ground truth queries exist for this subject, create them first. See [GROUND-TRUTH-GUIDE.md](../src/lib/search-quality/ground-truth/GROUND-TRUTH-GUIDE.md) for the complete step-by-step process.
 
@@ -152,6 +149,8 @@ Cross-reference with teacher query language from failure analysis.
 Follow the TDD workflow from [ADR-063](../../../docs/architecture/architectural-decisions/063-sdk-domain-synonyms-source-of-truth.md#synonym-mining-process).
 
 ### RED: Write Failing Test
+
+Write it in a new file:
 
 ```typescript
 // smoke-tests/synonym-coverage.smoke.test.ts
@@ -205,15 +204,16 @@ pnpm vitest run -c vitest.smoke.config.ts synonym-coverage
 Re-run the baseline to measure improvement:
 
 ```bash
-pnpm vitest run -c vitest.smoke.config.ts hard-query-baseline
+pnpm benchmark:lessons --subject science --phase secondary
+pnpm benchmark:units --subject science --phase secondary
 ```
 
 Calculate the delta:
 
-| Metric          | Before  | After   | Delta    |
-| --------------- | ------- | ------- | -------- |
-| Lesson Hard MRR | [value] | [value] | [change] |
-| Unit Hard MRR   | [value] | [value] | [change] |
+| Metric     | Before  | After   | Delta    |
+| ---------- | ------- | ------- | -------- |
+| Lesson MRR | [value] | [value] | [change] |
+| Unit MRR   | [value] | [value] | [change] |
 
 ---
 
@@ -226,10 +226,10 @@ Add an entry to [EXPERIMENT-LOG.md](../../../.agent/evaluations/EXPERIMENT-LOG.m
 
 **Hypothesis**: Adding [N] synonyms will improve hard query MRR
 
-| Metric          | Before  | After   | Delta    |
-| --------------- | ------- | ------- | -------- |
-| Lesson Hard MRR | [value] | [value] | [change] |
-| Unit Hard MRR   | [value] | [value] | [change] |
+| Metric     | Before  | After   | Delta    |
+| ---------- | ------- | ------- | -------- |
+| Lesson MRR | [value] | [value] | [change] |
+| Unit MRR   | [value] | [value] | [change] |
 
 **Decision**: ACCEPTED / REJECTED
 
@@ -280,7 +280,7 @@ If your experiment led to an architectural decision:
 Before considering a subject "fully onboarded":
 
 - [ ] Data ingested successfully
-- [ ] ELSER fields populated (count matches total)
+- [ ] ELSER fields populated (`lesson_content_semantic` count matches the lessons with a transcript)
 - [ ] Baseline MRR documented
 - [ ] Vocabulary gaps identified
 - [ ] Synonyms added (following TDD)
@@ -313,12 +313,12 @@ Re-run ingestion with latest code:
 
 ```bash
 git pull && pnpm build
-pnpm es:ingest -- --api --subject [subject] --key-stage [keystage]
+pnpm -C apps/oak-search-cli es:ingest --bulk-dir ./bulk-downloads
 ```
 
 ### Synonyms Not Working
 
-1. Verify synonyms deployed: `pnpm es:setup`
+1. Deploy the synonyms: `pnpm exec tsx bin/oaksearch.ts admin synonyms`
 2. Check synonym set exists in ES
 3. Clear query caches (restart dev server)
 

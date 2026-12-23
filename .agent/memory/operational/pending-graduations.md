@@ -18,9 +18,9 @@ access_pattern: >-
   consolidation-pass-only — read at consolidations and drain sessions; not
   loaded every session by every agent
 drain_strategy: >-
-  Drain by DECIDING: graduate (write the doctrine into its rule/PDR/ADR/pattern/
-  governance-doc home, then remove the entry) or reject (decided not worth a
-  home, with the reason). The decision-debt count falls only through a recorded
+  Drain by DECIDING: graduate (write the doctrine into its rule/PDR/ADR/skill/
+  role-template/check/code/governance-doc home, then remove the entry) or reject
+  (decided not worth a home, with the reason). The decision-debt count falls only through a recorded
   terminal disposition — never by deleting an undecided item and never by raising
   a limit. Do not split, shard, or hide buffer depth.
 fitness_rationale: >-
@@ -41,9 +41,9 @@ fitness_content_role: drainable-buffer
 
 The canonical register of **learned doctrine awaiting its permanent home** —
 a lesson, pattern, or decision that is *already settled* and simply not yet
-written into the rule / PDR / ADR / pattern file / governance doc where it will
-live and fire. Every live entry is decision-debt (`status: pending/due/overdue`),
-drained by **graduating** it (write it into its home, verify, then remove the
+written into the rule / PDR / ADR / skill / role template / check / code /
+governance doc where it will live and fire. Every live entry is decision-debt
+(`status: pending/due/overdue`), drained by **graduating** it (write it into its home, verify, then remove the
 entry) or **rejecting** it (decided not worth a home, with the reason). The
 target is empty (`fitness_item_count_target: 0`); provenance and adaptation are
 the safety net for a wrong call.
@@ -55,16 +55,17 @@ An entry belongs ONLY if all three hold:
 1. **It is learned doctrine** — a settled lesson, pattern, or decision, validated
    by implementation, by surviving at least one later session uncorrected, or by
    an owner correction. Not a hypothesis, not a proposal, not a question.
-2. **Its home is a doctrine surface** — a rule, PDR, ADR, `patterns/` file, or
-   governance doc. (If the natural home is a *plan* or a *report*, the item is
-   future work or a proposal, not a graduation — see below.)
+2. **Its home is a doctrine surface** — a rule, PDR, ADR, skill, role template,
+   check, code, or governance doc. (If the natural home is a *plan* or a
+   *report*, the item is future work or a proposal, not a graduation — see below.)
 3. **It is not yet written there** — the only outstanding act is authoring it
    into that home.
 
 **Belongs** (worked shapes):
 
 - *"The prove-the-checker-with-a-negative-control lesson is stable across three
-  instances and has no pattern file yet."* → graduates to a `patterns/` file.
+  instances and is in no skill yet."* → graduates to the skill that is open when a checker is
+  written.
 - *"The decision-locus doctrine (product scope is the owner's; engineering is
   collaborative) is settled and uncorrected, but lives only in the napkin."* →
   graduates to a `user-collaboration.md` section.
@@ -89,9 +90,9 @@ An entry belongs ONLY if all three hold:
   section reserves for the owner is asked at the moment it gates the work.
 - **A tooling gap** → the frictions register.
 
-The test: if you cannot name the *exact* rule / PDR / ADR / pattern / doc section
-the entry will be written into, it is probably not a graduation — find its real
-home above. An item only remains live decision-debt when it is genuinely settled
+The test: if you cannot name the *exact* rule / PDR / ADR / skill / role template /
+check / code / doc section the entry will be written into, it is probably not a
+graduation — find its real home above. An item only remains live decision-debt when it is genuinely settled
 doctrine, has a doctrine home, and that home just has not been authored yet. An entry
 leaves this file by its exact title: the five bullets above share the entry shape, so a
 removal by shape takes them too (2026-10-14).
@@ -111,8 +112,9 @@ backtick-wrapped inline `[…]` block (may wrap across lines) with pipe-separate
 `agent-tools/src/practice-fitness/item-count.ts`). Every field name carries a
 colon (`captured: …`, `trigger: …`). The bracket must NOT be fenced — a fenced
 or unwrapped block is silently uncounted (it raises a malformed finding).
-`target` must name a doctrine surface (rule / PDR / ADR / pattern / governance
-doc); if it names a plan or report, the item belongs elsewhere. **After ANY
+`target` must name a doctrine surface (rule / PDR / ADR / skill / role template /
+check / code / governance doc); if it names a plan or report, the item belongs
+elsewhere. **After ANY
 append, run the parser's own readout** (`pnpm practice:fitness:informational`,
 the Live decision-debt line) **and verify the count MOVED** — colon-less
 fields once left four items reading as a clean register (vacuous-green in a
@@ -122,12 +124,11 @@ debt register, 2026-07-08).
 
 - **A self-set binding names its exception**
   `[captured: 2026-12-21 | source: an earlier checkout's local records, placed by the graduation
-  batch of 2026-12-21 | target: pattern file
-  .agent/memory/active/patterns/self-set-binding-names-its-exception.md, category agent, polarity
-  pattern, related PDR-140 | trigger: one recorded application of the shape that held, with the
-  sitting, its date and who ruled it, which meets the patterns barrier's proven-by-implementation
-  criterion; or a second failure record independent of the first | size: one pattern file and its
-  index line | status: pending]`
+  batch of 2026-12-21 | target: the skill
+  .agent/skills/change-custody/pr-lifecycle/, open when a seat limits its own pushes or rounds;
+  related PDR-140 | trigger: one recorded application of the shape that held, with the
+  sitting, its date and who ruled it, which proves the shape by implementation; or
+  a second failure record independent of the first | size: one clause | status: pending]`
   **The shape.** A binding a seat sets on itself ("no further push", "no further round", "I will
   not touch this again"), where the owner has not set the limit, names its own exception at the
   moment it is made, or it is made the owner's. "No further push unless a required check fails"
@@ -142,9 +143,8 @@ debt register, 2026-07-08).
   no-push binding that named no exception did not hold (2026-09-05), and the same finding in a
   consolidation audit of 2026-09-06. The audit may report the event; their independence is not
   established, so the count is one failure (`n = 1`), and no application of the shape is
-  recorded. It is a cure shape, which claims nothing about frequency. Of the patterns barrier it
-  meets broadly applicable, prevents a recurring mistake and stable, and it does not yet meet
-  proven by implementation.
+  recorded. It is a cure shape, which claims nothing about frequency. It is broadly
+  applicable and stable and prevents a recurring mistake; it is not yet proven by implementation.
   **Relationship.**
   [PDR-140](../../practice-core/decision-records/PDR-140-review-response-pricing.md) names the
   exception for one self-set limit, a review-round budget. This is the general form: any limit
@@ -163,8 +163,7 @@ review — promote/kill applies only to not-yet-minted concepts.**
 
 | Concept | Prediction (by review) | Falsifier | Review |
 | --- | --- | --- | --- |
-| A signal is not the fact it stands for (candidate principle; consolidation 2026-09-13, PR #143; n = 1 seat-day — seven instances at one seat on 2026-09-12/13, so an observation by `one-instance-is-an-observation`): before a seat acts on an instrument's verdict, a reviewer's finding, a single instance or a fit to the data at hand, or writes one into a durable record, it states what the signal stands for, why it is present, against what it is compared, and what would show it wrong. Foundations: `.agent/research/cognitive-systems/structured-thinking/` (experimental-design-foundations, statistical-rigour-foundations), cited never restated. The always-loaded forms landed fast-lane with PR #143: the rule, the `verify-dont-trust` instrument clause, the `reason` warrant sentence, the pattern `signal-read-as-fact`. Routed here at PR #143's round one (PDR-130 §§2/4: a directive-tier line importing research frames is constitutional-class) | By review: at least one instance of the class, recorded in the pattern's filings or the review-cost ledger, arises in a signal kind the rule and the clause do not name — evidence the general framing is needed at the directive tier; then promote the line into `principles.md` Two instances logged 2026-10-14 (one seat): a context meter reading carried across an automatic compaction and acted on as current; a judge's default verdict returned on absent input. Both are kinds the fast-lane forms already name (an instrument's reading, a verdict with no evidence); no new kind yet. | Every instance recorded by review is one the named fast-lane forms already cover, or none is recorded — the line is redundant with its fast-lane forms; kill the entry with this reasoning | 2026-12-15 (first consolidation on/after) |
-| Clocked obligations starve unclocked jobs (retrospective 2026-09-20, proposal 3): when a standing rule with a deadline (a DUE branch fold) will consume the budget of the owner's stated job, the seat puts that one collision to the owner at its first occurrence, as a question about which gives way, and does not resolve it by obeying whichever obligation is due. Provenance: `.agent/reports/agentic-engineering/why-the-register-stayed-at-twelve-for-three-days-2026-09-20.md` §The causal stack (four folds in sixty-six hours, zero register entries moved; the owner's one sentence removed the collision and the register emptied in forty minutes of directive work). The operational forms landed fast-lane in `consolidate-until-done` step 7 (price the pass, reserve the last step; 2026-09-20) and `user-collaboration.md` (report the job's measure first; 2026-09-19). Routed here because a line ranking an owner's job above standing rules is constitutional-class (PDR-130 §§2/4) | By review: the next dedicated consolidation that meets a DUE fold surfaces the collision in its first context and moves its measure in that context Evidence logged 2026-10-14: the third dedicated consolidation met a DUE fold (the coordination branch at day four); the owner ranked the job above the fold in his seating word, the seats recorded the fold as late by his ranking, and the register moved from thirty-five to zero. The prediction held in its first instance; the concept's directive line is proposed to the owner with this stage's report. | It surfaces the collision and the measure still does not move; or no such collision occurs by review and the row is killed as untested | 2026-12-20 (first consolidation on/after) |
+| No row is under review. | — | — | — |
 
 **Decided at review, 2026-11-19** (the dedicated consolidation of that date; PDR-130 keeps a decision with its reasoning).
 
@@ -179,3 +178,27 @@ review — promote/kill applies only to not-yet-minted concepts.**
   record (PDR-094). Its falsifier is a reversal-grade retention correction despite the written
   line. The curating seat read the napkin of 2026-09-29 to 2026-11-19 whole and found none after
   the refinement logged on 2026-10-14; that is one seat's reading of one surface.
+
+**Decided at review, 2026-12-23** (the dedicated consolidation of that date).
+
+- *A signal is not the fact it stands for* (review 2026-12-15): promoted, as one line of
+  `principles.md` §First Question. The prediction held: the pattern `signal-read-as-fact` files
+  instances from six seats' letters of 2026-09-21 to 25 in kinds of signal that the rule
+  `one-instance-is-an-observation` and the instrument clause of `verify-dont-trust` do not name,
+  among them a name read as its content, a relayed count and a heartbeat read as presence. The
+  falsifier, that every instance is one those forms already cover, did not fire. The two instances
+  logged on 2026-10-14 were of kinds already named, and count neither way. Prediction for the
+  line: a seat about to act on a signal of a kind no rule names reads the fact first; falsifier:
+  two instances filed against the pattern, after this date, by seats that had read the line.
+- *Clocked obligations starve unclocked jobs* (review 2026-12-20): promoted as carried, with no
+  directive line. The operating form is step 7 of the graduate skill's `until-done.md`: where a
+  standing rule with a deadline would spend the headroom reserved for the pass's directive edits,
+  the collision is put to the owner once, at its first occurrence. The prediction held in its one
+  logged instance (2026-10-14), with a limit: the owner had already ranked the job above the fold
+  when he seated the pass, so the seat's own surfacing of the collision was not tested. The pass
+  of 2026-11-28 also met a late fold, and there too the owner had ranked the job first. A
+  directive line is not added, because the only clock the concept was seen with is gone: since the
+  owner's word of 2026-12-01 the fold's trigger sets no deadline. That leaves a gap, stated here:
+  `until-done.md` covers only a dedicated pass, and `principles.md` §Owner Direction Beats Plan
+  names the plan, not a standing rule. If a rule with a deadline takes a job's budget again, that
+  is a new instance, and the reason to write the line.

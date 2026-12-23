@@ -11,14 +11,11 @@ Purges persisted zero-hit search events from Elasticsearch.
 **Usage**:
 
 ```bash
-# Dry run (default)
-pnpm zero-hit:purge
+# Delete events older than 30 days
+pnpm zero-hit:purge --older-than-days 30 --force
 
-# Force delete events older than 30 days
-tsx operations/observability/delete-zero-hit-events.ts --older-than-days 30 --force
-
-# Specify target environment
-tsx operations/observability/delete-zero-hit-events.ts --target production --older-than-days 30 --force
+# Name the index target
+pnpm zero-hit:purge --target sandbox --older-than-days 30 --force
 ```
 
 **Purpose**: Manage storage costs by removing old zero-hit analytics data.
@@ -32,15 +29,14 @@ tsx operations/observability/delete-zero-hit-events.ts --target production --old
 
 **Safety features**:
 
-- Dry run by default (requires explicit `--force`)
-- Confirmation message before deletion
+- Without `--force` it deletes nothing and exits with an error; there is no dry run
 - Structured logging of all operations
 
 **CLI Flags**:
 
-- `--target <env>` - Target environment (sandbox|development|production)
+- `--target <env>` - Index target, `sandbox` or `primary` (default: `SEARCH_INDEX_TARGET`, itself `primary` by default); any other value is ignored
 - `--older-than-days <n>` - Delete events older than N days
-- `--force` - Actually perform deletion (dry run without this)
+- `--force` - Actually perform deletion (required)
 
 ## Adding New Observability Tools
 
