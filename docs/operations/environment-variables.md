@@ -178,7 +178,7 @@ The search app requires its own `.env.local` file with additional variables for 
 | `SEARCH_INDEX_TARGET`           | Index namespace                                                                                                           | `primary`                |
 | `ZERO_HIT_WEBHOOK_URL`          | Webhook for zero-hit telemetry                                                                                            | `none` (disabled)        |
 | `ZERO_HIT_PERSISTENCE_ENABLED`  | Persist zero-hit events to Elasticsearch                                                                                  | `false`                  |
-| `ZERO_HIT_INDEX_RETENTION_DAYS` | Days to keep zero-hit events (7-365)                                                                                      | `30`                     |
+| `ZERO_HIT_INDEX_RETENTION_DAYS` | Default age in days for the manual zero-hit purge (7-365)                                                                 | `30`                     |
 | `SDK_CACHE_ENABLED`             | Cache unit summaries, lesson summaries and transcripts fetched from the API in Redis; bulk ingestion fetches none of them | `false`                  |
 | `SDK_CACHE_REDIS_URL`           | Redis connection URL                                                                                                      | `redis://localhost:6379` |
 | `SDK_CACHE_TTL_DAYS`            | Days until a cached response expires (1-60)                                                                               | `14`                     |

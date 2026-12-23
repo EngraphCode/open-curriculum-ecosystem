@@ -10,11 +10,12 @@ Accepted
 
 ## Context
 
-Sequence search is temporarily lexical-only. The generated schema and mapping
-still carry `sequence_semantic`, but the current sequence document builder does
-not populate it and SDK retrieval therefore stays on the lexical path.
+When this decision was made, sequence search was lexical-only: the generated
+schema and mapping carried `sequence_semantic`, but the sequence document builder
+did not populate it. The builder now populates the field and fails if it is
+empty, and SDK retrieval combines BM25 with a semantic query on it.
 
-Before the implementation executes, the repository needs one permanent
+Before that implementation, the repository needed one permanent
 architectural source of truth for:
 
 1. whether `sequence_semantic` stays or is removed,
@@ -97,8 +98,8 @@ The locked retrieval shape is:
 
 - Sequence indexing must be refactored to consume ordered unit data and shared
   unit summaries coherently.
-- Until the implementation lands, documentation must describe both the current
-  lexical-only interim state and the locked target state.
+- Until the implementation landed, documentation had to describe both the
+  lexical-only state of the time and the locked target state.
 
 ### Neutral
 
@@ -111,3 +112,10 @@ The locked retrieval shape is:
 - ADR-097: Context Enrichment Architecture for Curriculum Search
 - ADR-110: Thread Search Architecture
 - ADR-134: Search SDK Capability Surface Boundary
+
+## Amendment Log
+
+- **2026-12-23 — Context and Consequences brought up to date.** The Context now
+  says that the field is populated and searched. The Context and the second
+  negative consequence date the lexical-only state to the time of the decision.
+  The decision is unchanged.

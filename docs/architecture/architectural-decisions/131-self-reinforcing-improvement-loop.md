@@ -59,7 +59,7 @@ The consolidation workflow is where the intra-repo loop, the inter-repo loop, an
 regulation system all converge in a single workflow. It drives
 graduation (ephemeral to permanent), processes the practice box
 (inter-repo integration via ADR-124), checks fitness ceilings across
-all governed documents, and extracts code patterns — four distinct
+all governed documents, and places reusable lessons — four distinct
 convergence roles in one command.
 
 Without consolidation, the loop stalls at refinement: distilled

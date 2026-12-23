@@ -31,14 +31,12 @@ narrow.
 - Claude Code `PreCompact` observer — a never-blocking OBSERVER, not a guard,
   activated in `.claude/settings.json` (it has no key in `policy.json`): it
   records what the harness sends at a compaction to a git-ignored log under
-  `.claude/logs/`, and is the first hook run directly from TypeScript source
-  (`node <source>.ts`, through the `log-hook-errors.sh` wrapper). What it
-  guarantees, and why its build dependency remains, is stated once in the
-  TSDoc of `agent-tools/src/bin/claude-pre-compact-observe-hook.ts`; the
+  `.claude/logs/` and prints nothing on standard output. It is written in
+  TypeScript and run from the built `dist`, through the `log-hook-errors.sh`
+  wrapper. What it guarantees is stated once in the TSDoc of `agent-tools/src/bin/claude-pre-compact-observe-hook.ts`; the
   contract it has observed is recorded in
   `.agent/memory/executive/cross-platform-agent-surface-matrix.md` §Hook
-  Support. Retire it when a `PreCompact` gate replaces it: its
-  `systemMessage` shows on every compaction it answers
+  Support. Retire it when a `PreCompact` gate replaces it
 - `preCommit` — documented policy only; quality-gate reminders already
   live in the workflow and review surfaces
 
@@ -47,10 +45,10 @@ narrow.
 (the `postinstall` bootstrap does it), and only then wire `hooks` into
 `.claude/settings.json`. The guard fails closed and reloads the moment the
 settings file changes, so in the other order every Bash, Edit and Write
-call is refused until the policy file exists. New hooks run from
-TypeScript source with no shim (`source-is-typescript-esm-only`; the
-`PreCompact` observer above is the worked instance; the owner's word of
-2026-09-16: a shim is a last resort), and the surviving hand-authored
+call is refused until the policy file exists. New hooks are written in
+TypeScript, with no hand-authored shim (`source-is-typescript-esm-only`; the
+`PreCompact` observer above, run from the built `dist`, is the worked instance;
+the owner's word of 2026-09-16: a shim is a last resort), and the surviving hand-authored
 `.mjs` shims are deletion candidates, not templates.
 
 The Codex identity hook does **not** activate the canonical `sessionStart`
@@ -437,7 +435,7 @@ The `PreCompact` entry in `.claude/settings.json` registers an observer, not a
 guard. It is one of layer 2's registrations without a policy key: it has no key
 in `policy.json`, activates no canonical policy, and observes and never
 decides. It records the harness's compaction contract (what Claude Code sends a
-`PreCompact` hook, and what it does with the answer), so that a later
+`PreCompact` hook), so that a later
 `PreCompact` gate is built on observed facts rather than on the documentation.
 
 - **Runtime.** The built entry
@@ -446,19 +444,22 @@ decides. It records the harness's compaction contract (what Claude Code sends a
   appends one JSON line per compaction to
   `.claude/logs/pre-compact-observe/observations.jsonl`. The line carries the
   raw payload, so the log is owner-only: the observer creates its directory
-  at 0o700 and holds the file at 0o600, retightening it on every append. It
-  answers `{"continue":true,"systemMessage":"[pre-compact-observe] <marker>"}`,
-  and the marker pairs the answer in the transcript with its log line.
-- **It never blocks.** Every path it controls answers `continue: true` and
-  exits 0; it never exits 2, the one code on which the harness blocks a
-  compaction. A failure to record answers
-  `[pre-compact-observe] observation failed: <reason>`, and a failed append
-  also writes a payload-free block to `.claude/logs/hook-errors.log`
-  (ADR-167 §Limitations 6). A thrown Error is answered fail-open with its
-  reason. Throws are narrowed through `failureAsError` (owner ruling,
+  at 0o700 and holds the file at 0o600, retightening it on every append.
+- **It prints nothing on standard output.** Claude Code takes what a
+  `PreCompact` hook prints there, on exit 0, as instructions for the
+  compaction summary
+  (<https://code.claude.com/docs/en/hooks#precompact-output>, read
+  2026-12-23), and an observer adds nothing to them.
+- **It never blocks.** It exits 0 or 1 and never 2, the one code on which the
+  harness blocks a compaction. A failed append or a
+  thrown Error writes a payload-free block, with the failed step and its code,
+  to `.claude/logs/hook-errors.log` (ADR-167 §Limitations 6), and exits 0. A
+  failure the observer cannot log there (no absolute `CLAUDE_PROJECT_DIR`, a
+  platform with no uid, or a failed append to that log) goes to standard error
+  in one line with exit 1, so the wrapper makes its own plain append and passes
+  the line on. Throws are narrowed through `failureAsError` (owner ruling,
   2026-07-20). A non-Error narrowed at an inner boundary (the stdin read, the
-  append's file-system edge) reaches the entry as a TypeError and is answered
-  fail-open. One that reaches the entry's catch un-narrowed crashes the hook
+  append's file-system edge) reaches the entry as a TypeError and is logged. One that reaches the entry's catch un-narrowed crashes the hook
   with exit 1, which the wrapper logs. No path exits 2.
 - **Missing `dist`.** When the entry is not built, `node` exits 1, the
   `log-hook-errors.sh` wrapper logs it, and the compaction continues.
@@ -471,8 +472,7 @@ decides. It records the harness's compaction contract (what Claude Code sends a
   throwaway project whose name holds a space, under plain Node. The parse of
   the payload is feature behaviour, proven in
   `agent-tools/src/claude/pre-compact-observe/payload.unit.test.ts`.
-- **Retirement.** Its `systemMessage` shows on every compaction it answers,
-  so it retires when a `PreCompact` gate replaces it.
+- **Retirement.** It retires when a `PreCompact` gate replaces it.
 
 ## Platform Support
 

@@ -34,6 +34,7 @@ const threads = await retrieval.searchThreads({
 // threads.ok → { scope: 'threads', results: ThreadResult[], total, took, timedOut }
 
 // Admin operations
+// setup() replaces the synonym set that both targets share, so it changes live search
 await admin.setup();
 const status = await admin.verifyConnection();
 ```
@@ -53,11 +54,11 @@ part of the public `/read` surface and may be reused by admin consumers via publ
 
 The SDK service families are exposed via those capability surfaces:
 
-| Service                  | Purpose                                                                                                                                                                                                                                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **RetrievalService**     | Hybrid BM25 + ELSER search (lessons, units, threads) plus current lexical-only sequence retrieval, suggestions, and facets. Lessons/units use 4-way RRF; threads use 2-way RRF; sequences stay lexical-only until `sequence_semantic` is populated ([ADR-110](../../../docs/architecture/architectural-decisions/110-thread-search-architecture.md)) |
-| **AdminService**         | ES setup, connection, synonyms, index metadata                                                                                                                                                                                                                                                                                                       |
-| **ObservabilityService** | Zero-hit event recording, ES persistence, telemetry queries                                                                                                                                                                                                                                                                                          |
+| Service                  | Purpose                                                                                                                                                                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **RetrievalService**     | Hybrid BM25 + ELSER search (lessons, units, threads, sequences), plus suggestions and facets. Lessons/units use 4-way RRF; threads and sequences use 2-way RRF ([ADR-110](../../../docs/architecture/architectural-decisions/110-thread-search-architecture.md)) |
+| **AdminService**         | ES setup, connection, synonyms, index metadata                                                                                                                                                                                                                   |
+| **ObservabilityService** | Zero-hit event recording, ES persistence, telemetry queries                                                                                                                                                                                                      |
 
 ### Blue/Green Index Lifecycle (ADR-130)
 
@@ -79,13 +80,14 @@ const lifecycle = createIndexLifecycleService(deps);
 // Full blue/green cycle: create versioned indexes → ingest → verify → swap aliases → clean up
 const result = await lifecycle.versionedIngest({ bulkDir: '/path/to/bulk', verbose: true });
 
-// Or stage and promote separately — inspect before going live
+// Or stage and promote separately — inspect before going live.
+// promote() then keeps the promoted version, the one it replaced and the two newest, and deletes the rest
 const staged = await lifecycle.stage({ bulkDir: '/path/to/bulk', verbose: true });
 if (staged.ok) {
   const promoted = await lifecycle.promote(staged.value.version);
 }
 
-// Roll back to previous version
+// Switch back to the previous version; a second call switches forward again
 const rollback = await lifecycle.rollback();
 
 // Check alias health
@@ -95,7 +97,7 @@ const validation = await lifecycle.validateAliases();
 Key properties:
 
 - **Atomic swap**: All six curriculum aliases swapped in a single `POST /_aliases` request
-- **Single-level rollback**: `previous_version` metadata enables instant revert
+- **Single-level rollback**: `previous_version` metadata enables instant revert of the indexes; the synonym set is not restored
 - **Admin-layer only**: Retrieval consumers are unaffected — they query alias names as before
 - **DI-based**: `buildLifecycleDeps` wires SDK functions into an `IndexLifecycleDeps` interface for testability
 

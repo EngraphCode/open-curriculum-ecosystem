@@ -83,7 +83,7 @@ surface** for substance with cross-platform value. The sweep
 produces either:
 
 - **A positive finding** — substance mirrored to `field-notes.md` /
-  `distilled.md` / pattern / PDR with a named in-repo
+  `distilled.md` / skill / PDR with a named in-repo
   destination. The per-entry memory file may be marked
   "Graduated to <path>" as an audit trail; its `MEMORY.md` index
   line is retired (§Per-User Memory Lifecycle step 3).
@@ -119,7 +119,7 @@ and the cross-platform sweep produces value rather than noise.
 
 When per-user memory entries are graduated to in-repo homes:
 
-1. Land the graduation (new rule / pattern / PDR / SKILL
+1. Land the graduation (new rule / check / PDR / SKILL
    amendment).
 2. Update the per-user memory file's body with a "Graduated to
    <repo-path>" marker; keep the original substance as audit

@@ -40,7 +40,7 @@ durable"):
    not at a later consolidation. A running fold or gate holds the working
    tree (`lint-after-edit`): a decision that arrives while a gate runs is
    written into its permanent home the moment the gate ends, as a new file or
-   an edit, linted, and committed after the successor cut; the stream carries
+   an edit, linted, and committed on the branch of the work; the stream carries
    the pointer and is never the home (the
    owner, 2026-10-08: "comms events are not considered durable, they are
    ephemeral, that is why we created editorial decision records for this

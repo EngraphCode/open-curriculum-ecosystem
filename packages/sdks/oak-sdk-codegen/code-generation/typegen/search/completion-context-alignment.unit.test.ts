@@ -9,7 +9,7 @@
  */
 import { describe, expect, it, expectTypeOf } from 'vitest';
 
-import type { EsFieldMapping } from './es-field-config.js';
+import type { EsNonSemanticFieldMapping } from './es-field-types.js';
 import {
   ALL_COMPLETION_CONTEXTS,
   LESSONS_COMPLETION_CONTEXTS,
@@ -30,14 +30,10 @@ import { generateCompletionContextsSchema } from './zod-schema-generator.js';
 /**
  * Extracts context names from ES completion field override.
  */
-function extractEsCompletionContexts(
-  overrides: Readonly<Record<string, EsFieldMapping>>,
-): string[] {
-  const titleSuggest = overrides.title_suggest;
-  if (!titleSuggest?.contexts) {
-    return [];
-  }
-  return titleSuggest.contexts.map((context) => context.name);
+function extractEsCompletionContexts(overrides: {
+  readonly title_suggest: EsNonSemanticFieldMapping;
+}): string[] {
+  return overrides.title_suggest.contexts?.map((context) => context.name) ?? [];
 }
 
 /**

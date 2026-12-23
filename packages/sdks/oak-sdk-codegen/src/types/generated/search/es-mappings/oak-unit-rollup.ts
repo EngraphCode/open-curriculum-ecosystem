@@ -127,9 +127,11 @@ export const OAK_UNIT_ROLLUP_MAPPING = {
       },
       unit_content_semantic: {
         type: 'semantic_text',
+        inference_id: '.elser-2-elastic',
       },
       unit_structure_semantic: {
         type: 'semantic_text',
+        inference_id: '.elser-2-elastic',
       },
       unit_url: {
         type: 'keyword',

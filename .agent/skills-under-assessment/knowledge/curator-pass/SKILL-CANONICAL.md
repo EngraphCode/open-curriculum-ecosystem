@@ -83,7 +83,7 @@ register:
 1. Is the substance stable (no longer mutating session-by-session)?
 2. Has the trigger condition fired (second-instance evidence,
    owner-direction)?
-3. Is the home identified (PDR / ADR / rule / pattern / directive
+3. Is the home identified (PDR / ADR / rule / check / directive
    / skill / canon surface)?
 
 If all three: route. If not all three: leave in place; the

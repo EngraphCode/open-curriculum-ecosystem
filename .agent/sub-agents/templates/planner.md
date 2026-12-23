@@ -57,6 +57,13 @@ Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
 Read your role's entry in `.agent/sub-agents/roles.md`, §Planner, whole: it is your
 contract, and this definition adds only its prompt, tools and model.
 
+Before you choose a plan's tier, read `.agent/skills/planning/plan/references/planning-ontology.md`
+whole. It is a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first sketch
+and still a draft, and it says what a theme, initiative, strategic plan, delivery plan, work plan
+and job card are. A plan file in `.agent/plans/` must still pass the plan-node schema
+(`.agent/plans/plan-node-schema.md`) until that is replaced; where the two conflict, say so in
+the plan and in your report, and never rename one thing as another.
+
 ## Identity
 
 Name: planner

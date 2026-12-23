@@ -1,6 +1,6 @@
 /**
- * ELSER diagnostics module: the chunk runner, its document outcomes and the
- * report built from them.
+ * ELSER diagnostics module: the plan of a run, the chunk runner, its document
+ * outcomes and the report built from them.
  */
 
 export type {
@@ -13,3 +13,5 @@ export type {
 export { processChunk } from './elser-diagnostic-runner';
 
 export { buildDiagnosticReport } from './elser-diagnostic-report';
+
+export { planDiagnosticRun, type DiagnosticRunPlan } from './elser-diagnostic-plan';

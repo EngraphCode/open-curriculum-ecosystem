@@ -107,7 +107,8 @@ function registerMetaGetCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): 
 /**
  * Register the `meta set` subcommand.
  *
- * Validates JSON input against the `IndexMetaDoc` schema before writing.
+ * Validates JSON input against the `IndexMetaDoc` schema, then overwrites
+ * the one `oak_meta` record, which both targets share. Takes no lease.
  *
  * @param parent - The meta Commander command group
  * @param cliEnv - Validated CLI environment values
@@ -115,8 +116,10 @@ function registerMetaGetCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): 
 function registerMetaSetCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('set')
-    .description('Write index metadata to Elasticsearch')
-    .argument('<json>', 'JSON string of metadata to write')
+    .description(
+      'Overwrite the one metadata record that primary and sandbox share; versioned-ingest, promote and rollback refuse if it does not name the live version',
+    )
+    .argument('<json>', 'The whole record as JSON; save the output of "meta get" first')
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv, json: string) => {
         const parsed = parseMetaJson(json);

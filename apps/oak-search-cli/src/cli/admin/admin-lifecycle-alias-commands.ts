@@ -44,7 +44,10 @@ function parseVersionOption(rawOpts: unknown): string {
  * Register the `admin promote` subcommand.
  *
  * Promotes a previously staged version by swapping aliases,
- * writing metadata, and cleaning up old index generations.
+ * writing metadata, and cleaning up old index generations. The
+ * clean-up keeps the promoted version, the one it replaced and the two
+ * newest, and deletes the rest. Refuses text that is not one exact version
+ * and the version that is already live.
  *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
@@ -52,8 +55,13 @@ function parseVersionOption(rawOpts: unknown): string {
 export function registerPromoteCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('promote')
-    .description('Promote a staged version by swapping aliases to it')
-    .requiredOption('--target-version <version>', 'Version string to promote (from stage output)')
+    .description(
+      'Switch the target to a staged version, then delete older versions; on primary, the default, this changes live search. Run "pnpm install" and "pnpm build" at the repository root first. Not for the sandbox: it overwrites the metadata record that primary uses',
+    )
+    .requiredOption(
+      '--target-version <version>',
+      'Version to promote: one exact, full version (vYYYY-MM-DD-HHmmss), from the stage output; the version already live is refused',
+    )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv, rawOpts: unknown) => {
         const version = parseVersionOption(rawOpts);
@@ -93,7 +101,9 @@ export function registerPromoteCmd(parent: Command, cliEnvLoader: SearchCliEnvLo
 /**
  * Register the `admin rollback` subcommand.
  *
- * Rolls back to the previous index version recorded in metadata.
+ * Rolls back to the previous index version recorded in metadata, and
+ * swaps the two versions in the record, so a second run switches forward
+ * again. The synonym set is not restored.
  *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
@@ -101,7 +111,9 @@ export function registerPromoteCmd(parent: Command, cliEnvLoader: SearchCliEnvLo
 export function registerRollbackCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('rollback')
-    .description('Roll back to the previous index version')
+    .description(
+      'Switch the target back to the previous version; on primary, the default, this changes live search. A second run switches forward again. Synonyms are not restored. Not for the sandbox: it overwrites the metadata record that primary uses',
+    )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv) => {
         const esClient = createEsClient(cliEnv);

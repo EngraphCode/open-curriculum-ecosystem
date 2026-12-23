@@ -6,16 +6,16 @@ Use this guide when populating Elasticsearch Serverless with Oak Curriculum data
 
 ## Data sources
 
-- All content flows through `@oaknational/curriculum-sdk`; never perform raw HTTP requests.
-- SDK adapters must expose lesson-planning data, canonical URLs, sequences, provenance fields, and suggestion inputs. Run `pnpm sdk-codegen` when SDK schema changes, then rerun `pnpm make` to regenerate search validators and fixtures.
+- Lessons, units, threads and sequences come from the bulk download files. The Oak API, called through the CLI's SDK adapters, adds unit categories and, for subjects with KS4 tiers, KS4 context. Never perform raw HTTP requests. See [ADR-093](../../../docs/architecture/architectural-decisions/093-bulk-first-ingestion-strategy.md).
+- SDK adapters must expose lesson-planning data, canonical URLs, sequences, provenance fields, and suggestion inputs. When the SDK schema changes, run `pnpm sdk-codegen` to regenerate the types, mappings and validators, then `pnpm build`.
 
 ## Canonical URLs
 
-Include canonical URLs in every document to aid traceability and deterministic fixtures:
+Canonical URLs aid traceability and deterministic fixtures:
 
 - Lesson: `https://www.thenational.academy/teachers/lessons/{lesson_slug}`
-- Unit: `https://www.thenational.academy/teachers/programmes/{subjectSlug}-{phaseSlug}/units/{unit_slug}`
-- Sequence: `https://www.thenational.academy/teachers/programmes/{sequence_slug}/units`
+- Unit: `https://www.thenational.academy/teachers/curriculum/{sequence_slug}/units/{unit_slug}`
+- Sequence: `https://www.thenational.academy/teachers/curriculum/{sequence_slug}/units`
 - Subject programmes: `https://www.thenational.academy/teachers/key-stages/{ks}/subjects/{subject_slug}/programmes`
 
 ## Index Schema Management
@@ -45,38 +45,40 @@ import { OAK_LESSONS_MAPPING } from '@oaknational/curriculum-sdk/elasticsearch.j
 ### Lessons (`oak_lessons`)
 
 - Identifiers: `lesson_id`, `lesson_slug`, `unit_ids`, `unit_titles`.
-- Metadata: `subject_slug`, `key_stage`, `year_groups`, `lesson_keywords`, `key_learning_points`, `misconceptions_and_common_mistakes`, `teacher_tips`, `content_guidance`.
+- Metadata: `subject_slug`, `key_stage`, `years`, `lesson_keywords`, `key_learning_points`, `misconceptions_and_common_mistakes`, `teacher_tips`, `content_guidance`.
 - Transcript: `lesson_content` with `term_vector: with_positions_offsets` for highlights.
 - Semantic: `lesson_content_semantic` (`semantic_text`), the transcript, set only when the lesson has one; and `lesson_structure_semantic` (`semantic_text`), the lesson summary text.
-- URLs & provenance: canonical URL, unit canonical URLs, curriculum version, published flags.
-- Suggestions: `title_suggest` completion field with contexts `{ subject, key_stage }` and optional `sequence_id`.
+- URLs: `lesson_url`, `unit_urls`.
+- Suggestions: `title_suggest` completion field with contexts `{ subject, key_stage }`.
 
 ### Unit rollup (`oak_unit_rollup`)
 
 - Identifiers: `unit_id`, `unit_slug`, `subject_slug`, `key_stage`, `years`.
-- Lessons: `lesson_ids`, `lesson_count` (integer), snippet metadata.
-- Snippets: `unit_content` (~300 characters per lesson, sentence aware) prioritising lesson-planning data before transcript fallback.
+- Lessons: `lesson_ids`, `lesson_count` (integer).
+- Text: `unit_content`, the transcripts of the unit's lessons, then its prior knowledge requirements and national curriculum content. See [ROLLUP.md](./ROLLUP.md).
 - Semantic: `unit_content_semantic` (`semantic_text`), the rollup text; and `unit_structure_semantic` (`semantic_text`), the unit summary text.
-- Facets: `unit_topics`, `phase_slug`, `programme_slug`.
+- Facets: `phase_slug`, `thread_slugs`.
 - URLs: `unit_url`, `subject_programmes_url`.
-- Suggestions: `title_suggest` with contexts and optional `sequence_id`.
+- In the mapping but not set by the bulk build: `unit_topics`, `title_suggest`. Unit suggestions come from `oak_units`.
 
 ### Units (`oak_units`)
 
-- Mirrors unit identifiers and facets without the heavy rollup text; used for aggregations and analytics.
+- Mirrors unit identifiers and facets without the heavy rollup text; used for suggestions, aggregations and analytics.
+- Topics: `unit_topics`, from the unit categories.
+- Suggestions: `title_suggest` with contexts `{ subject, key_stage, sequence }`; the `sequence` context holds the unit's thread slugs.
 
 ### Sequences (`oak_sequences`)
 
-- Core fields: `sequence_id`, `sequence_slug`, `sequence_title`, `category_titles`, `phase_slug`, `key_stages`, `years`, canonical URL, unit slugs.
-- Semantic: `sequence_semantic` (`semantic_text`) remains in the schema/mapping and is the locked end-state for the sequence document contract, but the current builder path does not yet populate it, so sequence retrieval is lexical-only today. The locked producer design is deterministic: rework sequence indexing so `sequence_semantic` is built from ordered concrete unit content and shared unit-summary data, then fail fast on zero units, missing required summaries, or empty normalised output. [ADR-139](../../../docs/architecture/architectural-decisions/139-sequence-semantic-contract-and-ownership.md) is the permanent contract; the queued follow-up plan carries execution detail until the implementation lands.
-- Suggestions: completion payloads for sequence discovery.
+- Core fields: `sequence_id`, `sequence_slug`, `sequence_title`, `category_titles`, `phase_slug`, `key_stages`, `years`, `sequence_url`, `unit_slugs`.
+- Semantic: `sequence_semantic` (`semantic_text`), built deterministically from a context line and the summary of each unit in order. The build fails if a sequence has no units or if a summary is empty. Sequence retrieval combines BM25 with a semantic query on this field. [ADR-139](../../../docs/architecture/architectural-decisions/139-sequence-semantic-contract-and-ownership.md) is the permanent contract.
+- Suggestions: `title_suggest` with contexts `{ subject, phase }`.
 
 ## Resilient bulk indexing
 
-- **Batch size**: 250-300 documents per bulk call; adjust if ES returns 413/429 responses.
-- **Retry strategy**: exponential backoff (e.g., 1s, 2s, 4s, 8s) with jitter; abort after configurable max attempts and log failure.
-- **Idempotence**: carry progress markers (key stage + subject + offset) so reruns continue from the last successful chunk.
-- **Logging**: emit structured logs per batch with doc counts, duration, and error summaries; correlate with zero-hit thresholds in dashboards.
+- **Batch size**: chunks are cut by size, up to 8 MB each, with an 8-second pause between chunks so that the ELSER queue can drain.
+- **Retry strategy**: exponential backoff with jitter, in two tiers. A chunk whose request fails is sent again. After all chunks, documents that failed with a transient error are sent again, up to 4 times. If any document is still missing, the ingest fails. See [ADR-096](../../../docs/architecture/architectural-decisions/096-es-bulk-retry-strategy.md).
+- **Reruns**: there is no resume. Each `versioned-ingest` or `stage` run builds a new version from the start.
+- **Logging**: one structured log entry per chunk, with documents uploaded, percentage complete and failures.
 - **Alias strategy**: index to versioned write indices (`oak_lessons_v2026-03-07-143022`) using the blue/green lifecycle service. Use `oaksearch admin versioned-ingest` to orchestrate the full cycle (create, ingest, verify, swap, clean up). See [ADR-130](../../../docs/architecture/architectural-decisions/130-blue-green-index-swapping.md).
 
 ### Operational CLI: `validate-aliases` vs `admin count`
@@ -93,7 +95,7 @@ These commands answer different questions. Do not treat green alias health as pr
 
 ```bash
 pnpm tsx apps/oak-search-cli/operations/ingestion/field-readback-audit.ts \
-  --ledger .agent/plans/semantic-search/archive/completed/field-gap-ledger.json \
+  --ledger .agent/plans-old-archive/semantic-search/archive/completed/field-gap-ledger.json \
   --target-version <version> \
   --attempts 6 --interval-ms 5000 \
   --emit-json
@@ -101,58 +103,23 @@ pnpm tsx apps/oak-search-cli/operations/ingestion/field-readback-audit.ts \
 
 The audit resolves each ledger field against the concrete staged indexes, reports `existsCount` / `missingCount` per field, and exits non-zero if any `must_be_populated` field has zero documents or any mapping is missing. The `--emit-json` flag writes the full `ReadbackAuditResult` to stdout for evidence capture.
 
-Example helper (simplified):
+The upload code is in `src/lib/indexing/bulk-chunk-uploader.ts`, and the chunk limits are in `src/lib/indexing/bulk-chunk-utils.ts`.
 
-```ts
-const BATCH_SIZE = 250;
+## Rollup text
 
-async function indexDocuments({
-  client,
-  index,
-  docs,
-}: {
-  client: Client;
-  index: string;
-  docs: Document[];
-}) {
-  for (const chunk of chunkArray(docs, BATCH_SIZE)) {
-    await retry(async () => {
-      const body = chunk.flatMap((doc) => [{ index: { _index: index, _id: doc.id } }, doc.body]);
-      const res = await client.bulk({ refresh: false, body });
-      if (res.errors) {
-        const failures = res.items.filter(
-          (item): item is { index: { error: unknown } } =>
-            'index' in item && item.index !== undefined && item.index.error !== undefined,
-        );
-        throw new BulkError(failures);
-      }
-    });
-  }
-}
-```
-
-## Rollup snippet generation
-
-1. Fetch lessons for each unit using the SDK, including lesson-planning data and transcripts.
-2. Prefer lesson-planning data blocks (key learning points, teacher tips) for snippets; fall back to transcript sentences if metadata missing.
-3. Trim to ~300 characters per lesson, ensuring sentence boundaries.
-4. Concatenate snippets with double newlines; include lesson titles for context if needed.
-5. Write combined string to `unit_content`, write the same text to `unit_content_semantic`, and update completion contexts.
-6. Log snippet source (metadata vs transcript) for auditing.
+`versioned-ingest` and `stage` build the rollup documents with every other document. [ROLLUP.md](./ROLLUP.md) says how the text is made.
 
 ## Suggestion payloads
 
-- Lessons/units: include `input` array with title variants (`lesson_title`, `unit_title`), synonyms, teacher phrases; set contexts for subject/key stage.
-- Sequences: include sequence title, category titles, year ranges; context by subject and phase.
-- Keep payloads concise (<100 characters) to avoid truncation; use British spelling.
+- Lessons: `input` is the lesson title; contexts are subject and key stage.
+- Units: `input` is the unit title; contexts are subject, key stage and sequence.
+- Sequences: `input` is the sequence title; contexts are subject and phase.
 
 ## Post-ingestion steps
 
-1. Swap aliases via `oaksearch admin versioned-ingest` (or via `oaksearch admin stage` then `oaksearch admin promote --target-version <version>`) so read aliases point at the fresh versioned indices. See [ADR-130](../../../docs/architecture/architectural-decisions/130-blue-green-index-swapping.md).
-2. Increment and persist `SEARCH_INDEX_VERSION` (environment variable or config store) -- the app will not mutate this automatically.
-3. Call `revalidateTag` for the new version to flush cached search/suggestion results.
-4. Trigger rollup rebuild (`GET /api/rebuild-rollup`) if not already part of the ingest run.
-5. Capture metrics: total docs per index, duration, retry count, zero-hit baseline.
+1. Read [Before you run a command that writes](../README.md#before-you-run-a-command-that-writes), then swap aliases via `oaksearch admin versioned-ingest` (or via `oaksearch admin stage` then `oaksearch admin promote --target-version <version>`) so read aliases point at the fresh versioned indices. See [ADR-130](../../../docs/architecture/architectural-decisions/130-blue-green-index-swapping.md).
+2. Increment and persist `SEARCH_INDEX_VERSION` (environment variable) -- the app will not mutate this automatically. Suggestion responses carry it as `cache.version`; no command flushes a cache.
+3. Capture metrics: total docs per index, duration, retry count, zero-hit baseline.
 
 ## Optional production search smoke
 
@@ -230,7 +197,7 @@ Expected: `total > 0`, hits array non-empty.
 
 #### F1 reproduction: `threadSlug` filter on lessons
 
-This reproduces finding F1 from the historical source `.agent/plans/semantic-search/archive/completed/search-tool-prod-validation-findings-2026-03-15.md#f1---threadslug-filter-on-lessons-returns-empty-unexpectedly` -- verify that `threadSlug` narrows baseline results rather than collapsing to zero:
+This reproduces finding F1 from the historical source `.agent/plans-old-archive/semantic-search/archive/completed/search-tool-prod-validation-findings-2026-03-15.md#f1---threadslug-filter-on-lessons-returns-empty-unexpectedly` -- verify that `threadSlug` narrows baseline results rather than collapsing to zero:
 
 ```json
 {
@@ -250,7 +217,7 @@ stale data predating the `thread_slugs` pipeline fix -- compare the alias
 
 #### F2 reproduction: `category` filter on sequences
 
-This reproduces finding F2 from the historical source `.agent/plans/semantic-search/archive/completed/search-tool-prod-validation-findings-2026-03-15.md#f2---category-filter-on-sequences-appears-non-functional` -- verify that an invalid category returns zero results:
+This reproduces finding F2 from the historical source `.agent/plans-old-archive/semantic-search/archive/completed/search-tool-prod-validation-findings-2026-03-15.md#f2---category-filter-on-sequences-appears-non-functional` -- verify that an invalid category returns zero results:
 
 ```json
 {
@@ -289,9 +256,9 @@ matches expectations in the promoted index.
 ## Troubleshooting
 
 - **Bulk errors**: Inspect `res.items` for mapping issues; ensure payload fields match templates.
-- **Timeouts**: Reduce batch size or increase client timeout; verify ES cluster health.
+- **Timeouts**: Reduce the chunk size or increase the client timeout; verify ES cluster health.
 - **Missing metadata**: Confirm SDK exposes required fields; escalate upstream rather than hardcoding fallbacks.
-- **Cache staleness**: Confirm `SEARCH_INDEX_VERSION` bumped and `revalidateTag` invoked; check logs for cache key usage.
+- **Cache staleness**: Confirm that `SEARCH_INDEX_VERSION` was raised, and that any consumer that caches suggestions uses `cache.version` in its key.
 
 ---
 

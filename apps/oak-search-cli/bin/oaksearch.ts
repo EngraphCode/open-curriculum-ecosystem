@@ -12,7 +12,7 @@
  * ```bash
  * oaksearch search lessons "expanding brackets" --subject maths
  * oaksearch admin setup
- * oaksearch eval benchmark --index lessons
+ * oaksearch eval benchmark all --index lessons
  * oaksearch observe summary
  * ```
  */

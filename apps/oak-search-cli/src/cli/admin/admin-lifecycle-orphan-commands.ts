@@ -86,7 +86,9 @@ async function runCleanupOrphansCommand(
 export function registerListOrphansCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('list-orphans')
-    .description('List orphaned versioned index versions')
+    .description(
+      'List the versions of the target that are neither live nor recorded as the previous version, staged ones included (read-only)',
+    )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv) => {
         const esClient = createEsClient(cliEnv);
@@ -129,7 +131,9 @@ export function registerListOrphansCmd(parent: Command, cliEnvLoader: SearchCliE
  * Register the `admin cleanup-orphans` subcommand.
  *
  * Finds and deletes all orphaned versioned index versions.
- * Dry-run by default — use `--confirm` to actually delete.
+ * Dry-run by default — use `--confirm` to actually delete. The previous
+ * version is read from the metadata record; when that cannot be read, the
+ * previous version counts as orphaned.
  * Acquires the lifecycle lease when `--confirm` is set to prevent
  * concurrent mutations.
  *
@@ -139,8 +143,14 @@ export function registerListOrphansCmd(parent: Command, cliEnvLoader: SearchCliE
 export function registerCleanupOrphansCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('cleanup-orphans')
-    .description('Find and delete orphaned versioned index versions (dry-run by default)')
-    .option('--confirm', 'Actually delete orphaned indexes (default is dry-run)', false)
+    .description(
+      'With --confirm, delete every version of the target that is neither live nor the recorded previous one, staged versions included; without it, only list them',
+    )
+    .option(
+      '--confirm',
+      'Delete the listed versions; check first that a version is live and "meta get" names it, since only that record protects the previous one; check the result with "admin status"',
+      false,
+    )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv, opts: { confirm: boolean }) =>
         runCleanupOrphansCommand(cliEnv, opts),

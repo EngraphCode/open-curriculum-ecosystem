@@ -4,6 +4,44 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — a coordination branch only when needed, and the identity row with the records
+
+- **The change.** The rule `coordination-branch-rotation`: the branch sits in a worktree of its own,
+  the primary checkout stays on the default branch, and a fold cuts no successor; the next branch is
+  cut when a session has records and no branch of work to put them on. The rules
+  `no-parallel-long-lived-branches` and `worktree-hygiene` follow it: the first no longer asks for a
+  branch cut from the tip to carry a fold, which lands by its own pull request. The rule
+  `register-identity-on-thread-join`, PDR-027 and PDR-029: the identity row goes with a session's
+  first records commit, and a session whose work has no thread writes none. The rule
+  `use-agent-comms-log` no longer asks for a current identity row before the first edit.
+- **Why.** The owner, 2026-12-11, moved the coordination branch out of the primary checkout, and on
+  2026-12-23 agreed to the rest. A branch was cut at every fold, and a tracked file changed by every
+  session, whether or not there was anything to record.
+- **What a receiving repo does.** Adopt PDR-027 and PDR-029, and the text of those four rules and
+  of `use-agent-comms-log`.
+
+## [open-curriculum-ecosystem] 2026-12-23 — a repository may close its patterns folder
+
+- **The change.** PDR-014 §Routing decision, step 1: a new lesson goes to the skill, role template,
+  check or code that is open when it matters, and to the host's pattern surface only where the host
+  keeps it open. The rules `new-rule-vs-pdr-clause`, `no-warning-toleration`,
+  `per-user-memory-is-a-buffer` and `read-before-asking`, and the directive `continuity-practice`, no longer send new lessons to
+  patterns, because this repository has closed its own folder to new ones.
+- **Why.** The owner, 2026-12-23, approved closing this repository's folder.
+- **What a receiving repo does.** Adopt PDR-014. Decide whether its own pattern surface is open, and
+  adopt the text of the rules and the directive only if it closes it.
+
+## [open-curriculum-ecosystem] 2026-12-22 — planners start from the planning ontology
+
+- **The change.** `.agent/sub-agents/roles.md`: §Planner names the planning ontology as its craft,
+  read whole before a tier is chosen, and §Terms takes the plan tiers from it, no longer from
+  PDR-121. The ontology is a draft, held in the plan skill's references.
+- **Why.** The owner, 2026-12-22: "the planner role and subagent should include a link to that
+  ontology, even if it is a draft". A planner that had not met it wrote a theme as a strategic
+  choice.
+- **What a receiving repo does.** Adopt the roles text with the plan skill and its reference, and
+  point its planner definition at the reference.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — the two circumstances in which an agent deletes a remote branch
 
 - **The change.** The rules `worktree-hygiene` and `deletions-never-ride-a-push`: an agent deletes a

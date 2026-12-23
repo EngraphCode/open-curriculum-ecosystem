@@ -1,5 +1,7 @@
 # Repo-Local Pattern Instances
 
+Closed to new patterns. Put a new lesson in the skill, role template, check or code that is open when it matters.
+
 Specific, ecosystem-grounded instances of engineering patterns
 proven by real implementation in a repository that carries the
 Practice. Each entry captures a concrete pattern proven in a
@@ -9,8 +11,7 @@ ecosystem, or one host's product.
 ## Relationship to Practice Core
 
 This directory holds **specific repo-grounded instances** of
-engineering patterns and is the **primary pattern home** for the
-repo. General, ecosystem-agnostic abstract patterns and
+engineering patterns. General, ecosystem-agnostic abstract patterns and
 Practice-governance patterns (review, planning, consolidation,
 reviewer authority, etc.) live as **PDRs** in
 `.agent/practice-core/decision-records/` — patterns may use
@@ -22,7 +23,7 @@ form of a recurring engineering or governance problem.
 Cross-agent collaboration patterns (multi-agent coordination
 substance, distinct from single-agent engineering substance) live
 in [`.agent/memory/collaboration/`](../../collaboration/README.md).
-Same lifecycle and graduation bar; different substance. Founding
+Different substance, and open to new entries. Founding
 entry: `parallel-track-pre-commit-gate-coupling`.
 
 An instance here may have a `related_pdr: PDR-NNN` or
@@ -43,7 +44,7 @@ the polarity at a glance, not after parsing the body:
 | --- | --- | --- |
 | `pattern` | A shape to **repeat**: the body describes a positive solution shape proven to work, with the structural elements a reader should reproduce when applying it | `> **POLARITY: PATTERN.** This is a shape to repeat...` |
 | `anti-pattern` | A failure mode to **avoid**: the body names a recurring failure shape (often with a diagnostic for catching it in the moment) and the corrective discipline; recognising the anti-pattern shape is the first move in not repeating it | `> **POLARITY: ANTI-PATTERN.** This is a failure mode to avoid...` |
-| *(none — does not belong here)* | A recurring observation that lacks an actionable shape (no clear repeat-shape, no clear failure-mode-and-cure pair) | Belongs in [`distilled.md`](../distilled.md) (cross-session refinement) or [`pending-graduations.md`](../../operational/pending-graduations.md) (queued candidates), NOT in this directory |
+| *(none — does not belong here)* | A recurring observation that lacks an actionable shape (no clear repeat-shape, no clear failure-mode-and-cure pair) | Not in this directory |
 
 Patterns are doctrine ready to apply; observations awaiting shape
 are not yet patterns. Categories (`code` / `architecture` /
@@ -57,14 +58,8 @@ The polarity is recorded in two places per pattern file:
 2. **Blockquote header** in the body, immediately after the
    frontmatter — human-visible at a glance during reading.
 
-Pre-2026-05-05 pattern files predate this discipline and are being
-backfilled across the next consolidation passes; new entries from
-2026-05-05 onward MUST carry both markers. Until backfill catches
-up, use
-[`eager-rounding-off-on-partial-structures.md`](eager-rounding-off-on-partial-structures.md)
-as the shape-of-the-art template for new pattern files — copying
-an existing pre-2026-05-05 file as template would silently produce
-a non-conformant entry.
+Some pattern files from before 2026-05-05 predate this discipline and
+may lack a marker.
 
 ### Layer
 
@@ -103,7 +98,7 @@ at the general PDR form.
 
 ## Barrier to Entry
 
-A pattern is admitted only when **all four criteria** are met:
+The patterns here were admitted on **all four criteria**:
 
 | Criterion | Meaning |
 |---|---|
@@ -114,11 +109,9 @@ A pattern is admitted only when **all four criteria** are met:
 
 ## Promotion and Retirement
 
-Patterns follow a lifecycle:
+No pattern is promoted into this directory. One already here can still be:
 
-1. **Candidate** -- Observed once, captured in the napkin.
-2. **Admitted** -- Meets all four barrier criteria; added here with full frontmatter.
-3. **Retired** -- Superseded by a library, language feature, or better pattern; moved to an archive section with rationale.
+- **Retired** -- Superseded by a library, language feature, or better pattern; moved to an archive section with rationale.
 
 ## Frontmatter Schema
 
@@ -157,7 +150,7 @@ The `layer` field places the pattern in the Practice's layers, by the membership
 `family` when it binds to one tooling ecosystem's tools and conventions, `contextual` when it is
 true only of one host's product, layout or operations.
 
-A pattern can arrive through the exchange from a Practice repo, as the text it was first
+Some patterns arrived through the exchange from a Practice repo, as the text each was first
 recorded in; its `proven_in` then records where the shape was first seen, and may cite a path
 this repository does not hold. The shape is what applies here.
 
@@ -197,7 +190,7 @@ surface that makes later governance or enforcement honest.
 The entire Pattern Index section below — headings, per-category lists,
 and counts — is **GENERATED from pattern frontmatter**. Never hand-edit
 it: the pre-commit `validate-patterns-index` gate refuses hand-edited
-drift. After adding or changing a pattern file, regenerate with
+drift. After changing a pattern file, regenerate with
 `pnpm --filter ./agent-tools validate-patterns-index:fix`.
 
 ## Pattern Index
