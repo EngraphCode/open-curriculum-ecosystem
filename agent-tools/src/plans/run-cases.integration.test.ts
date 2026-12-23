@@ -108,15 +108,30 @@ describe('a case that says something else', () => {
   });
 
   it.each([
-    ['a word it does not know', { rows: [], passes: true, pases: true }],
-    ['neither a rule nor "passes"', { rows: [] }],
-    ['a list of no rules', { rows: [], breaks: {} }],
-    ['a rule with no place', { rows: [], breaks: { 'proof-kind': at('error') } }],
-    ['a time with no zone', { rows: [], now: '2026-01-02T09:00:00', passes: true }],
-  ])('is refused when it holds %s', async (_, expectation) => {
-    const [said] = await mismatchesOf(expectation);
+    ['a word it does not know', { rows: [], passes: true, pases: true }, 'pases'],
+    ['"breaks" written wrongly', { rows: [], braks: {} }, 'braks'],
+    ['no rows', { passes: true }, 'rows'],
+    ['a wrong value of "passes"', { rows: [], passes: false }, 'passes'],
+    ['both "passes" and "breaks"', { ...breaks({ a: at('error', 'b') }), passes: true }, 'passes'],
+    ['neither a rule nor "passes"', { rows: [] }, 'breaks'],
+    ['a list of no rules', { rows: [], breaks: {} }, 'breaks'],
+    ['a rule with no place', { rows: [], breaks: { 'proof-kind': at('error') } }, 'places'],
+    ['a time with no zone', { rows: [], now: '2026-01-02T09:00:00', passes: true }, 'now'],
+  ])('is refused when it holds %s, with the key named', async (_, expectation, key) => {
+    const [said = ''] = await mismatchesOf(expectation);
 
     expect(said).toMatch(/^a-case\/case\.json failed validation/u);
+    expect(said).toContain(key);
+  });
+
+  it.each([
+    ['a rule', '{ "rows": [], "breaks": { "one": {}, "two": {}, "one": {} } }', '"one"'],
+    ['a word', '{ "rows": [], "passes": true, "rows": [1] }', '"rows"'],
+  ])('is refused when it holds %s twice', async (_, expectation, key) => {
+    const cases = [{ ...EMPTY, name: 'a-case', expectation }];
+    const [result] = unwrapOrThrow(await runCases({ cases, base: EMPTY, ontology }));
+
+    expect(result?.mismatches).toStrictEqual([`a-case/case.json holds the key ${key} twice`]);
   });
 });
 
@@ -145,6 +160,17 @@ describe('a case over a base set', () => {
 
     expect(results[0]?.mismatches.join('\n')).toContain('alpha/gone.md');
   });
+
+  it.each(['a/b', '..', 'alpha#x'])(
+    'is refused when it adds a repository called %s',
+    async (repository) => {
+      const expectation = JSON.stringify({ ...passes, repositories: [repository] });
+      const cases = [{ ...EMPTY, name: 'a-case', expectation }];
+      const [result] = unwrapOrThrow(await runCases({ cases, base: EMPTY, ontology }));
+
+      expect(result?.mismatches.join('\n')).toContain(`"${repository}" cannot name a repository`);
+    },
+  );
 
   it('adds a repository that holds no plan', async () => {
     const shapes = shapesFile(

@@ -16,20 +16,10 @@ import { parseJsonTextResult } from '../core/json.js';
 import { parseWithSchema } from '../core/schema-parse.js';
 import type { PlanningOntology } from './build-graph.js';
 import { checkPlans, type PlanFault } from './check-plans.js';
+import { keyHeldTwice } from './key-held-twice.js';
 import { placeName } from './places.js';
 import type { CaseFiles } from './read-cases.js';
-import type { PlanSet } from './read-roots.js';
-
-const COMMON = {
-  /** The rows of the constraint record that the case proves, by number. */
-  rows: z.array(z.int().positive()),
-  /** The time that the rules are given, with its zone. */
-  now: z.iso.datetime({ offset: true }).optional(),
-  /** Plans of the base set that the case leaves out, as `<repository>/<path>`. */
-  without: z.array(z.string().min(1)).optional(),
-  /** Repositories that hold no plan. */
-  repositories: z.array(z.string().min(1)).optional(),
-};
+import { judgeNames, type PlanSet } from './read-roots.js';
 
 const BreaksSchema = z
   .record(
@@ -44,10 +34,22 @@ const BreaksSchema = z
   });
 
 /** `case.json`: what a case breaks, or that it breaks nothing. */
-const ExpectationSchema = z.union([
-  z.strictObject({ ...COMMON, breaks: BreaksSchema }),
-  z.strictObject({ ...COMMON, passes: z.literal(true) }),
-]);
+const ExpectationSchema = z
+  .strictObject({
+    /** The rows of the constraint record that the case proves, by number. */
+    rows: z.array(z.int().positive()),
+    breaks: BreaksSchema.optional(),
+    passes: z.literal(true).optional(),
+    /** The time that the rules are given, with its zone. */
+    now: z.iso.datetime({ offset: true }).optional(),
+    /** Plans of the base set that the case leaves out, as `<repository>/<path>`. */
+    without: z.array(z.string().min(1)).optional(),
+    /** Repositories that hold no plan. */
+    repositories: z.array(z.string()).optional(),
+  })
+  .refine(({ breaks, passes }) => (breaks === undefined) !== (passes === undefined), {
+    message: 'a case holds either "breaks" or "passes": true, and not both',
+  });
 
 type Expectation = z.output<typeof ExpectationSchema>;
 
@@ -75,7 +77,13 @@ export interface CaseRunError {
 function readExpectation({ name, expectation }: CaseFiles): Result<Expectation, Error> {
   const label = `${name}/case.json`;
   const json = parseJsonTextResult(expectation, label);
-  return json.ok ? parseWithSchema({ label, schema: ExpectationSchema, value: json.value }) : json;
+  if (!json.ok) {
+    return json;
+  }
+  const twice = keyHeldTwice(expectation);
+  return twice === undefined
+    ? parseWithSchema({ label, schema: ExpectationSchema, value: json.value })
+    : err(new Error(`${label} holds the key "${twice}" twice`));
 }
 
 const fileOf = (plan: { readonly repository: string; readonly path: string }): string =>
@@ -87,6 +95,10 @@ function layOver(
   own: CaseFiles,
   { without = [], repositories = [] }: Expectation,
 ): Result<PlanSet, Error> {
+  const names = judgeNames(repositories);
+  if (!names.ok) {
+    return err(new Error(`"repositories": ${names.error.message}`));
+  }
   const plans = new Map(base.plans.map((plan) => [fileOf(plan), plan]));
   for (const file of without) {
     if (!plans.delete(file)) {
@@ -109,10 +121,10 @@ const nameOf = ({ rule, severity, place }: Breach): string => `${rule} (${severi
 
 const asNamed = (fault: PlanFault): Breach => ({ ...fault, place: placeName(fault) });
 
-function expectedOf(expectation: Expectation): readonly Breach[] {
-  return 'passes' in expectation
+function expectedOf({ breaks }: Expectation): readonly Breach[] {
+  return breaks === undefined
     ? []
-    : typeSafeEntries(expectation.breaks).flatMap(([rule, { severity, places }]) =>
+    : typeSafeEntries(breaks).flatMap(([rule, { severity, places }]) =>
         places.map((place) => ({ rule, severity, place })),
       );
 }

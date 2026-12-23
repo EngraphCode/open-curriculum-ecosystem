@@ -7,7 +7,6 @@
 
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 import { nodeFileSystem, type PlanFileSystem } from './file-system.js';
-import { ONTOLOGY_FOLDER } from './read-ontology.js';
 
 /** What a command is run with. */
 export interface CommandInput {
@@ -24,22 +23,21 @@ export interface CommandResult {
   readonly errors: readonly string[];
 }
 
-/** A command that could not do its work. */
-export function couldNotRun({
-  name,
-  message,
-}: {
+/** Why a command could not do its work. */
+export interface CouldNotRunError {
   readonly name: string;
   readonly message: string;
-}): CommandResult {
+}
+
+/** A command that could not do its work. */
+export function couldNotRun({ name, message }: CouldNotRunError): CommandResult {
   return { exitCode: 2, output: [], errors: [`${name}: ${message}`] };
 }
 
-/** A command that found no rule beside the ontology, and so would find nothing wrong. */
-export const NO_RULE = couldNotRun({
-  name: 'no-rule',
-  message: `There is no rule in ${ONTOLOGY_FOLDER}, so nothing was checked.`,
-});
+/** Why a command that found no rule could not run: it would find nothing wrong. */
+export function noRuleIn(place: string): CouldNotRunError {
+  return { name: 'no-rule', message: `There is no rule in ${place}, so nothing was checked.` };
+}
 
 /** A command that was called wrongly, answered with how it is called. */
 export function wronglyCalled(message: string, usage: string): CommandResult {

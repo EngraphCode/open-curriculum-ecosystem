@@ -4,11 +4,13 @@ import { blankNode, literal, namedNode, quad } from '@oaknational/graph-core/dat
 import { describe, expect, it } from 'vitest';
 
 import { placesOf } from './places.js';
-import { PLAN, RDF_FIRST, RDF_REST } from './vocabulary.js';
+import { PLAN, RDF_FIRST, RDF_REST, RDF_TYPE, REPOSITORY_BASE } from './vocabulary.js';
 
 const one = namedNode('https://example.org/oce/planning/one');
 const two = namedNode('https://example.org/oce/planning/two');
 const criterion = namedNode(`${one.value}#c1`);
+const wasRead = namedNode(`${REPOSITORY_BASE}alpha`);
+const onlyNamed = namedNode(`${REPOSITORY_BASE}ALPHA`);
 const part = blankNode('part');
 const cell = blankNode('cell');
 const lastCell = blankNode('last-cell');
@@ -18,6 +20,9 @@ const graph = {
   quads: [
     quad(one, term('title'), literal('One')),
     quad(two, term('title'), literal('Two')),
+    quad(wasRead, namedNode(RDF_TYPE), term('Repository')),
+    quad(one, term('heldIn'), wasRead),
+    quad(one, term('repository'), onlyNamed),
     quad(one, term('hasCriterion'), criterion),
     quad(criterion, term('hasProof'), part),
     quad(part, term('shows'), literal('it loads')),
@@ -62,6 +67,12 @@ describe('placesOf', () => {
       'a nameless part, by the field that holds it',
       part,
       [{ place: 'alpha/one.md', title: 'One', heldBy: 'hasProof' }],
+    ],
+    ['a repository that was read, by its name', wasRead, [{ place: 'alpha' }]],
+    [
+      'a repository that was only named, by the field that names it',
+      onlyNamed,
+      [{ place: 'alpha/one.md', title: 'One', heldBy: 'repository' }],
     ],
     ['a part with an address, by its file alone', criterion, [{ place: 'alpha/one.md' }]],
     [

@@ -261,6 +261,65 @@ describe('the run of the cases', () => {
     expect(errors.join('\n')).toMatch(/^no-rule: /u);
   });
 
+  it.each([
+    ['--cases', '/scratch/one', '/scratch/two'],
+    ['--shapes', '/scratch/one.ttl', '/scratch/two.ttl'],
+  ])('refuses %s when it is given twice', async (flag, one, two) => {
+    const { exitCode, errors } = await run({}, flag, one, flag, two);
+
+    expect(exitCode).toBe(2);
+    expect(errors[0]).toContain(`Invalid flags: ${flag} is given twice`);
+  });
+
+  it('refuses files of shapes that hold no rule', async () => {
+    const files = {
+      ...base,
+      ...caseFiles('proof-kind'),
+      '/scratch/empty.ttl': '# no rule yet',
+      '/scratch/words.ttl': '<https://example.org/a> <https://example.org/b> "c" .',
+    };
+
+    const { exitCode, errors } = await run(
+      files,
+      '--shapes',
+      '/scratch/empty.ttl,/scratch/words.ttl',
+    );
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^no-rule: .*empty\.ttl/u);
+  });
+
+  it('refuses a link in the place of a case', async () => {
+    const link = `${ONTOLOGY}/cases/rules/linked`;
+    const fileSystem = treeOf({ ...ontology, ...base, ...caseFiles('proof-kind') }, [link]);
+
+    const { exitCode, errors } = await runCaseCommand({ argv: [], cwd: '/repo', fileSystem });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^link: .*cases\/rules\/linked/u);
+  });
+
+  it.each([
+    ['a plan beside the repositories', 'work-plan.md', 'stray-file'],
+    ['a file it does not know', 'notes.txt', 'stray-file'],
+    ['more data, which is not built yet', 'extra.ttl', 'stray-file'],
+    ['a folder that cannot name a repository', 'my repo/a.md', 'bad-root-name'],
+  ])('names the case that holds %s', async (_, file, name) => {
+    const files = { ...base, ...caseFiles('proof-kind'), [`${own}/${file}`]: '' };
+
+    const { exitCode, errors } = await run(files);
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n').startsWith(`${name}: The case "a-bad-proof": `)).toBe(true);
+    expect(errors.join('\n')).toContain(file.split('/')[0]);
+  });
+
+  it('passes over the file that macOS leaves in a case', async () => {
+    const files = { ...base, ...caseFiles('proof-kind'), [`${own}/.DS_Store`]: '' };
+
+    expect(await run(files)).toMatchObject({ exitCode: 0 });
+  });
+
   it('runs no rule when it is asked for none', async () => {
     const { exitCode, errors } = await run(
       { ...base, ...caseFiles('proof-kind') },

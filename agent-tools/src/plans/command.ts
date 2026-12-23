@@ -16,7 +16,7 @@ import { hasRules, readOntology } from './build-graph.js';
 import { checkPlans } from './check-plans.js';
 import {
   couldNotRun,
-  NO_RULE,
+  noRuleIn,
   wronglyCalled,
   type CommandInput,
   type CommandResult,
@@ -37,6 +37,8 @@ const OWN_ROOT = { repository: 'open-curriculum-ecosystem', folder: '.agent/plan
 const USAGE = `Usage: pnpm agent-tools:plans [--root <repository>=<folder>]...
 
 Checks plan files against the rules of the planning ontology, and prints what is wrong.
+A plan is a file whose name ends in .md. A README.md is passed over, and a symbolic link in a
+root is refused.
 The rules are read from ${ONTOLOGY_FOLDER} in the repository that the command is run in.
 
 Options (none is required):
@@ -100,7 +102,7 @@ async function checkRoots(
     return couldNotRun(checked.error);
   }
   if (checked.value.rulesRan && !hasRules(ontology.value)) {
-    return NO_RULE;
+    return couldNotRun(noRuleIn(ONTOLOGY_FOLDER));
   }
   const hasError = checked.value.faults.some(({ severity }) => severity === 'error');
   return { exitCode: hasError ? 1 : 0, output: printCheck(checked.value), errors: [] };

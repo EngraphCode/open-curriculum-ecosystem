@@ -26,6 +26,7 @@ import {
   RDFS_RANGE,
   REPOSITORY_BASE,
   RULE_BASE,
+  SHACL,
 } from './vocabulary.js';
 
 /** The ontology, read once for any number of runs. */
@@ -115,7 +116,9 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Ont
 
 /** Whether there is any rule, without which a check would find nothing wrong. */
 export function hasRules({ shapes, ruleQueries }: PlanningOntology): boolean {
-  return shapes.length > 0 || ruleQueries.length > 0;
+  return (
+    ruleQueries.length > 0 || shapes.some(({ predicate }) => predicate.value.startsWith(SHACL))
+  );
 }
 
 /**

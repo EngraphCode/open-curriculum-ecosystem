@@ -85,23 +85,26 @@ function holdersOf(subject: Subject, graph: PlanningGraph): readonly Place[] {
   return [...found.values()];
 }
 
-function isClass(address: string, { quads }: PlanningGraph): boolean {
+function hasType(address: string, type: string, { quads }: PlanningGraph): boolean {
   return quads.some(
     ({ subject, predicate, object }) =>
-      subject.value === address && predicate.value === RDF_TYPE && object.value === OWL_CLASS,
+      subject.value === address && predicate.value === RDF_TYPE && object.value === type,
   );
 }
 
-/** The place of an address: the file of a plan or of a part of one, a repository, a class. */
+/**
+ * The place of an address: the file of a plan or of a part of one, a repository
+ * that was read, or a class. A repository that a plan only names is a value.
+ */
 function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): string | undefined {
   const origin = graph.origins.get(value);
   if (origin !== undefined) {
     return fileOf(origin);
   }
-  if (value.startsWith(REPOSITORY_BASE)) {
+  if (hasType(value, `${PLAN}Repository`, graph)) {
     return value.slice(REPOSITORY_BASE.length);
   }
-  return isClass(value, graph) ? 'all plans' : undefined;
+  return hasType(value, OWL_CLASS, graph) ? 'all plans' : undefined;
 }
 
 /**

@@ -8,9 +8,12 @@ function notThere(place: string): Error {
   return Object.assign(new Error(`no such file or directory, open '${place}'`), { code: 'ENOENT' });
 }
 
-/** A file system that holds these files, each by its whole path. */
-export function treeOf(files: Readonly<Record<string, string>>): PlanFileSystem {
-  const paths = typeSafeKeys(files);
+/** A file system that holds these files and symbolic links, each by its whole path. */
+export function treeOf(
+  files: Readonly<Record<string, string>>,
+  links: readonly string[] = [],
+): PlanFileSystem {
+  const paths = [...typeSafeKeys(files), ...links];
   return {
     readdir: async (folder) => {
       const inside = paths
@@ -19,7 +22,12 @@ export function treeOf(files: Readonly<Record<string, string>>): PlanFileSystem 
       const entries = new Map<string, FolderEntry>(
         inside.map(([name = '', ...rest]) => [
           name,
-          { name, isDirectory: rest.length > 0, isFile: rest.length === 0 },
+          {
+            name,
+            isDirectory: rest.length > 0,
+            isFile: rest.length === 0 && !links.includes(`${folder}/${name}`),
+            isLink: links.includes(`${folder}/${name}`),
+          },
         ]),
       );
       return entries.size === 0 ? Promise.reject(notThere(folder)) : [...entries.values()];

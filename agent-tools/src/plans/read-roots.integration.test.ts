@@ -11,6 +11,7 @@ describe('readRoots', () => {
     const tree = treeOf({
       '/one/work/b.md': 'B',
       '/one/a.md': 'A',
+      '/one/c.MD': 'C',
       '/one/README.md': 'not a plan',
       '/one/work/README.md': 'not a plan',
       '/one/notes.txt': 'not a plan',
@@ -27,12 +28,25 @@ describe('readRoots', () => {
         repositories: ['alpha', 'beta'],
         plans: [
           { repository: 'alpha', path: 'a.md', text: 'A' },
+          { repository: 'alpha', path: 'c.MD', text: 'C' },
           { repository: 'alpha', path: 'work/b.md', text: 'B' },
           { repository: 'beta', path: 'a.md', text: 'another A' },
         ],
       },
     });
   });
+
+  it.each(['/one/linked.md', '/one/work/linked', '/one/README.md'])(
+    'refuses the link %s by its path, and does not pass over it',
+    async (link) => {
+      const tree = treeOf({ '/one/a.md': 'A', '/one/work/b.md': 'B' }, [link]);
+
+      const result = await readRoots([{ repository: 'alpha', folder: '/one' }], tree);
+
+      expect(result).toMatchObject({ ok: false, error: { name: 'link' } });
+      expect(!result.ok && result.error.message).toContain(link);
+    },
+  );
 
   it('names a root whose folder is not there', async () => {
     const result = await readRoots([{ repository: 'alpha', folder: '/gone' }], treeOf({}));

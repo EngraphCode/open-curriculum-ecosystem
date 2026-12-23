@@ -30,5 +30,8 @@ export const RDF_FIRST = `${RDF}first`;
 export const RDF_REST = `${RDF}rest`;
 export const RDFS_LABEL = `${RDFS}label`;
 export const RDFS_RANGE = `${RDFS}range`;
+/** What every term of SHACL starts with. */
+export const SHACL = 'http://www.w3.org/ns/shacl#';
+
 export const OWL_CLASS = 'http://www.w3.org/2002/07/owl#Class';
 export const XSD_DATE_TIME = 'http://www.w3.org/2001/XMLSchema#dateTime';

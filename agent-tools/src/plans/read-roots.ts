@@ -31,7 +31,7 @@ function badName(message: string): Result<never, ReadError> {
 }
 
 /** Refuse names that cannot end a repository's address, and a name given twice. */
-function judgeNames(repositories: readonly string[]): Result<undefined, ReadError> {
+export function judgeNames(repositories: readonly string[]): Result<undefined, ReadError> {
   const seen = new Set<string>();
   for (const name of repositories) {
     if (!REPOSITORY_NAME.test(name)) {
@@ -47,7 +47,8 @@ function judgeNames(repositories: readonly string[]): Result<undefined, ReadErro
   return ok(undefined);
 }
 
-const isPlan = (name: string): boolean => name.endsWith('.md') && name !== 'README.md';
+const isPlan = (name: string): boolean =>
+  name.toLowerCase().endsWith('.md') && name !== 'README.md';
 
 async function readRoot(
   { repository, folder }: Root,
@@ -69,8 +70,8 @@ async function readRoot(
 }
 
 /**
- * Read every plan under each root: each `.md` file, at any depth, but a
- * `README.md`.
+ * Read every plan under each root: each file, at any depth, whose name ends in
+ * `.md` in any capitals, but a `README.md`.
  *
  * The names of the roots are judged before anything is read. The first root or
  * file that cannot be read ends the reading, since a part of the plans would be

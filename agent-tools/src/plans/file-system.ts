@@ -19,6 +19,8 @@ export interface FolderEntry {
   readonly name: string;
   readonly isDirectory: boolean;
   readonly isFile: boolean;
+  /** A symbolic link, wherever it leads. It is then neither a folder nor a file. */
+  readonly isLink: boolean;
 }
 
 /** What the planning commands ask of a file system. */
@@ -35,6 +37,7 @@ export const nodeFileSystem: PlanFileSystem = {
       name: entry.name,
       isDirectory: entry.isDirectory(),
       isFile: entry.isFile(),
+      isLink: entry.isSymbolicLink(),
     }));
   },
   readFile: async (file) => readFile(file, 'utf8'),
@@ -54,9 +57,12 @@ export interface TextFile {
  * - `missing-root`: a root's folder is not there.
  * - `missing-file`: another folder or file that has to be there is not.
  * - `unreadable`: a file or a folder is there and could not be read.
+ * - `link`: a folder that is read holds a symbolic link. None is followed.
+ * - `stray-file`: a case holds something that is no part of a case.
  */
 export interface ReadError {
-  readonly name: 'bad-root-name' | 'missing-root' | 'missing-file' | 'unreadable';
+  readonly name:
+    'bad-root-name' | 'missing-root' | 'missing-file' | 'unreadable' | 'link' | 'stray-file';
   readonly message: string;
   readonly cause?: Error;
 }
@@ -79,13 +85,28 @@ async function attempt<T>(place: string, read: Promise<T>): Promise<Result<T, Re
   }
 }
 
-/** Read what a folder holds, in the order of the names' code units. */
+/**
+ * Read what a folder holds, in the order of the names' code units.
+ *
+ * A symbolic link in it is an error, since to pass over one would hide a file.
+ * The folder itself may be reached by a link.
+ */
 export async function readFolder(
   fileSystem: PlanFileSystem,
   folder: string,
 ): Promise<Result<readonly FolderEntry[], ReadError>> {
   const entries = await attempt(folder, fileSystem.readdir(folder));
-  return entries.ok ? ok(entries.value.toSorted((a, b) => (a.name < b.name ? -1 : 1))) : entries;
+  if (!entries.ok) {
+    return entries;
+  }
+  const sorted = entries.value.toSorted((a, b) => (a.name < b.name ? -1 : 1));
+  const link = sorted.find(({ isLink }) => isLink);
+  return link === undefined
+    ? ok(sorted)
+    : err({
+        name: 'link',
+        message: `${path.join(folder, link.name)} is a symbolic link, and none is followed. Put the file or the folder itself there.`,
+      });
 }
 
 /** Read one file, by its path from a folder. */

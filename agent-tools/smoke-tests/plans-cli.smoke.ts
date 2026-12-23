@@ -7,6 +7,7 @@ import {
   mkdtempSync,
   readFileSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -85,6 +86,9 @@ function lay(): void {
   put('a-case/alpha/work-plan.md', workPlanText({ proofKind: 'hope' }));
   put('plans/delivery-plan.md', deliveryPlanText);
   put('plans/work-plan.md', workPlanText({ proofKind: 'hope' }));
+  symlinkSync(join(root, 'plans'), join(root, 'linked-root'));
+  put('with-link/delivery-plan.md', deliveryPlanText);
+  symlinkSync(join(root, 'plans', 'work-plan.md'), join(root, 'with-link', 'work-plan.md'));
 }
 
 function findFaults(): readonly string[] {
@@ -108,6 +112,8 @@ function findFaults(): readonly string[] {
     ),
     ...judge('every case, of which there is none', run(CASES), 2, 'missing-file: '),
     ...judge('the plans command', run(PLANS, '--root', 'alpha=plans'), 1, `Errors (1)\n${FAULT}\n`),
+    ...judge('a root that is a link', run(PLANS, '--root', 'alpha=linked-root'), 1, FAULT),
+    ...judge('a link in a root', run(PLANS, '--root', 'alpha=with-link'), 2, 'link: '),
     ...judge('the plans command with no plans', run(PLANS), 0, 'no plans in the new form'),
     ...[PLANS, CASES].flatMap((artefact) => [
       ...judge(`${artefact} --help`, run(artefact, '--help'), 0, 'Usage: '),

@@ -5,14 +5,17 @@
  * @packageDocumentation
  */
 
+import { err, ok, type Result } from '@oaknational/result';
+
 import { parseFlags } from '../core/parse-flags.js';
-import { hasRules, readOntology } from './build-graph.js';
+import { hasRules, readOntology, type PlanningOntology } from './build-graph.js';
 import {
   couldNotRun,
-  NO_RULE,
+  noRuleIn,
   wronglyCalled,
   type CommandInput,
   type CommandResult,
+  type CouldNotRunError,
 } from './command-result.js';
 import { BASE_FOLDER, CASES_FOLDER, readBase, readCases } from './read-cases.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
@@ -28,7 +31,11 @@ the plans of each repository in it, which are laid over ${BASE_FOLDER}.
 A case is refused when a rule fires that it does not name, or one that it names does not, at
 that place and with that severity.
 
-Options (none is required). A path is from the repository's root, or a whole one:
+Whatever else a case folder holds is refused, but for a .DS_Store, which is passed over. In a
+repository's folder each file whose name ends in .md is a plan, but for a README.md, which is
+passed over. A symbolic link is refused.
+
+Options (none is required, and each is given once). A path is from the repository's root, or a whole one:
   --cases <case>,...    The name of each case, or the path of its folder, anywhere. A path has
                         a / in it.
                         Default: every folder of ${CASES_FOLDER}
@@ -60,31 +67,45 @@ function report(results: readonly CaseResult[]): CommandResult {
   };
 }
 
-/** The parts of a list with commas, or nothing when the flag was not given. */
-function listOf(value: string | undefined): readonly string[] | undefined {
-  return value?.split(',');
+/** The parts of a flag's list with commas, or nothing when the flag was not given. */
+function listOf(
+  flag: string,
+  given: readonly string[] = [],
+): Result<readonly string[] | undefined, string> {
+  return given.length > 1
+    ? err(`Invalid flags: --${flag} is given twice. Give it once, with commas in its list.`)
+    : ok(given[0]?.split(','));
+}
+
+/** Read the ontology with its rules. To be asked for no rule is right, and to find none is not. */
+async function readRules(
+  { cwd, fileSystem }: CommandInput,
+  ruleFiles: readonly string[] | undefined,
+): Promise<Result<PlanningOntology, CouldNotRunError>> {
+  const files = await readOntologyFiles(cwd, fileSystem, ruleFiles);
+  const ontology = files.ok ? readOntology(files.value) : files;
+  const isNoneAsked = ruleFiles?.length === 0;
+  return ontology.ok && !isNoneAsked && !hasRules(ontology.value)
+    ? err(noRuleIn(ruleFiles?.join(', ') ?? ONTOLOGY_FOLDER))
+    : ontology;
 }
 
 async function run(
-  { cwd, fileSystem }: CommandInput,
+  input: CommandInput,
   asked: readonly string[] | undefined,
   ruleFiles: readonly string[] | undefined,
 ): Promise<CommandResult> {
-  const cases = await readCases(cwd, fileSystem, asked);
+  const cases = await readCases(input.cwd, input.fileSystem, asked);
   if (!cases.ok) {
     return couldNotRun(cases.error);
   }
-  const base = await readBase(cwd, fileSystem);
+  const base = await readBase(input.cwd, input.fileSystem);
   if (!base.ok) {
     return couldNotRun(base.error);
   }
-  const files = await readOntologyFiles(cwd, fileSystem, ruleFiles);
-  const ontology = files.ok ? readOntology(files.value) : files;
+  const ontology = await readRules(input, ruleFiles);
   if (!ontology.ok) {
     return couldNotRun(ontology.error);
-  }
-  if (ruleFiles === undefined && !hasRules(ontology.value)) {
-    return NO_RULE;
   }
   const results = await runCases({
     cases: cases.value,
@@ -99,17 +120,25 @@ export async function runCaseCommand(input: CommandInput): Promise<CommandResult
   const flags = parseFlags({
     args: [...input.argv],
     options: {
-      cases: { type: 'string' },
-      shapes: { type: 'string' },
+      cases: { type: 'string', multiple: true },
+      shapes: { type: 'string', multiple: true },
       help: { type: 'boolean' },
     },
   });
   if (!flags.ok) {
     return wronglyCalled(flags.error.message, USAGE);
   }
-  const { cases, shapes, help } = flags.value;
-  if (help === true) {
+  if (flags.value.help === true) {
     return { exitCode: 0, output: [USAGE], errors: [] };
   }
-  return run(input, listOf(cases), shapes === 'none' ? [] : listOf(shapes));
+  const cases = listOf('cases', flags.value.cases);
+  if (!cases.ok) {
+    return wronglyCalled(cases.error, USAGE);
+  }
+  const shapes = listOf('shapes', flags.value.shapes);
+  if (!shapes.ok) {
+    return wronglyCalled(shapes.error, USAGE);
+  }
+  const isNone = shapes.value?.join(',') === 'none';
+  return run(input, cases.value, isNone ? [] : shapes.value);
 }
