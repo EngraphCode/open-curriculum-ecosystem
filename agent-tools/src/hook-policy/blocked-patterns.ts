@@ -71,23 +71,29 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * matching inside `xorg -restart`). Each entry may be a bare pattern
  * string or an object carrying a doctrinal citation; the citation is surfaced
  * in the deny payload so the agent learns *why* the pattern is forbidden, not
- * only *that* it is.
+ * only *that* it is. `hasBot` says whether the clone has a bot identity.
  */
 export function findBlockedPattern(
   command: string,
   blockedPatterns: readonly RawBlockedPattern[],
+  hasBot: () => boolean = () => true,
 ): BlockedPatternEntry | null {
   const reading = readCommand(command);
 
   for (const blockedPattern of blockedPatterns) {
     const entry = normaliseEntry(blockedPattern);
 
-    if (entryMatchesCommand(entry, reading)) {
+    if (entryMatchesCommand(entry, reading) && appliesHere(entry, hasBot)) {
       return entry;
     }
   }
 
   return null;
+}
+
+/** A `gh` write has another route only where the clone has a bot; the disk is asked once such a write is found. */
+function appliesHere(entry: BlockedPatternEntry, hasBot: () => boolean): boolean {
+  return entry.match !== 'gh-owner-write' || hasBot();
 }
 
 /** Dispatch one entry to its match strategy. */
@@ -188,6 +194,10 @@ function buildBlockedPatternReason(entry: BlockedPatternEntry): string {
   }
   const reappraisal = entry.reappraisal ?? DEFAULT_BASH_REAPPRAISAL;
   const citation = entry.citation === undefined ? '' : ` Citation: ${entry.citation}.`;
+  if (entry.match === 'gh-owner-write') {
+    // The cure here is the other route the reappraisal names, so the warning off siblings below would mislead.
+    return `Blocked by repo hook policy: ${entry.concept}. ${reappraisal}${citation}`;
+  }
   const unread =
     entry.match === 'argv' || entry.match === 'invocation' ? UNREAD_INVOCATION_NOTE : '';
   return (

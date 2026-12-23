@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { findBlockedPattern } from './blocked-patterns.js';
+import { buildPreToolUseDenyResponse, findBlockedPattern } from './blocked-patterns.js';
 
 /**
  * The `gh-owner-write` match kind over command lines as agents spell them.
@@ -217,5 +217,45 @@ describe('gh-owner-write — gh that is not the command word is no invocation', 
     "cat > note.md <<'EOT'\ngh pr comment 1\nEOT",
   ])('%s', (command) => {
     expect(isRefused(command)).toBe(false);
+  });
+});
+
+describe('gh-owner-write — where the clone has no bot', () => {
+  it('refuses no write, since the clone has no other route', () => {
+    expect(findBlockedPattern('gh pr comment 1', [ENTRY], () => false)).toBeNull();
+  });
+
+  it('asks for the bot only once a write with no token is found', () => {
+    const asked: string[] = [];
+    const hasBot = (): boolean => {
+      asked.push('asked');
+      return true;
+    };
+    const quiet = ['ls', 'gh pr view 1', 'GH_TOKEN="$t" gh pr comment 1'];
+
+    expect(quiet.map((command) => findBlockedPattern(command, [ENTRY], hasBot))).toStrictEqual([
+      null,
+      null,
+      null,
+    ]);
+    expect(asked).toStrictEqual([]);
+    expect(findBlockedPattern('gh pr comment 1', [ENTRY], hasBot)).not.toBeNull();
+    expect(asked).toStrictEqual(['asked']);
+  });
+});
+
+describe('gh-owner-write — the refusal', () => {
+  it('gives the route to take instead, and does not warn the agent off it', () => {
+    const { permissionDecisionReason } = buildPreToolUseDenyResponse({
+      ...ENTRY,
+      concept: 'owner-credential-write',
+      reappraisal: 'Use the typed command.',
+      citation: '.agent/rules/x.md',
+    }).hookSpecificOutput;
+
+    expect(permissionDecisionReason).toBe(
+      'Blocked by repo hook policy: owner-credential-write. Use the typed command. ' +
+        'Citation: .agent/rules/x.md.',
+    );
   });
 });
