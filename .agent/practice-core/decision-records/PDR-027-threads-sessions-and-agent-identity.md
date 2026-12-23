@@ -15,8 +15,7 @@ session to thread; see PDR-011's 2026-04-21 amendment);
 commitment is per-thread-per-session; see PDR-026's 2026-04-21
 amendment);
 [PDR-013](PDR-013-grounding-and-framing-discipline.md)
-(grounding discipline — identity registration is a session-open
-grounding step);
+(grounding discipline);
 [PDR-010](PDR-010-domain-specialist-capability-pattern.md)
 (specialists dispatched within a thread are session participants
 under this PDR's identity model, not thread identities themselves);
@@ -31,6 +30,14 @@ discipline binds to this PDR's tuple format).
 
 ## Amendment Log
 
+- **2026-12-23 — the identity row goes with the first records commit.**
+  The owner agreed these words: "The row goes on the branch of the
+  session's work, with its first records commit there. A session whose
+  work has no thread writes no row: its claim carries its identity."
+  §Consequences had asked for the row before any edit, so a session with
+  nothing to record had to change a tracked file and commit it. The
+  schema, the additive-identity rule and the session-close confirmation
+  are unchanged.
 - **2026-12-04 — the Cursor and Gemini seed variables retired.**
   The owner narrowed the platforms this estate renders adapters for:
   "We should reduce the target platforms to cover Claude and Codex, and in both
@@ -770,9 +777,11 @@ particular memory layout.
   it (one record per thread, not one record per repo).
 - Each thread's next-session record carries an **identity list**
   conforming to the schema above.
-- Session open includes an **identity-registration step** that
-  either updates `last_session` on the matching row or adds a
-  new row before any edits begin.
+- A session whose work has a thread takes an **identity-registration
+  step** that either updates `last_session` on the matching row or adds
+  a new row, with its first records commit on the branch of its work. A
+  session whose work has no thread writes no row; its claim carries its
+  identity.
 - Session close includes an **identity-update confirmation**
   that `last_session` is current on every identity row the
   session touched.
@@ -815,7 +824,7 @@ particular memory layout.
   guidance alone.** Per the
   `passive-guidance-loses-to-artefact-gravity` pattern, the
   additive-identity rule becomes environmental only when
-  installed as an always-applied session-open rule, a
+  installed as an always-applied rule, a
   session-close gate in `/session-handoff`, and a stale-identity
   health probe. Those installs are scoped by the
   Perturbation-Mechanism Bundle PDR's Family A Class A.2 layer

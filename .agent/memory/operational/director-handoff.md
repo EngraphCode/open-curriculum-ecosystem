@@ -161,7 +161,8 @@ conveniences, never the only home.
    acting, and runs the `coordination-fold` skill's ceremony, with plain calls, from the checkout
    that holds the branch;
    when the fold has already run earlier in the branch's landing slot, the wake only verifies
-   that the successor branch, its draft PR and the next wake exist.
+   that the fold's pull request merged and the folded branch is retired; no successor is
+   expected.
 5. **A settle watch on the landing-slot holder**: required checks green by name
    (`run-quality-gates`, `CodeQL`), no requested review unfinished (pr-lifecycle's state
    machine, item 5), zero unresolved review threads, then `CLEAN`; it stops loud on every

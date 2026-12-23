@@ -74,6 +74,7 @@ export const OAK_THREADS_MAPPING = {
       },
       thread_semantic: {
         type: 'semantic_text',
+        inference_id: '.elser-2-elastic',
       },
       thread_url: {
         type: 'keyword',

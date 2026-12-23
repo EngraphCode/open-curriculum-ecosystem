@@ -4,7 +4,7 @@
  * @remarks
  * Pure: turns the gathered {@link StatuslineParts} into the coloured segment
  * strings the layout in `statusline-render.ts` assembles, including the
- * pre-composed git-location rows (checkout name and branch; a `coord:`-prefixed
+ * pre-composed git-location rows (checkout name and branch; a `primary:`-prefixed
  * primary branch and a worktree row when in a linked worktree). It owns
  * colouring, labelling, and which facts share a location row; `statusline-render.ts`
  * owns the line/row geometry. Holds no I/O. The colour palette lives in
@@ -120,7 +120,7 @@ export interface Segments {
    * location (no coordination branch resolved), the checkout name on one row and
    * its branch on the next — or just the name outside a repository. When the
    * session sits in a linked worktree (a coordination branch resolved), three
-   * rows: the shared primary checkout's name, its branch prefixed `coord:`, then
+   * rows: the shared primary checkout's name, its branch prefixed `primary:`, then
    * this worktree's name and branch.
    */
   readonly locationRows: readonly string[];

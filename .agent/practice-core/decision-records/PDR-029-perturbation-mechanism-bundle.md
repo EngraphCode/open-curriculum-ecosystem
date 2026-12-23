@@ -541,9 +541,10 @@ passive guidance.
 
 **Required layers (default installs; host may override)**:
 
-1. **Session-open identity-registration rule** — a canonical
+1. **Identity-registration rule** — a canonical
    rule (e.g. a `register-identity-on-thread-join` rule) that
-   fires before any edits and requires the agent to update
+   fires at a session's first records commit (amended 2026-12-23,
+   per PDR-027) and requires the agent to update
    `last_session` on a matching identity row or add a new row,
    per PDR-027. The rule should point to a
    canonical identity preflight command when the host has one so
@@ -908,7 +909,7 @@ Practice.
   does not apply to A.1 (acknowledged exception; see Rationale
   and the §Class A.1 note).
 - **Family A Class A.2** installs three required layers — two
-  complementary (session-open identity-registration rule +
+  complementary (identity-registration rule +
   session-close identity-update gate) plus one additional
   coverage (stale-identity health probe) — with full platform
   parity; the gate's ritual step names the authoritative

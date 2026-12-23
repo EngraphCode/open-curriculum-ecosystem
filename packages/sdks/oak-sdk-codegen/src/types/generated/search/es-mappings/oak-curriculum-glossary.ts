@@ -85,6 +85,7 @@ export const OAK_CURRICULUM_GLOSSARY_MAPPING = {
       },
       term_semantic: {
         type: 'semantic_text',
+        inference_id: '.elser-2-elastic',
       },
       term_url: {
         type: 'keyword',

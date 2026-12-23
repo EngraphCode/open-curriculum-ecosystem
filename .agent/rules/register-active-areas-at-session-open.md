@@ -168,9 +168,7 @@ read model from immutable comms events — that any agent can read for "what
 has been happening here recently?" WS1
 (this rule) crystallises the active-area signal into a queryable structured
 registry. The rule converts a discoverable convention into an active,
-always-applied tripwire at session open — the same conversion
-[`register-identity-on-thread-join`](register-identity-on-thread-join.md)
-applies to identity rows.
+always-applied tripwire at session open.
 
 This rule is the second tripwire in the agent-collaboration family. The first
 is [`use-agent-comms-log`](use-agent-comms-log.md) (append on intent); this

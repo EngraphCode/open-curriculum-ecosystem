@@ -9,6 +9,7 @@ import {
   textFieldWithAnalyzers,
   KEYWORD_SUBFIELD,
   SEARCH_AS_YOU_TYPE_SUBFIELD,
+  SEMANTIC_TEXT_FIELD,
 } from './common.js';
 
 /**
@@ -28,9 +29,7 @@ export const SEQUENCES_FIELD_OVERRIDES = {
     contexts: createCompletionContexts(SEQUENCES_COMPLETION_CONTEXTS),
   },
   category_titles: textFieldWithAnalyzers(),
-  sequence_semantic: {
-    type: 'semantic_text',
-  },
+  sequence_semantic: SEMANTIC_TEXT_FIELD,
   sequence_url: {
     type: 'keyword',
     ignore_above: 1024,

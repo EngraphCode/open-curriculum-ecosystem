@@ -195,3 +195,24 @@ describe('segmentCommand reads redirections as the shell does', () => {
     expect(texts('"a>">x')).toStrictEqual([['a>', '>x']]);
   });
 });
+
+describe('segmentCommand — a literal document in a substitution', () => {
+  it('ends the substitution after the document, whatever quotes and parentheses its text holds', () => {
+    const body = "cat <<'EOF'\nfix: don't stop a) here\nEOF\n";
+    const segments = segmentCommand(`git commit -m "$(${body})" && git push`);
+
+    expect(segments.map((words) => words.map((word) => word.text))).toStrictEqual([
+      ['git', 'commit', '-m', `$(${body})`],
+      ['git', 'push'],
+    ]);
+    expect(segments[0]?.[3]?.nested).toStrictEqual([body]);
+  });
+
+  it('keeps a command that follows the document inside the substitution', () => {
+    const body = "cat <<'EOF'\nfix\nEOF\nls -l\n";
+    const segments = segmentCommand(`echo "$(${body})" x`);
+
+    expect(segments[0]?.[1]?.nested).toStrictEqual([body]);
+    expect(segments[0]?.[2]?.text).toBe('x');
+  });
+});

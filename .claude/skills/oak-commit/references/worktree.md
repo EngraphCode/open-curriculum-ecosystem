@@ -5,7 +5,9 @@ Part of [the `commit` skill](../SKILL.md). Read this before staging, when the co
 **Scope (owner ruling 2026-09-07, verbatim: "The commit queue was created to stop
 git operations colliding, that is not necessary for work in separate worktrees").**
 The queue and the bare `git:index/head` window serialise the SHARED PRIMARY
-checkout only. A lane in its own worktree (`.agent/sub-agents/roles.md`) commits by plain pathspec —
+checkout only. The coordination worktree is shared too, and has no queue: one seat
+at a time runs git in it, and any other seat writes its file there, runs no git, and
+names the paths to that seat. A lane in its own worktree (`.agent/sub-agents/roles.md`) commits by plain pathspec —
 `git add -- <paths>` then `git commit -F <message> -- <paths>` — hooks running,
 the author and committer as the estate's committer identity rule sets them, from
 the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables (the lane-setup skill

@@ -9,8 +9,8 @@ import type { ShellWord } from './shell-words.js';
  *
  * Residuals, which neither reader follows: a script built from unquoted
  * positional words (`bash -c '"$@"' _ git push`), since no one word of it
- * carries whitespace; a script on standard input (`bash <<< 'S'`, a
- * here-document or a pipe into a shell, `bash -s`); interpreters outside the
+ * carries whitespace; a script on standard input, which the Bash guard reads
+ * by its own second reading (`hook-policy/given-text.ts`); interpreters outside the
  * set (ash, mksh, fish, csh, `su -c`, `env -S`); a one-word script an
  * expansion turns into a command (`{git,push}`, `git${IFS}push`); and zsh's
  * digit clusters (`-1c`).
