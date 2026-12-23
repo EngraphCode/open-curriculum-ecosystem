@@ -78,8 +78,9 @@ then creates both `comms/` and the exact-display-name seen-file's
 `--comms-dir` / `--seen-file` pair is preserved verbatim and can therefore
 still manufacture a wrongly homed decoy (the F-41 class); use it only for a
 deliberate alternate target. Seed the registry files — guarded, so existing
-state is never overwritten — before the first collaboration-state move. The
-block below
+state is never overwritten — before the first collaboration-state move. Put
+the block below in a script file, whole, since its check guards its writes,
+and run that file by one plain command. The block
 roots every path at THIS repository's PRIMARY checkout (the first worktree
 in `git worktree list --porcelain`, the same home `resolveCoordinationHome`
 derives), so it is safe to run from a linked worktree too. Never seed
@@ -88,7 +89,8 @@ invisible to peers — the F-41 class. Scope: the block seeds only this
 repository's own canonical home. In a session whose declared coordination
 home is FOREIGN (an inter-Practice window per the join-ceremony skill),
 seed the declared home instead — running this block there would seed a
-local decoy while the foreign home stays unseeded.
+local decoy while the foreign home stays unseeded. Read what it prints: it
+exits 0 even when it stops.
 
 ```bash
 COORD_HOME="$(git worktree list --porcelain | head -1 | sed 's/^worktree //')"

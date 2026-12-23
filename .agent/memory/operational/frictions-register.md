@@ -905,8 +905,8 @@ records a cure, its Status line says so.
   `ls` (metadata) and the Read tool are unaffected, so the failure looks like empty files.
   (b) The shell is **zsh**: unquoted `$var` does NOT word-split (`cat $files` passes one joined
   string → "No such file"), and `local -n` namerefs are unsupported; write the items out,
-  split with `${=var}`, or put a `while read` loop in a script file made with the Write tool and
-  run that file by one plain command.
+  split with `${=var}`, or put a `while read` loop in a script file, if you have a tool that
+  writes files, and run that file by one plain command.
 - **Expected**: content reads either succeed or fail loudly; shell snippets behave per POSIX/bash
   assumptions or the dialect is surfaced.
 - **Workaround (verified)**: use the Read tool for those paths, or pass
