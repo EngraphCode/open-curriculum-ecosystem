@@ -2460,6 +2460,14 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
 - `skill:experiment` missed: the owner named it in mid-session for a question about a model, and at
   this harvest its text had not been read; whoever takes that question up opens it first.
 
+### Skill use, pull request 520
+
+Written by an Implementer from the seat's own account.
+
+- `skill:retrospective` changed: its question "why was that possible" turned a list of mistakes into
+  one cause, so no general rule was added.
+- `skill:graduate` changed: looking for what is already said cut the list of lessons.
+
 ## 2026-12-22 — Lapwing hunts Cirrus (7fa8d2): a successor started before the role had settled
 
 A session started as the Coordinator's successor. It grounded, waited, never held the role, and was
