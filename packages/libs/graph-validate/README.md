@@ -46,6 +46,7 @@ pnpm --filter @oaknational/graph-validate type-check
 pnpm --filter @oaknational/graph-validate lint
 pnpm --filter @oaknational/graph-validate test
 pnpm --filter @oaknational/graph-validate build
+pnpm --filter @oaknational/graph-validate test:e2e
 ```
 
 ## License

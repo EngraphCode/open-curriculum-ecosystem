@@ -338,7 +338,7 @@ const config: KnipConfig = {
       project: ['src/**/*.{ts,css}'],
     },
     'packages/libs/graph-validate': {
-      project: ['src/**/*.{ts,css}'],
+      project: ['src/**/*.{ts,css}', 'smoke-tests/**/*.ts'],
     },
     'packages/libs/logger': {
       project: ['src/**/*.{ts,css}'],
