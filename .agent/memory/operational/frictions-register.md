@@ -612,8 +612,8 @@ records a cure, its Status line says so.
 - **Status**: closed 2026-12-23 for the 30 root scripts that this repository owns alone,
   `agent-tools` and `agent-tools:collaboration-state` among them. They start their tool with
   `pnpm -C agent-tools run`, so the tool's own exit code reaches the caller and the recursive-run
-  block is gone. pnpm still prints two `[ELIFECYCLE]` lines after the tool's last words, one under
-  `pnpm --silent`. The 13 root scripts whose text the family manifest fixes keep the old form, and
+  block is gone. pnpm still prints up to two `[ELIFECYCLE]` lines after the tool's last words, one
+  for each pnpm in the chain that is not run with `--silent`. The 13 root scripts whose text the family manifest fixes keep the old form, and
   change only with the family.
 - **Owner direction status**: standing (owner 2026-06-19, as F-70).
 
@@ -698,7 +698,12 @@ records a cure, its Status line says so.
 - **Expected**: the canonical CLI invocation produces clean stdout (events only) so it composes with a background watcher without a documented bypass.
 - **Candidate cure**: a quiet entrypoint or `--silent`-clean wrapper for watch/stream commands, or bless the direct-node invocation for Monitor in the rule.
 - **Target surface**: root `package.json` scripts / `use-built-agent-tools-cli` rule / `comms-all-channels-watcher` rule
-- **Status**: open
+- **Status**: closed 2026-12-23: the fault is not there on pnpm 12.17.0. With stdout and stderr
+  taken to two files, the `$ …` echoes and the failure lines were on stderr in every call, and
+  stdout held the tool's output alone: `agent-tools:collaboration-state` (`--help`, and an unknown
+  action), `mcp:conformance` (`--help`, and a wrong flag) and `agent-tools:gate-slot status`, each
+  plain and `--silent`. The first two were read by `pnpm --filter` and by `pnpm -C`. `comms watch`
+  itself was not run; it starts through the same script as the first.
 - **Owner direction status**: standing (record-all-frictions, event `2dbd74f6`)
 
 ### F-90 — fresh git worktree has no `node_modules` / `agent-tools/dist`; gates and the CLI cannot run there until bring-up

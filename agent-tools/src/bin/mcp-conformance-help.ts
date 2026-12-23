@@ -14,8 +14,8 @@
  * differently for each.
  */
 export const HELP_TEXT = `Usage: pnpm -s mcp:conformance --target <url> [options]
-(the -s keeps stdout pure JSON: without it, pnpm's own failure reporter
-appends to stdout when a failing run exits 1)
+(stdout holds the run's own output: pnpm 12.17.0 writes its echo and its
+failure lines to stderr, with the -s and without it)
 
 Runs MCPJam conformance suites (lockfile-installed @mcpjam/cli) against a
 deployed MCP surface. Each suite runs once per MCP protocol revision it is

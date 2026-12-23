@@ -38,7 +38,7 @@ domain-specific flows:
 - `claude-agent-ops`: run a summary-first health probe for agent infrastructure drift, run preflight checks, and clean up leftover agent worktrees.
 - `codex-reviewer-resolve`: resolve a repo-local Codex reviewer adapter to the exact `.codex` and canonical `.agent` files that should ground a review.
 - `protocol-conformance`: recompute the estate's collaboration-protocol tier from artefacts and gates and compare it against the declared floor.
-- `mcp-conformance`: run MCPJam conformance suites (lockfile-installed `@mcpjam/cli`) against a deployed MCP surface — verdicts BY NAME against committed baselines (default), capture observation seeds for authoring baselines via `--seed`, or drive every advertised tool once with its advertised example inputs and render the reviewer walkthrough pack via `--drive` (root alias `pnpm -s mcp:conformance` — the `-s` keeps stdout pure JSON on failing runs).
+- `mcp-conformance`: run MCPJam conformance suites (lockfile-installed `@mcpjam/cli`) against a deployed MCP surface — verdicts BY NAME against committed baselines (default), capture observation seeds for authoring baselines via `--seed`, or drive every advertised tool once with its advertised example inputs and render the reviewer walkthrough pack via `--drive` (root alias `pnpm mcp:conformance` — pnpm 12.17.0 writes its own lines to stderr, so stdout holds the run's output alone).
 
 ## Structure
 
@@ -209,10 +209,10 @@ registry paths between commands. On those commands the explicit flags stay for d
 recovery and replay, never as the normal path (OCE friction F-19, settled 2026-06-28). `comms
 direct` and `comms reply` still take `--active` and `--comms-dir` explicitly.
 
-To capture a command's output in a script, run the shortcut silently (`pnpm -s agent-tools:<topic>
--- <command>`) or call `node agent-tools/dist/src/bin/agent-tools.js` directly; without `-s` the
-pnpm wrapper prints its script preamble ahead of the command's stdout and the captured value is
-polluted (OCE friction F-36, settled 2026-08-14).
+To capture a command's output in a script, capture stdout alone. pnpm 12.17.0 writes its script
+preamble and its failure lines to stderr, so the captured value is the command's own (seen
+2026-12-23). A capture that joins both streams takes those lines too; call `node
+agent-tools/dist/src/bin/agent-tools.js` directly there.
 
 For directed messages (`comms direct` / `comms reply`), the body
 (whether inline or from file) must contain at least one non-

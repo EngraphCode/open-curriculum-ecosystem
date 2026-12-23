@@ -1006,8 +1006,9 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **A `pnpm --filter` script turns every non-zero exit code into 1.** A caller that tells one
   exit code from another calls the tool with `pnpm exec` (2026-11-24), or through a root script
   that starts it with `pnpm -C agent-tools run`, which keeps the tool's own code;
-  `package.json` shows which form a script uses. In both forms pnpm prints its own lines on
-  stderr and leaves stdout to the tool (pnpm 12.17.0, 2026-12-23).
+  `package.json` shows which form a script uses. In both forms pnpm prints its echo of the
+  command and its failure lines on stderr, and stdout is the tool's. `--silent` hides the outer
+  pnpm's lines and not those of a nested one; `-s` hid nothing (pnpm 12.17.0, 2026-12-23).
 - **A second branch checked out in a worktree while its push hook runs fails the push**: the
   hook proves the working tree. Leave the tree alone until the push returns, and take a second
   look in a second worktree (2026-11-23).
