@@ -65,11 +65,6 @@ he answered:
 Not done instead: one large conversion, which would hold back the repairs that agents need now; and repairs
 alone, which would leave each tool to be learned separately.
 
-**Live from the superseded plan.** Friction F-135 is open and marked as the owner's priority: `comms inbox`
-refuses `--since`, so the sweep that the watcher rule requires has no command. The superseded plan carried it.
-This node carries it now, ahead of the general order. No delivery plan holds it yet, and the first piece does
-not.
-
 ## Success looks like
 
 - No command, hook or check falls short of the shared rules.

@@ -263,8 +263,21 @@ window from BEFORE session open.** An event landing between session-open
 and watcher-arm is otherwise absorbed into the watcher's baseline and
 never notified (two instances in one day, 2026-06-10; owner-approved
 2026-06-11). The same sweep fires after ANY watcher restart, covering
-the restart's gap window. Use an inbox-shaped read, never `ls -t |
-head`.
+the restart's gap window. Use this command, never `ls -t | head`:
+
+```bash
+pnpm agent-tools:collaboration-state -- comms list --comms-dir <primary-checkout>/.agent/state/collaboration/comms --since <iso-time-before-the-window> --tail <n>
+```
+
+`--since` takes a time before session open or, after a restart, before the
+old watcher's last delivery. Give `--comms-dir` as an absolute path, because a
+relative one resolves inside the worktree the command runs from. The default
+tail is 20: raise `--tail` until the two numbers in the header
+(`newest <x> of <y> event(s)`) are equal, or the oldest events of the window
+are left out. The list gives one line an event, your own included;
+`comms show --comms-dir <the same> --event-id <id>` gives a message's body.
+`comms inbox` cannot do this sweep: it takes no `--since`, and it leaves out
+every event the watcher has already marked as seen in the file they share.
 
 ### Hardened against silent hangs
 
