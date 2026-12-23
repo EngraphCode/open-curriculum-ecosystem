@@ -156,7 +156,7 @@ Notes:
 
 Notes:
 
-- `sequence_semantic` is required in every sequence document, so always include the semantic clause.
+- The document builder fails if `sequence_semantic` is empty, so every sequence document it builds has the field. Always include the semantic clause.
 - Return canonical URLs so the UI can deep link to sequence pages.
 
 ## Suggestion / type-ahead
@@ -238,7 +238,7 @@ The script issues a `delete_by_query` request targeting `@timestamp < now-<days>
 
 ## Implementation Guidance
 
-- Build queries using pure functions (see `src/lib/queries`) so they are unit testable.
+- Build queries using pure functions (see `packages/sdks/oak-search-sdk/src/retrieval/retrieval-search-helpers.ts`) so they are unit testable.
 - Always normalise filters (lowercase slugs) before hashing for caching.
 - Honour `SEARCH_INDEX_TARGET` when constructing index names so sandbox runs stay isolated.
 - Update this document and corresponding tests whenever mappings or query logic change.

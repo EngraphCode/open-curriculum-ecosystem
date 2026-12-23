@@ -162,10 +162,10 @@ function collectPhrases(group: SynonymGroup, phrases: Set<string>): void {
  * be matched as phrases rather than individual tokens. Used by the search app
  * for phrase detection during query preprocessing.
  *
- * ES synonym filters apply after tokenization, so phrase synonyms like
- * `straight line => linear` cannot expand via the synonym filter. This vocabulary
- * enables phrase detection, a complementary mechanism that adds `match_phrase`
- * boosting to the RRF retriever for exact phrase matches.
+ * The `synonym_graph` filter expands multi-word terms such as `straight line` as
+ * well as single words, which widens what a query can match. This vocabulary
+ * serves ranking: it enables phrase detection, a complementary mechanism that adds
+ * `match_phrase` boosting to the RRF retriever for exact phrase matches.
  *
  * @returns ReadonlySet of multi-word curriculum terms
  *

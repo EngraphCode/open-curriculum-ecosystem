@@ -8,19 +8,19 @@ Accepted
 
 The search system uses **two complementary mechanisms** for vocabulary support, both drawing from the same SDK synonym data:
 
-1. **ES Synonym Expansion** — Single-word tokens are expanded at query time via the `synonym_graph` filter
+1. **ES Synonym Expansion** — Single-word and multi-word terms are expanded at query time via the `synonym_graph` filter
 2. **Phrase Detection + Boosting** — Multi-word terms are detected and boosted via `match_phrase` queries
 
-This ADR documents the phrase boosting mechanism, which is architecturally necessary because ES synonym filters apply after tokenization. Multi-word synonyms like "straight line" are tokenized to `["straight", "line"]` before the synonym filter runs, so phrase-level synonym rules cannot match.
+This ADR documents the phrase boosting mechanism, which serves ranking. Elasticsearch splits the synonym rules into tokens in the same way as the query, so a rule for a multi-word term like "straight line" matches those words in a row and widens what the query can find. Phrase boosting then raises the score of documents that contain the exact phrase.
 
 Diagnostic analysis (18 queries) revealed that approximately 40% of SDK synonyms are multi-word phrases:
 
-| Pattern             | Mechanism                   | Purpose                      |
-| ------------------- | --------------------------- | ---------------------------- |
-| Single-word synonym | ES synonym expansion        | Query token expansion        |
-| Multi-word synonym  | Phrase detection + boosting | Exact phrase relevance boost |
+| Pattern             | Mechanism                                              | Purpose                                            |
+| ------------------- | ------------------------------------------------------ | -------------------------------------------------- |
+| Single-word synonym | ES synonym expansion                                   | Query expansion                                    |
+| Multi-word synonym  | ES synonym expansion, plus phrase detection + boosting | Query expansion, plus exact phrase relevance boost |
 
-Examples of multi-word curriculum terms requiring phrase boosting:
+Examples of multi-word curriculum terms that phrase boosting ranks higher:
 
 - "straight line" (boosts linear-graphs lessons)
 - "completing the square" (boosts quadratics lessons)
@@ -67,12 +67,12 @@ ES Search
 
 ## Rationale
 
-| Alternative                 | Why Rejected                                       |
-| --------------------------- | -------------------------------------------------- |
-| Shingle-based analyzers     | Requires index recreation, complex configuration   |
-| Query-time expansion        | Adds latency, complex scoring                      |
-| Pre-tokenized synonym rules | ES synonym graph API limitation                    |
-| **Phrase boost queries**    | **Simple, non-invasive, follows existing pattern** |
+| Alternative                 | Why Rejected                                                 |
+| --------------------------- | ------------------------------------------------------------ |
+| Shingle-based analyzers     | Requires index recreation, complex configuration             |
+| Query-time expansion        | Adds latency, complex scoring                                |
+| Pre-tokenized synonym rules | Synonym rules serve matching; phrase boosting serves ranking |
+| **Phrase boost queries**    | **Simple, non-invasive, follows existing pattern**           |
 
 The chosen approach mirrors the existing query structure patterns in `rrf-query-builders.ts`, keeping changes minimal and architectural consistency high.
 
@@ -140,3 +140,11 @@ Files changed:
 
 - [ADR-063: SDK Domain Synonyms Source of Truth](063-sdk-domain-synonyms-source-of-truth.md) — Establishes SDK as vocabulary source
 - [ADR-082: Fundamentals-First Search Strategy](082-fundamentals-first-search-strategy.md) — This is Phase B.5 of Tier 1
+
+## Amendment Log
+
+- **2026-12-23 — the reason for phrase boosting corrected.** The Context and the
+  "Pre-tokenized synonym rules" row now say that the `synonym_graph` filter
+  matches multi-word terms, and that phrase boosting is there for ranking. See
+  Elastic's [synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
+  The decision is unchanged.

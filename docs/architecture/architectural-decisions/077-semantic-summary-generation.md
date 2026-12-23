@@ -32,9 +32,9 @@ Update 2026-03-21: the enduring part of this ADR is local deterministic summary
 generation. The current bulk-first implementation routes that through
 `semantic-summary-generator.ts` and document transforms; it does not depend on
 a standalone Redis semantic-summary cache. Threads now have their own semantic
-retrieval path (see ADR-110). Sequences remain lexical-only today but the
-replacement contract is now permanent in ADR-139 and summarised in
-`apps/oak-search-cli/docs/INDEXING.md`.
+retrieval path (see ADR-110). Sequences have one too: `sequence_semantic` is
+generated at indexing and searched together with BM25. Its contract is in
+ADR-139 and is summarised in `apps/oak-search-cli/docs/INDEXING.md`.
 
 ### Original Phase 3 Scope: Lessons and Units Only
 
@@ -283,3 +283,9 @@ This is an **interim solution**. The long-term goal is for the upstream Oak API 
 See:
 `../../../.agent/plans/sector-engagement/ooc-api-wishlist/archive/upstream-api-metadata-wishlist.md`
 for the full request.
+
+## Amendment Log
+
+- **2026-12-23 — sequence retrieval brought up to date.** The Decision's update
+  paragraph now says that `sequence_semantic` is generated at indexing and
+  searched. The decision is unchanged.
