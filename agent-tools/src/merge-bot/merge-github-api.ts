@@ -113,7 +113,7 @@ async function sendMergePut(
  */
 function workflowFileCure(status: number, detail: string): string {
   return status === 403 && detail.includes('without `workflows` permission')
-    ? ". What has worked: merge the base branch into the pull request's branch, let the checks run, have a review name the new head, then merge again. Do not widen the token, and do not merge under a person's name"
+    ? ". This has worked once: fetch, merge the base branch into the pull request's branch (never rebase), push, let the checks run, have the new head reviewed (a local review is posted with `--commit <new head>`), then run this same command again. Do not widen the token, and do not merge under a person's name"
     : '';
 }
 

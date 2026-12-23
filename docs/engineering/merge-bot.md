@@ -321,10 +321,11 @@ member, live in `token-scopes.ts` beside the decisions they justify.
 One merge has been refused for want of it (seen once, 2026-12-23): the branch
 and `main` had both changed the same workflow file, and GitHub answered `403`,
 "refusing to allow a GitHub App to create or update workflow … without
-`workflows` permission". The cure is to merge `origin/main` into the branch, so
-that the merged file equals the branch's own, let the checks run, have the review
-name the new head, and merge again. Nobody widens the token for it or merges
-under a person's name.
+`workflows` permission". What worked: fetch, merge `origin/main` into the branch
+(never rebase), so that the merged file equals the branch's own, push, let the
+checks run, have the new head reviewed (a local review is posted with
+`--commit <new head>`), then run the same merge command again. Nobody widens the
+token for it or merges under a person's name.
 
 `.github/merge-bot.json` is the **single authority** for which app is this
 clone's bot (`appSlug`, `appId`, `repo`). It is **per-checkout and never

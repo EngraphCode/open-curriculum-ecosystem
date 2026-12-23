@@ -21,6 +21,9 @@ import { makeDoorPort } from './test-helpers/door-port.js';
 
 const HEAD_OID = SETTLED_HEAD_OID;
 
+/** The step that marks the advice for a merge refused over a workflow file. */
+const WORKFLOW_FILE_CURE = /merge the base branch into/iu;
+
 const makeReading = settledReading;
 
 /** A fetch port capturing every call; responses served from a constant table. */
@@ -172,7 +175,7 @@ describe('runMergeExecution', () => {
 
     assert(!outcome.ok, 'the refused merge is reported as a failure');
     expect(outcome.error.message).toContain(githubsWords);
-    expect(outcome.error.message).toMatch(/merge the base branch into/iu);
+    expect(outcome.error.message).toMatch(WORKFLOW_FILE_CURE);
   });
 
   it('does not offer the workflow-file cure for a 403 with another cause', async () => {
@@ -185,7 +188,7 @@ describe('runMergeExecution', () => {
 
     assert(!outcome.ok, 'the refused merge is reported as a failure');
     expect(outcome.error.message).toContain('Resource not accessible by integration');
-    expect(outcome.error.message).not.toMatch(/merge the base branch into/iu);
+    expect(outcome.error.message).not.toMatch(WORKFLOW_FILE_CURE);
   });
 
   it('fails fast on an empty minted token before reading anything', async () => {
