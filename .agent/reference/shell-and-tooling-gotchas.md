@@ -1025,10 +1025,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   request**; write the full reference (2026-11-23).
 - **Deleting a head branch bumps its closed pull request's update time**, so a
   `review-cost survey` by date lists pull requests the window never touched (2026-11-24).
-- **`merge-bot merge` exits at once when GitHub has not yet computed mergeability for a new
-  tip**; a second run a minute later waits as usual. A second concurrent call on one pull
-  request waits as the first does, so one caller in one loop is enough (2026-11-21;
-  2026-11-22).
+- **A second concurrent `merge-bot merge` on one pull request waits as the first does**, so one
+  caller in one loop is enough (2026-11-21; 2026-11-22).
 - **A lint limit on one function that refuses a rearrangement twice is asking for a named
   helper**: each rearrangement moved the count from the statement limit to the line limit
   (2026-11-22).

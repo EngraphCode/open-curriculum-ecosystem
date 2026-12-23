@@ -41,14 +41,18 @@ const GITHUB: GithubScript = ({ method, url }) => {
   return url === REPO ? { status: 200, body: { allow_merge_commit: true } } : undefined;
 };
 
+/** What GitHub answers for `mergeable` until it has worked it out. */
+const NOT_WORKED_OUT = 'UNKNOWN';
 const notWorkedOutYet: ReadReading = translatedReading(() =>
-  viewPayload(HEAD, { mergeable: 'UNKNOWN' }),
+  viewPayload(HEAD, { mergeable: NOT_WORKED_OUT }),
 );
 const settled: ReadReading = () => ok(settledReading());
 
-function brokenGh(): ReturnType<GhCommandExecutor> {
-  throw new Error('gh not found');
-}
+const GH_FAILURE = 'gh not found';
+const brokenGh: GhCommandExecutor = () => {
+  throw new Error(GH_FAILURE);
+};
+const broken: ReadReading = translatedReading(brokenGh);
 
 /** One merge of pull request 42 whose polls take `looks` in turn. */
 async function mergeOver(looks: readonly ReadReading[], args: readonly string[] = []) {
@@ -79,23 +83,33 @@ async function mergeOver(looks: readonly ReadReading[], args: readonly string[] 
 }
 
 describe('runMergeBotCli merge, at its first look', () => {
-  it('waits while GitHub is still working out the mergeability, then merges', async () => {
-    const run = await mergeOver([notWorkedOutYet, settled]);
+  it.each([
+    ['one look', [notWorkedOutYet]],
+    ['two looks', [notWorkedOutYet, notWorkedOutYet]],
+  ])('waits %s for GitHub to work out the mergeability, then merges', async (_long, unanswered) => {
+    const run = await mergeOver([...unanswered, settled]);
 
     expect(run).toMatchObject({ exit: 0, merged: true });
   });
 
   it('stops at once for any other failure, though the next look would have been sound', async () => {
-    const run = await mergeOver([translatedReading(brokenGh), settled]);
+    const run = await mergeOver([broken, settled]);
 
     expect(run).toMatchObject({ exit: 1, merged: false });
-    expect(run.said).toContain('gh not found');
+    expect(run.said).toContain(GH_FAILURE);
+  });
+
+  it('stops at once for any other failure after a wait in which no reading was completed', async () => {
+    const run = await mergeOver([notWorkedOutYet, broken, settled]);
+
+    expect(run).toMatchObject({ exit: 1, merged: false });
+    expect(run.said).toContain(GH_FAILURE);
   });
 
   it('gives up when the poll budget ends and GitHub has still not answered', async () => {
     const run = await mergeOver([notWorkedOutYet, notWorkedOutYet, settled], ['--max-polls', '2']);
 
     expect(run).toMatchObject({ exit: 1, merged: false });
-    expect(run.said).toContain('mergeability not yet computed');
+    expect(run.said).toContain(NOT_WORKED_OUT);
   });
 });

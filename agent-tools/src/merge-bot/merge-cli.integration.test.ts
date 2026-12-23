@@ -337,20 +337,6 @@ describe('runMergeBotCli merge', () => {
     expect(run.errText()).not.toContain(TOKEN);
   });
 
-  it('fails fast on a FIRST-poll reading failure — a broken environment never burns the budget', async () => {
-    const run = runMerge({
-      args: [...PR_ARGS],
-      readings: [settledReading()],
-      overrides: {
-        readReadingImpl: () => err(new ReadingUnavailableError('gh not found')),
-      },
-    });
-
-    expect(await run.exit).toBe(1);
-    expect(run.sleeps).toEqual([]);
-    expect(run.errText()).toContain('gh not found');
-  });
-
   it('retries a TRANSIENT reading failure within the budget after a working first poll', async () => {
     const sequence = [
       ok(runningChecksReading()),

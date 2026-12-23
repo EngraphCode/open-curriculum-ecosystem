@@ -37,7 +37,8 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   A pull request whose mergeability GitHub is still working out (UNKNOWN) is
   waited for from the first poll; one that is never worked out is waited for
   through the whole poll budget, and then the command exits 1. Any other
-  reading that fails on the first poll stops the command at once (exit 1).
+  failed reading stops the command at once (exit 1) until one poll has
+  completed a reading, and is retried after that.
   Each poll line names the checks it read as not finished: reported checks
   still pending, or, on the bot's own PR once its verdict would otherwise
   merge, required contexts the tip has not reported. A refusal says the

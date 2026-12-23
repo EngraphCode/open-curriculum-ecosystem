@@ -84,7 +84,8 @@ because some rests on one note, and no cost in time was measured.
 - **Change.** "Not worked out yet" becomes a kind of its own, which the first poll waits for within the limit
   that exists. Any other first failure still stops at once.
 - **Files.** `pr-watch/state-gh.ts`, `merge-bot/merge.ts`, `merge-bot/merge-cli.ts`,
-  `merge-bot/merge-usage.ts`, and their tests.
+  `merge-bot/merge-usage.ts`, the new `merge-bot/merge-reading.ts` and `merge-bot/merge-retry.ts`, and their
+  tests.
 
 ### 4. A local review carries the commit that was read
 

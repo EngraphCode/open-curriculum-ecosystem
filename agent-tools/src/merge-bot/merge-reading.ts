@@ -22,8 +22,7 @@ export class ReadingUnavailableError extends Error {}
 
 /**
  * GitHub has not worked out yet whether the branch can merge. The reading worked and the answer
- * is on its way, so the poll loop waits for it from its first look, where any other failed
- * reading means a broken environment.
+ * is on its way, so the poll loop waits for it from its first look (`merge-retry.ts`).
  */
 export class MergeabilityPendingError extends ReadingUnavailableError {}
 

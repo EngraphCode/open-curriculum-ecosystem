@@ -29,8 +29,6 @@ describe('translatedReading', () => {
     const failure = failureOver(() => viewPayload(HEAD, { mergeable: 'UNKNOWN' }));
 
     expect(failure).toBeInstanceOf(MergeabilityPendingError);
-    // Still a failed reading, so a later poll outwaits it as it does any other.
-    expect(failure).toBeInstanceOf(ReadingUnavailableError);
   });
 
   it('says any other failure as a reading that is unavailable, with its cause named', () => {
