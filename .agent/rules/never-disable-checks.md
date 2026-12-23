@@ -18,8 +18,8 @@ it, the work is escalated to a dedicated plan that owns the fix while
 the gate remains active and blocking.**
 
 This rule binds the **agent** absolutely. The **owner** may change
-gate policy by a recorded standing ruling — named session class,
-substitute gates carrying every check at the original gate's scope,
+gate policy by a recorded standing ruling — named class of session or
+of change, substitute gates carrying every check at the original gate's scope,
 and a reopen condition — per PDR-025 §Gate binding and policy
 authority (the single home of that authority model). Within a
 recorded ruling's exact scope the ruling is the governing policy;

@@ -44,7 +44,8 @@ CI-only failure is immediately diagnostic — it indicates an environmental
 or configuration issue, never a missing check. There are two exceptions. Some
 checks run only on GitHub (design principle 1 names them). And on a
 Markdown-only pull request CI runs only the Markdown gate set (see the CI
-bullet below), while pre-push still runs everything.
+bullet below), while the pre-push hook still runs everything, unless the push
+skips it by the owner's ruling on Markdown-only pushes.
 
 ### Coverage matrix
 
@@ -308,8 +309,10 @@ and the existing splits stay.
   and `unit-tests`, `knip-depcruise`, `browser-tests` and `schema-drift-status`
   skip with them. The fan-in accepts each of those skips by the job's name and
   only under that verdict. Pushes to `main`, and any pull request with one path
-  that is not Markdown, run every gate. Pre-push runs the whole set on every
-  push, a Markdown-only one included.
+  that is not Markdown, run every gate. The pre-push hook runs the whole set on
+  every push it runs on. By the owner's ruling of 2026-12-23, a push of Markdown
+  alone may skip it, with the secret scan and the review cost gate run by hand
+  first (the `pr-lifecycle` skill, "A Markdown-only push").
 - `pnpm check` runs the full verify-only set; it does not clean first.
 - `pnpm check:docs` runs root Prettier and Markdownlint checks plus the
   documentation-specific reference-direction, machine-local-path, internal-link,
@@ -352,3 +355,4 @@ and the existing splits stay.
 | 2026-12-17 | A Markdown-only pull request (every changed path a `.md` file, at any depth) runs only the Markdown gates in CI: `secret-scan`, `install`, `static-checks` and `change-scope`. `build`, `schema-drift` and `windows-basic` need `change-scope` and skip under its verdict, and the jobs that need them skip with them; `run-quality-gates` accepts each skip by job name only under that verdict. `static-checks` gains the agent-tools unit tests, which read the repository's Markdown. Corrected the record of the `schema-drift` pair: both are in the fan-in's needs and advisory because their verdict never fails them. Pushes to `main` and pre-push run every gate.                                                                                                                                                                                                                                                                                                                            |
 | 2026-12-21 | Added §Trust model for `pull_request` workflows: a collaborator with push rights already holds every permission a `pull_request` workflow can declare, so a compute and publish job split is not a security boundary against a same-repository collaborator. First recorded from a review finding of 2026-09-06.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | 2026-12-23 | Corrected the whole record, which had not followed the light-commit, full-push change of 2026-10-05 (the owner's rulings of 2026-09-12 and 2026-10-04). Pre-commit runs only the staged format and Markdown checks and the lint of changed workspaces: `sdk-codegen`, `build`, `type-check`, `test`, `knip`, `depcruise`, `repo-validators` and `lint:shell` do not run there, and the 2026-06-05 case for running a build, knip and depcruise at commit is retired. Pre-push runs the whole of `pnpm check`, so the widget and a11y tests run there too, and it no longer runs the schema-drift advisory. `pnpm check` runs no `clean`, so the clean-rebuild guarantee is retired. Added the rows `docs-validators`, `lint:runtime-only`, review cost gate, `windows-basic`, CodeQL, Vercel deployment and `preview-serves`, and named every check that runs only on GitHub in design principle 1. This entry corrects the record; it changes no gate.                                                 |
+| 2026-12-23 | A push whose every file is Markdown may skip the pre-push hook, by the owner's ruling of that day, with the secret scan and the review cost gate run by hand before it. The CI gate set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
