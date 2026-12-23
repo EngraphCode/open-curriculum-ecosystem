@@ -408,12 +408,12 @@ again (pr-lifecycle §merge boundary;
 the settlement verdict itself, merges only on SETTLE-READY (or, with no
 review, on that stated reason), and pins the verdicted tip's sha in its own
 call, so the landing merge's second parent IS the head the verdict was read
-on and a head moved between verdict and merge answers 409 rather than landing unverdicted. A client-side merge with a
-head-match flag checks the sha and nothing else — the 1.179.0 carrier landed
-that way on 2026-09-09 (ead92d875's second parent is 007b0d32e) with no
-tool-side recomputation of the reviewer leg, which is the gap the front door
-closes. Squash or rebase would diverge the history from upstream
-and make the next sync a conflict.
+on and a head moved between verdict and merge answers 409 rather than
+landing unverdicted. A client-side merge with a head-match flag checks the sha
+and nothing else — the 1.179.0 carrier landed that way on 2026-09-09
+(ead92d875's second parent is 007b0d32e) with no tool-side recomputation of
+the reviewer leg, which is the gap the front door closes. Squash or rebase
+would diverge the history from upstream and make the next sync a conflict.
 
 ### 8a. The other open lanes at a landing
 

@@ -64,12 +64,12 @@ local reviews the bot posted among them:
   belongs to or collaborates on the repository, a bot or a deleted account
   holds the merge so.
 - **One review of any commit of the pull request exists, or the seat states
-  its reason for none.** A reviewer who
-  reviewed an earlier commit owes nothing on a later tip until a round is
-  asked of them. A skip notice, a vendor's failed-run body and an
-  empty-bodied review (the API creates one per thread reply) are not
-  reviews. With no review the verdict is `SILENT-WAIT-NO-REVIEWER` and the
-  command refuses, unless it is given that reason (below).
+  its reason for none.** A reviewer who reviewed an earlier commit owes
+  nothing on a later tip until a round is asked of them. A skip notice, a
+  vendor's failed-run body and an empty-bodied review (the API creates one per
+  thread reply) are not reviews. With no review the verdict is
+  `SILENT-WAIT-NO-REVIEWER` and the command refuses, unless it is given that
+  reason (below).
 - **A local review is a review.** A reviewer run off GitHub (a sub-agent
   reviewer in the seat's own session) leaves its report with
   `merge-bot pull-request local-review --pr <n> --reviewer <name> --file <report>`,
