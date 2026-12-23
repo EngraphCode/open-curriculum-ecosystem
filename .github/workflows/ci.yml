@@ -1,8 +1,10 @@
 name: CI
 
 # Quality-gate pipeline for PRs targeting main, and pushes to it. Parallel jobs
-# let each gate report independently, while superseded PR runs cancel. A final `run-quality-gates` fan-in job is the single required status
-# check: it fails unless EVERY gate succeeded (so a failed, cancelled, or skipped
+# let each gate report independently, while superseded PR runs cancel. A final
+# `run-quality-gates` fan-in job is a required status check (the branch ruleset is
+# the authority on the full set: `gh api repos/<owner>/<repo>/rules/branches/main`):
+# it fails unless EVERY gate succeeded (so a failed, cancelled, or skipped
 # gate all block, except the skips the fan-in names as by design), so the
 # branch ruleset and the Release workflow's `workflow_run: [CI]` trigger need no
 # change while every split job is blocking. The by-design skips are the
@@ -556,7 +558,7 @@ jobs:
         working-directory: agent-tools
         run: node --import tsx smoke-tests/pnpm-by-name-launch.smoke.ts
 
-  # Single required status check: fans in every job above (the family
+  # A required status check: fans in every job above (the family
   # contract: one required context fed by every job) and fails unless every
   # one succeeded — failed, cancelled, AND skipped results all block (fail-closed,
   # so adding an `if:` guard to a gate later cannot silently bypass it), with
