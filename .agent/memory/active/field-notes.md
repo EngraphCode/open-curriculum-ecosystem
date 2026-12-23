@@ -2731,9 +2731,13 @@ of other seats' pull requests, and its own handover. Written by the Coordinator 
   ruling and one was a real loss. Old lessons age faster than they look.
 - **Asking what a list was before deciding its fate.** 420 lessons known as "picks" were taken for
   the best. The script that made them showed that they were every lesson from two files.
-- **A question on a card that carried the uncomfortable number.**
 - **An agent that had not read the handover page wrote the test questions from the transcript.** It
   also returned five promises to the owner that looked unkept.
+- **An outgoing coordinator's successor reviewed the handover before taking it.** Ten findings, all
+  taken: a lane with a new holder that the pages called free, a list of acts that left out its first
+  job, readings shown as the owner's words, and a limit that the page never stated. A fresh agent
+  answering questions from the same pages had found none of these: it was asked what the pages say,
+  and the successor what it would have to do.
 
 ### Seen, one instance each
 
