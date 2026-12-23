@@ -33,13 +33,8 @@ resolution is sufficient.
 
 ## Phase 1: Measure the Divergence
 
-```bash
-git fetch origin main
-git merge-base HEAD origin/main          # find the fork point
-git rev-list HEAD..origin/main --count   # commits behind
-git rev-list origin/main..HEAD --count   # commits ahead
-git diff --stat HEAD..origin/main | tail -3  # files changed on main
-```
+Run the commands in [Phase 1 of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-1-measure-the-divergence),
+which measure each side from the fork point.
 
 Understand the scale before planning. A 10-file merge and a 700-file merge
 need different levels of rigour.
@@ -70,11 +65,7 @@ may have semantic conflicts.
 
 ### 2c. Find files the other branch deleted
 
-```bash
-git diff --name-only --diff-filter=D \
-  $(git merge-base HEAD origin/main)..origin/main \
-  -- 'path/to/workspace/src/'
-```
+List them with the command in [2c of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2c-deleted-file-cascade-analysis).
 
 For each deleted file, grep your branch for imports of it. Files that
 auto-merge cleanly but import a deleted module will fail at type-check time
@@ -111,17 +102,7 @@ own but break when combined**.
 
 ### 4a. Deleted-file import cascade
 
-For every file the other branch deleted, grep your branch for imports:
-
-```bash
-for deleted in $(git diff --name-only --diff-filter=D \
-  $(git merge-base HEAD origin/main)..origin/main -- 'src/'); do
-  basename=$(basename "$deleted" .ts)
-  grep -rn "$basename" src/ --include='*.ts' | grep import
-done
-```
-
-Any match is a type-check failure waiting to happen after merge.
+For every path listed in 2c, grep your branch for imports of it. Any match is a type-check failure waiting to happen after merge.
 
 ### 4b. Interface signature changes in auto-merged files
 
@@ -144,9 +125,9 @@ List the other branch's new files that call your changed interfaces:
 
 ```bash
 git diff --name-only --diff-filter=A \
-  $(git merge-base HEAD origin/main)..origin/main -- 'src/' |
-while read f; do
-  git show origin/main:"$f" | grep -l 'yourFunction' && echo "$f"
+  $(git merge-base HEAD origin/main)..origin/main |
+while read -r f; do
+  git show origin/main:"$f" | grep -q 'yourFunction' && echo "$f"
 done
 ```
 

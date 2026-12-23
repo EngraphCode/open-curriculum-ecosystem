@@ -23,7 +23,7 @@ phases; the ADR owns the authority ordering and phase transition.
 - **Templates (the interim mechanism)**:
   `packages/sdks/oak-sdk-codegen/code-generation/typegen/bulk/schema-templates.ts`
   with `-part2.ts` and `-part3.ts`, generated into
-  `src/types/generated/bulk` by `bulkgen`. Behaviour changes go in the
+  `src/types/generated/bulk` by `generate:bulk`. Behaviour changes go in the
   templates, never the generated output.
 - **The authority**: upstream's published bulk JSON Schema, served
   beside the bulk endpoint and shipped inside the bundle; the committed
@@ -34,33 +34,47 @@ phases; the ADR owns the authority ordering and phase transition.
 
 ## Procedure
 
-1. **Refresh and date the bundle first.** Download a fresh bundle and
-   read `manifest.json`'s `downloadedAt` before comparing anything —
+Run each command at the repository root, in a built worktree.
+
+1. **Refresh and date the bundle first**, from a clean tree, because the
+   download changes tracked files at once:
+   `pnpm --filter @oaknational/search-cli bulk:download` (it needs
+   `OAK_API_KEY`) overwrites `manifest.json` and `schema.json`, and then
+   runs `bulk:codegen`, which rewrites the ground-truth artefacts of
+   step 4. Read `manifest.json`'s `downloadedAt` before comparing anything —
    checkouts silently diverge in data vintage (worked instance
    2026-08-03: June data on one checkout, August on another). Truing
    against a stale bundle trues against history.
-2. **Compare schema-to-schema, then data-to-schema.** Diff the fresh
-   bundle's `schema.json` against the committed copy (that delta is the
-   upstream change); then validate the fresh data through the strict
-   gate. Classify every failure:
+2. **Compare schema-to-schema, then data-to-schema.**
+   `git diff -- apps/oak-search-cli/bulk-downloads/schema.json` is the
+   upstream change. Then `pnpm vocab-gen --dry-run` reads the fresh data
+   through the strict gate and writes nothing; it stops at the first file
+   that fails, so run it again after each cure. Classify every failure:
    - **Additive drift** (`unrecognized_keys` only, no type changes):
      declare the new fields in the templates, transcribed from the
      published schema — never reconstructed from observed data.
    - **Data-vs-schema mismatch** (data carries what the schema does
-     not declare, or violates it): an upstream defect — report it
-     (plain-language, agent-marked ticket; MCP-464 and MCP-205 are the
-     precedents) and do NOT loosen the gate to admit it.
+     not declare, or violates it): an upstream defect. Do NOT loosen the
+     gate to admit it. Report it in plain language, marked as an
+     agent's. On Oak's line that is a ticket (MCP-464 and MCP-205 are the
+     precedents). On the Engraph fork it is never a ticket: record it where
+     [`linear-mcp-team-and-project-hygiene`](../../../.agent/rules/linear-mcp-team-and-project-hygiene.md)
+     says the fork's records go, and tell the coordinator. Whether it is
+     sent upstream is the owner's word
+     ([`downstream-checkout-never-writes-upstream-surfaces`](../../../.agent/rules/downstream-checkout-never-writes-upstream-surfaces.md)).
 3. **Keep the gate strict.** `.strict()` stays; no `z.unknown()`
    escapes; local validation may remain a deliberately stricter
    consumer profile than the published schema
    (`strict-validation-at-boundary`). The one sanctioned
    explicitly-undeclared shape is a documented upstream defect carried
-   with its ticket reference.
-4. **Regenerate the companions in the same landing**: `bulkgen`
-   output, and the ground-truth generated artefacts under
-   `apps/oak-search-cli/ground-truths/generated/` that read bulk data —
-   they are the truing's regen companions, adjudicated into the same
-   PR deliberately.
+   with a reference to its report.
+4. **Regenerate the companions in the same landing**: the schemas, with
+   `pnpm --filter @oaknational/sdk-codegen generate:bulk` after every
+   template edit and before the gate is run again; and the ground-truth
+   artefacts under `apps/oak-search-cli/ground-truths/generated/`, which
+   step 1 rewrote (`pnpm --filter @oaknational/search-cli bulk:codegen`
+   does it alone). They are the truing's regen companions, adjudicated
+   into the same PR deliberately.
 5. **Phase 2 (post-release)**: the contract becomes fully DERIVED from
    the published schema — generation, not hand maintenance. The
    generation-fidelity questions (JSON-Schema draft semantics, `$defs`

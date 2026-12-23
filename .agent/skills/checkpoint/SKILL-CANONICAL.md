@@ -211,7 +211,6 @@ aloud at that moment.
 
 A successor holding only the durable surfaces could continue every thread,
 honour every promise, and distrust every flagged inference — without the
-dead context. A checkpoint whose metaloss pass finds nothing on its FIRST
-iteration was not entered genuinely (the founding instances each surfaced
-real items: a volatile index, an uncommitted cure, a promise without an
-owner); a checkpoint that cannot name its fixed point has not finished.
+dead context. The report says what each metaloss pass looked at; a pass that
+looked and found nothing is a valid result. A checkpoint that cannot name
+its fixed point has not finished.

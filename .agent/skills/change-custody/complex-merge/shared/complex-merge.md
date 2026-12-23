@@ -28,11 +28,13 @@ git fetch origin main
 git merge-base HEAD origin/main
 git rev-list HEAD..origin/main --count   # commits behind
 git rev-list origin/main..HEAD --count   # commits ahead
-git diff --shortstat HEAD..origin/main   # the summary line, whole
+git diff --shortstat origin/main...HEAD  # what your branch changed since the fork
+git diff --shortstat HEAD...origin/main  # what the other branch changed since the fork
 ```
 
-Record the scale. This determines the level of rigour needed for subsequent
-phases.
+Three dots compare from the fork point; two dots would compare the tips and mix
+the two sides. Record the scale. This determines the level of rigour needed for
+subsequent phases.
 
 ## Phase 2: Identify All Conflicts
 
@@ -47,10 +49,8 @@ git merge --abort
 ### 2b. Files changed on both sides
 
 ```bash
-FORK=$(git merge-base HEAD origin/main)
-git diff --name-only "$FORK"..HEAD > tmp/branch.txt
-git diff --name-only "$FORK"..origin/main > tmp/main.txt
-comm -12 <(sort tmp/branch.txt) <(sort tmp/main.txt)
+comm -12 <(git diff --name-only --no-renames origin/main...HEAD | sort) \
+  <(git diff --name-only --no-renames HEAD...origin/main | sort)
 ```
 
 Files in the intersection are the risk zone.
@@ -58,10 +58,13 @@ Files in the intersection are the risk zone.
 ### 2c. Deleted-file cascade analysis
 
 ```bash
-git diff --name-only --diff-filter=D "$FORK"..origin/main -- 'src/'
+git diff --name-only --no-renames --diff-filter=D HEAD...origin/main
 ```
 
-For each deleted file, grep your branch for imports.
+This lists every path the other branch removed since the fork. `--no-renames` keeps
+the old path of a moved file in the list, since an import of it breaks too. For each
+one, grep your branch for imports, by the file's name without its extension: an import
+of `x.ts` is written `x.js`.
 
 ### 2d. Add/add collision detection
 
@@ -83,8 +86,8 @@ problems. The other half are auto-merged files that break when combined.
 
 ### 4a. Deleted-file import cascades
 
-For every file the other branch deleted, grep your branch for imports of it.
-Any match is a type-check failure after merge.
+For every path listed in 2c, grep your branch for imports as 2c says. Any match
+is a type-check failure after merge.
 
 ### 4b. Signature mismatches in auto-merged files
 
@@ -126,7 +129,16 @@ of the merge commit.
 
 ## Phase 6: Execute the Merge
 
-Begin with the actual git merge operation:
+### Pre-review step
+
+Before the merge command, have specialist reviewers validate the merge plan:
+
+- Describe what you intend to do, the conflict categorisation, and gap analysis
+- Reviewers can identify missing risks before any code changes
+
+### The merge
+
+Once the review's findings are settled, start the actual git merge operation:
 
 ```bash
 git merge --no-commit --no-ff origin/main
@@ -137,13 +149,6 @@ by copying files, cherry-picking the other branch, or committing a hand-built
 single-parent snapshot. The merge commit itself is part of the artefact because
 Git's parent links, merge-base calculations, and future conflict resolution
 depend on it.
-
-### Pre-review step
-
-Have specialist reviewers validate the merge plan before executing:
-
-- Describe what you intend to do, the conflict categorisation, and gap analysis
-- Reviewers can identify missing risks before any code changes
 
 ### Resolution order
 
