@@ -30,6 +30,9 @@ The end is fixed: this is finished when every command, hook and check meets
 removed count as finished. The owner accepted the rules as the standard, and left their wording open until
 they have been tried on one `merge-bot` command.
 
+**What the ratification covers.** The owner's three answers and nothing else: the rules as the standard, the
+five fixes, and the six removals. The rest of this node is the Coordinator's proposal, his quoted words apart.
+
 **What the acceptance did not start.** No tool is converted because of it. Each piece of work is a delivery
 plan with its own ratification.
 
@@ -47,7 +50,8 @@ his words of 23 December 2026: "saving agents time and wrong turns first, with c
 that, with the constraint that consistency in a non-optional requirement that the system will not currently
 meet".
 
-Four choices follow:
+That aim is his. The four choices below are the Coordinator's proposal, and were not on the question card that
+he answered:
 
 - **Time saved decides the order.** Untrue answers and wasted runs come first, then the most-used tools,
   then the rest. Rarely used tools come last and are still done.
@@ -59,6 +63,11 @@ Four choices follow:
 
 Not done instead: one large conversion, which would hold back the repairs that agents need now; and repairs
 alone, which would leave each tool to be learned separately.
+
+**Live from the superseded plan.** Friction F-135 is open and marked as the owner's priority: `comms inbox`
+refuses `--since`, so the sweep that the watcher rule requires has no command. The superseded plan carried it.
+This node carries it now, ahead of the general order. No delivery plan holds it yet, and the first piece does
+not.
 
 ## Success looks like
 
@@ -79,6 +88,7 @@ search.
 - [`agent-tools-cli-ergonomics`](../../plans-backlog-2026-07/agent-tooling/current/agent-tools-cli-ergonomics.plan.md)
   is superseded by it. None of its steps was started.
 - [`agent-tools-architecture-standard`](../../plans-backlog-2026-07/agent-tooling/future/agent-tools-architecture-standard.plan.md)
-  is narrowed. How failures are handled, how the shared rules are enforced and how the tools are brought to
-  them are no longer its business. It keeps whether a tool runs from source or from a build, the package and
-  the hook for the encoding check, which analysis tools belong in packages, and what else its text lists.
+  is narrowed. How failures are handled, how imports run between the tools' folders, how the shared rules are
+  enforced and how the tools are brought to them are no longer its business. It keeps whether a tool runs from
+  source or from a build, the package and the hook for the encoding check, which analysis tools belong in
+  packages, and what else its text lists.

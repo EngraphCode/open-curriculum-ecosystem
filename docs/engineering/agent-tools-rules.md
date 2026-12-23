@@ -24,9 +24,11 @@ names no library. A path with no first folder is under `agent-tools/src/`.
   name are not built yet; do not build a private copy of one.
 - **An existing command** is brought into line only by a ratified plan.
 - **Where a rule works badly,** say so where the work is, and the rule is changed here. Do not work round it.
-- **Where a standing decision record or owner ruling says otherwise,** that text holds until it is amended.
+- **Where a directive, a standing decision record or an owner ruling says otherwise,** that text holds until it
+  is amended.
   Known now: ADR-088, "Keep Exceptions For", and the ruling quoted in `agent-tools/eslint.config.ts`
-  that leaves the no-throw rule off (rule 19); ADR-167, "No rotation, no truncation, no TTL" (rule 20).
+  that leaves the no-throw rule off (rule 19); ADR-167, "No rotation, no truncation, no TTL" (rule 20), and
+  its PreCompact observer, which exits 1 when it cannot log its own failure (rule 17).
 - **Beside this page** stand [PDR-055](../../.agent/practice-core/decision-records/PDR-055-cli-affordance-set-discipline.md),
   the general discipline for any repository, and the
   [operational requirements](agent-tools-operational-requirements.md) on volume, latency and budgets. Where two
@@ -34,7 +36,9 @@ names no library. A path with no first folder is under `agent-tools/src/`.
 
 **Not decided yet:** how the checks named below are switched on. Whether one may refuse new breaches
 while old ones remain is the owner's to decide, because PDR-126 forbids it today. _Check_ below names the
-check that would prove the rule. None of them is built for this standard.
+check that would prove the rule. None of them is built for this standard. A test named there that runs in
+process is given its inputs, and does no real reading, writing or starting, as the
+[testing strategy](../../.agent/directives/testing-strategy.md) requires.
 
 There is no rule 16: the numbers are kept from the draft, so that notes on it still point at the right
 rule.
@@ -52,7 +56,7 @@ declaration. Importing the file starts nothing.
 
 - **Why:** help that is written by hand leaves out required flags and drifts from the code.
 - **Check:** a type for the declaration, and a test that computes the commands from the package scripts
-  and the router.
+  and the router, both passed in as data.
 
 ### 2. Asking for help is free
 
@@ -99,7 +103,8 @@ and says so in its help. A choice that would be dangerous to assume stays requir
 
 A tool that keeps records has `list` and `show`. `list` filters by who, thread, kind, time and state, and
 the states are the tool's own closed set. For messages that set includes "waits for an answer". A tool
-that creates a thing, here or on a hosting service, can also correct it and withdraw it.
+that creates a thing, here or on a hosting service, can also correct it and withdraw it. In a record that is
+only ever added to, it does both by a new record.
 
 - **Why:** a record that cannot be listed is searched for by hand, and one that cannot be corrected is
   made again.
@@ -212,7 +217,7 @@ If a state file is missing in a fresh checkout, the command that needs it makes 
 file that is there and cannot be read is a failure, and is never replaced.
 
 - **Why:** a fresh checkout should not need a file made by hand.
-- **Check:** a test that runs each declared writer against an empty state folder made for the test.
+- **Check:** a test that runs each declared writer against an injected state store that is empty.
 
 ### 14. State that seats share has one writer at a time
 

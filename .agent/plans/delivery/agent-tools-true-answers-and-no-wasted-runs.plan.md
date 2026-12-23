@@ -30,6 +30,9 @@ Each slice is one pull request, leaves `main` working and is useful alone. The w
 them. The owner set a limit on what each fix may cost. The seat that directs the work holds the limit, and a
 fix that reaches it stops and goes back to him.
 
+**What the owner's answers cover.** He was asked to start the five fixes, each described in a line, and to
+delete the six commands. The details below are the Coordinator's.
+
 ## User groups and value
 
 - **Agents that push and merge** get the tool's own exit code, and no merge fails because it asked too early.
@@ -51,7 +54,9 @@ because some rests on one note, and no cost in time was measured.
   that command, with `--help` or without.**
 - **Evidence.** Read in the code. No loss is recorded, and no run was counted.
 - **Change.** `--help` or `-h` in any place prints help and does nothing else. `cleanup` lists what it would
-  remove, and removes only with `--remove`. The command stays, because three plans in the backlog rest on it:
+  remove, and removes only with `--remove`. The owner was asked only that the clean-up no longer deletes when
+  asked for help. The listing and `--remove` are the Coordinator's choice, told to him after his answer. The
+  command stays, because three plans in the backlog rest on it:
   `unified-versioned-ingestion`, `agent-spawn-flow-tool` and `cost-of-collaboration`.
 - **Files.** `claude-agent-ops.ts`, `claude-agent-ops-cli.ts`, `agent-tools/README.md`,
   `agent-tools/tests/agent-ops.unit.test.ts`, and the line of `unified-versioned-ingestion.plan.md` that gives
@@ -66,7 +71,8 @@ because some rests on one note, and no cost in time was measured.
 - **Change.** The general help gives one line for each action and verb, and how to ask for its own help. The
   full texts stay where they are. `mint-token --help`, which is refused, is answered. An unknown action prints
   the list and then the error, last.
-- **Files.** `merge-bot/cli.ts` and its tests; `docs/engineering/merge-bot.md` where it describes the help.
+- **Files.** `merge-bot/cli.ts` and its tests; `docs/engineering/merge-bot.md` and
+  `.agent/reference/merge-bot.md` where they describe the help.
 
 ### 3. A merge waits at its first look, as it does later
 
@@ -87,10 +93,12 @@ because some rests on one note, and no cost in time was measured.
   recorded as reviewed.
 - **Evidence.** Two field notes, one of which records a merge that rested on it. 36 runs.
 - **Change.** `--commit <full id>` is required and is the commit in the comment. A commit that is not in the
-  pull request is refused. A review of an earlier commit is posted as that, and the merge does not count it
-  for the newest one.
+  pull request is refused. A review of an earlier commit is posted as that, and counts for the newest one only
+  where the existing rule binds it, exactly or by content (`boundLocalReviews` in
+  `pr-watch/local-review-legs.ts`).
 - **Files.** `pull-request-local-review.ts`, `pull-request-args.ts`, `pull-request-usage.ts`,
-  `pull-request-cli.ts` and their tests; `docs/engineering/merge-bot.md`; the two references of the
+  `pull-request-cli.ts` and their tests; `docs/engineering/merge-bot.md` and `.agent/reference/merge-bot.md`;
+  the two references of the
   `pr-lifecycle` skill that name the command, with their generated copies.
 
 ### 5. A tool's exit code and last words reach the caller
@@ -114,7 +122,9 @@ because some rests on one note, and no cost in time was measured.
 - **Which.** `status`, `worktrees`, `log`, `diff` and `commit-ready` of `claude-agent-ops`, and
   `collaboration-state comms migrate`.
 - **Evidence.** None was run in the count. A search of the whole repository by their words found no hook, CI
-  step, gate, skill, manifest or live plan that needs them. An older plan,
+  step, gate, skill or manifest that needs them, and no step of a plan calls them. One backlog plan,
+  `unified-versioned-ingestion`, names the five in a row of finished work, and `diff` and `commit-ready` in a
+  note on its process. An older plan,
   `start-right-team-singleton-lane-remediation`, already asks for `comms migrate` to go. The owner decided
   knowing that use on his other computers could not be seen.
 - **Change.** Each command goes with its handler, its help, its tests and any code that only it uses.
@@ -125,7 +135,9 @@ because some rests on one note, and no cost in time was measured.
   still needs stays.
 - **Files.** `claude-agent-ops.ts`, `claude-agent-ops-cli.ts` and what only they import;
   `collaboration-state/cli-specs.ts`, `cli-spec-help.ts`, `cli-comms-commands.ts`, `cli-io-production.ts`,
-  `comms-migration.ts` and `comms-migration-records.ts`; their tests; `agent-tools/README.md`.
+  `comms-migration.ts`, `comms-migration-records.ts` and `comms-use-cases.ts`, which exports one of the
+  migration's helpers; their tests; `agent-tools/README.md`; and the lines of
+  `unified-versioned-ingestion.plan.md` that name the commands.
 
 ### Order
 
@@ -141,10 +153,11 @@ Search before each slice for the command name, the flag and the old form, in `.a
 
 - **Slice 1:** `agent-tools/README.md`, the `claude-agent-ops` quick reference, and
   `unified-versioned-ingestion.plan.md`.
-- **Slices 2 and 4:** `docs/engineering/merge-bot.md`; with slice 4 also `phase-2-description.md` and
-  `review-round-state-machine.md` of the `pr-lifecycle` skill.
+- **Slices 2 and 4:** `docs/engineering/merge-bot.md` and `.agent/reference/merge-bot.md`; with slice 4 also
+  `phase-2-description.md` and `review-round-state-machine.md` of the `pr-lifecycle` skill.
 - **Slice 5:** any text that says one of the 30 root scripts gives exit 1 for a refusal.
 - **Slice 6:** `agent-tools/README.md`, its overview line, its examples and the quick reference;
+  `unified-versioned-ingestion.plan.md`, the row that lists the five and the note on `commit-ready` and `diff`;
   `agent-spawn-flow-tool.plan.md`, which would build beside `worktrees`; the item on `comms migrate` in
   `start-right-team-singleton-lane-remediation.plan.md`. `worktree-residency.md` cites the tool's path
   exclusion, which stays true while `preflight` carries it: check it.
@@ -163,8 +176,8 @@ reader to the first of them as work to do: `agent-experience-improvement.plan.md
    its error. `repo-safe`: unit test that every action and verb is listed once.
 3. (Slice 3) A merge whose first reading is "not worked out yet" goes on to merge when the next is sound.
    `repo-safe`: tests with injected readings.
-4. (Slice 4) After a review of commit A and a mend B, the merge does not count that review for B. `repo-safe`:
-   integration test over the posted text and the reader.
+4. (Slice 4) After a review of commit A and a mend B that changes the diff, the merge does not count that
+   review for B. `repo-safe`: integration test over the posted text and the reader.
 5. (Slice 5) A refusal by `merge-bot` reaches a caller of the root script as 3, and a wrong call as 2.
    `repo-safe`: a smoke test that starts the root script with an unknown action and reads the code, and a unit
    test of the refusal.
