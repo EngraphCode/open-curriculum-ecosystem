@@ -26,12 +26,59 @@ reads no file and prints nothing.
 - **A constraint written as a query says what it is in its columns.** It returns
   `?subject`, `?severity` and `?message`, and nothing else. The caller hands over the rule's
   address with the query, and nothing is read from a query's comments.
-- **What would not be checked is refused**, with what to write instead: in a
-  shape, `sh:sparql`, `sh:target` and whatever else the SHACL engine accepts and
-  passes over; in a query, a call on another server by `SERVICE`.
+- **What would not be checked is refused**, with what to write instead. The SHACL
+  engine passes over much that it does not know or that is not well formed, so
+  the shapes are first read by a closed table of terms, and a statement that
+  speaks of SHACL and is not in its place there is refused.
+- **A query reads the graph it is given, and answers the same way each time.**
+  `SERVICE`, `GRAPH`, `FROM`, `NOW()`, `RAND()`, `UUID()` and `STRUUID()` are
+  refused. The time is a value: `<urn:value:now>`.
+- **Write each address in a query whole and without escapes**, and put a space
+  after each "less than" sign. Where a `<` could be read in two ways the query is
+  refused.
 
 A graph comes in as an array of `graph-core` quads, and all its graphs are read
 as one.
+
+### What a shape may hold
+
+| For               | Terms                                                                                                                                              |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Target            | `sh:targetClass`, `sh:targetNode`, `sh:targetSubjectsOf`, `sh:targetObjectsOf`                                                                     |
+| Values            | `sh:minCount`, `sh:maxCount`, `sh:hasValue`, `sh:in`, `sh:class`, `sh:datatype`, `sh:nodeKind`, `sh:minInclusive`, `sh:maxInclusive`, `sh:pattern` |
+| Joining           | `sh:node`, `sh:property`, `sh:or`, `sh:xone`, `sh:and`, `sh:not`                                                                                   |
+| Counting by shape | `sh:qualifiedValueShape` with `sh:qualifiedMinCount` or `sh:qualifiedMaxCount`                                                                     |
+| Closing           | `sh:closed`, `sh:ignoredProperties`                                                                                                                |
+| Reporting         | `sh:message`, `sh:severity`                                                                                                                        |
+| Path              | a property, `sh:inversePath` of one, or a list of those, in which `sh:zeroOrMorePath` of a property may stand                                      |
+
+The members of a list are reached by
+`sh:path ( ex:items [ sh:zeroOrMorePath rdf:rest ] rdf:first )`.
+
+- `sh:pattern` is a JavaScript regular expression, read with the `u` flag. It
+  matches anywhere in the text unless it starts with `^`, it minds capitals, it
+  reads an address as its whole text, and it never matches a node with no
+  address. `sh:flags` is not supported.
+- `sh:and` may not stand beside `sh:path`, where the engine misses faults. Write
+  `sh:node [ sh:and ( ... ) ]`.
+- `sh:property` needs a shape that demands something. A field that a closed shape
+  only allows is named in `sh:ignoredProperties`.
+- Hand over all the shapes together: one that no shape with a target leads to is
+  refused.
+
+### Limits
+
+- **Shapes and queries are written by people we trust, and are read before they
+  are used.** Nothing here stops a costly one, and it can take for ever: a
+  pattern such as `^(a+)+$`, a query that multiplies long lists, or many layers
+  of shapes or classes that share members. A query with thousands of nested
+  brackets can leave the query engine broken until the process ends, and every
+  query after it is then an error.
+- **`sh:datatype` does not check that a date exists**: `"2026-02-30"^^xsd:date`
+  passes. It does not check the form of an `xsd:anyURI`.
+- **`sh:minInclusive` and `sh:maxInclusive` compare as JavaScript numbers and
+  dates.** Whole numbers above 9007199254740991, decimals with more than about 15
+  digits, and parts of a millisecond may be taken as equal when they are not.
 
 ## Architectural decisions
 

@@ -6,6 +6,7 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 import type { Store } from 'n3';
 
+import { engineFailure } from './engine-failure.js';
 import { prepareRules, refuseNames, runRules, type RuleQuery } from './rule-queries.js';
 import { readShapes } from './read-shapes.js';
 import { readRules, type Rule } from './rules.js';
@@ -61,17 +62,7 @@ function readyRules(input: CheckInput): Result<ReadyRules, GraphError> {
   return queries.ok ? ok({ ...read.value, queries: queries.value }) : queries;
 }
 
-/**
- * Check a graph against its rules, and return every fault: first those that the
- * shapes find, then those of each rule query, in the order given.
- *
- * All the rules are read before anything runs. They are refused when a shape
- * that can report has no address, no message of its own or a severity that is
- * neither `sh:Violation` nor `sh:Warning`; when the shapes hold something that
- * the engine would accept and not check; when a rule has two homes; and when a
- * rule query is not what {@link RuleQuery} says.
- */
-export async function check(input: CheckInput): Promise<Result<readonly Finding[], GraphError>> {
+async function checkAll(input: CheckInput): Promise<Result<readonly Finding[], GraphError>> {
   const rules = readyRules(input);
   if (!rules.ok) {
     return rules;
@@ -87,4 +78,22 @@ export async function check(input: CheckInput): Promise<Result<readonly Finding[
   }
   const byQueries = runRules(input.data, queries);
   return byQueries.ok ? ok([...byShapes.value, ...byQueries.value]) : byQueries;
+}
+
+/**
+ * Check a graph against its rules, and return every fault: first those that the
+ * shapes find, then those of each rule query, in the order given.
+ *
+ * All the rules are read before anything runs. They are refused when a shape
+ * that can report has no address, no message of its own or a severity that is
+ * neither `sh:Violation` nor `sh:Warning`; when the shapes say anything that is
+ * not supported here; when a rule has two homes; and when a
+ * rule query is not what {@link RuleQuery} says.
+ */
+export async function check(input: CheckInput): Promise<Result<readonly Finding[], GraphError>> {
+  try {
+    return await checkAll(input);
+  } catch (error) {
+    return err(engineFailure(error, 'The check could not be made'));
+  }
 }

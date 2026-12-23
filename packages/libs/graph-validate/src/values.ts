@@ -55,10 +55,10 @@ function writeValue(name: string, values: QueryValues): Result<string, GraphErro
       message: `The query asks for ${PLACE}${name}>, and no value "${name}" is given.`,
     });
   }
-  if (!isPlainTerm(value)) {
-    return err({ name: 'bad-term', message: `The value "${name}" has a base direction.` });
-  }
   try {
+    if (!isPlainTerm(value)) {
+      return err({ name: 'bad-term', message: `The value "${name}" has a base direction.` });
+    }
     return ok(toEngineTerm(value).toString());
   } catch (error) {
     return err(engineFailure(error, `The value "${name}" cannot be written`, 'bad-term'));

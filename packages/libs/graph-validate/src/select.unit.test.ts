@@ -113,6 +113,12 @@ describe('select', () => {
     expect(ask(plans, query)).toMatchObject({ ok: false, error: { name: 'not-a-select' } });
   });
 
+  it('gives an error for a text that is too long to be read', () => {
+    const query = `SELECT ?s { ?s ?p "${'a'.repeat(12_000_000)}" }`;
+
+    expect(ask([], query)).toMatchObject({ ok: false, error: { name: 'engine-failed' } });
+  });
+
   it('says why a query cannot be read', () => {
     const result = ask(plans, 'SELECT ?s { ?s ?p');
 
@@ -170,6 +176,7 @@ describe('a value in a query', () => {
       'stands beside a prefix of the same name',
       'PREFIX urn: <urn:x:> SELECT ?s { ?s ?p <urn:value:now> }',
     ],
+    ['is misspelt', 'SELECT ?s { ?s ?p <URN:value:now> }'],
     ['is named through a prefix', 'PREFIX v: <urn:value:> SELECT ?s { ?s ?p v:now }'],
   ])('is refused where it %s', (_, query) => {
     expect(ask(plans, query)).toMatchObject({ ok: false, error: { name: 'unbound-value' } });

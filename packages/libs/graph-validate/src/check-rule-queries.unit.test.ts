@@ -1,4 +1,4 @@
-import { literal, namedNode } from '@oaknational/graph-core/data-factory';
+import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
@@ -80,6 +80,20 @@ describe('check, with rule queries', () => {
     expect(result).toStrictEqual(
       ok([{ rule: CAP, severity: 'error', subject: namedNode(ex('x')), message: 'm' }]),
     );
+  });
+
+  it('lists more findings than a call can take arguments', async () => {
+    const plans = Array.from({ length: 400 }, (_, index) =>
+      quad(namedNode(ex(`plan-${index}`)), namedNode(ex('serves')), namedNode(ex('x'))),
+    );
+    const text = `${PREFIXES}
+      SELECT ?subject (sh:Violation AS ?severity) (CONCAT(STR(?subject), STR(?b)) AS ?message) {
+        ?subject ex:serves ex:x . ?b ex:serves ex:x }`;
+    const ruleQueries = [{ rule: CAP, text }];
+
+    const result = await check({ data: plans, shapes: [], ruleQueries, values: {} });
+
+    expect(result.ok && result.value.length).toBe(160_000);
   });
 
   it('accepts a value that no rule query asks for', async () => {

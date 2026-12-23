@@ -10,8 +10,13 @@ const PREFIXES = 'PREFIX : <urn:x:> PREFIX ex: <urn:y:> PREFIX service: <urn:z:>
 
 /** The name of the error that `select` gives, or "accepted". */
 function outcome(body: string): string {
+  return outcomeOf(`${PREFIXES} SELECT * ${body}`);
+}
+
+/** The name of the error for a whole query, or "accepted". */
+function outcomeOf(query: string): string {
   const graph = openGraph([quad(node, node, node)]);
-  const result = graph.ok ? select(graph.value, `${PREFIXES} SELECT * ${body}`, {}) : graph;
+  const result = graph.ok ? select(graph.value, query, {}) : graph;
   return result.ok ? 'accepted' : result.error.name;
 }
 
@@ -34,11 +39,6 @@ describe('a query that asks another server', () => {
     ['by a name that starts at once', '{ SERVICEex:s{} }'],
     ['by a name with the empty prefix', '{ SERVICE:s{} }'],
     ['by a variable', '{ ?s ?p ?o SERVICE ?o {} }'],
-    ['after a comparison', '{ ?s ?p ?o FILTER(?o<5#> """\n) SERVICE SILENT <urn:s> {} #"""\n }'],
-    [
-      'after a comparison with a prefixed name',
-      '{ ?s ?p ?o FILTER(?o<ex:b#> """\n) SERVICE SILENT <urn:s> {} #"""\n }',
-    ],
     ['deep inside', '{ ?s ?p ?o FILTER NOT EXISTS { { SERVICE SILENT <urn:s> {} } } }'],
   ])('is refused, written %s', (_, body) => {
     expect(outcome(body)).toBe('service-refused');
@@ -50,12 +50,71 @@ describe('a query that asks another server', () => {
     ['a comment', '{ ?s ?p ?o } # SERVICE <urn:s> {}'],
     ['an address', '{ ?s ?p ?o FILTER(?o != <urn:SERVICE#service>) }'],
     ['a prefix', '{ ?s ?p ?o . FILTER NOT EXISTS { ?s service:a ?o } }'],
-    ['the graph asked', '{ ?s ?p ?o . FILTER NOT EXISTS { GRAPH service:g { ?s ?p ?o } } }'],
     ['the end of a name', '{ ?s ?p ?o . FILTER NOT EXISTS { ?s ex:web.service ex:Service } }'],
     ['a variable', '{ ?service ?p $SERVICE }'],
     ['a node with no address', '{ _:service ?p ?o }'],
     ['a language', '{ ?s ?p ?o FILTER(?o != "x"@service) }'],
   ])('is not seen in a query that holds the word in %s', (_, body) => {
     expect(outcome(body)).toBe('accepted');
+  });
+});
+
+describe('a query where it is unclear what a "less than" sign opens', () => {
+  it.each([
+    [
+      'a number and a comment',
+      '{ ?s ?p ?o FILTER(?o<5#> """\n) SERVICE SILENT <urn:s> {} #"""\n }',
+    ],
+    ['a prefixed name and a comment', '{ ?s ?p ?o FILTER(?o<ex:b#>\n5) }'],
+    ['an address with an escape in it', String.raw`{ ?s ?p <urn:\u0076alue> }`],
+  ])('is refused, with %s', (_, body) => {
+    expect(outcome(body)).toBe('unclear-query');
+  });
+
+  it('is refused where the prefix stands straight after its keyword', () => {
+    const body = 'FILTER(true||1 <ex:a)SERVICE#>\nSILENT ex:s{}';
+
+    expect(outcomeOf(`PREFIXex: <urn:x:> SELECT * { ?s ?p ?o ${body} }`)).toBe('unclear-query');
+  });
+});
+
+describe('a query that chooses among graphs', () => {
+  it.each([
+    ['GRAPH', 'SELECT * { GRAPH ?g { ?s ?p ?o } }'],
+    ['GRAPH, with nothing around it', 'PREFIX : <urn:x:> SELECT * {{}graph:a{ ?s ?p ?o }}'],
+    ['FROM', 'SELECT * FROM <urn:g> { ?s ?p ?o }'],
+    ['FROM NAMED', 'SELECT * FROM NAMED <urn:g> { ?s ?p ?o }'],
+    ['FROM, with nothing around it', 'PREFIX : <urn:x:> SELECT *from:g WHERE { ?s ?p ?o }'],
+  ])('is refused, by %s', (_, query) => {
+    expect(outcomeOf(query)).toBe('graph-refused');
+  });
+});
+
+describe('a query that would not answer the same way twice', () => {
+  it.each([
+    ['NOW()', '{ BIND(NOW() AS ?x) }'],
+    ['the time in small letters, and a comment', '{ BIND(now#c\n() AS ?x) }'],
+    ['the time straight after a number', '{ FILTER(1<2&&2=1||?x<now ( )) }'],
+    ['RAND()', '{ BIND(RAND() AS ?x) }'],
+    ['UUID()', '{ BIND(UUID() AS ?x) }'],
+    ['STRUUID()', '{ BIND(StrUUID() AS ?x) }'],
+  ])('is refused, by %s', (_, body) => {
+    expect(outcome(body)).toBe('unrepeatable-query');
+  });
+});
+
+describe('a query that only speaks of such words', () => {
+  it.each([
+    ['a text', '{ ?s ?p ?o FILTER(?o != "NOW() FROM GRAPH") }'],
+    ['a comment', '{ ?s ?p ?o } # NOW() RAND() FROM <urn:g>'],
+    ['an address', '{ ?s ?p ?o FILTER(?o != <urn:now#graph>) }'],
+    ['a variable', '{ ?now ?from ?graph }'],
+    ['a name', '{ ?s ?p ?o FILTER NOT EXISTS { ?s ex:now ex:from } }'],
+    ['a prefix', '{ ?s ?p ?o FILTER NOT EXISTS { ?s now:a from:b ; graph:c rand:d } }'],
+  ])('is accepted, with the word in %s', (_, body) => {
+    const prefixes = 'PREFIX ex: <urn:y:> PREFIX now: <urn:n:> PREFIX from: <urn:f:>';
+    const more = 'PREFIX graph: <urn:g:> PREFIX rand: <urn:r:>';
+
+    expect(outcomeOf(`${prefixes} ${more} SELECT * ${body}`)).toBe('accepted');
   });
 });

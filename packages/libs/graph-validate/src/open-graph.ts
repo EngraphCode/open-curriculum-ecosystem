@@ -54,19 +54,7 @@ export function toEngineTerm(term: PlainTerm): NamedNode | BlankNode | Literal {
   return term.termType === 'NamedNode' ? namedNode(term.value) : blankNode(term.value);
 }
 
-/**
- * Make a graph ready to be queried. All the graphs of the data are read as one.
- *
- * @example
- * ```typescript
- * const graph = openGraph(quads);
- * if (graph.ok) {
- *   const rows = select(graph.value, 'SELECT ?s { ?s ?p <urn:value:it> }', { it });
- * }
- * ```
- */
-export function openGraph(data: readonly Quad[]): Result<OpenGraph, GraphError> {
-  const store = new Store();
+function fillGraph(store: Store, data: readonly Quad[]): Result<OpenGraph, GraphError> {
   for (const quad of data) {
     if (!isPlainTerm(quad.object)) {
       return err(unsupportedObject(quad));
@@ -81,4 +69,23 @@ export function openGraph(data: readonly Quad[]): Result<OpenGraph, GraphError> 
     }
   }
   return ok(new OpenGraph(store));
+}
+
+/**
+ * Make a graph ready to be queried. All the graphs of the data are read as one.
+ *
+ * @example
+ * ```typescript
+ * const graph = openGraph(quads);
+ * if (graph.ok) {
+ *   const rows = select(graph.value, 'SELECT ?s { ?s ?p <urn:value:it> }', { it });
+ * }
+ * ```
+ */
+export function openGraph(data: readonly Quad[]): Result<OpenGraph, GraphError> {
+  try {
+    return fillGraph(new Store(), data);
+  } catch (error) {
+    return err(engineFailure(error, 'The graph could not be opened'));
+  }
 }

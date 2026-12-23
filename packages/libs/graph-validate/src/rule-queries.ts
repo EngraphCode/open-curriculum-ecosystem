@@ -161,7 +161,9 @@ export function runRules(
     if (!found.ok) {
       return err(ofRule(query.rule, found.error));
     }
-    findings.push(...found.value);
+    for (const finding of found.value) {
+      findings.push(finding);
+    }
   }
   return ok(findings);
 }

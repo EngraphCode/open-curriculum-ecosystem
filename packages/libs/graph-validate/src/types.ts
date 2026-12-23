@@ -34,16 +34,21 @@ export interface Finding {
  * - `sparql-in-shape`: a shape holds `sh:sparql`, which the engine cannot run.
  * - `target-in-shape`: a shape holds `sh:target`, which the engine accepts and
  *   never runs.
- * - `unchecked-shape`: a shape holds something else that the engine would accept
- *   and not check, or would check wrongly.
+ * - `unchecked-shape`: the shapes say something else that is not supported here,
+ *   or that the engine would pass over or check wrongly.
  * - `unnamed-rule`: a shape that can report has no address, or a rule query is
  *   given without a whole one.
  * - `no-message`: a shape that can report has not exactly one `sh:message`.
  * - `unknown-severity`: a severity other than `sh:Violation` and `sh:Warning`.
  * - `rule-held-twice`: a rule is in a shape and in a query, or in two queries.
  * - `service-refused`: a query asks another server.
+ * - `graph-refused`: a query chooses among graphs, by `GRAPH` or `FROM`.
+ * - `unrepeatable-query`: a query reads the clock, or asks for chance.
+ * - `unclear-query`: a query has a `<` that may open an address or mean "less
+ *   than", or an address with an escape in it.
  * - `not-a-select`: a query is of another form than `SELECT`.
- * - `unbound-value`: a query asks for a value that is not given.
+ * - `unbound-value`: a query asks for a value that is not given, or misspells the
+ *   address that asks for one.
  * - `unused-value`: a value is given that no query asks for.
  * - `bad-row`: a query returns a triple as a value; or a rule query returns
  *   other columns than its three, or something else in them than they hold.
@@ -60,6 +65,9 @@ export type GraphErrorName =
   | 'unknown-severity'
   | 'rule-held-twice'
   | 'service-refused'
+  | 'graph-refused'
+  | 'unrepeatable-query'
+  | 'unclear-query'
   | 'not-a-select'
   | 'unbound-value'
   | 'unused-value'

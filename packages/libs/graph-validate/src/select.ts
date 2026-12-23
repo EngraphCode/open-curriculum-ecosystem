@@ -7,7 +7,8 @@ import { Store } from 'oxigraph';
 
 import { engineFailure } from './engine-failure.js';
 import { OpenGraph } from './open-graph.js';
-import { asksService, isOtherForm, readQuery, type QueryPart } from './query-text.js';
+import { readQuery, type QueryPart } from './query-text.js';
+import { OTHER_FORM, refuseQuery } from './refused-queries.js';
 import { fromEngineTerm, type PlainTerm } from './terms.js';
 import type { GraphError } from './types.js';
 import { namesOfValues, putValues, refuseUnused, type QueryValues } from './values.js';
@@ -22,22 +23,15 @@ import { namesOfValues, putValues, refuseUnused, type QueryValues } from './valu
  */
 export type Row = ReadonlyMap<string, PlainTerm>;
 
-const OTHER_FORM: GraphError = {
-  name: 'not-a-select',
-  message: 'The query is not a SELECT, so it gives no rows.',
-};
-
-/** Read a query, and refuse one that asks another server or is no `SELECT`. */
+/** Read a query, and refuse one that does not only read the graph it is given. */
 function readSelect(query: string): Result<readonly QueryPart[], GraphError> {
-  const parts = readQuery(query);
-  if (asksService(parts)) {
-    return err({
-      name: 'service-refused',
-      message:
-        'The query asks another server, by SERVICE. A query here reads the graph it is given and nothing else. If it asks none, put a space after each "less than" sign, and a full stop between a name such as service:a and a group.',
-    });
+  try {
+    const parts = readQuery(query);
+    const refusal = refuseQuery(parts);
+    return refusal === undefined ? ok(parts) : err(refusal);
+  } catch (error) {
+    return err(engineFailure(error, 'The query could not be read'));
   }
-  return isOtherForm(parts) ? err(OTHER_FORM) : ok(parts);
 }
 
 function toRow(answer: ReadonlyMap<string, Parameters<typeof fromEngineTerm>[0]>): Row | undefined {
@@ -103,8 +97,9 @@ export function runSelect(graph: OpenGraph, query: string): Result<readonly Row[
  * Run a SPARQL `SELECT` over a graph, and return its rows.
  *
  * A value is written in the query as an address, `<urn:value:now>`, wherever a
- * term may stand, and is given by its name, `now`. A query that asks another
- * server is refused before it runs.
+ * term may stand, and is given by its name, `now`. A query is refused before it
+ * runs when it asks another server, chooses among graphs, or would answer
+ * another way the next time, as with `NOW()`.
  *
  * @example
  * ```typescript
