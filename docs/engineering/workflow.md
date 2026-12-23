@@ -99,7 +99,7 @@ runs commitlint on the message.
 ## 5. Push
 
 The pre-push hook is full. On a push that sends commits it runs `gitleaks detect` over
-those commits to scan for secrets, then the review cost gate, then `pnpm check`.
+those commits, each two-parent merge's own changes included, to scan for secrets, then the review cost gate, then `pnpm check`.
 
 If gitleaks is not installed, the push will fail — install from [gitleaks releases](https://github.com/gitleaks/gitleaks/releases).
 

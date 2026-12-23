@@ -26,14 +26,14 @@ const SCOPED_GROUP: ScopedContentBlockGroup = {
 };
 
 describe('renderClaudeDecision', () => {
-  it('writes the explicit allow line byte-for-byte, in one write', () => {
+  it('leaves stdout empty for a pass and names it on stderr, in one write', () => {
     const stdout = collector();
+    const stderr = collector();
 
-    renderClaudeDecision({ kind: 'allow' }, stdout);
+    renderClaudeDecision({ kind: 'allow' }, stdout, stderr);
 
-    expect(stdout.chunks).toStrictEqual([
-      '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"allow","permissionDecisionReason":"no policy match"}}\n',
-    ]);
+    expect(stdout.chunks).toStrictEqual([]);
+    expect(stderr.chunks).toStrictEqual(['[hook-policy] no policy match\n']);
   });
 
   it('renders a bash deny through the unchanged Bash deny builder, newline-terminated', () => {
@@ -45,7 +45,7 @@ describe('renderClaudeDecision', () => {
       reappraisal: 'Step back before destroying work.',
     };
 
-    renderClaudeDecision({ kind: 'deny-bash-pattern', entry }, stdout);
+    renderClaudeDecision({ kind: 'deny-bash-pattern', entry }, stdout, collector());
 
     expect(stdout.chunks).toStrictEqual([`${JSON.stringify(buildBashDenyResponse(entry))}\n`]);
   });
@@ -54,7 +54,7 @@ describe('renderClaudeDecision', () => {
     const stdout = collector();
     const entry = { pattern: 'git --no-verify' };
 
-    renderClaudeDecision({ kind: 'deny-bash-pattern', entry }, stdout);
+    renderClaudeDecision({ kind: 'deny-bash-pattern', entry }, stdout, collector());
 
     expect(stdout.chunks).toStrictEqual([`${JSON.stringify(buildBashDenyResponse(entry))}\n`]);
   });
@@ -62,7 +62,11 @@ describe('renderClaudeDecision', () => {
   it('renders the owner-marker deny byte-for-byte', () => {
     const stdout = collector();
 
-    renderClaudeDecision({ kind: 'deny-content-pattern', pattern: 'secret-marker' }, stdout);
+    renderClaudeDecision(
+      { kind: 'deny-content-pattern', pattern: 'secret-marker' },
+      stdout,
+      collector(),
+    );
 
     expect(stdout.chunks).toStrictEqual([
       '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"Blocked by repo hook policy: content contains the owner-approval marker \\"secret-marker\\". Only the project owner may author this marker."}}\n',
@@ -79,7 +83,7 @@ describe('renderClaudeDecision', () => {
       match: { group: SCOPED_GROUP, matchedText: 'carve out' },
     };
 
-    renderClaudeDecision(decision, stdout);
+    renderClaudeDecision(decision, stdout, collector());
 
     expect(stdout.chunks).toStrictEqual([
       `${JSON.stringify(
@@ -106,6 +110,7 @@ describe('renderClaudeDecision', () => {
     renderClaudeDecision(
       { kind: 'deny-scoped-block', match: { group, matchedText: 'removed for brevity' } },
       stdout,
+      collector(),
     );
 
     expect(stdout.chunks).toStrictEqual([

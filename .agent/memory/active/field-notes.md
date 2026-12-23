@@ -724,8 +724,6 @@ skills, not from their text.
 - **`merge-bot retire` exited 1 after the merge of 1205 and I did not capture its message.**
   The remote branch was gone when read. My reading, not observed: the platform deleted it at
   the merge. The claim's closing summary says "branch retired", which is more than I saw.
-- **`merge-bot mint-token --help` is refused as an unknown flag.** The scope form used all
-  session (`--scope pull-request-work`) works.
 - **The owner's decisions of 2026-12-08, in session.** MCP-1026 "in place, unclaimed", to be
   taken up "only when a higher priority security issues requires it, or when we are changing
   a dep for our own work" (also on the ticket). Codex: "we will cover at a later date". The
@@ -2212,21 +2210,6 @@ at commit `ac3e3db2d`: `git fetch origin refs/pull/477/head`, from EngraphCode).
   `tool:`, `surface:`, `ceremony:`, `session:` grammar) and the stratum (PDR-134) as well as the
   kind; a lookup on kind alone is not near deterministic.
 
-## 2026-12-21 — a local review is bound to the head, whatever commit the reviewer read
-
-From a Coordinator session carrying a pull request of placed lessons to merge. One instance.
-
-- **Seen**: five reviewers read a pull request at one commit; their findings were mended in two
-  later commits; `merge-bot pull-request local-review` was then run and wrote
-  `**Reviewed commit:**` with the later head, which no reviewer had read. The verb takes the
-  commit from HEAD of the checkout it runs in and has no way to be told what was read.
-- **Consequence**: the merge command read a review bound to the head and merged, with the mends
-  unreviewed. The report's own text said which commit each reviewer read and that the mends
-  were not re-read; the binding line said otherwise.
-- **Behaviour change**: post a local review from a checkout at the commit the reviewer read,
-  before any mend is pushed; a push then unbinds it, as the tool intends. Where a review is
-  posted after mends, its text names the commit read and what no reviewer has read.
-
 ## 2026-12-21 — what placing 27 lessons showed about how a home is found
 
 From a Coordinator session that wrote 27 extracted lessons into their homes with `graduate`. One
@@ -2264,8 +2247,7 @@ pass; each line is an observation.
 
 From a Coordinator (Director) session on a laptop host that extracted and placed 27 lessons and
 carried pull requests 476 to 483 on this fork. Each entry is one instance unless it says
-otherwise. The finding on homes by "when" and the local-review binding are in the two entries of
-2026-12-21 above and are not repeated.
+otherwise. The finding on homes by "when" is in the entry of 2026-12-21 above and is not repeated.
 
 ### Observations
 

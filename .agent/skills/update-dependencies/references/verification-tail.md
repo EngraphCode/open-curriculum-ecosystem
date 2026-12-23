@@ -38,7 +38,9 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   A (no production effect), B (production code path, proof named), C (trust,
   privacy or request-path boundary: specialist review and the owner's explicit
   go-ahead on that PR, the merge tool not started before it) or D (a major or
-  rewrite on a production path: a ticket, not a PR). A security cure does not
+  rewrite on a production path: a ticket, not a PR; on the Engraph fork, a plan
+  node, as [`ticket-management`](../../planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+  says). A security cure does not
   lower the class: a patch to a dependency on the request path is still
   class C, and the cure waits for the go-ahead.
 - **PR opens as draft with the labels this checkout's merge-bot
@@ -46,15 +48,15 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   `merge-bot pull-request open` adds them at creation) and **gates green**; reachability reasoning for
   production-chain advisories recorded in the PR body (cure regardless
   — reachability prices urgency, never skips the cure).
-- **Multi-PR waves may use GitHub PR stacks** (owner sanction
-  2026-08-11, "where appropriate"): main's ruleset binds every stack
-  member including mid-stack; merge bottom-up one-at-a-time on the
-  standard path; at each merge the next PR auto-retargets via
-  cascading rebase, so its tip MOVES — full re-settle and recount
-  before its grant, and prefer the local `gh stack rebase` under bot
-  identity (the minted token on the command) over the server-side cascade (a server rebase rewrites
-  committer identity). State reachability at the
-  right rung: a package in a production dependency chain is a
+- **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
+  ("where appropriate"). A later Director's ruling,
+  [`worktree-hygiene`](../../../rules/worktree-hygiene.md) §1, bases every
+  pull request on the default branch, and it is followed until he has
+  settled the two. They merge one at a time. Where the next one then needs the default
+  branch, merge it in, never rebase
+  ([`never-use-git-to-remove-work`](../../../rules/never-use-git-to-remove-work.md)):
+  its tip moves, so settle and count it again before it merges.
+- **State reachability at the right rung**: a package in a production dependency chain is a
   "production dependency"; PRODUCTION-REACHABLE additionally requires
   the RUNTIME call path (which import runs, on which route) — a
   dependency edge into code the app never executes is not runtime

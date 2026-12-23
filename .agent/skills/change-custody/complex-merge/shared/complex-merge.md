@@ -28,15 +28,21 @@ git fetch origin main
 git merge-base HEAD origin/main
 git rev-list HEAD..origin/main --count   # commits behind
 git rev-list origin/main..HEAD --count   # commits ahead
-git diff --shortstat HEAD..origin/main   # the summary line, whole
+git diff --shortstat origin/main...HEAD  # what your branch changed since the fork
+git diff --shortstat HEAD...origin/main  # what the other branch changed since the fork
 ```
 
-Record the scale. This determines the level of rigour needed for subsequent
-phases.
+Three dots compare from the fork point; two dots would compare the tips and mix
+the two sides. Record the scale. This determines the level of rigour needed for
+subsequent phases.
 
 ## Phase 2: Identify All Conflicts
 
 ### 2a. Text conflicts (dry-run merge)
+
+First run `git rev-parse -q --verify MERGE_HEAD`. If it prints an id, a merge is
+already open: skip this block, which would discard its resolutions, and continue
+at Phase 6, [Resolution order](#resolution-order).
 
 ```bash
 git merge --no-commit --no-ff origin/main 2>&1
@@ -47,10 +53,8 @@ git merge --abort
 ### 2b. Files changed on both sides
 
 ```bash
-FORK=$(git merge-base HEAD origin/main)
-git diff --name-only "$FORK"..HEAD > tmp/branch.txt
-git diff --name-only "$FORK"..origin/main > tmp/main.txt
-comm -12 <(sort tmp/branch.txt) <(sort tmp/main.txt)
+comm -12 <(git diff --name-only --no-renames origin/main...HEAD | sort) \
+  <(git diff --name-only --no-renames HEAD...origin/main | sort)
 ```
 
 Files in the intersection are the risk zone.
@@ -58,10 +62,13 @@ Files in the intersection are the risk zone.
 ### 2c. Deleted-file cascade analysis
 
 ```bash
-git diff --name-only --diff-filter=D "$FORK"..origin/main -- 'src/'
+git diff --name-only --no-renames --diff-filter=D HEAD...origin/main
 ```
 
-For each deleted file, grep your branch for imports.
+This lists every path the other branch removed since the fork. `--no-renames` keeps
+the old path of a moved file in the list, since an import of it breaks too. For each
+one, grep your branch for imports, by the file's name without its extension: an import
+of `x.ts` is written `x.js`.
 
 ### 2d. Add/add collision detection
 
@@ -83,8 +90,8 @@ problems. The other half are auto-merged files that break when combined.
 
 ### 4a. Deleted-file import cascades
 
-For every file the other branch deleted, grep your branch for imports of it.
-Any match is a type-check failure after merge.
+For every path listed in 2c, grep your branch for imports as 2c says. Any match
+is a type-check failure after merge.
 
 ### 4b. Signature mismatches in auto-merged files
 
@@ -126,7 +133,16 @@ of the merge commit.
 
 ## Phase 6: Execute the Merge
 
-Begin with the actual git merge operation:
+### Pre-review step
+
+Before the merge command, have specialist reviewers validate the merge plan:
+
+- Describe what you intend to do, the conflict categorisation, and gap analysis
+- Reviewers can identify missing risks before any code changes
+
+### The merge
+
+Once the review's findings are settled, start the actual git merge operation:
 
 ```bash
 git merge --no-commit --no-ff origin/main
@@ -136,14 +152,7 @@ Resolve conflicts inside that in-progress merge. Do not reproduce the content
 by copying files, cherry-picking the other branch, or committing a hand-built
 single-parent snapshot. The merge commit itself is part of the artefact because
 Git's parent links, merge-base calculations, and future conflict resolution
-depend on it.
-
-### Pre-review step
-
-Have specialist reviewers validate the merge plan before executing:
-
-- Describe what you intend to do, the conflict categorisation, and gap analysis
-- Reviewers can identify missing risks before any code changes
+depend on it. The merge stays open, with nothing committed, until Phase 7 step 7.
 
 ### Resolution order
 
@@ -172,8 +181,24 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
    hook has run yet, and a red merge would waste the reviewers' reading. The
    verdict on the merge is still the push hook's `pnpm check`
 6. Invoke specialist reviewers on the merge result
-7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows two
-   parents and `git merge-base --is-ancestor origin/main HEAD` exits 0
+7. Commit the merge. First read
+   [`commit`'s page on merge commits](../../commit/references/merge.md). Stage by
+   path every fix made since the conflicts were resolved, then read:
+
+   ```bash
+   git rev-parse HEAD MERGE_HEAD   # the two commits that will be the parents
+   git diff --name-only            # lists no conflict and no fix of yours
+   git diff --cached --check       # reports no leftover conflict marker
+   git status --short              # every staged path belongs to the merge
+   ```
+
+   Leave unrelated unstaged or untracked files alone, and stage any `??` file
+   that is your fix. If an unrelated path is staged, stop: the commit would take
+   it. If `MERGE_HEAD` does not resolve, stop: the merge is no longer open, and a
+   commit now would have one parent. Otherwise run `git commit -F <message-file>`
+   with no path, since git refuses to commit part of a merge
+8. Verify merge topology: `git log -1 --format=%P` prints the same two ids, in
+   that order, and `git merge-base --is-ancestor <the MERGE_HEAD id> HEAD` exits 0
 
 ## Post-Merge
 

@@ -54,7 +54,7 @@ describe('merge-bot pull-request, front door', () => {
       const run = await runPullRequest(args, { mint: MINT_UNREACHED });
 
       expect(run.exit).toBe(0);
-      expect(run.out).toContain('merge-bot pull-request <verb>');
+      expect(run.out).toContain('Exit map');
       expect(run.err).toBe('');
     },
   );

@@ -19,9 +19,12 @@ restructure second — unchanged by this record);
 falsifiability discipline the fast lane rides);
 [PDR-100](PDR-100-decision-debt-as-a-first-class-pillar.md)
 (decision-debt and single-instance graduation — unchanged for operational
-lessons). Provenance: adapted 2026-07-20 through the PDR-125
-exchange, the exchange's graduation-by-adaptation, surfaced for owner
-review through the normal consolidation flow (PDR-104).
+lessons). The originating owner question: "do you have feelings on how
+we approach deeper and longer term learning and enhancement from the
+concepts in these reports and our experiences?" Provenance: adapted
+2026-07-20 through the PDR-125 exchange, the exchange's
+graduation-by-adaptation, surfaced for owner review through the normal
+consolidation flow (PDR-104).
 
 ## Context
 

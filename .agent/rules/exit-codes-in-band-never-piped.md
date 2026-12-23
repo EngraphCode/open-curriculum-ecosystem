@@ -23,7 +23,7 @@ discipline held for expensive chains gets skipped.
 - Capture the command's own status in-band, bound directly to it:
 
   ```bash
-  rc=0; cmd > tmp/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; cat tmp/out; (exit $rc)
+  rc=0; cmd > <scratch>/<name>.out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; cat <scratch>/<name>.out; (exit $rc)
   ```
 
   The `echo` must bind to the COMMAND's `$?` — redirect first, filter
@@ -71,8 +71,10 @@ discipline held for expensive chains gets skipped.
   2026-08-13/14, generalised to every state-changing command after a
   `git push | tail -1` printed "Pre-push checks completed!" over a dropped
   SSH transfer and cost two blind reruns). The settled mechanism: redirect
-  to one untracked scratch file, OVERWRITTEN each run (no timestamped
-  variants, no historic accumulation), append the exit code inside it, then
+  to a file of that command's own in the session scratchpad, OVERWRITTEN by its
+  reruns (no timestamped variants, no historic accumulation) and never shared
+  with a command that may run beside it, whose exit code would then be read as
+  this one's; append the exit code inside it, then
   read or grep the file. Decide what the run must yield (exit code, first
   failure line, summary counts) before invoking it, and structure the one
   run to capture that.

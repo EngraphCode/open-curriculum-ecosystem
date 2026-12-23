@@ -1,6 +1,6 @@
 ---
 classification: core
-description: In team sessions, route permission blocks, mechanical refusals, and unresolved questions to the sitting Director as directed events and keep working; the Director resolves via the Decision Lenses and the owner sees only matrix survivors. Never ask the owner for in-session intervention — bundle re-routing is the cure.
+description: In team sessions, route permission blocks, mechanical refusals, and unresolved questions to the sitting Director as directed events and keep working; the Director resolves via the Decision Lenses and the owner sees only matrix survivors. Never ask the owner for in-session intervention — re-routing the bundle cures a missing tool, credential or access, never a refusal.
 ---
 
 # Route Blocks and Questions to the Director, Never the Owner
@@ -63,13 +63,18 @@ Lenses do not resolve locally, or the impulse to ask the owner anything.
    can come to me via push notification").
 3. Never ask the owner for in-session intervention ("one word in <seat>'s
    session"). Per-session consent isolation is real — and it does not need
-   owner curing: the cure is bundle re-routing (the WORK moves to a session
-   that can act). A platform refusal is NEVER overridden or bypassed: the
-   refused action stays refused in the refusing session, no matter whose
-   verdict says otherwise — a Director verdict re-routes work, it never
-   licenses the refused action. A refusal that blocks EVERY capable session
-   is a matrix survivor and DOES surface to the owner, refusal text
-   verbatim.
+   owner curing: where this session lacks the tool, the credential or the
+   access, the cure is bundle re-routing (the WORK moves to a session that has
+   it). A refusal is NEVER overridden or bypassed: an act that a permission
+   layer, a guard hook or a classifier refused is refused for every session, no
+   matter whose verdict says otherwise — a Director verdict re-routes work, it
+   never licenses the refused act, and no other session does it instead. (A
+   quality gate that refuses a commit or a push for a defect is another thing:
+   cure the defect and run it again, by the `gates` skill.) The rest of the
+   bundle goes on. The Director first looks for a permitted way to finish the
+   work that does not bring about the refused effect; where there is none, the
+   refusal is a matrix survivor, and the Director puts its text, verbatim, and
+   the exact command to the owner.
 4. The GATE TEST precedes all of this: no citable forcing fact = no gate =
    act now. This rule governs REAL blocks only; it is not a licence to
    manufacture escalations.

@@ -119,9 +119,7 @@ Milestones are **not** a plan type: they are named observable states of
 the product, held in Linear with tickets mapped. Delivery state is a
 Linear projection, never a repo field, and the state of any instance of
 the code is the external system's own record (plan-node schema,
-amendment 2026-09-08) — the sorting test: if it moves
-when the schedule moves, it lives in Linear; if it only moves when the
-product moves, it lives in the repo.
+amendment 2026-09-08, and its sorting test).
 
 A delivery node is one step of a lane, never the lane: a node reframed as
 "the lane's design step" authors the per-step nodes rather than absorbing
@@ -202,7 +200,9 @@ Every non-trivial plan MUST define:
 
 Plans are public-repository artefacts: **mechanism only**. Anything
 internal — dates, vendor detail, organisational specifics — rides the
-linked Linear ticket, never the plan body.
+linked ticket, never the plan body. On the Engraph fork, what goes to
+Linear or a ticket goes where
+[`ticket-management`](../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork) says.
 
 A plan that a FRESH session must implement is a self-contained repo
 artefact, never a chat artefact (owner ruling 2026-09-01, verbatim: "it
@@ -213,7 +213,7 @@ in the node; dates, versions and deployment URLs on the ticket; the
 seat-facing state (branch, worktree, uncommitted edits) on the thread
 record — three homes, no hidden context.
 
-## Authoring Disciplines (unchanged by estate structure)
+## Authoring Disciplines
 
 ### Pre-Author Scope-Vocabulary Check
 

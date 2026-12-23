@@ -72,14 +72,18 @@ NEXT="$(pnpm --silent agent-tools coordination successor-name --base "$BASE")"
 NEXT_TREE="$PRIMARY/.claude/worktrees/$(printf '%s' "$NEXT" | tr / -)"
 git worktree add --no-track "$NEXT_TREE" -b "$NEXT" "$BASE"
 # Make the new worktree buildable (set-up-worktree-lane, step 3), then push from it.
-git -C "$NEXT_TREE" push -u origin HEAD
+( cd "$NEXT_TREE" && pnpm agent-tools merge-bot push --branch "$NEXT" )
 ```
+
+The push is the bot's, never a plain `git push`; a checkout with no bot configured pushes on
+its operator's credential
+([`pr-lifecycle` phase 1](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md), item 2).
 
 Resolve the base ONCE and pass the same full sha to both the mint and
 the cut: two separate resolutions of the default branch race a concurrent
 fetch (name encodes tip A, branch starts at tip B), and the lineage the
 name carries is then false from birth. `--no-track` keeps the default
-branch from becoming the new branch's upstream; the push sets the right one.
+branch from becoming the new branch's upstream.
 
 The draft pull request opens under the bot's identity straight after the first
 records commit is pushed, because GitHub refuses a pull request with no commits

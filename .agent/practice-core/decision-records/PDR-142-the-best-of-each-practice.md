@@ -67,11 +67,11 @@ outside the family caught.
 
 And of what is carried: "some bad ideas need removing".
 
-And of the work of aligning the instances: "we are defining excellent … nothing is delayed or
+And of the work of aligning the instances: "[...] we are defining excellent … nothing is delayed or
 avoided because of the future extraction". Of its pace (2026-09-21): "above all, you should
 both go slow and take your time, alignment is far more important than speed here". Of its
 goal (2026-09-24, relayed; 2026-09-25, the owner's words as recorded by the seat they were
-spoken to): "This is a fixed process with an end, not an ongoing effort. Once the Practice
+spoken to): "[...] This is a fixed process with an end, not an ongoing effort. Once the Practice
 contains the best of both it will be extracted into an installable entity."
 
 Three moves, all in the owner's words. Where the instances hold DIFFERENT things, each gets the
@@ -269,7 +269,7 @@ so.
 
 **Context.** Asked how a receiver treats a donor's bytes that its own format gate refuses, with
 option 1 a sentence letting each receiver normalise to its own format, the owner answered:
-"broadly I agree with option 1, but in this case we are also trying minimise the cost of the
+"[...] broadly I agree with option 1, but in this case we are also trying minimise the cost of the
 eventual extraction and replacement of the Practice". The seats' narrower words went back to the
 owner and were ratified by card. The final reviews of the entry above found its wording
 unclear in four places. The merged-text bullet and this clause listed different third items.

@@ -1,5 +1,6 @@
 import { err, ok, type Result } from '@oaknational/result';
 
+import { isFullCommit } from '../pr-watch/local-review-format.js';
 import { printable } from '../pr-watch/printable.js';
 import { isUrlSafeBranchName, readBranchArg, type BranchArgSeams } from './branch-arg.js';
 import { VALUE_FLAGS, type PullRequestVerb } from './pull-request-request.js';
@@ -8,7 +9,8 @@ import { PULL_REQUEST_USAGE } from './pull-request-usage.js';
 /**
  * The flag layer of `merge-bot pull-request`'s grammar: the walk over a
  * verb's argv, and the value grammars a flag's text is read against (a
- * positive integer, a non-blank text, a GraphQL node id, a branch name).
+ * positive integer, a non-blank text, a GraphQL node id, a full commit id, a
+ * branch name).
  * Split from `pull-request-args.ts`, which assembles each verb's request
  * from these, at the size gate. Every refusal names what was expected and
  * carries the usage text.
@@ -119,6 +121,21 @@ export function nodeId(collected: Collected, flag: string): Result<string, Error
   return NODE_ID.test(value.value)
     ? value
     : err(usageError(`${flag} needs a GraphQL node id, got "${printable(value.value)}"`));
+}
+
+/** A commit named in full: an abbreviation could come to name another commit. */
+export function fullCommit(collected: Collected, flag: string): Result<string, Error> {
+  const value = required(collected, flag);
+  if (!value.ok) {
+    return value;
+  }
+  return isFullCommit(value.value)
+    ? value
+    : err(
+        usageError(
+          `${flag} needs a full commit id, forty lowercase hex digits, got "${printable(value.value)}"`,
+        ),
+      );
 }
 
 /**

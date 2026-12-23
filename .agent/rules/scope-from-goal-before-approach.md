@@ -33,9 +33,9 @@ A value the owner set is always OUT of a "fix the nits" or "tidy the metadata"
 scope: a licence field, a package name, a description, an author line. Changing
 one is a decision, never a nit, and it happens only on the owner's explicit word
 (owner, 2026-09-29, after a seat rewrote `UNLICENSED` and four other fields it
-read as inconsistent metadata). The tell to stop at is writing "the owner can
-veto it in the summary": that sentence marks a decision being taken in the
-owner's place; the check is a diff against the owner's version, never against
+read as inconsistent metadata). Leave it and say what was noticed. The tell to
+stop at is writing "the owner can veto it in the summary": that sentence marks a
+decision being taken in the owner's place; the check is a diff against the owner's version, never against
 the seat's intent.
 
 **Standing capabilities are in the IN set.** Everything that observes, guards, or
@@ -58,12 +58,6 @@ sharpens; **and the moment of declaring "done".**
 
 **Completeness criterion:** *no consumer arriving through any entry point meets a
 stale or wrong state, and nothing relevant to the goal is left unwalked.*
-
-Under an instruction to fix, or to fix the nits, a value the owner typed is out of scope unless
-the owner's explicit word puts it in: a licence, a name, a description. Leave it and say what was noticed
-(owner ruling, 2026-09-29, after a licence field the owner had set was changed to agree with
-another file). The check is a diff of the file against the owner's version, never against the
-seat's intent: the intent always agrees with itself.
 
 ## Proportionality (this is not plan-theatre)
 
@@ -104,7 +98,7 @@ next increment.
 | Face | Symptom | Cure |
 |---|---|---|
 | **Under-scope** | Examine exactly what was pointed at; declare done; the owner points at the co-located surface you skipped | Derive the full relevant set from the goal; walk it before "done" |
-| **Over-gate** | Invent a constraint/permission from inherited doctrine ("X is owner-ratified") | Ground the gate against current policy; cite it or drop it (`gates-must-be-citable`) |
+| **Over-gate** | Invent a constraint/permission from inherited doctrine ("X is owner-ratified") | Ground the gate against current policy; cite it or drop it |
 
 Both are the same defect: a frame (the pointer's implied scope; an inherited gate)
 accepted **fluently** and acted on before it is grounded against the goal. The fluent
@@ -132,8 +126,7 @@ Active-by-artefact: the `GOAL · IN · OUT` output is observable (owner, reviewe
 statusline) and falsifiable, which is stronger than a passive reminder
 (`passive-guidance-loses-to-artefact-gravity`). It is **not yet hook-enforced**: per
 PDR-103, a harness hook is the evidence-gated escalation if the artefact is shown
-skipped under pressure (a second recorded instance) — the same firing-surface question
-as `open-questions.md` Q-001.
+skipped under pressure (a second recorded instance).
 
 ## Doctrinal Anchors
 

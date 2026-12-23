@@ -3,18 +3,14 @@ import { typeSafeHasOwn } from '@oaknational/type-helpers';
 
 import type { ReadPrStateOptions } from '../pr-watch/state-gh.js';
 import type { PrStateReading } from '../pr-watch/state-types.js';
-import { MERGE_USAGE } from './merge-usage.js';
+import { GENERAL_USAGE, type MergeBotAction } from './general-usage.js';
 import { runMergeAction, type MergeActionInput } from './merge-cli.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { mintForConfig, type MintSeams } from './mint-for-config.js';
-import { MINT_TOKEN_USAGE, runMintTokenAction } from './mint-token-cli.js';
-import { PULL_REQUEST_USAGE } from './pull-request-usage.js';
+import { runMintTokenAction } from './mint-token-cli.js';
 import { runPullRequestAction, type PullRequestActionInput } from './pull-request-cli.js';
-import { headCommitIn } from './pull-request-local-review.js';
 import { machineLocalPathsFor, type MachineLocalSeams } from './local-review-machine.js';
-import { PUSH_USAGE } from './push-args.js';
 import { runPushAction, type PushActionInput } from './push-cli.js';
-import { RETIRE_USAGE } from './retire-args.js';
 import { runRetireAction, type RetireActionInput } from './retire-cli.js';
 import type { BranchArgSeams } from './branch-arg.js';
 import type { GitActionInput } from './git-action-input.js';
@@ -109,12 +105,6 @@ export interface MergeBotCliInput {
   readonly machineLocalPatternsImpl?: NonNullable<MachineLocalSeams['machineLocalPatternsImpl']>;
 }
 
-const USAGE = `${MINT_TOKEN_USAGE}
-${MERGE_USAGE}
-${PUSH_USAGE}
-${RETIRE_USAGE}
-${PULL_REQUEST_USAGE}`;
-
 /** The mint's injection seams, the same for every action that mints. */
 function mintSeamsFrom(input: MergeBotCliInput): MintSeams {
   return {
@@ -195,7 +185,6 @@ function pullRequestActionInputFrom(input: MergeBotCliInput): PullRequestActionI
     fetchImpl: input.fetchImpl,
     readFileImpl: input.readFileImpl,
     branchArgSeams: input.branchArgSeams,
-    headCommit: headCommitIn(input, input.repoRoot ?? process.cwd()),
     machineLocalPaths: machineLocalPathsFor({
       ...input,
       checkoutRoot: input.repoRoot ?? process.cwd(),
@@ -208,7 +197,7 @@ function pullRequestActionInputFrom(input: MergeBotCliInput): PullRequestActionI
 /** One action: the argv after its name, and the CLI's seams. */
 type Action = (rest: readonly string[], input: MergeBotCliInput) => Promise<number>;
 
-/** The closed set of actions, each forwarding the seams it takes. */
+/** The closed set of actions the general help lists, each forwarding the seams it takes. */
 const ACTIONS = {
   'mint-token': (rest, input) =>
     runMintTokenAction(rest, {
@@ -221,20 +210,21 @@ const ACTIONS = {
   push: (rest, input) => runPushAction(rest, pushActionInputFrom(input)),
   retire: (rest, input) => runRetireAction(rest, retireActionInputFrom(input)),
   'pull-request': (rest, input) => runPullRequestAction(rest, pullRequestActionInputFrom(input)),
-} as const satisfies Readonly<Record<string, Action>>;
+} as const satisfies Readonly<Record<MergeBotAction, Action>>;
 
 export async function runMergeBotCli(input: MergeBotCliInput): Promise<number> {
   const [action, ...rest] = input.args;
   if (action === '--help' || action === '-h') {
-    input.stdout.write(USAGE);
+    input.stdout.write(GENERAL_USAGE);
     return 0;
   }
   if (action === undefined) {
-    input.stderr.write(USAGE);
+    input.stderr.write(GENERAL_USAGE);
     return 2;
   }
   if (!typeSafeHasOwn(ACTIONS, action)) {
-    input.stderr.write(`merge-bot: unknown action "${action}"\n${USAGE}`);
+    // The error comes last, where a reader of a command's output looks first.
+    input.stderr.write(`${GENERAL_USAGE}\nmerge-bot: unknown action "${action}"\n`);
     return 2;
   }
   return ACTIONS[action](rest, input);

@@ -732,9 +732,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   not**: a drift check regenerates, it never compares committer dates (one handoff record).
 - **HTTP 403 from a publisher to a scripted client is a refusal, never a dead link**: record
   "unverified by probe" (2026-09-07).
-- **A harness classifier's refusal is session-local, and a classifier error is transient**: a
-  successor re-tests and never inherits a refusal as a gate; an error retries once
-  (2026-07-15).
+- **A harness classifier's error is transient, and its refusal is not**: an error retries once
+  (2026-07-15); a refused act is refused for every session
+  (`.agent/rules/route-blocks-and-questions-to-director.md`).
 - **After GitHub Code Quality is re-enabled, a head minted before it is refused at
   all-green** ("base branch policy prohibits"): update the branch to mint a fresh head
   (2026-07-20).
