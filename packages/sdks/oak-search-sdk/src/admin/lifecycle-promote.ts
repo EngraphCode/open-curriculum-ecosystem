@@ -14,17 +14,23 @@ import type {
   AliasLifecycleDeps,
   PromoteResult,
 } from '../types/index-lifecycle-types.js';
-import { cleanupOldGenerations } from './lifecycle-cleanup.js';
+import { cleanupOldGenerations, versionsToKeep } from './lifecycle-cleanup.js';
 import { enforceMetadataAliasCoherence } from './lifecycle-meta-alias-coherence.js';
+import { extractLiveVersions } from './lifecycle-orphan-detection.js';
 import { promoteSwapAndCommit } from './lifecycle-promote-swap.js';
+import { requireExactVersion } from './lifecycle-version-identity.js';
 
 const PROMOTE_MIN_DOC_COUNT = 1;
 
-/** Verify staged indexes exist and resolve the previous version from metadata. */
+/** Verify the version can be promoted and resolve the previous version from metadata. */
 async function verifyAndResolvePrevious(
   deps: AliasLifecycleDeps,
   version: string,
 ): Promise<Result<{ previousVersion: string | null; targets: AliasTargetMap }, AdminError>> {
+  const exactVersion = requireExactVersion(version);
+  if (!exactVersion.ok) {
+    return exactVersion;
+  }
   const existsResult = await deps.verifyDocCounts(version, PROMOTE_MIN_DOC_COUNT);
   if (!existsResult.ok) {
     return err({
@@ -44,7 +50,29 @@ async function verifyAndResolvePrevious(
   if (!targetsResult.ok) {
     return targetsResult;
   }
+  const notLiveResult = refuseLiveVersion(targetsResult.value, version);
+  if (!notLiveResult.ok) {
+    return notLiveResult;
+  }
   return ok({ previousVersion, targets: targetsResult.value });
+}
+
+/**
+ * Refuse a version that is already live.
+ *
+ * Promoting it again would record it as its own previous version, and the
+ * version kept for rollback would no longer be named or protected.
+ */
+function refuseLiveVersion(targets: AliasTargetMap, version: string): Result<void, AdminError> {
+  if (!extractLiveVersions(targets).has(version)) {
+    return ok(undefined);
+  }
+  return err({
+    type: 'validation_error',
+    message:
+      `Version ${version} is already live. Promoting it again would overwrite the record of ` +
+      `the previous version, which rollback needs. Nothing was changed.`,
+  });
 }
 
 /** Resolve and validate current alias targets for promote. */
@@ -73,10 +101,7 @@ async function cleanupAndLog(
   version: string,
   previousVersion: string | null,
 ): Promise<{ deleted: number; failed: number }> {
-  const cleanupResult = await cleanupOldGenerations(
-    deps,
-    previousVersion ? new Set([previousVersion]) : undefined,
-  );
+  const cleanupResult = await cleanupOldGenerations(deps, versionsToKeep(version, previousVersion));
   if (cleanupResult.failed > 0) {
     deps.logger?.warn('Some old indexes failed to delete during cleanup', {
       deleted: cleanupResult.deleted,
@@ -91,7 +116,13 @@ async function cleanupAndLog(
   return cleanupResult;
 }
 
-/** Promote a staged version: verify existence, swap aliases, write metadata, cleanup. */
+/**
+ * Promote a staged version: verify, swap aliases, write metadata, cleanup.
+ *
+ * Refuses, before anything changes, text that is not one exact version name
+ * and the version that is already live. The clean-up keeps the promoted
+ * version, the one it replaced and the two newest, and deletes the rest.
+ */
 export async function promote(
   deps: AliasLifecycleDeps,
   version: string,
