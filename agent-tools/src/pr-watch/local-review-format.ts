@@ -190,7 +190,7 @@ export function commitNamedBy(line: string | undefined): string | undefined {
 /** What a local review comment carries. */
 export interface LocalReviewContent {
   readonly reviewer: string;
-  /** The full sha of the commit HEAD names where the verb runs. */
+  /** The full sha of the commit the reviewer read, as the poster names it. */
   readonly commit: string;
   /** The reviewer's report, whole. */
   readonly report: string;

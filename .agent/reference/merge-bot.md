@@ -85,10 +85,9 @@ local reviews the bot posted among them:
   reason (below).
 - **A local review is a review.** A reviewer run off GitHub (a sub-agent
   reviewer in the seat's own session) leaves its report with
-  `merge-bot pull-request local-review --pr <n> --reviewer <name> --file <report>`,
-  which posts it as the bot under a fixed head naming the reviewer and the
-  commit HEAD names where the verb runs (uncommitted changes are not
-  detected). On a pull request the bot itself opened, the bot's comment is
+  `merge-bot pull-request local-review --pr <n> --reviewer <name> --commit <full-id> --file <report>`,
+  which posts it as the bot under a fixed head naming the reviewer and that
+  commit, the one the reviewer read. On a pull request the bot itself opened, the bot's comment is
   the review. The command reads such a comment as a review leg only when
   the bot's own App wrote it (the author's type is `Bot` and its login the
   bot's slug), it was never edited and is not minimised, it names exactly
@@ -123,7 +122,7 @@ local reviews the bot posted among them:
     the same way, until that reviewer reviews the head or the comment is
     made visible again. An edited head names whom the editor wrote, so the
     rule stops an accidental answer to an edit, not a deliberate one.
-  - A program can check that the report for the head exists unaltered,
+  - A program can check that the report for the commit it names exists unaltered,
     posted by the bot, not that the reviewer ran. A merge on a local review
     posts nothing; `pr state` reads none, and every verdict it reaches on
     the reviewers says so. The verdicts it decides before the reviewers are
@@ -672,7 +671,7 @@ pnpm agent-tools merge-bot pull-request reply --pr <n> --comment <id> --body-fil
 pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
 pnpm agent-tools merge-bot pull-request ready --pr <n>
 pnpm agent-tools merge-bot pull-request close --pr <n> --reason-file <path>
-pnpm agent-tools merge-bot pull-request local-review --pr <n> --reviewer <name> --file <path>
+pnpm agent-tools merge-bot pull-request local-review --pr <n> --reviewer <name> --commit <full-id> --file <path>
 pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 ```
 
@@ -708,8 +707,12 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 - `local-review` posts a reviewer's report under the fixed head the merge
   command reads as a local review (a first line
   `**Local review (agent comment)**`, the reviewer, `**Reviewed commit:**`
-  with the full sha of the commit HEAD names where the verb runs, then the
-  report whole). `--reviewer` is a lowercase slug. Each run posts one
+  with the full sha given as `--commit`, then the report whole). `--commit`
+  is the commit the reviewer read: note its full id when the review starts,
+  and never take it from HEAD when posting, since a mend committed after the
+  reading was not read. Commit what the reviewer is to read before the
+  review starts: no commit id is true of uncommitted work. `--reviewer` is
+  a lowercase slug. Each run posts one
   comment, and the latest by each reviewer speaks. The report ends with
   its one verdict line from the set, from column zero; a reviewer whose
   template ends with a `**Status**:` line is briefed to end with the
@@ -721,9 +724,14 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   line or paragraph separator, a zero-width character or an HTML comment
   opener; that does not end with its verdict line, or gives a value
   outside the set; that holds another line with the word "verdict" and a
-  member of the set; or that would not read back as a review of HEAD.
-  After the mint it refuses a pull request that is not open or whose head
-  is not HEAD, posting nothing. Reading the report for anything else
+  member of the set; or that would not read back as a review of that
+  commit. After the mint it refuses (exit 3) a pull request that is not open
+  or does not hold the commit; where GitHub's listing of the commits is cut
+  short (250 at most) and the commit is neither in it nor the head, it
+  fails (exit 1).
+  Neither posts anything. A review of an earlier commit is posted as that:
+  the done line names the head too, and the review counts for the head only
+  if the content is the same. Reading the report for anything else
   private before posting is the poster's duty: it goes on the pull request
   whole.
 - `dispatch-workflow` dispatches `.github/workflows/<file-name>` on the

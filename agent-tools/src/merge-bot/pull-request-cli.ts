@@ -16,11 +16,7 @@ import {
 import { resolveCloneStatements, type CloneStatements } from './clone-statements.js';
 import type { MachineLocalPaths } from './local-review-privacy.js';
 import { openLabelledPullRequest } from './pull-request-open-labels.js';
-import {
-  headCommitIn,
-  localReviewPrepared,
-  type HeadCommitRead,
-} from './pull-request-local-review.js';
+import { localReviewPrepared } from './pull-request-local-review.js';
 import type { Prepared, Write } from './pull-request-prepared.js';
 import { exitCodeFor, writePullRequestOutcome } from './pull-request-report.js';
 import { VALUE_FLAGS, type PullRequestRequest } from './pull-request-request.js';
@@ -62,8 +58,6 @@ export interface PullRequestActionInput {
   readonly readFileImpl?: (path: string) => Promise<string>;
   /** The `--branch` check's seams (`branch-arg.ts`); its oracle defaults to asking the git binary. */
   readonly branchArgSeams?: BranchArgSeams;
-  /** The `local-review` verb's read of HEAD's commit; defaults to the git binary in the working directory. */
-  readonly headCommit?: HeadCommitRead;
   /** The `local-review` verb's machine-local paths, read when it runs (`local-review-machine.ts`). */
   readonly machineLocalPaths: () => Promise<Result<MachineLocalPaths, Error>>;
   readonly stdout: Pick<NodeJS.WriteStream, 'write'>;
@@ -160,11 +154,9 @@ async function localReviewFrom(
   if (!paths.ok) {
     return { kind: 'failed', exit: 1, message: paths.error.message };
   }
-  const headCommit = input.headCommit ?? headCommitIn({}, process.cwd());
   return localReviewPrepared(
     { ...request, report: report.value },
     { identity, paths: paths.value },
-    headCommit,
   );
 }
 
