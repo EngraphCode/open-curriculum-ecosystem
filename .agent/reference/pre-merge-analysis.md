@@ -161,7 +161,7 @@ that it never needs deciding: upstream's sequence is authoritative; the
 fork's colliding record is renumbered to the next free number in the
 same commit as the sync, with every citation updated and the index rows
 confirmed; the fork never reserves a block of numbers, because a block
-is estate identity carried in the tree (ADR-228).
+is estate identity carried in the tree (ADR-231).
 
 ### 4e. Dependency version conflicts
 
@@ -274,8 +274,7 @@ Work in dependency order:
    parameters added
 6. **Stale file cleanup** — delete files, fix imports, renumber collisions
 7. **Regenerate lockfile** — `pnpm install`
-8. **Verify** — `pnpm type-check` first (catches most merge errors), then
-   full `pnpm check`
+8. **Verify** — `pnpm type-check` catches most merge errors
 
 ## Phase 7: Verify and Review
 
@@ -284,7 +283,9 @@ Work in dependency order:
 2. Run `pnpm lint:fix` — catches structural issues
 3. Run `pnpm test` — catches behavioural regressions
 4. Run characterisation tests — confirms your branch's wiring survived
-5. Run `pnpm check` — build + full verification
+5. Run `pnpm check` — build + full verification. It is run by hand here because
+   no hook has run yet, and a red merge would waste the reviewers' reading. The
+   verdict on the merge is still the push hook's `pnpm check`
 6. Invoke specialist reviewers on the merge result
 7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows the
    expected two parents and `git merge-base --is-ancestor origin/main HEAD`

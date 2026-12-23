@@ -271,8 +271,9 @@ pnpm agent-tools:collaboration-state -- comms list --comms-dir <primary-checkout
 
 `--since` sets the start of the window. On the first arm, a time before session
 open; after a restart, a time before the last comms event that reached this
-session. Give `--comms-dir` as an absolute path, because a relative one
-resolves inside the worktree the command runs from. The default tail is 20: raise `--tail` until the two numbers in the header
+session or, if none did, before session open. Give `--comms-dir` as an absolute
+path, because a relative one resolves inside the worktree the command runs from.
+The default tail is 20: raise `--tail` until the two numbers in the header
 (`newest <x> of <y> event(s)`) are equal, or the oldest events of the window
 are left out. The list gives one line an event, your own included;
 `comms show --comms-dir <the same> --event-id <id>` gives a message's body.
