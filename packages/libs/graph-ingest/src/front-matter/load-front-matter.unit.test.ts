@@ -1,0 +1,354 @@
+import type { Quad } from '@oaknational/graph-core/term';
+import { describe, expect, it } from 'vitest';
+
+import { loadFrontMatter, type FrontMatterOptions, type PlanText } from './index.js';
+
+const BASE = 'https://example.test/plans/';
+const TERM = 'https://example.test/plans#';
+const RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+const ONE = '11111111-1111-4111-8111-11111111111a';
+const TWO = '22222222-2222-4222-8222-22222222222b';
+const THREE = '33333333-3333-4333-8333-33333333333c';
+const NOBODY = '99999999-9999-4999-8999-99999999999d';
+
+const CONTEXT = {
+  '@version': 1.1,
+  id: '@id',
+  type: '@type',
+  Plan: `${TERM}Plan`,
+  title: `${TERM}title`,
+  serves: { '@id': `${TERM}serves`, '@type': '@id' },
+  advances: { '@id': `${TERM}advances`, '@type': '@id' },
+  state: { '@id': `${TERM}state`, '@type': '@vocab', '@context': { live: `${TERM}live` } },
+  kind: { '@id': `${TERM}kind`, '@type': '@vocab', '@context': { 'new work': `${TERM}newWork` } },
+  themes: {
+    '@id': `${TERM}themes`,
+    '@type': '@id',
+    '@container': '@list',
+    '@context': { '@base': 'https://example.test/themes/' },
+  },
+  stages: { '@id': `${TERM}stages`, '@type': '@id', '@container': '@list' },
+  closed: { '@id': `${TERM}closed`, '@context': { as: `${TERM}closedAs` } },
+  criteria: {
+    '@id': `${TERM}criteria`,
+    '@context': {
+      text: `${TERM}text`,
+      proofs: { '@id': `${TERM}proofs`, '@context': { shows: `${TERM}shows` } },
+    },
+  },
+  taken_at: { '@id': `${TERM}takenAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
+  taken_on: { '@id': `${TERM}takenOn`, '@type': 'http://www.w3.org/2001/XMLSchema#date' },
+  page: '@nest',
+  lines: `${TERM}lines`,
+  characters: `${TERM}characters`,
+  held_in: {
+    '@id': `${TERM}heldIn`,
+    '@type': '@id',
+    '@context': { '@base': 'https://example.test/repositories/' },
+  },
+  empty: `${TERM}empty`,
+  digest: `${TERM}digest`,
+  Job: `${TERM}job`,
+  'Who gains': `${TERM}whoGains`,
+};
+
+const OPTIONS: FrontMatterOptions = {
+  context: JSON.stringify({ '@context': CONTEXT }),
+  base: BASE,
+  headings: ['Job', 'Who gains'],
+};
+
+function file(path: string, ...fields: readonly string[]): PlanText {
+  const text = ['---', ...fields, '---', '', '## Job', '', 'Build it.', ''].join('\n');
+  return { repository: 'alpha', path, text };
+}
+
+const plan = (id: string, ...fields: readonly string[]): PlanText =>
+  file(`${id.slice(0, 1)}.md`, `id: ${id}`, 'type: Plan', ...fields);
+
+/** Each statement as its predicate's own name and its object's value, for one subject. */
+function statementsOf(quads: readonly Quad[], subject: string): readonly string[] {
+  return quads
+    .filter((quad) => quad.subject.value === subject)
+    .map((quad) => `${quad.predicate.value.replace(TERM, '')} ${quad.object.value}`);
+}
+
+/** The graph of files that are expected to have no fault. */
+async function graphOf(...files: readonly PlanText[]): Promise<{
+  readonly quads: readonly Quad[];
+  readonly origins: ReadonlyMap<string, { readonly repository: string; readonly path: string }>;
+}> {
+  const result = await loadFrontMatter(files, OPTIONS);
+  expect(result.ok ? [] : result.error).toStrictEqual([]);
+  return result.ok ? result.value : { quads: [], origins: new Map() };
+}
+
+describe('loadFrontMatter, on files with no fault', () => {
+  it('keeps "#c1" of two files apart, and reaches each from a third file', async () => {
+    const { quads } = await graphOf(
+      plan(ONE, 'criteria: [{ id: "#c1", text: First }]'),
+      plan(TWO, 'criteria: [{ id: "#c1", text: Second }]'),
+      plan(THREE, `serves: ${ONE}`, `advances: ["${ONE}#c1", "${TWO}#c1"]`),
+    );
+
+    expect(statementsOf(quads, `${BASE}${ONE}#c1`)).toStrictEqual(['text First']);
+    expect(statementsOf(quads, `${BASE}${TWO}#c1`)).toStrictEqual(['text Second']);
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContain(`criteria ${BASE}${ONE}#c1`);
+    expect(statementsOf(quads, `${BASE}${THREE}`)).toEqual(
+      expect.arrayContaining([
+        `serves ${BASE}${ONE}`,
+        `advances ${BASE}${ONE}#c1`,
+        `advances ${BASE}${TWO}#c1`,
+      ]),
+    );
+  });
+
+  it('gives the fields, the repository and the facts of the page', async () => {
+    const { quads } = await graphOf(plan(ONE, 'title: The terms', 'kind: new work'));
+    const statements = statementsOf(quads, `${BASE}${ONE}`);
+    const job = quads.find((quad) => quad.predicate.value === `${TERM}job`)?.object.value ?? '';
+
+    expect(statements).toEqual(
+      expect.arrayContaining([
+        `${RDF_TYPE} ${TERM}Plan`,
+        'title The terms',
+        `kind ${TERM}newWork`,
+        'heldIn https://example.test/repositories/alpha',
+        'lines 4',
+        'characters 18',
+      ]),
+    );
+    expect(statementsOf(quads, job)).toEqual(
+      expect.arrayContaining(['empty false', expect.stringMatching(/^digest [0-9a-f]{64}$/u)]),
+    );
+  });
+
+  it('keeps the nameless parts of two files apart, and says which file each came from', async () => {
+    const { quads, origins } = await graphOf(
+      plan(ONE, 'criteria: [{ proofs: [{ shows: A }] }]'),
+      plan(TWO, 'criteria: [{ proofs: [{ shows: B }] }]'),
+    );
+    const originOf = (shows: string): string | undefined => {
+      const proofs = quads.filter((quad) => quad.object.value === shows);
+      return proofs.map((quad) => origins.get(quad.subject.value)?.path).join();
+    };
+
+    expect(originOf('A')).toBe('1.md');
+    expect(originOf('B')).toBe('2.md');
+    expect(origins.get(`${BASE}${ONE}`)).toStrictEqual({ repository: 'alpha', path: '1.md' });
+  });
+
+  it('says where a part with no field of its own came from', async () => {
+    const { quads, origins } = await graphOf(plan(ONE, 'closed: {}', 'criteria: [{ id: "#c1" }]'));
+    const closed = quads.find((quad) => quad.predicate.value === `${TERM}closed`);
+
+    expect(origins.get(closed?.object.value ?? '')?.path).toBe('1.md');
+    expect(origins.get(`${BASE}${ONE}#c1`)?.path).toBe('1.md');
+  });
+
+  it.each([
+    ['a word that is on no list and can be an address', 'state: foo', `state ${BASE}foo`],
+    ['an address outside the plans', 'serves: pkg:npm/yaml', 'serves pkg:npm/yaml'],
+    ['a day of a leap year', 'taken_on: 2028-02-29', 'takenOn 2028-02-29'],
+    [
+      'a time with a zone and a part of a second',
+      'taken_at: 2026-12-20T13:21:47.5+01:00',
+      /^takenAt 2026-12-20T13:21:47\.5\+01:00$/u,
+    ],
+    ['a list that the context keeps as a list, and that is empty', 'themes: []', /^themes .*nil$/u],
+  ])('leaves %s to the rules', async (_name, field, statement) => {
+    const { quads } = await graphOf(plan(ONE, field));
+
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContainEqual(expect.stringMatching(statement));
+  });
+
+  it('gives an empty graph for no file', async () => {
+    expect(await loadFrontMatter([], OPTIONS)).toStrictEqual({
+      ok: true,
+      value: { quads: [], origins: new Map() },
+    });
+  });
+});
+
+describe('loadFrontMatter, on files with a fault', () => {
+  it.each([
+    ['an unknown key', 'foo: 1', 'unknown-key', 'foo'],
+    ['an unknown key, nested', 'criteria: [{ id: "#c1", foo: { a: 1 } }]', 'unknown-key', 'foo'],
+    ['a web address as a context', '"@context": https://example.test/c', 'unknown-key', '@context'],
+    [
+      'a web address as a context, nested',
+      'criteria: [{ "@context": https://example.test/c, text: One }]',
+      'unknown-key',
+      '@context',
+    ],
+    ['a key that only the program adds', 'digest: abc', 'program-key', 'digest'],
+    ['a heading typed as a field', 'Job: Build it', 'heading-as-field', 'Job'],
+    ['a word with a space that is on no list', 'kind: old work', 'bad-value', 'kind'],
+    ['a type that can be no address', 'criteria: [{ type: Some thing }]', 'bad-value', 'type'],
+    ['a type that is a number', 'criteria: [{ type: 3 }]', 'bad-value', 'type'],
+    ['an address with a character it cannot hold', 'serves: "http://x><b"', 'bad-value', 'serves'],
+    ['the name of a nameless part', 'serves: _:b0', 'bad-value', 'serves'],
+    ['a word that the processor drops', 'state: "@foo"', 'bad-value', 'state'],
+    ['a day that no month has', 'taken_on: 2026-02-30', 'bad-value', 'taken_on'],
+    ['a month that no year has', 'taken_at: 2026-13-01T10:00:00Z', 'bad-value', 'taken_at'],
+    ['an hour that no day has', 'taken_at: 2026-12-20T25:00:00Z', 'bad-value', 'taken_at'],
+    ['a value left empty', 'closed:', 'bad-value', 'closed'],
+    ['an empty list that leaves no trace', 'closed: []', 'bad-value', 'closed'],
+    ['such a list, nested', 'criteria: [{ id: "#c1", proofs: [] }]', 'bad-value', 'proofs'],
+    ['a link to no plan', `serves: ${NOBODY}`, 'links-nowhere', 'serves'],
+    [
+      'a link to no plan, in upper case',
+      `serves: ${NOBODY.toUpperCase()}`,
+      'links-nowhere',
+      'serves',
+    ],
+    ['a link to no part of a plan', `advances: ["${ONE}#c9"]`, 'links-nowhere', 'advances'],
+    ['a link to no part of its own plan', 'advances: ["#c9"]', 'links-nowhere', 'advances'],
+    ['a link in a list of lists', `stages: [["${ONE}"], ["${NOBODY}"]]`, 'links-nowhere', 'stages'],
+    ['a part whose id is no fragment', 'criteria: [{ id: c1 }]', 'bad-id', 'id'],
+    ['a part whose id holds a space', 'criteria: [{ id: "#c 1" }]', 'bad-id', 'id'],
+    ['an id twice in one file', 'criteria: [{ id: "#c1" }, { id: "#c1" }]', 'duplicate-id', '#c1'],
+  ])('refuses %s, naming the file and the key', async (_name, field, name, key) => {
+    const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
+
+    expect(result).toMatchObject({
+      ok: false,
+      error: [{ name, key, repository: 'alpha', path: '1.md' }],
+    });
+  });
+
+  it.each([
+    ['a word that the processor drops', 'state: "@foo"', 'state "@foo" is on no list'],
+    [
+      'a type that is on no list',
+      'criteria: [{ type: Work Plan }]',
+      'type "Work Plan" is on no list',
+    ],
+    ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],
+    ['a time without a zone', 'taken_at: 2026-12-20T13:21:47', 'write the zone, such as Z'],
+    ['a day typed for a time', 'taken_at: 2026-12-20', '"2026-12-20" is not a real date and time'],
+  ])('names the value, and says what is wrong with it, for %s', async (_name, field, said) => {
+    const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain(said);
+  });
+
+  it('names each broken link of a list, with its own line', async () => {
+    const broken = [`${NOBODY}#c1`, NOBODY];
+    const lines = ['advances:', `  - ${broken[0]}`, `  - ${ONE}`, `  - ${broken[1]}`];
+    const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
+
+    expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
+      expect.stringMatching(`^Line 5: advances "${broken[0]}" `),
+      expect.stringMatching(`^Line 7: advances "${broken[1]}" `),
+    ]);
+  });
+
+  it('names an unknown key once, at its own line, whatever it holds', async () => {
+    const lines = ['foo:', '  - { title: One }', '  - { title: Two }'];
+    const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
+
+    expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
+      expect.stringMatching(/^Line 4: foo /u),
+    ]);
+  });
+
+  it.each([
+    ['is missing', 'title: One'],
+    ['climbs out of the base', 'id: ../x'],
+    ['is a number', 'id: 12'],
+    ['is in upper case', `id: ${ONE.toUpperCase()}`],
+  ])('refuses a plan whose id %s', async (_name, field) => {
+    expect(await loadFrontMatter([file('a.md', field)], OPTIONS)).toMatchObject({
+      ok: false,
+      error: [{ name: 'bad-id', key: 'id', path: 'a.md' }],
+    });
+  });
+
+  it('names a file with no front matter, and one whose page has a fault', async () => {
+    const files = [
+      { repository: 'alpha', path: 'none.md', text: '## Job\n' },
+      { repository: 'beta', path: 'page.md', text: `---\nid: ${ONE}\n---\n\n## Notes\n` },
+    ];
+
+    expect(await loadFrontMatter(files, OPTIONS)).toMatchObject({
+      ok: false,
+      error: [
+        { name: 'no-front-matter', repository: 'alpha', path: 'none.md' },
+        { name: 'unknown-heading', key: 'Notes', repository: 'beta', path: 'page.md' },
+      ],
+    });
+  });
+
+  it('gives each of two files with one id a fault, which names the other file', async () => {
+    const files = [
+      file('a.md', `id: ${ONE}`),
+      { ...file('b.md', `id: ${ONE}`), repository: 'beta' },
+    ];
+    const result = await loadFrontMatter(files, OPTIONS);
+
+    expect(result).toMatchObject({
+      ok: false,
+      error: [
+        { name: 'duplicate-id', key: ONE, repository: 'alpha', path: 'a.md' },
+        { name: 'duplicate-id', key: ONE, repository: 'beta', path: 'b.md' },
+      ],
+    });
+    const [first, second] = result.ok ? [] : result.error.map(({ message }) => message);
+    expect(first).toContain('beta/b.md');
+    expect(second).toContain('alpha/a.md');
+  });
+
+  it('gives the faults of every file, and calls no link broken that it could not look up', async () => {
+    const files = [
+      plan(ONE, 'foo: 1', 'closed: []'),
+      file('b.md', 'id: nonsense'),
+      plan(THREE, `serves: ${TWO}`),
+    ];
+    const result = await loadFrontMatter(files, OPTIONS);
+
+    expect(result.ok ? [] : result.error.map((fault) => fault.name)).toStrictEqual([
+      'unknown-key',
+      'bad-value',
+      'bad-id',
+    ]);
+  });
+});
+
+describe('loadFrontMatter, on a context that cannot be used', () => {
+  it.each([
+    ['is no JSON', '{'],
+    ['holds no @context', '{}'],
+    ['is a web address', '{ "@context": "https://example.test/c" }'],
+    ['imports a web address', '{ "@context": { "@import": "https://example.test/c" } }'],
+    ['lacks what the program adds', '{ "@context": { "id": "@id" } }'],
+  ])('returns bad-context alone when it %s', async (_name, context) => {
+    const files = [{ repository: 'alpha', path: 'none.md', text: '' }];
+
+    const result = await loadFrontMatter(files, { ...OPTIONS, context });
+
+    expect(result.ok ? [] : result.error.map(({ name }) => name)).toStrictEqual(['bad-context']);
+  });
+
+  it('returns bad-context alone when the base does not end in a slash', async () => {
+    const options = { ...OPTIONS, base: 'https://example.test/plans' };
+    const result = await loadFrontMatter([plan(ONE)], options);
+
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'bad-context' }] });
+  });
+
+  it('names a heading that the context does not know', async () => {
+    const result = await loadFrontMatter([], { ...OPTIONS, headings: ['Job', 'Outcome'] });
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain('Outcome');
+  });
+
+  it('says which address it refused to fetch', async () => {
+    const context = '{ "@context": { "@import": "https://example.test/c" } }';
+    const result = await loadFrontMatter([], { ...OPTIONS, context });
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain(
+      'Refused to load https://example.test/c',
+    );
+  });
+});

@@ -2,7 +2,19 @@
  * Front-matter ingestion entrypoint: Markdown files whose YAML front matter
  * describes them, to quads (ADR-221 §1).
  *
- * Reserved; product code lands with the first consumer-backed cycle.
+ * Give {@link loadFrontMatter} the text of every file and a JSON-LD context,
+ * and it returns one graph, or every fault with the file it is in. It reads no
+ * file, fetches nothing, and knows neither a kind of plan nor an address.
+ *
+ * @packageDocumentation
  */
 
-export {};
+export { loadFrontMatter } from './load-front-matter.js';
+export type {
+  FrontMatterError,
+  FrontMatterGraph,
+  FrontMatterOptions,
+  PlanFileErrorName,
+  PlanOrigin,
+  PlanText,
+} from './types.js';
