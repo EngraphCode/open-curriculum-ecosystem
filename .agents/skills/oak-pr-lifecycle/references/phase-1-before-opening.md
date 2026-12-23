@@ -115,6 +115,8 @@ git log -m --no-renames --name-only --format= "$head" --not "$base" origin/HEAD 
 [ -s "$files" ] || { echo "STOP: no file to push."; exit 1; }
 others="$(sed "/[.]md\$/d" "$files")"
 [ -z "$others" ] || { echo "$others"; echo "STOP: not Markdown. Push through the hooks."; exit 1; }
+modes="$(git log -m --no-renames --raw --format= "$head" --not "$base" origin/HEAD | sed -E "/^:[0-7]+ (100644|100755|000000) /d")"
+[ -z "$modes" ] || { echo "$modes"; echo "STOP: a symlink or a submodule. Push through the hooks."; exit 1; }
 
 refs="$(mktemp)"
 echo "refs/heads/$branch $head refs/heads/$branch ${base:?}" > "$refs"
