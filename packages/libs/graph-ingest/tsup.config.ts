@@ -9,5 +9,7 @@ export default createLibConfig({
     'records/index': 'src/records/index.ts',
     'node-edge-list/index': 'src/node-edge-list/index.ts',
     'custom-mapping/index': 'src/custom-mapping/index.ts',
+    'turtle/index': 'src/turtle/index.ts',
+    'source-path/index': 'src/source-path/index.ts',
   },
 });

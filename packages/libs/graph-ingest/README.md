@@ -27,6 +27,8 @@ have not landed.
 - `@oaknational/graph-ingest/records`
 - `@oaknational/graph-ingest/node-edge-list`
 - `@oaknational/graph-ingest/custom-mapping`
+- `@oaknational/graph-ingest/turtle`
+- `@oaknational/graph-ingest/source-path`
 
 Each sub-path is pre-declared so later ingestion cycles can target stable
 entrypoints without package.json churn.
@@ -38,6 +40,7 @@ pnpm --filter @oaknational/graph-ingest type-check
 pnpm --filter @oaknational/graph-ingest lint
 pnpm --filter @oaknational/graph-ingest test
 pnpm --filter @oaknational/graph-ingest build
+pnpm --filter @oaknational/graph-ingest test:e2e
 ```
 
 ## License

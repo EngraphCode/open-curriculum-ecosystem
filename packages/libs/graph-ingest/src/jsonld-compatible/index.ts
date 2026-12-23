@@ -52,7 +52,8 @@
 import type { JsonLdDocument } from '@oaknational/graph-core/jsonld';
 import { createDataset, type DatasetCore } from '@oaknational/graph-core/dataset';
 import { err, ok, type Result } from '@oaknational/result';
-import { toRDF } from 'jsonld';
+// The default import is the one plain `node` can link: jsonld is CommonJS.
+import { default as jsonld } from 'jsonld';
 import { Parser as N3Parser, type Quad as N3ParserQuad } from 'n3';
 
 import { isNormalizeError, normalizeQuad, type NormalizeError } from '../normalize-rdfjs.js';
@@ -95,7 +96,7 @@ async function jsonldDocumentToNquads(
   document: JsonLdDocument,
 ): Promise<Result<string, JsonLdParseError>> {
   try {
-    const rdf = await toRDF(document, { format: 'application/n-quads' });
+    const rdf = await jsonld.toRDF(document, { format: 'application/n-quads' });
     if (typeof rdf !== 'string') {
       return err({
         kind: 'jsonld-to-rdf-failed',
