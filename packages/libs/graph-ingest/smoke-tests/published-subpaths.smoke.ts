@@ -15,6 +15,7 @@ import '@oaknational/graph-ingest/plain-json-tree';
 import '@oaknational/graph-ingest/records';
 import '@oaknational/graph-ingest/node-edge-list';
 import '@oaknational/graph-ingest/custom-mapping';
+import '@oaknational/graph-ingest/front-matter';
 import '@oaknational/graph-ingest/source-path';
 import { parseJsonLdCompatible } from '@oaknational/graph-ingest/jsonld-compatible';
 import { parseTurtle } from '@oaknational/graph-ingest/turtle';

@@ -1506,6 +1506,9 @@ importers:
       n3:
         specifier: ^2.2.0
         version: 2.13.12
+      yaml:
+        specifier: ^2.9.0
+        version: 2.9.1
     devDependencies:
       '@oaknational/eslint-plugin-standards':
         specifier: workspace:*

@@ -9,7 +9,7 @@ workspace remains a reusable substrate library.
 Landed capability: `jsonld-compatible` ingestion, generic Turtle
 parsing, and source-path mapping. The remaining declared sub-paths
 (`strict-jsonld`, `plain-json-tree`, `records`, `node-edge-list`,
-`custom-mapping`) are pre-declared entrypoints whose implementations
+`custom-mapping`, `front-matter`) are pre-declared entrypoints whose implementations
 have not landed.
 
 ## Architectural decisions
@@ -28,6 +28,7 @@ have not landed.
 - `@oaknational/graph-ingest/node-edge-list`
 - `@oaknational/graph-ingest/custom-mapping`
 - `@oaknational/graph-ingest/turtle`
+- `@oaknational/graph-ingest/front-matter`
 - `@oaknational/graph-ingest/source-path`
 
 Each sub-path is pre-declared so later ingestion cycles can target stable
