@@ -106,8 +106,10 @@ because some rests on one note, and no cost in time was measured.
 - **Fault.** Root scripts start tools with `pnpm --filter`, which turns every failure into 1 and prints its own
   error after the tool's. `merge-bot` already gives 2 for a wrong call and 3 for a refusal, and neither reaches
   the caller.
+  The same form also passes in silence: when the workspace's name is mistyped, it runs nothing and exits 0.
 - **Evidence.** Tried: an unknown action of `merge-bot` gives exit 1 through the root script and exit 2 when
-  started in the workspace. Three entries of the friction register (F-71, F-86, F-312).
+  started in the workspace. A `--filter` with a mistyped workspace name gives exit 0 and "No projects matched the
+  filters". Three entries of the friction register (F-71, F-86, F-312).
 - **Change.** The 30 root scripts that this repository owns alone use `pnpm -C agent-tools run`. Among them are
   `agent-tools`, which starts `merge-bot`, and those of `collaboration-state` and `check-commit-message`. That
   form keeps the code, and fails if the folder or the script does not exist. Command names stay. After the
