@@ -1,0 +1,260 @@
+{
+  "schema_version": "1.4.0",
+  "started_at": "2026-12-23T12:57:59.792Z",
+  "repo_head": "6a853c435d56094a7cbda0feecf3e6c8ae50b6c8",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "host_skill": "oak-start-right",
+  "canonical_dir": ".agent/skills/start-right",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "c0124024c9d07c8e7d18eadc1731e733b8fbae84"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "bd9122c4037644c183d0a7265681fe89cb83ec4b"
+    },
+    {
+      "path": "references/checkouts.md",
+      "blob": "85bc989c7076294f744dbd2d0d805ee7f4d4d635"
+    },
+    {
+      "path": "references/choosing-the-mode.md",
+      "blob": "178b128338c1cc51d3b77e4f32ec865d92d22c05"
+    },
+    {
+      "path": "references/claims-and-identity.md",
+      "blob": "bd6c801e61379cd021d5111bb6e1509db6b75ea2"
+    },
+    {
+      "path": "references/closeout.md",
+      "blob": "e073ecc312cb96a92fd0c9bcf87a14ae9f04ce4c"
+    },
+    {
+      "path": "references/commitments.md",
+      "blob": "f9010fb2146061fc088c462bbb6f256698be6b45"
+    },
+    {
+      "path": "references/director-craft.md",
+      "blob": "cc7d9ba653dfb83de0c21e6902fefe503b792d46"
+    },
+    {
+      "path": "references/handoffs.md",
+      "blob": "3443a91b276f0fd11d67546158fb9d18d0f6e3f7"
+    },
+    {
+      "path": "references/human-and-host.md",
+      "blob": "30935c3846f3986327cdebf36fe5734d58eb3096"
+    },
+    {
+      "path": "references/inherited-tree.md",
+      "blob": "aec64063c0a78ee5f0e34faa82256ca8ba41425e"
+    },
+    {
+      "path": "references/operator-profile.md",
+      "blob": "ba9d2c0958bd880e9843f54761a4932a9d5d9d18"
+    },
+    {
+      "path": "references/quality-gates.md",
+      "blob": "a5e38a19199922d38289baffb668f2e65f6189b0"
+    },
+    {
+      "path": "references/regrounding.md",
+      "blob": "5b881be2025f0f7d670edbd2a5f872a698024e3c"
+    },
+    {
+      "path": "references/team-bootstrap.md",
+      "blob": "c5d6e5700f53aa2ef85571636f61a8b5ba696592"
+    },
+    {
+      "path": "references/team-cadence.md",
+      "blob": "2ad608e7081c349e588c419b8883c5d4ee769500"
+    },
+    {
+      "path": "references/team-responsibilities.md",
+      "blob": "abce211de4c9becfbd1962dbf8c41e67da7f0dc7"
+    },
+    {
+      "path": "references/thorough.md",
+      "blob": "ffe86c006fc7c23234e5fbd4bdff01fcf212700d"
+    },
+    {
+      "path": "references/two-seat-mode.md",
+      "blob": "5d78d300c4687421c1a936666a9ecd68a84454d9"
+    },
+    {
+      "path": "references/work-host.md",
+      "blob": "8aeb949f6d37765f16dca37ee375bcb00a17652d"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-it-over.md",
+      "blob": "f15ff7a35acfcc0111664de55e0b5576e74fbf56"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+      "blob": "7120a2e4cb46405e472979baf0bad3a96265836d"
+    },
+    {
+      "path": "references/writing-a-handoff-what-every-handoff-says.md",
+      "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+    },
+    {
+      "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+      "blob": "a5d8215c0e382e4326ce3df456a5dc44c70f5362"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "145474560c2d09339b62dc74f428dd45fa557f2f"
+    },
+    {
+      "path": "references/checkouts.md",
+      "blob": "9a720919c453672217ea786a46ae6155e1571a56"
+    },
+    {
+      "path": "references/choosing-the-mode.md",
+      "blob": "5e629eb8e12b8da9c27af75ea9d25606816c6705"
+    },
+    {
+      "path": "references/claims-and-identity.md",
+      "blob": "55d2c4d34950eb84f0767942c13435a60f0aecd5"
+    },
+    {
+      "path": "references/closeout.md",
+      "blob": "b103ea11fe6aeda6239f98ed1a7d1f5fcf281679"
+    },
+    {
+      "path": "references/commitments.md",
+      "blob": "93b063a5e69a842e0589b7969cb523b21e0e195e"
+    },
+    {
+      "path": "references/director-craft.md",
+      "blob": "155acb027ddf8b70de0000a2a2424df10843790f"
+    },
+    {
+      "path": "references/handoffs.md",
+      "blob": "a7b9e4f9d267568a8a5060bcd269f43669161118"
+    },
+    {
+      "path": "references/human-and-host.md",
+      "blob": "2731b77fa33aa3fdcd317709fa7a45edea5c1481"
+    },
+    {
+      "path": "references/inherited-tree.md",
+      "blob": "fe63d65ec489063cfa1b3dc05de91f9af8907a7d"
+    },
+    {
+      "path": "references/operator-profile.md",
+      "blob": "540c34dcf26ad18789d7258e3f1bac0f1fe35ea9"
+    },
+    {
+      "path": "references/quality-gates.md",
+      "blob": "c5074f1c3608ac400ab54a1ed8df053e5a253066"
+    },
+    {
+      "path": "references/regrounding.md",
+      "blob": "b12cd46e71aff8aa57b36c69f832698d5955ec37"
+    },
+    {
+      "path": "references/team-bootstrap.md",
+      "blob": "1e7342924821be3bef8078ef12fe0d7669b95596"
+    },
+    {
+      "path": "references/team-cadence.md",
+      "blob": "9897c8b86b7946fbf30d9d240436047ab0f30e74"
+    },
+    {
+      "path": "references/team-responsibilities.md",
+      "blob": "801f978508e8ec8585da55d8c450db309bd6f3df"
+    },
+    {
+      "path": "references/thorough.md",
+      "blob": "f34c5264441e538f179e8177414cb8313c787633"
+    },
+    {
+      "path": "references/two-seat-mode.md",
+      "blob": "2f276f2b03b89630f43b4617c8a81180a3b7ae8c"
+    },
+    {
+      "path": "references/work-host.md",
+      "blob": "abadaec3bd9cb22fb73ff0819c7fefedac097ffd"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-it-over.md",
+      "blob": "f15ff7a35acfcc0111664de55e0b5576e74fbf56"
+    },
+    {
+      "path": "references/writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md",
+      "blob": "7120a2e4cb46405e472979baf0bad3a96265836d"
+    },
+    {
+      "path": "references/writing-a-handoff-what-every-handoff-says.md",
+      "blob": "7752a0d21897fed7ee45ebe83833fba53e643c29"
+    },
+    {
+      "path": "references/writing-a-handoff-what-more-it-says-for-one-kind-of-work.md",
+      "blob": "a5d8215c0e382e4326ce3df456a5dc44c70f5362"
+    }
+  ],
+  "shared_reference_files": [
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/phase-7-merge-ready.md",
+      "blob": "f7a42668bc1078a8ea23c3740d50d0ae709401b7"
+    },
+    {
+      "path": ".agent/skills/change-custody/pr-lifecycle/references/running-a-merge.md",
+      "blob": "8e97d56637beb449945594a365940d269f2bccb8"
+    }
+  ],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "the runner default",
+    "judge_model": "sonnet"
+  },
+  "suites": [
+    {
+      "suite": "cases",
+      "ablation": "none",
+      "runs": 3,
+      "cases": [
+        "case-01"
+      ],
+      "ran": [
+        "case-01"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "3",
+        "--case",
+        "case-*",
+        "--json",
+        "<plugin>/result-cases.json",
+        "--max-cost-usd",
+        "4",
+        "--judge-model",
+        "sonnet"
+      ],
+      "resultFile": "result-cases.json",
+      "costUsd": 1.1048326,
+      "claudeVersion": "2.1.357",
+      "partial": false,
+      "failures": [],
+      "notes": []
+    }
+  ]
+}

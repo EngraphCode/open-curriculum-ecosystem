@@ -11,7 +11,7 @@ Enforce this file's directives in the current session before substantial work. I
 ## Workflow
 
 1. Read this file end to end.
-2. Follow the workflow's referenced reading order, which includes the core read end to end, its "Apply and Report" section and the solo test of `choosing-the-mode.md` included. Thorough grounding extends the core's grounding; it does not replace live repo-continuity, thread,
+2. Follow the workflow's referenced reading order, which includes the core read end to end, its "Working with the human engineer" section and the solo test of `choosing-the-mode.md` included. Thorough grounding extends the core's grounding; it does not replace live repo-continuity, thread,
    active-claim, shared-comms, active-plan, and git-state checks with a
    smaller directive-only subset.
 3. Resolve referenced directories through their indexes instead of copying
@@ -195,11 +195,6 @@ All plans must include instructions to create:
 
 Invoke sub-agent reviewers per the `invoke-code-experts` rule after making changes. The rule contains the full invocation matrix, timing tiers, quick-triage checklist, worked examples, and copy/paste-ready platform-specific invocation examples.
 
-## Process
-
-**Do not assume you know the initial step.** Where it is unclear, settle it with the user
-first (the core's Apply and Report, step 3).
-
 ## Quality Gates
 
 The hooks run the gates: the commit hook the light gate, the push hook the
@@ -225,5 +220,4 @@ pnpm practice:fitness:informational  # four-zone report (always exit 0)
 ## Failure Handling
 
 If a referenced file is missing or unreadable, report the exact path, apply all
-available directives, and ask the user whether to proceed or provide the
-missing file.
+available directives and carry on.

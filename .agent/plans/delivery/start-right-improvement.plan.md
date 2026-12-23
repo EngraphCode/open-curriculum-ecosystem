@@ -67,7 +67,7 @@ not show that it always is.
 - The pattern index is 91,574 characters. The core says of it "check it at tripwire-design
   time", and still writes it as an `@` path that every start tries to attach.
 - The core contradicted itself on asking first: its Process section said to discuss the first
-  step with the user without condition, and Apply and Report says to settle it "where intent
+  step with the user without condition, and Apply and Report said to settle it "where intent
   is unclear". Three of nine retained eval answers held a README wording tidy for the owner's
   confirmation. Corrected in the pull request that carries this node.
 - The core named another repository's entity graph as this repository's Cardinal Rule, from
@@ -99,7 +99,7 @@ because the evidence on delivery is one session on one platform.
 | --- | --- | --- | --- |
 | May a small solo task take a shorter start? | Strict, everywhere (2): the core forbids a smaller subset, and a second tier is invented optionality. Would it be simpler if the system changed (4): the start is long because of what it points at. | One reading order for every start. Its cost is cut by making what it names deliverable, not by a short form. | The owner saying a start is still too long once nothing is refused. |
 | How is a skipped read made visible? | Architectural excellence (1) and lens 4: a read delivered by the platform needs no report; a report was the thing that failed. | No fixed report form. The core's `@` lines are the mechanism; the brief report names only what could not be delivered. | A session record in which the skill was invoked and `principles.md` was neither attached nor read. |
-| Which statement about asking first stands? | Could it be simpler (3), with `user-collaboration.md`: "keep simple requests simple", and Ends Before Means for work that is not simple. | The conditional one. Fixed as an error. | An owner word that every first step is discussed. |
+| Which statement about asking first stands? | Could it be simpler (3), with `user-collaboration.md`: "keep simple requests simple", and Ends Before Means for work that is not simple. | Neither. The core's §Working with the human engineer says what is asked first; every other first step is the agent's own to decide. | An owner word that every first step is discussed. |
 | Which parts of the two large indexes does a start read? | Lens 4: neither index should need parts. | The pattern index is read at the moment the core already names, so its line stops being an attach-at-start path. The consolidation pass on the continuity index runs before the skill is changed. If the index then attaches, the core needs no clause for it; if it is still refused, the core tells a start to read it end to end in bounded reads (Mechanism, 2). | The continuity index inside its limit and still refused. |
 | How many real starts are read before this node closes? | Lens 4: the `checkpoint` skill already reads each session's skill use at its close. | One: the first start after the change merges. No series is waited for; a refused or skipped read at any later start is reported by that session and reopens the question. | Two later starts reporting a refusal or a skipped read. |
 
