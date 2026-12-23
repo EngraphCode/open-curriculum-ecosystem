@@ -2,13 +2,13 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { createAgentWorktrees, type AgentWorktrees } from './claude-agent-ops-cleanup.js';
 import {
-  HELP_TEXT,
-  parseCliArgs,
-  type CliArgs,
-  type CliCommand,
+  runClaudeAgentOps,
   type CliHandler,
-} from './claude-agent-ops-cli.js';
+  type InjectedCommand,
+} from './claude-agent-ops-dispatch.js';
+import { realGitRunner } from '../coordination/git.js';
 import { detectPhaseFromEvents, isValidAgentId, resolveDiffCwd } from '../core/agent-ops.js';
 import { runPnpmGate, waitMs } from './claude-agent-ops-process.js';
 import {
@@ -24,24 +24,15 @@ import {
   runGit,
 } from '../core/runtime.js';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
-async function run(): Promise<void> {
-  const args = parseCliArgs(process.argv.slice(2));
-  const handlers = createHandlers(args);
-  await handlers[args.command]();
-}
-function createHandlers(args: CliArgs): Record<CliCommand, CliHandler> {
-  return {
-    help: () => printHelp(),
-    status: () => printStatus(args.watch),
-    health: () => printHealth(),
-    worktrees: () => printWorktrees(),
-    log: () => printLog(args.agentId),
-    diff: () => printDiff(args.agentId),
-    'commit-ready': () => printCommitReady(),
-    preflight: () => printPreflight(),
-    cleanup: () => printCleanup(),
-  };
-}
+const HANDLERS: Readonly<Record<InjectedCommand, CliHandler>> = {
+  status: (args) => printStatus(args.watch),
+  health: () => printHealth(),
+  worktrees: () => printWorktrees(),
+  log: (args) => printLog(args.agentId),
+  diff: (args) => printDiff(args.agentId),
+  'commit-ready': () => printCommitReady(),
+  preflight: () => printPreflight(),
+};
 async function printStatus(watch: boolean): Promise<void> {
   const root = repoRoot();
   const homePath = resolveHomePath();
@@ -171,28 +162,9 @@ function printPreflight(): void {
       : 'FAIL pnpm repo-validators:check',
   );
 }
-function printCleanup(): void {
+function openWorktrees(): AgentWorktrees {
   const root = repoRoot();
-  let cleaned = 0;
-  for (const name of listWorktreeNames(root)) {
-    const wtPath = join(root, '.claude', 'worktrees', name);
-    const changed = nonEmptyLines(runGit(wtPath, ['status', '--short'])).length;
-    if (changed > 0) {
-      writeLine(`SKIP ${name} (has changes)`);
-      continue;
-    }
-    runGit(root, ['worktree', 'remove', wtPath, '--force']);
-    if (!existsSync(wtPath)) {
-      cleaned += 1;
-      continue;
-    }
-    writeLine(`FAIL ${name} (remove unsuccessful)`);
-  }
-  runGit(root, ['worktree', 'prune']);
-  writeLine(`Cleaned ${cleaned} worktrees`);
-}
-function printHelp(): void {
-  writeLine(HELP_TEXT);
+  return createAgentWorktrees({ root, names: listWorktreeNames(root), runGit: realGitRunner });
 }
 function listWorktreeNames(root: string): string[] {
   const worktreePath = join(root, '.claude', 'worktrees');
@@ -225,7 +197,12 @@ function exitWithError(message: string): never {
   process.exit(1);
 }
 try {
-  await run();
+  process.exitCode = await runClaudeAgentOps(process.argv.slice(2), {
+    openWorktrees,
+    handlers: HANDLERS,
+    writeLine,
+    writeErrorLine,
+  });
 } catch (error: unknown) {
   writeErrorLine(`Error: ${error instanceof Error ? error.message : String(error)}`);
   process.exit(1);
