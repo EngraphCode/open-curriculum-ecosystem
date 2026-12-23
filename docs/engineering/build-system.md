@@ -859,7 +859,8 @@ usually unmasking, not regression.
 **A red build can leave a workspace without its `dist/`**: the shared tsup
 configuration empties the output folder before it builds. When a red run
 stopped in a build, fix that build and let it finish before trusting any
-gate that reads `dist/`.
+gate that reads `dist/`. While curing a refusal, rerun only the gate that
+failed, then commit or push again.
 
 ## Linting and Auto-Fix Safety
 
