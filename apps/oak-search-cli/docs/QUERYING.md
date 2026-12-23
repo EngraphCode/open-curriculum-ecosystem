@@ -2,9 +2,7 @@
 
 **Last Updated**: 2026-02-10
 
-Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relevance in a single Elasticsearch `_search` per scope. RRF keeps lexical lesson-planning fields and semantic embeddings in sync without multiple network hops, producing stable scoring even when one signal is sparse. This guide documents canonical request bodies, highlights, facets, and suggestions.
-
-The request bodies below are simplified. The bodies the code sends are built in `packages/sdks/oak-search-sdk/src/retrieval/`.
+Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relevance in a single Elasticsearch `_search` per scope. RRF keeps lexical lesson-planning fields and semantic embeddings in sync without multiple network hops, producing stable scoring even when one signal is sparse. This guide shows simplified request bodies, highlights, facets, and suggestions. The bodies the code sends are built in `packages/sdks/oak-search-sdk/src/retrieval/`.
 
 ## Lessons (`oak_lessons`)
 
