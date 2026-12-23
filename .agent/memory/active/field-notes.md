@@ -2584,3 +2584,39 @@ Coordinator's account.
   command; the script ran no such command. The file-writing tool wrote the same text. The fault is
   the guard's match on quoted text, and a refusal of the act itself still stands. Lapwing's entry
   above has a second instance.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: a study of the agent tools, and a contract for them
+
+A session that read the complaints about this repository's tools and wrote a plan from them. Written
+by its Implementer from the Coordinator's account.
+
+### Mistakes Made
+
+- **A fleet's design left out the accepted decision on its own subject, PDR-055, and the two plans
+  that were to carry it out.** The Coordinator had found the decision and one of the plans that same
+  morning. Each of three design reviewers caught it. Finding an earlier record is not using it: name
+  it in the design as an input.
+- **The Coordinator told the owner that a rule waited for a merge which had landed five weeks
+  before.** The comment beside `no-throw-statement` still gave the old reason, and
+  `repo-continuity.md` had the fact. Read a condition quoted from a ruling against today before
+  relaying it.
+- **A failed `claims close` was read through `tail -5`, which hid the reason**, by a seat that was
+  counting how often agents do that. The flag left out was `--now`.
+
+### What worked
+
+- **Second readers were sent to break a survey's leading claims.** Most of the 36 had the form "none
+  found" or "nothing breaks". 6 failed and 11 held only in part.
+
+### Owner's words
+
+- On checks, 2026-12-23: "Only putting in checks once code is compatible is one approach, but it
+  needs to go hand in hand with a measure of what complies, and a commitment to being all code into
+  alignment now. The easiest way to do that is to turn the rule on and fix the issues. So it's not
+  really about when the check is enabled, it's about committing to the work".
+
+### Skill use
+
+- `structured-inquiry` and `step-back` changed the work: a smaller first reading, and two checks cut
+  near the spending limit. The step back's search for earlier work came after the first design, and
+  it belongs before it. `plan` was read, and no plan node is written yet.
