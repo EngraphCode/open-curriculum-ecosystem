@@ -52,7 +52,9 @@
 import { noRemoteDocumentLoader, type JsonLdDocument } from '@oaknational/graph-core/jsonld';
 import { createDataset, type DatasetCore } from '@oaknational/graph-core/dataset';
 import { err, ok, type Result } from '@oaknational/result';
-// The default import is the one plain `node` can link: jsonld is CommonJS.
+// The default import is the one plain `node` can link: jsonld is CommonJS. It is
+// spelled in braces because `import jsonld from 'jsonld'` makes
+// `import-x/no-named-as-default-member` warn at each use of a `jsonld` member.
 import { default as jsonld } from 'jsonld';
 import { Parser as N3Parser, type Quad as N3ParserQuad } from 'n3';
 

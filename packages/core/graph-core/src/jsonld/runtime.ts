@@ -1,3 +1,6 @@
+// The default import is the one plain `node` can link: jsonld is CommonJS. It is
+// spelled in braces because `import jsonld from 'jsonld'` makes
+// `import-x/no-named-as-default-member` warn at each use of a `jsonld` member.
 import { default as jsonld } from 'jsonld';
 import type {
   ContextDefinition as NativeJsonLdContext,
