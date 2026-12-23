@@ -99,7 +99,9 @@ class C pull request until the first is answered.
 Examples from the pass that produced this page: `@sentry/node` 11,
 `@clerk/mcp-tools` 1.0, `@modelcontextprotocol/ext-apps` 2, `posthog-node` 6.
 
-These are raised on a ticket with the evidence (what breaks, which call sites,
+These are raised on a ticket (on the Engraph fork, which has no tickets, in the
+plan node that [`ticket-management`](../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+names) with the evidence (what breaks, which call sites,
 what proof would be needed) and are not done inside a maintenance pass. There
 is no fixed recipe for them: the owner decides, case by case, what each one
 needs (a plan, a named reviewer, a staged rollout, or nothing more than a

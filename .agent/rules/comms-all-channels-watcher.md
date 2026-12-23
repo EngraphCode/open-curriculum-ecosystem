@@ -271,8 +271,9 @@ pnpm agent-tools:collaboration-state -- comms list --comms-dir <primary-checkout
 
 `--since` sets the start of the window. On the first arm, a time before session
 open; after a restart, a time before the last comms event that reached this
-session. Give `--comms-dir` as an absolute path, because a relative one
-resolves inside the worktree the command runs from. The default tail is 20: raise `--tail` until the two numbers in the header
+session or, if none did, before session open. Give `--comms-dir` as an absolute
+path, because a relative one resolves inside the worktree the command runs from.
+The default tail is 20: raise `--tail` until the two numbers in the header
 (`newest <x> of <y> event(s)`) are equal, or the oldest events of the window
 are left out. The list gives one line an event, your own included;
 `comms show --comms-dir <the same> --event-id <id>` gives a message's body.
@@ -636,8 +637,7 @@ thin pointer naming the rule (First Moves move 1,
   the rule below).
 - [`collaboration-is-value-contingent`](collaboration-is-value-contingent.md)
   — the value-contingency discipline. The all-channels watcher is the
-  *awareness* surface and the high-value end of the spectrum:
-  near-universally justified, never ceremony.
+  *awareness* surface, kept while it has a consumer.
 - [`.agent/reference/comms-watch-mechanism.md`](../reference/comms-watch-mechanism.md)
   — identity discipline and self-exclusion contract.
 - [PDR-133](../practice-core/decision-records/PDR-133-liveness-classes-and-platform-declaration.md)

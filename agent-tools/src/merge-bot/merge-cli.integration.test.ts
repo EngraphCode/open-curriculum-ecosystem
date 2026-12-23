@@ -415,28 +415,11 @@ describe('runMergeBotCli merge', () => {
     expect(await run.exit).toBe(0);
     expect(run.out()).toContain('merge --pr');
     expect(run.out()).toContain('The reviews are read from the pull request');
-    expect(run.urls).toEqual([]);
-  });
-
-  it('documents the merge action and the undischarged sweep in the usage text', async () => {
-    const out = capture();
-    const errSink = capture();
-    const exit = runMergeBotCli({
-      args: ['--help'],
-      env: {},
-      runGitImpl: () => {
-        throw new Error('git must not run for --help');
-      },
-      stdout: out.sink,
-      stderr: errSink.sink,
-    });
-
-    expect(await exit).toBe(0);
-    expect(out.text()).toContain('merge --pr');
     expect(
-      out.text(),
+      run.out(),
       'A6 sentinel: re-adjudicate amendment A6 before removing the sweep from usage',
     ).toContain('merge-base deletion sweep');
+    expect(run.urls).toEqual([]);
   });
 });
 

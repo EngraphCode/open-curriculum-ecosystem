@@ -109,8 +109,8 @@ foundational document.
 
 ### Third Round-Trip: two Practice instances (2026-03-17 to 2026-03-23)
 
-The most productive exchange period. Two Practice instances in different
-ecosystems — Python and Pine Script, not TypeScript. The Practice had to
+The most productive exchange period. Two Practice instances outside
+the TypeScript ecosystem. The Practice had to
 prove it was truly ecosystem-agnostic.
 
 **The first** (2026-03-17):

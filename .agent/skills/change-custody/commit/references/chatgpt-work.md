@@ -42,7 +42,10 @@ exact standing `HUSKY=0` ruling recorded in
    scan the outgoing commits — `origin/<branch>..HEAD` when the remote branch
    exists, and on a lane's first push, where it does not, `HEAD --not
    --remotes=origin` (the shape the estate's pre-push scan uses for a new
-   remote ref) — then push; a scan of the index before the commit exists reads
+   remote ref), with `--remerge-diff --no-color` before the range so that a
+   merge's own changes are read whatever git's colour setting; the exit code speaks
+   of leaks alone, and a log line of level `ERR` means the scan did not finish — then
+   push; a scan of the index before the commit exists reads
    none of the new content. The GitHub connector, used only when shell
    transport lacks a configured credential: the connector writes the content
    straight to GitHub and its commit need not exist at local `HEAD`, so scan

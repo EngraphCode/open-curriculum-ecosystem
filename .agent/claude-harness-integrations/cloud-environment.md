@@ -184,9 +184,11 @@ Conditions that keep the policy honest:
      CI's secret-scan job starts only after GitHub has received the commits,
      so it can block the PR but cannot stop a credential leaving the
      machine; only the pre-transfer scan can. The instrument mirrors the
-     hook's own scope (pushed commits, not history — CI's full
-     `--branches --tags` scan is the comprehensive backstop):
-     `gitleaks detect --redact=100 --source . --log-opts="origin/<branch>..HEAD"`
+     hook's own scope (pushed commits, not history — CI's `pnpm secrets:scan`
+     reads the whole history as the comprehensive backstop):
+     `gitleaks detect --redact=100 --source . --log-opts="--remerge-diff --no-color origin/<branch>..HEAD"`.
+     Its exit code speaks of leaks alone, so read its log too: a line of level
+     `ERR` means the scan did not finish, and nothing is pushed until it does
      (first push of a branch: range from the default branch's ref on `origin`). That range covers
      the one push shape this policy authorises — the checked-out branch to its
      matching `origin` branch. A push naming anything else (a tag, another
@@ -260,9 +262,8 @@ under the fallback ruling above.
 
 - **Image git 2.43** lacks `--no-lazy-fetch` (needs ≥ 2.45), on which
   `agent-tools test:e2e` dies. A shallow clone also lacks the
-  `validate-mcp-content` `BASELINE_COMMIT`; `git fetch --depth=2000`
-  restores it (a guarded unshallow in the setup script is the candidate
-  cure).
+  `validate-mcp-content` `BASELINE_COMMIT`; `git fetch --unshallow origin`
+  restores it, and the setup script runs it in a shallow clone.
 - **Playwright chromium revision mismatch**: the image ships build 1194
   at `/opt/pw-browsers`; the repo's pin wants 1234; browser downloads are
   egress-blocked on some sessions. Where egress allows,

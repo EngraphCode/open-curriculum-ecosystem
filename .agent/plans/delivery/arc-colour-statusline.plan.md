@@ -177,8 +177,8 @@ Deliverable A shares no surface with B and is parallel-safe.
   resolution date is its filename date prefix when present, else an injected
   recorded-creation date (validator supplies git first-commit; tests inject;
   the pure grammar never does IO); obligations fire only for channels
-  resolving on-or-after `ARC_SCHEMA_ADOPTION_DATE`; the two verified undated
-  legacy channels resolve pre-adoption; a post-adoption undated channel still
+  resolving on-or-after `ARC_SCHEMA_ADOPTION_DATE`; an undated
+  legacy channel resolves pre-adoption; a post-adoption undated channel still
   fails. Corpus membership: every markdown file under the rapid-comms root
   outside the closed non-channel set (README.md, `.starless-notice-body.md`).
   Co-located unit tests. Depends: ws-b1.

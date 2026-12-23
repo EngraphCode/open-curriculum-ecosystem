@@ -135,8 +135,8 @@ it('logs include correlation ID', async () => {
 
 ## Quality Gates
 
-- Run `pnpm check` at the workspace root after documentation or code changes.
-- Before shipping, repeat `pnpm check` at the repo root to ensure no other workspaces regressed.
+- The pre-push hook runs `pnpm check` at the repo root, so there is no need to run it by hand before a push.
+- It covers every workspace, so it also shows whether a change here has broken another one.
 
 ## Troubleshooting
 

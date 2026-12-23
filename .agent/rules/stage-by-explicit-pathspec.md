@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Stage by naming each path — git status --short, then git add each path — and commit by pathspec (git commit -- <paths>) when a shared index carries peer work. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight field notes, claims, or plan edits into your commit (recorded 372-line incident). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
+description: "Stage by naming each path — git status --short, then git add each path — and commit by path (git commit -- <paths>) only when every change in those files is yours, or the file is a shared record (.agent/memory/, .agent/state/): that form takes the files whole from the working tree, not what you staged. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight plan work into your commit (recorded: 372 lines of another thread's plans). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
 trigger: ceremony:commit
 ---
 
@@ -18,9 +18,28 @@ When staging changes, name each path:
 git add path/to/file.ts path/to/other.ts
 ```
 
-Or, when the staged set is already correct from prior `git add` calls,
-use `git commit -- <pathspec>` to commit only the listed paths
-regardless of what else sits in the index.
+Before you stage, read `git diff HEAD -- <paths>` and
+`git diff --cached --name-only`. A hunk that you did not make is somebody
+else's. The diff omits an untracked file, so read the file itself. Once a
+peer's edit is staged, the patch in the second row below no longer applies.
+
+**A commit by path takes the working tree, not the index.** `git commit -- <paths>`
+takes each named file whole, as it is on disk, and ignores what you staged
+for it. `git commit` with no path takes the whole index, whoever staged it.
+
+**Shared records are outside the table below.** Any seat commits a record under
+`.agent/memory/` or `.agent/state/` whole, by path, whoever wrote what is in it
+(owner norm, 2026-06-30; PDR-056). Only what `.gitignore` leaves untracked there
+is never committed. The table is for every other file.
+
+| The files you commit | The index | Do this |
+|---|---|---|
+| Every change in them is yours | Anything | `git add -- <paths>`, then `git commit -F <msg> -- <paths>`. What others staged in other files stays staged |
+| One also holds somebody else's edits | Only your changes, and nobody else runs git here until the commit ends | Stage your hunk alone with `git apply --cached <patch>`, the patch cut against HEAD; read `git diff --cached`, then `git commit -F <msg>` with **no path**. Their edits stay in the working tree |
+| One also holds somebody else's edits | Somebody else's staged work, or others may stage | No commit is safe in this index: by path takes their edits, and with no path takes their staged work, even what they stage while your hook runs. Wait until they have committed, or make your change in a worktree of your own |
+
+The commit queue commits by path, so the second row cannot go through it.
+For a rename, add the path that exists and commit both paths.
 
 The following commands are blocked at the Bash hook
 (`.agent/hooks/policy.json` `preToolUse.blocked_patterns`):
@@ -30,10 +49,6 @@ git add -A
 git add --all
 git add .
 ```
-
-The deny payload surfaces the current rule citation so the doctrinal
-anchor travels with the refusal. This rule is the permanent home for
-the older distilled lesson.
 
 ## The Commit Is Also a Sweep (shared-tree discipline)
 
@@ -48,15 +63,10 @@ race that interleaved between the two halves of a single `&&`-chained
 add-and-commit — chaining does not close the window. On any shared
 tree:
 
-1. **Prefer pathspec on the COMMIT itself** (`git commit -- <paths>`),
-   not just on the add — it commits only the named paths regardless of
-   what else sits in the index.
-2. **Immediately before every commit, run
-   `git diff --cached --name-only` UNTRUNCATED and read it.** A
-   non-empty pre-existing index holding paths you did not stage is a
-   stop-and-coordinate, never a commit — and a head-truncated status
-   read that hides staged rows counts as not having looked.
-3. **Inspect the staged diff CONTENT before any ceremony commit** (a
+1. **Just before a commit with no path, read
+   `git diff --cached --name-only` again, UNTRUNCATED.** A path you
+   did not stage is a stop-and-coordinate, never a commit.
+2. **Inspect the staged diff CONTENT before any ceremony commit** (a
    merge, fold, or seating-block commit) — a +4/−2 file list can still
    carry a peer's working-tree edits swept into the index
    (2026-08-02 instance: a contract violation rode two commits on
@@ -68,10 +78,9 @@ shared index the same day, independently. Both seats held the cure text in conte
 mechanism did not fire at either action moment — recurrence despite a verified home
 (PDR-098), the traction gap that PDR's design lane exists to close.
 
-## The Index Is What Ships — Verify It, and Re-stage After Every Cure
+## Verify What Ships, and Re-stage After Every Cure
 
-The pre-commit gate reads the WORKING TREE; the commit captures the
-INDEX. And the gate reads the whole working tree while it runs: a worktree is
+The pre-commit gate reads the whole WORKING TREE while it runs: a worktree is
 frozen for the duration of its commit gate, so the next cycle's edits are
 staged as a script in scratch and applied after the gate exits (a later cycle's
 red tests failed the earlier cycle's gate, 2026-09-24). A pathspec commit runs
@@ -82,7 +91,7 @@ tracked file that links a not-yet-tracked file is BLOCKING at every push while
 both sit uncommitted, so the new file lands first or with its riders; on a
 shared primary a report and its index row are committed together before anyone
 pushes (three refusals in one night, 2026-10-03; a partner's push failed on a
-README row linking an untracked report, 2026-10-10). Four seats paid for that gap in one window (2026-08-14 →
+README row linking an untracked report, 2026-10-10). Four seats shipped something other than what they had on disk in one window (2026-08-14 →
 2026-09-02): a `git mv` staged the pre-cure blobs and left later
 Edit-tool edits unstaged at the destination paths, so the first commit
 shipped stale archive copies and thread replies cited cures the commit
@@ -93,21 +102,17 @@ shipped (2026-08-24); a markdownlint cure applied AFTER `git add` passed
 the hook and went red in CI (2026-09-02, PR #946). The discipline:
 
 1. **Every cure is followed by its own `git add <path>`** before
-   `git commit` — a fix applied to the working tree after staging ships
-   nothing.
+   `git commit` — with no path, a fix made after staging does not ship.
 2. **`git mv` is not `git add` for unstaged content**: edit-then-mv needs
    a follow-up `git add` on the destination paths (or mv first, edit
    after). The porcelain `RM` row says exactly this; read the M column.
 3. **Verify the surface that SHIPS, never the convenient one**:
    `git show <sha>:<path>` (or the staged diff) is the proof a cure
    landed; a grep of the working tree is not.
-4. **On a shared live file, read `git diff -- <file>` BEFORE `git add`**:
-   staging a file captures its WHOLE uncommitted state, so a one-token
-   lint rewrap staged a peer's in-flight edits with it (2026-08-17; cured
-   by surfacing the sweep on the stream, never by reverting it). Staging
-   by hunk is not available to pathspec adds — when the file carries a
-   peer's mid-edit state, wait or coordinate; a lint cure is never urgent
-   enough to skip the read.
+4. **A lint cure is never urgent enough to skip the read before
+   `git add`**: staging a file captures its WHOLE uncommitted state, so a
+   one-token lint rewrap staged a peer's in-flight edits with it (2026-08-17;
+   cured by surfacing the sweep on the stream, never by reverting it).
 
 ## Why
 
@@ -115,8 +120,7 @@ Wildcard staging silently bundles unrelated work into a single commit.
 Three concrete consequences:
 
 1. **Peer-agent work bleeds into your commit.** When parallel sessions
-   touch shared files (thread records, field notes, plan bodies, comms
-   logs, collaboration state), `git add -A` captures their in-flight
+   touch the same tree (plan bodies, roadmaps, settings), `git add -A` captures their in-flight
    edits alongside yours. Their work then ships under your commit
    message, with no audit trail of what got swept along.
 2. **Unrelated changes hide behind related ones.** A continuity-
@@ -135,8 +139,8 @@ Three concrete consequences:
 |---|---|---|
 | "Stage everything I changed" | `git add -A` | `git status --short`, then `git add <each path>` |
 | "Stage every file in this directory" | `git add packages/foo/.` | `git add packages/foo/file-a.ts packages/foo/file-b.ts` |
-| "I already added too much; I want only these paths in this commit" | `git reset` then re-stage | `git commit -F <msg> -- path/to/file` (commit-by-pathspec is the cleanest cure when peer-staged work sits in the index) |
-| "I need to stage MY hunk in a file that also carries a peer's uncommitted WIP" | `git add <file>` (sweeps their WIP) or discarding their edits | `git apply --cached <patch>` with a matching-HEAD-context patch of your hunk — stages your change into the index while leaving the peer's working-tree WIP untouched |
+| "I already added too much; I want only these paths in this commit" | `git reset` then re-stage | `git commit -F <msg> -- path/to/file`, when every change in that file is yours or it is a shared record |
+| "I need to stage MY hunk in a file that also carries a peer's uncommitted WIP" | `git add <file>` (sweeps their WIP) or discarding their edits | The second or third row of the table in The Rule |
 | "Stage a large set of my own changes without listing each path by hand" | `git add -u -- . ':!path'` (the exclusion pathspec trips the wildcard-staging guard, and the refused command aborts the rest of its `&&` chain silently) | `git diff --name-only -z \| xargs -0 git add --` in a worktree where every dirty path is this seat's (an explicit list, computed; NUL-delimited, so a path with a space stays one path), and `git ls-files --others --exclude-standard -z \| xargs -0 git add --` for the seat's new files, which `git diff` does not list; in a shared checkout that list holds every seat's unstaged edits, a peer's in-flight work among them, so name the owned paths there instead; then the message file written in its own command, checked with `pnpm agent-tools:check-commit-message -F <file>`, then `git commit -F <file>` |
 
 A refused guarded command aborts the rest of its chain, so never write the
@@ -155,9 +159,9 @@ entry; the diff read caught it).
 
 When a shared index carries a deliberately-staged bundle (e.g. crash-safety
 staging of comms/state files), two resolutions are both owner-sanctioned
-(2026-06-13): commit only the wanted subset by pathspec — the
+(2026-06-13): commit only the wanted files by path, on the terms of the table — the
 `never-use-git-to-remove-work` hook blocks even soft `git restore
---staged`, so the pathspec-subset commit is the no-restore exclusion, and
+--staged`, so this is the no-restore exclusion, and
 the rest stays staged, untouched — or commit the bundle and acknowledge
 the deliberate extras in the commit body. Do not over-engineer index
 isolation or block on index purity.
@@ -174,10 +178,6 @@ is, fix the settled files by name (`pnpm exec prettier --write --ignore-unknown 
 route the live file to its owner (`coordination-fold` precondition 2), since
 a fixer's rewrite races the peer's next write. Protect peers at the staging
 step.
-
-Records under `.agent/memory/` and `.agent/state/` are shared substrate: any seat may
-stage and commit them whatever seat or hook last wrote them (owner norm, 2026-06-30).
-The pathspec still names them; the sweep caution above never applies to them.
 
 ## Pre-Stage Re-Ground for Long Sessions
 
@@ -197,12 +197,9 @@ commit boundary before adding paths.
 ## Peer-Index Note
 
 If `git status --short` shows another agent's work staged in your
-index (e.g. a `R` rename you did not originate), that staged state
-came from the peer's mid-flight commit prep. Do not run `git reset
-HEAD <peer-files>` lightly — it briefly disturbs the peer's view of
-their own staging area. Prefer `git commit -- <pathspec>`, which
-captures only your listed paths and leaves the peer's index
-entries intact.
+index (e.g. a `R` rename you did not originate), it came from the peer's
+mid-flight commit prep. Leave it there, and choose your commit by the table in
+The Rule.
 
 ## Source Incident
 
@@ -240,36 +237,9 @@ to the diff pre-absorption remains intact; only commit-message
 attribution distorts. The cost is auditability of authorship, not
 correctness — but the cost compounds across multi-month git history.
 
-## Structural-Enforcement Candidate (Owner-Direction-Shaped)
-
-The asymmetric-cure observation is graduation-ready substance for
-host structural enforcement. Three named candidate shapes, each a
-distinct host-architectural decision (ADR-shaped at landing time):
-
-1. **Pre-commit hook refuses implicit pathspec** when the staged set
-   contains files outside the agent's queued commit-bundle intent.
-2. **Commit-queue layer detects fingerprint divergence** between the
-   recorded staged-bundle and the actual staged set at
-   `verify-staged`, aborting the commit before history is written.
-3. **Shared pre-commit gate** requiring explicit `--include` /
-   pathspec matching the active commit-queue intent, refusing
-   commits whose staged set exceeds the intent.
-
-Each shape protects different layers of the failure mode (1 is
-defensive at the hook tier; 2 is detective at the discipline tier; 3
-is preventive at the workflow tier). The choice between them is
-owner-direction-shaped — they trade off friction, false-positive
-rate, and operational complexity differently. Pending owner
-direction.
-
-The asymmetry insight itself is a Practice-governance principle
-candidate (any cooperative-discipline cure that requires one side to
-keep the discipline on the other side's behalf has the same shape).
-Promotion to a Practice-Core PDR awaits a second-context
-manifestation of the same asymmetric-cure failure outside `git
-commit -- <pathspec>` (e.g. shared lockfile discipline,
-shared-state-file write discipline, shared-comms-log authoring
-discipline).
+PDR-054 states the principle, and
+[ADR-177](../../docs/architecture/architectural-decisions/177-asymmetric-cure-enforcement-in-staging.md)
+holds this host's choice of enforcement, which the commit queue carries.
 
 ## Doctrinal Anchors
 
