@@ -58,11 +58,11 @@ pnpm zero-hit:purge --force      # Delete old zero-hit analytics events
 
 # Infrastructure (ADR-130 blue/green lifecycle)
 pnpm exec tsx bin/oaksearch.ts admin versioned-ingest --bulk-dir <path>  # The same as pnpm es:ingest
-pnpm exec tsx bin/oaksearch.ts admin rollback                            # Roll back to previous version
+pnpm exec tsx bin/oaksearch.ts admin rollback                            # Switch the target back to the previous version
 pnpm exec tsx bin/oaksearch.ts admin validate-aliases                    # Check alias health
 
 # Development
-pnpm sandbox:ingest              # Ingest fixture data for testing
+pnpm sandbox:ingest              # Does not run at present
 ```
 
 ## Adding New Operations Scripts
