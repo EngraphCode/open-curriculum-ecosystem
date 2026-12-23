@@ -2,6 +2,9 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { isErr } from '@oaknational/result';
+
+import { cleanUpAgentWorktrees, createAgentWorktrees } from './claude-agent-ops-cleanup.js';
 import {
   HELP_TEXT,
   parseCliArgs,
@@ -9,6 +12,7 @@ import {
   type CliCommand,
   type CliHandler,
 } from './claude-agent-ops-cli.js';
+import { realGitRunner } from '../coordination/git.js';
 import { detectPhaseFromEvents, isValidAgentId, resolveDiffCwd } from '../core/agent-ops.js';
 import { runPnpmGate, waitMs } from './claude-agent-ops-process.js';
 import {
@@ -25,9 +29,12 @@ import {
 } from '../core/runtime.js';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 async function run(): Promise<void> {
-  const args = parseCliArgs(process.argv.slice(2));
-  const handlers = createHandlers(args);
-  await handlers[args.command]();
+  const parsed = parseCliArgs(process.argv.slice(2));
+  if (isErr(parsed)) {
+    exitWithError(parsed.error.message);
+  }
+  const handlers = createHandlers(parsed.value);
+  await handlers[parsed.value.command]();
 }
 function createHandlers(args: CliArgs): Record<CliCommand, CliHandler> {
   return {
@@ -39,7 +46,7 @@ function createHandlers(args: CliArgs): Record<CliCommand, CliHandler> {
     diff: () => printDiff(args.agentId),
     'commit-ready': () => printCommitReady(),
     preflight: () => printPreflight(),
-    cleanup: () => printCleanup(),
+    cleanup: () => printCleanup(args.remove),
   };
 }
 async function printStatus(watch: boolean): Promise<void> {
@@ -171,25 +178,18 @@ function printPreflight(): void {
       : 'FAIL pnpm repo-validators:check',
   );
 }
-function printCleanup(): void {
+function printCleanup(remove: boolean): void {
   const root = repoRoot();
-  let cleaned = 0;
-  for (const name of listWorktreeNames(root)) {
-    const wtPath = join(root, '.claude', 'worktrees', name);
-    const changed = nonEmptyLines(runGit(wtPath, ['status', '--short'])).length;
-    if (changed > 0) {
-      writeLine(`SKIP ${name} (has changes)`);
-      continue;
-    }
-    runGit(root, ['worktree', 'remove', wtPath, '--force']);
-    if (!existsSync(wtPath)) {
-      cleaned += 1;
-      continue;
-    }
-    writeLine(`FAIL ${name} (remove unsuccessful)`);
+  const worktrees = createAgentWorktrees({
+    root,
+    names: listWorktreeNames(root),
+    runGit: realGitRunner,
+  });
+  const report = cleanUpAgentWorktrees(worktrees, { remove });
+  report.lines.forEach(writeLine);
+  if (report.failed) {
+    process.exitCode = 1;
   }
-  runGit(root, ['worktree', 'prune']);
-  writeLine(`Cleaned ${cleaned} worktrees`);
 }
 function printHelp(): void {
   writeLine(HELP_TEXT);

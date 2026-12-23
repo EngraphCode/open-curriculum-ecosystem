@@ -536,7 +536,8 @@ Phase 2.8 — Unify index resolution (commit `7a51148a`):
   launching parallel agents. Quality gates must pass BEFORE sub-agents are spawned —
   a failing gate in the base tree causes every worktree agent to fail at push time.
 - **Worktree cleanup is mandatory after parallel work.** Run `pnpm agent-tools:claude-agent-ops cleanup`
-  to remove finished worktrees, prune dead references, and delete orphaned branches.
+  to list the unchanged worktrees, then the same command with `--remove` to remove them and
+  prune dead references. It deletes a worktree's ignored files too, and leaves its branch.
   `.claude/worktrees/` is now gitignored to prevent index leakage.
 - **`bulk-retry-cli.e2e.test.ts` blocks all pushes** in environments without the local
   `bulk-downloads/` directory. Root cause: the ingest CLI reads the filesystem BEFORE
