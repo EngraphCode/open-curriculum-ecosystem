@@ -386,7 +386,7 @@ export const mathsSynonyms = {
 
   /**
    * Estimate — "find a value that is close enough".
-   * Value score: 109. "guess" is ES-expanded (single word), "rough answer" is phrase-boosted.
+   * Value score: 109. Both terms expand as synonyms; "rough answer", a multi-word term, is also phrase-boosted.
    */
   estimate: ['guess', 'rough answer'],
 } as const;
