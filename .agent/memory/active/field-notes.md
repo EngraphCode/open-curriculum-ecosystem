@@ -2485,9 +2485,10 @@ definitions, so we need a new coordinator".
   `register-identity-on-thread-join` cannot be followed as written. The platform label now reads
   `claude-code` in the claims reference; whether every start page still fits in one read was not
   rechecked.
-- **The recheck found one more.** The standby seat's contract still asks for a watcher, in
-  `liveness-heartbeat-cron` §Exemptions and in `start-right`'s `team-responsibilities.md`, while
-  `comms-all-channels-watcher` says that none is needed where every live seat can be messaged.
+- **The recheck found one more, since cured by pull request 520.** The standby seat's contract asked
+  for a watcher, in `liveness-heartbeat-cron` §Exemptions and in `start-right`'s
+  `team-responsibilities.md`, while `comms-all-channels-watcher` said that none is needed where
+  every live seat can be messaged.
 - **The standby's context was compacted before it did any work.** It had only grounded and
   exchanged messages. One instance, and a second reason to start a successor last.
 
