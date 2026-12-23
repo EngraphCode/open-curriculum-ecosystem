@@ -384,11 +384,14 @@ the record either way.
 Merge by MERGE COMMIT as the bot through the one sanctioned front
 door, `pnpm agent-tools merge-bot merge --pr <n>`. The command is told no
 reviewer: it reads the reviews from the pull request
-(`.agent/reference/merge-bot.md`). A review in progress is waited for, one
-review of any commit of the pull request must exist, and every review is
-dealt with. A bot asked for a round that never reviews settles through the
-timeout to SETTLED-NO-REVIEW, which the front door refuses by name on every
-pull request. A pull request lands with each
+(`.agent/reference/merge-bot.md`). A review in progress is waited for, and
+every review is dealt with. One review, of any commit, is owed where the
+change's complexity justifies one, and the merging seat judges that; where it
+judges none is needed, and none exists, is requested or is under way, the
+command merges on the seat's stated reason (`--no-review-reason-file`;
+pr-lifecycle §Phase 2, Review request policy). A bot whose requested round
+ends with no review of the tip reads SETTLED-NO-REVIEW, which the front door
+refuses by name on every pull request. A pull request lands with each
 reviewer's leg as the tool reads it on the tip, SATISFIED or UNOWED (the
 reviewer reviewed an earlier commit and no round is asked of them since). A
 review is requested on a tip only for a stated reason, never to fill a leg.
@@ -402,16 +405,15 @@ review and records it on the landing premises; the tool counts the reviews
 the pull request shows. The seat then runs the front door
 again (pr-lifecycle §merge boundary;
 `.agent/reference/merge-bot.md`): it recomputes
-the settlement verdict itself, merges only on SETTLE-READY, and pins the
-verdicted tip's sha in its own call, so the landing merge's second parent IS
-the head the verdict was read on and a head moved between verdict and merge
-answers 409 rather than landing unverdicted. A client-side merge with a
+the settlement verdict itself, merges only on SETTLE-READY (or, with no
+review, on that stated reason), and pins the verdicted tip's sha in its own
+call, so the landing merge's second parent IS the head the verdict was read
+on and a head moved between verdict and merge answers 409 rather than landing unverdicted. A client-side merge with a
 head-match flag checks the sha and nothing else — the 1.179.0 carrier landed
 that way on 2026-09-09 (ead92d875's second parent is 007b0d32e) with no
 tool-side recomputation of the reviewer leg, which is the gap the front door
-closes. A round settled only by timeout (`SETTLED-NO-REVIEW`) is refused by
-name on every pull request. Squash or rebase would diverge the history from upstream and
-make the next sync a conflict.
+closes. Squash or rebase would diverge the history from upstream
+and make the next sync a conflict.
 
 ### 8a. The other open lanes at a landing
 
