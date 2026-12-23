@@ -14,7 +14,8 @@ import {
 } from './merge-deadline.js';
 import { readNoReviewReason } from './merge-no-review.js';
 import { reportOutcome, reportStopBeforeReading, writeProgress } from './merge-report.js';
-import { ReadingUnavailableError, runMergeExecution, type MergeExecutionInput } from './merge.js';
+import { retryLabel } from './merge-retry.js';
+import { runMergeExecution, type MergeExecutionInput } from './merge.js';
 import { mintForConfig, type MintedToken, type MintSeams } from './mint-for-config.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import {
@@ -59,7 +60,7 @@ export interface MergeActionInput {
   readonly fetchImpl?: GithubApiFetch;
   readonly readFileImpl?: (path: string) => Promise<string>;
   readonly nowEpochSeconds?: () => number;
-  /** Reading seam (defaults to pr-watch's gh-backed reading, throw-translated, inside merge.ts). */
+  /** Reading seam (defaults to pr-watch's gh-backed reading, throw-translated in merge-reading.ts). */
   readonly readReadingImpl?: (options: ReadPrStateOptions) => Result<PrStateReading, Error>;
   readonly sleepImpl?: (ms: number) => Promise<void>;
   /** Clock seam for the poll's deadline: read once per poll, before the reading. */
@@ -188,8 +189,10 @@ async function pollUntilActionable(context: {
   const nowIso = input.nowIsoImpl ?? ((): string => new Date().toISOString());
   const seams = executionSeams(input, context.run.token);
 
+  // Whether any look so far has completed a reading (`merge-retry.ts`).
+  let hasRead = false;
   // Bounded despite the open loop head: continuing requires poll < maxPolls
-  // (enforced by retryLabel), and every other branch returns.
+  // (enforced where `retry` is set), and every other branch returns.
   for (let poll = 1; ; poll += 1) {
     // ONE clock read per poll, for the deadline.
     const at = nowIso();
@@ -209,38 +212,12 @@ async function pollUntilActionable(context: {
       noReviewReason: context.noReviewReason,
       seams,
     });
-    const retry = retryLabel(outcome, poll, parsed.maxPolls);
+    hasRead ||= outcome.ok;
+    const retry = poll < parsed.maxPolls ? retryLabel(outcome, hasRead) : undefined;
     if (retry === undefined) {
       return reportOutcome(outcome, parsed, input);
     }
     writeProgress(parsed, { poll, label: retry, outcome }, input);
     await sleep(parsed.intervalSeconds * MILLIS_PER_SECOND);
   }
-}
-
-/**
- * Whether this poll outcome is worth another poll, and the progress label if
- * so. Two retryable shapes: a refusal the decision marked as awaiting
- * settlement (the verdict's own wait state, which resolves by time; a
- * terminal refusal such as the author fence under an empty set never polls),
- * and a failed READING after a working first poll (a transient — a
- * FIRST-poll failure is a broken environment and fails fast). Everything
- * else lands on a terminal path.
- */
-function retryLabel(
-  outcome: Awaited<ReturnType<typeof runMergeExecution>>,
-  poll: number,
-  maxPolls: number,
-): string | undefined {
-  if (poll >= maxPolls) {
-    return undefined;
-  }
-  if (!outcome.ok) {
-    return outcome.error instanceof ReadingUnavailableError && poll > 1
-      ? `reading unavailable (${outcome.error.message})`
-      : undefined;
-  }
-  return outcome.value.kind === 'refused' && outcome.value.awaitsSettlement
-    ? outcome.value.verdictState
-    : undefined;
 }

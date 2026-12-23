@@ -38,13 +38,15 @@ export interface ResolvedContentChange {
 
 /**
  * Evaluate one Bash command against the blocked-pattern section. The first
- * matching entry wins, in policy declaration order.
+ * matching entry wins, in policy declaration order. `hasBot` says whether the
+ * clone has a bot identity, and is asked only when a `gh` write needs one.
  */
 export function evaluateBashCommand(
   command: string,
   blockedPatterns: readonly RawBlockedPattern[],
+  hasBot?: () => boolean,
 ): PolicyDecision {
-  const entry = findBlockedPattern(command, blockedPatterns);
+  const entry = findBlockedPattern(command, blockedPatterns, hasBot);
   if (entry !== null) {
     return { kind: 'deny-bash-pattern', entry };
   }

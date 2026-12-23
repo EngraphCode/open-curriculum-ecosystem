@@ -1102,16 +1102,20 @@ records a cure, its Status line says so.
   is not known; the seat had closed before the question could be put.
 - **Expected**: every pull-request write from a seat displays as the bot; a seat that
   cannot mint stops and says so, rather than falling through to the human credential.
-- **Candidate cure**: the structural cure is a PreToolUse guard that refuses a `gh` write
-  carrying no bot token, as the Director ruled on 2026-09-24; its design, the wording to land
-  with it and its command cases are under **The `gh` write guard** below. It is not built:
-  no Bash-guard entry checks a `gh` write today. Until it lands the cure is the discipline
-  the rule already carries (the assign-first form and the tripwires): nothing at the seat's
-  boundary tells it which identity a `gh` write will carry, and the interrogating form
-  (`GH_TOKEN="" gh auth status` names the human) paired with the mint at session open is
-  the check.
-- **Target surface**: `bot-identity-on-third-party-systems` (the arming-time check); the
-  Bash guard (`.agent/hooks/policy.json` and `agent-tools/src/hook-policy/`) for the guard
+- **Cure**: built on 2026-12-23 (pull request 546). The Bash guard's
+  `owner-credential-write` entry (`.agent/hooks/policy.json`; how it reads a command is in
+  `.agent/hooks/README.md`, the `gh-owner-write` match kind) refuses a `gh` command that
+  carries no token, unless it is a listed read or a review submission, and names the bot
+  route. It follows the design the Director ruled on 2026-09-24, with two narrowings: a
+  token that a command substitution gives in place (`GH_TOKEN="$(…)" gh …`, or the same
+  in an `export`) counts as none, and so does one minted into a variable whose length the
+  line does not read before the write, because a failed mint leaves it empty and the write
+  falls back to the owner; and nothing is refused in a clone with no merge-bot config, which has
+  no other route.
+- **Still open**: the guard does not take the place of the discipline the rule carries: the
+  credential-selection step, and the preflight that proves the credential before the first
+  write.
+- **Target surface**: `bot-identity-on-third-party-systems` (the arming-time check)
 - **Status**: open
 - **Owner direction status**: standing (bot identity for all pushes, PRs and comments;
   reaching for the operator's credential outside the action map's rows is never permitted)
@@ -1120,118 +1124,6 @@ records a cure, its Status line says so.
   `74fc02`): three GitHub writes in one day under the owner's default `gh`
   credential (`gh pr edit --body-file`, a plain `git push`, a bare `gh pr comment`),
   each cured by re-posting as the bot.
-
-**The `gh` write guard** (concept `owner-credential-write`; this entry is its one home until it
-is built, and what it holds is carried here whole):
-
-- **What it is for.** A GitHub write displays its author, and on the owner's host the default
-  `gh` credential is the owner's, so a bare `gh` write lands under the owner's name. The guard
-  refuses, before the command runs, a `gh` write that carries no bot token, and its deny message
-  teaches the bot route. Reads display no author and pass. A pull-request review submission
-  (`gh pr review`, `POST .../pulls/<n>/reviews`, the `addPullRequestReview` and
-  `submitPullRequestReview` mutations) passes, because the rule's action map routes it to the
-  operator's own credential.
-- **The ruled design** (the Director, 2026-09-24: a segment-aware match on `shell-words.ts`, a
-  closed default that lists the reads, built once and expert-reviewed), with what the kept cases
-  and today's matcher require of it:
-  - a segment-aware match on `agent-tools/src/shell/shell-words.ts` (`segmentCommand`), the
-    base the `argv` match kind of `agent-tools/src/hook-policy/argument-matcher.ts` already
-    stands on, with a `gh` option table beside `argv-tables-git.ts`;
-  - a closed default: every `gh` invocation in a segment is blocked unless it carries a
-    non-empty `GH_TOKEN`, except the reads and review submissions the table lists by name, so
-    an unlisted subcommand or method fails closed;
-  - a token is seen when a `GH_TOKEN=` assignment with a non-empty value prefixes the `gh` word
-    in the same segment, or when `export GH_TOKEN=` with a non-empty value runs in an earlier
-    segment of the same command. A bare `GH_TOKEN=x;` in an earlier segment is not exported and
-    does not count. The `argv` matcher reads no leading assignment and no earlier `export`
-    today, so the guard needs both added;
-  - built once, as the same bytes for both estates, and reviewed by the architecture, security
-    and test experts.
-- **Why the first matcher was dropped.** It was one regular expression (PR G, 2026-09-24, never
-  committed). The code-expert found that its assignment group backtracks exponentially: about
-  25 `KEY="v"` assignments cross the hook's 5-second timeout, which the host then took as an allow
-  (since 2026-12-22 a timeout refuses the call). It also blocked correct token-carrying writes, and it
-  missed a write in a loop body, behind `env` or `xargs`, or in a GraphQL mutation that starts
-  on a later line. Its command cases and its wording were kept; its code was not.
-- **Command cases** (from that work's test file; a test file lands only with the guard it
-  tests, so they are carried here as data). `<mint>` stands for
-  `token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) &&
-  [ ${#token} -ge 20 ] || exit 1;` and `⏎` for a newline inside the command.
-  - Blocked, a `pr` or `issue` write with no token: `gh pr comment 191 --body-file premises.md`;
-    `gh pr create --base engraph --head docs/x --title t --body-file b.md`;
-    `gh pr edit 190 --title "a new title"`; `gh pr merge 5 --merge`; `gh pr close 5`;
-    `gh pr ready 5`; `gh issue comment 12 --body "seen"`; `gh issue create --title t --body b`;
-    `cd /repo && gh pr comment 1 --body x`; `true; gh pr edit 1 --add-label x`;
-    `echo start⏎gh pr comment 1 --body x`; `GH_TOKEN="" gh pr comment 1 --body x`;
-    `GH_TOKEN='' gh pr comment 1 --body x`; `GH_PAGER=cat gh pr comment 1 --body x`. The deny
-    message names the `mint-token` route.
-  - Blocked, a token assigned but never exported, so it never reaches `gh`:
-    `GH_TOKEN=abc; gh pr comment 1 --body x`; `GH_TOKEN="$t" && gh pr edit 1 --title x`;
-    `GH_TOKEN="$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work)" ||
-    exit 1⏎gh pr edit 1 --title x`; and the second write of
-    `GH_TOKEN="$TOK" gh pr comment 1 --body a; gh pr edit 2 --title b`.
-  - Blocked, a `gh api` write with no token:
-    `gh api -X PUT repos/o/r/pulls/1/merge -f merge_method=merge -f sha=abc`;
-    `gh api --method DELETE repos/o/r/issues/comments/9`;
-    `gh api -XPATCH repos/o/r/pulls/1 -f title=x`;
-    `gh api repos/o/r/issues/1/comments -f body=hello`;
-    `gh api repos/o/r/pulls/1/comments/5/replies -f body=thanks`;
-    `gh api repos/o/r/pulls/1/requested_reviewers --input reviewers.json`;
-    `gh api graphql -f query='mutation($t:ID!){resolveReviewThread(input:{threadId:$t}){thread{isResolved}}}' -f t=X`;
-    `gh api graphql -f query='mutation($t:ID!,$b:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$t,body:$b}){comment{id}}}'`.
-  - Allowed, a token on the command or exported before it:
-    `<mint> GH_TOKEN="$token" gh pr comment 191 --body-file premises.md`;
-    `GH_TOKEN="$token" gh pr create --title t --body b`; `GH_TOKEN=$token gh pr edit 1 --title t`;
-    the `<mint>` form with `--scope pull-request-merge` before
-    `GH_TOKEN="$token" gh api -X PUT repos/o/r/pulls/1/merge -f sha=abc`;
-    `export GH_TOKEN="$token"; gh pr comment 1 --body x`;
-    `GH_TOKEN="$token" gh api graphql -f query='mutation{x}'`.
-  - Allowed, a review submission: `gh pr review 5 --approve`;
-    `gh pr review 5 --comment --body "looks right"`;
-    `gh api -X POST repos/o/r/pulls/5/reviews -f event=COMMENT -f body=x`;
-    `gh api graphql -f query='mutation{addPullRequestReview(input:{pullRequestId:"X",event:COMMENT}){pullRequestReview{id}}}'`;
-    `gh api graphql -f query='mutation{submitPullRequestReview(input:{pullRequestReviewId:"X",event:APPROVE}){pullRequestReview{id}}}'`.
-  - Allowed, a read: `gh pr view 194 --json state,mergeStateStatus`; `gh pr list --state open`;
-    `gh pr checks 194`; `gh pr diff 194`; `gh issue view 12`;
-    `gh api repos/o/r/pulls/1/reviews --jq ".[].state"`;
-    `gh api graphql -f query='query{repository(owner:"o",name:"r"){pullRequest(number:1){state}}}'`;
-    `gh api -X GET search/issues -f q=is:open`; `gh auth status`.
-  - Allowed, a `gh` write named inside an argument, not invoked:
-    `git commit -m "docs: the guard refuses gh pr comment without a token"`.
-  - Allowed by the dropped matcher as accepted blind spots; the built guard decides each
-    afresh, by what its segment parsing sees:
-    `for n in 1 2; do gh pr edit $n --title x; done`; `gh api graphql -f query='⏎mutation{x}'`;
-    `env gh pr comment 1 --body x`.
-- **Wording to land with the guard.** In `bot-identity-on-third-party-systems`, after the
-  trigger paragraph's instances: "On Claude Code seats the Bash guard's `owner-credential-write`
-  entry (`.agent/hooks/policy.json`) now catches the common bare spelling: a `gh pr` or
-  `gh issue` write, or a `gh api` write method, body field or GraphQL mutation, with no
-  non-empty `GH_TOKEN` on its own command or exported before it. Review submissions, the
-  operator row below, pass it. It reads the command text only. It cannot tell a bot token from
-  any other non-empty value. It does not see a token that is empty at run time, […] a plain
-  `git push`, the GitHub MCP tools, or a Codex or Cursor seat. So the credential-selection step
-  and the echo-back tripwire below remain the real detector." The `[…]` held the dropped
-  matcher's blind spots (a loop body, `env` or `xargs`, a mutation on a later line); it is
-  filled with whatever the built guard cannot see. In `identify-as-agent-under-shared-credentials`
-  §Enforcement, replacing its sentence on the missing write-time hook: "No write-time hook
-  checks the marker. On Claude Code seats the Bash guard's `owner-credential-write` entry
-  (`.agent/hooks/policy.json`) catches the common bare-`gh` write that carries no token, which
-  keeps most ordinary agent writes off the owner's account. Review submissions still go under
-  the operator's credential by the bot-identity rule's action map, and those are where this
-  marker matters most. A post-hoc scan of shared-account comments for the marker remains a
-  future hardening." In `.agent/hooks/policy.json`, the entry's `citation` is
-  `.agent/rules/bot-identity-on-third-party-systems.md`, its `reappraisal` reads: "A GitHub
-  write displays its author, and on this host the default `gh` credential is the owner's, so a
-  bare `gh` write lands under the owner's name. Every agent write except a pull-request review
-  carries the bot identity. Mint the token first, check its length, then pass it on the write:
-  `<mint> GH_TOKEN="$token" gh ...`. Never mint inside the prefix (`GH_TOKEN="$(...)" gh`): a
-  failed mint leaves it empty and the write falls back to the owner. Merge through
-  `pnpm agent-tools merge-bot merge`, or the docs-only class's REST merge with the
-  `pull-request-merge` scope; push through `pnpm agent-tools merge-bot push`. A review
-  submission (`gh pr review`, `POST .../pulls/<n>/reviews`) goes under the operator's
-  credential by the rule's action map, so this guard leaves it alone. Never print, paste or
-  persist the token. A read needs no token.", and the Bash guard's `description` gains the
-  concept in its list of concepts.
 
 ## Settled entries, archived
 
@@ -4373,7 +4265,8 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Candidate cure**: classify the UNKNOWN reading as a wait, retried from poll 1, leaving other
   first-poll failures to fail fast.
 - **Target surface**: agent-tools CLI (`merge-bot`).
-- **Status**: open; two instances, one seat.
+- **Status**: closed 2026-12-23 by the candidate cure: the UNKNOWN reading is an error class of its
+  own (`merge-reading.ts`), which the loop outwaits from poll 1.
 - **Owner direction status**: standing
 
 ### F-267 — the harness's auto-mode classifier refuses the persistent comms watcher (2026-09-29)

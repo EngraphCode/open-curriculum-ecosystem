@@ -124,7 +124,7 @@ describe('canonical policy: forced push', () => {
   it('allows a push followed by another command that takes a short f option', async () => {
     const patterns = await loadBlockedPatterns();
     const command =
-      'git push origin HEAD && gh api graphql -f query=@q.graphql -f owner=o -f name=n';
+      'git push origin HEAD && GH_TOKEN="$token" gh api graphql -F query=@q.graphql -f owner=o -f name=n';
 
     expect(findBlockedPattern(command, patterns)).toBeNull();
   });

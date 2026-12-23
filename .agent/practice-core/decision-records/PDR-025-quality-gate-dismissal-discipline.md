@@ -136,8 +136,8 @@ gate-absolute rule shares:
    agent*.
 2. **Policy change is the owner's power alone**, exercised as a
    **recorded standing ruling** in the repository's operational
-   surfaces, naming: the session class it covers, the substitute
-   gates that carry every check the changed mechanism provided
+   surfaces, naming: the class of session or of change it covers, the
+   substitute gates that carry every check the changed mechanism provided
    (matching the original gate's *scope*, not merely its tool), and
    the condition that re-opens the decision. Within that exact
    scope the recorded ruling *is* the governing policy; everywhere

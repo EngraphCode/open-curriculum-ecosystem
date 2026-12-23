@@ -15,7 +15,11 @@ export interface CommandReading {
   readonly tokens: readonly string[];
   /** Whitespace-stripped and lower-cased, so spacing cannot smuggle a shape past a substring probe. */
   readonly stripped: string;
-  /** The line's commands, and its text as commands where something in it may run that text. */
+  /**
+   * The line's commands, and its text as commands where something in it may run
+   * that text. The order is a contract: the first is always the line as the shell
+   * reads it, and any after it is text with its quoting blanked.
+   */
   readonly commands: () => readonly Segments[];
 }
 
