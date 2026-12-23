@@ -28,6 +28,7 @@ const REFUSED = [
   'git checkout HEAD a.txt',
   'git checkout main a.txt',
   'git checkout -f',
+  'git checkout -p',
   'git checkout -p HEAD',
   'git switch -f main',
   'git switch --discard-changes main',
