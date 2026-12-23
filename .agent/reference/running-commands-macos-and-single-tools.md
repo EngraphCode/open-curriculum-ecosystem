@@ -17,7 +17,7 @@ An item marked "once" rests on one source: weigh it as an observation.
 - With `gh api`, send a comment body that starts with `@` using `--raw-field`; `--field` reads a leading `@` as a file name. (once, 2026-09)
 - `gh api` has no `--arg` option; that belongs to jq. Inside a `--jq` program, read a value from the environment, such as `env.GITHUB_REPOSITORY`. (once, 2026-09)
 - `gh api` has no `--repo` option. Name the repository in the endpoint path. (once, 2026-09)
-- Do not branch on a specific exit code through pnpm: a script's 2 or 3 can come back as 1. Read the tool's own output, or run the file directly, for example with `pnpm exec tsx`.
+- Do not branch on a specific exit code through `pnpm --filter`, called directly or by a root script: a tool's 2 or 3 comes back as 1. Read the tool's own output, or run the file directly, for example with `pnpm exec tsx`. A root script that starts its tool with `pnpm -C agent-tools run` gives the tool's own code; `package.json` shows which form a script uses.
 - pnpm has been seen to write its own lines to stderr, so redirecting only stdout saves only the tool's lines. (once, 2026-12)
 - `pnpm --silent` hides the echo of the root script only. A nested script run through `--filter` still prints its start-up line, so output meant to be clean may carry one extra line. (once, 2026-09)
 - Do not point `PNPM_HOME` at another directory for one command. pnpm derives its store location from it, so an install run that way binds the tree's modules to a second store; later runs want to purge and reinstall, and abort without a terminal. Reinstalling with the variable still set repeats the fault; one deliberate install in the default environment cures it. (once, 2026-08)

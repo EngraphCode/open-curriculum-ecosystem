@@ -433,9 +433,9 @@ groups, so a gate on a native Windows host is refused; push from WSL.
 ### Practice health commands
 
 ```bash
-pnpm practice:fitness              # Three-zone, exits 1 on critical
-pnpm practice:fitness:strict-hard  # Consolidation closure: exits 1 on hard
-pnpm practice:fitness:informational # Four-zone report, always exits 0
+pnpm practice:fitness              # Four-zone report; always exits 0 (ADR-144)
+pnpm practice:fitness:strict-hard  # The same report, read at consolidation closure; always exits 0
+pnpm practice:fitness:informational # The same report, headed as informational; always exits 0
 pnpm practice:vocabulary           # Vocabulary consistency check
 ```
 

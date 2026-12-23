@@ -1003,9 +1003,11 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`git pull --ff-only` compares the working file with the index, not with the incoming
   content**: it refuses over a modified file even when the file already equals the incoming
   commit's version (2026-11-22).
-- **A `pnpm --filter` script turns every non-zero exit code into 1 and prints its own command
-  line on stdout.** A caller that reads a verdict from stdout, or tells one exit code from
-  another, calls the script with `pnpm exec` (2026-11-24).
+- **A `pnpm --filter` script turns every non-zero exit code into 1.** A caller that tells one
+  exit code from another calls the tool with `pnpm exec` (2026-11-24), or through a root script
+  that starts it with `pnpm -C agent-tools run`, which keeps the tool's own code;
+  `package.json` shows which form a script uses. In both forms pnpm prints its own lines on
+  stderr and leaves stdout to the tool (pnpm 12.17.0, 2026-12-23).
 - **A second branch checked out in a worktree while its push hook runs fails the push**: the
   hook proves the working tree. Leave the tree alone until the push returns, and take a second
   look in a second worktree (2026-11-23).

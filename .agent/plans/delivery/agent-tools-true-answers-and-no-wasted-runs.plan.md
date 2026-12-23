@@ -104,18 +104,18 @@ because some rests on one note, and no cost in time was measured.
 
 ### 5. A tool's exit code and last words reach the caller
 
-- **Fault.** Root scripts start tools with `pnpm --filter`, which turns every failure into 1 and prints its own
-  error after the tool's. `merge-bot` already gives 2 for a wrong call and 3 for a refusal, and neither reaches
-  the caller.
-  The same form also passes in silence: when the workspace's name is mistyped, it runs nothing and exits 0.
-- **Evidence.** Tried: an unknown action of `merge-bot` gives exit 1 through the root script and exit 2 when
+- **Fault.** The root scripts started their tools with `pnpm --filter`, which turns every failure into 1 and
+  prints its own error after the tool's. `merge-bot` gave 2 for a wrong call and 3 for a refusal, and neither
+  reached the caller. The same form also passes in silence: when the workspace's name is mistyped, it runs
+  nothing and exits 0.
+- **Evidence.** Tried: an unknown action of `merge-bot` gave exit 1 through the root script and exit 2 when
   started in the workspace. A `--filter` with a mistyped workspace name gives exit 0 and "No projects matched the
   filters". Three entries of the friction register (F-71, F-86, F-312).
 - **Change.** The 30 root scripts that this repository owns alone use `pnpm -C agent-tools run`. Among them are
   `agent-tools`, which starts `merge-bot`, and those of `collaboration-state` and `check-commit-message`. That
   form keeps the code, and fails if the folder or the script does not exist. Command names stay. After the
   tool's own last words pnpm still adds two closing lines that repeat the code, or one under `pnpm --silent`.
-- **Left as they are.** 13 more scripts have the same fault, and the family manifest
+- **Left as they are.** 13 more scripts keep the old form and its fault, and the family manifest
   `.agent/family/typescript/practice-operations.json` fixes their text. They change only with the family.
 - **Files.** Root `package.json`, `agent-tools/src/validators/cited-scripts/` and its tests, which read the old
   form, and any other reader of that form that the search finds.
