@@ -1,18 +1,18 @@
 /**
- * From a plan file's text to its front matter, checked, and the page after it.
+ * From a plan file's text to its front matter, checked, and its page's facts.
  *
  * @packageDocumentation
  */
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { readPageFacts, type PageFacts } from './page-facts.js';
 import { readFields } from './read-fields.js';
 import type { FrontMatterMap, PlanFault } from './types.js';
 
 export interface PlanFileParts {
   readonly frontMatter: FrontMatterMap;
-  /** What stands after the front matter, with every line ended by one newline character. */
-  readonly page: string;
+  readonly page: PageFacts;
 }
 
 const MARK = '---';
@@ -39,8 +39,9 @@ export function readFrontMatter(
     return err([{ name: 'bad-front-matter', message }]);
   }
   const fields = readFields(lines.slice(1, end).join('\n'), headings);
-  if (!fields.ok) {
-    return fields;
+  const page = readPageFacts(lines.slice(end + 1).join('\n'), headings);
+  if (!fields.ok || !page.ok) {
+    return err([...(fields.ok ? [] : fields.error), ...(page.ok ? [] : page.error)]);
   }
-  return ok({ frontMatter: fields.value, page: lines.slice(end + 1).join('\n') });
+  return ok({ frontMatter: fields.value, page: page.value });
 }

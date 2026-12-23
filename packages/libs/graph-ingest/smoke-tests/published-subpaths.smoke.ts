@@ -17,7 +17,7 @@ import '@oaknational/graph-ingest/plain-json-tree';
 import '@oaknational/graph-ingest/records';
 import '@oaknational/graph-ingest/node-edge-list';
 import '@oaknational/graph-ingest/custom-mapping';
-import '@oaknational/graph-ingest/front-matter';
+import { loadFrontMatter } from '@oaknational/graph-ingest/front-matter';
 import { parseJsonLdCompatible } from '@oaknational/graph-ingest/jsonld-compatible';
 import { jsonPointer } from '@oaknational/graph-ingest/source-path';
 import { parseTurtle } from '@oaknational/graph-ingest/turtle';
@@ -36,7 +36,7 @@ const published = {
   './node-edge-list': RESERVED,
   './custom-mapping': RESERVED,
   './turtle': parseTurtle,
-  './front-matter': RESERVED,
+  './front-matter': loadFrontMatter,
   './source-path': jsonPointer,
 };
 

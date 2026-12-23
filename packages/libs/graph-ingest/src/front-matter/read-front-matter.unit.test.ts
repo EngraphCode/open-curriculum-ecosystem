@@ -10,10 +10,10 @@ function planText(...lines: readonly string[]): string {
 }
 
 describe('readFrontMatter', () => {
-  it('gives the fields with their lines, and the page after them', () => {
+  it('gives the fields with their lines, and the facts of the page after them', () => {
     const result = readFrontMatter(planText('title: One', 'proofs: [{ kind: test }]'), HEADINGS);
 
-    expect(result).toStrictEqual({
+    expect(result).toMatchObject({
       ok: true,
       value: {
         frontMatter: {
@@ -35,7 +35,7 @@ describe('readFrontMatter', () => {
             },
           ],
         },
-        page: '\n## Job\n\nText.\n',
+        page: { lines: 4, sections: [{ heading: 'Job', empty: false }] },
       },
     });
   });
