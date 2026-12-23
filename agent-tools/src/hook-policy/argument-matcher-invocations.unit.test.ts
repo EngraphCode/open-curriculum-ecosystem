@@ -50,6 +50,12 @@ describe('matchesArgvPattern — a command that find runs', () => {
   ])('reads the options of the command find runs, and none of find itself: %s', (command) => {
     expect(matchesArgvPattern('rm -rf', command)).toBe(true);
   });
+
+  it('reads an option of find after the command as not an option of that command', () => {
+    expect(matchesArgvPattern('rm -rf', String.raw`find a -exec rm -r {} \; -fprint x`)).toBe(
+      false,
+    );
+  });
 });
 
 describe('matchesArgvPattern — a redirection', () => {

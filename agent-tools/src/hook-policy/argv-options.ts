@@ -117,7 +117,10 @@ export interface InvocationArguments {
   readonly operands: readonly string[];
 }
 
-/** The words up to the end of a command that `find -exec` runs: a word `;`, or the `+` that follows `{}`. */
+/**
+ * The words up to the end of a command that `find -exec` runs: a word `;`, or the `+` that follows
+ * `{}`. The cut is made in every command, whether or not `find` runs it.
+ */
 function wordsOfCommand(words: readonly ShellWord[]): readonly ShellWord[] {
   const end = words.findIndex(
     ({ text }, index) => text === ';' || (text === '+' && words[index - 1]?.text === '{}'),
