@@ -20,7 +20,7 @@ todos:
     status: pending
     depends_on: [ws0-baseline-disposition]
   - id: ws3-canonical-comms-path
-    content: "Remove normal agent-facing comms path overrides and any standing migration command shape; derive canonical comms paths from repo-root/tool contracts. **Absorbed scope (2026-05-19)**: widen `comms watch` identity filter from `(agent_name, session_id_prefix)` to the full PDR-027 tuple `(agent_name, platform, model, session_id_prefix)`; add a self-echo unit test proving a same-name-different-platform peer is not excluded and a same-tuple self-write is. Required by multi-vendor (Claude+Codex) graph work where derived `agent_name` collisions are foreseeable."
+    content: "Remove normal agent-facing comms path overrides; derive canonical comms paths from repo-root/tool contracts. **Absorbed scope (2026-05-19)**: widen `comms watch` identity filter from `(agent_name, session_id_prefix)` to the full PDR-027 tuple `(agent_name, platform, model, session_id_prefix)`; add a self-echo unit test proving a same-name-different-platform peer is not excluded and a same-tuple self-write is. Required by multi-vendor (Claude+Codex) graph work where derived `agent_name` collisions are foreseeable."
     status: pending
     depends_on: [ws0-baseline-disposition]
   - id: ws4-stale-surface-sweep
@@ -156,7 +156,7 @@ surfaces where the observed failures occurred:
 1. Baseline and disposition every stale or ambiguous surface.
 2. Amend the team-start and singleton-lane rendezvous contract.
 3. Add claim-overlap grouping and team-routing signals in tooling.
-4. Remove normal comms path overrides and migration-shaped public commands.
+4. Remove normal comms path overrides.
 5. Sweep stale docs, prompts, manifests, and memory-correction surfaces.
 6. Split live coordination writes from bulk cleanup in docs and tooling.
 7. Validate on the next natural singleton-lane team window and consolidate.
@@ -326,8 +326,6 @@ paths.
 Expected changes:
 
 - Remove `--comms-dir` from normal agent-facing comms commands.
-- Remove public `comms migrate` command shape unless owner explicitly
-  reauthorises it for a one-off maintenance binary outside normal agent use.
 - Derive comms root from repo root and the tool contract.
 - Keep testability through injected IO/runtime fakes, not path flags.
 - Review whether `--repo-root` is still necessary for ordinary callers; keep

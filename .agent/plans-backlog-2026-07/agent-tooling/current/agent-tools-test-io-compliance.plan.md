@@ -1,7 +1,7 @@
 ---
 name: "agent-tools test IO compliance"
 overview: "Remove real filesystem IO from the remaining agent-tools unit/integration tests, per testing-strategy.md (unit and integration tests trigger no IO). Each is fixed by the same patterns proven on the collaboration-state tests: compile-time JSON import for static-data reads, dependency-injection seams for command/product IO, or delete-with-pure-replacement where a pure seam already covers the logic."
-status: "PENDING — opened 2026-06-13 (Skylark wakes Summit) after the collaboration-state schema-fixture + check/preflight IO was cleared (commits a1fb8e9c4, 5c01ee7ee, 221ee4a9f). These remaining files are pre-existing and span unrelated areas (codex, runtime-agent-index, context-cost); owner directed (2026-06-13) that refactoring product code to add testability seams is the correct fix, not deferral."
+status: "PENDING — opened 2026-06-13 (Skylark wakes Summit) after the collaboration-state schema-fixture + check/preflight IO was cleared (commits a1fb8e9c4, 5c01ee7ee, 221ee4a9f). These remaining files are pre-existing and span unrelated areas (codex, context-cost); owner directed (2026-06-13) that refactoring product code to add testability seams is the correct fix, not deferral."
 isProject: false
 ---
 
@@ -24,7 +24,6 @@ the DI seam, not by leaving IO in the test.
 | --- | --- | --- |
 | `tests/codex-project-agents.integration.test.ts` | `node:fs` | investigate: DI seam or static read → JSON/text import |
 | `tests/codex-reviewer-resolve.integration.test.ts` | `node:fs` | investigate: DI seam or static read |
-| `tests/runtime-agent-index.integration.test.ts` | `node:fs` | investigate: DI seam or static read |
 | `src/context-cost/test-helpers/context-cost-fixture.ts` | `node:fs` | likely static-data read → compile-time import |
 | `tests/test-helpers/rules-index-classification-fixtures.ts` | `node:fs` | likely static-data read → compile-time import |
 

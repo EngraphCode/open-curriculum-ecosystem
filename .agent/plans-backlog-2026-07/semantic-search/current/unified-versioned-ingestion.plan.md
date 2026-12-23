@@ -481,7 +481,7 @@ full sequence: stage → validate → promote → verify.
 |------|--------|---------|
 | Task 4.3 Archive predecessor plan | `31d90821` | `blue-green-reindex.execution.plan.md` archived to `completed/`, all cross-references updated |
 | Practice Core protection rule | `31d90821` | New rule: sub-agents must not modify `.agent/directives/`, `.agent/rules/`, or platform adapters |
-| `claude-agent-ops` CLI tool | `31d90821` | Agent monitoring CLI: `status`, `worktrees`, `log`, `diff`, `commit-ready` commands |
+| `claude-agent-ops` CLI tool | `31d90821` | CLI for work with Claude background agents. The commands it has today are in [its quick reference](../../../../agent-tools/README.md#claude-agent-ops-quick-reference) |
 
 **Remaining work (critical path):**
 
@@ -547,8 +547,8 @@ Phase 2.8 — Unify index resolution (commit `7a51148a`):
   the pre-push hook, (b) refactor `executeBulkIngestion` to check dry-run before
   reading files, or (c) provide a minimal test fixture. This is pre-existing and
   outside the scope of this plan.
-- Worktree file changes can leak into the main working tree. The `claude-agent-ops`
-  CLI tracks this via `commit-ready` and `diff` commands.
+- Worktree file changes can leak into the main working tree. The `preflight` command of
+  `claude-agent-ops` prints a FAIL line when the main working tree has changes.
 - Sub-agents attempted to modify plan files — a new rule
   (`subagent-practice-core-protection`) now prevents this.
 
