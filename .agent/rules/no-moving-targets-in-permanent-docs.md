@@ -13,7 +13,7 @@ ephemeral surface. This rule is that axis's write-time hook. The
 write-time hook enforcement at
 `.agent/hooks/policy.json` `preToolUseContent.scoped_blocks` is the
 machine layer; this rule names the discipline. The hook now distinguishes
-prose-narrative context from data-shaped lines (cure landed 2026-05-10):
+prose-narrative context from data-shaped lines:
 backticked SHAs in prose fire the rule; backticked SHAs inside YAML/JSON-
 shaped data lines do not.
 
@@ -87,8 +87,9 @@ Per [PDR-079](../practice-core/decision-records/PDR-079-pdr-vs-adr-portability-d
 - `.agent/practice-core/decision-records/PDR-*.md` — Practice Decision
   Records carry portable doctrine; SHAs, repo paths, plan filenames,
   branch prefixes, and event UUIDs are all forbidden in PDR bodies.
-- `.agent/rules/*.md` — rule files codify portable discipline;
-  same content constraints apply.
+- `.agent/rules/*.md` — no SHAs, event UUIDs or plan filenames. A rule
+  may name a repository path with a stable address, never a plan, thread
+  record or other ephemeral item (PDR-105).
 - `.agent/memory/active/patterns/*.md` — pattern files distill
   portable observations; same content constraints apply.
 - `.agent/directives/principles.md` — first-principles directives.
@@ -139,8 +140,6 @@ detection:
 
 The prose-vs-data distinction is implemented at
 `agent-tools/src/hook-policy/matchers.ts` `lineIsPredominantlyCodeShaped`.
-This closes the *"hook is more permissive than the rule"* gap that
-existed before 2026-05-10.
 
 ## Hex-Class Caveat
 
