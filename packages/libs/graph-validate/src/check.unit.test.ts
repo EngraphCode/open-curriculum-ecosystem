@@ -143,6 +143,45 @@ describe('check, with shapes', () => {
     expect(result).toMatchObject(ok([{ subject: blankNode('b') }]));
   });
 
+  it('gives a text and a number as the subject, beside the other faults', async () => {
+    const data = turtle('ex:a ex:serves 12 , "x"@en , ex:x , _:part .');
+    const shapes = turtle(`
+      rule:served a sh:NodeShape ; sh:targetObjectsOf ex:serves ;
+        sh:message "what is served is a plan" ; sh:class ex:Plan .
+    `);
+
+    const result = await checkShapes({ data, shapes });
+
+    expect(result.ok && result.value.map(({ subject }) => subject)).toStrictEqual([
+      literal('12', namedNode('http://www.w3.org/2001/XMLSchema#integer')),
+      literal('x', 'en'),
+      namedNode(ex('x')),
+      data[3]?.object,
+    ]);
+  });
+
+  it('gives a text as the subject of a property within a property', async () => {
+    const data = turtle('ex:a a ex:Plan ; ex:closed "done" . ex:b a ex:Plan ; ex:closed ex:x .');
+    const shapes = turtle(`
+      rule:plan a sh:NodeShape ; sh:targetClass ex:Plan ; sh:property rule:closed .
+      rule:closed sh:path ex:closed ; sh:property rule:date .
+      rule:date sh:path ex:date ; sh:minCount 1 ; sh:message "a closing has a date" .
+    `);
+    const fault = {
+      rule: ex('rules/date'),
+      severity: 'error',
+      message: 'a closing has a date',
+      path: ex('date'),
+    };
+
+    expect(await checkShapes({ data, shapes })).toStrictEqual(
+      ok([
+        { ...fault, subject: literal('done') },
+        { ...fault, subject: namedNode(ex('x')) },
+      ]),
+    );
+  });
+
   it.each([
     ['of itself', 'ex:Plan rdfs:subClassOf ex:Plan .'],
     ['of a class below it', 'ex:Plan rdfs:subClassOf ex:B . ex:B rdfs:subClassOf ex:Plan .'],

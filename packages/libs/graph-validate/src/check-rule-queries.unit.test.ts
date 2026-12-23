@@ -1,4 +1,4 @@
-import { literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
+import { blankNode, literal, namedNode, quad } from '@oaknational/graph-core/data-factory';
 import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
@@ -64,6 +64,24 @@ describe('check, with rule queries', () => {
         { rule: OTHER, severity: 'error', subject: namedNode(ex('a')), message: 'b' },
       ]),
     );
+  });
+
+  it('gives a subject that has no address by the label it has in the data', async () => {
+    const part = namedNode(ex('part'));
+    const parts = [
+      quad(namedNode(ex('a')), part, blankNode('b7')),
+      quad(namedNode(ex('a')), part, blankNode('n3-12')),
+      quad(namedNode(ex('a')), part, namedNode(ex('x'))),
+    ];
+    const text = `${PREFIXES} SELECT ?subject (sh:Violation AS ?severity) ("m" AS ?message) {
+      ex:a ex:part ?subject }`;
+    const ruleQueries = [{ rule: CAP, text }];
+
+    const result = await check({ data: parts, shapes: [], ruleQueries, values: {} });
+
+    const subjects = result.ok ? result.value.map(({ subject }) => subject) : [];
+    expect(subjects).toHaveLength(3);
+    expect(subjects).toEqual(expect.arrayContaining(parts.map(({ object }) => object)));
   });
 
   it('lists the same finding once', async () => {
@@ -156,12 +174,8 @@ describe('a rule query that is refused', () => {
   });
 
   it.each([
-    [
-      'a subject with no address',
-      'SELECT ?subject ?severity ?message { VALUES (?severity ?message) { (1 2) } ?s <https://example.test/part> ?subject }',
-      'bad-row',
-    ],
     ['a text as its subject', row('"a"', 'sh:Violation', '"m"'), 'bad-row'],
+    ['a number as its subject', row('12', 'sh:Violation', '"m"'), 'bad-row'],
     ['no subject', row('?none', 'sh:Violation', '"m"'), 'bad-row'],
     ['a number as its message', row('ex:a', 'sh:Violation', '1'), 'bad-row'],
     ['no message', row('ex:a', 'sh:Violation', '?none'), 'bad-row'],
