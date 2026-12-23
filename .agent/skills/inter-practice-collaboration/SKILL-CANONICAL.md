@@ -205,8 +205,8 @@ Two situations have their own file. When one applies, read its file in full befo
 
 ## Leaving
 
-Close claims you opened (an open pull request's claim stays active until
-it merges), stand the watcher down cleanly (a
+Close claims you opened (an open pull request is first merged or closed out;
+its claim stays active only where another session has taken it on), stand the watcher down cleanly (a
 final-heartbeat-end event, so the home team reads intent rather than
 silence), and leave a closeout event naming what remains and where the
 lane resumes. An orphaned guest watcher emits false liveness into a

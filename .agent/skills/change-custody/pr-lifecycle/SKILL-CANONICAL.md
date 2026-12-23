@@ -26,7 +26,8 @@ per-finding discipline. Every gate constraint here inherits
 The one-sentence contract: **a PR is done when it is live** — opened is not
 done, green checks are not done, "ready for review" is not done; done is
 merged with every finding genuinely settled. Standing down (closeout,
-claim-close, monitor-stop) while the pull request is still open is the error: a
+claim-close, monitor-stop) while the pull request is still open, and no other
+running session has taken it on, is the error: a
 feature branch with an open PR is one cleanup away from gone, and a merge
 gate — settled-state, or owner signoff where a surface reserves it — is a
 gate, never a handoff of ownership.
@@ -132,16 +133,16 @@ into the permanent record):
   have you done that?").
 - **A remote branch without a PR is not safe.** Closing a PR is never a
   preservation move (owner, 2026-09-04, verbatim: "a remote branch without a
-  PR is NOT considered safe, the work will rot or be orphaned, if it is
-  worthwhile then it stays open"). The PR is the visible index and the merge
+  PR is NOT considered safe, the work will rot or be orphaned"). The PR is the visible index and the merge
   vehicle; a bare branch is invisible inventory that decays. Never present
-  "close, branch preserved" as a disposition: judge the work's worth —
-  worthwhile work stays open as an owned lane (sync, gates, first-hand review,
-  settle, merge); worthless work closes with the reason and its branch goes.
+  "close, branch preserved" as a disposition.
   **A draft lasts only while a session is working on it** (owner, 2026-12-23).
   When a lane pauses or ends, each of its pull requests is merged, or closed
-  out: anything worth keeping is put on the default branch first, then the
-  closing comment gives the reason and names the head commit.
+  out: anything worth keeping is put on the default branch first, unfinished
+  work as a record of what was found and what is left; then the closing comment
+  gives the reason and names the head commit. The branch follows
+  `worktree-hygiene` §6. A lane that another running session has taken on has
+  not ended (our reading of the owner's word).
   The earlier form of the same ruling (owner, 2026-07-26, on a "preservation
   draft" PR that went from frozen reference to conflicting to owner card in one
   day): "work sitting on a branch is not 'preserved', merged work is preserved,
