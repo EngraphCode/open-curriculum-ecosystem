@@ -30,8 +30,9 @@ export { parseArgvPattern } from './argv-pattern.js';
  *
  * The matcher is precise where the token-subsequence mode is broad: an
  * operand after `--` is never an option, options belong to the command in
- * their own shell segment, an option a later one overrides is gone (a
- * forced removal followed by the interactive flag is interactive), and
+ * their own shell segment, an option a later one overrides is gone
+ * (`git add --all --no-all`), a forced removal stays forced whatever
+ * interactive option follows, since a pipe can answer the prompt, and
  * words are read as the command receives them
  * (quotes removed, so `rm '-rf'` is a forced removal and `"rm -rf"` is one
  * word that invokes nothing). It sees a command substitution's body,
@@ -138,11 +139,12 @@ function invocationMatches(
 /**
  * Whether the word before `index` is a command whose next word is its own
  * subcommand (`git rm`), so the candidate at `index` invokes that command,
- * not the one it is named after.
+ * not the one it is named after. A word the command has no table for is read
+ * as a command of its own (`sudo -u git git restore`).
  */
 function isSubcommandOf(words: readonly ShellWord[], index: number): boolean {
   const previous = index > 0 ? findCommandTable(basename(words[index - 1]?.text ?? '')) : undefined;
-  return previous?.subcommands.some((table) => table.words.length > 0) ?? false;
+  return previous?.subcommands.some((table) => table.words[0] === words[index]?.text) ?? false;
 }
 
 /**

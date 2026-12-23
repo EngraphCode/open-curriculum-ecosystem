@@ -110,8 +110,9 @@ Failure semantics:
   `-Rf`, `-rvf`), a spelling that stands for two options met on the same set
   (`git branch -D` is `--delete --force`), an option value never read as a
   flag (`-Skey` is one option; `-e pattern` takes its word), a later option
-  cancelling the one it overrides (a forced removal followed by the
-  interactive flag is interactive), options in any position, nothing after
+  cancelling the one it overrides (`git add --all --no-all`), a removal with
+  `-f` read as forced whatever interactive option follows, options in any
+  position, nothing after
   `--`. A pattern may also name an operand the invocation must carry
   (`git add .`); one that ends in `*` is a prefix, so `git push :*` is a push
   with a refspec that deletes a remote branch. A subcommand whose option table

@@ -1,7 +1,8 @@
 /**
  * Where a command substitution ends, for the shell-word scanner: the `)`
  * closing a `$(` (balanced past nested parentheses, quoted spans and
- * escapes) and the first unescaped backtick closing a backtick pair.
+ * escapes) and the first unescaped backtick closing a backtick pair; and
+ * where a comment begins and ends.
  *
  * @packageDocumentation
  */
@@ -90,8 +91,18 @@ export function findBacktickClose(command: string, start: number): number {
   return index;
 }
 
-/** The index of the newline that ends a comment, or the end of the line's text. */
-export function findCommentEnd(command: string, index: number): number {
+/** A zsh glob flag from its parenthesis: a hash, then no space or quote before the parenthesis closes. */
+const GLOB_FLAG = /\(#[^\s()'"]+\)/uy;
+
+/**
+ * The index of the newline that ends the comment opened at `index`, or the end of the line's text;
+ * `null` when none opens there: a comment is a `#` at a word start that is not a glob flag's hash.
+ */
+export function findCommentEnd(command: string, index: number, inWord: boolean): number | null {
+  GLOB_FLAG.lastIndex = Math.max(0, index - 1);
+  if (command[index] !== '#' || inWord || GLOB_FLAG.test(command)) {
+    return null;
+  }
   const newline = command.indexOf('\n', index);
   return newline === -1 ? command.length : newline;
 }
