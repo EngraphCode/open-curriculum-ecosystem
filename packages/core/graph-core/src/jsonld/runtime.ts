@@ -1,4 +1,4 @@
-import { compact, expand, frame } from 'jsonld';
+import { default as jsonld } from 'jsonld';
 import type {
   ContextDefinition as NativeJsonLdContext,
   JsonLdDocument as NativeJsonLdDocument,
@@ -8,7 +8,7 @@ import type {
 
 export type JsonLdRuntimeDocument = NativeJsonLdDocument;
 export type JsonLdRuntimeContext = NativeJsonLdContext;
-export type JsonLdRuntimeFrame = Parameters<typeof frame>[1];
+export type JsonLdRuntimeFrame = Parameters<typeof jsonld.frame>[1];
 export type JsonLdRuntimeObject = NativeJsonLdObject;
 
 type JsonLdDocumentLoader = NonNullable<JsonLdOptions.Expand['documentLoader']>;
@@ -18,12 +18,12 @@ interface JsonLdRuntime {
   expand(
     document: JsonLdRuntimeDocument,
     options?: JsonLdOptions.Expand,
-  ): ReturnType<typeof expand>;
+  ): ReturnType<typeof jsonld.expand>;
   compact(
     document: JsonLdRuntimeDocument,
     context: JsonLdRuntimeContext,
     options?: JsonLdOptions.Compact,
-  ): ReturnType<typeof compact>;
+  ): ReturnType<typeof jsonld.compact>;
   frame(
     document: JsonLdRuntimeDocument,
     frame: JsonLdRuntimeFrame,
@@ -33,13 +33,13 @@ interface JsonLdRuntime {
 
 export const jsonLdRuntime: JsonLdRuntime = {
   expand(document, options) {
-    return expand(document, options);
+    return jsonld.expand(document, options);
   },
   compact(document, context, options) {
-    return compact(document, context, options);
+    return jsonld.compact(document, context, options);
   },
   frame(document, nativeFrame, options) {
-    return frame(document, nativeFrame, options);
+    return jsonld.frame(document, nativeFrame, options);
   },
 };
 
