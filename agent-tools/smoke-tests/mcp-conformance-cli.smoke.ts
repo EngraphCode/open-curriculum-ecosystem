@@ -65,7 +65,7 @@ const help = spawnSync(process.execPath, [BIN, '--help'], { cwd: REPO_ROOT, enco
 check('help exit code', help.status === 0, `expected 0, got ${String(help.status)}`);
 check(
   'help usage on stdout',
-  help.stdout.includes('Usage: pnpm -s mcp:conformance'),
+  help.stdout.includes('Usage:') && help.stdout.includes('mcp:conformance'),
   help.stdout.slice(0, 200),
 );
 

@@ -76,7 +76,9 @@ refuses a pull request with no commits ahead of its base. The PR is the worktree
 to its durable home: it makes the work **visible** (it appears on the PR list, not "on
 a branch somewhere"), **reviewable**, and **on a committed, trackable path to `main`**.
 A worktree carrying commits with no PR is an orphan by construction. A draft PR is
-low-cost — it requests no review until marked ready. **There is no acceptable state in
+low-cost — it requests no review until marked ready. It lasts only while a session is
+working on it: when the lane pauses or ends, the PR is merged or closed out as
+`pr-lifecycle` says (owner, 2026-12-23). **There is no acceptable state in
 which a worktree holds PUSHED work and has no PR.** The work-in-progress
 limit in `pr-lifecycle` is read before the worktree is cut (owner, 2026-12-21); work that is
 done is pushed and gets its draft at once.
@@ -296,17 +298,10 @@ pins the whole lineage at zero loss, and the
 branch, once explicitly abandoned, then deletes cleanly (worked instance 2026-07-20: a held spike branch preserved
 under a `preserve/` tag on owner ruling; branch removed same day).
 
-**An OWNED preservation PR must carry a LIVE DISCHARGE PATH** (owner rulings,
-2026-07-26, #556/#567): a named condition, checkable by anyone, whose
-satisfaction retires it — or it is not owned, merely parked, and
-parked-indefinitely is a third state the owner rejects alongside unmerged and
-unclosed. PR #556 was the negative instance (a preservation draft whose
-single file targeted a path no longer on main, its substance already
-conserved elsewhere — a wrapper around nothing that no event could ever
-discharge); PR #567 the positive (same form, but every part of its body
-names what retires it). The test for any preservation surface: **can a
-stranger read the artefact alone and say what event deletes it?** If not,
-it is parked, whatever its label says.
+**No PR is kept open to preserve work.** When no session is working on it, it is merged
+or closed out (`pr-lifecycle`; owner, 2026-12-23). Its branch may then stand with no pull
+request, the one case that §1 allows: it is reported, and deleted once one of the two
+circumstances above holds.
 
 **"Orphaned" is a RECORD-BINDING question, never a git-state question**
 (sweep generator lesson, 2026-07-25): dirty/unpushed does not mean orphaned —

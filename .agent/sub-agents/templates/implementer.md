@@ -107,7 +107,7 @@ report, so the coordinator can inspect it, take no turn until it ends, and do no
 
 Where the brief ends your job before the merge, the job ends once the pull request is marked ready
 and its review is posted, or where the brief says. Report and end then: do not wait for its checks
-or merge it. The coordinator runs the merge.
+or merge it. The coordinator has then taken the pull request on, and runs the merge.
 
 ## How the Work Is Done
 
