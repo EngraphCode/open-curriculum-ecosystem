@@ -16,6 +16,13 @@ constraint preservation and termination carry their own stated premises. This
 amendment preserves the files-authoritative estate and named-graph boundary
 (owner-directed reconciliation of 2026-09-08, recorded in ADR-230 §Context).
 
+**2026-12-23 amendment**: the content of the planning ontology and its
+constraints lives in `.agent/ontologies/planning/` (§1), and a plan under
+`.agent/plans/tiers/` is replaced and needs no amendment note (§3, Validator
+seeds), because such a plan states current intent alone and git holds its
+history. §3 also says how a decision record changes. The owner approved the
+plan for this change on 2026-12-23.
+
 **Refines**: [ADR-200](200-intent-as-a-living-idea-graph.md) (intent as
 a living idea-graph) and
 [ADR-216](216-plan-node-estate.md) (the plan-node estate). ADR-216
@@ -105,7 +112,9 @@ separate-framework-from-consumer:
 
 - **`graph-knowledge-sdk`** (`packages/sdks/`) — the consumer-general
   framework for knowledge estates: the knowledge ontology and
-  constraint _content_, evolution operations, the rebuild command, and
+  constraint _content_ (but the content of the planning ontology and its
+  constraints lives in `.agent/ontologies/planning/`), evolution
+  operations, the rebuild command, and
   the projections (including every human-facing view). Any Practice
   instance can consume it.
 - **`agent-graphs/practice-graph/`** — the Oak instance: this
@@ -188,7 +197,11 @@ occurrence identifiers retain the meanings assigned by their own contracts.
 
 **Referential stability and version pinning.** A published IRI, once
 referenced from any home, resolves forever — supersession chains,
-never removal (PDR-134 §2). And each home's graphs declare the
+never removal (PDR-134 §2). That law does not bind a plan under
+`.agent/plans/tiers/`, which is replaced, and git holds its history. A
+decision record's body states the decision as it stands now, and each change
+adds a dated entry; one that is wholly replaced stays, marked with its
+successor (PDR-134 §The unifying schema). And each home's graphs declare the
 ontology version they conform to (`owl:versionInfo`-class pinning, as
 the sibling ontology does), so mount-time validation reads conformance
 per home rather than assuming one global schema moment.
@@ -321,7 +334,8 @@ possible):
 
 - **Fingerprint-vs-amendment**: per-node canonical fingerprints under
   stable names make content change mechanically visible — a node whose
-  canonical form changed without a dated amendment note is a flag. The
+  canonical form changed without a dated entry is a flag, unless it is a
+  plan under `.agent/plans/tiers/`, which is replaced with no note. The
   amendment discipline stops depending on author memory.
 - **Preservation-class check on constraint scopes**: whether a
   constraint survives a mount is checked against its actual scope, target

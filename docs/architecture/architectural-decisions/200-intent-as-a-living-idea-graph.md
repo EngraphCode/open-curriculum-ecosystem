@@ -7,6 +7,10 @@
   per-home-recomputable index. Conserved and strengthened: §2's co-equal human documents (now authoritative);
   ideas as first-class units (landing as ADR-221's concept scheme). Deferred items are ledgered, with homes,
   in ADR-221 §The ADR-200 reconciliation; nothing is dropped.
+  **Amended 2026-12-23:** in §Open, "JSON-LD bridge constraints", the one constraint source for plans under
+  `.agent/plans/tiers/` is now the shapes and rule queries in `.agent/ontologies/planning/`, with no JSON
+  Schema, because the planning ontology holds those constraints. Idea-nodes are unchanged. The owner
+  approved the plan for this change on 2026-12-23.
 - **Thread:** `strategy-and-plan-estate-holistic-review`.
 - **Supersedes/refines:** sharpens the architecture sketched in `repo-intent-graph.plan.md` and
   `plan-node-schema.v0.md` — those plans become consumers of this decision and cite it, not the reverse
@@ -463,7 +467,9 @@ direction this architecture is chosen to enable.
   optionality), over five parallel schemas. WS5.
 - **JSON-LD bridge constraints** (deepening the reconciliation open) — for the JSON store to consume
   cleanly into `graph-core`'s RDF: idea-node JSON carries a `@context`; `id`s are IRI-able; edge fields
-  map to RDF predicates; **one** constraint source of truth (JSON Schema at authoring — no divergent
-  SHACL/RDFS); closed-world JSON-Schema governs authoring, open-world RDF governs query. **Confirmed
+  map to RDF predicates; **one** constraint source of truth (for idea-nodes, JSON Schema at authoring — no
+  divergent SHACL/RDFS; for plans under `.agent/plans/tiers/`, the shapes and rule queries in
+  `.agent/ontologies/planning/`, with no JSON Schema); for idea-nodes, closed-world JSON-Schema governs
+  authoring, open-world RDF governs query. **Confirmed
   against the landed `graph-ingest/jsonld-compatible` path (first-hand survey 2026-06-22); the §Sequence-2
   verification is done.**

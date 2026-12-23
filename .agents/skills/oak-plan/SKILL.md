@@ -13,17 +13,19 @@ Create a plan node aligned with the foundation documents, the planning
 discipline in
 [PDR-018](../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md),
 and the plan-node estate.
-The machine-enforced contract is the
+The machine-enforced contract of a `*.plan.md` node is the
 [plan-node schema](../../../.agent/plans/plan-node-schema.md); the estate validator
-runs at the push hook and in CI.
+runs at the push hook and in CI. A plan under `.agent/plans/tiers/` is governed
+by the shapes and rule queries in `.agent/ontologies/planning/`;
+`pnpm agent-tools:plans` checks it and prints what is ready.
 
 **Before choosing a tier, read the
 [planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md) whole.** It is
 a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first
 sketch, still a draft, and says what a theme, initiative, strategic plan,
-delivery plan, work plan and job card are. A plan file in `.agent/plans/` must
-still pass the plan-node schema until it is replaced; where they conflict,
-say so and never rename one thing as another.
+delivery plan, work plan and job card are. A `*.plan.md` node must pass the
+plan-node schema, and not the shapes; where the framework and the schema
+conflict, say so and never rename one thing as another.
 
 ## Where the rest is
 
@@ -87,7 +89,7 @@ definition only at a consequential gap.
    - `.agent/directives/validation-strategy.md`
 
 3. Read the estate contract and templates:
-   - `.agent/plans/plan-node-schema.md` (the contract)
+   - `.agent/plans/plan-node-schema.md` (the contract of a `*.plan.md` node)
    - `.agent/plans/templates/README.md` (one template per node type)
    - `.agent/plans/impact-areas.md` (the closed registry)
 
@@ -116,8 +118,9 @@ its file never moves while live:
 | `runbook` | A repeatable operational procedure | `.agent/plans/runbooks/` |
 
 Milestones are **not** a plan type: they are named observable states of
-the product, held in Linear with tickets mapped. Delivery state is a
-Linear projection, never a repo field, and the state of any instance of
+the product, held in Linear with tickets mapped. For a `*.plan.md` node,
+delivery state is a Linear projection, never a repo field, and the state
+of any instance of
 the code is the external system's own record (plan-node schema,
 amendment 2026-09-08) — the sorting test: if it moves
 when the schedule moves, it lives in Linear; if it only moves when the
@@ -133,10 +136,13 @@ fill it, delete the guidance text.
 
 ## Born-Sketch Ratification
 
-Every plan is born `status: sketch` — however green its checks — and
+Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
+from it reaches something that has `agreed` or, through a critical advisory,
+ends at a thing we run. Every `*.plan.md` node is born `status: sketch` —
+however green its checks — and
 **governs no work** until it carries a complete owner ratification stamp
 (`ratified_by` + `ratified_date` + `ratified_where`, the last a
-traceable pointer to where the owner's word lives). The `status` enum
+traceable pointer to where the owner's word lives). Its `status` enum
 (`sketch | ratified | superseded | archived`) carries ratification state
 only; `superseded` requires a named `superseded_by` successor. Executed
 is not ratified. An owner gate that spans many items is presented as ONE

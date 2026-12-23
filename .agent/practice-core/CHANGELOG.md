@@ -4,6 +4,18 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — a decision record is corrected in place, and a tiered plan is replaced
+
+- **The change.** PDR-134 and the rule `documentation-hygiene`: a decision record's body states the
+  decision as it stands now, and each change adds a dated entry; one that is wholly replaced stays,
+  marked with its successor. PDR-134 and the rules `re-apply-first-question-at-elaboration-boundaries`
+  and `fleet-design-review-before-expensive-fleets`: a plan that a planning ontology governs is
+  replaced, with no dated note. PDR-018 says which plans its entry of 2026-07-23 holds of.
+- **Why.** Two rules contradicted each other on how a decision record changes, and such a plan states
+  current intent alone.
+- **What a receiving repo does.** Adopt the text on decision records. Adopt the text on plans if it
+  has a planning ontology.
+
 ## [open-curriculum-ecosystem] 2026-12-23 — the Director may run the merge of a finished pull request
 
 - **The change.** PDR-144 clause 6 and `roles.md` §Director: beside editing the foundational

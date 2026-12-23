@@ -15,6 +15,14 @@ boundaries; each implemented guarantee retains its own premises and checks
 (owner-directed reconciliation of 2026-09-08; the §Context of the host's own-built
 algorithm and data-structure foundations decision records the direction).
 
+**2026-12-23 amendment**: a plan that a planning ontology governs is replaced,
+not superseded, and version control holds its history, because it states
+current intent alone (§2, §The unifying schema). A decision record is
+corrected in place, with a dated entry for each change, because its reader
+needs the decision as it stands. The laws on observations and on published
+identifiers are unchanged. The owner approved the plan for this change on
+2026-12-23.
+
 **Related**:
 [PDR-105](PDR-105-reference-direction-invariants.md)
 (reference-direction invariants — this record extends its portability
@@ -96,7 +104,9 @@ law now binds every edge in the knowledge graph, including a concept's
 from any home, resolves forever — evolution supersedes nodes, never
 removes them, so a resolution target may be superseded (with its
 successor named) but never absent. Citation permanence is a structural
-property of the estate, not a promise.
+property of the estate, not a promise. The law does not bind a plan that a
+planning ontology governs: it states current intent alone, is replaced, and
+version control holds its history.
 
 ### 3. Three carriers, one addressing principle
 
@@ -227,15 +237,20 @@ are immutable: they record the past, and mutating the past is lying.
 Authored current-state is mutable *with history*, at two grains kept
 distinct: byte-grain history (the version-control substrate,
 automatic) and semantic-grain history (supersession edges and dated
-amendment notes, deliberate) — working surfaces are never
-event-sourced per edit. Derived state is freely rebuilt: its history
+entries, deliberate) — working surfaces are never
+event-sourced per edit. A decision record's body states the decision as it
+stands now; each change adds a dated entry that says what changed, why, and
+on whose word; and one that is wholly replaced stays, marked with its
+successor. A plan that a planning ontology governs has byte-grain history
+alone. Derived state is freely rebuilt: its history
 is derivable from its sources' history, so preserving it would be a
 category error.
 
 One further shared discipline, named so it stays deliberate: the
 estate prefers **evidence-carrying equivalence over collapse** —
 concepts merge by match edges with provenance, nodes evolve by
-supersession edges, and nothing is ever rewritten into identity.
+supersession edges, or as a decision record or a plan does (above), and
+nothing is ever rewritten into identity.
 Sameness is asserted with evidence and composed; it is never imposed
 by deletion.
 

@@ -115,7 +115,9 @@ binds; momentum and symmetry items park; latent polish parks until
 evidence. The ladder runs on work already in flight too: a card-ratified
 PR whose framing never asked what impact the work buys is not settled by
 the card, because an answer inherits the quality of the framing it
-answered. Re-scopes land as dated plan amendments, never silent drops.
+answered. Re-scopes land in the plan, never as silent drops: a `*.plan.md`
+node gains a dated amendment, and a plan under `.agent/plans/tiers/` is
+replaced.
 
 The ladder is circular unless the problem statement itself is traced
 (2026-08-12, half an hour of the owner's time to surface). An item survived

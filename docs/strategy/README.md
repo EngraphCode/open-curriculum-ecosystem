@@ -141,7 +141,7 @@ conformance rather than strategy content.
   one bounded evidence landscape for a peer demonstration, not strategy authority or an
   implementation choice.
 - [Plan-node schema](../../.agent/plans/plan-node-schema.md) — the current typed
-  plan-edge contract; it does not replace this strategy's authority over published choices.
+  edge contract of `*.plan.md` nodes; it does not replace this strategy's authority over published choices.
 - [Launch-readiness framework](../../.agent/plans-backlog-2026-07/curriculum-mcp-path-to-ga/launch-readiness-framework.md)
   — the app's K1–K3 and Groups A–D readiness catalogue.
 - [Compliance roadmap](../../.agent/plans-backlog-2026-07/compliance/roadmap.md) — the production-blocking

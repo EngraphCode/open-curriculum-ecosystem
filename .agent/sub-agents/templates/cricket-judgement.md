@@ -104,7 +104,7 @@ lands. Never block on a cricket.
    owner's latest words on the objective, and the governing plan node's todo lines as an
    excerpt with the file and commit they were read at. A todo's status is quoted only where
    a source states it (its ticket, a ruling, a merged pull request), attributed to that
-   source, since a plan node stores no execution state. `READING:` states the invoker's
+   source, since a `*.plan.md` node stores no execution state. `READING:` states the invoker's
    reading of them: the goal as it understands it, one measure per direction or part of the
    goal with its method line (who computed it, from which source), each owner word mapped
    to its owning todo, status and receiver, the order, the holds, and the status it acts

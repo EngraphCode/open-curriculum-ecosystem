@@ -1,4 +1,11 @@
-# Plan-node schema — the planning-estate contract
+# Plan-node schema — the contract of `*.plan.md` nodes
+
+This schema governs `*.plan.md` nodes alone. A plan under
+`.agent/plans/tiers/` is governed by the shapes and rule queries in
+`.agent/ontologies/planning/`. There an initiative, a strategic plan and a
+delivery plan state their own `state`, and a work plan states who has taken
+it and how it closed. Such a plan has no `superseded`, and is replaced with
+no dated note.
 
 **Status: sketch.** The *structure* this document transcribes was
 owner-ratified on 2026-07-22 (planning sitting, part 1; decisions
@@ -11,10 +18,10 @@ iteration of the prior V0 specification).
 
 The repository carries **intent and mechanism**: why a piece of work
 exists, how it is done, what proves it done, and who ratified it.
-Everything that moves with the schedule lives in Linear and is pointed
-at, never mirrored. The sorting test, owner-stated: **if it moves when
-the schedule moves, it lives in Linear; if it only moves when the
-product moves, it lives in the repository.**
+For a `*.plan.md` node, everything that moves with the schedule lives in
+Linear and is pointed at, never mirrored. The sorting test, owner-stated:
+**if it moves when the schedule moves, it lives in Linear; if it only
+moves when the product moves, it lives in the repository.**
 
 **Amendment (2026-09-08, owner-ruled) — the boundary of certainty.** The
 repository attests completion with certainty up to its own boundary: a
@@ -40,7 +47,7 @@ reliable record of that state, only the external system can."
 
 Two consequences are load-bearing:
 
-- **Execution state is never a durable repository field.** A plan's
+- **Execution state is never a field of a `*.plan.md` node.** Its
   backlog/in-progress/done state belongs to its Linear ticket, reached
   through the `tickets` edge. Storing it here is what created the
   historical drift this schema replaces.
@@ -67,7 +74,7 @@ Two consequences are load-bearing:
 | `node_type` | `strategic \| delivery \| runbook` | all | Closed enum |
 | `name` | string | all | Human name |
 | `overview` | string, one line | all | What this node is for |
-| `status` | `sketch \| ratified \| superseded \| archived` | all | **Ratification state only** — see below |
+| `status` | `sketch \| ratified \| superseded \| archived` | all `*.plan.md` nodes | **Ratification state only** — see below |
 | `ratified_by` | string | when `status: ratified` | Who gave the word |
 | `ratified_date` | ISO date | when `status: ratified` | When |
 | `ratified_where` | string | when `status: ratified` | A resolvable pointer to where the word lives (register entry, ticket comment, dated sitting record) |
@@ -75,7 +82,7 @@ Two consequences are load-bearing:
 | `impact_areas` | list from the registry | all | Which product areas this plan changes — [`impact-areas.md`](impact-areas.md), closed and additive |
 | `tickets` | list of Linear issue IDs | optional, always (see the 2026-08-07 plan-validity amendment below) | Visibility metadata only — when Oak's Linear tracks the work, the linkage projects it there; validity never depends on it |
 | `depends_on` | list of `{ plan, kind: blocking \| beneficial }` | optional | A `blocking` edge clears when its target archives |
-| `superseded_by` | node id | when `status: superseded` | No plan leaves the estate without naming its successor |
+| `superseded_by` | node id | when `status: superseded` | No `*.plan.md` node leaves the estate without naming its successor |
 | `last_updated` | ISO date | all | Housekeeping |
 
 All enums are **closed and additive**: new members are added
@@ -84,8 +91,8 @@ string.
 
 ## The status axis and the ratification stamp
 
-Every plan is **born `sketch`** and remains a sketch — however green
-its checks — until it carries a complete ratification stamp:
+Every `*.plan.md` node is **born `sketch`** and remains a sketch — however
+green its checks — until it carries a complete ratification stamp:
 `ratified_by` + `ratified_date` + `ratified_where`. Executed is not
 ratified; the stamp records that the owner has seen and blessed the
 plan's shape, and `ratified_where` makes the word traceable.
@@ -93,11 +100,11 @@ plan's shape, and `ratified_where` makes the word traceable.
 Transitions:
 
 - `sketch → ratified` — the stamp is complete.
-- `ratified → sketch` — a **scope change** returns the plan to sketch
-  until re-ratified; smaller amendments are made in place with dated
-  notes (the decisions-register discipline).
-- `ratified → superseded` — replaced; `superseded_by` names the
-  successor.
+- `ratified → sketch` — a **scope change** returns the node to sketch
+  until re-ratified; smaller amendments to a `*.plan.md` node are made in
+  place with dated notes (the decisions-register discipline).
+- `ratified → superseded` — the `*.plan.md` node is replaced;
+  `superseded_by` names the successor.
 - `→ archived` — terminal: a delivery plan completes (its acceptance
   criteria are proven and, where it has the section "What this change
   makes untrue", what it made untrue is corrected) and moves to the
@@ -115,8 +122,8 @@ need-proof is not required) and the one-line routing form for outcomes
 nobody experiences directly. The three authoring templates each carry
 the matching section. The requirement binds plans authored or
 materially amended from the ruling date onward; the pre-existing estate
-is not retroactively invalidated — each earlier plan gains the section
-at its next material amendment, never by bulk retrofit (the
+is not retroactively invalidated — each earlier `*.plan.md` node gains the
+section at its next material amendment, never by bulk retrofit (the
 dated-amendment discipline above).
 
 ### Strategic

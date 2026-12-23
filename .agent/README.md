@@ -47,11 +47,16 @@ testing and validation strategies, the collaboration and continuity
 directives, and the host's own. `rules/` atomises those directives into
 individual canonical rules. Platform adapters point back to `rules/`.
 
-### Plans: sketch → ratified → superseded / archived
+### Plans
 
-Plans are plan nodes under `plans/` — `strategic/`, `delivery/`, `runbooks/` —
-governed by [`plans/plan-node-schema.md`](plans/plan-node-schema.md). Every
-plan is born `status: sketch` and governs no work until it carries an owner
+The plans under `plans/tiers/` are governed by the shapes and rule queries in
+`ontologies/planning/`. `pnpm agent-tools:plans` checks them and prints what is
+ready. Work under one starts only when the line upwards from it reaches
+something that has `agreed` or, through a critical advisory, ends at a thing we
+run. The `*.plan.md` nodes under `plans/` — `strategic/`, `delivery/`,
+`runbooks/` — are governed by
+[`plans/plan-node-schema.md`](plans/plan-node-schema.md). Every such node is
+born `status: sketch` and governs no work until it carries an owner
 ratification stamp. The pre-schema plans are conserved as records, each with
 its disposition, where §This host says.
 

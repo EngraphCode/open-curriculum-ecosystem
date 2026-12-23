@@ -105,7 +105,7 @@ risk.
 
 ## Plan supersession discipline
 
-When a plan is narrowed, reframed, or superseded, the same change set
+When a `*.plan.md` node is narrowed, reframed, or superseded, the same change set
 that performs the supersession MUST also land a supersession mapping.
 The mapping records, for every dropped scope item:
 
