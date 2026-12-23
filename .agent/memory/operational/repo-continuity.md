@@ -140,8 +140,7 @@ Fold entries of the coordination branch are written here, dated; the newest stan
 **Work with a home and no seat.** None of it starts without the owner's word or a ratified plan. Each
 plan was written months ago: read it against the code first.
 
-- Agent tooling: [CLI ergonomics](../../plans-backlog-2026-07/agent-tooling/current/agent-tools-cli-ergonomics.plan.md),
-  [agent experience](../../plans-backlog-2026-07/agent-tooling/current/agent-experience-improvement.plan.md),
+- Agent tooling: [agent experience](../../plans-backlog-2026-07/agent-tooling/current/agent-experience-improvement.plan.md),
   [the spawn-flow tool](../../plans-backlog-2026-07/agent-tooling/current/agent-spawn-flow-tool.plan.md),
   [the team-tooling synthesis](../../plans-backlog-2026-07/agent-tooling/current/team-tooling-session-2026-06-28.plan.md),
   [the architecture standard](../../plans-backlog-2026-07/agent-tooling/future/agent-tools-architecture-standard.plan.md).
