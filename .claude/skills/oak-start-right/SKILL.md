@@ -107,7 +107,7 @@ compaction. Use the operations your platform provides: a bounded read at an
 offset, a content search, a file-pattern match, and a read-only explorer that
 returns a conclusion rather than the corpus. Make the plan visible before the
 first mutation. Edit files with the platform's native per-file editing
-operation, and run one plain command per shell call, never a compound heredoc.
+operation or one plain command per shell call, never a compound heredoc.
 
 ### 1. Durable directives
 
