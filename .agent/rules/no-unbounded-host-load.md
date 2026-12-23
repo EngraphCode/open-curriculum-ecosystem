@@ -120,8 +120,10 @@ again.**
    directories under `.agent/rules/`) fail a portability check, and a
    process burst fails a spawn. Read the age and the owner of a stray entry
    first ([`never-use-git-to-remove-work`](never-use-git-to-remove-work.md)):
-   move only what is your own, and leave any other where it is, report its
-   path, size and age, and run the gate in a clean worktree. Never delete one.
+   move only what is your own, to the session scratchpad; leave any other
+   where it is, and push your own commits from a clean worktree
+   ([`worktree-hygiene`](worktree-hygiene.md) §8). Report the path, size, age
+   and origin of either. Never delete one.
    Read the process family
    (`ps -o pid,ppid,comm`) before any kill; a kill by name can take a
    peer's gate. List by pid and command name, never the full command

@@ -27,9 +27,11 @@ on this machine — it is never a standing per-commit step.)
 
 If a whole-repo hook fails on a minor issue such as formatting, markdown style,
 lint autofix, or generated shared-state read-model drift, fix the issue
-immediately and retry the commit protocol. This includes minor breakage in
-peer-owned files: log the repair, but do not leave the repo uncommittable. If
-the hook failure is larger than a mechanical repair, abandon the queue entry,
+immediately and retry the commit protocol. This includes minor breakage in a
+peer's settled file: log the repair. A file that a live peer is still writing
+goes to that peer (`respect-active-agent-claims`). Either way, do not leave the
+repo uncommittable. If the hook failure is larger than a mechanical repair,
+abandon the queue entry,
 close the commit-window claim, and make the failing gate the highest-priority
 next item with a named plan or owner-visible escalation. Do not narrow hook
 scope, use `--no-verify` without fresh owner authorisation, or introduce

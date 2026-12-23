@@ -105,7 +105,10 @@ of serialising coordination-surface progress behind area claims.
 Whole-repo gate failures are different from ordinary overlap. If a
 peer's settled file breaks a minor hook such as formatting or markdown style,
 repair the minor issue immediately and log it; the repo must stay gateable. A
-file that a live peer is still writing goes to that peer.
+settled edit reads whole (the `coordination-fold` skill, precondition 2); when in
+doubt, ask the peer. A file that a live peer is still writing goes to that peer:
+tell them, and push your own commits from a clean worktree
+([`worktree-hygiene`](worktree-hygiene.md) §8).
 For larger failures, coordinate and promote the fix as the highest-priority
 next item. Do not answer whole-repo hook pressure by narrowing hook scope.
 
