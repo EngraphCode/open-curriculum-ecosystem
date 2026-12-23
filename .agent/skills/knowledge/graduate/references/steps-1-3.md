@@ -62,7 +62,7 @@ risk.
      longer in version control, so curating its durable knowledge into
      permanent homes is a **non-optional** consolidation step — version
      history is no longer a backstop. Extract durable substance to the
-     smallest appropriate home (field notes → `distilled.md` → ADR/PDR/pattern).
+     smallest appropriate home (field notes → `distilled.md` → ADR/PDR/skill/role template/check/code).
      Rotation of the raw events (absorption-gated: spent events deleted,
      the rest archived, per PDR-094) is the curator-pass mechanism in step 3a ([`step-3a.md`](step-3a.md)); the
      rotation is gated on the pass-level absorption watermark, the class

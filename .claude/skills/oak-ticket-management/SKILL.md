@@ -59,7 +59,7 @@ The split is by **lifetime and audience**, not by convenience:
 
 - **Repo** — anything whose value outlives the ticket: doctrine, rationale,
   mechanisms, worked instances, evidence a successor needs. Its homes are the
-  ordinary ones (ADR / PDR / rule / pattern / governance doc / thread record).
+  ordinary ones (ADR / PDR / rule / skill / governance doc / thread record).
 - **Ticket** — the work item: scope, sequencing, blocking posture, and pointers
   into the repo homes above.
 

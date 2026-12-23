@@ -27,7 +27,8 @@ precedent (enforced there by the root `.gitignore`, here by
 the comms tier was tracked, durable substance an agent forgot to curate still
 survived in git history. The untrack removes that net, so curating comms-log
 knowledge — PDR-066 failure-mode / behaviour-note events, decisions, what-worked
-instances — into permanent homes (field notes → `distilled.md` → ADR/PDR/pattern, the
+instances — into permanent homes (field notes → `distilled.md` →
+ADR/PDR/skill/role template/check/code, the
 PDR-014 / PDR-080 / PDR-081 pipeline) is a **mandatory, non-optional step** of
 session-handoff and graduate, not best-effort. The same obligation covers
 out-of-repo platform plans (`~/.claude/plans/`). It is knowledge curation only and

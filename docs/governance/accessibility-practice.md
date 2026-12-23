@@ -92,8 +92,7 @@ pattern.
 
 ### CI Requirements
 
-- Tests must avoid real network calls — GitHub Actions runners do not
-  have internet access for test execution
+- Tests must avoid real network calls
 - Use Playwright's headless mode with Chromium (default)
 - Cache Playwright browsers in CI for performance
 
