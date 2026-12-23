@@ -389,6 +389,13 @@ describe('matchesArgvPattern — an option on a later command is not the push’
   });
 });
 
+describe('matchesArgvPattern — git checkout', () => {
+  it('reads the end of the options where another command supplies the paths', () => {
+    expect(matchesArgvPattern('git checkout --', 'ls | xargs git checkout --')).toBe(true);
+    expect(matchesArgvPattern('git checkout --', 'ls | xargs git checkout HEAD')).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — git branch', () => {
   it('meets a spelling that is two options on the same canonical set', () => {
     const deleteForce = 'git branch -D';

@@ -108,7 +108,7 @@ function isOptionWord(word: ShellWord): boolean {
   return word.text.startsWith('-') && word.text !== '-';
 }
 
-/** The word that ends the options; recorded as present when an operand follows it. */
+/** The word that ends the options; recorded as present even at the end, where `xargs` adds the operands. */
 export const END_OF_OPTIONS = '--';
 
 /** What one invocation carries: its options by canonical name, and its operands as the command receives them. */
@@ -143,11 +143,8 @@ export function collectInvocationArguments(
       continue;
     }
     if (word.text === END_OF_OPTIONS) {
-      const rest = words.slice(index);
-      operands.push(...rest);
-      if (receivedWords(rest).length > 0) {
-        present.add(END_OF_OPTIONS);
-      }
+      operands.push(...words.slice(index));
+      present.add(END_OF_OPTIONS);
       break;
     }
     index = word.text.startsWith('--')

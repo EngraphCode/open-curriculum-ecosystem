@@ -83,7 +83,7 @@ function collectRequired(
 ): readonly string[] | null {
   const required = new Set<string>();
   for (const word of words) {
-    // `--` names an invocation that lists operands after the end of its options.
+    // `--` names an invocation that ends its options with that word.
     const names = word === END_OF_OPTIONS ? [END_OF_OPTIONS] : resolvePatternWord(word, options);
     if (names === null) {
       return null;
