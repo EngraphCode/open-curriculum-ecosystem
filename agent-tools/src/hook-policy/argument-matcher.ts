@@ -130,9 +130,11 @@ function invocationMatches(
       options,
     );
     const named = spec.operands ?? [];
+    // Only a pattern that any operand meets turns on how many the command receives.
+    const counts = named.includes('*');
     return (
       spec.required.every((name) => present.has(name)) &&
-      received >= named.length &&
+      (!counts || received >= named.length) &&
       named.every((wanted) => operands.some((given) => meetsOperand(wanted, given)))
     );
   });

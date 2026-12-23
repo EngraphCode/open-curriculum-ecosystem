@@ -149,6 +149,21 @@ describe('canonical policy: a refused command, wherever it runs', () => {
     expect(allowed).toStrictEqual([]);
   });
 
+  it.each(['git add <-> .', 'git add <1-3> .', 'git add . <->'])(
+    'reads the whole-tree operand beside a number range: %s',
+    async (command) => {
+      expect(findBlockedPattern(command, await loadBlockedPatterns())).not.toBeNull();
+    },
+  );
+
+  it.each([
+    String.raw`echo $$'\'' ; git pu'sh' --force ; echo 'x'`,
+    String.raw`echo $$'\'' ; git clean -"fd" ; echo 'x'`,
+    String.raw`echo "$(echo "$(echo $$'\'' ; git push --force ; echo 'x')")"`,
+  ])('reads a command after two dollars and a quote: %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).not.toBeNull();
+  });
+
   it('reads a written-out newline in text handed to a shell as the end of a command', async () => {
     const { allowed } = await verdicts(REFUSED, [(c) => String.raw`printf 'cd x\n${c}\n' | sh`]);
 

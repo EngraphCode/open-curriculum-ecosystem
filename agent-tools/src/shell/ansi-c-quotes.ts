@@ -93,9 +93,10 @@ export function decodeAnsiCQuoted(command: string, start: number): readonly [str
 /**
  * The run of dollars at `index` when a quote may follow it. One dollar opens
  * the ANSI-C span; two are the process id to bash, which reads a plain span
- * after them, and to zsh the second still opens the ANSI-C span. `ansiC` is
- * the index of the dollar that opens the span; `partsAt` is where the text the
- * two readings part on begins, `null` when they end the span at one place.
+ * after them; zsh ends that span where an ANSI-C one ends. `quote` is the
+ * index of the quote, and `ansiC` that of the dollar which belongs to it;
+ * `partsAt` is where the text after the plain span begins, `null` when the two
+ * readings end the span at one place.
  */
 export function readDollarQuote(
   command: string,

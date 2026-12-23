@@ -17,13 +17,15 @@ describe('segmentCommand — where a quoted span ends', () => {
     expect(texts(String.raw`echo $'\cA\'' ; ls`)).toStrictEqual([['echo', "\u0001'"], ['ls']]);
   });
 
-  it('reads an ANSI-C span after an odd run of dollars, and a plain one after two', () => {
+  it('reads an ANSI-C span after a run of dollars', () => {
     expect(texts(String.raw`echo $$$'a\tb' ; ls`)).toStrictEqual([['echo', '$$a\tb'], ['ls']]);
     expect(texts("echo $$'a' ; ls")).toStrictEqual([['echo', '$$a'], ['ls']]);
   });
 
-  it('carries the rest of the line as nested commands where shells part on the end of the span', () => {
-    const [echo] = segmentCommand(String.raw`echo $$'\'' ; ls 'x`);
+  it('reads the line by the ANSI-C span, and carries the rest of it as nested commands where shells part on the end of the span', () => {
+    const [echo, ...rest] = segmentCommand(String.raw`echo $$'\'' ; ls 'x`);
+
+    expect(rest.map((words) => words.map((word) => word.text))).toStrictEqual([['ls', 'x']]);
 
     expect(echo?.[1]?.nested.flatMap(texts)).toContainEqual(['ls', 'x']);
   });

@@ -186,14 +186,12 @@ function scanDollarQuote(command: string, index: number, state: ScanState): numb
   }
   state.word += command.slice(index, found.ansiC ?? found.quote);
   if (found.partsAt !== null && !state.restNested) {
-    // Shells part on where the span ends, so what follows is read both ways.
+    // Shells part on where the span ends: the line is read by the ANSI-C span,
+    // and what follows the plain one is carried as nested commands.
     state.nested.push(asGivenText(command.slice(found.partsAt)));
     state.restNested = true;
   }
-  if (found.ansiC === null) {
-    return readQuoted(command, found.quote, "'", state);
-  }
-  const [text, next] = decodeAnsiCQuoted(command, found.ansiC);
+  const [text, next] = decodeAnsiCQuoted(command, found.quote - 1);
   addLiteral(state, text);
   return next;
 }
