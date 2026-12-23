@@ -16,14 +16,23 @@ import { readRepositories, type PlanSet } from './read-roots.js';
 /** Where everything is that a run of the cases reads beside the ontology. */
 export const ALL_CASES_FOLDER = `${ONTOLOGY_FOLDER}/cases`;
 
+/** Each folder that may stand there, by its name. */
+export const CASE_FOLDERS = {
+  base: 'base',
+  lists: 'lists',
+  parts: 'parts',
+  prints: 'prints',
+  rules: 'rules',
+} as const;
+
 /** Where the cases of the rules are, from the repository's root. */
-export const CASES_FOLDER = `${ALL_CASES_FOLDER}/rules`;
+export const CASES_FOLDER = `${ALL_CASES_FOLDER}/${CASE_FOLDERS.rules}`;
 
 /** Where the cases of a print are, from the repository's root. */
-const PRINTS_FOLDER = `${ALL_CASES_FOLDER}/prints`;
+const PRINTS_FOLDER = `${ALL_CASES_FOLDER}/${CASE_FOLDERS.prints}`;
 
 /** Where the plans are that every case is laid over, from the repository's root. */
-export const BASE_FOLDER = `${ALL_CASES_FOLDER}/base`;
+export const BASE_FOLDER = `${ALL_CASES_FOLDER}/${CASE_FOLDERS.base}`;
 
 /** The themes of the base set, which a run of cases reads in place of the ontology's. */
 export const BASE_THEMES = `${BASE_FOLDER}/themes.ttl`;

@@ -59,7 +59,7 @@ not, 2 when the cases could not be run. With --query: 0 with the rows, 1 when a 
 refused, 2 when the query could not be run.
 
 Example:
-  ${COMMAND} --cases proof-kind --shapes ${ONTOLOGY_FOLDER}/shapes/shared.ttl`;
+  ${COMMAND} --cases proof-reader-missing --shapes ${ONTOLOGY_FOLDER}/shapes/shared.ttl`;
 
 /** A run of one query. */
 export interface QueryAsked {
@@ -98,6 +98,13 @@ function listOf(
   return given.length > 1
     ? err(`Invalid flags: --${flag} is given twice. Give it once, with commas in its list.`)
     : ok(given[0]?.split(','));
+}
+
+/** The value of a flag that takes one, or nothing when the flag was not given. */
+function onlyOne(flag: string, given: readonly string[] = []): Result<string | undefined, string> {
+  return given.length > 1
+    ? err(`Invalid flags: --${flag} is given twice. Give it once.`)
+    : ok(given[0]);
 }
 
 /** Take each list with commas apart. */
@@ -154,22 +161,30 @@ export function readCaseFlags(argv: readonly string[]): Result<Asked, string> {
     options: {
       cases: { type: 'string', multiple: true },
       shapes: { type: 'string', multiple: true },
-      query: { type: 'string' },
-      now: { type: 'string' },
+      query: { type: 'string', multiple: true },
+      now: { type: 'string', multiple: true },
       help: { type: 'boolean' },
     },
   });
   if (!flags.ok) {
     return err(flags.error.message);
   }
-  const { cases, shapes, query, now, help } = flags.value;
+  const { cases, shapes, help } = flags.value;
   if (help === true) {
     return ok({ kind: 'help' });
+  }
+  const query = onlyOne('query', flags.value.query);
+  if (!query.ok) {
+    return query;
+  }
+  const now = onlyOne('now', flags.value.now);
+  if (!now.ok) {
+    return now;
   }
   const lists = readLists({ cases, shapes });
   if (!lists.ok) {
     return lists;
   }
-  const given: Given = { ...lists.value, ...(now !== undefined && { now }) };
-  return query === undefined ? readCaseRunFlags(given) : readQueryFlags(query, given);
+  const given: Given = { ...lists.value, ...(now.value !== undefined && { now: now.value }) };
+  return query.value === undefined ? readCaseRunFlags(given) : readQueryFlags(query.value, given);
 }

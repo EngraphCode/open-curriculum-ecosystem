@@ -82,7 +82,7 @@ async function checkCase(
     return laid;
   }
   const checked = await checkPlans(laid.value.plans, laid.value.ontology, expectation.now);
-  return mapErr(checked, ({ name, message }) => new Error(`${name}: ${message}`));
+  return mapErr(checked, (cause) => new Error(`${cause.name}: ${cause.message}`, { cause }));
 }
 
 /** A row that a query could not fill is a fault in the rule, so no case can expect it. */

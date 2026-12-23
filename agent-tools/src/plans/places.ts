@@ -14,7 +14,15 @@ import {
 import type { PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 
 import type { PlanningGraph } from './build-graph.js';
-import { OWL_CLASS, PLAN, RDF_FIRST, RDF_REST, RDF_TYPE, REPOSITORY_BASE } from './vocabulary.js';
+import {
+  OWL_CLASS,
+  PLAN,
+  PLAN_REPOSITORY,
+  RDF_FIRST,
+  RDF_REST,
+  RDF_TYPE,
+  REPOSITORY_BASE,
+} from './vocabulary.js';
 
 /** What a rule can be broken by. A nameless part and a text have no address. */
 type Subject = NamedNode | BlankNode | Literal;
@@ -27,22 +35,36 @@ export interface Place {
    * and for what the ontology itself describes, such as a theme.
    */
   readonly place: string;
+  /** The id of a criterion or of another part with an address, such as `#c3`, in that file. */
+  readonly part?: string;
   /** The title of the plan, where the subject has no address and the plan holds it. */
   readonly title?: string;
-  /** The field that holds such a subject, by itself or in a list. */
+  /** The field that holds such a subject, by itself or in a list, as a plan writes it. */
   readonly heldBy?: string;
 }
 
-/** A place as a case names it: without the title, which may change while the place does not. */
+/** A place as a case names it: by its file, without the title and the part's id. */
 export function placeName({ place, heldBy }: Place): string {
   return heldBy === undefined ? place : `${place} [${heldBy}]`;
 }
 
-const fileOf = ({ repository, path }: PlanOrigin): string => `${repository}/${path}`;
+/** A file as every message and every case names it: `<repository>/<path>`. */
+export const fileOf = ({ repository, path }: PlanOrigin): string => `${repository}/${path}`;
 
 /** The part of an address after its last `#` or `/`. */
 export function lastPartOf(address: string): string {
   return address.slice(Math.max(address.lastIndexOf('#'), address.lastIndexOf('/')) + 1);
+}
+
+/** The word that a plan has for a property, or the property's own name where it has none. */
+export function wordFor(property: string, { words }: PlanningGraph): string {
+  return words.get(property) ?? lastPartOf(property);
+}
+
+/** The id of a part, where the address is that of a part and not of a whole plan. */
+function partOf(address: string): Pick<Place, 'part'> {
+  const at = address.lastIndexOf('#');
+  return at === -1 ? {} : { part: address.slice(at) };
 }
 
 function titleOf(file: string, { quads, origins }: PlanningGraph): string | undefined {
@@ -75,12 +97,15 @@ function holdersOf(subject: Subject, graph: PlanningGraph): readonly Place[] {
     const origin = graph.origins.get(holder.value);
     if (origin !== undefined) {
       const place = fileOf(origin);
-      const heldBy = lastPartOf(predicate.value);
+      const heldBy = wordFor(predicate.value, graph);
       const title = titleOf(place, graph);
-      found.set(
-        `${place} ${heldBy}`,
-        title === undefined ? { place, heldBy } : { place, heldBy, title },
-      );
+      const own = holder.termType === 'NamedNode' ? partOf(holder.value) : {};
+      found.set(`${place}${own.part ?? ''} ${heldBy}`, {
+        place,
+        ...own,
+        heldBy,
+        ...(title !== undefined && { title }),
+      });
     }
   }
   return [...found.values()];
@@ -101,18 +126,20 @@ const inNoPlan = (value: string): string => `in no plan (${value})`;
  * described by the ontology or by the data of a case, so the fault is there, and
  * not in the plans that carry it. A repository that a plan only names is a value.
  */
-function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): string | undefined {
+function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): Place | undefined {
   const origin = graph.origins.get(value);
   if (origin !== undefined) {
-    return fileOf(origin);
+    return { place: fileOf(origin), ...partOf(value) };
   }
-  if (hasType(value, `${PLAN}Repository`, graph)) {
-    return value.slice(REPOSITORY_BASE.length);
+  if (hasType(value, PLAN_REPOSITORY, graph)) {
+    return { place: value.slice(REPOSITORY_BASE.length) };
   }
   if (hasType(value, OWL_CLASS, graph)) {
-    return 'all plans';
+    return { place: 'all plans' };
   }
-  return graph.quads.some(({ subject }) => subject.value === value) ? inNoPlan(value) : undefined;
+  return graph.quads.some(({ subject }) => subject.value === value)
+    ? { place: inNoPlan(value) }
+    : undefined;
 }
 
 /**
@@ -124,7 +151,7 @@ function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): string | un
 export function placesOf(subject: Subject, graph: PlanningGraph): readonly Place[] {
   const place = subject.termType === 'NamedNode' ? placeOfAddress(subject, graph) : undefined;
   if (place !== undefined) {
-    return [{ place }];
+    return [place];
   }
   const holders = holdersOf(subject, graph);
   if (holders.length > 0) {

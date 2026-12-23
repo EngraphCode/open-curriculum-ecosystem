@@ -19,7 +19,7 @@ import type { PlanSet } from './read-roots.js';
 interface CaseSet {
   readonly base: PlanSet;
   readonly cases: readonly CaseFiles[];
-  /** What must be proved, and the files that say it. Nothing where no file does. */
+  /** What must be proved, and the files that say it. Nothing for a run of the cases asked for. */
   readonly held?: { readonly list: ProofList; readonly files: readonly string[] };
 }
 
@@ -34,15 +34,18 @@ async function withLists(
   }
   const parts = collect(files.value.parts.map((file) => expandParts(file, base)));
   if (!parts.ok) {
-    return err({ name: 'bad-parts', message: parts.error.message });
+    return err({ name: 'bad-parts', message: parts.error.message, cause: parts.error });
   }
   const list = readLists(files.value.lists);
   if (!list.ok) {
-    return err({ name: 'bad-list', message: list.error.message });
+    return err({ name: 'bad-list', message: list.error.message, cause: list.error });
   }
-  const all = { base, cases: [...cases, ...parts.value.flat()] };
   const names = files.value.lists.map(({ path }) => path);
-  return ok(names.length === 0 ? all : { ...all, held: { list: list.value, files: names } });
+  return ok({
+    base,
+    cases: [...cases, ...parts.value.flat()],
+    held: { list: list.value, files: names },
+  });
 }
 
 /**

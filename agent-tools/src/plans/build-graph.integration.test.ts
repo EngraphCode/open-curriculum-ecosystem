@@ -8,7 +8,7 @@ import { buildGraph, readOntology } from './build-graph.js';
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
 import { ontologyFiles, plansOf } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
-import { PLAN, RDF_TYPE, REPOSITORY_BASE } from './vocabulary.js';
+import { PLAN, PLAN_BASE, RDF_TYPE, REPOSITORY_BASE } from './vocabulary.js';
 
 const themesOf = (repository: string): string => `
 @prefix plan: <${PLAN}> .
@@ -66,6 +66,27 @@ describe('the graph', () => {
       expect(graph).not.toContain(themeListOf('alpha'));
     },
   );
+
+  it('says of each plan in which of two repositories it is held', async () => {
+    const [deliveryPlan, workPlan] = plansOf();
+    const plans = [
+      { repository: 'alpha', path: 'a.md', text: deliveryPlan?.text ?? '' },
+      { repository: 'beta', path: 'b.md', text: workPlan?.text ?? '' },
+    ];
+    const ontology = unwrap(readOntology(ontologyFiles));
+    const { quads } = unwrap(
+      await buildGraph({ repositories: ['alpha', 'beta'], plans }, ontology),
+    );
+
+    expect(
+      quads
+        .filter(({ predicate }) => predicate.value === `${PLAN}heldIn`)
+        .map(({ subject, object }) => [subject.value, object.value]),
+    ).toStrictEqual([
+      [`${PLAN_BASE}11111111-1111-4111-8111-111111111111`, `${REPOSITORY_BASE}alpha`],
+      [`${PLAN_BASE}22222222-2222-4222-8222-222222222222`, `${REPOSITORY_BASE}beta`],
+    ]);
+  });
 
   it('holds each repository that was read once, one with no plan among them', async () => {
     const repositories = (await graphWith()).filter((statement) =>

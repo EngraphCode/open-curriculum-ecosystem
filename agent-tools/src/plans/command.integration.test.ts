@@ -13,9 +13,15 @@ import {
   shapesFile,
   workPlanText,
 } from './test-helpers/samples.js';
-import { treeOf } from './test-helpers/tree.js';
+import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 const ONTOLOGY = '/repo/.agent/ontologies/planning';
+
+/** What a command leaves behind, with the paths in its errors as a test writes them. */
+const readable = (result: CommandResult): CommandResult => ({
+  ...result,
+  errors: result.errors.map(withSlashes),
+});
 
 /** The ontology's files where the commands look for them. */
 const ontology: Readonly<Record<string, string>> = Object.fromEntries(
@@ -27,10 +33,14 @@ const ontology: Readonly<Record<string, string>> = Object.fromEntries(
     ...ontologyFiles.ruleQueries.map(({ path, text }) => ({ path: `queries/rules/${path}`, text })),
   ].map(({ path, text }): [string, string] => [`${ONTOLOGY}/${path}`, text]),
 );
-/** The context and the terms alone, as before the first rule is written. */
-const ontologyWithNoRule = Object.fromEntries(
-  Object.entries(ontology).filter(([file]) => !/\/(?:shapes|queries)\//u.test(file)),
-);
+/** The folders of rules with no rule in them. */
+const ontologyWithNoRule = {
+  ...Object.fromEntries(
+    Object.entries(ontology).filter(([file]) => !/\/(?:shapes|queries)\//u.test(file)),
+  ),
+  [`${ONTOLOGY}/shapes/.DS_Store`]: '',
+  [`${ONTOLOGY}/queries/rules/.DS_Store`]: '',
+};
 const withoutThemes = (files: Readonly<Record<string, string>>): Readonly<Record<string, string>> =>
   Object.fromEntries(Object.entries(files).filter(([file]) => !file.endsWith('/themes.ttl')));
 const plans = {
@@ -42,7 +52,8 @@ async function runPlans(
   files: Readonly<Record<string, string>>,
   ...argv: readonly string[]
 ): Promise<CommandResult> {
-  return runPlansCommand({ argv, cwd: '/repo', fileSystem: treeOf(files), now: NOW });
+  const fileSystem = treeOf(files);
+  return readable(await runPlansCommand({ argv, cwd: '/repo', fileSystem, now: NOW }));
 }
 
 describe('the plans command', () => {
@@ -57,7 +68,7 @@ describe('the plans command', () => {
       exitCode: 1,
       output: [
         'Errors (1)',
-        '- alpha/work-plan.md (Write the terms) [hasProof]: proof-kind: the kind of a proof is test or reading [proofKind]',
+        '- alpha/work-plan.md#c1 (Write the terms) [proofs]: proof-kind: the kind of a proof is test or reading [kind]',
         '',
         'Tripwires (0)',
         'none',
@@ -127,9 +138,29 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     expect(output.slice(0, 3)).toStrictEqual([
       'Errors (2)',
-      '- alpha/work-plan.md (Write the terms) [edgeKind]: only-conflicts: every edge is a conflict',
+      '- alpha/work-plan.md (Write the terms) [kind]: only-conflicts: every edge is a conflict',
       '- in no plan (https://example.org/elsewhere): elsewhere: it is a text',
     ]);
+  });
+
+  it('tells one faulty criterion of a plan from another, by its id', async () => {
+    const shapes = shapesFile(
+      'criteria.ttl',
+      `ps:criterion-accepted a sh:PropertyShape ; sh:targetObjectsOf plan:hasCriterion ;
+        sh:path plan:accepted ; sh:minCount 1 ; sh:message "it is accepted" .`,
+    );
+    const second = '  - id: "#c2"\n    text: The terms are read\nedges:';
+    const files = {
+      ...ontology,
+      ...plans,
+      '/plans/work-plan.md': workPlanText().replace('edges:', second),
+      [`${ONTOLOGY}/shapes/${shapes.path}`]: shapes.text,
+    };
+
+    const { output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    expect(output.join('\n')).toContain('- alpha/work-plan.md#c1: criterion-accepted: ');
+    expect(output.join('\n')).toContain('- alpha/work-plan.md#c2: criterion-accepted: ');
   });
 
   it('names every file that cannot be read, in every root, at once', async () => {
@@ -241,11 +272,18 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
   });
 });
 
+it('the help of the plans command says what becomes of a theme in another repository', async () => {
+  const { output } = await runPlans({}, '--help');
+
+  expect(output.join('\n')).toMatch(/another repository leaves\s+`themes` out/u);
+});
+
 async function run(
   files: Readonly<Record<string, string>>,
   ...argv: readonly string[]
 ): Promise<CommandResult> {
-  return runCaseCommand({ argv, cwd: '/repo', fileSystem: treeOf({ ...ontology, ...files }) });
+  const fileSystem = treeOf({ ...ontology, ...files });
+  return readable(await runCaseCommand({ argv, cwd: '/repo', fileSystem }));
 }
 
 describe('the run of the cases', () => {
@@ -258,13 +296,14 @@ describe('the run of the cases', () => {
     [`${folder}/case.json`]: JSON.stringify({
       rows: [],
       now: NOW,
-      breaks: { [rule]: { severity: 'error', places: ['alpha/work-plan.md [hasProof]'] } },
+      breaks: { [rule]: { severity: 'error', places: ['alpha/work-plan.md [proofs]'] } },
     }),
     [`${folder}/alpha/work-plan.md`]: workPlanText({ proofKind: 'hope' }),
   });
 
   it('ends with 0 when every case is as it says', async () => {
-    const { exitCode, errors } = await run({ ...base, ...caseFiles('proof-kind') });
+    const files = { ...base, ...caseFiles('proof-kind') };
+    const { exitCode, errors } = await run(files, '--cases', 'a-bad-proof');
 
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
   });
@@ -293,13 +332,17 @@ describe('the run of the cases', () => {
   ])('runs the rules of a file of %s alone', async (_, file, text = '', exitCode) => {
     const files = { ...base, ...caseFiles('proof-kind'), [file]: text };
 
-    expect(await run(files, '--shapes', file)).toMatchObject({ exitCode });
+    const argv = ['--cases', 'a-bad-proof', '--shapes', file];
+
+    expect(await run(files, ...argv)).toMatchObject({ exitCode });
   });
 
   it('ends with 2 when there is no rule, and none was asked for', async () => {
     const fileSystem = treeOf({ ...ontologyWithNoRule, ...base, ...caseFiles('proof-kind') });
 
-    const { exitCode, errors } = await runCaseCommand({ argv: [], cwd: '/repo', fileSystem });
+    const argv = ['--cases', 'a-bad-proof'];
+
+    const { exitCode, errors } = await runCaseCommand({ argv, cwd: '/repo', fileSystem });
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^no-rule: /u);
@@ -325,6 +368,8 @@ describe('the run of the cases', () => {
 
     const { exitCode, errors } = await run(
       files,
+      '--cases',
+      'a-bad-proof',
       '--shapes',
       '/scratch/empty.ttl,/scratch/words.ttl',
     );
@@ -337,7 +382,9 @@ describe('the run of the cases', () => {
     const link = `${ONTOLOGY}/cases/rules/linked`;
     const fileSystem = treeOf({ ...ontology, ...base, ...caseFiles('proof-kind') }, [link]);
 
-    const { exitCode, errors } = await runCaseCommand({ argv: [], cwd: '/repo', fileSystem });
+    const { exitCode, errors } = readable(
+      await runCaseCommand({ argv: [], cwd: '/repo', fileSystem }),
+    );
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^link: .*cases\/rules\/linked/u);
@@ -360,12 +407,14 @@ describe('the run of the cases', () => {
   it('passes over the file that macOS leaves in a case', async () => {
     const files = { ...base, ...caseFiles('proof-kind'), [`${own}/.DS_Store`]: '' };
 
-    expect(await run(files)).toMatchObject({ exitCode: 0 });
+    expect(await run(files, '--cases', 'a-bad-proof')).toMatchObject({ exitCode: 0 });
   });
 
   it('runs no rule when it is asked for none', async () => {
     const { exitCode, errors } = await run(
       { ...base, ...caseFiles('proof-kind') },
+      '--cases',
+      'a-bad-proof',
       '--shapes',
       'none',
     );
@@ -375,13 +424,14 @@ describe('the run of the cases', () => {
   });
 
   it('ends with 1 when one is not, and names it', async () => {
-    const { exitCode, errors } = await run({ ...base, ...caseFiles('edge-kind') });
+    const files = { ...base, ...caseFiles('edge-kind') };
+    const { exitCode, errors } = await run(files, '--cases', 'a-bad-proof');
 
     expect(exitCode).toBe(1);
     expect(errors.slice(1)).toStrictEqual([
       '  a-bad-proof',
-      '    - expected and not found: edge-kind (error) at alpha/work-plan.md [hasProof]',
-      '    - found and not expected: proof-kind (error) at alpha/work-plan.md [hasProof]',
+      '    - expected and not found: edge-kind (error) at alpha/work-plan.md [proofs]',
+      '    - found and not expected: proof-kind (error) at alpha/work-plan.md [proofs]',
     ]);
   });
 
@@ -389,7 +439,12 @@ describe('the run of the cases', () => {
     ['there is no folder of cases', {}, 'missing-file: '],
     [
       'the folder holds no case',
-      { ...base, [`${ONTOLOGY}/cases/rules/.DS_Store`]: '' },
+      {
+        ...base,
+        [`${ONTOLOGY}/cases/rules/.DS_Store`]: '',
+        [`${ONTOLOGY}/cases/parts/.DS_Store`]: '',
+        [`${ONTOLOGY}/cases/lists/stage-1.json`]: '{ "rows": [], "rules": {} }',
+      },
       'no-case: ',
     ],
     ['there is no base set', caseFiles('proof-kind'), 'missing-file: '],

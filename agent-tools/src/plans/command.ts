@@ -42,6 +42,8 @@ README.md and a .DS_Store are passed over. Any other file in a root is refused, 
 symbolic link.
 The rules and the themes are read from ${ONTOLOGY_FOLDER} in the repository that the command is
 run in.
+Only the list of themes of that repository is known, so a plan of another repository leaves
+\`themes\` out.
 
 Options (none is required):
   --root <repository>=<folder>  A repository's name, and the folder that holds its plans, from the

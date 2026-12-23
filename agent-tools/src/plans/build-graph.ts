@@ -4,6 +4,8 @@
  * @packageDocumentation
  */
 
+import { posix } from 'node:path';
+
 import { namedNode, quad } from '@oaknational/graph-core/data-factory';
 import type { Quad } from '@oaknational/graph-core/term';
 import {
@@ -16,11 +18,12 @@ import type { RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { TextFile } from './file-system.js';
-import type { OntologyFiles } from './read-ontology.js';
+import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
 import {
   PLAN,
   PLAN_BASE,
+  PLAN_REPOSITORY,
   RDF_TYPE,
   RDFS_LABEL,
   RDFS_RANGE,
@@ -28,6 +31,7 @@ import {
   RULE_BASE,
   SHACL,
 } from './vocabulary.js';
+import { wordsOf } from './words.js';
 
 /** The ontology, read once for any number of runs. */
 export interface PlanningOntology {
@@ -52,6 +56,8 @@ export interface PlanningGraph {
   readonly quads: readonly Quad[];
   /** The file of every plan and of every part of one, by its value. */
   readonly origins: ReadonlyMap<string, PlanOrigin>;
+  /** The word that a plan has for a property, by the property's address. */
+  readonly words: ReadonlyMap<string, string>;
 }
 
 function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {
@@ -92,8 +98,7 @@ function headingsOf(terms: readonly Quad[]): readonly string[] {
 
 /** A rule that is a query has the name of its file. */
 function toRuleQuery({ path, text }: TextFile): RuleQuery {
-  const name = path.slice(path.lastIndexOf('/') + 1).replace(/\.rq$/u, '');
-  return { rule: `${RULE_BASE}${name}`, text };
+  return { rule: `${RULE_BASE}${posix.basename(path, QUERY_ENDING)}`, text };
 }
 
 /** Read the ontology from the text of its files. */
@@ -121,6 +126,21 @@ export function hasRules({ shapes, ruleQueries }: PlanningOntology): boolean {
   );
 }
 
+/** The name of a rule, from its address. */
+export function ruleName(address: string): string {
+  return address.startsWith(RULE_BASE) ? address.slice(RULE_BASE.length) : address;
+}
+
+/** Every rule by its name: each query, and each shape with an address and a message of its own. */
+export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly string[] {
+  const ofShapes = shapes.flatMap(({ subject, predicate }) =>
+    predicate.value === `${SHACL}message` && subject.termType === 'NamedNode'
+      ? [subject.value]
+      : [],
+  );
+  return [...new Set([...ruleQueries.map(({ rule }) => rule), ...ofShapes])].map(ruleName);
+}
+
 /**
  * Make one graph of the plans, the terms of the ontology, and a statement for
  * each repository read, so that one with no plan is in the graph too.
@@ -141,8 +161,8 @@ export async function buildGraph(
     quad(
       namedNode(`${REPOSITORY_BASE}${repository}`),
       namedNode(RDF_TYPE),
-      namedNode(`${PLAN}Repository`),
+      namedNode(PLAN_REPOSITORY),
     ),
   );
-  return ok({ quads: [...terms, ...roots, ...quads], origins });
+  return ok({ quads: [...terms, ...roots, ...quads], origins, words: wordsOf(context) });
 }

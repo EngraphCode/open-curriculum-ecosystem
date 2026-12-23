@@ -38,7 +38,7 @@ const CASES = join(DIST, 'validators', 'planning-ontology', 'validate-planning-o
 const ONTOLOGY = join('.agent', 'ontologies', 'planning');
 const THEMES_PAGE = join('.agent', 'plans', 'impact-areas.md');
 const WORK_PLAN = 'alpha/work-plan.md';
-const FAULT = `- ${WORK_PLAN} (Write the terms) [hasProof]: proof-kind: the kind of a proof is test or reading [proofKind]`;
+const FAULT = `- ${WORK_PLAN}#c1 (Write the terms) [proofs]: proof-kind: the kind of a proof is test or reading [kind]`;
 
 const root = mkdtempSync(join(tmpdir(), 'plans-cli-smoke-'));
 
@@ -49,7 +49,7 @@ function put(file: string, text: string): void {
 }
 
 function putCase(rule: string): void {
-  const breaks = { [rule]: { severity: 'error', places: [`${WORK_PLAN} [hasProof]`] } };
+  const breaks = { [rule]: { severity: 'error', places: [`${WORK_PLAN} [proofs]`] } };
   put('a-case/case.json', JSON.stringify({ rows: [], now: NOW, breaks }));
 }
 
@@ -112,7 +112,7 @@ function findFaults(): readonly string[] {
       'a wrong case',
       refused,
       1,
-      `found and not expected: proof-kind (error) at ${WORK_PLAN} [hasProof]`,
+      `found and not expected: proof-kind (error) at ${WORK_PLAN} [proofs]`,
     ),
     ...judge('a query', run(CASES, '--query', 'titles.rq'), 0, 'Rows (1)\n- ?title "The terms"'),
     ...judge('every case, of which there is none', run(CASES), 2, 'missing-file: '),

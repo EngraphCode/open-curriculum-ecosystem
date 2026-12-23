@@ -10,7 +10,7 @@ import { NOW, ontologyFiles, plansOf, shapesFile } from './test-helpers/samples.
 const ontology = unwrapOrThrow(readOntology(ontologyFiles));
 const EMPTY = { repositories: [], plans: [] };
 const WORK_PLAN = 'alpha/work/work-plan.md';
-const PROOF = `${WORK_PLAN} [hasProof]`;
+const PROOF = `${WORK_PLAN} [proofs]`;
 
 /** What is said of one case: nothing, when it is accepted. */
 async function mismatchesOf(
@@ -99,6 +99,28 @@ describe('a case that says something else', () => {
     expect(await mismatchesOf(passes, { proofKind: 'hope' })).toStrictEqual([
       `found and not expected: ${found}`,
     ]);
+  });
+
+  it('is refused with the word of the context for a field that holds a part or a text', async () => {
+    const shapes = shapesFile(
+      'texts.ttl',
+      `ps:no-text a sh:NodeShape ; sh:targetObjectsOf plan:text ; sh:nodeKind sh:IRI ;
+        sh:message "it is no text" .
+      ps:no-criterion a sh:NodeShape ; sh:targetObjectsOf plan:hasCriterion ;
+        sh:nodeKind sh:Literal ; sh:message "it is a text" .`,
+    );
+    const texts = unwrapOrThrow(readOntology({ ...ontologyFiles, shapes: [shapes] }));
+    const expectation = JSON.stringify(
+      breaks({
+        'no-text': at('error', `${WORK_PLAN} [text]`),
+        'no-criterion': at('error', WORK_PLAN),
+      }),
+    );
+    const cases = [{ name: 'a-case', repositories: ['alpha'], plans: plansOf(), expectation }];
+
+    expect(await runCases({ cases, base: EMPTY, ontology: texts })).toMatchObject({
+      value: [{ mismatches: [] }],
+    });
   });
 
   it('is refused when a rule asks for the time and the case gives none', async () => {

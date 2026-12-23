@@ -9,6 +9,7 @@ import path from 'node:path';
 import { err, ok, type Result } from '@oaknational/result';
 
 import {
+  LEFT_BY_MACOS,
   readOne,
   readTree,
   type PlanFileSystem,
@@ -36,13 +37,15 @@ export interface OntologyFiles extends RuleFiles {
 export const THEMES_PATH = `${ONTOLOGY_FOLDER}/themes.ttl`;
 
 const SHAPES_ENDING = '.ttl';
-const QUERY_ENDING = '.rq';
+
+/** How the name of a file that holds one query ends. */
+export const QUERY_ENDING = '.rq';
 
 const isShapes = (name: string): boolean => name.endsWith(SHAPES_ENDING);
 const isQuery = (name: string): boolean => name.endsWith(QUERY_ENDING);
 
 /**
- * Read the files of one folder of rules, which is not there before its first rule is written.
+ * Read the files of one folder of rules, which has to be there: without it, every plan would pass.
  *
  * Anything else in it is refused, since it may be a rule under another ending, but for what
  * macOS writes into a folder.
@@ -52,19 +55,18 @@ async function readRuleFolder(
   folder: string,
   ending: string,
 ): Promise<Result<readonly TextFile[], ReadError>> {
-  const files = await readTree(
+  return readTree(
     fileSystem,
     folder,
     (name) => name.endsWith(ending),
     (name) =>
-      name === '.DS_Store'
+      name === LEFT_BY_MACOS
         ? undefined
         : `is no rule: each file of rules in ${folder} ends in ${ending}. Rename it if it holds rules, or move it out of there.`,
   );
-  return !files.ok && files.error.name === 'missing-file' ? ok([]) : files;
 }
 
-/** Read every rule of the repository at `cwd`. There may be none. */
+/** Read every rule of the repository at `cwd`. */
 async function readAllRules(
   cwd: string,
   fileSystem: PlanFileSystem,

@@ -8,7 +8,8 @@ import { err, map, mapErr, ok, type Result } from '@oaknational/result';
 
 import { readOntology, type PlanningOntology } from './build-graph.js';
 import { ExpectationSchema, type Expectation } from './expectation.js';
-import type { CaseFiles } from './read-case.js';
+import { fileOf } from './places.js';
+import { EXPECTATION, EXTRA, type CaseFiles } from './read-case.js';
 import { readJson } from './read-json.js';
 import { judgeNames, type PlanSet } from './read-roots.js';
 
@@ -25,9 +26,6 @@ export interface LaidCase {
   /** The ontology, with the data of the case in its terms. */
   readonly ontology: PlanningOntology;
 }
-
-const fileOf = (plan: { readonly repository: string; readonly path: string }): string =>
-  `${plan.repository}/${plan.path}`;
 
 /** Lay a case over the base set. A name that leaves nothing out is a mistake in the case. */
 function layPlans(
@@ -54,7 +52,7 @@ function layPlans(
   });
 }
 
-/** Add the data of a case's `extra.ttl` to the terms, which the rules see beside the plans. */
+/** Add the data that a case holds in a file of its own to the terms, which the rules see beside the plans. */
 function withExtra(
   { name, extra }: CaseFiles,
   ontology: PlanningOntology,
@@ -64,7 +62,7 @@ function withExtra(
   }
   const read = readOntology({
     context: { path: 'context.jsonld', text: ontology.context },
-    terms: [{ path: `${name}/extra.ttl`, text: extra }],
+    terms: [{ path: `${name}/${EXTRA}`, text: extra }],
     shapes: [],
     ruleQueries: [],
   });
@@ -76,7 +74,7 @@ function withExtra(
 
 /** Read what a case says of itself. */
 export function readExpectation({ name, expectation }: CaseFiles): Result<Expectation, Error> {
-  return readJson(`${name}/case.json`, expectation, ExpectationSchema);
+  return readJson(`${name}/${EXPECTATION}`, expectation, ExpectationSchema);
 }
 
 /** Lay a case over the base set, and its data over the ontology. */

@@ -13,6 +13,7 @@ import { removeField, setField } from './change-field.js';
 import { removeSection } from './change-section.js';
 import { BreaksSchema } from './expectation.js';
 import type { TextFile } from './file-system.js';
+import { fileOf } from './places.js';
 import type { CaseFiles } from './read-case.js';
 import { readJson } from './read-json.js';
 import type { PlanSet } from './read-roots.js';
@@ -85,7 +86,7 @@ export function expandParts(file: TextFile, base: PlanSet): Result<readonly Case
   if (!entries.ok) {
     return entries;
   }
-  const plans = new Map(base.plans.map((plan) => [`${plan.repository}/${plan.path}`, plan]));
+  const plans = new Map(base.plans.map((plan) => [fileOf(plan), plan]));
   const made = entries.value.map((entry, index) => {
     const label = `${file.path} [${String(index)}]`;
     const plan = plans.get(entry.file);

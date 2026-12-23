@@ -8,7 +8,7 @@
 import { err, type Result } from '@oaknational/result';
 
 import { readCaseSet } from './all-cases.js';
-import { hasRules, readOntology, type PlanningOntology } from './build-graph.js';
+import { hasRules, readOntology, ruleNames, type PlanningOntology } from './build-graph.js';
 import { NAME, readCaseFlags, USAGE } from './case-flags.js';
 import {
   couldNotRun,
@@ -79,7 +79,8 @@ async function run(
   if (!results.ok) {
     return couldNotRun(results.error);
   }
-  const missed = held === undefined ? [] : judgeList(held.list, results.value);
+  const missed =
+    held === undefined ? [] : judgeList(held.list, results.value, ruleNames(ontology.value));
   return report(results.value, missed, held?.files ?? []);
 }
 

@@ -4,22 +4,23 @@ import { describe, expect, it } from 'vitest';
 
 import { runCaseCommand } from './case-command.js';
 import type { CommandResult } from './command-result.js';
+import { provedUnder } from './test-helpers/proved.js';
 import {
   deliveryPlanText,
   ontologyFiles,
   shapesFile,
   workPlanText,
 } from './test-helpers/samples.js';
-import { treeOf } from './test-helpers/tree.js';
+import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 type Tree = Readonly<Record<string, string>>;
 
 const ONTOLOGY = '/repo/.agent/ontologies/planning';
 const CASES = `${ONTOLOGY}/cases`;
-const PROOF = 'alpha/work-plan.md [hasProof]';
+const PROOF = 'alpha/work-plan.md [proofs]';
 const badProof = { 'proof-kind': { severity: 'error', places: [PROOF] } };
 
-/** Two rules that ask for no time, the base set, and one case that breaks a rule. */
+/** Two rules that ask for no time, with what proves them, the base set, and one case that breaks a rule. */
 const files: Tree = {
   [`${ONTOLOGY}/context.jsonld`]: ontologyFiles.context.text,
   [`${ONTOLOGY}/planning.ttl`]: ontologyFiles.terms.map(({ text }) => text).join('\n'),
@@ -27,6 +28,8 @@ const files: Tree = {
   ...Object.fromEntries(
     ontologyFiles.shapes.map(({ path, text }) => [`${ONTOLOGY}/shapes/${path}`, text]),
   ),
+  [`${ONTOLOGY}/queries/rules/.DS_Store`]: '',
+  ...provedUnder(CASES),
   [`${CASES}/base/themes.ttl`]: '',
   [`${CASES}/base/alpha/delivery-plan.md`]: deliveryPlanText,
   [`${CASES}/base/alpha/work-plan.md`]: workPlanText(),
@@ -34,8 +37,12 @@ const files: Tree = {
   [`${CASES}/rules/one/alpha/work-plan.md`]: workPlanText({ proofKind: 'hope' }),
 };
 
+async function runOver(tree: Tree, ...argv: readonly string[]): Promise<CommandResult> {
+  return runCaseCommand({ argv, cwd: '/repo', fileSystem: treeOf(tree) });
+}
+
 async function run(more: Tree, ...argv: readonly string[]): Promise<CommandResult> {
-  return runCaseCommand({ argv, cwd: '/repo', fileSystem: treeOf({ ...files, ...more }) });
+  return runOver({ ...files, ...more }, ...argv);
 }
 
 const partsFile = (...entries: readonly object[]): Tree => ({
@@ -74,8 +81,10 @@ describe('the run of every case', () => {
     const mark = '<https://example.org/t> <https://example.org/oce/planning#mark> "x" .';
     const rule = { [`${ONTOLOGY}/shapes/marks.ttl`]: shapes.text };
 
-    expect(await run({ ...rule, [`${ONTOLOGY}/themes.ttl`]: mark })).toMatchObject({ exitCode: 0 });
-    const { errors } = await run({ ...rule, [`${CASES}/base/themes.ttl`]: mark });
+    const inOntology = { ...rule, [`${ONTOLOGY}/themes.ttl`]: mark };
+    expect(await run(inOntology, '--cases', 'one')).toMatchObject({ exitCode: 0 });
+    const inBase = { ...rule, [`${CASES}/base/themes.ttl`]: mark };
+    const { errors } = await run(inBase, '--cases', 'one');
     expect(errors.join('\n')).toContain('no-mark (error) at in no plan (https://example.org/t)');
   });
 });
@@ -86,27 +95,50 @@ const list = (rows: readonly number[], rules: object): Tree => ({
 
 describe('the lists', () => {
   it('hold a run of every case, and say which they were', async () => {
-    const { exitCode, output } = await run(list([7], { 'proof-kind': 'error' }));
+    const { exitCode, output } = await run({});
 
     expect(exitCode).toBe(0);
     expect(output.join('\n')).toContain('Held to lists/stage-1.json.');
   });
 
-  it('say so when there is none', async () => {
-    expect((await run({})).output.join('\n')).toContain('Held to no list.');
+  it('hold no run of the cases that are asked for, which says so', async () => {
+    const { exitCode, output } = await run(list([8], {}), '--cases', 'one');
+
+    expect(exitCode).toBe(0);
+    expect(output.join('\n')).toContain('Held to no list.');
   });
 
   it('fail a run that leaves something out, though each case is as expected', async () => {
-    const { exitCode, errors } = await run(list([7, 8], { 'edge-kind': 'error' }));
+    const { exitCode, errors } = await run(list([8], { 'proof-kind': 'error', gone: 'error' }));
 
     expect(exitCode).toBe(1);
-    expect(errors.join('\n')).toContain('row 8 has no case');
-    expect(errors.join('\n')).toContain('no case breaks the rule edge-kind');
-    expect(errors.join('\n')).toContain('the rule proof-kind is on no list');
+    const said = errors.join('\n');
+    expect(said).toContain('row 8 has no case');
+    expect(said).toContain('no case breaks the rule gone');
+    expect(said).toContain('the rule edge-kind is on no list');
+    expect(said).toContain('the row 7 is on no list, and the case "one" cites it');
   });
 
-  it('do not hold a run of the cases that are asked for', async () => {
-    expect(await run(list([8], {}), '--cases', 'one')).toMatchObject({ exitCode: 0 });
+  it('fail a run where the ontology has a rule that no case breaks and no list asks for', async () => {
+    const shape = shapesFile(
+      'forgotten.ttl',
+      `ps:gathers-parts a sh:NodeShape ; sh:targetNode plan:nothing ;
+        sh:property ps:forgotten-shape .
+      ps:forgotten-shape a sh:PropertyShape ; sh:path plan:title ; sh:maxCount 1 ;
+        sh:message "nobody proves this" .`,
+    );
+    const query = `SELECT ?subject ?severity ?message
+      { ?subject <https://example.org/a> ?severity, ?message }`;
+    const { exitCode, errors } = await run({
+      [`${ONTOLOGY}/shapes/${shape.path}`]: shape.text,
+      [`${ONTOLOGY}/queries/rules/forgotten-query.rq`]: query,
+    });
+
+    expect(exitCode).toBe(1);
+    const said = errors.join('\n');
+    expect(said).toContain('the rule forgotten-query is on no list, and no case breaks it');
+    expect(said).toContain('the rule forgotten-shape is on no list, and no case breaks it');
+    expect(said).not.toContain('gathers-parts');
   });
 
   it('cannot be used when one is not in its form', async () => {
@@ -124,7 +156,7 @@ describe('the expected prints', () => {
     [`${folder}/alpha/work-plan.md`]: workPlanText({ proofKind: 'hope' }),
     [`${folder}/errors.txt`]: errors,
   });
-  const right = 'Errors (1)\n- alpha/work-plan.md (Write the terms) [hasProof]: proof-kind\n';
+  const right = 'Errors (1)\n- alpha/work-plan.md#c1 (Write the terms) [proofs]: proof-kind\n';
 
   it('are compared with what is printed', async () => {
     expect(await run(printCase(right))).toMatchObject({ exitCode: 0 });
@@ -149,6 +181,35 @@ describe('the expected prints', () => {
 
     expect(exitCode).toBe(2);
     expect(errors.join('\n')).toMatch(/^stray-file: The case "one": errors\.txt /u);
+  });
+});
+
+const without = (gone: string): Tree =>
+  Object.fromEntries(Object.entries(files).filter(([file]) => !file.includes(gone)));
+
+describe('what has to be there', () => {
+  it.each(['/shapes/', '/queries/rules/', '/cases/parts/', '/cases/lists/'])(
+    'is named when it is gone: %s',
+    async (folder) => {
+      const { exitCode, errors } = await runOver(without(folder));
+
+      expect(exitCode).toBe(2);
+      expect(errors.map(withSlashes).join('\n')).toBe(
+        `missing-file: ${ONTOLOGY}${folder.slice(0, -1)} is not there.`,
+      );
+    },
+  );
+
+  it('is the first list, though the second is there', async () => {
+    const { exitCode, errors } = await runOver({
+      ...without('stage-1.json'),
+      [`${CASES}/lists/stage-2.json`]: JSON.stringify({ rows: [], rules: {} }),
+    });
+
+    expect(exitCode).toBe(2);
+    expect(errors.map(withSlashes).join('\n')).toBe(
+      `missing-file: ${CASES}/lists/stage-1.json is not there.`,
+    );
   });
 });
 

@@ -9,6 +9,7 @@ import path from 'node:path';
 import { collect, err, map, mapErr, ok, type Result } from '@oaknational/result';
 
 import {
+  LEFT_BY_MACOS,
   readFolder,
   readOne,
   type FolderEntry,
@@ -20,13 +21,10 @@ import { PRINT_FILES } from './prints.js';
 import { readRepositories, type PlanSet } from './read-roots.js';
 
 /** The file that says what a case breaks. */
-const EXPECTATION = 'case.json';
+export const EXPECTATION = 'case.json';
 
 /** Data that the rules see beside the plans, in Turtle, for a fault that no plan can hold. */
-const EXTRA = 'extra.ttl';
-
-/** What macOS writes into a folder that somebody opens. Nothing else is passed over in silence. */
-export const LEFT_BY_MACOS = '.DS_Store';
+export const EXTRA = 'extra.ttl';
 
 /** One case: its own plans, the text of its `case.json`, and what else it holds. */
 export interface CaseFiles extends PlanSet {
