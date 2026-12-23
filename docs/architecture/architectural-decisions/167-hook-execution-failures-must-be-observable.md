@@ -280,15 +280,17 @@ This ADR is honest about what it does and does not cover:
      `[<ISO timestamp>] pre-compact-observe fail-open` block, with
      `step:` and `code:` lines naming the failed step and its error or
      refusal code, when its own owner-only append of an observation
-     fails. It exits 0 and answers `continue: true`, naming the failure
-     in its `systemMessage`, because exit 2 would block the compaction.
-     The block goes through the same owner-only append, which holds
-     this log at 0o600. A thrown Error after its modules load writes
-     no hook-errors block, so its reason reaches only the transcript,
-     through the fail-open `systemMessage`. Throws are narrowed through
+     fails, or an Error is thrown after its modules load (`step: thrown`).
+     It exits 0, because exit 2 would block the compaction, and prints
+     nothing on stdout, because Claude Code takes a `PreCompact` hook's
+     stdout as instructions for the compaction summary. The block goes
+     through the same owner-only append, which holds this log at 0o600.
+     A failure this log cannot take (no absolute `CLAUDE_PROJECT_DIR`, a
+     platform with no uid, or a failed append to this log) goes to stderr
+     in one line. Throws are narrowed through
      `failureAsError` (owner ruling, 2026-07-20). A non-Error narrowed
      at an inner boundary (the stdin read, the append's file-system
-     edge) reaches the entry as a TypeError and is answered fail-open.
+     edge) reaches the entry as a TypeError and is logged.
      One that reaches the entry's catch un-narrowed crashes the hook
      with exit 1, which the wrapper logs. No path exits 2.
 

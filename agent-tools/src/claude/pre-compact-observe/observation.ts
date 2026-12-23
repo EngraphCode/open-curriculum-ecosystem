@@ -6,8 +6,7 @@
  * The functional core of the observer. The entry only takes raw
  * measurements; everything derived from them is derived here: the payload
  * reading, the environment snapshot, the sibling selection and the marker. So
- * the reading can never disagree with the stdin it read, and the answer and
- * the log line share the record's one marker. The raw payload is kept
+ * the reading can never disagree with the stdin it read. The raw payload is kept
  * verbatim beside the reading, so a reading built on a wrong assumption can
  * still be checked against what the harness actually sent.
  *
@@ -54,7 +53,7 @@ export interface PreCompactRawMeasurements {
 export interface PreCompactObservation {
   /** When the hook ran, as an ISO 8601 timestamp. */
   readonly time: string;
-  /** The marker pairing this record with the answer the harness receives. */
+  /** The marker naming this record, unique in the log. */
   readonly marker: string;
   /**
    * The event the observer is registered for. This is the registration's
@@ -89,8 +88,7 @@ export interface PreCompactObservation {
  * Build the record for one compaction from the raw measurements.
  *
  * @param measurements - Everything the entry measured, unprocessed.
- * @returns The record to append to the observation log; its `marker` is the
- *   one the probe answer must carry.
+ * @returns The record to append to the observation log.
  */
 export function buildPreCompactObservation(
   measurements: PreCompactRawMeasurements,

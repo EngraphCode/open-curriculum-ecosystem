@@ -35,8 +35,8 @@ import {
  * (`registered-hook-command-fixture.ts` builds the project and the run;
  * `pre-compact-observe-fixture.ts` holds the payload and the assertions).
  *
- * It asserts only what a real descriptor decides: the exit code, the one
- * stdout line, the one log line, its mode and shared marker, and what only
+ * It asserts only what a real descriptor decides: the exit code, the
+ * empty stdout, the one log line and its mode, and what only
  * plain Node measures through the Node bindings (`statSync`, `readdirSync`,
  * `lstatSync` and a `readSync` loop, each with its catch). Vitest and tsx both
  * map a `.js` specifier onto its `.ts` file, so plain Node is the only check
