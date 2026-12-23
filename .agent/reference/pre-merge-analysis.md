@@ -43,11 +43,8 @@ need different levels of rigour.
 
 ### 2a. Dry-run merge for text conflicts
 
-```bash
-git merge --no-commit --no-ff origin/main 2>&1
-git diff --name-only --diff-filter=U      # list conflicting files
-git merge --abort                          # clean up
-```
+Follow [2a of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2a-text-conflicts-dry-run-merge),
+its check for a merge already open included.
 
 Capture the full output — it shows both content conflicts and
 modify/delete conflicts.
@@ -265,7 +262,7 @@ Work in dependency order:
    verdict on the merge is still the push hook's `pnpm check`
 6. Invoke specialist reviewers on the merge result
 7. Commit the merge, then verify its two parents, as steps 7 and 8 of
-   [the workflow's Phase 7](../skills/change-custody/complex-merge/shared/complex-merge.md#phase-7-verify-and-review)
+   [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-7-verify-and-review)
    say
 
 ## Checklist
