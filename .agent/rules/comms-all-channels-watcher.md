@@ -269,12 +269,10 @@ the restart's gap window. Use this command, never `ls -t | head`:
 pnpm agent-tools:collaboration-state -- comms list --comms-dir <primary-checkout>/.agent/state/collaboration/comms --since <iso-time-before-the-window> --tail <n>
 ```
 
-`--since` takes a time before session open or, after a restart, before the
-old watcher's last delivery. That is `last_emit_at` in
-`<seen-file>.heartbeat.json`: read it before you arm the new watcher, which
-overwrites the file. If it is null, use a time before session open. Give `--comms-dir` as an absolute path, because a
-relative one resolves inside the worktree the command runs from. The default
-tail is 20: raise `--tail` until the two numbers in the header
+`--since` takes a time before the last message that reached this session or,
+if none did, before session open. Give `--comms-dir` as an absolute path,
+because a relative one resolves inside the worktree the command runs from. The
+default tail is 20: raise `--tail` until the two numbers in the header
 (`newest <x> of <y> event(s)`) are equal, or the oldest events of the window
 are left out. The list gives one line an event, your own included;
 `comms show --comms-dir <the same> --event-id <id>` gives a message's body.

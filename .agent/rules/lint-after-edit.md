@@ -21,8 +21,10 @@ pull request's checks do. Three pushes in one hour were refused, one validator e
 Avoid these as you write:
 
 - **In any live Markdown:** a link to a file that is missing or not tracked.
-- **In a rule, a directive, a decision record or `docs/governance/`:** a link to a plan, a thread
-  record or a file of active memory, a pattern file included.
+- **In a rule, a directive, an architectural decision record, `docs/governance/` or
+  `docs/design/`:** a link to a plan, a thread record or a file of active memory, a pattern file
+  included.
+- **In the Practice Core:** a link to anything outside the Core.
 - **In a rule, a skill, a directive or an entry page such as `AGENTS.md`:** a `.agent/` or `docs/`
   path in code format that does not exist.
 - **In memory, research, directives or `docs/`:** a command that runs a script from the root
