@@ -3,7 +3,11 @@
 Small operational facts with real bite, each observed live in this
 repository. Host-local reference (PDR-007 home class). Add entries with
 a date and the observed mechanism; remove entries when the underlying
-tool retires them.
+tool retires them. What to do when you write or run a command is in four short
+guides: [writing the command](running-commands-writing-the-command.md),
+[zsh](running-commands-zsh.md),
+[macOS and single tools](running-commands-macos-and-single-tools.md) and
+[reading the outcome](running-commands-reading-the-outcome.md).
 
 ## zsh
 
@@ -17,9 +21,10 @@ tool retires them.
   `=` (the `=cmd` form). Quote the separator or emit it with `printf`.
   Recurred 2026-10-13 (an `echo ==label` separator in a chained inspection, the
   rest of the chain lost): label with a leading `--` and a space.
-- **`GID` is a READONLY integer parameter in zsh** (2026-07-20).
-  Assigning a uuid to it fails as "bad math expression"; never use it
-  as a variable name (same family: `UID`, `EUID`, `EGID`).
+- **`GID` is a special integer parameter in zsh** (2026-07-20). It holds the
+  process's own group, so assigning a uuid to it fails as "bad math expression"
+  or "failed to change group ID"; never use it as a variable name (same family:
+  `UID`, `EUID`, `EGID`).
 - **Brackets in a path are a glob** (2026-03-09): an unquoted
   `app/items/[id]/page.tsx` is expanded as a character class and the
   read fails or hits another file. Quote every route path that carries

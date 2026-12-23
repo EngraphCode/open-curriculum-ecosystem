@@ -4,6 +4,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before calling a pull
 
 ## Phase 7 — Merge-ready is a declaration with a gate
 
+Before you run or arm a merge, read [Running a merge](running-a-merge.md).
+
 **The sign-off class comes first.** Everything below is the ordinary merge
 path, and it is sufficient for class A and class B changes only
 ([`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md)).
