@@ -58,23 +58,65 @@ function decodeUnicodeOrControlEscape(
   return [`\\${next}`, index + 2];
 }
 
+/** The index of the quote that closes an ANSI-C span whose text starts at `start`: the first no backslash escapes; the line's end when there is none. */
+function findAnsiCClose(command: string, start: number): number {
+  let index = start;
+  while (index < command.length && command[index] !== "'") {
+    index += command[index] === '\\' ? 2 : 1;
+  }
+  return Math.min(index, command.length);
+}
+
 /**
  * Decode an ANSI-C quoted span `$'…'` opened at `start` (the `$`) as bash
  * does; returns the decoded text and the index just past the closing quote
  * (the line's end when unterminated).
  */
 export function decodeAnsiCQuoted(command: string, start: number): readonly [string, number] {
+  const close = findAnsiCClose(command, start + 2);
+  const span = command.slice(start + 2, close);
   let text = '';
-  let index = start + 2;
-  while (index < command.length && command[index] !== "'") {
-    if (command[index] === '\\') {
-      const [decoded, next] = decodeAnsiCEscape(command, index);
+  let index = 0;
+  while (index < span.length) {
+    if (span[index] === '\\') {
+      const [decoded, next] = decodeAnsiCEscape(span, index);
       text += decoded;
       index = next;
     } else {
-      text += command[index] ?? '';
+      text += span[index] ?? '';
       index += 1;
     }
   }
-  return [text, index + 1];
+  return [text, close + 1];
+}
+
+/**
+ * The run of dollars at `index` when a quote may follow it. One dollar opens
+ * the ANSI-C span; two are the process id to bash, which reads a plain span
+ * after them; zsh ends that span where an ANSI-C one ends. `quote` is the
+ * index of the quote, and `ansiC` that of the dollar which belongs to it;
+ * `partsAt` is where the text after the plain span begins, `null` when the two
+ * readings end the span at one place.
+ */
+export function readDollarQuote(
+  command: string,
+  index: number,
+): {
+  readonly ansiC: number | null;
+  readonly quote: number;
+  readonly partsAt: number | null;
+} | null {
+  let quote = index;
+  while (command[quote] === '$') {
+    quote += 1;
+  }
+  if (command[quote] !== "'") {
+    return null;
+  }
+  if ((quote - index) % 2 === 1) {
+    return { ansiC: quote - 1, quote, partsAt: null };
+  }
+  const plainClose = command.indexOf("'", quote + 1);
+  const parts = plainClose !== -1 && plainClose !== findAnsiCClose(command, quote + 1);
+  return { ansiC: null, quote, partsAt: parts ? plainClose + 1 : null };
 }
