@@ -1,8 +1,20 @@
-/** A file tree in memory, in the place of the computer's own. */
+/**
+ * A file tree in memory, in the place of the computer's own.
+ *
+ * The code joins paths as the computer does that runs it, so on Windows it asks
+ * for `C:\repo\a.md` where a test says `/repo/a.md`. A test writes every path with
+ * `/`: the tree takes either spelling, and {@link withSlashes} gives a message back
+ * in the one that the test can name.
+ */
 
 import { typeSafeKeys } from '@oaknational/type-helpers';
 
 import type { FolderEntry, PlanFileSystem } from '../file-system.js';
+
+/** Paths as a test writes them, in a path or in a message: with `/`, and with no drive. */
+export function withSlashes(text: string): string {
+  return text.replaceAll(/\b[A-Za-z]:(?=\\)/gu, '').replaceAll('\\', '/');
+}
 
 function notThere(place: string): Error {
   return Object.assign(new Error(`no such file or directory, open '${place}'`), { code: 'ENOENT' });
@@ -15,7 +27,8 @@ export function treeOf(
 ): PlanFileSystem {
   const paths = [...typeSafeKeys(files), ...links];
   return {
-    readdir: async (folder) => {
+    readdir: async (asked) => {
+      const folder = withSlashes(asked);
       const inside = paths
         .filter((file) => file.startsWith(`${folder}/`))
         .map((file) => file.slice(folder.length + 1).split('/'));
@@ -30,8 +43,8 @@ export function treeOf(
           },
         ]),
       );
-      return entries.size === 0 ? Promise.reject(notThere(folder)) : [...entries.values()];
+      return entries.size === 0 ? Promise.reject(notThere(asked)) : [...entries.values()];
     },
-    readFile: async (file) => files[file] ?? Promise.reject(notThere(file)),
+    readFile: async (asked) => files[withSlashes(asked)] ?? Promise.reject(notThere(asked)),
   };
 }

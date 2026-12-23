@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { PlanFileSystem } from './file-system.js';
 import { readRoots } from './read-roots.js';
-import { treeOf } from './test-helpers/tree.js';
+import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 /** A file system in which the folder that is asked for is a file. */
 const fileAsFolder: PlanFileSystem = {
@@ -45,6 +45,15 @@ describe('readRoots', () => {
     });
   });
 
+  it('reads a root that is given as Windows spells it', async () => {
+    const roots = [{ repository: 'alpha', folder: String.raw`C:\one` }];
+
+    expect(await readRoots(roots, treeOf({ '/one/work/b.md': 'B' }))).toMatchObject({
+      ok: true,
+      value: { plans: [{ repository: 'alpha', path: 'work/b.md', text: 'B' }] },
+    });
+  });
+
   it.each(['/one/linked.md', '/one/work/linked', '/one/README.md'])(
     'refuses the link %s by its path, and does not pass over it',
     async (link) => {
@@ -53,7 +62,7 @@ describe('readRoots', () => {
       const result = await readRoots([{ repository: 'alpha', folder: '/one' }], tree);
 
       expect(result).toMatchObject({ ok: false, error: { name: 'link' } });
-      expect(!result.ok && result.error.message).toContain(link);
+      expect(!result.ok && withSlashes(result.error.message)).toContain(link);
     },
   );
 
@@ -65,7 +74,7 @@ describe('readRoots', () => {
       const result = await readRoots([{ repository: 'alpha', folder: '/one' }], tree);
 
       expect(result).toMatchObject({ ok: false, error: { name: 'stray-file' } });
-      expect(!result.ok && result.error.message).toContain(`${stray} is no plan`);
+      expect(!result.ok && withSlashes(result.error.message)).toContain(`${stray} is no plan`);
     },
   );
 
@@ -78,7 +87,7 @@ describe('readRoots', () => {
     const result = await readRoots([{ repository: 'alpha', folder: '/one' }], withPipe);
 
     expect(result).toMatchObject({ ok: false, error: { name: 'stray-file' } });
-    expect(!result.ok && result.error.message).toContain('/one/a.md');
+    expect(!result.ok && withSlashes(result.error.message)).toContain('/one/a.md');
   });
 
   it('names a root whose folder is not there, and says what to give', async () => {
@@ -120,7 +129,7 @@ describe('readRoots', () => {
     const result = await readRoots([{ repository: 'alpha', folder: '/one' }], denied);
 
     expect(result).toMatchObject({ ok: false, error: { name: 'unreadable' } });
-    expect(!result.ok && result.error.message).toContain('/one/a.md');
+    expect(!result.ok && withSlashes(result.error.message)).toContain('/one/a.md');
   });
 
   it.each([
