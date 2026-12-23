@@ -108,24 +108,6 @@
         },
         {
           "pattern": "git checkout --",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This overwrites in-flight edits \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git checkout HEAD",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This overwrites in-flight edits \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git checkout -- .",
-          "concept": "worktree-destruction",
-          "citation": ".agent/rules/never-use-git-to-remove-work.md",
-          "reappraisal": "This overwrites every in-flight edit in the tree \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
-        },
-        {
-          "pattern": "git checkout --",
           "match": "invocation",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
