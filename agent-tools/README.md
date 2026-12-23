@@ -95,10 +95,18 @@ pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 ```
 
 `pnpm agent-tools:plans` checks plan files against the rules of the planning
-ontology and prints what is wrong. It is a command of its own, and no topic of
-the unified entrypoint, which would otherwise load the graph engines for every
-topic. It reads the rules from `.agent/ontologies/planning` in the checkout that
-it is run in, and it needs `pnpm agent-tools:build` first. `--help` has the rest.
+ontology and prints what is wrong. Then it prints which work plans are ready, in
+the order in which to take them up; what blocks each of the others; what is
+stated with nobody acting on it; and what waits on work elsewhere. `--map` adds
+what serves what. It is a command of its own, and no topic of the unified
+entrypoint, which would otherwise load the graph engines for every topic. It
+reads the rules from `.agent/ontologies/planning` in the checkout that it is run
+in, and it needs `pnpm agent-tools:build` first. `--help` has the rest.
+
+`pnpm repo-validators:check` runs the same command from source over this
+repository's own plans in the new form, in `.agent/plans/tiers`. An error in one
+fails the check, and a tripwire does not. While that folder is not there, it says
+so and passes.
 
 ## CLI Norms
 
