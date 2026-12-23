@@ -89,7 +89,7 @@ Failure semantics:
   changing canonical intent
 - `block` — the runtime or validator rejects an unsafe or incoherent state
 
-## Bash guard: four match kinds
+## Bash guard: match kinds
 
 `preToolUse.blocked_patterns` guards Bash commands. Each entry names a
 `pattern` and, optionally, how it matches (`match`):
@@ -148,7 +148,7 @@ Failure semantics:
   commands, two levels deep; a comment dropped. What it does not see, by design:
   variable, tilde and brace expansion (`rm $FLAGS dir`), shell aliases, shell
   functions, git aliases set in a configuration file, git configuration given
-  by environment variable, a script on stdin, nesting past two
+  by environment variable, nesting past two
   levels, and any other command with the same effect (`find -delete`, a
   scripting language, `rimraf`). A stale built guard degrades an `argv`
   entry to its literal spelling under the default mode until the rebuild,
@@ -161,6 +161,22 @@ Failure semantics:
   is never driven by the input it judges. Adoption prices each entry's false
   positives (PDR-044 licenses them): an `rm -rf` entry also blocks
   `pnpm rm -r --force <pkg>`, a real package-manager command.
+
+- `invocation` — the same matcher as `argv`, under a kind name that an older
+  build reads as the default mode.
+- `env-file-print` — a command that would print the contents of an env file
+  (`.env`, `.env.local`, …): one that prints the files it is given, or one
+  that reads the file as its input. `.env.example`, `.env.sample` and
+  `.env.template` are allowed, and so are
+  loading, copying and listing an env file and counting its lines
+  (`grep -c`, `wc -l`). The pattern is the plain spelling, for an older build.
+
+**Text a shell may run.** Where a command in the line runs text it is given
+(a shell, `eval`, `ssh`, `su`, `source`, `trap`), the `argv`, `invocation` and
+`env-file-print` entries also read all of the line's text as commands: quoted
+strings, here-strings and here-document bodies. So a script on a shell's
+standard input is refused as the same command typed plainly is, and so is a
+script written to a file and run by a shell in the same line.
 
 The three string kinds stay beside `argv`; which entries move onto it is a
 policy decision taken entry by entry.
@@ -293,9 +309,14 @@ too). It splits the two artefact-failure shapes:
   branch switch / deleted `dist`): the shim **fails open** (exit 0) and lets the
   call proceed. Blocking here would brick the worktree — it would block the very
   install and build needed to build the guard, an unrecoverable catch-22. The
-  allow is loud, not silent: a warning naming the artefact and the rebuild
-  commands goes to stderr **and** is appended to `.claude/logs/hook-errors.log` (the harness does not surface PreToolUse stderr
-  on an allow, so the log is the durable, auditable record).
+  allow is loud, not silent: the shim prints one JSON object, alone on stdout,
+  with a warning that names the artefact, the checkout and the rebuild commands. Claude Code
+  shows its `systemMessage` to the person and gives its
+  `hookSpecificOutput.additionalContext` to the agent, subagents included. It
+  never carries a `permissionDecision`, so the person's permission prompt stands.
+  The warning is also appended to `.claude/logs/hook-errors.log`, the durable,
+  auditable record, and written to stderr, which Claude Code shows to neither on
+  an allow. What Copilot CLI does with this output has not been observed.
 
 ### When a guard fails
 

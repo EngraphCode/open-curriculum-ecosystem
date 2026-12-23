@@ -204,8 +204,8 @@ Before making changes, follow the install and verify steps in the
    pnpm install
    ```
 
-3. Check the pinned shellcheck, which the commit hooks, `pnpm lint` and
-   `pnpm check` run. `pnpm install` puts it in the ignored `.tools/bin`; if the
+3. Check the pinned shellcheck, which `pnpm check` runs, and so the pre-push
+   hook. `pnpm install` puts it in the ignored `.tools/bin`; if the
    install warned that it could not, run the installer yourself (it does
    nothing when the pinned version is already there):
 
@@ -257,7 +257,7 @@ You can contribute immediately by:
 
 ```bash
 pnpm install
-.agent/setup/install-shellcheck.sh  # The pinned shellcheck the commit hooks run
+.agent/setup/install-shellcheck.sh  # The pinned shellcheck the pre-push hook runs
 pnpm test           # All unit tests run without API keys
 pnpm type-check     # Type checking works without env vars
 pnpm lint:fix       # Linting works without env vars
@@ -312,7 +312,7 @@ workspace READMEs for detailed setup instructions.
 ## Development Process
 
 For the complete development lifecycle — branching, TDD, quality
-gates, CI, AI review, human review, merge, and release — see the
+gates, CI, review (where justified), merge, and release — see the
 [Development Workflow](docs/engineering/workflow.md). For how merges
 are protected, who needs the merge bot (bypass-capable credentials
 only — for everyone else it is optional by design), and how to set

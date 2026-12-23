@@ -30,8 +30,8 @@ given name a project's own records, start there.** Then, or where they name none
 
 1. **Open pull requests**: `gh pr list --repo EngraphCode/open-curriculum-ecosystem --state open`.
 2. **What landed last**: `git fetch origin`, then `git log --merges -20 origin/main`.
-3. **The coordination branch**: `git branch -r --list 'origin/coordination/*'`; the one an open pull
-   request carries is live. Its records can be ahead of `main`:
+3. **The coordination branch**, when there is one: `git branch -r --list 'origin/coordination/*'`;
+   the one an open pull request carries is live. Its records can be ahead of `main`:
    `git diff origin/main...origin/<branch> -- .agent/memory`.
 4. **The claims**, for the seats on this computer only: `.agent/state/collaboration/active-claims.json`.
 5. **The plans**: a node in [`.agent/plans/`](../../plans/README.md) governs work once it is `ratified`;
@@ -71,8 +71,7 @@ If these show no work for you, ask the owner. Nothing below names a next job.
   `eef-corpus-markdown-projection`).
 - **The primary checkout stays on `main`**, and the coordination branch sits in a worktree (the
   owner, 2026-12-11: "The primary checkout stays on main and is kept up to date, the coordination
-  branch can sit in a coordination worktree"). The rule `coordination-branch-rotation`, Action 5,
-  still says the reverse; its correction is owed.
+  branch can sit in a coordination worktree").
 
 **Deep consolidation status**: due. The field notes ran to 2,412 lines on 2026-12-22 (`wc -l`), against
 their limit of 300; `graduate` is the pass.
@@ -137,11 +136,16 @@ were paused because their work is on Oak's surfaces.
 
 Fold entries of the coordination branch are written here, dated; the newest stands and the older ones go.
 
+**The coordination branch, 2026-12-23.** `coordination/2026-12-22-44ae60` folded by pull request 507. No
+successor is cut: the next branch is cut when a session has records and no branch of work to put them on.
+Moved for teachers: nothing directly. Moved for the Practice: the closing records of four Coordinator
+sessions and of one that never took the role, as field notes and letters, and the review costs of the pull
+requests they landed.
+
 **Work with a home and no seat.** None of it starts without the owner's word or a ratified plan. Each
 plan was written months ago: read it against the code first.
 
-- Agent tooling: [CLI ergonomics](../../plans-backlog-2026-07/agent-tooling/current/agent-tools-cli-ergonomics.plan.md),
-  [agent experience](../../plans-backlog-2026-07/agent-tooling/current/agent-experience-improvement.plan.md),
+- Agent tooling: [agent experience](../../plans-backlog-2026-07/agent-tooling/current/agent-experience-improvement.plan.md),
   [the spawn-flow tool](../../plans-backlog-2026-07/agent-tooling/current/agent-spawn-flow-tool.plan.md),
   [the team-tooling synthesis](../../plans-backlog-2026-07/agent-tooling/current/team-tooling-session-2026-06-28.plan.md),
   [the architecture standard](../../plans-backlog-2026-07/agent-tooling/future/agent-tools-architecture-standard.plan.md).

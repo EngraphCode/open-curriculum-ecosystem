@@ -13,8 +13,7 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import { CODEX_DEFAULTS } from './adapter-defaults.js';
-import { codexDescription, pointerLine, type AdapterSpec } from './adapter-spec.js';
-import { STANDARD_CLOSINGS } from './standard-adapter-body.js';
+import { codexDescription, pointerClosing, pointerLine, type AdapterSpec } from './adapter-spec.js';
 import type { CodexFields } from './subagent-declaration.js';
 
 // A TOML basic string carries no double quote, backslash or control character verbatim;
@@ -65,7 +64,7 @@ export function renderCodexAdapter(path: string, spec: AdapterSpec): Result<stri
     'developer_instructions = """',
     pointerLine('codex', spec, codex.pointerTail),
     '',
-    codex.note ?? STANDARD_CLOSINGS.codex,
+    pointerClosing('codex', spec),
     '"""',
     '',
   ];

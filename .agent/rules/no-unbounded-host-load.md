@@ -101,9 +101,9 @@ again.**
    host-wide semaphore the full local gate acquires, limit 2, hard ceiling
    3, with a test — never a comms announcement, a claim role, or a
    declared window. That semaphore is built: `agent-tools gate-slot`
-   holds a host slot around each hook's turbo step (in OCE from
-   2026-09-29), so on a POSIX host a push's turbo
-   step waits at the bound while the hook's other checks run outside the
+   holds a host slot around the full local gate (in OCE, the push hook's
+   `pnpm check`), so on a POSIX host a push waits at the bound, while the
+   push hook's other checks and the commit hook run outside the
    slot (a native Windows host has no process groups to signal and is
    refused), and
    `pnpm agent-tools:gate-slot status` is the reading, in place of

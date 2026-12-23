@@ -1,6 +1,6 @@
 # Development Workflow
 
-**Last Updated**: 2026-09-28  
+**Last Updated**: 2026-12-23  
 **Status**: Active workflow guide
 
 The complete development lifecycle for this repository, from branch creation to release.
@@ -8,7 +8,7 @@ The complete development lifecycle for this repository, from branch creation to 
 ## Overview
 
 ```text
-Branch → TDD → Local Gates → Commit → Push → PR → CI → AI Review → Human Review → Merge → Release
+Branch → TDD → Local Gates → Commit → Push → PR → CI → Review (where justified) → Merge → Release
 ```
 
 ## 1. Create a Feature Branch
@@ -63,7 +63,7 @@ pnpm make  # install → build → type-check → lint:fix → subagents:check �
 **Full verification** (before pushing):
 
 ```bash
-pnpm check # canonical aggregate gate: clean rebuild + verification
+pnpm check # canonical aggregate gate: build + full verification; applies no fixes
 ```
 
 **Documentation verification** (for documentation-only work):
@@ -91,14 +91,22 @@ git commit -m "refactor: extract validation helper from tool executor"
 
 Common prefixes: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
 
-The pre-commit hook runs `lint:shell`, the pinned shellcheck over every tracked
-shell script outside the vendored skills. If the hook cannot run the pinned version, the commit fails —
-run `.agent/setup/install-shellcheck.sh`, which installs it into the
-checkout's ignored `.tools/bin`.
+The pre-commit hook is light. It refuses a commit on a default branch, checks
+formatting and Markdown in the staged files, and lints the workspaces changed
+since `HEAD`. The commit-msg hook refuses an accidental major version bump, then
+runs commitlint on the message.
 
 ## 5. Push
 
-The pre-push hook runs `gitleaks detect` to scan for secrets. If gitleaks is not installed, the push will fail — install from [gitleaks releases](https://github.com/gitleaks/gitleaks/releases).
+The pre-push hook is full. On a push that sends commits it runs `gitleaks detect` over
+those commits to scan for secrets, then the review cost gate, then `pnpm check`.
+
+If gitleaks is not installed, the push will fail — install from [gitleaks releases](https://github.com/gitleaks/gitleaks/releases).
+
+`pnpm check` runs `lint:shell`, the pinned shellcheck over every tracked
+shell script outside the vendored skills. If it cannot run the pinned version, the push fails —
+run `.agent/setup/install-shellcheck.sh`, which installs it into the
+checkout's ignored `.tools/bin`.
 
 ```bash
 git push -u origin HEAD
@@ -122,16 +130,30 @@ canonical local aggregate gate `pnpm check`. Each runs a specific set of
 checks; see
 [ADR-121](../architecture/architectural-decisions/121-quality-gate-surfaces.md)
 for the full coverage matrix and rationale, or
-[build-system.md](build-system.md#quality-gate-surfaces) for a quick
-reference table.
+[build-system.md](build-system.md#quality-gate-surfaces) for the surfaces in
+brief.
 
-**Key principle**: pre-push and CI run the same check set. A CI-only failure
-indicates an environmental or configuration issue, not a missing check. Both
-surfaces cover secrets, build, formatting, markdown, sub-agents, portability,
-knip (unused code detection), depcruise (circular deps, orphans, layer
-violations), workspace-owned repo validators, lint, type-check, unit and
-integration tests, and the E2E, UI and smoke checks. `pnpm check` adds widget tests, a11y tests,
-clean rebuild, and fix-mode commands.
+**Key principle**: pre-push runs `pnpm check`, and CI runs every check in it. A
+CI-only failure indicates an environmental or configuration issue, not a missing
+check, unless it is one of the checks that run only on GitHub:
+
+- `windows-basic`, which builds and unit-tests agent-tools on a Windows runner
+- SonarCloud's analysis
+- CodeQL's code scanning
+- `dependency-review`, which reads the dependencies a pull request changes
+- Vercel's deployment status, which says that the preview has built and deployed
+- `preview-serves`, which probes a preview deployment once it is up
+- the advisory `schema-drift` report
+
+Both surfaces cover secrets, build, formatting, markdown, shell scripts, sub-agents, portability,
+skills adapters, encoding, knip (unused code detection), depcruise (circular deps, orphans, layer
+violations), workspace-owned repo validators, documentation validators, lint, type-check, unit and
+integration tests, the mutation tests of the foundations, and the E2E, UI, widget and a11y tests.
+
+Pre-push adds the review cost gate.
+On a Markdown-only pull request, CI skips `build`, the test, knip and depcruise
+jobs that need it, `schema-drift` and `windows-basic`.
+`pnpm check` applies no fixes; `pnpm fix` does.
 
 ## 8. AI Sub-Agent Review
 
@@ -173,8 +195,9 @@ Human review focuses on areas where AI reviewers may miss context:
 PRs are merged to `main` after:
 
 1. CI passes
-2. At least one human approval
-3. No unresolved review comments
+2. A review, where the change's complexity or risk justifies one ([Review request policy](../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md)), and any approval that the branch's rules require of whoever merges
+3. The sign-off that the change's class requires ([Production change sign-off](./production-change-sign-off.md)): a change to a trust, privacy or request-path boundary always has a specialist review, then the repository owner's explicit go-ahead on that pull request
+4. No unresolved review comments
 
 When a feature branch has diverged significantly from `main` (100+ files
 changed on either side, 10+ conflicts in a dry-run merge), follow the

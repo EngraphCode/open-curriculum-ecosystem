@@ -123,7 +123,7 @@ describe('renderStatusline — primary checkout', () => {
       lineIndexOf(out, 'docs/consolidations'),
     );
     expect(lineWith(out, 'oak-open-curriculum-ecosystem')).not.toContain('docs/consolidations');
-    expect(out).not.toContain('coord:');
+    expect(out).not.toContain('primary:');
     expect(out).not.toContain('πρ');
   });
 
@@ -138,7 +138,7 @@ describe('renderStatusline — primary checkout', () => {
     const out = renderStatusline({ ...base, dir: 'repo' });
     expect(out).toContain('repo');
     expect(out).not.toContain('\n');
-    expect(out).not.toContain('coord:');
+    expect(out).not.toContain('primary:');
   });
 });
 
@@ -153,12 +153,12 @@ describe('renderStatusline — linked worktree', () => {
     coordinationPlace: 'oak-open-curriculum-ecosystem',
   };
 
-  it('labels the primary branch coord: and shows the worktree branch and name separately', () => {
+  it('labels the primary branch primary: and shows the worktree branch and name separately', () => {
     const out = renderStatusline(worktree);
-    expect(lineWith(out, 'coordination/worktree-pilot')).toContain('coord:');
+    expect(lineWith(out, 'coordination/worktree-pilot')).toContain('primary:');
     const worktreeLine = lineWith(out, 'feat/eef-explore-evidence');
     expect(worktreeLine).toContain('oak-wt-eef');
-    expect(worktreeLine).not.toContain('coord:');
+    expect(worktreeLine).not.toContain('primary:');
     expect(out).toContain('oak-open-curriculum-ecosystem');
   });
 
@@ -181,7 +181,7 @@ describe('renderStatusline — linked worktree', () => {
       coordinationBranch: 'main',
       coordinationPlace: undefined,
     });
-    expect(lineWith(out, 'main')).toContain('coord:');
+    expect(lineWith(out, 'main')).toContain('primary:');
     expect(out).toContain('feat/eef-explore-evidence');
   });
 });
@@ -338,7 +338,7 @@ describe('renderStatusline — Oak logo column mechanism', () => {
     for (const row of LOGO_ROWS.sextant) {
       expect(out).toContain(row);
     }
-    expect(out).toContain('coord:');
+    expect(out).toContain('primary:');
     expect(out).toContain('feat/eef');
   });
 

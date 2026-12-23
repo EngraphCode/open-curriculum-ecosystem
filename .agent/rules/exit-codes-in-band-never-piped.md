@@ -23,12 +23,15 @@ discipline held for expensive chains gets skipped.
 - Capture the command's own status in-band, bound directly to it:
 
   ```bash
-  rc=0; cmd > tmp/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; cat tmp/out
+  rc=0; cmd > tmp/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; cat tmp/out; (exit $rc)
   ```
 
   The `echo` must bind to the COMMAND's `$?` — redirect first, filter
   after. Never `cmd | filter; echo $?` (captures the filter's exit) and
   never `cmd | filter` alone.
+  The agent adapters carry a short form of this rule, rendered from
+  `SHELL_LINES` in `agent-tools/src/subagent-declarations/standard-adapter-body.ts`,
+  so a change to one is made to both.
 - For backgrounded or gated commands, print a named in-band marker
   (`PUSH_EXIT:$?`, `SEND_EXIT:$?`, `WORKFLOW_EXIT:$?`) on its own line
   and READ it before claiming the effect happened.

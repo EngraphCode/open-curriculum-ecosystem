@@ -6,7 +6,8 @@ pdr_kind: governance
 
 **Status**: Accepted (owner-directed, 2026-12-20); amended 2026-12-20 — the file moves to
 `.agent/sub-agents/`, beside the agent definitions, and stays a Core member; amended 2026-12-22
-(owner-directed): clause 6 names the work the Director does itself
+(owner-directed): clause 6 names the work the Director does itself; amended 2026-12-23
+(owner-directed): clause 6 adds the merge of a finished pull request
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),
@@ -72,8 +73,10 @@ the Director as well.
    channel. A change to a role's contract is made in the file.
 6. **The Director delegates the work and starts its delegates.** The Director coordinates and
    delegates (the owner, 2026-12-19); the only work it does itself is editing the foundational
-   documents (PDR-003), writing its own checkpoint, handoff and session records, and looking
-   things up with searches and read-only commands (the owner, 2026-12-22).
+   documents (PDR-003), writing its own checkpoint, handoff and session records, looking
+   things up with searches and read-only commands (the owner, 2026-12-22), and running the
+   host's own merge command, where it waits for the checks and refuses when one
+   fails, once for a finished pull request (the owner, 2026-12-23).
    It starts Implementers and the other working roles, as
    subagents or sessions, and every review, each for one briefed job. A subagent starts
    only runners for job cards and Cricket suites, which start none (the owner, 2026-12-20), and

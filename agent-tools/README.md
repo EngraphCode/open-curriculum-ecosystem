@@ -30,7 +30,7 @@ domain-specific flows:
 - `collaboration-state`: safely mutate shared collaboration state with identity preflight, immutable comms events, transaction-guarded JSON writes, and TTL cleanup.
 - `commit-queue`: coordinate short-lived git index/head commit windows and verify staged bundles before commit.
 - `branch-touched-files`: report the files touched by a branch against a base ref.
-- `compare-env-examples`: show a person how their real `.env` and `.env.local` files differ from the committed `.env.example` beside each: names a real file lacks, holds in another order or section, or has that the example does not name (`pnpm agent-tools:compare-env-examples`). It shows no value and no comment of a real file, and shows a name only when an example, or the code or docs, holds it as a variable at `HEAD`; any other is given by its line number. It does not run inside Claude Code or without a terminal, as a guard against accident.
+- `compare-env-examples`: show a person or an agent how the real `.env` and `.env.local` files differ from the committed `.env.example` beside each: names a real file lacks, holds in another order or section, or has that the example does not name (`pnpm agent-tools:compare-env-examples`). It shows no value and no comment of a real file, and shows a name only when an example, or the code or docs, holds it as a variable at `HEAD`; any other is given by its line number.
 - `context-cost`: estimate chars/4 token cost for an arbitrary fileset from repeatable glob inputs.
 - `arc-metrics`: measure an arc from the vendor's session transcripts — active hours against a named gap threshold, model calls and tokens counted once per API message id, median context per call (per session only), compactions, usage-limit stalls, and owner messages read from the transcript's own attribution (the owner's turns, and the messages a running turn absorbed) with the excluded count reported beside them. It measures the main sessions' transcripts; the sub-agent transcripts the vendor nests under each session are not counted.
 - `skill-use`: keep each skill's use log from the session records of Claude Code and of Codex; a session on any other platform leaves no line. `harvest` reads the record of every session launched in one of the repository's checkouts (the primary checkout and every worktree git lists, inside it or beside it, with the sessions' sub-agent records; a session launched anywhere else is passed over and counted) and brings `.agent/skills/<skill>/logs/use.jsonl` in the primary checkout up to date: one line per use (the owner typing or mentioning the command, the agent calling the skill, an agent reading its text or running a shell command over it), holding times, session keys, the platform and skill names, never prompt text. A session's key is the first 8 characters of its id: a log knows a session by that prefix alone. The logs are machine-local and git ignores them; `harvest` refuses to write one git does not ignore. Whether an ask's text was read is decided over that stretch of the session (from its start, or the compaction before the ask, to the next compaction or the end of the record; a read anywhere in it counts, before the ask or after it, and a sub-agent's does not), by one rule: the Read tool over the skill's text always counts, and a shell command counts only when it runs a program that prints the text over the path (`cat`, `head`, `tail`, `sed`, `awk`, `less`, `more`, `bat` or `nl`); a command that only names the path is a `shell` line and no read. Codex records are read from the Codex home (`$CODEX_HOME`, by default `.codex` under the home directory; `--codex-dir` names another), compressed rollouts included, and a machine with no Codex has no Codex session, which is no failure. Codex records no call of a skill and has no read tool, so a Codex line is never a `call` or a `read` and never carries `prompted`: an agent's opening of a skill's text is a `shell` line, the owner's `$<name>` is a `command` and `/<name>` a `mention`, and the text was read when a command printed the skill's file or the platform delivered it. Only a Codex session started at the terminal or in the editor has owner lines: the record of one run by `codex exec` or over MCP does not say who wrote its prompts. The platform's own reviewer's records are left out and counted. A Codex id begins with the time it was made, so a Codex session's key is the last eight characters of its id, which are random. In a script a Codex agent ran, every string is read as a command, so shell counts can over-read. A Codex agent's commands are read from `exec_command`, `shell` and `shell_command` calls, `exec` scripts and `apply_patch` patches; every other tool call is counted and not read, and most of those run no command. A Codex session with a record or a line that was not read keeps its saved lines as they stand, and gains only the lines not yet saved, until it is read whole. On a Node with no zstd the compressed rollouts are left out, and the run says how many. `report` counts what the logs hold, skill by skill, and says how many sessions of each platform have a line in scope.
@@ -202,8 +202,9 @@ pnpm agent-tools:collaboration-state comms direct \
   --active .agent/state/collaboration/active-claims.json
 ```
 
-The CLI owns its own mechanics: `--now` defaults to the wall clock, the sender identity derives from
-the platform session seed, and on `comms send`, `comms watch` and `comms validate` the registry and
+The CLI owns its own mechanics: `--now` defaults to the wall clock (only `claims archive-stale`,
+`comms append` and `identity audit` still require it), the sender identity derives from the platform
+session seed, and on `comms send`, `comms watch` and `comms validate` the registry and
 stream paths resolve to the primary coordination home, so an agent never copies timestamps, ids or
 registry paths between commands. On those commands the explicit flags stay for deterministic tests,
 recovery and replay, never as the normal path (OCE friction F-19, settled 2026-06-28). `comms
@@ -550,7 +551,16 @@ context/usage percentages, and git location. Environment controls:
 - `commit-ready` — count changed files in the main tree and each agent worktree
 - `preflight` — run quick cleanliness plus non-mutating infrastructure checks
   (`pnpm portability:check`, `pnpm repo-validators:check`)
-- `cleanup` — remove clean leftover agent worktrees
+- `cleanup [--remove]` — list the leftover `.claude/worktrees/agent-*` worktrees with no
+  uncommitted change; with `--remove`, remove them, and prune git's records of missing
+  worktrees. A worktree with changes, or whose state cannot be read, is kept and named. Read
+  the list first: it can name worktrees of other live sessions. Removal also loses a worktree's
+  ignored files, such as `.env.local`, and the commits of a detached worktree that are on no
+  branch
+
+`--help` or `-h` anywhere on the line prints the help and does nothing else. An option or
+argument that a command does not take is refused before anything is done: the help is printed,
+then the error, last.
 
 The `health` command is intentionally content-free by default. It reports
 structural drift across command adapters, reviewer registrations, hook Policy

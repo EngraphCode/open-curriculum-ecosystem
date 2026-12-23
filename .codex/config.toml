@@ -70,7 +70,7 @@ description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prett
 config_file = "agents/config-expert.toml"
 
 [agents."coordinator"]
-description = "The coordinator, the Director role of .agent/sub-agents/roles.md. It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records. Codex applies no per-agent tool list and a custom agent's sandbox does not bind, so on Codex every limit of this role is held in prose. It edits no other file, its commands are lookups (searches, read-only git and GitHub commands), the agent-tools CLI and the clock, and every commit, push, merge, gate and other record edit or memory write goes to a delegate. Never started by another agent, which only this description guards on Codex; a Codex session takes the role by reading the template."
+description = "The coordinator, the Director role of .agent/sub-agents/roles.md. It coordinates and delegates, and does three kinds of work itself, editing Practice Core files, which no subagent may edit, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Codex applies no per-agent tool list and a custom agent's sandbox does not bind, so on Codex every limit of this role is held in prose. It edits no other file, its commands are lookups (searches, read-only git and GitHub commands), the agent-tools CLI and the clock, and every commit, push and gate, and every other merge, record edit or memory write, goes to a delegate. Never started by another agent, which only this description guards on Codex; a Codex session takes the role by reading the template."
 config_file = "agents/coordinator.toml"
 
 [agents."corpus-mapper"]

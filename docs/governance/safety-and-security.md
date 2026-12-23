@@ -32,8 +32,9 @@ For any file that may hold credentials (`~/.claude.json`, `.env*`, auth
 configs, MCP server settings, service-account files), agents default to the
 `Read` tool rather than Bash `grep`/`cat`/`head`. The repo's secrets-scan
 `PreToolUse` hook covers `Read` only; the Bash hook is a command-pattern
-blocker, not a content scanner — so a Bash read drives through the gap
-between the two defences (worked instance 2026-04-24: a `grep -i sonar
+blocker, not a content scanner. It refuses a command that would print an env
+file (`.env.example`, `.env.sample` and `.env.template` excepted); it does not scan what any command prints
+(worked instance 2026-04-24: a `grep -i sonar
 ~/.claude.json | head` surfaced a real-looking token into the transcript).
 When Bash is genuinely required (line counts, directory walks), structure the
 command so value-bearing lines never reach stdout — `grep -l` / `grep -c`, or
@@ -200,8 +201,8 @@ archives were swept 2026-06-12). Operational conventions from the sweep:
 **Detection.** Mechanically enforced twice over from one pattern set
 single-sourced in `.agent/hooks/policy.json` (`preToolUseContent` →
 `machine-local-path`): the `validate-no-machine-local-paths`
-repo-validator scans every tracked file at commit time and in CI via
-`pnpm check`, and the PreToolUse content hook blocks such paths at
+validator scans every tracked file at pre-push, inside `pnpm check`, and in
+CI, and the PreToolUse content hook blocks such paths at
 Edit/Write time. The patterns catch user-home roots on all three OS
 families, flattened-project-ID segments, and the macOS private-temp and
 per-user cache-folder roots (named here in words — the literals live
@@ -390,7 +391,7 @@ limiting as an internal consumer.
 
 ### Code Review
 
-- All code reviewed before merge
+- A pull request is reviewed before merge where its complexity or risk justifies a review; the merging seat judges that and records its reason for none ([Review request policy](../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md)). A change to a trust, privacy or request-path boundary always has a specialist review, then the repository owner's explicit go-ahead on that pull request ([Production change sign-off](../engineering/production-change-sign-off.md)).
 - Security considerations in PR template
 - Automated security checks in CI/CD
 

@@ -508,9 +508,20 @@
         "$TURBO_DEFAULT$",
         "**/*.ts",
         "vitest.config.ts",
+        // Every file outside this package whose content its tests read: an edit to one must run them again.
+        // A skill's evals are left out because no test reads them.
         "$TURBO_ROOT$/runtime-only-scripts/**",
         "$TURBO_ROOT$/.agent/hooks/policy.json",
+        "$TURBO_ROOT$/.agent/skills/**/*.md",
+        "!$TURBO_ROOT$/.agent/skills/**/evals/**",
+        "$TURBO_ROOT$/.agent/skills-under-assessment/sif/SKILL-CANONICAL.md",
+        "$TURBO_ROOT$/.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/SKILL-CANONICAL.md",
+        "$TURBO_ROOT$/.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/references/probe-record.md",
+        "$TURBO_ROOT$/.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/scripts/probe-codex-mcp-server.mjs",
         "$TURBO_ROOT$/.dependency-cruiser.mjs",
+        "$TURBO_ROOT$/.releaserc.mjs",
+        "$TURBO_ROOT$/commitlint.config.mjs",
+        "$TURBO_ROOT$/docs/design/design-review/wow-verdict-register.json",
         "$TURBO_ROOT$/packages/foundations/layers.json"
       ]
     },

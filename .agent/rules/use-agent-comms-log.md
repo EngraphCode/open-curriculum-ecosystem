@@ -104,9 +104,7 @@ active — the default at low agent counts — no introduction is required;
 announce intent per the write-minimum in item 3 below.
 
 1. **Three checkpoints only** — run one **comms pass** (read sequence below)
-   capped at **90 seconds**: **(a)** after identity rows are current per
-   [`register-identity-on-thread-join`](register-identity-on-thread-join.md)
-   and before the first non-trivial edit; **(b)** immediately before
+   capped at **90 seconds**: **(a)** before the first non-trivial edit; **(b)** immediately before
    delegating work to another agent, opening a commit or staging window outside
    your claim bundle, or editing paths another peer names in a fresh log
    heading or active claim; **(c)** at turn-close **only when** this turn

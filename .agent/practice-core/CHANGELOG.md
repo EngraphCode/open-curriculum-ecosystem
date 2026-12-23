@@ -4,6 +4,34 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — the Director may run the merge of a finished pull request
+
+- **The change.** PDR-144 clause 6 and `roles.md` §Director: beside editing the foundational
+  documents, writing its own records and looking things up, the Director may run the host's own
+  merge command once for a finished pull request. Every other commit, push, merge and gate stays
+  with a delegate.
+- **Why.** The owner, 2026-12-23, asked whether Coordinators may run it themselves: "Yes, that
+  command only". A delegate that waits for the checks holds its whole context, and loads it again
+  afterwards.
+- **What a receiving repo does.** Adopt clause 6 and the Director's contract if it has a merge
+  command that waits for the checks and refuses when one fails. If it has none, a delegate merges.
+
+## [open-curriculum-ecosystem] 2026-12-23 — a coordination branch only when needed, and the identity row with the records
+
+- **The change.** The rule `coordination-branch-rotation`: the branch sits in a worktree of its own,
+  the primary checkout stays on the default branch, and a fold cuts no successor; the next branch is
+  cut when a session has records and no branch of work to put them on. The rules
+  `no-parallel-long-lived-branches` and `worktree-hygiene` follow it: the first no longer asks for a
+  branch cut from the tip to carry a fold, which lands by its own pull request. The rule
+  `register-identity-on-thread-join`, PDR-027 and PDR-029: the identity row goes with a session's
+  first records commit, and a session whose work has no thread writes none. The rule
+  `use-agent-comms-log` no longer asks for a current identity row before the first edit.
+- **Why.** The owner, 2026-12-11, moved the coordination branch out of the primary checkout, and on
+  2026-12-23 agreed to the rest. A branch was cut at every fold, and a tracked file changed by every
+  session, whether or not there was anything to record.
+- **What a receiving repo does.** Adopt PDR-027 and PDR-029, and the text of those four rules and
+  of `use-agent-comms-log`.
+
 ## [open-curriculum-ecosystem] 2026-12-23 — a repository may close its patterns folder
 
 - **The change.** PDR-014 §Routing decision, step 1: a new lesson goes to the skill, role template,

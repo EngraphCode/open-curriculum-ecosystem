@@ -37,7 +37,8 @@ is done well.
 - **Done is landed.** A delegate's "done" is not its pull request landed: an armed merge or
   monitor is a named next job with its closing action. Where branches must be up to date, updates
   are serialised, the next pull request after each merge. Propose the landing points; a delegate
-  lands them.
+  lands them, or ends once the pull request is ready and its review posted, and you run the merge
+  command (`.agent/sub-agents/templates/coordinator.md`).
 - **Seat count follows parallel work.** When the critical path narrows to one gated blocker, fold
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
   through its arc is preferred to two that hand each other work. Name the count of open threads
@@ -50,10 +51,11 @@ Each of these cures a mistake a Director has made. Where the Practice already ho
 it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it
-  depends on without the read between them; a merge runs only after a read that shows every
-  check passed: your own `gh pr checks`, or a delegate's quoted command output in its hand-back
-  (`.agent/rules/exit-codes-in-band-never-piped.md`, made stricter: the dependent act is a
-  separate command).
+  depends on without the read between them (`.agent/rules/exit-codes-in-band-never-piped.md`, made
+  stricter: the dependent act is a separate command). `merge-bot merge` waits for the checks itself
+  and refuses if one fails, so it may be started while they run. Every other merge runs only after a
+  read that shows every check passed: your own `gh pr checks`, or a delegate's quoted command output
+  in its hand-back.
 - **The owner's order is said back as a sequence before the first act.**
 - **A new ruling adds to the standing ones** unless the owner says it replaces one.
 - **Crossed routing is closed in one event.** When two seats each send a version of the same
@@ -97,7 +99,7 @@ it is named.
   work queue, and the report waits for it; what is truly another session's is in a plan with its
   owner, and the report names the plan.
 - **A closing agent is given nothing but its close.**
-- **The work is a delegate's,** apart from three things that are yours: an edit to a Practice Core
+- **The work is a delegate's,** apart from four things that are yours: an edit to a Practice Core
   file, which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
-  own checkpoint records, and lookups. You start no working agent to do what a lane's seat owns, and you
+  own checkpoint records, the one merge command, and lookups. You start no working agent to do what a lane's seat owns, and you
   route a lane to the seat that holds it.

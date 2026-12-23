@@ -92,13 +92,14 @@ describe('describeGuardStartFailure', () => {
 
 describe('decideMissingGuardArtifact', () => {
   const guardRelative = 'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js';
+  const checkout = '/work/some-checkout';
 
   it('fails OPEN (exit 0) so an unbuilt worktree can run the build instead of being bricked', () => {
-    expect(decideMissingGuardArtifact(guardRelative).exitCode).toBe(0);
+    expect(decideMissingGuardArtifact({ guardRelative, checkout }).exitCode).toBe(0);
   });
 
   it('warns loudly: the call is marked UNGUARDED', () => {
-    expect(decideMissingGuardArtifact(guardRelative).warning).toContain('UNGUARDED');
+    expect(decideMissingGuardArtifact({ guardRelative, checkout }).warning).toContain('UNGUARDED');
   });
 
   // Two distinct paths prove the artefact name is interpolated, not hardcoded.
@@ -106,11 +107,31 @@ describe('decideMissingGuardArtifact', () => {
     'agent-tools/dist/src/hook-policy/pre-tool-use-dispatch.js',
     'agent-tools/dist/src/hook-policy/some-renamed-dispatcher.js',
   ])('warns loudly: names which guard artefact is missing (%s)', (path) => {
-    expect(decideMissingGuardArtifact(path).warning).toContain(path);
+    expect(decideMissingGuardArtifact({ guardRelative: path, checkout }).warning).toContain(path);
+  });
+
+  // An agent may be working in another checkout than the one whose guard is missing.
+  it('states where the repair runs', () => {
+    expect(decideMissingGuardArtifact({ guardRelative, checkout }).warning).toContain(
+      `The repair, in ${checkout}, is:`,
+    );
   });
 
   it('warns loudly: gives the repair so recovery is actionable', () => {
-    expect(decideMissingGuardArtifact(guardRelative).warning).toContain(GUARD_REPAIR_STEPS);
+    expect(decideMissingGuardArtifact({ guardRelative, checkout }).warning).toContain(
+      GUARD_REPAIR_STEPS,
+    );
+  });
+
+  // The strict match is the proof that no `permissionDecision` is sent: one would
+  // skip the person's own permission prompt.
+  it('gives the warning to the person and to the agent, and makes no permission decision', () => {
+    const { hookOutput, warning } = decideMissingGuardArtifact({ guardRelative, checkout });
+
+    expect(hookOutput).toStrictEqual({
+      systemMessage: warning,
+      hookSpecificOutput: { hookEventName: 'PreToolUse', additionalContext: warning },
+    });
   });
 
   // `pnpm agent-tools:build` builds one workspace, and fails when a package it

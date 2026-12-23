@@ -202,7 +202,8 @@ index, and genuinely-live references — never a blanket sweep across archives,
 quoted records, and ordinals, which manufactures defects. For a simple request,
 do the simple thing: no deliberation essays, no menus, no "step back" unless
 asked; read the evidence in hand before narrating a cause; stop exactly where
-asked (no commit/push/merge beyond the instruction). Process, ceremony, and
+asked (no work beyond the instruction; commits and merges of that work follow the
+`start-right` skill, §Working with the human engineer). Process, ceremony, and
 theory expanding to fill the work is the named failure (owner-corrected
 2026-06-29, after simple asks began taking minutes and producing confusing
 changes).

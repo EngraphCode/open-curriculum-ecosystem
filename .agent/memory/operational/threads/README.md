@@ -226,13 +226,18 @@ are next touched — not a mass rewrite.)
    read it — it defines the session-count / checkpoint /
    context-budget / metacognition-at-open conventions.
 
-### Before any edits
+### With the first records commit
 
-- **Update the identity row.** Add your row to the thread's
+- **Update the identity row.** The row goes on the branch of the session's
+  work, with its first records commit there. A session whose work has no
+  thread writes no row: its claim carries its identity. Add your row to the thread's
   `Participating agent identities` table per the additive-identity
   rule above. If you match an existing row's
   platform/model/agent_name, update `last_session` on that row
-  instead. Do not proceed until the row is written.
+  instead.
+
+### Before any edits
+
 - **Apply metacognition at session open** (per session-discipline
   component §4 if the plan is multi-session; always a good
   default): *"What did I inherit here? Has it been ratified from
