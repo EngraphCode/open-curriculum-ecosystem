@@ -1,0 +1,34 @@
+{
+  "id": "83cd6923-298d-5c93-a7db-d48a01141f14",
+  "type": "UsageEvent",
+  "form": 1,
+  "serves": "none",
+  "run": "not said",
+  "role": "not known",
+  "started_by": "a630ef7d-6aff-594d-a916-bdc608c465a3",
+  "continues": "36be1fd7-f5ae-5181-8312-4e245ee532b5",
+  "started_at": "2027-01-04T10:00:00.000Z",
+  "ended_at": "2027-01-04T10:31:00.000Z",
+  "active_seconds": 1080,
+  "stretches": [],
+  "turns": 41,
+  "tokens": [
+    {
+      "model": "claude-opus-5-6",
+      "effort": "medium",
+      "input": 60,
+      "cache_write_1h": 0,
+      "cache_write_5m": 310000,
+      "cache_read": 3900000,
+      "output": 36000
+    }
+  ],
+  "web_searches": 0,
+  "web_fetches": 2,
+  "host": "computer",
+  "harness": "claude-code",
+  "harness_versions": ["2.1.0"],
+  "ended": "finished",
+  "counts": "complete",
+  "not_known": ["proofs_passed_at"]
+}
