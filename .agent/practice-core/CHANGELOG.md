@@ -8,8 +8,8 @@ Practice Core package.
 
 - **The change.** PDR-014 §Routing decision, step 1: a new lesson goes to the skill, role template,
   check or code that is open when it matters, and to the host's pattern surface only where the host
-  keeps it open. The rules `new-rule-vs-pdr-clause`, `no-warning-toleration` and
-  `read-before-asking`, and the directive `continuity-practice`, no longer send new lessons to
+  keeps it open. The rules `new-rule-vs-pdr-clause`, `no-warning-toleration`,
+  `per-user-memory-is-a-buffer` and `read-before-asking`, and the directive `continuity-practice`, no longer send new lessons to
   patterns, because this repository has closed its own folder to new ones.
 - **Why.** The owner, 2026-12-23, approved closing this repository's folder.
 - **What a receiving repo does.** Adopt PDR-014. Decide whether its own pattern surface is open, and
