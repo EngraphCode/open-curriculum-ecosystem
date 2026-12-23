@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Stage by naming each path — git status --short, then git add each path — and commit by path (git commit -- <paths>) only when every change in those files is yours, or the file is a shared record: that form takes the files whole from the working tree, not what you staged. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight plan work into your commit (recorded: 372 lines of another thread's plans). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
+description: "Stage by naming each path — git status --short, then git add each path — and commit by path (git commit -- <paths>) only when every change in those files is yours, or the file is a shared record (.agent/memory/, .agent/state/): that form takes the files whole from the working tree, not what you staged. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight plan work into your commit (recorded: 372 lines of another thread's plans). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
 trigger: ceremony:commit
 ---
 
@@ -21,8 +21,7 @@ git add path/to/file.ts path/to/other.ts
 Before you stage, read `git diff HEAD -- <paths>` and
 `git diff --cached --name-only`. A hunk that you did not make is somebody
 else's. The diff omits an untracked file, so read the file itself. Once a
-peer's edit is staged, the patch in the second row below no longer applies,
-and the hook refuses to unstage it.
+peer's edit is staged, the patch in the second row below no longer applies.
 
 **A commit by path takes the working tree, not the index.** `git commit -- <paths>`
 takes each named file whole, as it is on disk, and ignores what you staged
@@ -30,8 +29,8 @@ for it. `git commit` with no path takes the whole index, whoever staged it.
 
 **Shared records are outside the table below.** Any seat commits a record under
 `.agent/memory/` or `.agent/state/` whole, by path, whoever wrote what is in it
-(owner norm, 2026-06-30; PDR-056). Only what ADR-203 leaves untracked there is
-never committed. The table is for every other file.
+(owner norm, 2026-06-30; PDR-056). Only what `.gitignore` leaves untracked there
+is never committed. The table is for every other file.
 
 | The files you commit | The index | Do this |
 |---|---|---|
@@ -140,7 +139,7 @@ Three concrete consequences:
 |---|---|---|
 | "Stage everything I changed" | `git add -A` | `git status --short`, then `git add <each path>` |
 | "Stage every file in this directory" | `git add packages/foo/.` | `git add packages/foo/file-a.ts packages/foo/file-b.ts` |
-| "I already added too much; I want only these paths in this commit" | `git reset` then re-stage | `git commit -F <msg> -- path/to/file`, when every change in that file is yours |
+| "I already added too much; I want only these paths in this commit" | `git reset` then re-stage | `git commit -F <msg> -- path/to/file`, when every change in that file is yours or it is a shared record |
 | "I need to stage MY hunk in a file that also carries a peer's uncommitted WIP" | `git add <file>` (sweeps their WIP) or discarding their edits | The second or third row of the table in The Rule |
 | "Stage a large set of my own changes without listing each path by hand" | `git add -u -- . ':!path'` (the exclusion pathspec trips the wildcard-staging guard, and the refused command aborts the rest of its `&&` chain silently) | `git diff --name-only -z \| xargs -0 git add --` in a worktree where every dirty path is this seat's (an explicit list, computed; NUL-delimited, so a path with a space stays one path), and `git ls-files --others --exclude-standard -z \| xargs -0 git add --` for the seat's new files, which `git diff` does not list; in a shared checkout that list holds every seat's unstaged edits, a peer's in-flight work among them, so name the owned paths there instead; then the message file written in its own command, checked with `pnpm agent-tools:check-commit-message -F <file>`, then `git commit -F <file>` |
 
