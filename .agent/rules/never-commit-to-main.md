@@ -6,7 +6,7 @@ description: Never commit on main locally. main advances only via pull requests;
 # Never Commit to Main
 
 Local `main`, and whatever branch `origin/HEAD` names, receives no commits,
-ever. A default branch advances only via reviewed pull requests. This covers every commit-creating operation — `git commit`,
+ever. A default branch advances only via pull requests. This covers every commit-creating operation — `git commit`,
 `git merge`, `git cherry-pick`, `git commit --amend`, and any operation that
 moves the `main` ref (e.g. `git pull --rebase` on a diverged `main`) — run
 while `main` is the checked-out branch, in the primary checkout or any

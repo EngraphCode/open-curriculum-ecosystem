@@ -9,9 +9,10 @@
 //   - guard PRESENT but broken (crashes, killed, failed module load, bad args):
 //     fail CLOSED (exit 2) — a built guard that misbehaves is a suspicious signal.
 //     The message names the cause and the repair.
-//   - guard NOT BUILT (artefact missing): fail OPEN (exit 0) with a loud, logged
-//     warning — blocking here would brick a fresh / branch-switched worktree by
-//     also blocking the install and the build that recover it.
+//   - guard NOT BUILT (artefact missing): fail OPEN (exit 0) with a logged warning
+//     that the person and the agent both see — blocking here would brick a fresh /
+//     branch-switched worktree by also blocking the install and the build that
+//     recover it.
 //
 // A failure this wrapper cannot answer for (it cannot start, or it runs past the
 // hook's timeout) blocks through `onFailure: "block"` in .claude/settings.json.
@@ -35,8 +36,8 @@ const repoRoot =
 const guardRelative = process.argv[2];
 const log = (message) => process.stderr.write(`[hook-policy] ${message}\n`);
 
-// Durable, best-effort observability for a fail-open allow. On an exit-0 allow the
-// harness does not surface PreToolUse stderr, so persist the warning to the shared
+// Durable, best-effort observability for a fail-open allow: the warning on stdout is
+// seen in the session, and this keeps it after the session, in the shared
 // hook-error log at .claude/logs/hook-errors.log. That file's ADR-167 wrapper
 // (.claude/hooks/_lib/log-hook-errors.sh) records only NON-zero exits, so it never
 // captures an exit-0 fail-open; this is the complementary record for that case, in a
@@ -101,11 +102,24 @@ if (!existsSync(guardPath)) {
   // build that recover it). existsSync is a liveness hint only,
   // never a security boundary: a guard that is present but crashes, is killed, or
   // races a deletion after this check still fails closed below (child exit code /
-  // child.on('error')). The allow is loud — stderr plus a durable log line — so a
-  // genuinely-missing guard is noticed, not silent.
-  const { exitCode, warning } = decideMissingGuardArtifact(guardRelative);
+  // child.on('error')). The allow is loud: a durable log line, and one JSON object
+  // on stdout that Claude Code shows to the person and gives to the agent. The object
+  // must be alone on stdout to be read. Claude Code shows stderr to neither on exit 0;
+  // it is kept for a host that does.
+  const { exitCode, warning, hookOutput } = decideMissingGuardArtifact({
+    guardRelative,
+    checkout: repoRoot,
+  });
+  // A host that has closed its end of either stream makes the write fail with EPIPE,
+  // which unhandled ends this process with exit 1, and `onFailure: "block"` would then
+  // refuse the install and the build. The allow does not depend on who is reading.
+  for (const stream of [process.stdout, process.stderr]) {
+    stream.on('error', () => {});
+  }
   log(warning);
   appendHookErrorLog(warning);
+  // Wait for the write, so that the exit cannot cut the object short.
+  await new Promise((written) => process.stdout.write(JSON.stringify(hookOutput), written));
   process.exit(exitCode);
 }
 

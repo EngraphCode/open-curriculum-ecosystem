@@ -15,7 +15,7 @@ credential:
   For these credentials the standing rules are: `--admin` is always banned;
   direct `--merge` is banned; land work by **arming auto-merge at a settled
   review** (the arm path never exercises bypass), or by **merging as the
-  merge bot**, which every protection except the code-owner review gate
+  merge bot**, which every protection except any code-owner review gate
   physically binds (next section).
 
 ## How the bot works
@@ -25,10 +25,10 @@ created from [`.github/merge-bot.json.example`](../../.github/merge-bot.json.exa
 is installed on the repository and is **deliberately absent from the
 protections ruleset's bypass list** ("Protect default branch": required
 checks, threads, code scanning, code quality, Copilot review) — GitHub
-itself stops its token at any unmet requirement there. Its ONE bypass,
-verified against the rulesets API 2026-07-31, is the separate
-**"Code-owner review gate" ruleset (bot-exempt by owner ruling
-2026-07-21)**: an approving review is not required for a bot merge, while
+itself stops its token at any unmet requirement there. Where the default
+branch also has a separate **"Code-owner review gate" ruleset**, that is the
+bot's ONE bypass (owner ruling 2026-07-21; verified against the rulesets API
+2026-07-31): an approving review is not required for a bot merge, while
 everything else still binds. (Trued 2026-07-31 — this doc previously
 claimed the bot had no bypass at all, which contradicted the live ruleset
 split and the standing no-approving-review practice.)
@@ -65,13 +65,14 @@ local reviews the bot posted among them:
   deleted account's also ends with its dismissal. Only a person who owns,
   belongs to or collaborates on the repository, a bot or a deleted account
   holds the merge so.
-- **One review of any commit of the pull request exists.** A reviewer who
-  reviewed an earlier commit owes nothing on a later tip until a round is
-  asked of them. A skip notice, a vendor's failed-run body and an
-  empty-bodied review (the API creates one per thread reply, so a pull
-  request whose author dispositioned findings carries its own) are not
-  reviews. With no review the verdict is
-  `SILENT-WAIT-NO-REVIEWER` and the command refuses.
+- **One review of any commit of the pull request exists, or the seat states
+  its reason for none.** A reviewer who reviewed an earlier commit owes
+  nothing on a later tip until a round is asked of them. A skip notice, a
+  vendor's failed-run body and an empty-bodied review (the API creates one per
+  thread reply, so a pull request whose author dispositioned findings carries
+  its own) are not reviews. With no review the verdict is
+  `SILENT-WAIT-NO-REVIEWER` and the command refuses, unless it is given that
+  reason (below).
 - **A local review is a review.** A reviewer run off GitHub (a sub-agent
   reviewer in the seat's own session) leaves its report with
   `merge-bot pull-request local-review` (below), which posts it as the
@@ -175,14 +176,14 @@ review, which satisfies no leg and is counted in the leg's detail. The
 connector's usage-limits comment is a vendor notice the evidence prints;
 neither is a refusal.
 
-A bot whose round ended with no review of the tip reads `SETTLED-NO-REVIEW`, which
+A bot whose round ended unanswered reads `SETTLED-NO-REVIEW`, which
 refuses, until a round is asked again and answered. `merge-bot merge --help`
 carries the tool's own contract and the verdict names.
 
 **Why the REST endpoint, not the `gh pr merge` client** (the command does
 this for you): client-side `gh pr merge` refuses on a
 BLOCKED/viewer-independent mergeability state, and GitHub auto-merge does
-NOT apply ruleset bypass grants — yet the bot's code-owner-gate bypass IS
+NOT apply ruleset bypass grants — yet a bot's code-owner-gate bypass IS
 honoured at the REST layer. So at genuinely-settled the command merges via
 `PUT /repos/{owner}/{repo}/pulls/{n}/merge` (merge-commit method, never
 squash), recomputing the whole settlement verdict — checks, threads,
@@ -195,7 +196,7 @@ commenting, replying on a review thread, resolving a thread, marking a draft
 ready, closing with a reason — are the typed command `merge-bot pull-request`
 (§Writing on a pull request's conversation below), and pushes are
 `merge-bot push`. For the bot writes no typed command carries yet (editing a
-title or body, update-branch, a reviewer request), mint a token and use it:
+title or body, update-branch, a request to a human reviewer), mint a token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
