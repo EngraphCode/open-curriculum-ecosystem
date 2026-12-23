@@ -82,7 +82,7 @@ state support, and deliberately drops what is absent.
 - **Git location rows** — two layouts. In the primary or a solo
   checkout, two rows: the checkout name, then its working branch. In a
   linked-worktree session, three rows: the primary checkout's name,
-  the primary's branch prefixed `coord:` (context, non-bold), then the
+  the primary's branch prefixed `primary:` (context, non-bold), then the
   worktree's own name and working branch together — so the FIRST row
   in a worktree session names the primary, not the current checkout.
   The branch the session is on is the bold one, and a trailing `*` on

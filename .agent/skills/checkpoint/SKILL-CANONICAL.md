@@ -96,13 +96,13 @@ Read the file for the point you are at, in full, before acting at that point.
    (founding instance: a closeout claimed "all pushed" over a stranded
    local commit, caught only by first-hand verification; this estate's
    `exit-codes-in-band-never-piped` rule is the same discipline at command
-   grain). The checkpoint's records go, from whichever worktree has it checked out, to the day-stamped
-   coordination branch, by pathspec, and ride its fold: no seat mints a
-   private records branch or proposes a records-only pull request (owner,
-   2026-09-15, verbatim: "the whole point of coordination branches is to
-   have a common home for things like wraps"; to a lane, "write to the
-   coordination branch, a later seat will handle the commit and push"). The
-   work-safety evidence names that branch as the checkpoint's home. The evidence is
+   grain). The checkpoint's records go, by pathspec, on the branch of the work they
+   belong to (owner, 2026-12-13: "records can be recorded in any OCE
+   branch"), or else on the day-stamped coordination branch, in its worktree,
+   and ride that branch's pull request: no seat mints a private records
+   branch or proposes a records-only pull request (owner, 2026-09-15: "the
+   whole point of coordination branches is to have a common home for things
+   like wraps"). The work-safety evidence names that branch. The evidence is
    REPORTED, in the checkpoint message and the closeout event, and never written
    into a record: the field-notes or thread-record line that restates a checkout's
    branch, its ahead/behind or a worktree list is a copy of git's own state,

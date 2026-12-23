@@ -91,7 +91,9 @@ Alongside the claims read, surface any fresh advisory commit-queue intents
 `intent_id`, `agent_id`, files, subject, phase, and expiry. Queue entries
 are discovery and ordering signals, not mechanical refusals.
 
-When writing the thread identity row, prefer an existing owner-assigned
+The thread identity row goes on the branch of the session's work, with its first
+records commit there; a session whose work has no thread writes no row, since its
+claim carries its identity. When writing the row, prefer an existing owner-assigned
 `agent_name` if it matches this identity. Derive the full PDR-027 identity
 block before both thread registration and shared-state writes, with the
 platform and model the harness reports:
