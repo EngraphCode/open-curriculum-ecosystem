@@ -5,7 +5,8 @@ import { permissionLevelsFor, TOKEN_SCOPE_NAMES } from './token-scopes.js';
 /**
  * The `merge-bot mint-token` action: prints a short-lived GitHub App
  * installation token to stdout (and nothing else there), for the bot writes
- * no typed command carries yet: update-branch, a reviewer request. Split
+ * no typed command carries yet: update-branch, a standalone inline review
+ * comment. Split
  * from `cli.ts` when the pull-request action made the front door the fifth
  * action's home, so every action has its own module.
  *

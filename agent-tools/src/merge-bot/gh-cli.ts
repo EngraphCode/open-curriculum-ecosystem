@@ -23,8 +23,11 @@ import {
  * comment, mark ready and merge, each with checks gh does not make, so there
  * this action refuses those commands and names the action that does them.
  *
- * Everything that can refuse is settled before the mint. Exit map: gh's own
- * code once it ran; before that 1 operational failure, 2 usage, 3 refusal.
+ * What the command line and the clone can settle is settled before the mint.
+ * GitHub's answer to the mint then names the repository, so an earlier name of
+ * the clone's own is recognised, before gh starts, where the clone's file
+ * states the present one. Exit map: gh's own code once it ran; before that 1
+ * operational failure, 2 usage, 3 refusal.
  *
  * @packageDocumentation
  */
@@ -50,14 +53,20 @@ interface Stop {
   readonly message: string;
 }
 
-/** The bot in the repository asked for, and whether that is the clone's own. */
+/** The bot in the repository asked for, the clone's own by name, and whether they are one. */
 interface Target {
   readonly identity: BotIdentity;
+  readonly ownName: string;
   readonly own: boolean;
 }
 
 function nameOf(repository: BotRepository): string {
   return `${repository.owner}/${repository.repoName}`;
+}
+
+/** GitHub reads owner and repository names without regard to case. */
+function sameName(one: string, other: string): boolean {
+  return one.toLowerCase() === other.toLowerCase();
 }
 
 function resolveTarget(repo: string | undefined, input: MergeBotResolveInput): Target | Stop {
@@ -69,10 +78,8 @@ function resolveTarget(repo: string | undefined, input: MergeBotResolveInput): T
   if (!asked.ok) {
     return { exit: 2, message: asked.error.message };
   }
-  return {
-    identity: asked.value,
-    own: nameOf(asked.value).toLowerCase() === nameOf(own.value).toLowerCase(),
-  };
+  const ownName = nameOf(own.value);
+  return { identity: asked.value, ownName, own: sameName(nameOf(asked.value), ownName) };
 }
 
 function asksCopilot({ options }: GhRequest): boolean {
@@ -84,14 +91,36 @@ function asksCopilot({ options }: GhRequest): boolean {
 }
 
 /** The refusal of a command that another action does in the clone's own repository. */
-function ownCommandStop(request: GhRequest): Stop | undefined {
+function ownCommandStop(request: GhRequest, where = 'in this repository'): Stop | undefined {
   const command = asksCopilot(request) ? COPILOT_REVIEW_COMMAND : request.command.ownCommand;
   return command === undefined
     ? undefined
     : {
         exit: 3,
-        message: `in this repository that is done with: ${command} (see its --help)`,
+        message: `${where} that is done with: ${command} (see its --help)`,
       };
+}
+
+/**
+ * What stops gh once GitHub has named the token's repository: no name, or the
+ * clone's own repository, asked for by an earlier name, where another action
+ * does the command.
+ */
+function namedStop(
+  request: GhRequest,
+  target: Target,
+  named: string | undefined,
+): Stop | undefined {
+  if (named === undefined) {
+    return {
+      exit: 1,
+      message: "GitHub's answer to the mint does not name the token's repository; gh was not run",
+    };
+  }
+  const asked = nameOf(target.identity);
+  return sameName(named, target.ownName)
+    ? ownCommandStop(request, `${asked} is this clone's own repository, ${named}, and in it`)
+    : undefined;
 }
 
 /** The body's text, read once and checked; undefined where the command sends none. */
@@ -122,16 +151,20 @@ async function checkedBody(
 /** Mint at the command's scope, for the one repository gh is told, and run gh. */
 async function mintAndRun(
   request: GhRequest,
-  identity: BotIdentity,
+  target: Target,
   body: string | undefined,
   input: GhActionInput,
 ): Promise<number | Stop> {
-  const minted = await input.mint({ ...identity, scope: request.command.scope });
+  const minted = await input.mint({ ...target.identity, scope: request.command.scope });
   if (!minted.ok) {
     return { exit: 1, message: `${minted.error.message}; gh was not run` };
   }
+  const stop = namedStop(request, target, minted.value.repository);
+  if (stop !== undefined) {
+    return stop;
+  }
   const ended = await runGhAsBot({
-    args: ghArgv(request, nameOf(identity)),
+    args: ghArgv(request, nameOf(target.identity)),
     body,
     token: minted.value.token,
     baseEnv: input.baseEnv ?? process.env,
@@ -165,7 +198,7 @@ async function runRequest(request: GhRequest, input: GhActionInput): Promise<num
     return stop;
   }
   const body = await checkedBody(request, target, input.readFileImpl);
-  return body.ok ? mintAndRun(request, target.identity, body.value, input) : body.error;
+  return body.ok ? mintAndRun(request, target, body.value, input) : body.error;
 }
 
 export async function runGhAction(rest: readonly string[], input: GhActionInput): Promise<number> {

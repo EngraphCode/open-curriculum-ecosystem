@@ -212,15 +212,25 @@ the first hop. Confirm the id from the API, never from prose:
   draft ready, closing** — the typed front door, which mints the token itself
   and refuses by type (`pnpm agent-tools merge-bot pull-request <verb>`;
   `.agent/reference/merge-bot.md` §Writing on a pull request's conversation).
-  **Every other bot-credential row of the map** (editing a title or body, a
-  standalone inline review comment, update-branch): a minted installation
-  token exported as `GH_TOKEN` for the `gh` invocation. **Assign it first and
-  stop if the mint fails** — never the `GH_TOKEN=$(…) gh …` prefix form:
+  **Editing a title, a body, labels or reviewers, and a listed `gh pr` command
+  in another repository**: `pnpm agent-tools merge-bot gh`, which mints the
+  token itself, gives it to `gh` alone and never runs as the signed-in person.
+  `merge-bot gh --help` prints the commands it runs:
+
+  ```bash
+  pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
+  pnpm agent-tools merge-bot gh --repo <owner>/<name> -- pr comment <n> --body-file <path>
+  ```
+
+  **Every other bot-credential row of the map** (a standalone inline review
+  comment, update-branch): a minted installation token exported as `GH_TOKEN`
+  for the `gh` invocation. **Assign it first and stop if the mint fails** —
+  never the `GH_TOKEN=$(…) gh …` prefix form:
 
   ```bash
   token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
   [ ${#token} -ge 20 ] || exit 1
-  GH_TOKEN="$token" gh pr edit <n> --body-file …
+  GH_TOKEN="$token" gh api -X PUT repos/<org>/<repo>/pulls/<n>/update-branch
   ```
 
   A prefix substitution cannot fail fast. When the mint fails — a bad

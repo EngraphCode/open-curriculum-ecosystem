@@ -48,6 +48,20 @@ function fakeFetch(
   };
 }
 
+/** A mint answered with `repositories`, whatever it holds. */
+function answered(repositories: unknown): ReturnType<typeof mintInstallationToken> {
+  return mintInstallationToken({
+    appJwt: 'j',
+    installationId: 1,
+    repoName: 'widgets',
+    permissions: TOKEN_SCOPES['branch-read'],
+    fetchImpl: fakeFetch(
+      [{ status: 201, body: { token: 'ghs_abc', expires_at: 'then', repositories } }],
+      [],
+    ),
+  });
+}
+
 describe('signAppJwt', () => {
   it('produces an RS256 JWT with backdated iat, bounded exp, and a verifiable signature', () => {
     const now = 1_800_000_000;
@@ -132,6 +146,28 @@ describe('mintInstallationToken', () => {
     expect(JSON.parse(calls[0].body ?? '{}')).toEqual({
       repositories: ['widgets'],
       permissions: { security_events: 'read' },
+    });
+  });
+
+  it('names the repository of the token as GitHub does', async () => {
+    expect(await answered([{ id: 9, full_name: 'acme/widgets' }])).toEqual({
+      ok: true,
+      value: { token: 'ghs_abc', expiresAt: 'then', repository: 'acme/widgets' },
+    });
+  });
+
+  it.each([
+    [undefined],
+    [[]],
+    [[{ id: 9 }]],
+    [[{ full_name: '' }]],
+    [[{ full_name: 'widgets' }]],
+    [[{ full_name: 'acme/widgets' }, { full_name: 'acme/other' }]],
+    ['acme/widgets'],
+  ])('names no repository when the answer holds %j', async (repositories) => {
+    expect(await answered(repositories)).toEqual({
+      ok: true,
+      value: { token: 'ghs_abc', expiresAt: 'then', repository: undefined },
     });
   });
 

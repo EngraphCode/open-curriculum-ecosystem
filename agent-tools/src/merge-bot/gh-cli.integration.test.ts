@@ -1,7 +1,14 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { BODY_FILE, NO_MINT, PRIVATE_DIR, runGh, TOKEN } from './test-helpers/gh-cli-double.js';
+import {
+  BODY_FILE,
+  mintOf,
+  NO_MINT,
+  PRIVATE_DIR,
+  runGh,
+  TOKEN,
+} from './test-helpers/gh-cli-double.js';
 import { EXPIRES_AT } from './test-helpers/push-cli-double.js';
 
 /**
@@ -22,7 +29,7 @@ describe('merge-bot gh, a command on the list', () => {
 
     expect(run.exit).toBe(0);
     expect(run.mints).toMatchObject([
-      { owner: 'acme', repoName: 'widgets', scope: 'pull-request-conversation' },
+      { owner: 'acme', repoName: 'widgets', scope: 'pull-request-read' },
     ]);
     expect(run.calls).toHaveLength(1);
     expect(run.calls[0]?.args).toEqual([
@@ -80,7 +87,7 @@ describe('merge-bot gh and the credential', () => {
     'does not start gh with the token %j, which is not one',
     async (token) => {
       const run = await runGh(['--', 'pr', 'view', '7'], {
-        mint: () => Promise.resolve(ok({ token, expiresAt: EXPIRES_AT, installationId: 5 })),
+        mint: mintOf(token),
       });
 
       expect(run.exit).toBe(1);
@@ -208,7 +215,6 @@ describe('merge-bot gh, a command that is not on the list', () => {
     ['a second number', ['view', '7', '8']],
     ['a field list that is not one', ['view', '7', '--json', 'number --jq']],
     ['an option with no value', ['edit', '7', '--title']],
-    ['an option given twice', ['edit', '7', '--title', 'a', '--title', 'b']],
     ['a value for a switch', ['view', '7', '--comments=x']],
     ['a body from standard input', ['comment', '7', '--body-file', '-']],
     ['a create that would push', ['create', '--base', 'main', ...TEXTS]],
@@ -217,6 +223,8 @@ describe('merge-bot gh, a command that is not on the list', () => {
     ['a create with no base', ['create', '--head', 'b', ...TEXTS]],
     ['a create with no body', CREATE],
     ['an edit of nothing', ['edit', '7']],
+    ['an empty title', ['edit', '7', '--title=']],
+    ['a blank title', ['edit', '7', '--title', ' \n']],
     ['a quoted reviewer', ['edit', '7', '--add-reviewer', '"@copilot"']],
     ['a merge past the rules', ['merge', '7', '--admin', '--merge', '--match-head-commit', SHA]],
     ['a merge bound to no head', ['merge', '7', '--merge']],
@@ -242,12 +250,23 @@ describe('merge-bot gh, a command that is not on the list', () => {
     expect(run.err).toContain(`${flag}=`);
   });
 
-  it('says that several labels go in one value', async () => {
-    const labels = ['--add-label', 'a', '--add-label', 'b'];
-    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', ...labels], { mint: NO_MINT });
+  it.each([
+    ['--add-label', 'several labels go in one value'],
+    ['--add-reviewer', 'several logins go in one value'],
+  ])('says of %s given twice that %s', async (flag, hint) => {
+    const twice = [flag, 'a', flag, 'b'];
+    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', ...twice], { mint: NO_MINT });
 
     expect(run.exit).toBe(2);
-    expect(run.err).toContain('commas');
+    expect(run.err).toContain(hint);
+  });
+
+  it('says of a title given twice that it is given twice, and no more', async () => {
+    const twice = ['--title', 'a', '--title', 'b'];
+    const run = await runGh([...ELSEWHERE, 'pr', 'edit', '7', ...twice], { mint: NO_MINT });
+
+    expect(run.exit).toBe(2);
+    expect(run.err).toContain('--title is given more than once\n');
   });
 
   it.each([
@@ -292,6 +311,30 @@ describe('merge-bot gh in the repository that has the merge door', () => {
     }
   });
 
+  it.each([
+    ['merge-bot merge', ['merge', '7', '--merge', '--match-head-commit', SHA]],
+    ['merge-bot pull-request ready', ['ready', '7']],
+    ['merge-bot pull-request request-review', ['edit', '7', '--add-reviewer', '@copilot']],
+  ])('knows it by an earlier name, and names %s before gh starts', async (command, args) => {
+    const run = await runGh(['--repo', 'former/widgets', '--', 'pr', ...args], {
+      mint: mintOf(TOKEN, 'Acme/widgets'),
+    });
+
+    expect(run.exit).toBe(3);
+    expect(run.err).toContain(command);
+    expect(run.err).toContain('former/widgets is this clone');
+    expect(run.calls).toEqual([]);
+  });
+
+  it('does not start gh when GitHub does not name the repository of the token', async () => {
+    const run = await runGh([...ELSEWHERE, 'pr', 'ready', '7'], {
+      mint: () => Promise.resolve(ok({ token: TOKEN, expiresAt: EXPIRES_AT, installationId: 5 })),
+    });
+
+    expect(run.exit).toBe(1);
+    expect(run.err).toContain('gh was not run');
+  });
+
   it('edits there, where no other command does', async () => {
     const run = await runGh(['--', 'pr', 'edit', '7', '--body-file', BODY_FILE]);
 
@@ -326,9 +369,9 @@ describe('merge-bot gh and the body file', () => {
     let text = 'checked\n';
     const run = await runGh([...ELSEWHERE, 'pr', 'comment', '7', '--body-file', BODY_FILE], {
       body: () => text,
-      mint: () => {
+      mint: (config) => {
         text = 'changed\n';
-        return Promise.resolve(ok({ token: TOKEN, expiresAt: EXPIRES_AT, installationId: 5 }));
+        return mintOf(TOKEN)(config);
       },
     });
 

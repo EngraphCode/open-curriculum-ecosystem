@@ -1,6 +1,7 @@
 import { typeSafeEntries, typeSafeHasOwn, typeSafeKeys } from '@oaknational/type-helpers';
 
 import { BRANCH_TOKEN_SCOPES } from './branch-token-scopes.js';
+import { REVIEW_READ_TOKEN_SCOPES } from './review-read-token-scopes.js';
 
 /**
  * The bot token's permission policy: which GitHub App permissions each kind of
@@ -118,27 +119,6 @@ export const TOKEN_SCOPES = {
   },
 
   /**
-   * Reading code-scanning alerts, so an agent adjudicating review findings can
-   * see them first-hand instead of inferring their state.
-   *
-   * Named for the alert family, NOT for the underlying permission key.
-   * `security_events` governs code scanning; GitHub keeps
-   * `secret_scanning_alerts` and `vulnerability_alerts` (Dependabot) as
-   * separate permissions, so a scope named for "security alerts" would
-   * over-claim two families it does not grant — and an agent needing
-   * secret-scanning reads would mint this, get a 403, and have nothing
-   * pointing at the cause. That is the defect this ticket exists to remove,
-   * so the name must not reintroduce it.
-   *
-   * Read-only by design. Dismissing an alert is an owner-visible judgement
-   * that needs its own ruling, and an agent dismissing findings on its own
-   * pull request would be marking its own homework.
-   */
-  'code-scanning-alerts': {
-    security_events: 'read',
-  },
-
-  /**
    * Dispatching a workflow run — the `actions/workflows/.../dispatches` POST —
    * and reading the runs that result.
    *
@@ -212,6 +192,9 @@ export const TOKEN_SCOPES = {
     actions: 'write',
     contents: 'write',
   },
+
+  /** What a reviewer reads, and never writes: rows and provenance in `review-read-token-scopes.ts`. */
+  ...REVIEW_READ_TOKEN_SCOPES,
 
   /** The branch acts (`merge-bot retire`): their rows and provenance are `branch-token-scopes.ts`. */
   ...BRANCH_TOKEN_SCOPES,
