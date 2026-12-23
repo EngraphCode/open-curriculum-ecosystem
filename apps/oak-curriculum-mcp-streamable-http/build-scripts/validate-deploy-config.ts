@@ -2,7 +2,7 @@
  * Deploy-config validation gate for Vercel builds (MCP-475).
  *
  * @remarks
- * The Vercel required status check's predicate is "build + deploy
+ * The Vercel status check's predicate is "build + deploy
  * completed", but this app resolves its runtime configuration lazily at
  * first request — so an invalid environment value used to ship a
  * deployment that 500s on every route while the check stayed green

@@ -4,7 +4,7 @@ import { describeGitReadFailure, listTrackedPathSet } from '../../core/repositor
 import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
 
 import { loadCommandSurfaces } from './command-surface-files.js';
-import { findMissingFilteredCommands } from './command-surfaces.js';
+import { findMissingScopedCommands } from './command-surfaces.js';
 import {
   findMissingScriptCitations,
   type MissingScriptFinding,
@@ -26,10 +26,10 @@ import { loadWorkspaceScripts } from './workspace-scripts.js';
  * paths only.
  *
  * The commands a gate actually runs are read too: every package.json
- * script, the git hooks and the CI workflow steps. There only filtered calls
- * are checked (`command-surfaces.ts`): pnpm exits 0 without running anything
- * when a `--filter` names no workspace, so each must name a real workspace
- * and a script it defines.
+ * script, the git hooks and the CI workflow steps. There the calls that name
+ * their workspace are checked, by `--filter` or by `-C`
+ * (`command-surfaces.ts`): each must name a real workspace and a script it
+ * defines.
  *
  * Wired into `pnpm docs-validators:check`.
  *
@@ -98,15 +98,21 @@ const HOST_EXCLUDED_ROOTS: readonly string[] = [
   'docs/governance/model-behaviour-content/',
 ];
 
+function describeReason({ reason, scope, scriptName }: MissingScriptFinding): string {
+  if (reason === 'missing-script') {
+    return `no script "${scriptName}" in ${scope}`;
+  }
+  return reason === 'unknown-folder'
+    ? `no workspace in the folder "${scope}"`
+    : `no workspace named "${scope}"`;
+}
+
 function formatFindings(findings: readonly MissingScriptFinding[]): string {
   return findings
-    .map((finding) => {
-      const detail =
-        finding.reason === 'unknown-workspace'
-          ? `no workspace named "${finding.scope}"`
-          : `no script "${finding.scriptName}" in ${finding.scope}`;
-      return `  ${finding.path}:${String(finding.line)}  ${finding.match}  → ${detail}`;
-    })
+    .map(
+      (finding) =>
+        `  ${finding.path}:${String(finding.line)}  ${finding.match}  → ${describeReason(finding)}`,
+    )
     .join('\n');
 }
 
@@ -135,7 +141,7 @@ async function main(): Promise<void> {
   ]);
   const findings = [
     ...findMissingScriptCitations(files, scripts),
-    ...findMissingFilteredCommands(commandSurfaces, scripts),
+    ...findMissingScopedCommands(commandSurfaces, scripts),
   ];
 
   if (findings.length === 0) {
@@ -150,8 +156,8 @@ async function main(): Promise<void> {
     `validate-cited-scripts: ${String(findings.length)} invalid pnpm command reference(s).\n\n` +
       `${formatFindings(findings)}\n\n` +
       'Every `pnpm <script>` in a code span or fenced block must name a script the root or the ' +
-      'filtered workspace defines in package.json, and every filtered call in a package.json ' +
-      'script, a git hook or a CI workflow must name a real workspace and, unless it is a pnpm ' +
+      'filtered workspace defines in package.json, and every call with `--filter` or `-C` in a ' +
+      'package.json script, a git hook or a CI workflow must name a real workspace and, unless it is a pnpm ' +
       'built-in such as `exec`, a script that workspace defines. Fix the citation or the call, ' +
       'or add the script.',
   );

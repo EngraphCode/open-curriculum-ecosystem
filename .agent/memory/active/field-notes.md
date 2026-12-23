@@ -2839,3 +2839,13 @@ readings in the delegates' own transcripts were not swept. A further pass found 
   given them blind knows which arm it reads. The run was not made.
 - What it changes: search the skill's text, its references included, for a case's scenario before the
   case is kept, and read a few blinded answers before paying for the rest.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), Implementer: a procedure in a document, settled by running it
+
+- **A procedure written as commands in a document was settled by running it, not by reading it**
+  (pull requests 549 and 555, 2026-12-23). The Markdown-only push began as steps in prose and
+  became one block that stops at the first thing wrong. Each rule in it was then run against a
+  case that must pass and a case that must stop. One rule turned out too wide: it stopped a push
+  the ruling allows, and only a must-pass case could show that. Two runs of the test script had
+  proved nothing, because of mistakes in the script itself. What worked: for each condition, one
+  case on each side, and a check that each case failed or passed for the reason it was written for.

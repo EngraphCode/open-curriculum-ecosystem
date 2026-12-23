@@ -60,7 +60,7 @@ async function readCheckScript(): Promise<Result<string, Error>> {
 
 /**
  * The single PR-gating workflow. Coverage counts ONLY from here: its
- * `run-quality-gates` fan-in is the required status check, so its jobs
+ * `run-quality-gates` fan-in is a required status check, so its jobs
  * block merges. Other workflows (e.g. release.yml, which runs after a
  * successful main push) cannot gate a pull request, and counting their
  * commands as coverage would satisfy parity with a non-blocking run.
