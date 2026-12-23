@@ -9,7 +9,7 @@ An item marked "once" rests on one source: weigh it as an observation.
 - For uncommitted work, state the branch, the pushed head, the exact number of modified and new files, what is staged, what each file is, which checks passed and which remain, and tell the receiver to recount at pickup. If told to stop, do not revert the edits: say why they are uncommitted and which documents still disagree with them, and include the diff.
 - Name every untracked file or directory you leave, with its owner, and say that it is intended. Mentioned only by implication, it may be taken for an orphan and tidied away. Commit and push the rest of every worktree.
 - For a merge resolved but not committed, record what is staged, what was verified, and what was left unstaged on purpose, such as the owner's own edits. Document how to finish, but leave the choice to commit or unwind to the receiver or the owner, above all if the owner refused the commit. (once, 2026-07)
-- A session's scratch folder does not pass to its successor. Commit the inputs and record how to regenerate each preview or intermediate file; the successor regenerates and does not hunt for the originals.
+- A session's scratch folder does not pass to its successor. Commit the inputs and record how to regenerate each preview or intermediate file, so that the successor need not hunt for the originals. Where finished work is only in scratch, move it to the branch before you hand over; if you cannot, give its full path and say that it may be gone.
 
 ## A branch or a pull request
 
