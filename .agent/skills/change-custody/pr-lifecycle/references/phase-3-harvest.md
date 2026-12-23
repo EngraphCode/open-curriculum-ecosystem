@@ -72,7 +72,7 @@ live tickets where the platform is in use.
    this repository is automatic analysis (server-side, fired by the push
    webhook; no CI scan step), so where the ruleset requires the "SonarCloud
    Code Analysis" check
-   (`gh api 'repos/{owner}/{repo}/rules/branches/main'` lists what it
+   (`gh api repos/<owner>/<repo>/rules/branches/<base>` lists what it
    requires), that check can stay absent forever when the
    webhook drops: the ruleset shows it "expected", the merge endpoint
    refuses, and everything else is green

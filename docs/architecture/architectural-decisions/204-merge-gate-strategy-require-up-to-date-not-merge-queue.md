@@ -19,7 +19,7 @@ vulnerability scanning gate);
 required three status checks — `CodeQL`, `SonarCloud Code Analysis`, and
 `run-quality-gates` — plus a `required_deployments: [Preview]` rule and
 code-owner review. The ruleset is the authority on what is required now, and it
-differs by repository; `gh api 'repos/{owner}/{repo}/rules/branches/main'` reads
+differs by repository; `gh api repos/<owner>/<repo>/rules/branches/main` reads
 it. Without `strict_required_status_checks_policy`, two independently-green PRs
 can merge into a `main` that neither tested together (semantic merge skew: "both
 green, `main` breaks").
@@ -63,8 +63,8 @@ this was decided, `required_deployments: [Preview]`, and code-owner review.
 
 A merge queue requires **every** required gate to report a status (or
 deployment) against the temporary `merge_group` ref. None of the three
-checks required when this was decided does so as currently configured, and the route to fix each is heavy or
-self-contradicting:
+checks required when this was decided does so as currently configured, and the
+route to fix each is heavy or self-contradicting:
 
 - **CodeQL (default setup)** does not run on the `merge_group` event and cannot
   report in a queue. This is a long-standing, unresolved GitHub limitation:

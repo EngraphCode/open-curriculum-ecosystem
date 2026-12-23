@@ -97,8 +97,8 @@ branch carrying work is in a pull request or deleted (owner, 2026-09-24, two mes
 "do not assume that a branch existing on the remote means that it should be merged, assess each one first. I suspect most have been assessed before. Any that should not be merged get deleted. A branch on the remote is NOT a compromise, they are not safe, they are not a backup option, they should be in PRs, or they should be deleted. That is a rule, remember it").
 §6 carries the assessment, and the two circumstances in which an agent deletes a remote
 branch. A branch whose pull request was closed out is the one exception: it stands with
-none until §6 lets it be deleted, and no new draft is opened for it. The default branch is
-not a work branch, and
+none until §6 lets it be deleted, and no new draft is opened for it unless a session takes
+the work up again. The default branch is not a work branch, and
 neither is a mirror of an upstream's default branch that a fork sync lands on. The firing
 moment is the FIRST PUSH THAT CARRIES A COMMIT, as for a worktree above (GitHub refuses a pull request with no commits ahead of its base, so a push that carries
 none has no pull request to open). The coordination branch opens its fold PR as a draft

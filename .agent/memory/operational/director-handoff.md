@@ -164,7 +164,7 @@ conveniences, never the only home.
    that the fold's pull request merged and the folded branch is retired; no successor is
    expected.
 5. **A settle watch on the landing-slot holder**: required checks green by name
-   (the names read from the ruleset: `gh api 'repos/{owner}/{repo}/rules/branches/main'`),
+   (the names read from the ruleset: `gh api repos/<owner>/<repo>/rules/branches/<base>`),
    no requested review unfinished (pr-lifecycle's state machine, item 5), zero unresolved
    review threads, then `CLEAN`; it stops loud on every
    terminal state (closed, head moved, a check failed, threads unresolved, not clean) and never
