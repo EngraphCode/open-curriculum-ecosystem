@@ -125,6 +125,76 @@
           "reappraisal": "This overwrites every in-flight edit in the tree \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
+          "pattern": "git checkout --",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout .",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout .*",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout :*",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout /*",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout * *",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout --pathspec-from-file",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
+        },
+        {
+          "pattern": "git checkout --force",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
+        },
+        {
+          "pattern": "git switch --force",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
+        },
+        {
+          "pattern": "git switch --discard-changes",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This throws away every uncommitted edit in the worktree, other agents' included, beyond recovery. Commit the edits first, then change branch plainly; git stops by itself where they would conflict."
+        },
+        {
           "pattern": "git restore",
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
@@ -252,6 +322,13 @@
           "reappraisal": "This deletes a branch without proving its commits landed. Delete a merged branch with `git branch -d` or `pnpm agent-tools merge-bot retire --branch <name>`; when either refuses, read its reason; keep the branch and report it."
         },
         {
+          "pattern": "cat .env",
+          "match": "env-file-print",
+          "concept": "secret-disclosure",
+          "citation": "docs/governance/safety-and-security.md",
+          "reappraisal": "This would print an env file, and the keys in it, into the transcript. Read `.env.example` for the names, count matches with `grep -c`, or load the file without printing it with `set -a; . ./.env; set +a`."
+        },
+        {
           "pattern": "for(;;)",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/rules/no-unbounded-host-load.md",
@@ -290,10 +367,7 @@
       "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify`, `git --no-gpg-sign`); `worktree-destruction` (`git reset --hard`, `git clean -fd`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/rules/unattended-seats-never-prompt.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at commit-time. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
     },
     "preToolUseContent": {
-      "blocked_patterns": [
-        "-- jc:",
-        "-- JC:"
-      ],
+      "blocked_patterns": ["-- jc:", "-- JC:"],
       "scoped_blocks": [
         {
           "concept": "expediency-hedging",
@@ -372,9 +446,7 @@
         {
           "concept": "sha-in-permanent-doc",
           "kind": "regex",
-          "patterns": [
-            "\\b(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\\b"
-          ],
+          "patterns": ["\\b(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\\b"],
           "include_paths": [
             ".agent/practice-core/",
             ".agent/sub-agents/roles.md",
@@ -383,17 +455,9 @@
             "principles.md",
             "testing-strategy.md"
           ],
-          "exclude_paths": [
-            "provenance.yml",
-            "archive/",
-            "fixtures/",
-            "/tests/",
-            ".test.ts"
-          ],
+          "exclude_paths": ["provenance.yml", "archive/", "fixtures/", "/tests/", ".test.ts"],
           "excludes_inline_code": true,
-          "excludes_lines_with": [
-            "(historical reference)"
-          ],
+          "excludes_lines_with": ["(historical reference)"],
           "citation": "Moving targets do not belong in permanent docs (PDR-079 portable surfaces only \u2014 ADRs are repo-bound and out of scope)",
           "reappraisal": "State the durable fact rather than this pointer; if a genuine historical reference is needed, mark it explicitly as one. The fix removes the dependence on a moving target."
         },
@@ -440,11 +504,7 @@
         {
           "concept": "menu-framing",
           "kind": "literal",
-          "patterns": [
-            "for owner verdict",
-            "for owner decision",
-            "for owner ratification"
-          ],
+          "patterns": ["for owner verdict", "for owner decision", "for owner ratification"],
           "include_paths": [
             ".agent/practice-core/",
             ".agent/sub-agents/roles.md",
@@ -480,9 +540,7 @@
             "/private/var/folders",
             "/var/folders"
           ],
-          "include_paths": [
-            ""
-          ],
+          "include_paths": [""],
           "exclude_paths": [
             "important-state-not-in-temp-files.md",
             "./.agent/hooks/policy.json",
