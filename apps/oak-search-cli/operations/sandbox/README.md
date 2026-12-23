@@ -2,6 +2,8 @@
 
 Development and testing utilities for ingesting fixture data.
 
+`pnpm sandbox:ingest` does not run at present, with or without `--dry-run`: it stops with an error before it writes anything. The rest of this page describes what it is for.
+
 ## Scripts
 
 ### `ingest.ts`

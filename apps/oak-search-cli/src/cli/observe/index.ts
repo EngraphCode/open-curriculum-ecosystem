@@ -13,7 +13,7 @@
  * ```bash
  * oaksearch observe telemetry --limit 50
  * oaksearch observe summary
- * oaksearch observe purge --older-than-days 30 --target primary
+ * oaksearch observe purge --older-than-days 30 --target primary --force
  * ```
  */
 
@@ -103,7 +103,7 @@ function registerSummaryCmd(
 ): void {
   parent
     .command('summary')
-    .description('Show aggregated zero-hit summary')
+    .description('Show the zero-hit summary held in memory, which is empty in each new run')
     .action(
       withLoadedCliEnv(
         cliEnvLoader,
@@ -145,7 +145,7 @@ export function observeCommand(
   registerPassThrough(
     cmd,
     'purge',
-    'Delete persisted zero-hit events older than retention window',
+    'Delete persisted zero-hit events older than --older-than-days (default: the configured retention, 30 days if unset); needs --force',
     'operations/observability/delete-zero-hit-events.ts',
     { cliEnvLoader },
   );

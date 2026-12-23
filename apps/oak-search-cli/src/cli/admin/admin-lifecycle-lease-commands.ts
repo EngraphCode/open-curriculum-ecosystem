@@ -76,7 +76,9 @@ export function registerInspectLeaseCmd(parent: Command, cliEnvLoader: SearchCli
  * Register the `admin release-lease` subcommand.
  *
  * Force-releases any lifecycle lease for the target, regardless of
- * holder or expiry. Use when a process has died and left a stale lease.
+ * holder or expiry, so a second lifecycle command can start while the
+ * holder still runs. Use it only when the holder has died. An expired
+ * lease needs no release: the next lifecycle command takes it over.
  *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
@@ -84,7 +86,9 @@ export function registerInspectLeaseCmd(parent: Command, cliEnvLoader: SearchCli
 export function registerReleaseLeaseCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('release-lease')
-    .description('Force-release a stuck lifecycle lease')
+    .description(
+      'Remove the lease that stops two lifecycle commands running on the target at once, whoever holds it; run inspect-lease first',
+    )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv) => {
         const esClient = createEsClient(cliEnv);
