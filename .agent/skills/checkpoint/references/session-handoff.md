@@ -258,9 +258,11 @@ shared worktree changes hands,
    as its own `chore(continuity)` commit
    (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`));
    the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
-   stands unchanged. The home of
-   every checkpoint and continuity record is the primary checkout's day-stamped
-   coordination branch, by pathspec, riding its fold; no seat mints a private
+   stands unchanged. A
+   checkpoint or continuity record goes, by pathspec, on the branch of the work
+   it belongs to (owner, 2026-12-13, verbatim: "records can be recorded in any
+   OCE branch"), or else on the day-stamped coordination branch, in its worktree,
+   and rides that branch's pull request; no seat mints a private
    records branch (owner, 2026-09-15, verbatim: "the whole point of
    coordination branches is to have a common home for things like wraps").
    Cadence, reconciled with the ruling above: commit records at each state

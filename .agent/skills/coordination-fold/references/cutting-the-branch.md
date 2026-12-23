@@ -55,7 +55,9 @@ on a downstream checkout whose default branch is not `main`, the tool's
 own default would name the upstream mirror's tip and the cut would start
 from the wrong lineage (a fork-line seat paid for this on 2026-09-06; the
 cure was passing the fork's default branch explicitly). An unresolvable
-ref is a typed refusal. Cut tree-preserving and publish:
+ref is a typed refusal. The branch is cut into a coordination worktree of its
+own, and the primary checkout stays on the default branch. The recipe runs
+from any checkout of the clone:
 
 ```bash
 # A single-branch clone has no remote-tracking ref for the default branch
@@ -66,14 +68,19 @@ git fetch origin "${NAME}:refs/remotes/origin/${NAME}"
 git remote set-head origin --auto
 DEFAULT="$(git symbolic-ref --short refs/remotes/origin/HEAD)"
 BASE="$(git rev-parse "$DEFAULT")"
-git switch -c "$(pnpm --silent agent-tools coordination successor-name --base "$BASE")" "$BASE"
-git push -u origin HEAD
+PRIMARY="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
+NEXT="$(pnpm --silent agent-tools coordination successor-name --base "$BASE")"
+NEXT_TREE="$PRIMARY/.claude/worktrees/$(printf '%s' "$NEXT" | tr / -)"
+git worktree add --no-track "$NEXT_TREE" -b "$NEXT" "$BASE"
+# Make the new worktree buildable (set-up-worktree-lane, step 3), then push from it.
+git -C "$NEXT_TREE" push -u origin HEAD
 ```
 
 Resolve the base ONCE and pass the same full sha to both the mint and
 the cut: two separate resolutions of the default branch race a concurrent
 fetch (name encodes tip A, branch starts at tip B), and the lineage the
-name carries is then false from birth.
+name carries is then false from birth. `--no-track` keeps the default
+branch from becoming the new branch's upstream; the push sets the right one.
 
 ## When this fires
 

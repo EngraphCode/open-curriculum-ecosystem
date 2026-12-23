@@ -71,8 +71,7 @@ If these show no work for you, ask the owner. Nothing below names a next job.
   `eef-corpus-markdown-projection`).
 - **The primary checkout stays on `main`**, and the coordination branch sits in a worktree (the
   owner, 2026-12-11: "The primary checkout stays on main and is kept up to date, the coordination
-  branch can sit in a coordination worktree"). The rule `coordination-branch-rotation`, Action 5,
-  still says the reverse; its correction is owed.
+  branch can sit in a coordination worktree").
 
 **Deep consolidation status**: due. The field notes ran to 2,412 lines on 2026-12-22 (`wc -l`), against
 their limit of 300; `graduate` is the pass.

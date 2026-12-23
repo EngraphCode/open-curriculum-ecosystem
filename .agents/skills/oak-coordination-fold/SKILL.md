@@ -17,8 +17,9 @@ Fold the live coordination branch to main and rotate — the full converge-and-r
 Executes the converge-and-rotate shape whose doctrine lives in
 [`coordination-branch-rotation`](../../../.agent/rules/coordination-branch-rotation.md)
 — the rule owns WHAT and WHEN; this skill owns the ceremony's HOW. The
-seat running it is normally the Director/principal (the primary checkout
-resides on the coordination branch).
+seat running it is normally the Director/principal, working in the
+coordination worktree, which holds the coordination branch. The primary
+checkout stays on the default branch.
 
 A coordination branch is always cut and named by the recipe in
 [`references/cutting-the-branch.md`](../../../.agent/skills/coordination-fold/references/cutting-the-branch.md),
@@ -47,8 +48,10 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
 
 ## Preconditions
 
-1. Confirm the primary sits on the live coordination branch and that its
-   draft PR, opened at the branch's first records push (step 10), is the
+1. Confirm that the coordination worktree (`git worktree list` names it)
+   sits on the live coordination branch, that the primary checkout sits on
+   the default branch, and that the coordination branch's draft PR, opened
+   at the branch's first records push (step 10), is the
    one PR open for it (`gh pr list --repo <owner>/<name> --state open --head
    <branch>`). The listing names the branch: an unfiltered one returns every
    author's pull requests and stops at thirty, so on a repository other
@@ -65,7 +68,7 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    branch from the default branch in a worktree, with its own pull request
    counted toward the WIP limit, and the Practice agents decide whether it
    needs changes before it merges.
-   Immediately before each push from the primary (steps 5, 9 and 10),
+   Immediately before each push from a coordination worktree (steps 5, 9 and 10),
    check by name each tracked file dirty at that moment
    (`git diff --name-only --diff-filter=d HEAD`), with
    `pnpm exec prettier --check --ignore-unknown -- <files>` and
@@ -106,8 +109,8 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    of 2026-10-10 on that retrospective's proposal 3). The fold is
    the Director's ceremony in a team session and the seat's own at n=1; it
    takes the slot at its time unless a synced holder waits for a leg, and a
-   worktree seat that must write a record into the primary's coordination
-   branch does so by an append-mode scripted write into the primary tree,
+   seat in another worktree that must write a record on the coordination
+   branch does so by an append-mode scripted write into the coordination worktree,
    runs no git there, and names the paths to the folding seat.
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
 memory surfaces, the class
@@ -141,7 +144,7 @@ Steps 3 to 10 of the ceremony are in one reference file. Read it in full at the 
 
 | Read | When |
 | --- | --- |
-| [`references/ceremony.md`](../../../.agent/skills/coordination-fold/references/ceremony.md) | Before the first commit of a fold (step 3), once the preconditions hold, and again on reaching each step from 4 to 10: the steps are here whole, and "step 5", "step 9" and "step 10" above mean this file. Read it before the sweep is committed: step 4 holds a settings file the harness rewrites out of the sweep, and says which records are committed last. Open it again when a foreign index lock appears on the primary; when the default branch moves during or just after the ceremony; before any push once the fold PR has merged (nothing goes to the folded name); and when the folded branch's tip reads unmerged at the cut. Step 11, below, follows step 10 |
+| [`references/ceremony.md`](../../../.agent/skills/coordination-fold/references/ceremony.md) | Before the first commit of a fold (step 3), once the preconditions hold, and again on reaching each step from 4 to 10: the steps are here whole, and "step 5", "step 9" and "step 10" above mean this file. Read it before the sweep is committed: step 4 holds a settings file the harness rewrites out of the sweep, and says which records are committed last. Open it again when a foreign index lock appears in the coordination worktree; when the default branch moves during or just after the ceremony; before any push once the fold PR has merged (nothing goes to the folded name); and when the folded branch's tip reads unmerged at the cut. Step 11, below, follows step 10 |
 
 ## Checkpoint-not-closeout
 
