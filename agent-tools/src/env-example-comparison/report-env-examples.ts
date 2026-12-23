@@ -3,7 +3,7 @@
  */
 import { posix } from 'node:path';
 
-import { compareEnvFiles } from './compare-env-files.js';
+import { compareEnvFiles, unreadLines, type Report } from './compare-env-files.js';
 import { parseEnvFile } from './parse-env-file.js';
 
 const REAL_FILES = ['.env', '.env.local'] as const;
@@ -23,12 +23,6 @@ export interface Checkout {
   committed(path: string): string;
   /** The text of a file on disk, or undefined when there is none; throws when it cannot be read. */
   real(path: string): string | undefined;
-}
-
-/** The lines to show, and whether every file was read. */
-interface Report {
-  readonly lines: readonly string[];
-  readonly complete: boolean;
 }
 
 /** The names that `sources` names as a variable. */
@@ -69,9 +63,16 @@ function reportReal(
     example === undefined
       ? `${path}: no example beside it`
       : `${path} against ${posix.join(posix.dirname(path), EXAMPLE_FILE)}`;
+  const { lines, complete } = compareEnvFiles({ example: example ?? '', real }, known);
+  return { lines: [title, ...lines], complete };
+}
+
+/** The report on an example that has no real file beside it. */
+function reportAlone(path: string, example: string): Report {
+  const unread = unreadLines('example', parseEnvFile(example));
   return {
-    lines: [title, ...compareEnvFiles({ example: example ?? '', real }, known)],
-    complete: true,
+    lines: [`${path}: no real file beside it`, ...unread],
+    complete: unread.length === 0,
   };
 }
 
@@ -105,9 +106,7 @@ export function reportEnvExamples(checkout: Checkout): Report {
     const reals = REAL_FILES.flatMap(
       (file) => reportReal(checkout, posix.join(folder, file), example, known) ?? [],
     );
-    return reals.length === 0 && example !== undefined
-      ? [{ lines: [`${path}: no real file beside it`], complete: true }]
-      : reals;
+    return reals.length === 0 && example !== undefined ? [reportAlone(path, example)] : reals;
   });
   return {
     lines: reports.flatMap(({ lines }) => lines),

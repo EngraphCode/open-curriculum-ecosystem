@@ -152,7 +152,7 @@ its exit code and its own last line, and says that the rest is above. A cause is
 saw it, and a guess is called a guess. Paths are given from the root, with the checkout named where there
 could be two. A "no" always comes with its reasons. The tool's last line on stderr is
 `<command>: FAILED (exit 1) <CODE>: <what>. Next: <step>`, with `REFUSED (exit 3)` for a no and
-`WRONG CALL (exit 2)` for wrong usage. If no step is known, it says so. A package runner may add a line of
+`WRONG CALL (exit 2)` for wrong usage. If no step is known, it says so. A package runner may add lines of
 its own after it.
 
 - **Why:** an error with no subject or no next step costs a search for what the tool already knew.

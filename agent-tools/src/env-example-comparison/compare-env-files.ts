@@ -9,6 +9,12 @@ export interface EnvFilePair {
   readonly real: string;
 }
 
+/** The lines to show, and whether every file they speak of was read whole. */
+export interface Report {
+  readonly lines: readonly string[];
+  readonly complete: boolean;
+}
+
 /** Each name, and where its file holds it, in the file's order. */
 type NamePlaces = ReadonlyMap<string, EnvName>;
 
@@ -110,15 +116,18 @@ function namesInBothFiles(inExample: NamePlaces, inReal: NamePlaces): readonly s
   ];
 }
 
-/** The groups that say which lines of the real file were not read, by number alone. */
-function unreadLines({ unread, stoppedAt }: EnvOutline): readonly string[] {
+/** The groups that say which lines of `file` were not read, by number alone. */
+export function unreadLines(
+  file: 'example' | 'real file',
+  { unread, stoppedAt }: EnvOutline,
+): readonly string[] {
   return [
     ...group(
-      'Not a name, a comment or a blank in the real file:',
+      `Not a name, a comment or a blank in the ${file}:`,
       unread.map((line) => `line ${String(line)}`),
     ),
     ...group(
-      'The real file was read no further than a quote that never closes:',
+      `The ${file} was read no further than a quote that never closes, or has more text after it:`,
       stoppedAt === undefined ? [] : [`line ${String(stoppedAt)}`],
     ),
   ];
@@ -131,15 +140,19 @@ function unreadLines({ unread, stoppedAt }: EnvOutline): readonly string[] {
  * @param known - The names of the real file that may be shown
  * @returns Lines that hold no value, no comment and no name that is not known
  */
-export function compareEnvFiles(pair: EnvFilePair, known: ReadonlySet<string>): readonly string[] {
+export function compareEnvFiles(pair: EnvFilePair, known: ReadonlySet<string>): Report {
   const example = parseEnvFile(pair.example);
   const real = parseEnvFile(pair.real);
   const inExample = byName(example.names);
   const inReal = byName(real.names);
-  const differences = [
+  const unread = [...unreadLines('example', example), ...unreadLines('real file', real)];
+  const lines = [
     ...namesInOneFile(inExample, inReal, known),
     ...namesInBothFiles(inExample, inReal),
-    ...unreadLines(real),
+    ...unread,
   ];
-  return differences.length === 0 ? ['  No difference.'] : differences;
+  return {
+    lines: lines.length === 0 ? ['  No difference.'] : lines,
+    complete: unread.length === 0,
+  };
 }
