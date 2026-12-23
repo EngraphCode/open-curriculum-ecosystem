@@ -801,7 +801,7 @@ plan:whyNotScript a owl:ObjectProperty ;
 
 plan:settledHere a owl:ObjectProperty ;
   rdfs:label "Settled here"@en ;
-  skos:definition "Decisions that this plan makes, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both."@en ;
+  skos:definition "Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Section .
 
