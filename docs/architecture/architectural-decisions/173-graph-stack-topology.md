@@ -377,15 +377,21 @@ that work separately.
 
 **Negative / cost accepted**:
 
-- Five external dependencies are adopted (`jsonld.js`, `rdf-canonize`, `n3`,
-  `rdf-validate-shacl`, `oxigraph`); each is behind a versioned adapter so it
-  is replaceable, but the dependency surface grows. `oxigraph` is a SPARQL
-  engine compiled to WebAssembly, with no dependencies of its own. The
-  alternative was one engine for both, `shacl-engine`, whose SPARQL support
-  runs on Comunica. Measured on 2026-12-23, that would add 347 new packages to the
-  lockfile, with 14 high-severity audit findings, against 17 and none for
-  `rdf-validate-shacl` with `oxigraph`. The price is that a constraint written
-  as a query is not seen by other SHACL processors.
+- Six external dependencies are adopted (`jsonld.js`, `rdf-canonize`, `n3`,
+  `yaml`, `rdf-validate-shacl`, `oxigraph`), so the dependency surface grows.
+  `graph-core` puts `jsonld.js` expansion, compaction and framing behind a
+  versioned adapter, and `rdf-canonize` behind one module that pins RDFC-1.0, so
+  that each is replaceable there. `graph-ingest` uses `n3`, `yaml` and
+  `jsonld.js`'s conversion to RDF directly, and the last two are for
+  `graph-validate` alone. `oxigraph` is a SPARQL engine compiled to WebAssembly,
+  with no dependencies of its own. The alternative was one engine for both,
+  `shacl-engine`, whose SPARQL support
+  runs on Comunica. Measured on 2026-12-23 by package name, that would bring 347
+  packages new to the lockfile, with 14 high-severity audit findings, against 17
+  and none for `rdf-validate-shacl` with `oxigraph`, themselves counted. (Those 17
+  are 18 lockfile entries: `rdf-canonize` 3.4.0 is a second version of a package
+  already there.) The price is that a constraint written as a query is not seen by
+  other SHACL processors.
 - The deferred `graph-future` workspace is a deliberate gap — adapter seams
   exist from day one, but consumers requiring RDF 1.2 / JSON-LD 1.2 wire
   formats will need to author the workspace before those adapters can ship.

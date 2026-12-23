@@ -7,7 +7,14 @@ import { describe, expect, it } from 'vitest';
 import { createDataset } from '../dataset/index.js';
 import { literal, namedNode, quad } from '../data-factory/index.js';
 import type { DatasetCore } from '../dataset/index.js';
-import type { JsonLdDocument, JsonLdFrame, JsonLdObject } from './processor.js';
+import type {
+  JsonLdContext,
+  JsonLdDocument,
+  JsonLdFrame,
+  JsonLdObject,
+  JsonLdProcessor,
+  JsonLdProcessorResult,
+} from './processor.js';
 import { createJsonLdProcessor } from './processor.js';
 
 const SKOS_CONCEPT_IRI = 'http://www.w3.org/2004/02/skos/core#Concept';
@@ -15,6 +22,14 @@ const SKOS_PREF_LABEL_IRI = 'http://www.w3.org/2004/02/skos/core#prefLabel';
 const EXAMPLE_VOCAB_PREFIX = 'https://example.org/vocab#';
 const EXAMPLE_THREAD_IRI = `${EXAMPLE_VOCAB_PREFIX}Thread`;
 const RDF_TYPE_IRI = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type';
+
+const REMOTE_CONTEXT = 'https://context.invalid/person.jsonld';
+const importingContext: JsonLdContext = { '@import': REMOTE_CONTEXT };
+const scopedByAddress: { '@container': '@set'; '@id': string; '@context': string } = {
+  '@container': '@set',
+  '@id': 'https://schema.org/knows',
+  '@context': REMOTE_CONTEXT,
+};
 
 const skosContext = {
   skos: 'http://www.w3.org/2004/02/skos/core#',
@@ -215,6 +230,33 @@ describe('JsonLdProcessor integration', () => {
       expect(result.error.message).toContain(
         'Remote JSON-LD context loading is disabled for graph-core',
       );
+    }
+  });
+
+  // Only the document loader refuses an `@import`: the check for a remote
+  // context looks at `@context` alone.
+  it.each<[string, (processor: JsonLdProcessor) => Promise<JsonLdProcessorResult<unknown>>]>([
+    ['expand', (processor) => processor.expand({ '@context': importingContext, '@id': 'urn:a' })],
+    ['compact', (processor) => processor.compact({ '@id': 'urn:a' }, importingContext)],
+    ['frame', (processor) => processor.frame({ '@id': 'urn:a' }, { '@context': importingContext })],
+  ])('refuses to load a context that %s imports, and names its address', async (_name, run) => {
+    const result = await run(createJsonLdProcessor());
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.message).toContain(`Refused to load ${REMOTE_CONTEXT}`);
+    }
+  });
+
+  it.each<[string, JsonLdContext]>([
+    ['an address', { knows: scopedByAddress }],
+    ['an import', { knows: { '@id': 'https://schema.org/knows', '@context': importingContext } }],
+  ])('names the address when a scoped context is %s', async (_form, context) => {
+    const result = await createJsonLdProcessor().expand({ '@context': context, '@id': 'urn:a' });
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error.message).toContain(REMOTE_CONTEXT);
     }
   });
 });

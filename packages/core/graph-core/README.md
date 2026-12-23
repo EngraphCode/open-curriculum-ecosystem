@@ -27,6 +27,7 @@ canonicalisation, and the vocabulary registry.
 - `@oaknational/graph-core/jsonld`
 - `@oaknational/graph-core/canon`
 - `@oaknational/graph-core/vocab`
+- `@oaknational/graph-core/graph-view`
 
 Each sub-path is pre-declared so consumers can target a stable import
 shape from WS1.2 onward without further package.json churn.
@@ -38,6 +39,7 @@ pnpm --filter @oaknational/graph-core type-check
 pnpm --filter @oaknational/graph-core lint
 pnpm --filter @oaknational/graph-core test
 pnpm --filter @oaknational/graph-core build
+pnpm --filter @oaknational/graph-core test:e2e
 ```
 
 ## License
