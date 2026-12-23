@@ -2682,8 +2682,8 @@ account.
   would have.
 - **"Nothing was found that needs it" was untrue of some commands.** Three plans in the backlog name
   `claude-agent-ops cleanup`, two of them to extend it, and the manifest of shared state names
-  `collaboration-state check` as a validator. The search had covered code, docs and skills, and not old plans, thread records or
-  manifests.
+  `collaboration-state check` as a validator. The search had covered code, docs and skills, and not
+  old plans, thread records or manifests.
 - **The seat turned a survey that the owner had asked for into a plan, and took one "yes to all" for
   the whole.** He wrote: "I haven't decided what the resulting actions should be yet".
 
