@@ -2973,3 +2973,39 @@ Written by an Implementer from the Coordinator's notes.
 - **In one trial, a whole reading before a wide edit paid** where a missed place would cost more
   than about 3 dollars to find later (one instance). Scope: that trial; the figure is its own, not
   a threshold.
+
+## 2026-12-23 — Eclipse lifts Dawn (2a9d34), Coordinator: sorting the rules
+
+Written by an Implementer from the Coordinator's notes. One piece of work, this day: twelve of the
+127 rule files were read as 189 duties, and each duty was given a proposed place.
+
+- **The words were kept and the places failed.** Two readers, a settler and a loss reader had
+  passed the lists. The loss reader held words against words and could not see a place. A later
+  reader asked of 70 duties whether everyone whom the duty binds reads the new place before the
+  act: for 37 the answer was no. A started agent is shown one line for each rule and is not sent
+  to `start-right` (seen for an implementer, inferred for the other kinds). What worked was that
+  question, asked of every line and not of a sample.
+- **"No sentence was lost" was shown on paper only.** An outside reviewer asked what showed that
+  one agent would behave better, and nothing did. The next stage, already planned and priced, was
+  stopped on that question.
+- **Three trials ran before anybody opened the skill `experiment`.** Its step 4 wants the owner's
+  sign-off on the page before anything runs, "a pilot included", and none of the three had it.
+  They had gone by other names, such as a pilot, a reading and a comparison. The skill's
+  description names pilots and comparisons, so the name of the work was enough to find it.
+- **Two estimates for a form not yet tried were several times too low.** The twelve rules were put
+  at 9 to 19 dollars and cost 90.51. A next wave of fifteen rules was put at 23 to 29, and one of
+  ten, once the twelve had been priced, at 86 to 103. The first reading alone cost 17.09, inside
+  its estimate: what was missing was the second reader, the settlers and the loss readers.
+- **A mend that wrote short texts afresh halved four duties that had been whole.** The duties had
+  been joined into short texts, and the mend answered most of the faults that a reader had named.
+  The second reading found the four new losses only because it looked beyond its own list. The mend
+  after that began by putting the first version's exact words back.
+- **Being told a duty went with keeping it, for one duty of three.** In transcripts from 21
+  December on, implementer runs that wrote to GitHub always did so as the bot in 5 of 107 where
+  they had only the rule's name, in 50 of 74 where the brief or the definition said it, and in 43
+  of 56 where they had opened the rule. For two others, a piped exit code and staging by wildcard,
+  no such difference could be shown. No cause is shown either: nobody gave the briefs out by
+  chance, and whoever wrote the duty into one may already have meant to use the bot.
+- **Waking agents after a pause cost more than their work.** They loaded their whole past again:
+  12.58 of the 19.04 dollars of one last round. A fresh agent given only the rows and the findings
+  was the cheaper way proposed; it was not tried.
