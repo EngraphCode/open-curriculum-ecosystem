@@ -2943,3 +2943,8 @@ Written by an Implementer from the Coordinator's notes.
   confirmed another. What it changes: a brief that asks for a trial of git names a registered
   worktree cut for the purpose, or plain shell on copied files, and a reader who sees the clash
   says so before the trial.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: reading before a wide edit
+
+- **In one trial, a whole reading before a wide edit paid** where a missed place would cost more
+  than about 3 dollars to find later (one instance).
