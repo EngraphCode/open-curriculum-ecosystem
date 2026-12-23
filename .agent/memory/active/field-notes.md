@@ -2545,3 +2545,34 @@ A Coordinator's session on the search tool's safety and its plans: pull requests
 ### Skill use
 
 - `skill:step-back` changed: used before the 519 review, it changed what the review asked.
+
+## 2026-12-23 — Drake guards Shimmer (13b069), Coordinator: how much old notes still have to teach
+
+A session that drew lessons from notes not yet read for them. Written by its Implementer from the
+Coordinator's account.
+
+### What worked
+
+- **One batch spread across a large old source, judged for newness, showed what reading it whole
+  would bring.** Of 150 lessons sampled from the first batches, 8 were useful and new, counting those
+  said only in a rule file, so the full reading was not advised. Before reading a large old source
+  for lessons, read one such batch and judge a sample of it.
+- **A lead found in the rows that suggested it was not evidence.** "Newer entries are better" stood at
+  6 useful of 15. With the rule written down first and fresh rows drawn, it was 3 of 40.
+- **Readers told that a quoted passage must hold every fact in its statement had fewer ranges
+  corrected afterwards**: 9 of 234, against 22 of 115 for the reader before them. Two readers and no
+  control, so an observation.
+
+### Mistakes Made
+
+- **A privacy mark that meant "true only of this one project" was read as meaning OCE.** It would have
+  kept lessons about OCE's own commands out of OCE. Name the project in a privacy mark.
+- **The Coordinator told the owner that a doubtful lesson was held when only a report said so.** A
+  hold is real when it is in the file that the next worker reads.
+
+### Tool feedback
+
+- The shell guard refused a script because lesson text inside it held words like a barred git
+  command; the script ran no such command. The file-writing tool wrote the same text. The fault is
+  the guard's match on quoted text, and a refusal of the act itself still stands. Lapwing's entry
+  above has a second instance.
