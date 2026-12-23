@@ -55,7 +55,7 @@ export function registerPromoteCmd(parent: Command, cliEnvLoader: SearchCliEnvLo
   parent
     .command('promote')
     .description(
-      'Switch the target to a staged version, then delete older versions; on primary, the default, this changes live search',
+      'Switch the target to a staged version, then delete older versions; on primary, the default, this changes live search. Not for the sandbox: it overwrites the metadata record that primary uses',
     )
     .requiredOption(
       '--target-version <version>',
@@ -111,7 +111,7 @@ export function registerRollbackCmd(parent: Command, cliEnvLoader: SearchCliEnvL
   parent
     .command('rollback')
     .description(
-      'Switch the target back to the previous version; on primary, the default, this changes live search. A second run switches forward again. Synonyms are not restored',
+      'Switch the target back to the previous version; on primary, the default, this changes live search. A second run switches forward again. Synonyms are not restored. Not for the sandbox: it overwrites the metadata record that primary uses',
     )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv) => {

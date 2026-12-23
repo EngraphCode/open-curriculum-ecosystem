@@ -78,8 +78,9 @@ async function runDeleteVersionCommand(
  * Acquires the lifecycle lease to prevent concurrent mutations.
  * Refuses if the version is currently serving live aliases.
  * Blocks if deleting the rollback target, unless `--force` is passed. The
- * rollback target is read from the metadata record; when that cannot be
- * read, nothing is blocked as the rollback target.
+ * rollback target is read from the metadata record; when that is missing,
+ * cannot be read or was written for the other target, the rollback target is
+ * not protected. The version format is not checked.
  *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
@@ -88,7 +89,7 @@ export function registerDeleteVersionCmd(parent: Command, cliEnvLoader: SearchCl
   parent
     .command('delete-version <version>')
     .description(
-      'Delete all 6 indexes of one version of the target, given in full (vYYYY-MM-DD-HHmmss); refuses the live version. Check the result with "admin status"',
+      'Delete all 6 indexes of one version of the target; refuses the live version. Give one exact, full version (vYYYY-MM-DD-HHmmss), never a wildcard, list or partial name: the format is not checked. Check the result with "admin status"',
     )
     .option('--force', 'Delete even the version that rollback would return to', false)
     .action(

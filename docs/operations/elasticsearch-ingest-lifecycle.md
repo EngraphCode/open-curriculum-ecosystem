@@ -43,7 +43,8 @@ When running ingest in an agentic workflow:
 ## Validation and Ingest Sequence
 
 Read [Before you run a command that writes](../../apps/oak-search-cli/README.md#before-you-run-a-command-that-writes)
-first.
+first. On the sandbox use only `admin stage`: the steps here that run `versioned-ingest` or `promote` are
+for the primary.
 
 ### Step 0.5 — Capture immutable baseline evidence pack
 
@@ -51,7 +52,7 @@ Run from `apps/oak-search-cli`:
 
 ```bash
 RUN_TS="$(date +%Y%m%d-%H%M%S)"
-INDEX_TARGET="${INDEX_TARGET:-primary}" # set to sandbox for sandbox recovery
+INDEX_TARGET="${INDEX_TARGET:-primary}" # set to sandbox to inspect the sandbox
 export SEARCH_INDEX_TARGET="${INDEX_TARGET}" # overrides a target set in any env file
 EVIDENCE_DIR="recovery-evidence/${RUN_TS}-phase0-baseline"
 mkdir -p "${EVIDENCE_DIR}"

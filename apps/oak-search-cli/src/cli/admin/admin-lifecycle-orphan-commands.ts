@@ -148,7 +148,7 @@ export function registerCleanupOrphansCmd(parent: Command, cliEnvLoader: SearchC
     )
     .option(
       '--confirm',
-      'Delete the listed versions; check first that "meta get" names the live version, since only that record protects the previous one; check the result with "admin status"',
+      'Delete the listed versions; check first that a version is live and "meta get" names it, since only that record protects the previous one; check the result with "admin status"',
       false,
     )
     .action(
