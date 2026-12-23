@@ -96,10 +96,10 @@ function lay(): void {
 }
 
 function findFaults(): readonly string[] {
-  accessSync(PLANS, constants.X_OK);
   const shebang = readFileSync(PLANS, 'utf8').startsWith('#!/usr/bin/env node')
     ? []
     : ['the built plans command does not start with its shebang'];
+  accessSync(PLANS, constants.X_OK);
   lay();
   putCase('proof-kind');
   const accepted = run(CASES, '--cases', './a-case');
