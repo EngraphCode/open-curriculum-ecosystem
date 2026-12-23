@@ -99,8 +99,7 @@ Read the one for the point you are at, in full, before acting at that point.
 
 ## Ground First (reading order)
 
-Ground yourself before beginning work. Read in the order below; each
-step leads to the surfaces the next step assumes.
+Read in the order below; each step leads to the surfaces the next step assumes.
 
 Ground with the proper instruments. Dumping a corpus into context (whole
 files, whole diffs) is unreadable at the altitude the work needs and forces
@@ -129,8 +128,7 @@ layer is the plan-body first-principles-check rule.**
 
 For Codex or any other platform that does not auto-load canonical
 rules, read every canonical `.agent/rules/*.md` file listed in
-`RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
-inventory rather than copying the rule list here.
+`RULES_INDEX.md` before substantive work.
 
 ### 2. ADRs for the workstream
 
@@ -211,6 +209,9 @@ Open Curriculum OpenAPI schema and `pnpm sdk-codegen`, which derives every
 type and schema from it (the Cardinal Rule in `principles.md`).
 
 ## Failure Handling
+
+If a file this workflow names is missing, refused or unreadable, report its exact path, apply
+the rest and carry on.
 
 If a team member cannot complete this foundation, stop that
 agent's assignment and route the blocker through comms. If the controller and a

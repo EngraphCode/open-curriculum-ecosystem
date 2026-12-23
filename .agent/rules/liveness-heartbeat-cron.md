@@ -571,7 +571,9 @@ not a retirement signal:
   paused by word ("prepare for compaction … then stop all processes";
   "acknowledge then stop"; an overnight "stand down"; a declared
   week-sleep) stops its heartbeat and its watcher BY INTENT, emits a final
-  heartbeat-end event naming the owner's word and the stand-down, and
+  heartbeat-end event naming the owner's word and the stand-down where that
+  word asks for an acknowledgement or a record (on a bare stop it posts
+  nothing: `start-right`, §Working with the human engineer, line 10), and
   RETAINS its claim (with a handoff record attached when work is in
   flight). For every reader of the stream, staleness past that event is
   the declared state, not a retirement signal: a peer who has read the

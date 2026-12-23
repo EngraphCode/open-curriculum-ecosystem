@@ -135,8 +135,8 @@ start is found where delivery failed.
    plain path with the instruction to read the file end to end in bounded reads, as
    `.agent/memory/operational/threads/README.md` requires. No section list stands in for the
    whole file: the core forbids a smaller reading subset.
-3. **The report is by exception.** Apply and Report asks the session to name any file the
-   platform refused or the session did not read, and nothing more.
+3. **The report is by exception.** The core's Failure Handling asks the session to name any
+   file that is missing, refused or unreadable, and nothing more.
 4. **The eval asserts the file by name.** The case is run again and the result retained.
 5. **The world returns through the checkpoint.** Each session's `checkpoint` reads its own
    skill use. A start that was refused a file, or skipped one, says so there, and that

@@ -138,6 +138,11 @@ or *the principles have settled this, acting* — that vocabulary
 belongs to the quarantined doctrine, not this rule. Surface to the
 owner.
 
+Work that the agent has already been given is different. There, the
+`start-right` skill, §Working with the human engineer, line 2, governs:
+what the Decision Lenses settle is acted on and reported, unless line 3
+names it.
+
 ## Worked Example
 
 A type-expert's bucket-(c) finding flagged "is

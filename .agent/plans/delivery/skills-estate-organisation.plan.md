@@ -428,9 +428,9 @@ repoints each reader. Each step is its own small pull request.
    repoints its readers once. The retirement followed the same day: the
    skill is gone, `start-right-team` is the default session entry for a
    solo session as for a team, and the commitments that lived only in the
-   retired skill's body are in the shared grounding's "Apply and Report"
-   section. A grounding step inside another procedure reads the shared
-   grounding directly, so it starts no watcher or heartbeat.
+   retired skill's body are in `start-right`'s `references/commitments.md`.
+   A grounding step inside another procedure reads the shared grounding
+   directly, so it starts no watcher or heartbeat.
 4. Renames of the three knowledge-loop skills, last: `napkin` and `wrap`
    are named in rules, directives, hooks and settings. Done for two of the
    three (agent, 2026-12-02): `napkin` is `field-notes` and `wrap` is
