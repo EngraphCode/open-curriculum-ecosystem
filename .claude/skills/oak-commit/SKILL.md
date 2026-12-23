@@ -193,8 +193,6 @@ consent. Prohibited operations without prior discussion:
 - `git checkout -- <file>` — discards uncommitted changes
 - `git clean` — deletes untracked files
 - `git rebase` — rewrites history
-- `--no-verify` — bypasses git hooks; **requires fresh per-commit owner
-  authorisation** (no carry-forward, per the repo-wide invariant)
 - `--force` / `-f` on push — overwrites remote history
 
 If any of these would be helpful, **MUST discuss with the user first**.
@@ -223,5 +221,7 @@ Additional prohibitions:
   clean pointer move available. The general shape is the pattern
   `observation-that-does-not-bear-on-the-claim` § the race; the operative
   discipline is that an in-flight task's partial log is never a completed result.
-- If a pre-commit or commit-msg hook fails, **fix the underlying issue** — no
-  shortcuts, no hook bypassing.
+- **Never** skip a hook outside the owner's standing rulings in
+  [`no-verify-requires-fresh-authorisation`](../../../.agent/rules/no-verify-requires-fresh-authorisation.md),
+  and never propose it: only he may start that. If a hook fails, **fix the
+  underlying issue**, or report it and stop.

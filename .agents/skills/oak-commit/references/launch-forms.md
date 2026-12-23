@@ -56,7 +56,7 @@ the tail after the command completes:
 
 ```bash
 START=$(date +%s)
-git commit -F - >tmp/commit.log 2>&1 <<'EOF'
+git commit -F - -- <paths> >tmp/commit.log 2>&1 <<'EOF'
 type(scope): short subject starting lowercase
 
 Body paragraph.
@@ -83,7 +83,7 @@ not a hook-timing one), and it wastes ~30s per commit.
 Use a HEREDOC to preserve multi-line formatting:
 
 ```bash
-git commit -F - <<'EOF'
+git commit -F - -- <paths> <<'EOF'
 type(scope): short subject starting lowercase
 
 Body paragraph explaining motivation and context.
@@ -94,7 +94,9 @@ EOF
 
 (`git commit -F -` reads the message from stdin; equivalent to the older
 `git commit -m "$(cat <<EOF)"` HEREDOC pattern, with one fewer subshell
-layer.)
+layer.) Both forms name their paths, because a commit with no path takes the whole
+index, whoever staged it: [`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)
+says when a commit by path is right, and [`merge.md`](merge.md) covers a merge, which takes none.
 
 A chain that opens a push window closes it on every exit path, the refused-commit
 path included: a chain that exited on a hook refusal left a hold line standing

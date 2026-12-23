@@ -43,9 +43,13 @@ or the commit-warden singleton owning `git:index/head`.
 
 The worktree route is the standing answer to step 3's wait-or-handoff
 question for RECORDS, so that question reaches the owner only for the
-primary itself: once the lock is surfaced (step 3), the seat cuts a linked
-worktree at the remote tip of the branch the records belong on (the branch of
-the work, or the live coordination branch), copies the dirty paths in, commits by pathspec and pushes as the bot to that ref, touching neither
+primary itself: once the lock is surfaced (step 3), the seat carries the records
+as a patch, never as copied files, to the worktree that holds the branch they
+belong on (the branch of the work, or the live coordination branch, in whose
+worktree one seat at a time runs git), by
+[the steps for a shared checkout](../../semantic-merge/references/advancing-past-uncommitted-edits.md).
+Where no worktree holds it, cut one for it first (`set-up-worktree-lane`).
+There it commits by pathspec and pushes as the bot, touching neither
 the lock nor the primary's index (the route of 2026-10-02, three records
 commits under one lock; the owner's word of 2026-09-25: every seat pushes
 without the owner).
