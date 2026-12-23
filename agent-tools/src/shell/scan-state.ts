@@ -73,16 +73,26 @@ export function endWord(state: ScanState): void {
   state.nested = [];
 }
 
-/** Close the word being read and the open segment, which a pipe may follow; a segment with no words is not recorded. */
-export function endSegment(state: ScanState, pipe = false): void {
+/** Close the word being read and the open segment; a segment with no words is not recorded. */
+export function endSegment(state: ScanState): void {
   endWord(state);
-  const last = state.words.at(-1);
-  if (last !== undefined) {
-    state.segments.push(
-      pipe ? [...state.words.slice(0, -1), { ...last, piped: true }] : state.words,
-    );
+  if (state.words.length > 0) {
+    state.segments.push(state.words);
   }
   state.words = [];
+}
+
+/** Close the open segment at an operator; a pipe marks the command before it, which a parenthesis may have closed (`(env) | sort`). */
+export function endSegmentAt(operator: string, state: ScanState): void {
+  endSegment(state);
+  if (operator !== '|' && operator !== '|&') {
+    return;
+  }
+  const words = state.segments.at(-1);
+  const last = words?.pop();
+  if (words !== undefined && last !== undefined) {
+    words.push({ ...last, piped: true });
+  }
 }
 
 /** The characters a redirection operator is made of; a `&` here is one `isRedirectionPart` kept. */

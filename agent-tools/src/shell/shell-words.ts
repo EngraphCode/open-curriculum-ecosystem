@@ -4,6 +4,7 @@ import { asGivenText } from './given-text.js';
 import {
   addLiteral,
   endSegment,
+  endSegmentAt,
   endWord,
   endWordBeforeRedirection,
   lastCharacter,
@@ -151,14 +152,14 @@ function scanOperator(command: string, index: number, state: ScanState): number 
   const char = command[index] ?? '';
   const two = command.slice(index, index + 2);
   if (TWO_CHAR_OPERATORS.has(two)) {
-    endSegment(state, two === '|&');
+    endSegmentAt(two, state);
     return index + 2;
   }
   if (command.startsWith('$(', index) || char === '`') {
     return readSubstitution(command, index, state);
   }
   if (ONE_CHAR_OPERATORS.has(char) && !isRedirectionPart(command, index, lastCharacter(state))) {
-    endSegment(state, char === '|');
+    endSegmentAt(char, state);
     return index + 1;
   }
   endWordBeforeRedirection(char, state);

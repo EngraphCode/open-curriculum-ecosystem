@@ -160,6 +160,6 @@ function joinedOperands(rest: readonly ShellWord[], skipHost: boolean): readonly
 const OPTION_CLUSTER = /^[-+][A-Za-z][A-Za-z+]*$/u;
 
 /** An option cluster carrying `c`, which hands the shell its script. */
-function isCommandFlagCluster(text: string): boolean {
+export function isCommandFlagCluster(text: string): boolean {
   return OPTION_CLUSTER.test(text) && text.includes('c');
 }
