@@ -17,10 +17,19 @@ When a hook refuses, cure what it names as the `gates` skill says, then commit o
 Never disable checks or hand-wave failures.
 
 A records-only change meets validators that the commit hook does not run; the push hook and the
-pull request's checks do. Four faults are refused there, so avoid them as you write: a retired
-path named in a record, a directive linking into the patterns tier, a cited path the host does
-not own, and a pattern index out of sync with the pattern files. Three pushes in one hour were
-refused, one validator each (2026-09-30).
+pull request's checks do. Three pushes in one hour were refused, one validator each (2026-09-30).
+Avoid these as you write:
+
+- **In any live Markdown:** a link to a file that is missing or not tracked.
+- **In a rule, a directive, a decision record or `docs/governance/`:** a link to a plan, a thread
+  record or a file of active memory, a pattern file included.
+- **In a rule, a skill, a directive or an entry page such as `AGENTS.md`:** a `.agent/` or `docs/`
+  path in code format that does not exist.
+- **In memory, research, directives or `docs/`:** a command that runs a script from the root
+  `scripts/` folder.
+
+The pattern index is generated. After a change to a pattern file, regenerate it with
+`pnpm --filter ./agent-tools validate-patterns-index:fix`.
 
 Lint the fragment before it joins the whole, and lint every write at once. A commit
 header is checkable with `wc -c` and a block about to be appended with markdownlint on

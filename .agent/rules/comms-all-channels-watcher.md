@@ -270,7 +270,9 @@ pnpm agent-tools:collaboration-state -- comms list --comms-dir <primary-checkout
 ```
 
 `--since` takes a time before session open or, after a restart, before the
-old watcher's last delivery. Give `--comms-dir` as an absolute path, because a
+old watcher's last delivery. That is `last_emit_at` in
+`<seen-file>.heartbeat.json`: read it before you arm the new watcher, which
+overwrites the file. If it is null, use a time before session open. Give `--comms-dir` as an absolute path, because a
 relative one resolves inside the worktree the command runs from. The default
 tail is 20: raise `--tail` until the two numbers in the header
 (`newest <x> of <y> event(s)`) are equal, or the oldest events of the window
