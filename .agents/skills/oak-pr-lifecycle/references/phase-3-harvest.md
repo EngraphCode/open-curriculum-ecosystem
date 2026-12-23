@@ -71,8 +71,9 @@ live tickets where the platform is in use.
    summary names conditions; only the issue list names the work. Sonar on
    this repository is automatic analysis (server-side, fired by the push
    webhook; no CI scan step), so where the ruleset requires the "SonarCloud
-   Code Analysis" check (`gh api repos/<owner>/<repo>/rules/branches/<base>`
-   lists what it requires), that check can stay absent forever when the
+   Code Analysis" check
+   (`gh api 'repos/{owner}/{repo}/rules/branches/main'` lists what it
+   requires), that check can stay absent forever when the
    webhook drops: the ruleset shows it "expected", the merge endpoint
    refuses, and everything else is green
    (PR #465, 2026-07-21). Docs-only PRs are analysed too, so absence never

@@ -377,7 +377,7 @@ withdrawn upstream model and counted none of them cure-worthy — #99 (1.179.0),
 draft for that sync, dated 2026-09-15), and the 1.179.0 and 1.181.1 sets have
 not been re-read under the peer-fork model. Settle at green by name
 (the required checks the ruleset lists:
-`gh api repos/<owner>/<repo>/rules/branches/<base>`) and clean (zero unresolved,
+`gh api 'repos/{owner}/{repo}/rules/branches/main'`) and clean (zero unresolved,
 `CLEAN`, the quiet window) — the front door's own wait-class polling is the settle instrument: a
 background settle watch is a process the host may kill (several times across
 two seats on 2026-09-10, under its memory heuristic), and the typed verdict is

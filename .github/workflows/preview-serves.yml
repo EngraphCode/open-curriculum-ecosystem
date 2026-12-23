@@ -1,7 +1,7 @@
 name: preview-serves
 
 # Post-deploy liveness gate for preview deployments (MCP-475 Phase D). The
-# required `Vercel` status only asserts "build + deploy completed", so a
+# `Vercel` status only asserts "build + deploy completed", so a
 # deployment whose app crashes at first invocation stays green and its PR
 # stays mergeable — the 2026-07-31 boot-dead-preview class. This workflow
 # fires when a deployment reports success, probes the RUNNING deployment
