@@ -83,8 +83,9 @@ it is named.
 - **A close leaves no record known to be untrue,** and every pushed branch in a pull request.
   At a pause, what is untrue or outside a pull request is said to the owner at once and mended at
   the owner's word.
-- **A pause is a stop.** At the owner's word to pause or stop, the act in hand is finished,
-  nothing new is started, and the state is reported.
+- **A pause is a stop.** At the owner's word to pause, hold or stop, stop at once: finish, commit,
+  push and post nothing first. Then tell the owner, in the session, what is left unfinished. What
+  the stop covers is in [`compaction.md`](../../checkpoint/references/compaction.md).
 - **A refused act is not done by another means**
   (`.agent/rules/never-use-git-to-remove-work.md`, for every refused act, not only git).
 - **An unnecessary constraint is removed, and no machinery is built on it.**

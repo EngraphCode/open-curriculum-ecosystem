@@ -123,9 +123,7 @@ the product, held in Linear with tickets mapped. For a `*.plan.md` node,
 delivery state is a Linear projection, never a repo field, and the state
 of any instance of
 the code is the external system's own record (plan-node schema,
-amendment 2026-09-08) — the sorting test: if it moves
-when the schedule moves, it lives in Linear; if it only moves when the
-product moves, it lives in the repo.
+amendment 2026-09-08, and its sorting test).
 
 A delivery node is one step of a lane, never the lane: a node reframed as
 "the lane's design step" authors the per-step nodes rather than absorbing
@@ -160,7 +158,7 @@ What every non-trivial `*.plan.md` node must define, what never goes in its body
 plan for a fresh session holds are in [`references/node-body.md`](../../../.agent/skills/planning/plan/references/node-body.md): read
 it before writing or revising a plan's body, and when slicing its work at pickup.
 
-## Authoring Disciplines (unchanged by estate structure)
+## Authoring Disciplines
 
 ### Pre-Author Scope-Vocabulary Check
 

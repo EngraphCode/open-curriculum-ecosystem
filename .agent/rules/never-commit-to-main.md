@@ -19,16 +19,22 @@ work-in-progress sitting on a checkout of `main`.
 
 ## Action
 
-Branch first: `git switch -c <branch>` (staged and unstaged changes travel
-with the switch), then commit on the branch and land via a pull request.
+Branch first. In a checkout that only you use: `git switch -c <branch>` (staged
+and unstaged changes travel with the switch). In the primary checkout, or any
+other that is shared, never switch, because that moves HEAD for everybody who
+works there: cut a worktree (`git fetch origin`, then
+`git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>`)
+and make only your own changes again there, reading each file's diff first.
+Commit on the branch and land it by a pull request. Leave the originals where
+they are until it has landed; then clear only what the standing grant of
+[`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) allows.
 
 If commits are discovered already sitting on local `main` (the failure this
 rule exists to prevent), do not push and do not delete them: fetch first
 (`git fetch origin` — an unfetched `origin/main` ref is a cached read of a
-moving target), preserve the commits on a branch (`git switch -c <branch>`),
-re-home `main` to the remote (`git branch -f main origin/main` while `main`
-is not checked out — git itself refuses if any worktree has it checked out),
-and land the branch via a pull request.
+moving target), keep the commits on a branch without moving HEAD
+(`git branch <name> main`), and land that branch via a pull request. Once it has
+landed by a merge commit, local `main` fast-forwards to the remote.
 
 ## Failure Mode Prevented
 

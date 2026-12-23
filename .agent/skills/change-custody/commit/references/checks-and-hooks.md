@@ -28,7 +28,10 @@ on this machine — it is never a standing per-commit step.)
 If a whole-repo hook fails on a minor issue such as formatting, markdown style,
 lint autofix, or generated shared-state read-model drift, fix the issue
 immediately and retry the commit protocol. This includes minor breakage in
-peer-owned files: log the repair, but do not leave the repo uncommittable. If
+a peer's settled files: log the repair, but do not leave the repo uncommittable.
+A file that a live peer is still writing goes to that peer for the cure, since
+your rewrite would race the peer's next write
+([`stage-by-explicit-pathspec`](../../../../rules/stage-by-explicit-pathspec.md)). If
 the hook failure is larger than a mechanical repair, abandon the queue entry,
 close the commit-window claim, and make the failing gate the highest-priority
 next item with a named plan or owner-visible escalation. Do not narrow hook
@@ -89,17 +92,11 @@ The `commit-queue commit` workflow invokes the advisory orchestrator
 internally during move 3. Run the orchestrator directly only when
 iterating on a draft message *before* the bundle is staged — for
 example, to confirm a header obeys `header-max-length` without
-attempting a real commit:
+attempting a real commit. Write the draft to a file, its body wrapped at
+~100 chars to satisfy `body-max-line-length`, then check that file:
 
 ```bash
-pnpm agent-tools:check-commit-skill-advisories -F - <<'EOF'
-type(scope): short subject starting lowercase
-
-Body paragraph explaining motivation and context. Wrap at ~100 chars
-to satisfy body-max-line-length.
-
-Co-Authored-By: <name> <email>
-EOF
+pnpm agent-tools:check-commit-skill-advisories -F <message-file>
 ```
 
 If the orchestrator reports a violation, classify the signal before

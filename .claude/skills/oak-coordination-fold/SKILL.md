@@ -62,10 +62,13 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    boundaries) and coordinate on their channel when in doubt. Never
    capture a half-state; never delete or revert anything found
    (`never-use-git-to-remove-work`). A directory no fleet seat wrote or
-   claims can be wanted work: it is kept off the fold and copied to its own
-   branch from the default branch in a worktree, with its own pull request
-   counted toward the WIP limit, and the Practice agents decide whether it
-   needs changes before it merges.
+   claims can be wanted work, or a person's own files: it is left where it is,
+   kept off the fold, and reported to the owner with its path, its size and
+   what it appears to be. Nothing in it is committed or pushed until the owner
+   says that it may be published (`precedence-is-not-approval`). Then it is
+   copied to its own branch from the default branch in a worktree, with its own
+   pull request counted toward the WIP limit, and the Practice agents decide
+   whether it needs changes before it merges.
    Immediately before each push from the coordination worktree (step 5, and each settlement push),
    check by name each tracked file dirty at that moment
    (`git diff --name-only --diff-filter=d HEAD`), with

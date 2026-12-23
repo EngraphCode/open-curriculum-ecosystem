@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Every /loop cycle: dispatch code-expert twice — pre-execution, before the implementer fan-out (per-site FIX/FALSE_POSITIVE/DEFER/SPLIT dispositions or scope feedback the fan-out brief absorbs), and post-execution as the gateway before commit. Plan names the reviewer set: fan-from-brief, specialists parallel from cycle-open. Set unknown: fan-from-verdict, code-expert routes first. Not for edits outside /loop cadence — invoke-code-experts covers those. Failure shapes: fanning out implementers with no returned pre-execution review; serialising a named-set cycle through code-expert as router."
+description: "Every /loop cycle: dispatch code-expert twice — pre-execution, before the implementer fan-out (per-site FIX/SPLIT dispositions or scope feedback the fan-out brief absorbs), and post-execution as the gateway before commit. Plan names the reviewer set: fan-from-brief, specialists parallel from cycle-open. Set unknown: fan-from-verdict, code-expert routes first. Not for edits outside /loop cadence — invoke-code-experts covers those. Failure shapes: fanning out implementers with no returned pre-execution review; serialising a named-set cycle through code-expert as router."
 trigger: ceremony:loop-cycle
 ---
 
@@ -46,7 +46,8 @@ explicit verdicts that shape the implementer fan-out:
 
 - **Per-site disposition** when the cycle is a remediation pass over a
   finding set (e.g. SonarQube issues, lint findings, test failures):
-  `FIX`, `FALSE_POSITIVE`, `DEFER`, or `SPLIT` with rationale per site.
+  `FIX`, or `SPLIT` with the cycle or pull request that cures it, with
+  rationale per site.
 - **Per-cluster grouping** when sites cluster by rule, file, or
   architectural concern — the reviewer names the clusters and any
   ordering or batching that matters.
@@ -57,9 +58,12 @@ explicit verdicts that shape the implementer fan-out:
   fan-out should add.
 
 The implementer fan-out brief incorporates the pre-execution verdicts
-before dispatch. Sites called `FALSE_POSITIVE` do not enter the fan-out
-brief. Sites called `DEFER` or `SPLIT` are routed per the reviewer's
-rationale.
+before dispatch. No site leaves the work on a reviewer's word: one where the
+reviewer thinks that the tool is wrong still enters the brief, with the change
+to the code that stops it firing, never a suppression or a weakened test (owner, 2026-09-08: "We don't dismiss issues, we fix
+them"; the two exceptions are in
+[`sonar-disposition-policy.md`](../../docs/governance/sonar-disposition-policy.md)).
+Sites called `SPLIT` are routed to the home they name.
 
 ## Why two moments, not one
 
@@ -156,9 +160,8 @@ same kind of defect as omitting the gateway review.
 
 Owner-directed 2026-05-22; worked-instance evidence Shaded Whispering
 Dusk Lane A Cycle 6 (broadcast 2026-05-22T12:40:27Z — pre-execution
-reviewer dispatched as plan-mandated gateway, reviewer called FIX vs
-FALSE_POSITIVE per S7787 site with rationale before any implementer
-fan-out ran).
+reviewer dispatched as plan-mandated gateway, reviewer gave a verdict and
+its rationale per S7787 site before any implementer fan-out ran).
 
 **Two-dispatch-shape amendment (2026-05-22, Mistbound Slipping Night)**:
 graduated from `.agent/memory/operational/pending-graduations.md`

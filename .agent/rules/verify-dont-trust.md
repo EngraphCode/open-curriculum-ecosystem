@@ -676,7 +676,8 @@ different seats in three days (2026-07-06→08) — `eslint | tail` twice, a
 plan-state refusal read green through `| head`, `check-commit | tail`,
 `git push | tail`, `comms | grep -c`. The discipline is categorical:
 
-- Run every gate, push, and verification probe BARE, and read `$?` off the
+- Run every gate, push, and verification probe BARE, and read the exit code
+  that the tool reports. In a script file, read `$?` off the
   bare command itself (or bash's `PIPESTATUS[0]`, zsh's lowercase
   `pipestatus[1]`, or `set -o pipefail` when a pipe is
   genuinely required; or append the code INSIDE the artefact:
@@ -684,9 +685,10 @@ plan-state refusal read green through `| head`, `check-commit | tail`,
 - A success echo chained after a pipe (`… | tail && echo OK`) is unproven —
   the echo keys off the tail's exit, never the gate's.
 - `set -e` does not stop a Bash-tool chain: on 2026-09-26 a failed `git add`
-  ran on into a push and a gate, and four later instances followed. Join the
-  steps with `&&`, read each exit code in-band, and test a header's length
-  before any step with a side effect.
+  ran on into a push and a gate, and four later instances followed. Give each
+  step its own call and read its result before the next, or join the steps
+  with `&&` in a script file. Test a header's length before any step with a
+  side effect.
 - The **trailing-echo variant**: `cmd; echo "exit=$?"` makes the harness task
   notification read exit 0 (the echo's) while `cmd` failed — when a status
   echo trails the command, read the PRINTED value, never the notification's

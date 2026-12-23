@@ -47,7 +47,7 @@ Two situations have their own file. When one applies, read its file in full befo
 | Read | When |
 | --- | --- |
 | [`references/quiet-estate.md`](references/quiet-estate.md) | Before a solo write into a Practice estate other than your own that looks to have no live seats, before calling it QUIET or skipping any ceremony step: how QUIET is classified, and what the lighter path still requires (steps 1 and 2 below, and a fresh branch) |
-| [`references/porting-and-joint-text.md`](references/porting-and-joint-text.md) | Before cutting a port from a donor estate, before amending a peer's joint text, before opening or merging a pull request for text both estates carry, and when a Core record needs a cure in both estates |
+| [`references/porting-and-joint-text.md`](references/porting-and-joint-text.md) | Before cutting a port from a donor estate, before amending a peer's joint text, before opening or merging a pull request for text that more than one estate carries, and when a Core record needs a cure in every estate that carries it |
 
 ## The ceremony (ordered, each step gates the next)
 
@@ -69,22 +69,22 @@ Two situations have their own file. When one applies, read its file in full befo
    NEW Core file (a pattern, a rule), list each estate of the exchange for
    the same name: a same-named file with different substance is a divergence only
    `git apply --check` finds, and the cure is one merged file carrying
-   both instances, the same bytes in both estates (2026-09-30). Before
-   bringing to one estate what only the other holds, search the history of
+   both instances, the same bytes in every estate that carries it (2026-09-30). Before
+   bringing to one estate what only another holds, search the history of
    the estate that lacks it (`git log --all -m -S'<a distinctive line of its content>'`,
    and for a named file `git log --all -m --diff-filter=D -- <path>`, since a file's
    name is often not in its content): it may have been removed
    on purpose, with the reason in the commit (one instance, 2026-10-01: a
    port made from a diff met a deletion made two days earlier on four
    reviewers' verdicts). A slice prepared
-   for both estates is applied by one script in each estate's lane, committed on a
+   for several estates is applied by one script in each estate's lane, committed on a
    local branch in each, and opened one estate at a time; the second copy carries
    the first review's cures as a second commit before it opens, and a cure to bytes
    one estate has already merged travels back as its own small slice (three
    instances, 2026-10-01 to 02). The field note or register entry is the capture of an
-   observation at the estate where it arose (one made in both estates is captured in
-   both) and is never copied across as a capture; the knowledge it yields lands as the
-   same bytes in both estates' homes.
+   observation at the estate where it arose (one made in several estates is captured in
+   each) and is never copied across as a capture; the knowledge it yields lands as the
+   same bytes in its home in every estate that carries it.
 2. **Declare the coordination home.** One substrate owns the
    arrangement's coordination state. Resolution order: explicit CLI
    flag, then `PRACTICE_COORDINATION_HOME`, then git-native
@@ -149,8 +149,8 @@ Two situations have their own file. When one applies, read its file in full befo
    twin, a gate), its first live run on the receiving estate is a
    detector test: porting ports the authoring estate's lexical
    assumptions (quote style, path shapes), and the first run is the
-   cheapest place to catch them — cure divergences in BOTH estates'
-   copies in the same window.
+   cheapest place to catch them — cure divergences in EVERY estate's
+   copy in the same window.
    **An anchor pass is not a reading**: a scripted pass shows each cited
    anchor exists and nothing about whether a claim is right, so a batch
    is read for its facts, framing and support before delivery (2026-09-25:
@@ -158,7 +158,7 @@ Two situations have their own file. When one applies, read its file in full befo
    found 26 defects in 16 of them).
    **Every shared-machinery improvement carries a per-item twin
    disposition** recorded where the innovation lands (PDR-125
-   clause 6): `twinned-in-window` (both estates in one window,
+   clause 6): `twinned-in-window` (every exchanging estate in one window,
    diff-proven), `already-present-verify-parity`,
    `their-lane-owns-coordinate`, or `impossible-with-named-reason` —
    an improvement with no disposition is drift waiting for the next

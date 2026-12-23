@@ -1,15 +1,14 @@
 ---
 classification: core
-description: Knowledge preservation is strictly prior to file-size warnings. Never withhold a field note, distilled graduation, correction capture, or pending-graduation candidate because the target memory/state surface is overflowing — that impulse is the diagnostic, not the cure. Scoped to memory/state surfaces, not buffers.
+description: Knowledge preservation is strictly prior to file-size warnings. Never withhold a field note, distilled graduation or correction capture because the target memory/state surface is overflowing — that impulse is the diagnostic, not the cure. Scoped to memory/state surfaces, not buffers.
 ---
 
 # Knowledge Preservation Over Fitness Warnings
 
-Never decline to write a field note, distilled graduation,
-correction capture, or pending-graduation candidate because the
-target surface is "already overflowing" against its
-fitness-line/character/word limit. **Knowledge preservation is
-strictly prior to file-size warnings.**
+Never decline to write a field note, distilled graduation or
+correction capture because the target surface is "already
+overflowing" against its fitness-line/character/word limit.
+**Knowledge preservation is strictly prior to file-size warnings.**
 
 ## The Invariant
 
@@ -66,15 +65,13 @@ surfaces**:
   stream's canonical render)
 - Thread continuity records under
   `.agent/memory/operational/threads/`
-- Per-user platform-specific memory stores (own platform only)
 
-That preservation-over-fitness branch does **not** apply to **buffer
-surfaces** like
-`.agent/memory/operational/pending-graduations.md`. Buffers are
-flow-control surfaces; fitness pressure on a buffer is a producer-
-or-consumer rate diagnostic, not a preservation question. See
-[surface classification PDR](../practice-core/decision-records/PDR-067-surface-classification-for-fitness-response.md)
-for the four-surface taxonomy.
+It does **not** apply to **buffer surfaces** like
+`.agent/memory/operational/pending-graduations.md`, where fitness
+pressure is a producer-or-consumer rate diagnostic
+([surface classification PDR](../practice-core/decision-records/PDR-067-surface-classification-for-fitness-response.md)).
+At a full register no candidate is lost: a ripe one graduates at once,
+and one not yet stable goes to `distilled.md`.
 
 The archive-after-processing invariant is broader: it applies to
 every curation archive move, including buffers. A buffer can be drained

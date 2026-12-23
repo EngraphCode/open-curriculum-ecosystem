@@ -2210,21 +2210,6 @@ at commit `ac3e3db2d`: `git fetch origin refs/pull/477/head`, from EngraphCode).
   `tool:`, `surface:`, `ceremony:`, `session:` grammar) and the stratum (PDR-134) as well as the
   kind; a lookup on kind alone is not near deterministic.
 
-## 2026-12-21 — a local review is bound to the head, whatever commit the reviewer read
-
-From a Coordinator session carrying a pull request of placed lessons to merge. One instance.
-
-- **Seen**: five reviewers read a pull request at one commit; their findings were mended in two
-  later commits; `merge-bot pull-request local-review` was then run and wrote
-  `**Reviewed commit:**` with the later head, which no reviewer had read. The verb takes the
-  commit from HEAD of the checkout it runs in and has no way to be told what was read.
-- **Consequence**: the merge command read a review bound to the head and merged, with the mends
-  unreviewed. The report's own text said which commit each reviewer read and that the mends
-  were not re-read; the binding line said otherwise.
-- **Behaviour change**: post a local review from a checkout at the commit the reviewer read,
-  before any mend is pushed; a push then unbinds it, as the tool intends. Where a review is
-  posted after mends, its text names the commit read and what no reviewer has read.
-
 ## 2026-12-21 — what placing 27 lessons showed about how a home is found
 
 From a Coordinator session that wrote 27 extracted lessons into their homes with `graduate`. One
@@ -2262,8 +2247,7 @@ pass; each line is an observation.
 
 From a Coordinator (Director) session on a laptop host that extracted and placed 27 lessons and
 carried pull requests 476 to 483 on this fork. Each entry is one instance unless it says
-otherwise. The finding on homes by "when" and the local-review binding are in the two entries of
-2026-12-21 above and are not repeated.
+otherwise. The finding on homes by "when" is in the entry of 2026-12-21 above and is not repeated.
 
 ### Observations
 
@@ -2958,3 +2942,49 @@ Seen with `jsonld` 9.0.0, `yaml` 2.9.1 and `n3` 2.13.12.
 - `skill:checkpoint` changed: the sweep found a page in this repository that is behind its source.
 - `skill:retrospective` missed: no moment asked for it, and the cost of planning before anything ran
   deserves one when the first checks have run.
+
+## 2026-12-23 — Callisto herds Radiance (d71bb0), Coordinator: what stops a command, and what a check can miss
+
+Written by an Implementer from the Coordinator's notes.
+
+### Seen, one instance each
+
+- **The gate slots read free while two gates ran.** `pnpm agent-tools:gate-slot status` showed all
+  three slots free while two push gates of another repository ran on the same computer. A slot is
+  taken by OCE's own push hook around its full check, so a hook that does not ask for one is not
+  counted. `no-unbounded-host-load` gives that status as the reading in place of counting
+  processes: this day it held for OCE's own gates only. What it changes: before a full check on a
+  computer that several repositories share, the running `.husky/pre-push` processes are counted as
+  well.
+- **A stopped command, repeated elsewhere, was not stopped.** Claude Code's check on removals had
+  wrongly stopped a command that removed nothing. Repeated word for word in a throwaway project,
+  the same command ran twelve times out of twelve. The words alone did not decide it, and what did
+  was not found. What it changes: a clean repeat elsewhere does not show that a command is safe
+  from a stop, so the form is avoided, as `running-commands-zsh.md` says, and not tested into use.
+- **A hook's "allow" did not spare a call the permission check.** For a call that held a zsh
+  expansion with a flag in brackets, the guard hook answered "allow", and Claude Code did not take
+  it. Its debug log said that the rule check objected or could not run, so the full permission
+  pipeline decides. What it changes: the cure for such a stop is another way to write the command,
+  not a wider "allow" in a hook.
+- **A count of answered prompts was not a count of prompts.** A prompt that ran out in a subagent
+  was recorded as a refusal, so a search for answered prompts alone could find none where agents
+  had stood waiting. What it changes: a claim of "no prompts" counts the refusals too, and says
+  which records it read.
+
+### Mistakes Made
+
+- **A brief asked for what a rule bars.** The Coordinator told a reader to try two git scripts in
+  a throwaway repository, which clause 3 of `unattended-seats-never-prompt` rules out. The reader
+  had read the rule, followed the brief and named the clash only afterwards. The reader found
+  three faults by reading the scripts (pull request 580). The git trial confirmed one of them,
+  that the fold script did not say whether the branch was still on the remote, and showed that
+  `set -e` stopped nothing wrongly. A run of the lockfile rebuild, which is no git script,
+  confirmed another. What it changes: a brief that asks for a trial of git names a registered
+  worktree cut for the purpose, or plain shell on copied files, and a reader who sees the clash
+  says so before the trial.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: reading before a wide edit
+
+- **In one trial, a whole reading before a wide edit paid** where a missed place would cost more
+  than about 3 dollars to find later (one instance). Scope: that trial; the figure is its own, not
+  a threshold.

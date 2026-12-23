@@ -60,7 +60,9 @@ Every non-trivial `*.plan.md` node MUST define the parts below. A plan under
 
 Plans are public-repository artefacts: **mechanism only**. Anything
 internal — dates, vendor detail, organisational specifics — rides the
-linked Linear ticket, never the plan body.
+linked ticket, never the plan body. On the Engraph fork, what goes to
+Linear or a ticket goes where
+[`ticket-management`](../../ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork) says.
 
 A plan that a FRESH session must implement is a self-contained repo
 artefact, never a chat artefact (owner ruling 2026-09-01, verbatim: "it

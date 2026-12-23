@@ -86,9 +86,9 @@ direct CLI commands for inspection and recovery.
    the owner before opening the window. Active
    claims on `.agent/` paths are visibility signals, not commit
    blockers — `.agent` is shared Practice and coordination state, and
-   it may be swept into commits when the bundle needs current
-   handoff, plan, claim, queue, thread, or generated communication
-   state to become durable.
+   its tracked files, such as plans and thread records, may join a commit
+   that needs them to become durable. Claims, queue, comms and handoff
+   files are untracked by design (ADR-199) and never do.
 
 2. **Stage the bundle.** Enqueue the intended file list, run the
    pre-stage guard, `git add` the exact pathspecs, and record the

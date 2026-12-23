@@ -1,21 +1,15 @@
 import { err, ok, type Result } from '@oaknational/result';
 import { z } from 'zod';
 
-import {
-  isFullCommit,
-  localReviewBody,
-  REVIEW_VERDICTS,
-  verdictOf,
-} from '../pr-watch/local-review-format.js';
+import { localReviewBody, REVIEW_VERDICTS, verdictOf } from '../pr-watch/local-review-format.js';
 import { readLocalReviews } from '../pr-watch/local-reviews.js';
 import { printable } from '../pr-watch/printable.js';
-import type { GitCommandResult, GitExecutor } from './git-executor.js';
 import { restJson } from './github-rest.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { machineLocalFault, type MachineLocalPaths } from './local-review-privacy.js';
+import { pullRequestHolds } from './pull-request-commits.js';
 import type { Prepared } from './pull-request-prepared.js';
 import { postIssueComment, refused, type Outcome } from './pull-request-github.js';
-import { resolveGitContext } from './push-git.js';
 import type { BotIdentity, BotRepository } from './resolve-identity.js';
 
 /**
@@ -23,10 +17,10 @@ import type { BotIdentity, BotRepository } from './resolve-identity.js';
  * the pull request as the bot, under the fixed head the merge tool reads as
  * a local review leg (`pr-watch/local-review-format.ts`).
  *
- * The commit the comment states is the one HEAD names in the checkout the
- * verb runs in; uncommitted changes in the working tree are not detected,
- * so what the reviewer read is committed first. Everything that can refuse
- * without GitHub is settled before the mint: the report is not empty, holds
+ * The commit the comment states is the one the poster names as read. The
+ * verb never takes it from the checkout, whose HEAD may have moved since the
+ * reading, and it cannot check that the reviewer read it. Everything that can
+ * refuse without GitHub is settled before the mint: the report is not empty, holds
  * no machine-local path, names
  * no account (`@` is live on GitHub, and a review bot's trigger phrase asks
  * it for a round), ends with its one verdict line from the closed set by
@@ -34,8 +28,10 @@ import type { BotIdentity, BotRepository } from './resolve-identity.js';
  * comment composed from it reads back, by the reading's own parse, as a
  * review of that commit (so a report that quotes a second reviewed-commit
  * line is refused here, not on the pull request). After the mint it reads
- * the pull request and refuses, posting nothing, when it is not open or its
- * head is not that commit.
+ * the pull request and refuses, posting nothing, when it is not open or the
+ * commit is not one of its commits (`pull-request-commits.ts`). A review of
+ * an earlier commit is posted as that; whether it counts for the head is the
+ * reading's question (`pr-watch/local-review-legs.ts`).
  *
  * The report goes on the pull request whole, so reading it for anything
  * private before it is posted is the poster's duty. The verb refuses the
@@ -44,58 +40,32 @@ import type { BotIdentity, BotRepository } from './resolve-identity.js';
  * machine-local-path policy names; `local-review-privacy.ts`).
  */
 
-/** What the verb needs: the pull request, the reviewer, the report's path and text, and HEAD. */
+/** What the verb needs: the pull request, the reviewer, the commit read, and the report's path and text. */
 export interface LocalReviewRequest {
   readonly pr: number;
   readonly reviewer: string;
+  /** The full sha of the commit the reviewer read. */
+  readonly commit: string;
   readonly file: string;
   readonly report: string;
 }
 
-/** HEAD's commit, as git answers `rev-parse --verify HEAD^{commit}`. */
-export type HeadCommitRead = () => Promise<GitCommandResult>;
-
-/**
- * HEAD's commit in a checkout, asked of the git binary (or the injected
- * executor and path, as every git action takes them).
- *
- * @param seams - The git executor and binary, when injected.
- * @param cwd - The checkout.
- */
-export function headCommitIn(
-  seams: { readonly gitExecutor?: GitExecutor; readonly gitPath?: string },
-  cwd: string,
-): HeadCommitRead {
-  const git = resolveGitContext(seams);
-  return async () =>
-    git.exec(git.file, ['rev-parse', '--verify', 'HEAD^{commit}'], { cwd, env: process.env });
-}
-
-/** The pull request as the verb decides on it: open or not, and its head. */
-const headSchema = z.object({
+/** The pull request as the verb decides on it: open or not, its head, and how many commits it has. */
+const pullSchema = z.object({
   state: z.enum(['open', 'closed']),
+  commits: z.number().int().nonnegative(),
   head: z.object({ sha: z.string().min(1) }),
 });
 
 /** The verdict lines a report may state, for the refusal that names them. */
 const VERDICT_LINES = REVIEW_VERDICTS.map((verdict) => `"**Verdict**: ${verdict}"`).join(', ');
 
-/** The commit HEAD names, or the failure naming what git answered. */
-function headOf(read: GitCommandResult): Result<string, string> {
-  const name = read.stdout.trim();
-  return read.status === 0 && isFullCommit(name)
-    ? ok(name)
-    : err(
-        `cannot read the commit HEAD names (git rev-parse exited ${String(read.status)}: ${printable(read.stderr.trim())}); run the verb in the checkout of the commit reviewed`,
-      );
-}
-
 /** The comment's body, or the refusal naming what the report lacks. */
 function composeLocalReview(
   request: LocalReviewRequest,
-  commit: string,
   paths: MachineLocalPaths,
 ): Result<string, string> {
+  const { commit } = request;
   const path = `--file ${printable(request.file)}`;
   if (request.report.trim() === '') {
     return err(`${path} is empty; the report is posted whole, so nothing would be posted`);
@@ -140,7 +110,44 @@ function composeLocalReview(
     : err(`${path} would not read back as a review of ${commit}: ${refusal.precondition}`);
 }
 
-/** Post the comment once the pull request is open and its head is the reviewed commit. */
+/** Read the pull request the review is for. */
+function readPull(
+  fetchImpl: GithubApiFetch,
+  token: string,
+  repo: BotRepository,
+  pr: number,
+): Promise<Result<z.infer<typeof pullSchema>, Error>> {
+  return restJson(
+    fetchImpl,
+    token,
+    {
+      method: 'GET',
+      path: `/repos/${repo.owner}/${repo.repoName}/pulls/${String(pr)}`,
+      label: 'GET /repos/{owner}/{repo}/pulls/{n}',
+    },
+    200,
+    pullSchema,
+  );
+}
+
+/** Whether the pull request holds the commit: its head at once, any other by GitHub's listing. */
+async function commitHeld(
+  fetchImpl: GithubApiFetch,
+  token: string,
+  asked: {
+    readonly repo: BotRepository;
+    readonly pr: number;
+    readonly commit: string;
+    readonly pull: z.infer<typeof pullSchema>;
+  },
+): Promise<Result<boolean, Error>> {
+  const { repo, pr, commit, pull } = asked;
+  return pull.head.sha === commit
+    ? ok(true)
+    : pullRequestHolds(fetchImpl, token, { repo, pr, commitCount: pull.commits }, commit);
+}
+
+/** Post the comment once the pull request is open and holds the reviewed commit. */
 async function postLocalReview(
   fetchImpl: GithubApiFetch,
   token: string,
@@ -152,27 +159,22 @@ async function postLocalReview(
   },
 ): Promise<Result<Outcome<'local-review-posted'>, Error>> {
   const { repo, pr, commit, body } = posting;
-  const read = await restJson(
-    fetchImpl,
-    token,
-    {
-      method: 'GET',
-      path: `/repos/${repo.owner}/${repo.repoName}/pulls/${String(pr)}`,
-      label: 'GET /repos/{owner}/{repo}/pulls/{n}',
-    },
-    200,
-    headSchema,
-  );
+  const read = await readPull(fetchImpl, token, repo, pr);
   if (!read.ok) {
     return read;
   }
   if (read.value.state !== 'open') {
     return ok(refused(`pull request #${String(pr)} is not open`));
   }
-  if (read.value.head.sha !== commit) {
+  const head = read.value.head.sha;
+  const held = await commitHeld(fetchImpl, token, { repo, pr, commit, pull: read.value });
+  if (!held.ok) {
+    return held;
+  }
+  if (!held.value) {
     return ok(
       refused(
-        `HEAD here is ${commit}, but the head of pull request #${String(pr)} is ${printable(read.value.head.sha)}; a local review states the head it reviewed, so review the head, or push the commit reviewed`,
+        `${commit} is not a commit of pull request #${String(pr)}, whose head is ${printable(head)}; --commit names the commit the reviewer read, so push it, or review one the pull request holds`,
       ),
     );
   }
@@ -182,6 +184,7 @@ async function postLocalReview(
         kind: 'local-review-posted',
         pr,
         commit,
+        head,
         commentId: posted.value.id,
         url: posted.value.url,
       })
@@ -189,29 +192,23 @@ async function postLocalReview(
 }
 
 /**
- * Prepare the verb before the mint: HEAD settled, the report checked and
- * composed; the write then reads the pull request and posts.
+ * Prepare the verb before the mint: the report checked and composed; the
+ * write then reads the pull request and posts.
  *
- * @param request - The pull request, the reviewer, and the report as read.
+ * @param request - The pull request, the reviewer, the commit read, and the report as read.
  * @param context - The bot, whose repository the pull request is in, and the
  *   machine-local paths the report may not contain (`local-review-privacy.ts`).
- * @param headCommit - git's answer naming HEAD's commit.
  */
-export async function localReviewPrepared(
+export function localReviewPrepared(
   request: LocalReviewRequest,
   context: { readonly identity: BotIdentity; readonly paths: MachineLocalPaths },
-  headCommit: HeadCommitRead,
-): Promise<Prepared> {
+): Prepared {
   const { identity, paths } = context;
-  const commit = headOf(await headCommit());
-  if (!commit.ok) {
-    return { kind: 'failed', exit: 1, message: commit.error };
-  }
-  const body = composeLocalReview(request, commit.value, paths);
+  const body = composeLocalReview(request, paths);
   if (!body.ok) {
     return { kind: 'refused', reason: body.error };
   }
-  const posting = { repo: identity, pr: request.pr, commit: commit.value, body: body.value };
+  const posting = { repo: identity, pr: request.pr, commit: request.commit, body: body.value };
   return {
     kind: 'ready',
     identity,

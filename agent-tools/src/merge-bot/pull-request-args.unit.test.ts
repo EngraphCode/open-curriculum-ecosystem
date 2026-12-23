@@ -51,8 +51,25 @@ describe('parsePullRequestArgs', () => {
       request: { verb: 'comment', pr: 42, bodyFile: 'b.md', json: true },
     },
     {
-      argv: ['local-review', '--pr', '42', '--reviewer', 'code-expert', '--file', 'r.md'],
-      request: { verb: 'local-review', pr: 42, reviewer: 'code-expert', file: 'r.md', json: false },
+      argv: [
+        'local-review',
+        '--pr',
+        '42',
+        '--reviewer',
+        'code-expert',
+        '--commit',
+        'c'.repeat(40),
+        '--file',
+        'r.md',
+      ],
+      request: {
+        verb: 'local-review',
+        pr: 42,
+        reviewer: 'code-expert',
+        commit: 'c'.repeat(40),
+        file: 'r.md',
+        json: false,
+      },
     },
     {
       argv: ['reply', '--pr', '42', '--comment', '9001', '--body-file', 'b.md'],

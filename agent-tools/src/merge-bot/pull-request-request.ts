@@ -16,7 +16,7 @@ export const VALUE_FLAGS = {
   ready: ['--pr'],
   'request-review': ['--pr'],
   close: ['--pr', '--reason-file'],
-  'local-review': ['--pr', '--reviewer', '--file'],
+  'local-review': ['--pr', '--reviewer', '--commit', '--file'],
   'dispatch-workflow': ['--workflow'],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 
@@ -67,6 +67,8 @@ export type PullRequestRequest =
       readonly pr: number;
       /** The reviewer's name, a lowercase slug (`code-expert`). */
       readonly reviewer: string;
+      /** The full sha of the commit the reviewer read. */
+      readonly commit: string;
       /** The report's path; the report is read and checked before the mint. */
       readonly file: string;
       readonly json: boolean;

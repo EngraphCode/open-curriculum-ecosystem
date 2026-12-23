@@ -66,11 +66,9 @@ export const TOKEN_SCOPES = {
    * `workflows` permission" whenever the merge it performs would touch
    * `.github/workflows/**` (observed 2026-07-26 against PR #565).
    *
-   * Merging a pull request does NOT need it — observed the same day: this bot
-   * merged PR #557, whose diff changed four workflow files, on a token
-   * carrying only `pull_requests` + `contents`. The head-branch/base-branch
-   * distinction is the likely mechanism; the two observations are the
-   * evidence, and only they are relied on here.
+   * Merging a pull request does not need it as a rule: the same day this bot
+   * merged PR #557, whose diff changed four workflow files, on `pull_requests`
+   * + `contents` alone. The one exception is on `pull-request-merge` below.
    *
    * WIDER THAN SOME OF ITS USES, knowingly. Per GitHub's endpoint→permission
    * metadata, PR create/edit and reviewer requests need `pull_requests: write`
@@ -103,13 +101,16 @@ export const TOKEN_SCOPES = {
 
   /**
    * The MERGE act alone: what the settlement-gated `merge-bot merge` command
-   * mints. A merge needs neither `workflows` — the pull-request-work note
-   * above carries the live provenance (PR #557, four workflow files in the
-   * diff, merged on `pull_requests` + `contents`) — nor anything wider, and
-   * `workflows: write` is the repository's highest-value write: it must not
-   * sit in process memory for a 50-minute poll budget that never uses it
-   * (security D3, 2026-08-06). `pull-request-work` remains the scope for the
+   * mints. As a rule a merge needs nothing wider, `workflows` included (PR #557,
+   * above), and `workflows: write` is the repository's highest-value write: it
+   * must not sit in process memory for a 50-minute poll budget that never uses
+   * it (security D3, 2026-08-06). `pull-request-work` remains the scope for the
    * update-branch/push callers that genuinely need `workflows`.
+   *
+   * The exception, seen once (2026-12-23): where the branch and its base had
+   * both changed one workflow file, GitHub refused the merge with a 403 naming
+   * the `workflows` permission. The cure is to merge the base into the branch,
+   * after which this scope merged it, and not to widen the scope.
    */
   'pull-request-merge': {
     pull_requests: 'write',

@@ -68,9 +68,10 @@ owner is at the keyboard.
    principal.** The typical estate workflow (owner word, 2026-07-31)
    launches sessions in the principal checkout and routes the lane
    afterwards. The sequence: create the worktree per `worktree-hygiene`
-   conventions — `git fetch origin && git worktree add --no-track
-   .claude/worktrees/<lane> -b <branch> origin/<base>` — install and
-   build it, then issue `EnterWorktree` with `path`. No prompt
+   conventions — `git fetch origin`, then, once it has succeeded,
+   `git worktree add --no-track .claude/worktrees/<lane> -b <branch>
+   origin/<base>` — install and build it, then issue `EnterWorktree`
+   with `path`. No prompt
    follows (the path is under `.claude/worktrees/`), so no announcement
    precedes the call and no owner presence is needed. Non-resident
    operation from the principal (`-C <worktree>` on every git command,
@@ -89,8 +90,9 @@ owner is at the keyboard.
    branch's commits under the story (PR #673 lost a
    close-and-succeed cycle to exactly this; #674 is its clean
    successor; 2026-07-31, twice at one seat). Create with the explicit
-   start point — `git fetch origin && git worktree add --no-track <path> -b
-   <branch> origin/<base>` — regardless of any setting. A lane found
+   start point — `git fetch origin`, then, once it has succeeded,
+   `git worktree add --no-track <path> -b <branch> origin/<base>` —
+   regardless of any setting. A lane found
    mis-cut (three instances in one day, 2026-08-17, all from
    coordination-lineage tips) is fixed forward: rename the mis-based
    branch `scrap/<name>-mis-based`, `git switch --no-track -c <ticket-branch>

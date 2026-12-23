@@ -775,9 +775,8 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   first closeout-commit attempt silently staged nothing but the rename because the compound
   git add named the plan's pre-move path — a failed `git add` inside `&&` chains aborts the
   later adds; re-derive `git status` after any staging error before reading a gate verdict.
-- **Cross-repo coordination (Wolf rides Vigil, 2026-07-05)**: the owner designated this
-  checkout @ `feat/corpus_research_enhancements` as the worktree and a Practice repo's checkout
-  as the coordination home. Lessons: (1) one session env var
+- **Cross-repo coordination (Wolf rides Vigil, 2026-07-05)**: a session's worktree and its
+  coordination home can be in different repos. Lessons: (1) one session env var
   (`PRACTICE_AGENT_SESSION_ID_CLAUDE`) can resolve to a different agent name in each repo, as
   identity derivations diverge; `session_id_prefix` is the cross-repo join key, so the joining
   comms event declares the alias mapping. (2) A guest writes to a home's collaboration state
@@ -798,22 +797,20 @@ dangerouslySetInnerHTML cure + mark-vs-em correction are code-comment + test-pin
   sequencing); receiver's integration ledger joins file ↔ event ↔ execution-time pin;
   exchange lifecycle (delivered → acked → integrated/rejected) threads on the comms
   stream. The host rule pair sha-prefix-in-collaboration-content vs
-  no-moving-targets-in-permanent-docs is ONE layering rule seen from both sides. Also: the
-  guards of the sending and the receiving repo both fired correctly on the same artefact;
-  immune systems screening travelling material is the designed behaviour of live plasmid
+  no-moving-targets-in-permanent-docs is ONE layering rule seen from both sides. Immune
+  systems screening travelling material is the designed behaviour of live plasmid
   exchange.
 - **Adversarial self-scan before handoff caught two real defects (2026-07-05, Wolf rides
-  Vigil)**: (1) FALSE PRECISION in delivered exchange material — my teaching bundle claimed
-  the receiving repo lacked broadcast threading, but its SCHEMA already carried
-  `in_response_to`; the real gap was only a CLI not exposing the flag. Lesson: verify a
-  claimed GAP first-hand against the target's schema before shipping it as a teaching — "they
-  lack X" is a claim about their code, verify it (PDR-125 applied to my own exchange output).
-  Corrected immediately on the exchange stream. This also became live evidence FOR the
-  shared-schema clause: the wire shape already agreed; only the CLI layer differed — exactly
+  Vigil)**: (1) FALSE PRECISION in delivered exchange material — a claimed gap was in a CLI
+  and not in the schema under it. Lesson: verify a
+  claimed GAP first-hand against the target's schema before shipping it as a teaching — "the
+  receiver lacks X" is a claim about code, verify it (PDR-125 applied to my own exchange output).
+  Corrected immediately on the exchange stream. This is also evidence FOR the
+  shared-schema clause: a wire shape can agree where the CLI layer differs, which is
   where per-repo code is allowed to diverge. (2) HYGIENE: my persistent comms-watch Monitor
-  was armed WITHOUT --supervisor-pid, so it orphans on session end and emits false-liveness on
-  another repo's stream. Cross-repo watchers especially must be supervised or explicitly
-  stopped at handoff — an orphaned watcher on someone else's stream is noise they have to
+  was armed WITHOUT --supervisor-pid, so it orphans on session end and emits false liveness on
+  the home stream. Cross-repo watchers especially must be supervised or explicitly
+  stopped at handoff — an orphaned guest watcher is noise the home has to
   diagnose. Successor re-arms WITH --supervisor-pid.
 - **Identity join-key is the session prefix; name derives from the seed, NOT the model
   (2026-07-05, false hypothesis raised AND withdrawn live on the exchange stream)**: when my

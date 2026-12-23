@@ -33,7 +33,7 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, befo
 
    Pattern-shaped governance (e.g. reviewer dispatch patterns, review-discipline patterns) takes the PDR shape with `pdr_kind: pattern` frontmatter, not a memory/patterns entry. See PDR-007.
 
-   Surface ADR candidates and PDR candidates explicitly to the user as two separate numbered lists, with a one-line justification each. The user decides which to promote, which to send to other governance surfaces, and which to leave distilled for further validation. **Do not silently leave ADR- or PDR-shaped doctrine unpromoted** — that is the enforce-edge failure mode ADR-131 §Self-Referential Property warns about. If nothing qualifies in a given category, say so and move on.
+   Surface ADR candidates and PDR candidates explicitly to the user as two separate numbered lists, with a one-line justification each. In a dedicated pass, the primary agent then writes the PDRs on best effort: the list is for the owner to read, not an approval gate ([PDR-104](../../../../practice-core/decision-records/PDR-104-best-effort-doctrine-authoring-in-consolidation.md)). For ADRs, and in any other pass, the user decides which to promote, which to send to other governance surfaces, and which to leave distilled for further validation. **Do not silently leave ADR- or PDR-shaped doctrine unpromoted** — that is the enforce-edge failure mode ADR-131 §Self-Referential Property warns about. If nothing qualifies in a given category, say so and move on.
 
    **7b. Apply graduation to each distilled entry.** For each entry, apply two criteria:
 
