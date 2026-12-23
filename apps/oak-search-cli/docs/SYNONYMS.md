@@ -243,7 +243,7 @@ A synonym of several words is searched as a phrase. See Elastic's [synonym graph
 
 ### Phrase Detection + Boosting (Multi-Word Terms)
 
-Synonym expansion widens what a query can match. Phrase boosting changes the ranking: when a query contains a multi-word term from the vocabulary, documents that contain that phrase score higher than documents that only contain its separate words.
+Synonym expansion widens what a query can match. Phrase boosting changes the ranking: when a query contains a multi-word term from the vocabulary, documents that contain that phrase, or a synonym of it, score higher than documents that only contain its separate words.
 
 ### How Phrase Boosting Works
 
@@ -251,7 +251,7 @@ Phrase detection finds known multi-word curriculum terms and adds `match_phrase`
 
 1. **Phrase Detection**: The `detectCurriculumPhrases()` function scans queries for known multi-word curriculum terms from the SDK vocabulary
 2. **Phrase Boosters**: Detected phrases are added as `match_phrase` queries in the `bool.should` clause
-3. **Combined Matching**: Documents matching the exact phrase get a relevance boost
+3. **Combined Matching**: Lessons and units that contain the detected phrase or one of its synonyms get a relevance boost. The `match_phrase` queries use the same search analyser, so [synonyms expand in them too](https://www.elastic.co/docs/manage-data/data-store/text-analysis/token-graphs)
 
 ### How It Works
 

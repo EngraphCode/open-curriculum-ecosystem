@@ -2,7 +2,7 @@
 
 **Last Updated**: 2026-02-10
 
-Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relevance in a single Elasticsearch `_search` per scope. RRF keeps lexical lesson-planning fields and semantic embeddings in sync without multiple network hops, producing stable scoring even when one signal is sparse. This guide documents canonical request bodies, highlights, facets, and suggestions.
+Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relevance in a single Elasticsearch `_search` per scope. RRF keeps lexical lesson-planning fields and semantic embeddings in sync without multiple network hops, producing stable scoring even when one signal is sparse. This guide shows simplified request bodies, highlights, facets, and suggestions. The bodies the code sends are built in `packages/sdks/oak-search-sdk/src/retrieval/`.
 
 ## Lessons (`oak_lessons`)
 
@@ -156,7 +156,7 @@ Notes:
 
 Notes:
 
-- `sequence_semantic` is required in every sequence document, so always include the semantic clause.
+- The document builder fails if `sequence_semantic` is empty, so every sequence document it builds has the field. Always include the semantic clause.
 - Return canonical URLs so the UI can deep link to sequence pages.
 
 ## Suggestion / type-ahead
@@ -238,7 +238,7 @@ The script issues a `delete_by_query` request targeting `@timestamp < now-<days>
 
 ## Implementation Guidance
 
-- Build queries using pure functions (see `src/lib/queries`) so they are unit testable.
+- Build queries using pure functions (see `rrf-query-builders.ts` and `retrieval-search-helpers.ts` in `packages/sdks/oak-search-sdk/src/retrieval/`) so they are unit testable.
 - Always normalise filters (lowercase slugs) before hashing for caching.
 - Honour `SEARCH_INDEX_TARGET` when constructing index names so sandbox runs stay isolated.
 - Update this document and corresponding tests whenever mappings or query logic change.

@@ -20,8 +20,8 @@ needs. How a role is done well, beyond its contract, lives in the craft its entr
   seat may hold two roles where the work is small, such as planner and delivery lead; which seat
   holds which role is a choice of staffing, not of definition.
 - **Job**: the bounded unit of work given to one seat: a work plan, a job card, a check, or a
-  lane (§Lanes). Delivery plans, work plans and job cards are the plan types of PDR-121's planning
-  vocabulary.
+  lane (§Lanes). Delivery plans, work plans and job cards are tiers of the planning ontology, a
+  draft: `.agent/skills/planning/plan/references/planning-ontology.md`.
 - **Agent definition**: the configuration a seat in one role is started from: its prompt, its
   tools, and the model and effort its host gives the role's tier; written once by the host and
   rendered for each platform (§Roles and Agent Definitions).
@@ -130,6 +130,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Hands back**: the plan, with its checks' verdicts dispositioned, to the Director.
 - **Handoff**: §Handoff.
 - **Held when unstaffed**: by the delivery lead.
+- **Craft**: `.agent/skills/planning/plan/SKILL-CANONICAL.md`, and the planning ontology (§Terms,
+  Job), read whole before a tier is chosen: the framework a plan is held to, though still a draft.
 - **Tier**: `strong` (the owner, 2026-12-19: "Strong is appropriate for planner, implemented,
   coordinator"); its checks run on the tiers §Reviewer gives them.
 

@@ -32,16 +32,17 @@ Update 2026-03-21: the enduring part of this ADR is local deterministic summary
 generation. The current bulk-first implementation routes that through
 `semantic-summary-generator.ts` and document transforms; it does not depend on
 a standalone Redis semantic-summary cache. Threads now have their own semantic
-retrieval path (see ADR-110). Sequences remain lexical-only today but the
-replacement contract is now permanent in ADR-139 and summarised in
+retrieval path (see ADR-110).
+
+Update 2026-12-23: sequences have a semantic retrieval path too:
+`sequence_semantic` is generated at indexing and searched together with BM25.
+Its contract is in ADR-139 and is summarised in
 `apps/oak-search-cli/docs/INDEXING.md`.
 
 ### Original Phase 3 Scope: Lessons and Units Only
 
 For the original Phase 3 implementation, we focused on lessons and units only.
-Update 2026-03-21: threads are no longer deferred (ADR-110). Sequences are
-still deferred from semantic retrieval until the locked `sequence_semantic`
-follow-up lands.
+Threads (ADR-110) and sequences (ADR-139) now have semantic retrieval too.
 
 ### Generation Strategy
 
@@ -157,7 +158,7 @@ The `rollup_text` field is retained for side-by-side performance comparison.
    - New semantic summary field
 ```
 
-### Index Mapping Changes
+### Index Mapping Changes (historical design exploration)
 
 ```typescript
 // New fields for lessons
@@ -283,3 +284,10 @@ This is an **interim solution**. The long-term goal is for the upstream Oak API 
 See:
 `../../../.agent/plans/sector-engagement/ooc-api-wishlist/archive/upstream-api-metadata-wishlist.md`
 for the full request.
+
+## Amendment Log
+
+- **2026-12-23 — sequence retrieval brought up to date.** A new update paragraph
+  in the Decision and the scope note under it say that `sequence_semantic` is
+  generated at indexing and searched. The index mapping section is marked as
+  historical. The decision is unchanged.
