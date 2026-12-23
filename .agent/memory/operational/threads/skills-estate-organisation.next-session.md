@@ -1516,7 +1516,7 @@ What is live on this lane:
 - That the platform attaches every file under some known size. One session showed
   `principles.md` attached at about 42,000 characters and the continuity index refused at
   about 71,000. The limit itself is not known.
-- That an exit of 1 from `merge-bot retire` means the tool is broken. After 1207 merged it
+- That an exit of 1 (3 since 2026-12-23) from `merge-bot retire` means the tool is broken. After 1207 merged it
   refused because the lane's worktree still held the branch, and its message named the
   worktree. Removing the worktree first is the order, and phase 8 of `pr-lifecycle` now says
   so. Its exit of 1 after 1205 was not captured and is not explained.

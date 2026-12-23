@@ -843,10 +843,10 @@ create` on such a branch exits non-zero with "a pull request for branch …
 
 ### Read mechanics the settled verdict depends on (consolidated 2026-07-30)
 
-- **Read STATUSES alongside check-runs.** Vercel is a required commit
-  STATUS that publishes NO check-run — a check-runs-only read shows green
-  with a required context pending or failed. Derive the required list from
-  `/rules/branches/<base>` and read each name across BOTH
+- **Read STATUSES alongside check-runs.** Where the ruleset requires
+  `Vercel`, it is a commit STATUS that publishes no check-run — a
+  check-runs-only read shows green with a required context pending or failed.
+  Derive the required list from `/rules/branches/<base>` and read each name across BOTH
   `/commits/{sha}/check-runs` AND `/commits/{sha}/status`.
 - **A review-request 201 is not a registration.** The REST
   `requested_reviewers` POST's 201 response omits the Copilot handle and
