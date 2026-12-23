@@ -4,14 +4,15 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before calling a pull
 
 ## Phase 7 — Merge-ready is a declaration with a gate
 
-Two reads before a merge are yours, because `merge-bot merge` makes neither (detail:
-[Running a merge](running-a-merge.md)):
+Two reads before a merge are yours, because `merge-bot merge` makes neither:
 
 - Read every line the branch removes, on the diff from the merge base with a freshly fetched
   default branch. Each is a removal you meant, a move or a reviewed rewrite; anything else undoes
   landed work, with every check green.
 - Read every review body whole, suppressed findings and reviews of the draft included: a finding
   can stand there with no thread open.
+
+Before you run or arm a merge, read [Running a merge](running-a-merge.md).
 
 **The sign-off class comes first.** Everything below is the ordinary merge
 path, and it is sufficient for class A and class B changes only

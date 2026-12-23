@@ -45,13 +45,12 @@ export const CLAUDE_PRE_POINTER = 'All file paths are relative to the repository
  * What every pointer adapter whose agent has a shell carries after its closing prose. It is
  * here, and not in a component a template points to, because the adapter is the agent's own
  * prompt: nothing has to be opened to meet it. Every such agent carries every line on every
- * run, so a line earns its place by the cost and the frequency of the mistake it names, and a
- * mistake that a hook or a tool already refuses needs none.
+ * run, so a line earns its place by the cost and the frequency of the mistake it names.
  */
 export const SHELL_LINES = [
-  'Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`):',
+  'Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):',
   '',
-  '- Send output to a file and take the exit code from the command itself, never through a pipe: `cmd > out.txt 2>&1; rc=$?`. Behind `| tail`, a failed commit, push or gate reads as success.',
+  '- Take the exit code from the command itself, never through a pipe: behind `| tail`, a failed commit, push or gate reads as success. Where you may write, use your scratch directory: `rc=0; cmd > <scratch>/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; (exit $rc)`, then read the file. Where you may not, run the command alone, with no pipe.',
   '- After a commit, a push or any other write, read the state it should have changed, and always before a retry.',
   '- In a script of several steps, make each step depend on the one before (`&&` or `set -e`), so that nothing runs on after a failure.',
   '- In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.',

@@ -156,9 +156,10 @@ describe('runMergeBotCli merge, after the merge', () => {
     expect(merged.errText()).toContain('next: ');
     expect(merged.out()).not.toContain('next: ');
 
-    const failed = runMerge({ args: ['--pr', 'nonsense'], readings: [settledReading()] });
-    expect(await failed.exit).not.toBe(0);
-    expect(failed.errText()).not.toContain('next: ');
+    const refused = runMerge({ args: [...PR_ARGS], readings: [settledReading({ isDraft: true })] });
+    expect(await refused.exit).toBe(3);
+    expect(refused.errText()).toContain('refused: ');
+    expect(refused.errText()).not.toContain('next: ');
   });
 });
 

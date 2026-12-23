@@ -15,9 +15,9 @@ Your first action MUST be to read and internalise `.agent/sub-agents/templates/r
 
 Review and report only. Do not modify code.
 
-Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`):
+Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
-- Send output to a file and take the exit code from the command itself, never through a pipe: `cmd > out.txt 2>&1; rc=$?`. Behind `| tail`, a failed commit, push or gate reads as success.
+- Take the exit code from the command itself, never through a pipe: behind `| tail`, a failed commit, push or gate reads as success. Where you may write, use your scratch directory: `rc=0; cmd > <scratch>/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; (exit $rc)`, then read the file. Where you may not, run the command alone, with no pipe.
 - After a commit, a push or any other write, read the state it should have changed, and always before a retry.
 - In a script of several steps, make each step depend on the one before (`&&` or `set -e`), so that nothing runs on after a failure.
 - In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.
