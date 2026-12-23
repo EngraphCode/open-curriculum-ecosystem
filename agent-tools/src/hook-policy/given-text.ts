@@ -1,4 +1,5 @@
 import { someCommand } from './argv-nested.js';
+import { asGivenText } from '../shell/given-text.js';
 import { basename } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
@@ -42,16 +43,7 @@ export function runsGivenText(segments: readonly (readonly ShellWord[])[]): bool
   return someCommand(segments, namesTextRunner);
 }
 
-/**
- * The whole line read as commands, its quoted text and here-document bodies
- * included: a continued line is joined, a written-out newline ends a command,
- * and quoting, comment, expansion and input characters are read as blanks.
- */
+/** The whole line read as commands, its quoted text and here-document bodies included. */
 export function segmentGivenText(command: string): readonly (readonly ShellWord[])[] {
-  return segmentCommand(
-    command
-      .replaceAll('\\\n', ' ')
-      .replaceAll(String.raw`\n`, '\n')
-      .replaceAll(/['"`\\#$<]/gu, ' '),
-  );
+  return segmentCommand(asGivenText(command));
 }

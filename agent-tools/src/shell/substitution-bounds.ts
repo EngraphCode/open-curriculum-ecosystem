@@ -89,3 +89,9 @@ export function findBacktickClose(command: string, start: number): number {
   }
   return index;
 }
+
+/** The index of the newline that ends a comment, or the end of the line's text. */
+export function findCommentEnd(command: string, index: number): number {
+  const newline = command.indexOf('\n', index);
+  return newline === -1 ? command.length : newline;
+}

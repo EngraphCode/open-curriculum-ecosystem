@@ -62,6 +62,11 @@ const RUN_IT: readonly Form[] = [
   (c) => `echo "$( ${c} )"`,
   (c) => `cat <( ${c} )`,
   (c) => `if true; then ${c} ; fi`,
+  (c) => String.raw`echo $'\c' ; ${c} ; echo 'x'`,
+  (c) => String.raw`echo $$'\' ; ${c} ; echo 'x'`,
+  (c) => String.raw`echo $$'\'' ; ${c} ; echo 'x'`,
+  (c) => `cat <<EOF\nEO\\\nF\n${c}\nEOF`,
+  (c) => `cat <<EO\\\nF\nx\nEOF\n${c}`,
 ];
 
 /** Lines that hand the command, as text, to something that runs it. */
@@ -70,6 +75,17 @@ const RUN_ITS_TEXT: readonly Form[] = [
   (c) => `sh <<EOT\n${c}\nEOT`,
   (c) => `bash -s -- a <<'EOT'\n${c}\nEOT`,
   (c) => `$SHELL <<'EOT'\n${c}\nEOT`,
+  (c) => `\${SHELL} <<'EOT'\n${c}\nEOT`,
+  ...['dash', 'ksh', 'ash', 'fish', 'csh'].map(
+    (shell): Form =>
+      (c) =>
+        `${shell} <<'EOT'\n${c}\nEOT`,
+  ),
+  (c) => `su me -c 'cd x; ${c} '`,
+  (c) => `eval 'cd x; ${c} '`,
+  (c) => `eval "$(cat <<'EOT'\n${c}\nEOT\n)"`,
+  (c) => `cat > x.md <<'EOT'\n${c}\nEOT\nsource x.md`,
+  (c) => `sh <<'EOT'\n${c.replace(' ', ' \\\n ')}\nEOT`,
   (c) => `ssh host <<'EOT'\n${c}\nEOT`,
   (c) => `cat <<'EOT' | bash\n${c}\nEOT`,
   (c) => `sh <<< 'cd x; ${c} ; ls'`,
@@ -131,6 +147,23 @@ describe('canonical policy: a refused command, wherever it runs', () => {
     const { allowed } = await verdicts([...REFUSED, ...REFUSED_BY_WORDS], RUN_ITS_TEXT);
 
     expect(allowed).toStrictEqual([]);
+  });
+
+  it('reads a written-out newline in text handed to a shell as the end of a command', async () => {
+    const { allowed } = await verdicts(REFUSED, [(c) => String.raw`printf 'cd x\n${c}\n' | sh`]);
+
+    expect(allowed).toStrictEqual([]);
+  });
+
+  it.each([
+    "git add '>' .",
+    String.raw`git add \> .`,
+    "git add 2'>' .",
+    "git add >'>' .",
+    "git add > '>' .",
+    "git checkout '>' a.txt",
+  ])('counts a quoted operator character as an operand: %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).not.toBeNull();
   });
 
   it('refuses an entry read as words wherever its text may be run', async () => {
@@ -215,6 +248,10 @@ describe('canonical policy: an env file', () => {
     'diff .env .env.example',
     'dd if=.env',
     'cat .env.example .env',
+    'cat .env.sample .env.template .env',
+    "cat '>' .env",
+    'grep -e .env .env.local',
+    'grep -fe .env',
   ])('refuses %s, which prints it', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
       concept: 'secret-disclosure',
@@ -223,6 +260,13 @@ describe('canonical policy: an env file', () => {
 
   it.each([
     'cat .env.example',
+    'cat .env.sample',
+    'cat apps/x/.env.template | head',
+    'grep -rn -e .env docs',
+    'grep -ne .env docs',
+    'rg -e .env docs',
+    'rg --regexp .env docs',
+    'cat a.md > .env',
     'cat apps/x/.env.example | head',
     'grep KEY apps/x/.env.example',
     'grep -n ".env" .gitignore',

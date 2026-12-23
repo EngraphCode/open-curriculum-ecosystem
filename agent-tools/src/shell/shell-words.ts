@@ -1,12 +1,17 @@
-import { decodeAnsiCQuoted } from './ansi-c-quotes.js';
+import { decodeAnsiCQuoted, readDollarQuote } from './ansi-c-quotes.js';
+import { isRedirectionPart, readHeredocOperator, skipHeredocBodies } from './redirections.js';
+import { asGivenText } from './given-text.js';
 import {
-  continuesRedirection,
-  isRedirectionPart,
-  readHeredocOperator,
-  skipHeredocBodies,
-} from './redirections.js';
-import { endSegment, endWord, type ScanState, type ShellWord } from './scan-state.js';
-import { findBacktickClose, findSubstitutionClose } from './substitution-bounds.js';
+  addLiteral,
+  endSegment,
+  endWord,
+  endWordBeforeRedirection,
+  lastCharacter,
+  startScan,
+  type ScanState,
+  type ShellWord,
+} from './scan-state.js';
+import { findBacktickClose, findCommentEnd, findSubstitutionClose } from './substitution-bounds.js';
 
 /**
  * Shell-word segmentation for the argument-aware Bash-guard matcher and the
@@ -47,9 +52,6 @@ export type { ShellWord } from './scan-state.js';
 
 const TWO_CHAR_OPERATORS: ReadonlySet<string> = new Set(['&&', '||', '|&']);
 const ONE_CHAR_OPERATORS: ReadonlySet<string> = new Set(['|', ';', '&', '\n', '(', ')']);
-/** The characters a redirection operator is made of; a `&` here is one `isRedirectionPart` kept. */
-const REDIRECTION_CHARACTERS: ReadonlySet<string> = new Set(['<', '>', '&']);
-
 /** The characters a backslash escapes inside double quotes; before any other it is literal. */
 const DOUBLE_QUOTE_ESCAPABLE: ReadonlySet<string> = new Set(['$', '`', '"', '\\', '\n']);
 
@@ -75,6 +77,7 @@ function readDoubleQuotedAt(command: string, index: number, state: ScanState): n
  */
 function readQuoted(command: string, start: number, quote: string, state: ScanState): number {
   let index = start + 1;
+  addLiteral(state, '');
   while (index < command.length && command[index] !== quote) {
     if (quote === '"') {
       index = readDoubleQuotedAt(command, index, state);
@@ -92,9 +95,7 @@ function readQuoted(command: string, start: number, quote: string, state: ScanSt
 function readEscape(command: string, index: number, state: ScanState): number {
   const escaped = command[index + 1] ?? '';
   if (escaped !== '\n') {
-    state.word += escaped;
-    state.inWord = true;
-    state.literal = true;
+    addLiteral(state, escaped);
   }
   return index + 2;
 }
@@ -117,11 +118,6 @@ function readSubstitution(command: string, index: number, state: ScanState): num
   state.inWord = true;
   state.literal = false;
   return close + 1;
-}
-
-function readComment(command: string, index: number): number {
-  const newline = command.indexOf('\n', index);
-  return newline === -1 ? command.length : newline;
 }
 
 /** Consume a here-document operator, or the bodies pending at a newline; `null` when neither is at `index`. */
@@ -149,16 +145,6 @@ function scanHeredoc(command: string, index: number, state: ScanState): number |
   return next;
 }
 
-/** The word being read so far; empty at a word start. Read only at an operator, since each read flattens the growing word. */
-function currentWord(state: ScanState): string {
-  return state.inWord ? state.word : '';
-}
-
-/** The last character of the word being read as an operator's character: empty at a word start or after quoted or escaped text. */
-function lastCharacter(state: ScanState): string {
-  return state.literal ? '' : currentWord(state).slice(-1);
-}
-
 /** Consume an operator or a substitution at `index`; `null` when the text there is neither. */
 function scanOperator(command: string, index: number, state: ScanState): number | null {
   const char = command[index] ?? '';
@@ -177,26 +163,47 @@ function scanOperator(command: string, index: number, state: ScanState): number 
   return null;
 }
 
-/** Before a redirection character an ordinary word ends; an IO number, a lone `&` or an operator so far continues, unless quoted or escaped text wrote it. */
-function endWordBeforeRedirection(char: string, state: ScanState): void {
-  if (!REDIRECTION_CHARACTERS.has(char)) {
-    return;
+/** Consume all but the last of a run of dollars, so that a long run is read once; `null` for a single one. */
+function scanDollarRun(command: string, index: number, state: ScanState): number | null {
+  let last = index;
+  while (command[last + 1] === '$') {
+    last += 1;
   }
-  if (state.literal || !continuesRedirection(currentWord(state))) {
-    endWord(state);
+  if (last === index) {
+    return null;
   }
+  state.word += command.slice(index, last);
+  state.inWord = true;
+  state.literal = false;
+  return last;
+}
+
+/** Consume a run of dollars and the quoted span after it; `null` when no quote follows the run. */
+function scanDollarQuote(command: string, index: number, state: ScanState): number | null {
+  const found = readDollarQuote(command, index);
+  if (found === null) {
+    return scanDollarRun(command, index, state);
+  }
+  state.word += command.slice(index, found.ansiC ?? found.quote);
+  if (found.partsAt !== null && !state.restNested) {
+    // Shells part on where the span ends, so what follows is read both ways.
+    state.nested.push(asGivenText(command.slice(found.partsAt)));
+    state.restNested = true;
+  }
+  if (found.ansiC === null) {
+    return readQuoted(command, found.quote, "'", state);
+  }
+  const [text, next] = decodeAnsiCQuoted(command, found.ansiC);
+  addLiteral(state, text);
+  return next;
 }
 
 /** Consume a quoted span (including the ANSI-C `$'…'` form) or an escape at `index`; `null` when the text there is neither. */
 function scanQuoting(command: string, index: number, state: ScanState): number | null {
-  if (command.startsWith("$'", index)) {
-    const [text, next] = decodeAnsiCQuoted(command, index);
-    state.word += text;
-    state.inWord = true;
-    state.literal = true;
-    return next;
-  }
   const char = command[index] ?? '';
+  if (char === '$') {
+    return scanDollarQuote(command, index, state);
+  }
   if (char === '"' || char === "'") {
     return readQuoted(command, index, char, state);
   }
@@ -214,7 +221,7 @@ function scanAt(command: string, index: number, state: ScanState): number {
   }
   const char = command[index] ?? '';
   if (char === '#' && !state.inWord) {
-    return readComment(command, index);
+    return findCommentEnd(command, index);
   }
   if (/\s/u.test(char)) {
     endWord(state);
@@ -231,15 +238,7 @@ function scanAt(command: string, index: number, state: ScanState): number {
  * module doc for what a word is and what ends a segment.
  */
 export function segmentCommand(command: string): readonly (readonly ShellWord[])[] {
-  const state: ScanState = {
-    segments: [],
-    words: [],
-    word: '',
-    inWord: false,
-    literal: false,
-    nested: [],
-    heredocs: [],
-  };
+  const state = startScan();
   let index = 0;
   while (index < command.length) {
     index = scanAt(command, index, state);

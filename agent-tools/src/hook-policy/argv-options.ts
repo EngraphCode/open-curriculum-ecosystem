@@ -1,5 +1,5 @@
 import type { OptionSpec } from './argv-option-spec.js';
-import { redirectionWordKind } from '../shell/redirections.js';
+import { receivedWords } from './received-words.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -111,12 +111,6 @@ function isOptionWord(word: ShellWord): boolean {
 /** The word that ends the options; recorded as present when an operand follows it. */
 export const END_OF_OPTIONS = '--';
 
-/** How many of the operands the command receives: a redirection and its target are the shell's. */
-function countReceived(operands: readonly string[]): number {
-  const kinds = operands.map(redirectionWordKind);
-  return kinds.filter((kind, index) => kind === 'none' && kinds[index - 1] !== 'operator').length;
-}
-
 /** What one invocation carries: its options by canonical name, and its operands as the command receives them. */
 export interface InvocationArguments {
   readonly present: ReadonlySet<string>;
@@ -136,7 +130,7 @@ export function collectInvocationArguments(
   table: readonly OptionSpec[],
 ): InvocationArguments {
   const present = new Set<string>();
-  const operands: string[] = [];
+  const operands: ShellWord[] = [];
   let index = 0;
   while (index < words.length) {
     const word = words[index];
@@ -145,13 +139,13 @@ export function collectInvocationArguments(
       continue;
     }
     if (!isOptionWord(word)) {
-      operands.push(word.text);
+      operands.push(word);
       continue;
     }
     if (word.text === END_OF_OPTIONS) {
-      const rest = words.slice(index).map((later) => later.text);
+      const rest = words.slice(index);
       operands.push(...rest);
-      if (countReceived(rest) > 0) {
+      if (receivedWords(rest).length > 0) {
         present.add(END_OF_OPTIONS);
       }
       break;
@@ -160,7 +154,11 @@ export function collectInvocationArguments(
       ? parseLongWord(word.text, index, table, present)
       : parseShortCluster(word.text, index, table, present);
   }
-  return { present, operands, received: countReceived(operands) };
+  return {
+    present,
+    operands: operands.map((word) => word.text),
+    received: receivedWords(operands).length,
+  };
 }
 
 function resolveShortLetters(
