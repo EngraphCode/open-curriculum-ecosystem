@@ -55,10 +55,12 @@ own default would name the upstream mirror's tip and the cut would start
 from the wrong lineage (a fork-line seat paid for this on 2026-09-06; the
 cure was passing the fork's default branch explicitly). An unresolvable
 ref is a typed refusal. The branch is cut into a coordination worktree of its
-own, and the primary checkout stays on the default branch. The recipe runs
-from any checkout of the clone:
+own, and the primary checkout stays on the default branch. Put the recipe in
+a script file, since each line uses what an earlier one read, and run that
+file by one plain command from any checkout of the clone:
 
 ```bash
+set -euo pipefail
 # A single-branch clone has no remote-tracking ref for the default branch
 # yet: read the name from the remote and fetch it to an explicit tracking
 # ref first (the downstream-checkout rule's recipe), then set-head.

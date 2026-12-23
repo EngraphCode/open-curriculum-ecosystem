@@ -8,11 +8,8 @@ Nothing in a session may assume who the human collaborator is — the
 estate serves any user on any machine (`principles.md` §Any User, Any
 Machine). Resolve the collaborating human at session open,
 derive-first per
-[`read-before-asking`](../../../../.agent/rules/read-before-asking.md):
-
-```bash
-git config user.name && git config user.email
-```
+[`read-before-asking`](../../../../.agent/rules/read-before-asking.md), with
+`git config user.name` and `git config user.email`, each in a call of its own.
 
 1. **Local git identity is the default answer** — zero interaction
    cost and present in every checkout. It resolves nothing when it
@@ -37,13 +34,18 @@ resolution sources for who is here now.
 
 A Director runs no gate, so it leaves this check to the delegate that does.
 
-```bash
-uptime                                      # load averages…
-sysctl -n hw.ncpu 2>/dev/null || nproc      # …vs this core count
-sysctl vm.swapusage 2>/dev/null || free -m 2>/dev/null || true  # swap
-# macOS-correct signals (the load-avg/swap above over-read there — see below):
-top -l1 2>/dev/null | grep -E "CPU usage|PhysMem"; memory_pressure 2>/dev/null | tail -1 || true
-```
+Run the commands of your platform, each in a call of its own:
+
+| Reading | macOS | Linux |
+| --- | --- | --- |
+| Load averages | `uptime` | `uptime` |
+| Core count, to compare them with | `sysctl -n hw.ncpu` | `nproc` |
+| Swap | `sysctl vm.swapusage` | `free -m` |
+| CPU idle and memory used | `top -l 1 -n 0` | not needed |
+| Memory pressure | `memory_pressure` | not needed |
+
+On macOS the last two are the ones to judge by: the load averages and swap
+over-read there, as said below.
 
 A load average well above the core count, or heavy swap, is a
 stop-and-surface signal before work starts — a starved host corrupts
@@ -54,7 +56,7 @@ may be leaked processes from an earlier session (see
 **Read the signal correctly for your platform.** The load-avg-vs-cores +
 swap-used reading above is Linux-shaped and **over-reads on macOS** (a healthy
 Mac sits above core count with a large swap-"used"). On macOS the saturation
-signal is a **low CPU idle %** (`top -l1`) and a **yellow/red memory-pressure
+signal is a **low CPU idle %** (`top -l 1 -n 0`) and a **yellow/red memory-pressure
 colour** (`memory_pressure`), not load-avg or swap; and in a busy multi-agent
 window, watcher drain-step deaths are comms-volume cost, not host starvation.
 Owner-evidenced 2026-06-28; the reasoning is in
