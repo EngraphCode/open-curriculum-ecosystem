@@ -51,6 +51,11 @@ export function serialiseFieldMapping(mapping: EsFieldMapping, indent: number): 
 
   lines.push(`${pad}  type: '${mapping.type}',`);
 
+  if (mapping.type === 'semantic_text') {
+    lines.push(`${pad}  inference_id: '${mapping.inference_id}',`, `${pad}}`);
+    return lines.join('\n');
+  }
+
   if (mapping.normalizer) {
     lines.push(`${pad}  normalizer: '${mapping.normalizer}',`);
   }

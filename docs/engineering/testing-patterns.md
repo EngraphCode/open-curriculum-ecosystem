@@ -325,7 +325,7 @@ ambient overrides — see `no-global-state-in-tests`.
   signature), check the E2E and smoke checks that launch the process directly — they
   break when the entry-point contract changes.
 - Removing a test (e.g. deleting an audit-shaped constant assertion) can orphan the
-  export it referenced — knip then blocks the commit. Un-export or delete the orphan
+  export it referenced — knip then blocks the push. Un-export or delete the orphan
   in the same change.
 - A spread-derived object is a new object (the codegen helper `ensurePathsOnSchema`
   is one): assert structural equality with `toStrictEqual`, never identity with `toBe`.

@@ -21,6 +21,47 @@ description: "Ground a session before it works: the reading order, the live stat
   start reports surface, a seat read as live from a heartbeat alone, or thorough grounding
   skipped because the task looked small.
 
+## Working with the human engineer
+
+1. **Do the work the human engineer gave you without asking again.** Method, order and detail are
+   yours. Commit without asking, and report what you decided. A context reading, a lull or one
+   finished step is no reason to stop.
+2. **Before you ask them anything, look for their earlier answer in the records, then try the
+   Decision Lenses in `principles.md`.** If the lenses settle it, act and tell the engineer, unless
+   line 3 names it.
+3. **Ask the engineer first** before anything that is both high-risk and unknown; deletes or
+   publishes what cannot be got back; weakens a protection or changes permission settings; touches
+   sign-in or privacy in the live apps; sets direction, priority or product scope; changes a rule of
+   theirs; puts new wording before the public; or involves another person.
+4. **Merge a green and clean pull request without waiting for them**, unless line 3 applies or they
+   have held it. Clean means that every review comment is fixed or answered.
+5. **Ask with the question tool**: they are not notified of a question written in a message. Ask for
+   one decision, in plain words that stand alone, with your recommendation, the fact that decides it
+   and anything they might object to.
+6. **If they are away, raise no question card and run nothing that would prompt for permission**:
+   either holds you until they are back. Record the question and send a push notification.
+7. **While you wait for an answer, hold only the work that depends on it** and get on with the rest.
+   Silence is not a yes, and neither is a deadline that passes.
+8. **In a team with a coordinator, your questions go to the coordinator.** If the engineer directs
+   you in your own session, follow them and tell the coordinator.
+9. **When they write, answer them before you do anything else**, and put the answer first. A
+   question from them is not an instruction or a permission.
+10. **When they say stop, pause or hold, stop at once**: finish, commit, push and post nothing
+    first. Only they lift it.
+11. **Their permission covers the one act, pull request or session they named**, unless they say it
+    is standing. A limit they set for one situation ends with that situation.
+12. **No one else can give their permission**, and another agent's report of it is not enough. A
+    refused command stays refused even if they agreed to the act: do not get the result another way,
+    but give them the exact command.
+13. **If they repeat themselves, you have not yet done what they asked.** Do all of it, as they said
+    it, with no smaller version and no defence, and look for the same fault in the rest of your
+    work.
+14. **Record their words exactly, where the next agent will meet them; mark your reading as yours.**
+    Never credit them with a rule, a reason or an approval that they did not give.
+15. **Write each message to them as if it were the only one they will read.** Start with the result,
+    in plain words. Tell them at once of a mistake of yours, or of a change to something they
+    approved.
+
 ## Environment Classification
 
 Before any command in this workflow, use the tri-state classification in
@@ -58,23 +99,15 @@ Read the one for the point you are at, in full, before acting at that point.
 
 ## Ground First (reading order)
 
-Ground yourself before beginning work. Read in the order below; each
-step leads to the surfaces the next step assumes.
+Read in the order below; each step leads to the surfaces the next step assumes.
 
 Ground with the proper instruments. Dumping a corpus into context (whole
 files, whole diffs) is unreadable at the altitude the work needs and forces
-compaction; the instruments are the operations each platform provides for
-them — a bounded read at an offset, a content search, a file-pattern match,
-and a read-only explorer that returns a conclusion rather than the corpus —
-with the plan visible before the first mutation (owner correction 2026-09-01,
-verbatim: "Use the proper tools for finding content, and generally sort out
-the discipline here, this is serious work. What is the plan?").
-A second instance, 2026-09-06 (owner verbatim: "stick to using standard tools
-rather than complex bash scripts which confuse the permissions agent"): the
-file-editing instruments are the platform's native per-file editing operation
-(each platform adapter names its own) and one plain command per shell call; the
-compound heredoc that rewrote two files was the instrument the owner refused,
-though the work inside it was right.
+compaction. Use the operations your platform provides: a bounded read at an
+offset, a content search, a file-pattern match, and a read-only explorer that
+returns a conclusion rather than the corpus. Make the plan visible before the
+first mutation. Edit files with the platform's native per-file editing
+operation or one plain command per shell call, never a compound heredoc.
 
 ### 1. Durable directives
 
@@ -95,8 +128,7 @@ layer is the plan-body first-principles-check rule.**
 
 For Codex or any other platform that does not auto-load canonical
 rules, read every canonical `.agent/rules/*.md` file listed in
-`RULES_INDEX.md` before substantive work. Treat `RULES_INDEX.md` as the live
-inventory rather than copying the rule list here.
+`RULES_INDEX.md` before substantive work.
 
 ### 2. ADRs for the workstream
 
@@ -116,12 +148,6 @@ generated type or schema.
   surface for the platform you are running on:
   - Claude Code: `~/.claude/projects/<project>/memory/`
   - Codex: `~/.codex/memories/`, `~/.codex/history.jsonl`
-
-  Read only the surface that matches your current platform at
-  session open. Cross-platform ingestion (reading another
-  platform's surface for insight) is a consolidation-time
-  activity, not a session-open one — see `graduate`
-  step 3.
 
 ### 4. Live state (operational memory) — authority order
 
@@ -144,8 +170,6 @@ Read in order; stop at whichever answers your next-step question:
 ### 5. Active plans
 
 Read the active plan(s) named in the thread's next-session record.
-Plans are authoritative for scope, sequencing, acceptance, and
-validation.
 
 ### 6. Live branch state
 
@@ -156,20 +180,11 @@ git log --oneline --decorate -5
 
 ## Non-Negotiable Foundation
 
-1. Read this core end to end.
-2. Follow its reading order. Do not replace it with a
-   smaller subset, solo or in a team.
-3. Complete the live collaboration checks named by the reading order and
-   `references/claims-and-identity.md`:
-   identity preflight, active claims, shared comms, active commit queue, active
-   plans, and git status/log. In detected ChatGPT Work, inspect their durable
-   state statically where available and use platform-native coordination; do
-   not execute their repo-owned CLIs.
-4. If the task is architectural, high-risk, planning-heavy, cross-workspace, or
-   explicitly asks for thorough grounding, apply [`references/thorough.md`](../../../.agent/skills/start-right/references/thorough.md) after the reading order and before team routing.
-5. Before authoring any work-slicing, plan step, or PR, read
-   `PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`
-   (practice-core decision records): round budgets bind at authoring time.
+The foundation is the reading order above, read in full.
+
+Before authoring any work-slicing, plan step, or PR, read
+`PDR-132-changeset-health-round-budgets-bind-at-authoring-time.md`
+(practice-core decision records): round budgets bind at authoring time.
 
 If a session has a controller, they must not assign implementation work
 to a specific agent until that agent has either reported their foundation complete or
@@ -177,31 +192,14 @@ named the blocker preventing completion.
 
 ## Apply and Report
 
-Reading is not the end of grounding. At every start:
-
-1. Turn what was read into commitments for the session: the [Guiding Questions](../../../.agent/skills/start-right/references/commitments.md#guiding-questions),
-   [Commit](#commit) and [Generated Files](#generated-files) among them, and the live claims,
-   comms and git state checked before any edit or commit-window activity.
-2. Tell the user, briefly, that the grounding was applied and which commitments are in force.
-3. Where intent is unclear, settle the first step with the user before committing to a major
-   implementation path.
-4. Put re-grounding checkpoints in any plan that is not trivial, so the session re-reads the
-   foundation files and recommits to them.
-5. If a file this workflow names is missing or unreadable, report its exact path, apply every
-   directive that is available, and ask the user whether to proceed or to supply the file.
+Put re-grounding checkpoints in any plan that is not trivial, so the session re-reads the
+foundation files and recommits to them.
 
 ## Practice Box
 
 Check `.agent/practice-core/incoming/` for practice-core files. If
 present, alert the user — incoming material may carry learnings from
 another repo. Full integration happens during the `graduate` skill.
-
-## Commit
-
-**Commit** to excellence in systems architecture, software engineering,
-and developer experience. Choose architectural correctness over
-short-term expediency. This requires critical and _long-term_
-thinking.
 
 ## Generated Files
 
@@ -210,23 +208,12 @@ produced them — the generator is the source of truth. Here that means the
 Open Curriculum OpenAPI schema and `pnpm sdk-codegen`, which derives every
 type and schema from it (the Cardinal Rule in `principles.md`).
 
-## Sub-agent Reviews
-
-Invoke sub-agent reviewers per the `invoke-code-experts` rule after
-making changes. The full invocation matrix, timing tiers, quick-triage
-checklist, worked examples, and copy/paste-ready platform-specific
-invocation examples live in executive memory:
-[`.agent/memory/executive/invoke-code-experts.md`](../../../.agent/memory/executive/invoke-code-experts.md).
-
-## Process
-
-**Do not assume you know the initial step.** Where it is unclear, settle
-it with the user first (§Apply and Report, step 3).
-
 ## Failure Handling
 
-If a team member cannot complete this foundation, stop that
-agent's assignment and route the blocker through comms. A solo seat follows
-§Apply and Report instead and asks the user. If the controller and a
+If a file this workflow names is missing, refused or unreadable, report its exact path, apply
+the rest and carry on.
+
+In a team, if a member cannot complete this foundation, stop that
+agent's assignment and route the blocker through comms. If the controller and a
 team member disagree about responsibility boundaries, open a focused sidebar or
 decision thread rather than widening source ownership silently.

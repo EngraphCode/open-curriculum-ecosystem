@@ -58,6 +58,12 @@ codex:
 ---
 ```
 
+Every pointer adapter whose agent has a shell also carries a few lines on running commands, after
+its closing prose. They are written once, as `SHELL_LINES` in
+`agent-tools/src/subagent-declarations/standard-adapter-body.ts`, and rendered into each adapter
+because an agent always has its adapter and may not open a component its template names.
+On Codex the test is the same Claude tool list, since a Codex declaration lists no tools.
+
 A template or a variant may name a `capability` in place of a platform `model`: one of
 `frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
 then carries the model that `.agent/sub-agents/capabilities.json` gives that tier on its
@@ -114,7 +120,7 @@ triggers and paths), carry the invocation policy:
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of
-  `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator --allowedTools Grep`, its Edit and
+  `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory

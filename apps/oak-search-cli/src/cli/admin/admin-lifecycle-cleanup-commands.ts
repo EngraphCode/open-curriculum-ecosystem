@@ -89,7 +89,7 @@ export function registerDeleteVersionCmd(parent: Command, cliEnvLoader: SearchCl
   parent
     .command('delete-version <version>')
     .description(
-      'Delete all 6 indexes of one version of the target; refuses the live version. Takes one exact, full version (vYYYY-MM-DD-HHmmss), and refuses a wildcard, list or partial name. Check the result with "admin status"',
+      'Delete all 6 indexes of one version of the target; refuses the live version. Takes one exact, full version (vYYYY-MM-DD-HHmmss), and refuses a wildcard, list or partial name. Run "pnpm install" and "pnpm build" at the repository root first. Check the result with "admin status"',
     )
     .option('--force', 'Delete even the version that rollback would return to', false)
     .action(

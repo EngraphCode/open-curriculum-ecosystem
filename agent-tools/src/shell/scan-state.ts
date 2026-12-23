@@ -1,4 +1,4 @@
-import type { Heredoc } from './redirections.js';
+import { continuesRedirection, type Heredoc } from './redirections.js';
 
 /**
  * The scanner's state while it reads one command line: the segments closed
@@ -15,6 +15,8 @@ import type { Heredoc } from './redirections.js';
 export interface ShellWord {
   readonly text: string;
   readonly nested: readonly string[];
+  /** Where its first quoted or escaped text begins, for a word that has some. */
+  readonly literalFrom?: number;
 }
 
 /** The scanner's mutable state over one command line; the segments closed so far are its result. */
@@ -25,18 +27,47 @@ export interface ScanState {
   inWord: boolean;
   /** The last character of the word came from quoting or an escape, so it is text, never an operator's. */
   literal: boolean;
+  /** Where the word's first quoted or escaped text begins; `null` while it has none. */
+  literalFrom: number | null;
   nested: string[];
+  /** The rest of the line is already carried as nested commands, since shells part on where a span ended. */
+  restNested: boolean;
   heredocs: Heredoc[];
+}
+
+/** The state before any of the line is read. */
+export function startScan(): ScanState {
+  return {
+    segments: [],
+    words: [],
+    word: '',
+    inWord: false,
+    literal: false,
+    literalFrom: null,
+    restNested: false,
+    nested: [],
+    heredocs: [],
+  };
+}
+
+/** Add quoted or escaped text to the word being read. */
+export function addLiteral(state: ScanState, text: string): void {
+  state.literalFrom ??= state.word.length;
+  state.word += text;
+  state.inWord = true;
+  state.literal = true;
 }
 
 /** Close the word being read, if any, into the open segment with the substitution bodies it carries. */
 export function endWord(state: ScanState): void {
   if (state.inWord) {
-    state.words.push({ text: state.word, nested: state.nested });
+    const { word: text, nested, literalFrom } = state;
+    state.words.push(literalFrom === null ? { text, nested } : { text, nested, literalFrom });
   }
   state.word = '';
   state.inWord = false;
   state.literal = false;
+  state.literalFrom = null;
   state.nested = [];
 }
 
@@ -47,4 +78,27 @@ export function endSegment(state: ScanState): void {
     state.segments.push(state.words);
   }
   state.words = [];
+}
+
+/** The characters a redirection operator is made of; a `&` here is one `isRedirectionPart` kept. */
+const REDIRECTION_CHARACTERS: ReadonlySet<string> = new Set(['<', '>', '&']);
+
+/** The word being read so far; empty at a word start. Read only at an operator, since each read flattens the growing word. */
+function currentWord(state: ScanState): string {
+  return state.inWord ? state.word : '';
+}
+
+/** The last character of the word being read as an operator's character: empty at a word start or after quoted or escaped text. */
+export function lastCharacter(state: ScanState): string {
+  return state.literal ? '' : currentWord(state).slice(-1);
+}
+
+/** Before a redirection character an ordinary word ends; an IO number, a lone `&` or an operator so far continues, unless quoted or escaped text wrote it. */
+export function endWordBeforeRedirection(char: string, state: ScanState): void {
+  if (!REDIRECTION_CHARACTERS.has(char)) {
+    return;
+  }
+  if (state.literal || !continuesRedirection(currentWord(state))) {
+    endWord(state);
+  }
 }

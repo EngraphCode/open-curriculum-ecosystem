@@ -45,7 +45,9 @@ and what an agent does at each moment.
      go-ahead, and open no further class C pull request until the first is
      answered. In both cases, do not start the merge tool before the go-ahead, stop one
      that is running, and say on the pull request that the change is held
-     and why.
+     and why. Class C is stricter than the `start-right` skill, §Working
+     with the human engineer (lines 1, 3, 4, 7 and 11 above all), and
+     governs wherever it is stricter.
    - **D**: raise it on a ticket with the evidence. Do not start it; the
      owner decides, case by case, what each one needs before it is started.
 4. **Reclassify when the facts change.** A class B change that needs a

@@ -39,11 +39,9 @@ UI-shipping workspaces.
 
 - **Playwright** + **axe-core** (`@axe-core/playwright`) as the test
   harness
-- Tests run via `test:a11y` script in UI-shipping workspaces. Currently
-  enforced in `pnpm check` (local); promotion to pre-push and CI is
-  tracked in the quality gate hardening plan (item 0d) and will add
-  `test:a11y` to both surfaces simultaneously per ADR-121's pre-push
-  === CI principle
+- Tests run via `test:a11y` script in UI-shipping workspaces. Enforced
+  in `pnpm check`, which the pre-push hook runs, and in CI, per ADR-121's
+  pre-push === CI principle
 - Tests must avoid real network calls so GitHub Actions runners can
   exercise them without internet access
 
@@ -66,8 +64,8 @@ Both levels are required; neither is sufficient alone.
 
 ### Gate Position
 
-`test:a11y` runs after `test:ui` in the canonical gate sequence
-(`pnpm check`-only). See ADR-121 for the coverage matrix.
+`test:a11y` runs after `test:ui` in the canonical gate sequence,
+in `pnpm check` (so at pre-push) and in CI. See ADR-121 for the coverage matrix.
 
 ## Rationale
 

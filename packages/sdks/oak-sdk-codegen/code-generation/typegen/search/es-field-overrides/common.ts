@@ -5,7 +5,11 @@
  * used across all index override modules.
  */
 
-import type { EsFieldMapping } from '../es-field-types.js';
+import type {
+  EsFieldMapping,
+  EsNonSemanticFieldMapping,
+  EsSemanticTextFieldMapping,
+} from '../es-field-types.js';
 import type { CompletionContextName } from '../completion-contexts.js';
 
 /**
@@ -41,7 +45,7 @@ export function createCompletionContexts(
 export function textFieldWithAnalyzers(options?: {
   fields?: Readonly<Record<string, EsFieldMapping>>;
   term_vector?: string;
-}): EsFieldMapping {
+}): EsNonSemanticFieldMapping {
   return {
     type: 'text',
     analyzer: 'oak_text_index',
@@ -68,4 +72,28 @@ export const KEYWORD_SUBFIELD: EsFieldMapping = {
  */
 export const SEARCH_AS_YOU_TYPE_SUBFIELD: EsFieldMapping = {
   type: 'search_as_you_type',
+};
+
+/**
+ * Every semantic field of the search indexes: its text is embedded by ELSER, through
+ * the endpoint that runs it on the Elastic Inference Service. This is the one place
+ * that names the embedding model.
+ *
+ * ELSER is no longer Elastic's default for `semantic_text` on serverless. The default
+ * is `.jina-embeddings-v5-text-small`, as Elastic's page linked below gave it on
+ * 23 December 2026.
+ *
+ * We should move from ELSER to a current model. That is intended and not yet done, and
+ * no successor is chosen.
+ *
+ * The move first needs a wholly new search evaluation framework and new evaluations,
+ * because the existing search tests and scores are not a sound basis for comparing
+ * models. A change of model also means rebuilding every index: an index keeps the
+ * endpoint it was made with.
+ *
+ * @see https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/semantic-text-setup-configuration
+ */
+export const SEMANTIC_TEXT_FIELD: EsSemanticTextFieldMapping = {
+  type: 'semantic_text',
+  inference_id: '.elser-2-elastic',
 };

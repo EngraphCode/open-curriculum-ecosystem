@@ -105,13 +105,11 @@ the wait, start one background waiter, its output written to a named file beside
 committed with it, and its command and that file named in your log at once and in your next
 report, so the coordinator can inspect it, take no turn until it ends, and do not poll.
 
-## How the Work Is Done
+Where the brief ends your job before the merge, the job ends once the pull request is marked ready
+and its review is posted, or where the brief says. Report and end then: do not wait for its checks
+or merge it. The coordinator runs the merge.
 
-Before you write or run a shell command, read
-`.agent/reference/running-commands-writing-the-command.md` and
-`.agent/reference/running-commands-reading-the-outcome.md`; in zsh,
-`.agent/reference/running-commands-zsh.md` as well; and on macOS, or before `gh api`, pnpm, rsync
-or curl, `.agent/reference/running-commands-macos-and-single-tools.md`.
+## How the Work Is Done
 
 Read whole and write with the source open. Report exact commit ids, paths and quoted lines, so
 the coordinator can read your work against its sources before it is relied on. Say plainly what

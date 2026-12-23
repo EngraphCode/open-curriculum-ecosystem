@@ -85,8 +85,8 @@ owner is at the keyboard.
    the lane worktree**: fresh mode documents branching from the
    remote's default branch, but a `worktree.baseRef` of `"head"` in
    any settings layer bases the new branch on the launching checkout's
-   HEAD — on this estate a coordination-branch tip — so lane PRs ship
-   with coordination commits riding under the story (PR #673 lost a
+   HEAD, whatever branch that is, so a lane PR can ship another
+   branch's commits under the story (PR #673 lost a
    close-and-succeed cycle to exactly this; #674 is its clean
    successor; 2026-07-31, twice at one seat). Create with the explicit
    start point — `git fetch origin && git worktree add --no-track <path> -b
@@ -325,9 +325,9 @@ from its operate-from-a-worktree clause.
 
 ## Why residency also protects the commit path
 
-The primary checkout's pre-commit and pre-push hooks gate the WHOLE working
-tree, so any seat's dirty or failing file blocks every seat's commits and
-pushes from the primary — a resident lane commits and pushes from its own
+The primary checkout's pre-push hook gates the WHOLE working tree, and its
+pre-commit hook lints every workspace changed in it, so any seat's dirty or
+failing file can block every seat's commits and pushes from the primary — a resident lane commits and pushes from its own
 worktree instead, and the contention class disappears. Operational note for
 worktree pushes: give the push a 600s timeout — the 120s default kills the
 hook suite mid-run and produces an ambiguous write.
@@ -339,7 +339,7 @@ harness's own `Shell cwd was reset` line marks every violation of
 clause 3 at the moment it happens, and the statusline renders the
 session's residency live (owner-observed 2026-07-31: during the
 residency probe it displayed both the entered worktree and the
-principal's coordination branch — where a session lives is glanceable,
+principal's branch — where a session lives is glanceable,
 per `agent-state-observable`). Lane team-start broadcasts name the
 residency (worktree path) alongside the claim. A mid-session entry is
 announced on the stream before it is issued (Action clause 1), so a

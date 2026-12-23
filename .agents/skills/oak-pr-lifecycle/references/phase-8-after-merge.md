@@ -15,7 +15,7 @@ follow-up branches, never to merged ones.
 merge auto-deleted a remote coordination branch despite a "branch lives on"
 disposition, leaving the primary tracking a deleted ref). A branch never
 survives its PR's merge: work that continues goes on a new branch with its
-own PR (a coordination branch's successor is cut at the fold), and no
+own PR, and no
 disposition text binds GitHub's delete-on-merge setting.
 
 **One post-merge harvest before stand-down.** MERGED ends the merge-state

@@ -27,11 +27,12 @@ how-do-I-direct-the-work guide is
 - **Quality gates** — `pnpm check` and the per-workspace gates;
   reference: [Build System](build-system.md) and
   [Tooling](tooling.md).
-- **Hooks** — pre-commit and pre-push run the gate estate; policy hooks
+- **Hooks** — pre-commit checks the format and Markdown of staged files and lints
+  changed workspaces; pre-push runs the whole of `pnpm check`; policy hooks
   block known-hazardous operations with an explanation and a citation
   rather than failing silently.
 - **Validators** — repo validators (plan corpus, collaboration state,
-  design-system consistency, and friends) run in CI and pre-commit;
+  design-system consistency, and friends) run at pre-push and in CI;
   reference: [Build System](build-system.md).
 - **When something looks wrong** —
   [Troubleshooting](../operations/troubleshooting.md), including the
@@ -82,7 +83,7 @@ state support, and deliberately drops what is absent.
 - **Git location rows** — two layouts. In the primary or a solo
   checkout, two rows: the checkout name, then its working branch. In a
   linked-worktree session, three rows: the primary checkout's name,
-  the primary's branch prefixed `coord:` (context, non-bold), then the
+  the primary's branch prefixed `primary:` (context, non-bold), then the
   worktree's own name and working branch together — so the FIRST row
   in a worktree session names the primary, not the current checkout.
   The branch the session is on is the bold one, and a trailing `*` on
