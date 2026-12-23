@@ -9,7 +9,6 @@ import type { GithubApiFetch } from './mint-installation-token.js';
 import { mintForConfig, type MintSeams } from './mint-for-config.js';
 import { runMintTokenAction } from './mint-token-cli.js';
 import { runPullRequestAction, type PullRequestActionInput } from './pull-request-cli.js';
-import { headCommitIn } from './pull-request-local-review.js';
 import { machineLocalPathsFor, type MachineLocalSeams } from './local-review-machine.js';
 import { runPushAction, type PushActionInput } from './push-cli.js';
 import { runRetireAction, type RetireActionInput } from './retire-cli.js';
@@ -186,7 +185,6 @@ function pullRequestActionInputFrom(input: MergeBotCliInput): PullRequestActionI
     fetchImpl: input.fetchImpl,
     readFileImpl: input.readFileImpl,
     branchArgSeams: input.branchArgSeams,
-    headCommit: headCommitIn(input, input.repoRoot ?? process.cwd()),
     machineLocalPaths: machineLocalPathsFor({
       ...input,
       checkoutRoot: input.repoRoot ?? process.cwd(),

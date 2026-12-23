@@ -46,6 +46,8 @@ plan with its own ratification.
 
 ## The bet
 
+The owner's wish and his reason, as he wrote them on 23 December 2026 at 09:44:26 UTC: "One part of the improvements I would like, consistent design throughout the agent tools, consistent CLI design from a shared contract, consistent public APIs, consistent error handling and logging, consistency everywhere and agent interacts with the agent tools system", and "Run the open questions through the decision matrix, I want a thorough job done on tools, a small friction will slow down work many, many times".
+
 Small faults in tools are met many times, so mending them repays the work many times. The owner's aim, in
 his words of 23 December 2026: "saving agents time and wrong turns first, with consistency as one way to do
 that, with the constraint that consistency in a non-optional requirement that the system will not currently

@@ -89,8 +89,8 @@ local reviews the bot posted among them:
 - **A local review is a review.** A reviewer run off GitHub (a sub-agent
   reviewer in the seat's own session) leaves its report with
   `merge-bot pull-request local-review` (below), which posts it as the
-  bot under a fixed head naming the reviewer and the commit HEAD names
-  where the verb runs. On a pull request the bot itself opened, the bot's
+  bot under a fixed head naming the reviewer and the commit the reviewer
+  read, given as `--commit`. On a pull request the bot itself opened, the bot's
   comment is the review. The command reads such a comment as a review leg
   by the rules that bind a completion comment, held tighter: the bot's own
   App wrote it (the author's type is `Bot` and its login the bot's slug;
@@ -134,8 +134,8 @@ local reviews the bot posted among them:
     so the rule keeps another reviewer's review from answering an edit by
     accident and does not stop a deliberate edit, which the quoted evidence
     shows.
-  - **What it shows.** A program can check that a report for the head
-    exists on the pull request unaltered, posted by the bot; it cannot
+  - **What it shows.** A program can check that a report for the commit it
+    names exists on the pull request unaltered, posted by the bot; it cannot
     check that the reviewer ran, or what it read. A merge on a local review
     posts nothing. `pr state` has no bot identity and reads no local
     review; every verdict it reaches on the reviewers says so in its
@@ -286,8 +286,9 @@ permissions investigation.
 - **Owner merge-word can arrive as chat approval** ("I approved the PR, that
   is signal enough"; "Merge now") — it is equivalent to the settled-read
   handshake. Where the owner is the PR author-of-record, GitHub blocks
-  self-review, so the approval is recorded as an owner-directed APPROVE
-  submitted via the bot.
+  self-approval, so the owner's word is recorded as an ordinary PR comment from
+  the bot that quotes it and names the seat (the rule's author-cannot-review
+  rider); an `APPROVE` state needs a non-author account.
 - **Codex-seat bridge**: the Codex GitHub connector refuses merge actions
   without in-session owner authorisation, so at genuinely-settled a Codex
   lane routes the mechanical key-turn to the Director as proxy — judgment
@@ -668,7 +669,7 @@ pnpm agent-tools merge-bot pull-request resolve --pr <n> --thread <node-id>
 pnpm agent-tools merge-bot pull-request ready --pr <n>
 pnpm agent-tools merge-bot pull-request request-review --pr <n>
 pnpm agent-tools merge-bot pull-request close --pr <n> --reason-file <path>
-pnpm agent-tools merge-bot pull-request local-review --pr <n> --reviewer <name> --file <path>
+pnpm agent-tools merge-bot pull-request local-review --pr <n> --reviewer <name> --commit <full-id> --file <path>
 pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 ```
 
@@ -693,10 +694,12 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
 - `local-review` posts a reviewer's report as one comment under the fixed
   head the merge command reads as a local review: a first line
   `**Local review (agent comment)**`, the reviewer, a line
-  `**Reviewed commit:**` with the full sha of the commit HEAD names in the
-  checkout the verb runs in, then the report whole. Uncommitted changes in
-  the working tree are not detected, so what the reviewer read is
-  committed before the verb runs. `--reviewer` is a lowercase slug
+  `**Reviewed commit:**` with the full sha given as `--commit`, then the
+  report whole. `--commit` is the commit the reviewer read. Note its full
+  id when the review starts, and never take it from HEAD when posting: a
+  mend committed after the reading was not read. Commit what the reviewer
+  is to read before the review starts: no commit id is true of uncommitted
+  work. `--reviewer` is a lowercase slug
   (`code-expert`). Each run posts one comment; a second run posts a second,
   and the latest by each reviewer speaks.
   - **The verdict line.** The report ends with its one verdict line, from
@@ -716,8 +719,13 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
     with its verdict line, or gives a value outside the set; that holds any
     other line with the word "verdict" followed by a member of the set; or
     that would not read back, by the command's own reading, as a review of
-    HEAD. After the mint it refuses a pull request that is not open or
-    whose head is not HEAD, posting nothing.
+    that commit. After the mint it refuses (exit 3) a pull request that is
+    not open or does not hold the commit. GitHub lists at most 250 commits
+    of a pull request: where its listing is cut short and the commit is
+    neither in it nor the head, the verb fails (exit 1). Neither posts anything.
+  - **An earlier commit.** A review of an earlier commit of the pull request
+    is posted as that. The done line names the head too, and the review
+    counts for the head only if the content is the same.
   - **Privacy.** The report goes on the pull request whole. Reading it for
     anything private before posting is the poster's duty; the verb refuses
     the one class of it a program can see, a machine-local path.

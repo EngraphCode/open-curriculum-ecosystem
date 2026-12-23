@@ -3,7 +3,7 @@ id: agent-tools-true-answers-and-no-wasted-runs
 node_type: delivery
 name: 'Agent tools, first piece: five fixes and six removals'
 overview: 'Five small fixes that end untrue answers and buried errors in the most-used agent tools, and the removal of six commands that agents do not use.'
-status: ratified
+status: archived
 ratified_by: 'Jim Cresswell'
 ratified_date: 2026-12-23
 ratified_where: >-
@@ -19,6 +19,13 @@ last_updated: 2026-12-23
 ---
 
 # Agent tools, first piece: five fixes and six removals
+
+## Disposition (archived 2026-12-23)
+
+Completed: the five fixes and the six removals are done, one pull request for each slice. In the order of the
+slices they are 535, 559, 551, the pull request that archives this plan, 556 and 547. Each acceptance criterion
+below names the proof that stands. The proof of criterion 4 is in three tests, and not in the one that was first
+planned.
 
 ## Goal
 
@@ -60,7 +67,8 @@ because some rests on one note, and no cost in time was measured.
   command stays, because three plans in the backlog rest on it:
   `unified-versioned-ingestion`, `agent-spawn-flow-tool` and `cost-of-collaboration`.
 - **Files.** `claude-agent-ops.ts`, `claude-agent-ops-cli.ts`, `agent-tools/README.md`,
-  `agent-tools/tests/agent-ops.unit.test.ts`, and the line of `unified-versioned-ingestion.plan.md` that gives
+  `agent-tools/tests/claude-agent-ops-cleanup.integration.test.ts`,
+  `agent-tools/tests/claude-agent-ops-dispatch.integration.test.ts`, and the line of `unified-versioned-ingestion.plan.md` that gives
   the command.
 
 ### 2. The general help of `merge-bot` is a short list
@@ -91,16 +99,17 @@ because some rests on one note, and no cost in time was measured.
 
 ### 4. A local review carries the commit that was read
 
-- **Fault.** `merge-bot pull-request local-review` stamps the review with the checkout's newest commit
-  (`localReviewPrepared` in `merge-bot/pull-request-local-review.ts`). A mend committed after the reading is
+- **Fault.** `merge-bot pull-request local-review` stamped the review with the checkout's newest commit
+  (`localReviewPrepared` in `merge-bot/pull-request-local-review.ts`). A mend committed after the reading was
   recorded as reviewed.
 - **Evidence.** Two field notes, one of which records a merge that rested on it. 36 runs.
 - **Change.** `--commit <full id>` is required and is the commit in the comment. A commit that is not in the
   pull request is refused. A review of an earlier commit is posted as that, and counts for the newest one only
   where the existing rule binds it, exactly or by content (`boundLocalReviews` in
   `pr-watch/local-review-legs.ts`).
-- **Files.** `pull-request-local-review.ts`, `pull-request-args.ts`, `pull-request-usage.ts`,
-  `pull-request-cli.ts` and their tests; `docs/engineering/merge-bot.md` and `.agent/reference/merge-bot.md`;
+- **Files.** `pull-request-local-review.ts`, the new `pull-request-commits.ts`, `pull-request-request.ts`,
+  `pull-request-args.ts`, `pull-request-flags.ts`, `pull-request-report.ts`, `pull-request-usage.ts`,
+  `pull-request-cli.ts`, `cli.ts` and their tests; `docs/engineering/merge-bot.md` and `.agent/reference/merge-bot.md`;
   the two references of the
   `pr-lifecycle` skill that name the command, with their generated copies.
 
@@ -129,15 +138,15 @@ because some rests on one note, and no cost in time was measured.
   `collaboration-state comms migrate`.
 - **Evidence.** None was run in the count. A search of the whole repository by their words found no hook, CI
   step, gate, skill or manifest that needs them, and no step of a plan calls them. One backlog plan,
-  `unified-versioned-ingestion`, names the five in a row of finished work, and `diff` and `commit-ready` in a
-  note on its process. An older plan,
-  `start-right-team-singleton-lane-remediation`, already asks for `comms migrate` to go. The owner decided
+  `unified-versioned-ingestion`, named the five in a row of finished work, and `diff` and `commit-ready` in a
+  note on its process, until this slice. An older plan,
+  `start-right-team-singleton-lane-remediation`, already asked for `comms migrate` to go. The owner decided
   knowing that use on his other computers could not be seen.
 - **Change.** Each command goes with its handler, its help, its tests and any code that only it uses.
   `claude-agent-ops` keeps `health`, `preflight` and `cleanup`. With no action given it started `status`, and now
   prints its help. A removed name is refused as any unknown one is.
-- **Look before cutting.** `preflight` shares the exclusion of `.claude/worktrees` with `diff` and
-  `commit-ready`. No kept command or test needs the migration's helpers. What a kept command or test still
+- **Look before cutting.** `preflight` shared the exclusion of `.claude/worktrees` with `diff` and
+  `commit-ready`, and keeps it. No kept command or test needs the migration's helpers. What a kept command or test still
   needs stays.
 - **Files.** `claude-agent-ops.ts`, `claude-agent-ops-cli.ts` and what only they import;
   `collaboration-state/cli-specs.ts`, `cli-spec-help.ts`, `cli-comms-commands.ts`, `cli-io-production.ts`,
@@ -147,9 +156,7 @@ because some rests on one note, and no cost in time was measured.
 
 ### Order
 
-Slice 4 is the one left: the others are on `main`. It changes the `pull-request` files of `merge-bot`, and takes
-out of `cli.ts` the lines it no longer needs. It brings `main` in before it merges, because the slices before it
-changed texts that it changes too. A flag it adds to a verb goes in `VALUE_FLAGS`, and the general help follows.
+Slice 4 came last, because the slices before it changed texts that it changes too.
 
 ## What this change makes untrue
 
@@ -176,13 +183,17 @@ reader to the first of them as work to do: `agent-experience-improvement.plan.md
 ## Acceptance criteria (each with a proof)
 
 1. (Slice 1) No call of `claude-agent-ops` that asks for help removes anything, and `cleanup` without
-   `--remove` removes nothing. `repo-safe`: unit tests with an injected remover.
+   `--remove` removes nothing. `repo-safe`: integration tests with an injected remover
+   (`claude-agent-ops-cleanup.integration.test.ts` and `claude-agent-ops-dispatch.integration.test.ts`).
 2. (Slice 2) An agent finds any action from a general help of at most 40 lines, and an unknown action ends with
    its error. `repo-safe`: integration tests of what the command prints, every action and verb listed once.
 3. (Slice 3) A merge whose first reading is "not worked out yet" goes on to merge when the next is sound.
    `repo-safe`: tests with injected readings.
 4. (Slice 4) After a review of commit A and a mend B that changes the diff, the merge does not count that
-   review for B. `repo-safe`: integration test over the posted text and the reader.
+   review for B. `repo-safe`, in three parts: what the verb posts is read back as a review of A
+   (`pull-request-local-review.integration.test.ts`); a review of an earlier commit whose content differs
+   from the head's does not bind (`content-binding.unit.test.ts`); and the merge refuses where a push has
+   unbound the local review (`merge-local-review.integration.test.ts`).
 5. (Slice 5) A refusal by `merge-bot` reaches a caller of the root script as 3, and a wrong call as 2.
    `repo-safe`: a smoke test that starts the root script with an unknown action and reads the code, and a unit
    test of the refusal.
@@ -198,7 +209,7 @@ One pull request for each slice. The budget is PDR-132's default.
 - [x] 1: the clean-up is safe to ask (code)
 - [x] 2: the short general help (code)
 - [x] 3: the merge waits at its first look (code)
-- [ ] 4: the commit that was read (code and docs)
+- [x] 4: the commit that was read (code and docs)
 - [x] 5: exit codes and last words (code)
 - [x] 6: the six removals (code and docs), after 1
 

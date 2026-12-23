@@ -89,7 +89,8 @@ risk, and where a review can be made locally it is made locally (the owner,
 2026-12-19: "There is no automatic requirement for a review, GitHub reviews
 are requested based on an assessment of risk, and where a review can happen
 locally instead it is carried out locally"). A local review is a sub-agent
-reviewer's report, posted with `merge-bot pull-request local-review` after
+reviewer's report, posted with `merge-bot pull-request local-review`, its
+`--commit` the full id of the commit the reviewer read, after
 the poster has read it for anything private (the verb refuses a
 machine-local path, the one class a program can see); bound to the head, it
 merges a pull request no reviewer on GitHub is asked for or reviewing
