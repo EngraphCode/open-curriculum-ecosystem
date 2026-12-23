@@ -55,18 +55,21 @@
         },
         {
           "pattern": "git rebase -i",
+          "exempts_text": true,
           "concept": "history-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "History here is append-only \u2014 never rewrite it with interactive rebase; layer corrections as new commits instead."
         },
         {
           "pattern": "git --no-verify",
+          "exempts_text": true,
           "concept": "gate-bypass",
           "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
           "reappraisal": "Hooks are safety guardrails, not friction \u2014 never bypass them; understand and fix what they flag, and treat --no-verify as needing fresh per-commit owner authorisation."
         },
         {
           "pattern": "git --no-gpg-sign",
+          "exempts_text": true,
           "concept": "gate-bypass",
           "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
           "reappraisal": "Commit signing is a safety guardrail, not friction \u2014 do not bypass it; resolve the signing setup rather than skipping the gate."
@@ -108,18 +111,21 @@
         },
         {
           "pattern": "git checkout --",
+          "exempts_text": true,
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "This overwrites in-flight edits \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git checkout HEAD",
+          "exempts_text": true,
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "This overwrites in-flight edits \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git checkout -- .",
+          "exempts_text": true,
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "This overwrites every in-flight edit in the tree \u2014 including parallel agents' uncommitted work \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
@@ -196,30 +202,35 @@
         },
         {
           "pattern": "git restore",
+          "exempts_text": true,
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git restore --worktree",
+          "exempts_text": true,
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git restore --staged",
+          "exempts_text": true,
           "concept": "worktree-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "Restore overwrites or unstages in-flight work \u2014 including parallel agents' uncommitted edits \u2014 beyond fsck recovery; never use git to remove work, make forward-going filesystem changes instead."
         },
         {
           "pattern": "git stash drop",
+          "exempts_text": true,
           "concept": "stash-discard",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "Never use git stash to park, hide, or discard work; keep in-progress work as live working-tree edits."
         },
         {
           "pattern": "git stash clear",
+          "exempts_text": true,
           "concept": "stash-discard",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "Never use git stash to park, hide, or discard work; keep in-progress work as live working-tree edits."
@@ -227,6 +238,7 @@
         {
           "pattern": "(?:^|[;&|\\n`]|\\$\\()\\s*git\\s+(?:-C\\s+\\S+\\s+)*stash\\b(?!\\s+(?:pop|apply|list|show|branch|drop|clear)\\b)",
           "match": "regex",
+          "exempts_text": true,
           "concept": "stash-park",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "Never stash to park, hide, or discard work - bare git stash silently reverts the working tree. Keep in-progress work as live working-tree edits; the recovery commands (git stash pop, git stash apply) remain permitted."

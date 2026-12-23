@@ -27,6 +27,8 @@ export interface ScanState {
   literal: boolean;
   nested: string[];
   heredocs: Heredoc[];
+  /** No bare parenthesis and no comment so far: the two places where shells part on what is a command. */
+  plain: boolean;
 }
 
 /** Close the word being read, if any, into the open segment with the substitution bodies it carries. */
@@ -47,4 +49,27 @@ export function endSegment(state: ScanState): void {
     state.segments.push(state.words);
   }
   state.words = [];
+}
+
+/** The word being read so far; empty at a word start. Read only at an operator, since each read flattens the growing word. */
+export function currentWord(state: ScanState): string {
+  return state.inWord ? state.word : '';
+}
+
+/** The last character of the word being read as an operator's character: empty at a word start or after quoted or escaped text. */
+export function lastCharacter(state: ScanState): string {
+  return state.literal ? '' : currentWord(state).slice(-1);
+}
+
+/** One command line as the scanner reads it. */
+export interface ScannedCommand {
+  readonly segments: readonly (readonly ShellWord[])[];
+  /** The line has no bare parenthesis and no comment, the two places where shells part on what is a command. */
+  readonly plain: boolean;
+}
+
+/** End the segment at a one-character operator, noting a bare parenthesis. */
+export function endSegmentAt(operator: string, state: ScanState): void {
+  state.plain &&= operator !== '(' && operator !== ')';
+  endSegment(state);
 }

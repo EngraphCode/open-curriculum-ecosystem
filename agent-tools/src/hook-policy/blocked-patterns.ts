@@ -110,7 +110,7 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
     case 'env-file-print':
       return carriesCommand(reading, printsEnvFile);
     default:
-      return matchesText(entry, reading);
+      return matchesText(entry, reading) && !namedOnlyInText(entry, reading);
   }
 }
 
@@ -125,6 +125,16 @@ function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boole
 
 function carriesCommand(reading: CommandReading, test: SegmentTest): boolean {
   return reading.commands().some((segments) => someCommand(segments, test));
+}
+
+/**
+ * Whether an entry that exempts text matched only inside a quoted string or a
+ * here-document of a line that only handles text: the line's own words, each
+ * quoted text one word, do not carry the pattern.
+ */
+function namedOnlyInText(entry: BlockedPatternEntry, reading: CommandReading): boolean {
+  const words = entry.exempts_text === true ? reading.textOnlyWords() : null;
+  return words !== null && !matchesTokenSubsequence(entry.pattern, words);
 }
 
 /** Token-subsequence match: pattern tokens appear in order among command tokens. */

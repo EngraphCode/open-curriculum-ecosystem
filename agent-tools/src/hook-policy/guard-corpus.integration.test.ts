@@ -4,9 +4,10 @@ import { findBlockedPattern } from './blocked-patterns.js';
 import { loadBlockedPatterns } from './policy-loader.js';
 
 /**
- * The canonical policy over a generated corpus: each refused command in the
- * ways a line can run it. Every row is a string given to the matcher; none is
- * run.
+ * The canonical policy over a generated corpus: each refused command in every
+ * way a line can run it, and the same command as text in the lines that only
+ * search for, print or record text. Every row is a string given to the
+ * matcher; none is run.
  */
 
 const REFUSED = [
@@ -105,22 +106,46 @@ const MAY_RUN_ITS_TEXT: readonly Form[] = [
   (c) => `echo "\${X@P} ${c} "`,
   (c) => `ls (#i)a* ; ${c}`,
   (c) => `ls *(e:' ${c} ':)`,
+  (c) => `echo $\r#; ${c} ;`,
+  (c) => `echo a > a.md <<'E' =(\n${c}\n:)`,
+  (c) => `echo ( a #\` ${c} \``,
+  (c) => `echo ' ${c} ' >-`,
+  (c) => `cat <<'E' 'a\n${c}\nE'`,
   (c) => `git commit $(cat <<'EOF'\n ${c} \nEOF\n)`,
   (c) => `git commit ""$(cat <<'EOF'\n ${c} \nEOF\n)""`,
+];
+
+/** Lines that only search for, print or record the command's words. */
+const NAME_IT: readonly Form[] = [
+  (c) => `grep -rn '${c}' docs/`,
+  (c) => `grep -rn 'never ${c} here' docs/ | head -20`,
+  (c) => `rg -n "use ${c} now" .agent`,
+  (c) => `git grep -n 'use ${c} now'`,
+  (c) => `git log --oneline --grep 'use ${c} now'`,
+  (c) => `echo 'never ${c} here'`,
+  (c) => `printf '%s\n' 'never ${c} here' >> notes.md`,
+  (c) => `cat > /tmp/m.md <<'EOF'\nnever run\n${c}\nhere\nEOF`,
+  (c) => `cat > msg.txt <<'EOF'\nnever\n${c}\nEOF\ngit commit -F msg.txt -- a.md`,
+  (c) => `git commit -m 'docs: never ${c} here' && git push -u origin HEAD 2>&1`,
+  (c) => `git add a.md && git commit -F- <<'EOF'\ndocs: x\n\nnever ${c} here\nEOF`,
+  (c) => `git commit -m "$(cat <<'EOF'\ndocs: don't (ever ${c} here\nEOF\n)"`,
+  (c) => `gh pr comment 1 --body 'never ${c} here'`,
+  (c) => `gh pr create --title x --body "$(cat <<'EOF'\nnever ${c} here\nEOF\n)"`,
 ];
 
 async function verdicts(
   commands: readonly string[],
   forms: readonly Form[],
-): Promise<{ readonly allowed: readonly string[] }> {
+): Promise<{ readonly refused: readonly string[]; readonly allowed: readonly string[] }> {
   const patterns = await loadBlockedPatterns();
   const lines = commands.flatMap((command) => forms.map((form) => form(command)));
   return {
+    refused: lines.filter((line) => findBlockedPattern(line, patterns) !== null),
     allowed: lines.filter((line) => findBlockedPattern(line, patterns) === null),
   };
 }
 
-describe('canonical policy: a refused command, wherever it runs', () => {
+describe('canonical policy: a refused command, and its words as text', () => {
   it('refuses the command wherever the line runs it', async () => {
     const { allowed } = await verdicts([...REFUSED, ...REFUSED_BY_WORDS], RUN_IT);
 
@@ -137,6 +162,12 @@ describe('canonical policy: a refused command, wherever it runs', () => {
     const { allowed } = await verdicts(REFUSED_BY_WORDS, MAY_RUN_ITS_TEXT);
 
     expect(allowed).toStrictEqual([]);
+  });
+
+  it('allows a line that only searches for, prints or records the words', async () => {
+    const { refused } = await verdicts([...REFUSED, ...REFUSED_BY_WORDS], NAME_IT);
+
+    expect(refused).toStrictEqual([]);
   });
 
   it('refuses the option on the command itself although its message names it too', async () => {

@@ -277,17 +277,17 @@ describe('canonical policy: bare-git stash-park fingerprint (MCP-227)', () => {
     expect(findBlockedPattern('timeout 60 git stash', patterns)).toBeNull();
   });
 
-  it('accepts that quote-blind anchors fire inside quoted bodies', async () => {
+  it('reads a stash named inside quoted text by what the line does with the text', async () => {
     const patterns = await loadBlockedPatterns();
 
-    // Regex mode probes the RAW command, so an anchor inside quotes is
-    // indistinguishable from a real command position. Documented, accepted: a
-    // false BLOCK costs a reappraisal prompt, never lost work.
-    expect(findBlockedPattern("echo '| git stash'", patterns)).toMatchObject({
+    // A line that only prints or records text cannot run it.
+    expect(findBlockedPattern("echo '| git stash'", patterns)).toBeNull();
+    expect(findBlockedPattern("git commit -m 'wip\ngit stash notes'", patterns)).toBeNull();
+    // Any other line is read as a whole.
+    expect(findBlockedPattern("echo '| git stash' > x.sh", patterns)).toMatchObject({
       concept: 'stash-park',
     });
-    // Same acceptance for a LINE-LEADING stash inside a multi-line quoted body.
-    expect(findBlockedPattern("git commit -m 'wip\ngit stash notes'", patterns)).toMatchObject({
+    expect(findBlockedPattern("sh -c 'git status; git stash'", patterns)).toMatchObject({
       concept: 'stash-park',
     });
   });

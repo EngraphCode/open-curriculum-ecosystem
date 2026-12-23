@@ -33,7 +33,7 @@ const LITERAL_DOCUMENT = /\(cat <<'(\w+)'\n/uy;
  * `start`: the first `)` after the document's own end, whatever quotes and
  * parentheses its text holds. `null` when the substitution is anything else.
  */
-function literalDocumentClose(command: string, start: number): number | null {
+export function literalDocumentClose(command: string, start: number): number | null {
   LITERAL_DOCUMENT.lastIndex = start;
   const opening = LITERAL_DOCUMENT.exec(command);
   if (opening === null) {
@@ -88,4 +88,10 @@ export function findBacktickClose(command: string, start: number): number {
     index += command[index] === '\\' ? 2 : 1;
   }
   return index;
+}
+
+/** The index of the newline that ends a comment, or the end of the line's text. */
+export function findCommentEnd(command: string, index: number): number {
+  const newline = command.indexOf('\n', index);
+  return newline === -1 ? command.length : newline;
 }

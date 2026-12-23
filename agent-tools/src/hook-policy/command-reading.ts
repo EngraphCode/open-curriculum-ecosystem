@@ -1,5 +1,6 @@
 import { runsGivenText, segmentGivenText } from './given-text.js';
-import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
+import { isTextOnlyLine } from './text-only-line.js';
+import { scanCommand, type ShellWord } from '../shell/shell-words.js';
 
 /**
  * One command line as the Bash guard's match modes read it.
@@ -17,6 +18,8 @@ export interface CommandReading {
   readonly stripped: string;
   /** The line's commands, and its text as commands where something in it may run that text. */
   readonly commands: () => readonly Segments[];
+  /** The words of a line that only handles text, quoted text one word each; `null` for any other line. */
+  readonly textOnlyWords: () => readonly string[] | null;
 }
 
 /**
@@ -37,13 +40,21 @@ function once<T>(compute: () => T): () => T {
 
 /** Read a command line for the match modes. */
 export function readCommand(command: string): CommandReading {
-  const segments = once(() => segmentCommand(command));
+  const scanned = once(() => scanCommand(command));
+  const segments = (): Segments => scanned().segments;
   return {
     command,
     tokens: tokenizeCommand(command),
     stripped: command.toLowerCase().replaceAll(/\s+/gu, ''),
     commands: once(() =>
       runsGivenText(segments()) ? [segments(), segmentGivenText(command)] : [segments()],
+    ),
+    textOnlyWords: once(() =>
+      isTextOnlyLine(command, scanned())
+        ? segments()
+            .flat()
+            .map((word) => word.text)
+        : null,
     ),
   };
 }

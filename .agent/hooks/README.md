@@ -179,6 +179,14 @@ strings, here-strings and here-document bodies. So a script on a shell's
 standard input is refused as the same command typed plainly is, and so is a
 script written to a file and run by a shell in the same line.
 
+**Text that only names a command.** An entry with `"exempts_text": true` does
+not match text in a line that only searches for, prints or records text: a
+search pattern, an echoed string, a commit message, a pull request body, a
+here-document written to a file. The line must hold only the commands listed in
+`agent-tools/src/hook-policy/text-only-line.ts` and write only `.md` or `.txt`
+files; a line with anything else in it is matched whole, as every other entry is.
+The options the line's own commands carry are always read.
+
 The three string kinds stay beside `argv`; which entries move onto it is a
 policy decision taken entry by entry.
 

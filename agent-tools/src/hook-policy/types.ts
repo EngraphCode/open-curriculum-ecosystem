@@ -182,7 +182,10 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
  *   `history-destruction`), so the deny message frames a concept to reappraise;
  * - `reappraisal` — the positive direction the firing signals, so the block
  *   teaches the agent to step back and re-assess the concept rather than reach
- *   for a sibling destructive command to bypass it.
+ *   for a sibling destructive command to bypass it;
+ * - `exempts_text` — a `token-subsequence` or `regex` entry is not matched by
+ *   text in a line that only searches for, prints or records text
+ *   (`text-only-line.ts`). A build that predates the field ignores it.
  *
  * Module-internal composition helper (not part of the public surface):
  * {@link BlockedPatternEntry} is derived from it via `z.infer`, and the exported
@@ -202,6 +205,7 @@ const BlockedPatternEntrySchema = z
     citation: z.string().optional(),
     concept: z.string().optional(),
     reappraisal: z.string().optional(),
+    exempts_text: z.boolean().optional(),
     // 'regex' compiles fail-open at match time (an invalid pattern never
     // bricks the worktree); the canonical-policy integration test makes an
     // uncompilable regex a commit-time failure instead of a dead entry.

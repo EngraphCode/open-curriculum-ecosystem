@@ -5,8 +5,16 @@ import {
   readHeredocOperator,
   skipHeredocBodies,
 } from './redirections.js';
-import { endSegment, endWord, type ScanState, type ShellWord } from './scan-state.js';
-import { findBacktickClose, findSubstitutionClose } from './substitution-bounds.js';
+import {
+  currentWord,
+  endSegment,
+  endSegmentAt,
+  endWord,
+  lastCharacter,
+  type ScannedCommand,
+  type ScanState,
+} from './scan-state.js';
+import { findBacktickClose, findCommentEnd, findSubstitutionClose } from './substitution-bounds.js';
 
 /**
  * Shell-word segmentation for the argument-aware Bash-guard matcher and the
@@ -43,7 +51,7 @@ import { findBacktickClose, findSubstitutionClose } from './substitution-bounds.
  * @packageDocumentation
  */
 
-export type { ShellWord } from './scan-state.js';
+export type { ScannedCommand, ShellWord } from './scan-state.js';
 
 const TWO_CHAR_OPERATORS: ReadonlySet<string> = new Set(['&&', '||', '|&']);
 const ONE_CHAR_OPERATORS: ReadonlySet<string> = new Set(['|', ';', '&', '\n', '(', ')']);
@@ -119,11 +127,6 @@ function readSubstitution(command: string, index: number, state: ScanState): num
   return close + 1;
 }
 
-function readComment(command: string, index: number): number {
-  const newline = command.indexOf('\n', index);
-  return newline === -1 ? command.length : newline;
-}
-
 /** Consume a here-document operator, or the bodies pending at a newline; `null` when neither is at `index`. */
 function scanHeredoc(command: string, index: number, state: ScanState): number | null {
   if (command[index] === '\n' && state.heredocs.length > 0) {
@@ -149,16 +152,6 @@ function scanHeredoc(command: string, index: number, state: ScanState): number |
   return next;
 }
 
-/** The word being read so far; empty at a word start. Read only at an operator, since each read flattens the growing word. */
-function currentWord(state: ScanState): string {
-  return state.inWord ? state.word : '';
-}
-
-/** The last character of the word being read as an operator's character: empty at a word start or after quoted or escaped text. */
-function lastCharacter(state: ScanState): string {
-  return state.literal ? '' : currentWord(state).slice(-1);
-}
-
 /** Consume an operator or a substitution at `index`; `null` when the text there is neither. */
 function scanOperator(command: string, index: number, state: ScanState): number | null {
   const char = command[index] ?? '';
@@ -170,7 +163,7 @@ function scanOperator(command: string, index: number, state: ScanState): number 
     return readSubstitution(command, index, state);
   }
   if (ONE_CHAR_OPERATORS.has(char) && !isRedirectionPart(command, index, lastCharacter(state))) {
-    endSegment(state);
+    endSegmentAt(char, state);
     return index + 1;
   }
   endWordBeforeRedirection(char, state);
@@ -214,7 +207,8 @@ function scanAt(command: string, index: number, state: ScanState): number {
   }
   const char = command[index] ?? '';
   if (char === '#' && !state.inWord) {
-    return readComment(command, index);
+    state.plain = false;
+    return findCommentEnd(command, index);
   }
   if (/\s/u.test(char)) {
     endWord(state);
@@ -226,11 +220,8 @@ function scanAt(command: string, index: number, state: ScanState): number {
   return index + 1;
 }
 
-/**
- * Split a shell command line into simple-command segments of words. See the
- * module doc for what a word is and what ends a segment.
- */
-export function segmentCommand(command: string): readonly (readonly ShellWord[])[] {
+/** Split a shell command line into its segments, and say whether it is plain. */
+export function scanCommand(command: string): ScannedCommand {
   const state: ScanState = {
     segments: [],
     words: [],
@@ -239,11 +230,20 @@ export function segmentCommand(command: string): readonly (readonly ShellWord[])
     literal: false,
     nested: [],
     heredocs: [],
+    plain: true,
   };
   let index = 0;
   while (index < command.length) {
     index = scanAt(command, index, state);
   }
   endSegment(state);
-  return state.segments;
+  return { segments: state.segments, plain: state.plain };
+}
+
+/**
+ * Split a shell command line into simple-command segments of words. See the
+ * module doc for what a word is and what ends a segment.
+ */
+export function segmentCommand(command: string): ScannedCommand['segments'] {
+  return scanCommand(command).segments;
 }
