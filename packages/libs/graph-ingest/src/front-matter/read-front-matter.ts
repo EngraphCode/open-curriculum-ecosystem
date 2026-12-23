@@ -39,7 +39,8 @@ export function readFrontMatter(
     return err([{ name: 'bad-front-matter', message }]);
   }
   const fields = readFields(lines.slice(1, end).join('\n'), headings);
-  const page = readPageFacts(lines.slice(end + 1).join('\n'), headings);
+  // The page starts on the line after the closing mark, and lines are counted from 1.
+  const page = readPageFacts(lines.slice(end + 1).join('\n'), headings, end + 2);
   if (!fields.ok || !page.ok) {
     return err([...(fields.ok ? [] : fields.error), ...(page.ok ? [] : page.error)]);
   }

@@ -4,28 +4,19 @@
  * @packageDocumentation
  */
 
+import { isProgramKey } from './program-keys.js';
 import type { PlanFault } from './types.js';
 
-/** What the program adds to a file's own fields, all of it under the first key. */
-const PROGRAM_KEYS: ReadonlySet<string> = new Set([
-  'page',
-  'lines',
-  'characters',
-  'held_in',
-  'empty',
-  'digest',
-]);
+/** A fault whose message goes on from the key that it is laid on. */
+export type KeyFault = Pick<PlanFault, 'name' | 'message'>;
 
 /**
  * Say why a key is refused, or give nothing for a key that the context may
  * know. The processor's safe mode finds the rest of the unknown keys; it lets
  * through a prefixed name and its own keywords, and loses `__proto__`.
  */
-export function keyFault(
-  key: string,
-  headings: ReadonlySet<string>,
-): Pick<PlanFault, 'name' | 'message'> | undefined {
-  if (PROGRAM_KEYS.has(key)) {
+export function keyFault(key: string, headings: ReadonlySet<string>): KeyFault | undefined {
+  if (isProgramKey(key)) {
     return { name: 'program-key', message: 'is added by the program: leave it out' };
   }
   if (headings.has(key)) {

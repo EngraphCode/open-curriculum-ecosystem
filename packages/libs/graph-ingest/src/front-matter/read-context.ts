@@ -8,7 +8,8 @@
 import type { JsonLdContext } from '@oaknational/graph-core/jsonld';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { addedByProgram, expandPlan, type PlanContext } from './expand.js';
+import { expandPlan, type PlanContext } from './expand.js';
+import { addedByProgram } from './program-keys.js';
 import type { FrontMatterError, FrontMatterOptions } from './types.js';
 
 /** Read the context, and expand with it everything that the program itself adds. */
@@ -18,6 +19,9 @@ export async function readContext(
   const context = parseContext(options.context);
   if (!context.ok) {
     return badContext(context.error);
+  }
+  if (!options.base.endsWith('/')) {
+    return badContext('The base address must end in a slash.');
   }
   const planContext = { context: context.value, base: options.base };
   const page = {

@@ -52,10 +52,17 @@ export type FrontMatterError =
  * Every fault that belongs to one file.
  *
  * `bad-value` is a value left empty, an empty list that would leave no trace,
- * a number that does not read back as it was typed, or text that cannot be an
- * address where the context asks for one. A value that reads back as typed and
- * is of the wrong kind, such as `1234567` for a name, is not refused here: it
- * reaches the graph as a number, for the field's own rule to refuse.
+ * one that YAML or the processor would change or cut short, a date or a time
+ * that there is not, or text that cannot be an address where the context asks
+ * for one. A value that reads back as typed and is of the wrong kind, such as
+ * `1234567` for a name, is not refused here: it reaches the graph as a number,
+ * for the field's own rule to refuse.
+ *
+ * `links-nowhere` is a link by id to a plan, or to a part of one, that no file
+ * gives. Text that is no such id is not taken for a broken link.
+ *
+ * `unclosed-marker` is a generated list, a fenced block or a comment without
+ * its end.
  */
 export type PlanFileErrorName =
   | 'no-front-matter'
@@ -84,11 +91,15 @@ export type FrontMatterNode = FrontMatterScalar | FrontMatterList | FrontMatterM
 
 export interface FrontMatterScalar {
   readonly kind: 'scalar';
+  /** The line of the file on which the value starts, counted from 1. */
+  readonly line: number;
   readonly value: string | number | boolean;
 }
 
 export interface FrontMatterList {
   readonly kind: 'list';
+  /** The line of the file on which the list starts, counted from 1. */
+  readonly line: number;
   readonly items: readonly FrontMatterNode[];
 }
 

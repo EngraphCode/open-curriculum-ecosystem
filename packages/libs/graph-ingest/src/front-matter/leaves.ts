@@ -13,10 +13,14 @@
 import type { FrontMatterMap, FrontMatterNode } from './types.js';
 
 export interface FrontMatterLeaf {
-  /** The key and the line of the field that holds the value. */
+  /** The key of the field that holds the value. */
   readonly key: string;
+  /** The line of the value, or of the field where the value is an empty map. */
   readonly line: number;
+  /** The value of the field, with this one value in it. */
   readonly value: FrontMatterNode;
+  /** The one value: a scalar, an empty list or an empty map. */
+  readonly single: FrontMatterNode;
   /** The front matter with this one value in it, and nothing beside its path. */
   readonly alone: FrontMatterMap;
 }
@@ -24,10 +28,11 @@ export interface FrontMatterLeaf {
 /** Give each scalar, each empty list and each empty map of the front matter. */
 export function leavesOf(frontMatter: FrontMatterMap): readonly FrontMatterLeaf[] {
   return frontMatter.fields.flatMap((field) =>
-    leavesUnder(field.value, (value) => ({
+    leavesUnder(field.value, (value, single) => ({
       key: field.key,
-      line: field.line,
+      line: single.kind === 'map' ? field.line : single.line,
       value,
+      single,
       alone: { kind: 'map', fields: [{ ...field, value }] },
     })),
   );
@@ -35,15 +40,29 @@ export function leavesOf(frontMatter: FrontMatterMap): readonly FrontMatterLeaf[
 
 function leavesUnder(
   node: FrontMatterNode,
-  wrap: (node: FrontMatterNode) => FrontMatterLeaf,
+  wrap: (value: FrontMatterNode, single: FrontMatterNode) => FrontMatterLeaf,
 ): readonly FrontMatterLeaf[] {
   if (node.kind === 'list' && node.items.length > 0) {
     return node.items.flatMap((item) =>
-      leavesUnder(item, (inner) => wrap({ kind: 'list', items: [inner] })),
+      leavesUnder(item, (inner, single) => wrap({ ...node, items: [inner] }, single)),
     );
   }
   if (node.kind === 'map' && node.fields.length > 0) {
-    return leavesOf(node).map((leaf) => ({ ...leaf, alone: wrap(leaf.alone).alone }));
+    return leavesOf(node).map((leaf) => ({ ...leaf, alone: wrap(leaf.alone, leaf.single).alone }));
   }
-  return [wrap(node)];
+  return [wrap(node, node)];
+}
+
+/** The line of a key on the path to the one value of a leaf. */
+export function lineOfKey(node: FrontMatterNode, key: string): number | undefined {
+  if (node.kind === 'scalar') {
+    return undefined;
+  }
+  if (node.kind === 'list') {
+    return node.items.map((item) => lineOfKey(item, key)).find((line) => line !== undefined);
+  }
+  const lines = node.fields.map((field) =>
+    field.key === key ? field.line : lineOfKey(field.value, key),
+  );
+  return lines.find((line) => line !== undefined);
 }

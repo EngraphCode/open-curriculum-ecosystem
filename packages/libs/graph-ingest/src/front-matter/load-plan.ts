@@ -8,9 +8,10 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { parseJsonLdCompatible } from '../jsonld-compatible/index.js';
-import { addedByProgram, expandPlan, type PlanContext } from './expand.js';
+import { expandPlan, type PlanContext } from './expand.js';
 import { findFaults, judgeLinks, judgeValues, type Judge } from './find-faults.js';
 import { addressesOf, withoutPlanId, type PlanIds } from './plan-ids.js';
+import { addedByProgram } from './program-keys.js';
 import type { PlanFileParts } from './read-front-matter.js';
 import type { PlanFault, PlanOrigin } from './types.js';
 

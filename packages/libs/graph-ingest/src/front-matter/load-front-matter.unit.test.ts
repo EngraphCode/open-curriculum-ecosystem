@@ -36,6 +36,8 @@ const CONTEXT = {
       proofs: { '@id': `${TERM}proofs`, '@context': { shows: `${TERM}shows` } },
     },
   },
+  taken_at: { '@id': `${TERM}takenAt`, '@type': 'http://www.w3.org/2001/XMLSchema#dateTime' },
+  taken_on: { '@id': `${TERM}takenOn`, '@type': 'http://www.w3.org/2001/XMLSchema#date' },
   page: '@nest',
   lines: `${TERM}lines`,
   characters: `${TERM}characters`,
@@ -77,6 +79,7 @@ async function graphOf(...files: readonly PlanText[]): Promise<{
   readonly origins: ReadonlyMap<string, { readonly repository: string; readonly path: string }>;
 }> {
   const result = await loadFrontMatter(files, OPTIONS);
+  expect(result.ok ? [] : result.error).toStrictEqual([]);
   return result.ok ? result.value : { quads: [], origins: new Map() };
 }
 
@@ -146,6 +149,13 @@ describe('loadFrontMatter, on files with no fault', () => {
   it.each([
     ['a word that is on no list and can be an address', 'state: foo', `state ${BASE}foo`],
     ['an address outside the plans', 'serves: pkg:npm/yaml', 'serves pkg:npm/yaml'],
+    ['a day of a leap year', 'taken_on: 2028-02-29', 'takenOn 2028-02-29'],
+    [
+      'a time with a zone and a part of a second',
+      'taken_at: 2026-12-20T13:21:47.5+01:00',
+      /^takenAt 2026-12-20T13:21:47\.5\+01:00$/u,
+    ],
+    ['a time without a zone', 'taken_at: 2026-12-20T13:21:47', 'takenAt 2026-12-20T13:21:47'],
     ['a list that the context keeps as a list, and that is empty', 'themes: []', /^themes .*nil$/u],
   ])('leaves %s to the rules', async (_name, field, statement) => {
     const { quads } = await graphOf(plan(ONE, field));
@@ -179,6 +189,10 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a type that is a number', 'criteria: [{ type: 3 }]', 'bad-value', 'type'],
     ['an address with a character it cannot hold', 'serves: "http://x><b"', 'bad-value', 'serves'],
     ['the name of a nameless part', 'serves: _:b0', 'bad-value', 'serves'],
+    ['a word that the processor drops', 'state: "@foo"', 'bad-value', 'state'],
+    ['a day that no month has', 'taken_on: 2026-02-30', 'bad-value', 'taken_on'],
+    ['a month that no year has', 'taken_at: 2026-13-01T10:00:00Z', 'bad-value', 'taken_at'],
+    ['an hour that no day has', 'taken_at: 2026-12-20T25:00:00Z', 'bad-value', 'taken_at'],
     ['a value left empty', 'closed:', 'bad-value', 'closed'],
     ['an empty list that leaves no trace', 'closed: []', 'bad-value', 'closed'],
     ['such a list, nested', 'criteria: [{ id: "#c1", proofs: [] }]', 'bad-value', 'proofs'],
@@ -202,6 +216,41 @@ describe('loadFrontMatter, on files with a fault', () => {
       ok: false,
       error: [{ name, key, repository: 'alpha', path: '1.md' }],
     });
+  });
+
+  it.each([
+    ['a word that the processor drops', 'state: "@foo"', 'state "@foo" is on no list'],
+    [
+      'a type that is on no list',
+      'criteria: [{ type: Work Plan }]',
+      'type "Work Plan" is on no list',
+    ],
+    ['a day that no month has', 'taken_on: 2026-02-30', 'taken_on "2026-02-30" is not a real'],
+    ['a day typed for a time', 'taken_at: 2026-12-20', '"2026-12-20" is not a real date and time'],
+  ])('names the value, and says what is wrong with it, for %s', async (_name, field, said) => {
+    const result = await loadFrontMatter([plan(ONE, field)], OPTIONS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain(said);
+  });
+
+  it('names each broken link of a list, with its own line', async () => {
+    const broken = [`${NOBODY}#c1`, NOBODY];
+    const lines = ['advances:', `  - ${broken[0]}`, `  - ${ONE}`, `  - ${broken[1]}`];
+    const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
+
+    expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
+      expect.stringMatching(`^Line 5: advances "${broken[0]}" `),
+      expect.stringMatching(`^Line 7: advances "${broken[1]}" `),
+    ]);
+  });
+
+  it('names an unknown key once, at its own line, whatever it holds', async () => {
+    const lines = ['foo:', '  - { title: One }', '  - { title: Two }'];
+    const result = await loadFrontMatter([plan(ONE, ...lines)], OPTIONS);
+
+    expect(result.ok ? [] : result.error.map(({ message }) => message)).toStrictEqual([
+      expect.stringMatching(/^Line 4: foo /u),
+    ]);
   });
 
   it.each([
@@ -279,6 +328,13 @@ describe('loadFrontMatter, on a context that cannot be used', () => {
     const result = await loadFrontMatter(files, { ...OPTIONS, context });
 
     expect(result.ok ? [] : result.error.map(({ name }) => name)).toStrictEqual(['bad-context']);
+  });
+
+  it('returns bad-context alone when the base does not end in a slash', async () => {
+    const options = { ...OPTIONS, base: 'https://example.test/plans' };
+    const result = await loadFrontMatter([plan(ONE)], options);
+
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'bad-context' }] });
   });
 
   it('names a heading that the context does not know', async () => {

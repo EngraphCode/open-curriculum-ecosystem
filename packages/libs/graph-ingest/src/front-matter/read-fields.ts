@@ -3,16 +3,16 @@
  * nodes. Everything that the JSON-LD processor would change or drop without a
  * word is refused here, where its key and its line are still known.
  *
- * YAML quotes the source in its own messages. None is passed on, because a
- * message is printed where the file itself may not be shown.
+ * YAML quotes whole lines of the source in its own messages. None is passed on,
+ * because a message is printed where the file itself may not be shown.
  *
  * @packageDocumentation
  */
 
 import { err, ok, type Result } from '@oaknational/result';
-import { isAlias, isMap, isScalar, isSeq, LineCounter, parseDocument, type YAMLMap } from 'yaml';
+import { isMap, isNode, isScalar, isSeq, LineCounter, parseDocument, type YAMLMap } from 'yaml';
 
-import { keyFault } from './key-fault.js';
+import { keyFault, type KeyFault } from './key-fault.js';
 import type {
   FrontMatterField,
   FrontMatterMap,
@@ -20,15 +20,20 @@ import type {
   FrontMatterScalar,
   PlanFault,
 } from './types.js';
+import { lossIn } from './yaml-losses.js';
 
-/** What the walk carries: where a line starts, the page's headings, and the faults so far. */
+const QUOTES_HELP =
+  'A text goes in quotes when it holds a colon and a space, or starts with a quote, a bracket or a mark such as @, * or a backtick.';
+
+/** What the walk carries: the source, its lines, the page's headings, and the faults so far. */
 interface Walk {
+  readonly yaml: string;
   readonly lineOf: (offset: number) => number;
   readonly headings: ReadonlySet<string>;
   readonly faults: PlanFault[];
 }
 
-/** The field a value belongs to: its key and its line. */
+/** What a fault is laid on: a key, and the line of the key or of its value. */
 interface Holder {
   readonly key: string;
   readonly line: number;
@@ -51,7 +56,7 @@ export function readFields(
   const document = parseDocument(yaml, { lineCounter, prettyErrors: false, uniqueKeys: false });
   const problem = document.errors[0] ?? document.warnings[0];
   if (problem !== undefined) {
-    const message = `Line ${lineOf(problem.pos[0])}: the YAML cannot be read (${problem.code}).`;
+    const message = `Line ${lineOf(problem.pos[0])}: the YAML cannot be read (${problem.code}). ${QUOTES_HELP}`;
     return err([{ name: 'bad-front-matter', message }]);
   }
   const { contents } = document;
@@ -62,7 +67,7 @@ export function readFields(
     const message = 'The front matter must be fields, each a key and its value.';
     return err([{ name: 'bad-front-matter', message }]);
   }
-  const walk: Walk = { lineOf, headings: new Set(headings), faults: [] };
+  const walk: Walk = { yaml, lineOf, headings: new Set(headings), faults: [] };
   const fields = readMap(contents, walk);
   return walk.faults.length === 0 ? ok(fields) : err(walk.faults);
 }
@@ -88,17 +93,15 @@ function readMap(map: YAMLMap, walk: Walk): FrontMatterMap {
 }
 
 function readKey(node: unknown, walk: Walk): Holder | undefined {
-  const line = isScalar(node) && node.range ? walk.lineOf(node.range[0]) : undefined;
-  const key = isScalar(node) ? (node.source ?? '') : '';
-  if (line === undefined || key === '') {
+  const holder = holderOf(node, walk);
+  if (holder === undefined) {
     walk.faults.push({
       name: 'bad-front-matter',
       message: 'A key of the front matter must be a word, and one is empty or is a list or a map.',
     });
     return undefined;
   }
-  const holder = { key, line };
-  const fault = keyFault(key, walk.headings);
+  const fault = keyFault(holder.key, walk.headings) ?? lossFault(node, walk);
   if (fault !== undefined) {
     refuse(walk, fault.name, holder, fault.message);
     return undefined;
@@ -106,17 +109,34 @@ function readKey(node: unknown, walk: Walk): Holder | undefined {
   return holder;
 }
 
-function readNode(node: unknown, holder: Holder, walk: Walk): FrontMatterNode | undefined {
+/** A key as it was typed, or nothing where it is no word. */
+function holderOf(node: unknown, walk: Walk): Holder | undefined {
+  if (!isScalar(node) || !node.range || !node.source) {
+    return undefined;
+  }
+  return { key: node.source, line: walk.lineOf(node.range[0]) };
+}
+
+function lossFault(node: unknown, walk: Walk): KeyFault | undefined {
+  const message = lossIn(node, walk.yaml);
+  return message === undefined ? undefined : { name: 'bad-value', message };
+}
+
+/** Read the value of a field, or an item of its list. */
+function readNode(node: unknown, field: Holder, walk: Walk): FrontMatterNode | undefined {
+  const line = isNode(node) && node.range ? walk.lineOf(node.range[0]) : field.line;
+  const holder = { key: field.key, line };
+  const loss = lossFault(node, walk);
+  if (loss !== undefined) {
+    refuse(walk, loss.name, holder, loss.message);
+    return undefined;
+  }
   if (isMap(node)) {
     return readMap(node, walk);
   }
   if (isSeq(node)) {
     const items = node.items.map((item) => readNode(item, holder, walk));
-    return { kind: 'list', items: items.filter((item) => item !== undefined) };
-  }
-  if (isAlias(node)) {
-    refuse(walk, 'bad-front-matter', holder, 'holds a YAML alias: write the value out');
-    return undefined;
+    return { kind: 'list', line, items: items.filter((item) => item !== undefined) };
   }
   return readScalar(node, holder, walk);
 }
@@ -127,15 +147,11 @@ function readScalar(node: unknown, holder: Holder, walk: Walk): FrontMatterNode 
     refuse(walk, 'bad-value', holder, 'is left empty: give it a value, or leave the field out');
     return undefined;
   }
-  if (typeof value === 'number' && !readsBackAsTyped(node, value)) {
-    refuse(walk, 'bad-value', holder, 'does not read back as it was typed: put it in quotes');
-    return undefined;
-  }
   if (!isScalarValue(value)) {
     refuse(walk, 'bad-value', holder, 'is neither text, a number, true nor false');
     return undefined;
   }
-  return { kind: 'scalar', value };
+  return { kind: 'scalar', line: holder.line, value };
 }
 
 function isLeftEmpty(value: unknown): boolean {
@@ -144,11 +160,6 @@ function isLeftEmpty(value: unknown): boolean {
 
 function isScalarValue(value: unknown): value is FrontMatterScalar['value'] {
   return typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean';
-}
-
-/** A number that YAML reads another way, such as 007 or one of twenty digits, has lost something. */
-function readsBackAsTyped(node: unknown, value: number): boolean {
-  return isScalar(node) && node.source === String(value);
 }
 
 function refuse(walk: Walk, name: PlanFault['name'], holder: Holder, what: string): void {

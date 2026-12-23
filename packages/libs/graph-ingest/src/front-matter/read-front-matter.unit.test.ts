@@ -80,7 +80,6 @@ describe('readFrontMatter', () => {
     ['a list at the root', planText('- One')],
     ['text at the root', planText('One')],
     ['broken YAML', planText('title: One: two')],
-    ['an alias', planText('title: &one One', 'other: *one')],
     ['a second document', planText('title: One', '...', 'title: Two')],
     ['a directive', planText('%YAML 1.1', 'title: yes')],
     ['an unknown tag', planText('title: !!js/function "x"')],
@@ -92,6 +91,48 @@ describe('readFrontMatter', () => {
       ok: false,
       error: [{ name: 'bad-front-matter' }],
     });
+  });
+
+  it('keeps a comment on a line of its own, or after a value in quotes, out of the values', () => {
+    const lines = [
+      '# one',
+      'title: One',
+      '  # two',
+      'number: 8',
+      'agent: "A #1" # three',
+      'to: a#b',
+    ];
+
+    expect(readFrontMatter(planText(...lines), HEADINGS)).toMatchObject({
+      ok: true,
+      value: {
+        frontMatter: {
+          fields: [
+            { key: 'title', value: { value: 'One' } },
+            { key: 'number', value: { value: 8 } },
+            { key: 'agent', value: { value: 'A #1' } },
+            { key: 'to', value: { value: 'a#b' } },
+          ],
+        },
+      },
+    });
+  });
+
+  it.each([
+    ['text cut short by a comment', 'title: Mend issue #12', '"#"'],
+    ['a text that YAML splits at its colon', 'title: Search: the plan', 'in quotes'],
+    ['a number typed with more than it needs', 'number: 8.0', 'write 8, or put it in quotes'],
+    ['a number that has no such form', 'number: 1e-7', 'put it in quotes'],
+  ])('says how to mend %s', (_name, line, advice) => {
+    const result = readFrontMatter(planText(line), HEADINGS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toContain(advice);
+  });
+
+  it('gives a fault in a list the line of the value, and not of the field', () => {
+    const result = readFrontMatter(planText('advances:', '  - one', '  - two #c1'), HEADINGS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 4: advances /u);
   });
 
   it('names the line of broken YAML and does not quote it', () => {
@@ -153,12 +194,38 @@ describe('readFrontMatter', () => {
     ['that loses its zeros as a number', 'agent: 007', 'agent'],
     ['that is too large a number', 'agent: 57e10234', 'agent'],
     ['that loses its last digits as a number', 'agent: 12345678901234567890', 'agent'],
+    ['that would become nought', 'agent: 1e-7', 'agent'],
+    ['that has more digits than are kept', 'agent: 0.30000000000000004', 'agent'],
+    ['whose text after "#" would be lost', 'title: Mend issue #12', 'title'],
+    ['whose whole text would be lost', 'title: #12 is mended', 'title'],
+    ['whose first word would be lost as an anchor', 'title: &Co rules', 'title'],
+    ['whose first word would be lost as a tag', 'title: ! rules', 'title'],
+    ['whose key would lose its first word', '&Co title: rules', 'title'],
     ['that is no text, number or boolean', 'agent: !!binary aGk=', 'agent'],
   ])('refuses a value %s', (_name, line, key) => {
     expect(readFrontMatter(planText(line), HEADINGS)).toMatchObject({
       ok: false,
       error: [{ name: 'bad-value', key }],
     });
+  });
+
+  it('refuses an alias, at the line where it stands', () => {
+    const result = readFrontMatter(planText('title: &one One', 'other: *one'), HEADINGS);
+
+    expect(result).toMatchObject({
+      ok: false,
+      error: [
+        { name: 'bad-value', key: 'title' },
+        { name: 'bad-value', key: 'other' },
+      ],
+    });
+  });
+
+  it('gives a fence that is never closed the line of the file where it opened', () => {
+    const text = ['---', 'title: One', '---', '', '## Job', '```', 'Text.', ''].join('\n');
+    const result = readFrontMatter(text, HEADINGS);
+
+    expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 6: /u);
   });
 
   it('gives every fault of the keys and the values at once', () => {

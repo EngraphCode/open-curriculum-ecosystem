@@ -3,8 +3,8 @@
  *
  * Expansion turns each key and each word into its address. The processor's
  * safe mode refuses a key that the context lacks. It is silent about a list
- * that will leave no statement, and about text that cannot be an address, so
- * the expanded form is read for both.
+ * that will leave no statement, about text that cannot be an address, and about
+ * a date that there is not, so the expanded form is read for each.
  *
  * @packageDocumentation
  */
@@ -22,7 +22,7 @@ import { err, ok, type Result } from '@oaknational/result';
 // `import-x/no-named-as-default-member` warn at each use of a `jsonld` member.
 import { default as jsonld } from 'jsonld';
 
-import type { PageFacts } from './page-facts.js';
+import { unrealDate } from './real-dates.js';
 import type { FrontMatterMap, FrontMatterNode } from './types.js';
 
 /** What every file is expanded with. */
@@ -35,14 +35,19 @@ export interface ExpandedPlan {
   readonly document: JsonLdDocument;
   /** Every address that the plan holds, its own among them. */
   readonly addresses: ReadonlySet<string>;
-  /** True when a field holds an empty list that the graph would not show. */
-  readonly losesAList: boolean;
+  /** What the graph would not show, or would show and cannot be. */
+  readonly losses: ReadonlySet<Loss>;
 }
+
+/** An empty list; a word that was made into no address; a date, or a date and time, that there is not. */
+export type Loss = 'list' | 'word' | 'date' | 'time';
 
 export interface ExpandFailure {
   readonly message: string;
   /** The key that the context lacks, where that is the fault. */
   readonly unknownKey?: string;
+  /** True where the fault is a word that can be made into no address. */
+  readonly losesAWord: boolean;
 }
 
 type Json = string | number | boolean | Json[] | JsonMap;
@@ -67,25 +72,14 @@ export async function expandPlan(
   };
   try {
     const document = await jsonld.expand(plan, OPTIONS);
-    const addresses = new Set<string>();
-    const lost = document.map((node) => readExpanded(node, '', addresses));
-    return ok({ document, addresses, losesAList: lost.includes(true) });
+    const found = { addresses: new Set<string>(), losses: new Set<Loss>() };
+    for (const node of document) {
+      readExpanded(node, '', found);
+    }
+    return ok({ document, ...found });
   } catch (error) {
-    const unknownKey = unknownKeyIn(error);
-    const message = jsonLdFailureMessage(error);
-    return err(unknownKey === undefined ? { message } : { message, unknownKey });
+    return err(failureOf(error));
   }
-}
-
-/** What the program adds to a plan's own fields, under the one key `page`. */
-export function addedByProgram(
-  repository: string,
-  { lines, characters, sections }: PageFacts,
-): Readonly<JsonMap> {
-  const headings: JsonMap = Object.fromEntries(
-    sections.map(({ heading, empty, digest }) => [heading, { empty, digest }]),
-  );
-  return { page: { ...headings, lines, characters, held_in: repository } };
 }
 
 function toJson(node: FrontMatterMap): JsonMap {
@@ -99,21 +93,33 @@ function valueToJson(node: FrontMatterNode): Json {
   return node.kind === 'list' ? node.items.map(valueToJson) : toJson(node);
 }
 
-/** Collect the addresses, and say whether a property was left with an empty list. */
-function readExpanded(value: unknown, key: string, addresses: Set<string>): boolean {
+/** Collect the addresses, and what the graph would lose. */
+function readExpanded(
+  value: unknown,
+  key: string,
+  found: { readonly addresses: Set<string>; readonly losses: Set<Loss> },
+): void {
   if (typeof value === 'string' && (key === '@id' || key === '@type')) {
-    addresses.add(value);
+    found.addresses.add(value);
   }
-  let losesAList = isLostList(value, key);
+  const loss = lossOf(value, key);
+  if (loss !== undefined) {
+    found.losses.add(loss);
+  }
   for (const [name, held] of membersOf(value, key)) {
-    losesAList = readExpanded(held, name, addresses) || losesAList;
+    readExpanded(held, name, found);
   }
-  return losesAList;
 }
 
-/** An `@list` keeps an empty list. Under any other key it leaves no statement. */
-function isLostList(value: unknown, key: string): boolean {
-  return Array.isArray(value) && value.length === 0 && key !== '@list';
+function lossOf(value: unknown, key: string): Loss | undefined {
+  // An `@list` keeps an empty list. Under any other key it leaves no statement.
+  if (Array.isArray(value) && value.length === 0 && key !== '@list') {
+    return 'list';
+  }
+  if (value === null && key === '@id') {
+    return 'word';
+  }
+  return isJsonLdObject(value) ? unrealDate(value['@type'], value['@value']) : undefined;
 }
 
 /** What a value holds: the items of a list under the list's own key, or a map's members. */
@@ -134,14 +140,22 @@ function isJsonLdObject(value: unknown): value is JsonLdObject {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
+/** What safe mode calls a word that it can make into no address. */
+const WORD_EVENTS: ReadonlySet<unknown> = new Set([
+  'reserved @id value',
+  'relative @type reference',
+]);
+
 /** The processor's safe mode names the key it refused inside `details.event.details`. */
-function unknownKeyIn(error: unknown): string | undefined {
+function failureOf(error: unknown): ExpandFailure {
   const event = safeModeEventIn(error);
-  if (event?.code !== 'invalid property' || !isDetails(event.details)) {
-    return undefined;
-  }
-  const { property } = event.details;
-  return typeof property === 'string' ? property : undefined;
+  const failure = {
+    message: jsonLdFailureMessage(error),
+    losesAWord: WORD_EVENTS.has(event?.code),
+  };
+  const details = event?.code === 'invalid property' ? event.details : undefined;
+  const unknownKey = isDetails(details) ? details.property : undefined;
+  return typeof unknownKey === 'string' ? { ...failure, unknownKey } : failure;
 }
 
 function safeModeEventIn(error: unknown): SafeModeDetails | undefined {

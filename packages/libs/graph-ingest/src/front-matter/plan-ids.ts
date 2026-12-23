@@ -20,6 +20,12 @@ const ID = 'id';
 const PLAN_ID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u;
 const PART_ID = /^#[0-9A-Za-z-]+$/u;
 
+/** Whether a text is the id of a plan, in either case, and perhaps of a part of it. */
+export function isPlanLink(text: string): boolean {
+  const [plan = ''] = text.split('#', 1);
+  return PLAN_ID.test(plan.toLowerCase());
+}
+
 /** Read the ids of a file, or every fault in them. */
 export function readPlanIds(frontMatter: FrontMatterMap): Result<PlanIds, readonly PlanFault[]> {
   const own = frontMatter.fields.find((field) => field.key === ID);

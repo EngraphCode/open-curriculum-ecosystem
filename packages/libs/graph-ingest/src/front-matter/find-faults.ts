@@ -7,14 +7,15 @@
  * @packageDocumentation
  */
 
-import { expandPlan, type ExpandedPlan, type PlanContext } from './expand.js';
-import { leavesOf, type FrontMatterLeaf } from './leaves.js';
+import { expandPlan, type ExpandedPlan, type Loss, type PlanContext } from './expand.js';
+import { leavesOf, lineOfKey, type FrontMatterLeaf } from './leaves.js';
+import { isPlanLink } from './plan-ids.js';
 import type { FrontMatterMap, PlanFault } from './types.js';
 
 /** What is wrong with the expanded form of a value, if anything is. */
 export type Judge = (plan: ExpandedPlan) => Pick<PlanFault, 'name' | 'message'> | undefined;
 
-/** Try each value alone and give the faults, each once for its key and line. */
+/** Try each value alone and give the faults, each message once. */
 export async function findFaults(
   id: string,
   frontMatter: FrontMatterMap,
@@ -37,26 +38,37 @@ async function faultOf(
   context: PlanContext,
   judge: Judge,
 ): Promise<PlanFault | undefined> {
-  const at = `Line ${leaf.line}: `;
+  const { key, line, single } = leaf;
+  const said = single.kind === 'scalar' ? `${key} ${JSON.stringify(single.value)}` : key;
   const alone = await expandPlan(id, leaf.alone, context);
   if (alone.ok) {
     const fault = judge(alone.value);
-    return fault && { ...fault, key: leaf.key, message: `${at}${leaf.key} ${fault.message}.` };
+    return fault && { ...fault, key, message: `Line ${line}: ${said} ${fault.message}.` };
   }
-  const { unknownKey, message } = alone.error;
-  return unknownKey === undefined
-    ? { name: 'bad-value', key: leaf.key, message: `${at}${leaf.key} cannot be read: ${message}` }
-    : { name: 'unknown-key', key: unknownKey, message: `${at}${unknownKey} is not a field here.` };
+  const { unknownKey, message, losesAWord } = alone.error;
+  if (unknownKey !== undefined) {
+    const at = lineOfKey(leaf.alone, unknownKey) ?? line;
+    const text = `Line ${at}: ${unknownKey} is not a field here.`;
+    return { name: 'unknown-key', key: unknownKey, message: text };
+  }
+  const reason = losesAWord ? `${NO_ADDRESS}.` : `cannot be read: ${message}`;
+  return { name: 'bad-value', key, message: `Line ${line}: ${said} ${reason}` };
 }
 
-/** Refuse a list that would vanish, and text that can be no address. */
-export const judgeValues: Judge = ({ addresses, losesAList }) => {
-  if (losesAList) {
-    return { name: 'bad-value', message: 'is an empty list: leave the field out' };
-  }
-  return [...addresses].every(isAddress)
-    ? undefined
-    : { name: 'bad-value', message: 'holds a word that is on no list and can be no address' };
+const NO_ADDRESS = 'is on no list, and can be no address';
+
+const LOSSES: readonly (readonly [Loss, string])[] = [
+  ['list', 'is an empty list: leave the field out'],
+  ['date', 'is not a real date, written as 2026-12-20 is'],
+  ['time', 'is not a real date and time, written as 2026-12-20T13:21:47Z is'],
+  ['word', NO_ADDRESS],
+];
+
+/** Refuse a list that would vanish, a date that there is not, and text that can be no address. */
+export const judgeValues: Judge = ({ addresses, losses }) => {
+  const [, loss] = LOSSES.find(([name]) => losses.has(name)) ?? [];
+  const message = loss ?? ([...addresses].every(isAddress) ? undefined : NO_ADDRESS);
+  return message === undefined ? undefined : { name: 'bad-value', message };
 };
 
 const UNSAFE_IN_ADDRESS = /[\s\p{Cc}<>"{}|\\^`]/u;
@@ -64,8 +76,6 @@ const UNSAFE_IN_ADDRESS = /[\s\p{Cc}<>"{}|\\^`]/u;
 function isAddress(text: string): boolean {
   return /^[a-z][a-z0-9+.-]*:/iu.test(text) && !UNSAFE_IN_ADDRESS.test(text);
 }
-
-const LINK_TO_PLAN = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}(?:#.*)?$/iu;
 
 /**
  * Refuse an address of a plan, or of a part of one, that no file gives. Any
@@ -79,5 +89,5 @@ export function judgeLinks(base: string, known: ReadonlySet<string>): Judge {
 }
 
 function isLinkToPlan(address: string, base: string): boolean {
-  return address.startsWith(base) && LINK_TO_PLAN.test(address.slice(base.length));
+  return address.startsWith(base) && isPlanLink(address.slice(base.length));
 }
