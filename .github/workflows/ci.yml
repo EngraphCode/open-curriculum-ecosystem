@@ -60,7 +60,9 @@ concurrency:
 # long-lived TURBO_TOKEN secret is read here.
 
 jobs:
-  # Branch + tag secret scan. Independent of Node/pnpm, so it runs from t=0 in
+  # Secret scan of every commit reachable from the checked-out commit (on a pull
+  # request, its merge with the base branch), any branch or any tag, each
+  # two-parent merge's own changes included. Independent of Node/pnpm, so it runs from t=0 in
   # parallel with `install` and everything downstream. Uses a version- and
   # checksum-pinned gitleaks binary (replacing a per-run docker pull) to match
   # the local pre-push hook and keep the scan fast. pnpm/Node are set up only to
@@ -75,7 +77,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0 # gitleaks scans --branches --tags; needs full history
+          fetch-depth: 0 # the scan reads the full history and refuses a shallow clone
 
       - name: Install pinned gitleaks
         run: |
@@ -101,8 +103,23 @@ jobs:
         with:
           node-version: '26'
 
+      # gitleaks's exit code speaks of leaks alone, so the step also reads its
+      # log, and passes only on one with at least one commit and no sign of an
+      # error: a line of level ERR or, at debug level, `command aborted`. That
+      # level also logs text decoded from the files, so only the lines that report
+      # on the run are let through, to this public log and to the file.
+      # `shell: bash` sets pipefail, which keeps the scan's own exit code.
       - name: Scan for secrets
-        run: pnpm secrets:scan
+        shell: bash
+        run: |
+          pnpm secrets:scan --log-level debug 2>&1 |
+            grep -aE '^The secret scan |^[^ ]+ [^ ]*((INF|WRN|ERR|FTL)\b|DBG[^ ]* [^ ]*command aborted)' |
+            tee "$RUNNER_TEMP/secret-scan.log"
+          if grep -qE '^[^ ]+ [^ ]*(ERR\b|DBG[^ ]* [^ ]*command aborted)' "$RUNNER_TEMP/secret-scan.log" ||
+            ! grep -qE '[1-9][0-9]* commits scanned' "$RUNNER_TEMP/secret-scan.log"; then
+            echo '::error::The secret scan met an error or read no commit.'
+            exit 1
+          fi
 
   # Cold-cache install gate: performs the one network install on a changed
   # lockfile and saves the pnpm store cache, so the jobs that depend on it

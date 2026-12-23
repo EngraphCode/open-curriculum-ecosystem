@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121.
+Accepted. Revised 2026-05-10 to align routine gate scope with ADR-121, and
+2026-12-23 to state what each scan reads.
 
 ## Context
 
@@ -20,14 +21,22 @@ of secrets in future commits. The policy requirements are:
 Introduce secrets scanning as a mandatory quality gate across local workflow and CI:
 
 - Keep `.env` and `.env.local` as local-only files for credentials.
-- Enforce routine branch/tag scanning via `pnpm secrets:scan` in normal gate
-  surfaces, matching ADR-121.
-- Retain `pnpm secrets:scan:all` for bootstrap and audit scans across branches
-  and tags with full history.
+- Enforce routine scanning via `pnpm secrets:scan` in normal gate surfaces,
+  matching ADR-121. It reads every commit reachable from `HEAD`, any branch or
+  any tag.
+- Retain `pnpm secrets:scan:all` for bootstrap and audit scans. It reads the same
+  commits, with git's `--full-history`.
 - Enforce an additional forensic scan via `pnpm secrets:scan:all-refs` for
-  repository forensics and audits.
-- Add secrets scan to CI without requiring a routine full-history scan.
-- Add a pre-push Husky check to block pushes with detected secret-like values.
+  repository forensics and audits. It reads every ref.
+- Read what a two-parent merge commit itself changed (a conflict's resolution, an
+  added edit) in every scan, with git's `--remerge-diff`, which prints nothing for
+  a clean merge.
+- Refuse a shallow clone in the three scripts, which read history.
+- Run `pnpm secrets:scan` in CI on every push to `main` and every pull request,
+  where `HEAD` is the pull request's merge with its base. The job fails when the
+  scan finds a secret, meets an error or reads no commit.
+- Add a pre-push Husky check that scans the pushed commits and blocks the push on
+  a detected secret-like value or a scan error. A push with no new commit passes.
 - Keep allowlisting strict:
   - Scoped path allowlist for `.agent/reference/**`.
   - No broad allowlists.
@@ -45,8 +54,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 ### Negative
 
 - Pushes from machines without `gitleaks` installed fail earlier unless installed.
-- Pre-push checks take longer than a plain push, but do not pay the full-history
-  scan cost on every routine run.
+- Pre-push checks take longer than a plain push: the pushed commits are scanned
+  first, and `pnpm check` then scans the history.
 
 ### Neutral
 

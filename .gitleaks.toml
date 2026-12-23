@@ -69,9 +69,10 @@ commits = ["1ea4e2e15e1abc4ac2790d3e01632e6622f8ed8a"]
 # source-derived index tokens remain subject to every gitleaks rule. The one
 # named exception below allowlists a single non-secret prose token (C436).
 [[allowlists]]
+# gitleaks keeps git's `b/` prefix on the name of a file that conflicted in a merge.
 description = "MCP current-source anchors publish SHA-256 audit digests by design"
 condition = "AND"
-paths = ['''^\.agent/reports/mcp-agent-facing-content-audit/current-source-anchors\.json$''']
+paths = ['''^(?:b/)?\.agent/reports/mcp-agent-facing-content-audit/current-source-anchors\.json$''']
 regexTarget = "line"
 regexes = ['''^\s*"(?:baselineSha256|tokenSha256)"\s*:\s*"[0-9a-fA-F]{64}"\s*,?\s*$''']
 
