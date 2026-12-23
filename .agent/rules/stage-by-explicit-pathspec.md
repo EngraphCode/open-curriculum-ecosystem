@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Stage by naming each path — git status --short, then git add each path — and commit by path (git commit -- <paths>) only when every change in those files is yours, or a peer's settled edit to a tracked record: that form takes the files whole from the working tree, not what you staged. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight field notes or plan edits into your commit (recorded 372-line incident). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
+description: "Stage by naming each path — git status --short, then git add each path — and commit by path (git commit -- <paths>) only when every change in those files is yours, or the file is a shared record: that form takes the files whole from the working tree, not what you staged. The Bash hook blocks only three literals (git add -A, --all, .); git add -u, :/, <dir>/ and git commit -a pass the hook yet still violate it, so the discipline is yours, not the hook's. Failure shape: wildcard staging sweeps a peer's in-flight plan work into your commit (recorded: 372 lines of another thread's plans). Not a bar on running fix commands over a peer's dirty tree — protect peers at the staging step, not the reformat."
 trigger: ceremony:commit
 ---
 
@@ -28,6 +28,11 @@ and the hook refuses to unstage it.
 takes each named file whole, as it is on disk, and ignores what you staged
 for it. `git commit` with no path takes the whole index, whoever staged it.
 
+**Shared records are outside the table below.** Any seat commits a record under
+`.agent/memory/` or `.agent/state/` whole, by path, whoever wrote what is in it
+(owner norm, 2026-06-30; PDR-056). Only what ADR-203 leaves untracked there is
+never committed. The table is for every other file.
+
 | The files you commit | The index | Do this |
 |---|---|---|
 | Every change in them is yours | Anything | `git add -- <paths>`, then `git commit -F <msg> -- <paths>`. What others staged in other files stays staged |
@@ -36,12 +41,6 @@ for it. `git commit` with no path takes the whole index, whoever staged it.
 
 The commit queue commits by path, so the second row cannot go through it.
 For a rename, add the path that exists and commit both paths.
-
-Records are shared. Any seat may commit, by path, another seat's settled edits
-to tracked records under `.agent/memory/` and `.agent/state/`: it names the
-authors in the message, and leaves a half-finished edit for its author
-(`coordination-fold`, precondition 2). The live tier (comms events, claims,
-handoffs, the rendered log) is untracked and is never committed (ADR-203).
 
 The following commands are blocked at the Bash hook
 (`.agent/hooks/policy.json` `preToolUse.blocked_patterns`):
@@ -122,8 +121,7 @@ Wildcard staging silently bundles unrelated work into a single commit.
 Three concrete consequences:
 
 1. **Peer-agent work bleeds into your commit.** When parallel sessions
-   touch shared files (thread records, field notes, plan bodies, comms
-   logs, collaboration state), `git add -A` captures their in-flight
+   touch the same tree (plan bodies, roadmaps, settings), `git add -A` captures their in-flight
    edits alongside yours. Their work then ships under your commit
    message, with no audit trail of what got swept along.
 2. **Unrelated changes hide behind related ones.** A continuity-

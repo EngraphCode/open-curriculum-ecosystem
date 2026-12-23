@@ -8,9 +8,8 @@ The queue and the bare `git:index/head` window serialise the SHARED PRIMARY
 checkout only. The coordination worktree is shared too, and has no queue: one seat
 at a time runs git in it, and any other seat writes its file there, runs no git, and
 names the paths to that seat. A lane in its own worktree (`.agent/sub-agents/roles.md`) commits by plain pathspec —
-`git add -- <paths>` then `git commit -F <message> -- <paths>`, which is right where every
-change in those files is the seat's own
-([`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)) — hooks running,
+`git add -- <paths>` then `git commit -F <message> -- <paths>`, on the terms of
+[`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md) — hooks running,
 the author and committer as the estate's committer identity rule sets them, from
 the session's `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables (the lane-setup skill
 checks them; where `git var GIT_AUTHOR_IDENT` does not name the person, `--author`
