@@ -2,7 +2,9 @@
  * The `gh` subcommands that write nothing to GitHub in the caller's name, by
  * the help of gh 2.108.0, and the review submission, which the bot-identity
  * rule's action map gives to the operator's own credential. `gh api` is read by
- * its request (`gh-api-request.ts`). Whatever is not listed is taken to write.
+ * its request (`gh-api-request.ts`). These are the reads in use: any other is
+ * refused until it is added here. `checkout`, `clone` and `set-default` are
+ * listed because they change only the local clone.
  * `event listen` is left out: it creates a subscription that lasts 24 hours on
  * the caller's account, which may hold only a limited number of them.
  *
@@ -38,8 +40,11 @@ const READS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
 /** The commands with no subcommand that write nothing; `co` is gh's own alias of `pr checkout`. */
 const LONE_READS: ReadonlySet<string> = new Set(['co', 'completion', 'help', 'status']);
 
-/** `gh auth status` printing the stored credential itself. */
-const SHOWS_TOKEN = /^(?:-[a-z]*t|--show-token(?:=.*)?)$/u;
+/** `gh auth status` printing the stored credential itself; `-a` is the one switch that can stand before `t`. */
+const SHOWS_TOKEN = /^(?:-a*t|--show-token)/u;
+
+/** The commands in which `-h` is an option of their own (a host, a home page). */
+const OWN_H = /^(?:auth|config|repo (?:create|edit|new))\b/u;
 
 const NAMES_REPOSITORY = /^(?:-R|--repo(?:=|$))/u;
 
@@ -54,29 +59,32 @@ function readSubcommand(args: readonly string[]): [command: string, sub: string,
 }
 
 /** Whether the arguments only ask for help or the version: nothing but operands stands before the option. */
-function asksForHelp(args: readonly string[]): boolean {
-  const option = args.find((text) => text.startsWith('-'));
-  return option === '--help' || (option === '--version' && args[0] === option);
+export function asksForHelp(args: readonly string[]): boolean {
+  const at = args.findIndex((text) => text.startsWith('-'));
+  if (args[at] === '-h') {
+    return !OWN_H.test(args.slice(0, at).join(' '));
+  }
+  return args[at] === '--help' || (at === 0 && args[at] === '--version');
 }
 
 /**
  * Whether `gh auth` only reads: the stored credential is read inside a command
- * substitution, as the bot-identity rule's worked command reads it, and is
- * never printed.
+ * substitution that is a variable's whole value, as the bot-identity rule's
+ * worked command reads it, and is never printed.
  */
 function authReads(sub: string, rest: readonly string[], captured: boolean): boolean {
   return sub === 'token' ? captured : !rest.some((text) => SHOWS_TOKEN.test(text));
 }
 
-/** Whether a `gh` invocation other than `gh api` is a listed read or a review submission. */
+/** Whether a `gh` invocation other than `gh api` or a call for help is a listed read or a review submission. */
 export function isListedRead(args: readonly string[], captured: boolean): boolean {
-  if (args.length === 0 || asksForHelp(args)) {
-    return true;
-  }
   const [command, sub, rest] = readSubcommand(args);
   if (LONE_READS.has(command)) {
     return true;
   }
   const listed = READS.get(command)?.has(sub === 'ls' ? 'list' : sub) === true;
+  if (command === 'config') {
+    return listed && !args.includes('oauth_token');
+  }
   return listed && (command !== 'auth' || authReads(sub, rest, captured));
 }

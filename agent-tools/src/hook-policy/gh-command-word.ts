@@ -1,3 +1,9 @@
+import {
+  followAssignment,
+  isUnreadMint,
+  type LineReading,
+  type MintedNames,
+} from './minted-names.js';
 import { receivedWords } from './received-words.js';
 import { basename } from '../shell/interpreter-script.js';
 import type { ShellWord } from '../shell/shell-words.js';
@@ -12,7 +18,7 @@ import type { ShellWord } from '../shell/shell-words.js';
 
 /** One simple command, read to its command word. */
 export interface CommandWord {
-  /** The command's basename; empty for a segment that names none. */
+  /** The command's basename, a wrapper's own where it runs no other; empty for a segment that names none. */
   readonly name: string;
   readonly args: readonly ShellWord[];
   /** Whether a token reaches the command. */
@@ -21,11 +27,16 @@ export interface CommandWord {
   readonly appendsArgs: boolean;
 }
 
-/** How a line is read: as the shell reads it, or as text with its quoting blanked (`given-text.ts`). */
-export type LineReading = 'line' | 'text';
+/** What reaches a command from the commands before it. */
+export interface ShellState {
+  /** Whether a token is exported. */
+  readonly exported: boolean;
+  readonly names: MintedNames;
+  readonly reading: LineReading;
+}
 
 const KEYWORDS: ReadonlySet<string> = new Set(
-  'if then elif else while until do { ! time coproc'.split(' '),
+  'if then elif else while until do { ! coproc'.split(' '),
 );
 
 /** The commands that run the command after their options, each with the options whose value is the next word. */
@@ -33,6 +44,7 @@ const WRAPPERS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
   [
     ['env', '-u --unset -C --chdir -P'],
     ['command', ''],
+    ['noglob', ''],
     ['builtin', ''],
     ['exec', '-a'],
     ['nohup', ''],
@@ -51,6 +63,8 @@ const WRAPPERS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
 
 /** The wrappers whose first operand is their own (`timeout 60 gh …`). */
 const TAKES_OPERAND: ReadonlySet<string> = new Set(['timeout', 'gtimeout']);
+/** The commands whose operands are assignments. */
+const DECLARES: ReadonlySet<string> = new Set('export declare typeset local readonly'.split(' '));
 const FIND_RUNS = /^-(?:exec|ok)(?:dir)?$/u;
 const ASSIGNMENT = /^[A-Za-z_]\w*\+?=/u;
 const TOKEN_ASSIGNMENT = 'GH_TOKEN=';
@@ -58,16 +72,17 @@ const TOKEN_ASSIGNMENT = 'GH_TOKEN=';
 const CLEARS_ENVIRONMENT = /^(?:-|-[a-zA-Z]*i|--ignore-environment)$/u;
 const UNSETS_TOKEN = /^(?:-u|--unset=)GH_TOKEN$/u;
 
-/** Words, and how the line they stand in is read. */
-interface ReadWords {
+/** Words, and the state of the line they stand in. */
+interface ReadWords extends ShellState {
   readonly words: readonly ShellWord[];
-  readonly reading: LineReading;
 }
 
 interface Cursor extends ReadWords {
   at: number;
   token: boolean;
   appendsArgs: boolean;
+  /** The last wrapper stepped past; empty for none. */
+  wrapper: string;
 }
 
 function wordAt({ words }: ReadWords, at: number): string {
@@ -101,21 +116,26 @@ function isSplitValue(line: ReadWords, at: number): boolean {
 
 /**
  * Whether the assignment at `at` gives a token. A value that a command
- * substitution gives is none: a failed mint leaves it empty, and `gh` then
- * falls back to the stored credential.
+ * substitution gives, there or in a variable whose length is not read since,
+ * is none: a failed mint leaves it empty, and `gh` then falls back to the
+ * stored credential.
  */
 function givesToken(line: ReadWords, at: number): boolean {
   const word = line.words[at];
   if (word === undefined || word.nested.length > 0) {
     return false;
   }
-  return word.text.length > TOKEN_ASSIGNMENT.length || isSplitValue(line, at + 1);
+  const value = isSplitValue(line, at + 1)
+    ? wordAt(line, at + 1)
+    : word.text.slice(TOKEN_ASSIGNMENT.length);
+  return value !== '' && !isUnreadMint(line.names, value, line.reading);
 }
 
 function stepAssignment(cursor: Cursor): void {
   if (textAt(cursor).startsWith(TOKEN_ASSIGNMENT)) {
     cursor.token = givesToken(cursor, cursor.at);
   }
+  followAssignment(cursor.names, cursor.words, cursor.at, cursor.reading);
   cursor.at += isSplitValue(cursor, cursor.at + 1) ? 2 : 1;
 }
 
@@ -141,6 +161,7 @@ function valueIsNext(text: string, valued: ReadonlySet<string>): boolean {
 
 function stepWrapper(cursor: Cursor, name: string, valued: ReadonlySet<string>): void {
   cursor.at += 1;
+  cursor.wrapper = name;
   cursor.appendsArgs ||= name === 'xargs';
   while (textAt(cursor).startsWith('-')) {
     if (name === 'env') {
@@ -156,7 +177,9 @@ function stepWrapper(cursor: Cursor, name: string, valued: ReadonlySet<string>):
 function step(cursor: Cursor): boolean {
   const text = textAt(cursor);
   const name = basename(text);
-  const valued = WRAPPERS.get(name);
+  // `command -v` names a command and runs none.
+  const describes = name === 'command' && /^-p*[vV]/u.test(wordAt(cursor, cursor.at + 1));
+  const valued = describes ? undefined : WRAPPERS.get(name);
   if (ASSIGNMENT.test(text)) {
     stepAssignment(cursor);
   } else if (valued !== undefined) {
@@ -182,24 +205,21 @@ function stepFind(cursor: Cursor, name: string): boolean {
   return true;
 }
 
-/** Read one simple command to its command word; `exported` says whether a token is exported before it. */
-export function readCommandWord(
-  segment: readonly ShellWord[],
-  exported: boolean,
-  reading: LineReading,
-): CommandWord {
+/** Read one simple command to its command word, following the assignments before it. */
+export function readCommandWord(segment: readonly ShellWord[], state: ShellState): CommandWord {
   const cursor: Cursor = {
+    ...state,
     words: receivedWords(segment),
-    reading,
     at: 0,
-    token: exported,
+    token: state.exported,
     appendsArgs: false,
+    wrapper: '',
   };
   while (cursor.at < cursor.words.length && step(cursor)) {
     // Each step moves the cursor on.
   }
   return {
-    name: basename(textAt(cursor)),
+    name: basename(textAt(cursor)) || cursor.wrapper,
     args: cursor.words.slice(cursor.at + 1),
     token: cursor.token,
     appendsArgs: cursor.appendsArgs,
@@ -207,25 +227,24 @@ export function readCommandWord(
 }
 
 /** What `export` or `unset` does to the exported token: gives it, takes it away, or neither (`null`). */
-function exportChange({ name, args }: CommandWord, reading: LineReading): boolean | null {
+function exportChange({ name, args }: CommandWord, state: ShellState): boolean | null {
   const texts = args.map((word) => word.text);
   const removes = name === 'unset' || (name === 'export' && texts.includes('-n'));
   if (removes && texts.includes('GH_TOKEN')) {
     return false;
   }
   const at = texts.findLastIndex((text) => text.startsWith(TOKEN_ASSIGNMENT));
-  return name === 'export' && at !== -1 ? givesToken({ words: args, reading }, at) : null;
+  return name === 'export' && at !== -1 ? givesToken({ ...state, words: args }, at) : null;
 }
 
-/** Whether a token is exported for the commands after this one, at the same shell level. */
-export function exportedAfter(
-  command: CommandWord,
-  exported: boolean,
-  reading: LineReading,
-): boolean {
+/** Whether a token is exported for the commands after this one, at the same shell level; follows what it declares. */
+export function exportedAfter(command: CommandWord, state: ShellState): boolean {
   if (command.name === '') {
     // An assignment alone changes a variable already exported, and exports nothing.
-    return exported && command.token;
+    return state.exported && command.token;
   }
-  return exportChange(command, reading) ?? exported;
+  if (DECLARES.has(command.name)) {
+    command.args.forEach((_, at) => followAssignment(state.names, command.args, at, state.reading));
+  }
+  return exportChange(command, state) ?? state.exported;
 }

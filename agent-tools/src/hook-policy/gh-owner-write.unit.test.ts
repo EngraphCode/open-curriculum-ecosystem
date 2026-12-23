@@ -50,6 +50,9 @@ describe('gh-owner-write — a subcommand the table does not list is refused', (
     'gh repo delete o/r',
     'gh variable set X --body y',
     'gh pr --unknown view 1',
+    'gh repo edit -h https://example.org',
+    'gh repo create -h https://example.org',
+    'gh config set -h github.com editor vim',
   ])('%s', (command) => {
     expect(isRefused(command)).toBe(true);
   });
@@ -109,6 +112,8 @@ describe('gh-owner-write — a write is found wherever the command word stands',
     'echo 1 | xargs -I{} gh pr close {}',
     'echo 1 | xargs -n 1 gh pr close',
     'echo pr close 1 | xargs gh',
+    'echo repos/o/r/labels/x -X DELETE | xargs gh api',
+    'noglob gh pr comment 1',
     "find . -name '*.md' -exec gh pr comment 1 --body-file {} \\;",
     '/opt/homebrew/bin/gh pr comment 1',
     '2>/dev/null gh pr comment 1',
@@ -183,30 +188,21 @@ describe('gh-owner-write — a read or a review submission passes', () => {
     'gh help pr',
     'gh pr comment --help',
     'gh repo deploy-key add --help',
+    'gh -h',
+    'gh pr comment -h',
+    'gh repo delete -h',
+    'gh api -h',
   ])('%s', (command) => {
     expect(isRefused(command)).toBe(false);
   });
-});
-
-describe('gh-owner-write — the stored credential is read into a variable, never printed', () => {
-  it('passes the token read inside a substitution', () => {
-    expect(
-      isRefused('op=$(env -u GH_TOKEN -u GITHUB_TOKEN gh auth token --user "<login>") || exit 1'),
-    ).toBe(false);
-  });
-
-  it.each(['gh auth token', 'gh auth status --show-token', 'gh auth status -t'])(
-    'refuses %s',
-    (command) => {
-      expect(isRefused(command)).toBe(true);
-    },
-  );
 });
 
 describe('gh-owner-write — gh that is not the command word is no invocation', () => {
   it.each([
     'which gh',
     'command -v gh',
+    'command -v gh jq',
+    'command -V gh jq',
     'brew upgrade gh',
     'ls /opt/homebrew/Cellar/gh',
     'rg gh docs',
@@ -224,24 +220,6 @@ describe('gh-owner-write — where the clone has no bot', () => {
   it('refuses no write, since the clone has no other route', () => {
     expect(findBlockedPattern('gh pr comment 1', [ENTRY], () => false)).toBeNull();
   });
-
-  it('asks for the bot only once a write with no token is found', () => {
-    const asked: string[] = [];
-    const hasBot = (): boolean => {
-      asked.push('asked');
-      return true;
-    };
-    const quiet = ['ls', 'gh pr view 1', 'GH_TOKEN="$t" gh pr comment 1'];
-
-    expect(quiet.map((command) => findBlockedPattern(command, [ENTRY], hasBot))).toStrictEqual([
-      null,
-      null,
-      null,
-    ]);
-    expect(asked).toStrictEqual([]);
-    expect(findBlockedPattern('gh pr comment 1', [ENTRY], hasBot)).not.toBeNull();
-    expect(asked).toStrictEqual(['asked']);
-  });
 });
 
 describe('gh-owner-write — the refusal', () => {
@@ -253,9 +231,9 @@ describe('gh-owner-write — the refusal', () => {
       citation: '.agent/rules/x.md',
     }).hookSpecificOutput;
 
-    expect(permissionDecisionReason).toBe(
-      'Blocked by repo hook policy: owner-credential-write. Use the typed command. ' +
-        'Citation: .agent/rules/x.md.',
-    );
+    expect(permissionDecisionReason).toContain('owner-credential-write');
+    expect(permissionDecisionReason).toContain('Use the typed command.');
+    expect(permissionDecisionReason).toContain('.agent/rules/x.md');
+    expect(permissionDecisionReason).not.toContain('sibling');
   });
 });

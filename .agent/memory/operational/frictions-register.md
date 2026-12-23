@@ -1098,8 +1098,9 @@ records a cure, its Status line says so.
   carries no token, unless it is a listed read or a review submission, and names the bot
   route. It follows the design the Director ruled on 2026-09-24, with two narrowings: a
   token that a command substitution gives in place (`GH_TOKEN="$(…)" gh …`, or the same
-  in an `export`) counts as none, because a failed mint leaves it empty and the write falls
-  back to the owner; and nothing is refused in a clone with no merge-bot config, which has
+  in an `export`) counts as none, and so does one minted into a variable whose length the
+  line does not read before the write, because a failed mint leaves it empty and the write
+  falls back to the owner; and nothing is refused in a clone with no merge-bot config, which has
   no other route.
 - **Still open**: the guard reads the command text only. It cannot tell a bot token from any
   other non-empty value, and it does not see a token that is empty at run time, a plain

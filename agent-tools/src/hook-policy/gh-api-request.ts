@@ -1,5 +1,5 @@
-import type { LineReading } from './gh-command-word.js';
 import { isReadOrReview } from './graphql-operation.js';
+import type { LineReading } from './minted-names.js';
 import type { ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -92,6 +92,19 @@ function readRequest(words: readonly ShellWord[]): Request | null {
 
 const QUERY = 'query=';
 
+/** The words from `start` to the next option: read as text, a document's own blanks have parted it into words. */
+function wordsToOption(words: readonly ShellWord[], start: number): readonly string[] {
+  const parts: string[] = [];
+  for (let at = start; at < words.length; at += 1) {
+    const text = words[at]?.text ?? '';
+    if (SWITCH.test(text) || VALUED.has(splitOption(text)[0])) {
+      break;
+    }
+    parts.push(text);
+  }
+  return parts;
+}
+
 /** Whether every document the request sends can be read, and only reads or submits a review. */
 function graphqlPasses(
   { options }: Request,
@@ -103,8 +116,7 @@ function graphqlPasses(
     queries.length > 0 &&
     !options.some(({ name }) => name === 'input') &&
     queries.every(({ value, substituted, at }) => {
-      // Read as text, the document's own blanks have parted it into words.
-      const rest = reading === 'text' ? words.slice(at + 1).map((word) => word.text) : [];
+      const rest = reading === 'text' ? wordsToOption(words, at + 1) : [];
       return !substituted && isReadOrReview([value.slice(QUERY.length), ...rest].join(' '));
     })
   );
@@ -125,19 +137,30 @@ function methodsOf(options: readonly GivenOption[]): readonly string[] {
   return options.some(({ name }) => name === 'field' || name === 'input') ? ['POST'] : ['GET'];
 }
 
-/** Whether the words after `gh api` make a request that reads, or that submits a review. */
-export function isApiReadOrReview(words: readonly ShellWord[], reading: LineReading): boolean {
-  const request = readRequest(words);
-  if (request === null) {
-    return false;
-  }
-  const { options, operands } = request;
-  if (/(?:^|\/)graphql$/u.test(operands[0] ?? '')) {
-    return graphqlPasses(request, words, reading);
-  }
+/** Whether a REST request reads, or submits a review. */
+function restPasses({ options, operands }: Request, reading: LineReading): boolean {
   const methods = methodsOf(options);
   // Read as text, a variable's blanked `$` has parted the endpoint into words.
   const endpoint = reading === 'text' ? operands.join('') : (operands[0] ?? '');
   const submits = methods.every((method) => method === 'POST') && isReviewsEndpoint(endpoint);
   return submits || methods.every((method) => method === 'GET' || method === 'HEAD');
+}
+
+/**
+ * Whether the words after `gh api` make a request that reads, or that submits a
+ * review. `appendsArgs` says that a wrapper adds words the line does not show.
+ */
+export function isApiReadOrReview(
+  words: readonly ShellWord[],
+  reading: LineReading,
+  appendsArgs: boolean,
+): boolean {
+  const request = readRequest(words);
+  if (request === null || (appendsArgs && request.operands.length === 0)) {
+    return false;
+  }
+  if (/(?:^|\/)graphql$/u.test(request.operands[0] ?? '')) {
+    return graphqlPasses(request, words, reading);
+  }
+  return restPasses(request, reading);
 }

@@ -16,6 +16,13 @@ bare `gh pr create` and caught it only at the pre-merge compliance read,
 paying a close/recreate and a full checks re-run; the trigger is the WRITE,
 never the tool category.
 
+On Claude Code seats, in a clone whose merge-bot config is in place, the Bash
+guard's `owner-credential-write` entry refuses a `gh` command that is not a
+listed read or a review submission and has no non-empty `GH_TOKEN` on it or
+exported before it; a token minted inside the assignment counts as none. The
+guard reads the command text only and cannot tell whose token it is, so the
+credential-selection step and the preflight below still bind.
+
 Owner ruling (agreed ~2026-07-21; re-asserted verbatim 2026-07-23): "if we
 have a bot identity created to represent us on that system, then we MUST
 always use that identity, exceptions are by user permission only and

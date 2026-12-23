@@ -32,7 +32,6 @@ describe('gh-owner-write — a gh api write with no token is refused', () => {
     'gh api repos/o/r/issues/1/comments --raw-field body=hello',
     'gh api repos/o/r/pulls/1/comments/5/replies -f body=thanks',
     'gh api repos/o/r/pulls/1/requested_reviewers --input reviewers.json',
-    'gh api repos/o/r/pulls/1/comments -f body=x',
     'gh api -X PUT repos/o/r/pulls/5/reviews/9/dismissals -f message=x',
     'gh api -X DELETE repos/o/r/pulls/5/reviews',
     'gh api repos/o/r/pulls/1 --unknown-option',
@@ -82,6 +81,7 @@ describe('gh-owner-write — a GraphQL request that writes, or cannot be read, i
     'gh api https://api.github.com/graphql -f query="mutation{x}"',
     'bash -c \'gh api graphql -f query="mutation{x}"\'',
     "bash <<'EOT'\ngh api graphql -f query='mutation($t:ID!){x(t:$t){id}}'\nEOT",
+    "bash <<'EOT'\ngh api graphql -f query='mutation { x }' --jq .data\nEOT",
   ])('%s', (command) => {
     expect(isRefused(command)).toBe(true);
   });
@@ -101,6 +101,9 @@ describe('gh-owner-write — a GraphQL query, a review mutation or a token passe
     'gh api graphql -f query=\'mutation{addPullRequestReview(input:{body:"a) } b"}){clientMutationId}}\'',
     'GH_TOKEN="$token" gh api graphql -f query=\'mutation{x}\'',
     'gh api graphql -f query=\'query{repository(owner:"o",name:"r"){id}}\'; bash x.sh',
+    "gh api graphql -f query='query{viewer{login}}' --jq .data; bash x.sh",
+    "gh api graphql -f query='query { viewer { login } }' -f owner=o; bash x.sh",
+    "gh api graphql -f query='query{viewer{login}}' --paginate; bash x.sh",
   ])('%s', (command) => {
     expect(isRefused(command)).toBe(false);
   });

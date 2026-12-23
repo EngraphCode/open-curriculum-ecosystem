@@ -178,7 +178,11 @@ Failure semantics:
   `agent-tools/src/hook-policy/gh-reads.ts`; a `gh api` request is read by its
   method, fields and GraphQL document (`gh-api-request.ts`). A token that a
   command substitution gives in place (`GH_TOKEN="$(…)" gh …`) does not count,
-  since a failed mint leaves it empty. `gh` counts only as the command word,
+  since a failed mint leaves it empty; one given to a variable
+  (`token=$(…)`) counts once the line has read its length (`${#token}`).
+  `gh auth token` passes only as the whole value of an assignment that stands
+  alone (`op=$(gh auth token …)`), and what prints the stored credential is
+  refused. `gh` counts only as the command word,
   after assignments, shell keywords and wrappers such as `env` and `xargs`.
   Nothing is refused in a clone with no `.github/merge-bot.json` at its primary
   checkout, which has no bot to write as. The pattern is a label, which an older
