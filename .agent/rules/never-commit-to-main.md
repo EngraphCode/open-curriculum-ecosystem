@@ -25,10 +25,9 @@ other that is shared, never switch, because that moves HEAD for everybody who
 works there: cut a worktree (`git fetch origin`, then
 `git worktree add --no-track .claude/worktrees/<lane> -b <branch> origin/<base>`)
 and make only your own changes again there, reading each file's diff first.
-Leave the originals where they are until the branch has landed; then clear only
-what the standing grant of
-[`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) allows. Then
-commit on the branch and land via a pull request.
+Commit on the branch and land it by a pull request. Leave the originals where
+they are until it has landed; then clear only what the standing grant of
+[`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) allows.
 
 If commits are discovered already sitting on local `main` (the failure this
 rule exists to prevent), do not push and do not delete them: fetch first

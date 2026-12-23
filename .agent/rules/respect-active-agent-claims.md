@@ -102,9 +102,10 @@ helpers handle the structured cases). That cost is paid willingly to
 keep shared state always-current and to avoid the much larger cost
 of serialising coordination-surface progress behind area claims.
 
-Whole-repo gate failures are different from ordinary overlap. If a fresh
-peer-owned file breaks a minor hook such as formatting or markdown style,
-repair the minor issue immediately and log it; the repo must stay gateable.
+Whole-repo gate failures are different from ordinary overlap. If a
+peer's settled file breaks a minor hook such as formatting or markdown style,
+repair the minor issue immediately and log it; the repo must stay gateable. A
+file that a live peer is still writing goes to that peer.
 For larger failures, coordinate and promote the fix as the highest-priority
 next item. Do not answer whole-repo hook pressure by narrowing hook scope.
 
