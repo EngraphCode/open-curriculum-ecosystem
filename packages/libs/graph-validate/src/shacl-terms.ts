@@ -65,3 +65,37 @@ export const CONSTRAINTS: ReadonlySet<string> = new Set(
     'in',
   ].map(sh),
 );
+
+/** The terms whose value is a yes or a no. */
+export const YES_OR_NO: ReadonlySet<string> = new Set(
+  ['closed', 'deactivated', 'uniqueLang', 'qualifiedValueShapesDisjoint'].map(sh),
+);
+
+/**
+ * Every term of SHACL Core that may be written as a property in a graph of
+ * shapes.
+ */
+export const CORE_PROPERTIES: ReadonlySet<string> = new Set([
+  ...TARGETS,
+  ...CONSTRAINTS,
+  ...YES_OR_NO,
+  ...[
+    'path',
+    'inversePath',
+    'alternativePath',
+    'zeroOrMorePath',
+    'oneOrMorePath',
+    'zeroOrOnePath',
+    'message',
+    'severity',
+    'name',
+    'description',
+    'order',
+    'group',
+    'defaultValue',
+    'flags',
+    'ignoredProperties',
+    'qualifiedMinCount',
+    'qualifiedMaxCount',
+  ].map(sh),
+]);

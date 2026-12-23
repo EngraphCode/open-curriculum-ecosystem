@@ -32,7 +32,7 @@ function toEngineSubject(
 /**
  * Hold a graph in the form that the SHACL engine reads.
  */
-export function toShapeGraph(quads: Iterable<Quad>): Result<Store, GraphError> {
+export function toShapeGraph(quads: readonly Quad[]): Result<Store, GraphError> {
   const store = new Store();
   for (const quad of quads) {
     if (!isPlainTerm(quad.object)) {

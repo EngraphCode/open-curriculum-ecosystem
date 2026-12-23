@@ -33,7 +33,7 @@ function toFinding(
   const subject = fromEngineTerm(result.focusNode);
   if (rule === undefined || subject === undefined || subject.termType === 'Literal') {
     return err({
-      kind: 'engine-failed',
+      name: 'engine-failed',
       message: `The engine gave a result that has no rule or no node as its subject: shape ${address}, subject ${result.focusNode.value}.`,
     });
   }

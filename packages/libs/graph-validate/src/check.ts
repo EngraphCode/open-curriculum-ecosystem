@@ -3,11 +3,12 @@
  */
 
 import type { Quad } from '@oaknational/graph-core/term';
-import type { Result } from '@oaknational/result';
+import { err, type Result } from '@oaknational/result';
 
 import { readRules } from './rules.js';
 import { toShapeGraph } from './shape-graph.js';
 import type { Finding, GraphError } from './types.js';
+import { refuseUnchecked } from './unchecked-shapes.js';
 import { validate } from './validate.js';
 
 /**
@@ -15,9 +16,9 @@ import { validate } from './validate.js';
  */
 export interface CheckInput {
   /** The graph to check. All its graphs are read as one. */
-  readonly data: Iterable<Quad>;
+  readonly data: readonly Quad[];
   /** The shapes, in SHACL Core. */
-  readonly shapes: Iterable<Quad>;
+  readonly shapes: readonly Quad[];
 }
 
 /**
@@ -25,12 +26,17 @@ export interface CheckInput {
  *
  * The shapes are read before anything runs, and are refused when one of them
  * can report and has no address, no message of its own or a severity that is
- * neither `sh:Violation` nor `sh:Warning`.
+ * neither `sh:Violation` nor `sh:Warning`. They are refused too when they hold
+ * something that the engine would accept and not check.
  */
 export async function check(input: CheckInput): Promise<Result<readonly Finding[], GraphError>> {
   const shapes = toShapeGraph(input.shapes);
   if (!shapes.ok) {
     return shapes;
+  }
+  const unchecked = refuseUnchecked(shapes.value);
+  if (unchecked !== undefined) {
+    return err(unchecked);
   }
   const rules = readRules(shapes.value);
   if (!rules.ok) {

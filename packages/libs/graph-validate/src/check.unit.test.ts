@@ -150,7 +150,7 @@ describe('check, with shapes', () => {
 
     const result = await check({ data: plan, shapes });
 
-    expect(result).toMatchObject({ ok: false, error: { kind: 'engine-failed' } });
+    expect(result).toMatchObject({ ok: false, error: { name: 'engine-failed' } });
     expect(!result.ok && result.error.cause).toBeInstanceOf(Error);
   });
 
@@ -163,7 +163,7 @@ describe('check, with shapes', () => {
 
     expect(await check({ data, shapes })).toMatchObject({
       ok: false,
-      error: { kind: 'engine-failed' },
+      error: { name: 'engine-failed' },
     });
   });
 
@@ -173,7 +173,7 @@ describe('check, with shapes', () => {
 
     expect(await check({ data, shapes: [] })).toMatchObject({
       ok: false,
-      error: { kind: 'bad-term' },
+      error: { name: 'bad-term' },
     });
   });
 });

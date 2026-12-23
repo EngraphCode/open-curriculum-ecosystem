@@ -82,7 +82,7 @@ function describeUnnamed(messages: readonly string[]): GraphError {
   const said =
     messages.length === 0 ? 'it has no sh:message' : `it says "${messages.join('", "')}"`;
   return {
-    kind: 'unnamed-rule',
+    name: 'unnamed-rule',
     message: `A shape that can report has no address (${said}). Give it one: the address is the rule's name.`,
   };
 }
@@ -97,7 +97,7 @@ function toRule(shapes: Store, shape: ShapeNode): Result<Rule, GraphError> {
   const [message] = messages;
   if (message === undefined || messages.length > 1) {
     return err({
-      kind: 'no-message',
+      name: 'no-message',
       message: `The shape ${shape.value} can report and has ${messages.length} sh:message. Give it exactly one.`,
     });
   }
@@ -105,7 +105,7 @@ function toRule(shapes: Store, shape: ShapeNode): Result<Rule, GraphError> {
   const severity = toSeverity(severities[0] ?? SHACL.Violation.value);
   if (severity === undefined || severities.length > 1) {
     return err({
-      kind: 'unknown-severity',
+      name: 'unknown-severity',
       message: `The shape ${shape.value} has the severity ${severities.join(' and ')}. Give it sh:Violation or sh:Warning, or none, which is sh:Violation.`,
     });
   }

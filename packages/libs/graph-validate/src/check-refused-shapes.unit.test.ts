@@ -7,10 +7,10 @@ import { ex, turtle } from './test-helpers/turtle.js';
 
 const plan = turtle('ex:a a ex:Plan .');
 
-/** The kind of error that `check` gives for these shapes, with what it says. */
+/** The name of the error that `check` gives for these shapes, with what it says. */
 async function refusal(shapes: readonly Quad[]): Promise<string> {
   const result = await check({ data: plan, shapes });
-  return result.ok ? 'accepted' : `${result.error.kind}: ${result.error.message}`;
+  return result.ok ? 'accepted' : `${result.error.name}: ${result.error.message}`;
 }
 
 describe('the shapes that check refuses, whatever the data', () => {

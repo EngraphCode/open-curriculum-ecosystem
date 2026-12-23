@@ -31,19 +31,31 @@ export interface Finding {
  *
  * - `bad-term`: a term that an engine cannot hold, such as an address with a
  *   space in it, or a triple used as a term.
+ * - `sparql-in-shape`: a shape holds `sh:sparql`, which the engine cannot run.
+ * - `target-in-shape`: a shape holds `sh:target`, which the engine accepts and
+ *   never runs.
+ * - `unchecked-shape`: a shape holds something else that the engine would accept
+ *   and not check, or would check wrongly.
  * - `unnamed-rule`: a shape that can report has no address.
  * - `no-message`: a shape that can report has not exactly one `sh:message`.
  * - `unknown-severity`: a severity other than `sh:Violation` and `sh:Warning`.
  * - `engine-failed`: an engine threw; `cause` holds what it threw.
  */
-export type GraphErrorKind =
-  'bad-term' | 'unnamed-rule' | 'no-message' | 'unknown-severity' | 'engine-failed';
+export type GraphErrorName =
+  | 'bad-term'
+  | 'sparql-in-shape'
+  | 'target-in-shape'
+  | 'unchecked-shape'
+  | 'unnamed-rule'
+  | 'no-message'
+  | 'unknown-severity'
+  | 'engine-failed';
 
 /**
  * An error of this package. The message says what to change.
  */
 export interface GraphError {
-  readonly kind: GraphErrorKind;
+  readonly name: GraphErrorName;
   readonly message: string;
   readonly cause?: Error;
 }

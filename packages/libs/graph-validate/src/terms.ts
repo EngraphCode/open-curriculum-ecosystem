@@ -35,7 +35,7 @@ export function isPlainTerm(term: ObjectTerm): term is PlainTerm {
  */
 export function unsupportedObject(quad: Quad): GraphError {
   return {
-    kind: 'bad-term',
+    name: 'bad-term',
     message: `The value of ${quad.predicate.value} on ${quad.subject.value} is a triple, or a text with a base direction. Neither can be checked or queried.`,
   };
 }

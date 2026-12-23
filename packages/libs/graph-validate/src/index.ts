@@ -6,4 +6,4 @@
  */
 
 export { check, type CheckInput } from './check.js';
-export type { Finding, GraphError, GraphErrorKind, Severity } from './types.js';
+export type { Finding, GraphError, GraphErrorName, Severity } from './types.js';
