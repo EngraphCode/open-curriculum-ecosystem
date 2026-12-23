@@ -145,10 +145,14 @@ visible in truncated comment lists where a trailing signature is not
 ## Enforcement
 
 Behavioural at the authoring moment: the marker is attached before the post
-lands, and a missed marker is repaired by editing the artefact. There is no
-write-time hook today; a future hardening could lint `gh` invocations or
-post-hoc scan shared-account comments for the marker. Until then this is a
-no-exceptions discipline ([`rules-have-no-exceptions`](./rules-have-no-exceptions.md)).
+lands, and a missed marker is repaired by editing the artefact. No write-time
+hook checks the marker. On Claude Code seats the Bash guard's
+`owner-credential-write` entry refuses a `gh` write that carries no token, which
+keeps most agent writes off the shared account. Review submissions still go
+under the operator's credential, by the action map of
+[`bot-identity-on-third-party-systems`](./bot-identity-on-third-party-systems.md),
+and those are where the marker matters most. This is a no-exceptions discipline
+([`rules-have-no-exceptions`](./rules-have-no-exceptions.md)).
 
 ## Related Surfaces
 

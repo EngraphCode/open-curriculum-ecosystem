@@ -760,7 +760,7 @@ create` on such a branch exits non-zero with "a pull request for branch …
    or the seat's stated reason for none;
    no requested review unfinished (the first condition above). The two
    non-bot shapes remain: the explicit
-   `gh pr merge --merge` command, open only to a credential that cannot
+   `gh pr merge --merge` command, run by a person whose credential cannot
    bypass the ruleset, or ARMING auto-merge — permitted
    exactly and only **at settled-READY under a Director grant**
    (PDR-131, 2026-07-20; arming before settlement remains forbidden —

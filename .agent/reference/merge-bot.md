@@ -185,7 +185,7 @@ opening a draft, commenting, replying on a review thread, resolving a
 thread, marking a draft ready, closing with a reason. Pushes where the
 estate's identity contract names the bot as the transport are
 `merge-bot push`. For the bot writes no typed command carries yet (editing a
-title or body, update-branch, a reviewer request), mint a token and use it:
+title or body, update-branch, a request to a human reviewer), mint a token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
@@ -451,8 +451,8 @@ exist and differ: a `requested_reviewers` POST for
 the pull request (verified live, 2026-09-13), and where an API call names
 the reviewer its login is `copilot-pull-request-reviewer[bot]`, the
 `[bot]` suffix required (2026-08-12); a person's own sign-in registers the
-request within a minute (`gh pr edit <n> --add-reviewer @copilot`), under
-that person's name on the timeline, unless the previous request's review
+request within a minute (`gh pr edit <n> --add-reviewer @copilot`, run by
+that person), under that person's name on the timeline, unless the previous request's review
 is still in flight. GitHub documents that an account on a ruleset's bypass
 list is given no automatic review by that ruleset; in the repository where
 this was observed on 2026-11-22, two pushes by the bot were each reviewed automatically while

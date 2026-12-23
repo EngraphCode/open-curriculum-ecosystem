@@ -245,7 +245,8 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   silently reverted before (2026-06-27). If merge commits are disabled,
   surface it to the owner; never fall back to squash.
 - **`gh pr update-branch` is a server-side merge commit, not a local
-  operation — it races the next local push.** For a PR reading `BEHIND`, it
+  operation — it races the next local push.** An agent runs
+  it with the bot's minted token on the command. For a PR reading `BEHIND`, it
   merges the base branch in server-side with no local gate to run first; the
   merge is provably clean via `git diff origin/main <merged-head> --stat`
   (only your intended files changed). Bitten twice: the next LOCAL push to
@@ -317,7 +318,7 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   behind a holder whose loop kept beating). While the
   owner lands by hand, every seat holds its syncs until the owner says done.
   A coordination fold takes the slot at its time. Any auto-sync babysitter — a watcher running
-  `gh pr update-branch` on OPEN and BEHIND auto-merge PRs — runs for the
+  `gh pr update-branch`, with the bot's token, on OPEN and BEHIND auto-merge PRs — runs for the
   slot-holder only; a waiting PR is never auto-synced, because each sync is
   a push, and a sync that is not pure is a review round. Worked instance (2026-09-06): one
   PR was knocked BEHIND twice in one evening by other seats' merges, and its

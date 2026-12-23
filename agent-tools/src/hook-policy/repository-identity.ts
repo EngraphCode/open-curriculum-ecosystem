@@ -138,11 +138,21 @@ function isGitDirectory(gitDirectory: string, common: string, probe: RepositoryP
   );
 }
 
-/** The identity of the repository whose `.git` entry sits in `directory`, if it is a valid one. */
-function identityAt(directory: string, entry: 'directory' | 'file', probe: RepositoryProbe) {
+/** The git directory of the `.git` entry in `directory`, and its common directory, where each can be read. */
+export function gitDirectoriesAt(
+  directory: string,
+  entry: 'directory' | 'file',
+  probe: RepositoryProbe,
+): { readonly gitDirectory: string | undefined; readonly common: string | undefined } {
   const gitDirectory =
     entry === 'directory' ? join(directory, '.git') : pointedGitDirectory(directory, probe);
   const common = gitDirectory === undefined ? undefined : commonOf(gitDirectory, probe);
+  return { gitDirectory, common };
+}
+
+/** The identity of the repository whose `.git` entry sits in `directory`, if it is a valid one. */
+function identityAt(directory: string, entry: 'directory' | 'file', probe: RepositoryProbe) {
+  const { gitDirectory, common } = gitDirectoriesAt(directory, entry, probe);
   if (
     gitDirectory === undefined ||
     common === undefined ||
