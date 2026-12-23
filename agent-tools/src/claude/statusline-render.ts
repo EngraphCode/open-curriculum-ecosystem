@@ -16,7 +16,7 @@
  *
  * The git-location rows come pre-composed from `statusline-segments.ts`: the
  * checkout name then its branch when the session's checkout is the only relevant
- * location, or the primary checkout's name, its `coord:`-prefixed branch, and a
+ * location, or the primary checkout's name, its `primary:`-prefixed branch, and a
  * worktree row (name and branch) when the session sits in a linked worktree.
  * Without a logo these render as plain lines after the summary; with a logo they
  * sit to the right of the logo-column rows (five for the default `braille-sharp`,
@@ -88,7 +88,7 @@ export interface StatuslineRenderOptions {
  *   error: undefined,
  * });
  * // → identity row, "Opus 4.7 · ctx:12%" row, then the plain primary name,
- * //   its "coord:" branch, and the worktree's name-and-branch row.
+ * //   its "primary:" branch, and the worktree's name-and-branch row.
  * ```
  */
 export function renderStatusline(
