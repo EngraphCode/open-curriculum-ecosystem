@@ -198,14 +198,19 @@ export function registerVersionedIngestCmd(
 ): void {
   parent
     .command('versioned-ingest')
-    .description('Run a versioned blue/green ingest cycle (ADR-130)')
+    .description(
+      'Build new indexes from the bulk data, switch the target to them and delete older versions; on primary, the default, this changes live search. Not for the sandbox: it overwrites the metadata record that primary uses',
+    )
     .option(
       '--bulk-dir <path>',
       'Path to bulk download data directory (overrides BULK_DOWNLOAD_DIR)',
     )
-    .option('--subject-filter <subjects...>', 'Ingest only specific subjects')
-    .option('--min-doc-count <count>', 'Minimum docs per index', validateMinDocCount)
-    .option('-v, --verbose', 'Enable verbose output')
+    .option(
+      '--subject-filter <subjects...>',
+      'Index only these subjects; the switch then drops every other subject from search',
+    )
+    .option('--min-doc-count <count>', 'Minimum docs per index (default: 1)', validateMinDocCount)
+    .option('-v, --verbose', 'Has no effect at present')
     .option(
       '--include-restricted',
       'Retain restricted lessons instead of excluding them (default: exclude; rejected for index-producing runs until restricted lessons are labelled in results — ADR-224)',
@@ -220,14 +225,19 @@ export function registerVersionedIngestCmd(
 export function registerStageCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('stage')
-    .description('Stage versioned indexes without promoting (create, ingest, verify)')
+    .description(
+      'Build new indexes from the bulk data without switching to them; search stays as it is until promote',
+    )
     .option(
       '--bulk-dir <path>',
       'Path to bulk download data directory (overrides BULK_DOWNLOAD_DIR)',
     )
-    .option('--subject-filter <subjects...>', 'Ingest only specific subjects')
-    .option('--min-doc-count <count>', 'Minimum docs per index', validateMinDocCount)
-    .option('-v, --verbose', 'Enable verbose output')
+    .option(
+      '--subject-filter <subjects...>',
+      'Index only these subjects; promoting the version drops every other subject from search',
+    )
+    .option('--min-doc-count <count>', 'Minimum docs per index (default: 1)', validateMinDocCount)
+    .option('-v, --verbose', 'Has no effect at present')
     .option(
       '--include-restricted',
       'Retain restricted lessons instead of excluding them (default: exclude; rejected for index-producing runs until restricted lessons are labelled in results — ADR-224)',

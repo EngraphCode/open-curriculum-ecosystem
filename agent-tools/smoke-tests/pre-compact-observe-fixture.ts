@@ -11,24 +11,14 @@ import { join } from 'node:path';
 
 import { z } from 'zod';
 
-/** The prefix on every answer's `systemMessage`. */
-const ANSWER_PREFIX = '[pre-compact-observe] ';
-
 /** The observer's log directory, under the project directory. */
 export const OBSERVATION_DIRECTORY = '.claude/logs/pre-compact-observe';
 
 /** The observer's log file, under the project directory. */
 export const OBSERVATION_LOG = `${OBSERVATION_DIRECTORY}/observations.jsonl`;
 
-/** The answer: exactly `continue: true` and a prefixed message; any other key fails. */
-const answerSchema = z.strictObject({
-  continue: z.literal(true),
-  systemMessage: z.string().startsWith(ANSWER_PREFIX),
-});
-
 /** The fields of the log line the smoke asserts; the full record is the unit tests'. */
 const observationSchema = z.object({
-  marker: z.string(),
   payload: z.object({ status: z.string() }),
   stdin: z.object({ readError: z.string().optional() }),
   transcriptBytes: z.number().optional(),
@@ -81,9 +71,9 @@ function onlyLine(text: string, source: string): string {
  * Assert what every run must show, and read its log line.
  *
  * @remarks
- * Exit 0 and no stderr; one stdout line whose message is the prefix and the
- * log line's marker, so the probe answer, not the fail-open one; and one log
- * line, in a regular file at 0o600.
+ * Exit 0; nothing on stdout, which the harness would take as instructions for
+ * the compaction summary; nothing on stderr, where a failure that could not be
+ * logged goes; and one log line, in a regular file at 0o600.
  *
  * @param result - The finished run.
  * @param project - The throwaway project the run observed into.
@@ -104,11 +94,8 @@ export function assertObservedRun(
     `exit ${String(result.status)} (${String(result.signal)}): ${result.stderr}`,
   );
   assert.equal(result.stderr, '', 'expected nothing on stderr');
-  const answerLine: unknown = JSON.parse(onlyLine(result.stdout, 'stdout'));
-  const answer = answerSchema.parse(answerLine);
-  const observation = readObservation(join(project, OBSERVATION_LOG), answer.systemMessage);
-  assert.equal(answer.systemMessage, `${ANSWER_PREFIX}${observation.marker}`);
-  return observation;
+  assert.equal(result.stdout, '', 'expected nothing on stdout');
+  return readObservation(join(project, OBSERVATION_LOG));
 }
 
 /**
@@ -116,15 +103,14 @@ export function assertObservedRun(
  * check and parse through that one descriptor, closed on every path.
  *
  * @param logPath - The observation log under the throwaway project.
- * @param systemMessage - The hook's answer, shown when there is no log.
  * @returns The asserted fields of the one log line.
  */
-function readObservation(logPath: string, systemMessage: string): LoggedObservation {
+function readObservation(logPath: string): LoggedObservation {
   let log: number;
   try {
     log = openSync(logPath, constants.O_RDONLY | constants.O_NOFOLLOW);
   } catch (error) {
-    return assert.fail(`no observation log (${String(error)}); the answer was: ${systemMessage}`);
+    return assert.fail(`no observation log (${String(error)})`);
   }
   try {
     const logEntry = fstatSync(log);

@@ -91,7 +91,13 @@ async function cleanupAndLog(
   return cleanupResult;
 }
 
-/** Promote a staged version: verify existence, swap aliases, write metadata, cleanup. */
+/**
+ * Promote a staged version: verify existence, swap aliases, write metadata, cleanup.
+ *
+ * The clean-up keeps the two newest versions and the previously live one, and
+ * deletes the rest. The promoted version is therefore kept only when at most
+ * one version is newer than it; callers check that first.
+ */
 export async function promote(
   deps: AliasLifecycleDeps,
   version: string,

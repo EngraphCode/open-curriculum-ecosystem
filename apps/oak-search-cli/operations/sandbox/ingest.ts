@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+/**
+ * Fixture ingestion CLI, for the sandbox indexes unless `--target primary` is
+ * given. It does not run at present, with or without `--dry-run`: it stops
+ * with an error before it writes anything.
+ */
 import path from 'node:path';
 import process from 'node:process';
 import { normalizeError } from '@oaknational/logger';

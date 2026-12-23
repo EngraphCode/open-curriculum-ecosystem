@@ -90,7 +90,7 @@ tool call too. The same file registers a never-blocking
 the `.claude/hooks/_lib/log-hook-errors.sh` wrapper, from the prebuilt `dist`
 artefact). It is an
 observer, not a guard: it has no key in the canonical policy, never blocks a
-compaction, and appends what the harness sends at each compaction to a
+compaction, prints nothing on standard output, and appends what the harness sends at each compaction to a
 machine-local, owner-only log,
 `.claude/logs/pre-compact-observe/observations.jsonl`. Local additive
 overrides, when needed, live in `.claude/settings.local.json`.
@@ -111,9 +111,12 @@ upgrade:
   (`continue`, `suppressOutput`, `stopReason`, `decision`, `reason`,
   `systemMessage`, `terminalSequence`); a `hookSpecificOutput` fails validation,
   because there is no `PreCompact` variant.
-- **Exit codes**, from the event table in the installed binary and not yet
-  observed: 0 appends stdout to the compaction as custom instructions, 2 blocks
-  the compaction, and any other code shows stderr to the user and continues.
+- **Exit codes**: 0 appends stdout to the compaction as custom instructions,
+  seen at a live compaction on 2026-12-22 and stated in the hooks documentation
+  (<https://code.claude.com/docs/en/hooks#precompact-output>, read 2026-12-23),
+  so the observer prints nothing there. From the event table in the binary
+  installed on 2026-09-16, and not yet observed: 2 blocks the compaction, and any
+  other code shows stderr to the user and continues.
 
 Status by platform:
 

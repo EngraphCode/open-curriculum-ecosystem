@@ -65,7 +65,8 @@ export interface SearchSdkConfig {
    * Which Elasticsearch index alias set to target.
    *
    * `'primary'` targets the live indexes; `'sandbox'` targets the
-   * sandbox aliases for development and testing.
+   * sandbox aliases for development and testing. Both targets share one
+   * synonym set and one index metadata record.
    */
   readonly indexTarget: 'primary' | 'sandbox';
 
