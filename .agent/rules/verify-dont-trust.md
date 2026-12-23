@@ -684,9 +684,10 @@ plan-state refusal read green through `| head`, `check-commit | tail`,
 - A success echo chained after a pipe (`… | tail && echo OK`) is unproven —
   the echo keys off the tail's exit, never the gate's.
 - `set -e` does not stop a Bash-tool chain: on 2026-09-26 a failed `git add`
-  ran on into a push and a gate, and four later instances followed. Join the
-  steps with `&&`, read each exit code in-band, and test a header's length
-  before any step with a side effect.
+  ran on into a push and a gate, and four later instances followed. Give each
+  step its own call and read its result before the next, or join the steps
+  with `&&` in a script file. Test a header's length before any step with a
+  side effect.
 - The **trailing-echo variant**: `cmd; echo "exit=$?"` makes the harness task
   notification read exit 0 (the echo's) while `cmd` failed — when a status
   echo trails the command, read the PRINTED value, never the notification's

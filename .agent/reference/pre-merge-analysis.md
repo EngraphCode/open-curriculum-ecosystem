@@ -114,7 +114,8 @@ If your branch adds a required parameter to a shared interface (e.g.
 branch's new test files will fail type-check — even though those files
 auto-merge cleanly from the other branch.
 
-List the other branch's new files that call your changed interfaces:
+List the other branch's new files that call your changed interfaces. Put
+this in a script file, and run that file by one plain command:
 
 ```bash
 git diff --name-only --no-renames --diff-filter=A \

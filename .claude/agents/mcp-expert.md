@@ -17,7 +17,8 @@ Review or recommend; do not modify code. The calling agent executes any changes 
 
 Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
 
-- Take the exit code from the command itself, never through a pipe: behind `| tail`, a failed commit, push or gate reads as success. Where you may write, use your scratch directory: `rc=0; cmd > <scratch>/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; (exit $rc)`, then read the file. Where you may not, run the command alone, with no pipe.
+- Give each call one plain command: a long joined line can stop at a permission prompt that nobody answers. Put longer work in a script file made with the Write tool, and run that file. Never write a zsh expansion with a flag in brackets, such as `${(f)name}`.
+- Take the exit code from the command itself, never through a pipe: behind `| tail`, a failed commit, push or gate reads as success. Run the command alone, with no pipe; in a script file, use `rc=0; cmd > <scratch>/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; (exit $rc)`, then read the output.
 - After a commit, a push or any other write, read the state it should have changed, and always before a retry.
 - In a script of several steps, make each step depend on the one before (`&&` or `set -e`), so that nothing runs on after a failure.
 - In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.
