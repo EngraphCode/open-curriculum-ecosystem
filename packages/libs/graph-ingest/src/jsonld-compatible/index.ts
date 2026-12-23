@@ -69,6 +69,7 @@ import {
   type SourceLocation,
   type SourceMap,
 } from '../source-path/index.js';
+import { toError } from '../to-error.js';
 
 /**
  * Discriminated failure variants from {@link parseJsonLdCompatible}.
@@ -77,10 +78,12 @@ export type JsonLdParseError =
   | {
       readonly kind: 'jsonld-to-rdf-failed';
       readonly message: string;
+      readonly cause?: Error;
     }
   | {
       readonly kind: 'nquads-parse-failed';
       readonly message: string;
+      readonly cause?: Error;
     }
   | NormalizeError;
 
@@ -114,7 +117,8 @@ async function jsonldDocumentToNquads(
     }
     return ok(rdf);
   } catch (error) {
-    return err({ kind: 'jsonld-to-rdf-failed', message: jsonLdFailureMessage(error) });
+    const message = jsonLdFailureMessage(error);
+    return err({ kind: 'jsonld-to-rdf-failed', message, cause: toError(error) });
   }
 }
 
@@ -122,8 +126,8 @@ function parseNquads(nquads: string): Result<readonly N3ParserQuad[], JsonLdPars
   try {
     return ok(new N3Parser({ format: 'N-Quads' }).parse(nquads, null));
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return err({ kind: 'nquads-parse-failed', message });
+    const cause = toError(error);
+    return err({ kind: 'nquads-parse-failed', message: cause.message, cause });
   }
 }
 

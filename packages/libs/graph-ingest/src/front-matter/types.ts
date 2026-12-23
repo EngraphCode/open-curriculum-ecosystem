@@ -42,17 +42,34 @@ export interface FrontMatterGraph {
 }
 
 /**
- * A fault in what the loader was given. `bad-context` belongs to no file and
- * is returned alone.
+ * A fault in what the loader was given. `bad-context` and `bad-repository`
+ * belong to no file, and each is returned before any file is read.
  */
 export type FrontMatterError =
-  { readonly name: 'bad-context'; readonly message: string } | (PlanFault & PlanOrigin);
+  | ({ readonly name: 'bad-context'; readonly message: string } & Caused)
+  | ({
+      readonly name: 'bad-repository';
+      readonly message: string;
+      /** The name that can be no part of an address. */
+      readonly repository: string;
+    } & Caused)
+  | (PlanFault & PlanOrigin);
+
+interface Caused {
+  /**
+   * What a library threw or reported underneath, where that is how the fault was
+   * found. It may hold text of the file that `message` leaves out, so it is to
+   * be printed only where the file itself may be shown.
+   */
+  readonly cause?: Error;
+}
 
 /**
  * Every fault that belongs to one file.
  *
  * `bad-value` is a value left empty, an empty list that would leave no trace,
- * one that YAML or the processor would change or cut short, a date or a time
+ * one that YAML or the processor would change or cut short, a single value
+ * where the context has a group of fields, a date or a time
  * that there is not, a time without a zone, or text that cannot be an address where the context asks
  * for one. A value that reads back as typed and is of the wrong kind, such as
  * `1234567` for a name, is not refused here: it reaches the graph as a number,
@@ -79,7 +96,7 @@ export type PlanFileErrorName =
   | 'unclosed-marker';
 
 /** A fault in one file, before the file is named beside it. */
-export interface PlanFault {
+export interface PlanFault extends Caused {
   readonly name: PlanFileErrorName;
   readonly message: string;
   /** The field, the heading or the id at fault, where there is one. */

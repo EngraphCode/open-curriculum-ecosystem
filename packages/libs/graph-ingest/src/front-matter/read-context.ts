@@ -8,6 +8,7 @@
 import type { JsonLdContext } from '@oaknational/graph-core/jsonld';
 import { err, ok, type Result } from '@oaknational/result';
 
+import { toError } from '../to-error.js';
 import { expandPlan, type PlanContext } from './expand.js';
 import { addedByProgram } from './program-keys.js';
 import type { FrontMatterError, FrontMatterOptions } from './types.js';
@@ -21,7 +22,7 @@ export async function readContext(
     return badContext(context.error);
   }
   if (!options.base.endsWith('/')) {
-    return badContext('The base address must end in a slash.');
+    return badContext({ reason: 'The base address must end in a slash.' });
   }
   const planContext = { context: context.value, base: options.base };
   const page = {
@@ -32,26 +33,33 @@ export async function readContext(
   const added = addedByProgram('none', page);
   const tried = await expandPlan('none', { kind: 'map', fields: [] }, planContext, added);
   if (!tried.ok) {
-    const { message, unknownKey } = tried.error;
-    return badContext(unknownKey === undefined ? message : `It has no term for "${unknownKey}".`);
+    const { message, unknownKey, cause } = tried.error;
+    const reason = unknownKey === undefined ? message : `It has no term for "${unknownKey}".`;
+    return badContext({ reason, cause });
   }
   return ok(planContext);
 }
 
-function badContext(reason: string): Result<never, readonly FrontMatterError[]> {
-  return err([{ name: 'bad-context', message: `The context cannot be used. ${reason}` }]);
+interface Unusable {
+  readonly reason: string;
+  readonly cause?: Error;
 }
 
-function parseContext(text: string): Result<JsonLdContext, string> {
+function badContext({ reason, ...rest }: Unusable): Result<never, readonly FrontMatterError[]> {
+  return err([{ name: 'bad-context', message: `The context cannot be used. ${reason}`, ...rest }]);
+}
+
+function parseContext(text: string): Result<JsonLdContext, Unusable> {
   try {
     const document: unknown = JSON.parse(text);
     if (typeof document === 'object' && document !== null && '@context' in document) {
       const context = document['@context'];
-      return isContext(context) ? ok(context) : err('Its @context must be an object.');
+      return isContext(context) ? ok(context) : err({ reason: 'Its @context must be an object.' });
     }
-    return err('It must be a JSON object with an @context.');
+    return err({ reason: 'It must be a JSON object with an @context.' });
   } catch (error) {
-    return err(`It is not JSON: ${error instanceof Error ? error.message : String(error)}`);
+    const cause = toError(error);
+    return err({ reason: `It is not JSON: ${cause.message}`, cause });
   }
 }
 
