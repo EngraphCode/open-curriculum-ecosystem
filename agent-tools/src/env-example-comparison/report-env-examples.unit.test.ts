@@ -153,12 +153,17 @@ describe('reportEnvExamples', () => {
     [
       'a quote that never closes',
       'LAST="SEKRET\nSEKRETx=1',
+      `${EXAMPLE}LAST=1`,
       /read no further than .*:\n {4}line 14$/,
     ],
-    ['a line that is no name', 'SEKRET loose', /Not a name, .* in the example:\n {4}line 14$/],
-  ])('does not call a file equal to an example with %s', (_, tail, fault) => {
+    [
+      'a line that is no name',
+      'SEKRET loose',
+      EXAMPLE,
+      /Not a name, .* in the example:\n {4}line 14$/,
+    ],
+  ])('does not call a file equal to an example with %s', (_, tail, real, fault) => {
     const example = `${EXAMPLE}${tail}`;
-    const real = example.includes('LAST') ? `${EXAMPLE}LAST=1` : EXAMPLE;
     const report = reportEnvExamples(checkout(real, { committed: () => example }));
     const text = report.lines.join('\n');
 

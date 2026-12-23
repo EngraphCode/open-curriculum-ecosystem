@@ -18,7 +18,11 @@ import { reportEnvExamples } from './report-env-examples.js';
 const HELP = `Shows how the real env files differ from the committed examples beside them, by name.
 
 Exit 0: every file was read whole, whether or not they differ.
-Exit 1: a file was not read, or was read only in part; the report says which.
+Exit 1: a file was not read, or was read only in part, and the report says which;
+  or git could not read the committed files, and there is no report,
+  only a line on stderr.
+
+A quote left open that a later line closes reads as one value; names inside it are not seen.
 `;
 
 /** Prints the report; returns whether every file was read whole. */
