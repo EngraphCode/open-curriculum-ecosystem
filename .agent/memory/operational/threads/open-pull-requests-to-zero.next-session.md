@@ -1242,9 +1242,9 @@ inside a rule name).
   follows the same rule. The guard fix and the merge-tool change are two pull requests.
   `--expect none` and `--unavailable` are removed with `--expect <login>`. All four are in the
   plan node.
-- **Three seats, three repositories, 2026-11-20.** Ingot binds Patina (194219) works in Castr
-  and Blazar binds Gloom (259a47) in the knowledge library; both sessions have OCE's primary
-  checkout as their working directory and read there without writing. The owner's word: the
+- **Seats beside this one, 2026-11-20.** Ingot binds Patina (194219), who works in Castr, and
+  Blazar binds Gloom (259a47) have OCE's primary checkout as their working directory and read
+  there without writing. The owner's word: the
   seats may coordinate by direct message or on OCE's comms stream. This seat's team-start
   event is 5d8788df.
 - **Landed later still on 2026-11-20.** oaknational#1040 (the plan's two extra owner answers
