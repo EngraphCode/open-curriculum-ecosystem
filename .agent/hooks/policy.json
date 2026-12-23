@@ -281,6 +281,13 @@
           "reappraisal": "This would print an env file, and the keys in it, into the transcript. Read `.env.example` for the names, count matches with `grep -c`, or load the file without printing it with `set -a; . ./.env; set +a`."
         },
         {
+          "pattern": "<print the whole environment>",
+          "match": "environment-print",
+          "concept": "secret-disclosure",
+          "citation": "docs/governance/safety-and-security.md",
+          "reappraisal": "This would print every variable of the environment, and the keys and tokens among them, into the transcript or a file. Read one variable that holds no secret by its name, `printenv NAME`; see whether one is set with `env | grep -c '^NAME='`; or list the names alone with `node -p 'Object.keys(process.env).join(\" \")'`."
+        },
+        {
           "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/rules/no-unbounded-host-load.md",

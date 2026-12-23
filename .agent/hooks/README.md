@@ -172,6 +172,14 @@ Failure semantics:
   (`:!*/.env*`), which names no file to read, and loading, copying and listing
   an env file and counting its lines (`grep -c`, `wc -l`). The pattern is the
   plain spelling, for an older build.
+- `environment-print` — a command that would print the whole environment, values
+  included: `env`, `printenv`, `set`, `export`, `declare` or `typeset` with
+  nothing named, on its own, into a file or into a pipe that keeps the values
+  (`env | sort`), and a whole `process.env` or `os.environ` printed by code on
+  the command line. A command that names its variable is allowed, and so is a
+  pipe that searches (`grep`), counts (`wc`) or keeps the names alone
+  (`cut -d= -f1`). The pattern is a label, which an older build finds in no
+  command.
 - `gh-owner-write` — a `gh` command that could write to GitHub with no token of
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty

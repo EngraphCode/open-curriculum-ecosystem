@@ -17,6 +17,8 @@ export interface ShellWord {
   readonly nested: readonly string[];
   /** Where its first quoted or escaped text begins, for a word that has some. */
   readonly literalFrom?: number;
+  /** Set on the last word of a command whose output a pipe carries to the next one. */
+  readonly piped?: true;
 }
 
 /** The scanner's mutable state over one command line; the segments closed so far are its result. */
@@ -71,11 +73,14 @@ export function endWord(state: ScanState): void {
   state.nested = [];
 }
 
-/** Close the word being read and the open segment; a segment with no words is not recorded. */
-export function endSegment(state: ScanState): void {
+/** Close the word being read and the open segment, which a pipe may follow; a segment with no words is not recorded. */
+export function endSegment(state: ScanState, pipe = false): void {
   endWord(state);
-  if (state.words.length > 0) {
-    state.segments.push(state.words);
+  const last = state.words.at(-1);
+  if (last !== undefined) {
+    state.segments.push(
+      pipe ? [...state.words.slice(0, -1), { ...last, piped: true }] : state.words,
+    );
   }
   state.words = [];
 }

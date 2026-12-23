@@ -4,6 +4,7 @@ import { invocationTest } from './argument-matcher.js';
 import { someCommand, type SegmentTest } from './argv-nested.js';
 import { readCommand, tokenizeCommand, type CommandReading } from './command-reading.js';
 import { printsEnvFile } from './env-file-print.js';
+import { printsEnvironment } from './environment-print.js';
 import { writesAsOwner } from './gh-owner-write.js';
 import {
   PRE_TOOL_USE_EVENT_NAME,
@@ -59,7 +60,8 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * `match: 'substring'`, by case-insensitive regex over the raw command for
  * entries with `match: 'regex'`, by the invocation's parsed options for
  * entries with `match: 'argv'`, or by whether the command would print an env
- * file (`match: 'env-file-print'`) or make a `gh` write that carries no token
+ * file (`match: 'env-file-print'`), print the whole environment
+ * (`match: 'environment-print'`) or make a `gh` write that carries no token
  * (`match: 'gh-owner-write'`).
  *
  * Token subsequence catches reordered Git arguments such as
@@ -114,6 +116,8 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
       return matchesInvocation(entry, reading);
     case 'env-file-print':
       return carriesCommand(reading, printsEnvFile);
+    case 'environment-print':
+      return printsEnvironment(reading.commands()[0] ?? []);
     case 'gh-owner-write':
       return writesAsOwner(reading.commands());
     default:

@@ -311,6 +311,26 @@ describe('canonical policy: a busy loop', () => {
   });
 });
 
+describe('canonical policy: the whole environment', () => {
+  it.each(['env', 'printenv', 'env | sort', "bash -c 'export -p'"])(
+    'refuses %s, which prints it',
+    async (command) => {
+      expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
+        match: 'environment-print',
+        concept: 'secret-disclosure',
+      });
+    },
+  );
+
+  it.each([
+    'printenv NAME',
+    "env | grep -c '^NAME='",
+    `node -p 'Object.keys(process.env).join(" ")'`,
+  ])('allows %s, which its refusal names', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
 describe('canonical policy: an env file', () => {
   it.each([
     'cat .env',
