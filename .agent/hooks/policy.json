@@ -55,6 +55,7 @@
         },
         {
           "pattern": "git rebase -i",
+          "match": "invocation",
           "concept": "history-destruction",
           "citation": ".agent/rules/never-use-git-to-remove-work.md",
           "reappraisal": "History here is append-only \u2014 never rewrite it with interactive rebase; layer corrections as new commits instead."

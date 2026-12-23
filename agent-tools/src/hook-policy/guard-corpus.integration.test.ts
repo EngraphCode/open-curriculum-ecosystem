@@ -30,6 +30,7 @@ const REFUSED = [
   'git checkout -f',
   'git switch -f main',
   'git switch --discard-changes main',
+  'git rebase -i HEAD~2',
   'git restore a.txt',
   'git restore --staged a.txt',
   'cat .env',
@@ -38,7 +39,6 @@ const REFUSED = [
 ];
 
 const REFUSED_BY_WORDS = [
-  'git rebase -i HEAD~2',
   'git commit --no-verify -m x',
   'git commit --no-gpg-sign -m x',
   'git stash drop',
@@ -263,6 +263,15 @@ describe('canonical policy: a forced recursive removal', () => {
       expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
     },
   );
+});
+
+describe('canonical policy: an interactive rebase', () => {
+  it.each([
+    "git rebase origin/main && sed -i '' s/a/b/ a.md",
+    'git rebase -q origin/main && git grep -n -i word',
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
 });
 
 describe('canonical policy: an env file', () => {
