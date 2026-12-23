@@ -2,6 +2,8 @@
 
 Part of [the `start-right` skill](../SKILL.md). Read this when the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands.
 
+Before you write a handoff record, read [what every handoff says](writing-a-handoff-what-every-handoff-says.md) and, for your kind of work, [what more it says](writing-a-handoff-what-more-it-says-for-one-kind-of-work.md). Before you send it, read [passing it over](writing-a-handoff-passing-it-over.md) and, where a claim, a role or a shared worktree changes hands, [passing that over](writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md).
+
 ## Mid-Cycle Retirement (distinct closeout mode)
 
 Mid-cycle retirement is a distinct closeout mode alongside the
