@@ -64,10 +64,11 @@ class FailedCheckTests(unittest.TestCase):
         ("pnpm prints text that is no report", "pnpm", 1, "ERR_PNPM_NO_LOCKFILE"),
         ("npm reports its error as JSON", "npm", 1, NPM_REGISTRY_REFUSED),
         ("yarn prints no table", "yarn", 1, YARN_INFO),
-        ("yarn prints a table of another shape", "yarn", 1, YARN_OTHER_TABLE),
+        ("yarn prints a table of another shape", "yarn", 0, YARN_OTHER_TABLE),
         ("yarn has no such command", "yarn", 1, "Usage Error: no script"),
         ("an exit of 1 with an empty report", "npm", 1, "{}"),
         ("an exit of 0 with text that is no report", "pnpm", 0, "not a report"),
+        ("an exit of 0 with JSON that is no report", "pnpm", 0, "[]"),
         ("any other exit code", "pnpm", 7, "{}"),
     ]
 
@@ -78,6 +79,30 @@ class FailedCheckTests(unittest.TestCase):
                     exit_code, out, _ = check(manager, code, stdout, *flags)
                     self.assertEqual(exit_code, FAILED)
                     self.assertEqual(out, "")
+
+    def test_a_package_npm_was_refused_is_not_clean(self) -> None:
+        for answer in [403, 404]:
+            with self.subTest(answer):
+                log = f"npm http fetch GET {answer} https://registry.example/a 9ms"
+                exit_code, out, err = check("npm", 0, "{}", stderr=log)
+                self.assertEqual(exit_code, FAILED)
+                self.assertEqual(out, "")
+                self.assertIn(log, err)
+
+    def test_a_crash_exits_as_failed(self) -> None:
+        def crash(error: Exception) -> int:
+            raise error
+
+        for error in [
+            PermissionError("not readable"),
+            UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte"),
+        ]:
+            with self.subTest(error):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    exit_code = CHECKER.exit_code_of(lambda: crash(error))
+                self.assertEqual(exit_code, FAILED)
+                self.assertIn(str(error), err.getvalue())
 
     def test_a_failed_check_passes_on_what_the_manager_said(self) -> None:
         _, _, err = check("pnpm", 1, "", stderr="No lockfile in directory")
@@ -91,6 +116,10 @@ class ReportTests(unittest.TestCase):
         for manager, stdout in [("npm", "{}"), ("pnpm", "{}"), ("yarn", "")]:
             with self.subTest(manager):
                 self.assertEqual(check(manager, 0, stdout)[0], CLEAN)
+
+    def test_npm_is_clean_when_the_registry_answered_for_every_package(self) -> None:
+        log = "npm http fetch GET 200 https://registry.example/a 404ms"
+        self.assertEqual(check("npm", 0, "{}", stderr=log)[0], CLEAN)
 
     def test_the_outdated_packages_of_each_manager_are_reported(self) -> None:
         row = ["is-odd", "2.0.0", "2.0.0", "3.0.1", "dependencies", "https://x"]
@@ -110,10 +139,23 @@ class ReportTests(unittest.TestCase):
                 ]
                 self.assertEqual(found, [("is-odd", "2.0.0", "3.0.1")])
 
+    def test_the_plain_report_names_the_outdated_packages(self) -> None:
+        exit_code, out, _ = check("pnpm", 1, json.dumps({"is-odd": ENTRY}))
+        self.assertEqual(exit_code, OUTDATED)
+        self.assertIn("is-odd", out)
+
     def test_a_package_named_error_is_a_package(self) -> None:
         exit_code, out, _ = check("npm", 1, json.dumps({"error": ENTRY}), "--json")
         self.assertEqual(exit_code, OUTDATED)
         self.assertEqual(json.loads(out)["outdated"][0]["name"], "error")
+
+
+class ApplyTests(unittest.TestCase):
+    def test_an_update_that_fails_is_reported_as_failed(self) -> None:
+        report = json.dumps({"is-odd": ENTRY})
+        exit_code, _, err = check("pnpm", 1, report, "--apply", stderr="login refused")
+        self.assertNotEqual(exit_code, CLEAN)
+        self.assertIn("login refused", err)
 
 
 class PackageJsonTests(unittest.TestCase):

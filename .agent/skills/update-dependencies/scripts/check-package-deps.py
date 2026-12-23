@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -20,7 +21,7 @@ ROOT_HELP = "Project root directory. Defaults to the current working directory."
 
 MANAGER_COMMANDS = {
     "npm": {
-        "outdated": ["npm", "outdated", "--json", "--depth=0"],
+        "outdated": ["npm", "outdated", "--json", "--depth=0", "--loglevel=http"],
         "apply": ["npm", "update"],
         "apply_major": ["npx", "npm-check-updates", "-u"],
         "post_apply": ["npm", "install"],
@@ -37,6 +38,8 @@ MANAGER_COMMANDS = {
     },
 }
 
+
+NPM_REFUSED = re.compile(r"^npm http fetch GET 40[34] ", re.MULTILINE)
 
 Runner = Callable[[List[str], Path], "subprocess.CompletedProcess[str]"]
 
@@ -200,6 +203,10 @@ def run_outdated_check(
         records = parse_outdated_payload(manager, result.stdout)
         if result.returncode == 1 and not records:
             raise CheckFailed("it named no outdated package")
+        # npm leaves out a package that the registry answers with 403 or 404, and
+        # still exits 0.
+        if manager == "npm" and not records and NPM_REFUSED.search(result.stderr):
+            raise CheckFailed("it could not read every package")
     except CheckFailed as failure:
         sys.stderr.write(result.stdout)
         sys.stderr.write(result.stderr)
@@ -313,5 +320,14 @@ def main() -> int:
     return check_dependencies(manager, root, args, run_command)
 
 
+def exit_code_of(work: Callable[[], int]) -> int:
+    # Python exits 1 on a crash, the code for "outdated".
+    try:
+        return work()
+    except (OSError, UnicodeError) as error:
+        sys.stderr.write(f"[ERROR] the script could not finish: {error}\n")
+        return 2
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(exit_code_of(main))
