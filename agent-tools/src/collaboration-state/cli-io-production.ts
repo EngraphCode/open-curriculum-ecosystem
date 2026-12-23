@@ -4,7 +4,6 @@ import { type Result } from '@oaknational/result';
 
 import { type ScopedContentBlockGroup } from '../hook-policy/types.js';
 import { loadCommsConceptGateBlocks } from './comms-concept-gate.js';
-import { filesystemLegacyCommsIo, migrateLegacyCommsDirectories } from './comms-migration.js';
 import { readCommitQueueEntries } from './commit-queue-store.js';
 import { type GitWorktree, readGitWorktrees } from './git-worktree-list.js';
 import {
@@ -72,12 +71,6 @@ export interface CollaborationStateCliIo {
   readonly readTextFile: (filePath: string) => Promise<string>;
   readonly readSeenIds: (seenFile: string) => Promise<ReadonlySet<string>>;
   readonly appendSeenMessageIds: (seenFile: string, eventIds: readonly string[]) => Promise<void>;
-  readonly migrateLegacyCommsDirectories: (input: {
-    readonly eventsDir: string;
-    readonly lifecycleDir: string;
-    readonly messagesDir: string;
-    readonly commsDir: string;
-  }) => Promise<number>;
   readonly ensureDirectory: (directory: string) => Promise<void>;
   /**
    * Load the comms-gated PDR-044 concept blocks. Injected (rather than the
@@ -107,8 +100,6 @@ export const productionIo: CollaborationStateCliIo = {
   readTextFile: (filePath) => readFile(filePath, 'utf8'),
   readSeenIds: readSeenIdsFile,
   appendSeenMessageIds: appendSeenMessageIdsFile,
-  migrateLegacyCommsDirectories: (input) =>
-    migrateLegacyCommsDirectories(input, filesystemLegacyCommsIo),
   ensureDirectory: (directory) => mkdir(directory, { recursive: true }).then(() => undefined),
   loadCommsConceptGateBlocks: () => loadCommsConceptGateBlocks(),
 };

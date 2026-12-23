@@ -30,8 +30,9 @@ The end is fixed: this is finished when every command, hook and check meets
 removed count as finished. The owner accepted the rules as the standard, and left their wording open until
 they have been tried on one `merge-bot` command.
 
-**What the ratification covers.** The owner's three answers and nothing else: the rules as the standard, the
-five fixes, and the six removals. The rest of this node is the Coordinator's proposal, his quoted words apart.
+**What the ratification covers.** The owner's three answers and nothing else: the rules as the standard, with
+`agent-tools-cli-ergonomics` replaced and `agent-tools-architecture-standard` narrowed; the five fixes; and the
+six removals. The rest of this node is the Coordinator's proposal, his quoted words apart.
 
 **What the acceptance did not start.** No tool is converted because of it. Each piece of work is a delivery
 plan with its own ratification.

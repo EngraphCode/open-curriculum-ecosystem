@@ -35,7 +35,7 @@ domain-specific flows:
 - `arc-metrics`: measure an arc from the vendor's session transcripts — active hours against a named gap threshold, model calls and tokens counted once per API message id, median context per call (per session only), compactions, usage-limit stalls, and owner messages read from the transcript's own attribution (the owner's turns, and the messages a running turn absorbed) with the excluded count reported beside them. It measures the main sessions' transcripts; the sub-agent transcripts the vendor nests under each session are not counted.
 - `skill-use`: keep each skill's use log from the session records of Claude Code and of Codex; a session on any other platform leaves no line. `harvest` reads the record of every session launched in one of the repository's checkouts (the primary checkout and every worktree git lists, inside it or beside it, with the sessions' sub-agent records; a session launched anywhere else is passed over and counted) and brings `.agent/skills/<skill>/logs/use.jsonl` in the primary checkout up to date: one line per use (the owner typing or mentioning the command, the agent calling the skill, an agent reading its text or running a shell command over it), holding times, session keys, the platform and skill names, never prompt text. A session's key is the first 8 characters of its id: a log knows a session by that prefix alone. The logs are machine-local and git ignores them; `harvest` refuses to write one git does not ignore. Whether an ask's text was read is decided over that stretch of the session (from its start, or the compaction before the ask, to the next compaction or the end of the record; a read anywhere in it counts, before the ask or after it, and a sub-agent's does not), by one rule: the Read tool over the skill's text always counts, and a shell command counts only when it runs a program that prints the text over the path (`cat`, `head`, `tail`, `sed`, `awk`, `less`, `more`, `bat` or `nl`); a command that only names the path is a `shell` line and no read. Codex records are read from the Codex home (`$CODEX_HOME`, by default `.codex` under the home directory; `--codex-dir` names another), compressed rollouts included, and a machine with no Codex has no Codex session, which is no failure. Codex records no call of a skill and has no read tool, so a Codex line is never a `call` or a `read` and never carries `prompted`: an agent's opening of a skill's text is a `shell` line, the owner's `$<name>` is a `command` and `/<name>` a `mention`, and the text was read when a command printed the skill's file or the platform delivered it. Only a Codex session started at the terminal or in the editor has owner lines: the record of one run by `codex exec` or over MCP does not say who wrote its prompts. The platform's own reviewer's records are left out and counted. A Codex id begins with the time it was made, so a Codex session's key is the last eight characters of its id, which are random. In a script a Codex agent ran, every string is read as a command, so shell counts can over-read. A Codex agent's commands are read from `exec_command`, `shell` and `shell_command` calls, `exec` scripts and `apply_patch` patches; every other tool call is counted and not read, and most of those run no command. A Codex session with a record or a line that was not read keeps its saved lines as they stand, and gains only the lines not yet saved, until it is read whole. On a Node with no zstd the compressed rollouts are left out, and the run says how many. `report` counts what the logs hold, skill by skill, and says how many sessions of each platform have a line in scope.
 - `worktree-env`: give the worktree it is run in its own copies of the primary checkout's `.env.local` files, from a closed list, for a job that needs the Oak API or Elasticsearch. It is run for such a job and not when a worktree is set up. It never replaces what is already there, writes nothing unless git ignores every path on the list, makes each copy readable by its owner alone (on Windows a copy is only as private as its folder), and prints an outcome and a path for each file, never any of its text. A file already there is reported as the same as the primary's, different, or not compared.
-- `claude-agent-ops`: monitor background agents, inspect logs, diff worktrees, run preflight checks, and run a summary-first health probe for agent infrastructure drift.
+- `claude-agent-ops`: run a summary-first health probe for agent infrastructure drift, run preflight checks, and clean up leftover agent worktrees.
 - `codex-reviewer-resolve`: resolve a repo-local Codex reviewer adapter to the exact `.codex` and canonical `.agent` files that should ground a review.
 - `protocol-conformance`: recompute the estate's collaboration-protocol tier from artefacts and gates and compare it against the declared floor.
 - `mcp-conformance`: run MCPJam conformance suites (lockfile-installed `@mcpjam/cli`) against a deployed MCP surface — verdicts BY NAME against committed baselines (default), capture observation seeds for authoring baselines via `--seed`, or drive every advertised tool once with its advertised example inputs and render the reviewer walkthrough pack via `--drive` (root alias `pnpm -s mcp:conformance` — the `-s` keeps stdout pure JSON on failing runs).
@@ -69,7 +69,6 @@ pnpm agent-tools skill-use report --since 2026-11-01
 pnpm agent-tools:worktree-env
 pnpm agent-tools merge-bot pull-request comment --pr 42 --body-file /tmp/reply.md
 pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow upstream-carrier.yml
-pnpm agent-tools:claude-agent-ops status
 pnpm agent-tools:claude-agent-ops health
 pnpm agent-tools:codex-reviewer-resolve code-expert
 ```
@@ -543,12 +542,7 @@ context/usage percentages, and git location. Environment controls:
 
 ## `claude-agent-ops` quick reference
 
-- `status [--watch]` — list known background agents and their current phase
 - `health` — run the summary-first agent-infrastructure health probe
-- `worktrees` — list active Claude agent worktrees and their branch/change counts
-- `log <id>` — show phase plus recent tool activity for one agent
-- `diff [id]` — diff the main repo or one agent worktree
-- `commit-ready` — count changed files in the main tree and each agent worktree
 - `preflight` — run quick cleanliness plus non-mutating infrastructure checks
   (`pnpm portability:check`, `pnpm repo-validators:check`)
 - `cleanup [--remove]` — list the leftover `.claude/worktrees/agent-*` worktrees with no
@@ -558,7 +552,8 @@ context/usage percentages, and git location. Environment controls:
   ignored files, such as `.env.local`, and the commits of a detached worktree that are on no
   branch
 
-`--help` or `-h` anywhere on the line prints the help and does nothing else. An option or
+With no command, or with `--help` or `-h` anywhere on the line, it prints the help and does
+nothing else. An option or
 argument that a command does not take is refused before anything is done: the help is printed,
 then the error, last.
 
@@ -570,9 +565,9 @@ Examples:
 
 ```bash
 pnpm agent-tools:claude-agent-ops help
-pnpm agent-tools:claude-agent-ops status --watch
 pnpm agent-tools:claude-agent-ops health
-pnpm agent-tools:claude-agent-ops diff 143494d9
+pnpm agent-tools:claude-agent-ops preflight
+pnpm agent-tools:claude-agent-ops cleanup
 ```
 
 ## `codex-reviewer-resolve` quick reference

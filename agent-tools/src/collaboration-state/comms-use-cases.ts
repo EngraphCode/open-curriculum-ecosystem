@@ -10,7 +10,6 @@ import {
   type DirectedCommsMessage,
 } from './types.js';
 
-export { migrateLegacyCommsRecordCollections } from './comms-migration-records.js';
 export { classifyEventForAgent, drainRelevantEvents } from './comms-relevant-events.js';
 export { watchCommsLoop, type WatcherTickStatus } from './comms-watch-loop.js';
 
@@ -38,10 +37,9 @@ export interface CommsTextOutput {
  * a legacy-shape directed message.
  *
  * The stored `DirectedCommsMessage` interface keeps the loose
- * `CollaborationAgentId` field shape so the migration path
- * (`comms-migration-records.ts`) can still produce legacy-shape directed
- * events from pre-Phase-0 data on disk. The cure is at the WRITE
- * factory, not the stored schema.
+ * `CollaborationAgentId` field shape because events written before ids were
+ * required can still be on disk, and must still be read. The cure is at
+ * the WRITE factory, not the stored schema.
  */
 export function createDirectedCommsMessage(input: {
   readonly eventId: string;

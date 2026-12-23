@@ -12,7 +12,7 @@ import {
   statusClaims,
   workState,
 } from './cli-claim-query-commands.js';
-import { appendComms, migrateComms, renderComms } from './cli-comms-commands.js';
+import { appendComms, renderComms } from './cli-comms-commands.js';
 import { sendComms } from './cli-comms-send.js';
 import { inboxComms } from './cli-comms-inbox.js';
 import { listComms, peerLivenessComms, showComms } from './cli-comms-query.js';
@@ -56,7 +56,6 @@ import {
   commsDirectHelp,
   commsInboxHelp,
   commsListHelp,
-  commsMigrateHelp,
   commsPeerLivenessHelp,
   commsRenderHelp,
   commsReplyHelp,
@@ -118,11 +117,6 @@ export const specs: Readonly<Record<string, CommandSpec>> = {
     help: commsPeerLivenessHelp,
     options: ['comms-dir', 'now'],
     handler: peerLivenessComms,
-  }),
-  'comms:migrate': commandSpec({
-    help: commsMigrateHelp,
-    options: ['events-dir', 'lifecycle-dir', 'messages-dir', 'comms-dir'],
-    handler: migrateComms,
   }),
   'comms:validate': commandSpec({
     help: commsValidateHelp,
