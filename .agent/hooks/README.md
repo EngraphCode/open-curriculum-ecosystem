@@ -119,8 +119,7 @@ Failure semantics:
   entry therefore names a destructive MODE rather than one spelling of it; the
   option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
-  the canonical-policy test at the push gate rather than matching nothing in
-  production.
+  the canonical-policy test at the push gate.
 
   What `argv` sees: the words as the command receives them (quotes removed,
   so `rm '-rf'` is a forced removal and `"rm -rf"` is one word that invokes
@@ -153,9 +152,8 @@ Failure semantics:
   by environment variable, nesting past two
   levels, and any other command with the same effect (`find -delete`, a
   scripting language, `rimraf`). A built guard that does not know an entry's
-  kind reads its literal spelling under the default mode until the rebuild; one
-  that knows the kind needs the entry's option table, so a table is built before
-  the policy names it. The guard's promise is PDR-044's
+  kind, or lacks its option table, reads its literal spelling under the default
+  mode until the rebuild. The guard's promise is PDR-044's
   innate immunity — fast, broad accident prevention that "never silently
   misses a known pathogen" — not resistance to a bypass sought on purpose; a
   seat that wants a destructive effect and hides it behind an expansion has
@@ -195,11 +193,12 @@ Failure semantics:
   as. The pattern is a label, which an older build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
-(a shell, `eval`, `ssh`, `su`, `source`, `trap`), the `argv`, `invocation`,
-`env-file-print` and `gh-owner-write` entries also read all of the line's text
-as commands: quoted strings, here-strings and here-document bodies. So a script
-on a shell's standard input is refused as the same command typed plainly is,
-and so is a script written to a file and run by a shell in the same line.
+(a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
+(`chmod`), the `argv`, `invocation`, `env-file-print` and `gh-owner-write`
+entries also read all of the line's text as commands: quoted strings,
+here-strings and here-document bodies. So a script on a shell's standard input
+is refused as the same command typed plainly is, and so is a script written to
+a file and, in the same line, run by a shell or made executable.
 
 The three string kinds stay beside `argv`; which entries move onto it is a
 policy decision taken entry by entry.
@@ -313,9 +312,10 @@ observer's source (`agent-tools/src/claude/pre-compact-observe/` or
 (`pnpm agent-tools:build` or any `turbo build`) before
 relying on the hook in the active session — until then the running hook
 executes the previously-compiled artefact. A stale guard still reads the current
-`policy.json`, so a pattern added there is enforced at once if it uses a match
-kind the guard already knows. A new match kind is read as the default kind, and
-a change to the guard's own code has no effect, until the next build.
+`policy.json`, so a pattern added there is enforced at once if the build knows
+its match kind and holds its option table. Until the next build, a guard that
+lacks either matches the pattern's words, and a change to the guard's own code
+has no effect.
 
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its
