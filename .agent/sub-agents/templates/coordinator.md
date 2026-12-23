@@ -1,16 +1,16 @@
 ---
-description: The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator --allowedTools Grep). It coordinates and delegates, and does three kinds of work itself, editing Practice Core files, which no subagent may edit, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`; its Edit and Write tools are for the first two only, and its Bash only for lookups (searches, read-only git and GitHub commands), the agent-tools CLI and the clock, limits held in prose (see Platforms), so every commit, push and gate, and every other merge, record edit or memory write, goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.
+description: The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator). It coordinates and delegates, and does three kinds of work itself, editing Practice Core files, which no subagent may edit, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`; its Edit and Write tools are for the first two only, and its Bash only for lookups (searches, read-only git and GitHub commands), the agent-tools CLI and the clock, limits held in prose (see Platforms), so every commit, push and gate, and every other merge, record edit or memory write, goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.
 platforms:
   - claude
   - codex
 capability: strong
 claude:
-  tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(pnpm agent-tools merge-bot merge --pr:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
+  tools: Read, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(pnpm agent-tools merge-bot merge --pr:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
   disallowedTools: NotebookEdit
   permissionMode: default
   note: |-
     This file is a thin Claude Code adapter, run as the main session with
-    `claude --agent coordinator --allowedTools Grep`. The canonical role instructions live in
+    `claude --agent coordinator`. The canonical role instructions live in
     the template referenced above.
 
     Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
@@ -34,7 +34,7 @@ codex:
 ## Delegation Triggers
 
 This role is not delegated to: it is the session the owner works with, started with
-`claude --agent coordinator --allowedTools Grep` (§Platforms). It holds the map of the work across
+`claude --agent coordinator`. It holds the map of the work across
 the births and deaths of the agents that do it, and starts them.
 
 ### Triggering Scenarios
@@ -110,9 +110,9 @@ pushes your checkpoint records too. No tool stops an edit outside these files
 (§Platforms), so this paragraph is the limit, and you hold to it.
 
 **You look things up yourself.** A status line, a pull request's checks or the place a term is used
-is yours to read: starting an agent for it costs more than reading it. Search with Grep and Glob, or
-`grep`, `rg` and `ls`. Run `git fetch origin` before you read a remote branch, since what you read
-is stale without it: it moves only the remote-tracking refs, and no branch or file. Read git with
+is yours to read: starting an agent for it costs more than reading it. Search through Bash with
+`grep` or `rg`, and list files with `ls`. Run `git fetch origin` before you read a remote branch,
+since what you read is stale without it: it moves only the remote-tracking refs, and no branch or file. Read git with
 `status`, `log`, `diff`, `show`, `rev-list`, `ls-remote`, `worktree list` and `branch --list`, and
 GitHub with `gh pr view`, `list`, `checks` and `diff`, and `gh run view` and `list`. Ask for a
 verdict or a few lines (`--stat`, `--json` with the fields you need, a count), never a whole log or
@@ -238,21 +238,10 @@ the delegates, whose own definitions set what they may do. Known limits:
   the limit to Practice Core files and checkpoint records is prose.
 - No tool here deletes or renames a file. A Practice Core file that must be deleted or renamed
   goes to the owner, or to a solo session with the owner's permission.
-- On macOS, Linux and WSL, a session run from a definition whose `tools` lists Bash is given no
-  Grep or Glob, though the list names them. Among other ways, naming either in `--allowedTools`
-  when the session starts gives both
-  (<https://code.claude.com/docs/en/tools-reference>, "Glob tool behavior", read 2026-12-22). So
-  this role is started with `claude --agent coordinator --allowedTools Grep`, which gave both in
-  print-mode sessions on macOS on 2026-12-22 (Claude Code 2.1.355 and 2.1.356). An interactive
-  session was not tried. Pass `--allowedTools Grep` again with `--resume` or `--continue`, which
-  do not restore it
-  (<https://code.claude.com/docs/en/sessions>, "Flags to pass again when you resume", read
-  2026-12-22). The flag also lets Grep run without asking, which may include paths outside the
-  working directories. Put any opening prompt before `--allowedTools`, which takes a list and may
-  read a prompt after it as a tool name. A session without Grep and Glob searches
-  with `grep`, `rg` and `ls`.
 - The task-tracking tools (TaskCreate, TaskGet, TaskList, TaskUpdate) are given by default only on
-  the models that page's "Task tool availability" names, and on any model in background and cloud
+  the models that Claude Code's tools reference names
+  (<https://code.claude.com/docs/en/tools-reference>, "Task tool availability", read 2026-12-23),
+  and on any model in background and cloud
   sessions. Elsewhere the session has them only if whoever starts it opts in, as that section
   says. Without them you hold the map in your checkpoint records.
 - `PushNotification` sends a desktop notification from a local session. It reaches his phone only
