@@ -391,7 +391,7 @@ limiting as an internal consumer.
 
 ### Code Review
 
-- A pull request is reviewed before merge where its complexity or risk justifies a review; the merging seat judges that and records its reason for none ([Review request policy](../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md))
+- A pull request is reviewed before merge where its complexity or risk justifies a review; the merging seat judges that and records its reason for none ([Review request policy](../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md)). A change to a trust, privacy or request-path boundary always has a specialist review, then the repository owner's explicit go-ahead on that pull request ([Production change sign-off](../engineering/production-change-sign-off.md)).
 - Security considerations in PR template
 - Automated security checks in CI/CD
 

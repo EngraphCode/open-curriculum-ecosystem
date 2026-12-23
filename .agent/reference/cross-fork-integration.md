@@ -390,8 +390,8 @@ change's complexity justifies one, and the merging seat judges that; where it
 judges none is needed, and none exists, is requested or is under way, the
 command merges on the seat's stated reason (`--no-review-reason-file`;
 pr-lifecycle §Phase 2, Review request policy). A bot whose requested round
-ends with no review of the tip reads SETTLED-NO-REVIEW, which the front door
-refuses by name on every pull request. A pull request lands with each
+ends unanswered reads SETTLED-NO-REVIEW, which the front door refuses by name
+on every pull request. A pull request lands with each
 reviewer's leg as the tool reads it on the tip, SATISFIED or UNOWED (the
 reviewer reviewed an earlier commit and no round is asked of them since). A
 review is requested on a tip only for a stated reason, never to fill a leg.

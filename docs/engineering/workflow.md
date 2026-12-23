@@ -8,7 +8,7 @@ The complete development lifecycle for this repository, from branch creation to 
 ## Overview
 
 ```text
-Branch → TDD → Local Gates → Commit → Push → PR → CI → AI Review → Human Review → Merge → Release
+Branch → TDD → Local Gates → Commit → Push → PR → CI → Review (where justified) → Merge → Release
 ```
 
 ## 1. Create a Feature Branch
@@ -173,7 +173,7 @@ Human review focuses on areas where AI reviewers may miss context:
 PRs are merged to `main` after:
 
 1. CI passes
-2. At least one human approval
+2. A review, where the change's complexity or risk justifies one ([Review request policy](../../.agent/skills/change-custody/pr-lifecycle/references/phase-2-description.md)), and any approval that the branch's rules require of whoever merges
 3. No unresolved review comments
 
 When a feature branch has diverged significantly from `main` (100+ files
