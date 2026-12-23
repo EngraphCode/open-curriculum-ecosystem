@@ -14,6 +14,7 @@ import {
   textFieldWithAnalyzers,
   KEYWORD_SUBFIELD,
   SEARCH_AS_YOU_TYPE_SUBFIELD,
+  SEMANTIC_TEXT_FIELD,
 } from './common.js';
 
 /**
@@ -49,13 +50,9 @@ export const LESSONS_FIELD_OVERRIDES = {
   // BM25 structure field (curated summary for lexical search)
   lesson_structure: textFieldWithAnalyzers(),
   // ELSER semantic content field (Phase 3 nomenclature: lesson_content_semantic)
-  lesson_content_semantic: {
-    type: 'semantic_text',
-  },
+  lesson_content_semantic: SEMANTIC_TEXT_FIELD,
   // ELSER semantic structure field (curated summary for embeddings)
-  lesson_structure_semantic: {
-    type: 'semantic_text',
-  },
+  lesson_structure_semantic: SEMANTIC_TEXT_FIELD,
   lesson_url: {
     type: 'keyword',
     ignore_above: 1024,

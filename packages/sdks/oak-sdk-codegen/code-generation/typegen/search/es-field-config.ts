@@ -35,7 +35,11 @@ export {
 
 // Re-export types from leaf module for API continuity
 export type { ZodTypeDescriptor, EsFieldMapping, EsCompletionContext } from './es-field-types.js';
-import type { ZodTypeDescriptor, EsFieldMapping } from './es-field-types.js';
+import type {
+  ZodTypeDescriptor,
+  EsFieldMapping,
+  EsNonSemanticFieldMapping,
+} from './es-field-types.js';
 
 /**
  * Maps a Zod type descriptor to the corresponding ES field type.
@@ -50,7 +54,7 @@ import type { ZodTypeDescriptor, EsFieldMapping } from './es-field-types.js';
  */
 export function zodTypeDescriptorToEsFieldType(
   descriptor: ZodTypeDescriptor,
-): EsFieldMapping['type'] {
+): EsNonSemanticFieldMapping['type'] {
   switch (descriptor.type) {
     case 'string':
       return 'keyword';
@@ -86,7 +90,7 @@ export function zodTypeDescriptorToEsFieldType(
  * @example
  * ```typescript
  * buildEsFieldMapping({ type: 'string' }); // { type: 'keyword', normalizer: 'oak_lower' }
- * buildEsFieldMapping({ type: 'string' }, { type: 'semantic_text' }); // { type: 'semantic_text' }
+ * buildEsFieldMapping({ type: 'string' }, { type: 'date' }); // { type: 'date' }
  * ```
  */
 export function buildEsFieldMapping(

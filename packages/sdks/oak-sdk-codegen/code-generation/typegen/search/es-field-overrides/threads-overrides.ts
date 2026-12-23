@@ -16,6 +16,7 @@ import {
   textFieldWithAnalyzers,
   KEYWORD_SUBFIELD,
   SEARCH_AS_YOU_TYPE_SUBFIELD,
+  SEMANTIC_TEXT_FIELD,
 } from './common.js';
 
 /**
@@ -55,9 +56,7 @@ export const THREADS_FIELD_OVERRIDES = {
    *
    * Enables semantic matching on thread content beyond keyword matching.
    */
-  thread_semantic: {
-    type: 'semantic_text',
-  },
+  thread_semantic: SEMANTIC_TEXT_FIELD,
 
   /**
    * Thread URL as keyword for exact matching.
