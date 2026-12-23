@@ -99,7 +99,6 @@ describe('collaboration-state tui CLI integration', () => {
         writeTextFile: async () => undefined,
         readTextFile: async () => '',
         ensureDirectory: async () => undefined,
-        migrateLegacyCommsDirectories: async () => 0,
       },
     };
 

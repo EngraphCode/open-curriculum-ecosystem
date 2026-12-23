@@ -1,6 +1,4 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-export { listAgentShortIds, resolveAgentJsonlPath } from './runtime-agent-index.js';
-export { readAgentEvents } from './runtime-agent-events.js';
 export function repoRoot(): string {
   try {
     // git by name, with PATH as the trust root (the Sonar disposition
@@ -26,12 +24,6 @@ export function runGit(repoPath: string, args: string[]): string {
     stdio: ['ignore', 'pipe', 'ignore'],
   });
   return result.status === 0 ? result.stdout.trimEnd() : '';
-}
-export function formatTimestamp(timestampMs: number): string {
-  return new Date(timestampMs)
-    .toISOString()
-    .replace('T', ' ')
-    .replace(/\.\d{3}Z$/, ' UTC');
 }
 
 export function nonEmptyLines(value: string): string[] {

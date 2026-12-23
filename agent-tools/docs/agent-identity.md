@@ -117,7 +117,7 @@ entries and guard messages, active-agent routing summaries — views where
 identities can be confused) display the prefix through the
 **visual-disambiguator token**: `<session_id_prefix>-<last 3 of the id>`,
 derived at render time from two fields every derived identity block already
-carries. A block with no `id` (legacy rows, migration output) renders the
+carries. A block with no `id` (a legacy row) renders the
 bare prefix — the fallback is structural, inside the renderer helper, not a
 per-site default. This is a `collaboration-state` render-time derivation,
 not an `agent-identity` CLI output format: `--format kebab|display|json`

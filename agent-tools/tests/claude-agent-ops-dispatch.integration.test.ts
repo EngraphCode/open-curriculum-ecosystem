@@ -24,12 +24,7 @@ async function run(argv: readonly string[], removal: Result<void, Error> = ok(un
       prune: () => ok(undefined),
     }),
     handlers: {
-      status: start('status'),
       health: start('health'),
-      worktrees: start('worktrees'),
-      log: start('log'),
-      diff: start('diff'),
-      'commit-ready': start('commit-ready'),
       preflight: start('preflight'),
     },
     writeLine: (line) => out.push(line),
@@ -76,6 +71,14 @@ describe('runClaudeAgentOps', () => {
 
   it('starts the action that is named, and only that one', async () => {
     expect(await run(['health'])).toMatchObject({ exitCode: 0, started: ['health'], removed: [] });
+  });
+
+  it('prints the help and starts no action when none is named', async () => {
+    const help = await run(['--help']);
+
+    expect(await run([])).toEqual(help);
+    expect(help).toMatchObject({ exitCode: 0, started: [], removed: [], errors: '' });
+    expect(help.out).not.toBe('');
   });
 
   it('starts no action when help is asked for', async () => {
