@@ -24,9 +24,10 @@ import {
  * this action refuses those commands and names the action that does them.
  *
  * What the command line and the clone can settle is settled before the mint.
- * GitHub's answer to the mint then names the repository, so the clone's own is
- * known by an earlier name too, before gh starts. Exit map: gh's own
- * code once it ran; before that 1 operational failure, 2 usage, 3 refusal.
+ * GitHub's answer to the mint then names the repository, so an earlier name of
+ * the clone's own is recognised, before gh starts, where the clone's file
+ * states the present one. Exit map: gh's own code once it ran; before that 1
+ * operational failure, 2 usage, 3 refusal.
  *
  * @packageDocumentation
  */

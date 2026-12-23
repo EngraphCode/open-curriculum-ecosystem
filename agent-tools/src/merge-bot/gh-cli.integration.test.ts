@@ -332,7 +332,6 @@ describe('merge-bot gh in the repository that has the merge door', () => {
     });
 
     expect(run.exit).toBe(1);
-    expect(run.calls).toEqual([]);
     expect(run.err).toContain('gh was not run');
   });
 

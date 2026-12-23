@@ -212,10 +212,10 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 
 | scope                  | permissions                                                   | for                                                                           |
 | ---------------------- | ------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| `pull-request-work`    | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create/edit (what `merge-bot pull-request open` mints) |
-| `pull-request-conversation` | `pull_requests: write` | comment, review reply, thread resolution, the ready mark, the close, a local review (what `merge-bot pull-request` mints for those verbs) |
+| `pull-request-work`    | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create (what `merge-bot pull-request open` mints) |
+| `pull-request-conversation` | `pull_requests: write` | comment, review reply, thread resolution, the ready mark, the close, a local review (what `merge-bot pull-request` mints for those verbs); a pull request's edit (`merge-bot gh -- pr edit`) |
 | `pull-request-read`    | `pull_requests: read`                                         | reading a pull request and its conversation (what `merge-bot gh -- pr view` mints) |
-| `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act alone (what `merge-bot merge` mints itself)                     |
+| `pull-request-merge`   | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge` and `merge-bot gh -- pr create`                     |
 | `code-scanning-alerts` | `security_events: read`                                       | reading code-scanning alerts                                                  |
 | `workflow-dispatch`    | `actions: write`                                              | dispatching a workflow; re-running a failed job                               |
 | `branch-retire`        | `contents: write`                                             | deleting a merged branch ref (what `merge-bot retire` mints itself)           |
@@ -267,10 +267,10 @@ permissions investigation.
   lane routes the mechanical key-turn to the Director as proxy — judgment
   stays with the lane seat.
 
-`pull-request-work` is wider than PR create/edit needs: only merge, push and
+`pull-request-work` is wider than PR create needs: only merge, push and
 update-branch need `contents`/`workflows`. The conversation writes (comments,
 review replies, thread resolution, the ready mark, the close, a local
-review) are `pull-request-conversation`, `pull_requests: write` alone,
+review, a pull request's edit) are `pull-request-conversation`, `pull_requests: write` alone,
 since 2026-10-29: the MCP-391 split, made at the review of `merge-bot pull-request` and proved
 on that command's own pull request, the GraphQL mutations included. Read
 `pull-request-work` as honest for the span as named.
@@ -708,12 +708,15 @@ begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
 - **The other actions come first.** In the clone's own repository `pr create`,
   `pr comment`, `pr ready`, `pr merge` and a review request to Copilot are
   refused, each with the name of the `merge-bot` action that does it. That
-  action makes checks that `gh` does not make. A repository asked for by an
-  earlier name is known by the name GitHub gives it in its answer to the mint,
-  and an answer that names none stops the command.
+  action makes checks that `gh` does not make. An earlier name of the
+  repository is recognised where the clone's file states the present one:
+  GitHub's answer to the mint gives the present name, and an answer that names
+  no repository stops the command.
 - **A merge elsewhere** needs `--merge` and `--match-head-commit` with the full
   id of the commit that was judged, so a later push is not merged with it. The
-  rulesets of that repository bind the bot as they do for any merge.
+  rulesets of that repository bind the bot as they do for any merge. The merge
+  is made by the `gh` client, so its known limit on a blocked pull request
+  holds here: see "Why the REST endpoint, not the `gh pr merge` client" above.
 - **One pull request, by its number.** An address or a branch could name
   another repository.
 
