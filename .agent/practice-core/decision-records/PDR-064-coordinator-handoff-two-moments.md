@@ -22,7 +22,7 @@ never on a context reading, per PDR-063;
 amended 2026-12-22 — both moments may be direct messages)
 **Related**:
 `.agent/sub-agents/roles.md`
-(the roles; the coordinator handed over here is the Director defined there);
+(the roles; the coordinator handed over here is the Coordinator defined there);
 [PDR-027](PDR-027-threads-sessions-and-agent-identity.md)
 (threads, sessions, identity — coordinator identity travels
 through the same identity tuple as any other agent);

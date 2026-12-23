@@ -1,5 +1,5 @@
 ---
-description: Only when started by the coordinator with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Use when the coordinator gives a planning job to an agent. Not for volume reading, records work, pushes or pull requests, which go to implementer.
+description: Only when started with a brief by the coordinator or a session with no coordinator on its computer. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. Use when a planning job goes to an agent. Not for volume reading, records work, pushes or pull requests, which go to implementer.
 platforms:
   - claude
   - codex
@@ -34,7 +34,7 @@ and a plan to write that others will build from.
 
 - A piece of work needs a plan before it can be briefed to implementers
 - A design has to be decided and written down before anything is built from it
-- A finding changes an agreed plan's outcome, beyond what its delivery lead may revise
+- A finding changes an agreed plan's outcome, beyond what its Coordinator may revise
 
 ### Not This Agent When
 
@@ -80,6 +80,7 @@ completion and stop criteria. Read those files, frame the problem, decide, and w
 what is to be done, in what order, by which role and capability tier, with an estimate in
 tokens in the unit of `fleet-design-review-before-expensive-fleets` point 1 (by component, with the turn count), raw and doubled, and the point at which the work should stop and be looked at. Say plainly in
 it what you could not settle and why.
+Where another seat started you, "the coordinator" below means your starter.
 
 You write your plan and any design pages as files, at the paths the brief names, in the
 worktree the brief names; if the brief names a worktree that does not exist yet, you create it

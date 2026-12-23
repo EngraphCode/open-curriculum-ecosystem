@@ -50,8 +50,8 @@ This brief names no plan, so that it stays true from one effort to the next.
 
 ## How to take the Director seat
 
-1. **Read this brief end to end**, then `.agent/sub-agents/roles.md` (route, do not execute; single
-   owner-interface; the Implementer→Director→owner routing), `start-right`'s
+1. **Read this brief end to end**, then `.agent/sub-agents/roles.md` (route, do not execute; the
+   routing from a seat to its Coordinator to the owner, through the Lead where one runs), `start-right`'s
    `director-craft.md` (minimum action) and the Standing Lessons below.
 2. **Rehydrate the live state** from the outgoing Director's pre-positioning message or handoff
    record, where there is one; the places `repo-continuity.md` §Where the Present Is lists; the

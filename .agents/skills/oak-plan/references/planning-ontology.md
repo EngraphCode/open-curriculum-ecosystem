@@ -89,7 +89,7 @@ tension that is causing incomplete work to proliferate.
   fixes and reruns together, in each work plan, and at most two in the whole delivery plan. Where a
   third would happen at either level, that is a tripwire: a step back and an assessment of the goal.
 - **Width.** At most four agents run at once under any one calling agent, whether it is on the
-  strong tier or the frontier tier: work plans under a delivery lead, job cards under an Implementer.
+  strong tier or the frontier tier: work plans under a Coordinator, job cards under an Implementer.
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
 - **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into

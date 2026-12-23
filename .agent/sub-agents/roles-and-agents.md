@@ -17,7 +17,7 @@ In this host the terms of that answer name these things:
   declaration renders variants (the four architecture lenses, the cricket levels) is still one
   definition, with an adapter for each variant.
 - **The register**, [`README.md` §Roles](README.md#roles), says which role each template holds.
-  Names differ: the Director's definition is `coordinator`, and every domain specialist of the
+  Names can differ: every domain specialist of the
   roster (`code-expert`, `security-expert` and the rest) is a Reviewer definition, as `reviewer`
   is.
 - **The tier.** The coordination templates (`coordinator`, `planner`, `implementer`, `builder`,

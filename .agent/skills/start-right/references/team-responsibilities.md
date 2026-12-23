@@ -127,11 +127,11 @@ handoff files and the rendered shared log are untracked by design (ADR-199):
 never force one into git. What must last from a handoff record is written into
 the tracked thread record.
 
-**The Director and the other roles.** The Practice's roles — owner,
-Director (also called the coordinator), planner, delivery lead,
+**The Coordinator and the other roles.** The Practice's roles — owner,
+Coordinator (with a Lead Coordinator where several run), planner,
 Implementer, runner, reviewer and intake — are defined once, in
 [`.agent/sub-agents/roles.md`](../../../sub-agents/roles.md): what each
 is for, what it owns and does not do, who starts it, how work and
-questions route between seats, and how each hands off; the Director's
+questions route between seats, and how each hands off; the Coordinator's
 method is [`director-craft.md`](director-craft.md). The labels in this
 section that it does not name stay session-local examples.

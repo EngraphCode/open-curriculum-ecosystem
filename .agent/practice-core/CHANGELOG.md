@@ -4,6 +4,19 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — the Coordinator's entry replaces the Director's
+
+- **The change.** `roles.md` defines a Coordinator, one for each lane, in place of the Director, and
+  a Lead Coordinator as its variant where several run. The delivery lead goes: its plan, its checks
+  and its pull requests are the Coordinator's. §Routing says how questions reach the owner through
+  the Lead, and what keeps two Coordinators from editing one foundational file at once. PDR-144
+  clauses 1 and 6 follow, and so do the texts that named the delivery lead or a single interface to
+  the owner. How to read "the Director" in a text not yet changed is at the end of §Coordinator.
+- **Why.** Several Coordinators now work side by side, which a contract for one Director did not
+  allow for. The owner, 2026-12-23, approved dropping the delivery lead and defining no Director.
+- **What a receiving repo does.** Adopt `roles.md` and PDR-144, and mend its own texts that name a
+  delivery lead or a single owner-interface.
+
 ## [open-curriculum-ecosystem] 2026-12-23 — the Director may run the merge of a finished pull request
 
 - **The change.** PDR-144 clause 6 and `roles.md` §Director: beside editing the foundational

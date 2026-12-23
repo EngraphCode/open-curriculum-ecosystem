@@ -14,12 +14,13 @@ who runs the close depends on who is in the session:
 | Session                           | Runs `checkpoint` in full                               | Runs `graduate`                                             |
 | --------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------- |
 | One seat                          | The seat. It is its own closeout owner.                 | The seat, when the gate fires.                              |
-| Several seats, a Director         | The Director, as closeout owner.                        | The Director, at every closeout (below).                    |
-| Several seats, no Director        | The seat named closeout owner.                          | The closeout owner, when the gate fires.                    |
+| Several seats, with Coordinators  | Each lane's Coordinator, as its lane's closeout owner.  | Each lane's Coordinator, at every closeout (below).         |
+| Several seats, no Coordinator     | The seat named closeout owner.                          | The closeout owner, when the gate fires.                    |
 | Several seats, no owner named or live | Each seat, for its own boundary only; no seat writes the team's handoff. | Each seat, when its own checkpoint's gate fires. |
 | A dedicated pass at the owner's word | Not applicable.                                      | The seat the owner gave it to, whatever its role, until done. |
 
-Only one agent owns the full session handoff unless the owner says otherwise.
+Only one agent owns the full session handoff or, where Coordinators are held, each lane's, unless
+the owner says otherwise.
 A seat gives the boundary-scoped team-member closeout below, in place of the
 full `checkpoint`, only when a named closeout owner is live to read it. A seat
 that cannot name that owner runs `checkpoint` itself: a session that ends with

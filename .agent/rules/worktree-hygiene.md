@@ -470,14 +470,14 @@ safe, job done.'"*
 Worktree hygiene is a per-session, agent-general discipline that fires at structural
 moments (worktree creation, PR-ready, retirement, estate audit), so it belongs in the
 always-applied rule tier (`new-rule-vs-pdr-clause` classifier #1). No existing PDR owns
-it: `.agent/sub-agents/roles.md` defines the roles (an Implementer works one lane in its
+it: `.agent/sub-agents/roles.md` defines the roles (an Implementer works one job in its
 own worktree) but not the worktree lifecycle discipline, which applies to any agent
 holding a worktree.
 
 ## Related surfaces
 
 - [`.agent/sub-agents/roles.md` (the Practice's roles)](../sub-agents/roles.md)
-  — the Implementer owns one bounded lane in its own worktree.
+  — the Implementer owns one bounded job in its own worktree.
 - [`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) — destructive
   removal is gated and content-verified; deletion never removes unpreserved work.
 - [`semantic-merge` skill](../skills/change-custody/semantic-merge/SKILL-CANONICAL.md) — the

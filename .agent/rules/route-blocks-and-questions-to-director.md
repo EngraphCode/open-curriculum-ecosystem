@@ -5,7 +5,12 @@ description: In team sessions, route permission blocks, mechanical refusals, and
 
 # Route Blocks and Questions to the Director, Never the Owner
 
-In a team session, the sitting Director is the single escalation interface.
+How to read "the Director" here is at the end of
+[`roles.md`](../sub-agents/roles.md) §Coordinator. Where a Lead Coordinator
+runs, what survives the Decision Lenses goes from the Coordinator to the Lead,
+which puts it to the owner (§Routing there).
+
+In a team session, the sitting Director is its lane's one escalation interface.
 Seats route permission blocks, mechanical refusals, and unresolved questions
 to the Director; the Director resolves them through the Decision Lenses; the
 owner sees only what survives that matrix. The owner does not intervene in
@@ -88,7 +93,8 @@ Lenses do not resolve locally, or the impulse to ask the owner anything.
    premature — never reaches the owner and is answered back to the
    implementer with the reasoning; what survives arrives well-formed, with
    warrants, as a visible card. Action-moment cards (merge dispositions,
-   gate expiries) are not information requests and still surface directly.
+   gate expiries) are not information requests, and go up without that filter,
+   by the same way.
 A permission prompt is a block of this class (owner word 2026-09-06, verbatim: "refer
 permissions requests to the Director"): the seat sends the exact invocation to the Director
 by directed event; the refused invocation waits for the routing while the seat continues the
@@ -138,7 +144,7 @@ intervention trains the next seat to stage one.
 - [`owner-attention-at-action-moments.md`](owner-attention-at-action-moments.md)
   — owner attention is spent at sanction moments, not session mechanics.
 - [`.agent/sub-agents/roles.md`](../sub-agents/roles.md) — the roles,
-  the single owner-interface and its §Routing, whose upward clause this
+  the Coordinator, the Lead and §Routing, whose upward clause this
   rule encodes.
 
 ## A Routing Contract to a Quiet Director Gets One Ping After One Cadence
