@@ -156,13 +156,13 @@ describe('runMergeBotCli mint-token --scope', () => {
     });
   });
 
-  it('lists every scope with each permission at its level in the usage text', async () => {
-    // USAGE is the discovery surface for a newly-required flag, and its list
+  it('answers mint-token --help with every scope, each permission at its level', async () => {
+    // The usage text is the discovery surface for a newly-required flag, and its list
     // is derived — this proves the derivation renders, not that a literal
     // matches. The level is on the scope's own line: two scopes share
     // `contents` at read and at write, so a name alone would not say which
     // one writes.
-    const run = runWith({ args: ['--help'] });
+    const run = runWith({ args: ['mint-token', '--help'] });
 
     expect(await run.exit).toBe(0);
     const lines = run.out().split('\n');
@@ -172,6 +172,22 @@ describe('runMergeBotCli mint-token --scope', () => {
         expect(line).toContain(`${permission}: ${level}`);
       }
     }
+  });
+
+  it.each([
+    ['-h alone', ['mint-token', '-h']],
+    ['--help after a scope', ['mint-token', '--scope', 'pull-request-work', '--help']],
+  ])('answers %s with the usage, and mints nothing', async (_name, args) => {
+    const run = runWith({
+      args,
+      fetchImpl: () => {
+        throw new Error('GitHub must not be reached for help');
+      },
+    });
+
+    expect(await run.exit).toBe(0);
+    expect(run.out()).toContain('--scope');
+    expect(run.errText()).toBe('');
   });
 
   it('refuses a bare mint-token for the SCOPE, before it ever consults identity', async () => {
@@ -408,11 +424,7 @@ describe('runMergeBotCli mint-token', () => {
     expect(run.errText()).toContain('owner/name');
   });
 
-  it('rejects unknown actions and flags with usage', async () => {
-    const bad = runWith({ args: ['do-magic'] });
-    expect(await bad.exit).toBe(2);
-    expect(bad.errText()).toContain('unknown action');
-
+  it('rejects an unknown flag as a usage error', async () => {
     const badFlag = runWith({
       args: [
         'mint-token',
@@ -430,5 +442,45 @@ describe('runMergeBotCli mint-token', () => {
     });
     expect(await badFlag.exit).toBe(2);
     expect(badFlag.errText()).toContain('unknown flag');
+  });
+});
+
+describe('runMergeBotCli, finding an action', () => {
+  it.each(['push', 'pull-request', 'merge', 'retire', 'mint-token'])(
+    'lists %s once in the general help, and it answers its own help',
+    async (action) => {
+      const general = runWith({ args: ['--help'] });
+      expect(await general.exit).toBe(0);
+      const listed = general
+        .out()
+        .split('\n')
+        .filter((line) => line.trim().split(' ')[0] === action);
+      expect(listed).toHaveLength(1);
+
+      const own = runWith({ args: [action, '--help'] });
+      expect(await own.exit).toBe(0);
+      expect(own.out()).toContain(`merge-bot ${action}`);
+    },
+  );
+
+  it('answers an unknown action with the list and then its error, last, on stderr', async () => {
+    const help = runWith({ args: ['--help'] });
+    await help.exit;
+    const run = runWith({ args: ['do-magic'] });
+
+    expect(await run.exit).toBe(2);
+    expect(run.out()).toBe('');
+    expect(run.errText()).toContain(help.out());
+    expect(run.errText().trimEnd().split('\n').at(-1)).toContain('do-magic');
+  });
+
+  it('answers no action at all with the list on stderr, as a wrong call', async () => {
+    const help = runWith({ args: ['--help'] });
+    await help.exit;
+    const run = runWith({ args: [] });
+
+    expect(await run.exit).toBe(2);
+    expect(run.out()).toBe('');
+    expect(run.errText()).toBe(help.out());
   });
 });

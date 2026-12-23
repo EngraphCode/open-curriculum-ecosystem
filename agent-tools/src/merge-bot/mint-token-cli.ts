@@ -18,7 +18,7 @@ import { permissionLevelsFor, TOKEN_SCOPE_NAMES } from './token-scopes.js';
  * ```
  */
 
-export const MINT_TOKEN_USAGE = `merge-bot mint-token --scope <${TOKEN_SCOPE_NAMES.join('|')}> [--app-id <id>] [--private-key-path <pem-path>] [--repo <owner/name>] [--json]
+const MINT_TOKEN_USAGE = `merge-bot mint-token --scope <${TOKEN_SCOPE_NAMES.join('|')}> [--app-id <id>] [--private-key-path <pem-path>] [--repo <owner/name>] [--json]
   Prints a short-lived GitHub App installation token (stdout carries ONLY the
   token unless --json, which bundles the token into the printed object). The
   clone's .github/merge-bot.json is the single authority for the bot identity:
@@ -54,11 +54,19 @@ function writeSuccess(outcome: MintedToken, json: boolean, input: MintTokenActio
   input.stderr.write(`token expires ${outcome.expiresAt}\n`);
 }
 
-/** Resolve the identity and the scope from argv, mint, print. Exit map: 0 printed, 1 the mint failed, 2 usage. */
+/**
+ * Resolve the identity and the scope from argv, mint, print. A call that asks
+ * for help, in any place, prints the usage and mints nothing. Exit map: 0
+ * printed, 1 the mint failed, 2 usage.
+ */
 export async function runMintTokenAction(
   rest: readonly string[],
   input: MintTokenActionInput,
 ): Promise<number> {
+  if (rest.includes('--help') || rest.includes('-h')) {
+    input.stdout.write(MINT_TOKEN_USAGE);
+    return 0;
+  }
   const config = resolveMintTokenConfig(rest, input.identityInput);
   if (!config.ok) {
     input.stderr.write(`merge-bot mint-token: ${config.error.message}\n`);
