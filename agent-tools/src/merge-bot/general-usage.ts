@@ -35,7 +35,7 @@ const ACTION_LINES = {
   },
   'mint-token': {
     form: 'mint-token --scope <name>',
-    does: 'print a short-lived token, for a write nothing here makes',
+    does: 'print a short-lived token, for a GitHub call no action here makes',
   },
 } as const satisfies Readonly<Record<string, UsageLine>>;
 
