@@ -221,7 +221,7 @@ Triggers include:
 - repeated surprises suggesting a rule, pattern, ADR, or PDR;
 - documentation drift or stale cross-references that need graduation.
 
-Deep consolidation owns graduation, pattern extraction, field notes
+Deep consolidation owns graduation, field notes
 rotation, fitness management, and practice exchange.
 
 ## Continuity Contract
@@ -297,9 +297,9 @@ The pipeline is:
 `capture -> distil -> graduate -> enforce`
 
 - **Capture** surprises and corrections in the field notes as they happen.
-- **Distil** recurring or high-signal observations into `distilled.md`
-  or a pattern candidate.
-- **Graduate** stable understanding into an ADR, PDR, governance doc,
+- **Distil** recurring or high-signal observations into `distilled.md`.
+- **Graduate** stable understanding into the skill, role template, check or
+  code that is open when it matters, or an ADR, PDR, governance doc,
   README, TSDoc, or rule.
 - **Enforce** recurring failure modes through a command boundary,
   pattern, rule, quality gate, or amended decision record.
