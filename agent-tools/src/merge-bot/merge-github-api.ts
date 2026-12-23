@@ -106,6 +106,18 @@ async function sendMergePut(
 }
 
 /**
+ * The way past the one 403 that names its cause: GitHub will not let the merge
+ * token write a workflow file. The words are GitHub's own, so no other 403
+ * matches. Why the token stays narrow is on `pull-request-merge` in
+ * `token-scopes.ts`.
+ */
+function workflowFileCure(status: number, detail: string): string {
+  return status === 403 && detail.includes('without `workflows` permission')
+    ? ". What has worked: merge the base branch into the pull request's branch, let the checks run, have a review name the new head, then merge again. Do not widen the token, and do not merge under a person's name"
+    : '';
+}
+
+/**
  * Translate a READABLE non-200 answer to the PUT: only 4xx is the endpoint's
  * own deterministic refusal (405 method disallowed, 409 moved tip) — the
  * merge did not happen, and saying so plainly is safe. A readable 5xx proves
@@ -118,7 +130,7 @@ function readableFailure(input: MergeCallInput, status: number, bodyValue: unkno
     return mergeStateUnknown(input, `it answered ${status} (${detail})`);
   }
   return new Error(
-    `merge endpoint answered ${status} for verdicted tip ${input.headRefOid}: ${detail}`,
+    `merge endpoint answered ${status} for verdicted tip ${input.headRefOid}: ${detail}${workflowFileCure(status, detail)}`,
   );
 }
 

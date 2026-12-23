@@ -163,6 +163,31 @@ describe('runMergeExecution', () => {
     }
   });
 
+  it('says how to get past a merge GitHub refuses because it would write a workflow file', async () => {
+    const githubsWords =
+      'refusing to allow a GitHub App to create or update workflow `.github/workflows/ci.yml` without `workflows` permission';
+    const { fetchImpl } = makeFetchPort({ mergeStatus: 403, mergeBody: { message: githubsWords } });
+
+    const outcome = await runMergeExecution(makeInput(makeReading(), fetchImpl));
+
+    assert(!outcome.ok, 'the refused merge is reported as a failure');
+    expect(outcome.error.message).toContain(githubsWords);
+    expect(outcome.error.message).toMatch(/merge the base branch into/iu);
+  });
+
+  it('does not offer the workflow-file cure for a 403 with another cause', async () => {
+    const { fetchImpl } = makeFetchPort({
+      mergeStatus: 403,
+      mergeBody: { message: 'Resource not accessible by integration' },
+    });
+
+    const outcome = await runMergeExecution(makeInput(makeReading(), fetchImpl));
+
+    assert(!outcome.ok, 'the refused merge is reported as a failure');
+    expect(outcome.error.message).toContain('Resource not accessible by integration');
+    expect(outcome.error.message).not.toMatch(/merge the base branch into/iu);
+  });
+
   it('fails fast on an empty minted token before reading anything', async () => {
     const { fetchImpl, calls } = makeFetchPort({});
     let readingRead = false;
