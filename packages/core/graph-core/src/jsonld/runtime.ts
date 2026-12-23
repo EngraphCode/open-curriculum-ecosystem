@@ -49,8 +49,11 @@ export const jsonLdRuntime: JsonLdRuntime = {
 // translated to a typed Result at our boundary (processor.ts `runProcessor`'s
 // try/catch -> err(processorFailure)). Expressed as `Promise.reject` rather
 // than a `throw` statement so the refusal is not an invisible throw.
-const noRemoteDocumentLoader: JsonLdDocumentLoader = (url: string): Promise<never> =>
-  Promise.reject(new Error(`Remote JSON-LD document loading is disabled for graph-core: ${url}`));
+//
+// Every call to jsonld in the graph packages passes this one loader, because
+// jsonld's default loader fetches any remote `@context` it meets.
+export const noRemoteDocumentLoader: JsonLdDocumentLoader = (url: string): Promise<never> =>
+  Promise.reject(new Error(`Refused to load ${url}: a program that reads files never fetches.`));
 
 export const noRemoteExpandOptions = {
   documentLoader: noRemoteDocumentLoader,

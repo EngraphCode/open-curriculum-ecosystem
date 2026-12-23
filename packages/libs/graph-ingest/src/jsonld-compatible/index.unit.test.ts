@@ -29,6 +29,7 @@ const SCHEMA_PERSON = 'https://schema.org/Person';
 const SCHEMA_NAME = 'https://schema.org/name';
 const SCHEMA_JOB_TITLE = 'https://schema.org/jobTitle';
 const EX_ADA = 'https://example.test/people/ada';
+const REMOTE_CONTEXT = 'https://context.invalid/person.jsonld';
 
 describe('parseJsonLdCompatible', () => {
   it('parses a minimal typed Person document into the three expected quads', async () => {
@@ -75,6 +76,26 @@ describe('parseJsonLdCompatible', () => {
     }
     expect(result.value.dataset.size).toBe(0);
     expect(result.value.sourceMap.size).toBe(0);
+  });
+
+  it.each<[string, JsonLdDocument]>([
+    ['at the top', { '@context': REMOTE_CONTEXT, '@id': EX_ADA }],
+    [
+      'nested in the data',
+      { '@id': EX_ADA, 'https://schema.org/knows': { '@context': REMOTE_CONTEXT, '@id': EX_ADA } },
+    ],
+  ])('refuses to load a remote context %s, and names its address', async (_place, document) => {
+    const result = await parseJsonLdCompatible(document);
+
+    expect(result.ok).toBe(false);
+    if (result.ok) {
+      return;
+    }
+    expect(result.error.kind).toBe('jsonld-to-rdf-failed');
+    if (result.error.kind !== 'jsonld-to-rdf-failed') {
+      return;
+    }
+    expect(result.error.message).toContain(`Refused to load ${REMOTE_CONTEXT}`);
   });
 
   it('populates sourceMap with a json-pointer entry for every emitted quad of the root @id', async () => {

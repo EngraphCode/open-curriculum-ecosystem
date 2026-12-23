@@ -24,3 +24,4 @@ export {
   type JsonLdProcessorResult,
   type JsonLdValue,
 } from './processor.js';
+export { noRemoteDocumentLoader } from './runtime.js';

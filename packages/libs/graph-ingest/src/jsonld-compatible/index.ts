@@ -49,7 +49,7 @@
  * @packageDocumentation
  */
 
-import type { JsonLdDocument } from '@oaknational/graph-core/jsonld';
+import { noRemoteDocumentLoader, type JsonLdDocument } from '@oaknational/graph-core/jsonld';
 import { createDataset, type DatasetCore } from '@oaknational/graph-core/dataset';
 import { err, ok, type Result } from '@oaknational/result';
 // The default import is the one plain `node` can link: jsonld is CommonJS.
@@ -92,11 +92,34 @@ export interface JsonLdParseOutput {
 const ROOT_POINTER: JsonPointer = { raw: '' };
 const ROOT_LOCATION: SourceLocation = { kind: 'json-pointer', pointer: ROOT_POINTER };
 
+/**
+ * jsonld reports any loader failure with one generic message, and keeps the
+ * loader's own reason in `details.cause`: the message returned carries both.
+ */
+function jsonldFailureMessage(error: unknown): string {
+  if (!(error instanceof Error)) {
+    return String(error);
+  }
+  if (
+    'details' in error &&
+    typeof error.details === 'object' &&
+    error.details !== null &&
+    'cause' in error.details &&
+    error.details.cause instanceof Error
+  ) {
+    return `${error.message} Cause: ${error.details.cause.message}`;
+  }
+  return error.message;
+}
+
 async function jsonldDocumentToNquads(
   document: JsonLdDocument,
 ): Promise<Result<string, JsonLdParseError>> {
   try {
-    const rdf = await jsonld.toRDF(document, { format: 'application/n-quads' });
+    const rdf = await jsonld.toRDF(document, {
+      format: 'application/n-quads',
+      documentLoader: noRemoteDocumentLoader,
+    });
     if (typeof rdf !== 'string') {
       return err({
         kind: 'jsonld-to-rdf-failed',
@@ -105,8 +128,7 @@ async function jsonldDocumentToNquads(
     }
     return ok(rdf);
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return err({ kind: 'jsonld-to-rdf-failed', message });
+    return err({ kind: 'jsonld-to-rdf-failed', message: jsonldFailureMessage(error) });
   }
 }
 
