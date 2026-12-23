@@ -35,7 +35,7 @@ delegate runs the pull.
 # Practice index names it: a no-op that says so unless the root is a repository
 # with a remote. A refused pull (a conflict, no network) is surfaced and the
 # grounding continues; the check below then reports the sync state.
-pnpm profile:sync pull || echo "profile not pulled: read the line above — a conflict is the operator's to resolve by union (PDR-141 decision 15); the check still runs"
+pnpm profile:sync pull || echo "profile not pulled: read the lines above — a conflict is the operator's to resolve by union (PDR-141 decision 15); the check still runs"
 # The check prints the documents it validated from the same reads it checked
 # (--emit), so nothing reopens a path after the check: a file replaced by a
 # link between a check and a read would otherwise enter the session unread.
