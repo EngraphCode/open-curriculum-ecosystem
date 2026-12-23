@@ -22,6 +22,10 @@ and a fair amount of cost running the gates separately as well, never, ever
 do that"). This skill is for reading a refusal and curing it: fix any and all
 issues that arise, regardless of location or cause, then commit or push again.
 
+One cure is not yours to make: in a shared checkout, a file that another agent
+is changing now. Leave it, tell that agent, and push your own commits from a
+clean worktree ([`worktree-hygiene`](../../../rules/worktree-hygiene.md) §8).
+
 After each fix the hook **re-runs the quality gate sequence from the
 beginning**. This prevents regressions to earlier gates from later fixes.
 
@@ -82,12 +86,15 @@ pnpm check:profile --dry-run    # the gate profile a push would run, without run
 Use mutating repair commands such as `pnpm fix` (the mutating aggregate),
 `pnpm lint:fix`, `pnpm markdownlint:root` or `pnpm format:root` only to fix a
 failing proof, then re-run the proof sequence from the beginning (`pnpm
-fix:docs` repairs and re-proves the docs subset). Do not treat mutating
+fix:docs` repairs and re-proves the docs subset). In a shared checkout, run one
+only while no live peer's file it covers is uncommitted; otherwise fix the
+settled files by name, with the commands in
+[`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md). Do not treat mutating
 repair commands as final evidence that the tree is clean.
 
 ## Rules
 
-1. **All issues are blocking** - There is no such thing as "someone else's problem"
+1. **All issues are blocking** - There is no such thing as "someone else's problem"; a peer's live file is cured by the peer, once you have told them
 2. **Fix, don't disable** - Never use `eslint-disable`, `@ts-ignore`, or similar escapes
 3. **Restart on fix** - After fixing any issue, restart from the beginning
 4. **No skipping** - Every gate must pass before proceeding to the next

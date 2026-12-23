@@ -56,10 +56,9 @@ boundary, after every review round is spent (measured first-hand
 endpoint answers 403 ("use the asynchronous merge endpoint") even at a
 settle-ready verdict, base edits answer 422, and the vendor's only
 stack-merge instrument is a CLI cascade under ambient credentials — which
-the bot-identity rule forbids. If PRs are stacked for review ergonomics,
-plan the merge boundary from the start as stack dissolution plus sequential
-bottom-up merges on the standard bot path; never discover the 403 at
-settle.
+the bot-identity rule forbids. So never base a PR on another's branch
+(`worktree-hygiene` §1); dissolve a stack you inherit, then merge
+bottom-up, one at a time, on the standard bot path.
 
 ## What a PR is (the intent under every phase below)
 

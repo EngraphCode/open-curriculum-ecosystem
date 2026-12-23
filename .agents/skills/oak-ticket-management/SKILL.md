@@ -12,7 +12,23 @@ description: "Author and curate the ticket graph: one story per ticket, explicit
 
 ## Applicability
 
-Author and curate the ticket graph deliberately — scoping, relationships, milestone homes, and the standing curation sweep. Use when minting any ticket, deferring or sequencing work, wiring blockedBy chains, placing milestone homes, or when the graph has grown dense enough that only its authors can navigate it. The graph is authored, not endured.
+Author and curate the ticket graph deliberately — scoping, relationships, milestone homes, and the standing curation sweep. Use when minting any ticket, deferring or sequencing work, wiring blockedBy chains, placing milestone homes, or when the graph has grown dense enough that only its authors can navigate it. The graph is authored, not endured. In a checkout of the Engraph fork, only the next section applies.
+
+## No tickets on the Engraph fork
+
+The Engraph fork (`origin` under `EngraphCode`) never uses Linear: no ticket is minted, moved or
+pointed at there, by the owner's ruling in
+[`linear-mcp-team-and-project-hygiene`](../../../.agent/rules/linear-mcp-team-and-project-hygiene.md).
+What a skill sends to a ticket goes here instead:
+
+| What the ticket would hold | Where it goes on the fork |
+| --- | --- |
+| A review finding that its pull request does not cure | A dated row in the `## Review dispositions` section of the plan node that owns the work, or in the thread record where no node owns it. The reply on the thread names that row |
+| Work to be done later, such as a class D major version | The plan node that owns it, or a new sketch node where none does; its order is a `depends_on` edge |
+| Dates, milestones, versions, delivery state, public deployment addresses, the record of a ratification | The lane's thread record |
+| Anything internal | No file of this public repository. Give it to the coordinator, or to the owner where there is none |
+
+## The owner's ruling on the graph
 
 Owner ruling (2026-07-27, verbatim): *"we need better scoping and better relationships between
 tickets, that is a thing we do, not a thing that happens to us."* The ticket graph is an authored

@@ -33,7 +33,7 @@ An item marked "once" rests on one source: weigh it as an observation.
 - Copy a finished plan into the repository, then commit and push it: a plan left in the harness or the chat is invisible to the session that will implement it. Include the mechanism, exact files, tests, gate steps, command sequence, proofs and what is out of scope. List the assumptions it rests on, each with a check the implementer can run, and order the work so that a part needing no decision from the owner can go first.
 - List the findings that live outside the commits, such as sequencing notes across plans, promotion triggers and small risks. A committed plan looks complete without them, so nobody would know to ask. (once, 2026-06)
 - When the direction itself is under review, hand over the framing as well as the state. For each assumption and framing choice say who made it, what it rests on, and which question or fact would overturn it. Keep the operational resume beside it.
-- Split content by audience. A public plan holds mechanism only; dates, versions, deployment addresses and the ratification record go on the linked ticket; branch, worktree and uncommitted state go on the thread record. (once, 2026-09)
+- Split content by audience. A public plan holds mechanism only; dates, versions, deployment addresses and the ratification record go on the linked ticket (on the Engraph fork, where [`ticket-management`](../../planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork) says); branch, worktree and uncommitted state go on the thread record. (once, 2026-09)
 
 ## A long run, or research
 

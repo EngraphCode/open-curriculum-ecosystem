@@ -60,7 +60,7 @@ Every pull request this skill produces reads the first file. Read the file for t
 
 | Read | When |
 | --- | --- |
-| [`references/verification-tail.md`](references/verification-tail.md) | Before the pull request opens, once the cure resolves: this is "the verification tail" the core names, required for every pull request. It holds the cure-outcome and floor-binding proof, the audit recount, the lockfile diff, rebuild survivability, the sign-off class the PR body states (a class C cure waits for the owner), and the draft and its labels. Also before adding or raising an override floor (the binding proof needs the resolution read before and after it), when a wave is split into stacked PRs, when stating reachability, and for this skill's related records |
+| [`references/verification-tail.md`](references/verification-tail.md) | Before the pull request opens, once the cure resolves: this is "the verification tail" the core names, required for every pull request. It holds the cure-outcome and floor-binding proof, the audit recount, the lockfile diff, rebuild survivability, the sign-off class the PR body states (a class C cure waits for the owner), and the draft and its labels. Also before adding or raising an override floor (the binding proof needs the resolution read before and after it), when a wave is split into several PRs, when stating reachability, and for this skill's related records |
 | [`references/external-projects.md`](references/external-projects.md) | When the project to update is outside this estate, before running any package-manager command in it |
 
 ## Step 0 — The census (always, before any edit)
