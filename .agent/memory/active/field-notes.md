@@ -2400,3 +2400,42 @@ Its letter is `.agent/experience/2026-12-22-cinder-to-whoever-coordinates-next.m
   session, at the owner's word.
 - `skill:step-back` missed: the first design of a model comparison was drawn before asking what
   decision it would change, and was redrawn after the owner asked for its premise to be questioned.
+
+## 2026-12-23: Brazier turns Scorch (18bec3), coordinating the planning and delivery framework
+
+- **A format was tried by hand on the plan that proposed it, before its checker was built.** One
+  agent took under four minutes and could not fill 39 of 212 required fields. Reviews of the same
+  format had not found this. A second agent, given only the files, had the right order of work and
+  could not say who gains from most of it. Candidate for the plan skill: try a format on its own
+  plan, and have a reader who knows nothing use the result, before building what checks it.
+- **A rule can be complete on paper and never fire.** Seven constraints had checks that read things
+  no plan file had a field for. Ask of every rule: which real file would make it refuse?
+- **A mark's presence was read as its truth, at three levels in one day.** One agent read the names
+  of checks and called 33 constraints checked; 7 were not. The seat passed the count to the owner.
+  The framework's own `agreed` field has the same weakness: a program sees that it is there and not
+  that it is true. A count that sizes work gets a second reader, and a check says which of the two
+  it proves.
+- **Writing the list of terms before the file found what several readings of the plan had not:** two
+  words for one ending, a value refused where the agreed text allows it, and a claim that no later
+  field was needed. Ask for the list and read it whole.
+- **A scope was cut on a relayed reading of the owner's words, and he reversed it.** Act on the
+  words, and mark a reading as a reading.
+- **A review of a pull request is posted at the commit it was made on, before `main` is brought
+  in,** because the merge tool stamps it with the current head. A reviewer's brief asks at the start
+  for a report fit to post, ending in the verdict line that the tool reads. Leaving it out cost one
+  extra round.
+
+### Skill use
+
+- `skill:start-right` held: the ordinary opening, with the briefing from the session before.
+- `skill:step-back` harm: its readers advised a smaller plan, and the seat followed them against the
+  owner's requirement. The advice was sound on cost and silent on what the thing was for.
+- `skill:metacognition` changed: after the owner's correction, every constraint was given a holder
+  instead of a second smaller cut.
+- `skill:reason` changed: the choice of engine was put to a measurement and not to argument.
+- `skill:proportionality` held: reviews stayed at two rounds.
+- `skill:concept-exploration` changed: at the close it joined three separate incidents into one, a
+  mark read as the truth.
+- `skill:checkpoint` changed: the sweep found a page in this repository that is behind its source.
+- `skill:retrospective` missed: no moment asked for it, and the cost of planning before anything ran
+  deserves one when the first checks have run.
