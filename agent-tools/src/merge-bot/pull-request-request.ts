@@ -1,3 +1,5 @@
+import { typeSafeKeys } from '@oaknational/type-helpers';
+
 /**
  * The grammar of `merge-bot pull-request` as data: the closed verb set, the
  * value flags each verb takes, and the typed request each verb parses to.
@@ -21,18 +23,8 @@ export const VALUE_FLAGS = {
 /** A verb of the command, derived from the flag table so there is one source. */
 export type PullRequestVerb = keyof typeof VALUE_FLAGS;
 
-/** The verbs in the order the usage text lists them. */
-export const PULL_REQUEST_VERBS: readonly PullRequestVerb[] = [
-  'open',
-  'comment',
-  'reply',
-  'resolve',
-  'ready',
-  'request-review',
-  'close',
-  'local-review',
-  'dispatch-workflow',
-];
+/** Every verb, read from the flag table, in the order the usage text lists them. */
+export const PULL_REQUEST_VERBS: readonly PullRequestVerb[] = typeSafeKeys(VALUE_FLAGS);
 
 /** The typed request one invocation makes, one shape per verb. */
 export type PullRequestRequest =

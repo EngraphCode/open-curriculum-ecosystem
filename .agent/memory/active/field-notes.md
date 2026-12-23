@@ -724,8 +724,6 @@ skills, not from their text.
 - **`merge-bot retire` exited 1 after the merge of 1205 and I did not capture its message.**
   The remote branch was gone when read. My reading, not observed: the platform deleted it at
   the merge. The claim's closing summary says "branch retired", which is more than I saw.
-- **`merge-bot mint-token --help` is refused as an unknown flag.** The scope form used all
-  session (`--scope pull-request-work`) works.
 - **The owner's decisions of 2026-12-08, in session.** MCP-1026 "in place, unclaimed", to be
   taken up "only when a higher priority security issues requires it, or when we are changing
   a dep for our own work" (also on the ticket). Codex: "we will cover at a later date". The
