@@ -39,9 +39,19 @@ function once<T>(compute: () => T): () => T {
   return () => (kept ??= { value: compute() }).value;
 }
 
+/**
+ * The line; and, where a hash follows a parenthesis, also the line with that hash read as a zsh glob
+ * flag's, and with it read as the start of a note in a substitution. A shell's options decide which.
+ */
+function readingsOfHash(command: string): readonly string[] {
+  const asFlag = command.replaceAll(/\(#(?=[^\s()'"]+\))/gu, '(');
+  const asNote = command.replaceAll(/\$\(#[^\n]*/gu, '$(');
+  return [...new Set([command, asFlag, asNote])];
+}
+
 /** Read a command line for the match modes. */
 export function readCommand(command: string): CommandReading {
-  const segments = once(() => segmentCommand(command));
+  const segments = once(() => readingsOfHash(command).flatMap(segmentCommand));
   return {
     command,
     tokens: tokenizeCommand(command),
