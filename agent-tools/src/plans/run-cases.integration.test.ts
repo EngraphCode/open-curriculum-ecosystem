@@ -10,6 +10,7 @@ import { NOW, ontologyFiles, plansOf, shapesFile } from './test-helpers/samples.
 const ontology = unwrapOrThrow(readOntology(ontologyFiles));
 const EMPTY = { repositories: [], plans: [] };
 const WORK_PLAN = 'alpha/work/work-plan.md';
+const PROOF = `${WORK_PLAN} [hasProof]`;
 
 /** What is said of one case: nothing, when it is accepted. */
 async function mismatchesOf(
@@ -34,7 +35,7 @@ describe('a case that says what its plans do', () => {
     [
       'breaks a rule on a nameless part',
       { proofKind: 'hope' },
-      { 'proof-kind': at('error', WORK_PLAN) },
+      { 'proof-kind': at('error', PROOF) },
     ],
     [
       'breaks a rule on a member of a list',
@@ -49,7 +50,7 @@ describe('a case that says what its plans do', () => {
     [
       'breaks two rules at once',
       { proofKind: 'hope', edgeKind: 'maybe' },
-      { 'edge-kind': at('error', WORK_PLAN), 'proof-kind': at('error', WORK_PLAN) },
+      { 'edge-kind': at('error', WORK_PLAN), 'proof-kind': at('error', PROOF) },
     ],
     [
       'has a value that the loader refuses',
@@ -66,14 +67,19 @@ describe('a case that says what its plans do', () => {
 });
 
 describe('a case that says something else', () => {
-  const found = `proof-kind (error) at ${WORK_PLAN}`;
+  const found = `proof-kind (error) at ${PROOF}`;
 
   it.each([
     ['another rule', { 'edge-kind': at('error', WORK_PLAN) }, `edge-kind (error) at ${WORK_PLAN}`],
     [
       'another severity',
-      { 'proof-kind': at('warning', WORK_PLAN) },
-      `proof-kind (warning) at ${WORK_PLAN}`,
+      { 'proof-kind': at('warning', PROOF) },
+      `proof-kind (warning) at ${PROOF}`,
+    ],
+    [
+      'the file of a nameless part without the field',
+      { 'proof-kind': at('error', WORK_PLAN) },
+      `proof-kind (error) at ${WORK_PLAN}`,
     ],
     [
       'another place',

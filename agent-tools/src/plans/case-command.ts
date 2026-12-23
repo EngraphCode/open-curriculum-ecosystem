@@ -6,9 +6,10 @@
  */
 
 import { parseFlags } from '../core/parse-flags.js';
-import { readOntology } from './build-graph.js';
+import { hasRules, readOntology } from './build-graph.js';
 import {
   couldNotRun,
+  NO_RULE,
   wronglyCalled,
   type CommandInput,
   type CommandResult,
@@ -20,7 +21,7 @@ import { runCases, type CaseResult } from './run-cases.js';
 const NAME = 'validate-planning-ontology';
 const COMMAND = `pnpm --filter @oaknational/agent-tools ${NAME}`;
 
-const USAGE = `Usage: ${COMMAND} [--cases <folder>,...] [--shapes <file>,...]
+const USAGE = `Usage: ${COMMAND} [--cases <case>,...] [--shapes <file>,...]
 
 Runs cases against the rules of the planning ontology. A case is a folder with a case.json and
 the plans of each repository in it, which are laid over ${BASE_FOLDER}.
@@ -28,7 +29,8 @@ A case is refused when a rule fires that it does not name, or one that it names 
 that place and with that severity.
 
 Options (none is required). A path is from the repository's root, or a whole one:
-  --cases <folder>,...  The folder of each case, anywhere.
+  --cases <case>,...    The name of each case, or the path of its folder, anywhere. A path has
+                        a / in it.
                         Default: every folder of ${CASES_FOLDER}
   --shapes <file>,...   The files of the rules: .ttl for shapes, .rq for a rule that is a query.
                         They have to be complete in themselves. "none" runs the loader alone.
@@ -39,7 +41,7 @@ Options (none is required). A path is from the repository's root, or a whole one
 Exit codes: 0 when every case is as it says, 1 when one is not, 2 when the cases could not be run.
 
 Example:
-  ${COMMAND} --cases ${CASES_FOLDER}/proof-kind --shapes ${ONTOLOGY_FOLDER}/shapes/shared.ttl`;
+  ${COMMAND} --cases proof-kind --shapes ${ONTOLOGY_FOLDER}/shapes/shared.ttl`;
 
 function report(results: readonly CaseResult[]): CommandResult {
   const wrong = results.filter(({ mismatches }) => mismatches.length > 0);
@@ -65,10 +67,10 @@ function listOf(value: string | undefined): readonly string[] | undefined {
 
 async function run(
   { cwd, fileSystem }: CommandInput,
-  caseFolders: readonly string[] | undefined,
+  asked: readonly string[] | undefined,
   ruleFiles: readonly string[] | undefined,
 ): Promise<CommandResult> {
-  const cases = await readCases(cwd, fileSystem, caseFolders);
+  const cases = await readCases(cwd, fileSystem, asked);
   if (!cases.ok) {
     return couldNotRun(cases.error);
   }
@@ -80,6 +82,9 @@ async function run(
   const ontology = files.ok ? readOntology(files.value) : files;
   if (!ontology.ok) {
     return couldNotRun(ontology.error);
+  }
+  if (ruleFiles === undefined && !hasRules(ontology.value)) {
+    return NO_RULE;
   }
   const results = await runCases({
     cases: cases.value,

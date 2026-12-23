@@ -25,6 +25,10 @@ const ontology: Readonly<Record<string, string>> = Object.fromEntries(
     ...ontologyFiles.ruleQueries.map(({ path, text }) => ({ path: `queries/rules/${path}`, text })),
   ].map(({ path, text }): [string, string] => [`${ONTOLOGY}/${path}`, text]),
 );
+/** The context and the terms alone, as before the first rule is written. */
+const ontologyWithNoRule = Object.fromEntries(
+  Object.entries(ontology).filter(([file]) => !/\/(?:shapes|queries)\//u.test(file)),
+);
 const plans = {
   '/plans/delivery-plan.md': deliveryPlanText,
   '/plans/work-plan.md': workPlanText(),
@@ -49,7 +53,7 @@ describe('the plans command', () => {
       exitCode: 1,
       output: [
         'Errors (1)',
-        '- alpha/work-plan.md: proof-kind: the kind of a proof is test or reading [proofKind]',
+        '- alpha/work-plan.md (Write the terms) [hasProof]: proof-kind: the kind of a proof is test or reading [proofKind]',
         '',
         'Tripwires (0)',
         'none',
@@ -119,8 +123,8 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
 
     expect(output.slice(0, 3)).toStrictEqual([
       'Errors (2)',
-      '- alpha/work-plan.md (Write the terms): only-conflicts: every edge is a conflict [edgeKind]',
-      '- in no plan: https://example.org/elsewhere: elsewhere: it is a text',
+      '- alpha/work-plan.md (Write the terms) [edgeKind]: only-conflicts: every edge is a conflict',
+      '- in no plan (https://example.org/elsewhere): elsewhere: it is a text',
     ]);
   });
 
@@ -134,6 +138,15 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
       expect.stringMatching(/^- alpha\/a\.md: no-front-matter: /u),
       expect.stringMatching(/^- beta\/b\.md: no-front-matter: /u),
     ]);
+  });
+
+  it('names a file that cannot be read before there is any rule', async () => {
+    const files = { ...ontologyWithNoRule, '/plans/a.md': 'no front matter' };
+
+    const { exitCode, output } = await runPlans(files, '--root', 'alpha=/plans');
+
+    expect(exitCode).toBe(1);
+    expect(output[1]).toMatch(/^- alpha\/a\.md: no-front-matter: /u);
   });
 
   it('ends with 0 where the repository has no plans in the new form yet', async () => {
@@ -153,6 +166,7 @@ ps:elsewhere a sh:NodeShape ; sh:targetNode <https://example.org/elsewhere> ;
   });
 
   it.each([
+    ['no rule', { ...ontologyWithNoRule, ...plans }, ['--root', 'alpha=/plans'], 'no-rule: '],
     ['a root that is not there', ontology, ['--root', 'alpha=/gone'], 'missing-root: '],
     ['two roots with one name', {}, ['--root', 'a=/one', '--root', 'a=/two'], 'bad-root-name: '],
     ['a root with a bad name', ontology, ['--root', 'al pha=/plans'], 'bad-root-name: '],
@@ -200,7 +214,7 @@ describe('the run of the cases', () => {
     [`${folder}/case.json`]: JSON.stringify({
       rows: [],
       now: NOW,
-      breaks: { [rule]: { severity: 'error', places: ['alpha/work-plan.md'] } },
+      breaks: { [rule]: { severity: 'error', places: ['alpha/work-plan.md [hasProof]'] } },
     }),
     [`${folder}/alpha/work-plan.md`]: workPlanText({ proofKind: 'hope' }),
   });
@@ -209,6 +223,14 @@ describe('the run of the cases', () => {
     const { exitCode, errors } = await run({ ...base, ...caseFiles('proof-kind') });
 
     expect({ exitCode, errors }).toStrictEqual({ exitCode: 0, errors: [] });
+  });
+
+  it('runs a case that is given by its name', async () => {
+    const other = { [`${ONTOLOGY}/cases/rules/another/case.json`]: 'not JSON' };
+    const files = { ...base, ...caseFiles('proof-kind'), ...other };
+
+    expect(await run(files, '--cases', 'a-bad-proof')).toMatchObject({ exitCode: 0 });
+    expect(await run(files, '--cases', 'a-bad-proof,another')).toMatchObject({ exitCode: 1 });
   });
 
   it('runs the cases it is given, wherever they are, and no other', async () => {
@@ -230,6 +252,15 @@ describe('the run of the cases', () => {
     expect(await run(files, '--shapes', file)).toMatchObject({ exitCode });
   });
 
+  it('ends with 2 when there is no rule, and none was asked for', async () => {
+    const fileSystem = treeOf({ ...ontologyWithNoRule, ...base, ...caseFiles('proof-kind') });
+
+    const { exitCode, errors } = await runCaseCommand({ argv: [], cwd: '/repo', fileSystem });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^no-rule: /u);
+  });
+
   it('runs no rule when it is asked for none', async () => {
     const { exitCode, errors } = await run(
       { ...base, ...caseFiles('proof-kind') },
@@ -247,8 +278,8 @@ describe('the run of the cases', () => {
     expect(exitCode).toBe(1);
     expect(errors.slice(1)).toStrictEqual([
       '  a-bad-proof',
-      '    - expected and not found: edge-kind (error) at alpha/work-plan.md',
-      '    - found and not expected: proof-kind (error) at alpha/work-plan.md',
+      '    - expected and not found: edge-kind (error) at alpha/work-plan.md [hasProof]',
+      '    - found and not expected: proof-kind (error) at alpha/work-plan.md [hasProof]',
     ]);
   });
 

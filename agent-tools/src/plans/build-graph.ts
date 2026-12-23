@@ -113,6 +113,11 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Ont
     : shapes;
 }
 
+/** Whether there is any rule, without which a check would find nothing wrong. */
+export function hasRules({ shapes, ruleQueries }: PlanningOntology): boolean {
+  return shapes.length > 0 || ruleQueries.length > 0;
+}
+
 /**
  * Make one graph of the plans, the terms of the ontology, and a statement for
  * each repository read, so that one with no plan is in the graph too.

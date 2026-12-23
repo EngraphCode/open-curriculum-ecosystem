@@ -46,6 +46,11 @@ async function readCase(
     : own;
 }
 
+/** A name has no `/`. Anything else is a path, from the repository's root or a whole one. */
+function toFolder(asked: string, cwd: string): string {
+  return asked.includes('/') ? path.resolve(cwd, asked) : path.join(cwd, CASES_FOLDER, asked);
+}
+
 async function findCases(
   cwd: string,
   fileSystem: PlanFileSystem,
@@ -64,18 +69,18 @@ async function findCases(
 /**
  * Read cases, each folder in one being a repository.
  *
- * @param caseFolders - The folder of each case, anywhere, in place of every
- *   case of the repository at `cwd`.
+ * @param asked - The name of each case wanted, or the path of its folder,
+ *   anywhere, in place of every case of the repository at `cwd`.
  */
 export async function readCases(
   cwd: string,
   fileSystem: PlanFileSystem,
-  caseFolders?: readonly string[],
+  asked?: readonly string[],
 ): Promise<Result<readonly CaseFiles[], ReadError>> {
   const folders =
-    caseFolders === undefined
+    asked === undefined
       ? await findCases(cwd, fileSystem)
-      : ok(caseFolders.map((folder) => path.resolve(cwd, folder)));
+      : ok(asked.map((name) => toFolder(name, cwd)));
   if (!folders.ok) {
     return folders;
   }

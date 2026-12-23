@@ -35,17 +35,27 @@ export interface OntologyFiles extends RuleFiles {
 const isShapes = (name: string): boolean => name.endsWith('.ttl');
 const isQuery = (name: string): boolean => name.endsWith('.rq');
 
-/** Read every rule of the repository at `cwd`. */
+/** Read the files of one folder of rules, which is not there before its first rule is written. */
+async function readRuleFolder(
+  fileSystem: PlanFileSystem,
+  folder: string,
+  isWanted: (name: string) => boolean,
+): Promise<Result<readonly TextFile[], ReadError>> {
+  const files = await readTree(fileSystem, folder, isWanted);
+  return !files.ok && files.error.name === 'missing-file' ? ok([]) : files;
+}
+
+/** Read every rule of the repository at `cwd`. There may be none. */
 async function readAllRules(
   cwd: string,
   fileSystem: PlanFileSystem,
 ): Promise<Result<RuleFiles, ReadError>> {
   const folder = path.join(cwd, ONTOLOGY_FOLDER);
-  const shapes = await readTree(fileSystem, path.join(folder, 'shapes'), isShapes);
+  const shapes = await readRuleFolder(fileSystem, path.join(folder, 'shapes'), isShapes);
   if (!shapes.ok) {
     return shapes;
   }
-  const queries = await readTree(fileSystem, path.join(folder, 'queries', 'rules'), isQuery);
+  const queries = await readRuleFolder(fileSystem, path.join(folder, 'queries', 'rules'), isQuery);
   return queries.ok ? ok({ shapes: shapes.value, ruleQueries: queries.value }) : queries;
 }
 

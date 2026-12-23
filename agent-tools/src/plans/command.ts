@@ -12,10 +12,11 @@ import path from 'node:path';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { parseFlags } from '../core/parse-flags.js';
-import { readOntology } from './build-graph.js';
+import { hasRules, readOntology } from './build-graph.js';
 import { checkPlans } from './check-plans.js';
 import {
   couldNotRun,
+  NO_RULE,
   wronglyCalled,
   type CommandInput,
   type CommandResult,
@@ -97,6 +98,9 @@ async function checkRoots(
   const checked = await checkPlans(plans.value, ontology.value, now);
   if (!checked.ok) {
     return couldNotRun(checked.error);
+  }
+  if (checked.value.rulesRan && !hasRules(ontology.value)) {
+    return NO_RULE;
   }
   const hasError = checked.value.faults.some(({ severity }) => severity === 'error');
   return { exitCode: hasError ? 1 : 0, output: printCheck(checked.value), errors: [] };

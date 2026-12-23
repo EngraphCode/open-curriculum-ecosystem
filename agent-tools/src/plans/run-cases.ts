@@ -16,6 +16,7 @@ import { parseJsonTextResult } from '../core/json.js';
 import { parseWithSchema } from '../core/schema-parse.js';
 import type { PlanningOntology } from './build-graph.js';
 import { checkPlans, type PlanFault } from './check-plans.js';
+import { placeName } from './places.js';
 import type { CaseFiles } from './read-cases.js';
 import type { PlanSet } from './read-roots.js';
 
@@ -101,9 +102,12 @@ function layOver(
   });
 }
 
+/** A fault as a case names it. */
 type Breach = Pick<PlanFault, 'rule' | 'severity' | 'place'>;
 
 const nameOf = ({ rule, severity, place }: Breach): string => `${rule} (${severity}) at ${place}`;
+
+const asNamed = (fault: PlanFault): Breach => ({ ...fault, place: placeName(fault) });
 
 function expectedOf(expectation: Expectation): readonly Breach[] {
   return 'passes' in expectation
@@ -141,7 +145,7 @@ async function mismatchesOf(
   }
   const checked = await checkPlans(plans.value, ontology, expectation.value.now);
   return checked.ok
-    ? compare(expectedOf(expectation.value), checked.value.faults)
+    ? compare(expectedOf(expectation.value), checked.value.faults.map(asNamed))
     : [`${checked.error.name}: ${checked.error.message}`];
 }
 

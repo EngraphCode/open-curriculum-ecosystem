@@ -5,10 +5,14 @@
  */
 
 import type { PlanCheck, PlanFault } from './check-plans.js';
+import { placeName } from './places.js';
 
 /** One fault on one line, whatever white space a message or a title holds. */
-function faultLine({ place, title, rule, message, field }: PlanFault): string {
-  const plan = title === undefined ? place : `${place} (${title})`;
+function faultLine({ place, title, heldBy, rule, message, field }: PlanFault): string {
+  const plan = placeName({
+    place: title === undefined ? place : `${place} (${title})`,
+    ...(heldBy !== undefined && { heldBy }),
+  });
   const at = field === undefined ? '' : ` [${field}]`;
   return `- ${plan}: ${rule}: ${message}${at}`.replaceAll(/\s+/gu, ' ');
 }
@@ -28,8 +32,7 @@ function section(title: string, faults: readonly PlanFault[]): readonly string[]
   return [`${title} (${String(faults.length)})`, ...(lines.length === 0 ? ['none'] : lines)];
 }
 
-const NO_RULE_RUN =
-  'No rule was run, because a file could not be read, so it is not known which work is ready. Mend the errors above first.';
+const NO_RULE_RUN = 'No rule was run, and which work is ready is not known.';
 
 /** The errors and the tripwires of a check, each under its heading with its count. */
 export function printCheck({ rulesRan, faults }: PlanCheck): readonly string[] {

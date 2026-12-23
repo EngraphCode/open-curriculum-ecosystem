@@ -7,6 +7,7 @@
 
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
 import { nodeFileSystem, type PlanFileSystem } from './file-system.js';
+import { ONTOLOGY_FOLDER } from './read-ontology.js';
 
 /** What a command is run with. */
 export interface CommandInput {
@@ -33,6 +34,12 @@ export function couldNotRun({
 }): CommandResult {
   return { exitCode: 2, output: [], errors: [`${name}: ${message}`] };
 }
+
+/** A command that found no rule beside the ontology, and so would find nothing wrong. */
+export const NO_RULE = couldNotRun({
+  name: 'no-rule',
+  message: `There is no rule in ${ONTOLOGY_FOLDER}, so nothing was checked.`,
+});
 
 /** A command that was called wrongly, answered with how it is called. */
 export function wronglyCalled(message: string, usage: string): CommandResult {

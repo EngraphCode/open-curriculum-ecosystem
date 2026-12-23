@@ -16,20 +16,25 @@ import type { PlanOrigin } from '@oaknational/graph-ingest/front-matter';
 import type { PlanningGraph } from './build-graph.js';
 import { OWL_CLASS, PLAN, RDF_FIRST, RDF_REST, RDF_TYPE, REPOSITORY_BASE } from './vocabulary.js';
 
-/** What a rule can be broken by. A text has no address of its own. */
+/** What a rule can be broken by. A nameless part and a text have no address. */
 type Subject = NamedNode | BlankNode | Literal;
 
 /** One place, and what helps to find it there. */
 export interface Place {
   /**
    * `<repository>/<path>`; a repository's name alone; `all plans`, for a class;
-   * or `in no plan`, with the value as written.
+   * or `in no plan (<value>)`, with the value as written.
    */
   readonly place: string;
-  /** The title of the plan, where the subject is a value that the plan holds. */
+  /** The title of the plan, where the subject has no address and the plan holds it. */
   readonly title?: string;
-  /** The field that holds the subject, where the subject is such a value. */
-  readonly field?: string;
+  /** The field that holds such a subject, by itself or in a list. */
+  readonly heldBy?: string;
+}
+
+/** A place as a case names it: without the title, which may change while the place does not. */
+export function placeName({ place, heldBy }: Place): string {
+  return heldBy === undefined ? place : `${place} [${heldBy}]`;
 }
 
 const fileOf = ({ repository, path }: PlanOrigin): string => `${repository}/${path}`;
@@ -69,36 +74,34 @@ function holdersOf(subject: Subject, graph: PlanningGraph): readonly Place[] {
     const origin = graph.origins.get(holder.value);
     if (origin !== undefined) {
       const place = fileOf(origin);
-      const field = lastPartOf(predicate.value);
+      const heldBy = lastPartOf(predicate.value);
       const title = titleOf(place, graph);
       found.set(
-        `${place} ${field}`,
-        title === undefined ? { place, field } : { place, field, title },
+        `${place} ${heldBy}`,
+        title === undefined ? { place, heldBy } : { place, heldBy, title },
       );
     }
   }
   return [...found.values()];
 }
 
-function isClass(subject: Subject, { quads }: PlanningGraph): boolean {
+function isClass(address: string, { quads }: PlanningGraph): boolean {
   return quads.some(
-    (statement) =>
-      equals(statement.subject, subject) &&
-      statement.predicate.value === RDF_TYPE &&
-      statement.object.value === OWL_CLASS,
+    ({ subject, predicate, object }) =>
+      subject.value === address && predicate.value === RDF_TYPE && object.value === OWL_CLASS,
   );
 }
 
-/** The place of an address that stands for itself: a plan or a part of one, a repository, a class. */
-function ownPlaceOf(subject: NamedNode | BlankNode, graph: PlanningGraph): string | undefined {
-  const origin = graph.origins.get(subject.value);
+/** The place of an address: the file of a plan or of a part of one, a repository, a class. */
+function placeOfAddress({ value }: NamedNode, graph: PlanningGraph): string | undefined {
+  const origin = graph.origins.get(value);
   if (origin !== undefined) {
     return fileOf(origin);
   }
-  if (subject.value.startsWith(REPOSITORY_BASE)) {
-    return subject.value.slice(REPOSITORY_BASE.length);
+  if (value.startsWith(REPOSITORY_BASE)) {
+    return value.slice(REPOSITORY_BASE.length);
   }
-  return isClass(subject, graph) ? 'all plans' : undefined;
+  return isClass(value, graph) ? 'all plans' : undefined;
 }
 
 /**
@@ -108,14 +111,14 @@ function ownPlaceOf(subject: NamedNode | BlankNode, graph: PlanningGraph): strin
  * The label of a nameless part is never given, since it differs between runs.
  */
 export function placesOf(subject: Subject, graph: PlanningGraph): readonly Place[] {
-  const own = subject.termType === 'Literal' ? undefined : ownPlaceOf(subject, graph);
-  if (own !== undefined) {
-    return [{ place: own }];
+  const place = subject.termType === 'NamedNode' ? placeOfAddress(subject, graph) : undefined;
+  if (place !== undefined) {
+    return [{ place }];
   }
   const holders = holdersOf(subject, graph);
   if (holders.length > 0) {
     return holders;
   }
   const value = subject.termType === 'BlankNode' ? 'a part with no name' : subject.value;
-  return [{ place: `in no plan: ${value}` }];
+  return [{ place: `in no plan (${value})` }];
 }

@@ -35,7 +35,7 @@ const PLANS = join(DIST, 'bin', 'plans.js');
 const CASES = join(DIST, 'validators', 'planning-ontology', 'validate-planning-ontology.js');
 const ONTOLOGY = join('.agent', 'ontologies', 'planning');
 const WORK_PLAN = 'alpha/work-plan.md';
-const FAULT = `- ${WORK_PLAN}: proof-kind: the kind of a proof is test or reading [proofKind]`;
+const FAULT = `- ${WORK_PLAN} (Write the terms) [hasProof]: proof-kind: the kind of a proof is test or reading [proofKind]`;
 
 const root = mkdtempSync(join(tmpdir(), 'plans-cli-smoke-'));
 
@@ -46,7 +46,7 @@ function put(file: string, text: string): void {
 }
 
 function putCase(rule: string): void {
-  const breaks = { [rule]: { severity: 'error', places: [WORK_PLAN] } };
+  const breaks = { [rule]: { severity: 'error', places: [`${WORK_PLAN} [hasProof]`] } };
   put('a-case/case.json', JSON.stringify({ rows: [], now: NOW, breaks }));
 }
 
@@ -94,9 +94,9 @@ function findFaults(): readonly string[] {
     : ['the built plans command does not start with its shebang'];
   lay();
   putCase('proof-kind');
-  const accepted = run(CASES, '--cases', 'a-case');
+  const accepted = run(CASES, '--cases', './a-case');
   putCase('edge-kind');
-  const refused = run(CASES, '--cases', 'a-case');
+  const refused = run(CASES, '--cases', './a-case');
   return [
     ...shebang,
     ...judge('a right case', accepted, 0, 'OK (1 case(s) as expected)'),
@@ -104,7 +104,7 @@ function findFaults(): readonly string[] {
       'a wrong case',
       refused,
       1,
-      `found and not expected: proof-kind (error) at ${WORK_PLAN}`,
+      `found and not expected: proof-kind (error) at ${WORK_PLAN} [hasProof]`,
     ),
     ...judge('every case, of which there is none', run(CASES), 2, 'missing-file: '),
     ...judge('the plans command', run(PLANS, '--root', 'alpha=plans'), 1, `Errors (1)\n${FAULT}\n`),

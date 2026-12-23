@@ -8,6 +8,7 @@ import { PLAN, RDF_FIRST, RDF_REST } from './vocabulary.js';
 
 const one = namedNode('https://example.org/oce/planning/one');
 const two = namedNode('https://example.org/oce/planning/two');
+const criterion = namedNode(`${one.value}#c1`);
 const part = blankNode('part');
 const cell = blankNode('cell');
 const lastCell = blankNode('last-cell');
@@ -17,7 +18,8 @@ const graph = {
   quads: [
     quad(one, term('title'), literal('One')),
     quad(two, term('title'), literal('Two')),
-    quad(one, term('hasProof'), part),
+    quad(one, term('hasCriterion'), criterion),
+    quad(criterion, term('hasProof'), part),
     quad(part, term('shows'), literal('it loads')),
     quad(one, term('estimate'), literal('a day')),
     quad(two, term('estimate'), literal('a day')),
@@ -27,6 +29,7 @@ const graph = {
   ],
   origins: new Map([
     [one.value, { repository: 'alpha', path: 'one.md' }],
+    [criterion.value, { repository: 'alpha', path: 'one.md' }],
     [part.value, { repository: 'alpha', path: 'one.md' }],
     [two.value, { repository: 'beta', path: 'two.md' }],
     [cell.value, { repository: 'beta', path: 'two.md' }],
@@ -39,27 +42,32 @@ describe('placesOf', () => {
     [
       'a text in a nameless part',
       literal('it loads'),
-      [{ place: 'alpha/one.md', title: 'One', field: 'shows' }],
+      [{ place: 'alpha/one.md', title: 'One', heldBy: 'shows' }],
     ],
     [
       'a text in a list, by the field that has the list',
       literal('the last stage'),
-      [{ place: 'beta/two.md', title: 'Two', field: 'hasStage' }],
+      [{ place: 'beta/two.md', title: 'Two', heldBy: 'hasStage' }],
     ],
     [
       'a text that two plans hold, in both',
       literal('a day'),
       [
-        { place: 'alpha/one.md', title: 'One', field: 'estimate' },
-        { place: 'beta/two.md', title: 'Two', field: 'estimate' },
+        { place: 'alpha/one.md', title: 'One', heldBy: 'estimate' },
+        { place: 'beta/two.md', title: 'Two', heldBy: 'estimate' },
       ],
     ],
-    ['a text that no plan holds', literal('gone'), [{ place: 'in no plan: gone' }]],
-    ['a nameless part, by its file alone', part, [{ place: 'alpha/one.md' }]],
+    ['a text that no plan holds', literal('gone'), [{ place: 'in no plan (gone)' }]],
+    [
+      'a nameless part, by the field that holds it',
+      part,
+      [{ place: 'alpha/one.md', title: 'One', heldBy: 'hasProof' }],
+    ],
+    ['a part with an address, by its file alone', criterion, [{ place: 'alpha/one.md' }]],
     [
       'a nameless part of no plan, with no label',
       blankNode('b7'),
-      [{ place: 'in no plan: a part with no name' }],
+      [{ place: 'in no plan (a part with no name)' }],
     ],
   ])('finds %s', (_, subject, places) => {
     expect(placesOf(subject, graph)).toStrictEqual(places);

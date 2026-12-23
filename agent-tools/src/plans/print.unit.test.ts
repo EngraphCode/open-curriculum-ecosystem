@@ -41,19 +41,21 @@ describe('printCheck', () => {
     ]);
   });
 
-  it('names the plan that holds a value, by its file and its title', () => {
-    const faults = [{ ...fault, title: 'Write the terms' }];
+  it('names the plan that holds a value, by its file, its title and the field that holds it', () => {
+    const faults = [{ ...fault, title: 'Write the terms', heldBy: 'hasProof' }];
 
     expect(printCheck({ rulesRan: true, faults })).toContain(
-      '- beta/a.md (Write the terms): proof-kind: the kind is on the list [proofKind]',
+      '- beta/a.md (Write the terms) [hasProof]: proof-kind: the kind is on the list [proofKind]',
     );
   });
 
   it('says that no rule was run, and not that no tripwire was found', () => {
-    const printed = printCheck({ rulesRan: false, faults: [fault] });
-
-    expect(printed.join('\n')).toMatch(/No rule was run.*not known which work is ready/u);
-    expect(printed.join('\n')).not.toMatch(/Tripwires|none/u);
+    expect(printCheck({ rulesRan: false, faults: [fault] })).toStrictEqual([
+      'Errors (1)',
+      '- beta/a.md: proof-kind: the kind is on the list [proofKind]',
+      '',
+      'No rule was run, and which work is ready is not known.',
+    ]);
   });
 
   it('keeps a fault on one line, whatever its message holds', () => {

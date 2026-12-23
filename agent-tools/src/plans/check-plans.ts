@@ -21,6 +21,8 @@ export interface PlanFault extends Place {
   readonly rule: string;
   readonly severity: 'error' | 'warning';
   readonly message: string;
+  /** The field that the rule or the loader names, where it names one. */
+  readonly field?: string;
 }
 
 /** What a check of plans gives. */
