@@ -103,34 +103,44 @@ worktree and on the branch to push:
 ```bash
 bash -c '
 set -euo pipefail
+stop() { echo "STOP: $1. Push through the hooks."; exit 1; }
+other_files() { sed -E "/^:(000000|100644|100755) (000000|100644|100755) .*[.]md\$/d"; }
+
 branch="$(git branch --show-current)"
 git fetch origin
 head="$(git rev-parse HEAD)"
 tip="$(git ls-remote origin "refs/heads/${branch:?}")"
 base="${tip%%[[:space:]]*}"
 [ -n "$base" ] || base="$(git rev-parse --verify origin/HEAD)"
+[ -n "$(git rev-list "$head" --not "$base" origin/HEAD)" ] || stop "no commit to push"
 
-files="$(mktemp)"
-git log -m --no-renames --name-only --format= "$head" --not "$base" origin/HEAD > "$files"
-[ -s "$files" ] || { echo "STOP: no file to push."; exit 1; }
-others="$(sed "/[.]md\$/d" "$files")"
-[ -z "$others" ] || { echo "$others"; echo "STOP: not Markdown. Push through the hooks."; exit 1; }
-modes="$(git log -m --no-renames --raw --format= "$head" --not "$base" origin/HEAD | sed -E "/^:[0-7]+ (100644|100755|000000) /d")"
-[ -z "$modes" ] || { echo "$modes"; echo "STOP: a symlink or a submodule. Push through the hooks."; exit 1; }
+found="$(git log --no-merges --no-renames --raw --format= "$head" --not "$base" origin/HEAD | other_files)"
+[ -z "$found" ] || stop "a commit changes more than Markdown: $found"
+
+merges="$(git rev-list --merges "$head" --not "$base" origin/HEAD)"
+found="$(git diff --no-renames --raw "origin/HEAD...$head" | other_files)"
+[ -z "$merges" ] || [ -z "$found" ] || stop "a merge is sent and the branch changes more than Markdown: $found"
+for merge in $merges; do
+  [ "$(git rev-parse "$merge^@" | wc -l)" -eq 2 ] || stop "$merge has more than two parents"
+  git merge-base --is-ancestor "$merge^2" origin/HEAD || stop "$merge merges another branch"
+  made="$(git merge-tree --write-tree "$merge^1" "$merge^2")" || stop "$merge had a conflict"
+  [ "$made" = "$(git rev-parse "$merge^{tree}")" ] || stop "$merge holds an edit of its own"
+done
 
 refs="$(mktemp)"
 echo "refs/heads/$branch $head refs/heads/$branch ${base:?}" > "$refs"
 pnpm agent-tools:secret-scan --remote origin --refs-file "$refs"
 pnpm --silent agent-tools:review-cost gate --refs-file "$refs"
 
-[ "$(git rev-parse HEAD)" = "$head" ] || { echo "STOP: HEAD moved."; exit 1; }
+[ "$(git rev-parse HEAD)" = "$head" ] || stop "HEAD moved"
 HUSKY=0 pnpm agent-tools merge-bot push --branch "$branch"
 '
 ```
 
 If it stops, nothing was pushed: push through the hooks, or find out why. A merge
-of the default branch usually stops it, because the list holds the files the
-merge brings in. A symlink or a submodule is not Markdown, whatever its name.
+of the default branch passes only as git makes it by itself: without a conflict,
+and with nothing edited into it. A merge of any other branch stops the block. A
+symlink or a submodule is not Markdown, whatever its name.
 
 The scan and the review cost gate are here because GitHub repeats the first too
 late, after the commits have left, and the second not at all. On a Markdown-only
