@@ -116,12 +116,13 @@ discipline held for expensive chains gets skipped.
   verification stays read-the-remote-tip).
 - **Success markers bury failures too.** `X && echo OK` hides X's
   non-zero exit inside a block that simply prints nothing; run the check
-  as its own command and print its exit explicitly (a commit-message
+  as its own command and read its exit (a commit-message
   pre-check failed silently inside an `&&` chain and the gate caught it a
   minute later, 2026-08-19). A check that prints its reading and does not
   gate is the same hole from the other side: a header-length check printed
   104 and the commit ran into the hook (2026-10-14); bind the act to the
-  check's exit (`check && act`), never to its printed line.
+  check's exit, never to its printed line: in a direct call, act only after
+  reading that exit; in a script file, `check && act`.
 - **API writes: a status code is not a write, and loop silence is not
   success.** A REST review-request call returned 201 twice and minted no
   `review_requested` event; a `curl -sf | jq` loop swallowed four

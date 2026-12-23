@@ -676,7 +676,8 @@ different seats in three days (2026-07-06→08) — `eslint | tail` twice, a
 plan-state refusal read green through `| head`, `check-commit | tail`,
 `git push | tail`, `comms | grep -c`. The discipline is categorical:
 
-- Run every gate, push, and verification probe BARE, and read `$?` off the
+- Run every gate, push, and verification probe BARE, and read the exit code
+  that the tool reports. In a script file, read `$?` off the
   bare command itself (or bash's `PIPESTATUS[0]`, zsh's lowercase
   `pipestatus[1]`, or `set -o pipefail` when a pipe is
   genuinely required; or append the code INSIDE the artefact:
