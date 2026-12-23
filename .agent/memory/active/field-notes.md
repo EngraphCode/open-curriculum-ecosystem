@@ -2694,9 +2694,9 @@ account.
 - **Three separate questions on a card, each saying what a yes covered, each got a clear answer**,
   where the one "yes to all" had not settled what was approved.
 - **An implementer's say-back found a fault before any code was written.** The
-  command `claude-agent-ops cleanup` treated a failed `git status` as a clean worktree, since its git
-  helper returns an empty string on failure, and then removed the worktree by force. The survey and
-  the review had both read the file.
+  command `claude-agent-ops cleanup` treated a failed `git status` as a clean worktree, since its
+  git helper returns an empty string on failure, and then removed the worktree by force. The survey
+  and the review had both read the file.
 
 ### Skill use
 
