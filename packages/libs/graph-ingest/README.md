@@ -33,6 +33,9 @@ address given as a context is refused.
   such id, such as an id short of one character or a file's name, reaches the
   graph as an address: whether a field points to a plan at all is for the rules
   that judge the graph.
+- **Addresses.** A value that is to be an address and cannot be one is refused, as
+  `plan[1].md`, `50%` and `a#b#c` are. So is a host that is a number in square
+  brackets.
 - **Headings.** One form counts: a line that starts with `##`, as Markdown reads
   one, outside a fenced block and an HTML comment. Text underlined with `---` is
   not seen as a heading. A fenced block or a comment that is never closed is

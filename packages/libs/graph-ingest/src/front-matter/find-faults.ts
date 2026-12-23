@@ -11,6 +11,7 @@ import { expandPlan, type ExpandedPlan, type Loss, type PlanContext } from './ex
 import { leavesOf, lineOfKey, type FrontMatterLeaf } from './leaves.js';
 import { isPlanLink } from './plan-ids.js';
 import type { FrontMatterMap, PlanFault } from './types.js';
+import { isWholeAddress } from './whole-address.js';
 
 /** What is wrong with the expanded form of a value, if anything is. */
 export type Judge = (plan: ExpandedPlan) => Pick<PlanFault, 'name' | 'message'> | undefined;
@@ -68,15 +69,9 @@ const LOSSES: readonly (readonly [Loss, string])[] = [
 /** Refuse a list that would vanish, a date that there is not, and text that can be no address. */
 export const judgeValues: Judge = ({ addresses, losses }) => {
   const [, loss] = LOSSES.find(([name]) => losses.has(name)) ?? [];
-  const message = loss ?? ([...addresses].every(isAddress) ? undefined : NO_ADDRESS);
+  const message = loss ?? ([...addresses].every(isWholeAddress) ? undefined : NO_ADDRESS);
   return message === undefined ? undefined : { name: 'bad-value', message };
 };
-
-const UNSAFE_IN_ADDRESS = /[\s\p{Cc}<>"{}|\\^`]/u;
-
-function isAddress(text: string): boolean {
-  return /^[a-z][a-z0-9+.-]*:/iu.test(text) && !UNSAFE_IN_ADDRESS.test(text);
-}
 
 /**
  * Refuse an address of a plan, or of a part of one, that no file gives. Any

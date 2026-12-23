@@ -151,6 +151,13 @@ describe('loadFrontMatter, on files with no fault', () => {
   it.each([
     ['a word that is on no list and can be an address', 'state: foo', `state ${BASE}foo`],
     ['an address outside the plans', 'serves: pkg:npm/yaml', 'serves pkg:npm/yaml'],
+    ['a percent sign that begins a code', 'serves: "a%20b"', `serves ${BASE}a%20b`],
+    ['an address in another alphabet', 'serves: "種/σπόρος"', `serves ${BASE}種/σπόρος`],
+    [
+      'an address with every one of its parts',
+      'serves: "https://me@example.test:8080/a/b;c=(1)?q=a/b&r=\\ue000#d?e"',
+      'serves https://me@example.test:8080/a/b;c=(1)?q=a/b&r=\ue000#d?e',
+    ],
     ['a day of a leap year', 'taken_on: 2028-02-29', 'takenOn 2028-02-29'],
     [
       'a time with a zone and a part of a second',
@@ -161,7 +168,9 @@ describe('loadFrontMatter, on files with no fault', () => {
   ])('leaves %s to the rules', async (_name, field, statement) => {
     const { quads } = await graphOf(plan(ONE, field));
 
-    expect(statementsOf(quads, `${BASE}${ONE}`)).toContainEqual(expect.stringMatching(statement));
+    expect(statementsOf(quads, `${BASE}${ONE}`)).toContainEqual(
+      typeof statement === 'string' ? statement : expect.stringMatching(statement),
+    );
   });
 
   it('takes a name by its nearest meaning, where one is a group and the other is not', async () => {
@@ -197,6 +206,13 @@ describe('loadFrontMatter, on files with a fault', () => {
     ['a type that can be no address', 'criteria: [{ type: Some thing }]', 'bad-value', 'type'],
     ['a type that is a number', 'criteria: [{ type: 3 }]', 'bad-value', 'type'],
     ['an address with a character it cannot hold', 'serves: "http://x><b"', 'bad-value', 'serves'],
+    ['a file name with a square bracket', 'serves: plan[1].md', 'bad-value', 'serves'],
+    ['a percent sign that begins no code', 'state: 50%', 'bad-value', 'state'],
+    ['an address with two hashes', 'serves: "a#b#c"', 'bad-value', 'serves'],
+    ['an address with a port of letters', 'serves: "http://a:port/"', 'bad-value', 'serves'],
+    ['a character for private use', String.raw`serves: "a\ue000b"`, 'bad-value', 'serves'],
+    ['a square bracket after a question mark', 'serves: "a?b[1]"', 'bad-value', 'serves'],
+    ['such an address in a list', 'themes: [a, "b[1]"]', 'bad-value', 'themes'],
     ['the name of a nameless part', 'serves: _:b0', 'bad-value', 'serves'],
     ['a word that the processor drops', 'state: "@foo"', 'bad-value', 'state'],
     ['a day that no month has', 'taken_on: 2026-02-30', 'bad-value', 'taken_on'],
