@@ -62,7 +62,7 @@ These scripts make this skill actionable end-to-end:
   `-F`, `-F -`, stdin). Exit 0 conforms, 1 violates (a commitlint WARNING is a
   violation: strict mode, as in the hook), 2 invalid usage, an empty message or
   no verdict. Catches `header-max-length`, `body-max-line-length`, and case
-  violations in ~1s before the ~34s pre-commit cycle. The orchestrator above
+  violations in ~1s, before the pre-commit hook runs. The orchestrator above
   runs this check in its own process as the third (message) gate, so the
   message never travels on another command line; call it directly only when
   iterating on a draft message in isolation from the tree-state gates.
@@ -128,7 +128,8 @@ gate, it surfaces very important but advisory signals, there is no conflict
 here"*.
 
 **Quality gates — blocking, always.** The `.husky/pre-commit` hook chain
-(format / markdownlint / knip / depcruise / type-check / lint / test) and the
+(the default-branch guard, format and markdownlint on the staged files, lint
+of the changed workspaces) and the
 `.husky/commit-msg` hook (`prevent-accidental-major-version` + commitlint)
 are the **blocking enforcer tier**. They run automatically when `git commit`
 is invoked, they refuse the commit on failure, and their authority is

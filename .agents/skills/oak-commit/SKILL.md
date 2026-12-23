@@ -168,7 +168,7 @@ check it (`pnpm agent-tools:check-commit-message -F <file>`) before the
 because a refused `git add` aborts the chain and the later `git commit -F`
 runs on a missing file (`stage-by-explicit-pathspec`). The commit-msg hook runs after the whole pre-commit gate, so a
 refused subject or a body line that opens `word:` (read as a footer under strict
-commitlint) costs a full gate run (five refusals across two seats, 2026-09-23 to
+commitlint) costs another run of that gate (five refusals across two seats, 2026-09-23 to
 2026-09-25); check the message file before the gate, never after.
 
 Check the header before the commit is launched: it is at most 100 characters

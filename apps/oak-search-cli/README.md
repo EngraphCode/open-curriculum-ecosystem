@@ -216,7 +216,7 @@ Consult `docs/ARCHITECTURE.md` for the full system diagram.
 
    ```bash
    pnpm make    # install → build/code-generation → type-check → lint:fix → subagents:check → portability:check → practice:fitness:informational → markdownlint:root → format:root
-   pnpm check   # secrets:scan → clean → repo-validators:check → sdk-codegen → build → type-check → lint:fix → unit/int/ui/e2e/a11y/widget tests → lint:shell → subagents:check → portability:check → skills:check → knip → depcruise → markdownlint:root → format:root
+   pnpm check   # the full verify-only gate: scripts.check in the root package.json lists its steps
    ```
 
 4. **Bootstrap Elasticsearch (mappings, synonyms, indices)**

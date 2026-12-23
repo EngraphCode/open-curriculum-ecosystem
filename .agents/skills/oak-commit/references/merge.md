@@ -52,8 +52,8 @@ topology for memory-file reconciliation):
    worktree the marker lives in that worktree's own git directory
    (`worktree-hygiene`).
 3. **Commit the whole index plainly**: `git commit` (message via `-F`, no
-   pathspec, no `--no-verify`) so the full pre-commit gate runs and the hook
-   is the green verdict.
+   pathspec, no `--no-verify`) so the commit hook's light checks run. The green
+   verdict on the merge is the push hook's `pnpm check`.
 4. **Close the claim** with the merge SHA as usual (move 4 of `primary-queue.md`).
 
 For the semantic-merge topology itself (which branches merge where, and how

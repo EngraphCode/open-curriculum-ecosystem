@@ -201,8 +201,8 @@ archives were swept 2026-06-12). Operational conventions from the sweep:
 **Detection.** Mechanically enforced twice over from one pattern set
 single-sourced in `.agent/hooks/policy.json` (`preToolUseContent` →
 `machine-local-path`): the `validate-no-machine-local-paths`
-repo-validator scans every tracked file at commit time and in CI via
-`pnpm check`, and the PreToolUse content hook blocks such paths at
+validator scans every tracked file at pre-push, inside `pnpm check`, and in
+CI, and the PreToolUse content hook blocks such paths at
 Edit/Write time. The patterns catch user-home roots on all three OS
 families, flattened-project-ID segments, and the macOS private-temp and
 per-user cache-folder roots (named here in words — the literals live

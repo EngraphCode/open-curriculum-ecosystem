@@ -27,11 +27,12 @@ how-do-I-direct-the-work guide is
 - **Quality gates** — `pnpm check` and the per-workspace gates;
   reference: [Build System](build-system.md) and
   [Tooling](tooling.md).
-- **Hooks** — pre-commit and pre-push run the gate estate; policy hooks
+- **Hooks** — pre-commit checks the format and Markdown of staged files and lints
+  changed workspaces; pre-push runs the whole of `pnpm check`; policy hooks
   block known-hazardous operations with an explanation and a citation
   rather than failing silently.
 - **Validators** — repo validators (plan corpus, collaboration state,
-  design-system consistency, and friends) run in CI and pre-commit;
+  design-system consistency, and friends) run at pre-push and in CI;
   reference: [Build System](build-system.md).
 - **When something looks wrong** —
   [Troubleshooting](../operations/troubleshooting.md), including the

@@ -168,7 +168,7 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
 2. `pnpm lint:fix` — structural issues
 3. `pnpm test` — behavioural regressions
 4. Characterisation tests — confirms your branch's wiring survived
-5. `pnpm check` — full clean rebuild + verification
+5. `pnpm check` — build + full verification
 6. Invoke specialist reviewers on the merge result
 7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows two
    parents and `git merge-base --is-ancestor origin/main HEAD` exits 0

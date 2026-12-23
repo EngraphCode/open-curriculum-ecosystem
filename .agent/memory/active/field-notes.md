@@ -2763,3 +2763,57 @@ The seat's own judgement. The report for this session shows `checkpoint`, `reaso
 
 It covers what the seat remembers after one compaction, and its transcript. Sub-agents' accounts
 are theirs, except where the seat read the change itself. A further pass found only these again.
+
+## 2026-12-23 — Triton holds Vastness (c5132d), Coordinator: how work is cut, and which model does it
+
+A session of one afternoon. It asked how to cut work into jobs, which are code's, and which model does
+the rest. What it found about the work itself is in the project's own records. Written by the
+Coordinator from its dialogue.
+
+### Mistakes Made
+
+- **A tool was built beside one that existed.** A landing command reached 619 lines, with two reviews
+  finding ways it could report a wrong merge as a landing, before it was compared with
+  `merge-bot merge`. The brief had named that command. The owner called the step back.
+- **What could be scored chose the question.** The owner asked five things about how work is cut. Two
+  designs in a row tested one of them, on made-up jobs, because those have an answer key. He asked why.
+  Each of his questions set beside the design, with "no" where it does not answer, takes a minute.
+- **The models being compared chose the questions.** Each checked the other's answer key, and what they
+  disputed was thrown out. Both then scored 59 or 60 of 60, and the test ended as too easy. The
+  `experiment` skill asks that a score separate good from bad on known cases; it does not ask who
+  removed cases, or how many.
+- **A brief sent a subagent to `.agent/rules/`.** A brief for a correction across the repository names
+  the folders that only a Coordinator edits.
+- **A surprising word from the owner was relayed before it was checked with him.** He had typed "not" for
+  "now"; the session he named stopped its work on the relay. The records of that hour contradicted him.
+
+### What worked
+
+- **Searching for the copies of a false statement.** One page said that tests run at commit. The same
+  statement stood in more than thirty hand-written files, and the last copy was found on the third pass.
+- **An Opus review of the local commit, then one push.** Two rounds of findings on that change cost no
+  push and no run of the checks on GitHub.
+- **A stop rule written before the run.** It ended the test at a quarter of its jobs, with no argument.
+
+### Seen, one instance each
+
+- **An agent told that its brief is all it needs still loads the project's instructions.** A definition
+  with `omitClaudeMd: true`, or a session started with `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, does not.
+- **Candidate for the `experiment` skill:** its page has no line for the owner's own questions, each
+  with whether this run answers it, and none for what was left out of the cases, and by whom.
+
+### Skill use
+
+- `skill:step-back` changed: the landing command was dropped for the command that existed.
+- `skill:experiment` changed: the first comparison was withdrawn, since its few cases could show nothing.
+- `skill:experiment` missed: the design passed its questions and still answered one of the owner's five.
+- `skill:metacognition` held: the owner asked for it five times, and the turns that followed it were the
+  ones that changed the plan.
+- `skill:free-play` changed: laying the filtered claims beside the past jobs that had landed showed one
+  shape, a sample of those that passed. Discarded as forced: rules copied from page to page as a cause
+  of the cost of loading context.
+
+### What this scan cannot see
+
+It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
+readings in the delegates' own transcripts were not swept. A further pass found only these again.

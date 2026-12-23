@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { err, isErr, ok, type Result } from '@oaknational/result';
 
 /** Runs git with the given arguments from `cwd` and returns its stdout. */
-type GitRunner = (args: readonly string[], cwd: string) => Result<string, Error>;
+export type GitRunner = (args: readonly string[], cwd: string) => Result<string, Error>;
 
 /**
  * The real git runner: runs `git` by name, with `PATH` as the trust root, and
@@ -11,7 +11,7 @@ type GitRunner = (args: readonly string[], cwd: string) => Result<string, Error>
  * boundary. Unit tests inject a fake runner; this default is exercised only
  * at the composition edge.
  */
-const realGitRunner: GitRunner = (args, cwd) => {
+export const realGitRunner: GitRunner = (args, cwd) => {
   try {
     return ok(
       execFileSync('git', [...args], {
