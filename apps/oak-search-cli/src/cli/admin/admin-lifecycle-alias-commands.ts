@@ -45,8 +45,9 @@ function parseVersionOption(rawOpts: unknown): string {
  *
  * Promotes a previously staged version by swapping aliases,
  * writing metadata, and cleaning up old index generations. The
- * clean-up keeps the two newest versions and the previously live one,
- * so check first that at most one version is newer than the one promoted.
+ * clean-up keeps the promoted version, the one it replaced and the two
+ * newest, and deletes the rest. Refuses text that is not one exact version
+ * and the version that is already live.
  *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
@@ -55,11 +56,11 @@ export function registerPromoteCmd(parent: Command, cliEnvLoader: SearchCliEnvLo
   parent
     .command('promote')
     .description(
-      'Switch the target to a staged version, then delete older versions; on primary, the default, this changes live search. Not for the sandbox: it overwrites the metadata record that primary uses',
+      'Switch the target to a staged version, then delete older versions; on primary, the default, this changes live search. Run "pnpm install" and "pnpm build" at the repository root first. Not for the sandbox: it overwrites the metadata record that primary uses',
     )
     .requiredOption(
       '--target-version <version>',
-      'Version to promote, from the stage output; first check with "admin status" that at most one version is newer, or the clean-up deletes the version promoted',
+      'Version to promote: one exact, full version (vYYYY-MM-DD-HHmmss), from the stage output; the version already live is refused',
     )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv, rawOpts: unknown) => {
