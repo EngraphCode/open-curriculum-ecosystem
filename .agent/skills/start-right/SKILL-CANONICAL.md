@@ -212,7 +212,7 @@ type and schema from it (the Cardinal Rule in `principles.md`).
 If a file this workflow names is missing, refused or unreadable, report its exact path, apply
 the rest and carry on.
 
-If a team member cannot complete this foundation, stop that
+In a team, if a member cannot complete this foundation, stop that
 agent's assignment and route the blocker through comms. If the controller and a
 team member disagree about responsibility boundaries, open a focused sidebar or
 decision thread rather than widening source ownership silently.
