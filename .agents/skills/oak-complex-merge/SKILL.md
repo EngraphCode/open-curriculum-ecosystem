@@ -75,7 +75,7 @@ to commit what you wrote, abort, and push before the session closes:
    part of a merge, and the abort discards what is only staged or resolved in the tree.
 2. Commit there, in `.agent/memory/operational/merge-handoffs/<lane>/`, the full conflict
    analysis with the two commits being merged (`git rev-parse HEAD MERGE_HEAD`, read in the
-   merging worktree) and a copy of every file that `git diff --name-only AUTO_MERGE` lists in
+   merging worktree, each written `SHA:<id>`) and a copy of every file that `git diff --name-only AUTO_MERGE` lists in
    the merging worktree: your resolutions, your repairs to files that merged cleanly, and your
    new staged files. Each copy's name ends `.txt`, so that no check reads it as Markdown or
    code; note a deletion in the analysis. That list leaves out untracked files. The abort leaves
@@ -91,7 +91,7 @@ to commit what you wrote, abort, and push before the session closes:
    remote holds the commit; the second worktree and its branch are then retired.
 
 The successor replays the conserved files against a recomputed merge, and deletes the
-copies in that merge's pull request — remembering that
+whole `merge-handoffs/<lane>/` folder in that merge's pull request — remembering that
 conserved enumerated sets are the generating commands, not cached results
 (`substrate-pointer-read-as-current-state`, analysis-artefact variants).
 Worked instance 2026-07-07: a mid-merge close conserved a union README

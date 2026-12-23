@@ -24,6 +24,7 @@ continuity-surface split lives in
 | [`open-questions.md`](open-questions.md) | Register of non-urgent unresolved planning, design, or process questions | Until answered in place, surfaced to owner, withdrawn, or left open with deferral-honesty | Any agent appends; `graduate` drains | Sibling to pending-graduations; subordinate to active plans, ADRs, and PDRs |
 | [`collaboration-state-conventions.md`](collaboration-state-conventions.md) | Operational guide to live state in `.agent/state/collaboration/` (lifecycle, schema-field provenance, trusted-agents threat model) | Indefinite; evolves alongside `.agent/state/` surfaces | `graduate` and amendments to `agent-collaboration.md` | Subordinate to `agent-collaboration.md` directive for doctrine |
 | [`collaboration-state-lifecycle.md`](collaboration-state-lifecycle.md) | Detailed recipes for opening, refreshing, closing, archiving, and reporting collaboration state | Indefinite; evolves alongside `.agent/state/collaboration/` lifecycle rules | Collaboration protocol implementation and remediation passes | Subordinate to `collaboration-state-conventions.md` for state indexing |
+| `merge-handoffs/<lane>/` | An unfinished merge's analysis and authored files | Until the successor's merge lands | `complex-merge` | Evidence for the successor only; the successor deletes the folder in the merge's pull request |
 
 ## Authority Order
 
