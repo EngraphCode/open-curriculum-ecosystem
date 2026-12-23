@@ -187,12 +187,6 @@ Each delegate gets one bounded job, and the right role for it:
    (`.agent/rules/verify-dont-trust.md`). A hand-back that says "mended" is a claim; the re-read
    is the check before reliance.
 
-A brief whose job runs shell commands tells the delegate: before you write or run a shell command,
-read `.agent/reference/running-commands-writing-the-command.md` and
-`.agent/reference/running-commands-reading-the-outcome.md`; in zsh,
-`.agent/reference/running-commands-zsh.md` as well; and on macOS, or before `gh api`, pnpm, rsync
-or curl, `.agent/reference/running-commands-macos-and-single-tools.md`.
-
 ## Checks
 
 The checks are those of §Checks and of each role entry. You start each one a delegate asks for, as a
