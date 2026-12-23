@@ -13,12 +13,11 @@ this rule ensures *outgoing* visibility — every agent's continued presence
 reaches the team. Both are required preconditions of the full protocol
 (PDR-078, Accepted); their *value* is context-contingent per
 [`collaboration-is-value-contingent`](collaboration-is-value-contingent.md).
-The incoming-awareness watcher is near-universally justified. The outgoing
-heartbeat's value depends on a consumer (async retirement-detection). As of
-2026-06-15 this is a graduated PDR-078 §4 exemption — the **consumer-absent
-exemption**: suspend heartbeat emission when no consuming peer is observable on
-the registry (a solo session, or a live owner/coordinator detecting retirement
-directly from ground-truth surfaces), and resume the moment a consuming peer
+The watcher rule says when the watcher is needed. The outgoing
+heartbeat's value depends on a consumer (async retirement-detection): the
+PDR-078 §4 **consumer-absent exemption** (2026-06-15) is to suspend heartbeat
+emission when no consuming peer is observable on the registry (a solo session, or a live owner/coordinator detecting retirement
+directly from ground-truth surfaces), and to resume the moment a consuming peer
 appears, the conductor goes async, or the cast rotates. PDR-082 (Adopted) is
 the n=2 owner-visible special case of this exemption. As of 2026-09-06 the
 owner-word stand-down (the PAUSED seat state, §Exemptions below) is PDR-078

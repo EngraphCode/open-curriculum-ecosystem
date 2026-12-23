@@ -49,13 +49,13 @@ that arrives between the peer's staging and its commit rides that commit or
 breaks it (2026-07-04). Consult the peer before a new edit to that path; without
 the peer's word, the edit waits until the intent completes or is abandoned.
 Shared-state files are outside this, as the next section says: they are always
-writable and always commit-includable.
+writable, and no claim keeps them out of a commit.
 
 ### Shared-state files are always writable and always commit-includable
 
-**Shared-state files can ALWAYS be written to and ALWAYS be added to
-ANY commit, regardless of any active claim.** This is a deliberate
-tradeoff to prevent log jams: blocking writes or commit-inclusion on
+**Shared-state files can ALWAYS be written to and ALWAYS be committed,
+regardless of any active claim.** This is a deliberate
+tradeoff to prevent log jams: blocking writes or commits on
 claims would serialise the very surfaces whose purpose is to make
 parallel work coordinated and visible.
 
@@ -76,22 +76,23 @@ The shared-state surfaces this absolutism covers include:
   shared knowledge or coordination state
 
 Claims on these paths make overlap visible; they NEVER block writes
-to them, and they NEVER block their inclusion in another agent's
-commit when that keeps shared state durable. Active claims on shared
+to them, and they NEVER block another agent from committing them.
+Active claims on shared
 state are coordination signals, not no-write locks.
 
 Concretely, when committing:
 
-- A repo-functionality commit MAY sweep current shared-state edits
-  into the same commit when those edits are part of the live bundle
-  (handoff records, comms events generated during the session, claim
-  closures, thread record refreshes, field notes).
-- A pure governance / docs / shared-state commit MAY include any
-  shared-state surface freely.
+- A claim never keeps a shared-state edit out of a commit: any agent may
+  commit it, at any time ([`agent-collaboration.md`](../directives/agent-collaboration.md)
+  §Coordination Surface Discipline).
+- It lands in its own commit, on any branch but the default one (owner,
+  2026-12-13: "records can be recorded in any OCE branch"), and never waits
+  for the session's end
+  ([`continuity-surface-commits-as-orphans`](continuity-surface-commits-as-orphans.md)).
 - The commit queue and the `git:index/head` window remain the
   serialisation mechanism — they prevent two agents from staging
   concurrently, but they do not gate which shared-state files an
-  agent may include.
+  agent may commit.
 - Prefer surgical, parser-backed edits or transaction helpers for
   hot shared JSON over full-file rewrites; this preserves concurrent
   writes by other agents.

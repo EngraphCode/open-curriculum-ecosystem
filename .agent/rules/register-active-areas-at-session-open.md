@@ -64,8 +64,9 @@ Mechanical Refusals](../directives/agent-collaboration.md)).
 
 `.agent/` paths are shared Practice and coordination state. Active claims on
 `.agent` files require visible consultation, but they are not commit blockers:
-agents may sweep `.agent` updates into commits so handoff, plan, claim, queue,
-thread, and generated communication state does not stay permanently dirty.
+any agent may commit shared state at any time, in its own commit
+([`respect-active-agent-claims`](respect-active-agent-claims.md)), so that it
+does not stay permanently dirty.
 
 If the whole-repo gate is broken by a minor issue, fix the minor issue
 immediately and record the repair, even when another active claim owns the
@@ -229,14 +230,6 @@ audience).
 Solo sessions pay the protocol's minimum overhead — two reads (the
 registry and the comms log), one write (the claim) — not the full
 coordination cycle.
-
-## Self-application
-
-The session that installs this rule MUST itself register a claim covering
-the WS1 implementation slice in `active-claims.json` *before* staging the WS1
-commit, then close the claim in the same atomic commit. The first claim entry
-is the WS1 author's own claim; the WS1 commit demonstrates the surface
-end-to-end against itself.
 
 ## Related surfaces
 
