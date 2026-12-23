@@ -1,8 +1,8 @@
 /**
  * Index generation cleanup for blue/green lifecycle (ADR-130).
  *
- * Retains at most MAX_GENERATIONS versioned indexes per kind,
- * deleting the oldest surplus. Pure version-identity functions
+ * Retains the newest MAX_GENERATIONS versioned indexes per kind and every
+ * protected version, and deletes the rest. Pure version-identity functions
  * live in `lifecycle-version-identity.ts`; this module handles I/O.
  */
 
@@ -22,7 +22,7 @@ export {
 } from './lifecycle-version-identity.js';
 export type { OrphanedVersion } from './lifecycle-version-identity.js';
 
-/** Maximum number of index generations to retain (including current). */
+/** Number of newest index generations to retain, beside the protected versions. */
 const MAX_GENERATIONS = 2;
 
 /** Result of a cleanup operation, tracking both successes and failures. */
@@ -32,20 +32,37 @@ export interface CleanupResult {
 }
 
 /**
+ * The versions that the clean-up after going live must never delete.
+ *
+ * Both are named, because neither has to be among the newest: an older staged
+ * version can be promoted, and a clock can generate a name that sorts older.
+ *
+ * @param liveVersion - The version just made live
+ * @param previousVersion - The version it replaced (the rollback target), or null
+ * @returns The versions to pass to {@link cleanupOldGenerations}
+ */
+export function versionsToKeep(
+  liveVersion: string,
+  previousVersion: string | null,
+): ReadonlySet<string> {
+  return new Set(previousVersion === null ? [liveVersion] : [liveVersion, previousVersion]);
+}
+
+/**
  * Delete old versioned indexes exceeding the generation limit.
  *
  * @param deps - Alias lifecycle deps providing index listing and deletion
  * @param protectedVersions - Version strings (e.g. `v2026-03-07-143022`) that
  *   must never be deleted, regardless of their position in the generation list.
- *   Typically contains the metadata `previous_version` (rollback target).
+ *   After going live, these are {@link versionsToKeep}.
  * @returns Counts of successfully deleted and failed index deletions across all 6 kinds
  */
 export async function cleanupOldGenerations(
   deps: AliasLifecycleDeps,
-  protectedVersions?: ReadonlySet<string>,
+  protectedVersions: ReadonlySet<string>,
 ): Promise<CleanupResult> {
   deps.logger?.info('Cleaning up old search index generations', {
-    protectedVersionCount: protectedVersions?.size ?? 0,
+    protectedVersionCount: protectedVersions.size,
   });
   let deleted = 0;
   let failed = 0;
@@ -61,7 +78,7 @@ export async function cleanupOldGenerations(
 async function cleanupKindGenerations(
   deps: AliasLifecycleDeps,
   baseName: string,
-  protectedVersions?: ReadonlySet<string>,
+  protectedVersions: ReadonlySet<string>,
 ): Promise<CleanupResult> {
   const listResult = await deps.listVersionedIndexes(baseName, deps.target);
   if (!listResult.ok) {
@@ -69,23 +86,20 @@ async function cleanupKindGenerations(
     return { deleted: 0, failed: 0 };
   }
   // Version strings are fixed-width (vYYYY-MM-DD-HHmmss), so lexicographic sort equals chronological sort.
-  // protectedVersions guards the rollback target when orphaned indexes inflate the count.
+  // protectedVersions guards the live version and the rollback target when newer versions exist.
   const sorted = [...listResult.value].sort(compareCodeUnits);
   const candidates = sorted.slice(0, Math.max(0, sorted.length - MAX_GENERATIONS));
-  const toDelete =
-    protectedVersions && protectedVersions.size > 0
-      ? candidates.filter((name) => {
-          const version = extractVersionFromIndexName(name);
-          if (version === null) {
-            deps.logger?.warn('Index name does not match version pattern — skipping deletion', {
-              indexName: name,
-              baseName,
-            });
-            return false;
-          }
-          return !protectedVersions.has(version);
-        })
-      : candidates;
+  const toDelete = candidates.filter((name) => {
+    const version = extractVersionFromIndexName(name);
+    if (version === null) {
+      deps.logger?.warn('Index name does not match version pattern — skipping deletion', {
+        indexName: name,
+        baseName,
+      });
+      return false;
+    }
+    return !protectedVersions.has(version);
+  });
   let deleted = 0;
   let failed = 0;
   for (const indexName of toDelete) {

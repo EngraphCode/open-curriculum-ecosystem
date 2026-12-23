@@ -28,7 +28,7 @@ pnpm exec tsx bin/oaksearch.ts admin validate-aliases
 1. **Blue** (current): Active versioned indices serving live traffic via aliases
 2. **Green** (new): New versioned indices created, populated, and verified offline
 3. **Swap**: Atomic `POST /_aliases` update across all six curriculum indexes
-4. **Cleanup**: Old generations beyond `MAX_GENERATIONS` are deleted
+4. **Cleanup**: The version just made live, the version it replaced and the two newest (`MAX_GENERATIONS`) are kept; the rest are deleted
 
 ### Index Naming Convention
 

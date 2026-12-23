@@ -59,7 +59,7 @@ A single atomic `POST /_aliases` request handles all six curriculum indexes simu
 ### Operational safety
 
 - **Metadata write is the commit point**: If metadata write fails after alias swap, aliases are immediately rolled back
-- **2-generation retention**: With `MAX_GENERATIONS=2` and cleanup running after the swap, the retained indexes are always the current version (n) and previous version (n-1). The rollback target is naturally protected without consulting metadata.
+- **Retention after going live**: The cleanup that follows the swap keeps the version just made live, the version it replaced as the metadata record names it, and the two newest by name (`MAX_GENERATIONS=2`), and deletes the rest. The live version and the rollback target are therefore kept however many newer versions are staged.
 - **Coherence precondition before mutation**: Promote/versioned-ingest/rollback fail fast unless `oak_meta.version` matches the current live alias version (bootstrap null/null is allowed).
 
 #### Safety Enhancements
