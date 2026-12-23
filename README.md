@@ -70,7 +70,7 @@ returns you here at the right step. The setup guide also carries the full comman
 git clone https://github.com/oaknational/oak-open-curriculum-ecosystem.git
 cd oak-open-curriculum-ecosystem
 pnpm install
-.agent/setup/install-shellcheck.sh # the pinned shellcheck pnpm lint runs; once per checkout
+.agent/setup/install-shellcheck.sh # the pinned shellcheck pnpm check runs; once per checkout
 pnpm test && pnpm type-check && pnpm lint
 ```
 

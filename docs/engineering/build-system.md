@@ -266,8 +266,8 @@ A required check's verdict depends only on the head: a build that fetches from
 the network (Google fonts inside `next build`) fails on the network, and a pure
 sync went red twice in three hours and green on re-run (2026-09-28, F-208).
 Vendor the inputs (`next/font/local`) so the verdict is the head's.
-`pnpm check` is the broadest surface, adding clean rebuild, widget
-tests, and a11y tests. See ADR-121 for the full rationale.
+`pnpm check` is the aggregate that the pre-push hook runs, widget and a11y
+tests included; it does not clean first. See ADR-121 for the full rationale.
 `pnpm check:docs` is the focused, verify-only aggregate for documentation work;
 it does not replace the full gate for product or tooling changes.
 
@@ -328,7 +328,7 @@ pnpm i && turbo run build type-check lint:fix && pnpm subagents:check && pnpm po
 
 ### `pnpm check` - Canonical full gate
 
-Secret scanning, clean rebuild, and full verification:
+Secret scanning, build, and full verification:
 
 ```bash
 # The authoritative expansion lives in package.json "scripts.check".

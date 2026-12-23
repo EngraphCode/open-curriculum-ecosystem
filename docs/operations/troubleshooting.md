@@ -198,9 +198,9 @@ guards or relocations**, and several report stale or silently-green results:
   worktree uses the shellcheck on `PATH` until the installer runs there, and
   an upgrade past the pin on `PATH` fails every checkout without its own
   `.tools/bin` at once.
-- `lint:shell` runs at pre-commit and reads the whole tracked tree, so an
+- `lint:shell` runs at pre-push, inside `pnpm check`, and reads the whole tracked tree, so an
   unrelated tracked shell script deleted with the change unstaged, or
-  another agent's unfinished shell edit, refuses the commit. Stage your own
+  another agent's unfinished shell edit, refuses the push. Stage your own
   change; never restore another agent's work to clear it. Whether a deleted
   file is a shell script is read from the index, so a deleted file of any
   other kind refuses nothing.

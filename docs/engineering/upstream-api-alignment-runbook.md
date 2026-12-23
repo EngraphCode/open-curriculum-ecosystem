@@ -65,8 +65,8 @@ pnpm install && pnpm build
 Build first, always: the ESLint flat config and the statusline resolve from `dist/`, so
 an unbuilt worktree silently fails `lint` and shows no statusline
 ([worktree-hygiene.md](../../.agent/rules/worktree-hygiene.md)). The installer puts the
-pinned shellcheck in the worktree's ignored `.tools/bin`, which the pre-commit shell lint
-runs.
+pinned shellcheck in the worktree's ignored `.tools/bin`, which the shell lint in
+`pnpm check` runs at push.
 
 ### 2. Refresh the cached schema, then diff the delta before regenerating
 
