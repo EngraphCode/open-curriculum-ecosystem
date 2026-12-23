@@ -98,8 +98,8 @@ The locked retrieval shape is:
 
 - Sequence indexing must be refactored to consume ordered unit data and shared
   unit summaries coherently.
-- Until the implementation lands, documentation must describe both the current
-  lexical-only interim state and the locked target state.
+- Until the implementation landed, documentation had to describe both the
+  lexical-only state of the time and the locked target state.
 
 ### Neutral
 
@@ -115,6 +115,7 @@ The locked retrieval shape is:
 
 ## Amendment Log
 
-- **2026-12-23 — Context brought up to date.** The Context now says that the
-  field is populated and searched, and dates the lexical-only state to the time
-  of the decision. The decision is unchanged.
+- **2026-12-23 — Context and Consequences brought up to date.** The Context now
+  says that the field is populated and searched. The Context and the second
+  negative consequence date the lexical-only state to the time of the decision.
+  The decision is unchanged.

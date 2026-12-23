@@ -39,9 +39,7 @@ ADR-139 and is summarised in `apps/oak-search-cli/docs/INDEXING.md`.
 ### Original Phase 3 Scope: Lessons and Units Only
 
 For the original Phase 3 implementation, we focused on lessons and units only.
-Update 2026-03-21: threads are no longer deferred (ADR-110). Sequences are
-still deferred from semantic retrieval until the locked `sequence_semantic`
-follow-up lands.
+Threads (ADR-110) and sequences (ADR-139) now have semantic retrieval too.
 
 ### Generation Strategy
 
@@ -287,5 +285,5 @@ for the full request.
 ## Amendment Log
 
 - **2026-12-23 — sequence retrieval brought up to date.** The Decision's update
-  paragraph now says that `sequence_semantic` is generated at indexing and
-  searched. The decision is unchanged.
+  paragraph and the scope note under it now say that `sequence_semantic` is
+  generated at indexing and searched. The decision is unchanged.

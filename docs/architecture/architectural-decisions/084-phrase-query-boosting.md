@@ -84,7 +84,7 @@ The SDK `synonymsData` remains a **single source of truth** for all vocabulary. 
 synonymsData (SDK)
     │
     ├── buildElasticsearchSynonyms() → All synonyms → ES synonym set
-    │                                   (single-word tokens will expand)
+    │                                   (single-word and multi-word terms expand)
     │
     └── buildPhraseVocabulary() → Multi-word terms only → Phrase detection
                                    (for match_phrase boosting)
@@ -92,15 +92,15 @@ synonymsData (SDK)
 
 This is not a workaround — it's a principled separation of concerns:
 
-- **ES synonym expansion**: Token-level term equivalence (query expansion)
+- **ES synonym expansion**: Term equivalence for single-word and multi-word terms (query expansion)
 - **Phrase boosting**: Exact phrase relevance boost (ranking improvement)
 
 Both mechanisms serve different purposes and have different precision characteristics:
 
-| Mechanism            | Precision Risk                       | When Used            |
-| -------------------- | ------------------------------------ | -------------------- |
-| ES synonym expansion | Higher (expands all matching tokens) | Single-word synonyms |
-| Phrase boosting      | Lower (only exact phrase matches)    | Multi-word phrases   |
+| Mechanism            | Precision Risk                      | When Used          |
+| -------------------- | ----------------------------------- | ------------------ |
+| ES synonym expansion | Higher (expands all matching terms) | All synonyms       |
+| Phrase boosting      | Lower (only exact phrase matches)   | Multi-word phrases |
 
 Key benefits:
 
@@ -114,7 +114,8 @@ Key benefits:
 
 ### Positive
 
-- Phrase synonyms now functional (was 0.000 MRR, now boosted)
+- Phrase synonyms now get a phrase boost (they scored 0.000 MRR before it)
+- Elastic's documentation and the index settings say that multi-word synonyms also expand at query time; this record holds no measurement of that expansion
 - Follows existing architectural patterns
 - No index changes required
 - SDK remains single source of truth for vocabulary
@@ -143,8 +144,9 @@ Files changed:
 
 ## Amendment Log
 
-- **2026-12-23 — the reason for phrase boosting corrected.** The Context and the
-  "Pre-tokenized synonym rules" row now say that the `synonym_graph` filter
-  matches multi-word terms, and that phrase boosting is there for ranking. See
+- **2026-12-23 — the reason for phrase boosting corrected.** The Context,
+  the Rationale and the Consequences now say that the
+  `synonym_graph` filter expands multi-word terms, and that phrase boosting is
+  there for ranking. This rests on the index settings and on
   Elastic's [synonym graph token filter](https://www.elastic.co/docs/reference/text-analysis/analysis-synonym-graph-tokenfilter).
   The decision is unchanged.
