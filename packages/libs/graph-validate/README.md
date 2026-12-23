@@ -6,26 +6,34 @@ reads no file and prints nothing.
 
 ## Status
 
-`check` runs shapes. Rule queries, and `select`, have not landed.
+`check` runs shapes, and `openGraph` and `select` run queries. Rule queries in
+`check` have not landed.
 
 ## Contract
-
-What the package's two functions do, or will do.
 
 - **`check`** checks a graph against its rules. Each finding names its rule, its
   severity, its subject and its message. The engine's `conforms` is not passed
   on, because engines disagree on it where a severity is not one of SHACL's own.
-- **`select(data, query, values)`** runs a SPARQL query with values bound, and
-  returns its rows.
+- **`openGraph(data)`** makes a graph ready to be queried, once for any number of
+  queries.
+- **`select(graph, query, values)`** runs a SPARQL `SELECT` and returns its rows.
+  The query names a value as an address, `<urn:value:now>`, wherever a term may
+  stand. A value that is asked for and not given is refused, and so is one that
+  is given and not asked for.
+- **A number or a time may come back in another spelling.** The query engine
+  holds the value and not how it was written, so `"01"^^xsd:integer` comes back
+  as `"1"^^xsd:integer`.
 - **A constraint has one home.** What SHACL Core can say is a shape. What needs
   SPARQL is a query that returns the offenders.
-- **A constraint written as a query says what it is in its columns.** Beside the
-  offender it returns `?severity` and `?message`. The caller hands over the
-  rule's address with the query, and nothing is read from a query's comments.
-- **`sh:sparql` in a shape is refused**, with a message that says to write the
-  constraint as a query. The SHACL engine here implements SHACL Core only.
+- **A constraint written as a query says what it is in its columns.** It returns
+  `?subject`, `?severity` and `?message`. The caller hands over the rule's
+  address with the query, and nothing is read from a query's comments.
+- **What would not be checked is refused**, with what to write instead: in a
+  shape, `sh:sparql`, `sh:target` and whatever else the SHACL engine accepts and
+  passes over; in a query, a call on another server by `SERVICE`.
 
-Graphs come in as `graph-core` datasets, the form that `graph-ingest` returns.
+A graph comes in as an array of `graph-core` quads, and all its graphs are read
+as one.
 
 ## Architectural decisions
 

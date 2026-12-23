@@ -6,4 +6,7 @@
  */
 
 export { check, type CheckInput } from './check.js';
+export { openGraph, type OpenGraph } from './open-graph.js';
+export { select, type Row } from './select.js';
 export type { Finding, GraphError, GraphErrorName, Severity } from './types.js';
+export type { QueryValues } from './values.js';

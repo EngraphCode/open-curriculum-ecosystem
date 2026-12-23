@@ -39,7 +39,13 @@ export interface Finding {
  * - `unnamed-rule`: a shape that can report has no address.
  * - `no-message`: a shape that can report has not exactly one `sh:message`.
  * - `unknown-severity`: a severity other than `sh:Violation` and `sh:Warning`.
- * - `engine-failed`: an engine threw; `cause` holds what it threw.
+ * - `service-refused`: a query asks another server.
+ * - `not-a-select`: a query is of another form than `SELECT`.
+ * - `unbound-value`: a query asks for a value that is not given.
+ * - `unused-value`: a value is given that no query asks for.
+ * - `bad-row`: a row of a query holds what a row cannot.
+ * - `engine-failed`: an engine threw, for a query that it cannot read as for any
+ *   other reason; `cause` holds what it threw.
  */
 export type GraphErrorName =
   | 'bad-term'
@@ -49,6 +55,11 @@ export type GraphErrorName =
   | 'unnamed-rule'
   | 'no-message'
   | 'unknown-severity'
+  | 'service-refused'
+  | 'not-a-select'
+  | 'unbound-value'
+  | 'unused-value'
+  | 'bad-row'
   | 'engine-failed';
 
 /**
