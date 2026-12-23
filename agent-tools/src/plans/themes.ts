@@ -15,11 +15,10 @@ import {
   type CouldNotRunError,
 } from './command-result.js';
 import { readOne } from './file-system.js';
-import { ONTOLOGY_FOLDER } from './read-ontology.js';
+import { THEMES_PATH } from './read-ontology.js';
 import { RDF_TYPE, RDFS_LABEL } from './vocabulary.js';
 
 const PAGE = '.agent/plans/impact-areas.md';
-const LIST = `${ONTOLOGY_FOLDER}/themes.ttl`;
 
 const SKOS = 'http://www.w3.org/2004/02/skos/core#';
 
@@ -58,7 +57,7 @@ function areasOfList(text: string): Result<readonly Area[], CouldNotRunError> {
   if (!parsed.ok) {
     const { error } = parsed;
     const why = error.kind === 'turtle-syntax' ? error.message : error.kind;
-    return err({ name: 'bad-turtle', message: `${LIST}: ${why}` });
+    return err({ name: 'bad-turtle', message: `${THEMES_PATH}: ${why}` });
   }
   const quads = [...parsed.value.dataset];
   const themes = quads
@@ -114,7 +113,7 @@ function compare(page: readonly Area[], list: readonly Area[]): CommandResult {
         exitCode: 1,
         output: [],
         errors: [
-          `themes: ${LIST} is not ${PAGE}, by name and wording. The page is the home: change it first, and then the list, word for word.`,
+          `themes: ${THEMES_PATH} is not ${PAGE}, by name and wording. The page is the home: change it first, and then the list, word for word.`,
           ...differences,
         ],
       };
@@ -126,7 +125,7 @@ export async function checkThemes({ cwd, fileSystem }: CommandInput): Promise<Co
   if (!page.ok) {
     return couldNotRun(page.error);
   }
-  const list = await readOne(fileSystem, cwd, LIST);
+  const list = await readOne(fileSystem, cwd, THEMES_PATH);
   if (!list.ok) {
     return couldNotRun(list.error);
   }
@@ -138,5 +137,7 @@ export async function checkThemes({ cwd, fileSystem }: CommandInput): Promise<Co
   if (areas.length === 0) {
     return couldNotRun(noAreaIn(PAGE));
   }
-  return themes.value.length === 0 ? couldNotRun(noAreaIn(LIST)) : compare(areas, themes.value);
+  return themes.value.length === 0
+    ? couldNotRun(noAreaIn(THEMES_PATH))
+    : compare(areas, themes.value);
 }

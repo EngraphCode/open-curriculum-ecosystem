@@ -1,6 +1,6 @@
-/** The run of the planning ontology's cases as a process. It reads no clock: a case names its time. */
+/** The check of the planning ontology as a process. It reads no clock: a case names its time. */
 
-import { runCaseCommand } from '../../plans/case-command.js';
 import { runAsProcess } from '../../plans/command-result.js';
+import { runValidateCommand } from '../../plans/validate-command.js';
 
-await runAsProcess(runCaseCommand);
+await runAsProcess(runValidateCommand);

@@ -224,6 +224,33 @@ describe('what a case holds beside its plans', () => {
   });
 });
 
+describe('a rule whose query gives a row that it could not fill', () => {
+  const text = `SELECT ?subject ?severity ?message WHERE {
+    ?subject <https://example.org/oce/planning#takenAt> ?at .
+    BIND(<http://www.w3.org/ns/shacl#Violation> AS ?severity) BIND(7 AS ?message) }`;
+  const ruleQueries = [{ path: 'not-filled.rq', text }];
+  const unfilled = unwrapOrThrow(readOntology({ ...ontologyFiles, shapes: [], ruleQueries }));
+
+  it.each([
+    ['names the rule', { rows: [], breaks: { 'not-filled': at('error', WORK_PLAN) } }],
+    ['passes', { rows: [], passes: true }],
+  ])('fails a case that %s', async (_, expectation) => {
+    const files = {
+      name: 'a-case',
+      expectation: JSON.stringify(expectation),
+      repositories: ['alpha'],
+      plans: plansOf(),
+    };
+    const [result] = unwrapOrThrow(
+      await runCases({ cases: [files], base: EMPTY, ontology: unfilled }),
+    );
+
+    expect(result?.mismatches).toContainEqual(
+      expect.stringMatching(/^the query of the rule not-filled is at fault, and no plan: /u),
+    );
+  });
+});
+
 const resultOf = async (proofKind: string): Promise<unknown> => {
   const plans = plansOf({ proofKind });
   const expectation = JSON.stringify({ rows: [1, 2], now: NOW, passes: true });

@@ -20,14 +20,15 @@ import {
   ontologyFiles,
   workPlanText,
 } from '../src/plans/test-helpers/samples';
+import { PLAN } from '../src/plans/vocabulary';
 
 /**
  * CLI truth-set smoke for the two built commands of the planning ontology, over files on disk.
  *
- * In a throwaway folder it puts the repository's own context and terms, two sample rules, a rule
- * that is a query, a delivery plan as the base set, and a case whose work plan has a proof of a
+ * In a throwaway folder it puts the repository's own context, terms and themes with the page that
+ * the themes copy, two sample rules, a rule that is a query, a delivery plan as the base set, and a case whose work plan has a proof of a
  * kind that is on no list. Then: the case is accepted; the same case with a wrong expectation is
- * refused; and the `plans` command prints the one line of the fault.
+ * refused; a query prints its row; and the `plans` command prints the one line of the fault.
  */
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -35,6 +36,7 @@ const DIST = join(HERE, '..', 'dist', 'src');
 const PLANS = join(DIST, 'bin', 'plans.js');
 const CASES = join(DIST, 'validators', 'planning-ontology', 'validate-planning-ontology.js');
 const ONTOLOGY = join('.agent', 'ontologies', 'planning');
+const THEMES_PAGE = join('.agent', 'plans', 'impact-areas.md');
 const WORK_PLAN = 'alpha/work-plan.md';
 const FAULT = `- ${WORK_PLAN} (Write the terms) [hasProof]: proof-kind: the kind of a proof is test or reading [proofKind]`;
 
@@ -72,9 +74,9 @@ function judge(
 }
 
 function lay(): void {
-  for (const file of ['context.jsonld', 'planning.ttl']) {
-    mkdirSync(join(root, ONTOLOGY), { recursive: true });
-    cpSync(join(HERE, '..', '..', ONTOLOGY, file), join(root, ONTOLOGY, file));
+  const own = ['context.jsonld', 'planning.ttl', 'themes.ttl'].map((file) => join(ONTOLOGY, file));
+  for (const file of [...own, THEMES_PAGE]) {
+    cpSync(join(HERE, '..', '..', file), join(root, file), { recursive: true });
   }
   for (const { path, text } of ontologyFiles.shapes) {
     put(join(ONTOLOGY, 'shapes', path), text);
@@ -82,7 +84,9 @@ function lay(): void {
   for (const { path, text } of ontologyFiles.ruleQueries) {
     put(join(ONTOLOGY, 'queries', 'rules', path), text);
   }
+  put(join(ONTOLOGY, 'cases', 'base', 'themes.ttl'), '');
   put(join(ONTOLOGY, 'cases', 'base', 'alpha', 'delivery-plan.md'), deliveryPlanText);
+  put('titles.rq', `SELECT ?title { ?plan <${PLAN}title> ?title }`);
   put('a-case/alpha/work-plan.md', workPlanText({ proofKind: 'hope' }));
   put('plans/delivery-plan.md', deliveryPlanText);
   put('plans/work-plan.md', workPlanText({ proofKind: 'hope' }));
@@ -110,6 +114,7 @@ function findFaults(): readonly string[] {
       1,
       `found and not expected: proof-kind (error) at ${WORK_PLAN} [hasProof]`,
     ),
+    ...judge('a query', run(CASES, '--query', 'titles.rq'), 0, 'Rows (1)\n- ?title "The terms"'),
     ...judge('every case, of which there is none', run(CASES), 2, 'missing-file: '),
     ...judge('the plans command', run(PLANS, '--root', 'alpha=plans'), 1, `Errors (1)\n${FAULT}\n`),
     ...judge('a root that is a link', run(PLANS, '--root', 'alpha=linked-root'), 1, FAULT),

@@ -23,6 +23,8 @@ export interface PlanFault extends Place {
   readonly message: string;
   /** The field that the rule or the loader names, where it names one. */
   readonly field?: string;
+  /** The rule's query gave a row that it could not fill: the fault is in the query, and in no plan. */
+  readonly notFilled?: true;
 }
 
 /** What a check of plans gives. */
@@ -40,7 +42,7 @@ export interface RulesError {
 }
 
 /** The faults of files that could not be read, or the one that belongs to no file. */
-function toLoaderFaults(
+export function toLoaderFaults(
   errors: readonly FrontMatterError[],
 ): Result<readonly PlanFault[], RulesError> {
   const faults: PlanFault[] = [];
@@ -61,7 +63,7 @@ function toLoaderFaults(
 }
 
 function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFault[] {
-  const { severity, message, path } = finding;
+  const { severity, message, path, notFilled } = finding;
   const rule = finding.rule.startsWith(RULE_BASE)
     ? finding.rule.slice(RULE_BASE.length)
     : finding.rule;
@@ -71,6 +73,7 @@ function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFaul
     severity,
     message,
     ...field,
+    ...(notFilled && { notFilled }),
     ...place,
   }));
 }

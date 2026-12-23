@@ -35,3 +35,4 @@ export const SHACL = 'http://www.w3.org/ns/shacl#';
 
 export const OWL_CLASS = 'http://www.w3.org/2002/07/owl#Class';
 export const XSD_DATE_TIME = 'http://www.w3.org/2001/XMLSchema#dateTime';
+export const XSD_STRING = 'http://www.w3.org/2001/XMLSchema#string';

@@ -10,6 +10,9 @@ import { z } from 'zod';
 /** How grave a broken rule is. */
 export const SeveritySchema = z.enum(['error', 'warning']);
 
+/** A time that rules and queries are given, with its zone. */
+export const TimeSchema = z.iso.datetime({ offset: true });
+
 /** The rules that plans break, each with its severity and every place. */
 export const BreaksSchema = z
   .record(
@@ -31,7 +34,7 @@ export const ExpectationSchema = z
     breaks: BreaksSchema.optional(),
     passes: z.literal(true).optional(),
     /** The time that the rules are given, with its zone. */
-    now: z.iso.datetime({ offset: true }).optional(),
+    now: TimeSchema.optional(),
     /** Plans of the base set that the case leaves out, as `<repository>/<path>`. */
     without: z.array(z.string().min(1)).optional(),
     /** Repositories that hold no plan. */

@@ -33,7 +33,7 @@ export interface OntologyFiles extends RuleFiles {
 }
 
 /** Where the list of the repository's themes is, from its root. */
-const THEMES_PATH = `${ONTOLOGY_FOLDER}/themes.ttl`;
+export const THEMES_PATH = `${ONTOLOGY_FOLDER}/themes.ttl`;
 
 const SHAPES_ENDING = '.ttl';
 const QUERY_ENDING = '.rq';

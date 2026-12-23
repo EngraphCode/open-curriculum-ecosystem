@@ -8,24 +8,19 @@
  * @packageDocumentation
  */
 
-import { err, map, mapErr, ok, type Result } from '@oaknational/result';
+import { err, mapErr, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
-import { readOntology, type PlanningOntology } from './build-graph.js';
 import { checkPlans, type PlanCheck, type PlanFault } from './check-plans.js';
-import { ExpectationSchema, type Expectation } from './expectation.js';
+import type { Expectation } from './expectation.js';
+import { layCase, readExpectation, type CaseGround } from './lay-case.js';
 import { placeName } from './places.js';
 import { comparePrints, sectionsOf } from './prints.js';
 import type { CaseFiles } from './read-case.js';
-import { readJson } from './read-json.js';
-import { judgeNames, type PlanSet } from './read-roots.js';
 
 /** What a run of cases is made of. */
-export interface CaseRun {
+export interface CaseRun extends CaseGround {
   readonly cases: readonly CaseFiles[];
-  /** The plans that each case is laid over, by path. */
-  readonly base: PlanSet;
-  readonly ontology: PlanningOntology;
 }
 
 /** A rule that a case broke, wherever it did. */
@@ -46,34 +41,6 @@ export interface CaseResult {
 export interface CaseRunError {
   readonly name: 'no-case';
   readonly message: string;
-}
-
-const fileOf = (plan: { readonly repository: string; readonly path: string }): string =>
-  `${plan.repository}/${plan.path}`;
-
-/** Lay a case over the base set. A name that leaves nothing out is a mistake in the case. */
-function layOver(
-  base: PlanSet,
-  own: CaseFiles,
-  { without = [], repositories = [] }: Expectation,
-): Result<PlanSet, Error> {
-  const names = judgeNames(repositories);
-  if (!names.ok) {
-    return err(new Error(`"repositories": ${names.error.message}`));
-  }
-  const plans = new Map(base.plans.map((plan) => [fileOf(plan), plan]));
-  for (const file of without) {
-    if (!plans.delete(file)) {
-      return err(new Error(`"without" names ${file}, which is not in the base set`));
-    }
-  }
-  for (const plan of own.plans) {
-    plans.set(fileOf(plan), plan);
-  }
-  return ok({
-    plans: [...plans.values()],
-    repositories: [...new Set([...base.repositories, ...own.repositories, ...repositories])],
-  });
 }
 
 /** A fault as a case names it. */
@@ -105,46 +72,31 @@ function compare(expected: readonly Breach[], found: readonly Breach[]): readonl
   ];
 }
 
-/** Add the data of a case's `extra.ttl` to the terms, which the rules see beside the plans. */
-function withExtra(
-  { name, extra }: CaseFiles,
-  ontology: PlanningOntology,
-): Result<PlanningOntology, Error> {
-  if (extra === undefined) {
-    return ok(ontology);
-  }
-  const read = readOntology({
-    context: { path: 'context.jsonld', text: ontology.context },
-    terms: [{ path: `${name}/extra.ttl`, text: extra }],
-    shapes: [],
-    ruleQueries: [],
-  });
-  return map(
-    mapErr(read, (error) => new Error(`${error.name}: ${error.message}`)),
-    ({ terms }) => ({ ...ontology, terms: [...ontology.terms, ...terms] }),
-  );
-}
-
 async function checkCase(
   files: CaseFiles,
   expectation: Expectation,
-  { base, ontology }: CaseRun,
+  ground: CaseGround,
 ): Promise<Result<PlanCheck, Error>> {
-  const plans = layOver(base, files, expectation);
-  if (!plans.ok) {
-    return plans;
+  const laid = layCase(files, expectation, ground);
+  if (!laid.ok) {
+    return laid;
   }
-  const own = withExtra(files, ontology);
-  if (!own.ok) {
-    return own;
-  }
-  const checked = await checkPlans(plans.value, own.value, expectation.now);
+  const checked = await checkPlans(laid.value.plans, laid.value.ontology, expectation.now);
   return mapErr(checked, ({ name, message }) => new Error(`${name}: ${message}`));
+}
+
+/** A row that a query could not fill is a fault in the rule, so no case can expect it. */
+function notFilledOf(faults: readonly PlanFault[]): readonly string[] {
+  return faults
+    .filter(({ notFilled }) => notFilled === true)
+    .map(
+      ({ rule, message }) => `the query of the rule ${rule} is at fault, and no plan: ${message}`,
+    );
 }
 
 async function runCase(files: CaseFiles, run: CaseRun): Promise<CaseResult> {
   const { name, prints = [] } = files;
-  const expectation = readJson(`${name}/case.json`, files.expectation, ExpectationSchema);
+  const expectation = readExpectation(files);
   if (!expectation.ok) {
     return { name, mismatches: [expectation.error.message], rows: [], found: [] };
   }
@@ -156,6 +108,7 @@ async function runCase(files: CaseFiles, run: CaseRun): Promise<CaseResult> {
   const { rulesRan, faults } = checked.value;
   const mismatches = [
     ...compare(expectedOf(expectation.value), faults.map(asNamed)),
+    ...notFilledOf(faults),
     ...comparePrints(prints, sectionsOf(checked.value)),
   ];
   const found = rulesRan ? faults.map(({ rule, severity }) => ({ rule, severity })) : [];
