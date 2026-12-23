@@ -32,7 +32,7 @@ commit window is a **moving target**. Make collision-safety structural, not assu
 2. **"Solo window" is a point-in-time observation, not a session property.** A registry empty
    at session-open can carry a peer's staged bundle by mid-session. Verify
    `git diff --cached --name-only` against your intended bundle **immediately before every**
-   `git commit`; halt on any foreign entry.
+   `git commit` with no path; halt that commit on any foreign entry.
 3. **A granted commit window is exclusive until the grantee's PUSH closes it** — it spans the
    whole gate chain, not just the staging moment. One gate chain at a time per checkout/worktree.
 4. **Whole-tree pre-commit gates bind you to a live peer's WIP.** A pre-push "branch failure" can

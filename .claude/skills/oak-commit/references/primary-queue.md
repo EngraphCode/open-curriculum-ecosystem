@@ -32,8 +32,9 @@ the same pathspec into `git diff --cached`. The structural consequence:
   intent's scope; that case is no longer surfaced.
 - **The commit takes the files whole.** The checks read the index, and the inner
   commit, being by path, takes the working tree. A file that also holds a peer's
-  edits does not go through the queue: the last row of the table in
-  [`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md) says what to do.
+  edits, other than settled edits to a tracked record, does not go through the queue:
+  wait until they have committed, or make your change in a worktree of your own
+  ([`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)).
 - **Empty `intent.files` short-circuits.** `runCommitWorkflow` refuses
   empty intents before any dep call, returning `{ok: false, stage:
   'git-commit'}` with a reason naming the empty list. The dep boundary is
@@ -48,7 +49,7 @@ support.
 
 | # | Invariant | Protected by |
 |---|---|---|
-| 1 | Authorial-bundle integrity | `enqueue` declares the intent; `record-staged` fingerprints the staged payload; `commit` re-verifies files / fingerprint / subject before AND after the advisory orchestrator runs |
+| 1 | Authorial-bundle integrity | `enqueue` declares the intent; `record-staged` fingerprints the staged payload; `commit` re-verifies files / fingerprint / subject before AND after the advisory orchestrator runs. All of these compare staged changes only: an edit that is on disk and not staged passes them, and the commit takes it |
 | 2 | git:index/head coordination | The `git:index/head` active claim — read by peers, opened by you, closed by you |
 | 3 | Commitlint conformance pre-`git commit` | Advisory orchestrator pre-screen (`check-commit-skill-advisories`) + the blocking `.husky/commit-msg` hook |
 | 4 | Audit traceability | `claim_id` ↔ `intent_id` ↔ commit SHA ↔ `closure.summary` |
@@ -197,8 +198,8 @@ direct CLI commands for inspection and recovery.
    `git var GIT_AUTHOR_IDENT` does not name the person, set the variables first.
 
    The two verify-staged checks book-end the advisory orchestrator so
-   tree-widening during the advisory pass is caught before history is
-   written. Any failure between intent-load and successful `git
+   a change staged during the advisory pass is caught before history is
+   written; an edit that is only on disk is not. Any failure between intent-load and successful `git
    commit` transitions the intent to `abandoned` with stage-named
    notes; on success the workflow prints the new SHA.
 
@@ -218,7 +219,7 @@ direct CLI commands for inspection and recovery.
    advisory verdict — install dependencies in the worktree when the
    advisory signal is wanted.
 
-   The verify-staged checks protect the authorial bundle — they do
+   The verify-staged checks compare staged changes only — they do
    not replace the repository's whole-tree quality gates, which run at
    push. Full-tree
    gating is intentional and correct (owner-settled 2026-05-22): the

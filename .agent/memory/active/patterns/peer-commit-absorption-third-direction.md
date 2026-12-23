@@ -68,7 +68,8 @@ Until the structural cure lands:
 
 - **Explicit pathspec staging always.** `git add <file>...` not
   `git add .`. Pathspec at commit time too:
-  `git commit -- <file>...`. The discipline is documented and
+  `git commit -- <file>...`, where every change in those files is
+  yours. The discipline is documented and
   visible in the commit-skill canonical and rule
   `stage-by-explicit-pathspec.md`.
 - **Commit-queue lifecycle every commit.** Enqueue intent first;
