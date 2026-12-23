@@ -28,6 +28,7 @@ const REFUSED = [
   'git checkout HEAD a.txt',
   'git checkout main a.txt',
   'git checkout -f',
+  'git checkout -p HEAD',
   'git switch -f main',
   'git switch --discard-changes main',
   'git rm -rf src',
@@ -69,6 +70,7 @@ const RUN_IT: readonly Form[] = [
   (c) => String.raw`echo $$'\'' ; ${c} ; echo 'x'`,
   (c) => `cat <<EOF\nEO\\\nF\n${c}\nEOF`,
   (c) => `cat <<EO\\\nF\nx\nEOF\n${c}`,
+  (c) => `ls (#i)a* ; ${c}`,
 ];
 
 /** Lines that hand the command, as text, to something that runs it. */
@@ -121,7 +123,6 @@ const MAY_RUN_ITS_TEXT: readonly Form[] = [
   (c) => `echo ' ${c} ' > .husky/pre-commit; git commit -m x`,
   (c) => `printf '%d' 'a[$( ${c} )]'`,
   (c) => `echo "\${X@P} ${c} "`,
-  (c) => `ls (#i)a* ; ${c}`,
   (c) => `ls *(e:' ${c} ':)`,
   (c) => `git commit $(cat <<'EOF'\n ${c} \nEOF\n)`,
   (c) => `git commit ""$(cat <<'EOF'\n ${c} \nEOF\n)""`,
@@ -212,6 +213,7 @@ describe('canonical policy: a checkout or a switch that discards edits', () => {
     'git checkout -q --detach origin/main',
     'git checkout -b x',
     'git checkout -b x origin/main',
+    'git checkout -b p HEAD',
     'git checkout -qb x origin/main',
     'git checkout -B x main',
     'git checkout -t origin/x',
@@ -259,6 +261,10 @@ describe('canonical policy: a restore', () => {
 });
 
 describe('canonical policy: a forced recursive removal', () => {
+  it.each(['yes | rm -rf x -i', 'sudo -u git rm -Rf x'])('refuses %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).not.toBeNull();
+  });
+
   it.each(['rm -r a && tail -f log', "git commit -F- <<'EOF'\ndocs: why rm -rf is refused\nEOF"])(
     'allows %s',
     async (command) => {

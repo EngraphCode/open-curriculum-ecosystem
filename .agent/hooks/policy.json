@@ -157,6 +157,13 @@
           "reappraisal": "This overwrites the files it names, and uncommitted edits to them, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read another version with `git show <commit>:<path>`."
         },
         {
+          "pattern": "git checkout --patch",
+          "match": "invocation",
+          "concept": "worktree-destruction",
+          "citation": ".agent/rules/never-use-git-to-remove-work.md",
+          "reappraisal": "This writes another version over the parts of files that are chosen, and uncommitted edits there, other agents' included, are lost beyond recovery. Keep the edits and commit them, or undo them by editing the file; read the difference with `git diff`."
+        },
+        {
           "pattern": "git checkout --force",
           "match": "invocation",
           "concept": "worktree-destruction",
