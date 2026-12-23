@@ -34,7 +34,10 @@ interface Area {
 /** The line under the head of a table, after which each line that starts with `|` is a row. */
 const UNDER_HEAD = /^\|(?:\s*:?-+:?\s*\|)+$/u;
 
-/** Every area of the page. A row of the table that names none is refused, and not passed over. */
+/**
+ * Every area of the page. A row of the table that names none is refused, and not passed over.
+ * A row that does not start with `|`, which Markdown accepts, is passed over.
+ */
 function areasOfPage(text: string): Result<readonly Area[], CouldNotRunError> {
   const lines = text.split('\n').map((line) => line.trim());
   const head = lines.findIndex((line) => UNDER_HEAD.test(line));

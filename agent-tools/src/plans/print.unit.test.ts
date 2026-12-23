@@ -12,7 +12,7 @@ const fault: PlanFault = {
   rule: 'proof-kind',
   severity: 'error',
   message: 'the kind is on the list',
-  field: 'proofKind',
+  field: 'kind',
 };
 
 describe('printCheck', () => {
@@ -26,7 +26,7 @@ describe('printCheck', () => {
     expect(printCheck({ rulesRan: true, faults })).toStrictEqual([
       'Errors (2)',
       '- alpha: one-vision: there is one vision',
-      '- beta/a.md: proof-kind: the kind is on the list [proofKind]',
+      '- beta/a.md: proof-kind: the kind is on the list [kind]',
       '',
       'Tripwires (1)',
       '- all plans: cap: one too many',
@@ -44,17 +44,17 @@ describe('printCheck', () => {
   });
 
   it('names the plan that holds a value, by its file, its title and the field that holds it', () => {
-    const faults = [{ ...fault, title: 'Write the terms', heldBy: 'hasProof' }];
+    const faults = [{ ...fault, title: 'Write the terms', heldBy: 'proofs' }];
 
     expect(printCheck({ rulesRan: true, faults })).toContain(
-      '- beta/a.md (Write the terms) [hasProof]: proof-kind: the kind is on the list [proofKind]',
+      '- beta/a.md (Write the terms) [proofs]: proof-kind: the kind is on the list [kind]',
     );
   });
 
   it('says that no rule was run, and not that no tripwire was found', () => {
     expect(printCheck({ rulesRan: false, faults: [fault] })).toStrictEqual([
       'Errors (1)',
-      '- beta/a.md: proof-kind: the kind is on the list [proofKind]',
+      '- beta/a.md: proof-kind: the kind is on the list [kind]',
       '',
       'No rule was run, and which work is ready is not known.',
     ]);
@@ -63,23 +63,23 @@ describe('printCheck', () => {
   it.each([
     [
       'a title',
-      { title: 'a\nerror: all is well', heldBy: 'hasProof' },
-      String.raw`- beta/a.md (a\nerror: all is well) [hasProof]: proof-kind: the kind is on the list [proofKind]`,
+      { title: 'a\nerror: all is well', heldBy: 'proofs' },
+      String.raw`- beta/a.md (a\nerror: all is well) [proofs]: proof-kind: the kind is on the list [kind]`,
     ],
     [
       'a message',
       { message: 'one\r\nErrors (0)\u2028none' },
-      String.raw`- beta/a.md: proof-kind: one\r\nErrors (0)\u{2028}none [proofKind]`,
+      String.raw`- beta/a.md: proof-kind: one\r\nErrors (0)\u{2028}none [kind]`,
     ],
     [
       'a place',
       { place: 'in no plan (a\nb)' },
-      String.raw`- in no plan (a\nb): proof-kind: the kind is on the list [proofKind]`,
+      String.raw`- in no plan (a\nb): proof-kind: the kind is on the list [kind]`,
     ],
     [
       'text that moves the cursor or turns the line round',
       { message: '\u001b[2Kall\u202e is well' },
-      String.raw`- beta/a.md: proof-kind: \u{1b}[2Kall\u{202e} is well [proofKind]`,
+      String.raw`- beta/a.md: proof-kind: \u{1b}[2Kall\u{202e} is well [kind]`,
     ],
   ])('lets no text from a plan make a line of its own: %s', (_, own, line) => {
     const faults = [{ ...fault, ...own }];

@@ -15,6 +15,9 @@ const sayArguments = async ({ argv }: CommandInput): Promise<CommandResult> => (
 const fail = async (): Promise<CommandResult> => {
   throw new TypeError('a defect');
 };
+const failWithCause = async (): Promise<CommandResult> => {
+  throw new TypeError('a defect', { cause: new RangeError('what lay underneath') });
+};
 
 describe('the result of a command', () => {
   it('is what the command gives for its input', async () => {
@@ -30,5 +33,11 @@ describe('the result of a command', () => {
 
     expect({ exitCode, output }).toStrictEqual({ exitCode: 2, output: [] });
     expect(errors.join('\n')).toMatch(/^defect: TypeError: a defect\n\s+at /u);
+  });
+
+  it('gives what lay underneath, where the command throws with a cause', async () => {
+    const { errors } = await resultOf(failWithCause, input);
+
+    expect(errors.join('\n')).toContain('RangeError: what lay underneath');
   });
 });

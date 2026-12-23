@@ -36,7 +36,8 @@ A run of every case takes in, from ${ALL_CASES_FOLDER}:
                         ${PRINT_FILES.slice(4).join(', ')}.
   parts/<name>.json     Lists of single changes to the base set, each a case.
   lists/stage-<n>.json  The rows and the rules that have to be proved, for stages 1 and 2. The run
-                        fails when one is not, or when a rule fires that is on no list.
+                        fails when one is not, when a rule is on no list, whether or not it fires,
+                        or when a case cites a row that is on no list.
 
 In a repository's folder, of a case or of the base set, each file whose name ends in .md is a plan,
 but for a README.md, which is passed over. Any other file there is refused, and so are whatever
