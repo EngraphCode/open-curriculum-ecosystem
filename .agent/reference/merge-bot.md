@@ -279,12 +279,21 @@ fails the _mint_ with `HTTP 422`, so a mint that succeeded followed by that
 problems: a ruleset refusing a merge is this design working as intended, and
 rate limits return 403 too.
 
-`workflows: write` is needed only by `gh pr update-branch`, which writes the
+`workflows: write` is needed by `gh pr update-branch`, which writes the
 merge commit onto the **head** branch; GitHub refuses that write when the
 merge touches `.github/workflows/**` without it — which is why the setup
 steps below treat Workflows as non-optional. Merging a pull request does not
-need it; the observations behind that, and behind every other scope member,
-live in `token-scopes.ts` beside the decisions they justify.
+need it as a rule; the observations behind that, and behind every other scope
+member, live in `token-scopes.ts` beside the decisions they justify.
+
+One merge has been refused for want of it (seen once, 2026-12-23): the branch
+and `main` had both changed the same workflow file, and GitHub answered `403`,
+"refusing to allow a GitHub App to create or update workflow … without
+`workflows` permission". What worked: fetch, merge `origin/main` into the branch
+(never rebase), so that the merged file equals the branch's own, push, let the
+checks run, have the new head reviewed (a local review is posted with
+`--commit <new head>`), then run the same merge command again. Nobody widens the
+token for it or merges under a person's name.
 
 `.github/merge-bot.json` is the **single authority** for which app is this
 clone's bot (`appSlug`, `appId`, `repo`). It is **per-checkout and never

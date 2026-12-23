@@ -143,8 +143,9 @@ interface MintedRun {
 
 /**
  * Mint ONCE — every poll runs under this token — and bound the loop by the
- * token's own stated expiry. Scope is the merge-only set: a merge never needs
- * `workflows: write` (security D3; provenance on the scope table).
+ * token's own stated expiry. Scope is the merge-only set: as a rule a merge does
+ * not need `workflows: write` (security D3; provenance, and the one exception, on
+ * the scope table).
  */
 async function mintWithDeadline(
   identity: BotIdentity,
