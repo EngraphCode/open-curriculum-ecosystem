@@ -18,6 +18,9 @@ is on running the suites the hooks run. The
 one leg per line; the host's list below names the commands outside `check`,
 for reading a failure and for curing one: a command marked "cure" mutates the
 tree and is run only when a hook has refused and named it, never as a gate.
+In a shared checkout, run a cure only while no live peer's file it covers is
+uncommitted; otherwise fix the settled files by name, with the commands in
+[`stage-by-explicit-pathspec`](../../../rules/stage-by-explicit-pathspec.md).
 Shell lint runs inside `check` with the pinned shellcheck from the checkout's
 `.tools/bin` (`checkouts.md` §8 says how it gets there); without it the gate falls back to
 the `PATH` copy, which passes only while that one is the pinned version. A

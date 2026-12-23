@@ -27,7 +27,7 @@ sentence, per
 A (no production effect), B (a production code path with no intended change
 in behaviour, its proof named), C (a trust, privacy or request-path boundary)
 or D (a major version or rewrite on a production path, which is a ticket and
-not a pull request). The class is read from the call sites: which app runs
+not a pull request; on the Engraph fork, a plan node). The class is read from the call sites: which app runs
 the changed code. It decides at Phase 7 whether the ordinary merge path is
 enough.
 

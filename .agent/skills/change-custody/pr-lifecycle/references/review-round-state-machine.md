@@ -360,7 +360,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    false statement → cure in the PR; nothing false lands. **CLASS P** —
    true and valuable, but about how the named work is EXECUTED later →
    reply naming the owning ticket and resolve WITHOUT growing the diff. A
-   Class P reply must name a real ticket — "later" with no home is
+   Class P reply must name a real ticket, or on the Engraph fork the row
+   that [phase 4](phase-4-triage.md) state 3 gives — "later" with no home is
    ignoring, not dispositioning. The durable lesson sits upstream: a round
    budget is a SIZE constraint in disguise (PDR-132 binds it at authoring
    time; single-story PRs are the generator fix) — this ruling is the
@@ -882,11 +883,20 @@ create` on such a branch exits non-zero with "a pull request for branch …
   structurally guaranteed to hide the recent rows — the ones being asked
   about. Bot reviewers are visible only via the GraphQL `... on Bot`
   fragment; REST `requested_reviewers` and `gh pr view` omit them.
-- **Run the merge-base deletion sweep before ANY merge**:
-  `git diff "$(git merge-base origin/<base> HEAD)" -- <touched paths> |
-grep -E "^-" | grep -v "^---"` and read every printed line — each is an
-  intended deletion or a silent revert. A stale whole-file capture
-  produces a clean, conflict-free overwrite that every gate in the chain
+- **Run the merge-base deletion sweep before ANY merge**, on the pull
+  request's head as GitHub reports it, never on whatever is checked out:
+
+  ```bash
+  git fetch origin
+  git fetch origin pull/<n>/head
+  git diff "origin/<base>...<head-sha>" | grep '^-'
+  ```
+
+  Read every printed line: each is an intended deletion or a silent revert.
+  Lines such as `--- a/<file>` are the diff's own headers. Do not filter
+  them out: a removed line that itself begins with `--` looks the same. No
+  line at all, not even a header, usually means the wrong refs, not a clean
+  sweep. A stale whole-file capture produces a clean, conflict-free overwrite that every gate in the chain
   is structurally blind to (worked instance 2026-07-28: a green docs PR
   one command from silently deleting a landed security clause; the
   stale-capture-wins class with the consequence sharpened).
