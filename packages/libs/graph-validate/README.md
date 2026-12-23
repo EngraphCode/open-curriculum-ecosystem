@@ -4,31 +4,89 @@ Checks a graph against rules, and answers questions of it. The rules and the
 questions are data that the caller passes in: this package knows no domain,
 reads no file and prints nothing.
 
-## Status
-
-Empty. The package, its registrations and its dependencies are in place; the
-two functions below have not landed.
-
 ## Contract
 
-What the two functions will do. The change that builds each one proves it, and
-moves it from here to its TSDoc.
-
-- **`validate(data, shapes)`** checks a graph against SHACL shapes. Each result
-  names its rule, its severity, its subject and its message. The engine's
-  `conforms` is not passed on, because engines disagree on it where a severity
-  is not one of SHACL's own.
-- **`select(data, query, values)`** runs a SPARQL query with values bound, and
-  returns its rows.
+- **`check({ data, shapes, ruleQueries, values })`** checks a graph against its
+  rules. Each finding names its rule, its severity, its subject and its message. The engine's `conforms` is not passed
+  on, because engines disagree on it where a severity is not one of SHACL's own.
+- **`openGraph(data)`** makes a graph ready to be queried, once for any number of
+  queries.
+- **`select(graph, query, values)`** runs a SPARQL `SELECT` and returns its rows.
+  The query names a value as an address, `<urn:value:now>`, wherever a term may
+  stand. A value that is asked for and not given is refused, and so is one that
+  is given and not asked for.
+- **A number or a time may come back in another spelling.** The query engine
+  holds the value and not how it was written, so `"01"^^xsd:integer` comes back
+  as `"1"^^xsd:integer`.
 - **A constraint has one home.** What SHACL Core can say is a shape. What needs
-  SPARQL is a query that returns the offenders.
-- **A constraint written as a query says what it is in its columns.** Beside the
-  offender it returns `?rule`, `?severity` and `?message`. Nothing is read from
-  a query's comments.
-- **`sh:sparql` in a shape is refused**, with a message that says to write the
-  constraint as a query. The SHACL engine here implements SHACL Core only.
+  SPARQL is a query that returns the offenders. A rule with two homes is refused.
+- **A shape that can report says what it is.** It has an address, which is the
+  rule's name, and one `sh:message`. A shape that holds no more than a target and
+  `sh:property` needs the address alone, since its property shapes report. Its severity is `sh:Violation`, an error, or
+  `sh:Warning`; with none written it is an error.
+- **A constraint written as a query says what it is in its columns.** It returns
+  `?subject`, `?severity` and `?message`, and nothing else. The caller hands over the rule's
+  address with the query, and nothing is read from a query's comments.
+- **What would not be checked is refused**, with what to write instead. The SHACL
+  engine passes over much that it does not know or that is not well formed, so
+  the shapes are first read by a closed table of terms, and a statement that
+  speaks of SHACL and is not in its place there is refused.
+- **A query reads the graph it is given, and answers the same way each time.**
+  `SERVICE`, `GRAPH`, `FROM`, `NOW()`, `RAND()`, `UUID()`, `STRUUID()` and
+  `BNODE()` are refused. The time is a value: `<urn:value:now>`.
+- **Write each address in a query whole and without escapes**, and put a space
+  after each "less than" sign. Where a `<` could be read in two ways the query is
+  refused.
 
-Graphs come in as `graph-core` datasets, the form that `graph-ingest` returns.
+A graph comes in as an array of `graph-core` quads, and all its graphs are read
+as one.
+
+### What a shape may hold
+
+| For               | Terms                                                                                                                                              |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Target            | `sh:targetClass`, `sh:targetNode`, `sh:targetSubjectsOf`, `sh:targetObjectsOf`                                                                     |
+| Values            | `sh:minCount`, `sh:maxCount`, `sh:hasValue`, `sh:in`, `sh:class`, `sh:datatype`, `sh:nodeKind`, `sh:minInclusive`, `sh:maxInclusive`, `sh:pattern` |
+| Joining           | `sh:node`, `sh:property`, `sh:or`, `sh:xone`, `sh:and`, `sh:not`                                                                                   |
+| Counting by shape | `sh:qualifiedValueShape` with `sh:qualifiedMinCount` or `sh:qualifiedMaxCount`                                                                     |
+| Closing           | `sh:closed`, `sh:ignoredProperties`                                                                                                                |
+| Reporting         | `sh:message`, `sh:severity`                                                                                                                        |
+| Path              | a property, `sh:inversePath` of one, or a list of those, in which `sh:zeroOrMorePath` of a property may stand                                      |
+
+The members of a list are reached by
+`sh:path ( ex:items [ sh:zeroOrMorePath rdf:rest ] rdf:first )`.
+
+- `sh:pattern` is a JavaScript regular expression, read with the `u` flag. It
+  matches anywhere in the text unless it starts with `^`, it minds capitals, it
+  reads an address as its whole text, and it never matches a node with no
+  address. `sh:flags` is not supported.
+- `sh:and` may not stand beside `sh:path`, where the engine misses faults. Write
+  `sh:node [ sh:and ( ... ) ]`.
+- `sh:property` needs a shape that demands something. A field that a closed shape
+  only allows is named in `sh:ignoredProperties`.
+- `sh:minInclusive` and `sh:maxInclusive` take an `xsd:integer`, `xsd:decimal`,
+  `xsd:double`, `xsd:float`, `xsd:date` or `xsd:dateTime`.
+- Beside these terms a shape may have a type, an `rdfs:label` and an
+  `rdfs:comment`. Any other word on a shape is refused, since it may be a term
+  that is misspelt. What is said of other nodes is left alone.
+- Hand over all the shapes together: one that no shape with a target leads to is
+  refused, and `owl:imports` fetches nothing and is refused.
+- Every fault in the form of the shapes is named in one run, each on a line of
+  the message.
+
+### Limits
+
+- **Shapes and queries are written by people we trust, and are read before they
+  are used.** Nothing here stops a costly one, and it can take for ever: a
+  pattern such as `^(a+)+$`, a query that multiplies long lists, or many layers
+  of shapes or classes that share members. A query with thousands of nested
+  brackets can leave the query engine broken until the process ends, and every
+  query after it is then an error.
+- **`sh:datatype` does not check that a date exists**: `"2026-02-30"^^xsd:date`
+  passes. It does not check the form of an `xsd:anyURI`.
+- **`sh:minInclusive` and `sh:maxInclusive` compare as JavaScript numbers and
+  dates.** Whole numbers above 9007199254740991, decimals with more than about 15
+  digits, and parts of a millisecond may be taken as equal when they are not.
 
 ## Architectural decisions
 
@@ -43,6 +101,7 @@ pnpm --filter @oaknational/graph-validate type-check
 pnpm --filter @oaknational/graph-validate lint
 pnpm --filter @oaknational/graph-validate test
 pnpm --filter @oaknational/graph-validate build
+pnpm --filter @oaknational/graph-validate test:e2e
 ```
 
 ## License
