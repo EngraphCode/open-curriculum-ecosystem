@@ -7,7 +7,7 @@
     "edge-plan": {
       "severity": "error",
       "places": [
-        "alpha/work-plan-3.md [hasEdge]"
+        "alpha/work-plan-3.md [edges]"
       ]
     }
   }

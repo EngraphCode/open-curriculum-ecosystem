@@ -14,6 +14,9 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
 
+/** What macOS writes into a folder that somebody opens. It is passed over wherever it stands. */
+export const LEFT_BY_MACOS = '.DS_Store';
+
 /** One entry of a folder. */
 export interface FolderEntry {
   readonly name: string;

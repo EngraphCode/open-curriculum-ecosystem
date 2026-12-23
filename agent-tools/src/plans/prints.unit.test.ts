@@ -14,14 +14,14 @@ const fault = {
 const check: PlanCheck = {
   rulesRan: true,
   faults: [
-    { ...fault, title: 'A plan', heldBy: 'hasProof', field: 'proofKind' },
+    { ...fault, part: '#c1', title: 'A plan', heldBy: 'proofs', field: 'kind' },
     { ...fault, rule: 'known-type' },
     { ...fault, rule: 'known-type' },
     { ...fault, rule: 'too-long', severity: 'warning' },
   ],
 };
 const ERRORS = `Errors (3)
-- alpha/a.md (A plan) [hasProof]: proof-kind
+- alpha/a.md#c1 (A plan) [proofs]: proof-kind
 - alpha/a.md: known-type
 - alpha/a.md: known-type
 `;
@@ -48,7 +48,8 @@ describe('an expected print', () => {
 
   it.each([
     ['another word in a title', 'A plan', 'One plan', 2],
-    ['another field', '[hasProof]', '[hasEdge]', 2],
+    ['another field', '[proofs]', '[edges]', 2],
+    ['another criterion', '#c1', '#c2', 2],
     ['another rule', 'proof-kind', 'proof-kinds', 2],
     ['another count', '(3)', '(2)', 1],
     ['a word after the heading', '(3)', '(3): x', 1],

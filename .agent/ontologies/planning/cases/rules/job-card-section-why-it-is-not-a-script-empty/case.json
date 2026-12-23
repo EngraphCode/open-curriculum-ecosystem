@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "job-card-section-why-it-is-not-a-script": {
+      "severity": "error",
+      "places": [
+        "alpha/job-card-2.md"
+      ]
+    }
+  }
+}

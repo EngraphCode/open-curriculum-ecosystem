@@ -10,7 +10,13 @@ import type { PlanText } from '@oaknational/graph-ingest/front-matter';
 import { err, ok, type Result } from '@oaknational/result';
 
 import { errorCodeOf } from '../core/error-code.js';
-import { readFolder, readTree, type PlanFileSystem, type ReadError } from './file-system.js';
+import {
+  LEFT_BY_MACOS,
+  readFolder,
+  readTree,
+  type PlanFileSystem,
+  type ReadError,
+} from './file-system.js';
 
 /** A repository's name, and the folder that holds its plans. */
 export interface Root {
@@ -49,7 +55,7 @@ export function judgeNames(repositories: readonly string[]): Result<undefined, R
 }
 
 /** What a root may hold beside its plans: words about them, and what macOS writes into a folder. */
-const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', '.DS_Store']);
+const PASSED_OVER: ReadonlySet<string> = new Set(['README.md', LEFT_BY_MACOS]);
 
 const isPlan = (name: string): boolean =>
   name.toLowerCase().endsWith('.md') && !PASSED_OVER.has(name);

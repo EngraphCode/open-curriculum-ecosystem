@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { ONTOLOGY_FOLDER, readOntologyFiles } from './read-ontology.js';
-import { treeOf } from './test-helpers/tree.js';
+import { treeOf, withSlashes } from './test-helpers/tree.js';
 
 const FOLDER = `/repo/${ONTOLOGY_FOLDER}`;
 const files = {
@@ -49,7 +49,7 @@ describe('the folders of rules', () => {
     );
 
     expect(result).toMatchObject({ ok: false, error: { name: 'stray-file' } });
-    expect(!result.ok && result.error.message).toContain(`${FOLDER}/${stray} `);
+    expect(!result.ok && withSlashes(result.error.message)).toContain(`${FOLDER}/${stray} `);
     expect(!result.ok && result.error.message).toContain(`ends in ${ending}.`);
   });
 });

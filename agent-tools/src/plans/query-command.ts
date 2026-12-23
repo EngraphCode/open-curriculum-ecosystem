@@ -38,7 +38,7 @@ function layOne(
   }
   const expectation = readExpectation(files);
   const laid = expectation.ok ? layCase(files, expectation.value, ground) : expectation;
-  return mapErr(laid, ({ message }) => ({ name: 'bad-case', message }));
+  return mapErr(laid, (cause) => ({ name: 'bad-case', message: cause.message, cause }));
 }
 
 async function readSet(

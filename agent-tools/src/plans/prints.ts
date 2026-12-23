@@ -40,12 +40,13 @@ interface PrintedSection {
 type PrintedSections = ReadonlyMap<string, PrintedSection>;
 
 /** A fault without what stands after its rule in the print. */
-function upToRule({ place, title, heldBy, rule, severity }: PlanFault): PlanFault {
+function upToRule({ place, part, title, heldBy, rule, severity }: PlanFault): PlanFault {
   return {
     place,
     rule,
     severity,
     message: '',
+    ...(part !== undefined && { part }),
     ...(title !== undefined && { title }),
     ...(heldBy !== undefined && { heldBy }),
   };

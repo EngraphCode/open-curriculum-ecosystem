@@ -484,15 +484,16 @@ task-level, `turbo.json`) and remove the clamp.
 
 ### Cached tasks (fast on repeat runs)
 
-| Task          | Cached | Notes                                           |
-| ------------- | ------ | ----------------------------------------------- |
-| `build`       | ✅     | Rebuilds only when inputs change                |
-| `sdk-codegen` | ✅     | Regenerates only when _committed_ inputs change |
-| `type-check`  | ✅     | Re-checks only when source changes              |
-| `lint`        | ✅     | Re-lints only when source changes               |
-| `test`        | ✅     | Re-runs only when source/tests change           |
-| `test:e2e`    | ✅     | Re-runs only when e2e tests change              |
-| `test:ui`     | ✅     | Re-runs only when UI tests change               |
+| Task                         | Cached | Notes                                                                                |
+| ---------------------------- | ------ | ------------------------------------------------------------------------------------ |
+| `build`                      | ✅     | Rebuilds only when inputs change                                                     |
+| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                                      |
+| `type-check`                 | ✅     | Re-checks only when source changes                                                   |
+| `lint`                       | ✅     | Re-lints only when source changes                                                    |
+| `test`                       | ✅     | Re-runs only when source/tests change                                                |
+| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                                   |
+| `test:ui`                    | ✅     | Re-runs only when UI tests change                                                    |
+| `validate-planning-ontology` | ✅     | Re-runs only when `agent-tools`, the planning ontology or the page of themes changes |
 
 ### A task's declared outputs must cover its full write-set
 

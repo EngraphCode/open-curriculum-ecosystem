@@ -124,7 +124,7 @@
     "part": "reviews.0.perspective",
     "change": "remove",
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -132,7 +132,7 @@
     "part": "reviews.0.perspective",
     "change": { "set": 7 },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -140,7 +140,7 @@
     "part": "reviews.0.perspective",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -148,7 +148,7 @@
     "part": "reviews.0.reviewer",
     "change": "remove",
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -156,7 +156,7 @@
     "part": "reviews.0.reviewer",
     "change": { "set": 7 },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -164,7 +164,7 @@
     "part": "reviews.0.reviewer",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -172,7 +172,7 @@
     "part": "reviews.0.moment",
     "change": "remove",
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -180,7 +180,7 @@
     "part": "reviews.0.moment",
     "change": { "set": 7 },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -188,7 +188,7 @@
     "part": "reviews.0.moment",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -196,7 +196,7 @@
     "part": "reviews.0.pull_request",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-pull-request": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {
@@ -204,7 +204,7 @@
     "part": "reviews.0.pull_request",
     "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["beta/vision.md [hasReview]"] }
+      "review-pull-request": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
     }
   },
   {

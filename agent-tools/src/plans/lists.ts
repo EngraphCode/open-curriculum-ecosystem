@@ -66,14 +66,35 @@ function judgeRule(
       ];
 }
 
+/** Each row that a case cites and no list has, with the first case that cites it. */
+function rowsOnNoList(
+  listed: ProofList['rows'],
+  results: readonly CaseResult[],
+): readonly string[] {
+  const citing = new Map<number, string>();
+  for (const { name, rows } of results) {
+    for (const row of rows.filter((one) => !listed.has(one) && !citing.has(one))) {
+      citing.set(row, name);
+    }
+  }
+  return [...citing].map(
+    ([row, name]) => `the row ${String(row)} is on no list, and the case "${name}" cites it`,
+  );
+}
+
 /**
  * Hold a run of every case to what must be proved. Each sentence is a row with no
- * case, a rule that nothing breaks, or a rule that is broken and is on no list or
- * has another severity there, with the first case that breaks it.
+ * case, a rule that nothing breaks, a rule that is broken and is on no list or
+ * has another severity there, with the first case that breaks it, or a row that is
+ * on no list, with the first case that cites it.
+ *
+ * @param ruleNames - Every rule of the ontology. One that is on no list and that no
+ *   case breaks would otherwise be seen by nobody.
  */
 export function judgeList(
   { rows, rules }: ProofList,
   results: readonly CaseResult[],
+  ruleNames: readonly string[],
 ): readonly string[] {
   const proved = new Set(results.flatMap((result) => result.rows));
   const broken = new Map<string, readonly string[]>();
@@ -91,5 +112,9 @@ export function judgeList(
       .filter((rule) => !names.has(rule))
       .map((rule) => `no case breaks the rule ${rule}`),
     ...[...broken.values()].flat(),
+    ...ruleNames
+      .filter((rule) => !rules.has(rule) && !names.has(rule))
+      .map((rule) => `the rule ${rule} is on no list, and no case breaks it`),
+    ...rowsOnNoList(rows, results),
   ];
 }

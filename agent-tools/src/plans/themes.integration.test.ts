@@ -72,6 +72,21 @@ describe('checkThemes', () => {
   });
 
   it.each([
+    ['with no backticks', '| innovation-kit | What turns capabilities into experiences |'],
+    ['with no wording', '| `innovation-kit` |'],
+    ['set in by two spaces, with one backtick', '  | `innovation-kit | What turns |'],
+  ])('refuses a row of the page %s, by its text', async (_, row) => {
+    const { exitCode, errors } = await checkFiles({
+      [PAGE]: pageOf(SERVED, row),
+      [THEMES]: themesOf(SERVED_THEME),
+    });
+
+    expect(exitCode).toBe(2);
+    expect(errors.join('\n')).toMatch(/^bad-area: /u);
+    expect(errors.join('\n')).toContain(row.trim());
+  });
+
+  it.each([
     ['a page with no area', { [PAGE]: pageOf(), [THEMES]: themesOf() }, 'impact-areas.md'],
     ['a list with no theme', { [PAGE]: pageOf(KIT), [THEMES]: themesOf() }, 'themes.ttl'],
     ['a page that is not there', { [THEMES]: themesOf(KIT_THEME) }, 'impact-areas.md'],

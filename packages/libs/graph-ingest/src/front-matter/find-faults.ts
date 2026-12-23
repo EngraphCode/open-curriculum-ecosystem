@@ -59,7 +59,10 @@ async function faultOf(
 const NO_ADDRESS = 'is on no list, and can be no address';
 
 const LOSSES: readonly (readonly [Loss, string])[] = [
-  ['list', 'is an empty list: leave the field out'],
+  [
+    'list',
+    'is an empty list: write at least one entry, or leave the field out where the form does not ask for it',
+  ],
   ['date', 'is not a real date, written as 2026-12-20 is'],
   ['time', 'is not a real date and time, written as 2026-12-20T13:21:47Z is'],
   ['zone', 'has no zone: write the zone, such as Z'],

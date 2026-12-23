@@ -15,7 +15,7 @@ const two = file('stage-2.json', { rows: [5], rules: { 'too-long': 'warning' } }
 const right = {
   name: 'one',
   mismatches: [],
-  rows: [1, 12, 99],
+  rows: [1, 12],
   found: [{ rule: 'known-type', severity: 'error' }],
 } as const;
 const other = {
@@ -27,13 +27,20 @@ const other = {
 
 describe('the lists of what must be proved', () => {
   it('hold a run in which each row has a case and each rule is broken', () => {
-    expect(judgeList(unwrapOrThrow(readLists([one])), [right])).toStrictEqual([]);
-    expect(judgeList(unwrapOrThrow(readLists([one, two])), [right, other])).toStrictEqual([]);
+    expect(judgeList(unwrapOrThrow(readLists([one])), [right], ['known-type'])).toStrictEqual([]);
+    expect(
+      judgeList(unwrapOrThrow(readLists([one, two])), [right, other], ['known-type', 'too-long']),
+    ).toStrictEqual([]);
   });
 
   it.each([
     ['a row with no case', { ...right, rows: [1] }, 'row 12 has no case'],
     ['a rule that nothing breaks', { ...right, found: [] }, 'no case breaks the rule known-type'],
+    [
+      'a row that is on no list',
+      { ...right, rows: [1, 99, 12] },
+      'the row 99 is on no list, and the case "one" cites it',
+    ],
     [
       'a rule that is on no list',
       { ...right, found: [...right.found, ...other.found] },
@@ -45,13 +52,25 @@ describe('the lists of what must be proved', () => {
       'the rule known-type is on the list with the severity error, and the case "one" breaks it with the severity warning',
     ],
   ])('refuse %s, by name', (_, result, said) => {
-    expect(judgeList(unwrapOrThrow(readLists([one])), [result])).toStrictEqual([said]);
+    expect(judgeList(unwrapOrThrow(readLists([one])), [result], [])).toStrictEqual([said]);
   });
 
-  it('name a rule once, however many cases break it', () => {
+  it('refuse a rule of the ontology that no list has and no case breaks, by name', () => {
     const list = unwrapOrThrow(readLists([one]));
 
-    expect(judgeList(list, [right, other, { ...other, name: 'three' }])).toHaveLength(1);
+    expect(judgeList(list, [right], ['known-type', 'forgotten'])).toStrictEqual([
+      'the rule forgotten is on no list, and no case breaks it',
+    ]);
+  });
+
+  it('name a rule and a row once, however many cases have them', () => {
+    const list = unwrapOrThrow(readLists([one]));
+    const results = [right, other, { ...other, name: 'three' }];
+
+    expect(judgeList(list, results, ['known-type', 'too-long'])).toStrictEqual([
+      'the rule too-long is on no list, and the case "two" breaks it',
+      'the row 5 is on no list, and the case "two" cites it',
+    ]);
   });
 
   it.each([

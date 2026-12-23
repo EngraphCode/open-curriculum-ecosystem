@@ -4,7 +4,7 @@
     "review-no-other": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-2.md [hasWorkPlanReview]"
+        "alpha/delivery-plan-2.md [work_plan_reviews]"
       ]
     }
   }

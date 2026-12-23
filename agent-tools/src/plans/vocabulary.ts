@@ -16,6 +16,9 @@ export const PLAN = `${ONTOLOGY}#`;
 /** The address under which each plan stands, by its `id`. */
 export const PLAN_BASE = `${ONTOLOGY}/`;
 
+/** The type of each repository that is read. */
+export const PLAN_REPOSITORY = `${PLAN}Repository`;
+
 /** What the address of every rule starts with. The rest is the rule's name. */
 export const RULE_BASE = `${ONTOLOGY}-shapes#`;
 

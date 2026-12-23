@@ -17,7 +17,7 @@ rule:job-card a sh:NodeShape ;
     rule:job-card-themes ,
     rule:job-card-serves ,
     rule:job-card-kind ,
-    rule:job-card-writes ,
+    rule:job-card-reads-only ,
     rule:job-card-called-by ,
     rule:job-card-tier ,
     rule:job-card-steps ,
@@ -81,10 +81,20 @@ rule:job-card-upkeep a sh:NodeShape ;
 
 # ================================================================ the routine
 
-rule:job-card-writes a sh:PropertyShape ;
-  sh:path plan:writes ;
-  sh:minCount 1 ;
-  sh:message "A job card has no `writes`. List each place that it changes, with its `repository` and its `path` or `search`." .
+# That a job card has exactly one of `writes` and `reads_only` is held here alone.
+rule:job-card-writes-or-reads a sh:NodeShape ;
+  sh:targetClass plan:JobCard ;
+  sh:xone (
+    [ sh:path plan:writes ; sh:minCount 1 ]
+    [ sh:path plan:readsOnly ; sh:minCount 1 ]
+  ) ;
+  sh:message "A job card has either `writes`, each place that it changes, with its `repository` and its `path` or `search`, or `reads_only: true` where it changes none, and not both. Add the one that is true, or take one out." .
+
+rule:job-card-reads-only a sh:PropertyShape ;
+  sh:path plan:readsOnly ;
+  sh:maxCount 1 ;
+  sh:in ( true ) ;
+  sh:message "The `reads_only` of a job card is `true`, without quotes, and nothing else. Where the card changes a place, write `writes` in its stead." .
 
 rule:job-card-called-by a sh:PropertyShape ;
   sh:path plan:calledBy ;
@@ -141,8 +151,8 @@ rule:job-card-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
-    plan:title plan:hasTheme plan:serves plan:workKind plan:upkeepReason plan:writes plan:calledBy
+    plan:title plan:hasTheme plan:serves plan:workKind plan:upkeepReason plan:writes plan:readsOnly plan:calledBy
     plan:capabilityTier plan:steps plan:scriptedPart plan:replaces
     plan:whyNotScript plan:generated
   ) ;
-  sh:message "This job card has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `serves`, `kind`, `upkeep`, `writes`, `called_by`, `tier`, `steps`, `scripted_part` and `replaces`; its headings are Why it is not a script and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This job card has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `serves`, `kind`, `upkeep`, `writes` or `reads_only`, `called_by`, `tier`, `steps`, `scripted_part` and `replaces`; its headings are Why it is not a script and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .

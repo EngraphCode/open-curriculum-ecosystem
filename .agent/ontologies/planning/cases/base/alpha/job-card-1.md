@@ -5,9 +5,7 @@ title: Count the packets in a drawer, by hand
 themes: []
 serves: 613eff72-6630-4ad6-b00a-1a1110db64ee
 kind: new work
-writes:
-  - repository: alpha
-    path: counts/by-hand.txt
+reads_only: true
 called_by: Implementer
 tier: light
 steps:

@@ -178,6 +178,7 @@
         "search": "https://example.org/oce/planning#search"
       }
     },
+    "reads_only": "https://example.org/oce/planning#readsOnly",
     "estimate_minutes": "https://example.org/oce/planning#estimateMinutes",
     "taken_by": {
       "@id": "https://example.org/oce/planning#takenBy",

@@ -41,7 +41,7 @@ WHERE {
     IF(?wrongTier,
       "The `takes_slot_of` of a work plan is the `id` of one delivery plan, and of nothing else. Write that of a delivery plan with `state: live`.",
     IF(?notLive,
-      "This work plan is not closed, and its `takes_slot_of` is a delivery plan that is not live. Write the `id` of one with `state: live` or, where none is live, take out `takes_slot_of` and `number`.",
+      "This work plan is not closed, and its `takes_slot_of` is a delivery plan that is not live. If its `state` is misspelt, mend that first. Write the `id` of one with `state: live` or, where none is live, take out `takes_slot_of` and `number`.",
       "This work plan has `restores`, and a delivery plan is live, so it takes a slot of one. Add `takes_slot_of`, with the `id` of a delivery plan that has `state: live`, and a `number`."
     )))) AS ?message)
 }

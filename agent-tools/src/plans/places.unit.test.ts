@@ -19,6 +19,10 @@ const lastCell = blankNode('last-cell');
 const term = (name: string): ReturnType<typeof namedNode> => namedNode(`${PLAN}${name}`);
 
 const graph = {
+  words: new Map([
+    [`${PLAN}hasProof`, 'proofs'],
+    [`${PLAN}hasStage`, 'stages'],
+  ]),
   quads: [
     quad(one, term('title'), literal('One')),
     quad(two, term('title'), literal('Two')),
@@ -56,9 +60,9 @@ describe('placesOf', () => {
       [{ place: 'alpha/one.md', title: 'One', heldBy: 'shows' }],
     ],
     [
-      'a text in a list, by the field that has the list',
+      'a text in a list, by the field that has the list, as its writer types it',
       literal('the last stage'),
-      [{ place: 'beta/two.md', title: 'Two', heldBy: 'hasStage' }],
+      [{ place: 'beta/two.md', title: 'Two', heldBy: 'stages' }],
     ],
     [
       'a text that two plans hold, in both',
@@ -70,9 +74,9 @@ describe('placesOf', () => {
     ],
     ['a text that no plan holds', literal('gone'), [{ place: 'in no plan (gone)' }]],
     [
-      'a nameless part, by the field that holds it',
+      'a nameless part, by the field and the part with an address that hold it',
       part,
-      [{ place: 'alpha/one.md', title: 'One', heldBy: 'hasProof' }],
+      [{ place: 'alpha/one.md', part: '#c1', title: 'One', heldBy: 'proofs' }],
     ],
     ['a repository that was read, by its name', wasRead, [{ place: 'alpha' }]],
     [
@@ -90,7 +94,12 @@ describe('placesOf', () => {
       onlyCarried,
       [{ place: 'beta/two.md', title: 'Two', heldBy: 'hasTheme' }],
     ],
-    ['a part with an address, by its file alone', criterion, [{ place: 'alpha/one.md' }]],
+    [
+      'a part with an address, by its file and its id',
+      criterion,
+      [{ place: 'alpha/one.md', part: '#c1' }],
+    ],
+    ['a plan, by its file alone', one, [{ place: 'alpha/one.md' }]],
     [
       'a nameless part of no plan, with no label',
       blankNode('b7'),

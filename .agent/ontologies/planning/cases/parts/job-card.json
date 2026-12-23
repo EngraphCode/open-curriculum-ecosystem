@@ -148,7 +148,7 @@
     "part": "upkeep.source",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-source": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-source": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -156,7 +156,7 @@
     "part": "upkeep.source",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-source": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-source": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -164,7 +164,7 @@
     "part": "upkeep.rating",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-rating": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-rating": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -172,7 +172,7 @@
     "part": "upkeep.rating",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-rating": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-rating": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -180,7 +180,7 @@
     "part": "upkeep.changed_outside",
     "change": "remove",
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -188,7 +188,7 @@
     "part": "upkeep.changed_outside",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -196,7 +196,7 @@
     "part": "upkeep.changed_outside",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -204,8 +204,8 @@
     "part": "upkeep.unused",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] },
-      "upkeep-unused": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] },
+      "upkeep-unused": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -213,8 +213,8 @@
     "part": "upkeep.unused",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] },
-      "upkeep-unused": { "severity": "error", "places": ["alpha/job-card-2.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] },
+      "upkeep-unused": { "severity": "error", "places": ["alpha/job-card-2.md [upkeep]"] }
     }
   },
   {
@@ -222,7 +222,40 @@
     "part": "writes",
     "change": "remove",
     "breaks": {
-      "job-card-writes": { "severity": "error", "places": ["alpha/job-card-2.md"] }
+      "job-card-writes-or-reads": { "severity": "error", "places": ["alpha/job-card-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/job-card-2.md",
+    "part": "reads_only",
+    "change": { "set": false },
+    "breaks": {
+      "job-card-writes-or-reads": { "severity": "error", "places": ["alpha/job-card-2.md"] },
+      "job-card-reads-only": { "severity": "error", "places": ["alpha/job-card-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/job-card-1.md",
+    "part": "reads_only",
+    "change": "remove",
+    "breaks": {
+      "job-card-writes-or-reads": { "severity": "error", "places": ["alpha/job-card-1.md"] }
+    }
+  },
+  {
+    "file": "alpha/job-card-1.md",
+    "part": "reads_only",
+    "change": { "set": "one text" },
+    "breaks": {
+      "job-card-reads-only": { "severity": "error", "places": ["alpha/job-card-1.md"] }
+    }
+  },
+  {
+    "file": "alpha/job-card-1.md",
+    "part": "reads_only",
+    "change": { "set": [true, false] },
+    "breaks": {
+      "job-card-reads-only": { "severity": "error", "places": ["alpha/job-card-1.md"] }
     }
   },
   {
@@ -464,7 +497,7 @@
     "part": "scripted_part.script",
     "change": "remove",
     "breaks": {
-      "scripted-part-script": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-script": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -472,7 +505,7 @@
     "part": "scripted_part.script",
     "change": { "set": 7 },
     "breaks": {
-      "scripted-part-script": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-script": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -480,7 +513,7 @@
     "part": "scripted_part.script",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "scripted-part-script": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-script": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -488,7 +521,7 @@
     "part": "scripted_part.match",
     "change": "remove",
     "breaks": {
-      "scripted-part-match": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-match": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -496,7 +529,7 @@
     "part": "scripted_part.match",
     "change": { "set": 7 },
     "breaks": {
-      "scripted-part-match": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-match": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -504,7 +537,7 @@
     "part": "scripted_part.match",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "scripted-part-match": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-match": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -512,7 +545,7 @@
     "part": "scripted_part.place",
     "change": "remove",
     "breaks": {
-      "scripted-part-place": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-place": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -520,7 +553,7 @@
     "part": "scripted_part.place",
     "change": { "set": 7 },
     "breaks": {
-      "scripted-part-place": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-place": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -528,7 +561,7 @@
     "part": "scripted_part.place",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "scripted-part-place": { "severity": "error", "places": ["alpha/job-card-2.md [scriptedPart]"] }
+      "scripted-part-place": { "severity": "error", "places": ["alpha/job-card-2.md [scripted_part]"] }
     }
   },
   {
@@ -544,7 +577,8 @@
     "part": "replaces",
     "change": { "set": ["638a2c7d-6a00-4152-8a88-3e13e867cc93", "a7791e52-961a-430f-8a6f-95cf71e0fc9a"] },
     "breaks": {
-      "job-card-replaces": { "severity": "error", "places": ["alpha/job-card-2.md"] }
+      "job-card-replaces": { "severity": "error", "places": ["alpha/job-card-2.md"] },
+      "points-to-itself": { "severity": "error", "places": ["alpha/job-card-2.md"] }
     }
   },
   {

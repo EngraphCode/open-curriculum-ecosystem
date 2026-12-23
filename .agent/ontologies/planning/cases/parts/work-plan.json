@@ -222,7 +222,7 @@
     "part": "upkeep.source",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-source": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeepReason]"] }
+      "upkeep-source": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
     }
   },
   {
@@ -230,7 +230,7 @@
     "part": "upkeep.source",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-source": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeepReason]"] }
+      "upkeep-source": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
     }
   },
   {
@@ -238,7 +238,7 @@
     "part": "upkeep.rating",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-rating": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeepReason]"] }
+      "upkeep-rating": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
     }
   },
   {
@@ -246,7 +246,7 @@
     "part": "upkeep.rating",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-rating": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeepReason]"] }
+      "upkeep-rating": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
     }
   },
   {
@@ -254,7 +254,7 @@
     "part": "upkeep.changed_outside",
     "change": "remove",
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
     }
   },
   {
@@ -262,7 +262,7 @@
     "part": "upkeep.changed_outside",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
     }
   },
   {
@@ -270,7 +270,7 @@
     "part": "upkeep.changed_outside",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["alpha/work-plan-5.md [upkeep]"] }
     }
   },
   {
@@ -278,7 +278,7 @@
     "part": "upkeep.unused",
     "change": "remove",
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["beta/work-plan-12.md [upkeepReason]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
     }
   },
   {
@@ -286,7 +286,7 @@
     "part": "upkeep.unused",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-unused": { "severity": "error", "places": ["beta/work-plan-12.md [upkeepReason]"] }
+      "upkeep-unused": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
     }
   },
   {
@@ -294,7 +294,7 @@
     "part": "upkeep.unused",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-unused": { "severity": "error", "places": ["beta/work-plan-12.md [upkeepReason]"] }
+      "upkeep-unused": { "severity": "error", "places": ["beta/work-plan-12.md [upkeep]"] }
     }
   },
   {
@@ -310,7 +310,7 @@
     "part": "criteria.0.id",
     "change": "remove",
     "breaks": {
-      "criterion-id": { "severity": "error", "places": ["alpha/work-plan-5.md [hasCriterion]"] }
+      "criterion-id": { "severity": "error", "places": ["alpha/work-plan-5.md [criteria]"] }
     }
   },
   {
@@ -366,7 +366,7 @@
     "part": "criteria.0.proofs.0.kind",
     "change": "remove",
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [hasProof]"] }
+      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
     }
   },
   {
@@ -374,7 +374,7 @@
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": "guess" },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [hasProof]"] }
+      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
     }
   },
   {
@@ -382,7 +382,7 @@
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": ["test", "measurement"] },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [hasProof]"] }
+      "proof-kind": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
     }
   },
   {
@@ -390,7 +390,7 @@
     "part": "criteria.0.proofs.0.shows",
     "change": "remove",
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [hasProof]"] }
+      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
     }
   },
   {
@@ -398,7 +398,7 @@
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": 7 },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [hasProof]"] }
+      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
     }
   },
   {
@@ -406,7 +406,7 @@
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [hasProof]"] }
+      "proof-shows": { "severity": "error", "places": ["alpha/work-plan-5.md [proofs]"] }
     }
   },
   {
@@ -414,7 +414,7 @@
     "part": "criteria.0.proofs.1.reader",
     "change": "remove",
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [hasProof]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [proofs]"] }
     }
   },
   {
@@ -422,7 +422,7 @@
     "part": "criteria.0.proofs.1.reader",
     "change": { "set": 7 },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [hasProof]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [proofs]"] }
     }
   },
   {
@@ -430,7 +430,7 @@
     "part": "criteria.0.proofs.1.reader",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [hasProof]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/work-plan-1.md [proofs]"] }
     }
   },
   {
@@ -446,7 +446,7 @@
     "part": "reviews.0.perspective",
     "change": "remove",
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -454,7 +454,7 @@
     "part": "reviews.0.perspective",
     "change": { "set": 7 },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -462,7 +462,7 @@
     "part": "reviews.0.perspective",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -470,7 +470,7 @@
     "part": "reviews.0.reviewer",
     "change": "remove",
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -478,7 +478,7 @@
     "part": "reviews.0.reviewer",
     "change": { "set": 7 },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -486,7 +486,7 @@
     "part": "reviews.0.reviewer",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -494,7 +494,7 @@
     "part": "reviews.0.moment",
     "change": "remove",
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -502,7 +502,7 @@
     "part": "reviews.0.moment",
     "change": { "set": 7 },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -510,7 +510,7 @@
     "part": "reviews.0.moment",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -518,7 +518,7 @@
     "part": "reviews.0.pull_request",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-pull-request": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -526,7 +526,7 @@
     "part": "reviews.0.pull_request",
     "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["alpha/work-plan-6.md [hasReview]"] }
+      "review-pull-request": { "severity": "error", "places": ["alpha/work-plan-6.md [reviews]"] }
     }
   },
   {
@@ -542,7 +542,7 @@
     "part": "edges.0.kind",
     "change": "remove",
     "breaks": {
-      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -550,7 +550,7 @@
     "part": "edges.0.kind",
     "change": { "set": "blocking" },
     "breaks": {
-      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -558,7 +558,7 @@
     "part": "edges.0.kind",
     "change": { "set": ["ordering", "interface"] },
     "breaks": {
-      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-kind": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -566,7 +566,7 @@
     "part": "edges.0.plan",
     "change": "remove",
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -574,7 +574,7 @@
     "part": "edges.0.plan",
     "change": { "set": "b8493f11-230b-4f6b-b850-c750efcf43a" },
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -582,7 +582,7 @@
     "part": "edges.0.plan",
     "change": { "set": ["b8493f11-230b-4f6b-b850-c750efcf43ad", "613eff72-6630-4ad6-b00a-1a1110db64ee"] },
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -590,7 +590,7 @@
     "part": "edges.0.pull_request",
     "change": "remove",
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-7.md [hasEdge]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/work-plan-7.md [edges]"] }
     }
   },
   {
@@ -598,7 +598,7 @@
     "part": "edges.0.pull_request",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#B" },
     "breaks": {
-      "edge-pull-request": { "severity": "error", "places": ["alpha/work-plan-7.md [hasEdge]"] }
+      "edge-pull-request": { "severity": "error", "places": ["alpha/work-plan-7.md [edges]"] }
     }
   },
   {
@@ -606,7 +606,7 @@
     "part": "edges.0.pull_request",
     "change": { "set": ["775b34a8-836c-4a8e-8536-da2eeefd235b#B", "https://example.org/gamma/pull/12"] },
     "breaks": {
-      "edge-pull-request": { "severity": "error", "places": ["alpha/work-plan-7.md [hasEdge]"] }
+      "edge-pull-request": { "severity": "error", "places": ["alpha/work-plan-7.md [edges]"] }
     }
   },
   {
@@ -614,7 +614,7 @@
     "part": "edges.0.result",
     "change": "remove",
     "breaks": {
-      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -622,7 +622,7 @@
     "part": "edges.0.result",
     "change": { "set": 7 },
     "breaks": {
-      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -630,7 +630,7 @@
     "part": "edges.0.result",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [hasEdge]"] }
+      "edge-result": { "severity": "error", "places": ["alpha/work-plan-3.md [edges]"] }
     }
   },
   {
@@ -758,7 +758,7 @@
     "part": "taken_by.role",
     "change": "remove",
     "breaks": {
-      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [takenBy]"] }
+      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
     }
   },
   {
@@ -766,7 +766,7 @@
     "part": "taken_by.role",
     "change": { "set": 7 },
     "breaks": {
-      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [takenBy]"] }
+      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
     }
   },
   {
@@ -774,7 +774,7 @@
     "part": "taken_by.role",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [takenBy]"] }
+      "taken-by-role": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
     }
   },
   {
@@ -782,7 +782,7 @@
     "part": "taken_by.agent",
     "change": "remove",
     "breaks": {
-      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [takenBy]"] }
+      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
     }
   },
   {
@@ -790,7 +790,7 @@
     "part": "taken_by.agent",
     "change": { "set": 7 },
     "breaks": {
-      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [takenBy]"] }
+      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
     }
   },
   {
@@ -798,7 +798,7 @@
     "part": "taken_by.agent",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [takenBy]"] }
+      "taken-by-agent": { "severity": "error", "places": ["alpha/work-plan-2.md [taken_by]"] }
     }
   },
   {
@@ -813,6 +813,14 @@
     "file": "alpha/work-plan-2.md",
     "part": "taken_at",
     "change": { "set": "yesterday" },
+    "breaks": {
+      "bad-value": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
+    }
+  },
+  {
+    "file": "alpha/work-plan-2.md",
+    "part": "taken_at",
+    "change": { "set": "2026-12-23T12:28:40" },
     "breaks": {
       "bad-value": { "severity": "error", "places": ["alpha/work-plan-2.md"] }
     }
@@ -838,7 +846,7 @@
     "part": "closed.at",
     "change": "remove",
     "breaks": {
-      "closing-at": { "severity": "error", "places": ["alpha/work-plan-1.md [closing]"] }
+      "closing-at": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
     }
   },
   {
@@ -854,7 +862,7 @@
     "part": "closed.at",
     "change": { "set": ["2026-12-23T10:52:15Z", "2026-12-23T10:58:15Z"] },
     "breaks": {
-      "closing-at": { "severity": "error", "places": ["alpha/work-plan-1.md [closing]"] }
+      "closing-at": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
     }
   },
   {
@@ -862,7 +870,7 @@
     "part": "closed.as",
     "change": "remove",
     "breaks": {
-      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closing]"] }
+      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
     }
   },
   {
@@ -870,7 +878,7 @@
     "part": "closed.as",
     "change": { "set": "finished" },
     "breaks": {
-      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closing]"] }
+      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
     }
   },
   {
@@ -878,7 +886,7 @@
     "part": "closed.as",
     "change": { "set": ["done", "abandoned"] },
     "breaks": {
-      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closing]"] }
+      "closing-as": { "severity": "error", "places": ["alpha/work-plan-1.md [closed]"] }
     }
   },
   {

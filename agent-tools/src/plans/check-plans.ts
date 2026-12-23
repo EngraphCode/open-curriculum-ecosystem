@@ -10,10 +10,10 @@ import type { FrontMatterError } from '@oaknational/graph-ingest/front-matter';
 import { check, type Finding, type GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
-import { buildGraph, type PlanningGraph, type PlanningOntology } from './build-graph.js';
-import { lastPartOf, placesOf, type Place } from './places.js';
+import { buildGraph, ruleName, type PlanningGraph, type PlanningOntology } from './build-graph.js';
+import { fileOf, placesOf, wordFor, type Place } from './places.js';
 import type { PlanSet } from './read-roots.js';
-import { RULE_BASE, XSD_DATE_TIME } from './vocabulary.js';
+import { XSD_DATE_TIME } from './vocabulary.js';
 
 /** One place where a plan breaks a rule, or cannot be read. */
 export interface PlanFault extends Place {
@@ -50,11 +50,11 @@ export function toLoaderFaults(
   const faults: PlanFault[] = [];
   for (const error of errors) {
     if (error.name === 'bad-context' || error.name === 'bad-repository') {
-      return err({ name: error.name, message: error.message });
+      return err(error);
     }
-    const { name, repository, path, message, key } = error;
+    const { name, message, key } = error;
     const fault = {
-      place: `${repository}/${path}`,
+      place: fileOf(error),
       rule: name,
       severity: 'error',
       message,
@@ -66,10 +66,8 @@ export function toLoaderFaults(
 
 function toRuleFaults(finding: Finding, graph: PlanningGraph): readonly PlanFault[] {
   const { severity, message, path, notFilled } = finding;
-  const rule = finding.rule.startsWith(RULE_BASE)
-    ? finding.rule.slice(RULE_BASE.length)
-    : finding.rule;
-  const field = path === undefined ? {} : { field: lastPartOf(path) };
+  const rule = ruleName(finding.rule);
+  const field = path === undefined ? {} : { field: wordFor(path, graph) };
   return placesOf(finding.subject, graph).map((place) => ({
     rule,
     severity,

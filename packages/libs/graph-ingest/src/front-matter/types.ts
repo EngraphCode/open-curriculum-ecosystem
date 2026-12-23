@@ -75,6 +75,9 @@ interface Caused {
  * `1234567` for a name, is not refused here: it reaches the graph as a number,
  * for the field's own rule to refuse.
  *
+ * `second-front-matter` is a `---` that is the first line with anything on it
+ * after the front matter. The fields after it would be read by nothing.
+ *
  * `links-nowhere` is a link by id to a plan, or to a part of one, that no file
  * gives. Text that is no such id is not taken for a broken link.
  *
@@ -84,6 +87,7 @@ interface Caused {
 export type PlanFileErrorName =
   | 'no-front-matter'
   | 'bad-front-matter'
+  | 'second-front-matter'
   | 'bad-id'
   | 'duplicate-id'
   | 'unknown-key'

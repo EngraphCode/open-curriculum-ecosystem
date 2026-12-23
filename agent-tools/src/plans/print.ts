@@ -35,9 +35,11 @@ export function onOneLine(text: string): string {
 }
 
 /** One fault on one line. */
-function faultLine({ place, title, heldBy, rule, message, field }: PlanFault): string {
+function faultLine(fault: PlanFault): string {
+  const { place, part = '', title, heldBy, rule, message, field } = fault;
+  const titled = title === undefined ? '' : ` (${title})`;
   const plan = placeName({
-    place: title === undefined ? place : `${place} (${title})`,
+    place: `${place}${part}${titled}`,
     ...(heldBy !== undefined && { heldBy }),
   });
   const at = field === undefined ? '' : ` [${field}]`;

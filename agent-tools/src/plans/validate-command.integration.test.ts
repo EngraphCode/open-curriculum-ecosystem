@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { CommandResult } from './command-result.js';
+import { provedUnder } from './test-helpers/proved.js';
 import { deliveryPlanText, NOW, ontologyFiles, workPlanText } from './test-helpers/samples.js';
 import { treeOf } from './test-helpers/tree.js';
 import { runValidateCommand } from './validate-command.js';
@@ -25,9 +26,11 @@ const files: Tree = {
   ...Object.fromEntries(
     ontologyFiles.shapes.map(({ path, text }) => [`${ONTOLOGY}/shapes/${path}`, text]),
   ),
+  [`${ONTOLOGY}/queries/rules/.DS_Store`]: '',
+  ...provedUnder(CASES),
   [`${CASES}/base/themes.ttl`]: '',
   [`${CASES}/base/alpha/delivery-plan.md`]: deliveryPlanText,
-  [`${CASES}/rules/one/case.json`]: JSON.stringify({ rows: [], passes: true }),
+  [`${CASES}/rules/one/case.json`]: JSON.stringify({ rows: [7], passes: true }),
   [`${CASES}/rules/one/alpha/work-plan.md`]: workPlanText(),
 };
 
@@ -49,7 +52,7 @@ describe('the list of themes', () => {
 
     expect(exitCode).toBe(0);
     expect(output).toStrictEqual([
-      expect.stringContaining('OK (1 case(s) as expected)'),
+      expect.stringContaining('OK (3 case(s) as expected)'),
       expect.stringMatching(/^themes: OK /u),
     ]);
     expect(errors).toStrictEqual([]);
@@ -141,6 +144,8 @@ describe('--query', () => {
     ['a time that it does not ask for', [...ofTitles, '--now', NOW], 'unused-value: '],
     ['no time where it asks for one', ofTaken, 'unbound-value: '],
     ['two cases', [...ofTitles, '--cases', 'one,two'], 'Invalid flags: --query '],
+    ['two queries', [...ofTitles, ...ofTaken], 'Invalid flags: --query is given twice'],
+    ['two times', [...ofTaken, '--now', NOW, '--now', NOW], 'Invalid flags: --now is given twice'],
     ['rules, which it does not run', [...ofTitles, '--shapes', 'none'], 'Invalid flags: --query '],
     ['a time with no zone', [...ofTaken, '--now', '2026-01-02'], 'Invalid flags: --now '],
     ['a time and no query', ['--now', NOW], 'Invalid flags: --now '],
