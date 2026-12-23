@@ -4,10 +4,10 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
-## [open-curriculum-ecosystem] 2026-12-23 — a third adjudicator settles a pair on which two differ
+## [open-curriculum-ecosystem] 2026-12-23 — a fresh adjudicator settles a pair on which others differ
 
-- **The change.** `roles.md` §Reviewer, Tier: where two adjudicators on the same pairs differ on
-  one, a third who has not seen their verdicts settles it.
+- **The change.** `roles.md` §Reviewer, Tier: where any of the adjudicators on the same pairs differ
+  on one, a fresh adjudicator who has not seen their verdicts settles it.
 - **Why.** The entry asked for several adjudicators in place of a frontier one, and did not say what
   happens when they disagree.
 - **What a receiving repo does.** Adopt the sentence.

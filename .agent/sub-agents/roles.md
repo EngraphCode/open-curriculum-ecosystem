@@ -212,8 +212,8 @@ Every role is written with the fields below, in this order, so that roles compar
   but its progress log.
 - **Tier**: `strong` by default (the owner, 2026-12-20), or `frontier` where a brief starts it
   there. The adjudicator runs on `frontier` where available; where not, several adjudicators on
-  `strong` judge the same pairs, each from a different framing. Where two of them differ on a pair,
-  a third who has not seen their verdicts settles it.
+  `strong` judge the same pairs, each from a different framing. Where any of them differ on a pair,
+  a fresh adjudicator who has not seen their verdicts settles it.
 
 ### Intake
 

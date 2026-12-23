@@ -2947,4 +2947,5 @@ Written by an Implementer from the Coordinator's notes.
 ## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: reading before a wide edit
 
 - **In one trial, a whole reading before a wide edit paid** where a missed place would cost more
-  than about 3 dollars to find later (one instance).
+  than about 3 dollars to find later (one instance). Scope: that trial; the figure is its own, not
+  a threshold.
