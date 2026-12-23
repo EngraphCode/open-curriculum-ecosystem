@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { findMissingFilteredCommands } from './command-surfaces.js';
+import { findMissingScopedCommands } from './command-surfaces.js';
 import type { WorkspaceScripts } from './validate-cited-scripts-helpers.js';
 import { workflowSurface } from './workflow-surface.js';
 
@@ -25,7 +25,7 @@ function workflow(...steps: readonly string[]): string {
 describe('workflowSurface', () => {
   it('reads a step name that mentions pnpm as no command', () => {
     const text = workflow('      - name: pnpm --filter @nope/missing check', '        run: echo');
-    expect(findMissingFilteredCommands([workflowSurface(PATH, text)], scripts)).toStrictEqual([]);
+    expect(findMissingScopedCommands([workflowSurface(PATH, text)], scripts)).toStrictEqual([]);
   });
 
   it('keeps the two commands a blank line separates in a folded run value', () => {
@@ -36,7 +36,7 @@ describe('workflowSurface', () => {
       '          pnpm --filter @nope/missing',
       '          check',
     );
-    const findings = findMissingFilteredCommands([workflowSurface(PATH, text)], scripts);
+    const findings = findMissingScopedCommands([workflowSurface(PATH, text)], scripts);
     expect(findings.map((finding) => [finding.line, finding.reason])).toStrictEqual([
       [5, 'unknown-workspace'],
     ]);

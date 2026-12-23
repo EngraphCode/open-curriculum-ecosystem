@@ -609,7 +609,12 @@ records a cure, its Status line says so.
 - **Expected**: The agent-tools CLI's own usage/error text surfaces cleanly through the pnpm wrapper on a bad subcommand/flag.
 - **Candidate cure**: Have the `agent-tools:*` package scripts exec the bin without pnpm's recursive-run wrapper (direct `node …` in the script), or document the direct-`node` invocation as the canonical interactive form for read commands.
 - **Target surface**: `agent-tools/package.json` scripts; `use-built-agent-tools-cli` rule / `comms-all-channels-watcher` rule docs.
-- **Status**: open.
+- **Status**: closed 2026-12-23 for the 30 root scripts that this repository owns alone,
+  `agent-tools` and `agent-tools:collaboration-state` among them. They start their tool with
+  `pnpm -C agent-tools run`, so the tool's own exit code reaches the caller and the recursive-run
+  block is gone. pnpm still prints two `[ELIFECYCLE]` lines after the tool's last words, one under
+  `pnpm --silent`. The 13 root scripts whose text the family manifest fixes keep the old form, and
+  change only with the family.
 - **Owner direction status**: standing (owner 2026-06-19, as F-70).
 
 ### F-74 — A full `pnpm build` in a fresh worktree fetches live upstream OpenAPI schema and dirties generated SDK files
@@ -5159,17 +5164,19 @@ consolidating seat has not reproduced any of them.
 - **Surface**: the root `package.json` scripts that run a workspace's script through
   `pnpm --filter <package>`.
 - **Observed**: `pnpm --filter <a name no workspace has> run <script>` prints "No projects
-  matched the filters" and exits 0. Of the 47 root scripts that use `--filter`, three carry
-  `--fail-if-no-match` (`agent-tools:repo-check`, `agent-tools:gate-slot`,
-  `agent-tools:review-cost`) and 44 do not, among them `docs-validators:check`,
-  `portability:check`, `subagents:check` and the three `practice:fitness` scripts. A renamed
-  or removed workspace would leave any of those reading green with nothing run.
+  matched the filters" and exits 0. Of the 17 root scripts that still use `--filter`, three
+  carry `--fail-if-no-match` (`agent-tools:repo-check`, `agent-tools:gate-slot`,
+  `agent-tools:review-cost`) and 14 do not, among them
+  `docs-validators:check`, `portability:check` and `subagents:check`. A renamed or removed
+  workspace would leave any of those reading green with nothing run. The 30 scripts that start
+  their tool with `pnpm -C agent-tools run` are not among them: pnpm exits 1 when that folder or
+  the script is missing.
 - **Expected**: a filtered alias that matches no workspace fails.
 - **Candidate cure**: `--fail-if-no-match` on every filtered root alias, with a check in a
   validator that every root script using `--filter` carries the flag.
 - **Target surface**: the root `package.json`; a repository validator.
-- **Status**: open (the exit code observed first-hand; no script has been seen to pass this
-  way).
+- **Status**: open, narrowed 2026-12-23 to the scripts that still filter (the exit code observed
+  first-hand; no script has been seen to pass this way).
 - **Owner direction status**: unsolicited (a seat's follow-up pointer, found by a later seat).
 
 ### F-313 — two reviewer observations on shared modules had no home but a continuity state block (2026-10-05, registered 2026-11-29)

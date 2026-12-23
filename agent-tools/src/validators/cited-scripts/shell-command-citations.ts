@@ -1,3 +1,4 @@
+import { AT_ROOT, changeDirectory, folderFrom, type CommandContext } from './command-context.js';
 import { citationsInWords, type ScriptCitation } from './extract-script-citations.js';
 import { shellLex, type ShellToken } from './shell-lexer.js';
 
@@ -10,7 +11,8 @@ import { shellLex, type ShellToken } from './shell-lexer.js';
  * `printf` runs prints its words rather than running them, and the argument
  * of `sh -c`, `bash -c` or `zsh -c` is itself a command line. So is the body
  * of a command substitution, which the shell runs wherever it stands, even
- * in a word `echo` prints.
+ * in a word `echo` prints. A `-C` folder is read from where the command runs:
+ * the folder the line starts in, as each `cd` before it on the line moved it.
  *
  * @packageDocumentation
  */
@@ -71,6 +73,7 @@ function commandNameIndex(words: readonly string[]): number {
 function citationsInSimpleCommand(
   words: readonly string[],
   line: number,
+  context: CommandContext,
 ): readonly ScriptCitation[] {
   const start = commandNameIndex(words);
   const name = words[start];
@@ -82,9 +85,27 @@ function citationsInSimpleCommand(
     : -1;
   if (commandFlag !== -1) {
     const script = words[commandFlag + 1];
-    return script === undefined ? [] : citationsInShellCommand(script, line);
+    return script === undefined ? [] : citationsInShellCommand(script, line, context);
   }
-  return citationsInWords(words, line);
+  return citationsInWords(words, line).flatMap((citation) => inRepository(citation, context));
+}
+
+/** The citation with its `-C` folder repo-relative; none when the text cannot name the folder. */
+function inRepository(
+  citation: ScriptCitation,
+  context: CommandContext,
+): readonly ScriptCitation[] {
+  if (citation.folder === undefined) {
+    return [citation];
+  }
+  const folder = folderFrom(context, citation.folder);
+  return folder === undefined ? [] : [{ ...citation, folder }];
+}
+
+/** The context a simple command leaves for the next one on its line. */
+function contextAfter(words: readonly string[], context: CommandContext): CommandContext {
+  const name = commandNameIndex(words);
+  return words[name] === 'cd' ? changeDirectory(context, words[name + 1]) : context;
 }
 
 /**
@@ -93,13 +114,21 @@ function citationsInSimpleCommand(
  *
  * @param text - One command line, continuations already joined.
  * @param line - The line it starts on.
+ * @param start - Where the line runs; the repository root unless given.
  * @returns The citations in the line's command substitutions, then those in its simple
  *   commands, in order.
  */
-export function citationsInShellCommand(text: string, line: number): readonly ScriptCitation[] {
+export function citationsInShellCommand(
+  text: string,
+  line: number,
+  start: CommandContext = AT_ROOT,
+): readonly ScriptCitation[] {
   const { tokens, substitutions } = shellLex(text);
-  return [
-    ...substitutions.flatMap((body) => citationsInShellCommand(body, line)),
-    ...simpleCommands(tokens).flatMap((words) => citationsInSimpleCommand(words, line)),
-  ];
+  const citations = substitutions.flatMap((body) => citationsInShellCommand(body, line, start));
+  let context = start;
+  for (const words of simpleCommands(tokens)) {
+    citations.push(...citationsInSimpleCommand(words, line, context));
+    context = contextAfter(words, context);
+  }
+  return citations;
 }

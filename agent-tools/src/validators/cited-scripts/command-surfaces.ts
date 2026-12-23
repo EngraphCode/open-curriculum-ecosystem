@@ -1,7 +1,10 @@
+import path from 'node:path';
+
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
 import { isJsonObject } from '../../core/json.js';
 
+import { AT_ROOT, changeDirectory, type CommandContext } from './command-context.js';
 import { citationsInShellCommand } from './shell-command-citations.js';
 import {
   resolveCitation,
@@ -10,17 +13,22 @@ import {
 } from './validate-cited-scripts-helpers.js';
 
 /**
- * The commands a gate actually runs, read for filtered pnpm calls:
- * package.json scripts, the git hooks and the CI workflow steps. pnpm exits 0
+ * The commands a gate actually runs, read for the pnpm calls that name their
+ * workspace, by `--filter` or by `-C`: package.json scripts, the git hooks and
+ * the CI workflow steps. pnpm exits 0
  * without running anything when a `--filter` matches no workspace project
  * (the pinned pnpm 12 honours `--fail-if-no-match` only as a command-line
  * flag, never as workspace config), so a renamed or mistyped package would
  * turn every call that names it into a silent pass. Every filtered call on
  * these surfaces must therefore name a real workspace and a script it
- * defines. Unfiltered calls are left alone: their scope depends on the
- * directory they run in, and pnpm exits 1 for a missing script without a
- * filter, at the root or in a workspace (probed on pnpm 12.4.2, 2026-09-25),
- * so they cannot pass silently.
+ * defines. A `-C` call keeps the tool's own exit code, and pnpm exits 1 when
+ * its folder or its script is missing (probed on pnpm 12.17.0, 2026-12-23); it
+ * is held to the same rule so that the gate refuses it before anyone runs it,
+ * and a folder that is no workspace is a finding, never read as the root,
+ * whose scripts share names with a workspace's. A call that names no
+ * workspace is left alone: its scope depends on the directory it runs in, and
+ * pnpm exits 1 for a missing script without a filter, at the root or in a
+ * workspace (probed on pnpm 12.4.2, 2026-09-25), so it cannot pass silently.
  *
  * @packageDocumentation
  */
@@ -91,15 +99,25 @@ export function scriptLinesOfManifest(manifestText: string): readonly CommandLin
   return commands;
 }
 
-/** Filtered pnpm calls on the surfaces that name no workspace, or no script it defines. */
-export function findMissingFilteredCommands(
+/** Where a surface's commands run: a manifest's scripts in its own folder, the rest at the root. */
+function contextOf(surface: CommandSurface): CommandContext {
+  return path.posix.basename(surface.path) === 'package.json'
+    ? changeDirectory(AT_ROOT, path.posix.dirname(surface.path))
+    : AT_ROOT;
+}
+
+/**
+ * The pnpm calls on the surfaces whose `--filter` or `-C` names no workspace,
+ * or whose script that workspace does not define.
+ */
+export function findMissingScopedCommands(
   surfaces: readonly CommandSurface[],
   scripts: WorkspaceScripts,
 ): readonly MissingScriptFinding[] {
   return surfaces.flatMap((surface) =>
     surface.lines.flatMap(({ line, text }) =>
-      citationsInShellCommand(text, line)
-        .filter((citation) => citation.workspaceFilter !== undefined)
+      citationsInShellCommand(text, line, contextOf(surface))
+        .filter(({ workspaceFilter, folder }) => (workspaceFilter ?? folder) !== undefined)
         .map((citation) => resolveCitation(surface.path, citation, scripts))
         .filter((finding) => finding !== undefined),
     ),

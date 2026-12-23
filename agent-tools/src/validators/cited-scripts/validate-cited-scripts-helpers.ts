@@ -15,6 +15,7 @@
  * @packageDocumentation
  */
 
+import { ROOT_FOLDER } from './command-context.js';
 import { extractScriptCitations, type ScriptCitation } from './extract-script-citations.js';
 
 /** The script tables the citations resolve against. */
@@ -42,10 +43,10 @@ export interface MissingScriptFinding {
   readonly match: string;
   /** The script name that did not resolve. */
   readonly scriptName: string;
-  /** Where the name was looked up: `root` or the workspace package name. */
+  /** Where the name was looked up: `root`, the workspace package name, or the folder that is no workspace. */
   readonly scope: string;
   /** Why it did not resolve. */
-  readonly reason: 'missing-script' | 'unknown-workspace';
+  readonly reason: 'missing-script' | 'unknown-workspace' | 'unknown-folder';
 }
 
 /**
@@ -83,7 +84,8 @@ export function findMissingScriptCitations(
 
 /**
  * Resolve one citation found in the file at `path`: filtered against the
- * named workspace's table; unfiltered against the table of the workspace
+ * named workspace's table; one that names its folder against that folder's
+ * own table, and never another's; unfiltered against the table of the workspace
  * whose directory contains the citation's working directory, as pnpm runs
  * the nearest `package.json`, otherwise against the root table, and in both
  * cases against the root-installed executables.
@@ -93,9 +95,33 @@ export function resolveCitation(
   citation: ScriptCitation,
   scripts: WorkspaceScripts,
 ): MissingScriptFinding | undefined {
-  return citation.workspaceFilter === undefined
+  if (citation.folder !== undefined && !isWorkspaceFolder(citation.folder, scripts)) {
+    return finding(path, citation, citation.folder, 'unknown-folder');
+  }
+  if (citation.workspaceFilter !== undefined) {
+    return resolveFiltered(path, citation, citation.workspaceFilter, scripts);
+  }
+  return citation.folder === undefined
     ? resolveUnfiltered(path, citation, scripts)
-    : resolveFiltered(path, citation, citation.workspaceFilter, scripts);
+    : resolveInFolder(path, citation, citation.folder, scripts);
+}
+
+/** Whether `folder` is the root's or a workspace's own, as `-C` needs: pnpm looks no higher. */
+function isWorkspaceFolder(folder: string, scripts: WorkspaceScripts): boolean {
+  return folder === ROOT_FOLDER || scripts.directories.has(folder);
+}
+
+function resolveInFolder(
+  path: string,
+  citation: ScriptCitation,
+  folder: string,
+  scripts: WorkspaceScripts,
+): MissingScriptFinding | undefined {
+  const name = scripts.directories.get(folder);
+  const table = name === undefined ? scripts.root : (scripts.workspaces.get(name) ?? NO_SCRIPTS);
+  return citation.builtin === true || table.has(citation.scriptName)
+    ? undefined
+    : finding(path, citation, name ?? 'root', 'missing-script');
 }
 
 const NO_SCRIPTS: ReadonlySet<string> = new Set();

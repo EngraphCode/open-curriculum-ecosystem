@@ -1,17 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  findMissingFilteredCommands,
+  findMissingScopedCommands,
   linesOfCommandFile,
   scriptLinesOfManifest,
+  type CommandSurface,
 } from './command-surfaces.js';
 import type { WorkspaceScripts } from './validate-cited-scripts-helpers.js';
 
 /**
  * The commands a gate runs (package.json scripts, the git hooks, CI
- * workflow steps), read for filtered pnpm calls. A filter that names no
- * workspace makes pnpm exit 0 without running anything, so every such call
- * must name a real workspace and a script that workspace defines.
+ * workflow steps), read for pnpm calls that name their workspace, by `--filter`
+ * or by `-C`. Every such call must name a real workspace and a script that
+ * workspace defines.
  */
 
 const scripts: WorkspaceScripts = {
@@ -21,7 +22,10 @@ const scripts: WorkspaceScripts = {
     ['@example/www', new Set(['test:e2e'])],
     ['@example/agent-tools', new Set(['repo-check'])],
   ]),
-  directories: new Map(),
+  directories: new Map([
+    ['apps/www', '@example/www'],
+    ['agent-tools', '@example/agent-tools'],
+  ]),
 };
 
 function surface(...lines: readonly string[]): {
@@ -86,10 +90,10 @@ describe('scriptLinesOfManifest', () => {
   });
 });
 
-describe('findMissingFilteredCommands', () => {
+describe('findMissingScopedCommands', () => {
   it('passes a filtered call that names a real workspace and script, a semicolon included', () => {
     expect(
-      findMissingFilteredCommands(
+      findMissingScopedCommands(
         [surface('if ! pnpm --filter @example/www test:e2e; then')],
         scripts,
       ),
@@ -97,7 +101,7 @@ describe('findMissingFilteredCommands', () => {
   });
 
   it('reports a filter that names no workspace, where it is', () => {
-    const findings = findMissingFilteredCommands(
+    const findings = findMissingScopedCommands(
       [surface('', '        run: pnpm --filter @example/wwwx test:e2e')],
       scripts,
     );
@@ -115,7 +119,7 @@ describe('findMissingFilteredCommands', () => {
   });
 
   it('reports a script the filtered workspace does not define', () => {
-    const findings = findMissingFilteredCommands(
+    const findings = findMissingScopedCommands(
       [surface('pnpm --filter @example/agent-tools gate-slot run pnpm check')],
       scripts,
     );
@@ -126,7 +130,7 @@ describe('findMissingFilteredCommands', () => {
   });
 
   it('reports a missing script that a semicolon closes, named without the semicolon', () => {
-    const findings = findMissingFilteredCommands(
+    const findings = findMissingScopedCommands(
       [surface('if ! pnpm --filter @example/agent-tools nope; then')],
       scripts,
     );
@@ -137,7 +141,7 @@ describe('findMissingFilteredCommands', () => {
   });
 
   it('reports a filtered built-in whose filter names no workspace, and passes a real one', () => {
-    const findings = findMissingFilteredCommands(
+    const findings = findMissingScopedCommands(
       [
         surface(
           'pnpm --filter @nope/missing exec playwright install',
@@ -153,7 +157,7 @@ describe('findMissingFilteredCommands', () => {
   });
 
   it('reports a filter that names no workspace when a separator touches the script', () => {
-    const findings = findMissingFilteredCommands(
+    const findings = findMissingScopedCommands(
       [surface('pnpm --filter @nope/missing check&&echo done')],
       scripts,
     );
@@ -164,7 +168,7 @@ describe('findMissingFilteredCommands', () => {
   });
 
   it('reports a filtered call split across continued lines', () => {
-    const findings = findMissingFilteredCommands(
+    const findings = findMissingScopedCommands(
       [surface('pnpm --filter \\', '  @nope/missing check')],
       scripts,
     );
@@ -233,11 +237,11 @@ describe('findMissingFilteredCommands', () => {
       line: String.raw`echo \`pnpm --filter @nope/missing check\``,
     },
   ])('ignores $name', ({ line }) => {
-    expect(findMissingFilteredCommands([surface(line)], scripts)).toStrictEqual([]);
+    expect(findMissingScopedCommands([surface(line)], scripts)).toStrictEqual([]);
   });
 });
 
-describe('findMissingFilteredCommands on shell syntax', () => {
+describe('findMissingScopedCommands on shell syntax', () => {
   it.each([
     { name: 'a quoted filter', line: "pnpm --filter '@nope/missing' check" },
     { name: 'a call run by sh -c', line: "sh -c 'pnpm --filter @nope/missing check'" },
@@ -309,10 +313,99 @@ describe('findMissingFilteredCommands on shell syntax', () => {
       line: `echo "$(echo ')' && pnpm --filter @nope/missing check)"`,
     },
   ])('reports $name', ({ line }) => {
-    const findings = findMissingFilteredCommands([surface(line)], scripts);
+    const findings = findMissingScopedCommands([surface(line)], scripts);
 
     expect(findings.map((finding) => [finding.scriptName, finding.reason])).toStrictEqual([
       ['check', 'unknown-workspace'],
     ]);
+  });
+});
+
+/** The scripts of the manifest at `path`, one command to a line. */
+function manifestSurface(path: string, ...lines: readonly string[]): CommandSurface {
+  return { path, lines: linesOfCommandFile(lines.join('\n')) };
+}
+
+describe('findMissingScopedCommands on a call that names its folder', () => {
+  it.each([
+    { name: 'a script the folder defines', line: 'pnpm -C agent-tools run repo-check' },
+    { name: 'the same without run', line: 'pnpm -C agent-tools repo-check -- --help' },
+    { name: 'the folder written as a path', line: 'pnpm -C ./agent-tools/ run repo-check' },
+    { name: 'the long flag', line: 'pnpm --silent --dir=agent-tools run repo-check' },
+    { name: 'the root named as a folder', line: 'pnpm -C . run check' },
+    { name: 'a built-in run in a real folder', line: 'pnpm -C apps/www exec playwright install' },
+    { name: 'a folder a variable names', line: 'pnpm -C "$ROOT" run nope' },
+    { name: 'a folder outside any checkout path', line: 'pnpm -C /srv/work run nope' },
+    { name: 'a folder named after a cd', line: 'cd apps && pnpm -C www run test:e2e' },
+    { name: 'a folder after a cd the text cannot name', line: 'cd "$ROOT" && pnpm -C x run nope' },
+  ])('passes $name', ({ line }) => {
+    expect(findMissingScopedCommands([surface(line)], scripts)).toStrictEqual([]);
+  });
+
+  it('reports a script the folder does not define, though the root defines it', () => {
+    expect(
+      findMissingScopedCommands([surface('pnpm -C agent-tools run check')], scripts),
+    ).toStrictEqual([
+      {
+        path: '.husky/pre-push',
+        line: 1,
+        match: 'pnpm -C agent-tools run check',
+        scriptName: 'check',
+        scope: '@example/agent-tools',
+        reason: 'missing-script',
+      },
+    ]);
+  });
+
+  it.each([
+    { name: 'a mistyped folder', line: 'pnpm -C agent-tool run check', folder: 'agent-tool' },
+    {
+      name: 'a folder inside a workspace',
+      line: 'pnpm -C apps/www/src check',
+      folder: 'apps/www/src',
+    },
+    {
+      name: 'a folder above the root',
+      line: 'pnpm -C ../agent-tools check',
+      folder: '../agent-tools',
+    },
+    { name: 'a mistyped --prefix', line: 'pnpm --prefix agent-tool check', folder: 'agent-tool' },
+    {
+      name: 'a mistyped folder beside a real filter',
+      line: 'pnpm -C agent-tool --filter @example/agent-tools check',
+      folder: 'agent-tool',
+    },
+    {
+      name: 'a mistyped folder in sh -c',
+      line: "sh -c 'pnpm -C agent-tool check'",
+      folder: 'agent-tool',
+    },
+    {
+      name: 'a mistyped folder after a cd',
+      line: 'cd apps && pnpm -C wwww check',
+      folder: 'apps/wwww',
+    },
+  ])('reports $name, never falling back to the scripts of the root', ({ line, folder }) => {
+    const findings = findMissingScopedCommands([surface(line)], scripts);
+
+    expect(findings.map((finding) => [finding.scope, finding.reason])).toStrictEqual([
+      [folder, 'unknown-folder'],
+    ]);
+  });
+
+  it('reads the folder from where the manifest that holds the script stands', () => {
+    const manifest = manifestSurface(
+      'apps/www/package.json',
+      'pnpm -C ../../agent-tools run repo-check',
+      'cd ../.. && pnpm -C agent-tools run repo-check',
+      'pnpm -C agent-tools run repo-check',
+    );
+
+    expect(
+      findMissingScopedCommands([manifest], scripts).map((finding) => [
+        finding.line,
+        finding.scope,
+      ]),
+    ).toStrictEqual([[3, 'apps/www/agent-tools']]);
   });
 });
