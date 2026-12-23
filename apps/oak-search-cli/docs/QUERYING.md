@@ -220,7 +220,7 @@ Zero-hit summaries can be persisted to Elasticsearch Serverless when `ZERO_HIT_P
 - `primary` → `oak_zero_hit_events`
 - `sandbox` → `oak_zero_hit_events_sandbox`
 
-Persistence automatically provisions an ILM policy (`oak_zero_hit_events_retention_<days>d`) and assigns it to the index so documents older than `ZERO_HIT_INDEX_RETENTION_DAYS` (default 30) are deleted once they age out of the hot tier. Index creation and policy provisioning happen lazily the first time an event is written.
+Each event is written as one document. The code sets no retention policy, so events stay until a purge deletes them: see [Manual purges](#manual-purges). `ZERO_HIT_INDEX_RETENTION_DAYS` (default 30) is the default age for that purge.
 
 When the index is absent (e.g. fresh sandbox), the dashboard gracefully falls back to empty telemetry until the first event lands. The in-memory ring buffer remains available for non-persisted deployments and webhook consumers, but the admin dashboard reads from Elasticsearch whenever persistence is enabled.
 

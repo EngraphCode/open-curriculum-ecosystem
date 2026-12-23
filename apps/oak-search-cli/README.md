@@ -88,7 +88,7 @@ fixture-backed integration tests in `apps/oak-search-cli/eslint-boundary.integra
 
 ## Features and Possibilities
 
-**Hybrid Search with Reciprocal Rank Fusion** — Combines traditional keyword matching (BM25) with semantic search via sparse embeddings (ELSER). Lessons and units use 4-way RRF (BM25 + ELSER on both Content and Structure field groups); threads use 2-way RRF; sequence retrieval is currently lexical-only while `sequence_semantic` remains unpopulated.
+**Hybrid Search with Reciprocal Rank Fusion** — Combines traditional keyword matching (BM25) with semantic search via sparse embeddings (ELSER). Lessons and units use 4-way RRF (BM25 + ELSER on both Content and Structure field groups); threads and sequences use 2-way RRF (BM25 + ELSER).
 
 **Curriculum-Aware Vocabulary** — Every lesson includes expert-curated keyword definitions, which are used to improve the relevance of the search results.
 
