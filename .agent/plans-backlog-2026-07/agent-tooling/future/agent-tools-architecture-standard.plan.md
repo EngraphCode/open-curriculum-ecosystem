@@ -16,6 +16,14 @@ lineage:
 **Evidence:** the two reports named in `lineage.derives_from` (architecture analysis + Callisto lifts
 Perigee's state-and-assumptions handoff). Do not restate their findings here — cite them.
 
+**Narrowed 2026-12-23** by the strategic node
+[`agent-tools-that-cost-no-wrong-turns`](../../../plans/strategic/agent-tools-that-cost-no-wrong-turns.plan.md),
+on the owner's decision. How a tool handles failure, how imports run between its folders, how those rules are
+enforced and how the existing tools are brought to them belong to that node and to
+[the shared rules for agent tools](../../../../docs/engineering/agent-tools-rules.md). Kept here: the execution
+model (WS0), the parts of the standard that WS1 lists, the encoding engine and its hook (WS3, WS4), and which
+analysis tools belong in packages.
+
 ## Problem and intent
 
 `agent-tools/` has **no explicit architectural standard**. Invocation (built-`node`-`dist` topics vs
@@ -39,7 +47,7 @@ the lowest general layer, consumed by two permanent thin surfaces.
 
 ## End goal, mechanism, means
 
-- **End goal.** `agent-tools/` is coherent: one documented answer to invocation / error-handling /
+- **End goal.** `agent-tools/` is coherent: one documented answer to invocation /
   dependency / gate-wiring, enforced structurally so it cannot silently drift; the encoding
   capability prevents byte corruption at both the all-platform gate and the where-supported hook.
 - **Mechanism.** A standard is a *decision* (WS0) recorded as an **ADR** (WS1, the SSOT); structural
@@ -84,8 +92,7 @@ the lowest general layer, consumed by two permanent thin surfaces.
 - **WS1 — Author the standard as an ADR (depends on WS0).** Consolidate and extend the existing
   partial decisions — [ADR-178][adr178] (build isolation), [ADR-168][adr168] (workspace script rules),
   [ADR-041][adr041] (workspace structure), [ADR-159][adr159] (per-workspace vendor CLI ownership) —
-  into one explicit standard covering: the invocation model (from WS0); one error-handling convention
-  (Result everywhere vs exit-codes-at-the-boundary-with-Result-internally); permitted workspace
+  into one explicit standard covering: the invocation model (from WS0); permitted workspace
   dependencies; test-artefact placement (no `*.test.js` in `dist`); gate wiring and ordering;
   **where a pure, consumer-general mechanism lives (a `packages/core` package) versus an Oak-repo
   policy (agent-tools)** — the framework/consumer split from `principles.md`; and the **workflow-
@@ -97,8 +104,8 @@ the lowest general layer, consumed by two permanent thin surfaces.
 
 - **WS2 — Structural enforcement (depends on WS1; "absolute adherence").** Encode the standard in
   ESLint architectural rules / dependency-cruiser / repo-validators / the `config-expert` gate so a
-  violation fails a gate, not a review. New ESLint rules start at `warn`, escalate to `error` as a
-  separate later step (`feedback_new_eslint_rules_start_warn`). Crosswalk
+  violation fails a gate, not a review. A new rule lands as an error, with everything conforming (PDR-126).
+  The checks of the shared rules are not part of this. Crosswalk
   [`../../agentic-engineering-enhancements/current/architectural-enforcement-adoption.plan.md`][enf].
 
 - **WS3 — Encoding engine → `packages/core` (the reference implementation; depends on WS1).** Extract
@@ -117,19 +124,16 @@ the lowest general layer, consumed by two permanent thin surfaces.
   engine/guard treats files that *legitimately* contain critical bytes (incident docs, test
   fixtures) — an allow-by-construction mechanism, never edit-to-green.
 
-- **WS5 — Converge the existing tools (depends on WS1+WS2; incremental, TDD, per-tool).** Bring the
-  rest of `agent-tools` to the standard: the `tsx`-vs-`dist` sibling inconsistency (including
+- **WS5 — Converge the existing tools on the execution model (depends on WS1+WS2; incremental, TDD,
+  per-tool).** Bring the rest of `agent-tools` to what WS0 and WS1 decide: the `tsx`-vs-`dist` sibling inconsistency (including
   `skills:check`), test-artefacts-in-`dist`, and naming/placement (`check-encoding` in `src/encoding/`
-  vs the `validate-*` / `src/validators/` sibling convention). Include the **tracked parser-migration
-  debt** (2026-06-29, the #282 CPD extraction): `branch-touched-files/cli.ts`, `pr-watch/cli.ts`, and
-  `spawn/cli-args.ts` still carry the generic arg-parser pattern that `session-metadata` +
-  `context-cost` already migrated onto `core/cli-arg-parser` — migrate them in a later PR. Include
+  vs the `validate-*` / `src/validators/` sibling convention). Include
   `src/corpus-analysis/` — built deliberately library-only (no CLI / gate / husky wiring,
   convention-stable: schema-first zod, Result, vitest) precisely to stay clear of the undesigned CLI
   surface; it must conform once the standard lands (its CLI/driver shape is the cross-lane dependency
   the corpus-analysis-conservation plan's WS-C defers to this plan's WS0). Crosswalk
   [`agent-infrastructure-coherence-audit.plan.md`][cca] (artefact coherence — a complementary axis,
-  not this one), [`../current/agent-tools-cli-ergonomics.plan.md`][clierg], and
+  not this one) and
   [`../current/agent-tools-test-io-compliance.plan.md`][tio].
 
 ## Domain boundaries and non-goals
@@ -146,7 +150,7 @@ the lowest general layer, consumed by two permanent thin surfaces.
 
 - ADR-178's verification grep is **empty** (no build-prefix gates remain) — and `skills:check` is
   resolved, not just `encoding:check`.
-- A single ADR answers invocation / error-handling / dependency / gate-wiring, and a gate fails on a
+- A single ADR answers invocation / dependency / gate-wiring, and a gate fails on a
   violation of it.
 - The encoding detection engine lives in `packages/core` with two thin consumers (the all-platform
   gate and the where-supported hook); neither reimplements detection.
@@ -159,8 +163,6 @@ the lowest general layer, consumed by two permanent thin surfaces.
   interacts with build-order assumptions (the worktree statusline issue is one). Mis-scoped, it could
   destabilise more than it fixes.
 - **WS0-B (uniform dist)** keeps the invocation-couples-to-build cost the owner already flagged.
-- The error-handling unification (Result vs exit-codes) touches ~26 Result-using files plus the
-  exit-code/`throw` tools; the migration must be staged, not big-bang.
 
 ## Promotion trigger (`future/` → `current/`)
 
@@ -178,5 +180,4 @@ context from completed analysis, not an in-progress commitment.
 [hp]: hooks-portability.plan.md
 [hptsu]: hook-policy-typescript-and-schema-unification.plan.md
 [cca]: agent-infrastructure-coherence-audit.plan.md
-[clierg]: ../current/agent-tools-cli-ergonomics.plan.md
 [tio]: ../current/agent-tools-test-io-compliance.plan.md
