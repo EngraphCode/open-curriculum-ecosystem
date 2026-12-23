@@ -19,7 +19,8 @@ The quality gates run in the Git hooks and again in CI. The commit hook checks
 the format and the Markdown of the staged files and lints the workspaces
 changed since the last commit; the push hook runs `pnpm check`, the whole set.
 A push of Markdown alone may skip that hook, by the owner's ruling (the
-`pr-lifecycle` skill, "A Markdown-only push"). The
+`pr-lifecycle` skill, "A Markdown-only push"); a merge of the default branch
+without a conflict may be in it. The
 commands below are the parts, for reading a failure and curing it:
 
 - `pnpm sdk-codegen` - Type generation
