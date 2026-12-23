@@ -12,6 +12,7 @@
   "active_seconds": 1080,
   "stretches": [],
   "turns": 58,
+  "compactions": 2,
   "tokens": [
     {
       "model": "claude-opus-5-6",
