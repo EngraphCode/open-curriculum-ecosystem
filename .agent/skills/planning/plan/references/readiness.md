@@ -33,7 +33,10 @@ State in the plan where the
 shape, landing-path, and vendor-literal clauses fire.
 
 Ratification itself is the owner's act: present the sketch, receive the
-word, land the stamp with `ratified_where` pointing at it.
+word, land the stamp with `ratified_where` pointing at it. The
+precedent for one numbered list taking one word is PR #959's "Ratify all
+thirteen", 2026-09-03, on the estate's earlier one-word precedent over an
+enumerated scope.
 
 A ruling that widens a ratified scope is re-costed before work continues:
 restate the cost in measured agent-hours (the arc's own seat-hours so far

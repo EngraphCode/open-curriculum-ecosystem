@@ -11,7 +11,11 @@ import type {
   VersionedIngestOptions,
   VersionedIngestResult,
 } from '../types/index-lifecycle-types.js';
-import { cleanupOldGenerations, cleanupOrphanedIndexes } from './lifecycle-cleanup.js';
+import {
+  cleanupOldGenerations,
+  cleanupOrphanedIndexes,
+  versionsToKeep,
+} from './lifecycle-cleanup.js';
 import { resolveOrphanedVersions } from './lifecycle-orphan-detection.js';
 import { swapAndCommit } from './lifecycle-ingest-swap.js';
 import { rollback, validateAliases } from './lifecycle-rollback.js';
@@ -197,8 +201,7 @@ async function versionedIngest(
     return committed;
   }
 
-  const protectedVersions = previousVersion ? new Set([previousVersion]) : undefined;
-  const cleanupResult = await cleanupOldGenerations(deps, protectedVersions);
+  const cleanupResult = await cleanupOldGenerations(deps, versionsToKeep(version, previousVersion));
   if (cleanupResult.failed > 0) {
     deps.logger?.warn('Some old indexes failed to delete during cleanup', {
       deleted: cleanupResult.deleted,

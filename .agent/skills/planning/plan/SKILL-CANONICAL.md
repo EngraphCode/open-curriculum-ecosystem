@@ -8,8 +8,6 @@ description: "Author a plan node in the plan estate: strategic, delivery or runb
 
 ## Applicability
 
-Author a plan node in the ratified plan-node estate.
-
 Create a plan node aligned with the foundation documents, the planning
 discipline in
 [PDR-018](../../../practice-core/decision-records/PDR-018-planning-discipline.md),
@@ -17,6 +15,14 @@ and the plan-node estate.
 The machine-enforced contract is the
 [plan-node schema](../../../plans/plan-node-schema.md); the estate validator
 runs at the push hook and in CI.
+
+**Before choosing a tier, read the
+[planning ontology](references/planning-ontology.md) whole.** It is
+a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first
+sketch, still a draft, and says what a theme, initiative, strategic plan,
+delivery plan, work plan and job card are. A plan file in `.agent/plans/` must
+still pass the plan-node schema until it is replaced; where they conflict,
+say so and never rename one thing as another.
 
 ## Where the rest is
 
@@ -62,10 +68,7 @@ definition only at a consequential gap.
    intent, constraints, and trade-offs before committing to a plan
    structure. Do not skip this step for non-trivial work.
 
-   When "plan X" spans **altitudes** — the downstream product/strategy
-   vs synthesising our own plan estate; future strategy vs immediate
-   executable work — surface the altitude fork (or state the
-   lighter/immediate verdict) BEFORE drafting, as
+   When "plan X" spans **altitudes**, surface the fork BEFORE drafting, as
    `references/design-gate.md` says.
 
    **Frame the problem, not the solution.** Before choosing a structure,
@@ -113,10 +116,8 @@ its file never moves while live:
 
 Milestones are **not** a plan type: they are named observable states of
 the product, held in Linear with tickets mapped. Delivery state is a
-Linear projection, never a repo field, and more generally the state of
-any instance of the code (a deployment, a dashboard, a console) is the
-external system's own record, never the corpus's; a plan records the
-desired external outcome and its `owner-held` proof (plan-node schema,
+Linear projection, never a repo field, and the state of any instance of
+the code is the external system's own record (plan-node schema,
 amendment 2026-09-08) — the sorting test: if it moves
 when the schedule moves, it lives in Linear; if it only moves when the
 product moves, it lives in the repo.
@@ -138,9 +139,8 @@ traceable pointer to where the owner's word lives). The `status` enum
 (`sketch | ratified | superseded | archived`) carries ratification state
 only; `superseded` requires a named `superseded_by` successor. Executed
 is not ratified. An owner gate that spans many items is presented as ONE
-numbered list taking one word, with declines by item number (PR #959's
-"Ratify all thirteen", 2026-09-03, on the estate's earlier one-word
-precedent over an enumerated scope). A sketch delivery node's own stamp
+numbered list taking one word, with declines by item number (PR #959,
+2026-09-03). A sketch delivery node's own stamp
 gates nothing when the ratified strategic node names the target and
 delegates the authoring to the implementer at pickup; writing a wait on that
 stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
