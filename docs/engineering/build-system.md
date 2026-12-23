@@ -281,7 +281,7 @@ Everything below is about a push that sends commits.
 
 The full gate is authoritative in both directions. A **successful push whose
 hook ran has already run the entire pre-push gate** (a `HUSKY=0` push, which only
-a standing ruling allows, has not), so do not offer `pnpm check` or CI-watching merely to "confirm green" after
+the owner's authorisation allows, has not), so do not offer `pnpm check` or CI-watching merely to "confirm green" after
 a push succeeds. Conversely, a green declared on a **partial local subset**
 (e.g. lint + type-check + tests, but not format-check) is never proof the
 commit or push will pass: the gates are independent, so enumerate the

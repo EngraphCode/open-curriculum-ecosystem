@@ -97,29 +97,40 @@ from a handoff record).
 The owner's standing ruling of 23 December 2026, in
 [`no-verify-requires-fresh-authorisation`](../../../../.agent/rules/no-verify-requires-fresh-authorisation.md),
 lets a push of Markdown alone skip the pre-push hook. Commit as usual, with the
-commit hooks on. Then, in this order:
+commit hooks on. Then, in this order, with steps 1 and 2 in one shell:
 
-1. List every file of every commit the push sends:
+1. List every file of every commit the push sends, then print those that are
+   not Markdown:
 
    ```bash
    git fetch origin
-   git log -m --no-renames --name-only --format= HEAD --not --remotes=origin
+   base="$(git ls-remote origin refs/heads/<branch> | cut -f1)"
+   [ -n "$base" ] || base="$(git rev-parse origin/HEAD)"
+   files="$(mktemp)"
+   git log -m --no-renames --name-only --format= HEAD --not "$base" origin/HEAD > "$files"
+   grep -v '\.md$' "$files"
    ```
 
-   If any file does not end in `.md`, push through the hooks. A merge lists
-   the files it brings in, so a merge of the default branch usually goes
-   through the hooks.
-2. Scan those commits for secrets, then price the review loop. These are the two
-   steps of the hook that GitHub repeats too late or not at all:
+   Read the exit codes of `git fetch` and `git log`. If either fails, or the
+   list is empty, stop: do not push. If `grep` prints any file, push through
+   the hooks. A symlink or a submodule is not Markdown, whatever its name. A
+   merge lists the files it brings in, so a merge of the default branch usually
+   goes through the hooks.
+2. Scan those commits for secrets, then price the review loop. After a merge
+   the scan reads more commits than the list, never fewer:
 
    ```bash
    refs="$(mktemp)"
-   echo "refs/heads/<branch> $(git rev-parse HEAD) refs/heads/<branch> 0" > "$refs"
+   echo "refs/heads/<branch> $(git rev-parse HEAD) refs/heads/<branch> $base" > "$refs"
    pnpm agent-tools:secret-scan --remote origin --refs-file "$refs"
    pnpm --silent agent-tools:review-cost gate --refs-file "$refs"
    ```
 
-   Read each exit code. If either is not 0, stop: do not push.
+   Read each exit code. If either is not 0, stop: do not push. GitHub repeats
+   the first too late, after the commits have left, and the second not at all.
+   On a Markdown-only pull request it also skips the code legs of `pnpm check`
+   (build, type-check, lint, the other test suites, knip and depcruise), which
+   do not judge Markdown; they run on the push to `main`.
 3. Push:
 
    ```bash

@@ -74,8 +74,8 @@ and only when every file in every commit that the push sends is Markdown,
 `HUSKY=0` is authorised for it, with the substitute checks run first. The
 route and those checks live in the `pr-lifecycle` skill,
 [`phase-1-before-opening.md`](../skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push).
-A change with any other file in it goes through the hooks, generated copies
-included. Nothing merges until the pull request's required checks have ended
+A push with any other file in it, a generated one included, goes through the
+hooks. Nothing merges until the pull request's required checks have ended
 green. The decision re-opens when CI's coverage narrows relative to the local
 gates. This ruling authorises only `HUSKY=0`; `--no-verify`, alternate
 environment variables and hook-path manipulation still require fresh owner
