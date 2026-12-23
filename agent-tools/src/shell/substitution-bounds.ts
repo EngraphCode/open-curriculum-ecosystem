@@ -92,21 +92,30 @@ export function findBacktickClose(command: string, start: number): number {
 }
 
 /**
- * A zsh glob flag from its parenthesis: a hash, then no space or quote before the parenthesis closes.
- * Where a command begins the parenthesis opens a sub-shell, and the hash after it a comment.
+ * A zsh glob flag from its parenthesis, where the rest of its line closes every quote it opens;
+ * any other hash there opens a comment.
  */
-const GLOB_FLAG =
-  /(?<!(?:^|[\n;&|({!]|\b(?:do|then|else|elif|if|while|until|time))\s*)\(#[^\s()'"]+\)/uy;
+const GLOB_FLAG = /\(#[^\s()'"]+\)/uy;
+
+/** A quoted span that closes and holds nothing the shell expands. */
+const CLOSED_QUOTE = /(?<!\$)(?:'[^'\n]*'|"[^"\n\\`$]*")/gu;
+
+/** What may leave something open once the closed quotes are out: a quote, an escape, a here-document, an expansion. */
+const MAY_STAY_OPEN = /['"\\`]|<<|\$[({]/u;
 
 /**
  * The index of the newline that ends the comment opened at `index`, or the end of the line's text;
  * `null` when none opens there: a comment is a `#` at a word start that is not a glob flag's hash.
  */
 export function findCommentEnd(command: string, index: number, inWord: boolean): number | null {
-  GLOB_FLAG.lastIndex = Math.max(0, index - 1);
-  if (command[index] !== '#' || inWord || GLOB_FLAG.test(command)) {
+  if (command[index] !== '#' || inWord) {
     return null;
   }
   const newline = command.indexOf('\n', index);
-  return newline === -1 ? command.length : newline;
+  const end = newline === -1 ? command.length : newline;
+  GLOB_FLAG.lastIndex = Math.max(0, index - 1);
+  const isGlobFlag =
+    GLOB_FLAG.test(command) &&
+    !MAY_STAY_OPEN.test(command.slice(GLOB_FLAG.lastIndex, end).replaceAll(CLOSED_QUOTE, 'x'));
+  return isGlobFlag ? null : end;
 }

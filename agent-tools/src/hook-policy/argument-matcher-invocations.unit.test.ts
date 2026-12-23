@@ -102,7 +102,12 @@ describe('matchesArgvPattern — a command after a zsh glob flag', () => {
     expect(matchesArgvPattern('git reset --hard', 'ls a* # git reset --hard')).toBe(false);
   });
 
-  it.each(["(#a) don't\ngit reset --hard)", "ls; do (#a) don't\ngit reset --hard)"])(
+  it.each([
+    "(#a) don't\ngit reset --hard)",
+    "ls; do (#a) don't\ngit reset --hard)",
+    "f() (#a) don't\ngit reset --hard)",
+    "cat <(#a) don't\ngit reset --hard)",
+  ])(
     'reads a hash that opens a sub-shell as a comment, and the command on the next line: %s',
     (command) => {
       expect(matchesArgvPattern('git reset --hard', command)).toBe(true);

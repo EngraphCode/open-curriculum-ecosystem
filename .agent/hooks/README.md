@@ -112,8 +112,7 @@ Failure semantics:
   flag (`-Skey` is one option; `-e pattern` takes its word), a later option
   cancelling the one it overrides (`git add --all --no-all`), a removal with
   `-f` read as forced whatever interactive option follows, options in any
-  position, nothing after
-  `--`. A pattern may also name an operand the invocation must carry
+  position, nothing after `--`. A pattern may also name an operand the invocation must carry
   (`git add .`); one that ends in `*` is a prefix, so `git push :*` is a push
   with a refspec that deletes a remote branch. One `argv` entry therefore names a destructive MODE rather than
   one spelling of it; the option tables live beside the matcher in
