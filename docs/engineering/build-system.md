@@ -284,9 +284,9 @@ hook ran has already run the entire pre-push gate** (a `HUSKY=0` push, which onl
 the owner's authorisation allows, has not), so do not offer `pnpm check` or CI-watching merely to "confirm green" after
 a push succeeds. Conversely, a green declared on a **partial local subset**
 (e.g. lint + type-check + tests, but not format-check) is never proof the
-commit or push will pass: the gates are independent, so enumerate the
-actual gate set the boundary will run and run that set, never the
-convenient subset.
+commit or push will pass: the gates are independent, so know the
+actual gate set the boundary runs, and claim no more than the gates that ran.
+The hook at that boundary runs the set, so do not run it by hand first.
 
 Hook-time validators run from the lockfile through `pnpm exec`, never through `pnpm dlx`: dlx
 resolves the newest registry version at commit time, and once fetched an unpublished transitive
@@ -374,8 +374,9 @@ process.
 
 - `pnpm check` is executable truth and the only canonical full aggregate
   verification command. CI, prompts, and READMEs should name this surface for
-  full-repository verification; documentation-only work should use the focused
-  `pnpm check:docs` surface.
+  full-repository verification. The pre-push hook runs it, the three parts of
+  `pnpm check:docs` included. A Markdown-only push that skips the hook has the
+  same three parts run by the pull request's `static-checks` job.
 - Design target: a human-facing aggregate gate should own one package-graph run.
   In practice, that means extending `pnpm check` rather than adding a
   second competing full-gate surface. The underlying implementation may still
@@ -855,12 +856,10 @@ the next. Treat each newly-green gate as a magnifying glass on the one
 after it — a red gate appearing after you fixed a different gate is
 usually unmasking, not regression.
 
-**`pnpm check` opens with `clean` — every red run leaves a STRIPPED tree**
-(no dist, and possibly no generated code if the red hit mid-codegen). After any red estate run, restore
-buildability (`pnpm sdk-codegen` + `pnpm build`) before the next
-iteration, and prefer single-gate iteration over whole-chain reruns —
-iterating check-fix-check in a shared checkout otherwise hands the next
-reader a broken `pnpm build`.
+**A red build can leave a workspace without its `dist/`**: the shared tsup
+configuration empties the output folder before it builds. When a red run
+stopped in a build, fix that build and let it finish before trusting any
+gate that reads `dist/`.
 
 ## Linting and Auto-Fix Safety
 
