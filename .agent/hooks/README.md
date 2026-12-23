@@ -31,10 +31,9 @@ narrow.
 - Claude Code `PreCompact` observer — a never-blocking OBSERVER, not a guard,
   activated in `.claude/settings.json` (it has no key in `policy.json`): it
   records what the harness sends at a compaction to a git-ignored log under
-  `.claude/logs/`, and is the first hook run directly from TypeScript source
-  (`node <source>.ts`, through the `log-hook-errors.sh` wrapper). What it
-  guarantees, and why its build dependency remains, is stated once in the
-  TSDoc of `agent-tools/src/bin/claude-pre-compact-observe-hook.ts`; the
+  `.claude/logs/` and prints nothing on standard output. It is written in
+  TypeScript and run from the built `dist`, through the `log-hook-errors.sh`
+  wrapper. What it guarantees is stated once in the TSDoc of `agent-tools/src/bin/claude-pre-compact-observe-hook.ts`; the
   contract it has observed is recorded in
   `.agent/memory/executive/cross-platform-agent-surface-matrix.md` §Hook
   Support. Retire it when a `PreCompact` gate replaces it
