@@ -233,14 +233,14 @@ const oakRecommendedConfig: TSESLint.FlatConfig.Config = {
     '@oaknational/no-eslint-disable': 'error',
     '@oaknational/no-conditional-tests': 'error',
     '@oaknational/no-dynamic-import': 'error',
-    // Architectural boundary: application code must not READ the `.agent/`
-    // knowledge substrate at runtime (fs reads / `new URL` into `.agent/`).
+    // Architectural boundary: an app does not depend on the `.agent/` knowledge
+    // substrate. Product code holds no path into it, to read or to write, and
+    // no file reads it directly (fs reads / `new URL` into `.agent/`).
     // agent-tools/ (the substrate operator) is exempt inside the rule. The
     // companion IMPORT boundary is enforced by the depcruise
-    // `no-import-from-agent-substrate` forbidden rule. Strict (PDR-126): the
-    // rule's violation surface measured empty across every lint workspace on
-    // 2026-09-25, so it sits at `error` with nothing behind it. Doctrine: owner
-    // 2026-06-22, .agent/directives/testing-strategy.md.
+    // `no-import-from-agent-substrate` forbidden rule. Strict (PDR-126): it
+    // sits at `error` with no violation behind it. Doctrine: owner 2026-06-22,
+    // .agent/directives/testing-strategy.md.
     '@oaknational/no-agent-substrate-access': 'error',
     // Bans `throw` in favour of the Result pattern (ADR-088 /
     // use-result-pattern). The owner's ruling of 2026-09-08 on the rule's

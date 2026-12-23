@@ -2816,3 +2816,11 @@ Coordinator from its dialogue.
 
 It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
 readings in the delegates' own transcripts were not swept. A further pass found only these again.
+
+## 2026-12-23 — a rule's scan that linted nothing reported no violations
+
+- A one-off script ran one lint rule over every tracked code file through ESLint's `Linter`, with
+  `files: ['**/*']`. It printed zero reports and exited 0. ESLint had answered "No matching
+  configuration found" for all 527 files: that pattern alone brings no TypeScript file into a
+  configuration, and one that names the extensions does. The script counted files not linted, which
+  is what showed it. A scan is believed once it finds the known case on the unmended tree.
