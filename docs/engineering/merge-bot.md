@@ -373,8 +373,10 @@ Whether re-runs should be a routine bot act travels with the MCP-391 scope split
 Creating and installing a GitHub App on an organisation repository requires
 admin rights on the organisation, so an organisation admin sets the bot up.
 Who needs the bot for a merge is said at the top of this page; an agent's
-writes to a pull request use it whatever the credential (§Agent actions run as
-the bot).
+writes to a pull request use it whatever the credential, apart from the
+exceptions in the rule
+[`bot-identity-on-third-party-systems`](../../.agent/rules/bot-identity-on-third-party-systems.md)
+(§Agent actions run as the bot).
 
 1. `https://github.com/organizations/<org>/settings/apps/new` — name it,
    untick **Webhook → Active**.
