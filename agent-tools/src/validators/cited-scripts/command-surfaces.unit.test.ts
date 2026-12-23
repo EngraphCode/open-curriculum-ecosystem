@@ -17,7 +17,7 @@ import type { WorkspaceScripts } from './validate-cited-scripts-helpers.js';
 
 const scripts: WorkspaceScripts = {
   root: new Set(['check']),
-  bins: new Set(),
+  bins: new Set(['tsx']),
   workspaces: new Map([
     ['@example/www', new Set(['test:e2e'])],
     ['@example/agent-tools', new Set(['repo-check'])],
@@ -354,6 +354,14 @@ describe('findMissingScopedCommands on a call that names its folder', () => {
         scope: '@example/agent-tools',
         reason: 'missing-script',
       },
+    ]);
+  });
+
+  it('reports an executable of the root that the folder has no script for', () => {
+    const findings = findMissingScopedCommands([surface('pnpm -C agent-tools run tsx')], scripts);
+
+    expect(findings.map((finding) => [finding.scriptName, finding.reason])).toStrictEqual([
+      ['tsx', 'missing-script'],
     ]);
   });
 

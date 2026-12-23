@@ -6,7 +6,7 @@ import { workflowSurface } from './workflow-surface.js';
 
 /**
  * A workflow runs only its steps' `run` values, read as YAML reads them, so
- * those are the commands checked for filtered pnpm calls.
+ * those are the commands checked for pnpm calls that name their workspace.
  */
 
 const scripts: WorkspaceScripts = {

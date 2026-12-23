@@ -29,6 +29,7 @@ import {
  * workspace is left alone: its scope depends on the directory it runs in, and
  * pnpm exits 1 for a missing script without a filter, at the root or in a
  * workspace (probed on pnpm 12.4.2, 2026-09-25), so it cannot pass silently.
+ * A workflow step is read from the root, whatever its `working-directory`.
  *
  * @packageDocumentation
  */

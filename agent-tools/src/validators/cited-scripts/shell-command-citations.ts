@@ -13,6 +13,8 @@ import { shellLex, type ShellToken } from './shell-lexer.js';
  * of a command substitution, which the shell runs wherever it stands, even
  * in a word `echo` prints. A `-C` folder is read from where the command runs:
  * the folder the line starts in, as each `cd` before it on the line moved it.
+ * A `cd` inside a subshell is read as if it moved the rest of the line, and a
+ * command substitution is read from where the line starts.
  *
  * @packageDocumentation
  */

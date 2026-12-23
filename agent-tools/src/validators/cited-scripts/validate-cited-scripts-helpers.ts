@@ -7,7 +7,8 @@
  * start-right workflow named scripts this repository does not have, and
  * nothing refused the citations. This helper is the recur-proof half of the
  * cure. Extraction lives in `extract-script-citations.ts`; this module
- * resolves each citation against the root and workspace script tables.
+ * resolves each citation against the root and workspace script tables. After
+ * `-C` only a script resolves: an executable there needs `pnpm -C <dir> exec`.
  *
  * The helper is pure and operates on in-memory files and script tables; the
  * runtime that walks the file system is in `validate-cited-scripts.ts`.

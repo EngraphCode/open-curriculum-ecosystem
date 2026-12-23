@@ -5164,9 +5164,9 @@ consolidating seat has not reproduced any of them.
 - **Surface**: the root `package.json` scripts that run a workspace's script through
   `pnpm --filter <package>`.
 - **Observed**: `pnpm --filter <a name no workspace has> run <script>` prints "No projects
-  matched the filters" and exits 0. Of the 17 root scripts that still use `--filter`, three
+  matched the filters" and exits 0. Of the 15 root scripts that still call `pnpm --filter`, three
   carry `--fail-if-no-match` (`agent-tools:repo-check`, `agent-tools:gate-slot`,
-  `agent-tools:review-cost`) and 14 do not, among them
+  `agent-tools:review-cost`) and 12 do not, among them
   `docs-validators:check`, `portability:check` and `subagents:check`. A renamed or removed
   workspace would leave any of those reading green with nothing run. The 30 scripts that start
   their tool with `pnpm -C agent-tools run` are not among them: pnpm exits 1 when that folder or
