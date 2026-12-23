@@ -21,9 +21,8 @@ last_updated: 2026-12-23
 ## Dated notes
 
 - 2026-12-23 — Correction to the text ratified on 2026-07-25, which kept the
-  Claude result and every existing allow output unchanged. The Claude renderer
-  now writes a pass as exit 0 with empty stdout, and a line on stderr; a refusal
-  is one JSON line on stdout. Mechanism 4, the Claude row of the table and the
+  Claude output unchanged. The Claude renderer writes a pass as exit 0 with
+  empty stdout, and a line on stderr; a refusal is one JSON line on stdout. Mechanism 4, the Claude row of the table and the
   first acceptance criterion say so. This note records no new ratification, and
   the Copilot routes' text stands as ratified. What Copilot CLI does with an
   empty stdout has not been tried.

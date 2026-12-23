@@ -8,9 +8,8 @@ import { fileURLToPath } from 'node:url';
  * All three policy matchers in `.claude/settings.json` share this one dist
  * artefact, so a cold-start breakage under plain `node` fails every guarded
  * tool call at once. The smoke proves the built artefact starts, reads a
- * benign Bash payload from stdin, and passes it: exit 0 and stdout empty. An
- * artefact that ran nothing would look the same, so it must also have written its
- * pass sign on stderr; the renderer's test holds the words.
+ * benign Bash payload from stdin, and passes it: exit 0 and stdout empty. It must
+ * also have written its pass sign on stderr; the renderer's test holds the words.
  */
 
 const smokeDir = fileURLToPath(new URL('.', import.meta.url));
