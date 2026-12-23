@@ -1,7 +1,10 @@
 # ADR-074: Elastic-Native-First Philosophy
 
 **Status**: Accepted; amended 2026-05-10 to mark dense-vector three-way
-hybrid language as historical where superseded by ADR-076.
+hybrid language as historical where superseded by ADR-076; amended 2026-12-23
+to name the ELSER endpoint in use, `.elser-2-elastic`, and to correct its cost:
+Elastic bills [every model on its inference service](https://www.elastic.co/docs/explore-analyze/elastic-inference/eis)
+per million tokens.
 **Date**: 2025-12-07  
 **Decision Makers**: Development Team  
 **Related**: [ADR-118](118-elastic-native-dense-vector-strategy.md), [ADR-072](072-three-way-hybrid-search-architecture.md), [ADR-076](076-elser-only-embedding-strategy.md)
@@ -41,13 +44,13 @@ When evaluating any AI/ML capability, we follow this **decision hierarchy**:
 Preconfigured endpoints that require zero setup:
 
 - `.multilingual-e5-small-elasticsearch` (dense embeddings)
-- `.elser-2-elasticsearch` (sparse embeddings)
+- `.elser-2-elastic` (sparse embeddings)
 - `.rerank-v1-elasticsearch` (result reranking)
 - `.gp-llm-v2-chat_completion` (LLM chat)
 
 **Why preferred**:
 
-- Included in Serverless subscription (no per-token costs)
+- Billed by Elastic alone: per million tokens for a model on its inference service, as ELSER's endpoint is, and by compute for a model on machine learning nodes
 - Zero external dependencies
 - Data never leaves our cluster
 - Lowest latency (no external API calls)
@@ -124,7 +127,7 @@ const results = await buildThreeWayLessonRrfRequest(esClient, {
 
 // All three search strategies use Elastic-native features:
 // 1. BM25 (built-in)
-// 2. ELSER (.elser-2-elasticsearch)
+// 2. ELSER (.elser-2-elastic)
 // 3. E5 dense vectors (.multilingual-e5-small-elasticsearch)
 ```
 
@@ -159,7 +162,7 @@ const answer = await generateRAGResponse(query, {
 ### Positive
 
 1. **Simplified architecture**: One platform handles search, embeddings, reranking, LLM, graphs
-2. **Cost efficiency**: Resource-based billing only, no per-token charges (potentially $1,260/month savings)
+2. **Cost efficiency**: No charges from external AI services (potentially $1,260/month savings); Elastic bills by token or by compute
 3. **Data sovereignty**: All processing within our ES cluster, no external data sharing
 4. **Lower latency**: No external API roundtrips (typical savings: 100-200ms per request)
 5. **Fewer dependencies**: Single point of integration, monitoring, and maintenance

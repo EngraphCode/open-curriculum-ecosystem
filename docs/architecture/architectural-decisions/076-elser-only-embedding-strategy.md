@@ -173,7 +173,9 @@ apps/oak-search-cli/src/lib/indexing/
 Every `semantic_text` field in the search mappings names `.elser-2-elastic`, the endpoint that
 [runs ELSER on the Elastic Inference Service](https://www.elastic.co/docs/explore-analyze/elastic-inference/eis).
 That service is generally available on Elastic Cloud Serverless and is billed per million input
-tokens. This record named `.elser-2-elasticsearch`, which runs ELSER on machine learning nodes.
+tokens. Elastic's present default runs on the same service and is billed in the same way, so naming
+ELSER does not add a kind of charge that the default would not have had. This record named
+`.elser-2-elasticsearch`, which runs ELSER on machine learning nodes.
 
 The name is required because ELSER is no longer Elastic's default. A `semantic_text` field that
 names no endpoint takes the default of the moment it is mapped, and on serverless that is
@@ -185,6 +187,9 @@ ELSER is not chosen for good. A move to a current model is intended and not yet 
 successor is chosen. It first needs a wholly new search evaluation framework and new evaluations,
 because the existing search tests and scores are not a sound basis for comparing models, and it
 means rebuilding every index.
+
+The scores, targets and quality claims in the sections above come from those tests. They are kept
+as the record of the original decision and are not relied on.
 
 ## Related Documents
 

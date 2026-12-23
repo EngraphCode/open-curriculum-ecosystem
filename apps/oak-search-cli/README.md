@@ -287,7 +287,7 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 
 #### `promote` and `rollback`
 
-- **Before `promote` or `versioned-ingest`, run `pnpm install` and `pnpm build` at the root of a checkout that contains this paragraph.** The commands run the built SDK, and an older build deletes the version it has just made live when two or more versions are newer.
+- **Before `promote`, `versioned-ingest` or `delete-version`, run `pnpm install` and `pnpm build` at the root of a checkout that contains this paragraph.** The commands run the built SDK. With an older build, `promote` and `versioned-ingest` delete the version they have just made live when two or more versions are newer, and `delete-version` does not check that it was given one exact version name. A pull that changes the search mappings needs the same build before `setup`, `stage` or `versioned-ingest`, because an older build makes new indexes with the old mappings.
 - **`promote` changes live search at once, then deletes older versions.** It keeps the version just promoted, the version it replaced and the two newest, and deletes every other version of the same target, staged ones included. `versioned-ingest` does the same.
 - `promote` takes one exact, full version name, and refuses anything else before it changes anything. It also refuses the version that is already live.
 - **To return to the previous version, run `admin rollback` once, not `promote`.** It changes live search at once, and a second run switches forward again.

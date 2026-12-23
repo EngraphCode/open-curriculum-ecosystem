@@ -29,19 +29,18 @@ export const MY_NEW_INDEX_FIELDS: IndexFieldDefinitions = [
 
 ### 2. Add ES Field Overrides (Optional)
 
-**File:** `es-field-overrides.ts`
+**File:** a new file in `es-field-overrides/`, exported from its `index.ts`
 
 ```typescript
 export const MY_NEW_INDEX_FIELD_OVERRIDES = {
-  field_name: { normalizer: 'oak_lower' },
-  tags: { normalizer: 'oak_lower' },
-} as const satisfies Readonly<Record<string, Partial<EsFieldConfig>>>;
+  field_name: { type: 'keyword', normalizer: 'oak_lower' },
+  tags: { type: 'keyword', normalizer: 'oak_lower' },
+} as const satisfies Readonly<Record<string, EsFieldMapping>>;
 ```
 
 **Common overrides:**
 
 - `normalizer: 'oak_lower'` - Lowercase normalization for case-insensitive matching
-- `index: false` - Don't index this field
 - `type: 'text'` - Full-text search instead of keyword
 - `SEMANTIC_TEXT_FIELD` (from `es-field-overrides/common.ts`) - Semantic search. It names the embedding model for every semantic field; a `semantic_text` field that names no model does not type-check
 
@@ -180,7 +179,7 @@ import type { SearchMyIndexDoc } from '@oaknational/sdk-codegen/search';
 When moving existing index to schema-first:
 
 - [ ] Create field definitions in `field-definitions/*.ts`
-- [ ] Add field overrides in `es-field-overrides.ts`
+- [ ] Add field overrides in `es-field-overrides/`
 - [ ] Update mapping generator
 - [ ] Add to Zod generation
 - [ ] Update barrel exports
