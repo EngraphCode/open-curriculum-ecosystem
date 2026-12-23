@@ -120,6 +120,13 @@ If you are a team member who is not the closeout owner, do **not** run the full
 handoff steps and do **not** update repo-wide continuity surfaces unless the
 team route explicitly delegated that boundary to you.
 
+Where another agent will take up unfinished work, first read
+`.agent/skills/start-right/references/writing-a-handoff-what-every-handoff-says.md`
+and, for your kind of work, `writing-a-handoff-what-more-it-says-for-one-kind-of-work.md` beside
+it; before you send it, `writing-a-handoff-passing-it-over.md`; and where a claim, a role or a
+shared worktree changes hands,
+`writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md`.
+
 Instead, leave a boundary-scoped closeout note for the closeout owner:
 
 ```text
@@ -169,6 +176,13 @@ field notes/distilled promotion, no pattern graduation, no plan lifecycle moves,
 no retrospective memos; those are close-out work, this reference's §Steps.
 
 ## Steps
+
+Where another agent will take up unfinished work, first read
+`.agent/skills/start-right/references/writing-a-handoff-what-every-handoff-says.md`
+and, for your kind of work, `writing-a-handoff-what-more-it-says-for-one-kind-of-work.md` beside
+it; before you send it, `writing-a-handoff-passing-it-over.md`; and where a claim, a role or a
+shared worktree changes hands,
+`writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md`.
 
 1. **Record the landed outcome (or unlanded case).** Report against
    the session's opening landing target per
