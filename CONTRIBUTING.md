@@ -312,7 +312,7 @@ workspace READMEs for detailed setup instructions.
 ## Development Process
 
 For the complete development lifecycle — branching, TDD, quality
-gates, CI, AI review, human review, merge, and release — see the
+gates, CI, review (where justified), merge, and release — see the
 [Development Workflow](docs/engineering/workflow.md). For how merges
 are protected, who needs the merge bot (bypass-capable credentials
 only — for everyone else it is optional by design), and how to set
