@@ -77,12 +77,38 @@ describe('matchesArgvPattern — a command that find runs', () => {
   });
 });
 
+describe('matchesArgvPattern — a separator that is a word', () => {
+  it.each([
+    ['git reset --hard', "git reset ';' --hard"],
+    ['git clean -fd', String.raw`git clean \; -fd`],
+    ['git push --force', `git push origin ";" --force`],
+    ['git branch -D', "git branch ';' -D x"],
+    ['git worktree remove --force', "git worktree remove '{}' + --force x"],
+    ['rm -rf', "xargs rm -r ';' -f x"],
+  ])('reads the options after it where find does not run the command: %s', (pattern, command) => {
+    expect(matchesArgvPattern(pattern, command)).toBe(true);
+  });
+
+  it('ends the command at a separator that is not quoted', () => {
+    expect(matchesArgvPattern('git reset --hard', 'git reset ; ls --hard')).toBe(false);
+    expect(matchesArgvPattern('git branch -D', "git branch ';' x")).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — a command after a zsh glob flag', () => {
   it('reads the command, and still drops a comment', () => {
     expect(matchesArgvPattern('git reset --hard', 'ls (#i)a*; git reset --hard')).toBe(true);
     expect(matchesArgvPattern('git reset --hard', 'ls (#i)a*; git reset --soft')).toBe(false);
     expect(matchesArgvPattern('git reset --hard', 'ls a* # git reset --hard')).toBe(false);
   });
+
+  it.each(["(#a) don't\ngit reset --hard)", "ls; do (#a) don't\ngit reset --hard)"])(
+    'reads a hash that opens a sub-shell as a comment, and the command on the next line: %s',
+    (command) => {
+      expect(matchesArgvPattern('git reset --hard', command)).toBe(true);
+      expect(matchesArgvPattern('git reset --soft', command)).toBe(false);
+    },
+  );
 });
 
 describe('matchesArgvPattern — a redirection', () => {

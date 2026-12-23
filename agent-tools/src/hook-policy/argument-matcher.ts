@@ -1,6 +1,6 @@
 import type { OptionSpec } from './argv-option-spec.js';
 import { someCommand, type SegmentTest } from './argv-nested.js';
-import { collectInvocationArguments } from './argv-options.js';
+import { collectInvocationArguments, isRunByFind } from './argv-options.js';
 import {
   findCommandTable,
   findSubcommandTable,
@@ -125,8 +125,13 @@ function invocationMatches(
   if (located === 'refused') {
     return true;
   }
+  const runByFind = isRunByFind(words.slice(0, index));
   return located.some(({ options, argumentsStart }) => {
-    const { present, operands } = collectInvocationArguments(words.slice(argumentsStart), options);
+    const { present, operands } = collectInvocationArguments(
+      words.slice(argumentsStart),
+      options,
+      runByFind,
+    );
     const named = spec.operands ?? [];
     return (
       spec.required.every((name) => present.has(name)) &&

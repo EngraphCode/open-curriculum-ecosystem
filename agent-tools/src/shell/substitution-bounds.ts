@@ -91,8 +91,12 @@ export function findBacktickClose(command: string, start: number): number {
   return index;
 }
 
-/** A zsh glob flag from its parenthesis: a hash, then no space or quote before the parenthesis closes. */
-const GLOB_FLAG = /\(#[^\s()'"]+\)/uy;
+/**
+ * A zsh glob flag from its parenthesis: a hash, then no space or quote before the parenthesis closes.
+ * Where a command begins the parenthesis opens a sub-shell, and the hash after it a comment.
+ */
+const GLOB_FLAG =
+  /(?<!(?:^|[\n;&|({!]|\b(?:do|then|else|elif|if|while|until|time))\s*)\(#[^\s()'"]+\)/uy;
 
 /**
  * The index of the newline that ends the comment opened at `index`, or the end of the line's text;
