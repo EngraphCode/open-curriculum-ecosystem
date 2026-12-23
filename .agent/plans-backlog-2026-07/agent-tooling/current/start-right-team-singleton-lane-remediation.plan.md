@@ -156,7 +156,7 @@ surfaces where the observed failures occurred:
 1. Baseline and disposition every stale or ambiguous surface.
 2. Amend the team-start and singleton-lane rendezvous contract.
 3. Add claim-overlap grouping and team-routing signals in tooling.
-4. Remove normal comms path overrides and migration-shaped public commands.
+4. Remove normal comms path overrides.
 5. Sweep stale docs, prompts, manifests, and memory-correction surfaces.
 6. Split live coordination writes from bulk cleanup in docs and tooling.
 7. Validate on the next natural singleton-lane team window and consolidate.

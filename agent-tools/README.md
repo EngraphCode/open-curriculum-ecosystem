@@ -553,9 +553,8 @@ context/usage percentages, and git location. Environment controls:
   branch
 
 With no command, or with `--help` or `-h` anywhere on the line, it prints the help and does
-nothing else. An option or
-argument that a command does not take is refused before anything is done: the help is printed,
-then the error, last.
+nothing else. An option or argument that a command does not take is refused before anything is
+done: the help is printed, then the error, last.
 
 The `health` command is intentionally content-free by default. It reports
 structural drift across command adapters, reviewer registrations, hook Policy

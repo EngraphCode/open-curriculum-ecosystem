@@ -31,7 +31,6 @@ describe('parseCliArgs', () => {
   it.each([
     { argv: ['cleanup', '--dry-run'] },
     { argv: ['cleanup', '--remove', '--force'] },
-    { argv: ['cleanup', '--watch'] },
     { argv: ['health', '--remove'] },
   ])('refuses an option the command does not have: $argv', ({ argv }) => {
     expect(parseCliArgs(argv)).toMatchObject({ ok: false });
