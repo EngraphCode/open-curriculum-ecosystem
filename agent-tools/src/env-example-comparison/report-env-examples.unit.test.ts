@@ -66,7 +66,7 @@ describe('reportEnvExamples', () => {
   it('says what the real file lacks, moves, comments out or adds, and shows no secret', () => {
     const report = reportEnvExamples(checkout(REAL, { sources: 'Set `REDIS_URL` to the cache.' }));
 
-    expect(report.complete).toBe(true);
+    expect(report.complete).toBe(false);
     expect(report.lines.join('\n')).toBe(`app/.env.local against app/.env.example
   The real file lacks:
     PORT (commented out in the example, under "Search")
@@ -98,7 +98,10 @@ describe('reportEnvExamples', () => {
   it('finds no difference when only values and comments differ', () => {
     const real = EXAMPLE.replaceAll('your_key_here', 'SEKRET').replace('public form', 'SEKRET');
 
-    expect(shown(checkout(real))).toBe('app/.env.local against app/.env.example\n  No difference.');
+    expect(reportEnvExamples(checkout(real))).toStrictEqual({
+      lines: ['app/.env.local against app/.env.example', '  No difference.'],
+      complete: true,
+    });
   });
 
   it.each(['process.env.CACHE_URL', "'CACHE_URL'", 'CACHE_URL: z.string()', 'CACHE_URL=x'])(
@@ -127,11 +130,52 @@ describe('reportEnvExamples', () => {
     );
   });
 
-  it('reads nothing after a quote that never closes', () => {
-    const text = shown(checkout('LOG_LEVEL="SEKRET\nSEKRETx=1\n# SEKRET\n'));
+  it('is complete when every line was read, whatever the differences', () => {
+    const report = reportEnvExamples(checkout('OTHER="SEKRET\nSEKRET" # SEKRET\nLOG_LEVEL=info\n'));
 
-    expect(text).toContain('read no further than a quote that never closes:\n    line 1');
+    expect(report.complete).toBe(true);
+    expect(report.lines).toContain('  The real file lacks:');
+  });
+
+  it.each([
+    ['a quote that never closes', 'LOG_LEVEL="SEKRET\nSEKRETx=1\n# SEKRET\n'],
+    ['a quote that only the next quoted value closes', 'LOG_LEVEL="SEKRET\nA=1\nB="SEKRET"\n'],
+  ])('is not complete, and reads no further, at %s', (_, real) => {
+    const report = reportEnvExamples(checkout(real));
+    const text = report.lines.join('\n');
+
+    expect(report.complete).toBe(false);
+    expect(text).toMatch(/The real file was read no further than .*:\n {4}line 1$/);
     expect(text).not.toContain('SEKRET');
+  });
+
+  it.each([
+    [
+      'a quote that never closes',
+      'LAST="SEKRET\nSEKRETx=1',
+      /read no further than .*:\n {4}line 14$/,
+    ],
+    ['a line that is no name', 'SEKRET loose', /Not a name, .* in the example:\n {4}line 14$/],
+  ])('does not call a file equal to an example with %s', (_, tail, fault) => {
+    const example = `${EXAMPLE}${tail}`;
+    const real = example.includes('LAST') ? `${EXAMPLE}LAST=1` : EXAMPLE;
+    const report = reportEnvExamples(checkout(real, { committed: () => example }));
+    const text = report.lines.join('\n');
+
+    expect(report.complete).toBe(false);
+    expect(text).toMatch(fault);
+    expect(text).not.toMatch(/No difference|SEKRET/);
+  });
+
+  it('is not complete when an example with no real file was read in part', () => {
+    const report = reportEnvExamples(
+      checkout('', { committed: () => 'LOG_LEVEL="SEKRET', real: () => undefined }),
+    );
+
+    expect(report.complete).toBe(false);
+    expect(report.lines.join('\n')).toMatch(
+      /The example was read no further than .*:\n {4}line 1$/,
+    );
   });
 
   it('does not read an example that is a link, and takes no name from it', () => {

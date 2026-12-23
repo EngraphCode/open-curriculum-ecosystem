@@ -10,12 +10,18 @@
  * shown only when an example holds it, or the code or docs name it as a variable, at `HEAD`; any
  * other is reported by its line number. The output does say which known names the real file holds.
  *
- * It writes no file.
+ * It writes no file. `--help` gives the exit codes.
  */
 import { openCheckout } from './open-checkout.js';
 import { reportEnvExamples } from './report-env-examples.js';
 
-/** Prints the report; returns whether every file was read. */
+const HELP = `Shows how the real env files differ from the committed examples beside them, by name.
+
+Exit 0: every file was read whole, whether or not they differ.
+Exit 1: a file was not read, or was read only in part; the report says which.
+`;
+
+/** Prints the report; returns whether every file was read whole. */
 function run(): boolean {
   try {
     const { lines, complete } = reportEnvExamples(openCheckout(process.cwd()));
@@ -27,6 +33,8 @@ function run(): boolean {
   }
 }
 
-if (!run()) {
+if (process.argv.includes('--help')) {
+  process.stdout.write(HELP);
+} else if (!run()) {
   process.exitCode = 1;
 }
