@@ -60,7 +60,7 @@ explicit verdicts that shape the implementer fan-out:
 The implementer fan-out brief incorporates the pre-execution verdicts
 before dispatch. No site leaves the work on a reviewer's word: one where the
 reviewer thinks that the tool is wrong still enters the brief, with the change
-that stops it firing (owner, 2026-09-08: "We don't dismiss issues, we fix
+to the code that stops it firing, never a suppression or a weakened test (owner, 2026-09-08: "We don't dismiss issues, we fix
 them"; the two exceptions are in
 [`sonar-disposition-policy.md`](../../docs/governance/sonar-disposition-policy.md)).
 Sites called `SPLIT` are routed to the home they name.

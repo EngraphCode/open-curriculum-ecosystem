@@ -165,9 +165,10 @@ commits on an agent's feature branch). The mirror discipline: in a shared checko
 verify `git branch --show-current` before **each** commit — a peer can move the branch
 under you mid-session. When commits do land on the wrong branch, first keep both tips
 (`git branch keep-<date>-<name> <tip>` for each), then read `git log <intended>..<tip>` and
-`git log <tip>..<intended>`. If the second is empty, `git fetch . <tip>:<intended>` moves
+`git log <tip>..<intended>`. If the second is empty and the first holds only
+your own commits, `git fetch . <tip>:<intended>` moves
 the intended branch, and refuses anything but a fast-forward; where that branch is checked out in
-a worktree, run `git merge --ff-only <tip>` there instead. If it is not empty, cherry-pick your
+a worktree, run `git merge --ff-only <tip>` there instead. Otherwise, cherry-pick your
 commits onto the intended branch in that branch's own worktree. The other branch stays as it
 is until its owner agrees to move it. No `git branch -f`, no reset, no rebase, no force-push.
 
