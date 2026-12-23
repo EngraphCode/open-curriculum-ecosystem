@@ -168,7 +168,8 @@ Failure semantics:
   build reads as the default mode.
 - `env-file-print` — a command that would print the contents of an env file
   (`.env`, `.env.local`, …): one that prints the files it is given, or one
-  that reads the file as its input. `.env.example` is allowed, and so are
+  that reads the file as its input. `.env.example`, `.env.sample` and
+  `.env.template` are allowed, and so are
   loading, copying and listing an env file and counting its lines
   (`grep -c`, `wc -l`). The pattern is the plain spelling, for an older build.
 
