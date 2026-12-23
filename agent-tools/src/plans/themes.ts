@@ -31,11 +31,25 @@ interface Area {
   readonly wording: string;
 }
 
-function areasOfPage(text: string): readonly Area[] {
-  return text.split('\n').flatMap((line) => {
-    const [, name, wording] = AREA_ROW.exec(line) ?? [];
-    return name === undefined || wording === undefined ? [] : [{ name, wording: wording.trim() }];
-  });
+/** The line under the head of a table, after which each line that starts with `|` is a row. */
+const UNDER_HEAD = /^\|(?:\s*:?-+:?\s*\|)+$/u;
+
+/** Every area of the page. A row of the table that names none is refused, and not passed over. */
+function areasOfPage(text: string): Result<readonly Area[], CouldNotRunError> {
+  const lines = text.split('\n').map((line) => line.trim());
+  const head = lines.findIndex((line) => UNDER_HEAD.test(line));
+  const areas: Area[] = [];
+  for (const row of head === -1
+    ? []
+    : lines.slice(head + 1).filter((line) => line.startsWith('|'))) {
+    const [, name, wording] = AREA_ROW.exec(row) ?? [];
+    if (name === undefined || wording === undefined) {
+      const wanted = 'is no impact area: that is its name in backticks, and what it covers';
+      return err({ name: 'bad-area', message: `${PAGE}: the row "${row}" ${wanted}.` });
+    }
+    areas.push({ name, wording: wording.trim() });
+  }
+  return ok(areas);
 }
 
 /** What the list says of a theme by one property, or `otherwise` where it says nothing. */
@@ -130,14 +144,17 @@ export async function checkThemes({ cwd, fileSystem }: CommandInput): Promise<Co
     return couldNotRun(list.error);
   }
   const areas = areasOfPage(page.value.text);
+  if (!areas.ok) {
+    return couldNotRun(areas.error);
+  }
   const themes = areasOfList(list.value.text);
   if (!themes.ok) {
     return couldNotRun(themes.error);
   }
-  if (areas.length === 0) {
+  if (areas.value.length === 0) {
     return couldNotRun(noAreaIn(PAGE));
   }
   return themes.value.length === 0
     ? couldNotRun(noAreaIn(THEMES_PATH))
-    : compare(areas, themes.value);
+    : compare(areas.value, themes.value);
 }
