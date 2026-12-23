@@ -15,6 +15,10 @@ commit.
 | `accessibility-practice.md`       | WCAG 2.2 AA testing practice: axe tags, zero-tolerance rules, forced-colours handling, gate position |
 | `typescript-gotchas.md`           | Dated, first-hand TypeScript and tsconfig quirks that affect type safety                           |
 | `shell-and-tooling-gotchas.md`    | Dated, first-hand shell and tooling facts with real bite (zsh, pnpm, turbo, git)                    |
+| `running-commands-writing-the-command.md` | Before writing a shell command: quoting, chaining, paths, waiting, stopping a process              |
+| `running-commands-zsh.md`         | What zsh does that another shell does not                                                          |
+| `running-commands-macos-and-single-tools.md` | What macOS, `gh`, pnpm, rsync, curl and other single tools do                                      |
+| `running-commands-reading-the-outcome.md` | Reading exit codes and output, and work in the background                                          |
 | `tooling.md`                      | Development tools, versions and the latest-versions rule                                           |
 | `pre-merge-analysis.md`           | The pre-merge divergence analysis the `complex-merge` skill wraps                                  |
 | `cross-fork-integration.md`       | The procedure for a fork integrating its upstream's default branch as one semantic merge          |

@@ -191,14 +191,15 @@ export const claimsOpenHelp =
   '--area-kind <files|workspace|plan|adr|git> ' +
   '--intent <text> --platform <platform> --model <model> ' +
   '[--file <path>...] [--area-pattern <pattern>...] [--claim-id <id>] ' +
-  '[--ttl-seconds <n>] [--role <role>] [--now <iso>] ' +
+  '[--ttl-seconds <n>] [--role <role>] [--notes <text>] [--direct-messaging] [--now <iso>] ' +
   '(--now defaults to the current time when omitted — F-89) ' +
   '(use either repeatable --file or repeatable --area-pattern, not both; ' +
   'refuses to open into a populated registry while blind to comms — F-95 — ' +
   'unless this session has a live comms watcher at the canonical comms-seen ' +
-  'location; solo sessions are exempt; no path override, by design)';
+  'location; solo sessions are exempt; no path override, by design; ' +
+  '--direct-messaging, declaring you can message every live session directly, lifts the refusal)';
 
-export const claimsHeartbeatHelp = 'claims heartbeat --active <path> --claim-id <id> --now <iso>';
+export const claimsHeartbeatHelp = 'claims heartbeat --active <path> --claim-id <id> [--now <iso>]';
 
 export const claimsAdoptHelp =
   'claims adopt --active <path> --claim-id <id> --platform <platform> --model <model> ' +
@@ -210,7 +211,7 @@ export const claimsSetHandoffHelp =
 
 export const claimsCloseHelp =
   'claims close --active <path> [--closed <path>] --claim-id <id> ' +
-  '--summary <text> --now <iso> --platform <platform> --model <model> ' +
+  '--summary <text> --platform <platform> --model <model> [--now <iso>] ' +
   '[--closure-summary <text> alias for --summary]';
 
 export const claimsArchiveStaleHelp =

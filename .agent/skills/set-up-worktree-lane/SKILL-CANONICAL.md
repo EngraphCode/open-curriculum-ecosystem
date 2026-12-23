@@ -1,7 +1,7 @@
 ---
 name: set-up-worktree-lane
 classification: active
-description: "Create and verify a lane worktree: branch cut from origin, inherited commit identity, dependencies and tools installed, a draft PR. Use for a new lane or a misbehaving worktree. Not for switching branches in place or disposing of a worktree."
+description: "Create and verify a lane worktree: branch cut from origin, commit identity checked, dependencies and tools installed, a draft PR. Use for a new lane or a misbehaving worktree. Not for switching branches in place or disposing of a worktree."
 ---
 
 # Set Up Worktree Lane
@@ -11,7 +11,7 @@ description: "Create and verify a lane worktree: branch cut from origin, inherit
 
 ## Applicability
 
-Create and verify a lane worktree: the branch cut explicitly from origin/<base>, the inherited commit identity verified with no worktree-scoped override, deps, the pinned shellcheck and the end-to-end gate's browser installed, a draft PR at first push; in a detected ChatGPT Work cloud host, static branch/base checks only with execution routed to draft-PR CI. Use for a new lane or a misbehaving worktree (commits attributed to nobody, missing env, hook failures). Not for switching branches in place, changing session residency alone, or disposing of a worktree. Wrong looks like: EnterWorktree fresh mode basing the branch on the principal's coordination HEAD so the lane PR ships foreign commits; a worktree-scoped identity override that outlives the next correction.
+Create and verify a lane worktree: the branch cut explicitly from origin/<base>, the commit identity verified with no worktree-scoped override, deps, the pinned shellcheck and the end-to-end gate's browser installed, a draft PR at first push; in a detected ChatGPT Work cloud host, static branch/base checks only with execution routed to draft-PR CI. Use for a new lane or a misbehaving worktree (commits attributed to nobody, missing env, hook failures). Not for switching branches in place, changing session residency alone, or disposing of a worktree. Wrong looks like: EnterWorktree fresh mode basing the branch on the principal's coordination HEAD so the lane PR ships foreign commits; a worktree-scoped identity override that outlives the next correction.
 
 **Governance**: the procedure that composes three rules at the one moment they all
 apply — [`worktree-residency`](../../rules/worktree-residency.md) (where you work and
@@ -88,52 +88,37 @@ it — by a merge when the parent landed by merge commit, by a re-cut with the c
 commits cherry-picked across when it landed by squash (its commits are not ancestors then).
 The explicit `origin/<base>` is load-bearing. `EnterWorktree`'s fresh mode documents
 branching from the remote's default branch but, with `worktree.baseRef` set to `"head"`
-in any settings layer, bases the branch on the **principal's checked-out HEAD** — a
-coordination-branch tip on this estate — so the lane PR ships coordination commits
+in any settings layer, bases the branch on the **principal's checked-out HEAD**,
+whatever branch that is, so the lane PR can ship another branch's commits
 riding under the story. That cost a close-and-recreate cycle once already
 (PR #673 → #674).
 
-### 2. Verify the commit identity — inherited, never re-set here
+### 2. Verify the commit identity — given to the session, never set here
 
 This step applies to standard and separately provisioned profiles only. In a
 detected ChatGPT Work cloud session, step 0 replaces it completely.
 
-The identity lives once in the clone's shared local config and every worktree
-inherits it. The estate's committer identity rule sets who is author and who
-is committer, on the owner's word (OCE, 2026-08-04: "we need
-to tell Vercel on whose authority this work was done"; "keep the bot identity
-locally shared, not in version control": the team bot the clone's merge-bot
-config names is the committer and the push transport, and the human on whose
-authority the work is done is the author, passed per commit). The
-mechanics are that rule's; this skill holds no value of an identity. A new
-worktree therefore needs no identity step at all — only a check that what it
-inherited matches the primary:
+The estate's committer identity rule sets who is author and who is committer, on
+the owner's word (OCE, 2026-12-22: "The human engineer is the author, the agent is
+the committer using the bot credentials"). An agent's session holds both, in the
+variables `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME` and
+`GIT_COMMITTER_EMAIL`, which its settings give it and which git reads before any
+`user.*`. The clone's `user.*` names the person, for the person's own commands. The
+mechanics are that rule's; this skill holds no value of an identity. A new worktree
+therefore needs no identity step, only a check, run in the session that will commit:
 
 ```bash
-PRIMARY="$(git worktree list --porcelain | head -1 | sed 's/^worktree //')"
-ok=1
-for key in user.name user.email; do
-  want="$(git -C "$PRIMARY" config "$key")"
-  if [ -n "$want" ] && [ "$(git -C <path> config "$key")" = "$want" ]; then
-    echo "$key inherited: $want"
-  else
-    echo "$key: not inherited from the primary"; ok=0
-  fi
-done
-[ "$ok" = 1 ]
+git -C <path> var GIT_AUTHOR_IDENT
+git -C <path> var GIT_COMMITTER_IDENT
 ```
 
-Both keys must report inherited (the check exits non-zero otherwise), and both
-values must be the identity the estate's committer identity rule names. The
-check proves inheritance, not correctness: a worktree inherits the primary's
-error too (the app-id address of 2026-08-04 would pass on both sides), so where
-that rule derives the value, run its derivation (for a bot committer, the
-merge-bot config and the API; for the owner's own identity, the address the
-estate's security directive records and the name on the owner's GitHub
-profile) and compare it with `want`. If either differs, is absent, or names
-another identity, fix the SHARED config once, as that rule directs. Never
-patch this worktree: a `--worktree` override is a second copy that outlives
-the next correction and reintroduces the exact drift this step exists to catch.
+The first line names the person whose authority the work has, and the second the bot
+the clone's merge-bot config names, each with a noreply address. If either is wrong,
+mend the session's settings as that rule directs, and start the session again. Never
+write `user.*` to put it right: a clone's value changes the person's own commits, and
+a `--worktree` value is a second copy that outlives the next correction. A commit an
+agent makes with any committer but a bot is refused by the commit hooks,
+in a clone whose merge-bot config is in place; they do not check the author.
 
 ### 3. Make the worktree buildable
 
@@ -186,15 +171,15 @@ The arm shapes and the guard's checks are in
 
 | Check | Command | Expected |
 | --- | --- | --- |
-| Identity resolves in the worktree | `git -C <path> config user.name` and `git -C <path> config user.email` | the primary's name and address |
-| Nothing shadows the shared copy | `git -C <path> config --worktree --get-regexp '^user\.'` | no output |
+| The session names the author and the committer | `git -C <path> var GIT_AUTHOR_IDENT` and `git -C <path> var GIT_COMMITTER_IDENT` | the person, then the bot |
+| Nothing shadows the person's name | `git -C <path> config --worktree --get-regexp '^user\.'` | no output |
 | Base is clean | `git -C <path> log --oneline origin/<base>..HEAD` | only this story's commits |
 | Attribution is right | `git -C <path> log -1 --format='%an / %cn'` | author and committer as the estate's committer identity rule sets them |
 
-The second row is not optional, and a green first row cannot stand in for it. A
-`--worktree` override holding the *same* value reads correct today and silently keeps
-the stale one the day the shared config is corrected — which is how a single wrong id
-came to sit in nine places at once.
+The second row is not optional, and a green first row cannot stand in for it: the
+session's variables hide a `--worktree` value, which then names the person's own
+commits, and keeps a stale value the day the shared config is corrected — which is how
+a single wrong id came to sit in nine places at once.
 
 ### 6. First push carries a draft PR
 

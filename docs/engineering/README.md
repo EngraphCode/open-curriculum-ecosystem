@@ -19,6 +19,7 @@ This directory contains engineering workflow and implementation documentation fo
 - [Related Repositories](./related-repos.md) - Related Oak repos a teammate may need to clone
 - [MCP Servers for Contributors](./mcp-servers-for-contributors.md) - Sanctioned MCP server set for AI coding agents
 - [Tooling](./tooling.md) - Development tools, versions, and setup instructions
+- [The Shared Rules for Agent Tools](./agent-tools-rules.md) - What every agent tool must end up meeting: how a command is asked, what it answers, how it reports errors, and its exit codes
 - [Build System](./build-system.md) - Turborepo tasks, caching, and quality gate commands
 - [Production Change Sign-Off](./production-change-sign-off.md) - The four classes of change by their effect on the user-facing apps, and who has to agree before each one merges
 - [Troubleshooting](../operations/troubleshooting.md) - Operational issues and resolutions

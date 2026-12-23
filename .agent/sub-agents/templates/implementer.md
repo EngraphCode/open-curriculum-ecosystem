@@ -138,3 +138,10 @@ which a successor holding only the files could continue: what is written and whe
 decision made that is not yet on a page, with its reason; each reading of the owner's words you
 rely on; anything told by message and not yet carried into a page; what remains, in order.
 Write analysis to its page before anything is built from it.
+
+Where another agent will take up unfinished work, first read
+`.agent/skills/start-right/references/writing-a-handoff-what-every-handoff-says.md`
+and, for your kind of work, `writing-a-handoff-what-more-it-says-for-one-kind-of-work.md` beside
+it; before you send it, `writing-a-handoff-passing-it-over.md`; and where a claim, a role or a
+shared worktree changes hands,
+`writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md`.

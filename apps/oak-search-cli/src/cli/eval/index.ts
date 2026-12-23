@@ -9,7 +9,7 @@
  *
  * @example
  * ```bash
- * oaksearch eval benchmark --index lessons
+ * oaksearch eval benchmark all --index lessons
  * oaksearch eval benchmark lessons --all
  * oaksearch eval benchmark lessons -s maths -p primary --review
  * oaksearch eval validate

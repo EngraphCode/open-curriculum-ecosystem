@@ -12,7 +12,7 @@ the first Write/Edit outside `.agent/`-class coordination surfaces, answer
 is a straight error that blocks the whole team (owner word, 2026-07-27,
 after a seat's product edits sat uncommitted on the shared tree: whole-tree
 gates held hostage, pathspec commits hazarded for every seat). The primary
-checkout is shared fleet surface — coordination docs and fleet state only;
+checkout is shared fleet surface — untracked fleet state only, on the default branch;
 a fresh worktree off `origin/<base>` (the repository's default branch,
 derived at the moment of use as `downstream-checkout-never-writes-upstream-surfaces`
 specifies — the remote HEAD refreshed with `git remote set-head origin
@@ -93,7 +93,8 @@ dropped.
 branch carrying work is in a pull request or deleted (owner, 2026-09-24, two messages, verbatim:
 "Standing rule, with aim for zero open PRs on balance , no work in remote branches that is not in a PR, and  work is not delivered until it is merged" and
 "do not assume that a branch existing on the remote means that it should be merged, assess each one first. I suspect most have been assessed before. Any that should not be merged get deleted. A branch on the remote is NOT a compromise, they are not safe, they are not a backup option, they should be in PRs, or they should be deleted. That is a rule, remember it").
-§6 carries the assessment and the deletion. The default branch is not a work branch, and
+§6 carries the assessment, and the two circumstances in which an agent deletes a remote
+branch. The default branch is not a work branch, and
 neither is a mirror of an upstream's default branch that a fork sync lands on. The firing
 moment is the FIRST PUSH THAT CARRIES A COMMIT, as for a worktree above (GitHub refuses a pull request with no commits ahead of its base, so a push that carries
 none has no pull request to open). The coordination branch opens its fold PR as a draft
@@ -183,7 +184,8 @@ retired:
 - unique information NOT in `main` and worth keeping → **land it to `main`** (a PR)
   before deleting;
 - unique information NOT in `main` and not worth keeping → consciously drop it ("if
-  there is no information worth preserving, that is fine").
+  there is no information worth preserving, that is fine"); its remote branch goes only
+  when it is explicitly abandoned (§6).
 
 A follow-up pointer named at lane close is a record-binding question of the same kind:
 it is mirrored into a TRACKED home — the owning plan node's dispositions table, or the
@@ -215,8 +217,8 @@ registrations, and plain branch deletion for proven local branches, with the bot
 delete for a proven remote branch (its freshly fetched tip an ancestor of the base). A
 content-superseded branch (every file proven present newer on main by
 content comparison, not SHA ancestry) also deletes, with the comparison
-recorded first. Anything failing either proof, the active lanes, and
-a peer's worktree under `.claude/worktrees/*` are NEVER touched. The grant covers
+and the tip recorded first and the tip read again immediately before. Anything
+failing either proof, the active lanes, and a peer's worktree under `.claude/worktrees/*` are NEVER touched. The grant covers
 the worktrees and branches the seat owns: a peer's dormant worktree is
 theirs even when its content is superseded on the base (owner refusal,
 2026-09-03). Worked instance: 2026-07-21, 50 → 9 registrations (37 proven
@@ -229,10 +231,20 @@ tracking ref (`git fetch origin "+refs/heads/<branch>:refs/remotes/origin/<branc
 against a freshly fetched default branch, and the records for an earlier assessment. A
 branch existing on the remote is never a reason to merge it. Merged: it joins the proven
 class above. Wanted: its pull request opens, ahead of any new opening (`pr-lifecycle`
-§Phase 7). Not wanted: it is deleted by the bot's API delete and read back absent, with
-the reason in the records; a branch that never had a pull request loses its commits from
-the remote with it, so its content is proven held elsewhere, or the loss is accepted in
-the record, first. A peer's branch is theirs: its assessment goes to its owner.
+§Phase 7). Not wanted: once it is explicitly abandoned, its tip is recorded with the
+citation, read again immediately before the bot's API delete, which does not check it, and
+the branch is read back absent after; a tip that has moved stops the deletion, since
+nobody has abandoned the new commits; a branch that never had a pull request loses its
+commits from the remote with it, so its content is proven held elsewhere, or the loss is
+accepted in the record, first. A peer's branch is theirs: its assessment goes to its
+owner.
+
+**An agent deletes a remote branch in two circumstances only** (owner, 2026-12-22: "Bots
+should be able to delete remote branches, but should only do so in two circumstances, their
+content is already in the default branch, or they are explicitly abandoned"). Explicitly
+abandoned means that somebody with the standing to abandon the branch has said so in a
+place that can be cited. An agent's own judgement that a branch is of no use is not that:
+the branch is left, and reported.
 
 **A dirty worktree joins the proven class once each dirty file is proven**
 (owner word 2026-09-08: "proven safe deletions are fine"). A failing
@@ -246,8 +258,10 @@ too, in the same command as the removal, every time (a prune ran without it,
 2026-09-25) (`git status --porcelain --ignored`, which collapses an ignored
 directory to one `!! <dir>/` entry): an ignored path is data the porcelain
 proof cannot see and `git worktree remove` deletes it with exit 0, so each
-entry is named with its disposition — a copied `.env.local` confirmed as a
-copy of the primary's; fetched data re-fetchable per its owning workflow;
+entry is named with its disposition — a copied `.env.local` that
+`pnpm agent-tools:worktree-env` reports as `kept (same)` (run it again if it
+prints `copied`), and any other left for the owner; fetched data re-fetchable
+per its owning workflow;
 build output by directory name (`node_modules/`, `dist/`, `.turbo/`) — and
 any ignored directory that is not build output by name is listed
 recursively, links included (`find <dir> -type f -o -type l`), and
@@ -270,16 +284,16 @@ cleared by forward write, proven clean and ancestor, removed without
 force, zero losses — the instance whose per-instance word became the
 standing grant.
 
-Destructive removal OUTSIDE the proven class (`git worktree remove` of
-anything unmerged or carrying an unproven dirty file, deletion of any branch
-not ancestor- or content-proven) remains owner-authorisation-gated and never removes
-information not first confirmed in `main` or consciously released
-(`never-use-git-to-remove-work`).
+Destructive removal OUTSIDE the proven class (`git worktree remove` of anything
+unmerged or carrying an unproven dirty file, deletion of any local branch not
+ancestor- or content-proven) remains owner-authorisation-gated; a remote branch
+follows the two circumstances above. Neither removes information not first confirmed
+in `main` or consciously released (`never-use-git-to-remove-work`).
 
 A third disposition exists for a branch worth preserving as HISTORY but not landing:
 an **annotated tag** (`git tag -a preserve/<name> <tip> -m "<why kept>"`, pushed)
 pins the whole lineage at zero loss, and the
-branch then deletes cleanly (worked instance 2026-07-20: a held spike branch preserved
+branch, once explicitly abandoned, then deletes cleanly (worked instance 2026-07-20: a held spike branch preserved
 under a `preserve/` tag on owner ruling; branch removed same day).
 
 **An OWNED preservation PR must carry a LIVE DISCHARGE PATH** (owner rulings,
@@ -385,15 +399,14 @@ worked was `EnterWorktree` with `path` set to an existing worktree under
 agent's uncommitted edits in the shared primary fail the push gate (the gate
 reads the working tree: a link into an untracked directory, an unformatted
 file), the committed shas are pushed from a clean detached worktree cut at
-the branch's tip, and the primary's tree is never touched; the successor
-branch is then cut by hand from the pushed tip (2026-09-28).
+the branch's tip, and the primary's tree is never touched (2026-09-28).
 
 **Every remote work branch is in a pull request or deleted** (owner, 2026-09-24;
 the default branch and an upstream mirror are not work branches, §1). Assess
 each remote work branch first-hand: wanted work goes to a pull request and
 is driven to merged, since delivered means merged; everything else is
-deleted as the bot with read-back, the conserved copy verified first for
-anything unmerged. The standing target is zero open pull requests. It
+deleted as the bot with read-back, in §6's two circumstances only, the
+conserved copy verified first for anything unmerged. The standing target is zero open pull requests. It
 is reached by landing, never by capping intake: offered a per-seat intake
 bound as a route to it, the owner selected "No bound" (card answer,
 2026-09-26, relayed by the Director; one instance), and the Director's

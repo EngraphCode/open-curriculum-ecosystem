@@ -202,8 +202,9 @@ pnpm agent-tools:collaboration-state comms direct \
   --active .agent/state/collaboration/active-claims.json
 ```
 
-The CLI owns its own mechanics: `--now` defaults to the wall clock, the sender identity derives from
-the platform session seed, and on `comms send`, `comms watch` and `comms validate` the registry and
+The CLI owns its own mechanics: `--now` defaults to the wall clock (only `claims archive-stale`,
+`comms append` and `identity audit` still require it), the sender identity derives from the platform
+session seed, and on `comms send`, `comms watch` and `comms validate` the registry and
 stream paths resolve to the primary coordination home, so an agent never copies timestamps, ids or
 registry paths between commands. On those commands the explicit flags stay for deterministic tests,
 recovery and replay, never as the normal path (OCE friction F-19, settled 2026-06-28). `comms
@@ -362,7 +363,10 @@ PRACTICE_AGENT_IDENTITY_OVERRIDE="Frolicking Toast" pnpm agent-tools agent-ident
 - `claims open|heartbeat|close|archive-stale` — mutate active and closed
   claim state through the JSON transaction helper. `claims open` prints the
   generated or supplied `claim_id` as JSON and refuses live identity-route
-  collisions.
+  collisions. While another agent is live it also refuses a session with no
+  live comms watcher, unless the session passes `--direct-messaging`: its
+  declaration that it can message every live session directly, which the
+  claim's `notes` record.
 - `claims list|mine|show|status|active-agents` — inspect active claims,
   active-agent routing tuples, and freshness from `heartbeat_at ?? claimed_at`
   plus the claim TTL.
@@ -653,6 +657,8 @@ is correctly not applied, which the one combined judge was told to decide by the
 scores are therefore not like-for-like with results retained under a manifest `schema_version` before 1.4.0. Such a
 result carries one grader named `assertions`; it is read the same way and reported as `assertions (one combined
 grader, the assertion is not recorded)`.
+
+As of 2026-12-22, every judged verdict stored under a skill's `evals/results/` (in `result-cases.json`) was graded by a lighter judge model (`sonnet` or `claude-haiku-5-5`) or names no judge, and none has been re-graded by a stronger one: rely on none for a decision until it has been. Trigger results have no judge, so this does not apply to them.
 
 Examples:
 

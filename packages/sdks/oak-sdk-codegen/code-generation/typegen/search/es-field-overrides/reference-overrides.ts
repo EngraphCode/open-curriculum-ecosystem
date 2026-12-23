@@ -11,7 +11,12 @@
  */
 
 import type { EsFieldMapping } from '../es-field-types.js';
-import { textFieldWithAnalyzers, KEYWORD_SUBFIELD, SEARCH_AS_YOU_TYPE_SUBFIELD } from './common.js';
+import {
+  textFieldWithAnalyzers,
+  KEYWORD_SUBFIELD,
+  SEARCH_AS_YOU_TYPE_SUBFIELD,
+  SEMANTIC_TEXT_FIELD,
+} from './common.js';
 
 /**
  * Field overrides for the oak_ref_subjects reference index.
@@ -81,9 +86,7 @@ export const CURRICULUM_GLOSSARY_FIELD_OVERRIDES = {
   /**
    * Semantic text field for ELSER-based semantic search on glossary terms.
    */
-  term_semantic: {
-    type: 'semantic_text',
-  },
+  term_semantic: SEMANTIC_TEXT_FIELD,
 
   /**
    * Term URL as keyword for exact matching.

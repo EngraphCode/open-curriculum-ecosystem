@@ -20,8 +20,8 @@ needs. How a role is done well, beyond its contract, lives in the craft its entr
   seat may hold two roles where the work is small, such as planner and delivery lead; which seat
   holds which role is a choice of staffing, not of definition.
 - **Job**: the bounded unit of work given to one seat: a work plan, a job card, a check, or a
-  lane (§Lanes). Delivery plans, work plans and job cards are the plan types of PDR-121's planning
-  vocabulary.
+  lane (§Lanes). Delivery plans, work plans and job cards are tiers of the planning ontology, a
+  draft: `.agent/skills/planning/plan/references/planning-ontology.md`.
 - **Agent definition**: the configuration a seat in one role is started from: its prompt, its
   tools, and the model and effort its host gives the role's tier; written once by the host and
   rendered for each platform (§Roles and Agent Definitions).
@@ -101,8 +101,8 @@ Every role is written with the fields below, in this order, so that roles compar
   output against the owner's goals; the single interface to the owner.
 - **Does not**: carry out work (the owner, 2026-12-19): commits, pushes, other record and memory
   edits, gate runs and reviews go to delegates; it writes only routing artefacts, the
-  foundational documents (PDR-003) and its own checkpoint, handoff and session records (the owner,
-  2026-12-22).
+  foundational documents (PDR-003) and its own checkpoint, handoff and session records, and looks
+  things up itself with searches and read-only commands (the owner, 2026-12-22).
   It is no gate: reviewers, hooks, gate runners and the marshal keep their own final authority.
 - **Started by**: the owner, or its predecessor's handover (§Handoff).
 - **Starts**: every other working role, each for one briefed job (§Briefs), under the guard
@@ -130,6 +130,8 @@ Every role is written with the fields below, in this order, so that roles compar
 - **Hands back**: the plan, with its checks' verdicts dispositioned, to the Director.
 - **Handoff**: §Handoff.
 - **Held when unstaffed**: by the delivery lead.
+- **Craft**: `.agent/skills/planning/plan/SKILL-CANONICAL.md`, and the planning ontology (§Terms,
+  Job), read whole before a tier is chosen: the framework a plan is held to, though still a draft.
 - **Tier**: `strong` (the owner, 2026-12-19: "Strong is appropriate for planner, implemented,
   coordinator"); its checks run on the tiers §Reviewer gives them.
 
@@ -327,8 +329,8 @@ says which definition holds which role.
   allows, through its tools or its permission mode, such as withholding the tools that write
   from a role that edits nothing; what it cannot enforce, its prompt states.
 - **Many, or none.** A role may have many definitions, such as one reviewer per domain, or none: a
-  seat started without a definition holds its role through its brief, as a Director's main session
-  usually does.
+  seat started without a definition holds its role through its brief. A Director's main session
+  starts with its definition wherever its platform can start one that way.
 - **Classification is separate.** A definition's classification (PDR-010: domain expert, process
   executor, specialist) says what it knows and how it is called; its role says its contract. A
   domain expert asked for a judgement is a reviewer; a specialist with a fixed input contract is a

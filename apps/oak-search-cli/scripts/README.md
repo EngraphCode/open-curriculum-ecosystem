@@ -21,10 +21,14 @@ and other ingestion documentation.
 ### `diagnose-elser-failures.ts`
 
 Run ELSER ingestion failure diagnostics. Writes a JSON
-report to `diagnostics/`.
+report to `diagnostics/`. To do so it indexes documents, restricted lessons
+included, into the sandbox lessons, units and unit rollup indexes. It refuses
+to run when `SEARCH_INDEX_TARGET` is `primary`, the default, because live
+search reads those indexes, and it refuses an option or value it does not
+recognise.
 
 ```bash
-pnpm diagnose:elser [--limit N] [--subject SUBJECT]
+SEARCH_INDEX_TARGET=sandbox pnpm diagnose:elser [--limit N] [--subject SUBJECT]
 ```
 
 ### `analyze-elser-failures.ts`
@@ -40,7 +44,7 @@ pnpm analyze:elser <report-file>
 | Script                        | Reason                                                 |
 | ----------------------------- | ------------------------------------------------------ |
 | `migrate-transcript-cache.ts` | One-off Redis migration, executed and removed Feb 2026 |
-| `ingest-all-combinations.ts`  | Replaced by `pnpm es:ingest -- --api --all`            |
+| `ingest-all-combinations.ts`  | Replaced by `pnpm es:ingest`                           |
 | `check-progress.ts`           | Replaced by `pnpm es:status`                           |
 | `verify-ingestion.ts`         | Moved to `operations/ingestion/`                       |
 

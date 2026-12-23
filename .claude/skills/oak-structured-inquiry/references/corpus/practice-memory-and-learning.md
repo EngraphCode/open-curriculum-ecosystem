@@ -66,7 +66,7 @@ When the Oak Practice memory surfaces exist, learning substances route as follow
 |---|---|
 | Fresh surprise, error, or correction | `.agent/memory/active/field-notes.md` |
 | Refined cross-session lesson | `.agent/memory/active/distilled.md` |
-| Grounded recurring instance | `.agent/memory/active/patterns/` |
+| Grounded recurring instance | The skill, role template, check or code that is open when it matters |
 | Live inquiry, monitoring, owner, or next-safe-step state | `.agent/memory/operational/` |
 | Stable host contract or routing knowledge | `.agent/memory/executive/` |
 | Settled engineering decision | ADR or permanent project documentation |

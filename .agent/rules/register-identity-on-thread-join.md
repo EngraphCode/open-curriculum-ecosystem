@@ -1,11 +1,11 @@
 ---
 classification: core
-description: Before any edit in a session, register the session's agent identity on every thread it will touch by updating or adding the identity row in the thread's next-session record per the additive-identity rule.
+description: With a session's first records commit, register its agent identity on every thread it touches by updating or adding the identity row in the thread's next-session record per the additive-identity rule.
 ---
 
 # Register Identity On Thread Join
 
-Before any edit in this session, list every thread this session will touch.
+With a session's first records commit, list every thread the session touches.
 For each thread, open its next-session record at
 `.agent/memory/operational/threads/<slug>.next-session.md` and **either**:
 
@@ -23,7 +23,11 @@ For each thread, open its next-session record at
   (free-form short label), `first_session` (today's date), `last_session`
   (today's date).
 
-**Do not proceed to any other edit until the identity row is written.**
+The row goes on the branch of the session's work, with its first records commit there. A session
+whose work has no thread writes no row: its claim carries its identity (owner, 2026-12-23).
+
+A Director's row is one of its own session records (`.agent/sub-agents/roles.md` §Director): it
+writes the row itself, in the worktree a delegate cut for its records.
 
 ## Derived identity default
 
@@ -79,8 +83,8 @@ is load-bearing for multi-agent continuity: it is how the system records
 convention lived as passive prose in a README — agent-recall-dependent under
 context pressure, the exact failure mode of
 `passive-guidance-loses-to-artefact-gravity`.
-This rule converts the convention from passive guidance into an active,
-always-applied tripwire at session open.
+This rule ties the convention to a commit that the session makes anyway, and the
+session-close gate below checks it.
 
 It is the first layer of the Family-A Class-A.2 tripwire cluster in
 [PDR-029](../practice-core/decision-records/PDR-029-perturbation-mechanism-bundle.md).
@@ -105,10 +109,9 @@ The complementary layers are, per PDR-029's 2026-04-21 Amendment Log
 
 Together the three layers ensure no single failure mode (forgot to read the
 rule; forgot to walk the session-handoff gate; forgot to run the audit)
-leaves the thread identity register silently wrong. The enforcement force
-on all three is *"do not proceed until this step is complete"* written in
-the ritual surface — same authority as a script `exit(1)` without platform
-coupling.
+leaves the thread identity register silently wrong. The force of the
+session-close gate and the audit is *"do not proceed until this step is
+complete"*, written in the ritual surface.
 
 ## How to determine which threads this session is touching
 
@@ -178,7 +181,7 @@ routing 2026-05-29.
 ## Self-application
 
 The session that installs this rule MUST itself register an identity row on
-the `memory-feedback` thread before writing the rule file — proving the rule
+the `memory-feedback` thread in the commit that installs it — proving the rule
 is applicable at install time, not merely documented.
 
 ## Related surfaces

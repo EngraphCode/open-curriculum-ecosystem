@@ -354,8 +354,8 @@ The pieces, each with the route by which it lands:
 
 Not in scope, named to the owner: the frictions register, the review-cost ledger and
 `repo-continuity.md` are reference surfaces, not buffers. Distilled and the open-questions
-register are empty. The slow-lane rows are not due: their reviews fall on 2026-12-15 and
-2026-12-20.
+register are empty. The slow-lane rows were not due at this pass: their reviews fell on 2026-12-15
+and 2026-12-20, and both were decided on 2026-12-23 (`pending-graduations.md`).
 
 ## State
 

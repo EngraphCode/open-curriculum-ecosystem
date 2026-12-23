@@ -27,7 +27,7 @@ import {
   type SearchCliEnvLoader,
 } from '../shared/index.js';
 import { buildSearchSdkConfig } from '../shared/build-search-sdk-config.js';
-import { handleSetup, handleReset, handleStatus, handleSynonyms } from './handlers.js';
+import { handleSetup, handleStatus, handleSynonyms } from './handlers.js';
 import { adminLogger } from '../../lib/logger.js';
 
 export { registerMetaCmd } from './register-meta-cmd.js';
@@ -44,7 +44,9 @@ const adminDeps = {
 /**
  * Register the `admin setup` subcommand.
  *
- * When `--reset` is passed, all indexes are deleted before re-creation.
+ * Replaces the `oak-syns` synonym set, which both targets share, so it
+ * changes live search even with the sandbox target. Creates any missing
+ * indexes of the target; existing indexes and aliases are left as they are.
  *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
@@ -52,25 +54,25 @@ const adminDeps = {
 export function registerSetupCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('setup')
-    .description('Create synonyms and all search indexes (idempotent)')
-    .option('--reset', 'Delete and recreate all indexes (destructive)')
+    .description(
+      'Replace the synonym set that live search uses, whichever target is set, and create any missing indexes; existing indexes stay as they are. Check the result with "admin status"',
+    )
     .action(
-      withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv, opts: { reset?: boolean }) => {
+      withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv) => {
         const esClient = createEsClient(cliEnv);
         await withEsClient(
           esClient,
           async () => {
             const admin = createAdminService(esClient, buildSearchSdkConfig(cliEnv));
-            const result = await (opts.reset ? handleReset(admin) : handleSetup(admin));
+            const result = await handleSetup(admin);
             if (!result.ok) {
               adminLogger.error(`${result.error.type}: ${result.error.message}`, result.error);
               printError(`${result.error.type}: ${result.error.message}`);
               process.exitCode = 1;
               return;
             }
-            const verb = opts.reset ? 'Reset' : 'Setup';
             printSuccess(
-              `${verb} complete. ${result.value.synonymCount} synonyms, ${result.value.indexResults.length} indexes.`,
+              `Setup complete. ${result.value.synonymCount} synonyms, ${result.value.indexResults.length} indexes.`,
             );
             printJson(result.value);
           },
@@ -120,7 +122,9 @@ export function registerStatusCmd(parent: Command, cliEnvLoader: SearchCliEnvLoa
 /**
  * Register the `admin synonyms` subcommand.
  *
- * Upserts the curriculum synonym set into Elasticsearch.
+ * Replaces the `oak-syns` synonym set, which both targets share. Live
+ * search uses the new set at once, and `rollback` does not restore the
+ * earlier one.
  *
  * @param parent - The parent Commander command to register under
  * @param cliEnv - Validated CLI environment values
@@ -128,7 +132,9 @@ export function registerStatusCmd(parent: Command, cliEnvLoader: SearchCliEnvLoa
 export function registerSynonymsCmd(parent: Command, cliEnvLoader: SearchCliEnvLoader): void {
   parent
     .command('synonyms')
-    .description('Update the synonym set in Elasticsearch')
+    .description(
+      'Replace the synonym set that live search uses, at once and whichever target is set; rollback does not restore the earlier set',
+    )
     .action(
       withLoadedCliEnv(cliEnvLoader, async (cliEnv: CliSdkEnv) => {
         const esClient = createEsClient(cliEnv);

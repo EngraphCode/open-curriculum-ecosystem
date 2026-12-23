@@ -1,5 +1,9 @@
 # Documentation Sync Log
 
+Closed: add no entries. A delivery plan now records this in its own section, "What this change
+makes untrue" ([template](../../../plans/templates/delivery-plan-template.md)). What follows is
+history, its instructions included.
+
 | Date | Plan/Phase | Change | Follow-up Docs Required | Status |
 |---|---|---|---|---|
 | 2026-03-03 | Collection migration | Introduced ADR-117 lifecycle structure and canonical strictness plan | Cross-reference updates in superseded plans and collection indexes | ✅ Done |

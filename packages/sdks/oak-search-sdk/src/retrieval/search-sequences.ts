@@ -1,5 +1,5 @@
 /**
- * Sequence search implementation — lexical RRF.
+ * Sequence search implementation — two-way RRF (BM25 + ELSER).
  *
  * Sequences are API data structures for curriculum retrieval, not
  * user-facing programmes. One sequence generates many programme views.
@@ -26,7 +26,7 @@ import { SEQUENCE_SOURCE_EXCLUDES } from './source-excludes.js';
 type SequenceFilter = ReturnType<typeof buildSequenceFilters>[number];
 
 /**
- * Execute sequence search with lexical retrieval.
+ * Execute sequence search with two-way RRF (BM25 + ELSER).
  *
  * Sequences are API data structures for curriculum retrieval, not
  * user-facing programmes. One sequence generates many programme views.

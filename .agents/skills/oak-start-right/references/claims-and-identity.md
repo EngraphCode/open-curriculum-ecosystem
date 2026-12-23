@@ -33,12 +33,18 @@ The solo test and what follows from it are stated once, in
 On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
-joint decision, open or close an escalation, or ask the owner.
+joint decision, open or close an escalation, or ask the owner. A seat whose live peers can all
+be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
+([`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md)).
 
-When registering your PDR-027 identity row, use an existing owner-assigned
+Your PDR-027 identity row goes on the branch of the session's work, with its first
+records commit there. A session whose work has no thread writes no row: its claim
+carries its identity. When you write the row, use an existing owner-assigned
 `agent_name` if one matches. Otherwise derive a session display name with
 `pnpm agent-tools:agent-identity --platform <label> --format display`, the label
-your platform (`claude-code`, `codex`, or another harness's label). The CLI reads (in
+your platform (`claude-code`, `codex`, or another harness's label). This command and
+`collaboration-state` each take `claude` as well, and derive the same name and id from it; write
+`claude-code`, the label the thread records use. The CLI reads (in
 order) `PRACTICE_AGENT_SESSION_ID_CLAUDE`, `PRACTICE_AGENT_SESSION_ID_CODEX`, the
 cloud seat's `CLAUDE_CODE_REMOTE_SESSION_ID`, then the harness-native
 `CLAUDE_CODE_SESSION_ID` (present in every Claude Code Bash tool shell) and
@@ -57,7 +63,7 @@ PDR-027 identity preflight with the current platform and model values, for
 example:
 
 ```bash
-pnpm agent-tools:collaboration-state -- identity preflight --platform claude --model <model-id>
+pnpm agent-tools:collaboration-state -- identity preflight --platform claude-code --model <model-id>
 ```
 
 Codex sessions with `CODEX_THREAD_ID` available must not write new thread rows
@@ -65,7 +71,7 @@ or collaboration state as `Codex` / `unknown`; use the derived `agent_name` and
 `session_id_prefix`. Codex `SessionStart` hooks may inject the same block as
 developer context, but the preflight command remains the correctness check.
 
-Before staging or committing, use the always-active commit skill. On the
+Before staging or committing, which a Director leaves to a delegate, use the always-active commit skill. On the
 shared primary checkout it checks for fresh commit-queue intents and
 `git:index/head` commit-window claims, enqueues your intended bundle before
 staging, verifies the staged bundle exactly before `git commit`, and clears

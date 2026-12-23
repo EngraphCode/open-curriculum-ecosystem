@@ -1,9 +1,10 @@
 /**
- * F-89: `claims open` defaults its `--now` timestamp to the current time when
- * the caller omits it, so an agent need not compute and pass an ISO timestamp
- * for the common case (the F-41-class ergonomics fix applied to the timestamp
- * argument; previously `openClaim` threw via `required(options, 'now')`). These
- * cover the resolution behaviour directly:
+ * F-89: `claims open`, `claims heartbeat` and `claims close` default their
+ * `--now` timestamp to the current time when the caller omits it, so an agent
+ * need not compute and pass an ISO timestamp for the common case (the
+ * F-41-class ergonomics fix applied to the timestamp argument). These cover the
+ * resolution behaviour directly; `smoke-tests/claims-now-default.smoke.ts`
+ * proves the commands take it:
  *
  * - an omitted `--now` resolves to the injected clock's timestamp;
  * - an explicit `--now` is honoured verbatim and NEVER consults the clock
@@ -35,7 +36,7 @@ function countingNow(): { readonly provider: () => string; readonly calls: () =>
   };
 }
 
-describe('resolveNow (F-89 claims open --now default)', () => {
+describe('resolveNow (F-89 claims --now default)', () => {
   it('defaults an omitted --now to the clock timestamp', () => {
     const options = parseOptions(['claims', 'open']);
     const clock = countingNow();

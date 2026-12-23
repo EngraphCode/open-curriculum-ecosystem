@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: At team session bootstrap, after the comms watcher and before the team-start broadcast, arm a 4-minute loop emitting BOTH the comms heartbeat event AND claims heartbeat for every held claim each tick via the persistent Monitor primitive, never CronCreate (idle-only firing goes dark when busiest). Relabel at lane transitions; solo and standby seats suspend under the consumer-absent exemption. Silence past 10 minutes opens retired-pending-confirmation, never a verdict. Failure shapes — a comms-only loop leaving the claim registry stale; an emitter heartbeating through a suspended harness.
+description: At team session bootstrap, after the comms watcher and before the team-start broadcast, arm a 4-minute loop emitting BOTH the comms heartbeat event AND claims heartbeat for every held claim each tick via the Monitor primitive, never CronCreate (idle-only firing goes dark when busiest). Relabel at lane transitions; solo and standby seats, and a seat whose live peers can all be messaged directly, suspend under the consumer-absent exemption. Silence past 10 minutes opens retired-pending-confirmation, never a verdict. Failure shapes — a comms-only loop leaving the claim registry stale; an emitter heartbeating through a suspended harness.
 trigger: session:team — Team session bootstrap
 ---
 
@@ -166,9 +166,10 @@ fails loud, and arming the loop cost one seat two re-arms discovering them
   body is composed from them, so none is optional. It **also requires `--title`**,
   which the heartbeat-mode help text does not list among the mode's requirements
   (2026-08-06, first-hand: a third re-arm).
-- `claims heartbeat` requires an explicit `--now <iso>`. It has **no F-89-style
-  current-time default**, unlike `claims open` — the asymmetry between the two
-  commands is the trap.
+- `claims heartbeat` requires `--claim-id`. Its `--active` defaults to the primary
+  checkout's registry, and its `--now` to the current time, as on `claims open` and
+  `claims close`; pass `--now` when one tick feeds several commands ("One timestamp
+  per tick", below).
 - `claims heartbeat` takes **ONLY** `--active`, `--claim-id`, `--now`. It
   **REJECTS `--platform` and `--model`** (exit 2, `unknown option`), unlike every
   sibling `claims`/`comms` command that requires them. So the ellipsis cuts BOTH
@@ -188,7 +189,8 @@ row and confirm it advanced.
 
 Platform-specific shapes:
 
-- **Claude Code**: the `Monitor` tool with `persistent: true` and a
+- **Claude Code**: the `Monitor` tool with `timeout_ms: 1800000`, its
+  30-minute maximum, re-armed at each expiry, and a
   `while/sleep 240` loop emitting heartbeats. **`CronCreate` is NOT a
   valid emitter shape** (calibrated first-hand 2026-07-31): cron
   prompts fire only while the session is IDLE, so a seat in one long
@@ -546,6 +548,10 @@ not a retirement signal:
   need not run at all. It re-arms the moment a consuming peer appears, the
   conductor goes async, or the cast rotates. n=2 owner-visible mode (PDR-082,
   Adopted) is the special case where chat-visibility makes the consumer absent.
+  It covers a seat whose live peers can all be messaged directly (Claude Code's
+  `SendMessage`): a ping answers what silence only suggests. That seat refreshes
+  its claim with `claims heartbeat` at each natural boundary, and arms the loop
+  when a seat joins that cannot be messaged directly, such as a Codex one.
   - **Worked instance — the standby / successor-in-waiting seat.** A warm
     standby (a named successor benched until it adopts a claim) is a direct
     consumer-absent case, not a new exemption: it holds **no claim**, so its
@@ -554,6 +560,8 @@ not a retirement signal:
     registration, no heartbeat cron, no claim** — its incoming-visibility
     watcher and its registration broadcast are its liveness signal, and the
     PDR-063 handoff handshake confirms it is live at the moment it adopts.
+    Where every live seat can be messaged directly, it arms no watcher either
+    (`comms-all-channels-watcher`).
     (This also matches the tooling reality that heartbeat mode requires a
     `--claim-id` a standby does not hold — frictions-register F-73 — so the
     two reasons converge: a standby neither needs nor can emit a heartbeat.)
@@ -599,7 +607,7 @@ not a retirement signal:
   stand-downs of 2026-09-05 and 2026-09-06. This composes with
   `silence-is-never-liveness`: the stand-down is announced before it
   begins, which is what makes it not silence. The seat states the estate
-  names, for the record: active; standby (no claim, watcher only); paused
+  names, for the record: active; standby (no claim, and a watcher only where one is needed); paused
   at owner word (claim held, monitors down; the compaction drill is one);
   handing off mid-cycle at the owner's call (PDR-063); dissolved into a
   peer by owner-directed succession (PDR-063 §Deliberate succession);

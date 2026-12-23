@@ -823,10 +823,10 @@ records a cure, its Status line says so.
   `closed-claims.archive.json`); make `--summary` optional with a derived default; emit an
   actionable usage line on exit 2. Same F-41/F-85 relative-path + discoverability class.
 - **Corroboration (2026-07-02, Rosemary stirs Bracken)**: two further asymmetries in the same
-  surface — `claims close` requires `--now` while `claims open` defaults it (the F-89 fix landed
-  one-sided), and a `--summary` containing an apostrophe exits 2 through the pnpm wrapper (no
-  `--summary-file` escape; use apostrophe-free summaries meanwhile). Fold both into the cure:
-  default `--now` on close as on open; add a `--summary-file` option or fix the wrapper quoting.
+  surface — `claims close` required `--now` while `claims open` defaulted it (since cured: both
+  default it), and a `--summary` containing an apostrophe exits 2 through the pnpm wrapper (no
+  `--summary-file` escape; use apostrophe-free summaries meanwhile). Fold the second into the
+  cure: add a `--summary-file` option or fix the wrapper quoting.
 - **Target surface**: `agent-tools/src/collaboration-state/` claims-close arg-parsing + path
   defaulting.
 - **Status**: open.
@@ -1255,7 +1255,7 @@ resolvable from this file, because doctrine cites frictions by id.
 | F-85 | `claims` commands required `--active` | cured 2026-06-28 (PR #274): `claim-active-path.ts` defaults to the coordination home |
 | F-89 | `claims open` required `--now` | cured 2026-06-28 (PR #276): `claim-now-default.ts`; the CLI-wide defaulting audit is F-109's |
 | F-94 | no `claims adopt` or `set-handoff` | cured 2026-06-25 (`e95fb9594`, PR #225) |
-| F-95 | no watcher-presence gate | cured 2026-06-25 (`e95fb9594`, PR #225): `comms assert-watcher-live` and the `claims open` backstop; F-104 and F-174 record the gate's own defects |
+| F-95 | no watcher-presence gate | cured 2026-06-25 (`e95fb9594`, PR #225): `comms assert-watcher-live` and the `claims open` backstop; F-104 and F-174 record the gate's own defects; `claims open --direct-messaging` lifts the backstop for a session that declares it can message every live session directly |
 | F-108 | `--closed` had no coordination-home default | cured 2026-06-28 (PR #285, `7d8a1db3a`); this id was assigned inside F-72 and F-85 and never had an entry of its own |
 | F-112 | `commit-queue commit` died at the depcruise→turbo handover | cured 2026-07-03 (`b2ae96898`) and, on the push path, 2026-08-07: file-backed child stdio (`agent-tools/src/core/file-backed-child.ts`; pattern `file-backed-stdio-for-spawned-gate-children`) |
 | F-132 | guard rejected `git:index/head@<worktree>` | superseded by scope (owner ruling 2026-09-07: worktree lanes do not use the queue; the commit skill carries it) |
@@ -1720,9 +1720,9 @@ commit SHA and the closing plan reference.
   itself warns against.
 - **Expected**: `pnpm agent-tools:collaboration-state -- comms inbox --since <iso>` lists
   every event (all channels, self-excluded) since the timestamp.
-- **Candidate cure**: add `--since` to the inbox command; the owning lane is the
-  CLI-ergonomics plan (`agent-tools-cli-ergonomics.plan.md`) — this friction is that
-  plan's highest-priority item by owner direction.
+- **Candidate cure**: add `--since` to the inbox command; the owning lane is the strategic
+  node `agent-tools-that-cost-no-wrong-turns` (`.agent/plans/strategic/`), which carries this
+  friction as the owner's priority. No delivery plan holds it yet.
 - **Target surface**: `agent-tools/src/collaboration-state/` (inbox command).
 - **Status**: open — OWNER PRIORITY. Second instance 2026-09-03 (Buzzard lifts
   Eyrie, 326bcb, relayed at a boundary): the post-arm gap sweep had to read the
@@ -3147,6 +3147,11 @@ commit SHA and the closing plan reference.
   `git commit --author=… -F <message> -- <paths>`, then `complete`).
 - **Route**: a small agent-tools code cure, and one sentence in the commit skill's move 3. One
   instance by the ceremony path; four bot-authored commits in two days across two seats.
+- **Status**: closed 2026-12-22, not built. The command needs no `--author`: its `git commit`
+  inherits the session's environment, whose `GIT_AUTHOR_*` and `GIT_COMMITTER_*` variables name
+  the person and the bot on every commit (`bot-identity-on-third-party-systems`). Where a session
+  was not given them, the commit hooks refuse an agent's commit whose committer is a person; they
+  do not check the author.
 
 ### F-200 — the commit tool read an empty staged set seconds after `git add` filled it, three dates, cause unread
 
@@ -3583,20 +3588,16 @@ Observed twice on 2026-09-29 by the Director: `.agent/rules/.logs` refused by th
 - **Status**: open
 - **Owner direction status**: standing
 
-### F-220 — `claims close` requires `--now` and the directed comms commands require both paths, where their siblings default them (2026-10-01)
+### F-220 — the directed comms commands require both paths, where their siblings default them (2026-10-01)
 
 - **Source**: a review finding on the coordination fold and Crucible binds Slag's first-hand
   runs, 2026-10-01.
-- **Surface**: `agent-tools/README.md`; `collaboration-state -- comms direct`, `comms reply`,
-  `claims close`.
+- **Surface**: `agent-tools/README.md`; `collaboration-state -- comms direct`, `comms reply`.
 - **Observed**: `comms direct` and `comms reply` require `--active` and `--comms-dir`; only
   `comms send`, `comms watch` and `comms validate` resolve the coordination home, as the README
-  says since the fold. The README's sentence "`--now` defaults to the wall clock" is unscoped:
-  `claims open` defaults it and `claims close` requires it. Read in the source on 2026-10-01.
-- **Expected**: the directed commands and `claims close` take the same defaults as `comms send`
-  and `claims open`.
-- **Candidate cure**: wire the send defaults into the directed commands and default `--now` on
-  every claims command, test first; until then the README scopes the sentence.
+  says since the fold. Read in the source on 2026-10-01.
+- **Expected**: the directed commands take the same defaults as `comms send`.
+- **Candidate cure**: wire the send defaults into the directed commands, test first.
 - **Target surface**: agent-tools CLI (`collaboration-state`).
 - **Status**: open
 - **Owner direction status**: standing
@@ -5013,10 +5014,13 @@ has not read the code behind any of them.
   branch and refuses an unmerged one, so an abandoned branch has no agent route.
 - **Expected**: a branch the owner has named as abandoned can be deleted by the seat through a
   tool that records the owner's word.
-- **Candidate cure**: a `merge-bot retire --abandoned` form that takes the pull request or the
-  owner's word as its evidence and deletes local and remote names; no guard is weakened.
-- **Target surface**: agent-tools CLI (`merge-bot retire`).
-- **Status**: open.
+- **Candidate cure**: none by a command. The owner declined a `merge-bot retire --abandoned` form:
+  "we won't build a command for abandoned branches, it is higher risk and rare, so it is best
+  handled carefully and on an individual basis" (the thread `open-pull-requests-to-zero`).
+- **Target surface**: `worktree-hygiene` §6.
+- **Status**: open for the local branch only. The remote branch has a route since the owner's
+  ruling of 2026-12-22: an explicitly abandoned one is deleted singly by the bot's API delete
+  (`worktree-hygiene` §6).
 - **Owner direction status**: unsolicited (a seat's tool friction).
 
 ### F-304 — a commit subject with the breaking-change marker passed the local version guard (2026-11-20)
@@ -5052,7 +5056,7 @@ has not read the code behind any of them.
 - **Status**: open (one instance).
 - **Owner direction status**: unsolicited (a seat's observation).
 
-### F-306 — `claims heartbeat` requires `--now`, and its failure is easy to miss (2026-11-28)
+### F-306 — `claims heartbeat` required `--now`, and its failure is easy to miss (2026-11-28)
 
 - **Source**: Leopard seeks Whisper (89d5c1), first-hand.
 - **Surface**: `agent-tools collaboration-state claims heartbeat`.
@@ -5063,8 +5067,8 @@ has not read the code behind any of them.
 - **Expected**: `--now` defaults to the clock.
 - **Candidate cure**: default it; keep the flag for tests.
 - **Target surface**: agent-tools `collaboration-state`.
-- **Status**: open (one instance; this entry first said `--active` was required too, which
-  the code does not support).
+- **Status**: cured 2026-12-23: `claims heartbeat` and `claims close` take `withResolvedNow`, as
+  `claims open` does (`cli-specs.ts`); `smoke-tests/claims-now-default.smoke.ts` proves it.
 - **Owner direction status**: unsolicited (a seat's observation).
 
 ### F-307 — two cases of the MCP host's `robots.txt` integration test timed out on a CI runner (2026-11-28)
@@ -5301,7 +5305,7 @@ consolidating seat has not reproduced any of them.
   compaction summary.
 - **Expected**: an observer that never decides adds nothing to what the summary is told.
 - **Candidate cure**: print nothing on standard output, exit 0, log failures, and correct
-  `.agent/hooks/README.md` §PreCompact observer and ADR-167, which describe the present answer.
+  `.agent/hooks/README.md` §PreCompact observer and ADR-167.
 - **Target surface**: the PreCompact observer, `.agent/hooks/README.md`, ADR-167.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-23 by the candidate cure; `answers.ts` is gone.
 - **Owner direction status**: unsolicited.

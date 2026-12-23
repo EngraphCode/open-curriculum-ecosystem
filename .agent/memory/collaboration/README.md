@@ -12,10 +12,10 @@ Lessons-learned about **agent-to-agent collaboration patterns**, distinct
 from `.agent/memory/active/patterns/` (code/architecture/process patterns).
 This memory class was installed by WS2 of the
 multi-agent-collaboration-protocol plan as a sibling to
-the active-patterns class — same lifecycle (capture in napkin → distil →
-graduate to permanent file when the pattern earns it), different
-substance (cross-agent coordination patterns, not single-agent
-engineering patterns).
+the active-patterns class, with different substance (cross-agent
+coordination patterns, not single-agent engineering patterns). That class
+is closed to new patterns; this one is open, and a pattern that earns it
+still graduates to a permanent file here.
 
 ## Lifecycle
 

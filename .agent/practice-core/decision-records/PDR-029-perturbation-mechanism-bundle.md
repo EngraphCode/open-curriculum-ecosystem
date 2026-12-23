@@ -38,6 +38,11 @@ accumulation signal).
 
 ## Amendment Log
 
+- **2026-12-22 — a step's calculation is a tool's.** The markdown step
+  stays the default form in which a tripwire fires. What the step
+  counts, dates or compares exactly goes to a tool, by the owner's
+  ruling of that day (PDR-122 invariant 1).
+
 - **2026-12-04 — platform parity trued to Claude Code and Codex.** The
   owner narrowed the platforms this estate renders adapters for:
   "We should reduce the target platforms to cover Claude and Codex, and in both
@@ -346,10 +351,14 @@ step that names the authoritative source to read and instructs
 the agent to do so before proceeding.** The enforcement force
 comes from the ritual's *"do not proceed until X"* obligation,
 carrying the same authority as an `exit(1)` without platform
-coupling. Code is **one possible implementation**, reserved for
-work an agent cannot reasonably perform by reading markdown
-(e.g. heavy cross-repo aggregation, complex parsing beyond
-human readability). The default — and the requirement for
+coupling. Code is **one possible implementation**, for work an agent
+cannot reasonably perform by reading markdown (e.g. heavy
+cross-repo aggregation, complex parsing beyond human readability),
+and it is what a step uses for anything it counts, dates or
+compares exactly: the step fires, names its source and asks for the
+judgement in markdown, and a tool does the calculation (owner,
+2026-12-22: "Agents don't calculate, machinery doesn't make
+judgements"). The default — and the requirement for
 platform parity — is the markdown-ritual form.
 
 **Structural enumeration** (e.g. the Class A.2 Layer 2 "MUST
@@ -357,8 +366,9 @@ NOT rely on self-reporting" clause) is satisfied by the ritual
 step explicitly naming the authoritative file and instructing
 the agent to read it. The authoritative file IS the structural
 source; the instruction prevents self-reporting. Any agent on
-any platform can perform the enumeration. A script that reads
-the file is one implementation; it is not the principle.
+any platform can carry out the step: a tool lists what the file
+holds, and the agent judges the list. Which tool is the host's
+choice; it is not the principle.
 
 **Why markdown-ritual is stronger than code under platform
 parity**: markdown is the lowest common denominator every agent
@@ -531,9 +541,10 @@ passive guidance.
 
 **Required layers (default installs; host may override)**:
 
-1. **Session-open identity-registration rule** — a canonical
+1. **Identity-registration rule** — a canonical
    rule (e.g. a `register-identity-on-thread-join` rule) that
-   fires before any edits and requires the agent to update
+   fires at a session's first records commit (amended 2026-12-23,
+   per PDR-027) and requires the agent to update
    `last_session` on a matching identity row or add a new row,
    per PDR-027. The rule should point to a
    canonical identity preflight command when the host has one so
@@ -898,7 +909,7 @@ Practice.
   does not apply to A.1 (acknowledged exception; see Rationale
   and the §Class A.1 note).
 - **Family A Class A.2** installs three required layers — two
-  complementary (session-open identity-registration rule +
+  complementary (identity-registration rule +
   session-close identity-update gate) plus one additional
   coverage (stale-identity health probe) — with full platform
   parity; the gate's ritual step names the authoritative

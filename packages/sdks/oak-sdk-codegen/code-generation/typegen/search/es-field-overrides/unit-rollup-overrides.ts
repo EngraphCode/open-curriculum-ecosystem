@@ -11,6 +11,7 @@ import {
   textFieldWithAnalyzers,
   KEYWORD_SUBFIELD,
   SEARCH_AS_YOU_TYPE_SUBFIELD,
+  SEMANTIC_TEXT_FIELD,
 } from './common.js';
 
 /**
@@ -41,13 +42,9 @@ export const UNIT_ROLLUP_FIELD_OVERRIDES = {
   // BM25 structure field (curated summary for lexical search)
   unit_structure: textFieldWithAnalyzers(),
   // ELSER semantic content field (Phase 3 nomenclature: unit_content_semantic)
-  unit_content_semantic: {
-    type: 'semantic_text',
-  },
+  unit_content_semantic: SEMANTIC_TEXT_FIELD,
   // ELSER semantic structure field (curated summary for embeddings)
-  unit_structure_semantic: {
-    type: 'semantic_text',
-  },
+  unit_structure_semantic: SEMANTIC_TEXT_FIELD,
   unit_url: {
     type: 'keyword',
     ignore_above: 1024,

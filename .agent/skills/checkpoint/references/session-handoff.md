@@ -12,7 +12,7 @@ Lightweight end-of-session continuity update with a conditional consolidation ga
 single session and acts on session-scoped artefacts — the session's
 surprises, the session's subjective experience, ADR/PDR candidates
 surfaced during the session, the thread record the session touched.
-Cross-session convergence (pattern extraction, doctrine graduation,
+Cross-session convergence (placing reusable lessons, doctrine graduation,
 field-notes rotation, fitness management) belongs to
 `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`), which is
 thread-scoped.
@@ -120,6 +120,13 @@ If you are a team member who is not the closeout owner, do **not** run the full
 handoff steps and do **not** update repo-wide continuity surfaces unless the
 team route explicitly delegated that boundary to you.
 
+Where another agent will take up unfinished work, first read
+`.agent/skills/start-right/references/writing-a-handoff-what-every-handoff-says.md`
+and, for your kind of work, `writing-a-handoff-what-more-it-says-for-one-kind-of-work.md` beside
+it; before you send it, `writing-a-handoff-passing-it-over.md`; and where a claim, a role or a
+shared worktree changes hands,
+`writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md`.
+
 Instead, leave a boundary-scoped closeout note for the closeout owner:
 
 ```text
@@ -165,10 +172,17 @@ Additive only, never rewrites: append a short comms entry under the session's
 identity (commits landed, decisions, next step); light-append the touched
 thread record's current waypoint and SHAs; refresh a claim only if its scope
 materially changed. Do NOT run consolidation moves at this cadence — no
-field notes/distilled promotion, no pattern graduation, no plan lifecycle moves,
+field notes/distilled promotion, no lesson graduation, no plan lifecycle moves,
 no retrospective memos; those are close-out work, this reference's §Steps.
 
 ## Steps
+
+Where another agent will take up unfinished work, first read
+`.agent/skills/start-right/references/writing-a-handoff-what-every-handoff-says.md`
+and, for your kind of work, `writing-a-handoff-what-more-it-says-for-one-kind-of-work.md` beside
+it; before you send it, `writing-a-handoff-passing-it-over.md`; and where a claim, a role or a
+shared worktree changes hands,
+`writing-a-handoff-passing-over-a-claim-a-role-or-a-shared-worktree.md`.
 
 1. **Record the landed outcome (or unlanded case).** Report against
    the session's opening landing target per
@@ -244,9 +258,11 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    as its own `chore(continuity)` commit
    (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`));
    the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
-   stands unchanged. The home of
-   every checkpoint and continuity record is the primary checkout's day-stamped
-   coordination branch, by pathspec, riding its fold; no seat mints a private
+   stands unchanged. A
+   checkpoint or continuity record goes, by pathspec, on the branch of the work
+   it belongs to (owner, 2026-12-13, verbatim: "records can be recorded in any
+   OCE branch"), or else on the day-stamped coordination branch, in its worktree,
+   and rides that branch's pull request; no seat mints a private
    records branch (owner, 2026-09-15, verbatim: "the whole point of
    coordination branches is to have a common home for things like wraps").
    Cadence, reconciled with the ruling above: commit records at each state
@@ -441,8 +457,8 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    `.agent/memory/operational/open-questions.md` (`.agent/memory/operational/open-questions.md`)
    using the `Q-NNN` entry shape. Do **not** duplicate questions already owned
    by an active plan, ADR, or PDR; link to the owning artefact instead. Urgent
-   owner-direction questions stay in chat or directed comms. ADR/PDR/pattern
-   candidates stay under step 6b and pending-graduations; cross-link only when
+   owner-direction questions stay in chat or directed comms. ADR/PDR
+   candidates and reusable lessons stay under step 6b and pending-graduations; cross-link only when
    a candidate is blocked on an unresolved question.
 
    **6c. Subjective experience — strictly voluntary.**
@@ -465,8 +481,8 @@ no retrospective memos; those are close-out work, this reference's §Steps.
    work was like, not what was done.** Texture, shifts, surprises,
    what went differently from expectation, what emerged that was
    not planned. Applied technical patterns and settled doctrine
-   belong elsewhere: cross-session lessons in `distilled.md`, pattern
-   candidates in `.agent/memory/active/patterns/`, PDR/ADR
+   belong elsewhere: cross-session lessons in `distilled.md`, a reusable
+   lesson in the skill, role template, check or code that is open when it matters, PDR/ADR
    candidates surfaced under step 6b above, permanent docs in
    `docs/` or workspace READMEs. If a session produces both
    subjective reflection and technical insight, split them — write
@@ -650,7 +666,9 @@ no retrospective memos; those are close-out work, this reference's §Steps.
      items; update them*.
 
    **7b. Update thread-record identity rows AND the repo-continuity
-   identity summary.** Two edits, both required:
+   identity summary.** Two edits, both required for each thread the
+   session's work is on, and made on the branch of that work. A session
+   whose work has no thread writes no row: its claim carries its identity.
 
    1. **Thread next-session record** — for every thread this
       session touched
@@ -673,10 +691,10 @@ no retrospective memos; those are close-out work, this reference's §Steps.
       table during routine handoff. The summary must reflect the thread record
       or the audit in `graduate` step 7c will flag a mismatch.
 
-   This is the session-close counterpart to the session-open
-   registration step in
+   This is the session-close counterpart to the registration that goes with
+   the session's first records commit, in
    `threads/README.md § Starting a session on a thread` (`.agent/memory/operational/threads/README.md` §starting-a-session-on-a-thread)
-   — together with the session-open rule at
+   — together with the rule at
    `.agent/rules/register-identity-on-thread-join.md` (`.agent/rules/register-identity-on-thread-join.md`)
    they form the Family-A Class-A.2 rule layer per PDR-029.
 
@@ -702,8 +720,7 @@ no retrospective memos; those are close-out work, this reference's §Steps.
       counter per the
       `passive-guidance-loses-to-artefact-gravity`
       pattern).
-   2. For each thread the session touched (by edit, read-and-
-      reference, or commit), open its next-session record at the
+   2. For each thread the session's work is on, open its next-session record at the
       `Next-session record` path listed in the Active threads row
       (canonical `threads/<slug>.next-session.md`).
    3. Confirm the `Participating agent identities` row matching
@@ -884,6 +901,12 @@ no retrospective memos; those are close-out work, this reference's §Steps.
     isn't this session's). In both cases, surface the pending reviewer
     list in the handoff narrative so the next implementer does not
     discover the dispatch obligation only at session-open.
+
+11b. **Before a handover, test the page from outside.** An agent that has not read the handover page
+    writes questions from the session's transcript; a fresh agent, given only what a new session is
+    given, answers them. Then search for live texts that the session's changes made untrue. Mend what
+    either finds. (Done once, 2026-12-22: it found an instruction that would have sent work to closed
+    repositories, which the author's own scan had missed.)
 
 12. **Keep the boundary clean.** `session-handoff` includes the consolidation
     gate and can escalate into `graduate` when appropriate, but

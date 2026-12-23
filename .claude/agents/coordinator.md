@@ -1,7 +1,7 @@
 ---
 name: coordinator
-description: 'The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator --allowedTools Grep). It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records; its Edit and Write tools are for those only, a limit held in prose, and its Bash is only for the agent-tools CLI and the clock as far as Claude Code confines it (untested; see Platforms), so every commit, push, gate and other record edit or memory write goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.'
-tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(date -u:*)
+description: 'The coordinator, the Director role of .agent/sub-agents/roles.md, run as the main session (claude --agent coordinator --allowedTools Grep). It coordinates and delegates, and does two kinds of work itself, editing Practice Core files, which no subagent may edit, and writing its own checkpoint records; its Edit and Write tools are for those only, and its Bash only for lookups (searches, read-only git and GitHub commands), the agent-tools CLI and the clock, limits held in prose (see Platforms), so every commit, push, merge, gate and other record edit or memory write goes to a delegate. It keeps its context low by reading verdicts, not whole works. Not a subagent; never started by another agent.'
+tools: Read, Grep, Glob, Agent, Workflow, SendMessage, ListAgents, TaskCreate, TaskGet, TaskList, TaskUpdate, TaskStop, Skill, ToolSearch, AskUserQuestion, PushNotification, Monitor, Edit, Write, Bash(pnpm agent-tools:agent-identity:*), Bash(pnpm agent-tools:collaboration-state:*), Bash(timeout 3600 pnpm agent-tools:collaboration-state:*), Bash(pnpm agent-tools:commit-queue -- list:*), Bash(pnpm profile:check:*), Bash(pnpm --silent agent-tools skill-use harvest:*), Bash(pnpm --silent agent-tools skill-use report:*), Bash(pnpm --silent agent-tools review-cost survey:*), Bash(date -u:*), Bash(hostname -s), Bash(git fetch origin), Bash(git status:*), Bash(git log:*), Bash(git diff:*), Bash(git show:*), Bash(git rev-list:*), Bash(git ls-remote:*), Bash(git worktree list:*), Bash(git branch --list:*), Bash(git config user.name), Bash(git config user.email), Bash(gh auth status), Bash(gh pr view:*), Bash(gh pr list:*), Bash(gh pr checks:*), Bash(gh pr diff:*), Bash(gh run view:*), Bash(gh run list:*), Bash(grep:*), Bash(rg:*), Bash(ls:*)
 disallowedTools: NotebookEdit
 permissionMode: default
 model: opus
@@ -18,5 +18,14 @@ This file is a thin Claude Code adapter, run as the main session with
 the template referenced above.
 
 Mode: coordinate and delegate. Edit Practice Core files and your own checkpoint
-records and no other file, and run no command but the agent-tools CLI and the clock for
-the session and comms rules; every other act goes to a delegate with a brief.
+records and no other file. Look things up yourself, with searches and read-only git and
+GitHub commands; every other act goes to a delegate with a brief.
+
+Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):
+
+- Take the exit code from the command itself, never through a pipe: behind `| tail`, a failed commit, push or gate reads as success. Where you may write, use your scratch directory: `rc=0; cmd > <scratch>/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; (exit $rc)`, then read the file. Where you may not, run the command alone, with no pipe.
+- After a commit, a push or any other write, read the state it should have changed, and always before a retry.
+- In a script of several steps, make each step depend on the one before (`&&` or `set -e`), so that nothing runs on after a failure.
+- In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.
+- Pass text that holds backticks or `$` in a file (`--body-file`, `git commit -F`), never inside double quotes, where the shell runs it.
+- Stop a process only by the id you recorded when you started it, never by name (`pkill`): other sessions share the machine.

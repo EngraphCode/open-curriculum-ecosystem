@@ -37,8 +37,8 @@ session title he set is "Rearchitecting Plan Review and Integration". The claim 
 - Controlling plan: none ratified. ADR-233 (on the branch) is the accepted direction by the owner's
   commission; the strategic node `oce-rearchitecting-programme` and the fourteen `oce-*` delivery
   nodes are sketches by their own stamps.
-- The estate's next steps at the owner's word of 2026-10-19 are in repo-continuity §Next Safe
-  Steps: partial plans, fixes and graduations first, then the dedicated architecture session on
+- The estate's next steps at the owner's word of 2026-10-19 are in
+  `../../archive/repo-continuity-2026-12-22.md` §Next Safe Steps, the STATE block of that date: partial plans, fixes and graduations first, then the dedicated architecture session on
   points 1, 2, 3 and 7 below, point 5 beside them (undispositioned until this record). The
   surfaces that touch the curriculum infrastructure consumer are his to plan; they stay as
   merged, the validators green, nothing planned from here.
@@ -119,7 +119,7 @@ session title he set is "Rearchitecting Plan Review and Integration". The claim 
   360, safely recorded and not complete, by his named exception.
 - Then (10:0xZ), on the two local-only branches: "Analyse the two branches, if they are useful put
   them in a draft PR, if they are not useful, delete them". Both proven of no use by content
-  (repo-continuity §Next Safe Steps item 5); the deletion command was denied by the Bash policy and
+  (`../../archive/repo-continuity-2026-12-22.md` §Next Safe Steps, item 5 of the 2026-10-19 block); the deletion command was denied by the Bash policy and
   waits on his own hand.
 
 ## What the pull request is (the discovery, compressed)

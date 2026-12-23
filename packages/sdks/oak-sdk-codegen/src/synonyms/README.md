@@ -168,9 +168,10 @@ pnpm es:setup   # Creates indexes and deploys oak-syns synonym set
 #### Domain 3 — Phrase Detection and Boosting (search quality)
 
 `buildPhraseVocabulary()` extracts all multi-word terms (containing spaces)
-into a `Set<string>`. Critical because ES synonym filters apply after
-tokenisation — multi-word synonyms like "straight line" → "linear" cannot
-expand via the synonym filter. ~40% of current synonyms are multi-word.
+into a `Set<string>`. It serves ranking: the `synonym_graph` filter already
+expands multi-word synonyms, and phrase detection adds a boost for documents
+that contain the phrase or a synonym of it (ADR-084). More than a third of
+current synonyms are multi-word.
 
 Consumer chain: `synonyms/index.ts` → `synonym-export.ts` →
 `@oaknational/sdk-codegen/synonyms` → search SDK `detect-curriculum-phrases.ts`
@@ -203,18 +204,18 @@ const lookup = buildSynonymLookup();
 
 ### 1. Identify Vocabulary Gaps
 
-Run hard query tests and analyse failures:
+Run the ground truth benchmark and analyse failures:
 
 ```bash
 cd apps/oak-search-cli
-pnpm vitest run -c vitest.smoke.config.ts hard-query-baseline
+pnpm benchmark:lessons --subject maths --phase secondary --review
 ```
 
 Look for queries where expected results are not in top positions.
 
 ### 2. Add Synonyms Using TDD
 
-**RED**: Write a failing test first:
+**RED**: Write a failing test first, in a new file:
 
 ```typescript
 // smoke-tests/synonym-coverage.smoke.test.ts
@@ -242,6 +243,8 @@ export const mathsSynonyms = {
 
 ### 3. Deploy and Verify
 
+This changes live search at once, whichever target is set.
+
 ```bash
 # From repo root
 pnpm sdk-codegen && pnpm build
@@ -254,7 +257,7 @@ pnpm es:setup
 
 # Option B: Update synonyms ONLY (no reindexing required - RECOMMENDED)
 cd apps/oak-search-cli
-pnpm es:setup synonyms
+pnpm exec tsx bin/oaksearch.ts admin synonyms
 
 # Run test — should now pass
 pnpm vitest run -c vitest.smoke.config.ts synonym-coverage
@@ -264,11 +267,11 @@ pnpm vitest run -c vitest.smoke.config.ts synonym-coverage
 
 The `synonyms` command uses the **Elasticsearch Synonyms API** to update synonyms
 without touching indexes or requiring reindexing. This is the preferred method for
-production environments:
+production environments. This changes live search at once, whichever target is set.
 
 ```bash
 cd apps/oak-search-cli
-pnpm es:setup synonyms
+pnpm exec tsx bin/oaksearch.ts admin synonyms
 ```
 
 **How it works:**
@@ -282,7 +285,6 @@ pnpm es:setup synonyms
 | Command    | Description                               | Reindex? |
 | ---------- | ----------------------------------------- | -------- |
 | `setup`    | Create synonyms + indexes (initial setup) | N/A      |
-| `reset`    | Delete and recreate all indexes           | Yes      |
 | `synonyms` | Update synonyms only (live reload)        | **No**   |
 | `status`   | Show cluster info and index counts        | No       |
 

@@ -1,6 +1,6 @@
 # ADR-076: ELSER-Only Embedding Strategy
 
-**Status**: Accepted  
+**Status**: Accepted; amended 2026-12-23 (the endpoint is named, and ELSER is not a permanent choice; see Amendment)  
 **Date**: 2025-12-12  
 **Decision Makers**: Development Team  
 **Related**: [ADR-074](074-elastic-native-first-philosophy.md), [ADR-075](075-dense-vector-removal.md), [ADR-077](077-semantic-summary-generation.md)
@@ -116,7 +116,7 @@ This enables queries to match:
 
 1. **Simpler architecture**: One embedding type (ELSER) to manage
 2. **Lower latency**: No dense vector search overhead
-3. **Elastic-native**: Uses included `.elser-2-elasticsearch` endpoint ($0 cost)
+3. **Elastic-native**: Uses the preconfigured `.elser-2-elastic` endpoint, which Elastic bills by input token
 4. **Proven quality**: MRR 0.908 (lessons), 0.915 (units) with ELSER alone
 5. **Domain-appropriate**: ELSER handles curriculum vocabulary well
 
@@ -137,7 +137,7 @@ This enables queries to match:
 This decision is successful when:
 
 1. **MRR targets met**: Lessons >0.70, Units >0.60 using ELSER only
-2. **Zero external API costs**: All embeddings via `.elser-2-elasticsearch`
+2. **No third-party embedding API**: All embeddings via `.elser-2-elastic`
 3. **Latency targets met**: p95 <300ms for hybrid (BM25 + ELSER) queries
 
 ## Current Performance
@@ -167,6 +167,29 @@ apps/oak-search-cli/src/lib/indexing/
 ├── document-transforms.ts    # Sets lesson_semantic, unit_semantic fields
 └── document-transform-helpers.ts  # createEnrichedRollupText()
 ```
+
+## Amendment: the endpoint is named, and ELSER is to be replaced (2026-12-23)
+
+Every `semantic_text` field in the search mappings names `.elser-2-elastic`, the endpoint that
+[runs ELSER on the Elastic Inference Service](https://www.elastic.co/docs/explore-analyze/elastic-inference/eis).
+That service is generally available on Elastic Cloud Serverless and is billed per million input
+tokens. Elastic's present default runs on the same service and is billed in the same way, so naming
+ELSER does not add a kind of charge that the default would not have had. This record named
+`.elser-2-elasticsearch`, which runs ELSER on machine learning nodes.
+
+The name is required because ELSER is no longer Elastic's default. A `semantic_text` field that
+names no endpoint takes the default of the moment it is mapped, and on serverless that is
+`.jina-embeddings-v5-text-small`
+([Elastic's page](https://www.elastic.co/docs/reference/elasticsearch/mapping-reference/semantic-text-setup-configuration),
+read 2026-12-23). An index that exists keeps the endpoint it was made with.
+
+ELSER is not chosen for good. A move to a current model is intended and not yet done, and no
+successor is chosen. It first needs a wholly new search evaluation framework and new evaluations,
+because the existing search tests and scores are not a sound basis for comparing models, and it
+means rebuilding every index.
+
+The scores, targets and quality claims in the sections above come from those tests. They are kept
+as the record of the original decision and are not relied on.
 
 ## Related Documents
 

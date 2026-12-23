@@ -15,7 +15,7 @@ follow-up branches, never to merged ones.
 merge auto-deleted a remote coordination branch despite a "branch lives on"
 disposition, leaving the primary tracking a deleted ref). A branch never
 survives its PR's merge: work that continues goes on a new branch with its
-own PR (a coordination branch's successor is cut at the fold), and no
+own PR, and no
 disposition text binds GitHub's delete-on-merge setting.
 
 **One post-merge harvest before stand-down.** MERGED ends the merge-state
@@ -34,7 +34,11 @@ branch (content-verified, owner-authorisation-gated for destructive ops);
 update continuity surfaces; close claims. A merged branch whose tip is a
 proven ancestor of the default branch is deleted as the bot with
 `merge-bot retire`, with read-back and no ask, never `git push --delete`;
-the owner's authorisation gates only a deletion outside that proven class.
+a branch whose tip is not an ancestor is deleted only when a recorded content
+comparison proves its content is in the default branch, or when it is
+explicitly abandoned: somebody with the standing to abandon it has said so in
+a place that can be cited. Either way its tip is recorded and read again just
+before (`worktree-hygiene` §6).
 Remove the worktree first: `retire` refuses a branch that a worktree still holds
 and names the worktree to remove, and it deletes the local branch with the
 remote one.

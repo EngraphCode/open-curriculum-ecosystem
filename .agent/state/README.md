@@ -27,7 +27,8 @@ precedent (enforced there by the root `.gitignore`, here by
 the comms tier was tracked, durable substance an agent forgot to curate still
 survived in git history. The untrack removes that net, so curating comms-log
 knowledge — PDR-066 failure-mode / behaviour-note events, decisions, what-worked
-instances — into permanent homes (napkin → `distilled.md` → ADR/PDR/pattern, the
+instances — into permanent homes (field notes → `distilled.md` →
+ADR/PDR/skill/role template/check/code, the
 PDR-014 / PDR-080 / PDR-081 pipeline) is a **mandatory, non-optional step** of
 session-handoff and graduate, not best-effort. The same obligation covers
 out-of-repo platform plans (`~/.claude/plans/`). It is knowledge curation only and
@@ -53,10 +54,10 @@ state events". The full contract is
 | Shape | Signal-like (claims, heartbeats, coordination notes) | Lessons-learned (patterns, distilled rules, executive cards) |
 | Truth | Truth-of-now | Truth-across-time |
 | Update cadence | Per-session, per-edit | Per-graduation through the capture→distil→graduate flow |
-| Audit | At consolidation: archive stale entries, surface anomalies | At consolidation: extract napkin observations into distilled rules |
+| Audit | At consolidation: archive stale entries, surface anomalies | At consolidation: extract field-notes observations into distilled rules |
 
 The two surfaces feed each other. Live coordination state in `.agent/state/`
-generates evidence; that evidence is captured in the napkin and graduates
+generates evidence; that evidence is captured in the field notes and graduates
 into `.agent/memory/` lessons when patterns earn promotion. Lessons in
 `.agent/memory/` shape how state surfaces are designed and used.
 

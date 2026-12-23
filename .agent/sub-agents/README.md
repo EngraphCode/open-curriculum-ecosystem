@@ -58,6 +58,12 @@ codex:
 ---
 ```
 
+Every pointer adapter whose agent has a shell also carries a few lines on running commands, after
+its closing prose. They are written once, as `SHELL_LINES` in
+`agent-tools/src/subagent-declarations/standard-adapter-body.ts`, and rendered into each adapter
+because an agent always has its adapter and may not open a component its template names.
+On Codex the test is the same Claude tool list, since a Codex declaration lists no tools.
+
 A template or a variant may name a `capability` in place of a platform `model`: one of
 `frontier`, `strong`, `medium` and `light`, most capable first. Each adapter's `model` field
 then carries the model that `.agent/sub-agents/capabilities.json` gives that tier on its
@@ -115,7 +121,7 @@ triggers and paths), carry the invocation policy:
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
 - The coordination roles, the same in every instance: `coordinator` (the Director of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator --allowedTools Grep`, its Edit and
-  Write tools for Practice Core files and its own checkpoint records only, a limit held in prose, and Bash only for the agent-tools CLI and the clock, as far as Claude Code confines it), and the delegates it starts, each only with a brief, for one
+  Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
   requests), `planner` (a plan, committed on its branch and not pushed), `builder` (exploratory
   building), `adjudicator` (a check before reliance on claim-and-passage pairs) and `reviewer`
@@ -204,7 +210,7 @@ Before finalising changes to templates or their declarations:
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
 - [ ] Standard quality roster and specialist on-demand roster are clearly separated in coordination docs.
-- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files and its own checkpoint records because the platform cannot, and grants Bash only in its narrow form (the agent-tools CLI and the clock), and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent.
+- [ ] A coordination template (`coordinator`, `implementer`, `planner`, `builder`, `adjudicator`, `reviewer`) declares its whole Claude envelope (`tools`, `disallowedTools`, `permissionMode`), since the defaults are a read-only reviewer's; the coordinator's `tools` list grants Edit and Write, which its prompt limits to Practice Core files and its own checkpoint records because the platform cannot, and names in Bash patterns the lookups its prompt allows (searches, read-only git and GitHub commands, the agent-tools CLI and the clock), which do not confine Bash either, and no delegate role can start a workflow (`Workflow` disallowed) or any agent but a job-card runner or a Cricket suite, a limit its prompt states because the platform cannot narrow `Agent` inside a subagent.
 - [ ] A template whose Claude adapter must not read it declares `claude.body: system-prompt`; every other adapter loads the template first (both rendered by the generator).
 - [ ] Each perspective under `components/perspectives/` states its Question, Standpoint, Given and Aimed at, and its README lists every one.
 - [ ] Components remain leaf nodes and templates remain the composition layer.

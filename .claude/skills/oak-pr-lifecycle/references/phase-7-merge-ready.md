@@ -4,6 +4,16 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before calling a pull
 
 ## Phase 7 — Merge-ready is a declaration with a gate
 
+Two reads before a merge are yours, because `merge-bot merge` makes neither:
+
+- Read every line the branch removes, on the diff from the merge base with a freshly fetched
+  default branch. Each is a removal you meant, a move or a reviewed rewrite; anything else undoes
+  landed work, with every check green.
+- Read every review body whole, suppressed findings and reviews of the draft included: a finding
+  can stand there with no thread open.
+
+Before you run or arm a merge, read [Running a merge](running-a-merge.md).
+
 **The sign-off class comes first.** Everything below is the ordinary merge
 path, and it is sufficient for class A and class B changes only
 ([`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md)).
@@ -213,7 +223,10 @@ posted, then fired within the minute — fully auditable). Then:
   delete is `merge-bot retire` (a proven-ancestor compare-and-swap through
   the API as the bot, with read-back), never `git push --delete`: a
   push-based delete goes out under the sign-in of whoever owns the checkout,
-  not as the bot, and it proves nothing about the branch. (Until the hook
+  not as the bot, and it proves nothing about the branch. An agent deletes a
+  remote branch in two circumstances only: its content is already in the
+  default branch, or it is explicitly abandoned, its tip recorded and read
+  again just before the delete (`worktree-hygiene` §6). (Until the hook
   learned to pass a deletions-only push, it also ran the full pre-push gate:
   on 2026-09-15 a Director's branch delete ran the whole gate inside a
   lane's slot.)
@@ -288,7 +301,7 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   and zero unresolved threads, never GitHub's `mergeStateStatus`. A turn opens
   and closes on the coordination stream: "slot taken" with the PR's number,
   one sync push, the legs bound to the synced head, the merge-bot front door,
-  "slot released", then the remote branch deleted as the bot with read-back;
+  "slot released", then the merged remote branch deleted as the bot with read-back;
   the seat then yields to the next ready PR. A holder leaves the slot in one
   of three ways: it lands and releases; it cannot land without a cure push (a
   red check), so it yields, rejoins the ready list, and its re-sync rides that

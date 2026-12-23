@@ -10,7 +10,12 @@ contract. Keep it lightweight and revisable.
 ## First Moves (ordered, non-negotiable)
 
 Every participating agent in every team session executes these moves in
-order, before any non-planning source edit. A solo seat runs the subset `choosing-the-mode.md` names:
+order, before any non-planning source edit. A solo seat runs the subset `choosing-the-mode.md` names.
+
+Where every live seat can be messaged directly (Claude Code's `SendMessage`), the team-start report and
+every other broadcast below is a direct message to every live seat, and it counts the same. A direct
+message has no `created_at`, so each team-start sent that way states the time `date -u` printed just
+before it was sent; that time decides wherever the earliest `created_at` would.
 
 Moves 1 and 2 install the team's visibility surface — incoming (the comms
 watcher) and outgoing (the heartbeat). Their _value_ is context-contingent
@@ -21,7 +26,10 @@ mis-filed as ceremony and skipped, while the outgoing heartbeat's value
 depends on a consumer — the PDR-078 §4 consumer-absent exemption suspends it
 when no consuming peer is observable (a solo session, or a live owner/coordinator
 detecting retirement directly), with n=2 owner-visible mode (PDR-082, Adopted)
-the special case. Run both unless that exemption applies.
+the special case. Run both unless that exemption applies. **Skip both while every other live
+seat can be messaged directly** (Claude Code's `SendMessage`): move 7's `claims open` then
+takes `--direct-messaging`, and both are armed when a seat that cannot be messaged joins, such as
+a Codex one.
 
 1. **Start the all-channels comms monitor** (see
    [`.agent/rules/comms-all-channels-watcher.md`](../../../../.agent/rules/comms-all-channels-watcher.md)
@@ -29,12 +37,13 @@ the special case. Run both unless that exemption applies.
    event the team emits). **An ArcAngel / rapid-comms channel watcher
    never substitutes for this canonical watcher: any session that opens a
    watcher on an ArcAngel channel MUST also be running this all-channels
-   canonical comms watcher.** ArcAngel carries dialogue only. Heartbeats,
+   canonical comms watcher, unless the direct-messaging exemption above
+   applies.** ArcAngel carries dialogue only. Heartbeats,
    comms-carried commit intents, owner gates, and team-bootstrap events live
    on the canonical stream; claims and commit-queue state are separate
    canonical coordination surfaces that still require their own reads. A
    session tailing only ArcAngel is therefore blind to coordination that
-   matters. The two watchers are paired, always (see
+   matters (see
    [`.agent/reference/arc-rapid-communication.md`](../../../../.agent/reference/arc-rapid-communication.md)
    §Protocol). After arming the watcher, confirm it mechanically:
    `pnpm agent-tools:collaboration-state -- comms assert-watcher-live
@@ -72,7 +81,7 @@ the special case. Run both unless that exemption applies.
    boundary assignment via comms (§1 cycle-overlap coordination rule
    and singleton-lane coordination rule).
 5. **Verify the inherited working-tree state with ONE elected
-   gate-runner** (`inherited-tree.md` — required whenever any agent's team-start reports
+   gate-runner**, never the Director (`inherited-tree.md` — required whenever any agent's team-start reports
    a non-clean inherited tree). One agent runs the relevant gates against
    the inherited state and posts a gate-state report to comms; all other
    agents wait for that report before opening source claims. No agent
@@ -153,7 +162,7 @@ before non-trivial work:
 Team start report:
 - Identity:
 - Foundation: complete / blocked by <path or command>
-- Heartbeat cron status: started <cron_id or monitor task_id> / blocked by <reason>
+- Heartbeat cron status: started <cron_id or monitor task_id> / not needed, direct messaging / blocked by <reason>
 - Inherited working-tree status: clean / non-clean (paths listed)
 - Intended boundary: <files / paths / behaviour the agent expects to own>
 - Claim status: none yet / pending team coordination / open <claim_id>
@@ -223,7 +232,8 @@ communication**, not a contest with winners and losers:
   cycle by convention. This is a deterministic tie-breaker for when
   dialogue alone would loop, not a victory condition; the substantive
   coordination happens in the dialogue itself. Source authority is the
-  comms event's `created_at` field, not any agent's self-reported memory.
+  comms event's `created_at` field, or the `date -u` time a direct message states (§First Moves), not
+  any agent's self-reported memory.
 - **Agents with overlapping intent adopt complementary boundaries in
   broadcast-arrival order**, picking from the remaining parallel-safe
   alternatives the opener / plan named. Each agent posts a follow-up

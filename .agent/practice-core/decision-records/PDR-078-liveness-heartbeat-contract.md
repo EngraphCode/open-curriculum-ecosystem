@@ -181,9 +181,11 @@ rather than a quiet work-window.
 - **Consumer-absent (no observing peer)** — the heartbeat's sole
   consumer is *async* retirement-detection by peers (silence
   drives claim auto-rebalance). When no such consumer exists, the
-  emission has no reader and is suspended. Two observable shapes
+  emission has no reader and is suspended. Three observable shapes
   qualify: a **solo session** (the active-claims registry shows no
-  other participant who would consume the signal), and a
+  other participant who would consume the signal), a
+  **directly messaged session** (every live seat can be messaged
+  directly, so a ping answers what silence only suggests), and a
   **live-conductor session** where retirement is detected directly
   by an owner or coordinator from ground-truth surfaces (git, the
   registry, `gh`) rather than from the heartbeat stream. The
@@ -195,7 +197,8 @@ rather than a quiet work-window.
 The consumer-absent exemption is observable on the *same*
 substrate-as-canonical-truth basis as the three above: the
 opening fact is the active-claims / comms registry showing no
-consuming peer (solo, or a live conductor with no async peers).
+consuming peer (solo, or a live conductor with no async peers),
+or a claim that declares direct messaging.
 It must not be claimed to defend a missed heartbeat once a
 consuming peer is present — presence of a consumer re-arms both
 emission and threshold. This exemption generalises the variable

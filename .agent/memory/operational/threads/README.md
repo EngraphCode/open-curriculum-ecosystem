@@ -54,12 +54,12 @@ their subdirectories per the layout above). Each file contains:
 | Surface | Scope | Lifecycle |
 | --- | --- | --- |
 | [`../repo-continuity.md`](../repo-continuity.md) | All threads; invariants; active-threads index | Long-lived; refreshed per session-handoff |
-| [`<slug>.next-session.md`](.) (this dir) | One thread's next-session landing target **and lane state** (workstream surface retired 2026-04-21 Session 5; see [`../workstreams/README.md`] (`../workstreams/README.md`)) | Short-horizon landing; long-lived lane state |
+| [`<slug>.next-session.md`](.) (this dir) | One thread's next-session landing target **and lane state** (workstream surface retired 2026-04-21 Session 5) | Short-horizon landing; long-lived lane state |
 | [`conversations/`](../../../state/collaboration/conversations/) | One structured async decision topic | Operational state; open until `resolution`, then retained as evidence |
 
 Thread records are durable cross-session continuity and lane state. Do
 not copy decision-thread bodies into them; cite the decision-thread file
-when a decision affects the next safe step. Use the napkin for session
+when a decision affects the next safe step. Use the field notes for session
 learning and surprises, not for live ownership or decision requests.
 At handoff, summarise only open/stale decision threads that change the
 thread's next safe step; ordinary closed threads remain evidence by path.
@@ -210,13 +210,13 @@ are next touched — not a mass rewrite.)
 
 1. [`../repo-continuity.md`](../repo-continuity.md) end-to-end —
    especially `§ Active Threads`, `§ Repo-Wide Invariants / Non-Goals`,
-   and `§ Deep Consolidation Status`.
+   and the deep consolidation status that ends `§ Current State`.
 2. The thread's next-session record at
    `.agent/memory/operational/threads/<thread-slug>.next-session.md`.
 3. The plan referenced in the next-session record's *Landing
    target* block (and any lane-state section in the same
    thread record — workstream surface retired 2026-04-21).
-4. Any source surfaces the landing target names (napkin entries,
+4. Any source surfaces the landing target names (field-notes entries,
    pattern files, existing PDRs). Follow the explicit links.
 5. Foundation directives: `principles.md`, `testing-strategy.md`,
    `schema-first-execution.md`, `orientation.md`; and the
@@ -226,13 +226,18 @@ are next touched — not a mass rewrite.)
    read it — it defines the session-count / checkpoint /
    context-budget / metacognition-at-open conventions.
 
-### Before any edits
+### With the first records commit
 
-- **Update the identity row.** Add your row to the thread's
+- **Update the identity row.** The row goes on the branch of the session's
+  work, with its first records commit there. A session whose work has no
+  thread writes no row: its claim carries its identity. Add your row to the thread's
   `Participating agent identities` table per the additive-identity
   rule above. If you match an existing row's
   platform/model/agent_name, update `last_session` on that row
-  instead. Do not proceed until the row is written.
+  instead.
+
+### Before any edits
+
 - **Apply metacognition at session open** (per session-discipline
   component §4 if the plan is multi-session; always a good
   default): *"What did I inherit here? Has it been ratified from
@@ -241,9 +246,9 @@ are next touched — not a mass rewrite.)
 
 ### During the session
 
-- Respect context-budget discipline from the session-discipline
-  component (wall-clock ~30 min / three-quarters context
-  threshold triggers close at next natural boundary).
+- Checkpoint at natural boundaries, as the session-discipline
+  component says. Only the owner ends a session: a context reading
+  or a length of time never does.
 - Do not cross to a different thread mid-session — PDR-026 landing
   commitment is per-thread per-session.
 - Honour the repo-wide invariants and the thread's own standing decisions.

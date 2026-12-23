@@ -1163,12 +1163,9 @@ cross-session messages, the owner away for the evening. Pull requests: 1228 (sta
 The owner, at 21:47 UK when he sent it (the transcript's queue line), verbatim: "The primary checkout stays on
 main and is kept up to date, the coordination branch can sit in a coordination worktree". On
 this host the primary checkout stays on `main`, and `coordination/2026-12-11-25ccfd` sits in the
-worktree `.claude/worktrees/coordination`. This departs from the owner's word of 2026-08-06,
+worktree `.claude/worktrees/coordination`. It supersedes the owner's word of 2026-08-06,
 "the coordination branch shouldn't be a worktree, it should be the branch in the primary
-checkout, always", as the rule `coordination-branch-rotation` (Action 5) and the
-repo-continuity block of 2026-12-01 carry it, and supersedes them for this host. Owed: an OCE
-pull request correcting the rule's text and that block, for the owner's card; not made on
-2026-12-11.
+checkout, always".
 
 ### Skill use
 
@@ -2105,13 +2102,11 @@ roles (`.agent/sub-agents/templates/coordinator.md` and its delegates).
 - **A narrow Bash grant names each script, never the CLI's prefix.** `Bash(pnpm agent-tools:*)`
   would also admit `agent-tools:codex-exec` (which starts a Codex agent),
   `agent-tools:claude-agent-ops`, the build, the tests and the gate slot (the root
-  `package.json` scripts). The coordinator's session and comms rules need only
-  `pnpm agent-tools:agent-identity`, `pnpm agent-tools:collaboration-state` (also under
-  `timeout 3600`, the watcher's one-line form) and `date -u`, so those are the patterns granted.
-  The rules' commands outside them (the watcher's `cd`/`set --`/`exec` script, the heartbeat's
-  `while`/`sleep` loop, and a comms body needing `--body-file`) are listed as known limits in the
-  template; whether a `Bash(<pattern>)` entry in a main session's `tools` field confines Bash is
-  untested.
+  `package.json` scripts). The coordinator's `tools` line names each command it needs in that way:
+  its identity, claims and comms, the clock, read-only git and GitHub lookups, a fetch of `origin`,
+  searches, and what its checkpoint runs. What the patterns leave out is under Platforms in its
+  template. A `Bash(<pattern>)` entry in a main session's `tools` field does not confine Bash: a
+  later print-mode run (2026-12-22, Claude Code 2.1.356) ran `wc` and `uname` outside the list.
 - **This container's default Node (22) fails two zstd tests that pass on the supported Node.**
   `agent-tools/src/skill-use/zstd-text.integration.test.ts` fails on Node 22.23.5 and passes on
   26.15.1 (`engines.node` is `24.x || 26.x`); gates here run with `/opt/node26/bin` first on
@@ -2265,14 +2260,6 @@ pass; each line is an observation.
   lesson is `.agent/memory/collaboration/draft-blind-then-compare.md`. What it changes: when a
   lesson has no home, read the home's entry bar against the rule it cites before concluding
   that the home is missing.
-- **Seen**: `.agent/reference/accessibility-practice.md`, the general text shared with the
-  sibling estate, reads as that estate's own: it points to the site's accessibility decisions at
-  `docs/architecture/decision-records/`, a path this repository does not have, and names
-  `pnpm test:e2e` as the suite the axe assertions run in, a command of the other repository.
-  What is true of this repository is in `docs/governance/accessibility-practice.md`, which every
-  live link goes to. What it changes: a general text shared between estates is read in each
-  estate for what that estate lacks, and this one's cure belongs to both estates, since the same
-  bytes are in each.
 
 ## 2026-12-22 — what a Coordinator's session closeout found about placing lessons, and its tools
 

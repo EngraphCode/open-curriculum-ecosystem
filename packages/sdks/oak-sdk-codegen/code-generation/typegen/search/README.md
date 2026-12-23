@@ -29,20 +29,20 @@ export const MY_NEW_INDEX_FIELDS: IndexFieldDefinitions = [
 
 ### 2. Add ES Field Overrides (Optional)
 
-**File:** `es-field-overrides.ts`
+**File:** a new file in `es-field-overrides/`, exported from its `index.ts`
 
 ```typescript
 export const MY_NEW_INDEX_FIELD_OVERRIDES = {
-  field_name: { normalizer: 'oak_lower' },
-  tags: { normalizer: 'oak_lower' },
-} as const satisfies Readonly<Record<string, Partial<EsFieldConfig>>>;
+  field_name: { type: 'keyword', normalizer: 'oak_lower' },
+  tags: { type: 'keyword', normalizer: 'oak_lower' },
+} as const satisfies Readonly<Record<string, EsFieldMapping>>;
 ```
 
 **Common overrides:**
 
 - `normalizer: 'oak_lower'` - Lowercase normalization for case-insensitive matching
-- `index: false` - Don't index this field
 - `type: 'text'` - Full-text search instead of keyword
+- `SEMANTIC_TEXT_FIELD` (from `es-field-overrides/common.ts`) - Semantic search. It names the embedding model for every semantic field; a `semantic_text` field that names no model does not type-check
 
 ### 3. Generate ES Mapping
 
@@ -151,8 +151,8 @@ await esClient.indices.create({
 **Solution:**
 
 1. Add field to `field-definitions/*.ts`
-2. Run `pnpm sdk-codegen`
-3. Reset the index: `pnpm es:reset --index my_index`
+2. Run `pnpm sdk-codegen`, then `pnpm build`
+3. Re-ingest with `pnpm es:ingest` in `apps/oak-search-cli`, which creates new curriculum indexes from the current mappings and moves the live aliases to them
 
 ### Zod validation error
 
@@ -179,7 +179,7 @@ import type { SearchMyIndexDoc } from '@oaknational/sdk-codegen/search';
 When moving existing index to schema-first:
 
 - [ ] Create field definitions in `field-definitions/*.ts`
-- [ ] Add field overrides in `es-field-overrides.ts`
+- [ ] Add field overrides in `es-field-overrides/`
 - [ ] Update mapping generator
 - [ ] Add to Zod generation
 - [ ] Update barrel exports
@@ -187,6 +187,5 @@ When moving existing index to schema-first:
 - [ ] Delete ad-hoc interfaces in app
 - [ ] Import SDK types in app
 - [ ] Update document creation to match SDK types
-- [ ] Reset index
 - [ ] Test ingestion
 - [ ] Verify quality gates pass

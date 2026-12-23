@@ -4,7 +4,7 @@ import {
   type SubcommandTable,
 } from './argument-matcher-tables.js';
 import type { OptionSpec } from './argv-option-spec.js';
-import { resolvePatternWord } from './argv-options.js';
+import { END_OF_OPTIONS, resolvePatternWord } from './argv-options.js';
 
 /**
  * The `argv`-mode pattern grammar for the argument-aware Bash-guard matcher:
@@ -33,9 +33,12 @@ export interface ArgvPatternSpec {
  * text, or, for a pattern operand that ends in `*`, text that begins with what
  * precedes the `*` and goes on. `git push :*` so names a push whose refspec
  * has an empty source (`:topic`, a deletion), and neither `HEAD:topic` nor the
- * lone `:`.
+ * lone `:`. A lone `*` is met by any operand.
  */
 export function meetsOperand(wanted: string, given: string): boolean {
+  if (wanted === '*') {
+    return true;
+  }
   const prefix = wanted.endsWith('*') ? wanted.slice(0, -1) : '';
   return prefix === '' ? given === wanted : given.startsWith(prefix) && given !== prefix;
 }
@@ -80,7 +83,8 @@ function collectRequired(
 ): readonly string[] | null {
   const required = new Set<string>();
   for (const word of words) {
-    const names = resolvePatternWord(word, options);
+    // `--` names an invocation that lists operands after the end of its options.
+    const names = word === END_OF_OPTIONS ? [END_OF_OPTIONS] : resolvePatternWord(word, options);
     if (names === null) {
       return null;
     }

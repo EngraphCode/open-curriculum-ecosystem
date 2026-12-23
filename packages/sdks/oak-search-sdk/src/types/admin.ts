@@ -66,24 +66,15 @@ export interface AdminService {
   /**
    * Run full Elasticsearch setup: synonyms + all index mappings.
    *
-   * Creates or updates the synonym set and ensures all indexes exist
-   * with the correct mappings. Safe to run repeatedly (idempotent).
+   * Replaces the synonym set, which both index targets share, so live
+   * search changes at once whichever target is configured. Creates any
+   * missing indexes; existing indexes keep their mappings and documents.
    * Per-index outcomes are encoded in the `SetupResult` data; the
    * `Result` wrapper captures catastrophic failures.
    *
    * @returns `ok` with per-index results and synonym count, or `err` with an `AdminError`
    */
   setup(): Promise<Result<SetupResult, AdminError>>;
-
-  /**
-   * Delete and recreate all indexes with fresh mappings.
-   *
-   * **Destructive operation**: removes all existing data. Use for
-   * development and testing, not production.
-   *
-   * @returns `ok` with per-index results and synonym count, or `err` with an `AdminError`
-   */
-  reset(): Promise<Result<SetupResult, AdminError>>;
 
   /**
    * Verify Elasticsearch connectivity.
@@ -103,7 +94,10 @@ export interface AdminService {
   listIndexes(): Promise<Result<readonly IndexInfo[], AdminError>>;
 
   /**
-   * Update the synonym set only (no index changes).
+   * Replace the synonym set only (no index changes).
+   *
+   * Both index targets share the set, so live search changes at once
+   * whichever target is configured.
    *
    * @returns `ok` with the synonym count, or `err` with an `AdminError`
    */
@@ -117,7 +111,7 @@ export interface AdminService {
   getIndexMeta(): Promise<Result<IndexMetaDoc | null, AdminError>>;
 
   /**
-   * Write index metadata to Elasticsearch.
+   * Overwrite the index metadata record, which both index targets share.
    *
    * @param meta - The metadata document to write
    * @returns `ok` on success, or `err` with an `AdminError`

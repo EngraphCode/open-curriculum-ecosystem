@@ -3,7 +3,11 @@
 Small operational facts with real bite, each observed live in this
 repository. Host-local reference (PDR-007 home class). Add entries with
 a date and the observed mechanism; remove entries when the underlying
-tool retires them.
+tool retires them. What to do when you write or run a command is in four short
+guides: [writing the command](running-commands-writing-the-command.md),
+[zsh](running-commands-zsh.md),
+[macOS and single tools](running-commands-macos-and-single-tools.md) and
+[reading the outcome](running-commands-reading-the-outcome.md).
 
 ## zsh
 
@@ -17,9 +21,10 @@ tool retires them.
   `=` (the `=cmd` form). Quote the separator or emit it with `printf`.
   Recurred 2026-10-13 (an `echo ==label` separator in a chained inspection, the
   rest of the chain lost): label with a leading `--` and a space.
-- **`GID` is a READONLY integer parameter in zsh** (2026-07-20).
-  Assigning a uuid to it fails as "bad math expression"; never use it
-  as a variable name (same family: `UID`, `EUID`, `EGID`).
+- **`GID` is a special integer parameter in zsh** (2026-07-20). It holds the
+  process's own group, so assigning a uuid to it fails as "bad math expression"
+  or "failed to change group ID"; never use it as a variable name (same family:
+  `UID`, `EUID`, `EGID`).
 - **Brackets in a path are a glob** (2026-03-09): an unquoted
   `app/items/[id]/page.tsx` is expanded as a character class and the
   read fails or hits another file. Quote every route path that carries
@@ -87,9 +92,9 @@ tool retires them.
 - **`claims adopt` requires the FULL claim UUID** (2026-07-21): the
   8-char prefix used throughout records and doctrine is rejected with
   "no active claim matches".
-- **`claims heartbeat` and `claims close` require explicit `--now`**
-  while `claims open` defaults it (three instances, 2026-07-20..23) —
-  the per-command now-defaulting inconsistency, F-89 family.
+- **`claims open`, `claims heartbeat` and `claims close` take the time
+  from the clock**: leave `--now` out. `claims archive-stale`,
+  `comms append` and `identity audit` still require it.
 
 - **`merge-bot mint-token` has no direct-run bootstrap** (2026-07-25, two
   seats): BOTH direct node entries (tsx on source and node on the built
@@ -134,9 +139,8 @@ tool retires them.
 
 ## Git craft
 
-- **Cut-branch roll-ups from the primary use the UNBUNDLED form**
-  (2026-07-21, owned violation): `git branch <name>` (pointer only, no
-  switch) + `git push origin <name>` + `gh pr create --head <name>`.
+- **A branch is never cut in the primary with `checkout -b`; use
+  `git worktree add --no-track`** (2026-07-21, owned violation).
   The muscle-memory `checkout -b` bundles create+switch and moves the
   shared primary; `git branch --show-current` after every
   branch-affecting command is the cheap tripwire.
@@ -696,7 +700,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   the exit code, never by searching the output for the word "error" (a misread result caused
   duplicate events; 2026-09-25).
 - **`claims open` can refuse as blind to comms while a gate runs**: under gate load the
-  watcher's heartbeat lags past its 90-second bound. Re-run after the gate (2026-09-25).
+  watcher's heartbeat lags past its 90-second bound. Re-run after the gate (2026-09-25). A session
+  that runs no watcher because it can message every live session directly declares that with
+  `--direct-messaging`.
 - **The cited-paths validator checks paths, not record numbers**: a citation of a decision
   record by number is verified by reading the record's title at the target (2026-09-13).
 - **The pending-graduations counter reads one entry shape**: only an inline-bracket entry is

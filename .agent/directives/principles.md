@@ -87,6 +87,20 @@ but bring real critical thinking to the question each time.
   implementation.
 - **Machinery is rejected by default** — "Value matters, machinery is rejected by default, and
   only allowed where it *significantly* enhances value." (owner, 2026-12-21).
+- **Machinery calculates, agents judge** — "we must carefully delineate what can be measured by
+  tooling, and what requires an agent's judgement to assess. Agents don't calculate, machinery
+  doesn't make judgements" (owner, 2026-12-22). To list, count, compare exactly, price or read a
+  clock is a tool's work. What a text means, whether two texts contradict each other, which ruling
+  governs and whether a finding matters are an agent's to judge. A tool reports what it found and
+  what it cannot see, never that all is well; a computed pass or fail is a measurement, good for
+  exactly what was checked. An agent judges from that list, and never makes the list or the sum
+  by eye.
+- **A signal is not the fact it stands for** — A tool's verdict, a reviewer's finding, a single
+  instance, a name, a count passed on by someone else and a sign that a process is running each
+  stand for a fact, and each can be wrong about it. Before acting on a signal, or writing it into
+  a durable record, read the fact itself where it can be read. Where it cannot, say what the signal
+  stands for, what it is compared with and what would show it wrong. The instances are in the
+  pattern `signal-read-as-fact`.
 - **Hand deterministic steps to a script** — Always ask "are there determinstic steps that I can
   hand to a script" (owner, 2026-12-21, relayed by the Director). Before work goes to an agent to
   read, enumerate, compare or check item by item, the steps a program can decide go to a script,
@@ -882,8 +896,8 @@ every surface as it is touched, not a one-off migration: test each
 design against three readers — another user on their own machine, the
 current user on a new machine, and a cold clone with no local state.
 Concretely: no named person where a role or derivation belongs
-(resolve the collaborating human per the start-right skill's
-§Collaborating Human ladder), no machine-local paths
+(resolve the collaborating human per the ladder in the start-right skill's
+`references/human-and-host.md`), no machine-local paths
 ([safety-and-security.md §Machine-local paths](../../docs/governance/safety-and-security.md#machine-local-paths)), no
 state that only exists because an earlier session happened to leave it
 ([important-state-not-in-temp-files](../rules/important-state-not-in-temp-files.md)),

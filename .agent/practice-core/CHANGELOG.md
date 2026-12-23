@@ -4,6 +4,88 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-23 — a coordination branch only when needed, and the identity row with the records
+
+- **The change.** The rule `coordination-branch-rotation`: the branch sits in a worktree of its own,
+  the primary checkout stays on the default branch, and a fold cuts no successor; the next branch is
+  cut when a session has records and no branch of work to put them on. The rules
+  `no-parallel-long-lived-branches` and `worktree-hygiene` follow it: the first no longer asks for a
+  branch cut from the tip to carry a fold, which lands by its own pull request. The rule
+  `register-identity-on-thread-join`, PDR-027 and PDR-029: the identity row goes with a session's
+  first records commit, and a session whose work has no thread writes none. The rule
+  `use-agent-comms-log` no longer asks for a current identity row before the first edit.
+- **Why.** The owner, 2026-12-11, moved the coordination branch out of the primary checkout, and on
+  2026-12-23 agreed to the rest. A branch was cut at every fold, and a tracked file changed by every
+  session, whether or not there was anything to record.
+- **What a receiving repo does.** Adopt PDR-027 and PDR-029, and the text of those four rules and
+  of `use-agent-comms-log`.
+
+## [open-curriculum-ecosystem] 2026-12-23 — a repository may close its patterns folder
+
+- **The change.** PDR-014 §Routing decision, step 1: a new lesson goes to the skill, role template,
+  check or code that is open when it matters, and to the host's pattern surface only where the host
+  keeps it open. The rules `new-rule-vs-pdr-clause`, `no-warning-toleration`,
+  `per-user-memory-is-a-buffer` and `read-before-asking`, and the directive `continuity-practice`, no longer send new lessons to
+  patterns, because this repository has closed its own folder to new ones.
+- **Why.** The owner, 2026-12-23, approved closing this repository's folder.
+- **What a receiving repo does.** Adopt PDR-014. Decide whether its own pattern surface is open, and
+  adopt the text of the rules and the directive only if it closes it.
+
+## [open-curriculum-ecosystem] 2026-12-22 — planners start from the planning ontology
+
+- **The change.** `.agent/sub-agents/roles.md`: §Planner names the planning ontology as its craft,
+  read whole before a tier is chosen, and §Terms takes the plan tiers from it, no longer from
+  PDR-121. The ontology is a draft, held in the plan skill's references.
+- **Why.** The owner, 2026-12-22: "the planner role and subagent should include a link to that
+  ontology, even if it is a draft". A planner that had not met it wrote a theme as a strategic
+  choice.
+- **What a receiving repo does.** Adopt the roles text with the plan skill and its reference, and
+  point its planner definition at the reference.
+
+## [open-curriculum-ecosystem] 2026-12-22 — the two circumstances in which an agent deletes a remote branch
+
+- **The change.** The rules `worktree-hygiene` and `deletions-never-ride-a-push`: an agent deletes a
+  remote branch only when its content is already in the default branch, or when it is explicitly
+  abandoned, which means that somebody with the standing to abandon it has said so in a place that
+  can be cited.
+- **Why.** The owner, 2026-12-22, set the two circumstances. The rule had let an agent delete a
+  branch on its own judgement that it was not wanted.
+- **What a receiving repo does.** Adopt the text of both rules.
+
+## [open-curriculum-ecosystem] 2026-12-22 — machinery calculates, agents judge
+
+- **The change.** `principles.md` §First Question gains the principle. PDR-122 invariant 1 and the
+  rule `agentic-judgment-conserve-by-default` bind in both directions: an agent computes no
+  aggregate, and code stands in for no judgement. PDR-029 keeps the markdown step as the form in
+  which a tripwire fires, and gives what the step calculates to a tool.
+- **Why.** The owner, 2026-12-22: "Agents don't calculate, machinery doesn't make judgements". The
+  texts held the first half and implied the second.
+- **What a receiving repo does.** Adopt the text of all four.
+
+## [open-curriculum-ecosystem] 2026-12-22 — a handover by direct message, and an upstream closed again
+
+- **The change.** PDR-064: where the successor is live and every live seat can be messaged
+  directly, both moments of a handover are direct messages and count the same. `.agent/sub-agents/roles.md`: a Director's main
+  session starts with its definition where its platform allows. The rule
+  `downstream-checkout-never-writes-upstream-surfaces` says that the ban on writing to this host's
+  upstream repositories is in force.
+- **Why.** The owner, 2026-12-22, made the comms watcher optional where sessions message each other
+  directly, so a broadcast could wait for a reader it does not have. The owner, 2026-12-19, moved
+  all work to the fork; the rule still said that the ban was lifted.
+- **What a receiving repo does.** Adopt PDR-064 and the roles text. In the rule, state its own
+  upstream's position.
+
+## [open-curriculum-ecosystem] 2026-12-22 — the Director looks things up, and direct messages replace the watcher
+
+- **The change.** `.agent/sub-agents/roles.md` §Director and PDR-144 clause 6: the Director looks
+  things up itself, with searches and read-only commands; commits, pushes, merges, gates and other
+  edits stay a delegate's. PDR-078 §4 and PDR-082: no comms watcher and no heartbeat are needed
+  while every live seat can be messaged directly, and both are armed when one joins that cannot be.
+- **Why.** The owner approved it on 2026-12-22. A Director had to start an agent to read one status
+  line, and was told to arm processes whose work direct messages already did.
+- **What a receiving repo does.** Adopt the text, and name the read-only commands in its
+  coordinator definition.
+
 ## [open-curriculum-ecosystem] 2026-12-22 — `frontier` is the most capable model the host uses
 
 - **The change.** `.agent/sub-agents/roles.md` §Terms: `frontier` is the most capable model the

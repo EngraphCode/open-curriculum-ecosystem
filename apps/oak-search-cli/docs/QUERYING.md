@@ -2,7 +2,7 @@
 
 **Last Updated**: 2026-02-10
 
-Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relevance in a single Elasticsearch `_search` per scope. RRF keeps lexical lesson-planning fields and semantic embeddings in sync without multiple network hops, producing stable scoring even when one signal is sparse. This guide documents canonical request bodies, highlights, facets, and suggestions.
+Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relevance in a single Elasticsearch `_search` per scope. RRF keeps lexical lesson-planning fields and semantic embeddings in sync without multiple network hops, producing stable scoring even when one signal is sparse. This guide shows simplified request bodies, highlights, facets, and suggestions. The bodies the code sends are built in `packages/sdks/oak-search-sdk/src/retrieval/`.
 
 ## Lessons (`oak_lessons`)
 
@@ -24,11 +24,11 @@ Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relev
             "misconceptions_and_common_mistakes",
             "teacher_tips",
             "content_guidance",
-            "transcript_text"
+            "lesson_content"
           ]
         }
       },
-      { "semantic": { "field": "lesson_semantic", "query": "mountain formation" } }
+      { "semantic": { "field": "lesson_content_semantic", "query": "mountain formation" } }
     ]
   },
   "query": {
@@ -45,7 +45,7 @@ Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relev
     "order": "score",
     "boundary_scanner": "sentence",
     "fields": {
-      "transcript_text": {
+      "lesson_content": {
         "fragment_size": 160,
         "number_of_fragments": 2,
         "pre_tags": ["<mark>"],
@@ -79,10 +79,10 @@ Notes:
           "query": "glaciation",
           "type": "best_fields",
           "tie_breaker": 0.2,
-          "fields": ["unit_title^3", "rollup_text", "unit_topics^1.5"]
+          "fields": ["unit_title^3", "unit_content", "unit_topics^1.5"]
         }
       },
-      { "semantic": { "field": "unit_semantic", "query": "glaciation" } }
+      { "semantic": { "field": "unit_content_semantic", "query": "glaciation" } }
     ]
   },
   "query": {
@@ -98,7 +98,7 @@ Notes:
     "type": "unified",
     "boundary_scanner": "sentence",
     "fields": {
-      "rollup_text": {
+      "unit_content": {
         "fragment_size": 160,
         "number_of_fragments": 2,
         "pre_tags": ["<mark>"],
@@ -156,7 +156,7 @@ Notes:
 
 Notes:
 
-- Omit the semantic clause if `sequence_semantic` not populated yet.
+- The document builder fails if `sequence_semantic` is empty, so every sequence document it builds has the field. Always include the semantic clause.
 - Return canonical URLs so the UI can deep link to sequence pages.
 
 ## Suggestion / type-ahead
@@ -211,7 +211,7 @@ Whenever a search returns zero hits, log:
 }
 ```
 
-These events feed observability pipelines and should trigger UI feedback on the admin console.
+When persistence is enabled, `oaksearch observe telemetry` reads the events back.
 
 ### Persisted telemetry
 
@@ -220,9 +220,9 @@ Zero-hit summaries can be persisted to Elasticsearch Serverless when `ZERO_HIT_P
 - `primary` → `oak_zero_hit_events`
 - `sandbox` → `oak_zero_hit_events_sandbox`
 
-Persistence automatically provisions an ILM policy (`oak_zero_hit_events_retention_<days>d`) and assigns it to the index so documents older than `ZERO_HIT_INDEX_RETENTION_DAYS` (default 30) are deleted once they age out of the hot tier. Index creation and policy provisioning happen lazily the first time an event is written.
+Each event is written as one document. The code sets no retention policy, so events stay until a purge deletes them: see [Manual purges](#manual-purges). `ZERO_HIT_INDEX_RETENTION_DAYS` (default 30) is the default age for that purge.
 
-When the index is absent (e.g. fresh sandbox), the dashboard gracefully falls back to empty telemetry until the first event lands. The in-memory ring buffer remains available for non-persisted deployments and webhook consumers, but the admin dashboard reads from Elasticsearch whenever persistence is enabled.
+`oaksearch observe telemetry` reads from this index, and returns an error if the index does not exist yet. The SDK also keeps recent events in memory, for the life of the process, whether or not persistence is enabled.
 
 ### Manual purges
 
@@ -238,7 +238,7 @@ The script issues a `delete_by_query` request targeting `@timestamp < now-<days>
 
 ## Implementation Guidance
 
-- Build queries using pure functions (see `src/lib/queries`) so they are unit testable.
+- Build queries using pure functions (see `rrf-query-builders.ts` and `retrieval-search-helpers.ts` in `packages/sdks/oak-search-sdk/src/retrieval/`) so they are unit testable.
 - Always normalise filters (lowercase slugs) before hashing for caching.
 - Honour `SEARCH_INDEX_TARGET` when constructing index names so sandbox runs stay isolated.
 - Update this document and corresponding tests whenever mappings or query logic change.
