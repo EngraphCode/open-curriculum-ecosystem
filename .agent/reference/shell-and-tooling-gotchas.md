@@ -393,8 +393,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   linted the whole tree, so its verdict said nothing about the named files.
   Literal paths, one variable per file. Recurred 2026-10-14: `prettier --check $FILES` and
   `markdownlint` over an unsplit zsh variable printed their success lines over zero files; the
-  proof is the count line ("Linting: N files"). Write the items out, or write a script file with
-  the Write tool and run it by one plain command. BSD `xargs` has no `-a`.
+  proof is the count line ("Linting: N files"). Write the items out, or put the work in a
+  script file and run that file by one plain command. BSD `xargs` has no `-a`.
 - **`validate-markdown-links` reads a link from a tracked source to an
   untracked new file as broken** and labels it
   `tracked-source-to-untracked-target` (2026-09-03): a new ADR plus its

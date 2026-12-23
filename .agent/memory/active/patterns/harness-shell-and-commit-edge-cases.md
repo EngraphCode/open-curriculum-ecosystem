@@ -27,8 +27,8 @@ barrier:
 - **zsh does not word-split an unquoted `$var`** (`cat $files` passes one
   joined string → "No such file") and lacks `local -n` namerefs — write
   the items out, split with `${=var}`, or put a `while read` loop in a
-  script file made with the Write tool and run that file by one plain
-  command.
+  script file, if you have a tool that writes files, and run that file by
+  one plain command.
 - **`[ "$a" \> "$b" ]` is a zsh error ("condition expected"), not a string
   compare**, so an `until` loop on it spins forever; compare numerically.
   `set -- $pair` does not word-split either (2026-09-24).

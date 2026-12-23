@@ -2903,3 +2903,43 @@ Seen with `jsonld` 9.0.0, `yaml` 2.9.1 and `n3` 2.13.12.
   names of the failing tests, and not their number, told the two apart. A break that makes a
   loop endless also needs a time limit of its own, with the file put back whatever happens:
   one such run was cut short and left the broken file in the tree until it was put back.
+
+## 2026-12-23 — Callisto herds Radiance (d71bb0), Coordinator: what stops a command, and what a check can miss
+
+Written by an Implementer from the Coordinator's notes.
+
+### Seen, one instance each
+
+- **The gate slots read free while two gates ran.** `pnpm agent-tools:gate-slot status` showed all
+  three slots free while two push gates of another repository ran on the same computer. A slot is
+  taken by OCE's own push hook around its full check, so a hook that does not ask for one is not
+  counted. `no-unbounded-host-load` gives that status as the reading in place of counting
+  processes: this day it held for OCE's own gates only. What it changes: before a full check on a
+  computer that several repositories share, the running `.husky/pre-push` processes are counted as
+  well.
+- **A stopped command, repeated elsewhere, was not stopped.** Claude Code's check on removals had
+  wrongly stopped a command that removed nothing. Repeated word for word in a throwaway project,
+  the same command ran twelve times out of twelve. The words alone did not decide it, and what did
+  was not found. What it changes: a clean repeat elsewhere does not show that a command is safe
+  from a stop, so the form is avoided, as `running-commands-zsh.md` says, and not tested into use.
+- **A hook's "allow" did not spare a call the permission check.** For a call that held a zsh
+  expansion with a flag in brackets, the guard hook answered "allow", and Claude Code did not take
+  it. Its debug log said that the rule check objected or could not run, so the full permission
+  pipeline decides. What it changes: the cure for such a stop is another way to write the command,
+  not a wider "allow" in a hook.
+- **A count of answered prompts was not a count of prompts.** A prompt that ran out in a subagent
+  was recorded as a refusal, so a search for answered prompts alone could find none where agents
+  had stood waiting. What it changes: a claim of "no prompts" counts the refusals too, and says
+  which records it read.
+
+### Mistakes Made
+
+- **A brief asked for what a rule bars.** The Coordinator told a reader to try two git scripts in
+  a throwaway repository, which clause 3 of `unattended-seats-never-prompt` rules out. The reader
+  had read the rule, followed the brief and named the clash only afterwards. The reader found
+  three faults by reading the scripts (pull request 580). The git trial confirmed one of them,
+  that the fold script did not say whether the branch was still on the remote, and showed that
+  `set -e` stopped nothing wrongly. A run of the lockfile rebuild, which is no git script,
+  confirmed another. What it changes: a brief that asks for a trial of git names a registered
+  worktree cut for the purpose, or plain shell on copied files, and a reader who sees the clash
+  says so before the trial.
