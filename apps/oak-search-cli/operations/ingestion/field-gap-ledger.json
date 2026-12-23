@@ -1,12 +1,7 @@
 {
   "version": 1,
   "description": "Field integrity gap ledger for semantic-search index families.",
-  "statuses": [
-    "unknown",
-    "expected_empty_with_precondition",
-    "must_be_populated",
-    "verified"
-  ],
+  "statuses": ["unknown", "expected_empty_with_precondition", "must_be_populated", "verified"],
   "fields": [
     {
       "indexFamily": "lessons",

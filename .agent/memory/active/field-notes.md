@@ -2799,6 +2799,30 @@ Coordinator from its dialogue.
 It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
 readings in the delegates' own transcripts were not swept. A further pass found only these again.
 
+## 2026-12-23 — a rule's scan that linted nothing reported no violations
+
+- A one-off script went through every tracked code file outside `.agent/`, and gave those whose text
+  holds `.agent` to ESLint's `Linter` with one rule and `files: ['**/*']`. It printed zero reports
+  and exited 0. ESLint had answered "No matching configuration found" for the 527 TypeScript files
+  whose text holds `.agent`: that pattern alone brings no such file into a configuration, and one
+  that names the extensions does. The script counted files not linted, which is what showed it. A
+  scan is believed once it finds the known case on the unmended tree.
+
+## 2026-12-23 — two skills' evaluation cases had their scenarios in the skills' own texts
+
+- **The scenario was already in the skill.** Before a further run of the stored evaluation cases of
+  `metacognition` and `proportionality`, each case was read beside its skill. The case of
+  `metacognition` turns on "only agent" and the comms watcher, "commits pushed" said before the push,
+  and matching the surrounding code: the three examples its canonical file gives under "Fluency Is a
+  Warning". The case of `proportionality` is a dependency update that turns up an advisory, for a
+  free service for teachers: the skill's worked instance of the dependency sweep. An answer written
+  with the skill can repeat its text, so a pass shows no judgement.
+- **The answers named their arm.** Each case's prompt asks for the skill by name. All six stored
+  answers written without it, three for each case, say near the start that it is not available, so a
+  judge given them blind knows which arm it reads. No later run is stored beside either skill.
+- What it changes: search the skill's text, its references included, for a case's scenario before the
+  case is kept, and read a few blinded answers before paying for the rest.
+
 ## 2026-12-23 — Alder spins Sapling (87ec99), Implementer: a procedure in a document, settled by running it
 
 - **A procedure written as commands in a document was settled by running it, not by reading it**
