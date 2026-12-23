@@ -37,9 +37,10 @@ required (owner, 2026-12-13: "records can be recorded in any OCE branch").
 
 ## Trigger
 
-Cutting a coordination branch; or opening a session while one is live. This rule fires at the cut (to
-stamp the date) and at session-open (to read it). The Director's
-check-in cadence reads the rotation trigger at each check-in as well.
+Cutting a coordination branch; or opening a session while one is live. This
+rule fires at the cut (to stamp the date) and at session-open (to read it).
+The Director's check-in cadence reads the rotation trigger at each check-in as
+well.
 
 ## Action
 
@@ -105,16 +106,16 @@ check-in cadence reads the rotation trigger at each check-in as well.
    worktree is absent from the branch every other seat reads, invisible to
    peers, and blocks other seats' operations on that tree (a merge or a
    branch switch refuses over it). An uncommitted file in the coordination
-   worktree is also in the push gate of every seat that pushes from it, since the pre-push gate's checks read
-   the working tree: each writer checks a file it writes there as the write
+   worktree is also in the push gate of every seat that pushes from it, since
+   the pre-push gate's checks read the working tree: each writer checks a file it writes there as the write
    lands, with the formatter and markdownlint by name, keeps its links
    resolving and its paths repository-relative where the gate validates
    them, and cures its own failure at once
    (2026-09-27: a peer's unlinted append to a thread record failed a fold's
    push on MD032).
    The fold's pre-push check (`coordination-fold` precondition 2) is this
-   clause at the fold. The coordination branch sits in a worktree of its own; the primary checkout
-   stays on the default branch and is kept up to date (owner, 2026-12-11,
+   clause at the fold. The coordination branch sits in a worktree of its own;
+   the primary checkout stays on the default branch and is kept up to date (owner, 2026-12-11,
    verbatim: "The primary checkout stays on main and is kept up to date, the
    coordination branch can sit in a coordination worktree"). A seat never
    switches the branch of a primary that another seat shares.

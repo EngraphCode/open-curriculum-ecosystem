@@ -909,7 +909,7 @@ Practice.
   does not apply to A.1 (acknowledged exception; see Rationale
   and the §Class A.1 note).
 - **Family A Class A.2** installs three required layers — two
-  complementary (session-open identity-registration rule +
+  complementary (identity-registration rule +
   session-close identity-update gate) plus one additional
   coverage (stale-identity health probe) — with full platform
   parity; the gate's ritual step names the authoritative

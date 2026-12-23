@@ -481,8 +481,8 @@ Three later refinements, each paid for:
   (2026-09-06). The instrument for a claim about what a workflow grants is
   the workflow.
 - **Owner-facing state is computed against the default branch's tip after a
-  fetch, never against the coordination checkout.** The coordination branch
-  is cut once a day and lags every landing since; a card computed from it
+  fetch, never against the coordination checkout.** A coordination branch
+  lags every landing since its last merge of the default branch; a card computed from it
   asked the owner about a gate they had archived the day before
   (2026-09-09). Before any card or report about a plan, a gate, a record's
   status or a document's existence, read `git show origin/<default>:<path>`

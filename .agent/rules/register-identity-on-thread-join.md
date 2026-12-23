@@ -24,9 +24,10 @@ For each thread, open its next-session record at
   (today's date).
 
 The row goes on the branch of the session's work, with its first records commit there. A session
-whose work has no thread writes no row: its claim carries its identity (owner, 2026-12-23). A Director's row is one
-of its own session records (`.agent/sub-agents/roles.md` §Director): it writes the row itself, in
-the worktree a delegate cut for its records.
+whose work has no thread writes no row: its claim carries its identity (owner, 2026-12-23).
+
+A Director's row is one of its own session records (`.agent/sub-agents/roles.md` §Director): it
+writes the row itself, in the worktree a delegate cut for its records.
 
 ## Derived identity default
 
@@ -108,10 +109,9 @@ The complementary layers are, per PDR-029's 2026-04-21 Amendment Log
 
 Together the three layers ensure no single failure mode (forgot to read the
 rule; forgot to walk the session-handoff gate; forgot to run the audit)
-leaves the thread identity register silently wrong. The enforcement force
-on all three is *"do not proceed until this step is complete"* written in
-the ritual surface — same authority as a script `exit(1)` without platform
-coupling.
+leaves the thread identity register silently wrong. The force of the
+session-close gate and the audit is *"do not proceed until this step is
+complete"*, written in the ritual surface.
 
 ## How to determine which threads this session is touching
 

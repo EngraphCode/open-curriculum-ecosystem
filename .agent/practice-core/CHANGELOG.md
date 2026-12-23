@@ -9,7 +9,8 @@ Practice Core package.
 - **The change.** The rule `coordination-branch-rotation`: the branch sits in a worktree of its own,
   the primary checkout stays on the default branch, and a fold cuts no successor; the next branch is
   cut when a session has records and no branch of work to put them on. The rules
-  `no-parallel-long-lived-branches` and `worktree-hygiene` follow it. The rule
+  `no-parallel-long-lived-branches` and `worktree-hygiene` follow it: the first no longer asks for a
+  branch cut from the tip to carry a fold, which lands by its own pull request. The rule
   `register-identity-on-thread-join`, PDR-027 and PDR-029: the identity row goes with a session's
   first records commit, and a session whose work has no thread writes none.
 - **Why.** The owner, 2026-12-11, moved the coordination branch out of the primary checkout, and on

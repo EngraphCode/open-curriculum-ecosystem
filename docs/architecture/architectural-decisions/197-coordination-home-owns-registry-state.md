@@ -1,9 +1,9 @@
 # ADR-197: Coordination-Home Checkout Owns Shared Registry State
 
-**Status**: Accepted (Revised 2026-07-29)
+**Status**: Accepted (Revised 2026-07-29; amended 2026-12-23)
 **Date**: 2026-06-11 (convention owner-ratified in the graph-team opener 2026-06-10;
 trial-validated live the same day; ADR authoring owner-approved 2026-06-11;
-coordination-home defaulting revision 2026-07-29)
+coordination-home defaulting revision 2026-07-29; default-branch amendment 2026-12-23)
 **Related**:
 [ADR-176](176-commit-skill-advisory-orchestrator-naming.md) — commit-skill advisory orchestrator
 naming; the commit ceremony whose registry writes this ADR re-homes (its advisory/blocking
@@ -67,10 +67,13 @@ the registry wins, never the branch's.**
 
 ### The coordination home
 
-- One checkout per team session is the coordination home: the Director's primary checkout, on
-  one long-lived Director-owned `docs/<team>-<date>` branch with a sole writer. It holds all
-  `.agent/state/` and `.agent/memory/` writes and lands them as `docs(continuity)` commits,
-  pushed at waypoints; the branch is never PR'd mid-arc and never rebased.
+- One checkout per team session is the coordination home: the Director's primary checkout. It
+  stays on the default branch and is kept up to date. It holds the live registry state under
+  `.agent/state/`, which is untracked
+  ([ADR-199](199-comms-event-rotation-phenotype.md)).
+- Tracked records, such as those under `.agent/memory/`, are not written in the home. They are
+  committed on the branch of the work they belong to, or on a coordination branch in a worktree of
+  its own (the rule `coordination-branch-rotation`).
 - Collaboration tooling must resolve shared-state operations to the coordination home by default,
   regardless of which linked worktree invokes it. A deliberate alternate home remains an
   explicit caller choice through `--repo-root` or the declared
@@ -86,21 +89,21 @@ the registry wins, never the branch's.**
 
 Implementer feature branches are cut from current `origin/main` in the seat's own worktree and
 landed as one small PR per deliverable. Because every commit ceremony's registry writes land in
-the coordination home — a different checkout — no collaboration-registry or continuity file can
-ride a feature branch. The PR diff is exactly the authored source change. This is structural,
+the coordination home — a different checkout — no collaboration-registry file can
+ride a feature branch. The PR diff is exactly the authored change and its own records. This is structural,
 not disciplinary: the implementer's worktree contains no registry write to accidentally stage.
 
 ### Registry conflicts resolve to main
 
-Registry truth lives at the coordination home and, once landed, on `main`. A feature branch's
+Live registry truth is at the coordination home; what the repository tracks is on `main`. A feature branch's
 copy of any registry file is stale residue by definition. Therefore:
 
 - A cross-PR conflict on a registry file resolves to **main's version of the registry, never the
   branch's** — the cure applied to PR #146 is the standing rule.
-- When the Director merges `origin/main` into the coordination home (forward-only, merge commit,
-  never rebase), conflicts resolve main-authoritative for source and generated files and
-  branch-authoritative for coordination state — the home is the live writer of that state, ahead
-  of main by construction. Drift baselines are always `origin/main`, never branch HEAD.
+- The coordination home takes `origin/main` by fast-forward, so it meets no conflict. When
+  `origin/main` is merged into a coordination branch, in that branch's worktree (forward-only,
+  merge commit, never rebase), conflicts resolve main-authoritative for source and generated files,
+  and by the `semantic-merge` skill for the records the branch carries. Drift baselines are always `origin/main`, never branch HEAD.
 
 ### Scope
 
@@ -146,6 +149,12 @@ commit-skill canonical's residue exception for self-contained collaboration-stat
 
 ## Change log
 
+- 2026-12-23 — The coordination home stays the Director's primary checkout, because the untracked
+  registry state lives there, and the branch it is on becomes the default branch. The owner,
+  2026-12-11: "The primary checkout stays on main and is kept up to date, the coordination branch
+  can sit in a coordination worktree". §The coordination home, §Pure-diff implementer PRs and
+  §Registry conflicts are corrected to match. Context, Consequences and Alternatives keep the
+  account of June 2026, when the registries were tracked and the home had a branch of its own.
 - 2026-09-04 — Context corrected for registry schema 1.4.0 (PR #38, MCP-612): the commit queue
   is no longer carried by `active-claims.json`; it is the per-intent `commit-queue/` store beside
   the claims file at the coordination home — machine-local TTL ephemera by the owner's

@@ -339,7 +339,7 @@ harness's own `Shell cwd was reset` line marks every violation of
 clause 3 at the moment it happens, and the statusline renders the
 session's residency live (owner-observed 2026-07-31: during the
 residency probe it displayed both the entered worktree and the
-principal's coordination branch — where a session lives is glanceable,
+principal's branch — where a session lives is glanceable,
 per `agent-state-observable`). Lane team-start broadcasts name the
 residency (worktree path) alongside the claim. A mid-session entry is
 announced on the stream before it is issued (Action clause 1), so a

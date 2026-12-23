@@ -15,8 +15,7 @@ session to thread; see PDR-011's 2026-04-21 amendment);
 commitment is per-thread-per-session; see PDR-026's 2026-04-21
 amendment);
 [PDR-013](PDR-013-grounding-and-framing-discipline.md)
-(grounding discipline — identity registration is a session-open
-grounding step);
+(grounding discipline);
 [PDR-010](PDR-010-domain-specialist-capability-pattern.md)
 (specialists dispatched within a thread are session participants
 under this PDR's identity model, not thread identities themselves);
@@ -825,7 +824,7 @@ particular memory layout.
   guidance alone.** Per the
   `passive-guidance-loses-to-artefact-gravity` pattern, the
   additive-identity rule becomes environmental only when
-  installed as an always-applied session-open rule, a
+  installed as an always-applied rule, a
   session-close gate in `/session-handoff`, and a stale-identity
   health probe. Those installs are scoped by the
   Perturbation-Mechanism Bundle PDR's Family A Class A.2 layer
