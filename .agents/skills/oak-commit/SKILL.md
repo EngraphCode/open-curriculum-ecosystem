@@ -102,8 +102,8 @@ Every commit reads one of the first two files, by checkout. Read the file for th
 
 Before opening the four-move protocol (`primary-queue.md`):
 
-1. `git status` — see all changes; `git diff --staged`, then `git diff`,
-   each in a call of its own — understand what will be committed.
+1. `git status`, `git diff --staged`, then `git diff`, each in a call of
+   its own — understand what will be committed.
 2. Do not run the quality gates before or beside the commit: the
    commit's own hook is the gate (owner, 2026-09-14, verbatim: "the
    commit triggers the gates, there is no point and a fair amount of
@@ -171,9 +171,7 @@ refused subject or a body line that opens `word:` (read as a footer under strict
 commitlint) costs another run of that gate (five refusals across two seats, 2026-09-23 to
 2026-09-25); check the message file before the gate, never after.
 
-Check the header before the commit is launched: it is at most 100 characters
-(`header-max-length`) and its subject starts lower-case (`subject-case`). Write the
-message file, run the checker on it, and chain the launch after the checker with
+Write the message file, run the checker on it, and chain the launch after the checker with
 `&&` (`pnpm agent-tools:check-commit-message -F <file> && …`), so the launch is
 gated on the checker's exit code and never on the file existing: a file that
 exists can still hold a message the hook refuses.
