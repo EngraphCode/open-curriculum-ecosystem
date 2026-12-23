@@ -9,13 +9,12 @@ With a session's first records commit, list every thread the session touches.
 For each thread, open its next-session record at
 `.agent/memory/operational/threads/<slug>.next-session.md` and **either**:
 
-- **(a) Update `last_session`** on the matching identity row if your platform,
-  model, and `agent_name` match an existing row. Per the additive-identity
-  rule in [PDR-027](../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md),
-  same identity → update `last_session`; do not overwrite, rename, or
-  collapse existing rows.
-- **(b) Add a new identity row** if you are a new identity on this thread
-  (new platform, new model, or new `agent_name`). Populate all required
+- **(a) Update `last_session`** on the row that matches you on the key of
+  [PDR-027](../practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md):
+  `(agent_name, id)`, or `(agent_name, session_id_prefix)` where the row has no
+  `id`. After a change of model, update its `model` too. Do not overwrite,
+  rename, or collapse other rows.
+- **(b) Add a new identity row** if no row matches. Populate all required
   fields: `agent_name`, `platform`, `model`, `session_id_prefix` (first 6
   characters of the PDR-027 seed — the untagged platform session id on
   cloud seats, the harness session ID otherwise — or `unknown` if not
@@ -166,9 +165,8 @@ thread register and chat surfaces. For thread-register and continuity
 decisions (not live routing), mismatches between name and prefix still
 carry information: same prefix / different name signals tooling drift
 mid-session (attribution-by-name is suspect, substance is from the
-prefix's session); same name / different prefix signals a returning agent
-adopting prior identity (additive row update on `last_session`); different
-both signals a genuinely new identity (standard new-row case). Treat any
+prefix's session); a different prefix, under the same name or another,
+signals a new identity (a new row). Treat any
 single-coordinate mismatch as a **request-further-information** signal —
 name the divergence in any reply or coordination decision rather than
 rounding it off — and when archiving or closing claims for a "gone"
@@ -177,12 +175,6 @@ identity whose `id` is unavailable (a historical id-less row), cite the
 remain durable. Source: the owner, 2026-05-05, after the Twilit→Ashen
 drift and Asteroid identity-wipe; reconciled to PDR-076a `(name, id)`
 routing 2026-05-29.
-
-## Self-application
-
-The session that installs this rule MUST itself register an identity row on
-the `memory-feedback` thread in the commit that installs it — proving the rule
-is applicable at install time, not merely documented.
 
 ## Related surfaces
 

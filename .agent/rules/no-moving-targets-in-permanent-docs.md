@@ -1,6 +1,6 @@
 ---
 classification: core
-description: No moving targets in permanent docs. Commit SHAs, deployment IDs, version numbers, and other drifting values belong in ephemeral state, not in ADRs/PDRs/principles/rules.
+description: No moving targets in permanent docs. Commit SHAs, deployment IDs, version numbers, and other drifting values belong in ephemeral state, not in PDRs, principles, rules or patterns. An ADR may hold repo-bound evidence such as a commit SHA.
 ---
 
 # No Moving Targets in Permanent Docs
@@ -24,11 +24,8 @@ version numbers, count-of-something figures, and other moving
 targets belong in ephemeral state (plans, threads, comms, field notes,
 release notes) — not in the portable permanent record.
 
-ADRs, which are repo-bound by definition (see
-[PDR-079](../practice-core/decision-records/PDR-079-pdr-vs-adr-portability-distinction.md)),
-are explicitly out of scope for this rule. ADRs may carry SHAs,
-event UUIDs, repo paths, package names, and branch conventions as
-appropriate evidence. See §Scope below.
+ADRs are repo-bound and may carry such evidence (§Scope); like every
+permanent doc, they cite no plan (§Citation Directionality).
 
 ## The Rule
 
@@ -157,7 +154,7 @@ decimals do not.
 
 Three reasons:
 
-1. **Permanent docs do not get re-edited often.** A SHA in an ADR
+1. **Permanent docs do not get re-edited often.** A SHA in a PDR
    ages silently. Months later, the SHA points at a commit whose
    context has shifted, and the reader has no signal that the
    reference is stale.

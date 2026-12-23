@@ -230,14 +230,6 @@ Solo sessions pay the protocol's minimum overhead — two reads (the
 registry and the comms log), one write (the claim) — not the full
 coordination cycle.
 
-## Self-application
-
-The session that installs this rule MUST itself register a claim covering
-the WS1 implementation slice in `active-claims.json` *before* staging the WS1
-commit, then close the claim in the same atomic commit. The first claim entry
-is the WS1 author's own claim; the WS1 commit demonstrates the surface
-end-to-end against itself.
-
 ## Related surfaces
 
 - [`agent-collaboration.md`](../directives/agent-collaboration.md) —

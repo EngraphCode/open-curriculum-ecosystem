@@ -1,6 +1,6 @@
 ---
 classification: core
-description: A seat on a downstream checkout (fork, mirror, an organisation running the tree as its own) never reads the upstream repository's surfaces without the owner's permission (the one standing grant is a read-only upstream fetch) and never writes to them without the owner's word for that upstream; every repository-scoped call names its repository explicitly, the checkout's own by default; the PR base is the repository's default branch, derived at the moment of use, never a literal.
+description: A seat on a downstream checkout (fork, mirror, an organisation running the tree as its own) never reads the upstream repository's surfaces without the owner's permission (standing for any read of Oak's GitHub and for a read-only upstream fetch) and never writes to them without the owner's word for that upstream; every repository-scoped call names its repository explicitly, the checkout's own by default; the PR base is the repository's default branch, derived at the moment of use, never a literal.
 ---
 
 # Downstream Checkout Never Writes Upstream Surfaces
@@ -18,9 +18,8 @@ mirror, an organisation running the tree as its own) has exactly one set
 of surfaces of its own: its repository, its tracker, its chat, its
 code-quality and error-reporting projects — the identity held below the
 tree. The upstream's surfaces are someone else's. A seat on a downstream
-checkout never reads the upstream repository's surfaces without the
-owner's permission and never writes to them without the owner's word for
-that upstream. Which repository a
+checkout reads them only by the owner's permission and writes to them only
+at the owner's word for that upstream (§Action). Which repository a
 checkout is, and so whose surfaces are its own, is read from its git remote,
 never from the directory it sits in: a method checkout under a path named
 for the upstream organisation was the fork by its `origin` URL (2026-10-07),
@@ -38,13 +37,12 @@ repositories. Calls with no repository target (a `users/...` endpoint, a
 
 ## Action
 
-- **Reads of the upstream repository need the owner's permission first,
-  each time.** The one standing grant: a read-only `git fetch` of the
-  upstream remote for comparison (owner verbatim, 2026-09-08: "you have
-  standing permission to fetch the upstream remote for the purposes of
-  read-only comparison"). For Oak's GitHub, a read of any surface needs no
-  permission (owner verbatim, 2026-10-13: "You are always permitted read-only
-  access to Oak github").
+- **Reads of the upstream repository need the owner's permission, given for
+  the read or standing.** Two grants stand: any read of Oak's GitHub (owner
+  verbatim, 2026-10-13: "You are always permitted read-only access to Oak
+  github"), and a read-only `git fetch` of the upstream remote (owner
+  verbatim, 2026-09-08: "you have standing permission to fetch the upstream
+  remote for the purposes of read-only comparison").
 - **Writes to the upstream's surfaces are forbidden until the owner lifts
   the ban for that upstream by word**: no pull request, comment, review,
   issue, label, tracker ticket or chat message on the upstream's repository,
@@ -95,7 +93,7 @@ without permission and NEVER write to the Oak repo, to Linear, or any
 other Oak surface"; the same day `gh pr list` with no `--repo`, on a
 checkout with those three remotes, resolved to the remote named
 `upstream` and read the upstream repository's pull-request list — the
-read the ruling forbids. Cure applied: the explicit target on every
+read the ruling then forbade. Cure applied: the explicit target on every
 call, as above. A later instance one level down, on the same fork
 (2026-08-23): a pull request opened against the fork's then-default
 branch, which mirrored the upstream, and merged there; the retarget cost
