@@ -49,7 +49,7 @@ function readLimit(value: string | undefined): Result<number | undefined, Error>
     return ok(undefined);
   }
   const limit = Number(value);
-  if (!/^\d+$/.test(value) || !Number.isSafeInteger(limit) || limit < 1) {
+  if (!Number.isSafeInteger(limit) || limit < 1) {
     return err(new Error(`--limit must be a whole number of 1 or more, not "${value}".`));
   }
   return ok(limit);
