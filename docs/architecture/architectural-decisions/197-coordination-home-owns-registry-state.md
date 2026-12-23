@@ -12,8 +12,8 @@ polarity is unchanged here);
 staging; the per-commit bundle-boundary discipline that this ADR extends to the branch level
 (a feature branch, like a staged bundle, carries exactly its authored content);
 the [commit-skill canonical](../../../.agent/skills/change-custody/commit/SKILL-CANONICAL.md) — its four
-operational moves write the shared registries on every commit, and its "collaboration-state
-commit residue exception" is the single-checkout precursor of this decision;
+operational moves write the shared registries on every commit, and the "collaboration-state
+commit residue exception" it formerly carried is the single-checkout precursor of this decision;
 [PDR-064](../../../.agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
 — coordinator handoff two-moments shape; the Director role that owns the coordination home
 transfers by PDR-064, so the home outlives any individual holder;
@@ -49,8 +49,8 @@ changes are.
 This was a worked failure, not a hypothesis. On the morning of 2026-06-10, PR #146 went
 CONFLICTING on `active-claims.json` / `closed-claims.archive.json` within minutes of opening,
 while concurrent sessions kept committing; the cure was resetting the registry files to main's
-content so the PR carried a pure policy diff. The commit-skill canonical's residue exception
-(folding lifecycle closure into the same collaboration-state commit) addresses the within-commit
+content so the PR carried a pure policy diff. The residue exception that the commit-skill canonical
+formerly carried (folding lifecycle closure into the same collaboration-state commit) addressed the within-commit
 audit-trail seam but not this cross-PR class: every ceremony in a shared checkout still writes
 the same shared files.
 

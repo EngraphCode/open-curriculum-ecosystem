@@ -1242,9 +1242,9 @@ inside a rule name).
   follows the same rule. The guard fix and the merge-tool change are two pull requests.
   `--expect none` and `--unavailable` are removed with `--expect <login>`. All four are in the
   plan node.
-- **Three seats, three repositories, 2026-11-20.** Ingot binds Patina (194219) works in Castr
-  and Blazar binds Gloom (259a47) in the knowledge library; both sessions have OCE's primary
-  checkout as their working directory and read there without writing. The owner's word: the
+- **Seats beside this one, 2026-11-20.** Ingot binds Patina (194219), who works in Castr, and
+  Blazar binds Gloom (259a47) have OCE's primary checkout as their working directory and read
+  there without writing. The owner's word: the
   seats may coordinate by direct message or on OCE's comms stream. This seat's team-start
   event is 5d8788df.
 - **Landed later still on 2026-11-20.** oaknational#1040 (the plan's two extra owner answers
@@ -1940,7 +1940,7 @@ it; the hand-on entry of the earlier seat is the order of work they answer.
   minutes; CI took eight to fourteen, once twenty-five with one job slow to start. One pull
   request from push to merge was fifteen to thirty minutes. `merge-bot merge` exits at once when GitHub has not yet
   computed mergeability for a new tip, and waits as usual on a second run a minute later.
-  Run through `pnpm`, a typed refusal (exit 3) is reported by the wrapper as exit 1; the
+  Run through `pnpm`, a typed refusal (exit 3) is reported as exit 3 since 2026-12-23, 1 before; the
   refusal's own line is the reading. The session's background-task monitor ends at thirty
   minutes, so the comms watcher was re-armed six times in an afternoon.
 - **How the afternoon was sized, since the estimates held.** The owner asked whether the
@@ -2840,7 +2840,7 @@ security label for the Linear team and did not take it up.
 
 **Facts a successor would otherwise work out again.**
 
-- The merge tool exits 1 with the verdict THREADS-OPEN when a review thread is unresolved.
+- The merge tool exits 3 (1 before 2026-12-23) with the verdict THREADS-OPEN when a review thread is unresolved.
   Its last lines are the package manager's failure text; the verdict is higher in the log.
 - Linear turns a bare `#1094` in a description into a link to a pull request of another
   repository in the workspace. Write the full address.

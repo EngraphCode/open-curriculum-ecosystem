@@ -37,8 +37,8 @@ agents that are *using* it concurrently.
   agents, identity drift will happen unless your session has bound to the
   built artefact at session start; if you observe mid-session identity
   drift (a name change between calls under the same `session_id_prefix`),
-  apply the [`(name, prefix) pair`](register-identity-on-thread-join.md#identity-routing-uses-name-prefix-as-a-pair)
-  routing discipline and surface the drift in comms.
+  route by [`(agent_name, id)`](register-identity-on-thread-join.md#identity-routing-uses-name-id-name-prefix-is-the-register-coordinate)
+  and surface the drift in comms.
 
 ## When The Built Tool Falls Short
 

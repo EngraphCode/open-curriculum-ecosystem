@@ -40,8 +40,8 @@ adopt+ACK on the runway-clear broadcast). Three cooperating parts:
    handoff record (current edit state / in-flight reasoning / decisions made
    / decisions deferred) with provenance marks ([V] verified / [R] recompute).
    A deliberate `git merge --abort` to hand a clean tree, with the resolution
-   conserved verbatim under `handoffs/assets/`, beats a fragile mid-merge
-   index.
+   committed first and pushed before the close, beats a fragile mid-merge index
+   ([`complex-merge`](../../skills/change-custody/complex-merge/SKILL-CANONICAL.md) §Handoff-Safe Abort).
 3. **The adoption** (the handshake): `claims adopt` (rewrites the claim's
    `agent_id` in place — never a duplicate row) + the ACK broadcast, as ONE
    coordination-visible move. Adoption flips the seat to active; the

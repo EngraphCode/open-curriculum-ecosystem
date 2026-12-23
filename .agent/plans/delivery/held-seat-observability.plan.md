@@ -77,8 +77,8 @@ own prompt, so the fact is written by the one process that runs before it:
 the guard.
 
 1. **A call marker, written before the permission decision.** The repo's
-   PreToolUse guard already returns a permission decision to the harness
-   (`permissionDecision` in the renderer), which is the in-repo evidence
+   PreToolUse guard already returns its refusals to the harness
+   (`permissionDecision: "deny"` in the renderer), which is the in-repo evidence
    that it runs ahead of the permission gate; the harness's hooks reference
    (read 2026-09-09) does not state the ordering, so the ordering is
    proven live before it is claimed (criterion 3). A fourth activation,

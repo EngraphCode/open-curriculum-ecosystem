@@ -192,7 +192,8 @@ Read the file for the point you are at, in full, before acting at that point.
      here"). Closing without naming the fixed point is an unfinished checkpoint;
      looping past it is the meta-rabbit-hole.
 8. **Report.** The final owner-facing message: landed outcome against the
-   session's landing target (PDR-026), safety evidence, what is conserved
+   session's landing target (PDR-026), safety evidence, where each metaloss pass
+   looked, what is conserved
    where, what is deliberately context-only with reasons, and the claims/
    monitors/comms disposition, the background-agent list read first-hand
    (a usage-limit pause ends in-flight subagents with no signal, and a
@@ -211,7 +212,6 @@ aloud at that moment.
 
 A successor holding only the durable surfaces could continue every thread,
 honour every promise, and distrust every flagged inference — without the
-dead context. A checkpoint whose metaloss pass finds nothing on its FIRST
-iteration was not entered genuinely (the founding instances each surfaced
-real items: a volatile index, an uncommitted cure, a promise without an
-owner); a checkpoint that cannot name its fixed point has not finished.
+dead context. A metaloss pass that finds nothing is valid, but one that cannot
+say where it looked was not made. A checkpoint that cannot name its fixed point
+has not finished.

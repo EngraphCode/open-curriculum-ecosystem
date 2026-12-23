@@ -1,6 +1,6 @@
 ---
 classification: core
-description: No moving targets in permanent docs. Commit SHAs, deployment IDs, version numbers, and other drifting values belong in ephemeral state, not in ADRs/PDRs/principles/rules.
+description: No moving targets in permanent docs. Commit SHAs, deployment IDs, version numbers, and other drifting values belong in ephemeral state, not in PDRs, principles, rules or patterns. An ADR may hold evidence such as a commit SHA.
 ---
 
 # No Moving Targets in Permanent Docs
@@ -12,8 +12,8 @@ target — neither an embedded moving value (a SHA, a count) nor a citation poin
 ephemeral surface. This rule is that axis's write-time hook. The
 write-time hook enforcement at
 `.agent/hooks/policy.json` `preToolUseContent.scoped_blocks` is the
-machine layer; this rule names the discipline. The hook now distinguishes
-prose-narrative context from data-shaped lines (cure landed 2026-05-10):
+machine layer; this rule names the discipline. The hook distinguishes
+prose-narrative context from data-shaped lines:
 backticked SHAs in prose fire the rule; backticked SHAs inside YAML/JSON-
 shaped data lines do not.
 
@@ -24,11 +24,8 @@ version numbers, count-of-something figures, and other moving
 targets belong in ephemeral state (plans, threads, comms, field notes,
 release notes) — not in the portable permanent record.
 
-ADRs, which are repo-bound by definition (see
-[PDR-079](../practice-core/decision-records/PDR-079-pdr-vs-adr-portability-distinction.md)),
-are explicitly out of scope for this rule. ADRs may carry SHAs,
-event UUIDs, repo paths, package names, and branch conventions as
-appropriate evidence. See §Scope below.
+ADRs are repo-bound and may carry such evidence (§Scope); like every
+permanent doc, they cite no plan (§Citation Directionality).
 
 ## The Rule
 
@@ -90,10 +87,11 @@ Per [PDR-079](../practice-core/decision-records/PDR-079-pdr-vs-adr-portability-d
 - `.agent/practice-core/decision-records/PDR-*.md` — Practice Decision
   Records carry portable doctrine; SHAs, repo paths, plan filenames,
   branch prefixes, and event UUIDs are all forbidden in PDR bodies.
-- `.agent/rules/*.md` — rule files codify portable discipline;
-  same content constraints apply.
-- `.agent/memory/active/patterns/*.md` — pattern files distill
-  portable observations; same content constraints apply.
+- `.agent/rules/*.md` — no SHAs, event UUIDs or plan filenames. A rule
+  may name a repository path with a stable address, never a plan, thread
+  record or other ephemeral item (PDR-105).
+- `.agent/memory/active/patterns/*.md` — no SHAs, repo paths,
+  plan filenames, branch prefixes or event UUIDs.
 - `.agent/directives/principles.md` — first-principles directives.
 - `.agent/directives/testing-strategy.md` — testing-strategy
   directive.
@@ -142,8 +140,6 @@ detection:
 
 The prose-vs-data distinction is implemented at
 `agent-tools/src/hook-policy/matchers.ts` `lineIsPredominantlyCodeShaped`.
-This closes the *"hook is more permissive than the rule"* gap that
-existed before 2026-05-10.
 
 ## Hex-Class Caveat
 
@@ -157,7 +153,7 @@ decimals do not.
 
 Three reasons:
 
-1. **Permanent docs do not get re-edited often.** A SHA in an ADR
+1. **Permanent docs do not get re-edited often.** A SHA in a PDR
    ages silently. Months later, the SHA points at a commit whose
    context has shifted, and the reader has no signal that the
    reference is stale.

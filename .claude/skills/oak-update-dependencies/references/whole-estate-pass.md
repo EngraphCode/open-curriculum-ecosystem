@@ -29,7 +29,10 @@ behaviour regression is the constraint. The method was proven on the
 - **State where the pass ends before the first cycle, and agree it with the
   owner.** Once the triage is done, say which tiers and sign-off classes this
   pass takes and what state ends it: for example, every in-range update
-  taken, the audit at zero, and each major raised on the pass's ticket. Work
+  taken, the audit at zero, and each major raised on the pass's ticket. (On
+  the Engraph fork, read "ticket" on this page as the record that
+  [`ticket-management`](../../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+  names.) Work
   found on the way that is not a dependency update, or that lies past that
   end, goes to a ticket or to a question for the owner. It is not started
   inside the pass.
@@ -247,8 +250,8 @@ it.
 - Route findings surfaced but out of scope (a blind gate, a stale include,
   an architecture question) to the field notes and the plan — never widen the
   lane.
-- Run the full aggregate gate (`pnpm check`), push, and
-  land via PR. Work is not safe until pushed and on a PR.
+- Push, and land via PR. The pre-push hook runs the full aggregate gate
+  (`pnpm check`), so do not run it by hand first. Work is not safe until pushed and on a PR.
 
 ## Failure handling
 

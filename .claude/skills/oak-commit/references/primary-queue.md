@@ -30,6 +30,11 @@ the same pathspec into `git diff --cached`. The structural consequence:
   not contain — a genuine intent integrity violation. Under the scoped
   read, the error cannot fire because of peer-staged drift outside the
   intent's scope; that case is no longer surfaced.
+- **The commit takes the files whole.** The checks read the index, and the inner
+  commit, being by path, takes the working tree. A file that also holds a peer's
+  edits, unless it is a shared record, does not go through the queue:
+  wait until they have committed, or make your change in a worktree of your own
+  ([`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md)).
 - **Empty `intent.files` short-circuits.** `runCommitWorkflow` refuses
   empty intents before any dep call, returning `{ok: false, stage:
   'git-commit'}` with a reason naming the empty list. The dep boundary is
@@ -44,7 +49,7 @@ support.
 
 | # | Invariant | Protected by |
 |---|---|---|
-| 1 | Authorial-bundle integrity | `enqueue` declares the intent; `record-staged` fingerprints the staged payload; `commit` re-verifies files / fingerprint / subject before AND after the advisory orchestrator runs |
+| 1 | Authorial-bundle integrity | `enqueue` declares the intent; `record-staged` fingerprints the staged payload; `commit` re-verifies files / fingerprint / subject before AND after the advisory orchestrator runs. All of these compare staged changes only: an edit that is on disk and not staged passes them, and the commit takes it |
 | 2 | git:index/head coordination | The `git:index/head` active claim — read by peers, opened by you, closed by you |
 | 3 | Commitlint conformance pre-`git commit` | Advisory orchestrator pre-screen (`check-commit-skill-advisories`) + the blocking `.husky/commit-msg` hook |
 | 4 | Audit traceability | `claim_id` ↔ `intent_id` ↔ commit SHA ↔ `closure.summary` |
@@ -81,9 +86,9 @@ direct CLI commands for inspection and recovery.
    the owner before opening the window. Active
    claims on `.agent/` paths are visibility signals, not commit
    blockers — `.agent` is shared Practice and coordination state, and
-   it may be swept into commits when the bundle needs current
-   handoff, plan, claim, queue, thread, or generated communication
-   state to become durable.
+   its tracked files, such as plans and thread records, may join a commit
+   that needs them to become durable. Claims, queue, comms and handoff
+   files are untracked by design (ADR-199) and never do.
 
 2. **Stage the bundle.** Enqueue the intended file list, run the
    pre-stage guard, `git add` the exact pathspecs, and record the
@@ -157,13 +162,6 @@ direct CLI commands for inspection and recovery.
    is the deterministic UUID v5 derived from the session seed. Resolve it
    once via `identity preflight` and reuse it across the queue ceremony.
 
-   If `.agent/state/collaboration/active-claims.json` is in the staged
-   bundle, do not re-stage it after `record-staged`. The command
-   writes the fingerprint into the working tree so `verify-staged` can
-   compare that fingerprint with the already-staged payload —
-   re-staging the registry changes the payload being verified and
-   creates a fingerprint-recursion loop.
-
 3. **Land the commit** via the workflow primitive. Write the drafted
    message to an **intent-scoped scratch file** — never the shared
    `.git/COMMIT_EDITMSG`, which is single-writer state: under
@@ -193,8 +191,8 @@ direct CLI commands for inspection and recovery.
    `git var GIT_AUTHOR_IDENT` does not name the person, set the variables first.
 
    The two verify-staged checks book-end the advisory orchestrator so
-   tree-widening during the advisory pass is caught before history is
-   written. Any failure between intent-load and successful `git
+   a change staged during the advisory pass is caught before history is
+   written; an edit that is only on disk is not. Any failure between intent-load and successful `git
    commit` transitions the intent to `abandoned` with stage-named
    notes; on success the workflow prints the new SHA.
 
@@ -214,7 +212,7 @@ direct CLI commands for inspection and recovery.
    advisory verdict — install dependencies in the worktree when the
    advisory signal is wanted.
 
-   The verify-staged checks protect the authorial bundle — they do
+   The verify-staged checks compare staged changes only — they do
    not replace the repository's whole-tree quality gates, which run at
    push. Full-tree
    gating is intentional and correct (owner-settled 2026-05-22): the
@@ -246,38 +244,6 @@ direct CLI commands for inspection and recovery.
      --summary "commit <SHA>: <subject>" \
      --platform <platform> --model <model>
    ```
-
-### Collaboration-state commit residue exception
-
-The normal order above writes a clean audit trail for ordinary source commits,
-but it is a poor fit when the intended bundle itself includes
-`.agent/state/collaboration/active-claims.json`,
-`.agent/state/collaboration/closed-claims.archive.json`, or the rendered
-shared comms log. In that case, completing the queue and closing the
-`git:index/head` claim after `git commit` necessarily creates a follow-up
-working-tree diff: the commit made the old lifecycle state durable, then the
-post-commit cleanup changed the lifecycle state again.
-
-For commits whose purpose is to persist collaboration state, prefer a
-**self-contained lifecycle commit**:
-
-1. Open the short-lived `git:index/head` claim and enqueue the bundle as usual.
-2. Run the message, staging, and validation checks while the claim is live.
-3. Once the bundle is ready and no further staging-owner decision remains,
-   close the commit-window claim and mark the queue entry complete or
-   abandoned with a summary such as `closed in same collaboration-state commit`.
-4. Re-stage only the intended pathspecs, including the updated
-   `active-claims.json`, `closed-claims.archive.json`, comms event(s), and
-   `shared-comms-log.md`.
-5. Re-check the changed-endpoint set from
-   `git diff --staged --no-renames --name-only` against the intended bundle.
-6. Commit immediately with explicit pathspec discipline.
-
-This exception is only for commits that intentionally persist collaboration
-state. It trades the last few seconds of a live `git:index/head` claim for a
-single durable commit that includes its own lifecycle closure. Do not use it
-to dodge coordination on ordinary source commits, and do not use it while a
-fresh peer commit-window claim or staged foreign bundle exists.
 
 If the queue attempt is abandoned, move the entry to `abandoned` rather than
 leaving a fresh active phase:

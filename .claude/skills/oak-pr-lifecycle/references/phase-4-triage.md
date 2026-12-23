@@ -105,7 +105,11 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      spec), which tells the Director (the reading above), reply with the
      ticket reference, and RESOLVE the thread. The closure is deliberate
      doctrine — a ticketed finding left unresolved re-creates the divergent
-     loop this rule ends.
+     loop this rule ends. On the Engraph fork it is never a ticket: write
+     the finding as a dated row where
+     [`ticket-management`](../../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+     says, and name that row in the reply. Read "ticket" so wherever this
+     skill sends a finding to one.
 - **Convergence is the test of the loop**, not only the correctness of each
   round: rounds should shrink; a cure not required by the ticket's story is
   a ticket, not a commit; unrequested hardening built mid-review has a

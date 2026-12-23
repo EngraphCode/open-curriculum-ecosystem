@@ -3,30 +3,32 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
 import { readLocalReviews } from '../pr-watch/local-reviews.js';
-import type { GitExecutor } from './git-executor.js';
 import type { PushMint } from './push-mint.js';
-import { requestLines, writes, type GithubScript } from './test-helpers/github-fetch-double.js';
+import { writes, type GithubScript } from './test-helpers/github-fetch-double.js';
 import {
   API,
   MINT_UNREACHED,
   mintRecording,
   runPullRequest,
+  type PullRequestRun,
 } from './test-helpers/pull-request-cli-double.js';
 
 /**
  * `merge-bot pull-request local-review` at the front door, over injected
- * seams: GitHub a script, the mint a fake, the report a file in a map, git's
- * answer for HEAD a constant. What is proven: the comment posted is the
- * fixed head stating HEAD's full commit, then the report whole, and it reads
- * back as a local review of that commit; every refusal the report alone
- * decides is made before the mint; a machine-local-path policy the reader
- * cannot read fails the verb before the mint (the reader is injected, so
- * the policy loader's own catch is not proven here); and a pull request
- * that is not open, or whose head is not HEAD, refuses with nothing
- * posted.
+ * seams: GitHub a script, the mint a fake, the report a file in a map. What
+ * is proven: the comment posted is the fixed head stating the commit the
+ * poster names as read, then the report whole, and it reads back as a local
+ * review of that commit; a review of an earlier commit is posted as that; a
+ * commit the pull request does not hold, or cannot be shown to hold, posts
+ * nothing; every refusal the report or the flags alone decide is made before
+ * the mint; a machine-local-path policy the reader cannot read fails the verb
+ * before the mint (the reader is injected, so the policy loader's own catch
+ * is not proven here); and a pull request that is not open refuses with
+ * nothing posted.
  */
 
 const HEAD = 'c'.repeat(40);
+const EARLIER = 'b'.repeat(40);
 const REPORT_FILE = '/srv/repo/.agent/state/review.md';
 const REPORT = ['## Code Review Summary', '', 'No findings.', '', '**Verdict**: APPROVED'].join(
   '\n',
@@ -34,24 +36,34 @@ const REPORT = ['## Code Review Summary', '', 'No findings.', '', '**Verdict**: 
 /** The comment the verb posts, as GitHub receives it. */
 const postedSchema = z.object({ body: z.string() });
 
-const ARGS = ['local-review', '--pr', '42', '--reviewer', 'code-expert', '--file', REPORT_FILE];
+/** As many commits as GitHub lists of a long pull request, none of them one a case asks about. */
+const CUT_SHORT = Array.from({ length: 250 }, (_, index) => String(index).padStart(40, '0'));
 
-/** git answering `rev-parse` with the commit given. */
-function gitAt(commit: string, status = 0): GitExecutor {
-  return () => ({
-    status,
-    signal: null,
-    stdout: `${commit}\n`,
-    stderr: status === 0 ? '' : 'fatal',
-  });
+/** Pull request 42 as GitHub holds it: `count` commits, of which it lists `listed`. */
+interface Pull {
+  readonly state: string;
+  readonly count: number;
+  readonly listed: readonly string[];
 }
 
-/** GitHub with pull request 42 in the state given, accepting a comment. */
-function github(pull: { readonly state: string; readonly sha: string }): GithubScript {
+const OPEN: Pull = { state: 'open', count: 2, listed: [EARLIER, HEAD] };
+
+/** GitHub with pull request 42 as given, its head HEAD, accepting a comment. */
+function github(pull: Pull): GithubScript {
   return (request) => {
-    const line = `${request.method} ${request.url}`;
+    const url = new URL(request.url);
+    const line = `${request.method} ${url.origin}${url.pathname}`;
     if (line === `GET ${API}/pulls/42`) {
-      return { status: 200, body: { state: pull.state, head: { sha: pull.sha } } };
+      return {
+        status: 200,
+        body: { state: pull.state, head: { sha: HEAD }, commits: pull.count },
+      };
+    }
+    if (line === `GET ${API}/pulls/42/commits`) {
+      const size = Number(url.searchParams.get('per_page'));
+      const end = Number(url.searchParams.get('page')) * size;
+      const listed = pull.listed.slice(end - size, end);
+      return { status: 200, body: listed.map((sha) => ({ sha })) };
     }
     return line === `POST ${API}/issues/42/comments`
       ? { status: 201, body: { id: 9002, html_url: `${API}/pull/42#issuecomment-9002` } }
@@ -59,22 +71,45 @@ function github(pull: { readonly state: string; readonly sha: string }): GithubS
   };
 }
 
-function run(options: {
-  readonly report?: string;
-  readonly pull?: { readonly state: string; readonly sha: string };
-  readonly git?: GitExecutor;
-  readonly mint?: PushMint;
-}) {
-  return runPullRequest([...ARGS, '--json'], {
+function run(
+  options: {
+    readonly report?: string;
+    readonly pull?: Pull;
+    readonly commit?: string;
+    readonly mint?: PushMint;
+  } = {},
+) {
+  const flags = ['--pr', '42', '--reviewer', 'code-expert', '--file', REPORT_FILE, '--json'];
+  return runPullRequest(['local-review', ...flags, '--commit', options.commit ?? HEAD], {
     files: { [REPORT_FILE]: options.report ?? REPORT },
-    script: github(options.pull ?? { state: 'open', sha: HEAD }),
-    overrides: { gitExecutor: options.git ?? gitAt(HEAD) },
+    script: github(options.pull ?? OPEN),
     ...(options.mint === undefined ? {} : { mint: options.mint }),
   });
 }
 
+/** The local reviews the merge tool reads in what a run posted, on a pull request of EARLIER then HEAD. */
+function readBack(posted: PullRequestRun) {
+  const { body } = postedSchema.parse(writes(posted.requests)[0]?.body);
+  return readLocalReviews({
+    comments: [
+      {
+        id: 'IC',
+        author: 'jimbot-oakington-iii[bot]',
+        authorIsBot: true,
+        body,
+        createdAt: '',
+        lastEdit: null,
+        minimized: false,
+      },
+    ],
+    commits: [EARLIER, HEAD],
+    headRefOid: HEAD,
+    account: 'jimbot-oakington-iii',
+  });
+}
+
 describe('merge-bot pull-request local-review', () => {
-  it('posts the report under the fixed head, stating HEAD, at the conversation scope', async () => {
+  it('posts the report under the fixed head, stating the commit read, at the conversation scope', async () => {
     const recording = mintRecording();
     const result = await run({ mint: recording.mint });
 
@@ -83,12 +118,12 @@ describe('merge-bot pull-request local-review', () => {
       kind: 'local-review-posted',
       pr: 42,
       commit: HEAD,
+      head: HEAD,
       commentId: 9002,
       url: `${API}/pull/42#issuecomment-9002`,
     });
     expect(recording.scopes).toStrictEqual(['pull-request-conversation']);
-    const posted = writes(result.requests)[0]?.body;
-    expect(posted).toStrictEqual({
+    expect(writes(result.requests)[0]?.body).toStrictEqual({
       body: [
         '**Local review (agent comment)**',
         '',
@@ -100,30 +135,54 @@ describe('merge-bot pull-request local-review', () => {
     });
   });
 
-  it('posts a comment the merge tool reads as a local review of HEAD', async () => {
-    const result = await run({});
-    const { body } = postedSchema.parse(writes(result.requests)[0]?.body);
+  it.each([
+    ['the head', HEAD, OPEN],
+    ['an earlier commit', EARLIER, OPEN],
+    [
+      'the head, where the listing is cut short before it',
+      HEAD,
+      { state: 'open', count: 300, listed: CUT_SHORT },
+    ],
+    [
+      'an earlier commit on a later page of a listing cut short',
+      EARLIER,
+      { state: 'open', count: 300, listed: CUT_SHORT.with(150, EARLIER) },
+    ],
+  ])(
+    'posts a review of %s, which reads back as one of that commit',
+    async (_case, commit, pull) => {
+      const result = await run({ commit, pull });
 
-    const read = readLocalReviews({
-      comments: [
-        {
-          id: 'IC',
-          author: 'jimbot-oakington-iii[bot]',
-          authorIsBot: true,
-          body,
-          createdAt: '',
-          lastEdit: null,
-          minimized: false,
-        },
-      ],
-      commits: [HEAD],
-      headRefOid: HEAD,
-      account: 'jimbot-oakington-iii',
+      expect(result.exit).toBe(0);
+      expect(JSON.parse(result.out)).toMatchObject({ commit, head: HEAD });
+      expect(
+        readBack(result).reviews.map((review) => [
+          review.reviewer,
+          review.verdict,
+          review.commitOid,
+        ]),
+      ).toStrictEqual([['code-expert', 'APPROVED', commit]]);
+    },
+  );
+
+  it('refuses a commit the pull request does not hold, naming the head and posting nothing', async () => {
+    const result = await run({ commit: 'e'.repeat(40) });
+
+    expect(result.exit).toBe(3);
+    expect(result.err).toContain('not a commit of pull request #42');
+    expect(result.err).toContain(HEAD);
+    expect(writes(result.requests)).toStrictEqual([]);
+  });
+
+  it('fails with exit 1, posting nothing, when the listing is cut short and the commit is not in it', async () => {
+    const result = await run({
+      commit: 'e'.repeat(40),
+      pull: { state: 'open', count: 300, listed: CUT_SHORT },
     });
 
-    expect(
-      read.reviews.map((review) => [review.reviewer, review.verdict, review.commitOid]),
-    ).toStrictEqual([['code-expert', 'APPROVED', HEAD]]);
+    expect(result.exit).toBe(1);
+    expect(result.err).toContain('250 of its 300 commits');
+    expect(writes(result.requests)).toStrictEqual([]);
   });
 
   it.each([
@@ -158,51 +217,76 @@ describe('merge-bot pull-request local-review', () => {
     expect(result.err).not.toContain('/test-home');
   });
 
-  it.each([
-    [
-      'its head is another commit',
-      { state: 'open', sha: 'e'.repeat(40) },
-      'the head of pull request #42 is eeee',
-    ],
-    ['it is not open', { state: 'closed', sha: HEAD }, 'pull request #42 is not open'],
-  ])('refuses a pull request when %s, posting nothing', async (_case, pull, reason) => {
-    const result = await run({ pull });
+  it('refuses a pull request that is not open, posting nothing', async () => {
+    const result = await run({ pull: { ...OPEN, state: 'closed' } });
 
     expect(result.exit).toBe(3);
-    expect(result.err).toContain(reason);
-    expect(requestLines(result.requests)).toStrictEqual([`GET ${API}/pulls/42`]);
-  });
-
-  it('fails with exit 1, minting nothing, when HEAD cannot be read', async () => {
-    const result = await run({ git: gitAt('', 128), mint: MINT_UNREACHED });
-
-    expect(result.exit).toBe(1);
-    expect(result.err).toContain('cannot read the commit HEAD names');
-    expect(result.requests).toStrictEqual([]);
+    expect(result.err).toContain('pull request #42 is not open');
+    expect(writes(result.requests)).toStrictEqual([]);
   });
 
   it('fails with exit 1, minting nothing, when the machine-local-path policy cannot be read', async () => {
-    const result = await runPullRequest([...ARGS, '--json'], {
-      files: { [REPORT_FILE]: REPORT },
-      script: github({ state: 'open', sha: HEAD }),
-      mint: MINT_UNREACHED,
-      overrides: {
-        gitExecutor: gitAt(HEAD),
-        machineLocalPatternsImpl: () =>
-          Promise.resolve(err(new Error('cannot read the machine-local-path policy: ENOENT'))),
+    const result = await runPullRequest(
+      [
+        'local-review',
+        '--pr',
+        '42',
+        '--reviewer',
+        'code-expert',
+        '--commit',
+        HEAD,
+        '--file',
+        REPORT_FILE,
+      ],
+      {
+        files: { [REPORT_FILE]: REPORT },
+        script: github(OPEN),
+        mint: MINT_UNREACHED,
+        overrides: {
+          machineLocalPatternsImpl: () =>
+            Promise.resolve(err(new Error('cannot read the machine-local-path policy: ENOENT'))),
+        },
       },
-    });
+    );
 
     expect(result.exit).toBe(1);
     expect(result.err).toContain('cannot read the machine-local-path policy: ENOENT');
     expect(result.requests).toStrictEqual([]);
   });
 
+  it.each([
+    ['no commit', [], '--commit is required'],
+    ['a short commit id', ['--commit', HEAD.slice(0, 12)], '--commit needs a full commit id'],
+    [
+      'a commit id in upper case',
+      ['--commit', HEAD.toUpperCase()],
+      '--commit needs a full commit id',
+    ],
+  ])('refuses %s as a usage error, minting nothing', async (_case, commit, reason) => {
+    const result = await runPullRequest(
+      ['local-review', '--pr', '42', '--reviewer', 'code-expert', '--file', REPORT_FILE, ...commit],
+      { files: { [REPORT_FILE]: REPORT }, mint: MINT_UNREACHED },
+    );
+
+    expect(result.exit).toBe(2);
+    expect(result.err).toContain(reason);
+  });
+
   it.each([['@someone'], ['Code-Expert'], ['code expert']])(
     'refuses the reviewer name %j as a usage error',
     async (reviewer) => {
       const result = await runPullRequest(
-        ['local-review', '--pr', '42', '--reviewer', reviewer, '--file', REPORT_FILE],
+        [
+          'local-review',
+          '--pr',
+          '42',
+          '--reviewer',
+          reviewer,
+          '--commit',
+          HEAD,
+          '--file',
+          REPORT_FILE,
+        ],
         { mint: MINT_UNREACHED },
       );
 

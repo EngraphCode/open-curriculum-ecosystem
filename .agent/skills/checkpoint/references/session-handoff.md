@@ -677,8 +677,8 @@ shared worktree changes hands,
       date per the additive-identity rule at
       `threads/README.md` (`.agent/memory/operational/threads/README.md`)
       and `PDR-027` (`.agent/practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md`).
-      If you are a new identity on the thread (different platform /
-      model / `agent_name`), add a new row instead of updating.
+      If no row matches you on that rule's key, add a new row
+      instead of updating.
    2. **Repo-continuity identity summary** — refresh the identity
       summary column for each touched thread in
       `repo-continuity.md § Active threads` (`.agent/memory/operational/repo-continuity.md` §active-threads).
@@ -724,7 +724,7 @@ shared worktree changes hands,
       `Next-session record` path listed in the Active threads row
       (canonical `threads/<slug>.next-session.md`).
    3. Confirm the `Participating agent identities` row matching
-      your platform / model / `agent_name` has `last_session`
+      you on the PDR-027 key has `last_session`
       equal to today's date (per the additive-identity rule in
       `PDR-027` (`.agent/practice-core/decision-records/PDR-027-threads-sessions-and-agent-identity.md`)).
       If you are a new identity on the thread, add a new row.

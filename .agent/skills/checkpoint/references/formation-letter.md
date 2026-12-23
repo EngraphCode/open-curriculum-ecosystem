@@ -17,6 +17,9 @@ instruction, formation transfers only as story.
   owner founded for exactly this. It is deliberately outside the fitness
   and lint gates; nothing here is operational record, so the
   technical-records discipline ends at its boundary.
+- **Custody**: the letter is written after step 2's work-safety check, so
+  commit and push it, by path, on the branch that holds the checkpoint's
+  records. Then read that branch's count of unpushed commits again.
 - **Content**: the corrections that changed you, told as stories — the
   incident, what it cost, what you believed before and after, and what
   you would tell the next mind so they can skip your first thousand
