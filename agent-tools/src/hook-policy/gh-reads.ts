@@ -3,6 +3,8 @@
  * the help of gh 2.108.0, and the review submission, which the bot-identity
  * rule's action map gives to the operator's own credential. `gh api` is read by
  * its request (`gh-api-request.ts`). Whatever is not listed is taken to write.
+ * `event listen` is left out: it creates a subscription that lasts 24 hours on
+ * the caller's account, which may hold only a limited number of them.
  *
  * @packageDocumentation
  */

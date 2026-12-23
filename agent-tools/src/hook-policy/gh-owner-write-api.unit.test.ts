@@ -75,7 +75,7 @@ describe('gh-owner-write — a GraphQL request that writes, or cannot be read, i
     'gh api graphql -F query=@query.graphql',
     'gh api graphql -f query="$q"',
     'gh api graphql -f query="$(cat q.graphql)"',
-    'gh api graphql -f query="query{a} $(cat q.graphql)"',
+    'gh api graphql -f query="query{a $(cat q.graphql)}"',
     'gh api graphql --input body.json',
     'gh api graphql',
     'gh api /graphql -f query="mutation{x}"',
