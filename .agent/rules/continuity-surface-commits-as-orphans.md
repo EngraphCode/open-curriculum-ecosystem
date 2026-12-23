@@ -4,24 +4,22 @@ description: "Continuity-surface edits — field-notes.md, repo-continuity.md, t
 trigger: ceremony:commit
 ---
 
-# Continuity-Surface Commits Are Session-End Orphans
+# Continuity-Surface Commits Are Orphans
 
 Operationalises
 [PDR-011 (Continuity Surfaces and the Surprise Pipeline)](../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md).
 
 ## Rule
 
-**Continuity-surface edits land as their own session-end commit, never bundled with the cycle commit that produced them.**
+**Continuity-surface edits land as their own commit, at any time, never bundled with the cycle commit that produced them.**
 
 Continuity-surface edits include: `field-notes.md`, `repo-continuity.md`, thread next-session records under `threads/`, `pending-graduations.md`, experience files under `.agent/experience/`, comms-event drift, `comms-seen/*.json` watcher state, `active-claims.json` after closures, `closed-claims.archive.json`, and the regenerated `shared-comms-log.md`.
 
-At session-end, the closing agent commits continuity-surface drift with a `chore(continuity)` subject, OR explicitly hands off the drift to a follow-on agent in a directed comms-event naming the unstaged files.
+At session-end, the closing agent commits the continuity-surface drift that is left with a `chore(continuity)` subject, OR explicitly hands off the drift to a follow-on agent in a directed comms-event naming the unstaged files.
 
 ## Why orphan, not bundled
 
-Continuity edits are structurally produced AFTER the cycle's product code. They cannot ride with the cycle commit because they do not exist when the cycle commits.
-
-Bundling continuity drift into a cycle commit also conflates two different ratifications:
+Bundling continuity drift into a cycle commit conflates two different ratifications:
 
 - Cycle commit ratifies a **tested change**: gates pass, reviewer cadence absorbed, atomic-landing invariant met.
 - Continuity commit ratifies an **observation about the session**: field notes are surprises, thread records are state snapshots, experience files are subjective texture.
@@ -42,10 +40,10 @@ Body should name:
 
 ## Topology-independence
 
-Applies across all team topologies:
+Any agent may commit the drift at any time. What is left at session end goes by topology:
 
 - **Solo**: the agent who closes the session commits.
-- **Hub-and-spoke (coordinator + helpers)**: the coordinator at session-end commits.
+- **Hub-and-spoke (coordinator + helpers)**: the coordinator commits.
 - **Peer-primary**: each agent at their own session-close commits, OR explicitly hands off.
 - **Rotating-cast / mid-cycle retirement**: the retiring agent's continuity drift is handed off per PDR-063's mid-cycle retirement protocol.
 
@@ -55,7 +53,7 @@ A closing agent hands off rather than commits when:
 
 - Another agent has the commit window (e.g., owner directed the commit to a peer per the Mistbound → Stormbound t12 handoff case).
 - The closing agent's session has been instructed to skip git operations (compaction-pause boundary, owner direction).
-- A subsequent cycle is imminent and the receiving agent will commit continuity-drift bundled with their own session-end commit.
+- A subsequent cycle is imminent and the receiving agent will commit the drift with their own, in one continuity commit.
 
 The handoff message must name the unstaged files explicitly (per `handoff-messages-self-contained.md`).
 
