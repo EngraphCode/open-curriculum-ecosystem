@@ -8,6 +8,7 @@
 
 import type { Result } from '@oaknational/result';
 import { ok, err } from '@oaknational/result';
+import type { IndexMetaDoc } from '@oaknational/sdk-codegen/search';
 import type { AdminError } from '../types/admin-types.js';
 import type {
   AliasTargetMap,
@@ -45,8 +46,8 @@ async function verifyAndResolvePrevious(
   if (!metaResult.ok) {
     return metaResult;
   }
-  const previousVersion = metaResult.value?.version ?? null;
-  const targetsResult = await resolvePromoteTargets(deps, previousVersion);
+  const recordedVersion = metaResult.value?.version ?? null;
+  const targetsResult = await resolvePromoteTargets(deps, recordedVersion);
   if (!targetsResult.ok) {
     return targetsResult;
   }
@@ -54,14 +55,29 @@ async function verifyAndResolvePrevious(
   if (!notLiveResult.ok) {
     return notLiveResult;
   }
-  return ok({ previousVersion, targets: targetsResult.value });
+  return ok({
+    previousVersion: resolvePreviousVersion(metaResult.value, version),
+    targets: targetsResult.value,
+  });
+}
+
+/**
+ * Resolve the version to keep for rollback, which is never the promoted one.
+ *
+ * It is the version the record names as current. When that is the version
+ * being promoted, as in a recovery with no live names bound, it is the earlier
+ * version the record already keeps for rollback.
+ */
+function resolvePreviousVersion(meta: IndexMetaDoc | null, version: string): string | null {
+  const replaced = meta?.version === version ? meta.previous_version : meta?.version;
+  return replaced === undefined || replaced === version ? null : replaced;
 }
 
 /**
  * Refuse a version that is already live.
  *
- * Promoting it again would record it as its own previous version, and the
- * version kept for rollback would no longer be named or protected.
+ * There is nothing to switch, and going on would still rewrite the metadata
+ * record and delete old versions.
  */
 function refuseLiveVersion(targets: AliasTargetMap, version: string): Result<void, AdminError> {
   if (!extractLiveVersions(targets).has(version)) {
@@ -69,23 +85,21 @@ function refuseLiveVersion(targets: AliasTargetMap, version: string): Result<voi
   }
   return err({
     type: 'validation_error',
-    message:
-      `Version ${version} is already live. Promoting it again would overwrite the record of ` +
-      `the previous version, which rollback needs. Nothing was changed.`,
+    message: `Version ${version} is already live, so there is nothing to promote. Nothing was changed.`,
   });
 }
 
 /** Resolve and validate current alias targets for promote. */
 async function resolvePromoteTargets(
   deps: AliasLifecycleDeps,
-  previousVersion: string | null,
+  recordedVersion: string | null,
 ): Promise<Result<AliasTargetMap, AdminError>> {
   const aliasResult = await deps.resolveCurrentAliasTargets();
   if (!aliasResult.ok) {
     return aliasResult;
   }
   const coherenceResult = enforceMetadataAliasCoherence(
-    previousVersion,
+    recordedVersion,
     aliasResult.value,
     'promote',
   );

@@ -11,6 +11,9 @@ import type { IndexLifecycleDeps } from '../types/index-lifecycle-types.js';
 import type { AdminError } from '../types/admin-types.js';
 import { cleanupOldGenerations, cleanupOrphanedIndexes } from './lifecycle-cleanup.js';
 
+/** The newest version in each test, protected as the version just made live. */
+const LIVE_VERSION = new Set(['v2026-03-07-143022']);
+
 /** Build minimal deps for cleanup tests. Only the deps used by cleanup are needed. */
 function createCleanupDeps(overrides: Partial<IndexLifecycleDeps> = {}): IndexLifecycleDeps {
   return {
@@ -36,7 +39,7 @@ describe('cleanupOldGenerations', () => {
       listVersionedIndexes: vi.fn().mockResolvedValue(ok(['oak_lessons_v2026-03-07-143022'])),
     });
 
-    const result = await cleanupOldGenerations(deps);
+    const result = await cleanupOldGenerations(deps, LIVE_VERSION);
 
     expect(result.deleted).toBe(0);
     expect(result.failed).toBe(0);
@@ -52,7 +55,7 @@ describe('cleanupOldGenerations', () => {
         ),
     });
 
-    const result = await cleanupOldGenerations(deps);
+    const result = await cleanupOldGenerations(deps, LIVE_VERSION);
 
     expect(result.deleted).toBe(0);
     expect(result.failed).toBe(0);
@@ -73,7 +76,7 @@ describe('cleanupOldGenerations', () => {
       deleteVersionedIndex,
     });
 
-    const result = await cleanupOldGenerations(deps);
+    const result = await cleanupOldGenerations(deps, LIVE_VERSION);
 
     // 1 deletion per kind × 6 kinds = 6 total
     expect(result.deleted).toBe(6);
@@ -86,7 +89,7 @@ describe('cleanupOldGenerations', () => {
       listVersionedIndexes: vi.fn().mockResolvedValue(err(listError)),
     });
 
-    const result = await cleanupOldGenerations(deps);
+    const result = await cleanupOldGenerations(deps, LIVE_VERSION);
 
     expect(result.deleted).toBe(0);
     expect(result.failed).toBe(0);
@@ -108,7 +111,7 @@ describe('cleanupOldGenerations', () => {
       deleteVersionedIndex: vi.fn().mockResolvedValue(err(deleteError)),
     });
 
-    const result = await cleanupOldGenerations(deps);
+    const result = await cleanupOldGenerations(deps, LIVE_VERSION);
 
     // 1 failed deletion per kind × 6 kinds = 6 total
     expect(result.failed).toBe(6);
@@ -130,7 +133,7 @@ describe('cleanupOldGenerations', () => {
       deleteVersionedIndex,
     });
 
-    const result = await cleanupOldGenerations(deps);
+    const result = await cleanupOldGenerations(deps, LIVE_VERSION);
 
     // 6 kinds x 1 deletion each = 6 total deletions
     expect(result.deleted).toBe(6);
@@ -166,30 +169,6 @@ describe('cleanupOldGenerations', () => {
     expect(deleteVersionedIndex).not.toHaveBeenCalledWith('oak_lessons_v2026-02-21-100000');
     // 1 deletion per kind × 6 kinds = 6 total
     expect(result.deleted).toBe(6);
-  });
-
-  it('defaults to no protection when protectedVersions is omitted', async () => {
-    // Existing behaviour: without protectedVersions, cleanup deletes oldest beyond MAX_GENERATIONS
-    const deleteVersionedIndex = vi.fn().mockResolvedValue(ok(undefined));
-    const deps = createCleanupDeps({
-      listVersionedIndexes: vi
-        .fn()
-        .mockResolvedValue(
-          ok([
-            'oak_lessons_v2026-01-01-000000',
-            'oak_lessons_v2026-02-01-000000',
-            'oak_lessons_v2026-03-07-143022',
-          ]),
-        ),
-      deleteVersionedIndex,
-    });
-
-    // No protectedVersions argument — must behave identically to before
-    const result = await cleanupOldGenerations(deps);
-
-    // 1 deletion per kind × 6 kinds = 6 total
-    expect(result.deleted).toBe(6);
-    expect(deleteVersionedIndex).toHaveBeenCalledWith('oak_lessons_v2026-01-01-000000');
   });
 });
 

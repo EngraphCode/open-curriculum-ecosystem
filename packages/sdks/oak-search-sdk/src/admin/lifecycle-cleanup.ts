@@ -59,10 +59,10 @@ export function versionsToKeep(
  */
 export async function cleanupOldGenerations(
   deps: AliasLifecycleDeps,
-  protectedVersions?: ReadonlySet<string>,
+  protectedVersions: ReadonlySet<string>,
 ): Promise<CleanupResult> {
   deps.logger?.info('Cleaning up old search index generations', {
-    protectedVersionCount: protectedVersions?.size ?? 0,
+    protectedVersionCount: protectedVersions.size,
   });
   let deleted = 0;
   let failed = 0;
@@ -78,7 +78,7 @@ export async function cleanupOldGenerations(
 async function cleanupKindGenerations(
   deps: AliasLifecycleDeps,
   baseName: string,
-  protectedVersions?: ReadonlySet<string>,
+  protectedVersions: ReadonlySet<string>,
 ): Promise<CleanupResult> {
   const listResult = await deps.listVersionedIndexes(baseName, deps.target);
   if (!listResult.ok) {
@@ -89,20 +89,17 @@ async function cleanupKindGenerations(
   // protectedVersions guards the live version and the rollback target when newer versions exist.
   const sorted = [...listResult.value].sort(compareCodeUnits);
   const candidates = sorted.slice(0, Math.max(0, sorted.length - MAX_GENERATIONS));
-  const toDelete =
-    protectedVersions && protectedVersions.size > 0
-      ? candidates.filter((name) => {
-          const version = extractVersionFromIndexName(name);
-          if (version === null) {
-            deps.logger?.warn('Index name does not match version pattern — skipping deletion', {
-              indexName: name,
-              baseName,
-            });
-            return false;
-          }
-          return !protectedVersions.has(version);
-        })
-      : candidates;
+  const toDelete = candidates.filter((name) => {
+    const version = extractVersionFromIndexName(name);
+    if (version === null) {
+      deps.logger?.warn('Index name does not match version pattern — skipping deletion', {
+        indexName: name,
+        baseName,
+      });
+      return false;
+    }
+    return !protectedVersions.has(version);
+  });
   let deleted = 0;
   let failed = 0;
   for (const indexName of toDelete) {
