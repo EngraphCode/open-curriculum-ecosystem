@@ -2,14 +2,14 @@ import type { Quad } from '@oaknational/graph-core/term';
 import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { check } from './check.js';
+import { checkShapes } from './test-helpers/check-shapes.js';
 import { ex, turtle } from './test-helpers/turtle.js';
 
 const plan = turtle('ex:a a ex:Plan .');
 
 /** The name of the error that `check` gives for these shapes, with what it says. */
 async function refusal(shapes: readonly Quad[]): Promise<string> {
-  const result = await check({ data: plan, shapes });
+  const result = await checkShapes({ data: plan, shapes });
   return result.ok ? 'accepted' : `${result.error.name}: ${result.error.message}`;
 }
 
@@ -59,7 +59,7 @@ describe('the shapes that check refuses, whatever the data', () => {
         sh:qualifiedValueShape [ sh:nodeKind sh:IRI ] ; sh:qualifiedMaxCount 1 .
     `);
 
-    expect(await check({ data: plan, shapes })).toStrictEqual(ok([]));
+    expect(await checkShapes({ data: plan, shapes })).toStrictEqual(ok([]));
   });
 
   it('takes a shape that is also a class as a rule on the members of the class', async () => {
@@ -67,6 +67,6 @@ describe('the shapes that check refuses, whatever the data', () => {
       ex:Plan a sh:NodeShape , rdfs:Class ; sh:message "a plan is text" ; sh:nodeKind sh:Literal .
     `);
 
-    expect(await check({ data: plan, shapes })).toMatchObject(ok([{ rule: ex('Plan') }]));
+    expect(await checkShapes({ data: plan, shapes })).toMatchObject(ok([{ rule: ex('Plan') }]));
   });
 });

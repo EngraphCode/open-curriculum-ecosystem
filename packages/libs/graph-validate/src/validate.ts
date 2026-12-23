@@ -7,6 +7,7 @@ import type { Store } from 'n3';
 import SHACLValidator from 'rdf-validate-shacl';
 
 import { engineFailure } from './engine-failure.js';
+import { listOnce } from './findings.js';
 import type { Rule } from './rules.js';
 import { fromEngineTerm } from './terms.js';
 import type { Finding, GraphError } from './types.js';
@@ -47,15 +48,15 @@ function toFindings(
   report: EngineReport,
   rules: ReadonlyMap<string, Rule>,
 ): Result<readonly Finding[], GraphError> {
-  const findings = new Map<string, Finding>();
+  const findings: Finding[] = [];
   for (const result of report.results) {
     const finding = toFinding(result, rules);
     if (!finding.ok) {
       return finding;
     }
-    findings.set(JSON.stringify(finding.value), finding.value);
+    findings.push(finding.value);
   }
-  return ok([...findings.values()]);
+  return ok(listOnce(findings));
 }
 
 /**

@@ -35,6 +35,10 @@ describe('a query that asks another server', () => {
     ['by a name with the empty prefix', '{ SERVICE:s{} }'],
     ['by a variable', '{ ?s ?p ?o SERVICE ?o {} }'],
     ['after a comparison', '{ ?s ?p ?o FILTER(?o<5#> """\n) SERVICE SILENT <urn:s> {} #"""\n }'],
+    [
+      'after a comparison with a prefixed name',
+      '{ ?s ?p ?o FILTER(?o<ex:b#> """\n) SERVICE SILENT <urn:s> {} #"""\n }',
+    ],
     ['deep inside', '{ ?s ?p ?o FILTER NOT EXISTS { { SERVICE SILENT <urn:s> {} } } }'],
   ])('is refused, written %s', (_, body) => {
     expect(outcome(body)).toBe('service-refused');

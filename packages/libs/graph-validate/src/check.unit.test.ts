@@ -8,7 +8,7 @@ import {
 import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { check } from './check.js';
+import { checkShapes } from './test-helpers/check-shapes.js';
 import { ex, turtle } from './test-helpers/turtle.js';
 
 const plan = turtle('ex:a a ex:Plan .');
@@ -23,7 +23,7 @@ describe('check, with shapes', () => {
         sh:message "the state is on the list" .
     `);
 
-    const result = await check({
+    const result = await checkShapes({
       data: turtle('ex:a a ex:Plan ; ex:state ex:live , ex:lost .'),
       shapes,
     });
@@ -55,7 +55,7 @@ describe('check, with shapes', () => {
         sh:nodeKind sh:IRI .
     `);
 
-    expect(await check({ data: plan, shapes })).toStrictEqual(ok([]));
+    expect(await checkShapes({ data: plan, shapes })).toStrictEqual(ok([]));
   });
 
   it('finds every one of many faults that meet at one node', async () => {
@@ -68,7 +68,7 @@ describe('check, with shapes', () => {
         sh:node [ sh:property [ sh:path ex:name ; sh:minCount 1 ] ] .
     `);
 
-    const result = await check({ data, shapes });
+    const result = await checkShapes({ data, shapes });
 
     expect(result.ok && result.value.map((finding) => finding.subject.value)).toStrictEqual(plans);
   });
@@ -80,7 +80,7 @@ describe('check, with shapes', () => {
         sh:xone ( [ sh:path ex:serves ; sh:minCount 1 ] [ sh:path ex:restores ; sh:minCount 1 ] ) .
     `);
 
-    const result = await check({ data: plan, shapes });
+    const result = await checkShapes({ data: plan, shapes });
 
     expect(result).toMatchObject(
       ok([{ rule: ex('rules/one-parent'), message: 'a plan has one parent, or restores one' }]),
@@ -93,7 +93,7 @@ describe('check, with shapes', () => {
         sh:path [ sh:inversePath ex:serves ] ; sh:minCount 1 .
     `);
 
-    expect(await check({ data: plan, shapes })).toStrictEqual(
+    expect(await checkShapes({ data: plan, shapes })).toStrictEqual(
       ok([
         {
           rule: ex('rules/served'),
@@ -112,7 +112,7 @@ describe('check, with shapes', () => {
     `);
     const data = turtle('ex:a a ex:Plan ; ex:size "big"@en .');
 
-    expect(await check({ data, shapes })).toStrictEqual(
+    expect(await checkShapes({ data, shapes })).toStrictEqual(
       ok([
         {
           rule: ex('rules/size'),
@@ -138,7 +138,7 @@ describe('check, with shapes', () => {
         sh:path ex:name ; sh:minCount 1 .
     `);
 
-    const result = await check({ data, shapes });
+    const result = await checkShapes({ data, shapes });
 
     expect(result).toMatchObject(ok([{ subject: blankNode('b') }]));
   });
@@ -148,7 +148,7 @@ describe('check, with shapes', () => {
       '<https://example.test/shapes> owl:imports <https://example.test/more> .',
     );
 
-    const result = await check({ data: plan, shapes });
+    const result = await checkShapes({ data: plan, shapes });
 
     expect(result).toMatchObject({ ok: false, error: { name: 'engine-failed' } });
     expect(!result.ok && result.error.cause).toBeInstanceOf(Error);
@@ -161,7 +161,7 @@ describe('check, with shapes', () => {
     `);
     const data = turtle('ex:a a ex:Plan ; ex:serves ex:a .');
 
-    expect(await check({ data, shapes })).toMatchObject({
+    expect(await checkShapes({ data, shapes })).toMatchObject({
       ok: false,
       error: { name: 'engine-failed' },
     });
@@ -171,7 +171,7 @@ describe('check, with shapes', () => {
     const node = namedNode(ex('a'));
     const data = [quad(node, node, tripleTerm(node, node, node))];
 
-    expect(await check({ data, shapes: [] })).toMatchObject({
+    expect(await checkShapes({ data, shapes: [] })).toMatchObject({
       ok: false,
       error: { name: 'bad-term' },
     });

@@ -3,6 +3,7 @@
  */
 
 import { err, ok, type Result } from '@oaknational/result';
+import { Store } from 'oxigraph';
 
 import { engineFailure } from './engine-failure.js';
 import { OpenGraph } from './open-graph.js';
@@ -27,7 +28,7 @@ const OTHER_FORM: GraphError = {
 };
 
 /** Read a query, and refuse one that asks another server or is no `SELECT`. */
-export function readSelect(query: string): Result<readonly QueryPart[], GraphError> {
+function readSelect(query: string): Result<readonly QueryPart[], GraphError> {
   const parts = readQuery(query);
   if (asksService(parts)) {
     return err({
@@ -51,18 +52,33 @@ function toRow(answer: ReadonlyMap<string, Parameters<typeof fromEngineTerm>[0]>
   return row;
 }
 
-/** Run a query that has been read, with its values put in. */
-export function runSelect(
-  graph: OpenGraph,
-  parts: readonly QueryPart[],
-  values: QueryValues,
-): Result<readonly Row[], GraphError> {
-  const query = putValues(parts, values);
-  if (!query.ok) {
-    return query;
-  }
+/** Read a query and put its values in. */
+export function prepareSelect(query: string, values: QueryValues): Result<string, GraphError> {
+  const parts = readSelect(query);
+  return parts.ok ? putValues(parts.value, values) : parts;
+}
+
+/**
+ * The names of a query's columns, each with its `?`, before it runs.
+ *
+ * The engine names them only in the heading of a table, so the query is put to
+ * a graph with nothing in it.
+ */
+export function columnsOf(query: string): Result<readonly string[], GraphError> {
   try {
-    const answers = OpenGraph.storeOf(graph).query(query.value);
+    const table = new Store().query(query, { results_format: 'tsv' });
+    return typeof table === 'string'
+      ? ok(table.split('\n', 1).join('').split('\t'))
+      : err(OTHER_FORM);
+  } catch (error) {
+    return err(engineFailure(error, 'The query could not be read'));
+  }
+}
+
+/** Run a query that has been prepared. */
+export function runSelect(graph: OpenGraph, query: string): Result<readonly Row[], GraphError> {
+  try {
+    const answers = OpenGraph.storeOf(graph).query(query);
     if (!Array.isArray(answers)) {
       return err(OTHER_FORM);
     }
@@ -109,5 +125,9 @@ export function select(
     return parts;
   }
   const unused = refuseUnused(values, namesOfValues(parts.value));
-  return unused === undefined ? runSelect(graph, parts.value, values) : err(unused);
+  if (unused !== undefined) {
+    return err(unused);
+  }
+  const prepared = putValues(parts.value, values);
+  return prepared.ok ? runSelect(graph, prepared.value) : prepared;
 }

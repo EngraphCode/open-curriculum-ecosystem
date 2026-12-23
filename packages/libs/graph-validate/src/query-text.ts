@@ -23,6 +23,9 @@ export interface QueryPart {
   readonly text: string;
 }
 
+/** What the address that stands for a value begins with. */
+export const PLACE = '<urn:value:';
+
 const ASIDES: readonly RegExp[] = [
   /\s+/y,
   /#[^\n\r]*/y,
@@ -58,7 +61,7 @@ function readBracket(query: string, at: number, prefixes: ReadonlySet<string>): 
     return { kind: 'mark', text: '<' };
   }
   const scheme = WHOLE_ADDRESS.exec(text)?.[1];
-  if (scheme !== undefined && !prefixes.has(scheme)) {
+  if (text.startsWith(PLACE) || (scheme !== undefined && !prefixes.has(scheme))) {
     return { kind: 'address', text };
   }
   return /[#'\\]/.test(text) ? { kind: 'unclear', text } : { kind: 'mark', text: '<' };

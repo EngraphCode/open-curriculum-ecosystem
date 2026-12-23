@@ -166,6 +166,10 @@ describe('a value in a query', () => {
   it.each([
     ['is not given', 'SELECT ?s { ?s ?p <urn:value:now> }'],
     ['has only the name of something every object has', 'SELECT ?s { ?s ?p <urn:value:toString> }'],
+    [
+      'stands beside a prefix of the same name',
+      'PREFIX urn: <urn:x:> SELECT ?s { ?s ?p <urn:value:now> }',
+    ],
     ['is named through a prefix', 'PREFIX v: <urn:value:> SELECT ?s { ?s ?p v:now }'],
   ])('is refused where it %s', (_, query) => {
     expect(ask(plans, query)).toMatchObject({ ok: false, error: { name: 'unbound-value' } });

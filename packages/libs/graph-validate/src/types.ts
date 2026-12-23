@@ -36,14 +36,17 @@ export interface Finding {
  *   never runs.
  * - `unchecked-shape`: a shape holds something else that the engine would accept
  *   and not check, or would check wrongly.
- * - `unnamed-rule`: a shape that can report has no address.
+ * - `unnamed-rule`: a shape that can report has no address, or a rule query is
+ *   given without a whole one.
  * - `no-message`: a shape that can report has not exactly one `sh:message`.
  * - `unknown-severity`: a severity other than `sh:Violation` and `sh:Warning`.
+ * - `rule-held-twice`: a rule is in a shape and in a query, or in two queries.
  * - `service-refused`: a query asks another server.
  * - `not-a-select`: a query is of another form than `SELECT`.
  * - `unbound-value`: a query asks for a value that is not given.
  * - `unused-value`: a value is given that no query asks for.
- * - `bad-row`: a row of a query holds what a row cannot.
+ * - `bad-row`: a query returns a triple as a value; or a rule query returns
+ *   other columns than its three, or something else in them than they hold.
  * - `engine-failed`: an engine threw, for a query that it cannot read as for any
  *   other reason; `cause` holds what it threw.
  */
@@ -55,6 +58,7 @@ export type GraphErrorName =
   | 'unnamed-rule'
   | 'no-message'
   | 'unknown-severity'
+  | 'rule-held-twice'
   | 'service-refused'
   | 'not-a-select'
   | 'unbound-value'

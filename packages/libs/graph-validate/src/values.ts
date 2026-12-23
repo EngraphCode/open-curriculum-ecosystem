@@ -7,7 +7,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import { engineFailure } from './engine-failure.js';
 import { toEngineTerm } from './open-graph.js';
-import type { QueryPart } from './query-text.js';
+import { PLACE, type QueryPart } from './query-text.js';
 import { isPlainTerm } from './terms.js';
 import type { GraphError } from './types.js';
 
@@ -15,12 +15,11 @@ import type { GraphError } from './types.js';
  * The values for a query, by the name each has in it: `now` is what
  * `<urn:value:now>` stands for.
  *
- * Every value has to be used. One that no query names is a misspelt name, and
- * the query would run without it.
+ * `select` refuses a value that its query does not ask for, since the name of one
+ * of the two is misspelt. `check` hands the same values to all its rule queries,
+ * and any of them may leave a value out.
  */
 export type QueryValues = Readonly<Record<string, NamedNode | Literal>>;
-
-const PLACE = '<urn:value:';
 
 /** The names of the values that a query asks for. */
 export function namesOfValues(parts: readonly QueryPart[]): ReadonlySet<string> {

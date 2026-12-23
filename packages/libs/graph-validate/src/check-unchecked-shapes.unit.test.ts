@@ -1,7 +1,7 @@
 import { ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { check } from './check.js';
+import { checkShapes } from './test-helpers/check-shapes.js';
 import { turtle } from './test-helpers/turtle.js';
 
 const plan = turtle('ex:a a ex:Plan .');
@@ -9,7 +9,7 @@ const PLAN_RULE = 'rule:x a sh:NodeShape ; sh:targetClass ex:Plan ; sh:message "
 
 /** The name of the error that `check` gives for these shapes, with what it says. */
 async function refusal(shapes: string): Promise<string> {
-  const result = await check({ data: plan, shapes: turtle(shapes) });
+  const result = await checkShapes({ data: plan, shapes: turtle(shapes) });
   return result.ok ? 'accepted' : `${result.error.name}: ${result.error.message}`;
 }
 
@@ -70,6 +70,6 @@ describe('the shapes that the engine would accept and not check', () => {
         sh:closed false .
     `);
 
-    expect(await check({ data: plan, shapes })).toStrictEqual(ok([]));
+    expect(await checkShapes({ data: plan, shapes })).toStrictEqual(ok([]));
   });
 });
