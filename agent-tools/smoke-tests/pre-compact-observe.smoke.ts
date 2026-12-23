@@ -5,6 +5,7 @@ import {
   lstatSync,
   mkdirSync,
   openSync,
+  readFileSync,
   statSync,
   symlinkSync,
   writeFileSync,
@@ -35,8 +36,9 @@ import {
  * (`registered-hook-command-fixture.ts` builds the project and the run;
  * `pre-compact-observe-fixture.ts` holds the payload and the assertions).
  *
- * It asserts only what a real descriptor decides: the exit code, the one
- * stdout line, the one log line, its mode and shared marker, and what only
+ * It asserts only what a real descriptor decides: the exit code, the
+ * empty stdout, the one log line and its mode, a failure's trace when the
+ * observer can log nothing itself, and what only
  * plain Node measures through the Node bindings (`statSync`, `readdirSync`,
  * `lstatSync` and a `readSync` loop, each with its catch). Vitest and tsx both
  * map a `.js` specifier onto its `.ts` file, so plain Node is the only check
@@ -167,10 +169,33 @@ async function proveTranscriptUnderMissingDirectory(command: string): Promise<vo
   });
 }
 
+/**
+ * Case E: the observation log is a directory and the hook-error log a symlink,
+ * so the observer can append to neither. The exit is 1, which makes the
+ * wrapper log the failure with its own plain append, through the link; 2 would
+ * block the compaction.
+ */
+async function proveUnloggedFailureIsTraceable(command: string): Promise<void> {
+  await inThrowawayProject((project) => {
+    mkdirSync(join(project, OBSERVATION_LOG), { recursive: true });
+    const linkedLog = join(project, 'linked-hook-errors.log');
+    writeFileSync(linkedLog, '');
+    symlinkSync(linkedLog, join(project, '.claude/logs/hook-errors.log'));
+    const payload = compactPayload(project, join(project, 'absent', TRANSCRIPT_NAME), null);
+    const result = runRegisteredCommand(command, project, { input: payload, stdio: 'pipe' });
+    const failure = /observation log append failed at .*; hook-errors log append failed at /u;
+    assert.equal(result.status, 1, `exit ${String(result.status)}: ${result.stderr}`);
+    assert.equal(result.stdout, '', 'expected nothing on stdout');
+    assert.match(result.stderr, failure);
+    assert.match(readFileSync(linkedLog, 'utf8'), failure);
+  });
+}
+
 const preCompactCommand = registeredHookCommand('PreCompact');
 await proveUnquotedPathSplits(preCompactCommand);
 await proveBareCompactPayload(preCompactCommand);
 await proveUnreadableStdin(preCompactCommand);
 await proveLongPayloadOverDirectoryTranscript(preCompactCommand);
 await proveTranscriptUnderMissingDirectory(preCompactCommand);
-process.stdout.write('pre-compact-observe smoke: 5/5 cases passed\n');
+await proveUnloggedFailureIsTraceable(preCompactCommand);
+process.stdout.write('pre-compact-observe smoke: 6/6 cases passed\n');
