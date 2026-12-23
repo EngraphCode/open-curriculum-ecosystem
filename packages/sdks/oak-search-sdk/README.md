@@ -81,7 +81,7 @@ const lifecycle = createIndexLifecycleService(deps);
 const result = await lifecycle.versionedIngest({ bulkDir: '/path/to/bulk', verbose: true });
 
 // Or stage and promote separately — inspect before going live.
-// promote() then keeps the two newest versions and the previously live one, and deletes the rest
+// promote() then keeps the promoted version, the one it replaced and the two newest, and deletes the rest
 const staged = await lifecycle.stage({ bulkDir: '/path/to/bulk', verbose: true });
 if (staged.ok) {
   const promoted = await lifecycle.promote(staged.value.version);

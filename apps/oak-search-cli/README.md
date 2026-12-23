@@ -287,20 +287,19 @@ The bulk ingestion CLI provides commands for managing Elasticsearch indices and 
 
 #### `promote` and `rollback`
 
-- **Before every `promote`, check that at most one version is newer than the one you promote.** `promote` changes live search at once, then keeps the two newest versions and the previously live one and deletes the rest. With two or more newer versions, that includes the version just promoted. To count, use `admin status`: each version has up to six indexes there, so count distinct versions of the same target, by the date and time in the name (sandbox names contain `_sandbox_v`). `admin list-orphans` leaves out the live and previous versions. Remove unwanted newer versions first with `admin delete-version`.
-- **Do not promote the version that is already live.** It is then recorded as its own previous version, and `rollback` no longer has the earlier one.
+- **`promote` changes live search at once, then deletes older versions.** It keeps the version just promoted, the version it replaced and the two newest, and deletes every other version of the same target, staged ones included. `versioned-ingest` does the same.
+- `promote` takes one exact, full version name, and refuses anything else before it changes anything. It also refuses the version that is already live.
 - **To return to the previous version, run `admin rollback` once, not `promote`.** It changes live search at once, and a second run switches forward again.
-- **If the version just made live has been deleted, `rollback` refuses and live search has no indexes.** The clean-up in `promote` or `versioned-ingest` can do this. Run no further lifecycle command until you have read `admin validate-aliases`, `admin meta get` and `admin status`. Then:
+- **If the indexes of the live version have been deleted, `rollback` refuses and live search has no indexes.** Run no further lifecycle command until you have read `admin validate-aliases`, `admin meta get` and `admin status`. Then:
   1. Find the version that was live before: the record's `previous_version`. **Stop and ask for help** if the record names none or not the one you expect, or if only some of the six live names are missing: no lifecycle command repairs that.
-  2. Delete newer versions with `admin delete-version`, by exact name, until at most one is newer than it.
-  3. Confirm that with `admin status`: `delete-version` prints "Deleted" even when a deletion failed.
-  4. Only then promote it. `rollback` has nothing to return to until the next `promote` or `versioned-ingest`.
+  2. Confirm with `admin status` that this version still has its six indexes.
+  3. Promote it. Newer versions need not be deleted first. `rollback` has nothing to return to until the next `promote` or `versioned-ingest`.
 
   After a command refuses, its lease can hold up the next one until it expires, 120 seconds by default.
 
 #### `delete-version` and `cleanup-orphans`
 
-- **`admin delete-version` permanently deletes the six indexes of one version.** Give one exact, full version name, never a wildcard, a list or a partial name: the format is not checked.
+- **`admin delete-version` permanently deletes the six indexes of one version.** It takes one exact, full version name, and refuses a wildcard, a list or a partial name.
 - **`delete-version` refuses the live version, and the version that the metadata record names as `previous_version` unless given `--force`.** If the record is missing, cannot be read or was written by a run on the other target, nothing protects the version kept for rollback, so compare `admin meta get` with `admin validate-aliases` first. After that version is deleted, `rollback` has nothing to return to.
 - **Do not run `cleanup-orphans --confirm` when no version is live, or when the live version's record is missing or names another version.** Make the same comparison first. The command deletes every version that is neither live nor the recorded previous one, staged versions included.
 - **After either, check the result with `admin status`.** Both can print success after some indexes failed, and `delete-version` also prints "Deleted" when nothing matched.
