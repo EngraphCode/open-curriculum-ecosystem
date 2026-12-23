@@ -4,6 +4,8 @@
 
 Server-side **Reciprocal Rank Fusion (RRF)** combines lexical and semantic relevance in a single Elasticsearch `_search` per scope. RRF keeps lexical lesson-planning fields and semantic embeddings in sync without multiple network hops, producing stable scoring even when one signal is sparse. This guide documents canonical request bodies, highlights, facets, and suggestions.
 
+The request bodies below are simplified. The bodies the code sends are built in `packages/sdks/oak-search-sdk/src/retrieval/`.
+
 ## Lessons (`oak_lessons`)
 
 ```json
@@ -238,7 +240,7 @@ The script issues a `delete_by_query` request targeting `@timestamp < now-<days>
 
 ## Implementation Guidance
 
-- Build queries using pure functions (see `packages/sdks/oak-search-sdk/src/retrieval/retrieval-search-helpers.ts`) so they are unit testable.
+- Build queries using pure functions (see `rrf-query-builders.ts` and `retrieval-search-helpers.ts` in `packages/sdks/oak-search-sdk/src/retrieval/`) so they are unit testable.
 - Always normalise filters (lowercase slugs) before hashing for caching.
 - Honour `SEARCH_INDEX_TARGET` when constructing index names so sandbox runs stay isolated.
 - Update this document and corresponding tests whenever mappings or query logic change.
