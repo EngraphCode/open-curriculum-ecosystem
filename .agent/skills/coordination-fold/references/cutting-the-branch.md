@@ -73,9 +73,12 @@ PRIMARY="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 NEXT="$(pnpm --silent agent-tools coordination successor-name --base "$BASE")"
 NEXT_TREE="$PRIMARY/.claude/worktrees/$(printf '%s' "$NEXT" | tr / -)"
 git worktree add --no-track "$NEXT_TREE" -b "$NEXT" "$BASE"
-# Make the new worktree buildable (set-up-worktree-lane, step 3), then push from it.
-( cd "$NEXT_TREE" && pnpm agent-tools merge-bot push --branch "$NEXT" )
+echo "branch: $NEXT worktree: $NEXT_TREE"
 ```
+
+The script prints the branch and its worktree. Make that worktree buildable
+(`set-up-worktree-lane`, step 3). Once that has succeeded, run
+`pnpm agent-tools merge-bot push --branch <branch>` in it, in a call of its own.
 
 The push is the bot's, never a plain `git push`; a checkout with no bot configured pushes on
 its operator's credential

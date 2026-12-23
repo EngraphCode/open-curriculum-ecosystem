@@ -89,7 +89,8 @@ invisible to peers — the F-41 class. Scope: the block seeds only this
 repository's own canonical home. In a session whose declared coordination
 home is FOREIGN (an inter-Practice window per the join-ceremony skill),
 seed the declared home instead — running this block there would seed a
-local decoy while the foreign home stays unseeded.
+local decoy while the foreign home stays unseeded. Read what it prints: it
+exits 0 even when it stops.
 
 ```bash
 COORD_HOME="$(git worktree list --porcelain | head -1 | sed 's/^worktree //')"

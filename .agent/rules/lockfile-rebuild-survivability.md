@@ -59,11 +59,12 @@ the pathspecs name every workspace manifest. It prints the directory it made:
 write that path out wherever `$scratch` stands in the assertions.
 
 ```bash
+set -euo pipefail
 scratch="$(mktemp -d)"   # empty: no install state to seed from
+echo "scratch: $scratch"
 git ls-files -z -- package.json '*/package.json' pnpm-workspace.yaml .npmrc \
   | xargs -0 tar -cf - | tar -xf - -C "$scratch"
 pnpm --dir "$scratch" install --lockfile-only --ignore-scripts   # resolve from declarations alone; no lifecycle scripts
-echo "scratch: $scratch"
 ```
 
 `git ls-files` names only tracked paths, so stage a new workspace's

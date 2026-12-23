@@ -329,7 +329,7 @@ the map is the only surface on which a forgotten worktree becomes visible.
 Working-directory residency — the lane agent's session cwd IS the worktree,
 established by a session-level mechanism and stable until the agent changes it —
 is governed by [`worktree-residency`](worktree-residency.md) (owner directive
-2026-07-31). Build before work (`pnpm --dir <path> install`, then `pnpm --dir <path> build`,
+2026-07-31). Build before work (`pnpm --dir <path> install`, then, once it has succeeded, `pnpm --dir <path> build`,
 scoped to the worktree — the eslint plugin dist and the statusline both come from the
 build). A fresh linked worktree installs itself on its first script run and holds no
 workspace package `dist`, so knip's config loader fails there until the package is built;

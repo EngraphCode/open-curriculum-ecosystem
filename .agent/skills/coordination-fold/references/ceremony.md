@@ -125,6 +125,7 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    else
      PROBE=$?
    fi
+   echo "probe: $PROBE (0: on the remote, 2: gone)"
    if [ "$PROBE" -eq 0 ]; then
      git fetch origin "+refs/heads/${FOLDED}:refs/remotes/origin/${FOLDED}" &&
        git merge-base --is-ancestor "$FOLDED" "$BASE" &&
@@ -148,7 +149,7 @@ Part of [the `coordination-fold` skill](../SKILL-CANONICAL.md). Read this before
    `git switch --detach <base>`, with the base that the script printed, run in it. The detach is announced on the stream
    first and made when no seat has said it is mid-commit there. It carries
    uncommitted files across, and refuses rather than overwrite one. Then delete
-   the branch locally by plain branch deletion, and, when the probe found it,
+   the branch locally by plain branch deletion, and, when the script printed `probe: 0`,
    remotely by the bot's API delete
    (`DELETE repos/{owner}/{repo}/git/refs/heads/<branch>`; a
    `git push --delete` runs the full pre-push gate), each read back

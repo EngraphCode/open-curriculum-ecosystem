@@ -44,9 +44,6 @@ Run the commands of your platform, each in a call of its own:
 | CPU idle and memory used | `top -l 1 -n 0` | not needed |
 | Memory pressure | `memory_pressure` | not needed |
 
-On macOS the last two are the ones to judge by: the load averages and swap
-over-read there, as said below.
-
 A load average well above the core count, or heavy swap, is a
 stop-and-surface signal before work starts — a starved host corrupts
 gate timings, watcher deadlines, and experiment results, and the cause
