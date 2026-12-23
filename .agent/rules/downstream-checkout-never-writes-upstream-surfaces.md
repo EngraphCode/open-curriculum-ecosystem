@@ -40,7 +40,8 @@ repositories. Calls with no repository target (a `users/...` endpoint, a
 - **Reads of the upstream repository need the owner's permission, given for
   the read or standing.** Two grants stand: any read of Oak's GitHub (owner
   verbatim, 2026-10-13: "You are always permitted read-only access to Oak
-  github"), and a read-only `git fetch` of the upstream remote (owner
+  github, write access is forbidden for now, that will change at a later
+  date."), and a read-only `git fetch` of the upstream remote (owner
   verbatim, 2026-09-08: "you have standing permission to fetch the upstream
   remote for the purposes of read-only comparison").
 - **Writes to the upstream's surfaces are forbidden until the owner lifts
