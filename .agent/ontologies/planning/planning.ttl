@@ -76,7 +76,7 @@ plan:Proof a owl:Class ;
 
 plan:Review a owl:Class ;
   rdfs:label "Review"@en ;
-  skos:definition "A judgement of a plan or of its work, made from one perspective by a reviewer who is named beforehand."@en .
+  skos:definition "A judgement of a plan or of its work, made from one perspective by a reviewer who is named beforehand. A judgement that decides one criterion is not a review but a proof."@en .
 
 plan:Agreement a owl:Class ;
   rdfs:label "Agreement"@en ;
@@ -84,7 +84,7 @@ plan:Agreement a owl:Class ;
 
 plan:Edge a owl:Class ;
   rdfs:label "Edge"@en ;
-  skos:definition "A relation that bears on when two pieces of work can run: from the plan that states it to another plan, or to a pull request."@en .
+  skos:definition "A relation that bears on whether, or on what terms, two pieces of work can run at once: from the plan that states it to another plan, or to a pull request. An ordering is stated by the plan that waits. A conflict or an interface is stated by one of the two plans and read from both."@en .
 
 plan:PullRequest a owl:Class ;
   rdfs:label "Pull request"@en ;
@@ -92,11 +92,11 @@ plan:PullRequest a owl:Class ;
 
 plan:WriteTarget a owl:Class ;
   rdfs:label "Write target"@en ;
-  skos:definition "A place that the work changes."@en .
+  skos:definition "A place that the work is allowed to change."@en .
 
 plan:UpkeepReason a owl:Class ;
   rdfs:label "Reason for upkeep"@en ;
-  skos:definition "The fact that calls for upkeep: a published advisory, something that changed outside, or something that nothing uses."@en .
+  skos:definition "The fact that calls for a critical advisory or for maintenance: a published advisory, something that changed outside, or something that nothing uses. A bug fix has none, because what it restores is its reason."@en .
 
 plan:AgentInRole a owl:Class ;
   rdfs:label "Agent in a role"@en ;
@@ -162,7 +162,7 @@ plan:ProofKind a owl:Class ;
 
 plan:EdgeKind a owl:Class ;
   rdfs:label "Kind of edge"@en ;
-  skos:definition "What it is about two pieces of work that bears on when each can run."@en .
+  skos:definition "What it is about two pieces of work that bears on whether, or on what terms, they can run at once."@en .
 
 plan:Checkpoint a owl:Class ;
   rdfs:label "Checkpoint"@en ;
@@ -233,25 +233,25 @@ plan:criticalAdvisory a plan:WorkKind ;
 
 plan:bugFix a plan:WorkKind ;
   rdfs:label "bug fix"@en ;
-  skos:definition "Upkeep that restores behaviour accepted before the plan began. Putting right the plan's own work is not a bug fix."@en .
+  skos:definition "Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix."@en .
 
 plan:maintenance a plan:WorkKind ;
   rdfs:label "maintenance"@en ;
-  skos:definition "Upkeep that answers a change outside, made after the thing was accepted, or that removes what nothing uses."@en .
+  skos:definition "Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses."@en .
 
 # ---------------------------------------------------------------- kinds of proof
 
 plan:test a plan:ProofKind ;
   rdfs:label "test"@en ;
-  skos:definition "A program decides it, by passing or failing."@en .
+  skos:definition "A program gives the verdict itself, whatever it compares."@en .
 
 plan:measurement a plan:ProofKind ;
   rdfs:label "measurement"@en ;
-  skos:definition "A count, a time or a comparison is taken, and set against what the criterion asks."@en .
+  skos:definition "A program or a person takes a figure or a list, and somebody then sets it against what the criterion asks."@en .
 
 plan:reading a plan:ProofKind ;
   rdfs:label "reading"@en ;
-  skos:definition "A named reader judges, against criteria written beforehand."@en .
+  skos:definition "A named reader, who is not the owner, judges against criteria written beforehand."@en .
 
 plan:ownerProof a plan:ProofKind ;
   rdfs:label "owner"@en ;
@@ -265,7 +265,7 @@ plan:ordering a plan:EdgeKind ;
 
 plan:interface a plan:EdgeKind ;
   rdfs:label "interface"@en ;
-  skos:definition "One of the two provides a contract that the other uses, so both hold to it."@en .
+  skos:definition "One of the two provides a contract that the other uses, so both hold to it, and neither waits for the other. If one waits, it is an ordering."@en .
 
 plan:conflict a plan:EdgeKind ;
   rdfs:label "conflict"@en ;
@@ -293,11 +293,11 @@ plan:beforePullRequest a plan:Checkpoint ;
 
 plan:plain a plan:Risk ;
   rdfs:label "plain"@en ;
-  skos:definition "A plain fix, whose effect can be seen whole."@en .
+  skos:definition "A small change, fix or not, whose whole effect can be seen in the change itself, and on which little else relies."@en .
 
 plan:ordinary a plan:Risk ;
   rdfs:label "ordinary"@en ;
-  skos:definition "Neither a plain fix nor a change that much else relies on."@en .
+  skos:definition "A change that is neither plain nor high."@en .
 
 plan:high a plan:Risk ;
   rdfs:label "high"@en ;
@@ -323,15 +323,15 @@ plan:betMade a plan:KindOfFact ;
 
 plan:divisionOfWork a plan:KindOfFact ;
   rdfs:label "division of work"@en ;
-  skos:definition "How a piece of delivery is divided into work plans and pull requests, and in what order they go."@en .
+  skos:definition "How a piece of delivery is divided into stages, work plans and pull requests, and the order in which the pull requests merge. What one work plan waits for is stated in that work plan."@en .
 
 plan:steeringOfWork a plan:KindOfFact ;
   rdfs:label "steering of work"@en ;
-  skos:definition "Who briefs the agents of a piece of delivery, how the work is reviewed, and when it is stepped back from."@en .
+  skos:definition "Who briefs the agents of a piece of delivery, other than those that run a job card; how its pull requests, and all of its work plans alike, are reviewed; and when it is stepped back from."@en .
 
 plan:jobToDo a plan:KindOfFact ;
   rdfs:label "job to do"@en ;
-  skos:definition "What one Implementer is to do, what it needs to start, and what it changes."@en .
+  skos:definition "What one Implementer is to do, what it needs and waits for before it can start, and what it changes."@en .
 
 plan:progressOfJob a plan:KindOfFact ;
   rdfs:label "progress of a job"@en ;
@@ -404,13 +404,13 @@ plan:appetite a owl:DatatypeProperty ;
 
 plan:serves a owl:ObjectProperty ;
   rdfs:label "serves"@en ;
-  skos:definition "The plan's parent, at the tier above, for the sake of which it exists. What a plan is served by is worked out from these links and never written."@en ;
+  skos:definition "The plan's parent, at the tier above, for the sake of which it exists. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] .
 
 plan:restores a owl:ObjectProperty ;
   rdfs:label "restores"@en ;
-  skos:definition "What a bug fix or a critical advisory puts right, in place of a parent: a criterion that had been accepted or, for an advisory, the thing in use that is exposed."@en ;
+  skos:definition "What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:Criterion plan:RunThing ) ] .
 
@@ -423,13 +423,13 @@ plan:takesSlotOf a owl:ObjectProperty ;
 
 plan:workKind a owl:ObjectProperty ;
   rdfs:label "kind of work"@en ;
-  skos:definition "Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds."@en ;
+  skos:definition "Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:WorkKind .
 
 plan:upkeepReason a owl:ObjectProperty ;
   rdfs:label "reason for upkeep"@en ;
-  skos:definition "The fact that calls for this upkeep."@en ;
+  skos:definition "The fact that calls for this work, when it is a critical advisory or maintenance."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:UpkeepReason .
 
@@ -468,7 +468,7 @@ plan:text a owl:DatatypeProperty ;
 
 plan:accepted a owl:DatatypeProperty ;
   rdfs:label "accepted"@en ;
-  skos:definition "Whether the criterion has been judged met. Behaviour that breaks after that is a bug, and not unfinished work."@en ;
+  skos:definition "Whether a strategic plan's criterion has been judged met. Behaviour that breaks after that is a bug, and not unfinished work. No other plan's criterion carries this: a delivery plan or a work plan that ended as done has met them all."@en ;
   rdfs:domain plan:Criterion ; rdfs:range xsd:boolean .
 
 plan:hasProof a owl:ObjectProperty ;
@@ -500,7 +500,7 @@ plan:advances a owl:ObjectProperty ;
 
 plan:hasReview a owl:ObjectProperty ;
   rdfs:label "has review"@en ;
-  skos:definition "A review of this plan, or of the work it covers."@en ;
+  skos:definition "A review of this plan or of its work. A review that every work plan of a delivery plan has is stated by `work_plan_reviews` and nowhere else. A review of a single work plan is stated by that work plan, which states all of its reviews when it restores something."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Review .
 
@@ -550,12 +550,12 @@ plan:agreedWhere a owl:DatatypeProperty ;
 
 plan:briefedBy a owl:DatatypeProperty ;
   rdfs:label "briefed by"@en ;
-  skos:definition "The role that briefs each agent working under the delivery plan, and makes every step back."@en ;
+  skos:definition "The role that briefs each agent working under the delivery plan, except one that runs a job card, and makes every step back. Who gives out a job card is stated by the card."@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range xsd:string .
 
 plan:hasCheckpoint a owl:ObjectProperty ;
   rdfs:label "has checkpoint"@en ;
-  skos:definition "A checkpoint the delivery plan keeps, beyond the step back that follows each work plan."@en ;
+  skos:definition "A checkpoint the delivery plan keeps. A step back follows every work plan without being listed; listing the first work plan says that its step back also judges it as a sample of the rest."@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Checkpoint .
 
 plan:stages a owl:ObjectProperty ;
@@ -585,7 +585,7 @@ plan:containsWorkPlan a owl:ObjectProperty ;
 
 plan:hasEdge a owl:ObjectProperty ;
   rdfs:label "has edge"@en ;
-  skos:definition "The edges from this plan, as a list of edges. An empty list says that there are none, which is not the same as saying nothing."@en ;
+  skos:definition "The edges that this plan states, as a list of edges. An empty list says that this plan states none, which is not the same as saying nothing."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range rdf:List .
 
@@ -786,7 +786,7 @@ plan:job a owl:ObjectProperty ;
 
 plan:inputs a owl:ObjectProperty ;
   rdfs:label "Inputs"@en ;
-  skos:definition "What the job is done from: each source by its path, with every number and decision the job needs."@en ;
+  skos:definition "What the job is done from: each source by its path, with every number and decision taken from elsewhere, and the constraints that the job puts into effect."@en ;
   rdfs:domain plan:WorkPlan ; rdfs:range plan:Section .
 
 plan:proofFirst a owl:ObjectProperty ;
@@ -801,7 +801,7 @@ plan:whyNotScript a owl:ObjectProperty ;
 
 plan:settledHere a owl:ObjectProperty ;
   rdfs:label "Settled here"@en ;
-  skos:definition "Decisions that this plan makes, each with its reason."@en ;
+  skos:definition "Decisions that this plan makes, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Section .
 
