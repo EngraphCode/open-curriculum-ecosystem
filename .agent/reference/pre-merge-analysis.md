@@ -43,11 +43,8 @@ need different levels of rigour.
 
 ### 2a. Dry-run merge for text conflicts
 
-```bash
-git merge --no-commit --no-ff origin/main 2>&1
-git diff --name-only --diff-filter=U      # list conflicting files
-git merge --abort                          # clean up
-```
+Follow [2a of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2a-text-conflicts-dry-run-merge),
+its check for a merge already open included.
 
 Capture the full output — it shows both content conflicts and
 modify/delete conflicts.
@@ -117,7 +114,8 @@ If your branch adds a required parameter to a shared interface (e.g.
 branch's new test files will fail type-check — even though those files
 auto-merge cleanly from the other branch.
 
-List the other branch's new files that call your changed interfaces:
+List the other branch's new files that call your changed interfaces. Put
+this in a script file, and run that file by one plain command:
 
 ```bash
 git diff --name-only --no-renames --diff-filter=A \
@@ -264,9 +262,9 @@ Work in dependency order:
    no hook has run yet, and a red merge would waste the reviewers' reading. The
    verdict on the merge is still the push hook's `pnpm check`
 6. Invoke specialist reviewers on the merge result
-7. Verify merge topology: `git show --no-patch --pretty=raw HEAD` shows the
-   expected two parents and `git merge-base --is-ancestor origin/main HEAD`
-   exits 0
+7. Commit the merge, then verify its two parents, as steps 7 and 8 of
+   [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-7-verify-and-review)
+   say
 
 ## Checklist
 
@@ -297,4 +295,5 @@ Use this checklist to ensure nothing is missed:
 - [ ] Regenerated lockfile
 - [ ] Ran full verification suite
 - [ ] Invoked specialist reviewers on the merge result
+- [ ] Committed the merge, with no path given
 - [ ] Verified merge commit parent shape and target-branch ancestry

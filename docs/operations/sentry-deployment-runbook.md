@@ -54,24 +54,24 @@ Set the following **per app** in the deployment platform:
 
 In the [Vercel dashboard](https://vercel.com/oak-national-academy/poc-oak-open-curriculum-mcp/settings/environment-variables) under Settings > Environment Variables:
 
-| Variable                    | Value                | Notes                                                                                                                 |
-| --------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `OBSERVABILITY_SINKS`       | `["sentry"]`         | Enables the Sentry sink in the orthogonal observability config                                                        |
-| `OBSERVABILITY_FIXTURES`    | `false`              | Fixture tee disabled for production live Sentry                                                                       |
-| `SENTRY_DSN`                | `https://public@...` | HTTP server project DSN from Step 1                                                                                   |
-| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                | Start at 1.0, reduce if volume is high                                                                                |
-| `SENTRY_AUTH_TOKEN`         | `sntrys-...`         | Organisation auth token. Required at **build time** by `@sentry/esbuild-plugin`. See ADR-163 §6 (amended 2026-04-21). |
-| `SENTRY_ORG`                | Sentry org slug      | Build-time plugin identity; required, no source literal fallback                                                      |
-| `SENTRY_PROJECT`            | Sentry project slug  | Build-time plugin identity; required, no source literal fallback                                                      |
-| `SENTRY_REPO_SLUG`          | `owner/repo`         | Commit attribution repo slug; falls back only to Vercel Git metadata when available                                   |
+| Variable                    | Value                | Notes                                                                                                                                                                                                                                   |
+| --------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SENTRY_MODE`               | `sentry`             | Turns Sentry on. The default is `off`: with it unset, the server starts and the build passes, but no errors, traces or logs reach Sentry; the build still registers the release                                                         |
+| `OBSERVABILITY_SINKS`       | `["sentry"]`         | Records the selection, and must list `sentry` if it lists `posthog`. It does not turn Sentry on                                                                                                                                         |
+| `SENTRY_DSN`                | `https://public@...` | HTTP server project DSN from Step 1                                                                                                                                                                                                     |
+| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                | Start at 1.0, reduce if volume is high                                                                                                                                                                                                  |
+| `SENTRY_AUTH_TOKEN`         | `sntrys-...`         | Organisation auth token. Read at **build time** by `@sentry/esbuild-plugin`. Without it, a production build from `main` fails; a preview build passes and skips the release and source-map upload. See ADR-163 §6 (amended 2026-04-21). |
+| `SENTRY_ORG`                | Sentry org slug      | Build-time plugin identity; required, no source literal fallback                                                                                                                                                                        |
+| `SENTRY_PROJECT`            | Sentry project slug  | Build-time plugin identity; required, no source literal fallback                                                                                                                                                                        |
+| `SENTRY_REPO_SLUG`          | `owner/repo`         | Commit attribution repo slug; falls back only to Vercel Git metadata when available                                                                                                                                                     |
 
 Auto-resolved (no need to set on Vercel):
 
-| Variable             | Falls back to                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SENTRY_RELEASE`     | ADR-163 per-environment release projection: production-on-`main` uses resolved app semver; preview / production-from-non-main uses the `VERCEL_BRANCH_URL` host label; development uses `dev-<shortSha>`; `SENTRY_RELEASE_OVERRIDE` wins first. **Not** the git SHA — the SHA is metadata, attached separately. See [ADR-163](../architecture/architectural-decisions/163-sentry-release-identifier-and-vercel-production-attribution.md) §1–§2. |
-| `SENTRY_ENVIRONMENT` | `VERCEL_ENV` **constrained by** `VERCEL_GIT_COMMIT_REF` per the [ADR-163 §3 truth table](../architecture/architectural-decisions/163-sentry-release-identifier-and-vercel-production-attribution.md#3-production-attribution-requires-both-vercel_envproduction-and-vercel_git_commit_refmain). A `VERCEL_ENV=production` build from a non-main branch is downgraded to `preview`.                                                               |
-| git SHA (Sentry tag) | `VERCEL_GIT_COMMIT_SHA` — attached to every event as the `git.commit.sha` Sentry tag, and to the release itself via `@sentry/esbuild-plugin`'s `release.setCommits.commit` field. Repo identity is resolved from `SENTRY_REPO_SLUG` or Vercel Git metadata, not hardcoded in source.                                                                                                                                                             |
+| Item                 | Value                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sentry release       | ADR-163 per-environment release projection: production-on-`main` uses resolved app semver; preview / production-from-non-main uses the `VERCEL_BRANCH_URL` host label; development uses `dev-<shortSha>`; `SENTRY_RELEASE_OVERRIDE` wins first. **Not** the git SHA — the SHA is metadata, attached separately. See [ADR-163](../architecture/architectural-decisions/163-sentry-release-identifier-and-vercel-production-attribution.md) §1–§2.                                                    |
+| Sentry environment   | `SENTRY_ENVIRONMENT_OVERRIDE` wins first, for events only: the build's deploy record does not read it. Otherwise `VERCEL_ENV` **constrained by** `VERCEL_GIT_COMMIT_REF` per the [ADR-163 §3 truth table](../architecture/architectural-decisions/163-sentry-release-identifier-and-vercel-production-attribution.md#3-production-attribution-requires-both-vercel_envproduction-and-vercel_git_commit_refmain). A `VERCEL_ENV=production` build from a non-main branch is downgraded to `preview`. |
+| git SHA (Sentry tag) | `VERCEL_GIT_COMMIT_SHA` — attached to every event as the `git.commit.sha` Sentry tag, and to the release itself via `@sentry/esbuild-plugin`'s `release.setCommits.commit` field. Repo identity is resolved from `SENTRY_REPO_SLUG` or Vercel Git metadata, not hardcoded in source.                                                                                                                                                                                                                |
 
 Optional:
 
@@ -87,13 +87,12 @@ at startup to prevent accidental PII collection.
 
 Set in the execution environment (CI, local `.env.local`, or shell):
 
-| Variable                    | Value                                      |
-| --------------------------- | ------------------------------------------ |
-| `OBSERVABILITY_SINKS`       | `["sentry"]`                               |
-| `OBSERVABILITY_FIXTURES`    | `false`                                    |
-| `SENTRY_DSN`                | Search CLI project DSN from Step 1         |
-| `SENTRY_RELEASE`            | Set explicitly (no Vercel auto-resolution) |
-| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                                      |
+| Variable                    | Value                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `SENTRY_MODE`               | `sentry` (the default, `off`, sends nothing)                                           |
+| `SENTRY_DSN`                | Search CLI project DSN from Step 1                                                     |
+| `SENTRY_RELEASE_OVERRIDE`   | The release name. Without it, the release is `local-dev`; `SENTRY_RELEASE` is not read |
+| `SENTRY_TRACES_SAMPLE_RATE` | `1.0`                                                                                  |
 
 **Note**: Search CLI Sentry adoption is complete (2026-04-12). Local
 `.env.local` credentials provisioned. The Search CLI has no Vercel
@@ -112,7 +111,7 @@ for the historical CLI split, `.sentryclirc` composition rules, and
 the artefact-bundle-vs-release model that still describes the resulting
 Sentry-side state.
 
-1. Ensure `SENTRY_RELEASE` resolves to the ADR-163 release row for the
+1. Ensure the Sentry release resolves to the ADR-163 release row for the
    deployment being inspected. The SHA is attached separately as a Sentry tag and via
    `releases set-commits`. See
    [ADR-163 §1–§2](../architecture/architectural-decisions/163-sentry-release-identifier-and-vercel-production-attribution.md).
@@ -136,9 +135,12 @@ Sentry-side state.
 
 Local evidence generation: set
 `SENTRY_RELEASE_REGISTRATION_OVERRIDE=1` plus
-`SENTRY_RELEASE_OVERRIDE=<version>` (and a valid `SENTRY_AUTH_TOKEN`)
-and run `pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http
-build`. The composition root will exercise the same sequence the
+`SENTRY_RELEASE_OVERRIDE=<version>`, a valid `SENTRY_AUTH_TOKEN`,
+`SENTRY_ORG`, `SENTRY_PROJECT`, `SENTRY_REPO_SLUG` and
+`VERCEL_GIT_COMMIT_SHA`, and run
+`pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http build`.
+Without any one of the last four, the build fails with an error that names
+what is missing. The composition root will exercise the same sequence the
 Vercel Build Command uses. Leaving the override pair unset in dev skips
 the plugin entirely and just produces `dist/` with hidden source-maps.
 
@@ -246,12 +248,12 @@ crossings; everything else comes from `@sentry/esbuild-plugin` itself
 on stdout/stderr (vendor-controlled format). These form the operational
 contract for troubleshooting:
 
-| Pattern                                                                            | Channel       | Meaning                                                                                                                                                                        |
-| ---------------------------------------------------------------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `[esbuild.config] Sentry plugin skipped: registration_disabled_by_policy`          | stdout        | `createSentryBuildPlugin` returned `kind=disabled` per ADR-163 §3 / §4 policy (dev without override pair). No-op.                                                              |
-| `[esbuild.config] Sentry plugin enabled: release=<ver> env=<env>`                  | stdout        | Plugin injected with the resolved release name and environment. Vendor logs follow on stdout/stderr.                                                                           |
-| `[esbuild.config] Sentry build-plugin intent error: { kind: '<k>', ... }`          | stderr        | Boundary read failed (missing `SENTRY_AUTH_TOKEN`, app version / branch URL for the selected release row, or commit SHA in a registered env). Build aborts with non-zero exit. |
-| Vendor `@sentry/esbuild-plugin` log lines about release upsert / source-map upload | stdout/stderr | Vendor-controlled output covering the §6.0–§6.6 outcomes (release create-or-update, set-commits, debug-id injection, artefact upload, finalize, deploy event).                 |
+| Pattern                                                                            | Channel       | Meaning                                                                                                                                                                                                                                                                                                                     |
+| ---------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[esbuild.config] Sentry plugin skipped: registration_disabled_by_policy`          | stdout        | `createSentryBuildPlugin` returned `kind=disabled` per ADR-163 §3 / §4 policy (dev without override pair). No-op.                                                                                                                                                                                                           |
+| `[esbuild.config] Sentry plugin enabled: release=<ver> env=<env>`                  | stdout        | Plugin injected with the resolved release name and environment. Vendor logs follow on stdout/stderr.                                                                                                                                                                                                                        |
+| `[esbuild.config] Sentry build-plugin intent error: { kind: '<k>', ... }`          | stderr        | Boundary read failed (missing `SENTRY_AUTH_TOKEN` on a production build from `main`, or missing app version / branch URL for the selected release row, or commit SHA in a registered env). Build aborts with non-zero exit. A preview build with no `SENTRY_AUTH_TOKEN` passes and skips the release and source-map upload. |
+| Vendor `@sentry/esbuild-plugin` log lines about release upsert / source-map upload | stdout/stderr | Vendor-controlled output covering the §6.0–§6.6 outcomes (release create-or-update, set-commits, debug-id injection, artefact upload, finalize, deploy event).                                                                                                                                                              |
 
 **Verification**:
 
@@ -297,9 +299,17 @@ contract for troubleshooting:
 
 ## Rollback
 
-Remove `SENTRY_DSN` or deploy with the observability runtime configured for its
-noop path and redeploy. The runtime creates a noop observability bundle with no
-Sentry network calls. No code change required.
+Set `SENTRY_MODE=off`, or remove it, and redeploy. The runtime creates a noop
+observability bundle with no Sentry network calls. The build still registers the
+release. No code change required.
+
+On the HTTP MCP server, if `OBSERVABILITY_SINKS` lists `posthog`, take `posthog`
+out in the same change: the server refuses to start with `posthog` selected and
+Sentry off.
+
+Do not remove `SENTRY_DSN` alone. With `SENTRY_MODE=sentry` and no DSN, the HTTP
+MCP server's build fails; the Search CLI prints a warning and runs without
+Sentry.
 
 ## Vercel Log Drains as an Alternative
 
@@ -320,11 +330,11 @@ This is a future evaluation, not a current recommendation.
 
 ## What the Code Does in Each Mode
 
-| Mode      | Sentry SDK           | Logger sinks             | Error capture           | Spans                    | Flush                     |
-| --------- | -------------------- | ------------------------ | ----------------------- | ------------------------ | ------------------------- |
-| `off`     | Not initialised      | stdout only              | Noop                    | Synthetic (context only) | Noop                      |
-| `fixture` | Not initialised      | stdout + in-memory store | In-memory store         | Synthetic (context only) | Noop                      |
-| `sentry`  | Initialised with DSN | stdout + Sentry logger   | Live `captureException` | Real OTel spans          | Bounded flush at shutdown |
+| `SENTRY_MODE` | Sentry SDK           | Logger sinks             | Error capture           | Spans                              | Flush                     |
+| ------------- | -------------------- | ------------------------ | ----------------------- | ---------------------------------- | ------------------------- |
+| `off`         | Not initialised      | stdout only              | Noop                    | Synthetic (context only)           | Noop                      |
+| `fixture`     | Not initialised      | stdout + in-memory store | In-memory store         | Synthetic (context only)           | Noop                      |
+| `sentry`      | Initialised with DSN | stdout + Sentry logger   | Live `captureException` | Real OTel spans (HTTP server only) | Bounded flush at shutdown |
 
 ## Observability Boundary
 

@@ -458,6 +458,132 @@
         "**/*.ts"
       ]
     },
+    "@oaknational/graph-core#lint": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "eslint.config.ts",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-core#lint:fix": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": false,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "eslint.config.ts",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-core#type-check": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "tsconfig.json",
+        "tsconfig.build.json",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-ingest#lint": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "eslint.config.ts",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-ingest#lint:fix": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": false,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "eslint.config.ts",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-ingest#type-check": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "tsconfig.json",
+        "tsconfig.build.json",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-validate#lint": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "eslint.config.ts",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-validate#lint:fix": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": false,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/eslint.config.ts",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "eslint.config.ts",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
+    "@oaknational/graph-validate#type-check": {
+      // Same constraint as agent-tools: its smoke test imports this package by name, whose types are in its own dist.
+      "dependsOn": ["build", "^build"],
+      "cache": true,
+      "outputs": [],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/tsconfig.base.json",
+        "tsconfig.json",
+        "tsconfig.build.json",
+        "tsconfig.lint.json",
+        "**/*.ts"
+      ]
+    },
     "@oaknational/agent-tools#test": {
       "dependsOn": ["^build"],
       "cache": true,
