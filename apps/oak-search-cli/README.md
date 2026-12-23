@@ -81,8 +81,8 @@ Field-integrity tooling:
 - shared index resolver primitives are canonical on SDK `/read`; admin modules consume them via
   SDK `/admin` re-exports (not direct `/read` imports), and never through transitive internal paths
 
-This policy is enforced by lint in `apps/oak-search-cli/eslint.config.ts` and
-fixture-backed integration tests in `apps/oak-search-cli/eslint-boundary.integration.test.ts`.
+This policy is enforced by `pnpm lint`, through `apps/oak-search-cli/eslint.config.ts` and
+`apps/oak-search-cli/eslint.boundary-rules.ts`.
 
 ---
 
