@@ -1,0 +1,13 @@
+{
+  "rows": [
+    151
+  ],
+  "breaks": {
+    "closing-as": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-5.md [closing]"
+      ]
+    }
+  }
+}

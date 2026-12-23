@@ -1,0 +1,13 @@
+{
+  "rows": [
+    99
+  ],
+  "breaks": {
+    "unknown-heading": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-5.md"
+      ]
+    }
+  }
+}

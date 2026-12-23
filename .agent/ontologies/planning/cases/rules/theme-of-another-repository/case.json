@@ -1,0 +1,13 @@
+{
+  "rows": [
+    29
+  ],
+  "breaks": {
+    "theme-not-listed": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-5.md"
+      ]
+    }
+  }
+}

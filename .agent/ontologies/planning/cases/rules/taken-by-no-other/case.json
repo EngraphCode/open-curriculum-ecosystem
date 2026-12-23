@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "taken-by-no-other": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-2.md [takenBy]"
+      ]
+    }
+  }
+}

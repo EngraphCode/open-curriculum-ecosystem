@@ -1,0 +1,17 @@
+{
+  "rows": [],
+  "breaks": {
+    "known-type": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-5.md"
+      ]
+    },
+    "criterion-accepted": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-5.md"
+      ]
+    }
+  }
+}
