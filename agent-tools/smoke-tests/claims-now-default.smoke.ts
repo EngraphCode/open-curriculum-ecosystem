@@ -8,9 +8,11 @@ import { promisify } from 'node:util';
 
 import { unwrapOrThrow } from '@oaknational/result';
 
-import { readClosedClaimsFile } from '../src/collaboration-state/state-file-readers';
+import {
+  readActiveClaimsFile,
+  readClosedClaimsFile,
+} from '../src/collaboration-state/state-file-readers';
 import { EMPTY_CLOSED_CLAIMS_ARCHIVE_JSON } from '../src/collaboration-state/state-file-seeds';
-import { readRegistry } from '../src/commit-queue/registry';
 import { LEGACY_CLAIM, claimsFileText } from './commit-queue-registry-fixture';
 
 /**
@@ -56,7 +58,7 @@ async function proveHeartbeatWithoutNow(): Promise<void> {
   await withClaimFiles(async ({ active }) => {
     await claims('heartbeat', '--active', active, '--claim-id', LEGACY_CLAIM.claim_id);
 
-    const registry = unwrapOrThrow(await readRegistry(active));
+    const registry = unwrapOrThrow(await readActiveClaimsFile(active));
     assertReadFromTheClock(registry.claims[0].heartbeat_at);
   });
 }
