@@ -1,0 +1,11 @@
+# Findings in history that were read one by one and are not secrets. Each line is the exact
+# fingerprint of one finding, <commit>:<file>:<rule>:<line>, and never a pattern.
+
+# A made-up fixture, confirmed by the repository's owner on 23 December 2026.
+929a5ea57b41c9f7c76f70a922a7862aa3ab1e27:apps/oak-curriculum-mcp-streamable-http/build-scripts/validate-deploy-config.integration.test.ts:stripe-access-token:22
+
+# A run of the alphabet.
+8ede4a39c8a8e472d54a5fce539a22dc547de0d4:apps/oak-curriculum-mcp-streamable-http/build-scripts/validate-deploy-config.integration.test.ts:stripe-access-token:190
+
+# A run of the alphabet.
+2e35a7c1960ca71e571c5d4624b9bd91b7c8230d:agent-tools/src/validators/operator-profile/operator-profile-frontmatter.unit.test.ts:aws-access-token:123
