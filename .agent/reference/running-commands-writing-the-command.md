@@ -27,7 +27,7 @@ An item marked "once" rests on one source: weigh it as an observation.
 - Send logs, error output and other scratch files to the session's own scratch directory, not to the checkout, where they dirty a shared tree, nor to the system temporary directory. If a script put them in the wrong place, remove them when the run ends.
 - Agents of one session share one scratch directory. Keep your files in a folder named for your lane, or put a distinguishing token in every file name, or one agent overwrites another's file, or reads a stale log as the result of a command that never ran.
 - Have scratch scripts take their paths as arguments: the write hook refuses file content that holds a machine-specific path. (once, 2026-12)
-- Pass file names NUL-separated, for example `git diff-tree -z` piped to `xargs -0`, and check that the number scanned equals the number expected. A loop that splits names at spaces silently skips those files and can report clean. (once, 2026-07)
+- Pass file names NUL-separated, for example `git diff-tree -r -z --name-only --no-commit-id <base> <head>` piped to `xargs -0`, and check that the number scanned equals the number expected. A loop that splits names at spaces silently skips those files and can report clean. (once, 2026-07)
 - End a tool's options with `--` before passing file names, since a file named like an option would be parsed as one. (once, 2026-10)
 - Give grep a pattern that begins with a hyphen, such as `->`, with `-e <pattern>` or after `--`. (once, 2026-06)
 - Put single quotes round a search pattern that contains pipe characters, also in a command written into a plan or check. Unquoted, the shell can read the pipes as pipelines. (once, undated)
