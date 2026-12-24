@@ -26,7 +26,7 @@ codex:
     the template referenced above.
 
     Mode: do the one job the brief gives, keep the progress log it names, start no
-    agent, and report.
+    agent but a job-card runner or a Cricket suite, and report.
 ---
 
 ## Delegation Triggers

@@ -70,18 +70,19 @@ Practice change.
 
 ### Start an Agent for a Job
 
-1. Name the job, then the role whose **For** fits it in `roles.md`. Check that role's
-   **Started by**, §Routing, and §Terms, Who starts an agent, allow you to start it. Under a
-   Coordinator on your computer, ask it to start any check you want; a Cricket suite or a runner for
-   a job card you may start yourself.
-2. Find that role's definition in the register. For a judgement in one domain, choose the
-   domain specialist the roster names for it; for a general review, the `reviewer` with a
-   perspective. A role with no definition is started as a session or subagent with its brief
-   alone.
-3. Write the brief as `roles.md` §Briefs says. For a `reviewer`, the brief names its perspective
-   and its stance (verify or challenge), and gives only what the perspective's **Given** lists.
-   The reviewer runs on `strong` unless it is started on `frontier`, by passing that tier's model
-   in the call that starts it (`roles.md` §Reviewer; the coordinator template's §Checks).
+1. Name the job, then the role whose **For** fits it in `roles.md`. Check that its **Started by**,
+   §Routing and §Terms allow it.
+2. Find its definition in the register: for a judgement in one domain, the specialist the roster
+   names; for a general review, the `reviewer`. A role with none starts with its brief.
+3. Write the brief as `roles.md` §Briefs says, with each limit in words, not a rule's name: what it
+   may not touch or may only read, whose name it writes under. A limit that binds you binds it. Name
+   a change by an exact verb. A `reviewer` gets its perspective, its stance and only what the
+   perspective's **Given** lists; this host keeps no table of review sizes.
+4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
+   others will rely on first says the job back and changes nothing: open its brief with that. Before
+   you answer, a fresh `reviewer` checks it against the brief and the owner's words. A Runner says
+   nothing back; a planner, a reviewer or an adjudicator only where its brief asks. Where nobody can
+   answer, [`nobody-can-answer`](components/behaviours/nobody-can-answer.md) holds.
 
 ### Add or Change a Role
 
@@ -108,11 +109,6 @@ Practice change.
    `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets
    its catalogue line.
 3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
-
-### Size a Review
-
-1. This host keeps no table of review sizes, so a review set of work has the three perspectives
-   `roles.md` §Checks names (`impact`, `built`, `goal`), a plain fix apart.
 
 ### Add a Perspective
 
