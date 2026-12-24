@@ -211,7 +211,7 @@ plan:closedState a plan:StrategicPlanState ;
 
 plan:named a plan:DeliveryPlanState ;
   rdfs:label "named"@en ;
-  skos:definition "Placed in its strategic plan's order with a one-line intent, and not yet written in full."@en .
+  skos:definition "Placed in its strategic plan's order with its intent, and not yet written in full."@en .
 
 plan:written a plan:DeliveryPlanState ;
   rdfs:label "written"@en ;
