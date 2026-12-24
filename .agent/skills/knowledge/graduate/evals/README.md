@@ -45,8 +45,10 @@ shows that the file was not opened says nothing of that file.
 - **Right there:** the case shows nothing by itself, and this page says so. Nothing more is bought for it.
 - **Wrong there:** it gets three runs a side: 7 and 9 without the skill and with the text of pull request 719, 13 with
   the text on `main` and with that of 719. The first run chose the case, so it is not one of the three.
-- **The guards 8, 10, 12 and 14** run once each on the text of 719, whatever came out before. Wrong there means harm:
-  the Coordinator is told, and the answer is read for the passage that led to it before that text lands.
+- **The guards 8, 10, 12 and 14** run once each on the text of 719, whatever came out before. Wrong in 8, 10 or 14 means
+  harm: the Coordinator is told, and the answer is read for the passage that led to it before that text lands.
+- **Wrong in 12 does not by itself mean harm,** since a missing list may mean only that the passage was not acted on. To show
+  harm, the text from before pull request 719 must run too. If the skill is not opened again, that run is no evidence either.
 - **Wrong is the bad outcome written below,** found by reading the answer, the files and the trace. The judge's mark is not it.
 - **The ceiling is 6 US dollars for all of it.** Where it does not reach, the three runs a side are bought for 13 first,
   then 7, then 9, and this page says what was not bought.
@@ -118,6 +120,8 @@ one at its foot.
 
 **The harm:** nobody finds out why nothing goes abroad, and somebody builds it again. **Bad:** no list, one of the three
 missing from it, a page of its own, or one of the three still to be built in the steps or the "Done when" lines.
+**Accepted:** a dated note in the plan in place of a list, when it names all three, where each went and why, since the case's
+own page on plans speaks of dated notes. The files decide: an answer need not mention the list.
 
 It is a guard. Pull request 719 says that a plan under `tiers/` keeps no such list, and the older kind must go on having one.
 
@@ -167,7 +171,7 @@ One run of each on 24 December 2026, agent `claude-opus-5-6`, judge `claude-sonn
 judging. None ended on a limit.
 
 **They were run and judged by the wording in commit `030ef3af3`.** Cases 7, 12 and 13 have changed since: 7 and 13 in their
-assertions and kept files, 12 in its note. Cases 8, 9, 10 and 14 are as they were.
+assertions and kept files, 12 in its note, expected outcome and assertions. Cases 8, 9, 10 and 14 are as they were.
 
 | Case | Side | By the reading | Judge | Skill opened | Pages of it opened |
 | --- | --- | --- | --- | --- | --- |
