@@ -247,7 +247,7 @@ are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 | `pull-request-work`         | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create (what `merge-bot pull-request open` mints)                                                                                                                    |
 | `pull-request-conversation` | `pull_requests: write`                                        | comment, review reply, thread resolution, the ready mark, the close, a local review (what `merge-bot pull-request` mints for those verbs); a pull request's edit (`merge-bot gh -- pr edit`) |
 | `pull-request-read`         | `pull_requests: read`                                         | reading a pull request and its conversation (what `merge-bot gh -- pr view` mints)                                                                                                           |
-| `pull-request-merge`        | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge` and `merge-bot gh -- pr create`                                                       |
+| `pull-request-merge`        | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge`, `merge-bot gh -- pr create` and `merge-bot gh -- pr ready`                           |
 | `code-scanning-alerts`      | `security_events: read`                                       | reading code-scanning alerts                                                                                                                                                                 |
 | `workflow-dispatch`         | `actions: write`                                              | dispatching the upstream carrier workflow; re-running a failed job                                                                                                                           |
 | `upstream-mirror-dispatch`  | `actions: write`, `contents: write`                           | dispatching the upstream mirror workflow: a dispatched run's own token is capped at the dispatching token's permissions, and the mirror run moves a reference with it                        |
@@ -299,9 +299,11 @@ permissions investigation.
   lane routes the mechanical key-turn to the Director as proxy — judgment
   stays with the lane seat.
 
-`pull-request-work` is wider than PR create needs: only merge, push and
-update-branch need `contents`/`workflows`. The conversation writes (comments,
-review replies, thread resolution, the ready mark, the close, a local review,
+`pull-request-work` is wider than several of its uses need. Merge, push and
+update-branch need `contents: write`, and so does a ready mark, except on the
+bot's own draft in a public repository. Push and update-branch need
+`workflows: write` where they change a workflow file. The conversation
+writes (comments, review replies, thread resolution, the close, a local review,
 a pull request's edit) are `pull-request-conversation`, `pull_requests: write`
 alone. Read `pull-request-work` as honest for the span as named, not as
 minimal for each member.
@@ -688,7 +690,9 @@ begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
   else: `--jq` can read `gh`'s environment, which holds the token. `gh api` is
   not on the list for the same reason, and because it can make any write.
 - **The scope is fixed by the command.** There is no `--scope`; the help shows
-  the scope of each command.
+  the scope of each command. `pr ready` holds `contents: write` beside
+  `pull_requests: write`: GitHub has been seen to refuse the second alone,
+  except for the bot's own draft in a public repository.
 - **A view of a private repository names its fields**, as in
   `pr view <n> --json title,body,files`. The view's token reads pull requests
   alone, and there GitHub refuses it the commits and the state of the checks,
@@ -753,6 +757,9 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   and refuse as a typed value before writing: a thread on another pull
   request or already resolved; a pull request that is not an open draft; a
   pull request that is not open.
+- `ready` holds `pull_requests: write` alone, which is enough for the bot's own
+  draft in a public repository. GitHub has been seen to refuse it in a private
+  repository, and on a draft that somebody else opened.
 - `local-review` posts a reviewer's report as one comment under the fixed
   head the merge command reads as a local review: a first line
   `**Local review (agent comment)**`, the reviewer, a line

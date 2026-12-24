@@ -52,7 +52,7 @@ describe('merge-bot gh, a command on the list', () => {
   it.each([
     [['pr', 'edit', '7', '--title', 'T'], 'pull-request-conversation'],
     [['pr', 'comment', '7', '--body-file', BODY_FILE], 'pull-request-conversation'],
-    [['pr', 'ready', '7'], 'pull-request-conversation'],
+    [['pr', 'ready', '7'], 'pull-request-merge'],
     [['pr', ...CREATE, '--body-file', BODY_FILE], 'pull-request-merge'],
     [['pr', 'merge', '7', '--merge', '--match-head-commit', SHA], 'pull-request-merge'],
   ])('mints for %j the scope %s', async (args, scope) => {
