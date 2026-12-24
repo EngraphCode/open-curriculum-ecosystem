@@ -1,4 +1,7 @@
 Not ready (3)
-- Labels that carry the light (alpha/work-plan-4.md): waits for The search itself (alpha/work-plan-2.md): the three steps as the search uses them
-- Find the cold evenings (beta/work-plan-10.md): waits for The search itself (alpha/work-plan-2.md): the form of a search
-- Send one message (beta/work-plan-11.md): waits for Find the cold evenings (beta/work-plan-10.md): the evenings that are cold
+- Labels that carry the light (alpha/work-plan-4.md)
+  - waits for The search itself (alpha/work-plan-2.md): the three steps as the search uses them
+- Find the cold evenings (beta/work-plan-10.md)
+  - waits for The search itself (alpha/work-plan-2.md): the form of a search
+- Send one message (beta/work-plan-11.md)
+  - waits for Find the cold evenings (beta/work-plan-10.md): the evenings that are cold
