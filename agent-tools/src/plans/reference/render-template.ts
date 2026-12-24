@@ -13,6 +13,7 @@ import type { FieldEntry, PartEntry, TemplateEntry, TierEntries } from './templa
 const HEAD = [
   'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
   'Then take out these comments and those of the page.',
+  'Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`.',
 ];
 /** `id` is RDF's own, so the ontology has no words for it. */
 const ID_WORDS = 'A random UUID in lower case, written once, such as `uuidgen` gives.';
