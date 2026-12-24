@@ -44,8 +44,9 @@ write nothing there. To write or change a plan under `tiers/`:
    lists more than one work plan, and no other, also has `midpoint`: the `id` of
    the listed work plan whose end is the middle of the work. Choose it again when
    you add one. Where the delivery plan already has twelve work plans, counting
-   those closed and those that take its slot, add none: stop, and tell the
-   Coordinator who runs it.
+   those closed and those that take its slot, add none. If you do not run that
+   plan, stop, and tell the Coordinator who runs it. If you do, follow "Splitting"
+   in the [planning ontology](references/planning-ontology.md#size-and-splitting-of-a-delivery-plan).
 2. Before each commit that changes a plan, stage every change under that
    repository's `.agent/plans/tiers/`. Then run `pnpm agent-tools:plans` in this
    checkout: it checks this repository's plans and prints what is ready. To check
