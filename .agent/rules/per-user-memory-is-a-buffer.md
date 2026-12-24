@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Platform-specific per-user memory (Claude Code and Codex per-user stores, and any other harness's) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/rules/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
+description: Platform-specific per-user memory (Claude Code and Codex per-user stores, and any other harness's) is a buffer with a drainage contract into in-repo canonical surfaces (field notes/distilled/skills/PDRs), not a personal accumulator. Sweep own platform at session-handoff and graduate; cross-platform ingestion is consolidation-time.
 ---
 
 # Platform-Specific Per-User Memory Is a Buffer
@@ -14,7 +14,7 @@ Vendor-managed per-user memory surfaces — Claude Code
 and any other harness's equivalent store — are
 **platform-specific buffers** with a drainage contract into the
 in-repo canonical surfaces. They are not personal accumulators and
-not a substitute for `field-notes.md` / `distilled.md` / rules / PDRs.
+not a substitute for `field-notes.md` / `distilled.md` / skills / rules / PDRs.
 
 ## The Invariant
 
@@ -120,7 +120,7 @@ and the cross-platform sweep produces value rather than noise.
 When per-user memory entries are graduated to in-repo homes:
 
 1. Land the graduation (new skill / check / PDR, or an amendment
-   of one; no new rule).
+   of one or of an existing rule; no new rule file).
 2. Update the per-user memory file's body with a "Graduated to
    <repo-path>" marker; keep the original substance as audit
    trail.
