@@ -1,18 +1,17 @@
 # A plan has at most the lines, and at most the characters, that planning.ttl gives for its tier. The front
 # matter is not counted. Blank lines and comments are. A plan that has ended is counted too, since it is still
-# read. Cut what is said twice, or split the plan.
+# read. Cut what is said twice, or split the plan; a vision is only cut, since a repository has one.
 #
 # This is a query because it compares a number on the plan with a number on the plan's tier. The counts are
 # the loader's. A plan that is over in both gives two findings. A tier with no limit passes every plan here,
-# and breaks tier-with-no-size.
+# and breaks tier-with-no-size. The message names the tier by its IRI, which is what an author writes in
+# `type`, so a tier with no label is held to its limits too.
 PREFIX plan: <https://example.org/oce/planning#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject a ?tier .
-  ?tier rdfs:label ?name .
   {
     ?subject plan:lineCount ?count .
     ?tier plan:maxLines ?most .
@@ -25,8 +24,9 @@ WHERE {
   FILTER(?count > ?most)
   BIND(sh:Violation AS ?severity)
   BIND(CONCAT(
-    "The page has ", STR(?count), " ", ?unit, ", and the most for the tier `", STR(?name), "` is ", STR(?most),
-    ". Cut what is said twice, or split the plan. This limit is never waived. The front matter is not counted. ",
-    "Comments are counted too: take out those you do not need."
+    "The page has ", STR(?count), " ", ?unit, ", and the most for the tier `", REPLACE(STR(?tier), "^.*#", ""),
+    "` is ", STR(?most), ". Cut what is said twice, or split the plan; a vision is only cut, since a repository ",
+    "has one. This limit is never waived. The front matter is not counted. Comments are counted too: take out ",
+    "those you do not need."
   ) AS ?message)
 }
