@@ -73,10 +73,10 @@ PRIMARY="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 NEXT="$(pnpm --silent agent-tools coordination successor-name --base "$BASE")"
 NEXT_TREE="$PRIMARY/.claude/worktrees/$(printf '%s' "$NEXT" | tr / -)"
 git worktree add --no-track "$NEXT_TREE" -b "$NEXT" "$BASE"
-echo "branch: $NEXT worktree: $NEXT_TREE"
+echo "branch: $NEXT worktree: $NEXT_TREE cut: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 ```
 
-The script prints the branch and its worktree. Make that worktree buildable
+The script prints the branch, its worktree and the time of the cut. Make that worktree buildable
 (`set-up-worktree-lane`, step 3). Once that has succeeded, run
 `pnpm agent-tools merge-bot push --branch <branch>` in it, in a call of its own.
 
@@ -92,9 +92,11 @@ branch from becoming the new branch's upstream.
 
 The draft pull request opens under the bot's identity straight after the first
 records commit is pushed, because GitHub refuses a pull request with no commits
-ahead of its base (2026-09-27). Then post the branch's name on the canonical
-comms stream, so that a second session with records uses this branch and cuts no
-other.
+ahead of its base (2026-09-27). That pull request's body gives the cut time that the
+script printed, and keeps it when the fold rewrites the body: where no broadcast was
+made, read the hour of the cut there. Then tell every other live seat the branch's
+name, by direct message or on the canonical comms stream, so that a second session
+with records uses this branch and cuts no other.
 
 ## When this fires
 
