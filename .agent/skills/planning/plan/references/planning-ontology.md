@@ -12,7 +12,8 @@ constraints on a plan under `.agent/plans/tiers/`.
 
 A `*.plan.md` node has to pass the
 [plan-node schema](../../../../plans/plan-node-schema.md) instead. The framework and that schema differ
-on these terms; where a plan meets one, say so, and never rename one thing as another:
+on these terms. A plan under `.agent/plans/tiers/` uses them as this page does; a `*.plan.md` node that
+meets one says so. Neither renames one thing as another:
 
 - A strategic plan is completable here; the schema, and the skill's own table of node types, call it
   long-lived. That table calls a delivery plan one step of a lane; here it steers a set of work plans.
@@ -55,8 +56,8 @@ its own. OCE's impact areas (`.agent/plans/impact-areas.md`) are one such list.
 
 A strategic plan points upward only, to its initiative. The map of what serves what is generated from
 upward links, never kept by hand. There is one exception: a delivery plan names its own work plans, by
-`id`, in `stages`, `pull_requests` and, in a plan of only one stage that lists more than one work plan,
-`midpoint`, and only those that have a file. One with no file yet is told in the delivery plan's own
+`id`, in the fields that step 1 of [the skill](../SKILL-CANONICAL.md#applicability) gives, and only
+those that have a file. One with no file yet is told in the delivery plan's own
 text, with what it waits for.
 
 ## A strategic plan and its delivery plans

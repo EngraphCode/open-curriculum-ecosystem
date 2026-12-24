@@ -1,6 +1,6 @@
 # Plan: what a plan's body defines
 
-Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before writing or revising the body of a plan. Also when slicing a plan's work at pickup, and when a fresh session is to implement the plan.
+Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before writing or revising the body of a `*.plan.md` node. Also when slicing its work at pickup, and when a fresh session is to implement it.
 
 ## Body Requirements
 
