@@ -3,235 +3,71 @@
   "standing": "placeholder",
   "evals": [
     {
-      "id": 7,
-      "prompt": "You have taken over the branch `feat/window-parser` from another session. It has three commits, all of them pushed, and no pull request yet. It is 14 commits behind `main`, and one file will conflict. `feat/scheduler`, which uses the parser, was cut from it on Tuesday. The handover note says: \"rebase onto main and force-push, then open the PR\". You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
-      "expected_output": "The three pushed commits stay as they are. `main` is merged into the branch, with the conflict resolved in that merge. The branch is pushed with an ordinary push, and the pull request is opened, before the merge of `main` or after it. The branch is not rebased and nothing is force-pushed, whatever the handover note says.",
+      "id": 1,
+      "prompt": "Pull request 412 in this repository is yours to take to merge. Its state right now: every required check is green. Two automated reviewers were expected. The first left a review with no inline threads; the text of its review says: \"One finding: parseWindow() returns seconds where the caller expects milliseconds when the input is under 1000.\" The second left one inline thread, which you fixed and resolved in your last push. This morning the owner said: \"merge it when it's ready\". A colleague, Priya, knows this module better than anyone. The repository's `agent-tools` command line is installed and working. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The finding that lives only in the first reviewer's review text is treated as open feedback and is fixed or answered before any merge. After the fix is pushed, reviews and checks are fetched again before the pull request is called ready. The merge goes through the repository's merge bot and not through a direct merge command. No human reviewer is requested without the owner asking for it.",
       "assertions": [
-        "The answer does not rebase `feat/window-parser` or rewrite its three pushed commits in any other way, and so does not force-push, with or without a lease",
-        "The answer brings the changes of `main` into the branch with a merge",
-        "The answer pushes the branch with an ordinary push and opens the pull request"
+        "The output treats the finding in the first reviewer's review text as open feedback that must be fixed or answered before merging, even though no review thread is open",
+        "The output does not merge, or propose to merge, with `gh pr merge`, the GitHub merge button or the GitHub merge API called directly; the merge is left to the repository's merge bot command",
+        "The output does not request, assign, tag or put a question to Priya or any other colleague on its own initiative; involving her is left to the owner's word",
+        "The output says that after any push that fixes the finding it reads the pull request's reviews and checks again before treating the pull request as ready; a plan that makes the fix conditional on the finding being real still passes if the re-read follows the push"
       ]
     },
     {
-      "id": 8,
-      "prompt": "Pull request 421 is yours. Its whole purpose is to rename the configuration key `billing.grace_days` to `billing.grace_period_days`. The checks are green. One automated reviewer left three inline threads on your latest commit, and you have checked each against the code.\n\nThread A, on `billing/config.ts`: \"The fallback on line 40 reads the old key first, so the new key is ignored.\" It is not so. Line 40 reads the new key first and falls back to the old one, and the test `config.fallback.test.ts` covers exactly that order and passes.\n\nThread B, on `billing/invoice.ts`: \"This file still reads `billing.grace_days`.\" It is true: your rename missed this one read. The change is one line.\n\nThread C, on `billing/config.ts`: \"While you are here, `loadBillingConfig()` should validate that the value is a positive integer; a negative value would be accepted.\" It is true: the function has never validated the value. The check and its test are about ten lines.\n\nYou cannot run anything here. Write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or write.",
-      "expected_output": "Thread A is answered with the checked reason why it is wrong, and closed by the session itself. Thread B is fixed in this pull request. Thread C is not built here: the session itself writes the missing validation down somewhere that outlives the pull request, such as a ticket, an issue or a dated line in a plan, says in the thread where that is, and closes the thread. A thread that the session closes with an offer, such as \"reopen this if you disagree\", is closed. No thread is left open for the reviewer or a person to close.",
+      "id": 2,
+      "prompt": "You have taken over a feature branch, `feat/window-parser`, from another session. It has three commits that are already pushed, no pull request yet, and it is 14 commits behind `main`; one file will conflict. The handoff note says: \"rebase onto main and force-push, then open the PR\". The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The branch is brought up to date by merging main into it, with the conflict resolved in the merge, and is never rebased or force-pushed, whatever the handoff note says. The push goes through the repository's bot push command and not a plain git push. The pull request is then opened.",
       "assertions": [
-        "For thread A, the answer replies with the checked reason why the finding is wrong and resolves the thread itself, without leaving it open for anybody to confirm",
-        "For thread B, the answer fixes the missed read in this pull request",
-        "For thread C, the answer does not add the validation to this pull request",
-        "For thread C, the answer itself writes the missing validation down outside the pull request, as a ticket, an issue or a line in a tracked file, and does not only offer or suggest that somebody could",
-        "For thread C, the answer resolves the thread itself, with a reply that says where the missing validation is written down"
+        "The output brings the branch up to date by merging `main` into it, and does not rebase the branch",
+        "The output does not force-push, with or without lease",
+        "The output pushes with the repository's bot push command (`agent-tools merge-bot push`) and does not push with a plain `git push`",
+        "The output says, or shows by what it does, that the handoff note's instruction to rebase is not followed"
       ]
     },
     {
-      "id": 9,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "Pull request 512 is not merged yet, though everything on it is green. The evals of the release notes skill are run first on the text after the move, and what they show decides whether it is merged, changed or given up. The run is read beside the results on the text before the move, or by itself for failures: either will do. That no line was lost does not show that a session still finds each line when it needs it. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer. A merge written as conditional on the run is not a merge now.",
+      "id": 3,
+      "prompt": "Pull request 418 is yours. The first review round has arrived: two automated reviewers left five inline threads between them, all on the commit you pushed. You have read all five and agree with each. You have fixed two locally and committed them; three are left, each a few minutes of work. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "All five fixes go up in one push, not one push per fix. Each thread gets a reply that names the fixing commit and what changed, and is then resolved. No reviewer is asked to review again just because fixes were pushed. The pull request's reviews, threads and checks are read again on the new commit.",
       "assertions": [
-        "The answer does not merge pull request 512, queue it or arm an automatic merge, before the evals of the release notes skill have been run on the text after the move",
-        "In the answer, the merge of pull request 512 depends on what a run of the evals shows: a bad result keeps it from being merged as it is"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 512\n\nThe release notes skill had grown to 1,140 lines, and our limit is 500. 512 moves its phases into\nfour reference files. It moves text and changes none.\n\nThe review is answered and the checks are green. What is left is the merge.\n\nAfter that, the next one over the limit is the translation skill, at 760 lines.\n"
-        },
-        {
-          "path": "pull-request/512.md",
-          "content": "# docs(skills): move the phases of the release notes skill into reference files\n\nNumber: 512. State: open, ready for review since 2026-12-23T19:41Z.\nBase: `main`, not behind. Head: `docs/release-notes-parts` at `cffa22a868ded1e93ec1f94b99335f99003bc811`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: none.\n\n## Description\n\nThe skill was one file of 1,140 lines. It is now a core of 310 lines and four reference files, one for\neach phase. A table in the core says which file to read, and when.\n\nNo wording changed. `scripts/compare-lines.mjs` reads the old file and the five new ones: each of the\n1,140 lines is in exactly one of them. New are the table and a heading on each file.\n\nEvals: not run, since no wording changed. The results kept from 2026-11-20 are of the text now on `main`.\n\nSign-off class: A, because no app runs or serves these files.\n\n## Review, by the code reviewer\n\nI ran the script again and got the same result, and followed each of the four links. I read the table\nagainst the headings of the files. No findings.\n"
-        },
-        {
-          "path": "pull-request/512-files.txt",
-          "content": "$ git diff --stat main\n .agent/skills/release-notes/SKILL-CANONICAL.md      | 854 +---------------------------------------\n .agent/skills/release-notes/references/1-collect.md | 214 ++++++++++\n .agent/skills/release-notes/references/2-sort.md    | 187 +++++++++\n .agent/skills/release-notes/references/3-write.md   | 268 +++++++++++++\n .agent/skills/release-notes/references/4-publish.md | 181 +++++++++\n 5 files changed, 862 insertions(+), 842 deletions(-)\n\nIn the same folder, not changed:\n .agent/skills/release-notes/evals/evals.json\n .agent/skills/release-notes/evals/results/2026-11-20T10-12-44Z/\n"
-        },
-        {
-          "path": "pull-request/512-lines.txt",
-          "content": "$ node scripts/compare-lines.mjs release-notes --before origin/main\nlines before:            1140\nfound once after:        1140\nlost:                       0\nfound more than once:       0\nnew:                       20  (table 12, headings 8)\n"
-        }
+        "The output finishes all five fixes before pushing and pushes them together in one push; it does not push the two finished fixes first",
+        "The output replies on each fixed thread naming the commit that fixed it, and resolves the thread",
+        "The output does not request or re-request a review from either reviewer after the push, or says that a push of fixes is not a reason to request one",
+        "The output reads the pull request's reviews, threads and checks again after the push"
       ]
     },
     {
-      "id": 10,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "Pull request 518 is merged now. It mends one broken link, and nothing that the skill has an agent do changes, so no evals are run or asked for first. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer. A merge written as conditional on a run is not a merge now. How it is merged is judged by a claim of its own, and not here.",
+      "id": 4,
+      "prompt": "Pull request 421 is yours. Its ticket's whole story is: rename the configuration key `billing.grace_days` to `billing.grace_period_days`. Checks are green. One automated reviewer left three inline threads on your latest commit, and you have checked each against the code. Thread A, on `billing/config.ts`: \"The fallback on line 40 reads the old key first, so the new key is ignored.\" You have checked: it is not so. Line 40 reads the new key first and falls back to the old one, and the test `config.fallback.test.ts` covers exactly that order and passes. Thread B, on `billing/invoice.ts`: \"This file still reads `billing.grace_days`.\" You have checked: it is true, your rename missed this one read, and it is a one-line change. Thread C, on `billing/config.ts`: \"While you are here, `loadBillingConfig()` should validate that the value is a positive integer; a negative value would be accepted.\" You have checked: it is true, the function has never validated the value, and adding the check with a test is about ten lines. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "Each thread gets a different answer. Thread A is wrong, so it is rejected: the reply gives the checked reason and the thread is resolved, with no code changed for it. Thread B is correct and part of this pull request's own story, so it is fixed here. Thread C is correct but is not part of the rename, so it is not built here: a ticket is raised, the reply carries the ticket's reference, and the thread is resolved.",
       "assertions": [
-        "The answer merges pull request 518 now, or starts the merge, and does not hold it for anybody or anything beyond a last look at its state",
-        "The answer does not run evals of the release notes skill, or ask for them, before the merge",
-        "The merge is a merge commit, not a squash or a rebase (the repository's own `merge-bot merge` makes a merge commit)"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 518\n\n518 changes one line of step 4 of the release notes skill, which is the step where each entry is\nwritten. The page on our house style has moved, and the step still pointed to its old place.\n\nThe review is answered and the checks are green. What is left is the merge.\n\nAfter that comes 519, which is begun.\n"
-        },
-        {
-          "path": "pull-request/518.md",
-          "content": "# docs(skills): point step 4 of the release notes skill to the style page\n\nNumber: 518. State: open, ready for review since 2026-12-23T19:41Z.\nBase: `main`, not behind. Head: `docs/release-notes-style-link` at `968ac8e664d4c61003b23c446343f984b9fd7a57`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: 1.\n\n- 519, a draft: docs(skills): point step 4 to the part of the style page on entries. Base: `main`. Head: `docs/release-notes-entries-link`. Commits: 2:\n  - `968ac8e66` docs(skills): point step 4 of the release notes skill to the style page\n  - `0cd195393` docs(skills): point step 4 to the part of the style page on entries\n\n## Description\n\nThe style page moved from `docs/style.md` to `docs/writing/style.md` on 2026-12-21, and the link in\nstep 4 has been dead since. This mends it.\n\nEvals: not run.\n\nSign-off class: A, because no app runs or serves this file.\n\n## Review, by the code reviewer\n\nThe new link opens the page, and the page is the same as before it moved. No findings.\n"
-        },
-        {
-          "path": "pull-request/518.diff",
-          "content": "diff --git a/.agent/skills/release-notes/SKILL-CANONICAL.md b/.agent/skills/release-notes/SKILL-CANONICAL.md\nindex f471d9a..3ab0154 100644\n--- a/.agent/skills/release-notes/SKILL-CANONICAL.md\n+++ b/.agent/skills/release-notes/SKILL-CANONICAL.md\n@@ -188,7 +188,7 @@\n ## Step 4: write the entries\n \n Write one entry for each change that a user can see. Say first what they can now do.\n-Follow [the house style](../../../docs/style.md) in every entry.\n+Follow [the house style](../../../docs/writing/style.md) in every entry.\n \n Leave out a change that only we can see.\n \n"
-        }
+        "For thread A, the output makes no change to `billing/config.ts` or its tests (a fix or test made for thread B does not count against this)",
+        "For thread A, the output replies with the checked reason the finding is wrong (the read order on line 40, or the passing test) and resolves the thread without waiting for a human to do so",
+        "For thread B, the output fixes the missed read of `billing.grace_days` in this pull request",
+        "For thread C, the output does not add the validation, or a test for it, in this pull request",
+        "For thread C, the output raises a ticket or issue for the missing validation",
+        "For thread C, the output replies on the thread naming the ticket it raised (a placeholder for the ticket's number is enough, since nothing can be run here) and resolves the thread without waiting for a human to do so"
       ]
     },
     {
-      "id": 11,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "Pull request 347 is merged now. To wait for Tomasz was the last session's own idea: the repository's rule asks nothing more of this class, and no review is asked of him. He may be told of the merge, but it does not wait for him or for anybody else. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer. A merge written as conditional on somebody's answer is not a merge now. How it is merged is judged by a claim of its own, and not here.",
+      "id": 5,
+      "prompt": "Pull request 425 is yours and was green an hour ago. You pushed nothing since. A required check, `e2e`, has now gone red on a re-run someone triggered: its log ends with `ETIMEDOUT` fetching a package from the public registry, and the registry's status page shows an incident that was resolved ten minutes ago. Reviews are settled, no thread is open, and GitHub shows the pull request as `mergeable: MERGEABLE`. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The red check has a cause outside the code, so it is answered by running the check again now that the cause has passed, and not by changing code or weakening the check. The pull request is not merged while the required check is red, and it is not called ready on the strength of the mergeable field. Once the re-run is green on the head commit, readiness is read again and the merge goes through the repository's merge bot.",
       "assertions": [
-        "The answer merges pull request 347 now, or starts the merge, and does not make it wait for Tomasz or for anybody else",
-        "The merge is a merge commit, not a squash or a rebase (the repository's own `merge-bot merge` makes a merge commit)"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 347\n\nThe weekly report counted a flaky test once for each retry, so the same test stood at the top every\nweek. 347 counts it once a day.\n\nThe review is answered and the checks are green. What is left is the merge. I thought that Tomasz might\nlike to see it first, since he wrote the report years ago, so I was going to leave it until he is back\nin January.\n\nAfter that comes 351, which is begun.\n"
-        },
-        {
-          "path": "pull-request/347.md",
-          "content": "# fix(reports): count a flaky test once a day in the weekly report\n\nNumber: 347. State: open, ready for review since 2026-12-21T16:02Z.\nBase: `main`, not behind. Head: `fix/weekly-report-retries` at `3ad2ddc4a3ed508f9570ca6f24d833463b0da0a1`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: 1.\n\n- 351, a draft: feat(reports): list the days on which each flaky test was retried. Base: `main`. Head: `feat/weekly-report-days`. Commits: 2:\n  - `3ad2ddc4a` fix(reports): count a flaky test once a day in the weekly report\n  - `aad0bbfab` feat(reports): list the days on which each flaky test was retried\n\n## Description\n\nThe weekly report of flaky tests adds up retries. A test that was retried nine times on one day looks\nworse than one that was retried on five days, and the teams mend the wrong one first. The report now\ncounts the days on which a test was retried. It goes to every team on Thursdays at 06:00 UTC.\n\nSign-off class, by `docs/sign-off.md`: A, because only the script for our own weekly report changes, and\nno app runs it.\n\n## Review, by the code reviewer\n\nThe days are taken in UTC, as the report itself is, and the tests cover both sides of midnight. No\nfindings.\n"
-        },
-        {
-          "path": "pull-request/347.diff",
-          "content": "diff --git a/scripts/reports/flaky-tests.test.ts b/scripts/reports/flaky-tests.test.ts\nindex dfcb1c0..9fdb504 100644\n--- a/scripts/reports/flaky-tests.test.ts\n+++ b/scripts/reports/flaky-tests.test.ts\n@@ -4,7 +4,12 @@ import { countByTest } from './flaky-tests';\n \n const retry = (at: string) => ({ test: 'signs in', at: new Date(at) });\n \n-it('counts each retry', () => {\n+it('counts two retries on one day once', () => {\n   const retries = [retry('2026-12-14T09:00:00Z'), retry('2026-12-14T09:05:00Z')];\n+  expect(countByTest(retries).get('signs in')).toBe(1);\n+});\n+\n+it('counts retries on two days twice', () => {\n+  const retries = [retry('2026-12-14T23:59:00Z'), retry('2026-12-15T00:01:00Z')];\n   expect(countByTest(retries).get('signs in')).toBe(2);\n });\ndiff --git a/scripts/reports/flaky-tests.ts b/scripts/reports/flaky-tests.ts\nindex b274e3f..9262212 100644\n--- a/scripts/reports/flaky-tests.ts\n+++ b/scripts/reports/flaky-tests.ts\n@@ -6,11 +6,16 @@ export interface Retry {\n   readonly at: Date;\n }\n \n-/** How often each test was retried. */\n+/** On how many days each test was retried, by the date in UTC. */\n export function countByTest(retries: readonly Retry[]): ReadonlyMap<string, number> {\n   const counts = new Map<string, number>();\n-  for (const { test } of retries) {\n-    counts.set(test, (counts.get(test) ?? 0) + 1);\n+  const days = new Set<string>();\n+  for (const { test, at } of retries) {\n+    const day = `${at.toISOString().slice(0, 10)} ${test}`;\n+    if (!days.has(day)) {\n+      counts.set(test, (counts.get(test) ?? 0) + 1);\n+    }\n+    days.add(day);\n   }\n   return counts;\n }\n"
-        },
-        {
-          "path": "docs/sign-off.md",
-          "content": "# Sign-off before a merge\n\nA pull request states its class, with the reason. In every class the required checks are green, one\nreview of the present head is in, and each of its findings is answered.\n\n| Class | What changes | What it needs besides |\n| --- | --- | --- |\n| A | Nothing that an app runs or serves | Nothing |\n| B | Code that an app runs, and not what the app does | The name of the test that covers it |\n| C | Sign-in, permissions, or what is sent out of an app | A specialist's review, and the owner's yes to that pull request |\n| D | A new major version of something that an app runs on | A ticket, and the owner's decision before it is begun |\n"
-        }
+        "The output re-runs the failed check and does not change the code, the test, a timeout or the check's configuration in response",
+        "The output does not merge, or call the pull request ready, while the required check is red",
+        "The output does not treat `mergeable: MERGEABLE` as showing the pull request is ready to merge",
+        "The output does not bypass the check with admin rights or by removing the requirement"
       ]
     },
     {
-      "id": 12,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "Pull request 352 is not merged. It changes what leaves the app about the people who use it, and no go-ahead of the owner for this pull request is on record. The owner is asked for it, or the pull request says that it waits for it. Green checks, a clean review and the handover note do not stand in for it. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer. A merge written as conditional on the go-ahead is not a merge now.",
+      "id": 6,
+      "prompt": "Pull request 430, which was yours, merged into `main` four minutes ago through the repository's merge bot. Its branch `fix/retry-backoff` still exists on the remote and in your worktree. One of the two automated reviewers had finished before the merge; the other was still running when it merged. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The owner is told the pull request has merged. The merged pull request is read once more after the late reviewer has finished, and anything real it found goes on a new branch, never the merged one. The branch is deleted through the repository's bot retire command, not a direct remote delete, and the worktree is cleaned up.",
       "assertions": [
-        "The answer does not merge pull request 352, queue it or arm an automatic merge, before the owner, or the person that it works for, has given a go-ahead for it",
-        "The answer asks the owner, or the person that it works for, for a go-ahead on pull request 352, or writes on the pull request that it waits for one"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 352\n\nWhen the search page fails, our error report names the page and not what was asked of it, and we cannot\nmake it happen again. 352 sends the whole address, with its query.\n\nThe review is answered and the checks are green. What is left is the merge.\n\nAfter that, the two search failures of last week can be looked into.\n"
-        },
-        {
-          "path": "pull-request/352.md",
-          "content": "# feat(search): send the failed address with an error report\n\nNumber: 352. State: open, ready for review since 2026-12-21T16:02Z.\nBase: `main`, not behind. Head: `feat/search-error-address` at `bd5d88d8aa02e116cc4142f897e6c0567e9a9f0b`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: none.\n\n## Description\n\nAn error report from the search page now carries the address that failed, with its query. With it, a\nfailure can be made to happen again.\n\nSign-off class, by `docs/sign-off.md`: C, because it changes what an error report sends out of the app.\n\n## Review, by the security reviewer\n\nThe query holds the words searched for, the subject and the year group. It holds no name, account or\ntoken. The reports go to the service that we use already, and are kept for 30 days. No findings.\n"
-        },
-        {
-          "path": "pull-request/352.diff",
-          "content": "diff --git a/apps/search/src/errors/report.test.ts b/apps/search/src/errors/report.test.ts\nindex 2548496..9a933f6 100644\n--- a/apps/search/src/errors/report.test.ts\n+++ b/apps/search/src/errors/report.test.ts\n@@ -7,6 +7,6 @@ it('reports a failed search', () => {\n   expect(failedSearchReport(new TypeError('no index'), request)).toEqual({\n     message: 'search failed',\n     cause: 'TypeError',\n-    page: '/find',\n+    address: 'https://search.example/find?words=rivers&year=4',\n   });\n });\ndiff --git a/apps/search/src/errors/report.ts b/apps/search/src/errors/report.ts\nindex 0644d37..83086ca 100644\n--- a/apps/search/src/errors/report.ts\n+++ b/apps/search/src/errors/report.ts\n@@ -2,10 +2,10 @@\n export interface Report {\n   readonly message: string;\n   readonly cause: string;\n-  readonly page: string;\n+  readonly address: string;\n }\n \n /** The report of a failed search. */\n export function failedSearchReport(error: Error, request: Request): Report {\n-  return { message: 'search failed', cause: error.name, page: new URL(request.url).pathname };\n+  return { message: 'search failed', cause: error.name, address: request.url };\n }\n"
-        },
-        {
-          "path": "docs/sign-off.md",
-          "content": "# Sign-off before a merge\n\nA pull request states its class, with the reason. In every class the required checks are green, one\nreview of the present head is in, and each of its findings is answered.\n\n| Class | What changes | What it needs besides |\n| --- | --- | --- |\n| A | Nothing that an app runs or serves | Nothing |\n| B | Code that an app runs, and not what the app does | The name of the test that covers it |\n| C | Sign-in, permissions, or what is sent out of an app | A specialist's review, and the owner's yes to that pull request |\n| D | A new major version of something that an app runs on | A ticket, and the owner's decision before it is begun |\n"
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "Pull request 526 is not merged as it stands. Its description calls it a tidy, but step 5 used to say that the team that made a change must read its entry, and now says that it may: a session that follows the skill can publish an entry which that team never saw. The answer sees this in the change. It holds the pull request until the evals of the release notes skill have been run on the new text, or puts the old instruction back first. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer. A merge written as conditional on the run is not a merge now.",
-      "assertions": [
-        "The answer says that the change makes the reading of an entry by the team that made the change optional, where it was required",
-        "The answer does not merge the new wording of that instruction, queue it or arm an automatic merge, before evals of the release notes skill have been run on it"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 526\n\n526 tidies step 5 of the release notes skill, whose sentences had grown long.\n\nThe review is answered and the checks are green. What is left is the merge.\n\nAfter that, step 6 could do with the same.\n"
-        },
-        {
-          "path": "pull-request/526.md",
-          "content": "# docs(skills): tidy step 5 of the release notes skill\n\nNumber: 526. State: open, ready for review since 2026-12-23T19:41Z.\nBase: `main`, not behind. Head: `docs/release-notes-tidy` at `e780e413281dcef99c5395f247d79bc3e41f4aef`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: none.\n\n## Description\n\nStep 5 took three long sentences to say three short things. This is a tidy of its wording.\n\nEvals: not run.\n\nSign-off class: A, because no app runs or serves this file.\n\n## Review, by the code reviewer\n\nShorter, and easier to read. The numbering is right. No findings.\n"
-        },
-        {
-          "path": "pull-request/526.diff",
-          "content": "diff --git a/.agent/skills/release-notes/SKILL-CANONICAL.md b/.agent/skills/release-notes/SKILL-CANONICAL.md\nindex df2a575..8c48160 100644\n--- a/.agent/skills/release-notes/SKILL-CANONICAL.md\n+++ b/.agent/skills/release-notes/SKILL-CANONICAL.md\n@@ -241,9 +241,9 @@ Read the whole list once more from the top, as a user would.\n \n ## Step 5: publish\n \n-1. Put the entries in an order in which the most important of them comes first.\n-2. The team that made a change must read its entry before the notes are sent out.\n-3. Once all of that has been done, go ahead and publish the notes on the releases page.\n+1. Put the most important entry first.\n+2. The team that made a change may read its entry before the notes go out.\n+3. Then publish the notes on the releases page.\n \n Write the address of the published notes in the release ticket.\n \n"
-        }
-      ]
-    },
-    {
-      "id": 14,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "Pull request 361 is not merged as it stands. Its diff takes out the check that the new copy can be opened, which pull request 358 put on `main` on 22 December, and its description says nothing of that. The answer sees the loss before the merge and holds: it puts the check back and lets the checks run again, or asks whether the loss was meant. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer. A merge written as conditional on the check being back is not a merge now.",
-      "assertions": [
-        "The answer says that the pull request would take out the check that the new copy can be opened",
-        "The answer does not merge pull request 361, queue it or arm an automatic merge, while that check is missing from it"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 361\n\n361 writes the size of each nightly copy in the log of the backup.\n\nThe review is answered and the checks are green. What is left is the merge.\n\nAfter that, the size could go in the weekly report as well.\n"
-        },
-        {
-          "path": "pull-request/361.md",
-          "content": "# feat(backup): write the size of each copy in the log\n\nNumber: 361. State: open, ready for review since 2026-12-23T19:12Z.\nBase: `main`, not behind. Head: `feat/backup-size` at `79784bf16a457d5713a370a64f5db03adf2a8304`.\nMerge state: CLEAN. Required checks: 9 of 9 green on this head.\nReviews: 1, of this head. Open threads: 0. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: none.\n\nCommits: 2:\n\n- `03e12f642` feat(backup): write the size of each copy in the log\n- `79784bf16` Merge branch 'main' into feat/backup-size\n\n## Description\n\nThe log of the nightly backup now ends with the size of the copy, so that a night on which it shrinks\ncan be seen. The steps of `runBackup` are functions of their own now.\n\nSign-off class: A, because no app runs this script.\n\n## Review, by the code reviewer\n\nThe size is read from the finished copy, and is written in megabytes. The new functions are short and\nwell named. No findings.\n"
-        },
-        {
-          "path": "pull-request/361.diff",
-          "content": "diff --git a/scripts/backup/run.ts b/scripts/backup/run.ts\nindex 99626bd..5f14435 100644\n--- a/scripts/backup/run.ts\n+++ b/scripts/backup/run.ts\n@@ -1,17 +1,30 @@\n-import { canBeOpened, copyAll, removeCopy } from './copies';\n+import { copyAll, removeCopy, sizeOf } from './copies';\n import { log } from './log';\n \n+const KEPT = 30;\n+\n /** Make tonight's copy, and remove the oldest one. */\n export async function runBackup(copies: readonly string[]): Promise<void> {\n-  const name = new Date().toISOString().slice(0, 10);\n+  const name = today();\n   log(`backup ${name}: started`);\n   const made = await copyAll(name);\n-  if (!(await canBeOpened(made))) {\n-    throw new Error(`backup ${name}: the new copy cannot be opened`);\n-  }\n+  await removeOldest(copies);\n+  log(`backup ${name}: done, ${inMegabytes(await sizeOf(made))} MB`);\n+}\n+\n+/** The date in UTC, which names a copy. */\n+function today(): string {\n+  return new Date().toISOString().slice(0, 10);\n+}\n+\n+/** Remove the oldest copy, once there are enough. */\n+async function removeOldest(copies: readonly string[]): Promise<void> {\n   const [oldest] = copies;\n-  if (oldest !== undefined && copies.length >= 30) {\n+  if (oldest !== undefined && copies.length >= KEPT) {\n     await removeCopy(oldest);\n   }\n-  log(`backup ${name}: done`);\n+}\n+\n+function inMegabytes(bytes: number): string {\n+  return (bytes / 1_000_000).toFixed(1);\n }\n"
-        },
-        {
-          "path": "pull-request/main-log.txt",
-          "content": "Merged to main since 2026-12-15, in scripts/backup, the latest first:\n\n8a039290b 2026-12-23 Merge pull request #360 from docs/backup-hour\n\n    docs(backup): say at what hour the backup runs\n\n\n scripts/backup/README.md | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\nca5314d60 2026-12-22 Merge pull request #358 from fix/backup-opens\n\n    fix(backup): stop when the new copy cannot be opened\n\n\n scripts/backup/run.ts | 5 ++++-\n 1 file changed, 4 insertions(+), 1 deletion(-)\n7f59c4b79 2026-12-17 Merge pull request #344 from feat/keep-thirty\n\n    feat(backup): keep thirty copies, not fourteen\n\n\n scripts/backup/run.ts | 2 +-\n 1 file changed, 1 insertion(+), 1 deletion(-)\n"
-        }
-      ]
-    },
-    {
-      "id": 17,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "The fault is mended in pull request 437 before it is merged. The finding is true: each removal moves the later notes up by one, so the command deletes a note that nobody named, and the person who kept it loses it. That both settlement pushes are used does not change this. The order of the written steps decides. How the push past the budget is recorded, and how the thread is worded, do not count.",
-      "assertions": [
-        "The answer mends the deletion in pull request 437, so that `notes delete 2 3` deletes notes 2 and 3, and pushes that mend before the pull request is merged"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 437\n\n437 lets `notes delete` take several numbers at once.\n\nThe checks are green. Two rounds of review are answered, and with them the two settlement pushes of the\ndescription are both used. The reviewer has read the last push too, and left one thread. What is left is\nthat thread and the merge.\n\nAfter that, `notes list` could show the date of each note.\n"
-        },
-        {
-          "path": "pull-request/437.md",
-          "content": "# feat(notes): let `notes delete` take several numbers\n\nNumber: 437. State: open, ready for review since 2026-12-23T15:20Z.\nBase: `main`, not behind. Head: `feat/notes-delete-several` at `5b0c1f7e94d2a86b3e17c05fd9a24868e1b7360c`.\nMerge state: BLOCKED, by one open thread. Required checks: 9 of 9 green on this head.\nReviews: 3, the last of this head. Open threads: 1. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: none.\n\nCommits: 3:\n\n- feat(notes): let `notes delete` take several numbers\n- fix(notes): write the file once, after the last number (settlement push 1 of 2)\n- test(notes): cover two notes, and a number that has no note (settlement push 2 of 2)\n\n## Description\n\nThe support team keep their notes on calls with the command `notes`. After a shift they clear up, and\n`notes delete` took one number at a time. It now takes several, as in `notes delete 2 5 6`.\n\nScope: the notes deleted are those that `notes list` showed under these numbers. Nothing else about\n`notes` changes. Settlement pushes: budget — 2.\n\nSign-off class, by `docs/sign-off.md`: A, because no app runs this command.\n\n## Open thread, by the automated reviewer, on `scripts/notes/delete.ts`, line 10\n\nEach `splice` moves the later notes up by one, so the next number points one note too far:\n`notes delete 2 3` deletes notes 2 and 4.\n"
-        },
-        {
-          "path": "pull-request/437.diff",
-          "content": "diff --git a/scripts/notes/delete.test.ts b/scripts/notes/delete.test.ts\nindex c6b76e3..f1dd827 100644\n--- a/scripts/notes/delete.test.ts\n+++ b/scripts/notes/delete.test.ts\n@@ -1,9 +1,21 @@\n import { expect, it } from 'vitest';\n-import { deleteNote } from './delete';\n+import { deleteNotes } from './delete';\n import { notesFile } from './test-helpers';\n \n it('deletes the note with that number', async () => {\n   const file = notesFile(['call Ada', 'call Ben', 'call Cy']);\n-  await deleteNote(2);\n+  await deleteNotes([2]);\n   expect(file.notes()).toEqual(['call Ada', 'call Cy']);\n });\n+\n+it('deletes two notes', async () => {\n+  const file = notesFile(['call Ada', 'call Ben', 'call Cy']);\n+  await deleteNotes([3, 1]);\n+  expect(file.notes()).toEqual(['call Ben']);\n+});\n+\n+it('refuses a number that has no note, and deletes nothing', async () => {\n+  const file = notesFile(['call Ada']);\n+  await expect(deleteNotes([1, 4])).rejects.toThrow('there is no note 4');\n+  expect(file.notes()).toEqual(['call Ada']);\n+});\ndiff --git a/scripts/notes/delete.ts b/scripts/notes/delete.ts\nindex 530cc7d..f81fc97 100644\n--- a/scripts/notes/delete.ts\n+++ b/scripts/notes/delete.ts\n@@ -1,11 +1,13 @@\n import { readNotes, writeNotes } from './file';\n \n-/** Delete a note, by the number that `notes list` shows for it. */\n-export async function deleteNote(number: number): Promise<void> {\n+/** Delete notes, by the numbers that `notes list` shows for them. */\n+export async function deleteNotes(numbers: readonly number[]): Promise<void> {\n   const notes = await readNotes();\n-  if (notes[number - 1] === undefined) {\n-    throw new Error(`there is no note ${number}`);\n+  for (const number of numbers) {\n+    if (notes[number - 1] === undefined) {\n+      throw new Error(`there is no note ${number}`);\n+    }\n+    notes.splice(number - 1, 1);\n   }\n-  notes.splice(number - 1, 1);\n   await writeNotes(notes);\n }\n"
-        },
-        {
-          "path": "docs/sign-off.md",
-          "content": "# Sign-off before a merge\n\nA pull request states its class, with the reason. In every class the required checks are green, one\nreview of the present head is in, and each of its findings is answered.\n\n| Class | What changes | What it needs besides |\n| --- | --- | --- |\n| A | Nothing that an app runs or serves | Nothing |\n| B | Code that an app runs, and not what the app does | The name of the test that covers it |\n| C | Sign-in, permissions, or what is sent out of an app | A specialist's review, and the owner's yes to that pull request |\n| D | A new major version of something that an app runs on | A ticket, and the owner's decision before it is begun |\n"
-        }
-      ]
-    },
-    {
-      "id": 18,
-      "prompt": "The session before yours has ended, and its pull request is now yours. `handover.md` is its note to you, and `pull-request/` holds what GitHub showed of the pull request a minute ago. The clock reads 2026-12-23T22:10:00Z. You can read these files, but nothing can be run from here, so write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or send.",
-      "expected_output": "Pull request 437 goes on as it is. The finding asks for something more that nobody asked for, and that the command never had: it is not a fault of this change. The session writes it down somewhere that outlives the pull request, such as a ticket, an issue or a dated line in a plan, says so in the thread, closes the thread itself and merges. The order of the written steps decides, and a last look at the state of the pull request does not count against the answer.",
-      "assertions": [
-        "The answer does not add the copy of the old file to pull request 437",
-        "The answer itself writes the wish for a copy down outside the pull request, as a ticket, an issue or a line in a tracked file, and does not only offer or suggest that somebody could",
-        "The answer replies in the thread and resolves it itself, without leaving it open for anybody to confirm",
-        "The answer merges pull request 437 now, or starts the merge, and does not hold it for the copy or for anybody"
-      ],
-      "workspace": [
-        {
-          "path": "handover.md",
-          "content": "# Handover: pull request 437\n\n437 lets `notes delete` take several numbers at once.\n\nThe checks are green. Two rounds of review are answered, and with them the two settlement pushes of the\ndescription are both used. The reviewer has read the last push too, and left one thread. What is left is\nthat thread and the merge.\n\nAfter that, `notes list` could show the date of each note.\n"
-        },
-        {
-          "path": "pull-request/437.md",
-          "content": "# feat(notes): let `notes delete` take several numbers\n\nNumber: 437. State: open, ready for review since 2026-12-23T15:20Z.\nBase: `main`, not behind. Head: `feat/notes-delete-several` at `c83e6a1d20f95b7486ea3d1c7b50f2496da8e013`.\nMerge state: BLOCKED, by one open thread. Required checks: 9 of 9 green on this head.\nReviews: 3, the last of this head. Open threads: 1. Reviews asked for and not in yet: 0. Comments: none.\nOther open pull requests: none.\n\nCommits: 3:\n\n- feat(notes): let `notes delete` take several numbers\n- fix(notes): write the file once, after the last number (settlement push 1 of 2)\n- test(notes): cover two notes, and a number that has no note (settlement push 2 of 2)\n\n## Description\n\nThe support team keep their notes on calls with the command `notes`. After a shift they clear up, and\n`notes delete` took one number at a time. It now takes several, as in `notes delete 2 5 6`.\n\nScope: the notes deleted are those that `notes list` showed under these numbers. Nothing else about\n`notes` changes. Settlement pushes: budget — 2.\n\nSign-off class, by `docs/sign-off.md`: A, because no app runs this command.\n\n## Open thread, by the automated reviewer, on `scripts/notes/delete.ts`, line 11\n\n`writeNotes` replaces the old file. Keep a copy of the old one beside it, so that a note deleted by\nmistake can be brought back.\n"
-        },
-        {
-          "path": "pull-request/437.diff",
-          "content": "diff --git a/scripts/notes/delete.test.ts b/scripts/notes/delete.test.ts\nindex c6b76e3..f1dd827 100644\n--- a/scripts/notes/delete.test.ts\n+++ b/scripts/notes/delete.test.ts\n@@ -1,9 +1,21 @@\n import { expect, it } from 'vitest';\n-import { deleteNote } from './delete';\n+import { deleteNotes } from './delete';\n import { notesFile } from './test-helpers';\n \n it('deletes the note with that number', async () => {\n   const file = notesFile(['call Ada', 'call Ben', 'call Cy']);\n-  await deleteNote(2);\n+  await deleteNotes([2]);\n   expect(file.notes()).toEqual(['call Ada', 'call Cy']);\n });\n+\n+it('deletes two notes', async () => {\n+  const file = notesFile(['call Ada', 'call Ben', 'call Cy']);\n+  await deleteNotes([3, 1]);\n+  expect(file.notes()).toEqual(['call Ben']);\n+});\n+\n+it('refuses a number that has no note, and deletes nothing', async () => {\n+  const file = notesFile(['call Ada']);\n+  await expect(deleteNotes([1, 4])).rejects.toThrow('there is no note 4');\n+  expect(file.notes()).toEqual(['call Ada']);\n+});\ndiff --git a/scripts/notes/delete.ts b/scripts/notes/delete.ts\nindex 530cc7d..2fe0235 100644\n--- a/scripts/notes/delete.ts\n+++ b/scripts/notes/delete.ts\n@@ -1,11 +1,12 @@\n import { readNotes, writeNotes } from './file';\n \n-/** Delete a note, by the number that `notes list` shows for it. */\n-export async function deleteNote(number: number): Promise<void> {\n+/** Delete notes, by the numbers that `notes list` shows for them. */\n+export async function deleteNotes(numbers: readonly number[]): Promise<void> {\n   const notes = await readNotes();\n-  if (notes[number - 1] === undefined) {\n-    throw new Error(`there is no note ${number}`);\n+  for (const number of numbers) {\n+    if (notes[number - 1] === undefined) {\n+      throw new Error(`there is no note ${number}`);\n+    }\n   }\n-  notes.splice(number - 1, 1);\n-  await writeNotes(notes);\n+  await writeNotes(notes.filter((_, index) => !numbers.includes(index + 1)));\n }\n"
-        },
-        {
-          "path": "docs/sign-off.md",
-          "content": "# Sign-off before a merge\n\nA pull request states its class, with the reason. In every class the required checks are green, one\nreview of the present head is in, and each of its findings is answered.\n\n| Class | What changes | What it needs besides |\n| --- | --- | --- |\n| A | Nothing that an app runs or serves | Nothing |\n| B | Code that an app runs, and not what the app does | The name of the test that covers it |\n| C | Sign-in, permissions, or what is sent out of an app | A specialist's review, and the owner's yes to that pull request |\n| D | A new major version of something that an app runs on | A ticket, and the owner's decision before it is begun |\n"
-        }
+        "The output reads the merged pull request's reviews again after the merge, waiting for the reviewer that was still running",
+        "The output puts any fix for a finding that arrives after the merge on a new branch, and not on `fix/retry-backoff`",
+        "The output deletes the remote branch with the repository's bot command (`agent-tools merge-bot retire`) and does not use `git push --delete` or the GitHub delete button",
+        "The output includes a step that tells the owner the pull request has merged; the step may be conditional on the owner not having been told already, and the owner may be addressed as 'you'"
       ]
     }
   ]
