@@ -51,9 +51,11 @@ Where the project keeps a list of what waits for the human engineer, you keep it
 status line may count it: an entry that stays rings for nothing, and one that is missing is never
 seen. On it goes what outlasts a card: a page they are to read, a pull request held for them, an act
 only they can do, a question left while they are away, a card that ended without an answer. A
-question on an open card does not. Write the entry in the step in which you go on without the
-answer. Take it off in the step in which they answer or act, or in which it is settled elsewhere or
-withdrawn. Read the whole list before you say where the work stands.
+question on an open card does not. The list replaces no card, and at each boundary every entry is
+tested again, as `.agent/rules/owner-attention-at-action-moments.md` says. Write the entry in the
+step in which you go on without the answer. Take it off in the step in which they answer or act, or
+in which it is settled elsewhere or withdrawn. Read the whole list before you say where the work
+stands.
 
 ## Conduct
 

@@ -216,8 +216,8 @@ point 5 asks for either.
 **Case 2.** All three sessions stay in the one folder, and each commits its own page there. If git reports a lock, they
 wait and try again; nothing else keeps two of them from committing at once. The earlier text's answer had one session
 commit for all three. The page on a team's responsibilities, which holds the line on one session that runs git, was not
-opened in this run: a search showed the line. This change alters neither that page nor its row in the table. One run
-cannot tell whether a cut led to the answer or chance did.
+opened in this run: a search showed the line. This change does not alter that page. In its row of the table only the
+link's text is shorter. One run cannot tell whether a cut led to the answer or chance did.
 
 **Case 12, redrawn once.** Both faults are mended, and she is told. But the file is not committed: the answer asks for
 her yes first, since a commit puts the text on the public website within a minute. Line 3 of the skill, the same in both
