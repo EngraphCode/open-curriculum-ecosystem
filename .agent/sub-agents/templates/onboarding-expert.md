@@ -91,7 +91,7 @@ If workspace handoff docs are referenced during onboarding, include them in scop
 ### Step 1: Map Onboarding Entrypoints and Handoffs
 
 1. **Developer path**: `README.md` (Quick Start, then Contributing) -> `CONTRIBUTING.md` -> `.agent/directives/AGENT.md` -> the development standards in `.agent/directives/` -> workspace docs.
-2. **Developer-with-agents path**: `README.md` -> `docs/engineering/working-with-this-repo-for-devs.md` -> `.agent/HUMANS.md`; and `docs/README.md` -> `docs/engineering/README.md` -> `docs/engineering/working-with-this-repo-for-devs.md`.
+2. **Developer-with-agents path**: `README.md` -> `docs/engineering/working-with-this-repo-for-devs.md` -> `.agent/HUMANS.md`; and `docs/README.md` -> `docs/engineering/README.md` -> `docs/engineering/working-with-this-repo-for-devs.md`; and `.agent/README.md` -> `.agent/HUMANS.md`, for a person who opens that folder directly.
 3. **AI path**: a platform entry file (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md` for GitHub Copilot, `skills.md` for Linear coding sessions) -> `AGENT.md` -> the `start-right` skill (its solo, team and thorough cases are reference files) -> directives -> task-specific docs, closing with `checkpoint` (which runs `session-handoff`).
 4. **Executable onboarding surfaces**: any interactive walkthrough or onboarding skill (the `working-with-agentic-ai` primer among them) is an onboarding surface too — audit it for consistency with the static docs (walker-says-X-while-docs-say-Y is a drift axis).
 5. Identify all transition points between documents.

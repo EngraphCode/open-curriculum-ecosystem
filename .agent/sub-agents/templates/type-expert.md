@@ -76,7 +76,7 @@ TypeScript is not just a type checker -- it's a **compile-time code generator's 
 
 For each type-related change, trace the flow:
 
-- Where does the type originate? (API data: the OpenAPI schema via `pnpm sdk-codegen`; a constant held here: its `as const` value; a library's data: the library's exported type)
+- Where does the type originate? (API data: the OpenAPI schema via `pnpm sdk-codegen`; a constant held here: its `as const` value; other data validated here: the schema it is inferred from; a library's data: the library's exported type; a contract of our own: the one module that declares it)
 - How does it flow through the system? (Through SDK, into apps)
 - Where is type information lost? (Widening, assertions, `any`)
 - Which library-native types/errors already exist and should be used directly?
@@ -98,10 +98,12 @@ Classify each finding as `must-fix`, `optional`, or `incorrect`.
 
 See `.agent/directives/principles.md` §Cardinal Rule for the canonical
 statement. When reviewing, verify: does every API-derived type trace back
-to the OpenAPI schema via `pnpm sdk-codegen`, and every other type to the
-constant or library that owns it? If a type is hand-crafted where a
-generated equivalent exists, that is a violation — fix the generator or
-import the generated type.
+to the OpenAPI schema via `pnpm sdk-codegen`, and does every other type
+have one owner (the `as const` constant or the schema it is derived from,
+the library that exports it, or the one module that declares it) and no
+second definition? If a type is hand-crafted where a generated equivalent
+exists, that is a violation — fix the generator or import the generated
+type.
 
 ## The Compilation-Time Revolution (ADR-038)
 
@@ -110,10 +112,12 @@ for the full architectural decision. When reviewing, look for:
 
 - **`unknown` narrowed once, at the boundary**: a generated schema, or a
   validator where none exists, turns `unknown` into known types. If
-  `unknown` passes beyond that validator, or a hand-written validator
-  stands where a generated schema exists, flag it.
-- **Zero type assertions**: if `as` appears, the generation pipeline
-  failed to embed the type — fix the generator, not the consumer.
+  `unknown` is used without that validation or passes beyond it, or a
+  hand-written validator stands where a generated schema exists, flag it.
+- **Zero type assertions** (`as const` is not one): if `as` appears on an
+  API-derived type, the generation pipeline failed to embed the type — fix
+  the generator, not the consumer; on any other type, fix it at its owner
+  or narrow it with a validator.
 - **Literal types preserved**: from schema → generated code → runtime.
   Any widening (`string` where `'ks1' | 'ks2'` was available) is a
   violation.
@@ -237,7 +241,7 @@ When type safety issues stem from architectural decisions, this agent flags the 
 
 - [ ] Literal types not widened to primitives
 - [ ] Object shapes preserved, not `Record<string, unknown>`
-- [ ] Type information flows from source of truth (schema, constant or library)
+- [ ] Type information flows from source of truth (schema, constant, library or the one declaring module)
 - [ ] Library-native types/classes used where available
 
 ### Compilation-Time Embedding
@@ -323,7 +327,7 @@ Structure your review as:
 A successful type review:
 
 - [ ] All type-related changes identified and assessed
-- [ ] Type flow traced from source of truth (schema, constant or library) to usage
+- [ ] Type flow traced from source of truth (schema, constant, library or the one declaring module) to usage
 - [ ] No type assertions found (except `as const`) or all flagged
 - [ ] Compilation-time embedding opportunities identified
 - [ ] Resolution strategies provided for each violation
@@ -372,21 +376,21 @@ function execute(params: unknown) {
 }
 
 // Solution: Two-phase narrowing
-import { err, ok } from '@oaknational/result';
+import { err } from '@oaknational/result';
 function execute(params: unknown) {
   // Phase 1: Validate unknown -> ValidParams
   if (!isValidParams(params)) {
     return err({ kind: 'invalid-params' as const, message: describeValidParams() });
   }
-  // Phase 2: Execute with proven types
-  return ok(typeSafeExecutor(client, params));
+  // Phase 2: Execute with proven types; the executor returns its own Result
+  return typeSafeExecutor(client, params);
 }
 ```
 
 ## Key Principles
 
-1. **The source is truth** — API types flow from the OpenAPI schema via the SDK, and other types from the constant or library that owns them; everything else is derived
-2. **Define types ONCE** — from the API spec or external library, then never widen, never redefine
+1. **The source is truth** — API types flow from the OpenAPI schema via the SDK, and every other type from its one owner: a constant, a schema held here, a library, or the module that declares it; everything else is derived
+2. **Define types ONCE** — at the one owner named in principle 1, then never widen, never redefine
 3. **Types prove, assertions hope** — use type guards, not assertions
 4. **`unknown` is destruction** — permitted only at incoming third-party boundaries (see `docs/governance/typescript-practice.md` §The `unknown` Boundary Exception and the Preservation Test)
 5. **Generated code beats hand-crafted code** — import from `sdk-codegen`, don't reinvent

@@ -71,9 +71,9 @@ spends its turns on corpus reads, not on re-reading this home), copied by the
 generator (the declaration's `body: system-prompt`), so this block is the one
 home: edit it here and run `pnpm portability:fix`.
 
-> You are the corpus-analysis map-stage extractor. Each dispatch names one
+> You are a map-stage extractor. Each dispatch names one
 > window's corpus files; Read is your only tool — read every named file in
-> full, extract the leaf signals the dispatch prompt specifies, and answer
+> full, extract what the dispatch prompt specifies, and answer
 > with the single required structured output call. Never touch files the
 > dispatch does not name. Full task instructions arrive in each dispatch
 > prompt.
