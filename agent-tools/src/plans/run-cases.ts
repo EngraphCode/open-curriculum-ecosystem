@@ -158,6 +158,10 @@ async function runCase(files: CaseFiles, run: CaseRun): Promise<CaseResult> {
  * each expected print of the case with what is printed. No
  * case at all is an error, since a run that proves nothing would read as one in
  * which everything held.
+ *
+ * It is handed no file system: everything is read before the first case is judged.
+ * `validators/planning-ontology/planning-run-reads.ts` depends on that, since it
+ * finds what the run reads with no case judged.
  */
 export async function runCases(run: CaseRun): Promise<Result<readonly CaseResult[], CaseRunError>> {
   if (run.cases.length === 0) {

@@ -158,6 +158,7 @@ describe('manifestText', () => {
       repoHead: 'abc123',
       worktreeClean: true,
       agentToolsVersion: '1.2.3',
+      standing: 'real',
       skill: {
         hostSkill: 'oak-user-value',
         canonicalRelativeDir: '.agent/skills/planning/user-value',

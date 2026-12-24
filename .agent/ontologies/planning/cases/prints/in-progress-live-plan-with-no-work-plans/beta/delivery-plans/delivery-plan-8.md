@@ -40,6 +40,10 @@ pull_requests:
 edges: []
 ---
 
+# Take the exposed reader out of the printer
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 Nothing in use prints a label with the exposed package.

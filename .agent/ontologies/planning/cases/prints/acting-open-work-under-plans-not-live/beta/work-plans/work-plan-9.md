@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 50
 ---
 
+# A call that says the street and the hour
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the words of the call.

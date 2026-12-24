@@ -4,7 +4,9 @@ import { asGivenText } from './given-text.js';
 import {
   addLiteral,
   endSegment,
+  endSegmentAt,
   endWord,
+  endWordAtRedirection,
   endWordBeforeRedirection,
   lastCharacter,
   startScan,
@@ -141,7 +143,7 @@ function scanHeredoc(command: string, index: number, state: ScanState): number |
   const [heredoc, next] = operator;
   state.heredocs.push(heredoc);
   // The operator is its own token, so `rm<<EOT -rf` is `rm` `<<EOT` `-rf`.
-  endWord(state);
+  endWordAtRedirection(state);
   state.words.push({ text: (heredoc.stripTabs ? '<<-' : '<<') + heredoc.delimiter, nested: [] });
   return next;
 }
@@ -149,15 +151,16 @@ function scanHeredoc(command: string, index: number, state: ScanState): number |
 /** Consume an operator or a substitution at `index`; `null` when the text there is neither. */
 function scanOperator(command: string, index: number, state: ScanState): number | null {
   const char = command[index] ?? '';
-  if (TWO_CHAR_OPERATORS.has(command.slice(index, index + 2))) {
-    endSegment(state);
+  const two = command.slice(index, index + 2);
+  if (TWO_CHAR_OPERATORS.has(two)) {
+    endSegmentAt(two, state);
     return index + 2;
   }
   if (command.startsWith('$(', index) || char === '`') {
     return readSubstitution(command, index, state);
   }
   if (ONE_CHAR_OPERATORS.has(char) && !isRedirectionPart(command, index, lastCharacter(state))) {
-    endSegment(state);
+    endSegmentAt(char, state);
     return index + 1;
   }
   endWordBeforeRedirection(char, state);

@@ -40,10 +40,10 @@ The durable identity, session, event, and privacy boundary is
 
 The repository plan graph carries durable dependencies. Linear carries
 schedule, finer-grained sequence, ownership, acceptance state, and
-evidence links. A linked Notion record carries the substantive
-compliance conversation, feedback, rationale, proposed wording, and
-approval. The public repository carries only the durable mechanism and
-proof contract.
+evidence links. Oak's compliance and privacy specialists hold the
+substantive compliance conversation, feedback, rationale, proposed
+wording, and approval in records of their choosing. The public
+repository carries only the durable mechanism and proof contract.
 
 The plan owner supplies the deterministic event and identifier
 contract, the MCP-hosted data flow, and the retained research as
@@ -122,8 +122,8 @@ work; Linear owns the finer-grained delivery sequence.
   erasure remain owner-held evidence rather than simulated repository
   assertions.
 - **Landing path:** durable mechanism and proof contracts land here;
-  Linear carries state and evidence links; the linked consultation
-  record carries internal discussion, organisational detail, and
+  Linear carries state and evidence links; the specialists' own
+  records carry internal discussion, organisational detail, and
   redlines. Acceptance cannot be inferred from one surface alone.
 - **Vendor literals:** retention and deletion operations are
   rechecked against the live regional project and current official
@@ -215,8 +215,8 @@ or prescribe its form.
 - Keep the product purpose, data flow, event ceiling, identifier model,
   retention and deletion commitments, and retained official-source
   research complete and current. Link the resulting organisational
-  advice and decisions in Notion and record the resulting state on
-  MCP-173.
+  advice and decisions on MCP-173 and record the resulting state
+  there.
 - Preserve the server-side preference/suppression design as the
   documented future-choice research. Implement it only after a later
   owner decision informed by the relevant specialist advice.
@@ -236,8 +236,8 @@ or prescribe its form.
 - The working product-analytics sink and MCP instrumentation:
   MCP-63 owns delivery and submission evidence.
 - Compliance discussion transcripts, policy redlines, or named
-  organisational detail in the public repository: the linked Notion
-  record owns them.
+  organisational detail in the public repository: the
+  specialists' own records hold them.
 - Tool arguments, responses, prompts, resource contents, searches,
   feedback, and other free text: this plan does not create a later
   approval path for content collection.

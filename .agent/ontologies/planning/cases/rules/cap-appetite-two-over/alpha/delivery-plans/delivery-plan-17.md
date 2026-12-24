@@ -42,6 +42,10 @@ pull_requests:
 edges: []
 ---
 
+# A calendar of visits
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A school sees who comes by next, and can send seeds along.

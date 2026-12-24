@@ -12,6 +12,7 @@ import { hashDirectory, hashPaths, RESULTS_PREFIX, USE_LOG_PREFIX } from './plug
 import { adapterDir } from './plugin-skill.js';
 import type { PluginSkill } from './project.js';
 import type { GitState, SkillEvalsSeams } from './seams.js';
+import type { SuiteStanding } from './standing.js';
 import { RUNNER_COMMAND } from './suite.js';
 
 /**
@@ -41,6 +42,7 @@ export interface ManifestContext {
   readonly versions: EvaluatedVersions;
   readonly outDir: string;
   readonly startedAt: Date;
+  readonly standing: SuiteStanding;
   readonly suites: readonly SuiteRecord[];
 }
 
@@ -110,6 +112,7 @@ export function writeManifest(context: ManifestContext): Result<void, Error> {
     repoHead: versions.git.head,
     worktreeClean: versions.git.clean,
     agentToolsVersion: context.agentToolsVersion,
+    standing: context.standing,
     skill: versions.skill,
     carried: versions.carried,
     runner: RUNNER_COMMAND,

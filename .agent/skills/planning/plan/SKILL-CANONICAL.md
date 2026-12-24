@@ -200,8 +200,8 @@ stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
 ## Body Requirements
 
 For a `*.plan.md` node they are in `references/node-body.md`. A plan under `tiers/`
-has the headings of its template and no others. Nothing internal goes into any plan
-in a public repository.
+opens with its title and a summary, then has the headings of its template and no others.
+Nothing internal goes into any plan in a public repository.
 
 In every plan, ask of each acceptance criterion what result would fail it; if none would, it is a
 record, not a criterion.

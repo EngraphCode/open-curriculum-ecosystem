@@ -41,6 +41,10 @@ pull_requests:
 edges: []
 ---
 
+# Take out the exposed reader of station files
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 Nothing in use reads a station file with the exposed package.

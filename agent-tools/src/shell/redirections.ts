@@ -221,6 +221,11 @@ export function redirectionWordKind(word: string): RedirectionWordKind {
 /** An IO number or a named file descriptor (`{fd}`). */
 const REDIRECTION_PREFIX = /^(?:\d+|\{[A-Za-z_]\w*\})$/u;
 
+/** Whether text written against a redirection is that redirection's prefix. */
+export function isRedirectionPrefix(text: string): boolean {
+  return REDIRECTION_PREFIX.test(text);
+}
+
 /**
  * Whether a scanned word may be the prefix of the redirection that follows
  * it, split off by the scanner: a named descriptor (`{fd}>/dev/null` scans as
@@ -229,5 +234,5 @@ const REDIRECTION_PREFIX = /^(?:\d+|\{[A-Za-z_]\w*\})$/u;
  * argument, so a reader weighs both.
  */
 export function mayPrefixRedirection(word: string, next: string): boolean {
-  return REDIRECTION_PREFIX.test(word) && redirectionWordKind(next) !== 'none';
+  return isRedirectionPrefix(word) && redirectionWordKind(next) !== 'none';
 }

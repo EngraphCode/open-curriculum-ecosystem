@@ -22,6 +22,7 @@ import { findSkillFormFindings, type SkillObservation } from './validate-skill-f
 /** The text of an `evals.json` the eval runner reads, so that no finding here is about evals. */
 const RUNNABLE_EVALS = JSON.stringify({
   skill_name: 'a-skill',
+  standing: 'placeholder',
   evals: [
     {
       id: 1,

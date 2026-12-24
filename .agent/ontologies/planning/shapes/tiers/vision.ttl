@@ -46,12 +46,13 @@ rule:vision-section-the-vision a sh:PropertyShape ;
 
 # ================================================================ nothing else
 
-# What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
+# What a program adds to every plan is allowed, in the first two lines of the list.
 rule:vision-no-other a sh:NodeShape ;
   sh:targetClass plan:Vision ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:hasTheme plan:repository plan:hasReview
     plan:theVision
   ) ;

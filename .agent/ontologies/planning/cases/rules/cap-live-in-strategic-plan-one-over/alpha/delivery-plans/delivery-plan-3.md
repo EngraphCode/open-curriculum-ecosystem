@@ -42,6 +42,10 @@ pull_requests:
 edges: []
 ---
 
+# Search by season
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A borrower sees only what can be sown now.

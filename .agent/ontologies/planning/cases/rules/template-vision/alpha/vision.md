@@ -12,6 +12,10 @@ reviews:
     moment: before new words take the place of the old ones
 ---
 
+# A library that grows
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The vision
 
 Nobody goes without a garden for want of seeds.

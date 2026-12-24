@@ -34,6 +34,50 @@ describe('matchesArgvPattern — git rebase', () => {
   });
 });
 
+describe('matchesArgvPattern — git commit and git am with no hooks', () => {
+  it.each([
+    'git commit -n',
+    'git commit -nm x',
+    'git commit -anm x',
+    'git commit -m x a.txt -n',
+    'git commit --verify -n',
+    'git commit -Skeyid -n',
+    'git commit -uno -n',
+    'git -C ../lane commit --no-veri -F message.txt',
+  ])('reads the hooks as skipped in %s', (command) => {
+    expect(matchesArgvPattern('git commit --no-verify', command)).toBe(true);
+  });
+
+  it.each([
+    'git commit -m n',
+    'git commit -m -n',
+    'git commit -mn',
+    'git commit -am notes',
+    'git commit -F n',
+    'git commit -Fnotes.txt',
+    'git commit -C n',
+    'git commit -t n -m x',
+    'git commit -uno -m x',
+    'git commit -unormal -m x',
+    'git commit -Snkey -m x',
+    'git commit --author n -m x',
+    'git commit --trailer -n -m x',
+    'git commit --dry-run',
+    'git commit --no-edit --amend',
+    'git commit --no-verbose -m x',
+    'git commit -n --verify -m x',
+    'git commit -m x -- -n',
+  ])('reads the hooks as run in %s', (command) => {
+    expect(matchesArgvPattern('git commit --no-verify', command)).toBe(false);
+  });
+
+  it('reads the short form of git am', () => {
+    expect(matchesArgvPattern('git am --no-verify', 'git am -3n x.patch')).toBe(true);
+    expect(matchesArgvPattern('git am --no-verify', 'git am -p n x.patch')).toBe(false);
+    expect(matchesArgvPattern('git am --no-verify', 'git am --directory -n x.patch')).toBe(false);
+  });
+});
+
 describe('matchesArgvPattern — git rm', () => {
   it('matches a removal that is both forced and recursive', () => {
     expect(matchesArgvPattern('git rm -rf', 'git rm -rf src')).toBe(true);
@@ -120,6 +164,72 @@ describe('matchesArgvPattern — a redirection', () => {
   it('reads no redirection or its target as an operand', () => {
     expect(matchesArgvPattern('git checkout /*', 'git checkout main 2> /dev/null')).toBe(false);
     expect(matchesArgvPattern('git checkout ./*', 'git checkout > /dev/null ./a.txt')).toBe(true);
+  });
+
+  const spellings = [
+    '> x',
+    '>x',
+    '>> x',
+    '>>x',
+    '< x',
+    '<x',
+    '>| x',
+    '>|x',
+    '&> x',
+    '&>x',
+    '&>> x',
+    '&>>x',
+    '<> x',
+    '<>x',
+    '2> x',
+    '2>x',
+    '2>&1',
+    '2>& 1',
+    '2>&-',
+    '{fd}> x',
+    '{fd}>x',
+    '>! x',
+    '>!x',
+    '>& x',
+    '>&x',
+    '<<<x',
+    '> "a b"',
+    '2>&1 > x',
+  ];
+
+  it.each(spellings)('is not an operand, wherever it stands: %s', (redirection) => {
+    const hardReset = 'git reset --hard';
+    expect(matchesArgvPattern(hardReset, `${redirection} git reset --hard`)).toBe(true);
+    expect(matchesArgvPattern(hardReset, `git ${redirection} reset --hard`)).toBe(true);
+    expect(matchesArgvPattern(hardReset, `git -C ${redirection} a reset --hard`)).toBe(true);
+    expect(matchesArgvPattern(hardReset, `git reset ${redirection} --hard`)).toBe(true);
+    expect(matchesArgvPattern(hardReset, `git reset --hard ${redirection}`)).toBe(true);
+    expect(matchesArgvPattern(hardReset, `git ${redirection} reset --soft`)).toBe(false);
+    expect(matchesArgvPattern('git checkout * *', `git checkout main ${redirection}`)).toBe(false);
+  });
+
+  it('stands between the words of a subcommand of two words', () => {
+    expect(
+      matchesArgvPattern('git worktree remove --force', 'git worktree 2>&1 remove --force x'),
+    ).toBe(true);
+  });
+
+  it.each(['git <<E reset --hard\nx\nE', 'git 0<<E reset --hard\nx\nE'])(
+    'may be a here-document, whose operator is not an operand: %s',
+    (command) => {
+      expect(matchesArgvPattern('git reset --hard', command)).toBe(true);
+    },
+  );
+
+  it.each([
+    ['git push --force', 'git push origin > --force'],
+    ['git reset --hard', 'git > reset --hard'],
+    ['git reset --hard', 'git status > git reset --hard'],
+    ['git restore', 'git log > restore'],
+    ['git restore', "git '>' restore a.txt"],
+    ['git restore', 'git {fd} > x restore a.txt'],
+  ])('has a target that is not a word of the command: %s in %s', (pattern, command) => {
+    expect(matchesArgvPattern(pattern, command)).toBe(false);
   });
 
   it('reads the operand after a zsh number range, whose last character is no redirection', () => {

@@ -20,6 +20,10 @@ reviews:
     moment: before anything is written
 ---
 
+# A drawer for each month
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 The drawers follow the months and not the alphabet.

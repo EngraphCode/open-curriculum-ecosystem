@@ -25,6 +25,8 @@
     "points-to-itself": "error",
     "kind-two-homes": "error",
     "theme-no-state": "error",
+    "page-title": "error",
+    "page-summary": "error",
     "vision-title": "error",
     "vision-themes": "error",
     "vision-repository": "error",

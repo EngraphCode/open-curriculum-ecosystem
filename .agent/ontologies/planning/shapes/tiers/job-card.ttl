@@ -145,6 +145,7 @@ rule:job-card-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:hasTheme plan:serves plan:workKind plan:upkeepReason plan:writes plan:readsOnly plan:calledBy
     plan:capabilityTier plan:steps plan:scriptedPart plan:replaces
     plan:whyNotScript

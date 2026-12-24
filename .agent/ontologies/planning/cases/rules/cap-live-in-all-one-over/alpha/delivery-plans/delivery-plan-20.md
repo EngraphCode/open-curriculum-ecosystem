@@ -41,6 +41,10 @@ pull_requests:
 edges: []
 ---
 
+# Take out the exposed maker of labels
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 No label is made with the exposed package.

@@ -5,11 +5,11 @@ description: Hook policy substring-match discipline. Use descriptive language fo
 
 # Hook-Policy Substring-Match Discipline in Instructive Content
 
-The repo's `PreToolUse` hook policy is a substring-matcher. It blocks
-literal forbidden-pattern strings regardless of the surrounding
-natural-language context. The matcher does not parse negation, hedging,
-guards, or instructional framing — *"do not use X"* and *"use X"*
-trip the same filter when *X* is on the trip-list.
+The repo's `PreToolUse` hook policy matches text in its content rules and
+in some of its Bash entries. There it blocks literal forbidden-pattern
+strings regardless of the surrounding natural-language context, and does
+not parse negation, hedging, guards, or instructional framing — *"do not
+use X"* and *"use X"* trip the same filter when *X* is on the trip-list.
 
 This recurs across sessions and agents: comms-event bodies, dispatch
 briefs, field notes, coordinator instructions, and other
@@ -53,12 +53,12 @@ Three write-time refusals and their cures, each met once (2026-10-02 to
 absolute path is refused, so the message is quoted in substance with the
 repo-relative path; a script carrying the checkout's absolute path is
 refused, where a `$HOME`-relative path passes; and a heredoc whose text
-carries a banned phrase is refused whatever the file, so a brief that must
-name such a phrase is written with the file tool.
+carries a phrase that a Bash entry matches as text is refused whatever the
+file, so a brief that must name such a phrase is written with the file tool.
 
 ## Why this rule exists
 
-The hook-policy matcher cannot distinguish "do not use X" from "use
+An entry that matches text cannot distinguish "do not use X" from "use
 X". The cost of upgrading the matcher to a context-aware parser
 (negation-aware, multi-token, semantic) is structurally high and
 slow. The cost of applying descriptive substitution at write-time
@@ -110,13 +110,12 @@ instructive context:
 
 ## Known Git-Command Over-Blocks and Safe Forms
 
-The parse-don't-substring gap has a recurring git-command face — the
-guard hooks substring-match a command family and block its safe members.
-Known instances (hit by five-plus agents, 2026-06-28/29), with the safe
+The guard can refuse a safe member of a command family it bars. Known
+instances (first hit by five-plus agents, 2026-06-28/29), with the safe
 form to use rather than a bypass:
 
-- `git restore --staged <path>` is blocked by the `git restore` substring,
-  and `git reset` does not replace it:
+- `git restore --staged <path>` is blocked because the guard refuses every
+  form of the subcommand, and `git reset` does not replace it:
   [`never-use-git-to-remove-work`](never-use-git-to-remove-work.md) rules out
   both. A file staged by mistake stays staged; commit your own paths with
   `git commit -F <msg> -- <paths>`, on the terms of
@@ -130,31 +129,16 @@ form to use rather than a bypass:
   push (worked instance, PR #324 arc, 2026-07-08). The cure is splitting
   into unambiguous single-intent calls — never reaching for a
   destructive sibling that happens to pass.
-- A trip-word inside a commit-message HEREDOC trips the same block and
-  the whole compound command is lost (the worktree-destruction guard on
-  the verb for restoring files, inside a message body, 2026-08-31): author
+- A barred command named inside a commit-message HEREDOC trips the same
+  block where its entry matches text, or where a shell stands in the same
+  line, and the whole compound command is lost (2026-08-31): author
   commit messages with the file-write tool and keep trigger-adjacent
   vocabulary out of shell-visible text. The commit-message major-version
   guard fires the same way on a message BODY that names the breaking-change
   marker while declining it (2026-09-02): describe the decision without the
   marker vocabulary.
-- The wildcard-staging guard matches its pattern's tokens as a SUBSEQUENCE
-  of the whole command line, so a compound call can assemble the pattern
-  across its parts: `git worktree add … && cp … .env.local .` matched
-  `git add .` — `git` and `add` from the worktree command, the trailing
-  `.` from the copy (2026-09-03). A bare `.` argument alone does not trip
-  it; a bare `.` in a call that also carries `git` and `add` tokens does.
-  Name the destination path instead of `.`, and keep the copy in its own
-  call.
-- The same guard matches a pathspec that begins with a dot-directory
-  (a staging call naming `x.ts` and a file under `.agent/reports/` together),
-  so a tracked file under `.agent/` cannot be staged by name beside a file
-  elsewhere in one call, and an absolute path does not help; a commit with
-  `--include` and the named paths after `--` commits them with what is
-  already staged (2026-09-20). The cure at the hook is a pattern anchored at
-  a word boundary or the argument's end (the bare dot alone).
-- A prose script whose body names `git`, a push and a short flag in one
-  heredoc trips the argv matcher as a forced push (2026-09-25): a script
+- A prose script whose body reads as a forced push in a heredoc trips the
+  argv matcher where a shell stands in the same line (2026-09-25): a script
   whose text describes commands is written to scratch with the file tool
   and run by path, and its command names stay descriptive where they can.
 - The force-push guard's `push` + `-f` co-occurrence (frictions F-102)
@@ -167,8 +151,10 @@ substring), never bypass justifications — use the safe form.
 - **A tool name that merely contains `git` is refused as a git command** (2026-09-06):
   `gitleaks` was blocked by the worktree-isolation guard's substring match, along with
   compound commands, `$(…)`, heredocs, and Monitor arms whose text carried computed
-  variables. The working shape was one plain `bash <scratchpad script>` that derives the
-  primary from `git worktree list` at runtime, with no `git` substring in the call itself.
+  variables. For a tool that is not git and works inside your own worktree, a scratchpad
+  script run by one plain `bash <file>` call is the working shape. A git command that the
+  guard refused is never put in a script to get past it: it goes in its literal form
+  ([`worktree-residency`](worktree-residency.md)) or is reported.
 
 ## Holding-State Vocabulary — Name the Gate, Never the Holding State
 

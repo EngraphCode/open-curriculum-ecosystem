@@ -2,7 +2,11 @@ import { redirectionWordKind, type RedirectionWordKind } from '../shell/redirect
 import type { ShellWord } from '../shell/shell-words.js';
 
 /** What a word is as a redirection; an operator character that was quoted or escaped is text. */
-function redirectionKind({ text, literalFrom }: ShellWord): RedirectionWordKind {
+function redirectionKind(word: ShellWord): RedirectionWordKind {
+  const { text, literalFrom } = word;
+  if (word.prefixesRedirection === true) {
+    return 'glued';
+  }
   if (literalFrom === undefined) {
     return redirectionWordKind(text);
   }

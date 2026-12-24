@@ -72,6 +72,20 @@ is done, the command prints the work as ready while what it needs is not there.
 
 ## Writing a plan's file
 
+- **Its opening** is for a person who reads the page and not the front matter. The first line of text
+  is the title as a heading, the same as `title`, letter for letter. Under it stands one paragraph,
+  about 80 words, with no labels: the change, then why it matters, then how it will be done, about a
+  sentence each. A plan that is only named has it too.
+  - The title says what the plan does. "The caps" does not; "No plan can hold more work than its limit"
+    does. A better title is written in both places, and a search for the old one finds the pages that
+    quote it. The file keeps its name.
+  - The summary is in plain words, and needs nothing else open. It names no plan by number alone and
+    uses no word that the page explains later.
+  - No section repeats it. Where one began with the same sentence, the sentence goes from the section,
+    which keeps the detail.
+  - The command checks that the heading is there and is the title, and that there is a summary. A
+    reviewer judges the rest: from the opening alone, can they say what the plan changes, why, and how,
+    and does the plan below bear it out?
 - **Its name** is in small letters with hyphens, and ends in plain `.md`. Of a name, a program checks
   only that it ends in `.md`, in small letters or capitals, and that the vision's is `vision.md`. It
   passes over a file named `README.md`, so no plan has that name.
@@ -87,9 +101,13 @@ is done, the command prints the work as ready while what it needs is not there.
 - **What a strategic plan waits for** stands under "Settled here", with the reason, since it has no
   `edges`.
 - **An open question** stands under the heading of what it holds up, or under "Settled here" where that
-  is a field, such as a criterion. It says that it is open, and who answers it. Two records that
+  is a field, such as a criterion. One for the owner begins `Open, for the owner:`, or
+  `Open, for <name>:` in a repository that names the person. It stands there alone: no second list
+  repeats it. One for anybody else says that it is open, and who answers it. Two records that
   disagree are such a question. Where a work plan, or a delivery plan written in full, cannot start
   before the answer, that is also a wait, and takes an edge.
+- **A criterion cited by its number** in the text is cited with a few words that say what it asks, such
+  as "criterion 2, that the list prints in the order on the screen".
 - **The page that a plan was written from.** Once the plan exists, the plan is the source. The older
   page says so at its head, links to the plan, and keeps only what the plan has no place for; or it
   goes, and what linked to it links to the plan. Where the page was about more than this plan, all this
@@ -106,11 +124,11 @@ is done, the command prints the work as ready while what it needs is not there.
   all strategic plans; only the next is written in full. Work plans within a live delivery plan run
   in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
 - **A later delivery plan is only named.** Its file has `state: named`, with `id`, `type`, `title`,
-  `serves`, `place` and `advances`, and `themes` if it carries any. Its one heading is Intent, with one
-  sentence that says what the plan is for, then any question still open on it, and a line for each work
-  plan that waits without a file. The check refuses every other field and heading until the plan is
-  written in full. A plan written in full lists at least one pull request, with a work plan that has a
-  file: while no work plan can have one, it stays `named`.
+  `serves`, `place` and `advances`, and `themes` if it carries any. Its page has its opening, which says
+  what the plan is for, and one section, Intent: what it takes on and leaves to others, any question
+  still open on it, and a line for each work plan that waits without a file. The check refuses every
+  other field and heading until the plan is written in full. A plan written in full lists at least one
+  pull request, with a work plan that has a file: while no work plan can have one, it stays `named`.
 - **What a delivery plan delivers.** A result its users can use, or evidence that changes the
   continue, reshape or stop decision.
 - **Tripwires.** Reaching the appetite without the outcome met, or two delivery plans in a row with

@@ -127,9 +127,10 @@ line of the standard is the instruction.
 - How much assurance a skill owes beyond that is set by the directive's
   §Assurance tiers, keyed on the harm of getting it wrong.
 - An entry named `evals` is a folder, and it holds an `evals.json` that the eval
-  runner's reader accepts: a non-empty `skill_name`, at least one case, and no
-  other key. A `trigger-validation.json` beside it is held to the same reader.
-  What else an author records about a suite sits in another file beside them.
+  runner's reader accepts: a non-empty `skill_name`, a `standing` of `real` or
+  `placeholder`, at least one case, and no other key. A `trigger-validation.json`
+  beside it is held to the same reader. What else an author records about a suite
+  sits in another file beside them.
 
 ### Scripts
 

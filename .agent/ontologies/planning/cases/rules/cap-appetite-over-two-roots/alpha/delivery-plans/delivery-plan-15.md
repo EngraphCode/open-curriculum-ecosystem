@@ -42,6 +42,10 @@ pull_requests:
 edges: []
 ---
 
+# Thanks between schools
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A school tells another what grew from its seeds.

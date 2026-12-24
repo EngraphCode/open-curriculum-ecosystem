@@ -43,6 +43,10 @@ pull_requests:
 edges: []
 ---
 
+# Warnings by telephone
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A grower without a screen is warned by a call.

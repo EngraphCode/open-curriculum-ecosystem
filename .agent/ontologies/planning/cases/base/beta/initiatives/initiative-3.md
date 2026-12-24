@@ -11,6 +11,10 @@ reviews:
     moment: once a season
 ---
 
+# Growers compare their street with the next
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 Growers learn from a neighbour whose plot is warmer or wetter than their own.

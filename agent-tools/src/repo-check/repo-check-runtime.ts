@@ -84,18 +84,12 @@ export function spawnInheritedProcess(
 }
 
 /** Spawn with inherited stdio and reduce the end to an exit code (a signal death reads as 1). */
-export async function runInheritedProcess(
-  command: string,
-  args: readonly string[],
-): Promise<number> {
+async function runInheritedProcess(command: string, args: readonly string[]): Promise<number> {
   const end = await spawnInheritedProcess(command, args);
   return end.status ?? 1;
 }
 
-export function runCapturedProcess(
-  command: string,
-  args: readonly string[],
-): SpawnSyncReturns<string> {
+function runCapturedProcess(command: string, args: readonly string[]): SpawnSyncReturns<string> {
   return normaliseSpawnResult(
     command,
     spawnSync(command, args, {

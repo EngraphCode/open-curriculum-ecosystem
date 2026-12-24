@@ -99,6 +99,7 @@ const RUNNABLE_TRIGGERS_TEXT = JSON.stringify([{ query: 'Do the thing.', should_
 function runnableEvalsText(skillName: string): string {
   return JSON.stringify({
     skill_name: skillName,
+    standing: 'placeholder',
     evals: [
       {
         id: 1,

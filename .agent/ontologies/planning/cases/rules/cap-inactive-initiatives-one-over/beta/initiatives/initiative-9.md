@@ -11,6 +11,10 @@ reviews:
     moment: once a season
 ---
 
+# Growers water less
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 A plot is watered when the soil is dry, and not by habit.

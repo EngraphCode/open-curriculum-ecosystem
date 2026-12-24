@@ -1,7 +1,8 @@
 # ADR-212: Federated Visibility Authority and Evidence Boundaries
 
 - **Status:** Accepted (owner-directed 2026-07-13; recorded 2026-07-14); amended 2026-07-14
-  (execution movement ratified as the fifth evidence class).
+  (execution movement ratified as the fifth evidence class) and 2026-12-24 (the surfaces and
+  audiences in the table).
 - **Builds on:** [ADR-200](200-intent-as-a-living-idea-graph.md), which keeps durable intent in
   the repository and future idea graph.
 - **Relates to:** [ADR-201](201-external-systems-evidence-integration.md), which remains Proposed
@@ -30,7 +31,6 @@ authority.
 | Surface                          | Primary audience                                                             | Responsibility                                                                                                    |
 | -------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Repository and future idea graph | Engineering, agents, and governance reviewers                                | Durable vision, strategy, decisions, plans, relationships, interpretation, and generated cross-system projections |
-| Notion                           | Non-engineering stakeholders, especially senior leadership                   | Curated narrative of intent, value, current state, roadmap, milestones, and Oak alignment                         |
 | Linear                           | Engineers, engineering managers, product managers, and delivery colleagues   | Concrete work, ownership, dependencies, sequencing, and execution progress                                        |
 | GitHub pull requests             | Authors, reviewers, and engineering stakeholders                             | Proposed change, review, checks, evidence, and readiness                                                          |
 | PostHog                          | Product, engineering, data/research, and leadership through curated readouts | Observed product usage, adoption, journeys, and behaviour after instrumentation lands                             |
@@ -62,7 +62,7 @@ not.
 ## Consequences
 
 - Stakeholders get audience-shaped visibility without creating a second source of planning intent.
-- Linear can remain detailed and execution-oriented while Notion remains concise and narrative.
+- Linear can remain detailed and execution-oriented.
 - PostHog and Sentry stay useful specialist surfaces as well as evidence sources for curated
   readouts.
 - No dashboard, telemetry event, or delivery metric alone proves value or impact.
@@ -83,8 +83,8 @@ owner intent and a host-free, evidenced formulation.
 
 The owner ruled that execution movement is not merely a view onto delivery performance. It is a
 distinct evidence class answering whether concrete work, dependencies, and proposed changes are
-moving. The accepted text above records the original four-class decision and remains unchanged as
-history; this amendment supersedes that count.
+moving. The four-class list above records the original decision and stays as history; this
+amendment supersedes that count.
 
 Keep five evidence classes distinct:
 
@@ -100,3 +100,9 @@ Keep five evidence classes distinct:
 Execution movement can be current while the delivery system performs poorly, and delivery
 performance can improve without proving product use or impact. The five classes therefore remain
 separate in stakeholder projections and generated evidence views.
+
+## Amendment — 2026-12-24: The surfaces in the table
+
+By the owner's direction, the table in the Decision names the surfaces to which this record
+assigns a responsibility: the repository and future idea graph, Linear, GitHub pull requests,
+PostHog and Sentry. The consequence on Linear and the index entry follow the table.

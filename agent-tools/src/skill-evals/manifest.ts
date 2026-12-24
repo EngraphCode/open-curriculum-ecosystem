@@ -15,6 +15,7 @@
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import type { SuiteStanding } from './standing.js';
 import type { RunFailure, RunNote } from './verdicts.js';
 
 /** A git object id: forty hex characters, or sixty-four in a SHA-256 repository. */
@@ -90,6 +91,8 @@ export interface ManifestInput {
   readonly repoHead: string;
   readonly worktreeClean: boolean;
   readonly agentToolsVersion: string;
+  /** Whether the suite was real or a placeholder when it ran. */
+  readonly standing: SuiteStanding;
   /** The skill under evaluation. */
   readonly skill: ManifestSkill;
   /** The skills carried beside it for a case that exercises a handoff. */
@@ -121,11 +124,12 @@ function skillRecord(skill: ManifestSkill) {
 /** The manifest text, keys in a fixed order, one trailing newline. */
 export function manifestText(input: ManifestInput): string {
   const manifest = {
-    schema_version: '1.4.0',
+    schema_version: '1.5.0',
     started_at: input.startedAt,
     repo_head: input.repoHead,
     worktree_clean: input.worktreeClean,
     agent_tools_version: input.agentToolsVersion,
+    standing: input.standing,
     ...skillRecord(input.skill),
     carried_skills: input.carried.map(skillRecord),
     plugin_skill_form: PLUGIN_SKILL_FORM,

@@ -20,6 +20,10 @@ reviews:
     moment: before anything is written
 ---
 
+# A label that lasts
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 Labels stay readable for as long as the seeds last.

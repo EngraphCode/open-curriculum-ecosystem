@@ -232,6 +232,8 @@
     "page": "@nest",
     "lines": "https://example.org/oce/planning#lineCount",
     "characters": "https://example.org/oce/planning#characterCount",
+    "page_heading": "https://example.org/oce/planning#pageHeading",
+    "page_summary": "https://example.org/oce/planning#pageHasSummary",
     "held_in": {
       "@id": "https://example.org/oce/planning#heldIn",
       "@type": "@id",

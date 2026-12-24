@@ -15,8 +15,8 @@
  */
 
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
+import { isEntryModule } from '../core/entry-module.js';
 import { resolveRepoRoot } from '../core/repo-root.js';
 import { assertPathWithinBase } from '@oaknational/safe-path';
 
@@ -228,8 +228,7 @@ export async function runCiTurboReport(
 }
 
 // Self-exec tail
-const currentFilePath = fileURLToPath(import.meta.url);
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   const { exitCode } = await runCiTurboReport({ summaryFilePath: process.argv[2] });
   process.exit(exitCode);
 }

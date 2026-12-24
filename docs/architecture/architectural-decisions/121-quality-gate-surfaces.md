@@ -2,7 +2,7 @@
 
 **Status**: Accepted
 **Date**: 2026-02-25
-**Updated**: 2026-12-23
+**Updated**: 2026-12-24
 **Related**: [ADR-013 (Husky and lint-staged)](013-husky-and-lint-staged.md), [ADR-043 (Type Generation in Build and CI)](043-codegen-in-build-and-ci.md), [ADR-111 (Secret Scanning Quality Gate)](111-secret-scanning-quality-gate.md), [ADR-147 (Browser Accessibility)](147-browser-accessibility-as-blocking-quality-gate.md), [ADR-161 (Network-Free PR Checks)](161-network-free-pr-check-ci-boundary.md), [ADR-174 (Dependency Vulnerability Scanning)](174-dependency-vulnerability-scanning-quality-gate.md), [ADR-204 (Merge-Gate Strategy)](204-merge-gate-strategy-require-up-to-date-not-merge-queue.md)
 
 ## Context
@@ -51,7 +51,7 @@ skips it by the owner's ruling on Markdown-only pushes.
 
 | Check                   | pre-commit         | pre-push | CI workflow  | pnpm check                    |
 | ----------------------- | ------------------ | -------- | ------------ | ----------------------------- |
-| secrets:scan            | --                 | Yes      | Yes          | Yes                           |
+| secrets:scan            | Staged changes     | Yes      | Yes          | Yes                           |
 | sdk-codegen             | --                 | Yes      | Yes          | Yes                           |
 | build                   | --                 | Yes      | Yes          | Yes                           |
 | format-check            | Staged files       | Yes      | Yes          | Yes (format-check:root)       |
@@ -101,12 +101,13 @@ skips it by the owner's ruling on Markdown-only pushes.
 - **Pre-commit is light, by the owner's ruling.** The owner ruled "light commit,
   full push" on 2026-09-12 and confirmed it on 2026-10-04 as the convention of
   the TypeScript family's repositories; the hooks follow it from
-  2026-10-05. A commit checks the format and the Markdown of its staged files
-  and lints the workspaces changed since `HEAD`, with their dependents. Every
-  other check waits for the push: `sdk-codegen`, `build`, `type-check`, `test`,
-  `knip`, `depcruise` and the validators run there, inside `pnpm check`. So an
-  unused export, a wrong dependency direction or a type error can be committed,
-  and is refused at the push.
+  2026-10-05. A commit scans what is staged for secrets (by the owner's word of
+  2026-12-24), checks the format and the Markdown of its staged files and lints
+  the workspaces changed since `HEAD`, with their dependents. Every other check
+  waits for the push: `sdk-codegen`, `build`, `type-check`, `test`, `knip`,
+  `depcruise` and the validators run there, inside `pnpm check`. So an unused
+  export, a wrong dependency direction or a type error can be committed, and is
+  refused at the push.
 - **Pre-commit excludes `mutate:foundations`.** It runs the mutation tests of
   `packages/foundations` alone, where a mutant the tests miss fails the gate. It is
   never cached and takes some seconds whatever a change touches, so the commit
@@ -136,9 +137,11 @@ make surfaces may mutate.**
 
 ### Secret scanning scope
 
-All routine gate surfaces use `secrets:scan`, which reads every commit
-reachable from `HEAD`, any branch or any tag, and what each two-parent merge
-commit itself changed. In CI the job fails when the scan meets an error or reads no commit.
+The commit hook scans what is staged and the push hook the commits it sends,
+both with `pnpm agent-tools:secret-scan`. Every other routine gate surface uses
+`secrets:scan`, which reads every commit reachable from `HEAD`, any branch or
+any tag, and what each two-parent merge commit itself changed. In CI the job
+fails when the scan meets an error or reads no commit.
 
 `secrets:scan:all` reads the same commits with git's `--full-history`, and is
 retained as a bootstrap and audit action. It is not part of any routine gate
@@ -195,10 +198,10 @@ such a step sits outside its boundary.
    `.husky/pre-push` and `.github/workflows/ci.yml` both run it — and is no
    longer an open exception.)
 
-2. **Pre-commit is light** — the format and Markdown of the staged files, and
-   the lint of the workspaces changed since `HEAD`. It runs no code generation,
-   build, type-check, test, knip, depcruise or repository validator (the
-   owner's ruling, §Rationale for exclusions).
+2. **Pre-commit is light** — the secret scan of what is staged, the format and
+   Markdown of the staged files, and the lint of the workspaces changed since
+   `HEAD`. It runs no code generation, build, type-check, test, knip, depcruise
+   or repository validator (the owner's ruling, §Rationale for exclusions).
 3. **Pre-push is comprehensive** — secret scan of the pushed commits, the
    review cost gate, then the whole of `pnpm check`.
 4. **`pnpm check` is the full aggregate** — every blocking check that runs
@@ -276,9 +279,10 @@ and the existing splits stay.
 
 ## Implementation
 
-- Pre-commit runs: the default-branch guard, then `repo-check prettier-staged`,
-  `repo-check markdownlint-staged` and `repo-check lint-changed` (Turbo `lint`
-  over the workspaces changed since `HEAD` and their dependents).
+- Pre-commit runs: the default-branch guard, then `secret-scan --staged`,
+  `repo-check prettier-staged`, `repo-check markdownlint-staged` and
+  `repo-check lint-changed` (Turbo `lint` over the workspaces changed since
+  `HEAD` and their dependents).
 - Pre-push runs, on a push that sends commits: the secret scan of those commits,
   the review cost gate, then `pnpm check` under a host gate slot.
 - CI runs as parallel jobs gated by a `run-quality-gates` fan-in (a
@@ -361,3 +365,4 @@ and the existing splits stay.
 | 2026-12-23 | A push of Markdown alone that skips the pre-push hook may also hold a merge of the default branch, by the owner's ruling of that day, when the merge had no conflict, nothing was edited in it and the branch itself changes only Markdown. The CI gate set is unchanged.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | 2026-12-23 | Restated §Secret scanning scope: `secrets:scan` reads every commit reachable from `HEAD`, a branch or a tag, each two-parent merge's own changes included, and CI's `secret-scan` fails when the scan meets an error or reads no commit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | 2026-12-23 | Added `planning-ontology:check` to `pnpm check`, and to CI as a job of its own, `planning-ontology`: the cases of the planning ontology and its list of themes. In `static-checks` the run took the job past its limit of ten minutes. The job runs on a Markdown-only pull request too, since the cases and the list are Markdown.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| 2026-12-24 | The pre-commit hook scans what is staged for secrets, by the owner's word of that day: a finding, a scan error or a missing `gitleaks` refuses the commit.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |

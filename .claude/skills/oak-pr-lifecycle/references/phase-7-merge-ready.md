@@ -19,12 +19,15 @@ path, and it is sufficient for class A and class B changes only
 ([`production-change-sign-off`](../../../../.agent/rules/production-change-sign-off.md)).
 A class C change (a trust, privacy or request-path boundary) also needs a
 specialist review and the owner's explicit go-ahead for that pull request,
-asked by question prompt and recorded on the pull request. The merge tool
-reads checks, threads and reviewer legs; it cannot read the class. So for a
-class C pull request the seat does not start `merge-bot merge` until the
-go-ahead is on record, stops a run already polling, and says on the pull
-request that the change is held and why. Marking the pull request ready is
-not a request to merge it.
+asked by question prompt and recorded on the pull request. `merge-bot merge`
+refuses a description that states no class, or an unclear one, and
+a class C or D whose description has no line `Owner's go-ahead: <link>`,
+holding only the bare link to the comment or review on the pull request that
+records it, unless the owner has approved the present head; it does not judge
+the class or read the record. So for a class C pull request the seat does not
+start `merge-bot merge` until the go-ahead is on record, stops a run already
+polling, and says on the pull request that the change is held and why. Marking
+the pull request ready is not a request to merge it.
 
 Merge-ready means, re-verified at the declaration instant: **the
 review-round state machine's recomputed full gate (item 5)**, any

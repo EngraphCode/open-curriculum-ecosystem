@@ -4,8 +4,8 @@
 @prefix sh:   <http://www.w3.org/ns/shacl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-# The rules that every tier shares: what a plan's type may be, one vision for each repository, and
-# the parts inside a plan, such as a criterion or an edge. The rule theme-not-listed is a query:
+# The rules that every tier shares: what a plan's type may be, how its page opens, one vision for each
+# repository, and the parts inside a plan, such as a criterion or an edge. The rule theme-not-listed is a query:
 # ../queries/rules/theme-not-listed.rq.
 #
 # How the shape of a tier uses this file: it does not name anything here.
@@ -16,8 +16,8 @@
 #   a part, nor reach a shape of this file by sh:node: the same fault would then be found twice, the
 #   second time under the name of the tier's rule.
 # - A field that a tier does not have is the fault of `<tier>-no-other`, a closed shape. That
-#   shape allows what a program adds to every plan: rdf:type, plan:heldIn, plan:lineCount and
-#   plan:characterCount.
+#   shape allows what a program adds to every plan: rdf:type, plan:heldIn, plan:lineCount,
+#   plan:characterCount, plan:pageHeading and plan:pageHasSummary.
 # - What depends on the plan around a part is here when the rule has the name of the part:
 #   `accepted` by the plan's type, and the fields of `upkeep` by the plan's `kind`. Whether a plan
 #   has an `upkeep` at all is its tier's rule.
@@ -42,6 +42,13 @@ rule:known-type a sh:PropertyShape ;
   sh:maxCount 1 ;
   sh:in ( plan:Vision plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ;
   sh:message "A plan has exactly one `type`, and it is one of the six tiers. Write Vision, Initiative, StrategicPlan, DeliveryPlan, WorkPlan or JobCard." .
+
+# That the page opens with the title compares two fields, so it is a query: ../queries/rules/page-title.rq.
+rule:page-summary a sh:PropertyShape ;
+  sh:targetSubjectsOf plan:heldIn ;
+  sh:path plan:pageHasSummary ;
+  sh:hasValue true ;
+  sh:message "The page has no summary above its first section. Under the title write one paragraph, about a sentence each: the change, why it matters, and how it will be done." .
 
 # The visions are counted by the repository that holds the file, and not by the field `repository`.
 # Only a repository that was read has the type; one that a plan only names has not.

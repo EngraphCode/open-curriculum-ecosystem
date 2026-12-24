@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# Sort lists without the package
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Sort a list with what the language already has.

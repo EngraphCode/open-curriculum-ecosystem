@@ -21,6 +21,10 @@ closed:
   as: abandoned
 ---
 
+# Read a letter onto the shelf
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Turn a letter into a request.

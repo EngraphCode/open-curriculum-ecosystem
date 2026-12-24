@@ -254,6 +254,7 @@ rule:work-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:number plan:hasTheme plan:serves plan:restores plan:takesSlotOf plan:workKind
     plan:upkeepReason plan:hasCriterion plan:hasReview plan:hasEdge plan:writes plan:estimateMinutes
     plan:takenBy plan:takenAt plan:closing

@@ -43,6 +43,10 @@ pull_requests:
 edges: []
 ---
 
+# Offers between schools
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A school puts its spare seeds where the others will see them.

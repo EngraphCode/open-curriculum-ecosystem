@@ -20,6 +20,10 @@ reviews:
     moment: before anything is written
 ---
 
+# A map of warm corners
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 A club sees which corners stay warm at night.

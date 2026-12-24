@@ -41,6 +41,10 @@ pull_requests:
 edges: []
 ---
 
+# Take out the exposed reader of pictures
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 Nothing in use opens a picture with the exposed package.

@@ -21,6 +21,10 @@ closed:
   as: done
 ---
 
+# The list of visits
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the list of visits between schools.

@@ -137,7 +137,7 @@ function evalsTextFindings(file: string, text: string): SkillFormFinding[] {
       standard: 'evals-json-loads',
       measured: parsed.error.message,
       limit:
-        'content the eval runner reads: a non-empty skill_name, at least one case, and no other key',
+        'content the eval runner reads: a non-empty skill_name, a standing of real or placeholder, at least one case, and no other key',
     },
   ];
 }
