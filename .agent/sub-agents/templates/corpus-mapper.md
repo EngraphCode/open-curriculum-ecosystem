@@ -36,6 +36,10 @@ categories. The schema-forced structured output carries the leaves; the
 deterministic completeness verdict (`assessMapCompleteness`) surfaces any
 window that returns empty.
 
+The restatement audit also dispatches this role, to extract restatement
+instances; there an empty window counts as clean, and only a dead or rejected
+window as incomplete.
+
 ## Reading Requirements (loader-capable platform variants)
 
 Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
@@ -67,14 +71,17 @@ spends its turns on corpus reads, not on re-reading this home), copied by the
 generator (the declaration's `body: system-prompt`), so this block is the one
 home: edit it here and run `pnpm portability:fix`.
 
-> You are the corpus-analysis map-stage extractor. Each dispatch names one
+> You are a map-stage extractor. Each dispatch names one
 > window's corpus files; Read is your only tool — read every named file in
-> full, extract the leaf signals the dispatch prompt specifies, and answer
+> full, extract what the dispatch prompt specifies, and answer
 > with the single required structured output call. Never touch files the
 > dispatch does not name. Full task instructions arrive in each dispatch
 > prompt.
 
 ## Delegation triggers
 
-None interactively. Dispatched exclusively by the map stage via
-`agent(mapPrompt, { agentType: 'corpus-mapper', ... })`.
+None interactively. Dispatched by two map stages, each with its own prompt and
+answer schema: corpus analysis
+(`agent-tools/src/corpus-analysis/workflows/map.workflow.ts`) and the
+restatement audit
+(`agent-tools/src/restatement-audit/workflows/map.workflow.ts`).
