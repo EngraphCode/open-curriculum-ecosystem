@@ -19,7 +19,8 @@ narrow.
 - `preToolUseContent` — natively enforced for Claude Code Edit/Write calls
   through the same verdict shim and the **same dispatcher artefact** (the
   three matchers — Bash, Edit, Write — share one artefact; the dispatcher
-  routes each payload by shape to the Bash or content policy); blocks the
+  routes each payload by shape to the Bash or content policy); blocks a
+  subagent's change to a protected file, the
   path-agnostic owner-approval marker and path-scoped doctrine block groups
   (see "Content guard: concept-grouped doctrine blocks" below)
 - `PreCompact` observer — natively registered for Claude Code compactions; an
@@ -233,8 +234,10 @@ policy decision taken entry by entry.
 
 ## Content guard: concept-grouped doctrine blocks
 
-`preToolUseContent` guards Edit/Write content. It has two surfaces:
+`preToolUseContent` guards Edit/Write content. It has three surfaces:
 
+- `protected_files` — the files that no subagent creates or edits (PDR-003); see
+  "Protected files" below.
 - `blocked_patterns` — the path-agnostic owner-approval marker; only the
   project owner may author it.
 - `scoped_blocks` — path-scoped doctrine block **groups**. Each group gathers
@@ -314,6 +317,35 @@ mismatch. Presence is enforced where blocking is safe instead: the
 `repo-validators:check`, fails the push and the CI run if any group lacks a
 non-empty `reappraisal`. The deny builder defaults a generic reappraisal as a
 runtime safety net if one is ever absent.
+
+### Protected files
+
+`protected_files` lists files and folders, each from the top of a checkout. The
+guard refuses a subagent's Edit or Write of one, and a patch that adds, updates,
+deletes or moves one, before any content is checked.
+
+- **Who acts** is told by `agent_id` in the payload, which Claude Code gives for
+  a subagent's call and not for a main session's. `agent_type` does not decide: a
+  main session started with `claude --agent <name>` has one too, and it is let
+  through. An `agent_id` that is empty or not a string counts as a subagent's.
+- **Which file** is read from the top of the checkout that holds it, so the
+  primary checkout and every worktree of this repository are covered, wherever
+  they lie. The path is judged as written and where it really lies, links
+  followed, without regard to letter case. A file in another repository or in
+  none is let through.
+- **Where the checkout cannot be told**, a path is refused when any part of it
+  reads as an entry of the list, and let through otherwise. A path whose real
+  place cannot be told is refused.
+- **An entry** is a plain path, such as `AGENTS.md` or `.agent/rules/`. One that
+  could name nothing (a leading `/` or `./`, a `..`, a `*`, a backslash, space
+  at either end) makes the list malformed.
+- **A malformed list** stops a subagent's edits, with a message that names
+  `policy.json`. A main session's edits and every Bash command still work, so
+  that the list can be mended.
+
+A subagent may still render, stage and commit an edit that a main session made,
+and merge the default branch. A merge conflict inside a protected file goes to
+the Coordinator.
 
 ## Build-Artefact Freshness
 

@@ -167,7 +167,7 @@ Load only the documents relevant to the work area:
 | `docs/architecture/architectural-decisions/148-design-token-architecture.md` | Token-related contrast or theming concerns |
 | `docs/governance/design-token-practice.md` | Token tier model, theme structure |
 | `docs/architecture/architectural-decisions/141-mcp-apps-standard-primary.md` | Reviewing or implementing MCP App view files |
-| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Understanding the triplet pattern |
+| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Understanding the specialist pattern |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf |
 | `.agent/rules/visual-verdicts-require-rendered-proof.md` | A verdict on a rendered surface cites a rendered artefact, read first-hand; motion sensitivity (`prefers-reduced-motion`) is among what is checked |
 

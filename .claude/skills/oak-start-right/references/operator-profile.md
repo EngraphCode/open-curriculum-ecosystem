@@ -26,7 +26,7 @@ The check and the sync need the host's tooling (agent-tools, installed and
 built): on a cold clone run this step after the install and build of `checkouts.md`,
 never before; the grounding never blocks on the profile.
 
-A Director runs the check alone, as one plain command naming the files itself
+The Coordinator runs the check alone, as one plain command naming the files itself
 (`pnpm profile:check --emit index.md --emit repos/<scope>.md --emit machines/<host>.md`), and a
 delegate runs the pull.
 
