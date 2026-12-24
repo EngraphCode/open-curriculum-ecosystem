@@ -6,6 +6,8 @@ import { getRoleListIssues } from './role-lists.js';
 const PEOPLE = 'lists/roles.md';
 const PROGRAMS = 'lists/roles.ttl';
 const REGISTER = 'lists/README.md';
+const IN_REGISTER = `${REGISTER} §Roles (the register)`;
+const WHAT_TO_DO = 'see "Add or Change a Role" in .agent/sub-agents/roles-and-agents.md';
 
 const PREFIXES = `@prefix usage: <https://example.org/oce/usage-events#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -56,20 +58,20 @@ describe('the roles for people and the roles for programs', () => {
 
   it('refuses a role that the list for programs lacks', () => {
     expect(issuesOf({ people: people('Owner', 'Planner', 'Runner', 'Intake') })).toStrictEqual([
-      `${PROGRAMS}: lacks the role \`intake\`, which ${PEOPLE} has`,
+      `${PROGRAMS}: lacks the role \`intake\`, which ${PEOPLE} has: ${WHAT_TO_DO}`,
     ]);
   });
 
   it('refuses a role that the list for people lacks', () => {
     expect(issuesOf({ programs: programs('planner', 'runner', 'intake') })).toStrictEqual([
-      `${PEOPLE}: lacks the role \`intake\`, which ${PROGRAMS} has`,
+      `${PEOPLE}: lacks the role \`intake\`, which ${PROGRAMS} has: ${WHAT_TO_DO}`,
     ]);
   });
 
   it('gives both refusals of a role that is named differently in each', () => {
     expect(issuesOf({ programs: programs('planner', 'courier') })).toStrictEqual([
-      `${PROGRAMS}: lacks the role \`runner\`, which ${PEOPLE} has`,
-      `${PEOPLE}: lacks the role \`courier\`, which ${PROGRAMS} has`,
+      `${PROGRAMS}: lacks the role \`runner\`, which ${PEOPLE} has: ${WHAT_TO_DO}`,
+      `${PEOPLE}: lacks the role \`courier\`, which ${PROGRAMS} has: ${WHAT_TO_DO}`,
     ]);
   });
 
@@ -77,7 +79,7 @@ describe('the roles for people and the roles for programs', () => {
     expect(
       issuesOf({ programs: `${programs('planner', 'runner')}usage:x a usage:Role .` }),
     ).toStrictEqual([
-      `${PEOPLE}: lacks the role \`https://example.org/oce/usage-events#x\`, which ${PROGRAMS} has`,
+      `${PEOPLE}: lacks the role \`https://example.org/oce/usage-events#x\`, which ${PROGRAMS} has: ${WHAT_TO_DO}`,
     ]);
   });
 
@@ -113,6 +115,26 @@ describe('the register of which role each definition has', () => {
     expect(issues).toStrictEqual([]);
   });
 
+  it('passes when the names of a role stand in a list inside its item', () => {
+    const issues = issuesOf({
+      definitions: [definition('planner'), definition('mapper')],
+      register: register('- **Planner**:\n  - `planner`, for plans;\n  - `mapper`, for maps.'),
+    });
+
+    expect(issues).toStrictEqual([]);
+  });
+
+  it('refuses a definition with a variant under another role', () => {
+    const issues = issuesOf({
+      definitions: [definition('planner', 'planner-low')],
+      register: register('- **Planner**: `planner`.\n- **Runner**: `planner-low`.'),
+    });
+
+    expect(issues).toStrictEqual([
+      `${IN_REGISTER}: gives the agent definition \`planner\` more than one role: planner, runner`,
+    ]);
+  });
+
   it('refuses a definition under two roles', () => {
     const issues = issuesOf({
       definitions: [definition('planner')],
@@ -120,13 +142,17 @@ describe('the register of which role each definition has', () => {
     });
 
     expect(issues).toStrictEqual([
-      `${REGISTER} §Roles (the register): gives the agent definition \`planner\` more than one role: planner, runner`,
+      `${IN_REGISTER}: gives the agent definition \`planner\` more than one role: planner, runner`,
     ]);
   });
 
   it.each([
     ['in a later item', '- **Planner**: `planner`.\n\n- `mapper`, on another model.'],
     ['in an item with no role after one with a role', '- **Planner**: `planner`.\n- `mapper`.'],
+    [
+      'in a paragraph after the list',
+      '- **Planner**: `planner`.\n\nThe `mapper` is on another model.',
+    ],
     ['by a variant alone', '- **Planner**: `planner`, `mapper-low`.'],
   ])('refuses a definition that the section names %s, under no role', (_where, body) => {
     const issues = issuesOf({
@@ -135,7 +161,7 @@ describe('the register of which role each definition has', () => {
     });
 
     expect(issues).toStrictEqual([
-      `${REGISTER} §Roles (the register): gives the agent definition \`mapper\` no role`,
+      `${IN_REGISTER}: gives the agent definition \`mapper\` no role: no item that opens with a role in bold names it`,
     ]);
   });
 
@@ -143,9 +169,9 @@ describe('the register of which role each definition has', () => {
     expect(issuesOf({ definitions: [definition('mapper', 'mapper-low')] })).toStrictEqual([]);
   });
 
-  it('refuses a role that the list for programs lacks', () => {
+  it('refuses a role that the list for programs does not have', () => {
     expect(issuesOf({ register: register('- **Courier**: `courier`.') })).toStrictEqual([
-      `${PROGRAMS}: lacks the role \`courier\`, which ${REGISTER} §Roles (the register) has`,
+      `${IN_REGISTER}: names the role \`courier\`, which ${PROGRAMS} does not have`,
     ]);
   });
 

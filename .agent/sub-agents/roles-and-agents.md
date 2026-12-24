@@ -103,7 +103,8 @@ Practice change.
 3. Update the register, then every template that instantiates the role, so none contradicts it.
    A new role needs a template only where seats in it are started as agents; otherwise its brief
    is enough. Make the same change in `.agent/ontologies/usage-events/roles.ttl`; `pnpm subagents:check`
-   refuses a role that stands in one list alone.
+   refuses a role that stands in one list alone. Change its word in `context.jsonld`, beside that
+   file, too: `pnpm repo-validators:check` refuses a word that stands in one of the two alone.
 
 ### Add or Change an Agent Definition
 

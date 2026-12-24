@@ -34,6 +34,8 @@ const ROLE_CLASS = `${USAGE}Role`;
 /** The one role that only the list for people has: the owner runs no session, so no event names it. */
 const OWNER = 'owner';
 
+const WHAT_TO_DO = 'see "Add or Change a Role" in .agent/sub-agents/roles-and-agents.md';
+
 /** The inputs of {@link getRoleListIssues}. */
 export interface GetRoleListIssuesArgs {
   readonly definitions: readonly AgentDefinition[];
@@ -90,22 +92,39 @@ const readForPrograms = (file: TextFile): Result<RoleList, string> => {
     : ok({ label: file.path, roles: new Set(roles.map((role) => role.toLowerCase())) });
 };
 
-/** An item ends at the next item or at an empty line. One that opens with no bold word gives no role. */
+/**
+ * An item ends at the next item that is not indented, or at an empty line, so a list inside an item
+ * belongs to it. One that opens with no bold word gives no role.
+ */
 const registerItems = (section: string): readonly RegisterItem[] =>
-  section.split(/\n(?=[ \t]*- )|\n[ \t]*\n/u).flatMap((block) => {
-    const role = /^\s*- \*\*([^*]+)\*\*/u.exec(block)?.[1];
+  section.split(/\n(?=- )|\n[ \t]*\n/u).flatMap((block) => {
+    const role = /^- \*\*([^*]+)\*\*/u.exec(block)?.[1];
     return role === undefined
       ? []
       : [{ role: role.trim().toLowerCase(), names: backtickedNames(block) }];
   });
 
+const rolesNotIn = (other: RoleList, from: RoleList): readonly string[] =>
+  [...from.roles].filter((role) => !other.roles.has(role));
+
 /** A refusal for each role of `from` that `other` lacks. */
 const lackingIssues = (other: RoleList, from: RoleList): string[] =>
-  [...from.roles]
-    .filter((role) => !other.roles.has(role))
-    .map((role) => `${other.label}: lacks the role \`${role}\`, which ${from.label} has`);
+  rolesNotIn(other, from).map(
+    (role) => `${other.label}: lacks the role \`${role}\`, which ${from.label} has: ${WHAT_TO_DO}`,
+  );
 
-/** A definition that the section does not name at all is refused by the check of the listings. */
+/** A refusal for each role that only the register names: the fault may be a bold phrase that is no role. */
+const unknownRoleIssues = (registered: RoleList, programs: RoleList): string[] =>
+  rolesNotIn(programs, registered).map(
+    (role) =>
+      `${registered.label}: names the role \`${role}\`, which ${programs.label} does not have`,
+  );
+
+/**
+ * A definition has the roles of every item that names it or a variant of it, but an item that names
+ * only a variant does not give the definition its role. One that the section does not name at all is
+ * refused by the check of the listings.
+ */
 const definitionIssues = (
   label: string,
   section: string,
@@ -114,14 +133,16 @@ const definitionIssues = (
   const items = registerItems(section);
   const named = backtickedNames(section);
   return definitions.flatMap((definition) => {
-    const roles = [
-      ...new Set(items.filter(({ names }) => names.has(definition.name)).map(({ role }) => role)),
-    ];
     const gives = `${label}: gives the agent definition \`${definition.name}\``;
-    if (roles.length > 1) {
-      return [`${gives} more than one role: ${roles.join(', ')}`];
+    if (!items.some(({ names }) => names.has(definition.name))) {
+      return isNamed(definition, named)
+        ? [`${gives} no role: no item that opens with a role in bold names it`]
+        : [];
     }
-    return roles.length === 0 && isNamed(definition, named) ? [`${gives} no role`] : [];
+    const roles = new Set(
+      items.filter(({ names }) => isNamed(definition, names)).map(({ role }) => role),
+    );
+    return roles.size > 1 ? [`${gives} more than one role: ${[...roles].join(', ')}`] : [];
   });
 };
 
@@ -158,7 +179,7 @@ export const getRoleListIssues = ({
           ...lackingIssues(people.value, programs.value),
         ]
       : []),
-    ...(programs.ok ? lackingIssues(programs.value, registered) : []),
+    ...(programs.ok ? unknownRoleIssues(registered, programs.value) : []),
     ...definitionIssues(registered.label, section, definitions),
   ];
 };
