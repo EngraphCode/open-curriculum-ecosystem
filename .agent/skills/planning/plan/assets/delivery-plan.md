@@ -14,13 +14,19 @@ title:
 themes:
   -
 # Where the plan is in its life now.
-# A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too.
+# A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too.
 # `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
 # `written`: Written in full, and not started.
 # `live`: Started, and not ended.
 # `done`: Ended with every one of its criteria met.
-# `abandoned`: Ended by a decision, because what it was for is no longer wanted, and nothing that it made is in use. Work that is in use or still wanted, and misses a criterion, has not ended: it stays open.
+# `stopped`: Ended by a decision before every one of its criteria was met.
 state:
+# Why the work was stopped, and which of its criteria are not met.
+# A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. One in any other state has none. Add it, mend it or take it out.
+why:
+# What would change the decision to stop the work.
+# A delivery plan with `state: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". One in any other state has none. Add it, mend it or take it out.
+reconsider_when:
 # The plan's position in the order in which its parent's plans are taken up, counted from 1.
 # A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it, take it out, or write the `serves` that is missing.
 place:

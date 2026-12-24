@@ -23,7 +23,9 @@ taken_by:
 taken_at: 2026-12-23T11:02:15Z
 closed:
   at: 2026-12-23T11:32:15Z
-  as: abandoned
+  as: stopped
+  why: The weather station stopped giving evening readings
+  reconsider_when: The station gives evening readings again
 ---
 
 # Find the cold evenings

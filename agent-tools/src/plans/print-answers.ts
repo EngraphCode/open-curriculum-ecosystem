@@ -53,7 +53,7 @@ function blockerLine(blocker: Blocker): BlockerLine {
 /** What is said of an edge to another plan, on either side of the plan's name. */
 const EDGE_WORDS = {
   ordering: { rank: 5, before: 'waits for', after: '' },
-  abandoned: { rank: 5, before: 'waits for', after: ', which was abandoned' },
+  stopped: { rank: 5, before: 'waits for', after: ', which was stopped' },
   conflict: { rank: 7, before: 'conflicts with', after: ', which is taken' },
 } as const;
 
