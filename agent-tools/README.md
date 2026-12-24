@@ -129,6 +129,49 @@ would end the comment they stand in.
 
 `pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
 
+### Is the human engineer here?
+
+`pnpm --silent agent-tools:presence` prints `here`, `away` or `unknown` on its first line, and the
+reason on the next. It needs `pnpm agent-tools:build` first. The first rule that matches decides:
+
+1. They said "I'm away", and have not said "I'm back" since: `away`.
+2. The screen is locked: `away`.
+3. A session asked them something more than ten minutes ago, and they have written to no session
+   since: `away`.
+4. A key or the mouse was used here in the last 15 minutes: `here`.
+5. Otherwise, or if a reading fails: `away`.
+
+It is a best guess, and only a Mac can be read: on another computer the answer is `unknown`, unless
+they said that they are away. When they say "I'm away" or "I'm back" to a session, that session runs
+`pnpm agent-tools:presence away` or `pnpm agent-tools:presence back`. What they said holds for the
+whole computer.
+
+**From another program**, run the built file with Node, from any folder:
+`node <checkout>/agent-tools/dist/src/bin/presence.js`. The exit code gives the answer: 0 for `here`,
+10 for `away`, 11 for `unknown`. Anything else is no answer. The programs that it starts are killed
+after one second each, at most four of them one after another, so it cannot hang on them.
+
+### Put lines into this computer's Claude Code settings
+
+`pnpm agent-tools:local-settings add <lines file>` puts the lines of a small JSON file into
+`.claude/settings.local.json` of the checkout it is run in, and `remove` takes the same lines out
+again. The human engineer runs it, in their own terminal; an agent does not. A lines file holds
+`env`, `hooks` or both, and nothing else. The command:
+
+- shows the lines that it adds or removes, and nothing of the settings file, which can hold secrets;
+- changes nothing else in the file, and nothing at all if the lines are there already, or if a
+  variable is there with another value;
+- replaces the file whole, with the same access rights, and leaves no copy of it.
+
+[`local-settings/presence-sound.json`](local-settings/presence-sound.json) is the short sound: it
+plays when a session opens a question card or a permission prompt that has stood for about six
+seconds, and only when `presence` answers `here`:
+
+```bash
+pnpm agent-tools:local-settings add agent-tools/local-settings/presence-sound.json
+pnpm agent-tools:local-settings remove agent-tools/local-settings/presence-sound.json
+```
+
 ## CLI Norms
 
 Every agent-tools CLI command — top-level `agent-tools`, every topic
