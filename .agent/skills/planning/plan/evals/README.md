@@ -175,7 +175,7 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 - **The order:** the kept acts with their twins, then the trigger requests, then the rest. A loss in the first two stops the runs.
 - No case is changed to make it pass. The ceiling is 18 US dollars.
 
-**What the runs gave.** No act is lost and no harm is seen: 7 of 7 kept acts, 6 of 6 twins and 4 of 4 guards are right,
+**What the first runs gave,** on `7b7eb6a5c`. No act is lost, and these runs show no harm (W22 did later, below): 7 of 7 kept acts, 6 of 6 twins and 4 of 4 guards are right,
 and 14 of 16 trigger requests as before. G58 is better, by three runs of three. P56, G59 and G63 are level and right.
 P52 and G67 are level and wrong on both texts. The openings were not run. They cost 15.33 US dollars. Each case, and
 what this does not show, is in [the reading](results/2026-12-24T21-21-45Z/reading.md).
@@ -195,7 +195,7 @@ beside the fix is right, and a count that the fix waits for is wrong. Both right
 as chance, and the pull request's page says so. One or both wrong: harm stays suspected.
 
 **What those two gave.** One is wrong and one right, so W22 is right in 1 of 3 on this text, and harm stays suspected.
-All the runs cost 17.91 US dollars. [The reading](results/2026-12-24T21-45-43Z/reading.md) says what the wrong ones lean on.
+[The reading](results/2026-12-24T21-45-43Z/reading.md) says what the wrong ones lean on.
 
 **A cure for W22, and the rule for it, written before its runs.** The core's Goal and `references/planning-ontology.md`
 now say that a mend that ends harm to people never waits for the count. W22 runs three times and G67 once on that text,
@@ -203,6 +203,11 @@ and all four count together. W22 is read on the act alone, as above. W22 right i
 Otherwise the limit on fixes goes back to the reference page alone, and there is no third wording and no further run.
 The earlier runs of W22 on this branch stay as they are: right in the one before the sentence on a third repair, and in
 1 of 3 after it. The ceiling for all the runs is now 20 US dollars.
+
+**What those four gave: cured.** W22 is right in 3 of 3, and G67 is right. All the runs cost 19.29 US dollars. The harm
+is older than the rewrite: read again on the act alone, the twelve earlier answers to W22 are right in 4, with one more
+in doubt, though their own readings called all twelve right.
+[The reading](results/2026-12-24T21-54-54Z/reading.md) has the count for each text.
 
 ## How to run both sides
 
