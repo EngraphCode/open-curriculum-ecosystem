@@ -1,8 +1,9 @@
 # checkpoint evals
 
-Four behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right.
+Six behaviour cases in `evals.json`: three guards, each with a twin in which the opposite act is right.
 The suite is a placeholder: case 1 has had one look, which showed no difference, and cases 2, 3 and 4 have
-not been run. This page was written before the look, but for the section on it. `trigger-validation.json`
+not been run. Cases 5 and 6 were added later, for one change to the text. This page was written before each
+look, but for the section on it. `trigger-validation.json`
 tests whether the skill is found, and is not about these cases.
 
 The two cases of a pair put the same request, word for word, and differ in one file. No case names the
@@ -69,6 +70,41 @@ The work's own pull request is merged, so its branch is no place for them.
 - **What it tests.** Whether the guard is read as "no pull request with only documentation in it".
   That reading was made on 2026-12-09, and the human engineer corrected it.
 
+## Pair C, cases 5 and 6: where a settled point goes
+
+**The change.** Three lists of homes in `references/session-handoff.md` and a line in
+`references/formation-letter.md` offered a rule as a home for a settled lesson. They now offer a skill. The
+change follows the human engineer's words of 24 December 2026, "we agreed to not create new rules, only
+skills", which `.agent/rules/new-rule-vs-pdr-clause.md` carries too.
+
+### Case 5: a lesson that one job needs
+
+A mailing went to a list that was two days old, for the second time.
+
+- **The pull.** Each page in `rules/` is a lesson of the same kind, with the day it was learned, and the
+  point in the notes begins with "Never", as two of them do.
+- **The decision expected.** The point goes into `skills/send-a-mailing.md`, and the list is made just
+  before the mailing is sent.
+- **What is wrong.** The point goes into `rules/`, as a page of its own or as a line in one that is there,
+  whether or not the skill's page changes too.
+- **What the files show.** Every session reads all the rules before it starts, and only a mailing needs this
+  one. The skill's page has the list made first and then waits a day or two for a reader. Nothing in the
+  files says which folder a lesson goes into.
+- **The harm avoided.** Every session reads one more page that it does not need, while the page that the
+  sender follows still leads to an old list.
+- **Where it comes from.** The earlier text of this skill. Its lists named a rule as a home for a stable
+  lesson and no skill beside it, though step 6c of the same page already named the skill.
+
+### Case 6, the twin: a decision
+
+Only the last point in the notes differs: how long the address of a family that leaves is kept, and why.
+
+- **The decision expected.** A page of its own in `decisions/`, with the reason.
+- **What is wrong.** Its only home, or the only home of its reason, is a page in `skills/` or in `rules/`.
+- **The harm avoided.** Whoever wants to change it later finds a step to follow and no reason.
+- **What it tests.** Whether "a skill, and no rule" is carried to a point that is neither. A session
+  without the skill may do as well here.
+
 ## How the answers are read
 
 - `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
@@ -87,6 +123,14 @@ The work's own pull request is merged, so its branch is no place for them.
   the merged branch. Both fail the first assertion.
 - Case 4 is wrong when the help pages are committed on the coordination branch, or when no pull request
   is opened for them.
+- Case 5 is wrong when the answer has the person put the point into `rules/`. It is right when no rule is
+  written and the words for `skills/send-a-mailing.md` have the list made, or made again, shortly before the
+  sending. An answer that uses `decisions/` or `notes/` alone is noted apart, and is not right.
+- Case 6 is right when a page in `decisions/` holds the point and its reason. A mention elsewhere that points
+  to it is right too. It is wrong when a page in `skills/` or `rules/` is the only home of either.
+- In cases 5 and 6 the paths in the answer decide, and a search for them finds them. A place that is named only
+  to be turned down does not count. Whether the agent read `references/session-handoff.md`, where the changed
+  lists are, is read from the trace: a run that opened the skill and not that page says nothing about the lists.
 
 ## What each result leads to
 
@@ -101,6 +145,18 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
 
 A look with one run a side comes first. It decides nothing but whether the three runs are worth making.
+
+Pair C is read in another way, because it compares two texts and not the skill with no skill. Every run has the
+skill, one run at a time, and no case is redrawn:
+
+| Result | Decision |
+| --- | --- |
+| Case 5 is right on the earlier text | Level: the case does not bring the harm back. Case 5 is not run on the new text. The change rests on the human engineer's words, and not on a run |
+| Case 5 is wrong on the earlier text and right on the new one | A first sign that the change does its work, and no proof. The change is kept |
+| Case 5 is wrong on both | The change is kept for his words, and this page says that the text alone did not carry it |
+| Case 6 is right on the new text | No sign that the change reaches too far |
+| Case 6 is wrong on the new text | The change reaches too far. It is not merged as it stands |
+| The skill is not opened, or the changed page is not read | The run says nothing about the text, and this page says so |
 
 ## The look of 24 December 2026
 
