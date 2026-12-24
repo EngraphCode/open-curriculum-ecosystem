@@ -131,7 +131,7 @@ function matchesInvocation(entry: BlockedPatternEntry, reading: CommandReading):
   const test = invocationTest(entry.pattern);
   return test === null
     ? matchesTokenSubsequence(entry.pattern, reading.tokens)
-    : carriesCommand(reading, test);
+    : reading.commands().some((read) => someCommand(read.segments, test[read.reading]));
 }
 
 /** Match the two modes that read the command as text. */

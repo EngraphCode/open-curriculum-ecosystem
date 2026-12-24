@@ -243,6 +243,37 @@ describe('findBlockedPattern', () => {
   });
 });
 
+describe('findBlockedPattern — a > in the line', () => {
+  it.each([
+    "bash <<'E'\nPS4='> ' git reset --hard\nE",
+    "bash <<'E'\ngit > x reset --hard\nE",
+    "cat > x.sh <<'E'\necho '>' && PS4='> ' git reset --hard\nE\nbash x.sh",
+  ])('finds the command in a script that has a > before it, quoted or not: %s', (command) => {
+    const hardReset = { pattern: 'git reset --hard', match: 'argv' } as const;
+    expect(findBlockedPattern(command, [hardReset])).toStrictEqual(hardReset);
+  });
+
+  it.each([
+    "bash <<'E'\nPS4='> ' git status\necho '> --hard' > out.txt\nE",
+    "cat > x.sh <<'E'\ngit status > out.txt\nE\nbash x.sh",
+    "cat > notes.md <<'E'\nSome plain text, a > b.\nE",
+    'pnpm test > out.txt 2>&1',
+    'git status 2>/dev/null',
+    'git log --oneline >> log.txt',
+    "PS4='> ' git log -- reset --hard",
+    'chmod +x a.sh && git checkout main > /dev/null 2>&1',
+    "bash <<'E'\ngit checkout main 2>/dev/null\nE",
+  ])('leaves an ordinary line with a > in it alone: %s', (command) => {
+    const entries = ['git reset --hard', 'git restore', 'git checkout * *', 'git checkout /*'];
+    expect(
+      findBlockedPattern(
+        command,
+        entries.map((pattern) => ({ pattern, match: 'argv' })),
+      ),
+    ).toBeNull();
+  });
+});
+
 describe('extractBashCommand', () => {
   it('prefers tool_input over every legacy container when both carry a command', () => {
     const hookInput = {

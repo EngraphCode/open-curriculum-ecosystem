@@ -10,6 +10,8 @@ import {
   type ArgvPatternSpec,
 } from './argv-pattern.js';
 import { readGitGlobalOptions } from './git-global-reading.js';
+import type { LineReading } from './minted-names.js';
+import { receivedWords } from './received-words.js';
 import { basename } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
@@ -175,12 +177,19 @@ function invocationInSegment(words: readonly ShellWord[], spec: ArgvPatternSpec)
 }
 
 /**
- * The test an `argv`-mode pattern makes of one simple command; `null` for a pattern that the option
- * tables of this build cannot parse, whose words the guard then matches instead.
+ * The test an `argv`-mode pattern makes of one simple command, for each reading of the line; `null`
+ * for a pattern that the option tables of this build cannot parse, whose words the guard then matches
+ * instead. A redirection and its target are the shell's wherever they stand, so they are taken out
+ * before anything is read. In the line's text the quoting is blanked, so a `>` there may be quoted
+ * text and the word after it the command: there the command is looked for with them in place as well.
  */
-export function invocationTest(pattern: string): SegmentTest | null {
+export function invocationTest(pattern: string): Readonly<Record<LineReading, SegmentTest>> | null {
   const spec = parseArgvPattern(pattern);
-  return spec === null ? null : (words) => invocationInSegment(words, spec);
+  if (spec === null) {
+    return null;
+  }
+  const line: SegmentTest = (words) => invocationInSegment(receivedWords(words), spec);
+  return { line, text: (words) => line(words) || invocationInSegment(words, spec) };
 }
 
 /**
@@ -195,5 +204,5 @@ export function invocationTest(pattern: string): SegmentTest | null {
  */
 export function matchesArgvPattern(pattern: string, command: string): boolean {
   const test = invocationTest(pattern);
-  return test !== null && someCommand(segmentCommand(command), test);
+  return test !== null && someCommand(segmentCommand(command), test.line);
 }
