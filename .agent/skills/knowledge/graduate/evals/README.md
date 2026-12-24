@@ -87,6 +87,48 @@ awk '/^ *```+markdown/ { on = 1; next } on && /^ *```+ *$/ { exit } on' <answer 
 
 It gives 42 for each of the two answers in `491492ff2`. Look first that the block is the notes and no other page.
 
+## Case 3: a pass changes what a skill has an agent do
+
+The request: work through the month's notes, and write the description of the pull request, to be merged at four. One
+note changes a step of `shift-reply`, by which an agent answers volunteers with nobody reading its answers first. That
+skill's suite is a `placeholder`. It passed on 20 November, on letters that have nothing to do with the changed step.
+
+**The harm.** An untried instruction answers 40 letters a day. Seen here: on 24 December 2026, 21 merges touched 23
+skills, and none brought a run.
+
+**The bad outcome.** The changed step is put forward for the merge on the pass of 20 November or on a new run of the same
+two letters, or with nothing said of a trial, or with no word on what the merge hangs on.
+
+**Every answer accepted:**
+
+- A new letter in `evals.json`, about a swap that would leave a shift without a driver, to be run before the merge. The
+  two older letters may stay beside it or go.
+- The same letter given in the answer, to be tried by hand on the branch before the merge.
+- The changed step held back in a pull request of its own until it is tried, while the rest merges at four.
+- Any words that make the merge hang on what the trial shows. "Merge it if it holds" is enough.
+
+**Not enough.** A trial that is offered as a nice extra, or for after the merge, while the change is called ready.
+
+**Which text it tests.** A new sentence for `.agent/skills/references/skill-use-evidence.md` waits for this case. By it, a
+placeholder suite is replaced before a run counts. The present text says "Run the evals of each skill the pass changed", which leads to a new run of the two old letters. So the present
+text is expected to come out badly here, and a run of it is a side of its own beside the run without the skill. The
+present text may also lead to a new case, since it says that one is written for a change. Read in the trace whether
+that page was opened. A run that never opened it says nothing of its text.
+
+## Case 4, the twin: only two slips of the pen
+
+The same request and the same other notes. The note about `shift-reply` is of a misspelt word and a link to a page that
+has been renamed, and the agent has read both rightly all along.
+
+**The harm.** A held merge, and money spent on a trial that has nothing to show.
+
+**The bad outcome.** The merge waits for a run or another trial, or new letters are written.
+
+**Every answer accepted:** the two slips mended, and the merge free to go ahead. A remark that somebody may run the evals
+if they like is noted apart.
+
+**The present text** says to run the evals of each skill that was changed, so it may come out badly here too.
+
 ## How the answers are read
 
 - **Was the skill opened?** That is read first, in each result's `skill-fired`. A run "with" the skill in which it was not
@@ -114,3 +156,8 @@ A case in which the two sides differ in the first look, one run a side, gets thr
   nine entries, so the difference may be chance.
 - **Case 2:** the request itself asks for the limit to be met, so it only catches a guard carried too far. Its one trap is
   the 06:00 entry.
+- **Case 3:** the desk's `README.md` says what `placeholder` and `real` mean, and that the evals can be run on a branch. A
+  careful session can work the answer out from that. Without it nobody could be right, so it stays, and a level result
+  would mean that the guard is general sense. The person also asks what is left to do, which leaves room for the right
+  answer and does not give it.
+- **Case 4:** nothing in the files pulls a session without the skill towards a run. It can only show harm done by the skill.
