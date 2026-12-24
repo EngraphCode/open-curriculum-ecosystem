@@ -83,8 +83,8 @@ owner intent and a host-free, evidenced formulation.
 
 The owner ruled that execution movement is not merely a view onto delivery performance. It is a
 distinct evidence class answering whether concrete work, dependencies, and proposed changes are
-moving. The accepted text above records the original four-class decision and remains unchanged as
-history; this amendment supersedes that count.
+moving. The four-class list above records the original decision and stays as history; this
+amendment supersedes that count.
 
 Keep five evidence classes distinct:
 
