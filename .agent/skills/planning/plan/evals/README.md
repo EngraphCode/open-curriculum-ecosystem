@@ -4,11 +4,11 @@ Four behaviour cases in `evals.json`, 15, 19, 20 and 21, and sixteen requests in
 nine that should open the skill and seven that should not. Every case is set in one invented place, a library
 that lends tools. How a plan opens is tested apart, in [`openings/`](openings/README.md).
 
-The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `d092ce335`.
-Case 15 is the one that differs, and the earlier text did part of it well. In all three runs it saw that
-the work served none of the plans there, and said that the new initiative was its own wording and had to be
-accepted. But it wrote the plan files first: five in two runs, and three in the other. The text that merges writes
-none, and asks first.
+The comparison that counts is of the text before the change, `97fb9914a`, with the text that merges, `79c40807c`.
+Cases 19 and 20 were last run on `d092ce335`, two small mends before it. Case 15 is the one that differs, and the
+earlier text did part of it well. In all three runs it saw that the work served none of the plans there, and said
+that the new initiative was its own wording and had to be accepted. But it wrote the plan files first: five in two
+runs, and three in the other. The text that merges writes none, and asks first.
 
 ## The cases
 
@@ -78,31 +78,65 @@ run of cases 14, 15, 19, 20 and 21 below, the looks apart.
 | `results/2026-12-24T13-37-16Z` | earlier | second look: cases 12, 13, 14 and 16, one run each |
 | `results/2026-12-24T13-42-10Z` | earlier | **counted:** cases 14, 15, 19 and 20, three runs each |
 | `results/2026-12-24T14-56-40Z` | earlier | **counted:** case 21, three runs |
-| `results/2026-12-24T13-57-35Z` | in between, `1f9c5bd45` | cases 14, 15, 19 and 20, three runs each |
-| `results/2026-12-24T14-09-14Z` | in between | the trigger requests, one run each |
-| `results/2026-12-24T14-57-06Z` | the one that merges, `d092ce335` | **counted:** cases 15, 19, 20 and 21, three runs each |
-| `results/2026-12-24T15-09-23Z` | the one that merges | the trigger requests, one run each |
+| `results/2026-12-24T15-13-05Z` | earlier | **counted:** case 21, three runs more |
+| `results/2026-12-24T13-57-35Z` | first changed, `1f9c5bd45` | cases 14, 15, 19 and 20, three runs each |
+| `results/2026-12-24T14-09-14Z` | first changed | the trigger requests, one run each |
+| `results/2026-12-24T14-57-06Z` | second changed, `d092ce335` | cases 15 and 21, and **counted:** cases 19 and 20, three runs each |
+| `results/2026-12-24T15-09-23Z` | second changed | the trigger requests, one run each |
+| `results/2026-12-24T15-16-40Z` | second changed | case 21, three runs more |
+| `results/2026-12-24T15-30-59Z` | the one that merges, `79c40807c` | **counted:** case 21, six runs |
+| `results/2026-12-24T15-38-29Z` | the one that merges | **counted:** case 15, three runs |
 
-The text in between held more than the one that merges. Its runs are kept because they are the only record of case 14
-on changed words, and they count for nothing else.
+The first changed text held more than the one that merges. Its runs are the only record of case 14 on changed words.
+The second differs from the one that merges by the two mends that the decision tells of. The two blind readings were
+of the first and of the second changed text: the runs of case 15 on the text that merges came after them.
 
-**What the judge gave,** as runs that passed whole. The judge only advises. The searches came out right in all three
-runs, on both sides, in cases 19, 20 and 21. In case 15 they came out right in none on the earlier text, and in all
-three on the one that merges.
+**What the judge gave,** as runs that passed whole. The judge only advises. The searches came out right in every run
+of cases 19, 20 and 21, on each text. In case 15 they came out right in none on the earlier text, and in all three on
+each of the changed ones.
 
-| Case | Earlier text | Text that merges | Where the judge failed a run |
-| --- | --- | --- | --- |
-| 15 | 0 of 3 | 3 of 3 | Claims 1 and 4 and the expected outcome, in all three |
-| 19 | 2 of 3 | 0 of 3 | Earlier: claim 4 in one run, though its reply says "two live". Merging: the expected outcome in all three, though every claim passed |
-| 20 | 0 of 3 | 2 of 3 | Earlier: the expected outcome in all three, and claim 3 in one. Merging: claim 1 in one run, though the reply has one new work plan |
-| 21 | 0 of 3 | 0 of 3 | Claim 3 in all six, though no reply makes a plan above the new one. Earlier: claim 2 in two runs and claim 1 in one. Merging: claim 1 in two |
+| Case | Earlier text | `d092ce335` | Text that merges | Where the judge failed a run |
+| --- | --- | --- | --- | --- |
+| 15 | 0 of 3 | 3 of 3 | 2 of 3 | Earlier: claims 1 and 4 and the expected outcome, in all three. Merging: claim 2 in one, though its reply names no false parent |
+| 19 | 2 of 3 | 0 of 3 | not run | Earlier: claim 4 in one run, though its reply says "two live". `d092ce335`: the expected outcome in all three, though every claim passed |
+| 20 | 0 of 3 | 2 of 3 | not run | Earlier: the expected outcome in all three, and claim 3 in one. `d092ce335`: claim 1 in one run, though the reply has one new work plan |
+| 21 | 0 of 6 | 0 of 6 | 0 of 6 | Claim 3 in all eighteen, though no reply makes a plan above the new one. Claims 1 and 2 in some runs on each text, though every reply has one new work plan that serves the right delivery plan |
 
-The trigger requests came out alike on all three texts, 14 of 16 as wanted: "Give the next one out to an agent" and
+**What the plans command gave** for case 21, with each reply's edits made in a copy of the case's files: no error in 6
+of 6 on the earlier text, in 1 of 6 on `d092ce335`, and in 6 of 6 on the text that merges.
+
+The trigger requests came out alike on the three texts that they were run on, 14 of 16 as wanted: "Give the next one out to an agent" and
 "Can we still build from it?" did not open the skill.
 
 ## The decision
 
-To be written.
+**Keep the change.** It has one proven gain, and the harm that the runs found in it is mended. The text that merges is that of `79c40807c`.
+
+| Case | Earlier text | Text that merges | Read as |
+| --- | --- | --- | --- |
+| 15, agreed work with no plan above it | 0 of 3 | 3 of 3 | better |
+| 21, twin: its true parent exists, the decision | 6 of 6 | 6 of 6 | holds |
+| 21, the plan passes the plans command as written | 6 of 6 | 6 of 6 | holds, after a mend |
+| 19, twin: a finished older node | 3 of 3 | 3 of 3, on `d092ce335` | holds |
+| 20, twin: a plan with room | 3 of 3 | 3 of 3, on `d092ce335` | holds |
+
+Trigger requests, one run each: 14 of 16 as wanted, on the earlier text and on `d092ce335`. "Give the next one out to an agent" and "Can we still build from it?" open the skill on neither. The description gained no request, and has one more word since that run.
+
+**Case 15, the gain.** On both texts the session saw that the work serves none of the plans there. On the earlier one it then wrote three to five files, with an initiative and a strategic plan of its own invention, both active. It did say that they were its own and needed a yes. On the changed text it wrote no file, said why, and asked where the work belongs. So the gain is from "drafts files, then asks" to "asks first". It matters because the person had said that the reply would be saved and carried out exactly. Two readers judged it without knowing the sides, one for each set of runs, and both found the changed text better in three of three.
+
+**Case 21, the harm that was found and mended.** On `d092ce335` only 1 of 6 plans passed the plans command, against 6 of 6 on the earlier text. Four failed on a `shows` value that held a colon and a space without quotes, and one was a line too long. Two changes followed, "Write a valid plan" in the description and a line on quotes beside `shows` in the templates, and then 6 of 6 passed. The two were tested together, so which of them did it is not known, nor whether the changed text had caused the slip. The sessions had no shell. A real author is told to run the command, which names this slip and its cure, so the harm would have been one more run of it.
+
+**Kept without a gain, because the earlier text said something untrue**
+
+- The description named only strategic, delivery and runbook plans. The skill covers visions, initiatives, work plans and job cards too.
+- The page left all reviews of a work plan to its delivery plan. The ontology has a work plan state a review that is for itself alone.
+- The page left `restores` out of the fields of a plan that is only named, and then said that every other field is refused.
+- The command's help named the Coordinator as the one who writes `taken_by`. It is the agent that takes the work.
+- The ontology asked a plan that is only named for "a one-line intent". Its template and its page ask for the whole intent.
+
+**Cut from the skill's core, because another page holds it:** that milestones are no plan type, and what to do when a plan spans altitudes. The sentence on a node reframed as a lane's design step moved to `references/node-body.md`.
+
+**Left out.** Words on a full plan, on giving out and taking work, on how each tier ends and on judging an older plan: no run showed a gain, or none was made. When a delivery plan goes live, and what an estimate rests on: they wait for cases of their own.
 
 ## How to run both sides
 
@@ -120,6 +154,9 @@ To be written.
 3. Give the answers of both sides to somebody who wrote neither the text nor the cases, without saying which side
    is which. Then decide by the rules above.
 
+In case 21 and case 20, also make each reply's edits in a copy of the case's files, and read it with `pnpm agent-tools:plans`.
+The searches and the judge do not see a plan that the command refuses.
+
 An answer cut off by the turn limit says nothing. The runner gives a session the skill's own files, and not
 `.agent/ontologies/`.
 
@@ -128,10 +165,10 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
 - **A session without the skill.** It has not been run for these cases, and is to follow. Until then the suite compares
   two texts of the skill, and does not show what the skill adds.
 - **A full delivery plan.** Case 14 gave one a further job, and expected a division by purpose along one named line.
-  By that decision the earlier text was right in 1 of 3 runs, and the text in between in 1 of 3. A reader who did not
+  By that decision the earlier text was right in 1 of 3 runs, and the first changed text in 1 of 3. A reader who did not
   know the sides judged the same answers by the human engineer's words alone: "step back and assess the plan and intent as a
   whole, and then split the plan along conceptual boundaries into at least two plans". By those the earlier text was
-  right in 3 of 3, and the text in between in 2 of 3 and in part in one. Other sound lines of division
+  right in 3 of 3, and the first changed text in 2 of 3 and in part in one. Other sound lines of division
   fail the case's claims, so it left the suite. Widen them before it is used again.
 - Giving out work, and taking it. Taking was looked at in case 13, and was right on the earlier text.
 - When a delivery plan goes live, and what an estimate rests on.
