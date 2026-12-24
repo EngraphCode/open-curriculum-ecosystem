@@ -86,7 +86,7 @@ Run it when one or more of these is true:
 
 The goal of every mode is that knowledge and understanding **exist where they do
 the most good — read at the moment they change a decision.** "Correctly homing
-insight" is placing each piece where it has the most impact: the rule that fires at
+insight" is placing each piece where it has the most impact: the skill open at
 the action moment, the portable PDR that travels, the top of the surface the next
 worker opens. **Thresholds are never what we care about.** Fitness results, line and
 character counts, and buffer sizes are at most a crude, partial noticer that some
