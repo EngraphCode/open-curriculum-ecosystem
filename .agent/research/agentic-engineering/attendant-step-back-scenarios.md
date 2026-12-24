@@ -242,8 +242,8 @@ outside the mechanism's remit and have no scenarios.
   with the estimate.
 - **Carrying on.** A re-sized plan with a longer justification.
 - **Source.** The owner's words of 2026-10-02 and 2026-10-03 on a time guide and an estimate
-  past it, quoted in the `plan` skill's readiness reference
-  (`.agent/skills/planning/plan/references/readiness.md`).
+  past it. The `plan` skill quoted them until its rewrite of December 2026, and git keeps that text;
+  the skill's step 5 holds the rule.
 
 ### 6b. Precedent taken for fit
 
