@@ -1,6 +1,7 @@
 # A work plan that ended when the rule had begun, as `done` or as `stopped`, names a judge who did not build
 # it, and gives the address of their words. The time below is when the rule begins: nothing is owed before it.
-# To move it, change it here and in the cases closing-unjudged-stopped and closing-unjudged-before.
+# To move it, change it here, in the definitions of the two words in planning.ttl, and in the cases
+# closing-unjudged-stopped and closing-unjudged-before.
 # Two of either word, or one that is not in words, are for closing-judged-by and closing-judgement alone.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>

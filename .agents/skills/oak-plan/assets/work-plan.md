@@ -140,10 +140,10 @@ closed:
   # `done`: Ended with every one of its criteria met.
   # `stopped`: Ended by a decision before every one of its criteria was met.
   as:
-  # Who judged that the work plan may end: an agent other than the one that took it, by the identifier by which it can be found and asked, or `the owner`.
+  # Needed at each closing from 28 December 2026: who judged that the work plan may end, an agent other than the one that took it, by the identifier by which it can be found and asked, or `the owner`.
   # `closed` has at most one `judged_by`, in words, written when the work plan ends: who judged that it may end, or `the owner`. Put one that is all digits in quotes.
   judged_by:
-  # What the judge found, in one sentence, with the address of the judge's own words.
+  # Needed at each closing from 28 December 2026: what the judge found, in one sentence, with the address of the judge's own words.
   # `closed` has at most one `judgement`, in words, written when the work plan ends: what the judge found, in one sentence, with the address of their own words.
   judgement:
   # Why the work was stopped, and which of its criteria are not met.
