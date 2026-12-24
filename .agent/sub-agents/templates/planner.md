@@ -139,8 +139,9 @@ it while it runs (the owner, 2026-12-14: "Agreed, please make that a requirement
 
 ## Checks
 
-Where a workflow started you, or your brief says to go on, your reading of the brief is unreviewed
-and the sweeps are owed; in any other case say your reading back only where the brief asks.
+Say your reading of the brief back only where the brief asks. Wherever you go on without a review of
+your reading of the brief, the sweeps are owed: where a workflow started you, where your brief says
+to go on, and where it asks for no say-back.
 
 Your checks are your role entry's (§Planner, **Checks**): before the plan goes to the owner, a
 premise review, a work review and a direction review that sets the plan beside other shapes it
