@@ -288,11 +288,12 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    (recorded in the Director's formation letter of 2026-09-17 as said the day
    before): "If you know there is broken code, fix it". On 2026-09-27 it
    carried one named fix push for a verified code defect past a spent round
-   budget. Broken code is a verified fault that ordinary use of the thing
-   meets, whether or not a test or a recorded input exercises it. A correct
-   case that only an invented input reaches is none, and stays a fixture
-   (PR #139). All that is known of it goes in one push, and what is found
-   later is fixed the same way. It never means a pull request, or a round,
+   budget. Broken code is a verified fault that ordinary use of the thing,
+   or an attack on it, meets, whether or not a test or a recorded input
+   exercises it. A correct case that only an invented input reaches is none,
+   and stays a fixture (PR #139). All that is known of it goes in one push,
+   and what is found later is fixed the same way. A second step-back ends
+   class fixes, not this fix. It never means a pull request, or a round,
    for each true finding, a reading that fed twelve rounds on one pull
    request. A code-class finding is outside this prose pricing: a
    verified defect follows the code-review state machine's own transitions
