@@ -48,9 +48,7 @@ write nothing there. To write or change a plan under `tiers/`:
    checkout: it checks this repository's plans and prints what is ready. To check
    those of another in their place, give `--root <repository>=<whole path>`: its
    bare name, with no owner, and the path of its `tiers` folder, not of its root,
-   such as `--root seed-library=/work/seed-library/.agent/plans/tiers`. To check
-   both at once, give this repository too, as
-   `--root open-curriculum-ecosystem=.agent/plans/tiers`. It needs
+   such as `--root seed-library=/work/seed-library/.agent/plans/tiers`. It needs
    `pnpm agent-tools:build` first, and again after a pull. Mend each error, and
    read the warnings.
 
