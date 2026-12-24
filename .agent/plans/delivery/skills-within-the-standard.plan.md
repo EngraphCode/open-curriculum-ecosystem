@@ -125,11 +125,10 @@ build refuses a skill that leaves any of the three.
      suite and a result exist. It does not check that the result is of the present text: that
      would make every wording fix wait on a paid run, about 2.40 US dollars a skill. A result
      of the present text is required before and after the move of each moved skill (mechanism
-     2), and the pass in `graduate` runs the evals where it changed what a skill has an agent
-     do, or when it is used. A skill reached by its description also has a trigger suite. A
-     skill reached by a directive, a rule or a workflow has one only for the owner's own words
-     that ask for it without naming it, as `.agent/skills/references/skill-use-evidence.md`
-     says.
+     2), and the pass in `graduate` reruns the evals of a skill it changes. A skill reached by
+     its description also has a trigger suite. A skill reached by a directive, a rule or a
+     workflow has one only for the owner's own words that ask for it without naming it, as
+     `.agent/skills/references/skill-use-evidence.md` says.
 2. **Restructure by moving text and never rewording it, with a run before and after.** The
    owner, 2026-12-04: "Prioritise the restructures and the machinery for evals, the actual
    interactive improvement of the skills can be a later session, currently most have no evals

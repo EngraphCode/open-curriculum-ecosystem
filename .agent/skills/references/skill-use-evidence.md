@@ -135,8 +135,7 @@ miss, and cannot show effect. End each skill in exactly one of:
 - **A proposal to merge or retire it,** through the capability-landing procedure.
 - **No change, with the reason.**
 
-Where the pass changed what a skill has an agent do, or when it is used, run its evals, replacing
-a suite whose `standing` is `placeholder`, and write down what is done about the results: keep
+Run the evals of each skill the pass changed, and write down what is done about the results: keep
 the change, change it again, or restore the earlier text. The change is finished when both exist
 (`validation-strategy.md`, "Evals for Practice skills"). A case written for a change to the text
 runs on the earlier text first: it counts for the change once it has been seen failing there. Run
