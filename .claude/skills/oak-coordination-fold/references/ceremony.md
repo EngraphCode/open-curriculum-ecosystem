@@ -53,9 +53,12 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    landed) is recorded on the live snapshot in the Director's handoff, never here.
 5. Commit the fold entry on the folding branch, by pathspec, then push by the route
    [`pr-lifecycle` phase 1](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md)
-   gives (item 2, or its block for a push of Markdown alone), with a 600s
-   timeout; exit codes in-band and unpiped — a piped `$?` reads the pipe's tail,
-   not the push.
+   gives (item 2, or its block for a push of Markdown alone). The push has no time
+   limit: it runs where no tool timeout can end it, with output and exit code in a
+   log, and the seat waits for the exit line with a Monitor re-armed at each expiry
+   (a Monitor lasts at most 30 minutes, so the push does not run inside one), looking
+   at each expiry whether the push still runs, so that a stuck one is seen. Exit codes
+   are in-band and unpiped — a piped `$?` reads the pipe's tail, not the push.
    The fold entry is a dated block under Next Safe Steps in the tracked continuity
    index (`.agent/memory/operational/repo-continuity.md`), where it replaces the last
    fold's block; it is the pickup path for any

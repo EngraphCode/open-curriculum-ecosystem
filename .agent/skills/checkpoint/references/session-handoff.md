@@ -250,8 +250,9 @@ shared worktree changes hands,
    the commit and the permanent docs are the record that the session happened.
    Continuity refreshes land as their own `chore(continuity)` commit, never bundled
    with a product commit (`continuity-surface-commits-as-orphans`
-   (`.agent/rules/continuity-surface-commits-as-orphans.md`), which also says when they
-   are handed off instead), and never as a handover PR (owner ruling
+   (`.agent/rules/continuity-surface-commits-as-orphans.md`), which also names the one
+   case in which they stay uncommitted). They are pushed on the branch of the work they
+   belong to, and never as a handover PR (owner ruling
    2026-07-15, verbatim: "handover commits are not necessary, and handover
    PRs are banned as a memetic pathogen"; each rotation that mints one
    breeds review treadmills that outlive their purpose). A seat transfer is
@@ -270,8 +271,8 @@ shared worktree changes hands,
    records branch (owner, 2026-09-15, verbatim: "the whole point of
    coordination branches is to have a common home for things like wraps").
    Cadence, reconciled with the ruling above: commit records at each state
-   change, but push once per landed merge or shape change, never per event,
-   and where a live-state block and the routing log's last entry disagree the
+   change, but push once per landed merge or shape change, and at the session's
+   end, never per event, and where a live-state block and the routing log's last entry disagree the
    block says which line is current (2026-09-13: a records pull request
    pushed per event drew five review rounds, each finding the next stale
    line).

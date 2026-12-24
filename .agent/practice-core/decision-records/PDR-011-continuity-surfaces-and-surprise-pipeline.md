@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-011: Continuity Surfaces and the Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17, amended 2026-12-02)
+**Status**: Accepted (amended 2026-04-20, amended 2026-04-21, amended 2026-04-25, amended 2026-05-29, amended 2026-06-07, amended 2026-06-08, amended 2026-06-12, amended 2026-07-28, amended 2026-09-17, amended 2026-12-02, amended 2026-12-24)
 **Date**: 2026-04-18 (amended 2026-04-20 — contract host abstracted
 from "primary session-continuation prompt" to "canonical repo-local
 surface set"; field set split into portable minimum plus optional
@@ -250,6 +250,15 @@ unit).
   the programme's required continuity component. §Mid-session re-grounding no longer gives
   the re-grounding workflow a name: the origin estate holds its `go` skill as research, at
   the owner's word of the same date.
+- **2026-12-24 — session-handoff commits and pushes the session's own records.** At the yes of
+  the origin estate's owner, of this date, and corrected in place in §The split-loop workflow,
+  which said that session-handoff must not trigger a commit or a push. The owner's words behind
+  it: "uncommitted work is not safe" (2026-12-07), and "All work is only considered safely
+  recorded once it is pushed and in a PR" (2026-10-19). The records go in a commit of their own,
+  on the branch of the work they belong to or on the coordination branch, and no handover pull
+  request is made (the owner, 2026-07-15: "handover commits are not necessary, and handover PRs
+  are banned as a memetic pathogen"). The repo-bound twin (the host's continuity-surfaces
+  decision) carries the same amendment.
 
 ## Context
 
@@ -440,8 +449,9 @@ convergence too rare. The split-loop model:
   escalates into the deep convergence workflow when the deeper work
   is clearly warranted.
 
-Session-handoff MUST NOT implicitly trigger full review,
-commit/push, or make deep convergence the default.
+Session-handoff MUST NOT implicitly trigger full review, or make deep
+convergence the default. It commits and pushes only what makes the
+session's own work and records safe.
 
 **`graduate`** (deep convergence, used only on trigger):
 

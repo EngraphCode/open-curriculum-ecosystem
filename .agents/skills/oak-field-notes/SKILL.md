@@ -127,7 +127,9 @@ In a coordination worktree that several seats share, capture stays immediate
 (the file is the buffer) and the commit stays batched: a candidate rides
 whichever seat's records commit next stages the file by pathspec, and
 that commit's message names the blocks it carries with their authors,
-the committing seat's own and its peers' alike. Check each append as it
+the committing seat's own and its peers' alike. No append waits past the end of
+its writer's session: before the session ends, the seat that runs git there
+commits and pushes it. Check each append as it
 lands, with the formatter and markdownlint by name, as
 `.agent/rules/lint-after-edit.md` gives them (one unlinted append stopped a
 fold's push, 2026-09-27).
