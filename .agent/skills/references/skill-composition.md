@@ -63,8 +63,7 @@ workflows    graduate ─────────▶ modes at drain-open; loss-s
                                           distillation at the field-notes threshold
              checkpoint's handoff ─────▶ modes at scan-open; loss-scan
                                           discipline per checkpoint's safety sweep
-             pr-lifecycle ─────────────▶ retrospective after significant arcs;
-                                          semantic-merge on diverged memory
+             pr-lifecycle ─────────────▶ semantic-merge on diverged memory
              plan ─────────────────────▶ modes at the design gate
              concept-exploration ──────▶ modes as alternating movements;
                                           proportionality as its sizing pair;

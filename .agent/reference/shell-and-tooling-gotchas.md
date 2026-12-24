@@ -723,8 +723,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   inbox and reply commands do; the read-only `comms list` and `claims heartbeat` refuse
   them). The call binds the seat's registered platform and model, and a mismatch refusal
   reads like an identity collision (2026-07-29).
-- **`comms send` can exit 1 after a durable write, or print usage and write nothing**: read
-  `comms list --since` before any retry, never the exit code alone (2026-07-30).
+- **`comms send` can exit 1 after a durable write, or print usage and write nothing**: run
+  the `comms list` sweep of `comms-all-channels-watcher` before any retry, and never judge by the
+  exit code alone (2026-07-30).
 - **macOS's `patch` with no terminal reverses a hunk the target already holds**: its prompt
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips
   the hunk). Pass `-N` on either: probed on 2026-10-02, bare and `-t` reversed the hunk, `-f`
