@@ -47,7 +47,7 @@ export interface TakenWork {
 }
 
 /** A live delivery plan, how many of its work plans are taken and not, and those that are. */
-export interface LiveWork {
+interface LiveWork {
   readonly plan: PlanName;
   readonly notTaken: number;
   readonly taken: number;
@@ -55,7 +55,7 @@ export interface LiveWork {
 }
 
 /** What is taken, under the live delivery plans and under none. */
-export interface InProgress {
+interface InProgress {
   readonly live: readonly LiveWork[];
   readonly apart: readonly TakenWork[];
 }
