@@ -146,7 +146,7 @@ Each repo-intent document in [the document map](../../../.agent/skills/orientati
 gives you, never a baked copy:
 
 - **In a local checkout** (the in-repo lens): read the local path directly.
-- **Without a local checkout** (a connected assistant via the MCP surface): fetch
+- **Without a local checkout** (this file read on GitHub, for example): fetch
   the public copy at
   `https://raw.githubusercontent.com/oaknational/oak-open-curriculum-ecosystem/main/<path>`
   (human-readable at the `…/blob/main/<path>` URL).
@@ -159,8 +159,8 @@ conserved in the pre-2026-07 planning backlog).
 ## Access-Aware Fork (teammate vs external visitor)
 
 Ask whether they are joining the Oak team or exploring from outside **only when it
-changes what you would offer** — setup, the wider working set, or the
-teammate-only parts of the planning corpus — not before. Then adapt silently:
+changes what you would offer** — setup or the wider working set — not before.
+Then adapt silently:
 route external visitors past the teammate-only surfaces (the sanctioned MCP set
 and related repos) without announcing the machinery, and if
 contribution comes up, relay `CONTRIBUTING.md`'s live statement on external

@@ -126,7 +126,7 @@ One version is pinned exactly, and raised only with a proof:
   ([vercel/turborepo#15084](https://github.com/vercel/turborepo/issues/15084),
   closed in 2.11.14). An exact version cannot be moved by a lockfile rebuild.
   **To raise it:** capture each task's input set with
-  `turbo run build type-check lint test test:e2e sdk-codegen --dry=json` on
+  `pnpm exec turbo run build type-check lint test test:e2e sdk-codegen --dry=json` on
   the current version and on the new one, and take the new version only when
   the sets are the same.
 

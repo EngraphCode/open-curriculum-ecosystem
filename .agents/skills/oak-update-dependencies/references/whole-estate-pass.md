@@ -11,17 +11,18 @@ whole of that work.
 The pass surveys with `pnpm -r outdated` and `pnpm audit`, triages every bump
 by measured risk tier, takes one type-affecting major at a time with a
 baseline captured first, drives `pnpm audit` to zero through annotated
-override floors, and refreshes the SHA-pinned GitHub Actions against verified
-stable tags. For each package inside the pass, the skill body's
-mechanism-decision tree chooses how it moves and the verification tail proves
-the result. Right: one proof-gated commit per type-affecting cycle, ending at
-audit zero. Wrong: every major swept in one commit, or snapshots regenerated
-to green without the diff being read.
+override floors, but for any residual the owner has accepted, and refreshes the
+SHA-pinned GitHub Actions against verified stable tags. For each package inside
+the pass, the skill body's mechanism-decision tree chooses how it moves and the
+verification tail proves the result. Right: one proof-gated commit per
+type-affecting cycle, ending with every audit finding cured or accepted by the
+owner. Wrong: every major swept in one commit, or snapshots regenerated to green
+without the diff being read.
 
 Bring the dependency estate to latest with the repository's core capability
 **provably unchanged** across every bump. Currency is the outcome; zero
 behaviour regression is the constraint. The method was proven on the
-2026-06-21 dependency-currency lane (graduated as PDR-097) and its
+2026-06-21 dependency-currency lane (graduated in castr, as its PDR-097) and its
 2026-08-26 reopening; this reference is the reusable form.
 
 ## Ground rules
@@ -29,8 +30,8 @@ behaviour regression is the constraint. The method was proven on the
 - **State where the pass ends before the first cycle, and agree it with the
   owner.** Once the triage is done, say which tiers and sign-off classes this
   pass takes and what state ends it: for example, every in-range update
-  taken, the audit at zero, and each major raised on the pass's ticket. (On
-  the Engraph fork, read "ticket" on this page as the record that
+  taken, every audit finding cured or accepted by the owner, and each major
+  raised on the pass's ticket. (On the Engraph fork, read "ticket" on this page as the record that
   [`ticket-management`](../../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
   names.) Work
   found on the way that is not a dependency update, or that lies past that
@@ -123,12 +124,12 @@ root from recursive commands — where it is missing, add
 
 | Tier                        | Examples                                              | Proof                                                                 |
 | --------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
-| Type-neutral dev tooling    | eslint core, typescript-eslint, vitest, turbo, knip   | one in-range sweep commit; lint + knip + type-check + tests firsthand |
+| Type-neutral dev tooling    | eslint core, vitest                                   | one in-range sweep commit; lint + knip + type-check + tests firsthand |
 | Typed / preset lint plugins | sonarjs, boundaries                                   | own micro-cycle; the empirical lint diff is the proof                 |
 | Emission / output formatter | prettier (runtime formatter), codegen engines         | baseline-capture, then committed-fixture oracle byte-identical        |
 | Data-pipeline vendors       | parser/bundler trios feeding the IR or data model     | pipeline + fixture + drift-test surfaces green; coupled deps together |
 | Product runtime             | SDK/server deps, CLI parsing, TUI stacks              | that surface's own test suite, not another workspace's oracle         |
-| Held pins                   | Node-major-coupled types, vendored-compiler alignment | documented hold with reopen condition                                 |
+| Held pins                   | Node-major-coupled types, vendored-compiler alignment, and every hold and exact version in `build-system.md` §Dependency updates, whatever its kind | documented hold with its reopen condition, or its raising proof (turbo: the task input sets, step 4) |
 
 The tier sets the **proof**. A second classification, made in the same step,
 sets the **sign-off**: the four classes of
@@ -151,8 +152,8 @@ The triage ends with the end of the pass stated and agreed with the owner
 For each cycle: **capture the baseline → bump → prove against it → one
 commit** with the proof stated in the body. The capture step comes BEFORE
 `package.json` is touched or the install runs — a comparison whose baseline
-is recorded after the mutation proves nothing (PDR-097's capture-before-
-mutate ordering). What the baseline is depends on the surface: for
+is recorded after the mutation proves nothing (the
+capture-before-mutate ordering of castr's PDR-097). What the baseline is depends on the surface: for
 emission/output cycles with committed fixtures, the fixtures already ARE
 the pre-bump baseline (the suites failing loud on drift is the
 byte-identical proof — never regenerate-and-accept a fixture without
@@ -177,7 +178,7 @@ output does not show the move. When
 a combined in-range update moves a transitive major or leaves two copies of
 one package, split it: each package's diff is then the package and what is
 keyed on it. For a build-tool bump the proof is the task input sets from
-`turbo run <task> --dry=json` before and after, since a patch release can
+`pnpm exec turbo run <task> --dry=json` before and after, since a patch release can
 change what every task hashes while the build stays green.
 
 A change to what a production SDK collects or sends is classified under
@@ -217,7 +218,7 @@ one-line cure, and the decision that gates it) plus the same record at the
 gate's own config. Routing means that escalation shape — never just a
 mention in the lane's notes.
 
-### 5. Audit to zero
+### 5. Reconcile the audit
 
 Bump direct dependencies first (their transitive refresh clears findings for
 free), then floor the remaining transitives in the workspace `overrides`
@@ -226,7 +227,11 @@ path it arrives through, and its **removal condition** (the direct
 dependency's own range clearing the floor). Keep a forced transitive on its
 consumer's supported major (`^3.x` rather than `>=3.x`) when the latest
 major would jump past what consumers declare. Re-run the consumers of every
-forced transitive firsthand. Finish at `pnpm audit` reporting zero.
+forced transitive firsthand. Finish at `pnpm audit` reporting
+zero, but for any residual the owner has accepted as step 0 of the skill body
+says; `docs/engineering/build-system.md` §Dependency updates records those that
+stand. A finding neither cured nor accepted is not finished: it goes to the
+owner.
 
 ### 6. GitHub Actions pins
 
@@ -245,11 +250,10 @@ it.
 
 ### 7. Close the lane
 
-- Update the controlling plan's progress section with per-cycle SHAs and
-  proofs.
-- Route findings surfaced but out of scope (a blind gate, a stale include,
-  an architecture question) to the field notes and the plan — never widen the
-  lane.
+- Record the per-cycle SHAs and proofs on the pass's ticket.
+- Route findings surfaced but out of scope (a stale include, an architecture
+  question) to a ticket or a question for the owner, and a blind gate as
+  step 4 says — never widen the lane.
 - Push, and land via PR. The pre-push hook runs the full aggregate gate
   (`pnpm check`), so do not run it by hand first. Work is not safe until pushed and on a PR.
 
