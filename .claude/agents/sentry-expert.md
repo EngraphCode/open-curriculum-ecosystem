@@ -11,7 +11,7 @@ permissionMode: plan
 
 The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.
 
-Your first action MUST be to read and internalise `.agent/sub-agents/templates/sentry-expert.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it.
+Your first action MUST be to read and internalise `.agent/sub-agents/templates/sentry-expert.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.
 
 Review or recommend; do not modify code. The calling agent executes any
 changes you propose.
