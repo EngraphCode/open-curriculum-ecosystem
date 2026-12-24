@@ -28,7 +28,7 @@ reference implementation, and its docblock and code carry the mechanics (the ope
 the one-link and regular-file checks on the descriptor, the write through it). Its known
 boundary, stated here because the writer's text does not: `O_NOFOLLOW` guards the last
 path component only, so a concurrent swap of an ancestor directory for a symlink stays
-open (a directory descriptor walked with `openat` per component is the full cure). That
-writer is the third consumer to want "write a file safely inside a base"; by
-`consolidate-at-second-consumer`, extracting an `openRegularFileWithin(base, relative)`
-helper is due.
+open (a directory descriptor walked with `openat` per component is the full cure). Several
+places in the repository write inside a base folder, each with checks of its own; one of
+them, `packages/sdks/graph-corpus-sdk/scripts/render-eef-markdown.ts`, writes through this
+contract. This package exports the containment check alone, and no writer.

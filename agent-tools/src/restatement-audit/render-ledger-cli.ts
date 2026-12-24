@@ -4,7 +4,8 @@
  * @remarks
  * Reads the meta stage's own `MetaResult` checkpoint JSON (re-validated with
  * `parseMetaResult` — the Node-side boundary re-parses everything it reads back), then
- * writes `fix-ledger.v1.json` + `fix-ledger.v1.md` via `render-ledger.ts`. Implements
+ * writes `fix-ledger.v1.json` + `fix-ledger.v1.md` via `render-ledger.ts`, each put in
+ * place whole by the shared atomic writer (`collaboration-state/atomic-file.ts`). Implements
  * the repository CLI help contract (README §CLI help contract): `--help` prints the
  * full usage block and exits 0; flag misuse prints the error AND the block, non-zero;
  * unreadable or malformed checkpoint JSON fails with a controlled, path-specific
@@ -13,17 +14,21 @@
  * @packageDocumentation
  */
 
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
+import { writeTextAtomically } from '../collaboration-state/atomic-file.js';
+import { isEntryModule } from '../core/entry-module.js';
 import {
   resolveReadPathWithinRepo,
   resolveWriteTargetWithinRepo,
+  type PathProbe,
 } from '../core/flag-path-resolve.js';
 import { parseFlags } from '../core/parse-flags.js';
 import { resolveRepoRoot } from '../core/repo-root.js';
+import { nodeSyncFileSystem, type SyncFileSystem } from '../core/sync-file-system.js';
 import type { LedgerRow } from './ledger-rows.js';
 import { renderLedgerJson, renderLedgerMarkdown } from './render-ledger.js';
 import { parseMetaResult } from './workflows/stage-io.js';
@@ -67,6 +72,16 @@ interface CliFlags {
   readonly outDir: string;
 }
 
+/** What {@link renderLedger} is built over: the repository's root and the file operations. */
+interface RenderLedgerPorts {
+  readonly repoRoot: string;
+  readonly files: PathProbe & Pick<SyncFileSystem, 'readText'>;
+  /** Create a directory and any missing parents. */
+  readonly makeDirectory: (directory: string) => Promise<unknown>;
+  /** Put a file in place whole: what stood at the path is replaced, never written through. */
+  readonly writeText: (filePath: string, text: string) => Promise<void>;
+}
+
 function parseCliFlags(): Result<CliFlags, Error> {
   const flags = parseFlags({
     options: {
@@ -86,9 +101,12 @@ function parseCliFlags(): Result<CliFlags, Error> {
 }
 
 /** Read + JSON-parse the checkpoint behind a controlled boundary — never a raw stack. */
-async function readCheckpoint(filePath: string): Promise<Result<unknown, Error>> {
+function readCheckpoint(
+  filePath: string,
+  files: RenderLedgerPorts['files'],
+): Result<unknown, Error> {
   try {
-    const parsed: unknown = JSON.parse(await readFile(filePath, 'utf8'));
+    const parsed: unknown = JSON.parse(files.readText(filePath));
     return ok(parsed);
   } catch (error) {
     return err(
@@ -101,13 +119,17 @@ async function readCheckpoint(filePath: string): Promise<Result<unknown, Error>>
 }
 
 /** Resolve both flag paths against the repo root, refusing escapes (S8707). */
-function resolvePaths(flags: CliFlags): Result<{ metaResult: string; outDir: string }, Error> {
-  const repoRoot = resolveRepoRoot(import.meta.url);
-  const safeMetaResult = resolveReadPathWithinRepo(repoRoot, flags.metaResultPath);
+function resolvePaths(
+  flags: CliFlags,
+  { repoRoot, files }: RenderLedgerPorts,
+): Result<{ metaResult: string; outDir: string }, Error> {
+  const safeMetaResult = resolveReadPathWithinRepo(repoRoot, flags.metaResultPath, {
+    realpath: files.realpath,
+  });
   if (!safeMetaResult.ok) {
     return safeMetaResult;
   }
-  const safeOutDir = resolveWriteTargetWithinRepo(repoRoot, flags.outDir);
+  const safeOutDir = resolveWriteTargetWithinRepo(repoRoot, flags.outDir, files);
   if (!safeOutDir.ok) {
     return safeOutDir;
   }
@@ -115,8 +137,11 @@ function resolvePaths(flags: CliFlags): Result<{ metaResult: string; outDir: str
 }
 
 /** Load the checkpoint and re-validate it down to the successful ledger rows. */
-async function loadLedgerRows(filePath: string): Promise<Result<readonly LedgerRow[], Error>> {
-  const raw = await readCheckpoint(filePath);
+function loadLedgerRows(
+  filePath: string,
+  files: RenderLedgerPorts['files'],
+): Result<readonly LedgerRow[], Error> {
+  const raw = readCheckpoint(filePath, files);
   if (!raw.ok) {
     return raw;
   }
@@ -130,32 +155,56 @@ async function loadLedgerRows(filePath: string): Promise<Result<readonly LedgerR
   return ok(parsed.value.rows);
 }
 
-async function renderLedger(flags: CliFlags): Promise<void> {
-  const paths = resolvePaths(flags);
+/**
+ * Render the checkpoint's ledger into the output directory.
+ *
+ * @param flags - The two flag paths, relative ones read against the repository root.
+ * @param ports - The repository root and the file operations.
+ * @returns The line that says what was written, or the reason nothing was.
+ */
+export async function renderLedger(
+  flags: CliFlags,
+  ports: RenderLedgerPorts,
+): Promise<Result<string, Error>> {
+  const paths = resolvePaths(flags, ports);
   if (!paths.ok) {
-    fail(paths.error.message);
-    return;
+    return paths;
   }
-  const rows = await loadLedgerRows(paths.value.metaResult);
+  const rows = loadLedgerRows(paths.value.metaResult, ports.files);
   if (!rows.ok) {
-    fail(rows.error.message);
-    return;
+    return rows;
   }
-  await mkdir(paths.value.outDir, { recursive: true });
+  await ports.makeDirectory(paths.value.outDir);
   const jsonPath = path.join(paths.value.outDir, 'fix-ledger.v1.json');
   const mdPath = path.join(paths.value.outDir, 'fix-ledger.v1.md');
-  await writeFile(jsonPath, renderLedgerJson(rows.value), 'utf8');
-  await writeFile(mdPath, renderLedgerMarkdown(rows.value), 'utf8');
-  process.stdout.write(`wrote ${jsonPath} and ${mdPath} (${rows.value.length} row(s))\n`);
+  await ports.writeText(jsonPath, renderLedgerJson(rows.value));
+  await ports.writeText(mdPath, renderLedgerMarkdown(rows.value));
+  return ok(`wrote ${jsonPath} and ${mdPath} (${rows.value.length} row(s))`);
 }
 
-if (process.argv.includes('--help')) {
-  process.stdout.write(USAGE);
-} else {
-  const flags = parseCliFlags();
-  if (flags.ok) {
-    await renderLedger(flags.value);
-  } else {
-    failWithUsage(flags.error.message);
+async function main(): Promise<void> {
+  if (process.argv.includes('--help')) {
+    process.stdout.write(USAGE);
+    return;
   }
+  const flags = parseCliFlags();
+  if (!flags.ok) {
+    failWithUsage(flags.error.message);
+    return;
+  }
+  const rendered = await renderLedger(flags.value, {
+    repoRoot: resolveRepoRoot(import.meta.url),
+    files: nodeSyncFileSystem,
+    makeDirectory: (directory) => mkdir(directory, { recursive: true }),
+    writeText: writeTextAtomically,
+  });
+  if (!rendered.ok) {
+    fail(rendered.error.message);
+    return;
+  }
+  process.stdout.write(`${rendered.value}\n`);
+}
+
+if (isEntryModule(import.meta.url, process.argv[1])) {
+  await main();
 }
