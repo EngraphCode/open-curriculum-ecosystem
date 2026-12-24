@@ -76,19 +76,20 @@ Three moves, in order of preference:
 ## Legitimate Exceptions
 
 The factory IS the subject under test. The tests FOR
-`loadRuntimeConfig` legitimately import and call it (they prove its
-contract). These exceptions are declared as per-file allowlists in
+`createHttpObservability` legitimately import and call it (they prove
+its contract). These exceptions are declared as per-file allowlists in
 the relevant workspace's `eslint.config.ts`, not as repo-wide rule
-relaxations.
+relaxations. A factory that reads `.env` files has no such exception.
 
 ## Enforcement
 
-OCE's `eslint-plugin-standards` package's `testRules` enforces this
-structurally:
+OCE's `eslint-plugin-standards` package enforces this structurally:
 
-- `no-restricted-imports` (error) on known production-factory paths
-  (`runtime-config`, `observability/http-observability`), with
-  `allowTypeImports: true` for type-only use.
+- `no-env-files-in-tests` (error) on readers of `.env` files, a
+  `runtime-config` module among them; type-only imports are let through.
+- `no-restricted-imports` in `testRules` (error) on
+  `observability/http-observability`, with `allowTypeImports: true` for
+  type-only use.
 - Per-workspace `eslint.config.ts` allowlists the current backlog
   (each listed file is a known ceremony violation); migration
   deletes a line per file.

@@ -40,18 +40,6 @@ The restatement audit also dispatches this role, to extract restatement
 instances; there an empty window counts as clean, and only a dead or rejected
 window as incomplete.
 
-## Reading Requirements (loader-capable platform variants)
-
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
-
-These fire where the platform variant loads this template (the Codex
-adapter). The Claude wrapper deliberately does
-not load it: its
-dispatch carries the System prompt block verbatim so the stage spends its
-turns on corpus reads, not grounding reads — every dispatch supplies the
-complete task inputs.
-
 ## Capability envelope (least privilege, 2026-07-02)
 
 - `tools: Read` — the stage's entire purpose is reading the window's named

@@ -145,6 +145,8 @@ debt register, 2026-07-08).
   established, so the count is one failure (`n = 1`), and no application of the shape is
   recorded. It is a cure shape, which claims nothing about frequency. It is broadly
   applicable and stable and prevents a recurring mistake; it is not yet proven by implementation.
+  **Near it.** A seat passed its own limit on eval runs at once; there the limit was forgotten and
+  not overridden (`.agent/memory/active/archive/field-notes-2026-12-24.md`, 2026-12-05).
   **Relationship.**
   [PDR-140](../../practice-core/decision-records/PDR-140-review-response-pricing.md) names the
   exception for one self-set limit, a review-round budget. This is the general form: any limit

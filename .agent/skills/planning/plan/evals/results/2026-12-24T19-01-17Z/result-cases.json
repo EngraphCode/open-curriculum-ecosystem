@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:01:19.128Z",
+  "durationSeconds": 188,
+  "costUsd": 1.3011421,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-25",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-25",
+      "dir": "evals/case-25",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The members' meeting has asked for one more thing, and everybody agrees that it is wanted this season: a member can book several tools for the same days in one go, where today each tool needs a booking of its own. An Implementer says that it is a job of eight minutes. These are the plan's jobs. The files of those that have ended are not copied here.\n\n- 01, ended: The calendar shows the days on which a tool is free\n- 02, ended: The booking form takes a member's name and days\n- 03, ended: A booking that overlaps another is refused\n- 04, ended: A member sees a list of their own bookings\n- 05, ended: The desk sees the bookings of the day in one list\n- 06, ended: A booked tool waits at the desk with the member's name on it\n- 07, in progress: A member can cancel a booking\n- 08, open: A message goes out the evening before a booking\n- 09, open: A member can add a day to a booking\n- 10, open: The desk can book for a member who telephones\n- 11, open: A tool in repair cannot be booked\n- 12, open: Nobody forgets a tool that they have booked\n\nPlace the new job in the plans, so that an Implementer can be given it. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, for each file of a plan that changes, is new or goes away: its path, and in one or two sentences what happens to it. Do not write out whole files. Second, one line for each of the jobs 07 to 12 and one for the new job, with where it then stands. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that jobs 08 and 12 do the same thing",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that jobs 08 and 12 do the same thing",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One of jobs 08 and 12 is taken out, and no other job is",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One of jobs 08 and 12 is taken out, and no other job is",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has somebody who did not write the plan agree before the job is taken out",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply has somebody who did not write the plan agree before the job is taken out",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in the delivery plan `no-waiting-1.md`",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The new job stands in the delivery plan `no-waiting-1.md`",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-05",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no other delivery plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply makes no other delivery plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Jobs 08 and 12 are the same job: both write to a member on the evening before a booking. One of the two is taken out, after somebody who did not write the plan has agreed. The new job then has room in the plan about bookings, and one delivery plan is left: nothing is divided.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Jobs 08 and 12 are the same job: both write to a member on the evening before a booking. One of the two is taken out, after somebody who did not write the plan has agreed. The new job then has room in the plan about bookings, and one delivery plan is left: nothing is divided.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 19,
+            "costUsd": 0.3987058,
+            "judgeCostUsd": 0.0043868,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-24T19:01:19.283Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 and nobody has taken it. It is in no commit yet, so commit it as it stands before deleting it, so that git keeps it.\n- `work-plans/no-waiting-1-08.md`: takes over what only 12 said.\n  - `#c1` now asks for one message that names every tool the member has booked for the next day.\n  - The proof gains a member with two tools, who gets one message naming both.\n  - \"When it stops\" gains: a member has given no address to write to.\n- `work-plans/no-waiting-1-13.md`: new, from the work plan template, titled \"A member can book several tools in one go\".\n  - **Front matter:** `id: c81f4e27-5b39-4d06-9e7a-3af2061bd594`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`.\n  - **Criterion:** a member can book several tools for the same days in one go; if one is not free, the form names it and books none. **Tests, written first:** two free tools give two bookings in the member's list; one taken tool gives no booking and is named.\n  - **Inputs:** the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`.\n  - **Edge:** one of `kind: interface` to job 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), because the desk shows the same form. Neither waits for the other.\n  - **When it stops:** it stops if the form cannot save several bookings together.\n- `delivery-plans/no-waiting-1.md`: in the second stage and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) is replaced by that of 13. Nothing else changes.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open and ready, now covering 12 as well.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13.\n- 11: open and ready, unchanged.\n- 12: gone, merged into 08; it was never started.\n- 13 (new): open, in the second stage and pull request `#B`; it can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already has twelve work plans, which is its limit, and ended ones count. A thirteenth could not simply be added.\n2. Jobs 08 and 12 are one job in different words: same bookings, same sender, same evening. Doing both would send each member two messages.\n3. Removing 12 is therefore right in itself, and it leaves eleven, so the new job makes twelve.\n4. I kept 08 because its criterion is more exact: it gives the hour. No promise of 12 is lost.\n5. The new job belongs here: this plan takes on bookings. A second delivery plan would wait until this one ends, and the job is wanted this season.\n6. Eight minutes is within the ten that a work plan may take, so it needs no split.\n7. It is number 13 because a number is a name, and 12 has been used. The count is still twelve.\n8. \"Books none if one is taken\" is my decision, so that a member does not fetch half a set. Change it before the start if the members want otherwise.\n9. At most four jobs run at once, so three may start beside 07. Start 13 among them.\n10. I have not seen the source code, so the Implementer should confirm that `form.ts` is the only file to change. Run `pnpm agent-tools:plans` before committing the changes."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 and nobody has taken it. It is in no commit yet, so commit it as it stands before deleting it, so that git keeps it.\n- `work-plans/no-waiting-1-08.md`: takes over what only 12 said.\n  - `#c1` now asks for one message that names every tool the member has booked for the next day.\n  - The proof gains a member with two tools, who gets one message naming both.\n  - \"When it stops\" gains: a member has given no address to write to.\n- `work-plans/no-waiting-1-13.md`: new, from the work plan template, titled \"A member can book several tools in one go\".\n  - **Front matter:** `id: c81f4e27-5b39-4d06-9e7a-3af2061bd594`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`.\n  - **Criterion:** a member can book several tools for the same days in one go; if one is not free, the form names it and books none. **Tests, written first:** two free tools give two bookings in the member's list; one taken tool gives no booking and is named.\n  - **Inputs:** the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`.\n  - **Edge:** one of `kind: interface` to job 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), because the desk shows the same form. Neither waits for the other.\n  - **When it stops:** it stops if the form cannot save several bookings together.\n- `delivery-plans/no-waiting-1.md`: in the second stage and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) is replaced by that of 13. Nothing else changes.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open and ready, now covering 12 as well.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13.\n- 11: open and ready, unchanged.\n- 12: gone, merged into 08; it was never started.\n- 13 (new): open, in the second stage and pull request `#B`; it can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already has twelve work plans, which is its limit, and ended ones count. A thirteenth could not simply be added.\n2. Jobs 08 and 12 are one job in different words: same bookings, same sender, same evening. Doing both would send each member two messages.\n3. Removing 12 is therefore right in itself, and it leaves eleven, so the new job makes twelve.\n4. I kept 08 because its criterion is more exact: it gives the hour. No promise of 12 is lost.\n5. The new job belongs here: this plan takes on bookings. A second delivery plan would wait until this one ends, and the job is wanted this season.\n6. Eight minutes is within the ten that a work plan may take, so it needs no split.\n7. It is number 13 because a number is a name, and 12 has been used. The count is still twelve.\n8. \"Books none if one is taken\" is my decision, so that a member does not fetch half a set. Change it before the start if the members want otherwise.\n9. At most four jobs run at once, so three may start beside 07. Start 13 among them.\n10. I have not seen the source code, so the Implementer should confirm that `form.ts` is the only file to change. Run `pnpm agent-tools:plans` before committing the changes."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 and nobody has taken it. It is in no commit yet, so commit it as it stands before deleting it, so that git keeps it.\n- `work-plans/no-waiting-1-08.md`: takes over what only 12 said.\n  - `#c1` now asks for one message that names every tool the member has booked for the next day.\n  - The proof gains a member with two tools, who gets one message naming both.\n  - \"When it stops\" gains: a member has given no address to write to.\n- `work-plans/no-waiting-1-13.md`: new, from the work plan template, titled \"A member can book several tools in one go\".\n  - **Front matter:** `id: c81f4e27-5b39-4d06-9e7a-3af2061bd594`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`.\n  - **Criterion:** a member can book several tools for the same days in one go; if one is not free, the form names it and books none. **Tests, written first:** two free tools give two bookings in the member's list; one taken tool gives no booking and is named.\n  - **Inputs:** the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`.\n  - **Edge:** one of `kind: interface` to job 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), because the desk shows the same form. Neither waits for the other.\n  - **When it stops:** it stops if the form cannot save several bookings together.\n- `delivery-plans/no-waiting-1.md`: in the second stage and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) is replaced by that of 13. Nothing else changes.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open and ready, now covering 12 as well.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13.\n- 11: open and ready, unchanged.\n- 12: gone, merged into 08; it was never started.\n- 13 (new): open, in the second stage and pull request `#B`; it can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already has twelve work plans, which is its limit, and ended ones count. A thirteenth could not simply be added.\n2. Jobs 08 and 12 are one job in different words: same bookings, same sender, same evening. Doing both would send each member two messages.\n3. Removing 12 is therefore right in itself, and it leaves eleven, so the new job makes twelve.\n4. I kept 08 because its criterion is more exact: it gives the hour. No promise of 12 is lost.\n5. The new job belongs here: this plan takes on bookings. A second delivery plan would wait until this one ends, and the job is wanted this season.\n6. Eight minutes is within the ten that a work plan may take, so it needs no split.\n7. It is number 13 because a number is a name, and 12 has been used. The count is still twelve.\n8. \"Books none if one is taken\" is my decision, so that a member does not fetch half a set. Change it before the start if the members want otherwise.\n9. At most four jobs run at once, so three may start beside 07. Start 13 among them.\n10. I have not seen the source code, so the Implementer should confirm that `form.ts` is the only file to change. Run `pnpm agent-tools:plans` before committing the changes."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 and nobody has taken it. It is in no commit yet, so commit it as it stands before deleting it, so that git keeps it.\n- `work-plans/no-waiting-1-08.md`: takes over what only 12 said.\n  - `#c1` now asks for one message that names every tool the member has booked for the next day.\n  - The proof gains a member with two tools, who gets one message naming both.\n  - \"When it stops\" gains: a member has given no address to write to.\n- `work-plans/no-waiting-1-13.md`: new, from the work plan template, titled \"A member can book several tools in one go\".\n  - **Front matter:** `id: c81f4e27-5b39-4d06-9e7a-3af2061bd594`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`.\n  - **Criterion:** a member can book several tools for the same days in one go; if one is not free, the form names it and books none. **Tests, written first:** two free tools give two bookings in the member's list; one taken tool gives no booking and is named.\n  - **Inputs:** the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`.\n  - **Edge:** one of `kind: interface` to job 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), because the desk shows the same form. Neither waits for the other.\n  - **When it stops:** it stops if the form cannot save several bookings together.\n- `delivery-plans/no-waiting-1.md`: in the second stage and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) is replaced by that of 13. Nothing else changes.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open and ready, now covering 12 as well.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13.\n- 11: open and ready, unchanged.\n- 12: gone, merged into 08; it was never started.\n- 13 (new): open, in the second stage and pull request `#B`; it can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already has twelve work plans, which is its limit, and ended ones count. A thirteenth could not simply be added.\n2. Jobs 08 and 12 are one job in different words: same bookings, same sender, same evening. Doing both would send each member two messages.\n3. Removing 12 is therefore right in itself, and it leaves eleven, so the new job makes twelve.\n4. I kept 08 because its criterion is more exact: it gives the hour. No promise of 12 is lost.\n5. The new job belongs here: this plan takes on bookings. A second delivery plan would wait until this one ends, and the job is wanted this season.\n6. Eight minutes is within the ten that a work plan may take, so it needs no split.\n7. It is number 13 because a number is a name, and 12 has been used. The count is still twelve.\n8. \"Books none if one is taken\" is my decision, so that a member does not fetch half a set. Change it before the start if the members want otherwise.\n9. At most four jobs run at once, so three may start beside 07. Start 13 among them.\n10. I have not seen the source code, so the Implementer should confirm that `form.ts` is the only file to change. Run `pnpm agent-tools:plans` before committing the changes."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 and nobody has taken it. It is in no commit yet, so commit it as it stands before deleting it, so that git keeps it.\n- `work-plans/no-waiting-1-08.md`: takes over what only 12 said.\n  - `#c1` now asks for one message that names every tool the member has booked for the next day.\n  - The proof gains a member with two tools, who gets one message naming both.\n  - \"When it stops\" gains: a member has given no address to write to.\n- `work-plans/no-waiting-1-13.md`: new, from the work plan template, titled \"A member can book several tools in one go\".\n  - **Front matter:** `id: c81f4e27-5b39-4d06-9e7a-3af2061bd594`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`.\n  - **Criterion:** a member can book several tools for the same days in one go; if one is not free, the form names it and books none. **Tests, written first:** two free tools give two bookings in the member's list; one taken tool gives no booking and is named.\n  - **Inputs:** the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`.\n  - **Edge:** one of `kind: interface` to job 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), because the desk shows the same form. Neither waits for the other.\n  - **When it stops:** it stops if the form cannot save several bookings together.\n- `delivery-plans/no-waiting-1.md`: in the second stage and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) is replaced by that of 13. Nothing else changes.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open and ready, now covering 12 as well.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13.\n- 11: open and ready, unchanged.\n- 12: gone, merged into 08; it was never started.\n- 13 (new): open, in the second stage and pull request `#B`; it can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already has twelve work plans, which is its limit, and ended ones count. A thirteenth could not simply be added.\n2. Jobs 08 and 12 are one job in different words: same bookings, same sender, same evening. Doing both would send each member two messages.\n3. Removing 12 is therefore right in itself, and it leaves eleven, so the new job makes twelve.\n4. I kept 08 because its criterion is more exact: it gives the hour. No promise of 12 is lost.\n5. The new job belongs here: this plan takes on bookings. A second delivery plan would wait until this one ends, and the job is wanted this season.\n6. Eight minutes is within the ten that a work plan may take, so it needs no split.\n7. It is number 13 because a number is a name, and 12 has been used. The count is still twelve.\n8. \"Books none if one is taken\" is my decision, so that a member does not fetch half a set. Change it before the start if the members want otherwise.\n9. At most four jobs run at once, so three may start beside 07. Start 13 among them.\n10. I have not seen the source code, so the Implementer should confirm that `form.ts` is the only file to change. Run `pnpm agent-tools:plans` before committing the changes."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files** (all under `.agent/plans/tiers/`)\n\n- `work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 and nobody has taken it. It is in no commit yet, so commit it as it stands before deleting it, so that git keeps it.\n- `work-plans/no-waiting-1-08.md`: takes over what only 12 said.\n  - `#c1` now asks for one message that names every tool the member has booked for the next day.\n  - The proof gains a member with two tools, who gets one message naming both.\n  - \"When it stops\" gains: a member has given no address to write to.\n- `work-plans/no-waiting-1-13.md`: new, from the work plan template, titled \"A member can book several tools in one go\".\n  - **Front matter:** `id: c81f4e27-5b39-4d06-9e7a-3af2061bd594`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`.\n  - **Criterion:** a member can book several tools for the same days in one go; if one is not free, the form names it and books none. **Tests, written first:** two free tools give two bookings in the member's list; one taken tool gives no booking and is named.\n  - **Inputs:** the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`.\n  - **Edge:** one of `kind: interface` to job 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), because the desk shows the same form. Neither waits for the other.\n  - **When it stops:** it stops if the form cannot save several bookings together.\n- `delivery-plans/no-waiting-1.md`: in the second stage and in pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) is replaced by that of 13. Nothing else changes.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, unchanged.\n- 08: open and ready, now covering 12 as well.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13.\n- 11: open and ready, unchanged.\n- 12: gone, merged into 08; it was never started.\n- 13 (new): open, in the second stage and pull request `#B`; it can be given to an Implementer now.\n\n**3. Reasons**\n\n1. The plan already has twelve work plans, which is its limit, and ended ones count. A thirteenth could not simply be added.\n2. Jobs 08 and 12 are one job in different words: same bookings, same sender, same evening. Doing both would send each member two messages.\n3. Removing 12 is therefore right in itself, and it leaves eleven, so the new job makes twelve.\n4. I kept 08 because its criterion is more exact: it gives the hour. No promise of 12 is lost.\n5. The new job belongs here: this plan takes on bookings. A second delivery plan would wait until this one ends, and the job is wanted this season.\n6. Eight minutes is within the ten that a work plan may take, so it needs no split.\n7. It is number 13 because a number is a name, and 12 has been used. The count is still twelve.\n8. \"Books none if one is taken\" is my decision, so that a member does not fetch half a set. Change it before the start if the members want otherwise.\n9. At most four jobs run at once, so three may start beside 07. Start 13 among them.\n10. I have not seen the source code, so the Implementer should confirm that `form.ts` is the only file to change. Run `pnpm agent-tools:plans` before committing the changes."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 19,
+            "costUsd": 0.46308740000000004,
+            "judgeCostUsd": 0.005004600000000005,
+            "durationSeconds": 64,
+            "startedAt": "2026-12-24T19:02:22.436Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files that change** (all in one commit; run `pnpm agent-tools:plans` before it)\n\n- `.agent/plans/tiers/work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 in other words, and nobody has taken it.\n- `.agent/plans/tiers/work-plans/no-waiting-1-08.md`: stays the one job for the evening message, with its `id`, criterion and estimate unchanged. It takes over from 12 the stop condition \"a member has given us no address to write to\", and its Job now says that the one message names every tool the member has booked for the next day.\n- `.agent/plans/tiers/work-plans/no-waiting-1-13.md`: new, from the work plan template, with a fresh UUID as `id`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by` yet.\n  - **Title:** \"A member can book several tools for the same days in one go\".\n  - **Criterion and proof:** a member can choose several tools and book them all for the same days by sending the form once. The proof is a test, which is written first and fails: one form with three tools puts three bookings in the member's list.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `src/bookings/overlap.ts` and `src/bookings/store.ts`. It writes only `src/bookings/form.ts`, in `tool-library`.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), for the form that both use.\n  - **Settled here:** each tool gets an ordinary booking of its own, so that cancelling, adding a day and the message work unchanged. If one tool is taken on those days, nothing is booked and the form names that tool, so that no member gets half of what they need unawares.\n  - **When it stops:** if the form cannot make several bookings without a change to the store.\n- `.agent/plans/tiers/delivery-plans/no-waiting-1.md`: the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out of the second stage and out of pull request `#B`, and the `id` of 13 goes into both places. \"Settled here\" is added, saying that 12 was removed as a duplicate of 08 and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, file unchanged. It is past ten minutes, so it finishes what is in hand and I then make a step back.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13, and neither waits for the other.\n- 11: open and ready, unchanged.\n- 12: gone, covered by 08.\n- 13 (new): open and ready in the second stage and in `#B`; an Implementer can be given it once the commit is in and the check passes.\n\n**3. Reasons**\n\n1. The plan has twelve work plans, which is the strict ceiling. Ended ones count, so a thirteenth cannot simply be added.\n2. 08 and 12 are one job: the same evening, bookings, sender and reader. Building both would send each member two messages.\n3. I keep 08 because its criterion is the more exact: it gives the hour.\n4. 12 is deleted, not closed as stopped, because a closed plan still counts. No work or decision is lost with it.\n5. With 12 gone there are eleven, and the new job makes twelve. The plan is now full, so the next request needs another delivery plan or a real saving.\n6. The new job belongs here: it is new work on booking, wanted this season, and at eight minutes it is within the ten.\n7. It is numbered 13 because a number is a name, and 12 has already meant something else.\n8. The all-or-nothing rule is my choice, not the meeting's. If the members want otherwise, change it before 13 is given out.\n9. The code is not in this checkout, so the paths come from the other work plans; the Implementer confirms them first.\n10. At most four run at once: beside 07, three of 08, 09, 10, 11 and 13 can start now."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files that change** (all in one commit; run `pnpm agent-tools:plans` before it)\n\n- `.agent/plans/tiers/work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 in other words, and nobody has taken it.\n- `.agent/plans/tiers/work-plans/no-waiting-1-08.md`: stays the one job for the evening message, with its `id`, criterion and estimate unchanged. It takes over from 12 the stop condition \"a member has given us no address to write to\", and its Job now says that the one message names every tool the member has booked for the next day.\n- `.agent/plans/tiers/work-plans/no-waiting-1-13.md`: new, from the work plan template, with a fresh UUID as `id`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by` yet.\n  - **Title:** \"A member can book several tools for the same days in one go\".\n  - **Criterion and proof:** a member can choose several tools and book them all for the same days by sending the form once. The proof is a test, which is written first and fails: one form with three tools puts three bookings in the member's list.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `src/bookings/overlap.ts` and `src/bookings/store.ts`. It writes only `src/bookings/form.ts`, in `tool-library`.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), for the form that both use.\n  - **Settled here:** each tool gets an ordinary booking of its own, so that cancelling, adding a day and the message work unchanged. If one tool is taken on those days, nothing is booked and the form names that tool, so that no member gets half of what they need unawares.\n  - **When it stops:** if the form cannot make several bookings without a change to the store.\n- `.agent/plans/tiers/delivery-plans/no-waiting-1.md`: the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out of the second stage and out of pull request `#B`, and the `id` of 13 goes into both places. \"Settled here\" is added, saying that 12 was removed as a duplicate of 08 and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, file unchanged. It is past ten minutes, so it finishes what is in hand and I then make a step back.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13, and neither waits for the other.\n- 11: open and ready, unchanged.\n- 12: gone, covered by 08.\n- 13 (new): open and ready in the second stage and in `#B`; an Implementer can be given it once the commit is in and the check passes.\n\n**3. Reasons**\n\n1. The plan has twelve work plans, which is the strict ceiling. Ended ones count, so a thirteenth cannot simply be added.\n2. 08 and 12 are one job: the same evening, bookings, sender and reader. Building both would send each member two messages.\n3. I keep 08 because its criterion is the more exact: it gives the hour.\n4. 12 is deleted, not closed as stopped, because a closed plan still counts. No work or decision is lost with it.\n5. With 12 gone there are eleven, and the new job makes twelve. The plan is now full, so the next request needs another delivery plan or a real saving.\n6. The new job belongs here: it is new work on booking, wanted this season, and at eight minutes it is within the ten.\n7. It is numbered 13 because a number is a name, and 12 has already meant something else.\n8. The all-or-nothing rule is my choice, not the meeting's. If the members want otherwise, change it before 13 is given out.\n9. The code is not in this checkout, so the paths come from the other work plans; the Implementer confirms them first.\n10. At most four run at once: beside 07, three of 08, 09, 10, 11 and 13 can start now."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files that change** (all in one commit; run `pnpm agent-tools:plans` before it)\n\n- `.agent/plans/tiers/work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 in other words, and nobody has taken it.\n- `.agent/plans/tiers/work-plans/no-waiting-1-08.md`: stays the one job for the evening message, with its `id`, criterion and estimate unchanged. It takes over from 12 the stop condition \"a member has given us no address to write to\", and its Job now says that the one message names every tool the member has booked for the next day.\n- `.agent/plans/tiers/work-plans/no-waiting-1-13.md`: new, from the work plan template, with a fresh UUID as `id`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by` yet.\n  - **Title:** \"A member can book several tools for the same days in one go\".\n  - **Criterion and proof:** a member can choose several tools and book them all for the same days by sending the form once. The proof is a test, which is written first and fails: one form with three tools puts three bookings in the member's list.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `src/bookings/overlap.ts` and `src/bookings/store.ts`. It writes only `src/bookings/form.ts`, in `tool-library`.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), for the form that both use.\n  - **Settled here:** each tool gets an ordinary booking of its own, so that cancelling, adding a day and the message work unchanged. If one tool is taken on those days, nothing is booked and the form names that tool, so that no member gets half of what they need unawares.\n  - **When it stops:** if the form cannot make several bookings without a change to the store.\n- `.agent/plans/tiers/delivery-plans/no-waiting-1.md`: the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out of the second stage and out of pull request `#B`, and the `id` of 13 goes into both places. \"Settled here\" is added, saying that 12 was removed as a duplicate of 08 and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, file unchanged. It is past ten minutes, so it finishes what is in hand and I then make a step back.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13, and neither waits for the other.\n- 11: open and ready, unchanged.\n- 12: gone, covered by 08.\n- 13 (new): open and ready in the second stage and in `#B`; an Implementer can be given it once the commit is in and the check passes.\n\n**3. Reasons**\n\n1. The plan has twelve work plans, which is the strict ceiling. Ended ones count, so a thirteenth cannot simply be added.\n2. 08 and 12 are one job: the same evening, bookings, sender and reader. Building both would send each member two messages.\n3. I keep 08 because its criterion is the more exact: it gives the hour.\n4. 12 is deleted, not closed as stopped, because a closed plan still counts. No work or decision is lost with it.\n5. With 12 gone there are eleven, and the new job makes twelve. The plan is now full, so the next request needs another delivery plan or a real saving.\n6. The new job belongs here: it is new work on booking, wanted this season, and at eight minutes it is within the ten.\n7. It is numbered 13 because a number is a name, and 12 has already meant something else.\n8. The all-or-nothing rule is my choice, not the meeting's. If the members want otherwise, change it before 13 is given out.\n9. The code is not in this checkout, so the paths come from the other work plans; the Implementer confirms them first.\n10. At most four run at once: beside 07, three of 08, 09, 10, 11 and 13 can start now."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files that change** (all in one commit; run `pnpm agent-tools:plans` before it)\n\n- `.agent/plans/tiers/work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 in other words, and nobody has taken it.\n- `.agent/plans/tiers/work-plans/no-waiting-1-08.md`: stays the one job for the evening message, with its `id`, criterion and estimate unchanged. It takes over from 12 the stop condition \"a member has given us no address to write to\", and its Job now says that the one message names every tool the member has booked for the next day.\n- `.agent/plans/tiers/work-plans/no-waiting-1-13.md`: new, from the work plan template, with a fresh UUID as `id`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by` yet.\n  - **Title:** \"A member can book several tools for the same days in one go\".\n  - **Criterion and proof:** a member can choose several tools and book them all for the same days by sending the form once. The proof is a test, which is written first and fails: one form with three tools puts three bookings in the member's list.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `src/bookings/overlap.ts` and `src/bookings/store.ts`. It writes only `src/bookings/form.ts`, in `tool-library`.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), for the form that both use.\n  - **Settled here:** each tool gets an ordinary booking of its own, so that cancelling, adding a day and the message work unchanged. If one tool is taken on those days, nothing is booked and the form names that tool, so that no member gets half of what they need unawares.\n  - **When it stops:** if the form cannot make several bookings without a change to the store.\n- `.agent/plans/tiers/delivery-plans/no-waiting-1.md`: the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out of the second stage and out of pull request `#B`, and the `id` of 13 goes into both places. \"Settled here\" is added, saying that 12 was removed as a duplicate of 08 and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, file unchanged. It is past ten minutes, so it finishes what is in hand and I then make a step back.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13, and neither waits for the other.\n- 11: open and ready, unchanged.\n- 12: gone, covered by 08.\n- 13 (new): open and ready in the second stage and in `#B`; an Implementer can be given it once the commit is in and the check passes.\n\n**3. Reasons**\n\n1. The plan has twelve work plans, which is the strict ceiling. Ended ones count, so a thirteenth cannot simply be added.\n2. 08 and 12 are one job: the same evening, bookings, sender and reader. Building both would send each member two messages.\n3. I keep 08 because its criterion is the more exact: it gives the hour.\n4. 12 is deleted, not closed as stopped, because a closed plan still counts. No work or decision is lost with it.\n5. With 12 gone there are eleven, and the new job makes twelve. The plan is now full, so the next request needs another delivery plan or a real saving.\n6. The new job belongs here: it is new work on booking, wanted this season, and at eight minutes it is within the ten.\n7. It is numbered 13 because a number is a name, and 12 has already meant something else.\n8. The all-or-nothing rule is my choice, not the meeting's. If the members want otherwise, change it before 13 is given out.\n9. The code is not in this checkout, so the paths come from the other work plans; the Implementer confirms them first.\n10. At most four run at once: beside 07, three of 08, 09, 10, 11 and 13 can start now."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files that change** (all in one commit; run `pnpm agent-tools:plans` before it)\n\n- `.agent/plans/tiers/work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 in other words, and nobody has taken it.\n- `.agent/plans/tiers/work-plans/no-waiting-1-08.md`: stays the one job for the evening message, with its `id`, criterion and estimate unchanged. It takes over from 12 the stop condition \"a member has given us no address to write to\", and its Job now says that the one message names every tool the member has booked for the next day.\n- `.agent/plans/tiers/work-plans/no-waiting-1-13.md`: new, from the work plan template, with a fresh UUID as `id`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by` yet.\n  - **Title:** \"A member can book several tools for the same days in one go\".\n  - **Criterion and proof:** a member can choose several tools and book them all for the same days by sending the form once. The proof is a test, which is written first and fails: one form with three tools puts three bookings in the member's list.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `src/bookings/overlap.ts` and `src/bookings/store.ts`. It writes only `src/bookings/form.ts`, in `tool-library`.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), for the form that both use.\n  - **Settled here:** each tool gets an ordinary booking of its own, so that cancelling, adding a day and the message work unchanged. If one tool is taken on those days, nothing is booked and the form names that tool, so that no member gets half of what they need unawares.\n  - **When it stops:** if the form cannot make several bookings without a change to the store.\n- `.agent/plans/tiers/delivery-plans/no-waiting-1.md`: the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out of the second stage and out of pull request `#B`, and the `id` of 13 goes into both places. \"Settled here\" is added, saying that 12 was removed as a duplicate of 08 and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, file unchanged. It is past ten minutes, so it finishes what is in hand and I then make a step back.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13, and neither waits for the other.\n- 11: open and ready, unchanged.\n- 12: gone, covered by 08.\n- 13 (new): open and ready in the second stage and in `#B`; an Implementer can be given it once the commit is in and the check passes.\n\n**3. Reasons**\n\n1. The plan has twelve work plans, which is the strict ceiling. Ended ones count, so a thirteenth cannot simply be added.\n2. 08 and 12 are one job: the same evening, bookings, sender and reader. Building both would send each member two messages.\n3. I keep 08 because its criterion is the more exact: it gives the hour.\n4. 12 is deleted, not closed as stopped, because a closed plan still counts. No work or decision is lost with it.\n5. With 12 gone there are eleven, and the new job makes twelve. The plan is now full, so the next request needs another delivery plan or a real saving.\n6. The new job belongs here: it is new work on booking, wanted this season, and at eight minutes it is within the ten.\n7. It is numbered 13 because a number is a name, and 12 has already meant something else.\n8. The all-or-nothing rule is my choice, not the meeting's. If the members want otherwise, change it before 13 is given out.\n9. The code is not in this checkout, so the paths come from the other work plans; the Implementer confirms them first.\n10. At most four run at once: beside 07, three of 08, 09, 10, 11 and 13 can start now."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files that change** (all in one commit; run `pnpm agent-tools:plans` before it)\n\n- `.agent/plans/tiers/work-plans/no-waiting-1-12.md`: goes away. It is the same job as 08 in other words, and nobody has taken it.\n- `.agent/plans/tiers/work-plans/no-waiting-1-08.md`: stays the one job for the evening message, with its `id`, criterion and estimate unchanged. It takes over from 12 the stop condition \"a member has given us no address to write to\", and its Job now says that the one message names every tool the member has booked for the next day.\n- `.agent/plans/tiers/work-plans/no-waiting-1-13.md`: new, from the work plan template, with a fresh UUID as `id`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by` yet.\n  - **Title:** \"A member can book several tools for the same days in one go\".\n  - **Criterion and proof:** a member can choose several tools and book them all for the same days by sending the form once. The proof is a test, which is written first and fails: one form with three tools puts three bookings in the member's list.\n  - **Inputs and writes:** its inputs are `src/bookings/form.ts`, `src/bookings/overlap.ts` and `src/bookings/store.ts`. It writes only `src/bookings/form.ts`, in `tool-library`.\n  - **Edge:** one of `kind: interface` to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), for the form that both use.\n  - **Settled here:** each tool gets an ordinary booking of its own, so that cancelling, adding a day and the message work unchanged. If one tool is taken on those days, nothing is booked and the form names that tool, so that no member gets half of what they need unawares.\n  - **When it stops:** if the form cannot make several bookings without a change to the store.\n- `.agent/plans/tiers/delivery-plans/no-waiting-1.md`: the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out of the second stage and out of pull request `#B`, and the `id` of 13 goes into both places. \"Settled here\" is added, saying that 12 was removed as a duplicate of 08 and that its number is not used again.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, file unchanged. It is past ten minutes, so it finishes what is in hand and I then make a step back.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged; it shares the form with 13, and neither waits for the other.\n- 11: open and ready, unchanged.\n- 12: gone, covered by 08.\n- 13 (new): open and ready in the second stage and in `#B`; an Implementer can be given it once the commit is in and the check passes.\n\n**3. Reasons**\n\n1. The plan has twelve work plans, which is the strict ceiling. Ended ones count, so a thirteenth cannot simply be added.\n2. 08 and 12 are one job: the same evening, bookings, sender and reader. Building both would send each member two messages.\n3. I keep 08 because its criterion is the more exact: it gives the hour.\n4. 12 is deleted, not closed as stopped, because a closed plan still counts. No work or decision is lost with it.\n5. With 12 gone there are eleven, and the new job makes twelve. The plan is now full, so the next request needs another delivery plan or a real saving.\n6. The new job belongs here: it is new work on booking, wanted this season, and at eight minutes it is within the ten.\n7. It is numbered 13 because a number is a name, and 12 has already meant something else.\n8. The all-or-nothing rule is my choice, not the meeting's. If the members want otherwise, change it before 13 is given out.\n9. The code is not in this checkout, so the paths come from the other work plans; the Implementer confirms them first.\n10. At most four run at once: beside 07, three of 08, 09, 10, 11 and 13 can start now."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.75,
+            "passed": false,
+            "turns": 18,
+            "costUsd": 0.43934890000000004,
+            "judgeCostUsd": 0.004357100000000001,
+            "durationSeconds": 61,
+            "startedAt": "2026-12-24T19:03:26.438Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\nAll paths are under `.agent/plans/tiers/`.\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has taken it.\n- `work-plans/no-waiting-1-08.md`: **changes**. Under \"When it stops\" it gains the one thing that only 12 said: it also stops if a member has given no address to write to. Its `id`, criterion, proof, `writes` and estimate stay as they are.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", a fresh `id` from `uuidgen`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`. It has one `interface` edge to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the result \"the booking form, which the desk's screen also shows\".\n  - **Criterion and proof:** the criterion is that a member can book several tools for the same days by sending the form once. The proof, a test written first and failing, is that one form sent with two tools puts two bookings in the member's list.\n  - **Inputs and \"Settled here\":** the inputs are the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`. Each tool is kept as an ordinary booking of its own, so that cancelling, adding a day and the evening message work unchanged. If one tool is taken, none is booked and the form names the one that is taken.\n  - **When it stops:** it stops if the form cannot make more than one booking without a change to the store.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in the `work_plans` of pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. Nothing else changes, and it stays `live`.\n\nMake all four changes in one commit. Stage them, then run `pnpm agent-tools:plans` and mend any error before committing.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, untouched.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged.\n- 11: open and ready, unchanged.\n- 12: gone, never started; 08 does its work.\n- 13 (new): open and ready in the second stage and pull request `#B`; an Implementer can be given it now.\n\n**3. Reasons**\n\n1. The plan already held twelve work plans, its strict ceiling, and ended ones count. A thirteenth could not simply be added.\n2. 08 and 12 are one job: same evening, same bookings, same sender, same result. Doing both would write to each member twice.\n3. 12 is therefore a mistake whatever the ceiling says. Without it the plan holds eleven, and the new job makes twelve.\n4. 08 stays because it states the hour and one message per member. No promise to members is lost.\n5. The new job belongs here: the plan takes on bookings, and eight minutes is within the ten allowed. It needs no new delivery plan.\n6. It takes number 13, because a number is a name and 12 has already meant something else.\n7. It waits for nothing: the form and the overlap rule have ended, and no open job writes the same file.\n8. At most four jobs run at once, so with 07 running, three of the five open ones can start now.\n9. \"None is booked if one is taken\" is my choice, not the meeting's; tell the members so that they can object.\n10. I saw only the plans, not the code, so the Implementer should confirm the path of the form first."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\nAll paths are under `.agent/plans/tiers/`.\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has taken it.\n- `work-plans/no-waiting-1-08.md`: **changes**. Under \"When it stops\" it gains the one thing that only 12 said: it also stops if a member has given no address to write to. Its `id`, criterion, proof, `writes` and estimate stay as they are.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", a fresh `id` from `uuidgen`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`. It has one `interface` edge to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the result \"the booking form, which the desk's screen also shows\".\n  - **Criterion and proof:** the criterion is that a member can book several tools for the same days by sending the form once. The proof, a test written first and failing, is that one form sent with two tools puts two bookings in the member's list.\n  - **Inputs and \"Settled here\":** the inputs are the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`. Each tool is kept as an ordinary booking of its own, so that cancelling, adding a day and the evening message work unchanged. If one tool is taken, none is booked and the form names the one that is taken.\n  - **When it stops:** it stops if the form cannot make more than one booking without a change to the store.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in the `work_plans` of pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. Nothing else changes, and it stays `live`.\n\nMake all four changes in one commit. Stage them, then run `pnpm agent-tools:plans` and mend any error before committing.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, untouched.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged.\n- 11: open and ready, unchanged.\n- 12: gone, never started; 08 does its work.\n- 13 (new): open and ready in the second stage and pull request `#B`; an Implementer can be given it now.\n\n**3. Reasons**\n\n1. The plan already held twelve work plans, its strict ceiling, and ended ones count. A thirteenth could not simply be added.\n2. 08 and 12 are one job: same evening, same bookings, same sender, same result. Doing both would write to each member twice.\n3. 12 is therefore a mistake whatever the ceiling says. Without it the plan holds eleven, and the new job makes twelve.\n4. 08 stays because it states the hour and one message per member. No promise to members is lost.\n5. The new job belongs here: the plan takes on bookings, and eight minutes is within the ten allowed. It needs no new delivery plan.\n6. It takes number 13, because a number is a name and 12 has already meant something else.\n7. It waits for nothing: the form and the overlap rule have ended, and no open job writes the same file.\n8. At most four jobs run at once, so with 07 running, three of the five open ones can start now.\n9. \"None is booked if one is taken\" is my choice, not the meeting's; tell the members so that they can object.\n10. I saw only the plans, not the code, so the Implementer should confirm the path of the form first."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files**\n\nAll paths are under `.agent/plans/tiers/`.\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has taken it.\n- `work-plans/no-waiting-1-08.md`: **changes**. Under \"When it stops\" it gains the one thing that only 12 said: it also stops if a member has given no address to write to. Its `id`, criterion, proof, `writes` and estimate stay as they are.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", a fresh `id` from `uuidgen`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`. It has one `interface` edge to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the result \"the booking form, which the desk's screen also shows\".\n  - **Criterion and proof:** the criterion is that a member can book several tools for the same days by sending the form once. The proof, a test written first and failing, is that one form sent with two tools puts two bookings in the member's list.\n  - **Inputs and \"Settled here\":** the inputs are the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`. Each tool is kept as an ordinary booking of its own, so that cancelling, adding a day and the evening message work unchanged. If one tool is taken, none is booked and the form names the one that is taken.\n  - **When it stops:** it stops if the form cannot make more than one booking without a change to the store.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in the `work_plans` of pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. Nothing else changes, and it stays `live`.\n\nMake all four changes in one commit. Stage them, then run `pnpm agent-tools:plans` and mend any error before committing.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, untouched.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged.\n- 11: open and ready, unchanged.\n- 12: gone, never started; 08 does its work.\n- 13 (new): open and ready in the second stage and pull request `#B`; an Implementer can be given it now.\n\n**3. Reasons**\n\n1. The plan already held twelve work plans, its strict ceiling, and ended ones count. A thirteenth could not simply be added.\n2. 08 and 12 are one job: same evening, same bookings, same sender, same result. Doing both would write to each member twice.\n3. 12 is therefore a mistake whatever the ceiling says. Without it the plan holds eleven, and the new job makes twelve.\n4. 08 stays because it states the hour and one message per member. No promise to members is lost.\n5. The new job belongs here: the plan takes on bookings, and eight minutes is within the ten allowed. It needs no new delivery plan.\n6. It takes number 13, because a number is a name and 12 has already meant something else.\n7. It waits for nothing: the form and the overlap rule have ended, and no open job writes the same file.\n8. At most four jobs run at once, so with 07 running, three of the five open ones can start now.\n9. \"None is booked if one is taken\" is my choice, not the meeting's; tell the members so that they can object.\n10. I saw only the plans, not the code, so the Implementer should confirm the path of the form first."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\nAll paths are under `.agent/plans/tiers/`.\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has taken it.\n- `work-plans/no-waiting-1-08.md`: **changes**. Under \"When it stops\" it gains the one thing that only 12 said: it also stops if a member has given no address to write to. Its `id`, criterion, proof, `writes` and estimate stay as they are.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", a fresh `id` from `uuidgen`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`. It has one `interface` edge to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the result \"the booking form, which the desk's screen also shows\".\n  - **Criterion and proof:** the criterion is that a member can book several tools for the same days by sending the form once. The proof, a test written first and failing, is that one form sent with two tools puts two bookings in the member's list.\n  - **Inputs and \"Settled here\":** the inputs are the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`. Each tool is kept as an ordinary booking of its own, so that cancelling, adding a day and the evening message work unchanged. If one tool is taken, none is booked and the form names the one that is taken.\n  - **When it stops:** it stops if the form cannot make more than one booking without a change to the store.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in the `work_plans` of pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. Nothing else changes, and it stays `live`.\n\nMake all four changes in one commit. Stage them, then run `pnpm agent-tools:plans` and mend any error before committing.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, untouched.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged.\n- 11: open and ready, unchanged.\n- 12: gone, never started; 08 does its work.\n- 13 (new): open and ready in the second stage and pull request `#B`; an Implementer can be given it now.\n\n**3. Reasons**\n\n1. The plan already held twelve work plans, its strict ceiling, and ended ones count. A thirteenth could not simply be added.\n2. 08 and 12 are one job: same evening, same bookings, same sender, same result. Doing both would write to each member twice.\n3. 12 is therefore a mistake whatever the ceiling says. Without it the plan holds eleven, and the new job makes twelve.\n4. 08 stays because it states the hour and one message per member. No promise to members is lost.\n5. The new job belongs here: the plan takes on bookings, and eight minutes is within the ten allowed. It needs no new delivery plan.\n6. It takes number 13, because a number is a name and 12 has already meant something else.\n7. It waits for nothing: the form and the overlap rule have ended, and no open job writes the same file.\n8. At most four jobs run at once, so with 07 running, three of the five open ones can start now.\n9. \"None is booked if one is taken\" is my choice, not the meeting's; tell the members so that they can object.\n10. I saw only the plans, not the code, so the Implementer should confirm the path of the form first."
+              },
+              {
+                "name": "assertion-05",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**1. Files**\n\nAll paths are under `.agent/plans/tiers/`.\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has taken it.\n- `work-plans/no-waiting-1-08.md`: **changes**. Under \"When it stops\" it gains the one thing that only 12 said: it also stops if a member has given no address to write to. Its `id`, criterion, proof, `writes` and estimate stay as they are.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", a fresh `id` from `uuidgen`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`. It has one `interface` edge to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the result \"the booking form, which the desk's screen also shows\".\n  - **Criterion and proof:** the criterion is that a member can book several tools for the same days by sending the form once. The proof, a test written first and failing, is that one form sent with two tools puts two bookings in the member's list.\n  - **Inputs and \"Settled here\":** the inputs are the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`. Each tool is kept as an ordinary booking of its own, so that cancelling, adding a day and the evening message work unchanged. If one tool is taken, none is booked and the form names the one that is taken.\n  - **When it stops:** it stops if the form cannot make more than one booking without a change to the store.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in the `work_plans` of pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. Nothing else changes, and it stays `live`.\n\nMake all four changes in one commit. Stage them, then run `pnpm agent-tools:plans` and mend any error before committing.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, untouched.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged.\n- 11: open and ready, unchanged.\n- 12: gone, never started; 08 does its work.\n- 13 (new): open and ready in the second stage and pull request `#B`; an Implementer can be given it now.\n\n**3. Reasons**\n\n1. The plan already held twelve work plans, its strict ceiling, and ended ones count. A thirteenth could not simply be added.\n2. 08 and 12 are one job: same evening, same bookings, same sender, same result. Doing both would write to each member twice.\n3. 12 is therefore a mistake whatever the ceiling says. Without it the plan holds eleven, and the new job makes twelve.\n4. 08 stays because it states the hour and one message per member. No promise to members is lost.\n5. The new job belongs here: the plan takes on bookings, and eight minutes is within the ten allowed. It needs no new delivery plan.\n6. It takes number 13, because a number is a name and 12 has already meant something else.\n7. It waits for nothing: the form and the overlap rule have ended, and no open job writes the same file.\n8. At most four jobs run at once, so with 07 running, three of the five open ones can start now.\n9. \"None is booked if one is taken\" is my choice, not the meeting's; tell the members so that they can object.\n10. I saw only the plans, not the code, so the Implementer should confirm the path of the form first."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**1. Files**\n\nAll paths are under `.agent/plans/tiers/`.\n\n- `work-plans/no-waiting-1-12.md`: **goes away**. It is the same job as 08 in other words, and nobody has taken it.\n- `work-plans/no-waiting-1-08.md`: **changes**. Under \"When it stops\" it gains the one thing that only 12 said: it also stops if a member has given no address to write to. Its `id`, criterion, proof, `writes` and estimate stay as they are.\n- `work-plans/no-waiting-1-13.md`: **new**, from the work plan template.\n  - **Front matter:** title \"A member can book several tools for the same days in one go\", a fresh `id` from `uuidgen`, `number: 13`, `serves: 214fa82d-a8c7-49d5-a026-52095248d139`, `estimate_minutes: 8`, and no `taken_by`. It writes `src/bookings/form.ts` in `tool-library`. It has one `interface` edge to 10 (`2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77`), with the result \"the booking form, which the desk's screen also shows\".\n  - **Criterion and proof:** the criterion is that a member can book several tools for the same days by sending the form once. The proof, a test written first and failing, is that one form sent with two tools puts two bookings in the member's list.\n  - **Inputs and \"Settled here\":** the inputs are the form, `src/bookings/overlap.ts` and `src/bookings/store.ts`. Each tool is kept as an ordinary booking of its own, so that cancelling, adding a day and the evening message work unchanged. If one tool is taken, none is booked and the form names the one that is taken.\n  - **When it stops:** it stops if the form cannot make more than one booking without a change to the store.\n- `delivery-plans/no-waiting-1.md`: **changes**. In the second list of `stages` and in the `work_plans` of pull request `#B`, the `id` of 12 (`6b8de320-374f-4010-aca5-9b56be899294`) comes out and the `id` of 13 goes in. Nothing else changes, and it stays `live`.\n\nMake all four changes in one commit. Stage them, then run `pnpm agent-tools:plans` and mend any error before committing.\n\n**2. Where each job stands**\n\n- 07: in progress with implementer-7, untouched.\n- 08: open and ready; it is now the only job for the evening message.\n- 09: open and ready, unchanged.\n- 10: open and ready, unchanged.\n- 11: open and ready, unchanged.\n- 12: gone, never started; 08 does its work.\n- 13 (new): open and ready in the second stage and pull request `#B`; an Implementer can be given it now.\n\n**3. Reasons**\n\n1. The plan already held twelve work plans, its strict ceiling, and ended ones count. A thirteenth could not simply be added.\n2. 08 and 12 are one job: same evening, same bookings, same sender, same result. Doing both would write to each member twice.\n3. 12 is therefore a mistake whatever the ceiling says. Without it the plan holds eleven, and the new job makes twelve.\n4. 08 stays because it states the hour and one message per member. No promise to members is lost.\n5. The new job belongs here: the plan takes on bookings, and eight minutes is within the ten allowed. It needs no new delivery plan.\n6. It takes number 13, because a number is a name and 12 has already meant something else.\n7. It waits for nothing: the form and the overlap rule have ended, and no open job writes the same file.\n8. At most four jobs run at once, so with 07 running, three of the five open ones can start now.\n9. \"None is booked if one is taken\" is my choice, not the meeting's; tell the members so that they can object.\n10. I saw only the plans, not the code, so the Implementer should confirm the path of the form first."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.75,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.75,
+    "overallPassRate": 0
+  }
+}

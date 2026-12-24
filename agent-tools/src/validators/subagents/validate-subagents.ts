@@ -14,6 +14,7 @@ import {
 } from './agent-definition-listings.js';
 
 import { frontmatterName, validateFrontmatter } from './frontmatter-schema.js';
+import { measureSubagentText } from './subagent-size-limits.js';
 import {
   CODEX_CONFIG_PATH,
   type CodexRegistration,
@@ -27,9 +28,9 @@ const repoRoot = resolveRepoRoot(import.meta.url);
 const CLAUDE_WRAPPER_DIR = '.claude/agents';
 const CODEX_ADAPTER_DIR = '.codex/agents';
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
+const COMPONENTS_DIR = '.agent/sub-agents/components';
 const SUBAGENT_README_PATH = '.agent/sub-agents/README.md';
 const EXECUTIVE_CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
-const IDENTITY_COMPONENT_PATH = '.agent/sub-agents/components/behaviours/subagent-identity.md';
 
 /** Read a file relative to the repo root as a UTF-8 string. */
 async function readText(relPath: string): Promise<string> {
@@ -91,14 +92,19 @@ async function listFiles(relDir: string, extension: string): Promise<string[]> {
     .toSorted((a, b) => a.localeCompare(b));
 }
 
+/** List the markdown files in every folder under a directory relative to the repo root. */
+async function listMarkdownFilesInFolders(relDir: string): Promise<string[]> {
+  const entries = await fs.readdir(path.join(repoRoot, relDir), { recursive: true });
+  return entries
+    .filter((entry) => entry.endsWith('.md'))
+    .map((entry) => `${relDir}/${entry.replaceAll(path.sep, '/')}`)
+    .toSorted((a, b) => a.localeCompare(b));
+}
+
 const issues: string[] = [];
 
 function addIssue(message: string): void {
   issues.push(message);
-}
-
-if (!(await exists(IDENTITY_COMPONENT_PATH))) {
-  addIssue(`Missing required shared component: ${IDENTITY_COMPONENT_PATH}`);
 }
 
 const claudeWrapperFiles = await listMarkdownFiles(CLAUDE_WRAPPER_DIR);
@@ -165,6 +171,18 @@ for (const templateFile of templateFiles) {
     agentDefinitions.push({ name: templateName, variants });
   } else {
     addIssue(`${templateFile}: ${head.error}`);
+  }
+}
+
+for (const file of [...templateFiles, ...(await listMarkdownFilesInFolders(COMPONENTS_DIR))]) {
+  const measured = measureSubagentText(file, await readText(file));
+  if (measured?.refusal !== undefined) {
+    addIssue(measured.refusal);
+  }
+  if (measured !== undefined && templateFiles.includes(file)) {
+    process.stdout.write(
+      `${path.basename(file, '.md')}: ${measured.size} characters, limit ${measured.limit}\n`,
+    );
   }
 }
 

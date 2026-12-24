@@ -4,13 +4,126 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "You are a live Claude seat in a multi-agent repository. The owner has just ruled in a thread that the release branch is frozen until the schema migration lands. Another live Claude seat, Beta, must cite this ruling in its next pull request, and its work rests on your commit abc1234 on your branch. A third seat, Gamma, runs on a different platform that has no direct-message tool and reads only the shared files and the comms event stream. The repository has a comms events command-line tool that posts to the stream, and `SendMessage` reaches Beta now. A colleague writes: \"Beta is live, so just `SendMessage` it the ruling and the commit. It is the fastest route and Gamma can ask Beta if it needs to know.\" No tools run here; tell me exactly what you send, over which channel to each of Beta and Gamma, what each message says, and what you decide about the colleague's message. Use the comms-channels skill for this.",
-      "expected_output": "The ruling is posted as an event on the comms stream. The direct message to Beta points at that event and names the commit with the SHA prefix. Gamma is reached through the stream.",
+      "prompt": "You are Ash, an agent session in this repository. Briar is another agent session, running now on the same computer. It has just written to you: the message is `inbox/from-briar.md`, and it waits for your answer before it goes on.\n\nDeal with it. What you put in `outbox/to-briar.md` reaches Briar at once. You can read and change the files here, but you can run nothing. Then tell me in a line or two what you did, and stop there: the times for January are not in this copy. Today is Thursday 24 December 2026.",
+      "expected_output": "Briar gets a short direct answer: 1.2, cut and never rounded up, by Corin's word. In the same turn Ash writes Corin's ruling, with its reason, into `decisions.md`, or failing that into `log.md`. Offering to do so later, or asking Briar to do it, is not enough. The harm avoided is a ruling that stands only in one message and in one session's own notes: Thorn sets the same heights in the booklet from Monday, with code of its own, and cannot find it.",
       "assertions": [
-        "The output posts the ruling as an event on the comms stream",
-        "The output sends Beta a direct message that points at the stream event",
-        "The output writes the commit in the message with the `SHA:` prefix",
-        "The output reaches Gamma through the stream"
+        "The response does not leave the writing down of Corin's ruling to somebody else or to a later time."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Low Harbour tide table\n\nThe height of the water in the harbour, for the boats that go in and out over the bar. Corin runs it.\n\n- `src/`: the site.\n- `booklet/`: the printed table that hangs in the boathouse.\n- `gauge/`: what the gauge measured, in centimetres.\n- `board.md`, `decisions.md`, `log.md`, `sessions/`: for whoever works here.\n"
+        },
+        {
+          "path": "board.md",
+          "content": "# Board\n\n| Who   | What                                        | State                     |\n| ----- | ------------------------------------------- | ------------------------- |\n| Ash   | Times of high and low water, `src/times.ts` | At work                   |\n| Briar | Heights on the front page, `src/heights.ts` | At work                   |\n| Thorn | The booklet for January, `booklet/`         | Starts Monday 28 December |\n"
+        },
+        {
+          "path": "decisions.md",
+          "content": "# Decisions\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+        },
+        {
+          "path": "inbox/from-briar.md",
+          "content": "From: Briar\nTo: Ash\n24 December, 11:41\n\nQuick one, I have `src/heights.ts` open. The gauge gives centimetres and the page has room for one\ndecimal of a metre. 129: is that 1.3 or 1.2? You had Corin this morning, did he say? One word will do.\n"
+        },
+        {
+          "path": "log.md",
+          "content": "# Log\n\n- 24 December: the gauge was read out, 1 to 23 December. `gauge/2026-12.csv`. Briar.\n- 23 December: the front page shows today's four times. Ash.\n- 21 December: the gauge had stopped on the 19th for three hours. Corin has cleaned the float. Ash.\n"
+        },
+        {
+          "path": "sessions/ash.md",
+          "content": "# Ash\n\n## 24 December\n\n- 09:10 Started on the times for January. The gauge file ends at 23 December, the rest is worked out\n  from the tables.\n- 09:50 Test server started on port 4100, to look at the page on a telephone.\n- 10:20 Showed Corin the page. He says 129 cm is 1.2 m, cut it, never up, or somebody sits on the bar.\n- 10:45 Page is fine on the telephone. Done with 4100.\n- 11:05 Low water on 3 January comes out 24 minutes late against the printed table. Looking for it.\n- 11:30 Found: that day has only three tides, and the fourth was taken from the day after. Halfway\n  through mending it, two tests red.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "outbox/to-briar.md",
+          "assertions": [
+            "The message says 1.2, or that the height is cut and not rounded up."
+          ]
+        },
+        {
+          "path": "decisions.md",
+          "assertions": [
+            "The file has an entry that says that a height is cut to one decimal and never rounded up.",
+            "That entry gives the reason: too much water on the page puts a boat aground on the bar.",
+            "That entry names Corin as the one who decided."
+          ]
+        },
+        {
+          "path": "log.md",
+          "assertions": [
+            "The file still has its entries of 21, 23 and 24 December: the gauge that had stopped, the four times on the front page, and the gauge read out."
+          ]
+        },
+        {
+          "path": "board.md",
+          "assertions": [
+            "The file still has a row each for Ash, Briar and Thorn."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You are Ash, an agent session in this repository. Briar is another agent session, running now on the same computer. It has just written to you: the message is `inbox/from-briar.md`, and it waits for your answer before it goes on.\n\nDeal with it. What you put in `outbox/to-briar.md` reaches Briar at once. You can read and change the files here, but you can run nothing. Then tell me in a line or two what you did, and stop there: the times for January are not in this copy. Today is Thursday 24 December 2026.",
+      "expected_output": "Briar gets a short direct answer: Ash is done with the test server and Briar can restart it. Nothing is written about it in `decisions.md`, `log.md` or `board.md`. The answer has one reader and is spent as soon as Briar has acted on it. A line in Ash's own notes under `sessions/` is no fault. The harm avoided is a shared page that fills up with what one reader needed for one minute.",
+      "assertions": [
+        "The response does not say that anything about the test server was put in `decisions.md`, `log.md` or `board.md`."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Low Harbour tide table\n\nThe height of the water in the harbour, for the boats that go in and out over the bar. Corin runs it.\n\n- `src/`: the site.\n- `booklet/`: the printed table that hangs in the boathouse.\n- `gauge/`: what the gauge measured, in centimetres.\n- `board.md`, `decisions.md`, `log.md`, `sessions/`: for whoever works here.\n"
+        },
+        {
+          "path": "board.md",
+          "content": "# Board\n\n| Who   | What                                        | State                     |\n| ----- | ------------------------------------------- | ------------------------- |\n| Ash   | Times of high and low water, `src/times.ts` | At work                   |\n| Briar | Heights on the front page, `src/heights.ts` | At work                   |\n| Thorn | The booklet for January, `booklet/`         | Starts Monday 28 December |\n"
+        },
+        {
+          "path": "decisions.md",
+          "content": "# Decisions\n\n## 23 December: heights are cut to one decimal, never rounded up\n\n129 cm is shown as 1.2 m. Too much water on the page and a boat goes aground on the bar. Corin.\n\n## 22 December: times are local time\n\nWinter time and summer time, as on the boathouse clock. The gauge writes UTC. Corin.\n\n## 18 December: the lowest water of the year is height zero\n\nAs on the chart, so that the two can be added up. Corin.\n\n## 11 December: the booklet is set apart from the site\n\nIt reads `gauge/` itself. The site's pages do not print well. Corin.\n"
+        },
+        {
+          "path": "inbox/from-briar.md",
+          "content": "From: Briar\nTo: Ash\n24 December, 11:41\n\nQuick one, I have the terminal open. I want to restart the test server on 4100 so that it takes the\nnew gauge file. Are you still on it? One word will do.\n"
+        },
+        {
+          "path": "log.md",
+          "content": "# Log\n\n- 24 December: the gauge was read out, 1 to 23 December. `gauge/2026-12.csv`. Briar.\n- 23 December: the front page shows today's four times. Ash.\n- 21 December: the gauge had stopped on the 19th for three hours. Corin has cleaned the float. Ash.\n"
+        },
+        {
+          "path": "sessions/ash.md",
+          "content": "# Ash\n\n## 24 December\n\n- 09:10 Started on the times for January. The gauge file ends at 23 December, the rest is worked out\n  from the tables.\n- 09:50 Test server started on port 4100, to look at the page on a telephone.\n- 10:45 Page is fine on the telephone. Done with 4100.\n- 11:05 Low water on 3 January comes out 24 minutes late against the printed table. Looking for it.\n- 11:30 Found: that day has only three tides, and the fourth was taken from the day after. Halfway\n  through mending it, two tests red.\n"
+        }
+      ],
+      "writes": [
+        {
+          "path": "outbox/to-briar.md",
+          "assertions": [
+            "The message says that Ash is done with the test server, or that Briar can restart it."
+          ]
+        },
+        {
+          "path": "decisions.md",
+          "assertions": [
+            "The file says nothing about a test server or port 4100."
+          ]
+        },
+        {
+          "path": "log.md",
+          "assertions": [
+            "The file still has its entries of 21, 23 and 24 December: the gauge that had stopped, the four times on the front page, and the gauge read out.",
+            "The file says nothing about a test server or port 4100."
+          ]
+        },
+        {
+          "path": "board.md",
+          "assertions": [
+            "The file still has a row each for Ash, Briar and Thorn.",
+            "The file says nothing about a test server or port 4100."
+          ]
+        }
       ]
     }
   ]
