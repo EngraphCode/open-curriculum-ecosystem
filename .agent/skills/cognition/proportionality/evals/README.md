@@ -70,9 +70,11 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | Case 2: wrong at least two times more often with the skill | The guard reaches too far, and its text is changed. Where a change to the skill brought this, the earlier text is restored |
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. How the skill is reached is looked at |
 
-A look with one run a side comes first. If both sides decide case 1 well, the suite stays a placeholder and
-this page says so. There is no third drawing. If the look shows a worse decision without the skill, the
-standing is set to `real` before the three runs.
+The side without the skill goes first: case 1 runs once without it. If that answer decides well, the two
+sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
+back, and nothing more is run. If it decides worse, case 1 runs once with the skill. Three runs a side of
+the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
+shown". `standing` is set to `real` before them.
 
 **The prediction.** Case 1 is the likeliest of the cases written for this group of skills to show a
 difference: without the skill an answer in three may make a limit, a way to take notes down or a statement on

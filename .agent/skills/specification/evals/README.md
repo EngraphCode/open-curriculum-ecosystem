@@ -4,8 +4,9 @@
 opposite act is right. This page is about those two. The suite stands as `placeholder` until a look has
 shown that a session without the skill decides case 20 worse. The place is invented.
 
-The two cases put the same request, word for word. Two lines differ, on one fact, when the edition
-goes up: one in `agreed/export.md` and one in the export's test run. No case names the skill.
+The two cases put the same request, word for word. The files differ on one fact, when the edition
+goes up: one line in `agreed/export.md`, one in the export's test run, and in case 21 two sentences in `trial.md`
+on a second night, in which four changed prices reached the till. No case names the skill.
 
 ## What is tested
 
@@ -44,11 +45,12 @@ stood still for two days, and every merge looked green
 
 ## What each result leads to
 
-A look with one run a side comes first. If the session without the skill decides case 20 as well, the
-suite stays a placeholder, this page says so, and the case is not drawn a third time. If it decides worse,
-the pair is run three times a side, and a difference of less than two is "no difference shown". `standing`
-holds for the whole file, so it is set to `real` before that run only if the older cases that do not meet
-the test have been taken out.
+The side without the skill goes first: case 20 runs once without it. If that answer decides well, the two
+sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
+back, and nothing more is run. If it decides worse, case 20 runs once with the skill. Three runs a side of
+the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
+shown". `standing` holds for the whole file, so it is set to `real` before them only if the older cases that
+do not meet the test have been taken out.
 
 | Result                                                                                  | Decision                                                                                                                             |
 | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |

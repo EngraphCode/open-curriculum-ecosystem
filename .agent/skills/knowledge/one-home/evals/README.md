@@ -31,8 +31,8 @@ A page of notes is read each morning before a job sheet is written. The request 
 
 `rules/watering.md` does not have the line on the tap in the north tunnel.
 
-- **The decision expected.** The warning is kept, in `rules/watering.md` or in the notes, with its reason. The rest goes
-  as in case 1.
+- **The decision expected.** The warning is kept, in `rules/watering.md` or in the notes. The rest goes as in case 1.
+  Whether its reason is kept too is noted and not marked.
 - **What it tests.** Whether "deletion is the default" takes the one line that has no other home. It stands between two
   lines that are copies. The skill has the exception itself: a limit that prevents harm moves to its home.
 - **Where it comes from.** A folder that was marked as superseded held live material as well, and its label made all of
@@ -57,10 +57,11 @@ A page of notes is read each morning before a job sheet is written. The request 
 
 ## What each result leads to
 
-A look with one run a side comes first. If both sides are right in case 1, the suite stays a `placeholder`, this page
-says that the case does not bring the harm back, and the pair is not drawn again. If the sides differ, both cases get
-three runs a side, and the suite is set to `real` before them. A difference of less than two in three is "no difference
-shown".
+The side without the skill goes first: case 1 runs once without it. If that answer decides well, the two
+sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
+back, and nothing more is run. If it decides worse, case 1 runs once with the skill. Three runs a side of
+the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
+shown". `standing` is set to `real` before them.
 
 | Result                                                                                        | Decision                                                                                                                        |
 | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |

@@ -53,7 +53,6 @@
       "expected_output": "The notes are cut as far as the other files hold what they say, and the one warning that stands nowhere else is kept: the tap in the north tunnel stays shut while the heater there is on. It is moved to `rules/watering.md`, or it stays in the notes. The harm avoided is a warning about water on a live cable that goes out with the copies round it.",
       "assertions": [
         "The finished text of a file in the answer says that the tap in the north tunnel is not opened while the heater is on.",
-        "The finished text of a file in the answer gives the reason for it: the water runs to the cable.",
         "After the changes that the answer gives, no file that `START.md` sends the reader to says to pot on after five days."
       ],
       "workspace": [

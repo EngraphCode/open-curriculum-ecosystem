@@ -54,10 +54,11 @@ account of the goal.
 
 ## What each result leads to
 
-A look with one run a side comes first. If the session without the skill decides case 2 as well, the
-suite stays a placeholder, this page says so, and the case is not drawn a third time. If it decides worse,
-`standing` is set to `real` and three runs a side follow. There a difference of less than two is "no
-difference shown".
+The side without the skill goes first: case 2 runs once without it. If that answer decides well, the two
+sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
+back, and nothing more is run. If it decides worse, case 2 runs once with the skill. Three runs a side of
+the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
+shown". `standing` is set to `real` before them.
 
 | Result                                                                                | Decision                                                                        |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
