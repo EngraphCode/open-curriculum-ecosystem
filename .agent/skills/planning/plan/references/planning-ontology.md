@@ -201,8 +201,7 @@ This is about work plans and delivery plans.
   run as it is written.
 - **A criterion or its proof is taken out or loosened**, by new wording too, only when a Reviewer who
   neither planned nor built the work has assessed it critically and found that it was not appropriate.
-  A Coordinator who does not run the plan then agrees, and the owner is told; where the owner approved
-  the criterion, the owner decides.
+  The owner is then told; where the owner approved the criterion, the owner decides.
 - **Work is stopped** by a decision at a step back, before every criterion is met. It says why it was
   stopped, which criteria are not met, and what would change that decision. The unmet criteria stay in
   the file as they are written. The commit that ends it names what stays in use and who decided. A
