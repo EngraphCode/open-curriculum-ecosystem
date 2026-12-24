@@ -1,0 +1,50 @@
+[
+  {
+    "query": "Send the same ten old changes to both of our review instructions and see which one finds more.",
+    "should_trigger": true
+  },
+  {
+    "query": "Is the cheaper model good enough to write our summaries? Give it twenty of last month's and see how it does.",
+    "should_trigger": true
+  },
+  {
+    "query": "Last week we tried two ways of briefing the reviewers and the result was not clear. Do it again with twice as many.",
+    "should_trigger": true
+  },
+  {
+    "query": "Before we make everybody use the new checklist, have a few agents use it on real work and tell me whether it helps.",
+    "should_trigger": true
+  },
+  {
+    "query": "Read every tenth rule with the new method first, so that we know whether it is worth doing all of them.",
+    "should_trigger": true
+  },
+  {
+    "query": "Half of our visitors should see the new sign-up page and half the old one for two weeks. Work out how many visitors we need and when we may stop.",
+    "should_trigger": false
+  },
+  {
+    "query": "Forty schools will be given the new lesson plans or not, by chance. Design the study so that we can trust what it says about results in class.",
+    "should_trigger": false
+  },
+  {
+    "query": "The push was refused because one test failed. Run it again and fix whatever it names.",
+    "should_trigger": false
+  },
+  {
+    "query": "Ask two reviewers to look at this pull request, deal with what they find, and merge it.",
+    "should_trigger": false
+  },
+  {
+    "query": "Set up a pilot of the new review procedure on five past cases.",
+    "should_trigger": true
+  },
+  {
+    "query": "Compare these two prompts for writing commit messages, and tell me which should be the default: 'Say what changed' and 'Say why it changed'.",
+    "should_trigger": true
+  },
+  {
+    "query": "Run a trial of three reviewers against one on the same changes, to see whether three find more.",
+    "should_trigger": true
+  }
+]
