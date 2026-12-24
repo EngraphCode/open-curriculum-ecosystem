@@ -79,7 +79,7 @@ rule:delivery-plan-parent a sh:NodeShape ;
     [ sh:path plan:serves ; sh:minCount 1 ]
     [ sh:path plan:restores ; sh:minCount 1 ]
   ) ;
-  sh:message "A delivery plan has either `serves`, the `id` of its strategic plan, or `restores`, what an advisory or a bug fix puts right, and not both. Add the one that is true, or take one out." .
+  sh:message "A delivery plan has either `serves`, the `id` of its strategic plan, or `restores`, what upkeep puts right or keeps, and not both. Add the one that is true, or take one out." .
 
 rule:delivery-plan-serves a sh:PropertyShape ;
   sh:targetClass plan:DeliveryPlan ;
@@ -98,25 +98,21 @@ rule:delivery-plan-restores a sh:NodeShape ;
     [ sh:or (
         [ sh:path plan:workKind ; sh:hasValue plan:bugFix ]
         [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
+        [ sh:path plan:workKind ; sh:hasValue plan:maintenance ]
         [ sh:path plan:workKind ; sh:maxCount 0 ]
       ) ;
       sh:property [
         sh:path plan:restores ;
-        sh:property
-          [ sh:path ( [ sh:inversePath plan:hasCriterion ] rdf:type ) ; sh:hasValue plan:StrategicPlan ] ,
-          [ sh:path plan:accepted ; sh:hasValue true ]
-      ] ]
-    [ sh:or (
-        [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
-        [ sh:path plan:workKind ; sh:maxCount 0 ]
-      ) ;
-      sh:property [
-        sh:path plan:restores ;
-        sh:nodeKind sh:IRI ;
-        sh:pattern "^(pkg:|http://|https://(?!example\\.org/oce/planning/))."
+        sh:or (
+          [ sh:property
+              [ sh:path ( [ sh:inversePath plan:hasCriterion ] rdf:type ) ; sh:hasValue plan:StrategicPlan ] ,
+              [ sh:path plan:accepted ; sh:hasValue true ] ]
+          [ sh:nodeKind sh:IRI ;
+            sh:pattern "^(pkg:|http://|https://(?!example\\.org/oce/planning/))." ]
+        )
       ] ]
   ) ;
-  sh:message "`restores` is for `kind: bug fix` or `kind: critical advisory`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or, for an advisory alone, the thing we run, as pkg:npm/name or its web address. Mend it, or write `serves` in its place." .
+  sh:message "`restores` is for `kind: bug fix`, `kind: critical advisory` or `kind: maintenance`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or the thing in use, as pkg:npm/name or its web address. Mend it, or write `serves` in its place." .
 
 rule:delivery-plan-place a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;

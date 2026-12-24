@@ -33,14 +33,14 @@ place:
 # The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request.
 # `serves` is the `id` of one strategic plan, and of nothing else: not a plan of another tier, a theme, a file name or a second parent.
 serves:
-# What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed. A plan has either this or `serves`, and not both.
-# `restores` is for `kind: bug fix` or `kind: critical advisory`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or, for an advisory alone, the thing we run, as pkg:npm/name or its web address. Mend it, or write `serves` in its place.
+# What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both.
+# `restores` is for `kind: bug fix`, `kind: critical advisory` or `kind: maintenance`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or the thing in use, as pkg:npm/name or its web address. Mend it, or write `serves` in its place.
 restores:
 # Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
 # A delivery plan that is more than named has exactly one `kind`: new work, critical advisory, bug fix or maintenance.
 # `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
-# `bug fix`: Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix.
+# `bug fix`: Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix.
 # `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
 # The fact that calls for this work, when it is a critical advisory or maintenance.
@@ -84,7 +84,7 @@ criteria:
         # The role whose judgement decides a proof that is a reading.
         # A proof of `kind: reading` names one `reader`, the role that judges it, in words, and a proof of any other kind has none. Add it, mend it or take it out.
         reader:
-# A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, and a plan without it has none.
+# A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, but one of maintenance need not have any. A plan without `serves` has none.
 # Such as `- <the id of the strategic plan>#c1`.
 advances:
   -
