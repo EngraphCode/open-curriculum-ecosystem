@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.5.0",
+  "started_at": "2026-12-24T14:09:14.949Z",
+  "repo_head": "1f9c5bd456f4f6f98f7c02b66e8d84f98aca3ec0",
+  "worktree_clean": false,
+  "agent_tools_version": "0.1.0",
+  "standing": "real",
+  "host_skill": "oak-plan",
+  "canonical_dir": ".agent/skills/planning/plan",
+  "canonical_files": [
+    {
+      "path": "SKILL-CANONICAL.md",
+      "blob": "6a1fae74fd2edf9f73b65075a57c50703e7bb26c"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "b6b4ede73064cfbdbf74973da77cd1f6e21c9e2d"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "99dc1a4872f20f4077242b6d27dcbe122a916347"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "fe564d3f2ee00cc061882a2eb4d3d6e27d5bf39f"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "28be2dd25a9c30a449b6f5b337a9859f0565b7fd"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "989ee424ae6165efc5aa0631eb1ecf1be4bfaf0d"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "de9d1afd89229d37db78269cb007ed29efa2e478"
+    },
+    {
+      "path": "evals/README.md",
+      "blob": "bb6a11a1c95aa77173382ba39ffef03c091e728e"
+    },
+    {
+      "path": "evals/evals.json",
+      "blob": "c6b28ced48e3537520505b4a13f59f9da8ca214e"
+    },
+    {
+      "path": "evals/openings/make_strangers.py",
+      "blob": "4e9a53dbfecf84beb1e2f7fec56878bd99eb2a80"
+    },
+    {
+      "path": "evals/openings/stranger-key.json",
+      "blob": "3f4471719c067731bb9208685b8790c496782e32"
+    },
+    {
+      "path": "evals/openings/test_make_strangers.py",
+      "blob": "8803700c6472d4d3f497409d06f83be09e1d4cb6"
+    },
+    {
+      "path": "evals/trigger-validation.json",
+      "blob": "ec8e8ddc9d37167bc385ac08c21f58ee3568b54d"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "d871dcd948d0abac9caa2fc26824855d714f9f12"
+    },
+    {
+      "path": "references/data-pages-rulings.md",
+      "blob": "03abeab464e84e1164102a0ec51d042e087a5685"
+    },
+    {
+      "path": "references/design-gate.md",
+      "blob": "75f78a7224845ebad6de680937f749af4390664b"
+    },
+    {
+      "path": "references/frontmatter.md",
+      "blob": "bea55547df646a98c5067d6c05d099cb0208d340"
+    },
+    {
+      "path": "references/ledger-runbook.md",
+      "blob": "cdd1a2324536802c78c1745fd5aeeabccde3e2bd"
+    },
+    {
+      "path": "references/node-body.md",
+      "blob": "5b5083c0413f7b9fd3b70269a5c30cec50e945a9"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "abdbf7ff0e689d8d0a57595428d2b02d1df87a88"
+    },
+    {
+      "path": "references/readiness.md",
+      "blob": "9ec58d34a5a83cbfe434a71319df33efea525c53"
+    },
+    {
+      "path": "references/vendor-shape.md",
+      "blob": "3d3ac5fadbed6d2529e03447f44c562afa8ccd87"
+    }
+  ],
+  "adapter_files": [
+    {
+      "path": "SKILL.md",
+      "blob": "98ddf5cb5546fb792de2ddcea956ba3fe4b3f348"
+    },
+    {
+      "path": "assets/delivery-plan.md",
+      "blob": "b6b4ede73064cfbdbf74973da77cd1f6e21c9e2d"
+    },
+    {
+      "path": "assets/initiative.md",
+      "blob": "99dc1a4872f20f4077242b6d27dcbe122a916347"
+    },
+    {
+      "path": "assets/job-card.md",
+      "blob": "fe564d3f2ee00cc061882a2eb4d3d6e27d5bf39f"
+    },
+    {
+      "path": "assets/strategic-plan.md",
+      "blob": "28be2dd25a9c30a449b6f5b337a9859f0565b7fd"
+    },
+    {
+      "path": "assets/vision.md",
+      "blob": "989ee424ae6165efc5aa0631eb1ecf1be4bfaf0d"
+    },
+    {
+      "path": "assets/work-plan.md",
+      "blob": "de9d1afd89229d37db78269cb007ed29efa2e478"
+    },
+    {
+      "path": "references/completion.md",
+      "blob": "22d87f76b8b70509a5b1b39aab08fff40843922b"
+    },
+    {
+      "path": "references/data-pages-rulings.md",
+      "blob": "4d8dfad74b98b3fd3d8b4359dd07ad3a6a288596"
+    },
+    {
+      "path": "references/design-gate.md",
+      "blob": "d980d62f261cb172a42796f2b6682ddafc997af6"
+    },
+    {
+      "path": "references/frontmatter.md",
+      "blob": "76f14768934fdcf1259f916b2b7ea9c9bc45c74d"
+    },
+    {
+      "path": "references/ledger-runbook.md",
+      "blob": "9771689df019c0e6a2367f03b709bf55a40b35cf"
+    },
+    {
+      "path": "references/node-body.md",
+      "blob": "f003fd82b891ea0bae23f1ed6b60c607ef5bd1e1"
+    },
+    {
+      "path": "references/planning-ontology.md",
+      "blob": "cdcb349e9e17a39fa0280d4594561d3a306bc98e"
+    },
+    {
+      "path": "references/readiness.md",
+      "blob": "f3b857c18526239c698cafc2a1bf87e3f9b13a33"
+    },
+    {
+      "path": "references/vendor-shape.md",
+      "blob": "d80312fa1132f3913d0f51e305efd3dd8f130af3"
+    }
+  ],
+  "shared_reference_files": [],
+  "carried_skills": [],
+  "plugin_skill_form": "the adapter's frontmatter over the canonical body, references carried beside and a sibling's linked references under references/<sibling>/; the method never placed in the workspace",
+  "runner": {
+    "command": "claude",
+    "model": "opus",
+    "judge_model": "the runner default"
+  },
+  "suites": [
+    {
+      "suite": "triggers",
+      "ablation": "none",
+      "runs": 1,
+      "cases": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-fires",
+        "trigger-08-fires",
+        "trigger-09-fires",
+        "trigger-10-silent",
+        "trigger-11-silent",
+        "trigger-12-silent",
+        "trigger-13-silent",
+        "trigger-14-silent",
+        "trigger-15-silent",
+        "trigger-16-silent"
+      ],
+      "ran": [
+        "trigger-01-fires",
+        "trigger-02-fires",
+        "trigger-03-fires",
+        "trigger-04-fires",
+        "trigger-05-fires",
+        "trigger-06-fires",
+        "trigger-07-fires",
+        "trigger-08-fires",
+        "trigger-09-fires",
+        "trigger-10-silent",
+        "trigger-11-silent",
+        "trigger-12-silent",
+        "trigger-13-silent",
+        "trigger-14-silent",
+        "trigger-15-silent",
+        "trigger-16-silent"
+      ],
+      "command": [
+        "claude",
+        "plugin",
+        "eval",
+        "<plugin>",
+        "--keep-temp",
+        "--no-publish",
+        "--trust-plugin",
+        "--threshold",
+        "0",
+        "--ablation",
+        "none",
+        "--runs",
+        "1",
+        "--case",
+        "trigger-*",
+        "--json",
+        "<plugin>/result-triggers.json",
+        "--max-cost-usd",
+        "2",
+        "--model",
+        "opus"
+      ],
+      "resultFile": "result-triggers.json",
+      "costUsd": 1.8135133999999995,
+      "claudeVersion": "2.1.358",
+      "partial": false,
+      "failures": [
+        {
+          "caseName": "trigger-05-fires",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 2,
+          "error": null,
+          "runnerPassed": false
+        },
+        {
+          "caseName": "trigger-09-fires",
+          "arm": "with",
+          "run": 1,
+          "assertions": [],
+          "graders": [
+            "skill-fired"
+          ],
+          "unjudgedAssertions": [],
+          "unjudgedGraders": [],
+          "costCeiling": false,
+          "scored": 2,
+          "error": null,
+          "runnerPassed": false
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

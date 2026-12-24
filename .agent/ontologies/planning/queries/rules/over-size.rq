@@ -1,6 +1,7 @@
 # A plan has at most the lines, and at most the characters, that planning.ttl gives for its tier. The front
-# matter is not counted. Blank lines and comments are. A plan that has ended is counted too, since it is still
-# read. Cut what is said twice, or split the plan; a vision is only cut, since a repository has one.
+# matter is not counted. Blank lines and comments are. Only a plan that is still open is judged: one with no
+# `closed`, and with no `state` but an open one. A vision and a job card have neither, and never end. Cut what
+# is said twice, or split the plan; a vision is only cut, since a repository has one.
 #
 # This is a query because it compares a number on the plan with a number on the plan's tier. The counts are
 # the loader's. A plan that is over in both gives two findings. A tier with no limit passes every plan here,
@@ -12,6 +13,11 @@ PREFIX sh: <http://www.w3.org/ns/shacl#>
 SELECT DISTINCT ?subject ?severity ?message
 WHERE {
   ?subject a ?tier .
+  FILTER NOT EXISTS { ?subject plan:closing ?closing }
+  FILTER NOT EXISTS {
+    ?subject plan:state ?state .
+    FILTER(?state NOT IN (plan:active, plan:inactive, plan:sketch, plan:named, plan:written, plan:live))
+  }
   {
     ?subject plan:lineCount ?count .
     ?tier plan:maxLines ?most .

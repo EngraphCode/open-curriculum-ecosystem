@@ -29,8 +29,8 @@ onboarding, and archive discipline. For agent-to-agent collaboration, also
 apply the [agent-collaboration directive](./agent-collaboration.md):
 knowledge and communication (not mechanical refusals), peer dialogue,
 five communication channels, identity vs liveness, and the bootstrap
-fast-path. The Practice's roles — owner, **Director** (or coordinator: the
-single owner-interface), planner, delivery lead, **Implementer** (one bounded
+fast-path. The Practice's roles — owner, **Coordinator** (one for each lane;
+a Lead Coordinator where several run), planner, **Implementer** (one bounded
 job), runner, reviewer, intake — are defined once, in
 [`.agent/sub-agents/roles.md`](../sub-agents/roles.md). How a role relates to an agent definition, and
 the steps for changing either, are in

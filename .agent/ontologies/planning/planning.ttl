@@ -110,6 +110,14 @@ plan:Closing a owl:Class ;
   rdfs:label "Closing"@en ;
   skos:definition "The event of a work plan ending: when it ended, and how."@en .
 
+plan:Issue a owl:Class ;
+  rdfs:label "Issue"@en ;
+  skos:definition "Something seen that may be wrong and that nobody has judged yet, noted with the evidence of it, the reader who will judge it, and the point at which that is done. When it is judged, it becomes work or is dropped. Work that somebody should do is not an issue: it is done, placed in a plan, or rejected."@en .
+
+plan:Idea a owl:Class ;
+  rdfs:label "Idea"@en ;
+  skos:definition "Something that might be worth doing, written down and not taken up as work. It is looked at when the initiative it would serve is next planned, and lapses if nobody takes it up then. It has no field in any plan: it stands on the page of its subject, in a line that begins `Idea for` and names that initiative."@en .
+
 plan:Step a owl:Class ;
   rdfs:label "Step"@en ;
   skos:definition "One action of a job card, with what must hold before it and what is expected after it."@en .
@@ -211,7 +219,7 @@ plan:closedState a plan:StrategicPlanState ;
 
 plan:named a plan:DeliveryPlanState ;
   rdfs:label "named"@en ;
-  skos:definition "Placed in its strategic plan's order with a one-line intent, and not yet written in full."@en .
+  skos:definition "Placed in its strategic plan's order with its intent, and not yet written in full."@en .
 
 plan:written a plan:DeliveryPlanState ;
   rdfs:label "written"@en ;
@@ -520,7 +528,7 @@ plan:proofKind a owl:ObjectProperty ;
 
 plan:shows a owl:DatatypeProperty ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes."@en ;
   rdfs:domain plan:Proof ; rdfs:range xsd:string .
 
 plan:reader a owl:DatatypeProperty ;
@@ -644,6 +652,34 @@ plan:edgeResult a owl:DatatypeProperty ;
   rdfs:label "result"@en ;
   skos:definition "What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict."@en ;
   rdfs:domain plan:Edge ; rdfs:range xsd:string .
+
+# ---------------------------------------------------------------- issues and ideas
+
+plan:hasIssue a owl:ObjectProperty ;
+  rdfs:label "has issue"@en ;
+  skos:definition "An open issue that is judged at the end of this delivery plan, before its `state` says that it has ended. An issue that has been judged leaves the list, and the message of the commit that takes it out says what became of it. One that is judged at another point stands on the page it is about, and not here. A plan with no open issue leaves the field out."@en ;
+  skos:example "- { seen: The search lists a packet twice, evidence: notes/fourth-meeting.md, reader: Coordinator }"@en ;
+  rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Issue .
+
+plan:issueSeen a owl:DatatypeProperty ;
+  rdfs:label "seen"@en ;
+  skos:definition "What was seen that may be wrong."@en ;
+  rdfs:domain plan:Issue ; rdfs:range xsd:string .
+
+plan:issueEvidence a owl:DatatypeProperty ;
+  rdfs:label "evidence of the issue"@en ;
+  skos:definition "Where what was seen can be seen again, such as a file, a page or the output of a run."@en ;
+  rdfs:domain plan:Issue ; rdfs:range xsd:string .
+
+plan:issueReader a owl:DatatypeProperty ;
+  rdfs:label "reader of the issue"@en ;
+  skos:definition "The role that judges the issue: whether it becomes work or is dropped."@en ;
+  rdfs:domain plan:Issue ; rdfs:range xsd:string .
+
+plan:wouldServe a owl:ObjectProperty ;
+  rdfs:label "would serve"@en ;
+  skos:definition "The initiative that the idea would serve if it were taken up. Whoever next plans that initiative looks at the idea."@en ;
+  rdfs:domain plan:Idea ; rdfs:range plan:Initiative .
 
 # ---------------------------------------------------------------- a work plan's reach, size and progress
 

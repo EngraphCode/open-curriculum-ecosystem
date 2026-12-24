@@ -440,7 +440,7 @@ this way produces cleaner boundaries and simpler classification.
   read-side dual is the pattern `timing-artefact-read-as-state`.
 - **At most one holder, and for continuously owned authority exactly
   one** - a singleton-authority state never has two holders. A
-  continuously owned authority (a coordinator role, a document root's
+  continuously owned authority (a live lane's Coordinator, a document root's
   theme, a shared index between windows' owner) has exactly one holder at
   all times, never zero; a windowed authority (a commit window on
   `git:index/head`) has one holder while it is open and none between
@@ -551,10 +551,10 @@ this way produces cleaner boundaries and simpler classification.
 - **TDD** — see §Code Design above
 - **NEVER create compatibility layers** - replace old approaches
   with new approaches
-- **Don't extract single-consumer abstractions** — If a protocol
-  has exactly one consumer, inline it. The test: "does anything
-  else consume this?" If no, the extraction adds indirection and
-  maintenance surface without value.
+- **[A second consumer makes a refactor due](../rules/consolidate-at-second-consumer.md)** — Code may be factored
+  out at any time, on its design merits. An extraction that only
+  passes calls through adds indirection and maintenance surface
+  without value: inline it.
 - **Splitting long files** - If a file exceeds 250 lines
   (`max-lines`), split it into smaller files defined by groupings
   of responsibility, keeping boundaries and public API clear with
