@@ -1662,6 +1662,8 @@ instinct the rulings ledger (plan S2) formalises.
 
 ## Participating agent identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | platform | model | session_id_prefix | agent_name | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | claude-code | claude-fable-5 | e98f17 | Smith hunts Obsidian | Director — record founder, redesign executor | 2026-08-13 | 2026-08-13 |

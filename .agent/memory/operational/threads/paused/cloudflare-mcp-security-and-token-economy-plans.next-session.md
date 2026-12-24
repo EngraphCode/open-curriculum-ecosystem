@@ -26,6 +26,8 @@ deep-consolidation trigger fired.)
 
 ## Participating Agent Identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Glassy Ebbing Reef` | `codex` | `GPT-5` | `019dd3` | `cloudflare-mcp-security-token-economy-planning-final-handoff` | 2026-04-28 | 2026-04-28 |

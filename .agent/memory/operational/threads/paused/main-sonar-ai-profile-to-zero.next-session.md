@@ -19,6 +19,8 @@ Supersedes the retired `main-critical-sonar-remediation` lane.
 
 ## Participating Agent Identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | platform | model | session_id_prefix | agent_name | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | claude-code | claude-opus-4-8-1m | 4b038c | Aspen tracks Root | analyst/plan-author | 2026-06-24 | 2026-06-24 |

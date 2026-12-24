@@ -102,6 +102,8 @@ own words as the drive's distilled set.
 
 ## Participating agent identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 |---|---|---|---|---|---|---|
 | Wisteria lifts Verdure | claude-code | claude-opus-5 | c4294f | director | 2026-08-06 | 2026-08-06 |

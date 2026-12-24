@@ -435,6 +435,8 @@ Additive per
 This table carries the **recent active stretch**; the full 142-session trail (older curation
 passes) is in git history, the commits that homed each pass's substance.
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Kiln holds Slag` | `claude-code` | `claude-fable-5-1` | `1447f4` | `dedicated consolidation, napkin-only at owner scope (2026-09-02): the 2026-08-14 → 09-02 napkin window drained item by item into permanent homes (five new patterns; rule, skill, directive, runbook and README clauses; distilled appended; PDR-117 register row extended; F-164/F-165) and rotated cmp-proven; then the step-6a historical synthesis over the six napkins (report in the continuity-memory research lane). Worked n=1 on handoff/jim-september in the primary under a curator claim` | 2026-09-02 | 2026-09-02 |

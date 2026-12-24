@@ -31,6 +31,8 @@ moved to `.agent/plans/exploring-open-education-resources/external-knowledge-sou
 
 ## Participating Agent Identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Gnarled Fruiting Root` | `claude-code` | `claude-opus-4-7-1m` | `e18e2c` | `thread-bootstrap` | 2026-05-01 | 2026-05-01 |

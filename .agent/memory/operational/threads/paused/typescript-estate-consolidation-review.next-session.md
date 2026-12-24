@@ -25,6 +25,8 @@ applications, packages, core workspaces, and the curriculum SDK.
 
 ## Participating Agent Identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | platform | model | session_id_prefix | agent_name | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | codex | GPT-5 | 019fc3 | Lichen guards Phloem | review implementer and documentation-handoff author | 2026-08-02 | 2026-08-03 |

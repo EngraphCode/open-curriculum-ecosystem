@@ -96,6 +96,8 @@ joining adds a row, never replaces. Earlier seats touched the work before this
 thread record existed (their trail is in the handoff record and PR #189
 history); captured here so the lineage is discoverable.
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Squall hunts Troposphere` | `claude` | `Opus 4.8` | `6bbbd2` | thread-open + v3 plan author (decision-complete) | 2026-06-13 | 2026-06-13 |

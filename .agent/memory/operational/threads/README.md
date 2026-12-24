@@ -43,7 +43,9 @@ their subdirectories per the layout above). Each file contains:
   next safe step, team expectation, and acceptance bar for the next agent.
 - **Participating agent identities** — every session that has
   touched the thread, additive (per the proposed rule: joining a
-  thread adds an identity; never replaces).
+  thread adds an identity; never replaces). Each active or paused
+  record has one line over its table: "Rows are only added: never
+  overwrite, rename or collapse the row of another session."
 - **Landing target for the next session on this thread** — per
   PDR-026 (per-session landing commitment).
 - **Session shape and grounding order for this thread**.

@@ -19,6 +19,8 @@ No validator, rule, threshold, refactor, ADR amendment, or gate was implemented.
 
 ## Participating Agent Identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | Agent name | Platform | Model | Session id prefix | Role | First session | Last session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Nebulous Weaving Dusk` | `codex` | `GPT-5` | `019dd7` | `architectural-budget-planning-and-adr-handoff` | 2026-04-29 | 2026-04-29 |

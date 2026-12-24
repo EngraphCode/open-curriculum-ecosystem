@@ -120,6 +120,8 @@ Additive per
 Recent active stretch below; the full ~56-session trail (the 2026-05 graph-core WS1–WS3 build,
 the inc-1d multi-agent team session, the PR-102/PR-108 arcs) is retained in git history.
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Velvet Stalking Moth` | `cursor` | `Composer` | `bde2f8` | `pr-108-preview-mcp-black-box-validation (25 tool calls pass)` | 2026-05-24 | 2026-05-24 |

@@ -79,6 +79,8 @@ Additive per
 new sessions add rows; a matching platform/model/agent_name updates `last_session`. Full
 session narrative for each is in git history; this table is the durable identity trail.
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Thyme wakes Canopy` | `claude` | `Fable 5` | `70655e` | `record-condensation (curation lane: directorship chronicles → compact arc entry, set-membership verified)` | 2026-06-12 | 2026-06-12 |

@@ -22,6 +22,8 @@ at ship time, not the register's).
 
 ## Participating Agent Identities
 
+Rows are only added: never overwrite, rename or collapse the row of another session.
+
 | platform | model | session_id_prefix | agent_name | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | claude | claude-opus-4-8[1m] | 3f12b1 | Ferret weaves Nightfall | implementer (grounding only) | 2026-06-24 | 2026-06-25 |
