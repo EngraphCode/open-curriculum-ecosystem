@@ -55,7 +55,8 @@ synthesise-and-conclude reflex:
   type-check failure spawned a dependency-majors theory; the cause was the
   author's own tsconfig glob, found by a 30-second split run).
 - **Before implementing in a code area mid-diagnosis**, check
-  `.agent/plans/**/current` and `active` for a governing plan and read it —
+  `pnpm agent-tools:plans` for a plan in progress, and `.agent/plans/delivery/`
+  for a ratified node, and read the one that governs —
   a diagnostic fix built against an active plan's target architecture is
   rework on landing.
 
