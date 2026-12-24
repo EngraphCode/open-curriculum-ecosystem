@@ -3,9 +3,7 @@
  * heading whether its section is empty and a digest of its text.
  *
  * One form of heading counts, a line that starts with `##`, outside a fenced
- * block and a comment. A generated list, between its two markers, is not the
- * author's text: it is left out of the size and the digest, and it still fills
- * its section.
+ * block and a comment.
  *
  * @packageDocumentation
  */
@@ -39,7 +37,7 @@ const CLOSING_HASHES = /(?:^|\s)#+$/u;
 const LOWER_HEADING = /^ {0,3}#{3,6}(?=[ \t]|$)/u;
 
 /**
- * Read the facts of a page, or every fault in its headings and markers.
+ * Read the facts of a page, or every fault in its headings and blocks.
  *
  * @param page - the text after the front matter, each line ended by one newline
  * @param headings - every level-two heading that any plan may have
@@ -52,14 +50,14 @@ export function readPageFacts(
 ): Result<PageFacts, readonly PlanFault[]> {
   const read = readPageLines(page, firstLine);
   const sections = splitSections(read.lines);
-  const faults = [...headingFaults(sections, headings, read.faults), ...read.faults];
+  const names = sections.map(({ heading }) => heading);
+  const faults = [...nameFaults(names, new Set(headings)), ...read.faults];
   if (faults.length > 0) {
     return err(faults);
   }
-  const own = read.lines.filter((line) => !line.generated).map((line) => line.text);
   return ok({
-    lines: own.length,
-    characters: Array.from(own.join('\n')).length,
+    lines: read.lines.length,
+    characters: Array.from(textOf(read.lines)).length,
     sections: sections.map(({ heading, lines }) => ({
       heading,
       empty: isEmpty(lines),
@@ -70,8 +68,6 @@ export function readPageFacts(
 
 interface Section {
   readonly heading: string;
-  /** The line that holds the heading. */
-  readonly start: PageLine;
   readonly lines: PageLine[];
 }
 
@@ -80,36 +76,12 @@ function splitSections(lines: readonly PageLine[]): readonly Section[] {
   for (const line of lines) {
     if (line.block === undefined && HEADING.test(line.text)) {
       const heading = line.text.replace(HEADING, '').trim().replace(CLOSING_HASHES, '').trim();
-      sections.push({ heading, start: line, lines: [] });
+      sections.push({ heading, lines: [] });
     } else {
       sections.at(-1)?.lines.push(line);
     }
   }
   return sections;
-}
-
-/**
- * The faults of the headings. Where a marker or a block has no end, no heading is
- * said to be in a generated list, since where the list ends is not known.
- */
-function headingFaults(
-  sections: readonly Section[],
-  headings: readonly string[],
-  lineFaults: readonly PlanFault[],
-): readonly PlanFault[] {
-  const generated = sections.filter(({ start }) => start.generated && lineFaults.length === 0);
-  const names = sections.filter((section) => !generated.includes(section)).map(nameOf);
-  return [...generated.map(inGeneratedList), ...nameFaults(names, new Set(headings))];
-}
-
-function nameOf({ heading }: Section): string {
-  return heading;
-}
-
-function inGeneratedList({ heading, start }: Section): PlanFault {
-  const rule = 'A generated list holds no headings: look at where its start marker is';
-  const message = `Line ${start.number}: the heading "${heading}" is in a generated list. ${rule}.`;
-  return { name: 'unknown-heading', key: heading, message };
 }
 
 function nameFaults(names: readonly string[], known: ReadonlySet<string>): readonly PlanFault[] {
@@ -129,7 +101,11 @@ function isEmpty(lines: readonly PageLine[]): boolean {
     return false;
   }
   const kept = lines.filter((line) => line.block === 'comment' || !LOWER_HEADING.test(line.text));
-  return withoutComments(kept.map((line) => line.text).join('\n')).trim() === '';
+  return withoutComments(textOf(kept)).trim() === '';
+}
+
+function textOf(lines: readonly PageLine[]): string {
+  return lines.map((line) => line.text).join('\n');
 }
 
 /** A comment that is never closed can only have opened after other text, which still counts. */
@@ -143,7 +119,6 @@ function withoutComments(text: string): string {
 }
 
 function digestOf(lines: readonly PageLine[]): string {
-  const own = lines.filter((line) => !line.generated).map((line) => line.text);
-  const text = own.join('\n').replaceAll(/\s+/gu, ' ').trim();
+  const text = textOf(lines).replaceAll(/\s+/gu, ' ').trim();
   return createHash('sha256').update(text, 'utf8').digest('hex');
 }

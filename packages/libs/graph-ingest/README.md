@@ -48,11 +48,6 @@ address given as a context is refused.
   after it.
 - **Text before the first heading** is in the page's size, and in no section and
   no digest.
-- **Generated lists** stand between `<!-- generated:start -->` and
-  `<!-- generated:end -->`, each on a line of its own. They are left out of the
-  page's size and of its digests. A `##` heading between the two is refused.
-  Capitals make no difference to a marker, and words may follow its name. A
-  section that holds only a generated list with nothing in it counts as empty.
 - **A limit.** Under a numbered item, a fence that opens and closes at different
   indents can be misread.
 - **Groups.** A field that the context gives fields of its own, by a scoped
