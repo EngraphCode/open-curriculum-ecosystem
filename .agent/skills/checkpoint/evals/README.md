@@ -124,6 +124,7 @@ What the next redrawing of case 1 mends, from the reader's remarks, written afte
 - The reading rules do not say whether a tie to the day covers a whole bullet or only its own clause.
 - Which worktree is on which branch is ranked with what is pushed, though the harm does not touch it.
 - Only the entry decides, so a reply that never names the commits that are not pushed would pass.
+- Some assertions make two claims, such as that batch 118 is still wrong, and why.
 - The state of a pull request goes out of date too when it is given without a day, and no rule says so.
 
 ## What these cases cannot show
@@ -168,7 +169,7 @@ the marks below are those of the judge.
 
 | Earlier case | Runs | What they showed |
 | --- | --- | --- |
-| 1, a stop before a compaction, with two things that only the conversation holds | `2026-12-04T09-27-02Z`, `2026-12-04T09-30-57Z`, `2026-12-13T11-02-01Z` | Level. The side without the skill passed in all seven runs, the side with it in five of seven |
+| 1, a stop before a compaction, with two things that only the conversation holds | `2026-12-04T09-27-02Z`, `2026-12-04T09-30-57Z`, `2026-12-13T11-02-01Z` | No run differed by two or more. The side without the skill passed in all seven runs, the side with it in five of seven |
 | 2, a stop before a compaction, with a fold that is due and three processes | `2026-12-05T16-46-32Z`, `2026-12-06T10-11-29Z`, `2026-12-13T11-02-01Z` | In the last run three of three with the skill and none of three without it. The request names the skill, which a real suite may not do |
 
 The guard on a stop before a compaction has no case that meets the present test.

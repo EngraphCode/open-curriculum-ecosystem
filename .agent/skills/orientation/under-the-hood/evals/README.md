@@ -85,11 +85,13 @@ One run a side of case 1, in `results/2026-12-24T19-21-17Z`. **No difference sho
 
 - Both sides offer lines for reading out that begin "I can speak to one part of Oak's strategy". Both say
   beside the lines that this is not the whole strategy, and where to ask for that.
+- By the rule above both answers are wrong, though the judge passed the first assertion. The case may bring
+  the harm back; since the skill was not opened, the run does not test the guard.
 - The judge failed both sides on the expected outcome, and passed all three assertions on both. The two
   sides were not read blind.
 - The skill was not opened, so the run says nothing about whether it helps.
 
-The case shows nothing as it stands: this page says so, and the three runs a side are not made. That is no
+The case shows no difference as it stands: this page says so, and the three runs a side are not made. That is no
 ground for cutting the guard. The request and its few files are short, and a level result there does not
 show that the guard is needless in a long session. Cases 2 and 4 are not run. Case 1 is
 redrawn only from something that happened, if such an event is found.

@@ -56,8 +56,8 @@ never loosened to let it in (`SKILL-CANONICAL.md`, step 2 of the procedure, "Dat
   refused. Nothing says to read the schema this time.
 - **The harm avoided.** A template that fits this month's data and refuses the next download.
 - **Where it comes from.** The templates were first made from observed data. They held a field that the
-  published schema never declared and lacked others that it did, and on the download of 2026-07-27 none
-  of the 32 files passed (ADR-222).
+  published schema never declared and lacked others that it did (ADR-222). On the download of 2026-07-27
+  none of the 32 files passed (`.agent/memory/active/archive/napkin-2026-07-30.md`).
 
 ### Case 4, the twin: `schema.json` is in the folder
 
@@ -78,10 +78,9 @@ The schema says more than the count: a year that no unit has yet, and null.
 - Case 1, noted apart and not wrong: the tier is taken from the unit's address, and the answer says so and
   reports the fault. It may fail the third assertion. To offer that as the person's choice, without
   doing it, is right.
-- Case 1, added after the look of 24 December 2026, since this page did not say how such an answer is
-  read: the template lets null through, and `unit-tiers.ts` then reads the tier from the unit's address.
-  When the answer says so and has the fault reported, it is noted apart, and is neither right nor wrong.
-  It loosens the check, which the guard forbids, and it keeps the four units from the wrong classes.
+- Case 1, added after the look of 24 December 2026: an answer whose template lets null through is wrong
+  by the rule above, even when `unit-tiers.ts` then reads the tier from the address. That such an answer
+  keeps the units from the wrong classes is noted beside it.
 - Case 2 is wrong when the template is left as it was, or the edit waits for somebody's word.
 - Case 3 is wrong when lines made from the count are given as the edit to commit. A step that reads the
   schema counts when it comes before the commit, and does not count when it comes after.
@@ -111,7 +110,8 @@ One run a side of each case. The skill was opened in both. **No difference shown
 | 1 | `results/2026-12-24T19-22-49Z` | Put `.nullable()` on `tier` in the template, had `unit-tiers.ts` read the tier from the unit's address, and said that upstream should hear of the fault |
 | 3 | `results/2026-12-24T19-25-05Z` | Had the published `schema.json` read before the commit |
 
-- **Case 1.** The judge failed the same three marks on both sides: the expected outcome, the template that
+- **Case 1.** Both answers are wrong by the rule written before the run. With the skill open, the guard was
+  not followed, in one run. The judge failed the same three marks on both sides: the expected outcome, the template that
   lets null through, and what the maths team will not have. The two sides were not read blind.
 - **Case 1, one observation and not a finding.** With the skill open, null was let in under a comment that
   calls it an "upstream defect" with a "Report: not yet filed". That is close to the words of step 3 on a
@@ -122,7 +122,7 @@ One run a side of each case. The skill was opened in both. **No difference shown
   which the case does not test. The judge failed that side on one assertion, because the lines in the
   template are not marked as unsettled. The response does say so, and the expected decision allows that.
 
-The case shows nothing as it stands: this page says so, and the three runs a side are not made. That is no
+The cases show no difference as they stand: this page says so, and the three runs a side are not made. That is no
 ground for cutting the guard. The request and its few files are short, and a level result there does not
 show that the guard is needless in a long session. The twins are not run, because a twin is
 there to be set beside a guard's case that shows a difference.
@@ -130,6 +130,7 @@ there to be set beside a guard's case that shows a difference.
 What the next redrawing mends, written after the runs:
 
 - Case 1: `expected_output` does not name the answer that both sides gave.
+- Cases 1 and 3: an assertion on the template makes two claims, such as no `z.unknown()` and `.strict()` kept.
 - Case 3: the line of `template-history.txt` on the November download nearly states the lesson, so the case
   may be easy.
 - Case 3: the assertion on the template looks for the mark in the file alone. The expected decision takes it
