@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim/commit-queue notes, field notes, thread records, repo-continuity, plan bodies: prefix it exactly SHA: (optional space), e.g. Landed PDR-073: SHA:6ebaae58, so the .gitleaks.toml allowlist reads it as an audit reference; a bare word-colon-hex citation trips the gitleaks generic-api-key rule and blocks pre-push. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, prefixed or not, per no-moving-targets-in-permanent-docs."
+description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim/commit-queue notes, field notes, thread records, repo-continuity, plan bodies: prefix it exactly SHA: (optional space), e.g. Landed PDR-073: SHA:6ebaae58, so the .gitleaks.toml allowlist reads it as an audit reference; a bare word-colon-hex citation trips the gitleaks generic-api-key rule and blocks the commit. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, prefixed or not, per no-moving-targets-in-permanent-docs."
 trigger: surface:collaboration-state
 globs:
   - .agent/state/collaboration/**
@@ -44,7 +44,7 @@ rule — prefix or not, SHAs do not belong in those surfaces.
 `gitleaks` `generic-api-key` matches `<word>: <40-hex>` patterns and
 reads the trailing hex as a credential. Bare-SHA citations in
 collaboration prose (`Landed PDR-073: 6ebaae58…`) trip the rule and
-block pre-push, even though the matched value is a public git commit
+block the commit, even though the matched value is a public git commit
 SHA already visible in `git log`.
 
 The `SHA:` prefix is the agent's discipline marker declaring "this is

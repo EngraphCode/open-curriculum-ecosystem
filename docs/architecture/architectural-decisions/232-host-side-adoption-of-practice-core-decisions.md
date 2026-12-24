@@ -39,8 +39,8 @@ Core keeps the decision; this record keeps the adoption.
   the script runs: reference direction, machine-local paths, Core ADR citations, host names in
   Core headings, Markdown links, the patterns index, the ratified lists) as its named validator
   groups. The pre-commit hook runs neither the validator groups nor the pipeline: it scans what
-  is staged for secrets, checks the staged files' format and Markdown and lints the changed workspaces. The pre-push gate runs the
-  whole of `check`.
+  is staged for secrets, checks the staged files' format and Markdown and lints the changed
+  workspaces. The pre-push gate runs the whole of `check`.
 - `check` applies no fixes; the `portability:fix` and `format` scripts are the only writers, run
   by a seat before its commit, never by a gate.
 

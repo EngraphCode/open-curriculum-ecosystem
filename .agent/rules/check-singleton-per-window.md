@@ -22,13 +22,12 @@ mutation, not a private read.
 This rule complements `session-handoff` step §11 by adding an N-agent
 constraint: the *team* in one working tree runs a whole-repo gate at most
 once per window, not N times. The stronger constraint sits above it: the
-pre-commit hook scans what is staged for secrets, checks the staged files and lints the changed workspaces,
-the pre-push hook runs the whole of `pnpm check`, and the pull request's
-checks run on GitHub, so a gate run by hand beside or after them is never warranted
-(owner, 2026-09-14, verbatim: "the
-commit triggers the gates, there is no point and a fair amount of cost
-running the gates separately as well, never, ever do that"). The
-singleton discipline below governs the residue: a whole-repo run that no
+pre-commit hook scans what is staged for secrets, checks the staged files and lints the
+changed workspaces, the pre-push hook runs the whole of `pnpm check`, and the pull
+request's checks run on GitHub, so a gate run by hand beside or after them is never
+warranted (owner, 2026-09-14, verbatim: "the commit triggers the gates, there is no
+point and a fair amount of cost running the gates separately as well, never, ever do
+that"). The singleton discipline below governs the residue: a whole-repo run that no
 commit or push triggers.
 
 ## The Invariant

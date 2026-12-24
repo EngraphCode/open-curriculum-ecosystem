@@ -29,8 +29,8 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Enforce an additional forensic scan via `pnpm secrets:scan:all-refs` for
   repository forensics and audits. It reads every ref.
 - Read what a two-parent merge commit itself changed (a conflict's resolution, an
-  added edit) in every scan, with git's `--remerge-diff`, which prints nothing for
-  a clean merge.
+  added edit) in every scan of commits, with git's `--remerge-diff`, which prints
+  nothing for a clean merge.
 - Refuse a shallow clone in the three scripts, which read history.
 - Run `pnpm secrets:scan` in CI on every push to `main` and every pull request,
   where `HEAD` is the pull request's merge with its base. The job fails when the
@@ -58,7 +58,7 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 ### Negative
 
 - Commits and pushes from machines without `gitleaks` installed are refused.
-- Each commit waits for the scan of what it stages.
+- A commit waits for the scan of what is staged.
 - Pre-push checks take longer than a plain push: the pushed commits are scanned
   first, and `pnpm check` then scans the history.
 

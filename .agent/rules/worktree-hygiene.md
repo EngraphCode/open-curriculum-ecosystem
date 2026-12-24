@@ -335,19 +335,18 @@ build). A fresh linked worktree installs itself on its first script run and hold
 workspace package `dist`, so knip's config loader fails there until the package is built;
 knip and the dependency cruiser run inside the pre-push gate's `pnpm check`, never by hand
 beside it, so a worktree's packages are built before the push; the commit hooks run the
-staged secret scan, the formatter, markdownlint and the changed-files lint only, plus the staged profanity check
-where the estate carries it (2026-10-14). From a worktree,
-collaboration-state commands need
-the primary path passed explicitly (`comms list/watch/inbox --comms-dir`, `claims
---active`); only `comms send` auto-anchors to the primary, and a relative path silently
-lands worktree-local. Switching branches with dirty doctrine files carries a broken
-validator state into the next branch's hook run (two failed ceremonies of about eight
-minutes each, 2026-09-06): commit a dirty file before switching, and if it is not yours to
-commit, do not switch. Commit an untracked file of yours by name first; leave one that is not
-yours where it is and ask its owner; then regenerate the index. Per-seat
-stderr sinks and scratch output live in the session scratchpad, never under
-`.agent/state/collaboration/` (the coordination home holds durable cross-agent
-artefacts only; 2026-09-06).
+staged secret scan, the formatter, markdownlint and the changed-files lint only, plus the
+staged profanity check where the estate carries it (2026-10-14). From a worktree,
+collaboration-state commands need the primary path passed explicitly
+(`comms list/watch/inbox --comms-dir`, `claims --active`); only `comms send` auto-anchors to
+the primary, and a relative path silently lands worktree-local. Switching branches with
+dirty doctrine files carries a broken validator state into the next branch's hook run (two
+failed ceremonies of about eight minutes each, 2026-09-06): commit a dirty file before
+switching, and if it is not yours to commit, do not switch. Commit an untracked file of
+yours by name first; leave one that is not yours where it is and ask its owner; then
+regenerate the index. Per-seat stderr sinks and scratch output live in the session
+scratchpad, never under `.agent/state/collaboration/` (the coordination home holds durable
+cross-agent artefacts only; 2026-09-06).
 
 Repurposing an idle provisioned worktree beats re-provisioning: a merged-PR
 worktree switches to a new branch in seconds at zero install cost. Two

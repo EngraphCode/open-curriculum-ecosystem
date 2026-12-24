@@ -5,32 +5,32 @@ Part of [the `start-right` skill](../SKILL.md). Read this before the first commi
 ## Quality Gates
 
 The hooks are the gates. The pre-commit hook runs the light gate (the secret
-scan of what is staged, the staged formatting and markdown checks, then the lint of the workspaces changed since
-`HEAD`, with their dependents); the pre-push hook runs the full aggregate,
-`pnpm check`, the host's product legs inside it, under a host gate slot
-(owner, 2026-10-04: light commit, full push). A push of Markdown alone may skip
-the pre-push hook, only by
+scan of what is staged, the staged formatting and markdown checks, then the lint
+of the workspaces changed since `HEAD`, with their dependents); the pre-push
+hook runs the full aggregate, `pnpm check`, the host's product legs inside it,
+under a host gate slot (owner, 2026-10-04: light commit, full push). A push of
+Markdown alone may skip the pre-push hook, only by
 [its own route](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push),
 which runs the secret scan and the review cost gate itself. CI composes the same
 legs, except that on a pull request that changes only Markdown it runs only the
 Markdown gates (ADR-121): a green one proves no type-check, no workspace lint,
-no product build and no product test. Never run these gates before, beside or after a commit or push (owner, 2026-09-14,
-verbatim: "the commit triggers the gates, there is no point and a fair amount
-of cost running the gates separately as well, never, ever do that"). Running
-one test file while a change is red is development, not a gate run; the ban
-is on running the suites the hooks run. The
-[gates skill](../../../../.agent/skills/change-custody/gates/SKILL-CANONICAL.md) unrolls `check`
-one leg per line; the host's list below names the commands outside `check`,
-for reading a failure and for curing one: a command marked "cure" mutates the
-tree and is run only when a hook has refused and named it, never as a gate.
-In a shared checkout, run a cure only while no live peer's file it covers is
+no product build and no product test. Never run these gates before, beside or
+after a commit or push (owner, 2026-09-14, verbatim: "the commit triggers the
+gates, there is no point and a fair amount of cost running the gates separately
+as well, never, ever do that"). Running one test file while a change is red is
+development, not a gate run; the ban is on running the suites the hooks run. The
+[gates skill](../../../../.agent/skills/change-custody/gates/SKILL-CANONICAL.md) unrolls `check` one
+leg per line; the host's list below names the commands outside `check`, for
+reading a failure and for curing one: a command marked "cure" mutates the tree
+and is run only when a hook has refused and named it, never as a gate. In a
+shared checkout, run a cure only while no live peer's file it covers is
 uncommitted; otherwise fix the settled files by name, with the commands in
 [`stage-by-explicit-pathspec`](../../../../.agent/rules/stage-by-explicit-pathspec.md).
 Shell lint runs inside `check` with the pinned shellcheck from the checkout's
-`.tools/bin` (`checkouts.md` §8 says how it gets there); without it the gate falls back to
-the `PATH` copy, which passes only while that one is the pinned version. A
-cloud profile follows `cloud-environment-routing.md`. Some gates trigger
-earlier ones and caching prevents duplicate work: see
+`.tools/bin` (`checkouts.md` §8 says how it gets there); without it the gate
+falls back to the `PATH` copy, which passes only while that one is the pinned
+version. A cloud profile follows `cloud-environment-routing.md`. Some gates
+trigger earlier ones and caching prevents duplicate work: see
 @docs/engineering/build-system.md.
 
 ```bash

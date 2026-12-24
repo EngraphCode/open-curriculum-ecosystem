@@ -851,24 +851,24 @@ shared worktree changes hands,
     A sole-contributor session or team handoff-owner closeout cannot be
     marked complete while the gate is red or carries warnings. The local
     gate evidence is the hooks' own runs. In OCE the commit hook scans
-    what is staged for secrets, runs Prettier and markdownlint on the staged files and lints the changed
-    workspaces, and the push hook runs the whole of `pnpm check`: a commit
-    not yet pushed has only the light gate behind it. A push that a standing
-    owner ruling lets skip the hooks (`no-verify-requires-fresh-authorisation`
+    what is staged for secrets, runs Prettier and markdownlint on the staged
+    files and lints the changed workspaces, and the push hook runs the whole of
+    `pnpm check`: a commit not yet pushed has only the light gate behind it. A
+    push that a standing owner ruling lets skip the hooks
+    (`no-verify-requires-fresh-authorisation`
     (`.agent/rules/no-verify-requires-fresh-authorisation.md`)), such as one of
     Markdown alone, runs no local full gate: its outcome is Pending on the pull
-    request until the required checks end. The pull request's
-    checks run on GitHub, and the front door verdicts them before any merge. Owner ruling,
-    2026-09-14, verbatim: "the commit triggers the gates, there is no point
-    and a fair amount of cost running the gates separately as well, never,
-    ever do that." So a closing seat never runs `pnpm check` (or any
-    whole-repo gate) after or beside a commit or a push: read the hooks' output
-    and the landing of the commit and the push, note that the pull request's checks carry the
-    rest, and record that. Pending pull-request checks are named in the
-    handover with their owner, and a red one blocks the close: a handoff
-    never reads green over a suite that has not finished. A session that
-    landed no commit has nothing to gate.
-    The outcome routes one of these ways:
+    request until the required checks end. The pull request's checks run on
+    GitHub, and the front door verdicts them before any merge. Owner ruling,
+    2026-09-14, verbatim: "the commit triggers the gates, there is no point and
+    a fair amount of cost running the gates separately as well, never, ever do
+    that." So a closing seat never runs `pnpm check` (or any whole-repo gate)
+    after or beside a commit or a push: read the hooks' output and the landing
+    of the commit and the push, note that the pull request's checks carry the
+    rest, and record that. Pending pull-request checks are named in the handover
+    with their owner, and a red one blocks the close: a handoff never reads
+    green over a suite that has not finished. A session that landed no commit
+    has nothing to gate. The outcome routes one of these ways:
 
     - **Green** — handoff may complete. Record the green run in the landed
       outcome or as a no-landing-session closeout artefact.

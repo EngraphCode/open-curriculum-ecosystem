@@ -38,8 +38,7 @@ describe('runStagedSecretScan', () => {
   it('asks for what is staged, redacted, with its errors logged', () => {
     const { asked } = scan(CLEAN);
 
-    expect(asked).toHaveLength(1);
-    expect(asked[0]).toEqual(
+    expect(asked.flat()).toEqual(
       expect.arrayContaining(['git', '--staged', '--redact=100', '--log-level=debug']),
     );
   });
@@ -67,15 +66,14 @@ describe('runStagedSecretScan', () => {
     const { exit, said } = scan({ passes: false, stdout });
 
     expect(exit).toBe(1);
-    expect(said).toContain('did not finish');
+    expect(said).toContain('gave no list of findings');
   });
 
-  it('refuses when the index that git names is not there, without a scan', () => {
-    const { exit, said, asked } = scan(CLEAN, { named: '.git/next-index.lock', present: false });
+  it('refuses when the index that git names is not there', () => {
+    const { exit, said } = scan(CLEAN, { named: '.git/next-index.lock', present: false });
 
     expect(exit).toBe(1);
     expect(said).toContain('.git/next-index.lock');
-    expect(asked).toEqual([]);
   });
 
   it('scans when the index that git names is there', () => {

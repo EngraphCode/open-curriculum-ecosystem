@@ -27,6 +27,14 @@ const GIT_SETTINGS = {
 };
 
 /**
+ * The environment gitleaks is started with, which it passes on to the git it runs.
+ * The scan takes git's settings from one place, `GIT_SETTINGS`.
+ */
+export function scannerEnvironment(environment: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  return { ...environment, GIT_CONFIG_PARAMETERS: undefined, ...GIT_SETTINGS };
+}
+
+/**
  * Whether one gitleaks run passes. Its exit code speaks of leaks alone: a git
  * failure under it shows only in the log, as a line of level `ERR` or, at debug
  * level, as the message `command aborted`. Both are matched at their place in the
@@ -64,7 +72,7 @@ export function runGitleaks(gitleaks: string, args: readonly string[]): Gitleaks
     // The debug log grows with what is scanned; node's default limit would end a long scan.
     maxBuffer: Number.POSITIVE_INFINITY,
     stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, ...GIT_SETTINGS },
+    env: scannerEnvironment(process.env),
   });
   if (result.error !== undefined) {
     process.stderr.write(`gitleaks failed to run: ${result.error.message}\n`);

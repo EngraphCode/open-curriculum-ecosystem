@@ -260,12 +260,12 @@ Use these links by trigger:
 From the repo root, through Turborepo. The hooks are the gate, placed by the
 family convention "light commit, full push" (owner, 2026-09-12 and 2026-10-04):
 the commit hook runs the light gate (a secret scan of what is staged, then
-formatting and lint over the staged and changed files), the push hook runs the full `pnpm check`
-aggregate, and CI composes the same legs with the pull request's checks. An
-agent never runs the gates by hand beside the hooks (owner, 2026-09-14: "the
-commit triggers the gates, there is no point and a fair amount of cost
-running the gates separately as well, never, ever do that"). Running one test
-file while a change is red is development, not a gate run. `pnpm check` is
+formatting and lint over the staged and changed files), the push hook runs the
+full `pnpm check` aggregate, and CI composes the same legs with the pull
+request's checks. An agent never runs the gates by hand beside the hooks (owner,
+2026-09-14: "the commit triggers the gates, there is no point and a fair amount
+of cost running the gates separately as well, never, ever do that"). Running one
+test file while a change is red is development, not a gate run. `pnpm check` is
 the aggregate the hooks and CI compose, kept for their parity, writing no
 tracked file; `pnpm fix` is the mutating pass that precedes it. Before every
 commit, check the message in isolation:

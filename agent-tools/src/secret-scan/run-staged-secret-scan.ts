@@ -29,7 +29,6 @@ const STAGED_SCAN_ARGS = [
   '--staged',
   '--redact=100',
   '--log-level=debug',
-  '--no-banner',
   '--report-format=json',
   '--report-path=-',
   '.',
@@ -70,7 +69,8 @@ export function runStagedSecretScan({ indexFile, exists, run, say }: StagedSecre
   const lines = findingLines(stdout);
   say(
     lines.length === 0
-      ? 'The secret scan did not finish, so nothing is committed. The lines above say why.\n'
+      ? 'The secret scan did not pass and gave no list of findings, so nothing is committed. ' +
+          'The lines above say why.\n'
       : `What looks like a secret is staged:\n${lines.join('')}` +
           'Nothing is committed. Take the value out, stage the file again, then commit again.\n' +
           'Use a placeholder in an example, and keep real credentials only in .env files.\n',

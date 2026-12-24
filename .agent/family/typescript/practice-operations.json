@@ -3,7 +3,7 @@
   "scripts": {
     "agent-tools:build": "pnpm --filter {scope}/agent-tools build",
     "agent-tools:gate-slot": "pnpm --fail-if-no-match --filter {scope}/agent-tools gate-slot",
-    "agent-tools:prevent-accidental-major-version": "pnpm --filter {scope}/agent-tools prevent-accidental-major-version",
+    "agent-tools:prevent-accidental-major-version": "pnpm --fail-if-no-match --filter {scope}/agent-tools prevent-accidental-major-version",
     "agent-tools:repo-check": "pnpm --fail-if-no-match --filter {scope}/agent-tools repo-check",
     "agent-tools:review-cost": "pnpm --fail-if-no-match --filter {scope}/agent-tools review-cost",
     "agent-tools:secret-scan": "pnpm --fail-if-no-match --filter {scope}/agent-tools secret-scan",

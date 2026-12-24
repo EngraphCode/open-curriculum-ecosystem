@@ -1,6 +1,31 @@
 import { describe, expect, it } from 'vitest';
 
-import { gitleaksRunPasses, printableLog } from './gitleaks-run.js';
+import { gitleaksRunPasses, printableLog, scannerEnvironment } from './gitleaks-run.js';
+
+describe('scannerEnvironment', () => {
+  it("takes git's settings from one place", () => {
+    const environment = scannerEnvironment({
+      GIT_CONFIG_PARAMETERS: "'a.setting'='1'",
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'a.setting',
+      GIT_CONFIG_VALUE_0: '1',
+    });
+
+    expect(environment).toEqual({
+      GIT_CONFIG_COUNT: '2',
+      GIT_CONFIG_KEY_0: 'diff.renameLimit',
+      GIT_CONFIG_VALUE_0: '3000',
+      GIT_CONFIG_KEY_1: 'color.diff',
+      GIT_CONFIG_VALUE_1: 'never',
+    });
+  });
+
+  it('keeps the index that git names, and the rest of the environment', () => {
+    expect(
+      scannerEnvironment({ GIT_INDEX_FILE: '.git/next-index.lock', HOME: 'home' }),
+    ).toMatchObject({ GIT_INDEX_FILE: '.git/next-index.lock', HOME: 'home' });
+  });
+});
 
 describe('gitleaksRunPasses', () => {
   const NO_LEAKS = '7:24PM INF 0 commits scanned.\n7:24PM INF no leaks found\n';

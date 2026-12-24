@@ -63,8 +63,10 @@ commit or push again.
 
 The commit hook refuses a commit that stages what looks like a secret, and names
 the file, the line and the rule. Take the value out, stage the file again and
-commit again; there is no scan to run by hand before a commit. Where it says that
-`gitleaks` is missing, or that the scan did not finish, cure that first.
+commit again. Where the hooks run, there is no scan to run by hand before a commit;
+a host that works with the hooks off keeps the scans that its own page names. Where
+the hook says that `gitleaks` is missing, or that the scan did not pass and gave no
+list of findings, cure that first.
 
 One refusal at the push is not a broken gate: `review-cost gate` prints `HELD`
 when the pull request's reviews have used its budget. Decide whether another
