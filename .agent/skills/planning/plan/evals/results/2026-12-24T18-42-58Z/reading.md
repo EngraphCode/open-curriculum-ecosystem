@@ -3,9 +3,9 @@
 One reading of four result folders, one run a case on each side. **No difference shown.** Cases 27 and 28 came out
 right on both sides. So the new words made neither case worse in these runs, and the runs are no proof that they help.
 
-**The decision, by the Coordinator who runs this work: the words go in,** since they make nothing worse in these runs,
-though it is not shown that they help, and the duty is held by the plans command, which refuses a plan that ends with
-an unjudged fault, while the template only says where to write one; the case is not redrawn.
+**The decision, by the Coordinator who runs this work: keep.** Cases 27 and 28 were right on both sides, one run each, so
+no gain is shown and no harm seen. The words stay because the rules now have the field `issues`, and the template must say
+how to fill it; `issue-left` refuses an end with one listed, and the Reviewer looks for one left out.
 
 ## What was run
 
