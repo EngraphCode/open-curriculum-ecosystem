@@ -9,19 +9,19 @@ description: "Write a valid plan: vision, initiative, strategic, delivery or wor
 
 ## Applicability
 
-- **Use when**: work, a repair included, needs a plan before it starts; a plan is changed, made live, full or ended; or the planning framework itself is to change.
+- **Use when**: work, a repair included, needs a plan before it starts; or a plan is changed, made live, full or ended.
 - **Not for**: what a thing is good for, and to whom (`user-value`); what a thing must do or can promise (`specification`); tickets (`ticket-management`).
 - **Right looks like**: a new file that truly serves its parent or restores something, and from which a stranger to it can start; a changed plan that nowhere says the old thing; an ended plan that says how; or no file, and the reason told.
-- **Wrong looks like**: an initiative invented so that a job can have a file; a job printed as ready while what it needs is not there; a choice of design left to whoever builds.
+- **Wrong looks like**: an initiative invented so that a job can have a file; a choice of design left to whoever builds.
 
 ## Goal
 
-The plan is committed where it belongs, its check finds no error in it, and the agent who takes it up can work from it alone. Where the work serves no plan and restores nothing, or is settled already, there is no file, and whoever must know is told.
+The plan is committed where it belongs, its check finds no error in it, and the agent who takes it up can work from it alone.
 
-These hold for as long as the work runs. "The owner" is the human engineer whom the work is for.
+These hold while the work runs. "The owner" is the human engineer whom the work is for.
 
-- **Work under a plan in `tiers/` starts only when that plan, or one that it serves in turn, has `agreed`,** or when it is upkeep of a thing in use.
-- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it, fixes its mechanism and leaves its writing to the Implementer.
+- **Work under a plan in `tiers/` starts only when that plan, or one that it serves in turn, has `agreed`,** or when it is upkeep of a thing in use. An agreed initiative is not enough for a new strategic plan.
+- **An older node, which is a plan in a `*.plan.md` file, governs no work** until the owner has ratified it, or has ratified the strategic node that names it and leaves its writing to the Implementer, where that node or the design it serves fixes the mechanism.
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate. The owner is told.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met.
 - **Upkeep goes to the owner** when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
@@ -29,7 +29,7 @@ These hold for as long as the work runs. "The owner" is the human engineer whom 
 
 ## Before You Start
 
-- **Is anybody being harmed now?** Ending that comes before any plan.
+- **Is anybody being harmed now?** Ending that comes before any plan. Whoever must approve a change to the live thing still does.
 - **New to the framework, or about to run the work under a plan?** Read [the planning ontology's page](../../../.agent/skills/planning/plan/references/planning-ontology.md): its first part for the one, its limits for the other.
 - **In another repository,** read its own rules first, in its `AGENTS.md` or `CLAUDE.md`: they decide whether you may write there, and how.
 - **Changing a term, a field, a limit, a check, a message or a template of the planning framework itself?** Plan that work like any other, and make the change by [its own page](../../../.agent/skills/planning/plan/references/changing-the-framework.md). What the owner set or agreed changes only on the owner's word.
@@ -38,9 +38,11 @@ These hold for as long as the work runs. "The owner" is the human engineer whom 
 
 ### 1. Look for what is settled already
 
+**A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
+
 **For a work plan under a given delivery plan, or a job card under a given work plan,** read what that plan links to, and no more. Where a fact that the work needs is not there, look for it as below, the record of the owner's answers first, before you ask. Then go to step 2. For all other work:
 
-1. Search the plans, ended ones too, the decision records, the skills, the rules and the record of the owner's answers for the plan's central noun, not for your own words for the idea. **If the thing is there already, or was declined or stopped, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
+1. Search the plans, ended ones too, the decision records, the skills, the rules and the record of the owner's answers for the plan's central noun, not for your own words for the idea. **If the thing is there already, was declined, or stopped and what would reopen it has not happened, write no plan:** tell whoever asked, with the place. Else cite what is agreed, and add only what it lacks. The owner's word now beats an old plan or refusal: name it, dated, and go on. Safety limits and standing bans hold.
 2. For a vision, an initiative or a strategic plan, and for any request that names a solution ("we need X"), first write down the gap, whom it harms, why you think it happens, and what success looks like.
 3. Where it is not settled what the work is good for, go to `user-value`; where it is not settled what a thing that a step relies on must do, go to `specification`. Never invent the answer in the plan. Only the steps that rest on it wait.
 4. Take each question that is left through the decision lenses of `principles.md`, and write the answer into the plan with the lens that gave it. Ask the owner only what they leave open, or what is the owner's alone.
@@ -49,9 +51,7 @@ These hold for as long as the work runs. "The owner" is the human engineer whom 
 
 Where a plan needs a parent, none exists that it can truly serve, and it restores nothing, **write no plan file, name no false parent, and put the question of its place to the owner.** Ask only that, and say what you looked at and where the work might belong. Small work may need no plan file: `start-right` says when, under "Work Shape and Simple Plan". A standing runbook needs no parent. Nor do a vision and an initiative, but **a new one is written only at the owner's word.**
 
-**A repair, an advisory or maintenance goes by [the page on upkeep](../../../.agent/skills/planning/plan/references/upkeep.md) first.**
-
-A plan goes where the plan it serves is: under `tiers/` if that is there, else as an older node. A vision, an initiative, and a plan that `restores` something go under `tiers/`. A work plan serves only a delivery plan under `tiers/`, and never an older node.
+A plan goes where the plan it serves is: under `tiers/` if that is there, else as an older node. A vision, an initiative, and a plan that `restores` something go under `tiers/`. A work plan serves only a delivery plan under `tiers/`.
 
 **For an older node, [its own page](../../../.agent/skills/planning/plan/references/older-plans.md) takes the place of steps 3, 6 and 7, and says how it ends.** For every other plan, the tier gives the folder under `tiers/`:
 
@@ -98,7 +98,7 @@ Where a request could mean plans at two tiers, say which you take, and why. Neve
 - Count first the pull requests, and the files that use what is to change.
 - A work plan whose estimate is over ten minutes is split before it starts. A run that passes ten finishes what is in hand. Then comes a **step back**: the Coordinator who runs the work asks whether it still serves its purpose, and decides to go on, reshape it or stop.
 - The owner's guide to the time is a yardstick and never a deadline. Estimate what is left as you go: past twice the guide, stop and reshape the work, since its shape is wrong, not its speed.
-- Where a decision widens work that is agreed, put the new cost to the owner. All of the work waits for the answer.
+- Where a decision widens work that is agreed, put the new cost to the owner. All of the work waits for the answer. Record it in the plan, with its bound.
 
 ### 6. Check it
 
@@ -106,7 +106,7 @@ Before each commit that changes a plan, stage every change under that repository
 
 ### 7. Have it agreed
 
-**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer. Work under an agreed plan, and upkeep, need no yes of their own.
+**Show the owner only a new strategic plan, one with nothing agreed above it, or one that changes what was agreed.** Call its reviewers first, as the rule `invoke-code-experts` says. Write `agreed` only from the owner's answer. Work under a new strategic plan waits for it, under an agreed initiative too. Work under an agreed strategic or delivery plan, and upkeep, need no yes of their own.
 
 ### 8. Change it, and end it
 
@@ -118,14 +118,14 @@ When a decision changes a plan, change the plan in the pull request that carries
 
 - **A plan may be wrong, or no longer useful.** Whoever carries it out first tests what it rests on, and writes into it what they had to change.
 - **Work found on the way is done now, placed in a plan, or not done, with the reason.** The page on upkeep says when it may be done now.
-- **Silence is no answer.** Never turn the owner's silence into a decision.
+- **Never turn the owner's silence into a decision.**
 - **Two records that disagree are both named,** with their places, and whoever may decide is asked.
 - **Nothing internal goes into a plan in a public repository.**
 
 ## Done When
 
-- **Written or changed:** it is committed, and its check names no error in it: the plans command, run on what was staged, or for an older node the estate validator. Each new work plan that `serves` a delivery plan stands in its lists.
-- **Made live:** its `state` says so, and it or a plan above it is agreed, or it is upkeep of a thing in use.
+- **Written or changed:** it is committed, and its check names no error in it: the plans command, or for an older node the estate validator. Each new work plan that `serves` a delivery plan stands in its lists.
+- **Made live:** its `state` says so, and the Goal lets its work start.
 - **Ended:** its file says how, and names each criterion that is not met. For a delivery plan under `tiers/`, the step back is written down.
 - **No file:** whoever asked has the place where it is settled, the Coordinator knows that the plan is full, or the owner has the question of its place.
 
