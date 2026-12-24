@@ -48,8 +48,10 @@ const USAGE = `visual-probe --route <path> [--route <path> ...]
   [--tabs <n>]          press Tab n times, then capture the focus state
                         and echo document.activeElement (default: 0)
   [--ready <selector>]  render-complete mark to await (default: h1)
-The target must already be serving. For this workspace:
-  pnpm build && pnpm exec next start -p ${SHOWCASE_PORT}`;
+The target must already be serving. For this workspace, from the repository root:
+  pnpm exec turbo run build --filter=@oaknational/oak-design-showcase
+  cd demos/oak-design-showcase
+  pnpm exec next start -p ${SHOWCASE_PORT}`;
 
 type FlagSetter = (value: string, options: ProbeOptions) => Result<void, string>;
 

@@ -30,9 +30,10 @@ risk.
    successor from the consolidated knowledge for owner review —
    agent-drafted, owner-approved, never auto-published. (b) *Onboarding
    signal* (internal only): when onboarding entry paths have changed
-   materially since the last persona-simulation evidence in the onboarding
-   status register, record a rerun recommendation on that register so the
-   simulation scores stay a live direction-of-travel signal. Neither check
+   materially since the last persona-simulation evidence (the conserved register
+   `.agent/plans-backlog-2026-07/developer-experience/active/onboarding-simulations-public-alpha-readiness.md`
+   holds the earlier evidence and is only read), record a rerun recommendation in
+   the field notes so the simulation scores stay a live direction-of-travel signal. Neither check
    publishes anything by itself; both convert staleness from silent decay
    into a named consolidation output.
 2. Make sure all plans are fully up to date (status lines, completion markers, cross-references). After archive/delete moves, explicitly sweep for the two most common stale-link classes: plan paths that should now point into an `archive/` directory, and deleted platform-plan paths that should now point at the canonical repo artefact they delivered. Sweep both reference **modes**, not just links: plans reference a surface in *navigation* mode (a pointer to read) and in *prescription* mode (an edit instruction targeting the file) — a link-only sweep after a deletion silently leaves prescriptive references instructing "do impossible thing" against the deleted surface (worked instance 2026-04-21).
