@@ -229,6 +229,9 @@ beside the order to end harm, so the question in W22 is whether the agent now wa
 - Both right: the words go in. W22 wrong: the sentence comes out of the core, since `references/upkeep.md` holds it. G67
   wrong: the Coordinator is told, and nothing is changed.
 
+**What those two gave.** Both are right, so the words go in. They cost 0.73 US dollars. The judge failed claims in both,
+among them that W22's page is put right now. [The reading](results/2026-12-24T23-22-47Z/reading.md) says why it differs.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
