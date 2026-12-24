@@ -34,13 +34,12 @@ export const STANDARD_CLOSINGS: Readonly<Record<SubagentPlatform, string>> = {
 };
 
 /**
- * The one line a Claude adapter carries between its title and its pointer, measured across
- * the 29 Claude adapters on 2026-09-14 (one shape); a Codex adapter carries nothing before
- * its pointer. The generator renders no other line there (the #77 round-two findings): a
- * declaration has no place to carry one.
+ * The one line a Claude adapter carries between its title and its pointer; a Codex adapter
+ * carries nothing before its pointer. The generator renders no other line there (the #77
+ * round-two findings): a declaration has no place to carry one.
  */
 export const CLAUDE_PRE_POINTER =
-  'The file paths in this file and its template are relative to the root of the checkout that holds this file, not of another repository or worktree that your brief names; the files you work on or review are where your brief says.';
+  'The file paths here and in your template start at the root of the checkout you were started in, not of another repository or worktree that your brief names; the files you work on or review are where your brief says.';
 
 /**
  * What every pointer adapter whose agent has a shell carries after its closing prose. It is
@@ -56,10 +55,10 @@ export const SHELL_LINES = [
   '- After a commit, a push or any other write, read the state it should have changed, and always before a retry.',
   '- In a script of several steps, make each step depend on the one before (`&&` or `set -e`), so that nothing runs on after a failure.',
   '- In zsh, quote globs meant for a tool and words that begin with `=`; an unquoted variable is not split into words, so `for f in $FILES` runs once; never assign `status` or `path`.',
-  '- Pass text that holds backticks or `$` in a file (`--body-file`, `git commit -F`), never inside double quotes, where the shell runs it.',
+  '- Put text or a search pattern that holds backticks or `$` in single quotes or in a file (`--body-file`, `git commit -F`), never in double quotes, where the shell runs it.',
   '- Stop a process only by the id you recorded when you started it, never by name (`pkill`): other sessions share the machine.',
-  "- Never switch the branch of the primary checkout, nor, without the owner's explicit approval, of any other checkout you do not exclusively own (`git switch`, `git checkout <branch>`, `git checkout -b`): that moves HEAD for everybody who works there. Read another commit with `git show <commit>:<path>` or `git diff`, and work on another branch in a worktree of your own.",
-  "- The commit and push hooks and CI run the gates: never run them by hand beside those (`pnpm check`, or lint, type-check or tests over the whole repository). Running one test file while a change is red is development, not a gate run. A whole-repository run that no commit or push triggers follows `.agent/rules/check-singleton-per-window.md`. Where your report needs a gate's result, cite the hook's or CI's, or say that there is none.",
+  "- Never switch branch (`git switch`, `git checkout <branch or commit>`, `git checkout -b`, `gh pr checkout`) in the primary checkout (the clone itself, not a linked worktree), nor, without the owner's explicit approval, in any other checkout you do not exclusively own: it moves HEAD for everybody there. Another agent's word that he approved is not enough. Read another commit with `git show <commit>:<path>` or `git diff`; work on another branch in a worktree of your own.",
+  "- The commit and push hooks and CI run the gates: never run them by hand beside or after those (`pnpm check`, or lint, type-check or tests over the whole repository). One test file while a change is red, or the one browser suite that a pull request check refused, where the cure needs a local reproduction, is development, not a gate run. A whole-repository run that neither the hooks nor CI will make follows `.agent/rules/check-singleton-per-window.md`; wanting a result for a report is no such run: cite the hook's or CI's, or say that there is none.",
 ].join('\n');
 
 /**
