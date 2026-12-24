@@ -9,8 +9,9 @@ Part of [the `set-up-worktree-lane` skill](../SKILL.md). Read this when a commit
   some worktrees right, the rest broken, with no surface reporting the split. It
   surfaced only as a Vercel deployment warning — "Invalid git email address / No
   matching user / Vercel Account: Unavailable" — days after the drift. The cure is
-  structural and now doctrine: one copy in the shared config, so a correction cannot
-  be half-applied. Ticket MCP-490 tracks making the check mechanical.
+  structural and now doctrine: an agent's session holds both names in the variables its
+  settings give it, no `user.*` holds the bot's, and no worktree keeps a copy of its own,
+  so a correction cannot be half-applied. Step 2 reads both names before the first commit.
 - **The contaminated base** (PR #673). Fresh-mode branch creation from the
   principal's HEAD; the lane PR carried coordination commits; cost a close-recreate.
 - **The gate that blames the wrong thing** (2026-08-04). A hook's *nested* pnpm call
