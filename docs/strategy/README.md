@@ -88,14 +88,14 @@ upward for coherence.
 **Granularity: per-stream choices** (owner-set). Each stream names a small set of durable
 strategic choices (`APP-1`, `TOOLS-1`, `FRAME-1`, `KIT-1`, …; the ecosystem may decompose to SDK /
 search / graph / EEF). A strategic node resolves to exactly one choice, which rolls up to its
-stream and Oak goal; a delivery plan resolves to exactly one strategic node. Threads collect
-plans and serve goals selectively, so the map is a graph, not a strict tree.
+stream and Oak goal; a `*.plan.md` delivery plan resolves to exactly one strategic node. Threads
+collect plans and serve goals selectively, so the map is a graph, not a strict tree.
 
 **Streams and threads are different axes.** A _stream_ is an end-to-end flow of value governed
 by a durable strategic front (the organising principle of this strategy); a _thread_ is a
 continuity unit — a named line of work
-that persists across sessions. They relate through plans, many-to-many: a plan follows one
-typed `serves` edge upward (delivery → strategic node → choice → stream → Oak goal), while a
+that persists across sessions. They relate through plans, many-to-many: a `*.plan.md` node
+follows one typed `serves` edge upward (delivery → strategic node → choice → stream → Oak goal), while a
 thread collects whatever plans advance its line of work and so may touch several streams;
 equally, one stream is advanced by several threads. Neither contains the other.
 
