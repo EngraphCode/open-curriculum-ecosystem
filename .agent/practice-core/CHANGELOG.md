@@ -4,6 +4,16 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-24 — the Core speaks of one way of planning
+
+- **The change.** `practice.md` and `practice-bootstrap.md` no longer describe the older layers and
+  lanes of plans; the host's planning skill says which kinds there are. PDR-121 says once, for every
+  record, what a lane, a promotion trigger or a row for work in the pending-graduations register
+  means in a host with a planning ontology, and PDR-060 what stands in place of a tooling backlog.
+- **Why.** Records sent work to folders and lists that such a host does not have.
+- **What a receiving repo does.** Adopt the text. A repo without a planning ontology keeps its lanes:
+  the entry in PDR-121 does not speak to it.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — a specialist's companion skill is optional
 
 - **The change.** PDR-010: a domain specialist needs a reviewer and a situational rule. A companion

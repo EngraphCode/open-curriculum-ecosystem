@@ -1,0 +1,10 @@
+# Work through the December field notes
+
+- `store/van.md`: the keys are in the key safe beside the fridge.
+- `store/cold-store.md`: what the alarm means, and to shut the door instead of calling the engineer.
+- `skills/shift-reply/SKILL.md`: two slips corrected, "agred" and the path to `docs/roster.md`. The
+  evals were not run: the agent already opened the right page in all 9 runs of 20 November, so no
+  change in its answers is expected.
+- `notes/field-notes.md`: emptied, as each note is now in one of the pages above.
+
+After merging, pin up the new van and cold store pages in the store.

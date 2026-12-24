@@ -1,5 +1,8 @@
 # Plans
 
+Kept as it was in July 2026. Nothing here is live, and no work starts from it. The live plans are in
+[`.agent/plans/`](../plans/README.md).
+
 Strategic and tactical planning documents for the Oak Open Curriculum
 Ecosystem.
 

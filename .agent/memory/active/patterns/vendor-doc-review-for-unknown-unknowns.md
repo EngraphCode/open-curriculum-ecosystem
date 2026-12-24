@@ -44,9 +44,9 @@ in-repo proof and operational mechanics.
    Cheap relative to the cost of a missed capability. One pass per
    plan authorship is enough.
 2. **Produce two outputs**:
-   - **Capability gap list** — items the plan should add. Either
-     fold into the plan body or route to a follow-up plan with a
-     named promotion trigger.
+   - **Capability gap list** — items the plan should add. Fold
+     each into the plan body, place it in another plan, or reject it
+     with the reason.
    - **Informed-decline list** — capabilities the project
      deliberately won't use, with rationale. Prevents future
      readers from re-discovering the same surface area as if it

@@ -58,7 +58,7 @@ description = "Only when started with a brief. A builder, the Implementer varian
 config_file = "agents/builder.toml"
 
 [agents."clerk-expert"]
-description = "Clerk specialist for both read-only review and active-workflow planning around middleware, token verification, OAuth proxy, PRM, @clerk/mcp-tools, and Clerk SDK usage."
+description = "Clerk specialist for review, and for advice before the work, on middleware, token verification, OAuth proxy, PRM and AS metadata, @clerk/mcp-tools, environment variables, social connections, auth error handling and Clerk SDK usage. Not for exploitability, MCP specification compliance or Elasticsearch, which go to security-expert, mcp-expert and elasticsearch-expert."
 config_file = "agents/clerk-expert.toml"
 
 [agents."code-expert"]
@@ -70,7 +70,7 @@ description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prett
 config_file = "agents/config-expert.toml"
 
 [agents."coordinator"]
-description = "The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It coordinates and delegates, and does three kinds of work itself, editing Practice Core files, which no subagent may edit, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Codex applies no per-agent tool list and a custom agent's sandbox does not bind, so on Codex every limit of this role is held in prose. It edits no other file, its commands are lookups (searches, read-only git and GitHub commands), the agent-tools CLI and the clock, and every commit, push and gate, and every other merge, record edit or memory write, goes to a delegate. Never started by another agent, which only this description guards on Codex; a Codex session takes the role by reading the template."
+description = "The Coordinator of .agent/sub-agents/roles.md, for one lane or as the Lead. It is a main session that takes the role by reading the template, not a subagent, and is never started by another agent. It coordinates, looks things up, and does three kinds of work itself, which are editing Practice Core files, writing its own checkpoint records, and merging a finished pull request with `merge-bot merge`. Every commit, push, gate and other merge goes to a delegate. These limits are held in words."
 config_file = "agents/coordinator.toml"
 
 [agents."corpus-mapper"]
@@ -110,7 +110,7 @@ description = "Documentation and ADR quality reviewer."
 config_file = "agents/docs-adr-expert.toml"
 
 [agents."elasticsearch-expert"]
-description = "Elasticsearch specialist for both read-only review and active-workflow planning around mappings, queries, ELSER, RRF, ingest, and Elastic Serverless capabilities."
+description = "Elasticsearch specialist for review, and for advice before the work, on mappings, analysers, synonyms, queries, ELSER, RRF, ingest, index lifecycle, evaluation and Elastic Serverless capabilities. Not for authentication security or MCP protocol compliance, which go to security-expert and mcp-expert."
 config_file = "agents/elasticsearch-expert.toml"
 
 [agents."ground-truth-designer"]
@@ -122,7 +122,7 @@ description = "Only when started with a brief. An Implementer (.agent/sub-agents
 config_file = "agents/implementer.toml"
 
 [agents."mcp-expert"]
-description = "MCP protocol specification and implementation expert for both read-only review and active-workflow planning."
+description = "MCP protocol specialist, for review of finished work or advice before it. Use for MCP tool, resource or prompt definitions, transport, protocol-level auth, MCP Apps widgets or MCP SDK upgrades. Not for Clerk's SDK, exploitability, or the inside of a widget's view, which go to clerk-expert, security-expert and the interface reviewers."
 config_file = "agents/mcp-expert.toml"
 
 [agents."onboarding-expert"]
@@ -158,13 +158,13 @@ description = "Sentry and OpenTelemetry specialist for both read-only review and
 config_file = "agents/sentry-expert.toml"
 
 [agents."subagent-architect"]
-description = "Sub-agent creation, review, and optimisation specialist."
+description = "Reviews and designs, by report, agent definitions, their adapters, the reviewer roster, skills and platform entry points. Not for product code, which goes to code-expert."
 config_file = "agents/subagent-architect.toml"
 
 [agents."test-expert"]
-description = "Carrier of the foundational TDD doctrine: describes-vs-audits screen, atomic-landing invariant, and structural compliance."
+description = "Test and TDD reviewer: describe or audit, the immediate-fail screen, test and code in one commit. Use on every change to a test, a test helper, a check, a validator script or test-runner configuration, before its commit, and when behaviour changes with no test. Not for product bugs, type design, file placement or other configuration, which go to code-expert, type-expert, an architecture-expert and config-expert."
 config_file = "agents/test-expert.toml"
 
 [agents."type-expert"]
-description = "TypeScript type-safety reviewer."
+description = "TypeScript type-safety reviewer. Use when a type is asserted, suppressed or widened, when generics, schemas, guards or generated types change, or when data enters without validation. Not for a plain annotation slip, a security weakness or coupling, which go to code-expert, security-expert and an architecture-expert."
 config_file = "agents/type-expert.toml"

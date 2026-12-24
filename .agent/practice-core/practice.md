@@ -388,23 +388,12 @@ graph LR
   any active claim — deliberate anti-log-jam tradeoff. The commit queue /
   `git:index/head` window is the serialisation mechanism, not the claim.
   (See PDR-026 amendment 2026-04-29.)
-- **Plans** (`.agent/plans/`) — executable work plans forming a nested hierarchy from
-  strategic overview down to hands-on implementation tasks:
-  1. **Strategic index** — cross-collection overview
-  2. **Collection roadmaps** — milestone sequence
-  3. **Active execution plans** — YAML frontmatter, phased execution, and deterministic
-     validation. Mature repos keep one primary active plan; completed plans usually stage before
-     archive
-  4. **Paused or parked workstreams** — incomplete but non-primary work expected to resume.
-     Parked-in-place context must be labelled explicitly rather than implied
-  5. **Platform-specific plans** — session-scoped implementation tasks and review checkpoints
-     that are too ephemeral for the active plan itself
-  6. **Value traceability** — every non-trivial plan states the outcome sought, the impact it
-     should create, and the mechanism by which that impact creates value; otherwise the work is
-     still under-framed
-  7. **Documentation propagation** — before phase closure, propagate
-     settled outcomes from plans into decision records, governance docs,
-     READMEs, and affected Practice surfaces. Apply the consolidation workflow
+- **Plans** (`.agent/plans/`) — what is intended, and how it will be done. The host's
+  planning skill says which kinds of plan there are, and when work under one may start.
+  Every non-trivial plan states the outcome sought, the impact it should create, and the
+  mechanism by which that impact creates value; otherwise the work is still under-framed.
+  Before a plan closes, its settled outcomes go into decision records, governance docs,
+  READMEs and affected Practice surfaces, by the consolidation workflow
 - **Quality gates** — a multi-layered verification taxonomy covering
   formatting, type-checking, linting, static analysis, testing, mutation
   testing, build, and accessibility. No single layer is sufficient; the
@@ -421,7 +410,7 @@ graph LR
 | -------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.agent/directives/`                                                       | Principles, rules, and operational directives                                                                                                                   |
 | `.agent/practice-core/`                                                    | Practice Core package: plasmid trinity, entry points, changelog, provenance, and required directories (`decision-records/` for portable Practice governance / PDRs / universal patterns, `incoming/` for the Practice Box) |
-| `.agent/plans/`                                                            | Work planning — active, paused, archived, research, and optional supporting templates                                                                           |
+| `.agent/plans/`                                                            | Plans, of the kinds that the host's planning skill gives, and their templates                                                                                   |
 | `.agent/memory/`                                                           | Institutional memory in three modes (see the host repo's `memory/` README via the practice-index): `active/` — knowledge loop (field notes, distilled, patterns); continuous during sessions; read at session start. `operational/` — continuity (repo-continuity, threads, tracks); refreshed per session; read at session resume. `executive/` — organisational contract (artefact inventory, reviewer catalogue, platform-surface matrix); refreshed only when artefact architecture evolves; ad-hoc lookup when taking a governed action. |
 | `.agent/state/`                                                            | Live host-local state for operational coordination; collaboration state records shared log entries, active claims, advisory commit queue, closed claim history, decision threads, sidebars, joint decisions, and escalations. |
 | `.agent/experience/`                                                       | Experiential records across sessions                                                                                                                            |

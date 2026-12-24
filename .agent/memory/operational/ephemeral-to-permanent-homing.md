@@ -16,9 +16,8 @@ discipline stays single-sourced.
 
 Three classes of surface accumulate content that does not belong there:
 
-1. **Plans** — execution instructions. A completed plan MUST be safe to
-   delete at any point. If documentation exists ONLY in a plan, it is at
-   risk. Extract before marking complete.
+1. **Plans** — execution instructions. Nothing that must be known stands
+   only in a plan: extract it before marking the plan complete.
 2. **Memory surfaces** (`field-notes.md`, `distilled.md`, platform-specific
    memory) — staging surfaces for capture and refinement. Settled content
    belongs in permanent docs (ADRs, governance, READMEs, TSDoc) or in
@@ -55,10 +54,10 @@ of these:
 | Cross-session refined rules not yet at permanent stature       | `.agent/memory/active/distilled.md` (staging only; graduates further later)     |
 | **Learned doctrine** awaiting its permanent home (settled; home not yet written) | `.agent/memory/operational/pending-graduations.md` (flow-control register — graduate into the rule/PDR/ADR/skill/role template/check/code/doc, then remove the entry; never a home for future work, proposals, or questions) |
 | **Strategic, genuinely-open** architectural / design question (lenses do not resolve it; not blocking) | `.agent/memory/operational/open-questions.md` (flow-control register — answered/withdrawn entries are removed, the answer lives in its home) |
-| **Future work** / a build to do later (including trigger-gated "do X when Y") | a `.agent/plans/` entry (`future/` with a promotion trigger) — NOT pending-graduations |
+| **Future work** / a build to do later (including trigger-gated "do X when Y") | a plan, by the skill `plan`, or it is not done, with the reason — NOT pending-graduations, and no list of later |
 | **Operational "what next" / where-are-we** | `.agent/memory/operational/repo-continuity.md` (Next Safe Steps) or the owning thread record — NOT open-questions |
 | **A decision met in the work** | made as `.agent/directives/principles.md` §Decision Lenses says and recorded as made in the owning plan or thread record; what that section reserves for the owner is asked at the moment it gates the work, and the answer is recorded in the same place |
-| **Proposal / feasibility finding** (a design awaiting owner GO) | `.agent/reports/` or `.agent/research/`, promoted to a `plans/` entry on owner GO |
+| **Proposal / feasibility finding** (a design awaiting owner GO) | `.agent/reports/` or `.agent/research/`, which becomes a plan once the owner has agreed to it |
 | **Tooling / ergonomics gap** | the frictions register (`.agent/memory/operational/frictions-register.md`)     |
 | Repo-wide canonical rules / principles                         | `.agent/directives/principles.md` or rule files at `.agent/rules/`              |
 | Always-applied agent operational rules                         | `.agent/rules/*.md` with platform adapters at `.claude/rules/`, `.agents/rules/` |

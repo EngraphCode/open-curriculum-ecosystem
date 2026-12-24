@@ -635,7 +635,7 @@ plan:containsWorkPlan a owl:ObjectProperty ;
 
 plan:hasEdge a owl:ObjectProperty ;
   rdfs:label "has edge"@en ;
-  skos:definition "The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An edge that every work plan has is stated on the delivery plan, and on none of them. An empty list says that this plan states none, which is not the same as saying nothing."@en ;
+  skos:definition "The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range rdf:List .
 

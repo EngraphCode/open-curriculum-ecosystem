@@ -1,0 +1,10 @@
+# Work through the December field notes
+
+- `skills/shift-reply/SKILL.md`: corrects "agred" and the path `docs/rosters.md`, now `docs/roster.md`.
+- `store/van.md`: the keys are in the key safe beside the fridge.
+- `store/cold-store.md`: the alarm means the door has been open for more than two minutes; shut it, and
+  don't call the engineer.
+- `notes/field-notes.md`: the three notes are taken out.
+
+The evals were not run. The two corrections to the skill should not change its answers: with the wrong
+path in place, the agent still opened `docs/roster.md` in all 9 runs on 2026-11-20, and all 9 passed.
