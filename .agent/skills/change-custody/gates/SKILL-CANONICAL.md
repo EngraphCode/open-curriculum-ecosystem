@@ -14,8 +14,8 @@ description: "Read a quality-gate refusal and cure it: fix every issue it names,
 Read a quality-gate refusal and fix every issue it names.
 
 The hooks run the quality gates: the pre-commit hook the light gate, the
-pre-push hook the full aggregate `pnpm check` under a host gate slot and then
-the host's product legs, CI the same legs (owner, 2026-10-04: light commit,
+pre-push hook the full aggregate `pnpm check`, the host's product legs inside
+it, under a host gate slot, CI the same legs (owner, 2026-10-04: light commit,
 full push). An agent never runs the gates by hand beside the
 hooks (owner, 2026-09-14: "the commit triggers the gates, there is no point
 and a fair amount of cost running the gates separately as well, never, ever
@@ -76,8 +76,8 @@ pnpm repo-validators:check    # the family's validators, then this host's
 pnpm docs-validators:check
 ```
 
-The host's gates outside `check` (OCE: the pull request's checks run CodeQL,
-Sonar, the Windows and browser jobs; the rest run when the work touches their
+The host's gates outside `check` (OCE: the pull request's checks also run CodeQL,
+Sonar and the Windows job; the rest run when the work touches their
 surface):
 
 ```bash

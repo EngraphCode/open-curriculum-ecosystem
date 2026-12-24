@@ -6,8 +6,8 @@ Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this before the f
 
 The hooks are the gates. The pre-commit hook runs the light gate (the staged
 formatting and markdown checks, then the lint of the workspaces the commit
-changes); the pre-push hook runs the full aggregate, `pnpm check`, under a
-host gate slot, then the host's product legs; CI composes the same legs
+changes); the pre-push hook runs the full aggregate, `pnpm check`, the host's
+product legs inside it, under a host gate slot; CI composes the same legs
 (owner, 2026-10-04: light commit, full push). So never run
 these gates before, beside or after a commit or push (owner, 2026-09-14,
 verbatim: "the commit triggers the gates, there is no point and a fair amount
@@ -37,7 +37,7 @@ pnpm format:root              # cure: when the format gate refuses
 pnpm markdownlint:root        # cure: when the markdown gate refuses
 pnpm sdk-codegen              # inside check; regenerates the SDK (a cure when the schema-drift check refuses)
 pnpm check:profile --dry-run  # outside the hooks: the gate profile a push would run, without running it
-# The pull request's checks run CodeQL, Sonar, the Windows and browser jobs.
+# The pull request's checks also run CodeQL, Sonar and the Windows job; the browser suites are inside check.
 
 # Practice health — three-zone model, ADR-144
 pnpm practice:fitness:informational  # four-zone report (always exit 0)

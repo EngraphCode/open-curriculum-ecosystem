@@ -19,7 +19,7 @@ the same overstated-foundation claim.
 **When this step fires**: any time at least one team-start broadcast
 reports a non-clean inherited working-tree status. If every team-start
 reports a clean tree, this step is trivial (no gate-runner election;
-proceed directly to move 5 of the First Moves in `team-bootstrap.md`).
+proceed directly to move 6 of the First Moves in `team-bootstrap.md`).
 A solo seat that inherits a non-clean tree is its own gate-runner: it
 holds no election and posts no report, runs the gates as §Running the
 gates says, and takes a non-green result to the user before any source
