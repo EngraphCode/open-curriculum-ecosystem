@@ -152,7 +152,7 @@ export interface EvidenceCopy {
   readonly tracePath: string;
   readonly traceTarget: string;
   readonly answerTarget: string;
-  /** The directory that keeps the files the run was to write. */
+  /** The directory that keeps the files the run was to write, each under the name its judges begin with. */
   readonly filesTarget: string;
 }
 

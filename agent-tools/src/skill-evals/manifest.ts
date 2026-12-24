@@ -94,7 +94,7 @@ export interface SuiteRecord {
   readonly failures: readonly RunFailure[];
   /** Every run that passed though the runner recorded an error for it. */
   readonly notes: readonly RunNote[];
-  /** Every file a case was to write, for every run of it. */
+  /** Every file a case was to write, for every run of it that left a trace. */
   readonly written: readonly WrittenFile[];
 }
 

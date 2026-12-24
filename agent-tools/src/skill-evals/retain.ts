@@ -10,6 +10,7 @@ import {
   type PathReplacement,
   type RunnerResult,
 } from './evidence.js';
+import { writtenFileName } from './graders.js';
 import type { WrittenFile } from './manifest.js';
 import type { DeclaredWrites } from './project.js';
 import type { SkillEvalsSeams } from './seams.js';
@@ -57,12 +58,30 @@ function retainTrace(input: Retention, copy: EvidenceCopy): Result<void, Error> 
   return kept.ok ? keep(input, copy.answerTarget, `${finalAnswerOf(trace.value)}\n`) : kept;
 }
 
+/** One file a case was to write: the path it declares, and the name its copy is kept under. */
+interface DeclaredFile {
+  readonly path: string;
+  readonly target: string;
+}
+
+/**
+ * The declared files with the names they are kept under. A copy never takes
+ * its declared path, which an ignore rule or a check that goes by the file's
+ * name could match: it is named as its judges are, and is plain text.
+ */
+function declaredFiles(copy: EvidenceCopy, paths: readonly string[]): readonly DeclaredFile[] {
+  return paths.map((path, index) => ({
+    path,
+    target: posix.join(copy.filesTarget, `${writtenFileName(index + 1)}.txt`),
+  }));
+}
+
 /** Keep one declared file when the agent left it, and say where; a file it did not leave is recorded as not kept. */
 function retainFile(
   input: Retention,
   copy: EvidenceCopy,
   workspace: string,
-  path: string,
+  { path, target }: DeclaredFile,
   present: boolean,
 ): Result<WrittenFile, Error> {
   const place = { caseName: copy.caseName, arm: copy.arm, run: copy.run, path };
@@ -73,7 +92,6 @@ function retainFile(
   if (text.value === undefined) {
     return ok({ ...place, kept: null });
   }
-  const target = posix.join(copy.filesTarget, path);
   const kept = keep(input, target, text.value);
   return kept.ok ? ok({ ...place, kept: target }) : kept;
 }
@@ -103,7 +121,9 @@ function retainWrites(
   const listed = input.seams.listFiles(workspace);
   return listed.ok
     ? collect(
-        paths.map((path) => retainFile(input, copy, workspace, path, listed.value.includes(path))),
+        declaredFiles(copy, paths).map((file) =>
+          retainFile(input, copy, workspace, file, listed.value.includes(file.path)),
+        ),
       )
     : listed;
 }

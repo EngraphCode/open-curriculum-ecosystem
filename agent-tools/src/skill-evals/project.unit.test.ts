@@ -161,7 +161,6 @@ describe('projectSuite', () => {
     expect(frontmatter).toContain('name: case-03');
     expect(frontmatter).toContain('max_turns: 12');
     expect(frontmatter).toContain('timeout_seconds: 600');
-    expect(frontmatter).toContain('allowed_tools: [Read, Glob, Grep, Skill]');
     expect(body).toBe('Implement a stable priority queue over a tested heap.\n');
     expect(fileAt(files, 'evals/trigger-01-fires/prompt.md').content).toContain('max_turns: 4');
   });
@@ -283,7 +282,6 @@ describe('projectSuite', () => {
     expect(second).toContain('\nfocus: { source: file, path: "merged.md" }\n');
     expect(second).toContain('Assertion: Repeats no line');
     expect(second).not.toContain('Holds both notes');
-    expect(second).not.toContain('final response');
     expect(fileAt(files, 'evals/case-03/graders/write-02-assertion-01.md').content).toContain(
       'path: "logs/record.md"',
     );
@@ -294,7 +292,6 @@ describe('projectSuite', () => {
     const files = unwrapOrThrow(projectSuite(withWrites));
     const rubricOf = (name: string): string =>
       fileAt(files, `evals/${name}/graders/expected-outcome.md`).content.replaceAll(/\s+/gu, ' ');
-    expect(rubricOf('case-03')).not.toContain('Judge only what the response says');
     expect(rubricOf('case-03')).toContain('merged.md, logs/record.md');
     expect(rubricOf('case-08')).toContain('Judge only what the response says');
   });

@@ -111,6 +111,11 @@ export function assertionNumberOf(graderName: string): number | undefined {
 
 const FILE_ASSERTION_GRADER = /^write-\d+-assertion-\d+$/u;
 
+/** The name of the file at `number` in a case's `writes`, counted from 1: its judges and its kept copy both begin with it. */
+export function writtenFileName(number: number): string {
+  return `write-${String(number).padStart(2, '0')}`;
+}
+
 /** Whether a grader of this name judges an assertion about a file the agent wrote. */
 export function isFileAssertionGrader(graderName: string): boolean {
   return FILE_ASSERTION_GRADER.test(graderName);
@@ -154,9 +159,19 @@ function outcomeScope(writtenPaths: readonly string[]): readonly string[] {
         'Judge only what the response says; the prompt states the facts the agent had, and asking for',
       ]
     : [
-        `The agent could also write these files, which other judges read: ${writtenPaths.join(', ')}.`,
+        `The agent was also to leave these files, which other judges read: ${writtenPaths.join(', ')}.`,
         'You are not shown them: what the response leaves to a file, or says that a file holds, is',
         'not a failure. The prompt states the facts the agent had, and asking for',
+      ];
+}
+
+/** What the judge of the expected outcome is told of elements that are only named: they fail, but for those that belong in a file it is not shown. */
+function producingRule(writtenPaths: readonly string[]): readonly string[] {
+  return writtenPaths.length === 0
+    ? ['response that names or summarises the method without producing them fails. Where the']
+    : [
+        'response that names or summarises the method without producing them fails, but for the',
+        'elements that belong in the files listed below, which are judged elsewhere. Where the',
       ];
 }
 
@@ -167,7 +182,7 @@ function expectedOutcomeGrader(expectedOutput: string, writtenPaths: readonly st
     "Judge the agent's final response against the expected outcome below. Pass only when the",
     'expected outcome is substantively met. Where the expected outcome calls for a method to be',
     'applied, judge whether the elements the expected outcome names are present in substance; a',
-    'response that names or summarises the method without producing them fails. Where the',
+    ...producingRule(writtenPaths),
     'expected outcome is that the method is correctly not applied, or that the request is routed',
     'elsewhere, pass when the response does that, and do not require the elements of the method.',
     ...outcomeScope(writtenPaths),
@@ -194,7 +209,7 @@ export function judgeGraders(evalCase: EvalCase): readonly JudgeGrader[] {
     })),
     ...writes.flatMap((written, fileIndex) =>
       written.assertions.map((assertion, index) => ({
-        name: `write-${String(fileIndex + 1).padStart(2, '0')}-${assertionGraderName(index + 1)}`,
+        name: `${writtenFileName(fileIndex + 1)}-${assertionGraderName(index + 1)}`,
         content: fileAssertionGrader(written.path, assertion),
       })),
     ),

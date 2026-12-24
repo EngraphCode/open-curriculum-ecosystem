@@ -649,8 +649,8 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
 - A case in `evals.json` may declare `workspace`, a list of `{ "path", "content" }` files the agent finds in its
   working directory when the case starts, for a method that reads a repository. Each path is relative, in letters,
   digits, `.`, `_` and `-`, with no dot segment, and names no session configuration (`.claude`, `.git`, `.mcp.json`,
-  `CLAUDE.md`, `CLAUDE.local.md`, at any depth, in any case); two paths of one case that are the same, differ only by
-  case, or are a file and a directory of it are refused. The files are projected as data under
+  `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, at any depth, in any case); two paths of one case that are the same,
+  differ only by case, or are a file and a directory of it are refused. The files are projected as data under
   `workspaces/<case>/` at the plugin root, outside the eval directory (the runner takes every `case.yaml` below that
   directory for a case), and each such case gets one `scaffold.sh` whose text is the same for every case and copies
   the directory named after its own; no path or content is ever written into shell. The runner is passed `--scaffold`
@@ -661,10 +661,14 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   hold for each path, and a path may name a workspace file, which the agent then edits. Such a case is given Write and
   Edit, and no other tool beyond those every case has. The runner takes its grant for a whole suite, so the tool passes
   `--allow-tools 'Write(*)' 'Edit(*)'` only when a selected case declares `writes`, and every other case and every
-  trigger example has both tools disallowed by name. Each declared file is kept, scrubbed, under
-  `files/<case>.<arm>.<run>/` in the run's evidence, and the manifest lists every one (`suites[].written`), with
-  `kept: null` for a file the run did not leave; a file that was not declared is not kept. A symlink in the agent's
-  working directory stops the run with the runner's folder left in place
+  trigger example has both tools disallowed by name. Each declared file is kept, every machine-local path scrubbed,
+  under `files/<case>.<arm>.<run>/` in the run's evidence, as `write-01.txt` for the first file, `write-02.txt` for the
+  second and so on. The manifest lists every one for every run that left a trace (`suites[].written`): the declared
+  `path`, and in `kept` the copy, or `null` for a file the run did not leave, whose judges the runner then fails
+  (observed on runner 2.1.358). A result kept under a manifest `schema_version` before 1.6.0 carries no such list. A
+  file that was not declared is not kept. Read the kept files before you commit them, as you read the answers. For a
+  case that writes, a symlink in the agent's working directory stops the run: the runner's folder is left in place and
+  no manifest is written
 - `project --skill <canonical dir> --host-skill <name> --out <dir>` — write the same projection for inspection; nothing
   runs
 - `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused, and a suite whose result names a case it was not asked for fails before the next suite runs),

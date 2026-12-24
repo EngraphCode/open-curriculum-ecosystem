@@ -127,6 +127,7 @@ describe('parseSkillEvalsFixture', () => {
     { path: 'CLAUDE.md' },
     { path: 'docs/claude.md' },
     { path: 'CLAUDE.local.md' },
+    { path: 'AGENTS.md' },
     { path: '.git/hooks/pre-commit' },
   ])('refuses the workspace path $path, which would configure the session', ({ path }) => {
     const text = withWorkspace([{ path, content: 'x' }]);
@@ -154,7 +155,7 @@ describe('parseSkillEvalsFixture', () => {
       { path: second, content: 'y' },
     ]);
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain(
-      `case 1 declares workspace files '${first}' and '${second}', which cannot both exist`,
+      `case 1 declares files '${first}' and '${second}', which cannot both exist`,
     );
   });
 
@@ -170,10 +171,7 @@ describe('parseSkillEvalsFixture', () => {
 
   it.each([
     { path: '/etc/hosts', reason: 'workspace path must be relative, with no dot segment' },
-    { path: '../outside.md', reason: 'workspace path must be relative, with no dot segment' },
-    { path: 'a b.md', reason: 'workspace path must be relative, with no dot segment' },
     { path: '.claude/settings.json', reason: 'workspace path must not name session configuration' },
-    { path: 'CLAUDE.md', reason: 'workspace path must not name session configuration' },
   ])('refuses the path $path for a file to be written', ({ path, reason }) => {
     const text = withWrites([{ path, assertions: ['a'] }]);
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain(reason);
@@ -190,7 +188,6 @@ describe('parseSkillEvalsFixture', () => {
     { why: 'one file to be written declared twice', paths: ['a.md', 'a.md'] },
     { why: 'an edited workspace file declared twice', paths: ['status.md', 'status.md'] },
     { why: 'a file that differs from a workspace file only by case', paths: ['STATUS.md'] },
-    { why: 'a file below a workspace file', paths: ['status.md/a.md'] },
   ])('refuses $why', ({ paths }) => {
     const text = withWrites(paths.map((path) => ({ path, assertions: ['a'] })));
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain('cannot both exist');

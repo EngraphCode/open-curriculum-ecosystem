@@ -37,14 +37,21 @@ const WORKSPACE_PATH = /^(?!\.+(?:\/|$))[\w.-]+(?:\/(?!\.+(?:\/|$))[\w.-]+)*$/u;
  * configures the agent's session (settings, hooks, skills, memory, servers)
  * or its repository state; a workspace file is material for the agent to read.
  */
-const RESERVED_SEGMENTS = new Set(['.claude', '.git', '.mcp.json', 'claude.md', 'claude.local.md']);
+const RESERVED_SEGMENTS = new Set([
+  '.claude',
+  '.git',
+  '.mcp.json',
+  'claude.md',
+  'claude.local.md',
+  'agents.md',
+]);
 
 const workspacePathSchema = z
   .string()
   .regex(WORKSPACE_PATH, 'workspace path must be relative, with no dot segment')
   .refine(
     (path) => !path.split('/').some((segment) => RESERVED_SEGMENTS.has(segment.toLowerCase())),
-    'workspace path must not name session configuration (.claude, .git, .mcp.json, CLAUDE.md, CLAUDE.local.md)',
+    'workspace path must not name session configuration (.claude, .git, .mcp.json, CLAUDE.md, CLAUDE.local.md, AGENTS.md)',
   );
 
 const workspaceFileSchema = z.object({ path: workspacePathSchema, content: z.string() }).strict();
@@ -138,7 +145,7 @@ const fixtureSchema = z
       for (const [earlier, later] of workspaceCollisions(declaredPaths(evalCase))) {
         context.addIssue({
           code: 'custom',
-          message: `case ${evalCase.id} declares workspace files '${earlier}' and '${later}', which cannot both exist`,
+          message: `case ${evalCase.id} declares files '${earlier}' and '${later}', which cannot both exist`,
         });
       }
     }
