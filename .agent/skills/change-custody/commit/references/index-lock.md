@@ -9,16 +9,16 @@ AND polling/wait loops alike (owner direction 2026-05-03, aligned here at
 the 2026-06-11 owner walk). A wait loop only *observes* today, but it
 conditions the agent to treat lock-clearing as an action it takes, and any
 future evolution of the loop (timeout-then-remove) is a small step from the
-catastrophic shape. A foreign lock means another agent is mid-commit:
+catastrophic shape. On a foreign lock:
 
 1. Stop the commit attempt cleanly (a failed `git add`/`git commit` on a
    foreign lock fails safe — nothing is corrupted).
 2. Diagnose without touching the lock: inspect the process table, the
    commit-queue `list` view, active claims, and `git log` for the live committer.
-3. Where a live `git commit` holds it, wait for that process to end, never on
-   the lock file, then run the ceremony again, alone. Where no process holds
-   it, leave the lock and take it to the owner, through the Director where
-   there is one, with the diagnostics.
+3. Where a live git process holds it, wait for that process to end, never on
+   the lock file, then run the ceremony again, alone. Where none holds it, or
+   the one that does hangs, leave the lock and take it to the owner, through
+   the Director where there is one, with the diagnostics.
 
 The common holder on the shared primary is a peer's running `git commit`, whose
 hooks run for minutes: wait on the process table (that `git commit` exiting),
@@ -55,5 +55,6 @@ without the owner).
 
 This protocol is awareness, ordering, and auditability, not a mechanical lock.
 If git reports an index lock, treat it as a commit-window collision: inspect
-the queue, active claims, and the log. Do not delete `.git/index.lock` unless
-the owner authorises it after you have proved no git process is active.
+the process table, the queue, active claims, and the log. Do not delete
+`.git/index.lock` unless the owner authorises it after you have proved no git
+process is active.

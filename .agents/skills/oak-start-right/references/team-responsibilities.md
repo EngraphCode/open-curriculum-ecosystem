@@ -113,7 +113,8 @@ governed by
 
 On the shared primary the warden commits through the commit queue, as every seat
 does ([`register-active-areas-at-session-open`](../../../../.agent/rules/register-active-areas-at-session-open.md),
-Commit-window claims). A commit in a lane's own worktree uses neither queue nor claim.
+Commit-window claims). A commit in a lane's own worktree uses neither the queue nor a
+`git:index/head` claim.
 
 The warden also owns **coordination-substrate hygiene** (owner direction
 2026-05-23): tracked memory-state files not under another agent's open claim

@@ -17,10 +17,11 @@ and the tool exits 1: the structural cure, made after one
 seat pushed two such messages fourteen minutes apart with this paragraph already
 written. **Cure for the message: scan line STARTS for `^\w+:` after
 wrapping, and reword or rewrap.** A commit made before strict mode that
-carries the warning stands as it is. On Claude Code the settings refuse
-`git commit --amend`, and the refusal is not worked around. `--amend` as a
-content-evolution mechanism is owner-forbidden, absolute (2026-08-17): a
-seat amended one unpushed commit four times folding new substance in, and
+carries the warning stands as it is: strict mode is the cure
+`no-warning-toleration` asks for, and no commit is rewritten for its message.
+The Claude Code settings and the Codex rules refuse `git commit --amend`, and
+the refusal is not worked around. `--amend` as a content-evolution mechanism
+is owner-forbidden, absolute (2026-08-17): a seat amended one unpushed commit four times folding new substance in, and
 every amend invalidated shas already published to a ticket, the comms
 stream and a rapid channel, manufacturing its own correction churn.
 Commits only append; the PR body maps the trail once at open (owner,
