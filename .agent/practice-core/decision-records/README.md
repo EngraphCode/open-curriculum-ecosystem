@@ -219,7 +219,7 @@ Practice-Core concept ↔ ADR map):
 | [PDR-079](PDR-079-pdr-vs-adr-portability-distinction.md) | PDR-vs-ADR Portability Distinction | Accepted (amended 2026-09-28) |
 | [PDR-080](PDR-080-coordination-event-absorption-is-signal-driven.md) | Coordination-Event Absorption Is Signal-Driven | Accepted |
 | [PDR-081](PDR-081-curator-role-and-substrate-care-lane.md) | Curator Role and Substrate-Care Lane | Proposed |
-| [PDR-082](PDR-082-n2-collaboration-mode.md) | n=2 Collaboration Mode | Adopted (amended 2026-09-24, 2026-12-06, 2026-12-22 and 2026-12-24) |
+| [PDR-082](PDR-082-n2-collaboration-mode.md) | n=2 Collaboration Mode | Adopted (amended 2026-09-24, 2026-12-06 and 2026-12-22) |
 | [PDR-083](PDR-083-director-pure-direction-only-boundary.md) | Director Pure-Direction-Only Boundary | Superseded by [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md) |
 | [PDR-084](PDR-084-owner-action-is-not-a-cure.md) | Owner Action Is Not a Cure | Accepted |
 | [PDR-085](PDR-085-definition-of-delivery.md) | Definition of Delivery | Accepted |
