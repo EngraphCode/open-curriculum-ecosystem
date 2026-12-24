@@ -46,6 +46,15 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   merge, required contexts the tip has not reported. A refusal says the
   same names after its grounds and carries them as outstandingChecks; its
   notReported list is empty wherever the rules were not read.
+  The sign-off class comes first. It is read from the pull request's
+  description before each look, and nothing is posted or merged without it:
+  a description that states none, or more than one that differ, is refused,
+  and so is class C or D with no go-ahead of the owner on record. The record
+  is a line in the description, "Owner's go-ahead: <link>", with the bare link
+  to a comment or review on this pull request and nothing after it, or the
+  approval of the present head by the owner that the code-owners file's * line
+  names. The command checks that the link is there; it does not read what it
+  says, or judge whether the class is right.
   The reviews are read from the pull request, and the command is told
   none: a review in progress is waited for (a running review check, a live
   agent run, a round asked of a bot or a person), a review of any commit of
@@ -101,9 +110,9 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   review can still arrive between the reading and the merge call, as on
   every merge: the call is pinned to the commit, not to the reviews.
   --json puts EXACTLY the outcome object on stdout; progress moves to
-  stderr. A refusal raised before the pull request is read (the reason
-  file) has a refusal's keys, with verdictState null, no evidence and no
-  outstanding checks.
+  stderr. A refusal raised before the pull request's state is read (the
+  reason file, the sign-off class) has a refusal's keys, with verdictState
+  null, no evidence and no outstanding checks.
   Exit map: 0 merged, 1 operational failure, 2 usage, 3 typed refusal —
   an already-MERGED PR exits 3.
   The pr-lifecycle merge-base deletion sweep is NOT discharged by this

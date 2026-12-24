@@ -6,6 +6,7 @@ import { runMergeExecution } from './merge.js';
 import { requestLines, scriptedGithub, writes } from './test-helpers/github-fetch-double.js';
 import { makeInput } from './test-helpers/merge-execution-input.js';
 import { SETTLED_HEAD_OID, settledReading } from './test-helpers/pr-state-reading.js';
+import { SIGN_OFF_URL, signOffAnswer } from './test-helpers/sign-off-answer.js';
 
 /**
  * The merge door over a pull request whose review is a local one, over
@@ -30,6 +31,9 @@ const RULES = [
 /** GitHub for a merge: the repository allows merge commits, and the merge succeeds. */
 function github() {
   return scriptedGithub((request) => {
+    if (request.url === SIGN_OFF_URL) {
+      return { status: 200, body: signOffAnswer() };
+    }
     if (request.url === `${REPO}/pulls/42/merge`) {
       return { status: 200, body: { merged: true, sha: 'mergesha1' } };
     }

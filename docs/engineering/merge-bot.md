@@ -286,12 +286,19 @@ permissions investigation.
 
 ## Who executes the merge
 
-- **The merge tool does not read a change's sign-off class.** It merges on
-  checks, threads and reviewer legs. A class C change
-  ([Production Change Sign-Off](./production-change-sign-off.md): a trust,
-  privacy or request-path boundary) needs the owner's explicit go-ahead on
-  that pull request first, so a seat does not start `merge-bot merge` on one
-  until that go-ahead is on record.
+- **The merge tool reads a change's sign-off class, and does not judge it.**
+  Before anything else, `merge-bot merge` reads the class from the pull
+  request's description ([Production Change
+  Sign-Off](./production-change-sign-off.md)). It refuses a description that
+  states none, or more than one that differ, whoever or whatever opened the
+  pull request. It refuses class C (a trust, privacy or request-path boundary)
+  and class D with no go-ahead of the owner on record. The record is a line in
+  the description, `Owner's go-ahead: <link>`, with the bare link to a comment
+  or review on that pull request and nothing after it, or the approval of the
+  present head by the owner that the code-owners file's `*` line names. The
+  command checks that the link is there, not what it says or whether the class
+  is right, so a seat does not start it on a class C change until the go-ahead
+  is on record.
 - **A PR with a live implementer seat lands via that seat's own bot merge**
   (merge-commit method). A merge monitor's standing "merge at settled
   without re-asking" grant covers only orphaned or lane-retired PRs;
