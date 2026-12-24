@@ -29,7 +29,7 @@ export interface Counted {
 }
 
 /** What an agent used. */
-export interface CountedAgent extends Counted, Pick<AgentRows, 'id' | 'type' | 'run'> {
+export interface CountedAgent extends Counted, Pick<AgentRows, 'id' | 'type' | 'run' | 'home'> {
   /** None where it has no row yet. */
   readonly first: string | undefined;
   readonly last: string | undefined;
@@ -49,6 +49,8 @@ export interface SessionCount {
   readonly agentsWithNoFile: number;
   /** How many calls in its agents' files belong to each other session. */
   readonly elsewhere: ReadonlyMap<string, number>;
+  /** How many calls that are counted stand in the files of each other session. */
+  readonly carried: ReadonlyMap<string, number>;
   readonly origins: readonly Origin[];
   readonly claimedBy: readonly string[];
   readonly unreadable: readonly string[];
@@ -89,20 +91,41 @@ const lastOf = (rows: readonly { readonly at: string }[]): string | undefined =>
     .toSorted(compareText)
     .at(-1);
 
-/** How many calls belong to each session that they name. */
-function bySession(rows: SessionRows['elsewhere']): ReadonlyMap<string, number> {
-  const calls = new Map(rows.map(({ key, session = '' }) => [key, session]));
-  const counts = new Map<string, number>();
-  for (const session of calls.values()) {
-    counts.set(session, (counts.get(session) ?? 0) + 1);
-  }
-  return counts;
-}
+/** The number of calls of each session that has any. */
+const bySession = (
+  sessions: readonly string[],
+  callsOf: (session: string) => number,
+): ReadonlyMap<string, number> =>
+  new Map(
+    [...new Set(sessions)]
+      .map((session): [string, number] => [session, callsOf(session)])
+      .filter(([, calls]) => calls > 0),
+  );
+
+type IsIn = (row: { readonly at: string }) => boolean;
+
+/** The calls in this session's folder that belong to other sessions. */
+const elsewhereOf = (rows: SessionRows['elsewhere'], isIn: IsIn): SessionCount['elsewhere'] =>
+  bySession(
+    rows.map(({ session = '' }) => session),
+    (other) =>
+      newCalls(
+        rows.filter(({ session }) => session === other),
+        new Set(),
+      ).filter(isIn).length,
+  );
+
+/** The counted calls of agents whose files stand in the folders of other sessions. */
+const carriedOf = (agents: readonly CountedAgent[], id: string): SessionCount['carried'] =>
+  bySession(
+    agents.map(({ home }) => home).filter((home) => home !== id),
+    (other) =>
+      agents.filter(({ home }) => home === other).reduce((sum, { turns }) => sum + turns, 0),
+  );
 
 /** Count a session within a window. An agent with nothing in the window is left out. */
 export function countSession(session: SessionRows, window: Window): SessionCount {
-  const isIn = ({ at }: { readonly at: string }): boolean =>
-    at >= (window.from ?? '') && at < (window.until ?? '~');
+  const isIn: IsIn = ({ at }) => at >= (window.from ?? '') && at < (window.until ?? '~');
   const compactions = session.compactions.filter(isIn);
   const compactionsOf = (isWanted: (owner: string | undefined) => boolean): Calls =>
     compactions.filter(({ owner }) => isWanted(owner)).map(({ used }) => used);
@@ -116,19 +139,22 @@ export function countSession(session: SessionRows, window: Window): SessionCount
     };
   };
   const main = count('main', session.main);
-  const agents = inOrderOfStart(session.agents).map(({ id, type, run, rows }): CountedAgent => {
-    const times = rows.filter(isWork).filter(isIn);
-    const brief = rows.find((row) => row.kind === 'user' && !row.isMeta);
-    return {
-      ...count(id, rows),
-      id,
-      type,
-      run,
-      first: times[0]?.at,
-      last: times.at(-1)?.at,
-      briefCharacters: brief?.kind === 'user' ? brief.characters : undefined,
-    };
-  });
+  const agents = inOrderOfStart(session.agents).map(
+    ({ id, type, run, home, rows }): CountedAgent => {
+      const times = rows.filter(isWork).filter(isIn);
+      const brief = rows.find((row) => row.kind === 'user' && !row.isMeta);
+      return {
+        ...count(id, rows),
+        id,
+        type,
+        run,
+        home,
+        first: times[0]?.at,
+        last: times.at(-1)?.at,
+        briefCharacters: brief?.kind === 'user' ? brief.characters : undefined,
+      };
+    },
+  );
   const ids = new Set(['main', ...session.agents.map(({ id }) => id)]);
   const rows = [session.main, ...session.agents.map((agent) => agent.rows)].flat();
   const named = rows.flatMap((row) => (row.kind === 'user' && isIn(row) ? (row.agent ?? []) : []));
@@ -140,7 +166,8 @@ export function countSession(session: SessionRows, window: Window): SessionCount
     nobody: compactionsOf((owner) => owner === undefined || !ids.has(owner)),
     lastRow: lastOf([...rows.filter(isWork), ...compactions].filter(isIn)),
     agentsWithNoFile: new Set(named.filter((id) => !session.filed.has(id))).size,
-    elsewhere: bySession(session.elsewhere.filter(isIn)),
+    elsewhere: elsewhereOf(session.elsewhere, isIn),
+    carried: carriedOf(agents, session.id),
     origins: session.origins,
     claimedBy: session.claimedBy,
     unreadable: session.unreadable,

@@ -67,14 +67,21 @@ const compaction = (id: string, minute: string, runs: object[], used?: object): 
 const lines = (rows: readonly object[]): string =>
   rows.map((row) => `${JSON.stringify(row)}\n`).join('');
 
-async function run(files: Record<string, string>, ...flags: string[]): Promise<CommandResult> {
+async function runFor(
+  session: string,
+  files: Record<string, string>,
+  ...flags: string[]
+): Promise<CommandResult> {
   const seed = Object.entries(files).map(([file, text]): [string, string] => [
     `${PROJECT}/${file}`,
     text,
   ]);
-  const argv = [SESSION, '--project', PROJECT, ...flags];
+  const argv = [session, '--project', PROJECT, ...flags];
   return runSessionCost({ argv, cwd: '/invented', fs: harness(seed).fs });
 }
+
+const run = async (files: Record<string, string>, ...flags: string[]): Promise<CommandResult> =>
+  runFor(SESSION, files, ...flags);
 
 const sumOf = async (files: Record<string, string>, ...flags: string[]): Promise<string> =>
   (await run(files, ...flags)).output.find((line) => line.startsWith('Sum: ')) ?? 'no sum';
@@ -188,7 +195,9 @@ describe('session-cost', () => {
 
       const { output } = await run({ ...files, [`${EARLIER}.jsonl`]: lines(copied) });
       expect(output).toContain('Main session: 1 turn, context cut 0 times, $20.00');
-      expect(output).toContain(`- It comes from session ${EARLIER} (${via}), counted apart.`);
+      expect(output).toContain(
+        `- It comes from session ${EARLIER} (${via}), whose own calls are counted apart.`,
+      );
 
       const missing = await run(files);
       expect(missing).toMatchObject({ exitCode: 2, output: [] });
@@ -196,12 +205,13 @@ describe('session-cost', () => {
     });
 
     it.each([
-      { name: 'no list', row: { type: 'derived-from', sessions: null } },
-      { name: 'a way that is not known', row: derived([EARLIER, 'teleport']) },
-      { name: 'an id that is no name', row: derived([PRIVATE, 'fork']) },
+      { name: 'no list', row: lines([{ type: 'derived-from', sessions: null }]) },
+      { name: 'a way that is not known', row: lines([derived([EARLIER, 'teleport'])]) },
+      { name: 'an id that is no name', row: lines([derived([PRIVATE, 'fork'])]) },
+      { name: 'a line cut short', row: `{"type":"derived-from","sessions":[{"id":"${PRIVATE}\n` },
     ])('gives no figure where it cannot read from which: $name', async ({ row }) => {
       const { exitCode, output, errors } = await run({
-        [`${SESSION}.jsonl`]: lines([...copied, row, own]),
+        [`${SESSION}.jsonl`]: lines(copied) + row + lines([own]),
         [`${EARLIER}.jsonl`]: lines(copied),
       });
 
@@ -210,9 +220,12 @@ describe('session-cost', () => {
       expect(errors.join('\n')).not.toContain('PRIVATE');
     });
 
-    it('says so where only the other session names it', async () => {
+    it.each([
+      { name: 'names none', rows: [] },
+      { name: 'names only itself', rows: [derived([SESSION, 'compact'])] },
+    ])('says so where only the other session names it, and it $name', async ({ rows }) => {
       const { output } = await run({
-        [`${SESSION}.jsonl`]: lines([...copied, own]),
+        [`${SESSION}.jsonl`]: lines([...copied, ...rows, own]),
         [`${EARLIER}.jsonl`]: lines([
           ...copied,
           { type: 'continued-in', continuedInSessionId: SESSION },
@@ -222,45 +235,55 @@ describe('session-cost', () => {
       expect(output).toContain(
         `- Session ${EARLIER} says that this one goes on from it, and this one does not. Calls copied from it may be in this sum.`,
       );
+      expect(output).toContain('Sum: $24.00, and may hold calls copied from another session');
     });
 
-    it("counts a call in an agent's file for the session that its row names", async () => {
-      const agent = `${EARLIER}/subagents/agent-a01`;
-      const later = { sessionId: SESSION };
-      const files = {
-        [`${EARLIER}.jsonl`]: lines(copied),
-        [`${SESSION}.jsonl`]: lines([...copied, derived([EARLIER, 'resume'])]),
-        [`${agent}.meta.json`]: JSON.stringify({ agentType: 'builder' }),
-        [`${agent}.jsonl`]: lines([
-          user('a', '05', 'go'),
-          { ...four('a1', '06'), sessionId: EARLIER },
-          // A row that names no session is of the one whose folder holds the file.
-          four('a2', '07'),
-          { ...user('b', '08', 'go on'), ...later },
-          { ...call('a3', '09', usage([0, 0, 0, 0, M])), ...later },
-        ]),
-        // This one was not carried on.
-        [`${EARLIER}/subagents/agent-b01.jsonl`]: lines([four('b1', '04')]),
-      };
+    it.each(['resume', 'compact'])(
+      "counts an agent's call for the session that its row names: %s",
+      async (via) => {
+        const agent = `${EARLIER}/subagents/agent-a01`;
+        const later = { sessionId: SESSION };
+        const files = {
+          [`${EARLIER}.jsonl`]: lines(copied),
+          [`${SESSION}.jsonl`]: lines([derived([EARLIER, via])]),
+          [`${agent}.meta.json`]: JSON.stringify({ agentType: 'builder' }),
+          [`${agent}.jsonl`]: lines([
+            user('a', '05', 'go'),
+            { ...four('a1', '06'), sessionId: EARLIER },
+            // A row that names no session is of the one whose folder holds the file.
+            four('a2', '07'),
+            { ...user('b', '08', 'go on'), ...later },
+            // One call in two rows.
+            { ...call('a3', '09', usage([0, 0, 0, 0, M])), ...later },
+            { ...call('a3', '10', usage([0, 0, 0, 0, M])), ...later },
+          ]),
+          // This one was not carried on.
+          [`${EARLIER}/subagents/agent-b01.jsonl`]: lines([four('b1', '04')]),
+        };
 
-      const { output } = await run(files);
-      expect(output).toContain(
-        `  a01  builder  ${at('08')} to ${at('09')}  1 turn  brief of 5 characters  context cut 0 times  $20.00`,
-      );
-      expect(output).toContain('Agents together: 1 agent, 1 turn, $20.00');
+        const { output } = await run(files);
+        expect(output).toContain(
+          `  a01  builder  ${at('08')} to ${at('10')}  1 turn  brief of 5 characters  context cut 0 times  $20.00`,
+        );
+        expect(output).toContain('Agents together: 1 agent, 1 turn, $20.00');
+        expect(output).toContain(
+          `- Calls of its agents that stand in the files of session ${EARLIER}, and are in this sum: 1.`,
+        );
 
-      const argv = [EARLIER, '--project', PROJECT];
-      const seed = Object.entries(files).map(([file, text]): [string, string] => [
-        `${PROJECT}/${file}`,
-        text,
-      ]);
-      const earlier = await runSessionCost({ argv, cwd: '/invented', fs: harness(seed).fs });
-      // Its own call of 4 dollars, two of the first agent and one of the second.
-      expect(earlier.output).toContain('Sum: $16.00');
-      expect(earlier.output).toContain(
-        `- Calls in its agents' files that belong to session ${SESSION}, and are not in this sum: 1.`,
-      );
-    });
+        const earlier = await runFor(EARLIER, files);
+        // Its own call of 4 dollars, two of the first agent and one of the second.
+        expect(earlier.output).toContain('Sum: $16.00');
+        expect(earlier.output).toContain(
+          `- Calls in its agents' files that belong to session ${SESSION}, and are not in this sum: 1.`,
+        );
+
+        // A call is of the time of its first row, so neither print names it after that.
+        for (const session of [SESSION, EARLIER]) {
+          const after = await runFor(session, files, '--from', at('10'));
+          expect(after.output.join('\n')).not.toContain('in this sum: ');
+        }
+      },
+    );
   });
 
   const one = usage([M, 0, 0, 0, 0]);
@@ -276,6 +299,24 @@ describe('session-cost', () => {
         [`${EARLIER}.jsonl`]: lines([four('e1', '01')]),
       },
       sum: 'Sum: $0.00',
+    },
+    {
+      name: 'a fork of the main session has neither its calls nor those copied into it',
+      files: {
+        [`${SESSION}.jsonl`]: lines([
+          four('e1', '01'),
+          derived([EARLIER, 'resume']),
+          four('m1', '02'),
+        ]),
+        [`${EARLIER}.jsonl`]: lines([four('e1', '01')]),
+        [`${SUBAGENTS}/agent-f01.meta.json`]: JSON.stringify({ agentType: 'fork', isFork: true }),
+        [`${SUBAGENTS}/agent-f01.jsonl`]: lines([
+          four('e1', '01'),
+          four('m1', '02'),
+          four('f1', '03'),
+        ]),
+      },
+      sum: 'Sum: $8.00',
     },
     {
       name: 'the last word on where a session comes from counts',
@@ -447,6 +488,16 @@ describe('session-cost', () => {
       exitCode: 2,
       output: [],
       errors: ['no-count: 0 transcripts in the folder have an id that starts so.'],
+    });
+  });
+
+  it('gives no figure where the start of an id is of two sessions', async () => {
+    const files = { [`${SESSION}.jsonl`]: '', [`${EARLIER}.jsonl`]: '' };
+
+    expect(await runFor(SESSION.slice(0, 8), files)).toEqual({
+      exitCode: 2,
+      output: [],
+      errors: ['no-count: 2 transcripts in the folder have an id that starts so.'],
     });
   });
 

@@ -36,15 +36,15 @@ const continuedRow = z.object({
   continuedInSessionId: z.string(),
 });
 
-/** The sessions whose files say that they are continued in this one. */
+/** Those of some other sessions whose files say that they are continued in this one. */
 export async function claimsOn(
   fs: SkillUseFileSystem,
   project: string,
   id: string,
-  sessions: readonly string[],
+  others: readonly string[],
 ): Promise<readonly string[]> {
   const found = new Set<string>();
-  for (const session of sessions.filter((one) => one !== id)) {
+  for (const session of others) {
     for await (const line of fs.readLines(`${project}/${session}.jsonl`)) {
       const row = line.includes(id) ? continuedRow.safeParse(parseJsonLine(line)).data : undefined;
       if (row?.continuedInSessionId === id) {

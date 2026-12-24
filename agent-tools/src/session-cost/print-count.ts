@@ -30,8 +30,15 @@ const byModel = (uses: readonly Use[]): readonly (readonly [string, readonly Use
     uses.filter((use) => use.model === model),
   ]);
 
-/** What the calls cost. A sum that leaves something out says so, and what. */
-function money(calls: Calls, alsoOut: readonly string[] = []): string {
+interface Doubt {
+  /** What is out of the sum though no call tells of it. */
+  readonly alsoOut?: readonly string[];
+  /** Whether calls of another session may be in the sum, so that it is not the least it can be. */
+  readonly mayHoldCopies: boolean;
+}
+
+/** What the calls cost. A sum that leaves something out, or may hold too much, says so, and what. */
+function money(calls: Calls, { alsoOut = [], mayHoldCopies }: Doubt): string {
   const uses = usesIn(calls);
   const noUsage = calls.filter((call) => call === undefined).length;
   const dearer = calls.filter((call) => call?.isDearer === true).length;
@@ -46,7 +53,11 @@ function money(calls: Calls, alsoOut: readonly string[] = []): string {
     ...alsoOut,
   ];
   const dollars = `$${dollarsOf(uses).toFixed(2)}`;
-  return out.length === 0 ? dollars : `at least ${dollars}, without ${out.join(', ')}`;
+  const sum = out.length === 0 ? dollars : `${dollars}, without ${out.join(', ')}`;
+  if (mayHoldCopies) {
+    return `${sum}, and may hold calls copied from another session`;
+  }
+  return out.length === 0 ? sum : `at least ${sum}`;
 }
 
 const tokenLines = (uses: readonly Use[]): readonly string[] =>
@@ -71,7 +82,7 @@ function agentLine(agent: CountedAgent): string {
       ? 'no brief'
       : `brief of ${counted(briefCharacters, 'character')}`,
     `context cut ${counted(cuts, 'time')}`,
-    money(calls),
+    money(calls, { mayHoldCopies: false }),
   ].join('  ');
 }
 
@@ -93,13 +104,24 @@ const unseen = ({ unreadable, agentsWithNoFile }: SessionCount): readonly string
 ];
 
 /** What is said of the other sessions, whose calls are not in the sum. */
-function otherSessionLines({ origins, claimedBy, elsewhere }: SessionCount): readonly string[] {
+function otherSessionLines({
+  origins,
+  claimedBy,
+  elsewhere,
+  carried,
+}: SessionCount): readonly string[] {
   const ids = new Set(origins.flatMap(({ id }) => id ?? []));
   const waysOf = (id: string): string =>
     [...new Set(origins.filter((origin) => origin.id === id).map(({ via }) => via))].join(', ');
   return [
     '- Earlier sessions, teammates and sessions that this one started are not in this sum.',
-    ...[...ids].map((id) => `- It comes from session ${id} (${waysOf(id)}), counted apart.`),
+    ...[...ids].map(
+      (id) => `- It comes from session ${id} (${waysOf(id)}), whose own calls are counted apart.`,
+    ),
+    ...[...carried].map(
+      ([id, calls]) =>
+        `- Calls of its agents that stand in the files of session ${id}, and are in this sum: ${number(calls)}.`,
+    ),
     ...claimedBy.map(
       (id) =>
         `- Session ${id} says that this one goes on from it, and this one does not. Calls copied from it may be in this sum.`,
@@ -118,20 +140,21 @@ export function printCount(count: SessionCount, { from, until }: Window): readon
   const all = [...main.calls, ...agentCalls, ...nobody];
   const unpriced = withoutPrice(usesIn(all));
   const turns = agents.reduce((sum, agent) => sum + agent.turns, 0);
+  const mayHoldCopies = count.claimedBy.length > 0;
   const isOpen = from === undefined && until === undefined;
   return [
     `Session ${count.id}, so far`,
     ...(isOpen ? [] : [`Only from ${from ?? 'its start'} until before ${until ?? 'now'}`]),
     '',
-    `Main session: ${counted(main.turns, 'turn')}, context cut ${counted(main.cuts, 'time')}, ${money(main.calls)}`,
+    `Main session: ${counted(main.turns, 'turn')}, context cut ${counted(main.cuts, 'time')}, ${money(main.calls, { mayHoldCopies })}`,
     ...tokenLines(usesIn(main.calls)),
     '',
     'Agents, in the order of their starts:',
     ...agents.map(agentLine),
     '',
-    `Agents together: ${counted(agents.length, 'agent')}, ${counted(turns, 'turn')}, ${money(agentCalls)}`,
-    `Compaction calls that name nobody: ${number(nobody.length)}, ${money(nobody)}`,
-    `Sum: ${money(all, unseen(count))}`,
+    `Agents together: ${counted(agents.length, 'agent')}, ${counted(turns, 'turn')}, ${money(agentCalls, { mayHoldCopies: false })}`,
+    `Compaction calls that name nobody: ${number(nobody.length)}, ${money(nobody, { mayHoldCopies: false })}`,
+    `Sum: ${money(all, { alsoOut: unseen(count), mayHoldCopies })}`,
     '',
     'What this is, and what it lacks:',
     `- So far: the last row counted is of ${count.lastRow ?? 'no time, since there is none'}.`,

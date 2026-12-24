@@ -152,7 +152,7 @@ export interface RowsRead<T> {
 export async function readRows<T>(
   fs: SkillUseFileSystem,
   file: string,
-  read: (value: unknown, number: number) => T | undefined,
+  read: (value: unknown, number: number, line: string) => T | undefined,
 ): Promise<Result<RowsRead<T>, string>> {
   const name = path.basename(file);
   const rows: T[] = [];
@@ -161,7 +161,7 @@ export async function readRows<T>(
   try {
     for await (const line of fs.readLines(file)) {
       number += 1;
-      const row = line.trim() === '' ? 'blank' : read(parseJsonLine(line), number);
+      const row = line.trim() === '' ? 'blank' : read(parseJsonLine(line), number, line);
       if (row === undefined) {
         unreadable.push(`${name} row ${String(number)}`);
       } else if (row !== 'blank') {
@@ -181,6 +181,21 @@ export async function readTranscript(
   file: string,
 ): Promise<Result<RowsRead<Row>, string>> {
   return readRows(fs, file, readRow);
+}
+
+/**
+ * Read the transcript that is counted. A line that is no JSON and names the row that tells of the
+ * earlier sessions is taken for that row, not to be read: calls that were copied could not be told.
+ */
+export async function readMainTranscript(
+  fs: SkillUseFileSystem,
+  file: string,
+): Promise<Result<RowsRead<Row>, string>> {
+  return readRows(fs, file, (value, _number, line) =>
+    value === undefined && line.includes('"derived-from"')
+      ? { kind: 'derived', origins: undefined }
+      : readRow(value),
+  );
 }
 
 /**

@@ -13,7 +13,14 @@ import { parseJsonLine } from '../core/parse-json-line.js';
 import type { SkillUseFileSystem } from '../skill-use/file-system.js';
 import { readCompactions, type Compaction } from './compactions.js';
 import { claimsOn, originsOf } from './origins.js';
-import { ownRows, readTranscript, type Origin, type Row, type RowsRead } from './transcript.js';
+import {
+  ownRows,
+  readMainTranscript,
+  readTranscript,
+  type Origin,
+  type Row,
+  type RowsRead,
+} from './transcript.js';
 import { platformName } from './usage.js';
 
 /** An agent below the session, with the rows that are its own and this session's. */
@@ -22,6 +29,8 @@ export interface AgentRows {
   readonly type: string;
   /** The workflow's run that it belongs to, where it has one. */
   readonly run: string | undefined;
+  /** The session whose folder holds its file. */
+  readonly home: string;
   readonly rows: readonly Row[];
 }
 
@@ -35,7 +44,7 @@ export interface SessionRows {
   readonly filed: ReadonlySet<string>;
   /** The sessions that it says it comes from. */
   readonly origins: readonly Origin[];
-  /** The sessions that say that it goes on from them, where it names none itself. */
+  /** The sessions that say that it goes on from them, where it does not name them. */
   readonly claimedBy: readonly string[];
   /** The rows of calls in its agents' files that belong to other sessions. */
   readonly elsewhere: readonly Extract<Row, { kind: 'call' }>[];
@@ -134,6 +143,7 @@ async function toAgents(
         id: file.id,
         type: agentType ?? 'type-not-known',
         run: runOf(file.folder),
+        home: file.session,
         rows,
       });
     }
@@ -166,7 +176,7 @@ export async function readSession(
   if (id === undefined || matches.length > 1) {
     return err(`${String(matches.length)} transcripts in the folder have an id that starts so.`);
   }
-  const main = await readTranscript(fs, `${project}/${id}.jsonl`);
+  const main = await readMainTranscript(fs, `${project}/${id}.jsonl`);
   if (!main.ok) {
     return main;
   }
@@ -174,14 +184,15 @@ export async function readSession(
   if (!origins.ok) {
     return origins;
   }
-  const isDerived = main.value.rows.some(({ kind }) => kind === 'derived');
+  const named = new Set([id, ...origins.value.map((origin) => origin.id)]);
+  const others = sessions.filter((session) => !named.has(session));
   const below = await readBelow(fs, project, id, main.value, origins.value);
   return below.ok
     ? ok({
         ...below.value,
         id,
         origins: origins.value,
-        claimedBy: isDerived ? [] : await claimsOn(fs, project, id, sessions),
+        claimedBy: await claimsOn(fs, project, id, others),
       })
     : below;
 }
