@@ -10,9 +10,9 @@ description: Decide whether an experiment is worth running, and design it on one
 ## Applicability
 
 - **Use when**: you are about to send the same work through more than one
-  variant, apply a procedure to several cases to judge the procedure, or
-  repeat a run of either kind, whatever the run is called (a trial, pilot,
-  probe, replay, sample, comparison).
+  prompt, reviewer, model or procedure, apply a procedure to several cases
+  to judge the procedure, or repeat a run of either kind, whatever the run
+  is called (a trial, pilot, probe, replay, sample, comparison).
 - **Not for**: checking that a tool runs; trying one case while building or
   debugging; using an agreed method as agreed.
 - **Right looks like**: a decision not to run, with the reason in a line;
