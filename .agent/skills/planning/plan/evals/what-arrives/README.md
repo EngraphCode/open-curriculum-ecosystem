@@ -14,7 +14,12 @@ a full plan.**
 `standing` is `real`: the cases are written to
 [the test of a real suite](../../../../skill-canonical-template.md#the-test-of-a-real-suite), and the earlier
 text did worse than the key in each of the three. That is one run a case, so it says only that the cases can
-show a gain. **No run has yet been made on changed words, and nothing here says that any words help.**
+show a gain.
+
+**Runs on changed words so far: cases 23 and 24, on the words on stopped work, three runs a side.** Case 23 came
+out right in none of three on the earlier text and in all three on the new. Its twin, case 24, was right in all
+six. [The reading](../results/2026-12-24T15-36-22Z/reading.md) gives the verdicts and their limits. No run has been
+made on changed words for cases 21, 22, 25 and 26, and nothing here says that any words on them help.
 
 ## The first look
 
@@ -69,11 +74,11 @@ commit that copy.
    as it was at `86ec3fc3a`. Where that has changed since, as in the words on splitting for cases 25 and 26, look at
    the earlier side again first.
 4. For the runs that count, run the side without the change first, then the other, each in its own worktree. `--case`
-   picks one case and its twin:
+   knows only `*` and `?`, and neither picks a case and its twin alone, so run the command once for each, by its name:
 
    ```bash
    pnpm agent-tools:skill-evals run --skill .agent/skills/planning/plan --host-skill oak-plan \
-     --suite cases --case 'case-2[12]' --ablation none --runs 3 --max-turns 30 --model opus --max-cost-usd 10
+     --suite cases --case case-23 --ablation none --runs 3 --max-turns 30 --model opus --max-cost-usd 10
    ```
 
 5. Give the answers of both sides to somebody who wrote neither the words nor the cases, without saying which
