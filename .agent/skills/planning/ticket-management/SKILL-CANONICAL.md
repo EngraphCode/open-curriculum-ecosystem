@@ -134,8 +134,8 @@ ticket is a false signal.
 - **A closing keyword closes its ticket at the merge.** Work that takes more
   than one pull request is a parent with child tickets: each child is closed
   by its one pull request with `Fixes`, and the pull request names the parent
-  only with `References`, which does not close it
-  ([`one-pr-per-leaf-issue`](../../../rules/one-pr-per-leaf-issue.md)). Reopen
+  only with `References`, which does not close it, and says that it is the
+  parent ([`one-pr-per-leaf-issue`](../../../rules/one-pr-per-leaf-issue.md)). Reopen
   a parent that a merge closed before its last child was done, or it silently
   reads Done.
 - **A ticket's state is not the work's state.** After a merge that names a

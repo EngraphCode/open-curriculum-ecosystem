@@ -138,8 +138,8 @@ side is ever dropped to fit a structure or a limit.**
    `overflow_disposition` or `drain_strategy` — NEVER drop a concept to fit.
 6. **Land it as a real 2-parent merge commit** (the `git merge` in
    [`references/advancing-past-uncommitted-edits.md`](../../../.agent/skills/change-custody/semantic-merge/references/advancing-past-uncommitted-edits.md)
-   produces one), not a single-parent squash or cherry-pick of one side. The merge commit records in
-   history that the two divergent lines were reconciled, so git's future merge-base
+   and the commit that ends it produce one), not a single-parent squash or cherry-pick of
+   one side. The merge commit records in history that the two divergent lines were reconciled, so git's future merge-base
    calculations know it; a single-parent commit leaves them unaware and the same divergence
    can resurface or be mis-resolved later.
 7. **Verify losslessness — do not trust the conflict count.** No conflict
@@ -150,9 +150,9 @@ side is ever dropped to fit a structure or a limit.**
    diff the entry headings of every clean side against the chosen result; an *empty
    miss-set* proves only that no heading was lost, so read each clean side's changed entries
    against the result; (b) **merge-base
-   diff** — `git diff <merge>^1...<merge>^2 -- <file>`, on the merge commit, to detect
-   post-divergence additions the other side could not have drained. If a side appears to
-   have *removed* entries (a drain), confirm each removed entry is live in its permanent
+   diff** — `git diff <merge>^1...<merge>^2 -- <file>`, on the merge commit, and again
+   with the two parents swapped, to detect post-divergence additions the
+   other side could not have drained. If a side appears to have *removed* entries (a drain), confirm each removed entry is live in its permanent
    home (or in that side's archive) before accepting the emptied version — a drain is
    lossless only when the substance reached its home. Sibling:
    `verify-dont-trust`.

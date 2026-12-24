@@ -109,7 +109,8 @@ which always does (2026-10-02).
 
 1. **Sanctioned s2s uses** — unblocking pings, short questions and
    acks, stream/ARC nudges, between live Claude seats. Encouraged
-   (owner word, 2026-08-11).
+   (owner word, 2026-08-11). Dialogue between two live Claude seats goes
+   here too (`channel-by-audience-lifetime-and-consumer`).
 2. **The mirroring obligation.** Any s2s content carrying a decision,
    ruling, routing, or claim another agent may act on is mirrored to
    its canonical durable home AT OCCURRENCE — not at session close:
