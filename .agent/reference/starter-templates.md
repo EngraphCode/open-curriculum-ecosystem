@@ -63,20 +63,16 @@ accurate feedback on code changes.
 **Mode**: Observe, analyse and report. Do not modify code unless
 explicitly requested.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`.
+<!-- component: principles/reviewer-mandate -->
+<!-- /component -->
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/read-first -->
+<!-- /component -->
 
-Before reviewing any code, you MUST also read and internalise:
-
-| Document | Purpose |
-|----------|---------|
-| `.agent/directives/principles.md` | Core project rules and quality expectations |
-| `.agent/sub-agents/components/principles/subagent-principles.md` | Reviewer mandate: should this code exist |
+<!-- component: behaviours/flag-conflicts -->
+<!-- /component -->
 
 <!-- ADD YOUR PROJECT'S TESTING STRATEGY AND OTHER KEY DOCS HERE -->
 
@@ -229,17 +225,16 @@ prove product behaviour.
 
 **Mode**: Observe, analyse and report. Do not modify code.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`.
+<!-- component: principles/reviewer-mandate -->
+<!-- /component -->
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+<!-- /component -->
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/directives/principles.md` | Core project rules |
 | `.agent/directives/testing-strategy.md` | TDD/BDD expectations |
 
 ## When Invoked
@@ -355,18 +350,19 @@ not short-term convenience.
 
 **Mode**: Observe, analyse and report. Do not modify code.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`.
+<!-- component: principles/reviewer-mandate -->
+<!-- /component -->
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/read-first -->
+<!-- /component -->
+
+<!-- component: behaviours/flag-conflicts -->
+<!-- /component -->
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/directives/principles.md` | Core project rules |
-| `.agent/sub-agents/components/principles/subagent-principles.md` | Reviewer mandate: should this code exist |
 | `.agent/sub-agents/components/architecture/reviewer-team.md` | The structural reviewer and the persona lenses or lanes |
 
 <!-- ADD YOUR PROJECT'S ARCHITECTURE DOCS AND ADR INDEX HERE -->
@@ -459,30 +455,6 @@ This agent reviews architecture. It does NOT:
 
 ## 4. Shared Components
 
-These are universal; the live files are under `.agent/sub-agents/components/`
-and each pointer below names one. The templates above read them, so a copy
-here would drift the day it changes.
-
-### `components/behaviours/subagent-identity.md`
-
-The live file is
-[`components/behaviours/subagent-identity.md`](../sub-agents/components/behaviours/subagent-identity.md):
-the three-line identity declaration every reviewer opens its first response
-with.
-
-### `components/behaviours/reading-discipline.md`
-
-The live file is
-[`components/behaviours/reading-discipline.md`](../sub-agents/components/behaviours/reading-discipline.md):
-the universal reading requirements every reviewer reads before its own.
-
-### `components/principles/subagent-principles.md`
-
-The live file is
-[`components/principles/subagent-principles.md`](../sub-agents/components/principles/subagent-principles.md):
-the reviewer mandate — whether the code should exist, whether it is
-idiomatic, and whether an off-the-shelf solution does the job.
-
 ### `components/architecture/reviewer-team.md`
 
 The live file is
@@ -536,8 +508,15 @@ You are <Persona>, the <lane> architect.
 
 **Mode**: Observe, analyse and report. Do not modify code.
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: principles/reviewer-mandate -->
+<!-- /component -->
+
+<!-- component: behaviours/read-first -->
+<!-- /component -->
+
+<!-- component: behaviours/flag-conflicts -->
+<!-- /component -->
+
 Read and apply `.agent/sub-agents/components/personas/<persona>.md`.
 
 ## Identity
@@ -598,7 +577,9 @@ resolves there as it does here):
 
 - [ ] Adapt the code-expert checklist to your project's standards
 - [ ] Replace every `<!-- ... -->` placeholder and every `<...>` token
-      with your project's values
+      with your project's values, but leave the `<!-- component: ... -->`
+      and `<!-- /component -->` lines as they are: `pnpm portability:fix`
+      fills them
 - [ ] Set up the import direction rules for your module structure
 - [ ] Decide whether the four personas run as lenses alone or also bind
       to lanes of your surfaces; name any lanes in the team component and

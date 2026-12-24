@@ -100,8 +100,13 @@ an act that takes a slot, cites a number or a sha, or edits a directive, re-read
 the last stated rule and each source. A seat cannot compact itself: `/compact` is the user's
 command, no hook triggers a compaction or changes a running session's
 settings, and `PreCompact` cannot block. The auto-compact threshold is a
-token window (`autoCompactWindow`), not a percentage, so the reading above
-is the estate's own instrument and the only one; a context that reads over
+token window (`autoCompactWindow`), not a percentage. The reading above is a
+share of the auto-compact window that Claude Code gives the model by default,
+and is the one an agent can take; compaction runs a little before that window is
+full. The statusline shows Claude Code's own `used_percentage`: by its statusline
+documentation, a share of the auto-compact window in force since version 2.1.336,
+and of the model's whole window before that. So the two differ where a session's
+window is not the default, or where its Claude Code is older. A context that reads over
 the line keeps working in bounded pieces with its records current and makes
 the directive edits in the context after the compaction (2026-09-16). A seat
 left with only directive edits that the check holds reports the queued edit, the

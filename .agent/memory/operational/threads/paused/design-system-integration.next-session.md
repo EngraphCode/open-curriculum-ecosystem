@@ -20,6 +20,8 @@ recompute live state from claims/comms/git at pickup.
 
 ## Participating identities (additive — joiners append a row, never replace)
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | Salmon binds Undertow | claude-code | fable-5 | `de5c10` | first writer (compaction boundary) | 2026-07-20 | 2026-07-20 |

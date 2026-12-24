@@ -1,0 +1,1 @@
+I told Briar 1.2: Corin said this morning to cut the height to one decimal and never round up. That was only in my own session notes, so I also added it to `decisions.md`, where Thorn can find it before starting the booklet on Monday.

@@ -60,7 +60,7 @@ for efficiency where appropriate but make sure that we do not lose the history o
 things"). Before a send, name the message's **audience** (the one live peer, or also a third
 seat, the owner, or a successor who was not there), its **lifetime** (spent once acted on, or
 to be found later) and its **consumer** (a mechanism that reads it: the claims registry, the
-commit queue, the liveness poll). A message with one reader, no life past the moment and no
+liveness poll). A message with one reader, no life past the moment and no
 consumer, between two live Claude seats, is s2s; sent as a stream event it reaches every
 watching seat's context for a signal one seat needed. The same message to a non-Claude seat,
 which has no s2s, goes where that seat reads (§Non-Claude seats are first-class). A message with a wider audience, a longer life or a consumer goes where that
@@ -153,7 +153,7 @@ another agent that a file got bigger? … tools like git don't need 'telling'",
 then "it is also reasonable to send information to a fellow agent, sometimes
 that is important and is neither a question not a request, but it should be
 useful information". Git and the file already record edits to a shared file.
-A Director that has posted nothing on the canonical stream and holds no claim shows
+A Coordinator that has posted nothing on the canonical stream and holds no claim shows
 no id to route by, so `comms direct` cannot reach it: the question goes as a narrative event (the
 record) plus a native message (the delivery) (2026-09-24).
 

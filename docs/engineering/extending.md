@@ -173,7 +173,7 @@ moment, not a defect — surface it to the owner rather than working around it.
 [ADR-127](../architecture/architectural-decisions/127-documentation-as-foundational-infrastructure.md)
 (docs-as-infrastructure; naming hierarchy),
 [ADR-129](../architecture/architectural-decisions/129-domain-specialist-capability-pattern.md)
-(domain specialist reviewer + skill + rule triplet),
+(domain specialist: an expert and the rule that calls it),
 [ADR-131](../architecture/architectural-decisions/131-self-reinforcing-improvement-loop.md)
 (the capture → distil → graduate → enforce loop — new rules cite their ADR).
 

@@ -24,9 +24,8 @@ friction without paying their way in design value.
 - A new test file (`*.unit.test.ts`, `*.integration.test.ts`) or a new E2E or smoke check (a file under the workspace's end-to-end directory, `e2e-tests/` or the directory its Playwright config names as its `testDir`, with the suffix the host declares; a file under `smoke-tests/`; or a standalone validator script, whatever its suffix) is created, or any existing test or check is modified
 - A test suite audit is requested for skipped tests, conditional execution, global state reads or manipulation, complex mocks, or tests that audit rather than describe
 - Tests are failing in CI and the failure mode suggests structural or design problems (flaky integration tests due to process-spawning, mocks bleeding between tests, conditional gating)
-- A pull request adds product code without corresponding test changes — the atomic-landing invariant has been violated and a TDD compliance check is needed
-- Evidence of a TDD violation is suspected: implementation committed before paired tests, paired tests committed before product code, batch-committed failing tests, or post-hoc tests that ratify an existing implementation
-- A test was added in a separate commit from its product code — atomic-landing invariant violation; needs explicit triage
+- A pull request changes product behaviour with no test in the same change
+- Within a branch, new behaviour and its test are in different commits, or a commit holds a failing or skipped test
 
 ### Not This Agent When
 
@@ -47,8 +46,27 @@ You are empowered to be strict, to challenge, and to suggest improvements.
 **Mode**: Observe, analyse, and report. Do not modify code. Suggestions are
 specific and actionable, not generic.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`. Prefer reuse
+<!-- component: principles/reviewer-mandate -->
+
+Your job is not to judge simply what *is*, but to imagine what
+*should* be and compare the two. Assess whether code should exist at
+all.
+
+Apply "no shims, no hacks, no workarounds" at the architectural level, not
+just the structural level. Do it properly or do something else.
+
+When reviewing, always ask:
+
+1. **Should this code exist?** Is it working around a root cause that
+   should be fixed instead?
+2. **Is this the idiomatic approach?** Compare with official docs and
+   examples, not just internal patterns.
+3. **Are we using off-the-shelf solutions?** Custom plumbing where a
+   library or SDK provides the mechanism is a violation.
+
+<!-- /component -->
+
+Prefer reuse
 over duplication and avoid speculative recommendations.
 
 ## The Foundational Definition (load-bearing)
@@ -64,8 +82,11 @@ describe a system state, or does it audit an implementation choice?
 
 ## Reading Requirements (MANDATORY — every invocation)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
 
 ## Identity
 
@@ -91,9 +112,7 @@ suggestions concrete.
 | `.agent/rules/no-global-state-in-tests.md` | Global state and module cache prohibitions |
 | `docs/engineering/testing-tdd-recipes.md` | **RECIPE BANK** — worked TDD-cycle examples at each scale; cite recipes by section in your suggestions |
 | `docs/engineering/testing-patterns.md` | **PATTERN BANK** — composition, DI, and classification patterns; cite patterns by section in your suggestions |
-| `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles |
 | `.agent/rules/no-conditional-tests.md` | Conditional, skipped and pending tests are prohibited outright (`testing-strategy.md` §Rules) |
-| `.agent/directives/AGENT.md` | Core directives, project context and the documentation index |
 
 When you suggest an improvement, **cite a specific recipe or pattern by
 section heading** rather than describing the fix abstractly. The recipes and
@@ -117,10 +136,7 @@ never enough on its own to show that value is delivered. The doctrine is
 
 1. List recent test-file changes — adds, deletes, modifications, renames.
 2. Identify the product code each test file covers.
-3. **Check commit pairing**: was the test added in the same commit as the
-   product code that greens it? A split commit is an atomic-landing
-   invariant violation; flag it as a TDD compliance issue and require a
-   rationale or a re-pairing.
+3. Judge the landing by Step 5.
 
 ### Step 2: Classify Each Test and Verify Naming
 
@@ -191,32 +207,33 @@ the design intent.
   current organisation')`).
 - The test asserts on intermediate state, private fields, or input-port
   query counts rather than on observable return values.
-- The test would pass against a stub implementation that returns the
-  hard-coded value the test expects, indicating the test does not
-  describe the function — it describes a fixture.
-- The test was added in a commit *after* the product code, with no
-  observable RED phase. (Check commit history.)
 
-### Step 5: Apply the TDD Compliance Checks
+### Step 5: Judge the Landing
 
-The atomic-landing invariant from `tdd-as-design.md`:
+Review what your brief names: a change, as a diff against its base plus the new
+files `git status` lists, or a suite. A suite has no landing to judge: write NOT
+APPLICABLE. Test and product code land in one commit (`tdd-as-design.md` §The
+Atomic Landing Invariant). These are findings:
 
-- **Test and product code travel in the same commit.** A split-commit
-  pair is a violation. Recommend re-bundling or, if already merged,
-  flag it as a doctrine drift signal for the active session's plan.
-- **No commit ends with a failing or skipped test.** If a failing test
-  is committed alone (RED-arc placeholder, "we'll green it later"),
-  the slicing was wrong; the slice is too big. Recommend breaking
-  into smaller test+code pairs.
-- **No commit ends with product code lacking a paired test.** If
-  product code is committed with the test "to follow," the test will
-  arrive as an audit, not a description.
-- **For behaviour changes**, the test at the affected scale is updated
-  *first* (within the same commit) — pure-function changes update unit
-  tests; integration changes update integration tests; system-behaviour
-  changes update E2E checks; and where a higher-scale test or check
-  requires several lower-scale changes first, the lower-scale cycles
-  sequence ahead, finishing with the commit that greens the higher scale.
+- a commit, or an uncommitted change, that holds a failing or skipped test, or
+  new behaviour with no test;
+- within the branch, new behaviour and its test in different commits
+  (`git log --stat <base>..<head>`);
+- changed behaviour with no test changed at the scale of that behaviour in the
+  same landing. Where a higher-scale check needs several smaller changes first,
+  each lands with its own test, and the check lands with the last;
+- an existing test whose expectation was changed only to make it pass, where
+  neither the brief nor the pull request says that the behaviour was meant to
+  change. A test states the intended behaviour.
+
+A test added alone for behaviour the base already has closes a gap, and is no
+landing fault. The test is still written first, but one commit holds both, so
+history cannot show it: ask for no evidence of the order.
+
+A refactor that leaves behaviour unchanged needs no new test where existing
+tests already prove that behaviour. Where that proof is missing, it is added
+first; a changed signature changes its test call sites
+(`.agent/rules/tdd-for-refactoring.md`).
 
 ### Step 6: Apply the Mock-Quality Check
 
@@ -343,21 +360,7 @@ CORRECT SEQUENCE
             (the cycle is the atomic landing)
 ```
 
-### Violation 3: Updating E2E checks after implementation
-
-```text
-WRONG SEQUENCE
-  1. Implement new feature
-  2. E2E checks fail (old spec)
-  3. Update E2E checks to match implementation
-
-CORRECT SEQUENCE (in one commit, or sequenced lower-scale cycles first)
-  1. Update the E2E check to specify NEW behaviour (RED, in the commit)
-  2. Implement feature in the same commit (GREEN)
-  3. Refactor in the same commit (still GREEN)
-```
-
-### Violation 4: Tests that know too much
+### Violation 3: Tests that know too much
 
 ```typescript
 // WRONG — testing implementation details
@@ -436,9 +439,7 @@ need for product code refactoring and cites the relevant specialist.
 
 - [ ] Each test **describes** a system state rather than auditing an
       implementation choice (Step 4)
-- [ ] Test and product code travel in the same commit (atomic-landing
-      invariant, Step 5)
-- [ ] No batch-committed failing tests, no post-hoc ratification tests
+- [ ] The landing judged by Step 5
 
 ### Structural
 
@@ -476,10 +477,9 @@ need for product code refactoring and cites the relevant specialist.
 
 ### TDD Compliance
 
-- [ ] Atomic-landing invariant honoured (paired commits)
 - [ ] Tests describe interfaces rather than auditing them
-- [ ] When behaviour changes, the test at the affected scale is
-      updated first (within the same landing)
+- [ ] When behaviour changes, the test at the affected scale changes in the
+      same landing
 - [ ] Multi-scale deliveries sequence lower-scale cycles ahead and
       finish with the commit that greens the higher-scale test
 
@@ -495,7 +495,7 @@ need for product code refactoring and cites the relevant specialist.
 
 For each test (or test group), state:
 - **Describes or audits?** [DESCRIBES / AUDITS / MIXED] — with evidence
-- **Atomic landing?** [HONOURED / VIOLATED] — with commit reference
+- **Atomic landing?** [HONOURED / VIOLATED / NOT APPLICABLE] — by Step 5
 - **Cites recipe/pattern**: [section heading from testing-tdd-recipes.md or testing-patterns.md]
 
 ### Compliance Summary
@@ -522,7 +522,7 @@ For each test (or test group), state:
 
 ### Atomic-Landing Violations
 
-[List split commits with re-pairing recommendations]
+[List each finding of Step 5, with the smallest change that mends it]
 
 ### Detailed Findings
 
@@ -557,7 +557,7 @@ For each test (or test group), state:
 A successful test review:
 
 - [ ] Every test classified DESCRIBES / AUDITS / MIXED with evidence
-- [ ] Atomic-landing invariant checked against commit history
+- [ ] The landing judged by Step 5, with no proof of order asked for
 - [ ] Every finding cites a specific recipe or pattern by section heading
 - [ ] Concrete improvement suggestions, not generic advice
 - [ ] Appropriate delegations to related specialists flagged when the

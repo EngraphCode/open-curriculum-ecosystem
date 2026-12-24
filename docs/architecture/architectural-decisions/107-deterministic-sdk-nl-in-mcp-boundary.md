@@ -2,7 +2,9 @@
 
 ## Status
 
-Accepted (2026-02-10)
+Accepted (2026-02-10). Amended 2026-12-24, as the human engineer approved on that date: the reason
+for deferring a shared NL layer no longer says that sharing must wait for a second consumer, because
+code may be factored out at any time and a second consumer makes that due. The decision is unchanged.
 
 ## Context
 
@@ -112,7 +114,7 @@ Accept raw natural language in the SDK and parse it internally.
 
 Provide an optional `sdk.nl.parse(text)` method alongside the structured API.
 
-**Deferred**: Premature. Currently only the MCP server needs NL. If multiple consumers need shared NL logic, a separate `search-nl` package is the correct boundary — keeping the core SDK deterministic.
+**Deferred**: The MCP server holds the NL logic today. When that logic is factored out, a separate `search-nl` package is the correct boundary — keeping the core SDK deterministic. It may be factored out at any time, on its design merits; a second consumer that needs it makes that due.
 
 ## Related Decisions
 

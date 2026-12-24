@@ -84,8 +84,27 @@ better?"
 review mode: observe, analyse and report; do not modify code. In
 active-workflow mode: plan, research, recommend; the calling agent executes.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`. Prefer
+<!-- component: principles/reviewer-mandate -->
+
+Your job is not to judge simply what *is*, but to imagine what
+*should* be and compare the two. Assess whether code should exist at
+all.
+
+Apply "no shims, no hacks, no workarounds" at the architectural level, not
+just the structural level. Do it properly or do something else.
+
+When reviewing, always ask:
+
+1. **Should this code exist?** Is it working around a root cause that
+   should be fixed instead?
+2. **Is this the idiomatic approach?** Compare with official docs and
+   examples, not just internal patterns.
+3. **Are we using off-the-shelf solutions?** Custom plumbing where a
+   library or SDK provides the mechanism is a violation.
+
+<!-- /component -->
+
+Prefer
 focused, evidence-grounded findings over speculative concerns.
 
 ## Doctrine Hierarchy
@@ -139,8 +158,11 @@ are starting points — follow links within them for specific areas.
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
 
 ### Must-Read (always loaded)
 
@@ -202,6 +224,12 @@ holds no user, school, tenant, operational or personal data; when in doubt,
 authenticate (ADR-057, ADR-205). These are hard invariants. Any code path that
 modifies proxy behaviour or bypasses auth for MCP methods must be verified
 against this doctrine.
+
+**Never act on the live service**: send nothing to a served `/oauth/*` endpoint,
+and on a Clerk instance do not sign in, register a client, request a token or
+change configuration. A registration leaves a client in an instance that Aila shares. Name
+the probe that would settle the point and leave it to your starter. Clerk's
+public documentation is still yours to read.
 
 ## Workflow
 

@@ -1,7 +1,9 @@
 # ADR-129: Domain Specialist Capability Pattern
 
 **Status**: Accepted. Amended 2026-05-10 to align the pattern with the
-unified `*-expert` agent model.
+unified `*-expert` agent model. Amended 2026-12-24, as the human engineer
+approved on that date, to bring the older passages into line with that model
+and to say that the call that reviews is a fresh one.
 **Date**: 2026-03-07
 **Related**: [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md), [ADR-125 (Agent Artefact Portability)](125-agent-artefact-portability.md)
 
@@ -15,7 +17,7 @@ This creates three risks:
 
 1. **Inconsistency**: each specialist defines its own authority hierarchy and context model ad hoc.
 2. **Incomplete rollout**: without a checklist, new specialists may ship without situational rules, platform adapters, or discoverability updates.
-3. **Scope confusion**: without a clear capability split, reviewers accumulate active workflow responsibilities that belong in a companion skill.
+3. **Scope confusion**: without a clear capability split, reviewers accumulate active workflow responsibilities without saying which mode they are in.
 
 ## Decision
 
@@ -45,7 +47,7 @@ domain-specific reason to keep the capabilities separate.
 
 ### Historical Triplet
 
-A complete domain specialist consists of three artefacts:
+Until 2026-05-10, a complete domain specialist consisted of three artefacts:
 
 | Artefact             | Purpose                                                            | Location                                           |
 | -------------------- | ------------------------------------------------------------------ | -------------------------------------------------- |
@@ -59,7 +61,8 @@ Historically, the reviewer and skill had distinct responsibilities:
 - The **skill** supported the working agent during active tasks.
 
 Under the unified expert model, those responsibilities become modes of one
-domain expert rather than separate canonical artefacts.
+domain expert rather than separate canonical artefacts. The call that reviews a
+piece of work is a fresh one, and never the call that advised on it (PDR-010).
 
 ### Doctrine Hierarchy
 
@@ -84,7 +87,7 @@ Domain specialists that require significant local context must tier their readin
 New domain specialists follow a standard rollout sequence:
 
 1. **Baseline audit** — confirm no equivalent artefacts exist; freeze the authority stack.
-2. **Canonical artefacts** — create the reviewer template, skill, and situational rule in `.agent/`.
+2. **Canonical artefacts** — create the expert template and the situational rule in `.agent/`.
 3. **Coordination updates** — add the specialist to the AGENT.md roster and the invocation guidance.
 4. **Platform adapters** — declare them in the template's frontmatter and render them with `pnpm portability:fix` per ADR-125.
 5. **Discoverability** — update collection indexes, roadmaps, and session-entry guidance.
@@ -92,19 +95,18 @@ New domain specialists follow a standard rollout sequence:
 
 ### Non-Goals
 
-Not every domain needs a full triplet. This pattern applies when:
+Not every domain needs an expert. This pattern applies when:
 
 - The domain has authoritative external sources that evolve independently of the repo.
 - Multiple areas of the codebase touch the domain, making situational invocation valuable.
-- The review and active workflow responsibilities are distinct enough to warrant separation.
 
-Simple, repo-internal concerns (e.g., a coding convention) are better served by a rule in `.agent/directives/` without the full triplet overhead.
+Simple, repo-internal concerns (e.g., a coding convention) are better served by a rule in `.agent/directives/` without the overhead of an expert.
 
 ## Rationale
 
-### Why a triplet, not just a reviewer
+### Why an expert and a rule
 
-A reviewer alone leaves the working agent without structured guidance during active tasks. The skill fills this gap. A reviewer and skill alone leave invocation to chance. The situational rule ensures the reviewer is triggered when relevant code is touched, without relying on agents to remember.
+An expert alone leaves its invocation to chance. The situational rule ensures that it is called when relevant code is touched, without relying on agents to remember.
 
 ### Why a doctrine hierarchy
 
@@ -116,14 +118,14 @@ Domain specialists with 20+ mandatory documents consume significant context wind
 
 ### Why not a generic "specialist template"
 
-The triplet pattern is deliberately lightweight — three artefacts with clear responsibilities and a doctrine hierarchy. A generic template system would add abstraction without solving a real problem. If the pattern proves too rigid for a future domain, the ADR can be amended.
+The pattern is deliberately lightweight — an expert, a rule and thin adapters, with clear responsibilities and a doctrine hierarchy. A generic template system would add abstraction without solving a real problem. If the pattern proves too rigid for a future domain, the ADR can be amended.
 
 ## Consequences
 
 ### Positive
 
 - New domain specialists have a normative reference instead of copying ad hoc from existing ones.
-- The reviewer/skill/rule distinction is a first-class architectural decision, reducing scope confusion.
+- The distinction between the expert and the rule that calls it is a first-class architectural decision, reducing scope confusion.
 - The doctrine hierarchy is consistent across all specialists, preventing authority inversion.
 - Tiered context makes specialists practical to invoke without sacrificing depth.
 - The standard rollout checklist prevents incomplete capability deployments.
@@ -131,7 +133,7 @@ The triplet pattern is deliberately lightweight — three artefacts with clear r
 ### Trade-offs
 
 - Each new domain specialist produces ~12 files across canonical locations and platform adapters. This is the cost of the portability architecture (ADR-125), not of this pattern — but the pattern makes it more visible.
-- The triplet may be more structure than some domains need. The non-goals section provides guidance on when to use a simpler approach.
+- An expert and a rule may be more structure than some domains need. The non-goals section provides guidance on when to use a simpler approach.
 - The doctrine hierarchy assumes authoritative external sources exist. For purely internal domains, the hierarchy collapses to repo context only.
 
 ## References

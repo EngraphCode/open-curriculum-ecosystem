@@ -3,23 +3,29 @@
  * template's declaration is read from its frontmatter, the Claude and Codex
  * adapters are rendered from those declarations (`render-subagent-adapters.ts`) and the Codex
  * registry's agent blocks after its hand-kept head (`render-codex-registry.ts`), and the
- * two adapter surfaces and the registry are compared byte for byte. `--fix` writes what is missing or drifted and
- * removes what no declaration renders; without it, every difference is an issue naming the
- * cure.
+ * two adapter surfaces and the registry are compared byte for byte. `--fix` writes what is
+ * missing or drifted and removes what no declaration renders; without it, every difference is
+ * an issue naming the cure.
  *
- * The leg refuses, with one issue and no write, whenever it cannot vouch for its input, on
- * the rule leg's terms (`rule-projection-validation.ts`): a template with no declaration
+ * The copies of shared components the templates carry are held to their sources first
+ * (`component-copies.ts`), and the declarations are read from the templates as they should
+ * be. `--fix` writes the templates whose copies differ and then the adapters. A template is
+ * never on the list the stale files are removed from: that list is of the generated surfaces.
+ *
+ * The leg refuses, with no write, whenever it cannot vouch for its input, on the rule leg's
+ * terms (`rule-projection-validation.ts`): a template with no declaration
  * (a set rendered without it would remove that template's adapters as stale), a
  * declaration that does not parse, a template whose name a path cannot carry, an
  * unreadable template or surface entry, a templates directory that is absent, unreadable or
  * empty, a regular file there that is not a template, a symlink or special entry on any
  * surface, a name two declarations render, a pointer tail with a backtick, a declared value
  * the Codex form cannot carry verbatim, a registry with no file (there is no head to keep),
- * a foreign line in the registry's tail, and a capability map (`capabilities.json`, which
- * gives a declared capability tier its model on each platform) absent, unreadable, not a
- * regular file or invalid. The two adapter directories and the registry's tail are wholly generated
- * outputs, so a regular file on the directories that no declaration renders is stale and
- * `--fix` removes it, and the tail is rewritten whole.
+ * a foreign line in the registry's tail, a component, a rule or a marker line at fault, a
+ * definition that can edit files and that a rule on editors does not bind, and a
+ * capability map (`capabilities.json`, which gives a declared capability tier its model on each
+ * platform) absent, unreadable, not a regular file or invalid. The two adapter directories and the
+ * registry's tail are wholly generated outputs, so a regular file on the directories that no
+ * declaration renders is stale and `--fix` removes it, and the tail is rewritten whole.
  * Every read is LF-normalised by the port and the rendered adapters are LF.
  *
  * @packageDocumentation
@@ -29,25 +35,35 @@ import path from 'node:path';
 
 import { err, ok, type Result } from '@oaknational/result';
 
-import {
-  CAPABILITIES_PATH,
-  parseCapabilities,
-  type CapabilityModels,
-} from '../../subagent-declarations/capabilities.js';
+import type { CapabilityModels } from '../../subagent-declarations/capabilities.js';
 import { readSubagentDeclaration } from '../../subagent-declarations/read-subagent-declaration.js';
 import {
   CODEX_REGISTRY_PATH,
   SUBAGENT_SURFACES,
-  TEMPLATES_DIR,
 } from '../../subagent-declarations/adapter-spec.js';
 import { renderCodexRegistry } from '../../subagent-declarations/render-codex-registry.js';
 import { renderSubagentAdapters } from '../../subagent-declarations/render-subagent-adapters.js';
 import type { SubagentDeclaration } from '../../subagent-declarations/subagent-declaration.js';
 import { templateNameRefusal } from '../../subagent-declarations/template-name.js';
 
-import { applyProjectionDrift, diffProjections, type Projection } from './projection-drift.js';
+import type { ComponentRules } from './component-bindings.js';
+import type { ComponentCopies } from './component-copies.js';
+import {
+  copyIssues,
+  readTemplates,
+  reconcileCopies,
+  writeDefinitions,
+} from './component-copies-surface.js';
+import { unboundEditors } from './editor-bindings.js';
+import {
+  applyProjectionDrift,
+  diffProjections,
+  type Projection,
+  type ProjectionDrift,
+} from './projection-drift.js';
 import { driftIssues, filesOf, refusing, SUBAGENT_SUBJECT, textOf } from './projection-issues.js';
 import type { RuleProjectionFs } from './rule-projection-fs.js';
+import { readCapabilities } from './subagent-capabilities-surface.js';
 import { readRegistry } from './subagent-registry-surface.js';
 
 /** What the leg found and, in fix mode, did. */
@@ -63,47 +79,76 @@ export interface SubagentProjectionValidation {
 const REFUSING = refusing(SUBAGENT_SUBJECT);
 
 /**
- * Validate (and in fix mode regenerate) the sub-agent adapters.
+ * Validate (and in fix mode regenerate) the templates' copied components and the sub-agent
+ * adapters.
  *
- * @param fixMode - Whether to write missing and drifted adapters and remove stale ones.
+ * @param fixMode - Whether to write the copies and adapters that differ and remove stale adapters.
  * @param projectionFs - The file-system port over the repository.
+ * @param rules - Which templates carry a copy of which component.
  * @returns The issues found and the paths written or removed.
  */
 export async function validateSubagentProjections(
   fixMode: boolean,
   projectionFs: RuleProjectionFs,
+  rules: ComponentRules,
 ): Promise<SubagentProjectionValidation> {
-  const canonical = await readDeclarations(projectionFs);
-  const templateCount = canonical.templateCount;
-  if (canonical.issues.length > 0) {
-    return { issues: canonical.issues, templateCount, written: [], removed: [] };
+  const templates = await readTemplates(projectionFs);
+  const templateCount = templates.templateCount;
+  const planned = templates.texts.ok
+    ? await planProjections(templates.texts.value, rules, projectionFs)
+    : templates.texts;
+  if (!planned.ok) {
+    return { issues: planned.error, templateCount, written: [], removed: [] };
+  }
+  const { copies, expected, drift } = planned.value;
+  if (!fixMode) {
+    const issues = [...copyIssues(copies), ...driftIssues(drift, SUBAGENT_SUBJECT)];
+    return { issues, templateCount, written: [], removed: [] };
+  }
+  const definitions = await writeDefinitions(copies, projectionFs);
+  if (definitions.issues.length > 0) {
+    return { templateCount, ...definitions, removed: [] };
+  }
+  const applied = await applyProjectionDrift(expected, drift, projectionFs);
+  return { templateCount, ...applied, written: [...definitions.written, ...applied.written] };
+}
+
+/** Everything a run reports or writes, worked out before anything is written. */
+interface ProjectionPlan {
+  readonly copies: ComponentCopies;
+  readonly expected: readonly Projection[];
+  readonly drift: ProjectionDrift;
+}
+
+/** The copies, declarations, capabilities, surfaces and adapters; the first to refuse ends it. */
+async function planProjections(
+  templates: ReadonlyMap<string, string>,
+  rules: ComponentRules,
+  projectionFs: RuleProjectionFs,
+): Promise<Result<ProjectionPlan, readonly string[]>> {
+  const copies = await reconcileCopies(templates, rules, projectionFs);
+  if (!copies.ok) {
+    return copies;
+  }
+  const declarations = readDeclarations(copies.value.definitions, rules);
+  if (!declarations.ok) {
+    return declarations;
   }
   const capabilities = await readCapabilities(projectionFs);
   if (!capabilities.ok) {
-    return { issues: [capabilities.error], templateCount, written: [], removed: [] };
+    return err([capabilities.error]);
   }
   const surfaces = await readSurfaces(projectionFs);
   if (!surfaces.ok) {
-    return { issues: [surfaces.error], templateCount, written: [], removed: [] };
+    return err([surfaces.error]);
   }
-  const expected = renderExpected(
-    canonical.declarations,
-    capabilities.value,
-    surfaces.value.registryHead,
-  );
+  const { actual, registryHead } = surfaces.value;
+  const expected = renderExpected(declarations.value, capabilities.value, registryHead);
   if (!expected.ok) {
-    return { issues: [expected.error], templateCount, written: [], removed: [] };
+    return err([expected.error]);
   }
-  const drift = diffProjections(expected.value, surfaces.value.actual);
-  if (!fixMode) {
-    return {
-      issues: driftIssues(drift, SUBAGENT_SUBJECT),
-      templateCount,
-      written: [],
-      removed: [],
-    };
-  }
-  return { templateCount, ...(await applyProjectionDrift(expected.value, drift, projectionFs)) };
+  const drift = diffProjections(expected.value, actual);
+  return ok({ copies: copies.value, expected: expected.value, drift });
 }
 
 /** The adapters and the registry the declarations render, the registry after its kept head. */
@@ -122,50 +167,36 @@ function renderExpected(
     : registry;
 }
 
-interface CanonicalTemplates {
-  readonly declarations: readonly SubagentDeclaration[];
-  readonly issues: readonly string[];
-  readonly templateCount: number;
-}
-
-async function readDeclarations(projectionFs: RuleProjectionFs): Promise<CanonicalTemplates> {
-  const listing = await projectionFs.listDirectory(TEMPLATES_DIR, '.md');
-  const files = filesOf(TEMPLATES_DIR, listing, 'canonical', SUBAGENT_SUBJECT);
-  if (!files.ok) {
-    return { declarations: [], issues: [files.error], templateCount: 0 };
-  }
-  if (files.value.length === 0) {
-    const issue = `${TEMPLATES_DIR}: no templates; ${REFUSING} from an empty set`;
-    return { declarations: [], issues: [issue], templateCount: 0 };
-  }
+/** Every template's declaration; or each that has none to give, or that a rule on editors leaves out. */
+function readDeclarations(
+  templates: ReadonlyMap<string, string>,
+  rules: ComponentRules,
+): Result<readonly SubagentDeclaration[], readonly string[]> {
   const declarations: SubagentDeclaration[] = [];
   const issues: string[] = [];
-  for (const templateFile of files.value) {
-    const declaration = await readOneDeclaration(templateFile, projectionFs);
+  for (const [templateFile, text] of templates) {
+    const declaration = readOneDeclaration(templateFile, text);
     if (declaration.ok) {
       declarations.push(declaration.value);
     } else {
       issues.push(declaration.error);
     }
   }
-  return { declarations, issues, templateCount: files.value.length };
+  const refused = issues.length > 0 ? issues : unboundEditors(declarations, rules);
+  return refused.length > 0 ? err(refused) : ok(declarations);
 }
 
-/** One template's declaration: its name admitted, its text read, its block parsed and present. */
-async function readOneDeclaration(
+/** One template's declaration: its name admitted, its block parsed and present. */
+function readOneDeclaration(
   templateFile: string,
-  projectionFs: RuleProjectionFs,
-): Promise<Result<SubagentDeclaration, string>> {
+  text: string,
+): Result<SubagentDeclaration, string> {
   const name = path.basename(templateFile, '.md');
   const nameRefusal = templateNameRefusal(name);
   if (nameRefusal !== undefined) {
     return err(`${templateFile}: ${nameRefusal}; ${REFUSING}`);
   }
-  const text = textOf(templateFile, await projectionFs.readEntry(templateFile), SUBAGENT_SUBJECT);
-  if (!text.ok) {
-    return text;
-  }
-  const head = readSubagentDeclaration(name, text.value);
+  const head = readSubagentDeclaration(name, text);
   if (!head.ok) {
     return err(`${templateFile}: ${head.error}; ${REFUSING}`);
   }
@@ -175,29 +206,6 @@ async function readOneDeclaration(
     );
   }
   return ok(head.value.declaration);
-}
-
-/** The capability map: present, read and parsed, or the refusal naming it. */
-async function readCapabilities(
-  projectionFs: RuleProjectionFs,
-): Promise<Result<CapabilityModels, string>> {
-  const read = await projectionFs.readEntry(CAPABILITIES_PATH);
-  if (read.kind === 'absent') {
-    return err(
-      `${CAPABILITIES_PATH}: no capability map, so no capability renders a model; ${REFUSING}`,
-    );
-  }
-  if (read.kind === 'foreign') {
-    return err(
-      `${CAPABILITIES_PATH}: not a regular file; the capability map is read only from a regular file; ${REFUSING}`,
-    );
-  }
-  const text = textOf(CAPABILITIES_PATH, read, SUBAGENT_SUBJECT);
-  if (!text.ok) {
-    return text;
-  }
-  const parsed = parseCapabilities(text.value);
-  return parsed.ok ? parsed : err(`${parsed.error}; ${REFUSING}`);
 }
 
 /** What the surfaces hold: every adapter file and the registry, and the registry's kept head. */

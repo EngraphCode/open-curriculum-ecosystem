@@ -77,6 +77,29 @@ export const ScopedContentBlockGroupSchema = z
  */
 export type ScopedContentBlockGroup = z.infer<typeof ScopedContentBlockGroupSchema>;
 
+/** What no plain path from the top of a checkout holds: a wildcard, a backslash, or an empty, `.` or `..` part. */
+const NOT_A_PLAIN_PATH = /[*\\]|^\/|\/\/|(?:^|\/)\.{1,2}(?:\/|$)|^$/u;
+
+/**
+ * Zod schema for the files that no subagent changes. `paths` are files and folders
+ * (a folder covers all it holds), each from the top of a checkout; an entry that
+ * could name nothing is malformed. The refusal names the file, then gives
+ * `message` and the `citation`.
+ */
+export const ProtectedFilesSchema = z
+  .object({
+    paths: z
+      .array(z.string().refine((path) => path === path.trim() && !NOT_A_PLAIN_PATH.test(path)))
+      .min(1)
+      .readonly(),
+    message: z.string().min(1),
+    citation: z.string().min(1),
+  })
+  .readonly();
+
+/** The files that no subagent changes. Derived from {@link ProtectedFilesSchema}. */
+export type ProtectedFiles = z.infer<typeof ProtectedFilesSchema>;
+
 /** Resolved content-change shape extracted from a Claude Edit/Write payload. */
 export interface ContentChange {
   readonly newContent: string;
@@ -116,32 +139,6 @@ export const PreToolUseDenyResponseSchema = z
 export type PreToolUseDenyResponse = z.infer<typeof PreToolUseDenyResponseSchema>;
 
 /**
- * Discriminated input for the content guard's deny-message builder. The two
- * variants produce deliberately different framings:
- * - `owner-marker` — the path-agnostic owner-approval marker, which only the
- *   project owner may author; the message states that permission fact;
- * - `concept` — a path-scoped doctrine block group; the message names the
- *   concept and carries the citation plus the positive reappraisal direction,
- *   so it frames a concept to reappraise rather than a word to rephrase.
- *
- * The discriminant makes the branch total and type-checked: no string-sniffing
- * and no `unknown` are needed to decide which framing applies.
- *
- * Intentionally NOT schema-derived: this is an internal builder argument
- * composed in-process from already-validated policy data, not a value parsed
- * from a trust boundary, so it has no runtime-validation surface to flow from.
- */
-export type ContentDenyInput =
-  | { readonly kind: 'owner-marker'; readonly pattern: string }
-  | {
-      readonly kind: 'concept';
-      readonly pattern: string;
-      readonly concept: string;
-      readonly citation: string;
-      readonly reappraisal?: string;
-    };
-
-/**
  * The known Bash-guard match kinds — the single source both the runtime
  * schema and the commit-time known-kind enforcement consume, so the two can
  * never drift (a kind known to the enforcement but not the schema would
@@ -163,6 +160,7 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   // Each pattern of these is a label: a build that predates the kind finds it in no command.
   'environment-print',
   'hooks-path-change',
+  'primary-branch-switch',
   'gh-owner-write',
 ] as const;
 
