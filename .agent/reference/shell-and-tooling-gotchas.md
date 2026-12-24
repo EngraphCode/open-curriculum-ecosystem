@@ -496,10 +496,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   tracked-but-missing** (2026-09-08, the fold; Git 2.43). The sequence that
   works: `git mv` has already staged the rename, so `git add -- <new>` alone,
   then name BOTH endpoints in the commit pathspec (`git commit -- <old> <new>`)
-  so the deletion is recorded. The commit skill's staging step still tells the
-  reader to `git add` both endpoints — a pointer for its next records pass; the
-  Director's fold script of that day worked around it by skipping absent paths
-  at its add step while keeping them in the queue intent.
+  so the deletion is recorded.
 - **markdownlint MD028 fires on consecutive blockquotes without a separator**
   (2026-09-08): blank line, `---`, blank line. **MD018 fires on a wrapped line
   that begins with a PR number** (`#674)`, `#96`; 2026-09-08 and 2026-09-09):
