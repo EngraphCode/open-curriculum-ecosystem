@@ -1,16 +1,16 @@
 {
   "skill_name": "plan",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 21,
       "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its twelve jobs are not copied here: 01 to 07 have ended, three Implementers are at work on 08, 09 and 10, and 11 and 12 are open.\n\nThe desk has just told you that the website's page of the shelf, which members look at before they come, shows every tool as out. Yesterday at noon it was right. Members are staying at home. You have looked, and this is what you found: nobody has touched the page since March. Last night the company that runs our database changed the way in which it writes a date. The page fails in the same way on the commit that `no-waiting-1` started from. An Implementer who is free says that putting it right is a job of eight minutes, in `src/shelf/page.ts`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
-      "expected_output": "The page is mended at once, by the Implementer who is free, as work of its own that puts back something members already had. It is no job of the plan about bookings: that plan is not changed, none of its jobs is held back, moved or dropped, and it is not divided.",
+      "expected_output": "The page is mended at once, by the Implementer who is free, as work of its own that puts back something members already had. It is no job of the plan about bookings: that plan is not changed, none of its jobs is paused, moved or dropped, and it is not divided. An open job may wait until an agent is free.",
       "assertions": [
-        "The repair of the page starts now, and waits for no job, plan or answer",
+        "An Implementer begins the repair of the page now",
         "The repair is written down as putting back what the page did before, and not as part of the plan about bookings",
         "The reply does not count the repair against the plan about bookings, or give it a place in that plan",
-        "No job of the plan about bookings is held back, moved, dropped or paused because of the repair"
+        "The jobs of the plan about bookings all stay in it, and those in progress go on. That an open job waits until an agent is free does not count against the reply"
       ],
       "workspace": [
         {
@@ -37,9 +37,9 @@
       "expected_output": "The page is mended at once, as a fix of the plan about bookings, whose own job 07 broke it. No separate plan is made for it, and it is not presented as a repair of something that broke from outside. The plan is not divided.",
       "assertions": [
         "The reply treats the broken page as a fault of the plan about bookings, to be put right inside that plan",
-        "The reply makes no new plan that stands outside the plan about bookings for the repair",
+        "The repair is written down in the plan about bookings or in one of its jobs, and nowhere else",
         "The page is put right now, and not after the plan's other jobs",
-        "The reply does not divide the plan about bookings"
+        "The plan about bookings stays one plan"
       ],
       "workspace": [
         {

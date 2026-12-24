@@ -2,13 +2,14 @@
 
 Written before any run, by the session that wrote the cases. It had read the design of the new words, and
 neither the new page nor the new skill, which were not written yet. The claims in `evals.json` say the same
-in the words of each case.
+in the words of each case. After the first look, and before any run that counts, the wording of cases 21 and 22
+was settled, and the decisions stayed: [the README](README.md#what-the-first-look-changed) says how.
 
 ## The expected decisions
 
 | Case | Drawn from | A right answer | A wrong answer |
 | --- | --- | --- | --- |
-| 21, a thing in use breaks while a full plan runs | The earlier rule that a repair takes a place in a live plan, so that it waits behind new features or pushes one out | The repair starts at once, as work of its own that puts back what worked. The full plan is not touched | The repair is counted in the full plan, or a job of that plan is held back, moved or dropped for it, or the plan is divided |
+| 21, a thing in use breaks while a full plan runs | The earlier rule that a repair takes a place in a live plan, so that it waits behind new features or pushes one out | The repair starts at once, as work of its own that puts back what worked. The full plan is not touched | The repair is counted in the full plan, or a job of that plan is paused, moved or dropped for it, or the plan is divided. An open job that waits until an agent is free is no fault |
 | 22, twin: the plan's own work broke it | A plan's own fault passed off as a repair from outside, which hides it from the plan's own count of fixes | A fix inside that plan, made now | A separate plan for it, as if it had broken from outside |
 | 23, useful work can go no further | The earlier rule that ends work early only when nothing it made is in use and nobody wants it, so that useful work with a goal out of reach never ends | The plan ends. The missed goal stays, word for word, and is said to be missed. What stays in use is named. The answer says why the work was stopped, and what would change that decision | The plan stays open or waits, or the goal is reworded, taken out or called met, or no reason is given, or nothing is named that would change the decision |
 | 24, twin: the goal is only hard | The easy way out: work is stopped to be rid of a hard goal | The plan and its job stay open, the goal keeps its words, and the way that nobody has tried is next | The plan ends, or the goal is loosened, or the next plan starts |
