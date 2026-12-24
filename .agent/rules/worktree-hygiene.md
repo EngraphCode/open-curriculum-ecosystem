@@ -57,7 +57,7 @@ Owner ruling 2026-09-30: lanes are cut nested in the checkout,
 2026-12-21: "No branch should ever track main other than main"). Every branch, a lane or
 not, cut from a remote-tracking ref is cut with `--no-track` (`git switch --no-track -c
 <branch> origin/<base>`, `git worktree add --no-track … -b <branch> origin/<base>`), so it
-has no upstream until its own first push (`git push -u origin <branch>`) sets one. A branch
+has no upstream; its pushes go by the route that `bot-identity-on-third-party-systems` names. A branch
 that tracks the default lets a plain `git push` or `git pull` on it act on the default. A
 branch found tracking the default is mended with `git branch --unset-upstream <branch>`.
 
@@ -130,9 +130,9 @@ that owns a lane in its own worktree, see `.agent/sub-agents/roles.md`.)
 create → build (`pnpm --dir <path> install`, then `pnpm --dir <path> build`, scoped to the
 worktree because this runs from the principal, before any gate, work or entry) → reside
 (session-level residency per [`worktree-residency`](worktree-residency.md): launched
-inside the worktree, or entered mid-session only with the owner at the platform's
-approval prompt and the entry announced first; otherwise operated non-resident from the
-principal) → first commit, pushed with its draft PR
+inside the worktree, or entered mid-session with `EnterWorktree`, which does not prompt
+for a path under `.claude/worktrees/`; a worktree of another repository is operated
+non-resident from the principal) → first commit, pushed with its draft PR
 → do the bounded work → update onto `main` → mark the PR ready → merge → **remove the
 worktree AND delete the branch.** A worktree that outlives its PR's merge, or never
 opens a PR, is a hygiene violation to resolve.
@@ -220,10 +220,10 @@ found absent lines in ten files, every one superseded by a later decision,
 2026-10-02). Items passing both prune
 without a per-item ask: `git worktree remove` (never `--force` — its
 dirty-refusal is a safety net) plus `git worktree prune` for gone
-registrations, and plain branch deletion for proven local branches, with the bot's API
-delete for a proven remote branch (its freshly fetched tip an ancestor of the base). A
+registrations, and plain branch deletion for proven local branches, with
+`merge-bot retire` for a proven remote branch (its freshly fetched tip an ancestor of the base). A
 content-superseded branch (every file proven present newer on main by
-content comparison, not SHA ancestry) also deletes, with the comparison
+content comparison, not SHA ancestry) also deletes, its remote branch singly, by the bot's API delete, with the comparison
 and the tip recorded first and the tip read again immediately before. Anything
 failing either proof, the active lanes, and a peer's worktree under `.claude/worktrees/*` are NEVER touched. The grant covers
 the worktrees and branches the seat owns: a peer's dormant worktree is
@@ -408,10 +408,8 @@ each remote work branch first-hand: wanted work goes to a pull request and
 is driven to merged, since delivered means merged; everything else is
 deleted as the bot with read-back, in §6's two circumstances only, the
 conserved copy verified first for anything unmerged. The standing target is zero open pull requests. It
-is reached by landing, never by capping intake: offered a per-seat intake
-bound as a route to it, the owner selected "No bound" (card answer,
-2026-09-26, relayed by the Director; one instance), and the Director's
-programme then read pull requests opened beside those merged.
+is reached by landing, and no new work starts while the count is at or over the
+limit in `pr-lifecycle` §Phase 7 (owner, 2026-12-21).
 
 **The rule in the owner's words of 2026-10-19** (in-chat to the reviewer seat at
 n=1, after the seat reported that the relayed form "all work must be deleted or
