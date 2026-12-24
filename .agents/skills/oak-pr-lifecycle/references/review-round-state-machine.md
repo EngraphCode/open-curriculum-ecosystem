@@ -291,8 +291,8 @@ c[n-1] >= c[n-2]` (two consecutive non-decreasing transitions across
    twelve rounds on one pull request. A code-class finding is outside this prose pricing: a
    verified defect follows the code-review state machine's own transitions
    (PDR-132's round budget, the step-back arms above, and item 2's
-   specification boundary), and its cures land inside the same declared
-   settlement-push budget — a code loop with no cap ran seven pushes on
+   specification boundary), and its cures, but for that one push for broken
+   code, land inside the same declared settlement-push budget — a code loop with no cap ran seven pushes on
    PR #139 (2026-09-12). The budget is enforced at the push: the review
    cost gate (`agent-tools review-cost gate`, in the pre-push hook) prices
    every reviewed round and prints `warn` at half the declared budget and
