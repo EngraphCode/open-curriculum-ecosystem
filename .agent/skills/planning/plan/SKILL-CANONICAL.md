@@ -76,6 +76,7 @@ Read the file for the point you are at, in full, before acting.
 | [`references/data-pages-rulings.md`](references/data-pages-rulings.md) | When the deliverable is data; when the plan amends a permanent page or a criterion names one; when an owner ruling or a boundary move lands on a node already authored |
 | [`references/vendor-shape.md`](references/vendor-shape.md) | Before committing a plan that integrates with a vendor. Also when an ADR names commands or argv shapes, and when a third signal fires against the solution's shape |
 | [`references/ledger-runbook.md`](references/ledger-runbook.md) | When the plan's input is "apply all of X". Also when a runbook step changes a live setting, when a procedure touches shared state, and when executing a plan written earlier |
+| The last paragraph of [`references/ledger-runbook.md`](references/ledger-runbook.md) and of [`references/design-gate.md`](references/design-gate.md) | When you are asked whether an older plan can still be built from |
 | [`references/readiness.md`](references/readiness.md) | Before presenting a plan for ratification: reviewers, the stamp, and each criterion read against the directives. Also before stating or revising an estimate, when two outputs must be the same bytes, and when a ruling widens a ratified scope |
 | [`references/completion.md`](references/completion.md) | Before claiming a plan complete, and before archiving, superseding or closing one; when a family of plans tests a boundary |
 
