@@ -6,18 +6,19 @@ publishing in `release-and-publishing.md`.
 
 ## Release Control Model
 
-| Phase | Focus                          | Exit condition                                        |
-| ----- | ------------------------------ | ----------------------------------------------------- |
-| R0    | Identify the release candidate | Candidate commit identified; other work keeps merging |
-| R1    | Mandatory checks               | All mandatory check gates pass with evidence          |
-| R2    | Snagging                       | No open P0/P1 snags; P2/P3 disposition recorded       |
-| R3    | Go/No-Go                       | Explicit decision recorded with owner sign-off        |
-| R4    | Release execution              | Rollout completed and smoke verification passes       |
-| R5    | Early-life watch               | Monitoring window completed or rollback executed      |
+| Phase | Focus                          | Exit condition                                   |
+| ----- | ------------------------------ | ------------------------------------------------ |
+| R0    | Identify the release candidate | Candidate commit identified                      |
+| R1    | Mandatory checks               | All mandatory check gates pass with evidence     |
+| R2    | Snagging                       | No open P0/P1 snags; P2/P3 disposition recorded  |
+| R3    | Go/No-Go                       | Explicit decision recorded with owner sign-off   |
+| R4    | Release execution              | Rollout completed and smoke verification passes  |
+| R5    | Early-life watch               | Monitoring window completed or rollback executed |
 
 A release brings no change freeze
 ([principles.md, "No change freezes"](../../.agent/directives/principles.md#strict-and-complete)):
-every merge still passes the full gates.
+every merge still passes the full gates. A fix for a release blocker makes a
+new candidate commit: record it, and pass this milestone's gates on it again.
 
 ## Mandatory Gate Template
 

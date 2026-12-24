@@ -33,9 +33,9 @@ matching home; do not duplicate across multiple homes.
    2026-12-24, verbatim: "Because we agreed to not create new rules, only
    skills". Our reading of those words, not his: the discipline goes into the
    skill's step, the role or the agent's definition that is open at that
-   moment; where a program can see the fault, a check refuses it as well, and
-   the words still stand, since no text rests on a refusal alone. An existing
-   rule may still be corrected in place.
+   moment, or into a check where that is the better home; homes 2 to 4 stay
+   open. An existing rule may still be corrected in place, and a correction
+   may add a clause to it.
 
 2. **Amendment to an existing PDR → new clause in the PDR.**
    Use when the substance refines, extends, or constrains an existing PDR's

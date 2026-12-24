@@ -45,7 +45,8 @@ continuity unit).
   counted "a commit made" as a landing. The owner ruled that a pushed branch
   is no complete piece of work, so a landing is counted at the merge. His
   words, and what a session with an open pull request reports, stand in that
-  section. The rest of the decision is unchanged.
+  section. §Bounded exceptions says merged as well. The rest of the decision
+  is unchanged.
 
 - **2026-05-09 amendment — Sequenced-Deferral Discipline (three
   modes) graduated from distilled.md (Woodland Sheltering Glade /
@@ -343,10 +344,13 @@ request is merged:
 
 **Merged, not pushed (2026-12-24 amendment).** Owner, verbatim: "We don't
 save work to GitHub, we open PRs, and we merge them. Pushing a branch to
-GitHub is in no way a complete piece of work". A commit, a pushed branch and
-an open pull request are steps towards a landing. A session that ends with
-its pull request open reports it as unlanded, in the form of §Structure at
-session close; it never merges something that is not ready so as to count it.
+GitHub is in no way a complete piece of work". What follows from this, in our
+reading: a commit, a pushed branch and an open pull request are steps towards
+a landing. A session that ends with its pull request open reports it as
+unlanded, in the form of §Structure at session close; it never merges
+something that is not ready so as to count it. A session's own continuity
+records are not its landing target: they are committed and pushed as PDR-011
+says, and merge with the branch that carries them.
 
 A landing is **not**:
 
@@ -416,7 +420,8 @@ Three session shapes legitimately have no code-landing target:
   work; closes with a trinity-file change or a PDR merged.
 - **Root-cause investigation sessions** — diagnostic work that
   legitimately produces a report rather than a fix; closes with the
-  investigation report artefact.
+  investigation report delivered, and merged where it is a file in the
+  repository.
 
 An exception must be **named at session open**, not claimed at
 close. A session that closes with no landing and no declared
