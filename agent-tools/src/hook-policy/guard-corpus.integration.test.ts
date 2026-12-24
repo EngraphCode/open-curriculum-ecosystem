@@ -296,6 +296,10 @@ describe('canonical policy: a busy loop', () => {
     "node -e 'while ( 1 );' &",
     "node <<'EOT'\nfor (;;) {\n  x += 1;\n}\nEOT",
     "node -e 'for(;;){for(let i=0;i<9;i++){}}' & for n in 1 2 3; do pnpm test || break; done",
+    "node -e 'do { x() } while (1)'",
+    'node -e "let i = 0; do { i += 1; } while(1)" &',
+    "node -e '(() => { do {} while (1) })()'",
+    "node <<'EOT'\ndo {\n  x += 1;\n} while (1)",
   ])('refuses %s', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
       concept: 'host-dos-unbounded-load',
@@ -303,6 +307,9 @@ describe('canonical policy: a busy loop', () => {
   });
 
   it.each([
+    "node -e 'do { if (done()) break; } while (1)'",
+    "grep -rn 'while(1)' src",
+    "git commit -m 'docs: why a loop on while (1) is refused'",
     "cat > a.ts <<'EOT'\nfor (;;) {\n  const next = read();\n  if (next === undefined) {\n    return kept;\n  }\n}\nEOT",
     "cat > a.c <<'EOT'\nwhile (1) { if (step()) break; }\nEOT",
     "git commit -m 'docs: why for(;;) is refused'",
