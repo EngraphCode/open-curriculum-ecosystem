@@ -44,8 +44,8 @@ do not let you, write nothing there.
    and again after a pull. Mend each error, and read the warnings.
 
 **Before choosing a tier, read the
-[planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md) whole.** It is
-a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first
+[planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md) whole.** An author whose
+tier is given reads that tier's part and the limits. It is a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first
 sketch, still a draft, and says what a theme, initiative, strategic plan,
 delivery plan, work plan and job card are, and where its words differ from the
 plan-node schema's.
@@ -91,8 +91,9 @@ definition only at a consequential gap.
 
 The five steps below bind the author of a `*.plan.md` node. Under
 `.agent/plans/tiers/` they bind the author of a vision, an initiative or a
-strategic plan; the author of a delivery plan takes steps 4 and 5; the author of
-a work plan reads what its delivery plan links to, and no more.
+strategic plan; the author of a delivery plan takes steps 4 and 5. In place of the
+steps, the author of a work plan reads what its delivery plan links to, and the
+author of a job card what its work plan links to, and no more.
 
 1. **Design gate**: Has the design intent been explored and confirmed
    with the project owner? If the scope is ambiguous or the approach
