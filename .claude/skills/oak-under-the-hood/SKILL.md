@@ -134,7 +134,7 @@ nothing else, and on those it is **complete as it stands**: how you orient
 someone is defined here, not fetched from anywhere. What it deliberately does
 not carry is **fact**. Every command, prerequisite, level description,
 architectural claim, and statement of current status belongs to the source
-documents in the document map, and is read from them at answer time. On any such
+documents mapped below, and is read from them at answer time. On any such
 factual point the source document is authoritative: where a fact stated here
 and the same fact in a source document disagree, the document is right — this
 text can age, and the documents are live.
@@ -183,7 +183,7 @@ without re-detection.
 
 ## Honesty Invariants
 
-All must hold in every mode:
+Both must hold in every mode:
 
 - **Setup-completion attribution.** Distinguish what was set up *this visit* from
   what was already in place — never claim pre-existing work as something you did,
