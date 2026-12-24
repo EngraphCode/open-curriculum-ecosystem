@@ -134,7 +134,7 @@ expiry clock, and the estate validator rejects both former fields as unknown
 keys. A decision a plan awaits from the owner is a sentence in the plan's
 body. The rest of this decision stands.
 
-## The scope of this decision (dated amendment, 2026-12-23)
+## The scope of this decision (dated amendment, 2026-12-24)
 
 This decision now governs `*.plan.md` nodes alone. As accepted, it governed
 every plan under `.agent/plans/`. Plans under `.agent/plans/tiers/` are

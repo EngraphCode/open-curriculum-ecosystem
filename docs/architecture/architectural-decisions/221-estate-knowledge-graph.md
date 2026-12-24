@@ -16,7 +16,7 @@ constraint preservation and termination carry their own stated premises. This
 amendment preserves the files-authoritative estate and named-graph boundary
 (owner-directed reconciliation of 2026-09-08, recorded in ADR-230 §Context).
 
-**2026-12-23 amendment**: the content of the planning ontology and its
+**2026-12-24 amendment**: the content of the planning ontology and its
 constraints lives in `.agent/ontologies/planning/` (§1), and a plan under
 `.agent/plans/tiers/` is replaced and needs no amendment note (§3, Validator
 seeds), because such a plan states current intent alone and git holds its

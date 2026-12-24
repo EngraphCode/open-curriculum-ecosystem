@@ -4,7 +4,7 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
-## [open-curriculum-ecosystem] 2026-12-23 — a decision record is corrected in place, and a tiered plan is replaced
+## [open-curriculum-ecosystem] 2026-12-24 — a decision record is corrected in place, and a tiered plan is replaced
 
 - **The change.** PDR-134 and the rule `documentation-hygiene`: a decision record's body states the
   decision as it stands now, and each change adds a dated entry; one that is wholly replaced stays,

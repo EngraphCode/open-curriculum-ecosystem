@@ -318,7 +318,7 @@ observability`, and (d) preserves browser-safety via a
   in-process test uses no IO
   ([testing-strategy.md](../../../.agent/directives/testing-strategy.md)),
   and a structural rule is the instrument for a structural invariant.
-- **2026-12-23** — Alternative 1 no longer cites a convention of successor
+- **2026-12-24** — Alternative 1 no longer cites a convention of successor
   ADRs, because a decision record is now corrected in place with a dated
   entry. The decision and its other reason are unchanged. This entry
   records a fact, and claims no ruling of the owner.

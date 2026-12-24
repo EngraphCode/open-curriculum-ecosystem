@@ -15,7 +15,7 @@ boundaries; each implemented guarantee retains its own premises and checks
 (owner-directed reconciliation of 2026-09-08; the §Context of the host's own-built
 algorithm and data-structure foundations decision records the direction).
 
-**2026-12-23 amendment**: a plan that a planning ontology governs is replaced,
+**2026-12-24 amendment**: a plan that a planning ontology governs is replaced,
 not superseded, and version control holds its history, because it states
 current intent alone (§2, §The unifying schema). A decision record is
 corrected in place, with a dated entry for each change, because its reader

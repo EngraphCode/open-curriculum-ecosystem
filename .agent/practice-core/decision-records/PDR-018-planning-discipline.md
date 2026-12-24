@@ -21,7 +21,7 @@ aspirations).
 
 ## Amendment Log
 
-- **2026-12-23 amendment — the entry of 2026-07-23 holds of the host's plan nodes
+- **2026-12-24 amendment — the entry of 2026-07-23 holds of the host's plan nodes
   alone.** The host's planning ontology now governs a second kind of plan. Plans
   of that kind state their own state, because such a plan holds current intent,
   and work under one starts only when the line upwards from it reaches something

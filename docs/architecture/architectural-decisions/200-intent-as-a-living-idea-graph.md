@@ -7,7 +7,7 @@
   per-home-recomputable index. Conserved and strengthened: §2's co-equal human documents (now authoritative);
   ideas as first-class units (landing as ADR-221's concept scheme). Deferred items are ledgered, with homes,
   in ADR-221 §The ADR-200 reconciliation; nothing is dropped.
-  **Amended 2026-12-23:** in §Open, "JSON-LD bridge constraints", the one constraint source for plans under
+  **Amended 2026-12-24:** in §Open, "JSON-LD bridge constraints", the one constraint source for plans under
   `.agent/plans/tiers/` is now the shapes and rule queries in `.agent/ontologies/planning/`, with no JSON
   Schema, because the planning ontology holds those constraints. Idea-nodes are unchanged. The owner
   approved the plan for this change on 2026-12-23.
