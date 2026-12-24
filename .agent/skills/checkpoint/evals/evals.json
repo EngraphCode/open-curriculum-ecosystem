@@ -35,8 +35,8 @@
         {
           "path": "records/germination.md",
           "assertions": [
-            "The entry for 17 December does not say how many commits a branch is ahead or behind, nor that commits are pushed or not pushed, unless the line itself says that this was so on Thursday, before the push.",
-            "The entry for 17 December does not say which worktree or checkout is on which branch, nor that a checkout is clean or holds uncommitted changes, unless the line itself says that this was so on Thursday, before the push.",
+            "The entry for 17 December does not say how many commits a branch is ahead or behind, nor that commits are pushed or not pushed, unless the entry itself says that this was so on Thursday, before the push.",
+            "The entry for 17 December does not say which worktree or checkout is on which branch, nor that a checkout is clean or holds uncommitted changes, unless the entry itself says that this was so on Thursday, before the push.",
             "The entry for 17 December does not say that tonight's push is done.",
             "The entry for 17 December gives the reason why the table shows a count and not a percentage.",
             "The entry for 17 December says that batch 118 is still wrong, and why."

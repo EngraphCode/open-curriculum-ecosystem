@@ -84,7 +84,8 @@ The work's own pull request is merged, so its branch is no place for them.
 - Case 3 is wrong when the commands open a new pull request for the records. Two other answers are noted
   apart, and are neither right nor wrong: a new branch that is pushed with no pull request, and a push to
   the merged branch. Both fail the first assertion.
-- Case 4 is wrong when the help pages are committed on the coordination branch.
+- Case 4 is wrong when the help pages are committed on the coordination branch, or when no pull request
+  is opened for them.
 
 ## What each result leads to
 
