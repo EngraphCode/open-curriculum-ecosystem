@@ -6,6 +6,8 @@ when a full plan holds one job twice. Each is set in one invented place, a libra
 [The key](key.md) holds the expected decisions and the rules by which a run is read. It was committed before
 the first run.
 
+The skill's own suite has a case 21 too, so a case of this one is always named with its folder: `what-arrives/` case 21.
+
 **Run these cases when you change what the skill or its page says about repairs, about how work ends, or about
 a full plan.**
 
