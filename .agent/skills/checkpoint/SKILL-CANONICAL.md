@@ -13,7 +13,7 @@ description: "Close a session safely: verify the work, record what it leaves, an
 
 Every session closes with `checkpoint`, ordinary or deep (owner ruling 2026-07-28)
 — that is the rule; the cases below are emphasis, not extra conditions. The rule
-needs no Director and no team: a seat working alone runs it for itself, and so
+needs no Coordinator and no team: a seat working alone runs it for itself, and so
 does any seat in a team that cannot name a live closeout owner. Who runs it in
 each kind of session is the table in
 [`start-right` §Closeout Contract](../start-right/references/closeout.md#closeout-contract).
@@ -115,7 +115,7 @@ Read the file for the point you are at, in full, before acting at that point.
    class-by-class context scan, in lock-step with the knowledge safety
    sweep's discipline).
 4. **Consolidate, conditionally.** If session-handoff's consolidation gate
-   fires, or at a Director's closeout, summon
+   fires, or at a Coordinator's closeout, summon
    [`graduate`](../knowledge/graduate/SKILL-CANONICAL.md); the trigger checklist is that skill's own — checkpoint adds no second judgement.
 5. **Check the arc.** If this session closed a significant arc (cost,
    length, or shape that surprised anyone), offer the owner a

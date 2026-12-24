@@ -112,7 +112,9 @@ authored in both, so neither project's board hides the other half.
 ## Curation — the standing sweep
 
 The graph decays without tending: blockers discharge silently, scopes drift, deferred chains
-lose their carriers. Curation is a periodic, deliberate pass — Director-owned unless routed:
+lose their carriers. Curation is a periodic, deliberate pass, owned by the
+Lead Coordinator or, where there is none, the one Coordinator that the others have agreed on,
+unless routed:
 
 1. **Discharged blockers**: tickets whose blockedBy resolved — unblock explicitly and route or
    backlog deliberately.

@@ -49,7 +49,7 @@ shrinks things is expediency with better manners.
 |---|---|---|
 | **Scope** | Is this one thing, or several wearing one name? | **Too big** → narrow; home the remainder as pointers with named carriers — including expansion BY REVIEW: a finding whose remedy would exceed the declared scope is a scope finding whatever the truth of its observation; [`pr-lifecycle` Phase 4](../../../.agent/skills/change-custody/pr-lifecycle/references/phase-4-triage.md) handles it. **Too small** → widen; the real work is larger than the ask implies |
 | **Instrument** | Is the tool matched to the question? | **Too heavy** → re-tier (an inline check over a fleet; a cheaper model tier; a probe over a plan). **Too light** → escalate the instrument; a cheap check on an irreversible call is false economy |
-| **Level** | Whose decision is this? | **Wrong level** → route it: owner, Director, or resolve at the seat. A decision already covered by standing word is not an escalation |
+| **Level** | Whose decision is this? | **Wrong level** → route it: owner, your Coordinator, or resolve at the seat. A decision already covered by standing word is not an escalation |
 
 A plan written under a "finish" word makes its value step the first todo and lets the measure
 serve it: instruments (a survey, a ledger, a records pass) placed before the first value step
