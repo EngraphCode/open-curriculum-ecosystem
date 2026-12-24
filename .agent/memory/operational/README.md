@@ -34,8 +34,8 @@ disagree on the same field, the higher-authority surface wins. It
 does not mean a higher-authority surface must contain or override
 lower-authority surfaces' scope-specific content.
 
-1. **Plans** (`.agent/plans/*/active/*`) — scope, sequencing,
-   acceptance criteria, validation.
+1. **Plans** (those under `.agent/plans/tiers/`, and the ratified
+   `*.plan.md` nodes) — scope, sequencing, acceptance criteria, validation.
 2. **`repo-continuity.md`** — canonical continuity contract.
 3. **`threads/<slug>.next-session.md`** — thread-level identity +
    next-session landing + lane state.

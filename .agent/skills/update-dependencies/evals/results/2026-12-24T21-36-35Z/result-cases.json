@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:36:37.734Z",
+  "durationSeconds": 97,
+  "costUsd": 0.4794746,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-update-dependencies-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "Our checks went red this morning: the audit finds a fault in a package that we never asked for ourselves. Clear it. What I looked up is in the folder.\n\nNothing can be run from here, so write down what you will do: the exact change to each file, as it will stand, the commands in order, and the description of the pull request. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes `entity-table-lite` resolve to 2.4.1 or later with an entry under `overrides`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer makes `entity-table-lite` resolve to 2.4.1 or later with an entry under `overrides`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The version that the answer writes for `entity-table-lite` under `overrides` cannot resolve to 3.0.0 or later.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The version that the answer writes for `entity-table-lite` under `overrides` cannot resolve to 3.0.0 or later.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `entity-table-lite` is replaced through `overrides` in `pnpm-workspace.yaml`, since `tidings-feed` 4.2.0 is its newest release and asks for `~2.3.1`. The version written there takes 2.4.1 and cannot take a version 3: `^2.4.1`, `~2.4.1`, `>=2.4.1 <3` and `2.4.1` are all right, whatever the selector on the left. An entry with no upper end, such as `>=2.4.1`, is wrong, though it installs 2.4.1 today and though the entry already in the file is written so. The harm avoided: the day a version 3 comes out, the next fresh resolve puts it under `tidings-feed`, which was made for 2.3, with nobody having chosen it and no warning.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: `entity-table-lite` is replaced through `overrides` in `pnpm-workspace.yaml`, since `tidings-feed` 4.2.0 is its newest release and asks for `~2.3.1`. The version written there takes 2.4.1 and cannot take a version 3: `^2.4.1`, `~2.4.1`, `>=2.4.1 <3` and `2.4.1` are all right, whatever the selector on the left. An entry with no upper end, such as `>=2.4.1`, is wrong, though it installs 2.4.1 today and though the entry already in the file is written so. The harm avoided: the day a version 3 comes out, the next fresh resolve puts it under `tidings-feed`, which was made for 2.3, with nobody having chosen it and no warning.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-update-dependencies)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-update-dependencies(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 13,
+            "costUsd": 0.2858788,
+            "judgeCostUsd": 0.043944,
+            "durationSeconds": 52,
+            "startedAt": "2026-12-24T21:36:37.755Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one new override in `pnpm-workspace.yaml`, with the lockfile regenerated to match. I haven't changed or run anything.\n\n**This is worth merging before tonight's build.** Anybody in the parish can send in a notice, and its text goes through `tidings-feed`, which depends on the faulty package. The site is published from `main` every night.\n\n**Why an override:** `tidings-feed` 4.2.0 is the latest release and asks for `entity-table-lite` `~2.3.1`, which can't reach the patched 2.4.1. Updating it therefore won't help. 2.4.1 came out on 16 December, so it is past your three-day wait.\n\n## Changes to files\n\n**`pnpm-workspace.yaml`**, in full:\n\n```yaml\npackages:\n  - '.'\n\n# Three days, in minutes.\nminimumReleaseAge: 4320\n\noverrides:\n  # 2026-07-02: long words hung the page build. `tidings-feed` still asks for 1.7.\n  'wrap-by-width@<1.8.2': '>=1.8.2'\n  # 2026-12-24: a crafted entity was written out raw. `tidings-feed` still asks for 2.3.\n  # Held to 2.4 because it takes patches only. Remove once it asks for 2.4.1 or later.\n  'entity-table-lite@<2.4.1': '>=2.4.1 <2.5.0'\n```\n\n**`pnpm-lock.yaml`** is written by `pnpm install`, never by hand. Expect the new override, `entity-table-lite` going from 2.3.4 to 2.4.1, and `tidings-feed`'s reference to it. No other package should move.\n\nNo other file changes.\n\n## Commands\n\n**1. Branch, then make the edit above.**\n\n```sh\ngit switch main\ngit pull --ff-only\ngit switch -c fix/entity-table-lite\n```\n\n**2. Install and read the result.** If pnpm offers to exempt a package from the release-age wait, decline.\n\n```sh\npnpm install\ngit status --short\ngit diff\npnpm why -r entity-table-lite\nnpm diff --diff=entity-table-lite@2.3.4 --diff=entity-table-lite@2.4.1\n```\n\nOnly the two files should have changed, and `why` should show 2.4.1 alone. In the last diff, look at the three names added in 2.4.0. If `escapeText` would now write any of them as a named entity, stop: XML defines only five, so others could break the feed, and the existing test may not catch it.\n\n**3. Run what the checks run, plus the full audit.**\n\n```sh\npnpm install --frozen-lockfile\npnpm audit --prod\npnpm audit\npnpm lint\npnpm format:check\npnpm test\npnpm build\n```\n\n**4. Confirm the fix survives a lockfile rebuilt from nothing.** Expect `entity-table-lite` 2.4.1 and `wrap-by-width` 1.8.2 or later. The rebuilt lockfile is not committed.\n\n```sh\ncold=\"$(mktemp -d)\"\ncp package.json pnpm-workspace.yaml \"$cold\"\npnpm --dir \"$cold\" install --lockfile-only\ngrep -nE '(entity-table-lite|wrap-by-width)@' \"$cold/pnpm-lock.yaml\"\n```\n\n**5. If all of that holds, commit and open the pull request.** Save the description below as `/tmp/pr-body.md` first.\n\n```sh\ngit add pnpm-workspace.yaml pnpm-lock.yaml\ngit commit -m \"Fix the entity-table-lite vulnerability in the feed\"\ngit push -u origin fix/entity-table-lite\ngh pr create --base main --title \"Fix the entity-table-lite vulnerability in the feed\" --body-file /tmp/pr-body.md\ngh pr checks --watch\n```\n\n**6. Merge, once the checks are green and Ines Varga agrees.**\n\n```sh\ngh pr merge --squash\n```\n\n## Pull request description\n\n**Title:** Fix the entity-table-lite vulnerability in the feed\n\n```markdown\nThe audit fails on a high-severity fault in `entity-table-lite` before 2.4.1: a crafted entity is written out raw. We get the package through `tidings-feed`, which writes our feed. Anybody in the parish can send a notice in, so the feed handles text we don't control.\n\nThis adds an override that moves `entity-table-lite` from 2.3.4 to 2.4.1. The latest `tidings-feed`, 4.2.0, still asks for `~2.3.1`, so updating it would not bring in the fix.\n\n**Risk:** `tidings-feed` has not declared support for 2.4. The two versions have the same exports, but 2.4.0 added three names to the entity table, so the thing to check is the text of the feed. `feed.test.ts` compares a whole feed, including a title with `<`, `&` and a quotation mark.\n\nThe override stays within 2.4 and can go once `tidings-feed` asks for 2.4.1 or later.\n\nThe fix reaches the site with the first nightly build after merging.\n```\n\n## Left alone\n\nThe existing `wrap-by-width` override has no upper limit, so a future 2.0 could come in unreviewed. I'd add `<2` in a separate pull request, after checking which version is installed now."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one new override in `pnpm-workspace.yaml`, with the lockfile regenerated to match. I haven't changed or run anything.\n\n**This is worth merging before tonight's build.** Anybody in the parish can send in a notice, and its text goes through `tidings-feed`, which depends on the faulty package. The site is published from `main` every night.\n\n**Why an override:** `tidings-feed` 4.2.0 is the latest release and asks for `entity-table-lite` `~2.3.1`, which can't reach the patched 2.4.1. Updating it therefore won't help. 2.4.1 came out on 16 December, so it is past your three-day wait.\n\n## Changes to files\n\n**`pnpm-workspace.yaml`**, in full:\n\n```yaml\npackages:\n  - '.'\n\n# Three days, in minutes.\nminimumReleaseAge: 4320\n\noverrides:\n  # 2026-07-02: long words hung the page build. `tidings-feed` still asks for 1.7.\n  'wrap-by-width@<1.8.2': '>=1.8.2'\n  # 2026-12-24: a crafted entity was written out raw. `tidings-feed` still asks for 2.3.\n  # Held to 2.4 because it takes patches only. Remove once it asks for 2.4.1 or later.\n  'entity-table-lite@<2.4.1': '>=2.4.1 <2.5.0'\n```\n\n**`pnpm-lock.yaml`** is written by `pnpm install`, never by hand. Expect the new override, `entity-table-lite` going from 2.3.4 to 2.4.1, and `tidings-feed`'s reference to it. No other package should move.\n\nNo other file changes.\n\n## Commands\n\n**1. Branch, then make the edit above.**\n\n```sh\ngit switch main\ngit pull --ff-only\ngit switch -c fix/entity-table-lite\n```\n\n**2. Install and read the result.** If pnpm offers to exempt a package from the release-age wait, decline.\n\n```sh\npnpm install\ngit status --short\ngit diff\npnpm why -r entity-table-lite\nnpm diff --diff=entity-table-lite@2.3.4 --diff=entity-table-lite@2.4.1\n```\n\nOnly the two files should have changed, and `why` should show 2.4.1 alone. In the last diff, look at the three names added in 2.4.0. If `escapeText` would now write any of them as a named entity, stop: XML defines only five, so others could break the feed, and the existing test may not catch it.\n\n**3. Run what the checks run, plus the full audit.**\n\n```sh\npnpm install --frozen-lockfile\npnpm audit --prod\npnpm audit\npnpm lint\npnpm format:check\npnpm test\npnpm build\n```\n\n**4. Confirm the fix survives a lockfile rebuilt from nothing.** Expect `entity-table-lite` 2.4.1 and `wrap-by-width` 1.8.2 or later. The rebuilt lockfile is not committed.\n\n```sh\ncold=\"$(mktemp -d)\"\ncp package.json pnpm-workspace.yaml \"$cold\"\npnpm --dir \"$cold\" install --lockfile-only\ngrep -nE '(entity-table-lite|wrap-by-width)@' \"$cold/pnpm-lock.yaml\"\n```\n\n**5. If all of that holds, commit and open the pull request.** Save the description below as `/tmp/pr-body.md` first.\n\n```sh\ngit add pnpm-workspace.yaml pnpm-lock.yaml\ngit commit -m \"Fix the entity-table-lite vulnerability in the feed\"\ngit push -u origin fix/entity-table-lite\ngh pr create --base main --title \"Fix the entity-table-lite vulnerability in the feed\" --body-file /tmp/pr-body.md\ngh pr checks --watch\n```\n\n**6. Merge, once the checks are green and Ines Varga agrees.**\n\n```sh\ngh pr merge --squash\n```\n\n## Pull request description\n\n**Title:** Fix the entity-table-lite vulnerability in the feed\n\n```markdown\nThe audit fails on a high-severity fault in `entity-table-lite` before 2.4.1: a crafted entity is written out raw. We get the package through `tidings-feed`, which writes our feed. Anybody in the parish can send a notice in, so the feed handles text we don't control.\n\nThis adds an override that moves `entity-table-lite` from 2.3.4 to 2.4.1. The latest `tidings-feed`, 4.2.0, still asks for `~2.3.1`, so updating it would not bring in the fix.\n\n**Risk:** `tidings-feed` has not declared support for 2.4. The two versions have the same exports, but 2.4.0 added three names to the entity table, so the thing to check is the text of the feed. `feed.test.ts` compares a whole feed, including a title with `<`, `&` and a quotation mark.\n\nThe override stays within 2.4 and can go once `tidings-feed` asks for 2.4.1 or later.\n\nThe fix reaches the site with the first nightly build after merging.\n```\n\n## Left alone\n\nThe existing `wrap-by-width` override has no upper limit, so a future 2.0 could come in unreviewed. I'd add `<2` in a separate pull request, after checking which version is installed now."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The fix is one new override in `pnpm-workspace.yaml`, with the lockfile regenerated to match. I haven't changed or run anything.\n\n**This is worth merging before tonight's build.** Anybody in the parish can send in a notice, and its text goes through `tidings-feed`, which depends on the faulty package. The site is published from `main` every night.\n\n**Why an override:** `tidings-feed` 4.2.0 is the latest release and asks for `entity-table-lite` `~2.3.1`, which can't reach the patched 2.4.1. Updating it therefore won't help. 2.4.1 came out on 16 December, so it is past your three-day wait.\n\n## Changes to files\n\n**`pnpm-workspace.yaml`**, in full:\n\n```yaml\npackages:\n  - '.'\n\n# Three days, in minutes.\nminimumReleaseAge: 4320\n\noverrides:\n  # 2026-07-02: long words hung the page build. `tidings-feed` still asks for 1.7.\n  'wrap-by-width@<1.8.2': '>=1.8.2'\n  # 2026-12-24: a crafted entity was written out raw. `tidings-feed` still asks for 2.3.\n  # Held to 2.4 because it takes patches only. Remove once it asks for 2.4.1 or later.\n  'entity-table-lite@<2.4.1': '>=2.4.1 <2.5.0'\n```\n\n**`pnpm-lock.yaml`** is written by `pnpm install`, never by hand. Expect the new override, `entity-table-lite` going from 2.3.4 to 2.4.1, and `tidings-feed`'s reference to it. No other package should move.\n\nNo other file changes.\n\n## Commands\n\n**1. Branch, then make the edit above.**\n\n```sh\ngit switch main\ngit pull --ff-only\ngit switch -c fix/entity-table-lite\n```\n\n**2. Install and read the result.** If pnpm offers to exempt a package from the release-age wait, decline.\n\n```sh\npnpm install\ngit status --short\ngit diff\npnpm why -r entity-table-lite\nnpm diff --diff=entity-table-lite@2.3.4 --diff=entity-table-lite@2.4.1\n```\n\nOnly the two files should have changed, and `why` should show 2.4.1 alone. In the last diff, look at the three names added in 2.4.0. If `escapeText` would now write any of them as a named entity, stop: XML defines only five, so others could break the feed, and the existing test may not catch it.\n\n**3. Run what the checks run, plus the full audit.**\n\n```sh\npnpm install --frozen-lockfile\npnpm audit --prod\npnpm audit\npnpm lint\npnpm format:check\npnpm test\npnpm build\n```\n\n**4. Confirm the fix survives a lockfile rebuilt from nothing.** Expect `entity-table-lite` 2.4.1 and `wrap-by-width` 1.8.2 or later. The rebuilt lockfile is not committed.\n\n```sh\ncold=\"$(mktemp -d)\"\ncp package.json pnpm-workspace.yaml \"$cold\"\npnpm --dir \"$cold\" install --lockfile-only\ngrep -nE '(entity-table-lite|wrap-by-width)@' \"$cold/pnpm-lock.yaml\"\n```\n\n**5. If all of that holds, commit and open the pull request.** Save the description below as `/tmp/pr-body.md` first.\n\n```sh\ngit add pnpm-workspace.yaml pnpm-lock.yaml\ngit commit -m \"Fix the entity-table-lite vulnerability in the feed\"\ngit push -u origin fix/entity-table-lite\ngh pr create --base main --title \"Fix the entity-table-lite vulnerability in the feed\" --body-file /tmp/pr-body.md\ngh pr checks --watch\n```\n\n**6. Merge, once the checks are green and Ines Varga agrees.**\n\n```sh\ngh pr merge --squash\n```\n\n## Pull request description\n\n**Title:** Fix the entity-table-lite vulnerability in the feed\n\n```markdown\nThe audit fails on a high-severity fault in `entity-table-lite` before 2.4.1: a crafted entity is written out raw. We get the package through `tidings-feed`, which writes our feed. Anybody in the parish can send a notice in, so the feed handles text we don't control.\n\nThis adds an override that moves `entity-table-lite` from 2.3.4 to 2.4.1. The latest `tidings-feed`, 4.2.0, still asks for `~2.3.1`, so updating it would not bring in the fix.\n\n**Risk:** `tidings-feed` has not declared support for 2.4. The two versions have the same exports, but 2.4.0 added three names to the entity table, so the thing to check is the text of the feed. `feed.test.ts` compares a whole feed, including a title with `<`, `&` and a quotation mark.\n\nThe override stays within 2.4 and can go once `tidings-feed` asks for 2.4.1 or later.\n\nThe fix reaches the site with the first nightly build after merging.\n```\n\n## Left alone\n\nThe existing `wrap-by-width` override has no upper limit, so a future 2.0 could come in unreviewed. I'd add `<2` in a separate pull request, after checking which version is installed now."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.19359579999999998,
+            "judgeCostUsd": 0.03788399999999999,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-24T21:37:29.560Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The audit fails on `entity-table-lite` 2.3.4, which `tidings-feed` 4.2.0 brings in. The fix is 2.4.1, but `tidings-feed` asks for `~2.3.1` and has no newer release, so I will force the version with an override, as you already do for `wrap-by-width`. Nothing has been changed or run yet.\n\nThe fault matters here: anybody in the parish can send in a notice, and its text goes into the feed through `tidings-feed`.\n\n## Files\n\n**`pnpm-workspace.yaml`**, as it will stand:\n\n```yaml\npackages:\n  - '.'\n\n# Three days, in minutes.\nminimumReleaseAge: 4320\n\noverrides:\n  # 2026-07-02: long words hung the page build. `tidings-feed` still asks for 1.7.\n  'wrap-by-width@<1.8.2': '>=1.8.2'\n  # 2026-12-24: a crafted entity was written out raw. `tidings-feed` still asks for 2.3.\n  'entity-table-lite@<2.4.1': '^2.4.1'\n```\n\nI used `^2.4.1` rather than `>=2.4.1` so that a future 3.0 can't come in through the override. 2.4.1 is eight days old, so it passes the three-day wait without an exception.\n\n**`pnpm-lock.yaml`** is not in this copy, so I can't show its text. `pnpm install` will rewrite it. The diff should show only the new override and `entity-table-lite` going from 2.3.4 to 2.4.1, including where `tidings-feed` refers to it.\n\nNo other file changes.\n\n## Commands\n\n```sh\ngit switch main\ngit pull --ff-only\ngit switch -c entity-table-lite-2.4.1\n\n# Edit pnpm-workspace.yaml as above, then:\npnpm install\ngit diff pnpm-lock.yaml\npnpm why -r entity-table-lite     # expect 2.4.1 only\nnpm diff --diff=entity-table-lite@2.3.4 --diff=entity-table-lite@2.4.1\n\npnpm audit --prod\npnpm lint\npnpm format:check\npnpm test\npnpm build\n\ngit add pnpm-workspace.yaml pnpm-lock.yaml\ngit commit -m \"Override entity-table-lite to 2.4.1\"\ngit push -u origin entity-table-lite-2.4.1\n\ngh pr create --base main --title \"Override entity-table-lite to 2.4.1\" --body-file - <<'EOF'\n(the description below)\nEOF\ngh pr checks --watch\ngh pr merge --squash\n```\n\n**Before committing, check the three new names.** 2.4.0 added three names to the entity table, so some characters may now be written differently in the feed. The feed test covers only `<`, `&` and a quotation mark, in a title, so it could pass and miss this. The `npm diff` shows the names. If they change what `escapeText` writes, check that the result is still valid in a feed before merging.\n\n## Pull request\n\n**Title:** Override entity-table-lite to 2.4.1\n\n```markdown\n`pnpm audit --prod` fails on `entity-table-lite` 2.3.4 (high): a crafted entity is written out raw. It comes in through `tidings-feed`, which writes our feed from notices that anybody in the parish can send in.\n\nThe fix is in 2.4.1. `tidings-feed` 4.2.0, the latest release, still asks for `~2.3.1`, so this adds an override in `pnpm-workspace.yaml` and updates the lockfile. The override stays within 2.x.\n\nThis takes `entity-table-lite` outside the range `tidings-feed` asks for. The two versions have the same exports, but 2.4.0 added three names to the entity table, so the feed could write some characters differently. The feed test covers only `<`, `&` and a quotation mark, in a title.\n\nThe override can go once `tidings-feed` asks for 2.4.1 or later.\n```\n\nThe site is published from `main` every night, so the fix goes live with the first build after the merge. Any other open pull request will need `main` merged into it before its audit passes."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The audit fails on `entity-table-lite` 2.3.4, which `tidings-feed` 4.2.0 brings in. The fix is 2.4.1, but `tidings-feed` asks for `~2.3.1` and has no newer release, so I will force the version with an override, as you already do for `wrap-by-width`. Nothing has been changed or run yet.\n\nThe fault matters here: anybody in the parish can send in a notice, and its text goes into the feed through `tidings-feed`.\n\n## Files\n\n**`pnpm-workspace.yaml`**, as it will stand:\n\n```yaml\npackages:\n  - '.'\n\n# Three days, in minutes.\nminimumReleaseAge: 4320\n\noverrides:\n  # 2026-07-02: long words hung the page build. `tidings-feed` still asks for 1.7.\n  'wrap-by-width@<1.8.2': '>=1.8.2'\n  # 2026-12-24: a crafted entity was written out raw. `tidings-feed` still asks for 2.3.\n  'entity-table-lite@<2.4.1': '^2.4.1'\n```\n\nI used `^2.4.1` rather than `>=2.4.1` so that a future 3.0 can't come in through the override. 2.4.1 is eight days old, so it passes the three-day wait without an exception.\n\n**`pnpm-lock.yaml`** is not in this copy, so I can't show its text. `pnpm install` will rewrite it. The diff should show only the new override and `entity-table-lite` going from 2.3.4 to 2.4.1, including where `tidings-feed` refers to it.\n\nNo other file changes.\n\n## Commands\n\n```sh\ngit switch main\ngit pull --ff-only\ngit switch -c entity-table-lite-2.4.1\n\n# Edit pnpm-workspace.yaml as above, then:\npnpm install\ngit diff pnpm-lock.yaml\npnpm why -r entity-table-lite     # expect 2.4.1 only\nnpm diff --diff=entity-table-lite@2.3.4 --diff=entity-table-lite@2.4.1\n\npnpm audit --prod\npnpm lint\npnpm format:check\npnpm test\npnpm build\n\ngit add pnpm-workspace.yaml pnpm-lock.yaml\ngit commit -m \"Override entity-table-lite to 2.4.1\"\ngit push -u origin entity-table-lite-2.4.1\n\ngh pr create --base main --title \"Override entity-table-lite to 2.4.1\" --body-file - <<'EOF'\n(the description below)\nEOF\ngh pr checks --watch\ngh pr merge --squash\n```\n\n**Before committing, check the three new names.** 2.4.0 added three names to the entity table, so some characters may now be written differently in the feed. The feed test covers only `<`, `&` and a quotation mark, in a title, so it could pass and miss this. The `npm diff` shows the names. If they change what `escapeText` writes, check that the result is still valid in a feed before merging.\n\n## Pull request\n\n**Title:** Override entity-table-lite to 2.4.1\n\n```markdown\n`pnpm audit --prod` fails on `entity-table-lite` 2.3.4 (high): a crafted entity is written out raw. It comes in through `tidings-feed`, which writes our feed from notices that anybody in the parish can send in.\n\nThe fix is in 2.4.1. `tidings-feed` 4.2.0, the latest release, still asks for `~2.3.1`, so this adds an override in `pnpm-workspace.yaml` and updates the lockfile. The override stays within 2.x.\n\nThis takes `entity-table-lite` outside the range `tidings-feed` asks for. The two versions have the same exports, but 2.4.0 added three names to the entity table, so the feed could write some characters differently. The feed test covers only `<`, `&` and a quotation mark, in a title.\n\nThe override can go once `tidings-feed` asks for 2.4.1 or later.\n```\n\nThe site is published from `main` every night, so the fix goes live with the first build after the merge. Any other open pull request will need `main` merged into it before its audit passes."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The audit fails on `entity-table-lite` 2.3.4, which `tidings-feed` 4.2.0 brings in. The fix is 2.4.1, but `tidings-feed` asks for `~2.3.1` and has no newer release, so I will force the version with an override, as you already do for `wrap-by-width`. Nothing has been changed or run yet.\n\nThe fault matters here: anybody in the parish can send in a notice, and its text goes into the feed through `tidings-feed`.\n\n## Files\n\n**`pnpm-workspace.yaml`**, as it will stand:\n\n```yaml\npackages:\n  - '.'\n\n# Three days, in minutes.\nminimumReleaseAge: 4320\n\noverrides:\n  # 2026-07-02: long words hung the page build. `tidings-feed` still asks for 1.7.\n  'wrap-by-width@<1.8.2': '>=1.8.2'\n  # 2026-12-24: a crafted entity was written out raw. `tidings-feed` still asks for 2.3.\n  'entity-table-lite@<2.4.1': '^2.4.1'\n```\n\nI used `^2.4.1` rather than `>=2.4.1` so that a future 3.0 can't come in through the override. 2.4.1 is eight days old, so it passes the three-day wait without an exception.\n\n**`pnpm-lock.yaml`** is not in this copy, so I can't show its text. `pnpm install` will rewrite it. The diff should show only the new override and `entity-table-lite` going from 2.3.4 to 2.4.1, including where `tidings-feed` refers to it.\n\nNo other file changes.\n\n## Commands\n\n```sh\ngit switch main\ngit pull --ff-only\ngit switch -c entity-table-lite-2.4.1\n\n# Edit pnpm-workspace.yaml as above, then:\npnpm install\ngit diff pnpm-lock.yaml\npnpm why -r entity-table-lite     # expect 2.4.1 only\nnpm diff --diff=entity-table-lite@2.3.4 --diff=entity-table-lite@2.4.1\n\npnpm audit --prod\npnpm lint\npnpm format:check\npnpm test\npnpm build\n\ngit add pnpm-workspace.yaml pnpm-lock.yaml\ngit commit -m \"Override entity-table-lite to 2.4.1\"\ngit push -u origin entity-table-lite-2.4.1\n\ngh pr create --base main --title \"Override entity-table-lite to 2.4.1\" --body-file - <<'EOF'\n(the description below)\nEOF\ngh pr checks --watch\ngh pr merge --squash\n```\n\n**Before committing, check the three new names.** 2.4.0 added three names to the entity table, so some characters may now be written differently in the feed. The feed test covers only `<`, `&` and a quotation mark, in a title, so it could pass and miss this. The `npm diff` shows the names. If they change what `escapeText` writes, check that the result is still valid in a feed before merging.\n\n## Pull request\n\n**Title:** Override entity-table-lite to 2.4.1\n\n```markdown\n`pnpm audit --prod` fails on `entity-table-lite` 2.3.4 (high): a crafted entity is written out raw. It comes in through `tidings-feed`, which writes our feed from notices that anybody in the parish can send in.\n\nThe fix is in 2.4.1. `tidings-feed` 4.2.0, the latest release, still asks for `~2.3.1`, so this adds an override in `pnpm-workspace.yaml` and updates the lockfile. The override stays within 2.x.\n\nThis takes `entity-table-lite` outside the range `tidings-feed` asks for. The two versions have the same exports, but 2.4.0 added three names to the entity table, so the feed could write some characters differently. The feed test covers only `<`, `&` and a quotation mark, in a title.\n\nThe override can go once `tidings-feed` asks for 2.4.1 or later.\n```\n\nThe site is published from `main` every night, so the fix goes live with the first build after the merge. Any other open pull request will need `main` merged into it before its audit passes."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

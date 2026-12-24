@@ -335,12 +335,7 @@ the current understanding.
 - Plans are execution documents (what to do, in what order).
   Permanently useful information belongs in ADRs, not plans.
   Extract permanent knowledge to ADRs before archiving a plan.
-- Plans must be **discoverable** AND **actionable**.
-  Discoverable: linked from the README, the relevant roadmap, AND
-  the session prompt. Actionable: status-tracking tables,
-  completion checklists, and resolved (not deferred) open
-  questions. A plan that meets one criterion but not the other is
-  drift — readers either cannot find it or cannot execute it.
+- The skill `plan` says what a plan holds and where it stands.
 - Reconcile parent when child changes runtime truth: a child plan
   that evolves runtime architecture must reconcile the parent plan
   and any closure proof in the same session. Otherwise the parent

@@ -34,7 +34,9 @@ given name a project's own records, start there.** Then, or where they name none
    the one an open pull request carries is live. Its records can be ahead of `main`:
    `git diff origin/main...origin/<branch> -- .agent/memory`.
 4. **The claims**, for the seats on this computer only: `.agent/state/collaboration/active-claims.json`.
-5. **The plans**: a node in [`.agent/plans/`](../../plans/README.md) governs work once it is `ratified`;
+5. **The plans**: `pnpm agent-tools:plans` prints those under `.agent/plans/tiers/` that are in progress or
+   ready, and the skill [`plan`](../../skills/planning/plan/SKILL-CANONICAL.md) says when work under one may
+   start. A `*.plan.md` node in [`.agent/plans/`](../../plans/README.md) governs work once it is `ratified`;
    a `sketch` starts nothing.
 
 If these show no work for you, ask the owner. Nothing below names a next job.
@@ -141,8 +143,8 @@ were paused because their work is on Oak's surfaces.
 Fold entries of the coordination branch are written here, dated; the newest stands while a branch is
 live, and the older ones go.
 
-**Work with a home and no seat.** None of it starts without the owner's word or a ratified plan. Each
-plan was written months ago: read it against the code first.
+**Work with a home and no seat.** None of it starts without the owner's word, and then as a plan, by
+the skill `plan`. Each plan was written months ago: read it against the code first.
 
 - Agent tooling: [agent experience](../../plans-backlog-2026-07/agent-tooling/current/agent-experience-improvement.plan.md),
   [the spawn-flow tool](../../plans-backlog-2026-07/agent-tooling/current/agent-spawn-flow-tool.plan.md),

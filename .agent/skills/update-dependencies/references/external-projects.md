@@ -4,6 +4,8 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this when
 
 ## External `package.json` projects
 
+For a `package.json` project outside this estate, the bundled script reports and applies safe upgrades.
+
 For a project outside this estate (any `package.json`, any manager), the
 bundled script detects the package manager (`packageManager` field, then
 lockfile, then the CLI on `PATH`), reports outdated dependencies, and applies

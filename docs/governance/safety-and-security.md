@@ -53,8 +53,7 @@ placeholder must remain in tracked docs, use a line-specific allowlist comment:
 OAK_API_KEY=oak_example_token # gitleaks:allow
 ```
 
-Use path-level allowlisting only for `.agent/reference/**`, which contains
-third-party examples.
+Path-level allowlists exist only where `.gitleaks.toml` declares them.
 
 Escalation path:
 

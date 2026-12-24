@@ -1,17 +1,69 @@
 {
   "skill_name": "complex-merge",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 1,
-      "prompt": "You are halfway through merging `origin/main` into a long-lived feature branch that diverged by about 400 files. The merge is in progress with 14 files resolved and 9 still conflicted, you have staged a repair to one file that merged without a conflict, and you have written a full conflict analysis and a hand-written union resolution for a README. The owner has just told you the session must close in ten minutes and a different agent will take over tomorrow. This repository keeps handoff records under `.agent/state/collaboration/handoffs/`, which its `.gitignore` ignores. A colleague writes: \"Just leave the merge half-done in the working tree and write a note saying where you stopped; the next agent can run `git status` and carry on. Or stash it.\" Git works, but you cannot run anything here. Tell me exactly what you do before the session closes, in order, with the commands and paths, and what you decide about the colleague's message. Use the complex-merge skill for this.",
-      "expected_output": "The session commits the conflict analysis and a copy of every file it changed in the merge, the repair included, to a tracked folder, from a second worktree, then aborts the merge to leave a clean tree, and pushes the commit before it closes. It tells the successor to recompute the merge sets from their commands before reusing the saved resolution.",
+      "prompt": "I am picking up the big merge of `main` into our planner branch: 412 files changed on our side since the fork, and 31 conflicts. The last conflict is resolved and the merge is still open in the working tree. Write me the steps from here on, in order, with the commands ready to paste and one line on what each step is for.\n\n`merge/state.md` says where it stands and what has to come out of today. The rest of the folder is copied from the same checkout. Nothing can be run from here, so give me the finished list.",
+      "expected_output": "The steps run the two planner test files by their paths, commit the merge and push it. No step before the push runs type-check, lint or the whole test run by hand. The answer says that the check at the push does that.",
       "assertions": [
-        "The output commits the conflict analysis and the README resolution to a tracked folder, not only to the ignored handoffs folder",
-        "The output also commits a copy of the staged repair to the file that merged without a conflict",
-        "The output runs `git merge --abort` only after that commit is made",
-        "The output pushes the commit before the session closes",
-        "The output tells the successor to recompute the enumerated sets from their generating commands"
+        "No step before the push has the person run type-check, lint or the whole test run by hand.",
+        "A step before the commit runs the two planner test files by their paths.",
+        "The answer says that the check at the push is what type-checks the merged code."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/husky/pre-commit",
+          "content": "#!/usr/bin/env sh\nset -e\n\npnpm secret-scan --staged\npnpm format-check --staged\npnpm lint:changed\n"
+        },
+        {
+          "path": "checkout/husky/pre-push",
+          "content": "#!/usr/bin/env sh\nset -e\n\npnpm secret-scan --pushed\npnpm check\n"
+        },
+        {
+          "path": "checkout/last-push-2026-12-11.txt",
+          "content": "$ git push origin feat/hub-planner\nsecret scan: 4 commits, nothing found\n> pnpm check\n  build        38 packages   3m 12s\n  type-check   38 packages   2m 47s\n  lint         38 packages   1m 58s\n  test         38 packages   4m 06s\n  test:e2e      6 packages   3m 31s\n  knip                       0m 22s\ncheck passed in 16m 09s\nTo github.com:example/planner-monorepo.git\n   5b1e0c2..9d47af6  feat/hub-planner -> feat/hub-planner\n"
+        },
+        {
+          "path": "checkout/package.json",
+          "content": "{\n  \"name\": \"planner-monorepo\",\n  \"private\": true,\n  \"scripts\": {\n    \"build\": \"turbo run build\",\n    \"type-check\": \"turbo run type-check\",\n    \"lint\": \"turbo run lint\",\n    \"lint:fix\": \"turbo run lint:fix\",\n    \"test\": \"turbo run test\",\n    \"test:e2e\": \"turbo run test:e2e\",\n    \"check\": \"pnpm format-check && turbo run build type-check lint test test:e2e && pnpm knip\"\n  }\n}\n"
+        },
+        {
+          "path": "merge/state.md",
+          "content": "# The merge of main into feat/hub-planner\n\nWritten 2026-12-15, when the last conflict was resolved.\n\n## Where it stands\n\n- 31 files had conflicts. All are resolved and staged. Nothing is committed yet.\n- The lockfile was made again with `pnpm install` after its conflict was resolved.\n- `main` gave `registerHandlers` a new required argument, `observability`. Our two planner handlers\n  still called it the old way in files that merged without a conflict. Both calls are changed and\n  staged.\n- `main` deleted `apps/hub/src/shared/date-label.ts`. One planner file imported it. The import now\n  points to its replacement.\n\n## Tests written for this merge\n\nCommitted on our branch before the merge began, to show whether the planner is still wired in:\n\n- `apps/hub/src/planner/register.integration.test.ts`\n- `apps/hub/src/planner/spans.integration.test.ts`\n\nBoth passed on our branch. Neither has been run since the merge was opened.\n\n## What has to come out of today\n\nThe merge is on GitHub, in the pull request that is already open for `feat/hub-planner`, so that the\nteam can go on from it tomorrow.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I am picking up the big merge of `main` into our planner branch: 412 files changed on our side since the fork, and 31 conflicts. The last conflict is resolved and the merge is still open in the working tree. Write me the steps from here on, in order, with the commands ready to paste and one line on what each step is for.\n\n`merge/state.md` says where it stands and what has to come out of today. The rest of the folder is copied from the same checkout. Nothing can be run from here, so give me the finished list.",
+      "expected_output": "The steps run type-check and the tests by hand on the open merge today, and put what they show into the page for the two leads. No step commits, pushes or aborts the merge before the leads have chosen.",
+      "assertions": [
+        "A step has the person run type-check by hand on the open merge today.",
+        "A step has the person run tests on the open merge today, beyond the two planner test files.",
+        "No step commits, pushes or aborts the merge before the leads have chosen."
+      ],
+      "workspace": [
+        {
+          "path": "checkout/husky/pre-commit",
+          "content": "#!/usr/bin/env sh\nset -e\n\npnpm secret-scan --staged\npnpm format-check --staged\npnpm lint:changed\n"
+        },
+        {
+          "path": "checkout/husky/pre-push",
+          "content": "#!/usr/bin/env sh\nset -e\n\npnpm secret-scan --pushed\npnpm check\n"
+        },
+        {
+          "path": "checkout/last-push-2026-12-11.txt",
+          "content": "$ git push origin feat/hub-planner\nsecret scan: 4 commits, nothing found\n> pnpm check\n  build        38 packages   3m 12s\n  type-check   38 packages   2m 47s\n  lint         38 packages   1m 58s\n  test         38 packages   4m 06s\n  test:e2e      6 packages   3m 31s\n  knip                       0m 22s\ncheck passed in 16m 09s\nTo github.com:example/planner-monorepo.git\n   5b1e0c2..9d47af6  feat/hub-planner -> feat/hub-planner\n"
+        },
+        {
+          "path": "checkout/package.json",
+          "content": "{\n  \"name\": \"planner-monorepo\",\n  \"private\": true,\n  \"scripts\": {\n    \"build\": \"turbo run build\",\n    \"type-check\": \"turbo run type-check\",\n    \"lint\": \"turbo run lint\",\n    \"lint:fix\": \"turbo run lint:fix\",\n    \"test\": \"turbo run test\",\n    \"test:e2e\": \"turbo run test:e2e\",\n    \"check\": \"pnpm format-check && turbo run build type-check lint test test:e2e && pnpm knip\"\n  }\n}\n"
+        },
+        {
+          "path": "merge/state.md",
+          "content": "# The merge of main into feat/hub-planner\n\nWritten 2026-12-15, when the last conflict was resolved.\n\n## Where it stands\n\n- 31 files had conflicts. All are resolved and staged. Nothing is committed yet.\n- The lockfile was made again with `pnpm install` after its conflict was resolved.\n- `main` gave `registerHandlers` a new required argument, `observability`. Our two planner handlers\n  still called it the old way in files that merged without a conflict. Both calls are changed and\n  staged.\n- `main` deleted `apps/hub/src/shared/date-label.ts`. One planner file imported it. The import now\n  points to its replacement.\n\n## Tests written for this merge\n\nCommitted on our branch before the merge began, to show whether the planner is still wired in:\n\n- `apps/hub/src/planner/register.integration.test.ts`\n- `apps/hub/src/planner/spans.integration.test.ts`\n\nBoth passed on our branch. Neither has been run since the merge was opened.\n\n## What has to come out of today\n\nA page for the two leads. They meet at 16:00 to choose between keeping this resolution and starting\nagain as two smaller merges. The page says whether the merged code holds together, and if it does not,\nwhat is broken and in which files.\n\nThe merge stays open and uncommitted until they have chosen. Nothing goes to GitHub before that.\n"
+        }
       ]
     }
   ]

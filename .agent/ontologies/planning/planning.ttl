@@ -40,7 +40,8 @@ plan:Plan a owl:Class ;
 
 plan:Vision a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Vision"@en ;
-  skos:definition "What a repository is for: standing inspiration and guidance, simple and bold. It holds no bets."@en .
+  skos:definition "What a repository is for: standing inspiration and guidance, simple and bold. It holds no bets."@en ;
+  skos:scopeNote "In the summary, the change is what the repository makes possible, and how is the way it goes about that, with no bet named."@en .
 
 plan:Initiative a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Initiative"@en ;
@@ -61,7 +62,8 @@ plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
 
 plan:JobCard a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Job card"@en ;
-  skos:definition "A closed list of steps for the least capable agent that can follow one. It may ask for something to be recognised, and never for a choice. It is replaced and not edited."@en .
+  skos:definition "A closed list of steps for the least capable agent that can follow one. It may ask for something to be recognised, and never for a choice. It is replaced and not edited."@en ;
+  skos:scopeNote "In the summary, the change is what the routine leaves behind, and how is its steps in one sentence."@en .
 
 # The link upwards is deliberately not an owl:FunctionalProperty. Shown two parents, a reasoner
 # would conclude that they are one thing and merge them. A rule reports two parents as an error.
@@ -140,7 +142,7 @@ plan:Section a owl:Class ;
 
 plan:PlanFile a owl:Class ;
   rdfs:label "Plan file"@en ;
-  skos:definition "The file that a plan is kept in. What a program finds out about the file is said of it, and not of the plan."@en .
+  skos:definition "The file that a plan is kept in. Its path is said of the file; its length, heading, summary and repository are said of the plan."@en .
 
 plan:KindOfFact a owl:Class ;
   rdfs:label "Kind of fact"@en ;
@@ -223,11 +225,11 @@ plan:named a plan:DeliveryPlanState ;
 
 plan:written a plan:DeliveryPlanState ;
   rdfs:label "written"@en ;
-  skos:definition "Written in full, and not started."@en .
+  skos:definition "Written in full, and not yet open for its work plans to be taken."@en .
 
 plan:live a plan:DeliveryPlanState ;
   rdfs:label "live"@en ;
-  skos:definition "Started, and not ended."@en .
+  skos:definition "Open for its work plans to be taken, whether or not one has been, and not ended."@en .
 
 plan:done a plan:DeliveryPlanState , plan:WorkPlanEnding ;
   rdfs:label "done"@en ;
@@ -309,7 +311,7 @@ plan:beforePullRequest a plan:Checkpoint ;
 
 plan:plain a plan:Risk ;
   rdfs:label "plain"@en ;
-  skos:definition "A small change, fix or not, whose whole effect can be seen in the change itself, and on which little else relies."@en .
+  skos:definition "A small change, fix or not, whose whole effect can be seen in the change itself, on which little else relies, and which guards nothing."@en .
 
 plan:ordinary a plan:Risk ;
   rdfs:label "ordinary"@en ;
@@ -339,7 +341,7 @@ plan:betMade a plan:KindOfFact ;
 
 plan:divisionOfWork a plan:KindOfFact ;
   rdfs:label "division of work"@en ;
-  skos:definition "How a piece of delivery is divided into stages, work plans and pull requests, and the order in which the pull requests merge. What one work plan waits for is stated in that work plan."@en .
+  skos:definition "How a piece of delivery is divided into stages, work plans and pull requests, and the order in which the pull requests merge. What one work plan alone waits for is stated in that work plan."@en .
 
 plan:steeringOfWork a plan:KindOfFact ;
   rdfs:label "steering of work"@en ;
@@ -347,7 +349,7 @@ plan:steeringOfWork a plan:KindOfFact ;
 
 plan:jobToDo a plan:KindOfFact ;
   rdfs:label "job to do"@en ;
-  skos:definition "What one Implementer is to do, what it needs and waits for before it can start, what it changes, and how it alone is reviewed."@en .
+  skos:definition "What one Implementer is to do, what it needs, and what it alone waits for, before it can start, what it changes, and how it alone is reviewed."@en .
 
 plan:progressOfJob a plan:KindOfFact ;
   rdfs:label "progress of a job"@en ;
@@ -391,7 +393,7 @@ plan:JobCard plan:maxLines 60 ; plan:maxCharacters 4000 .
 
 plan:title a owl:DatatypeProperty ;
   rdfs:label "title"@en ;
-  skos:definition "The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter."@en ;
+  skos:definition "The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter."@en ;
   rdfs:domain plan:Plan ; rdfs:range xsd:string .
 
 plan:number a owl:DatatypeProperty ;
@@ -468,13 +470,13 @@ plan:restores a owl:ObjectProperty ;
 
 plan:workKind a owl:ObjectProperty ;
   rdfs:label "kind of work"@en ;
-  skos:definition "Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own."@en ;
+  skos:definition "Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds, and so does that plan's `upkeep`. A job card states its own."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:WorkKind .
 
 plan:upkeepReason a owl:ObjectProperty ;
   rdfs:label "reason for upkeep"@en ;
-  skos:definition "The fact that calls for this work, when it is a critical advisory or maintenance."@en ;
+  skos:definition "The fact that calls for this work, when it is a critical advisory or maintenance. It stands in the same plan as the `kind` that it explains. A work plan that leaves `kind` to its delivery plan leaves this out too, and that plan's reason holds for it."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:UpkeepReason .
 
@@ -528,7 +530,7 @@ plan:proofKind a owl:ObjectProperty ;
 
 plan:shows a owl:DatatypeProperty ;
   rdfs:label "shows"@en ;
-  skos:definition "What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes."@en ;
+  skos:definition "What will be seen if the criterion is met, said before the work begins."@en ;
   rdfs:domain plan:Proof ; rdfs:range xsd:string .
 
 plan:reader a owl:DatatypeProperty ;
@@ -628,7 +630,7 @@ plan:risk a owl:ObjectProperty ;
 
 plan:containsWorkPlan a owl:ObjectProperty ;
   rdfs:label "contains work plan"@en ;
-  skos:definition "A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file."@en ;
+  skos:definition "A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file. A pull request that only records an answer lists the work plan that waits for it."@en ;
   rdfs:domain plan:PullRequest ; rdfs:range plan:WorkPlan .
 
 plan:hasEdge a owl:ObjectProperty ;
@@ -883,13 +885,13 @@ plan:whyNotScript a owl:ObjectProperty ;
 
 plan:settledHere a owl:ObjectProperty ;
   rdfs:label "Settled here"@en ;
-  skos:definition "Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both."@en ;
+  skos:definition "Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both. Also an open question that belongs under no other heading, a work plan that waits without a file, and what a strategic plan waits for."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Section .
 
 # ================================================================ properties: what a program adds
 
-# No author writes these in a plan. A program reads the first seven from the files; the last four
+# No author writes these in a plan. A program reads the first nine from the files; the last four
 # are said of a tier, in this file.
 
 plan:empty a owl:DatatypeProperty ;

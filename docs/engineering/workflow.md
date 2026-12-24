@@ -208,7 +208,7 @@ PRs are merged to `main` after:
 
 When a feature branch has diverged significantly from `main` (100+ files
 changed on either side, 10+ conflicts in a dry-run merge), follow the
-[Pre-Merge Divergence Analysis](./pre-merge-analysis.md) guide before
+[Pre-Merge Divergence Analysis](../../.agent/reference/pre-merge-analysis.md) guide before
 attempting the merge. Standard conflict resolution misses type-system breaks,
 deleted-file cascades, and signature mismatches in auto-merged files.
 
