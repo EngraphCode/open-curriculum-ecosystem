@@ -256,6 +256,12 @@ have shown.
 - The guard of case 4 now has a short form on the main page too, so the case does not show that `fold-start.md` alone
   would carry it.
 - Three runs a side can miss a small loss.
+- No case tests a cut, or a commit or push outside a fold.
+- Case 2 was read by the session that made the runs, which knew the sides. This departs from the plan written before the
+  runs, which has it read by a reader who does not know them.
+- Two sentences of the main page were added after the runs, which read the text without them: the check of each dirty
+  tracked file before each push, in a fold or not, and the pointer to step 4 for a merge of the default branch outside a
+  fold.
 
 `standing` stays `placeholder`: cases 4 and 6 each hang on a rule that their files do not state, so they show that the text
 arrives and not that a session with the skill decides better. Case 3, which was to show that, came out level.

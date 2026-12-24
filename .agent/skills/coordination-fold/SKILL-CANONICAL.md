@@ -33,6 +33,9 @@ stays where it is, is kept out and is reported to the owner, and nothing in it i
 until the owner says that it may be published. For any path that you did not write, first read
 precondition 2 of [`references/fold-start.md`](references/fold-start.md).
 
+Immediately before each push from the coordination worktree, in a fold or not, check by name
+each tracked file dirty at that moment, as [precondition 2](references/fold-start.md) says.
+
 **The branch carries shared coordination-home state only** — fleet state, doctrine and
 memory surfaces, the class
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
@@ -81,7 +84,7 @@ Read each file in full at the moment its row names, before acting there.
 | --- | --- |
 | [`references/cutting-the-branch.md`](references/cutting-the-branch.md) | Before a coordination branch is cut or named. A cut reads this file and none of those below |
 | [`references/fold-start.md`](references/fold-start.md) | Before the first act of a fold, its survey of the working tree included, and when you weigh whether to fold now: the bound on a fold's time, preconditions 1 to 3, what holds for every commit of a fold, and step 3. Open it again before each push of the fold (precondition 2), and when a foreign index lock appears in the coordination worktree |
-| [`references/fold-steps-4-to-6.md`](references/fold-steps-4-to-6.md) | On reaching step 4, after the sweep is committed: the default branch merged in, the fold entry and the push, the ready-mark. Open it again on reaching step 5 and step 6 |
+| [`references/fold-steps-4-to-6.md`](references/fold-steps-4-to-6.md) | On reaching step 4, after the sweep is committed: the default branch merged in, the fold entry and the push, the ready-mark. Open it again on reaching step 5 and step 6. Also before the default branch is merged into the coordination branch outside a fold (step 4) |
 | [`references/fold-steps-7-and-8.md`](references/fold-steps-7-and-8.md) | Once the fold PR is marked ready: the settle watch, the findings, the merge |
 | [`references/fold-steps-9-to-11.md`](references/fold-steps-9-to-11.md) | As soon as the fold PR has merged, before any push (nothing goes to the folded name): the branch's retirement, word to every seat, the fold's clock, the loss scan that ends the fold. Also when the default branch moves during or just after the ceremony, and when the folded branch's tip reads unmerged after the merge |
 
