@@ -144,7 +144,7 @@ which always does (2026-10-02).
    reachability is confirmed only by an answered ping, never by a
    listing.
 6. **Pin repo state exactly.** An s2s or ARC message referencing repo
-   state writes a commit id by its first nine characters — the channel may be
+   state carries the `SHA:` prefix discipline — the channel may be
    ephemeral but its claims get acted on.
 
 The test for a peer message is usefulness to the receiver: it changes what they

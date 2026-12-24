@@ -2955,9 +2955,7 @@ commit SHA and the closing plan reference.
   so nothing refuses the bare form. The shas #155 introduced were prefixed in its second
   settlement push; the older ones stand.
 - **Expected**: a rule that says MUST is read by something at write time, or it says SHOULD.
-- **Route**: a validator row (the markdown records' sha form) in the repo validators, with the
-  existing bare shas converted in one mechanical sweep in the same lane; until then a seat
-  writing a sha into these surfaces prefixes it.
+- **Route**: widen the rule's `globs` to its in-scope list.
 - **Instance, 2026-09-26** (Copilot on PR 211's fold): four bare commit hashes in the napkin
   and records, cured by a settlement push after a sweep.
 - **Read 2026-10-01**: The rule's `globs` list only
