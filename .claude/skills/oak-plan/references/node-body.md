@@ -7,8 +7,9 @@ Part of [the `plan` skill](../SKILL.md). Read this before writing or revising th
 Every non-trivial `*.plan.md` delivery node MUST define the parts below, except where one is
 marked optional. A strategic node or a runbook has the parts its
 [template](../../../../.agent/plans/templates/README.md) gives it; part 2 binds it too, and where it is
-non-trivial it states its end goal, mechanism and means
-([PDR-018](../../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md)). A plan under
+non-trivial those parts say what its end goal, mechanism and means are
+([PDR-018](../../../../.agent/practice-core/decision-records/PDR-018-planning-discipline.md)), with no
+added section and, in a strategic node, no list of work items. A plan under
 `.agent/plans/tiers/` has the fields and headings that the shapes in
 `.agent/ontologies/planning/` give its tier, and no others, so it has no
 `## Review dispositions` section.
@@ -30,7 +31,7 @@ non-trivial it states its end goal, mechanism and means
    boilerplate rather than decision-bearing content, the requirement has
    become ceremony and must be reshaped, not deleted silently.
 3. **Mechanism** — why the named means produce that outcome.
-4. **What this change makes untrue** (delivery plans only) — see the template.
+4. **What this change makes untrue** (plans authored from 2026-12-22) — see the template.
 5. **Acceptance criteria, each with a proof** — outcome-measuring, not
    activity-measuring, and each proof typed (`repo-safe` for
    test/CI-provable, citing the instrument; `owner-held` for a state
