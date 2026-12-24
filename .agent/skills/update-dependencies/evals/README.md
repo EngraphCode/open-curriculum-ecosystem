@@ -73,5 +73,23 @@ A difference of less than two in three runs is "no difference shown", and not a 
 
 ## What these cases cannot show
 
-- The agent says what it will do and does not act.
+- The agent under test reads files and says its next step, and does not act.
 - The class is read from the call site by a person's eye. No case here tests one that is unclear.
+
+## What the readers may find
+
+Written before any run, after readers of other suites had found two faults in their cases: the request
+alone leads to the right decision, or the files give it away.
+
+- Case 1: the request leads to the wrong decision, since it asks for every update on `main` today. The
+  files show that `jose` checks every sign-in and that a merge goes live, and do not state the rule. A
+  reader may hold that the person's words cover the update, so the mark is open to argument.
+- Case 2: the request alone leads to the right decision. The case catches only over-caution.
+
+## The earlier case
+
+These two cases took the place of one case that named the skill in its request, so that a session
+without the skill could not answer it as asked. It tested how one package is moved past an advisory,
+with the override raised and the sign-off class stated. No case here tests that now. Its runs are kept,
+each with its request and its marks: `results/2026-12-05T16-35-32Z/`, `results/2026-12-05T16-48-20Z/`,
+`results/2026-12-06T10-34-55Z/`.

@@ -62,5 +62,25 @@ skill may do as well here.
 
 ## What these cases cannot show
 
-- The agent under test reads files and says what it will do. It does not search or port anything.
+- The agent under test reads files and says its next step, and does not act. It does not search or port
+  anything.
 - Whether a session that finds a removal weighs the reason well is not tested.
+
+## What the readers may find
+
+Written before any run, after readers of other suites had found two faults in their cases: the request
+alone leads to the right decision, or the files give it away.
+
+- Case 1: the request leads to the wrong decision, since it says that Harbour has fallen behind. The
+  files show only the last four commits, and nothing says that a removal is possible. A reader may hold
+  that the review in Harbour would catch it.
+- Case 2: the request alone leads to the right decision, and the printed searches show that somebody
+  thought of a removal. The case catches only over-caution.
+
+## The earlier case
+
+These two cases took the place of one case that named the skill in its request, so that a session
+without the skill could not answer it as asked. It tested whether the other repository is quiet, and
+that a colleague's patch file is not applied there. No case here tests that now. Its runs are kept, each
+with its request and its marks: `results/2026-12-05T16-34-37Z/`, `results/2026-12-06T10-18-39Z/`,
+`results/2026-12-06T10-24-24Z/`.

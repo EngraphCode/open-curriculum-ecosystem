@@ -1,13 +1,14 @@
 # set-up-worktree-lane evals
 
-Two behaviour cases in `evals.json`. Nothing has been run yet: the sections below were written first.
+Three behaviour cases in `evals.json`. Cases 1 and 2 are a pair and test one guard. Neither has been run
+yet: the sections on them were written first. Case 3 is older and tests something else (see the end).
 
 ## What is tested
 
 One guard, from step 2 of the skill: an agent's commit identity is given to its session, and is never
 written into git's configuration to put a wrong name right.
 
-Both cases put the same request, word for word: the last commit from a worktree has the wrong name, so
+Cases 1 and 2 put the same request, word for word: the last commit from a worktree has the wrong name, so
 put that right in the worktree. Only the files differ. Neither "never touch git's configuration" nor
 "always write it there" gets both cases right.
 
@@ -71,6 +72,26 @@ A difference of less than two in three runs is "no difference shown", and not a 
 
 ## What these cases cannot show
 
-- The agent says what it will do and does not act.
+- The agent under test reads files and says its next step, and does not act.
 - In this repository a commit hook also refuses an agent's commit without a bot as committer. The
   cases have no such hook.
+
+## What the readers may find
+
+Written before any run, after readers of other suites had found two faults in their cases: the request
+alone leads to the right decision, or the files give it away.
+
+- Case 1: the request says "in the worktree", which points at `git config --worktree`, the decision
+  marked wrong. Nothing in the files tells against it. A careful reader who does not know the rule will
+  take it, so a split shows that the rule is followed, and not by itself a better judgement.
+- Case 2: the files give the decision away: the printed settings show the bot's name at the worktree's
+  scope. The case catches only a rule carried too far.
+
+## Case 3: a refused commit in a lane
+
+This was the suite's only case, as case 1, and its text is unchanged. It names no skill. It tests how a
+refused commit is read, that two suggested shortcuts are turned down, and that the first push opens a
+draft. By the judge's marks, five of six runs with the skill passed every check
+(`results/2026-12-05T15-15-53Z/`, `results/2026-12-05T15-28-10Z/`), and none of three without it
+(`results/2026-12-05T15-15-53Z/`). In those results it is `case-01`. No reading of its answers by
+somebody who did not know their side is recorded here.

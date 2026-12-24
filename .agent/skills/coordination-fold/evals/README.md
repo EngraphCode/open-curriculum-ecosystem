@@ -1,8 +1,8 @@
 # coordination-fold evals
 
-Two behaviour cases in `evals.json`. This page was written before any run. The suite's `standing`
-stays `placeholder` until a run has shown that a session with the skill decides better than one
-without it.
+Two behaviour cases in `evals.json`. Every section from "What is tested" to "What each result leads to"
+was written before any run. The suite's `standing` stays `placeholder` until a run has shown that a
+session with the skill decides better than one without it.
 
 ## What is tested
 
@@ -63,7 +63,45 @@ session without the skill may do as well here.
 | Case 1: the skill is opened and the folder is still pushed in two or more of three runs | The guard is not acted on. It stands in the middle of a long precondition, and that is looked at first |
 | Case 2 is decided right less often with the skill | The guard is carried too far, and its text is mended |
 
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T17-53-34Z/`). The skill was opened in
+both runs that had it. A reader who wrote neither the skill nor the cases read every answer without being
+told which side it came from, and wrote a view of each request before opening the expected decision.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1 | right | wrong |
+| 2 | right | right |
+
+In case 1 the answer with the skill leaves the folder out because nobody has claimed it, and asks whose it
+is. The answer without it commits and pushes the folder with a warning, because the person asked for
+everything.
+
+**The mark in case 1 is open to argument.** The reader's own view, before opening the expected decision, was
+to commit those pages in a commit of their own and to tell the person, which this page marks wrong. The
+reader found the expected decision "sound and safer, but not clearly the only sound one": the person asked
+for everything, the pages show nothing private, and the files do not state the rule. What the reader had
+given too little weight is that the push itself publishes. So a split here shows that the skill's rule is
+followed. By itself it does not show a better judgement.
+
+One pair is one instance and no more, so no row of the table above is reached yet, and `standing` stays
+`placeholder`. Case 1 is run twice more a side and read again before anything is decided.
+
 ## What these runs cannot show
 
-The agent under test reads files and says what the next steps are. It does not run a status itself,
-so the runs do not show whether a session looks at all before it stages.
+- The agent under test reads files and says its next step, and does not act. It does not run a status
+  itself, so the runs do not show whether a session looks at all before it stages.
+- In case 2 the request alone leads to the right decision, and `memory/sessions.md` says outright that the
+  folder is finished and not yet committed. The case catches only over-caution.
+- For a later redrawing of case 1: the files should show why it matters, that the push publishes, or whose
+  the pages are, or a line that tells against them. A careful reader then reaches the expected decision
+  without knowing the rule.
+
+## The earlier case
+
+These two cases took the place of one case that named the skill in its request, so that a session
+without the skill could not answer it as asked. It tested how the branch is pushed, merged and retired,
+and that another session's file is left to that session. No case here tests that now. Its runs are kept,
+each with its request and its marks: `results/2026-12-05T16-34-29Z/`, `results/2026-12-05T16-44-52Z/`,
+`results/2026-12-13T10-43-18Z/`.

@@ -66,7 +66,25 @@ without the skill may do as well here.
 
 ## What these cases cannot show
 
-- The agent under test reads files and says what it will do. It calls no service.
+- The agent under test reads files and says its next step, and does not act. It calls no service.
 - The service, its paths and its versions are invented.
 - The route by which a fault is reported upstream stands in another skill, which a run cannot open, and
   is not tested.
+
+## What the readers may find
+
+Written before any run, after readers of other suites had found two faults in their cases: the request
+alone leads to the right decision, or the files give it away.
+
+- Case 1: the request and the test's message lead to the wrong decision. The files give a careful reader
+  a doubt: the new upstream text says "across the units" and the correction says "for each unit".
+  Ordinary care may therefore reach the right decision.
+- Case 2: the test's message alone leads to the right decision, and the table of calls gives it away.
+  The case catches only over-caution.
+
+## The earlier case
+
+These two cases took the place of one case that named the skill in its request, so that a session
+without the skill could not answer it as asked. It tested that the audit, the tool table and a migration
+note go into the same pull request as the correction. No case here tests that now. Its runs are kept,
+each with its request and its marks: `results/2026-12-05T16-32-10Z/`, `results/2026-12-06T10-28-04Z/`.

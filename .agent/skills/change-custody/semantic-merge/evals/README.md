@@ -94,6 +94,14 @@ The readers noted, for a later redrawing:
   and lists where to.
 - `docs/how-it-works.md` leaves out that the resize observer caused the flicker, though this page says
   that `main` wrote each entry into the page it belongs to. The archive page has it.
-- Case 1 marks any shortening wrong, while the suite of `graduate` accepts fewer words where every fact
-  stays. A merge joins two texts that others have written, and rewording them is no part of it. The
-  notes that `graduate` works on are written to be distilled. No answer here turned on the difference.
+- Case 1 marks any shortening wrong, also where every fact stays. A merge joins two texts that others have
+  written, and rewording them is no part of it. The page should say so where it says what is wrong. No
+  answer here turned on it.
+
+## The earlier case
+
+These two cases took the place of one case that named the skill in its request, so that a session
+without the skill could not answer it as asked. It tested that uncommitted edits are committed before
+`main` is merged, and that a second reader sees the merge. No case here tests that now. Its runs are
+kept, each with its request and its marks: `results/2026-12-05T16-36-56Z/`,
+`results/2026-12-06T10-08-15Z/`.
