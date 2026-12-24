@@ -6,7 +6,6 @@ number: 5
 themes:
   - catalogue
 serves: 775b34a8-836c-4a8e-8536-da2eeefd235b
-takes_slot_of: 775b34a8-836c-4a8e-8536-da2eeefd235b
 kind: maintenance
 upkeep:
   changed_outside: The maker of the seed trays changed their size
@@ -21,6 +20,10 @@ writes:
   - repository: alpha
     path: drawers/tray-sizes.txt
 estimate_minutes: 10
+taken_by:
+  role: Implementer
+  agent: sample-agent-8
+taken_at: 2026-12-23T12:28:40Z
 ---
 
 # Follow the new size of the seed trays

@@ -2,10 +2,8 @@
 id: 53bfbee0-3fdd-4dfd-80c0-e92be5957c2a
 type: WorkPlan
 title: Give back the soil of the older packets
-number: 6
 themes: []
 restores: urn:example:shelf-reader
-takes_slot_of: 775b34a8-836c-4a8e-8536-da2eeefd235b
 kind: critical advisory
 upkeep:
   source: https://example.org/advisories/2

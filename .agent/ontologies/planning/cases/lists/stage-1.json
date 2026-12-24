@@ -93,7 +93,6 @@
     "work-plan-serves": "error",
     "work-plan-restores": "error",
     "work-plan-parent": "error",
-    "work-plan-takes-slot-of": "error",
     "work-plan-kind": "error",
     "work-plan-upkeep": "error",
     "work-plan-criteria": "error",
