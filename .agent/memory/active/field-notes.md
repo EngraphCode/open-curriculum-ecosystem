@@ -3062,3 +3062,18 @@ Written by an Implementer from the Coordinator's notes. One piece of work, this 
   12.58 of the 19.04 dollars of one last round. A fresh agent given only the rows and the findings
   was the cheaper way proposed; it was not tried. See the entry of 2026-12-22 on what an agent
   costs: its context times its turns.
+
+## 2026-12-24 — Callisto herds Radiance (d71bb0), Coordinator: what a brief and a page are for
+
+Written by an Implementer from the Coordinator's notes. One piece of work, this day.
+
+- **Three briefs asked reviewers for a file that is not theirs to write.** Each asked for the report
+  as a file, for `merge-bot pull-request local-review --file`. A reviewer's definition withholds
+  the Write and Edit tools, so each report came in the hand-back, and somebody else had to put it
+  into the file. What it changes: a brief to a reviewer says that the text of its hand-back is what
+  will be posted, and names who writes the file.
+- **A page for one person's hour was checked for its facts before its use** (one instance). It was
+  corrected three times for facts and grew each time. The first reader who was asked "can you do it
+  in the hour, from this page alone?" said no, and the page was then cut to a quarter. What it
+  changes: a page for a person's limited time is first read cold for its use, by somebody who is
+  asked that question, and only then checked for its facts.
