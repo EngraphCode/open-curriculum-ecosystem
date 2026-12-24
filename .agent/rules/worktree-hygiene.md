@@ -408,8 +408,10 @@ each remote work branch first-hand: wanted work goes to a pull request and
 is driven to merged, since delivered means merged; everything else is
 deleted as the bot with read-back, in §6's two circumstances only, the
 conserved copy verified first for anything unmerged. The standing target is zero open pull requests. It
-is reached by landing, and no new work starts while the count is at or over the
-limit in `pr-lifecycle` §Phase 7 (owner, 2026-12-21).
+is reached by landing, never by capping intake: offered a per-seat intake
+bound as a route to it, the owner selected "No bound" (card answer,
+2026-09-26, relayed by the Director; one instance), and the Director's
+programme then read pull requests opened beside those merged.
 
 **The rule in the owner's words of 2026-10-19** (in-chat to the reviewer seat at
 n=1, after the seat reported that the relayed form "all work must be deleted or
