@@ -191,6 +191,15 @@ Failure semantics:
   as git reads it. Reading the setting (`git config core.hooksPath`, `--get`,
   `git config get`) is allowed, and so is an install, whose own process sets it.
   The pattern is a label, which an older build finds in no command.
+- `push-empty-source` — a `git push` whose refspec has only expansions before its
+  colon (`"$SRC:topic"`, `"$(…):topic"`): if they are empty, the push deletes the
+  remote branch. `"${SRC:?}:refs/heads/topic"` is allowed, since it stops the shell
+  when `SRC` is empty; so are a source with a written default (`${SRC:-HEAD}`) and
+  one with written text, such as `HEAD`, a commit id or `refs/heads/$BRANCH`. The
+  pattern is a label, which an older build finds in no command.
+- `push-variable-deletion` — a `git push` of a variable that the same line gives a
+  value beginning with a colon (`B=:topic; git push origin "$B"`), which is a
+  deletion. The pattern is a label, which an older build finds in no command.
 - `primary-branch-switch` — a command that switches the branch of the clone's
   primary checkout (the clone itself, not a linked worktree), or overwrites a file
   there: `git switch`, `git checkout` of one word, which may be a branch, a commit

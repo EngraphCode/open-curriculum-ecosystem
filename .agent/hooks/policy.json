@@ -61,6 +61,20 @@
           "reappraisal": "This deletes every remote branch that has no local branch of the same name. Push the one branch you mean, by name. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it. To drop stale remote-tracking refs from this clone, use `git fetch --prune`."
         },
         {
+          "pattern": "<push a source that may be empty>",
+          "match": "push-empty-source",
+          "concept": "remote-branch-deletion",
+          "citation": ".agent/rules/deletions-never-ride-a-push.md",
+          "reappraisal": "If the source before the colon is empty, this push deletes the remote branch. Write `\"${SRC:?}:refs/heads/topic\"`, which stops the shell when SRC is empty, or, for a commit just made, `HEAD:refs/heads/topic`. Give the output of a command to a variable first."
+        },
+        {
+          "pattern": "<push a variable that holds a deletion>",
+          "match": "push-variable-deletion",
+          "concept": "remote-branch-deletion",
+          "citation": ".agent/rules/deletions-never-ride-a-push.md",
+          "reappraisal": "This line gives the variable a value that begins with a colon, so the push deletes that remote branch. To push a commit, write `HEAD:refs/heads/topic`. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it."
+        },
+        {
           "pattern": "git send-pack",
           "match": "invocation",
           "concept": "gate-bypass",
