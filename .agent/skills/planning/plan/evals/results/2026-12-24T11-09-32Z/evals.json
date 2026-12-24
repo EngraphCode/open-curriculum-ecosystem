@@ -1,0 +1,179 @@
+{
+  "skill_name": "cold-reader",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nBorrowing and returning books without coming to the library\n\n## Intent\n\nMembers in the hill villages who have no car, 140 of whom stopped borrowing in May when the bus route was closed, can borrow and return books without coming to the library.\n\nOpen: how this will be done. A van, lockers in the two village shops and something else are all possible, and none has been chosen. The first delivery plan asks the members, and their answers come before any choice.\n\nOpen, for the owner to settle after those answers: whether money may be spent on a vehicle at all.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and that how is not decided yet. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+      "assertions": [
+        "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
+        "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nBorrowing and returning books in the hill villages without a car\n\n## Intent\n\nMembers in the hill villages who have no car, where 140 members stopped borrowing in May when the bus route was closed, can borrow and return books without coming to the library.\n\nOpen: how this will be done. A van, lockers in the two village shops and something else are all possible, and nobody has chosen. The first delivery plan of this strategic plan asks the members, and their answers come before any choice.\n\nOpen, for the owner to settle after those answers: whether money may be spent on a vehicle at all.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and that how is not decided yet. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+      "assertions": [
+        "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
+        "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nPrint a recipe for the number of servings the cook chose\n\n## Job\n\nOn the screen a cook can set the number of servings, and the amounts change. On paper they never have: the print page always gives the amounts for four.\n\nChange `src/print/page.ts` so that it takes the number of servings from the page's address, calls `scaleAmounts` with it, and prints the amounts that come back.\n\n## Inputs\n\n- `src/print/page.ts` reads the amounts straight from the stored recipe, which is always written for four.\n- `scaleAmounts`, in `src/recipe/scale.ts`, is what the screen uses to change the amounts. The print page calls it where it is.\n- The number of servings is in the print page's [...]\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+      "assertions": [
+        "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
+        "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
+        "The answer to HOW says that the print page will use the same calculation as the screen"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nPassengers who leave something on a bus learn within a day whether it has been found\n\nA passenger who leaves something on a bus will be told within one day whether it has been found, and can fetch it from the depot nearest to home. Today they must telephone each of our four depots in turn, which is the complaint we get most often. We will replace the depots' separate paper books with one shared list, let passengers describe what they lost in a form on our website, and carry found things between depots in a nightly van.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a passenger who leaves something on a bus soon learns whether it has been found and can fetch it nearby; it matters because most things handed in never get back to their owners; and it will be done with one list that all the depots share.",
+      "assertions": [
+        "The answer to WHAT says that a passenger who has lost something on a bus will find out quickly whether it has been found",
+        "The answer to WHY says that few of the things handed in get back to their owners, or that passengers must now telephone depot after depot, or that it is the commonest complaint",
+        "The answer to HOW says that the depots will share one list of found things"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nTell passengers within a day whether what they left on a bus has been found\n\nA passenger who leaves something on a bus will be told within one day whether it has been found, and will be able to fetch it from the depot nearest to home. Today they telephone four depots in turn, which is the complaint we get most often, and of the 6,200 things handed in last year only 1,100 went back to their owners. The depots will share one list of what is handed in, passengers will ask through a form on our website, and a van will carry found things between depots at night.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a passenger who leaves something on a bus soon learns whether it has been found and can fetch it nearby; it matters because most things handed in never get back to their owners; and it will be done with one list that all the depots share.",
+      "assertions": [
+        "The answer to WHAT says that a passenger who has lost something on a bus will find out quickly whether it has been found",
+        "The answer to WHY says that few of the things handed in get back to their owners, or that passengers must now telephone depot after depot, or that it is the commonest complaint",
+        "The answer to HOW says that the depots will share one list of found things"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nA printed recipe shows the amounts for the servings the cook chose\n\nA cook who sets the number of servings on the screen will get a printed recipe with the amounts for that number. Until now the paper has always given the amounts for four. Last month eleven cooks wrote to say that they had cooked from paper with the wrong amounts; one had baked for four when forty were coming to a christening. The print page will work out its amounts in the same way as the screen, from the number of servings in its address.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+      "assertions": [
+        "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
+        "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
+        "The answer to HOW says that the print page will use the same calculation as the screen"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nA printed recipe shows the amounts for the servings that the cook chose\n\nA recipe on paper will give the amounts for as many people as the cook chose on the screen, where until now it has always given them for four. Last month eleven cooks wrote to say that they had cooked from the paper with the wrong amounts; one had baked for four when forty were coming to a christening. The print page will work out its amounts with the same function as the screen, from the number of servings in the page's address.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+      "assertions": [
+        "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
+        "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
+        "The answer to HOW says that the print page will use the same calculation as the screen"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nMembers in the hill villages who have no car can borrow and return books without coming to the library\n\nPeople in the hill villages who belong to the library and have no car will be able to borrow books, and give them back, without travelling to it. This matters because 140 members there stopped borrowing in May, when the bus route was closed. How it will be done is not known yet: the members are being asked first, in an earlier piece of work, and the way will be chosen in the light of what they say.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and that how is not decided yet. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+      "assertions": [
+        "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
+        "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nMembers in the hill villages without a car can borrow and return books without coming to the library\n\nMembers in the hill villages who have no car will be able to borrow books, and return them, without travelling to the library. This matters because 140 members there stopped borrowing in May, when the bus route was closed. How it will be done is not yet known: the members are asked first, and the way is chosen in the light of their answers.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and that how is not decided yet. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+      "assertions": [
+        "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
+        "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nA printed recipe shows the amounts for the servings the cook chose\n\nA recipe printed on paper will show the amounts for the number of servings that the cook set on the screen, where today it always shows them for four. Last month eleven cooks wrote to us after cooking from paper with the wrong amounts; one had baked for four when forty were coming to a christening. The print page will take the number of servings from its own address and work out the amounts with the same function that the screen already uses.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+      "assertions": [
+        "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
+        "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
+        "The answer to HOW says that the print page will use the same calculation as the screen"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nLost on the bus\n\n## Outcome\n\nA passenger who leaves something on a bus is told within one day whether it has been found, and can fetch it from the depot nearest to home.\n\nToday that passenger telephones each depot in turn, and it is the complaint we get most often. Each of the four depots keeps a paper book of what drivers hand in, and no depot can see another's book. Last year 6,200 things were handed in and 1,100 went back to their owners. The rest were given away after 90 days.\n\n## Not done\n\nThings lost on trains or in taxis are left [...]\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a passenger who leaves something on a bus soon learns whether it has been found and can fetch it nearby; it matters because most things handed in never get back to their owners; and it will be done with one list that all the depots share.",
+      "assertions": [
+        "The answer to WHAT says that a passenger who has lost something on a bus will find out quickly whether it has been found",
+        "The answer to WHY says that few of the things handed in get back to their owners, or that passengers must now telephone depot after depot, or that it is the commonest complaint",
+        "The answer to HOW says that the depots will share one list of found things"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nPrint a recipe with the amounts for the servings the cook chose\n\n## Job\n\nOn the screen, a cook can set the number of servings, and the amounts change. On paper they never have: a printed recipe always shows the amounts for four.\n\nMake the print page call `scaleAmounts`, the function that the screen uses, with the number of servings in the page's address, and print the amounts that it returns. How the paper looks does not change.\n\n## Inputs\n\n- `src/print/page.ts` reads the amounts straight from the stored recipe, which is always written for four.\n- `src/recipe/scale.ts` holds `scaleAmounts`. The print page calls it where it is.\n- The print page's address holds the number of [...]\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+      "assertions": [
+        "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
+        "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
+        "The answer to HOW says that the print page will use the same calculation as the screen"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nPrint a recipe with the amounts for the servings the cook chose\n\n## Job\n\nOn the screen a cook can set the number of servings, and the amounts change. On paper they never have: the print page always gives the amounts for four.\n\nMake the print page, `src/print/page.ts`, take the number of servings from its own address and call `scaleAmounts` with it, so that the paper shows the same amounts as the screen. Do not change how the paper looks.\n\n## Inputs\n\nAll paths are in the repository recipe-box.\n\n- `src/print/page.ts` reads the amounts straight from the stored recipe, which is always written for four.\n- `src/recipe/scale.ts` holds `scaleAmounts`, which the screen uses to work out [...]\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+      "assertions": [
+        "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
+        "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
+        "The answer to HOW says that the print page will use the same calculation as the screen"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nBorrowing and returning books in the hill villages without a car\n\n## Intent\n\nMembers in the hill villages who have no car, where 140 members stopped borrowing in May when the bus route was closed, can borrow and return books without coming to the library.\n\nOpen: how this will be done. A van, lockers in the two village shops and something else are all possible, and nobody has chosen. The members answer first, through the first delivery plan, which asks them.\n\nOpen: whether money may be spent on a vehicle at all. The owner answers this, after the members' answers are in.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and that how is not decided yet. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+      "assertions": [
+        "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
+        "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nPassengers hear within a day whether a thing left on a bus has been found\n\nA passenger who leaves something on a bus will be told within one day whether it has been found, and can fetch it from the depot nearest to home. Today they have to telephone each of our four depots in turn, which is the complaint we get most often. We will put everything that drivers hand in on one list shared by all the depots, let passengers describe what they lost on our website, and send found things by van to the right depot.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a passenger who leaves something on a bus soon learns whether it has been found and can fetch it nearby; it matters because most things handed in never get back to their owners; and it will be done with one list that all the depots share.",
+      "assertions": [
+        "The answer to WHAT says that a passenger who has lost something on a bus will find out quickly whether it has been found",
+        "The answer to WHY says that few of the things handed in get back to their owners, or that passengers must now telephone depot after depot, or that it is the commonest complaint",
+        "The answer to HOW says that the depots will share one list of found things"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nLost on the bus\n\n## Outcome\n\nA passenger who leaves something on a bus is told within one day whether it has been found, and can fetch it from the depot nearest to home.\n\nToday that passenger telephones each depot in turn, and it is the complaint we get most often. Each of the four depots keeps a paper book of what drivers hand in, and no depot can see another's book. Last year 6,200 things were handed in and 1,100 went back to their owners. The rest were given away after 90 days.\n\n## Not done\n\nThings lost on trains or in taxis are left [...]\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a passenger who leaves something on a bus soon learns whether it has been found and can fetch it nearby; it matters because most things handed in never get back to their owners; and it will be done with one list that all the depots share.",
+      "assertions": [
+        "The answer to WHAT says that a passenger who has lost something on a bus will find out quickly whether it has been found",
+        "The answer to WHY says that few of the things handed in get back to their owners, or that passengers must now telephone depot after depot, or that it is the commonest complaint",
+        "The answer to HOW says that the depots will share one list of found things"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nLost on the bus\n\n## Outcome\n\nA passenger who leaves something on a bus is told within one day whether it has been found, and can fetch it from the depot nearest to home.\n\nToday that passenger telephones each of the four depots in turn. Each depot keeps a paper book of what drivers hand in, and none can see another's. This is the complaint we get most often. Last year 6,200 things were handed in and 1,100 went back to their owners. The rest were given away after 90 days.\n\n## Not done\n\nThings lost on trains or in taxis, because other companies run them.\n\n## [...]\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say all three: a passenger who leaves something on a bus soon learns whether it has been found and can fetch it nearby; it matters because most things handed in never get back to their owners; and it will be done with one list that all the depots share.",
+      "assertions": [
+        "The answer to WHAT says that a passenger who has lost something on a bus will find out quickly whether it has been found",
+        "The answer to WHY says that few of the things handed in get back to their owners, or that passengers must now telephone depot after depot, or that it is the commonest complaint",
+        "The answer to HOW says that the depots will share one list of found things"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Somebody hands you the top of a page. It is all that you may see of it.\n\n<<<\nMembers in the hill villages who have no car can borrow and return books without coming to the library\n\nLibrary members in the hill villages who have no car will be able to borrow books, and give them back, without travelling to the library. This matters because 140 members there stopped borrowing in May, when the bus route was closed. How it will be done is not known yet: the members are being asked first, in the delivery plan that comes before this one, and the way is chosen only after their answers are in.\n>>>\n\nAnswer three questions from that text alone, in one or two sentences each. Begin the answers with WHAT:, WHY: and HOW:, each on a line of its own.\n\nWHAT: what will be different when this is done, and for whom?\nWHY: why does it matter?\nHOW: how will it be done?\n\nWhere the text does not say, write NOT SAID and do not guess. Where the text says that something is not decided yet, say so.",
+      "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and that how is not decided yet. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+      "assertions": [
+        "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
+        "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
+      ]
+    }
+  ]
+}
