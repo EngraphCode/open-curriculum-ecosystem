@@ -65,7 +65,9 @@ commit that copy.
 3. A look comes first: one run a case of the new side, with `--runs 1` in the command below, for each case that the
    change is about and its twin. Where a case or its twin comes out otherwise than on the earlier text, both go to
    three new runs a side, and the look is not counted among them. Where neither does, write "no difference shown",
-   which is no pass and no reason to keep.
+   which is no pass and no reason to keep. The first look is the earlier side only while the text that a pair tests is
+   as it was at `86ec3fc3a`. Where that has changed since, as in the words on splitting for cases 25 and 26, look at
+   the earlier side again first.
 4. For the runs that count, run the side without the change first, then the other, each in its own worktree. `--case`
    picks one case and its twin:
 
