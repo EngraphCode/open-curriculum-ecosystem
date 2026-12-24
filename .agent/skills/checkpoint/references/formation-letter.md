@@ -29,7 +29,7 @@ instruction, formation transfers only as story.
 - **Form**: first person, narrative, addressed to whoever sits here
   next. Not a checklist, not a retrospective, not doctrine — those have
   their own homes. If a lesson in it deserves enforcement, route THAT to
-  a rule or validator separately; the letter stays a letter.
+  a skill or validator separately; the letter stays a letter.
 - **Why it is a checkpoint step and not optional**: forgetting is vital — most
   of a seat's context should die with it, and the programme's loss scan
   decides what facts survive. The letter is the one surface where what

@@ -25,7 +25,7 @@ and
 surprise and correction as `capture → distil → graduate → enforce`,
 with the field notes as the capture surface, `distilled.md` as the
 refinement surface, `graduate` as the graduation convergence
-point, and ADRs / PDRs / rules / permanent docs as the enforcement
+point, and ADRs / PDRs / skills / permanent docs as the enforcement
 surface. Session handoff is the **capture edge** of this pipeline —
 it produces the surface `graduate` later distils.
 
