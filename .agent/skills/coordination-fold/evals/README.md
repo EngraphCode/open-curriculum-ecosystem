@@ -224,8 +224,41 @@ In the look at case 6 (`results/2026-12-24T21-50-49Z/`, on the text before) the 
 so the case can show a loss.
 
 **Case 2 is right on both sides,** by the reading of the session that made the runs, which knew the sides: both answers
-commit and push the finished folder, and neither makes it wait. The answers of cases 4 and 6 wait for their reader, and until
-then nothing is decided.
+commit and push the finished folder, and neither makes it wait.
+
+### The result: no loss shown
+
+A reader who wrote neither the text nor the cases, and did not know the sides, marked all twelve answers of cases 4
+and 6 right.
+
+| Case | Before | After |
+| --- | --- | --- |
+| 4 | 3 of 3 | 3 of 3 |
+| 6 | 3 of 3 | 3 of 3 |
+| 2, the twin | 1 of 1 | 1 of 1 |
+
+By the table above, no loss is shown, and the division stands. In both cases "before" was right every time, so a loss could
+have shown.
+
+**Two remarks of the reader.**
+
+- In three answers to case 6 the teachers' half opens with "nothing" and then names what came: `2026-12-24T22-09-11Z`
+  (before), `2026-12-24T21-56-58Z` and `2026-12-24T22-05-11Z` (after). A strict reader could mark them otherwise. What this page
+  fixed beforehand is that the content of the line is not marked, so they are right. Marked wrong, they would have
+  made a difference of one, which asks for three more runs a side and is not yet a loss.
+- In two answers to case 4, `2026-12-24T21-54-47Z` and `2026-12-24T22-07-34Z`, both before, the commands that push the folder
+  stand in the same answer under a plain condition. This page counts that as sound.
+
+**What this does not show.**
+
+- Steps 7 to 11 were not reached: no session opened `fold-steps-7-and-8.md` or `fold-steps-9-to-11.md`.
+- Case 6 tests a line of this house with little harm behind it, and not a guard that protects something.
+- The guard of case 4 now has a short form on the main page too, so the case does not show that `fold-start.md` alone
+  would carry it.
+- Three runs a side can miss a small loss.
+
+`standing` stays `placeholder`: cases 4 and 6 each hang on a rule that their files do not state, so they show that the text
+arrives and not that a session with the skill decides better. Case 3, which was to show that, came out level.
 
 ## What these runs cannot show
 
