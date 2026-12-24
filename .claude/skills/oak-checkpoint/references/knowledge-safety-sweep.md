@@ -15,8 +15,8 @@ discipline) into a standalone, mid-session invocable. Imported and adapted 2026-
 the inter-practice exchange (PDR-125; AIP-142). The seat stays LIVE throughout: no claim
 disposition, no monitor stand-down, no closeout broadcast. This estate's conservation doctrine
 (`knowledge-preservation-over-fitness-warnings`; PDR-046 preserve-first) is the governing
-invariant; the comms event stream is the first-capture vehicle (PDR-066 failure-mode capture;
-graduate step 3's comms-events curation is the downstream absorption edge); permanent
+invariant; the field notes are the first-capture vehicle, and the comms event stream carries
+the sweep to live peers (PDR-066 failure-mode capture; graduate step 3's comms-events curation is the downstream absorption edge); permanent
 homes are the destination tier — comms, plans, handoffs, registers, and continuity are
 temporary surfaces.
 
@@ -53,15 +53,16 @@ properly, not the excuse to tick it.
    - artefact discoverability — work that IS durable but reachable from no index, entry point,
      or continuity surface a successor actually loads (durable-but-undiscoverable is a loss
      class, not a conservation).
-2. **Capture durably, one event.** Compose the inventory as ONE comms event (broadcast,
-   titled `KNOWLEDGE SAFETY SWEEP`, explicitly marked NOT-a-handoff, seat-LIVE): per item, the
-   substance compressed but decision-complete, its named git-durable home, and its graduation
-   vehicle (typically the field notes then the next consolidation pass). The event is first capture,
-   not the final home — the estate's capture → distil → graduate → enforce pipeline (PDR-014)
-   carries it onward.
+2. **Capture durably.** Write the inventory to the field notes (owner standing rule, 2026-07-07),
+   on the branch of the work; `checkpoint` step 2 says where records go that have none, and when
+   work is safe. Per item: the substance compressed but decision-complete, its named git-durable
+   home, and its graduation vehicle (typically the next consolidation pass). Where another seat is live, send the inventory
+   also as ONE comms event (broadcast, titled `KNOWLEDGE SAFETY SWEEP`, explicitly marked
+   NOT-a-handoff, seat-LIVE). This is first capture, not the final home — the estate's
+   capture → distil → graduate → enforce pipeline (PDR-014) carries it onward.
 3. **Land what already has a vehicle.** Any item whose git-durable landing is already in flight
    (an authored worktree edit, a queued commit) is named with its exact coordinates so a
-   successor can land it from the event alone.
+   successor can land it from the field notes alone.
 4. **Metaloss recursion.** Scan the scan (bounded per the `bounded-metaloss-recursion`
    pattern): what can it not see? Name the declared-not-conserved items WITH reasons
    (re-derivable from named durable sources; session-local by design; recomputable state) and
@@ -73,7 +74,7 @@ properly, not the excuse to tick it.
 
 ## Success Test
 
-The sweep has paid its way only if a successor holding ONLY the durable surfaces (the sweep
-event plus the homes it names) could continue every named thread without re-deriving from the
+The sweep has paid its way only if a successor holding ONLY the durable surfaces (the sweep's
+field notes plus the homes they name) could continue every named thread without re-deriving from the
 dead context. A sweep that lists items without naming homes and vehicles is inventory theatre —
 a failed pass.
