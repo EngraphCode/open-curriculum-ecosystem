@@ -10,7 +10,7 @@ pdr_kind: governance
 [PDR-009](PDR-009-canonical-first-cross-platform-architecture.md)
 (canonical-first agent artefact architecture);
 [PDR-010](PDR-010-domain-specialist-capability-pattern.md)
-(capability triplets and optional tooling);
+(specialist capabilities and optional tooling);
 [PDR-011](PDR-011-continuity-surfaces-and-surprise-pipeline.md)
 (continuity and knowledge loop);
 [PDR-024](PDR-024-vital-integration-surfaces.md)
@@ -19,6 +19,9 @@ pdr_kind: governance
 (thread, session, and identity model);
 [PDR-029](PDR-029-perturbation-mechanism-bundle.md)
 (agent-work tripwires).
+**Amended**: 2026-12-24 — the reference to PDR-010 no longer names
+triplets, because that record no longer requires a companion skill. The
+human engineer approved this change on 2026-12-24.
 
 ## Context
 
