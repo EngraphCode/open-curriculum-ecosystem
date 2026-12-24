@@ -3160,3 +3160,37 @@ Written by an Implementer from the Coordinator's judgements, which are the seat'
 - `skill-candidate:` making-and-changing-skills: make a new skill or change one, with its evals. The
   work of this session on eval suites wanted it. `author-skills` covers some of this, but it is
   under assessment, so no session is offered it.
+
+## 2026-12-24 — Callisto herds Radiance (d71bb0), Coordinator: the guard lane's close
+
+Two days, one lane, a session compacted many times. One instance each, but for the first, which is the
+second of its kind.
+
+- **A branch that stands on another waits for that one's merge before its own last push** (two
+  instances on one day). A pull request had taken in the head of another, and that one merged first.
+  GitHub then had two merge bases and called the second conflicting, where git merged it cleanly; its
+  required checks did not run. One merge of `main` cured it, at the price of one more push through the
+  whole check. Pull request 658, which stood on 652, is the second instance. What it changes: the last
+  push of the upper branch waits.
+- **A watch on a pull request's checks that starts straight after the push fails,** because no check is
+  registered yet, and its failure looks like a red check. What it changes: read that the checks are
+  listed for the new head, and then start the watch.
+- **A test with made-up paths was true on one kind of system only.** Four readings and the push's own
+  checks passed it, and GitHub's Windows job did not (658). What it changes: a test builds a path with
+  the same functions as the code that reads it.
+- **A summary of a compacted session reports promises as done.** Read back from the log at the close,
+  three small promises had not been kept, and no summary had said so. What it changes: `checkpoint`'s
+  promises sweep is done from the log, as the skill says, by one agent with nothing else to do.
+- **The reason in a final report was not the reason in the decision.** Work was left out by a stop rule,
+  and the report said that it was for the cost. What it changes: a reason is copied from the message in
+  which it was decided.
+
+### Skill use
+
+- `skill:checkpoint` changed: its order to read the promises from the log, and not from the summaries,
+  found the three.
+- `skill:start-right` confirmed: asked for at the opening, and again after a change of account.
+- `skill:field-notes` missed: it is meant for every session from the first action. The notes were written
+  at pauses, from memory, and some were first written at the close.
+- `skill:metacognition`, `skill:reason` and `skill:proportionality`: their texts were read and used for
+  the decision matrix, and no use was recorded, because they were opened as files.
