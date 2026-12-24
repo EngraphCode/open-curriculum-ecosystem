@@ -5,8 +5,10 @@ Part of [the `under-the-hood` skill](../SKILL.md). Read this when the person is 
 ## The Primer Edge (PDR-112)
 
 There is a portable, repo-independent primer, `working-with-agentic-ai`, for
-someone new to working with AI coding agents *in general*. It is the lead-in
-member of the teaching-surface family across the portability seam defined by
+someone new to working with AI coding agents *in general*. It is not a loaded
+skill: read and follow
+`.agent/skills-under-assessment/orientation/working-with-agentic-ai/SKILL-CANONICAL.md`.
+It is the lead-in member of the teaching-surface family across the portability seam defined by
 PDR-112: it carries its own content, ends at a single named hand-off edge, and
 **this lens is the continuation behind that edge**. When the person is new to
 agentic AI in general (not only new to this repo), suggest the primer first as a

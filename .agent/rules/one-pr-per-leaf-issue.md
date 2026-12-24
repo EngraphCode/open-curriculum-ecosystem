@@ -71,7 +71,7 @@ An issue is split — never stretched — when its work crosses:
 
 - **repositories** (one leaf per repo; a leaf never spans two);
 - **the repo boundary itself** — in-repo work and out-of-repo work (a vendor portal,
-  a hosting dashboard, an identity provider's console, a knowledge-base page) are
+  a hosting dashboard, an identity provider's console) are
   different leaves, because out-of-repo work has no PR to close it and would
   otherwise hold an in-repo leaf open indefinitely;
 - **decision and delivery** — an issue that must be *decided* before it can be

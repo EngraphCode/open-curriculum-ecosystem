@@ -6,7 +6,7 @@
     "delivery-plan-state": {
       "severity": "error",
       "places": [
-        "beta/delivery-plan-6.md"
+        "beta/delivery-plans/delivery-plan-6.md"
       ]
     }
   }

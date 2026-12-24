@@ -17,6 +17,7 @@ import { parseTurtle } from '@oaknational/graph-ingest/turtle';
 import type { RuleQuery } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
+import { fileFacts } from './file-facts.js';
 import type { TextFile } from './file-system.js';
 import { QUERY_ENDING, type OntologyFiles } from './read-ontology.js';
 import type { PlanSet } from './read-roots.js';
@@ -60,7 +61,8 @@ export interface PlanningGraph {
   readonly words: ReadonlyMap<string, string>;
 }
 
-function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {
+/** Read each file by itself, as Turtle, and put their statements together. The first that is not Turtle is the error. */
+export function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], OntologyError> {
   const quads: Quad[] = [];
   for (const { path, text } of files) {
     const parsed = parseTurtle(text);
@@ -96,9 +98,9 @@ function headingsOf(terms: readonly Quad[]): readonly string[] {
   );
 }
 
-/** A rule that is a query has the name of its file. */
-function toRuleQuery({ path, text }: TextFile): RuleQuery {
-  return { rule: `${RULE_BASE}${posix.basename(path, QUERY_ENDING)}`, text };
+/** A rule that is a query has the name of its file, after what the addresses of its rules start with. */
+export function toRuleQuery({ path, text }: TextFile, base: string): RuleQuery {
+  return { rule: `${base}${posix.basename(path, QUERY_ENDING)}`, text };
 }
 
 /** Read the ontology from the text of its files. */
@@ -114,7 +116,7 @@ export function readOntology(files: OntologyFiles): Result<PlanningOntology, Ont
         terms: terms.value,
         headings: headingsOf(terms.value),
         shapes: shapes.value,
-        ruleQueries: files.ruleQueries.map(toRuleQuery),
+        ruleQueries: files.ruleQueries.map((file) => toRuleQuery(file, RULE_BASE)),
       })
     : shapes;
 }
@@ -142,8 +144,8 @@ export function ruleNames({ shapes, ruleQueries }: PlanningOntology): readonly s
 }
 
 /**
- * Make one graph of the plans, the terms of the ontology, and a statement for
- * each repository read, so that one with no plan is in the graph too.
+ * Make one graph of the plans, the file of each, the terms of the ontology, and a
+ * statement for each repository read, so that one with no plan is in the graph too.
  *
  * While any file cannot be read there is no graph: the error is every fault of
  * every file.
@@ -164,5 +166,9 @@ export async function buildGraph(
       namedNode(PLAN_REPOSITORY),
     ),
   );
-  return ok({ quads: [...terms, ...roots, ...quads], origins, words: wordsOf(context) });
+  return ok({
+    quads: [...terms, ...roots, ...quads, ...fileFacts(quads, origins)],
+    origins,
+    words: wordsOf(context),
+  });
 }

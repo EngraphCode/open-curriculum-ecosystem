@@ -49,7 +49,7 @@ Codex sessions with `CODEX_THREAD_ID` available must derive a named
   that conversation, record a joint decision when peer commitment is
   needed, open an owner escalation under
   `.agent/state/collaboration/escalations/`, or ask the owner via
-  `AskUserQuestion`.
+  `AskUserQuestion` (in a team with a Director, ask the Director).
   Record the decision in your own claim's `notes` field citing the other
   agent's `claim_id` and, when used, the `conversation_id` (and additionally
   append a comms event if the decision requires
@@ -137,17 +137,21 @@ pnpm agent-tools:collaboration-state -- claims open|heartbeat|close|archive-stal
 
 The claim of an open pull request that another session has taken on stays
 active until the pull request merges or closes (`start-right` §Closeout
-Contract (`references/closeout.md`)). For every other claim, write durable closure history, then
-remove your active entry:
+Contract (`references/closeout.md`)). Close every other claim of your own with
+one command, which writes the closure to `closed-claims.archive.json` and
+removes the entry from `active-claims.json`:
 
-1. Copy the active claim into `closed-claims.archive.json`.
-2. Add `archived_at` plus `closure.kind: "explicit"`,
-   `closure.closed_at`, `closure.closed_by`, `closure.summary`, and at
-   least one `closure.evidence[]` reference.
-3. Remove your entry from `active-claims.json`.
+```bash
+pnpm agent-tools:collaboration-state -- claims close --active <path> --claim-id <id> \
+  --summary <text> --platform <platform> --model <model>
+```
+
+Name the durable evidence in the summary: the command itself records only the
+claim as evidence.
 
 If the owner closes a claim on an agent's behalf, use
-`closure.kind: "owner_forced"` and cite the owner direction. Crashed
+`closure.kind: "owner_forced"` and cite the owner direction; `claims close`
+records `explicit` only, so that closure is written by hand. Crashed
 sessions whose claims never close are handled by the graduate
 stale-claim audit with `closure.kind: "stale"`. The agent is not stranded
 by a peer's failure to close.

@@ -56,20 +56,20 @@ Run these steps **before** formulating the commit message.
 
 4. **Enumerate the active constraints** based on the preset in use. The active
    constraints are whatever the commitlint preset declares; the rules below are
-   the defaults for `@commitlint/config-conventional`, the most common preset
-   (currently in use in this repo). If the config `extends` a different preset,
+   the defaults for `@commitlint/config-conventional`
+   (in use in this repo). If the config `extends` a different preset,
    or layers on `rules:` overrides, surface those instead.
 
    **`@commitlint/config-conventional` defaults**:
 
    | Rule | Effective constraint |
    | --- | --- |
-   | `header-max-length` | Header ≤ **100 chars** (the whole first line: `type(scope): subject`) |
-   | `body-max-line-length` | Each body line ≤ **100 chars** (wrap manually) |
+   | `header-max-length`, `header-trim` | Header ≤ **100 chars** (the whole first line: `type(scope): subject`), no space before or after it |
+   | `header-breaking-change` | Header must NOT start with `BREAKING CHANGE:` or `BREAKING-CHANGE:` |
+   | `body-max-line-length`, `footer-max-line-length` | Each body or footer line ≤ **100 chars** (wrap manually) |
    | `type-empty` | Type is **required** |
    | `type-case` | Type must be **lower-case** |
    | `type-enum` | Type ∈ \{`build`, `chore`, `ci`, `docs`, `feat`, `fix`, `perf`, `refactor`, `revert`, `style`, `test`\} |
-   | `scope-case` | Scope (if present) must be **lower-case** |
    | `subject-empty` | Subject is **required** |
    | `subject-case` | Subject must NOT be `sentence-case`, `start-case`, `pascal-case`, or `upper-case` — effectively start **lower-case** |
    | `subject-full-stop` | Subject must NOT end with `.` |
@@ -96,14 +96,14 @@ Every commit reads one of the first two files, by checkout. Read the file for th
 | [`references/footer-trap-amend.md`](../../../.agent/skills/change-custody/commit/references/footer-trap-amend.md) | When a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included |
 | [`references/checks-and-hooks.md`](../../../.agent/skills/change-custody/commit/references/checks-and-hooks.md) | When any check or hook refuses, warns or looks void, in any checkout, before proposing a response: advisory or blocking, repair or escalate. Also when hooks do not run under a standing `HUSKY=0` ruling (the substitute set is blocking per commit), when the advisory orchestrator is run directly on a draft message, and when a commit command's exit code needs reading |
 | [`references/launch-forms.md`](../../../.agent/skills/change-custody/commit/references/launch-forms.md) | When `git commit` output is cut off mid-hook, or `commit-queue -- commit` fails: no other route lands that commit. Also for how a message of several lines is passed, and when a chain script opens a push window |
-| [`references/change-kinds.md`](../../../.agent/skills/change-custody/commit/references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), touches version-bearing files (step 5 of Before You Draft is here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
+| [`references/change-kinds.md`](../../../.agent/skills/change-custody/commit/references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), has a message with a breaking-change word or a line that starts `type!:` or `type(scope)!:` (refused: step 5 of Before You Draft, here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
 
 ## Process
 
 Before opening the four-move protocol (`primary-queue.md`):
 
-1. `git status`, `git diff --staged`, then `git diff`, each in a call of
-   its own — understand what will be committed.
+1. `git status`, then the two reads that `stage-by-explicit-pathspec` orders
+   before staging, each in its own call — understand what will be committed.
 2. Do not run the quality gates before or beside the commit: the
    commit's own hook is the gate (owner, 2026-09-14, verbatim: "the
    commit triggers the gates, there is no point and a fair amount of
@@ -128,10 +128,9 @@ Before opening the four-move protocol (`primary-queue.md`):
 3. Stage selectively — never blindly `git add .`. Skip `.env`,
    credentials, `bulk-downloads/`. The `commit-queue` enqueue +
    guard chain in move 2 enforces explicit pathspecs by design.
-4. Draft the message against the enumerated constraints above. The
-   `commit-queue commit` workflow in move 3 invokes the advisory
-   orchestrator (which runs the message check) as part of its
-   composition; no separate manual format-check pass is required.
+4. Draft the message against the constraints above and check its file
+   yourself (Commit Message Template): the orchestrator in move 3
+   stops at its first failure and may never reach the message.
 5. On harness platforms, run long `git commit` invocations via the
    platform's background-task mechanism (`run_in_background`), never a
    shell-level detach — `& disown` inside a foreground call severs the
@@ -145,10 +144,10 @@ Before opening the four-move protocol (`primary-queue.md`):
    the chained second commit SWEEPS it (2026-07-22: a
    commitlint subject-case failure left cycle 1 staged; the chained
    cycle-2 commit swept both bundles into one). Layered gates also mask
-   serially (prettier, then whole-tree lint, then commit-msg each
-   surface only after the previous is cured) — the pre-draft message
-   check in step 4 collapses the commit-msg layer out of that ladder
-   for ~1s of cost.
+   serially (the secret scan, prettier, markdownlint, lint of the changed
+   workspaces, then commit-msg, each only after the previous is cured) — the
+   pre-draft message check in step 4 collapses the commit-msg layer out of that
+   ladder for ~1s of cost.
 
 ## Commit Message Template
 
@@ -202,23 +201,15 @@ Additional prohibitions:
   `.husky` branch guard refuses it mechanically — the rule enumerates the
   hooks).
   Branch first; if commits are already stranded on local `main`, fetch,
-  preserve them on a branch, and re-home `main` to `origin/main`.
+  `git branch <name> main`, and read what it holds. Wanted work lands by a pull
+  request, merged with a merge commit, after which local `main` fast-forwards;
+  to discard commits that nobody wants, and that are not proven on the default
+  branch, needs the owner's authorisation
+  ([`worktree-hygiene`](../../../.agent/rules/worktree-hygiene.md)).
 - **Never** force-push to `main` / `master`.
-- **Never** amend commits already pushed to remote. The precondition needs one
-  extra clause, because the plain form does not hold under backgrounding: the
-  question is not "has this been pushed?" but **"has this been pushed — as of
-  now, with nothing in flight that could change the answer?"** Read the remote
-  ref at the instant of the amend, not before the reasoning that leads to it,
-  AND confirm no push, background task, or other seat's operation is running
-  against that ref. Worked instance 2026-08-05: a seat read the remote ref, got
-  a correct "not pushed" answer, and amended — while its own backgrounded
-  commit-and-push task was still in flight and landed in between. The push was
-  then correctly refused as non-fast-forward, so nothing was lost, and the
-  reconciliation was cheap only because the amend had changed the message alone;
-  an amend that also touched content would have left divergent content with no
-  clean pointer move available. The general shape is the pattern
-  `observation-that-does-not-bear-on-the-claim` § the race; the operative
-  discipline is that an in-flight task's partial log is never a completed result.
+- **Never** amend a commit, pushed or not: the Claude Code settings and the Codex
+  rules refuse it. Make a new commit instead
+  ([`footer-trap-amend.md`](../../../.agent/skills/change-custody/commit/references/footer-trap-amend.md)).
 - **Never** skip a hook outside the owner's standing rulings in
   [`no-verify-requires-fresh-authorisation`](../../../.agent/rules/no-verify-requires-fresh-authorisation.md),
   and never propose it: only he may start that. If a hook fails, **fix the

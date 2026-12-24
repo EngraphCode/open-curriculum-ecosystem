@@ -1,3 +1,3 @@
 In progress (2 live delivery plans)
-- Search by soil and light (alpha/delivery-plan-1.md): 4 not taken, 0 taken
-- Warnings by message (beta/delivery-plan-6.md): 2 not taken, 0 taken
+- Search by soil and light (alpha/delivery-plans/delivery-plan-1.md): 4 not taken, 0 taken, 2 closed
+- Warnings by message (beta/delivery-plans/delivery-plan-6.md): 2 not taken, 0 taken, 0 closed

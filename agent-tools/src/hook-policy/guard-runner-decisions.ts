@@ -51,11 +51,12 @@ export function resolveGuardExitCode(code: number | null, signal: NodeJS.Signals
 /**
  * What a person runs to build or repair a guard, in order, in the checkout that
  * needs it. The turbo form also builds the workspaces the guard imports, which
- * `pnpm agent-tools:build` does not. `.agent/hooks/README.md` gives the same
+ * `pnpm agent-tools:build` does not, and `--force=true` builds the guard anew, where the
+ * cache could restore the failed one. `.agent/hooks/README.md` gives the same
  * steps in prose (Markdown cannot import this constant).
  */
 export const GUARD_REPAIR_STEPS =
-  'pnpm install, then pnpm exec turbo run build --filter=@oaknational/agent-tools';
+  'pnpm install, then pnpm exec turbo run build --force=true --filter=@oaknational/agent-tools';
 
 /**
  * Say how a guard failed, for {@link describeGuardFailure}.

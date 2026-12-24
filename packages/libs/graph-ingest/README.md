@@ -43,16 +43,12 @@ address given as a context is refused.
   second block that comes after some text is not looked for.
 - **Headings.** One form counts: a line that starts with `##`, as Markdown reads
   one, outside a fenced block and an HTML comment. **Text underlined with `---` is
-  not seen as a heading**, so one that is on no list is not refused. A fenced block
-  or a comment that is never closed is refused, since it would hide every heading
-  after it.
+  not seen as a heading**, and nor is a heading in `<h2>` tags, on the line of a list
+  item or in a quotation. So one of these that is on no list is not refused, and its
+  text is counted in the page's size. A fenced block or a comment that is never closed is
+  refused, as `unclosed-block`, since it would hide every heading after it.
 - **Text before the first heading** is in the page's size, and in no section and
   no digest.
-- **Generated lists** stand between `<!-- generated:start -->` and
-  `<!-- generated:end -->`, each on a line of its own. They are left out of the
-  page's size and of its digests. A `##` heading between the two is refused.
-  Capitals make no difference to a marker, and words may follow its name. A
-  section that holds only a generated list with nothing in it counts as empty.
 - **A limit.** Under a numbered item, a fence that opens and closes at different
   indents can be misread.
 - **Groups.** A field that the context gives fields of its own, by a scoped

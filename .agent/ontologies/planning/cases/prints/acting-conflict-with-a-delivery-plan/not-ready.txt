@@ -1,4 +1,6 @@
-Not ready (3)
-- Labels that carry the light (alpha/work-plan-4.md): waits for The search itself (alpha/work-plan-2.md): the three steps as the search uses them
-- Send one message (beta/work-plan-11.md): conflicts with The search itself (alpha/work-plan-2.md), which is taken: the list of towns, which both change
-- Send one message (beta/work-plan-11.md): conflicts with Labels that carry the soil (alpha/work-plan-3.md), which is taken: the list of towns, which both change
+Not ready (2)
+- Labels that carry the light (alpha/work-plans/work-plan-4.md)
+  - waits for The search itself (alpha/work-plans/work-plan-2.md): the three steps as the search uses them
+- Send one message (beta/work-plans/work-plan-11.md)
+  - conflicts with The search itself (alpha/work-plans/work-plan-2.md), which is taken: the list of towns, which both change
+  - conflicts with Labels that carry the soil (alpha/work-plans/work-plan-3.md), which is taken: the list of towns, which both change

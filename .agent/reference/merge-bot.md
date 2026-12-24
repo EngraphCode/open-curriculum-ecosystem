@@ -17,13 +17,15 @@ your credential:
   the GitHub UI merge button are already blocked by red required checks and
   open threads. **You do not need a merge bot.** Merge normally; arming auto-merge
   at a settled review (`gh pr merge <n> --auto --merge`) is always allowed
-  and recommended.
+  and recommended. An agent arms only at settled-READY under a Director's
+  grant (PDR-131, decision 2).
 - **Bypass-capable credentials (any actor on the ruleset's bypass list, which
   can include admins) silently skip required checks on DIRECT merges** — no flag,
   no warning (a plain merge once landed behind a red Sonar gate this way).
   For these credentials the Practice's standing rules are: `--admin` is always banned;
   direct `--merge` is banned; land work by **arming auto-merge at a settled
-  review** (the arm path never exercises bypass), or by **merging as the
+  review** (the arm path never exercises bypass; an agent arms only under
+  the grant above), or by **merging as the
   merge bot**, which every rule GitHub enforces physically binds, except a
   code-owner review gate held in a separate ruleset that lists the bot as a
   bypass actor (next section).
@@ -113,8 +115,13 @@ local reviews the bot posted among them:
     speaks for it, a change request winning a tie; a reviewer whose latest
     is `CHANGES REQUESTED` refuses the merge as `CHANGES-REQUESTED`. A
     block guards against accident, not against the poster: whoever holds
-    the bot's credentials can post a later review. A push unbinds a local
-    review, and one of a commit a rewritten history dropped binds nothing.
+    the bot's credentials can post a later review.
+  - A push does not end a change request. One on an earlier commit, or on a
+    commit a rewritten history dropped, refuses as `CHANGES-REQUESTED` until
+    a local review of the head is posted after it by the same reviewer
+    (`--reviewer`), whichever agent ran it; that review then speaks. The
+    refusal names the reviewer, the commit and what ends it. Any other local
+    review a push has unbound, or of a dropped commit, binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
     after it by the reviewer its head names, or, where its head names
@@ -138,7 +145,8 @@ local reviews the bot posted among them:
   requested or is under way, and a refusal with a reason given says which:
   a reviewer in the set (a review landed, or one requested of a bot or a
   person and unfinished); a local review, bound to the head or not (post
-  one for the head, and the pull request merges as reviewed); a review
+  one for the head with `merge-bot pull-request local-review`; a change
+  request is ended only by its own reviewer's); a review
   requested of a team and pending; a review-run listing not read in full;
   a review run live, a reviewer's review check pending (queued or running)
   on the tip, or a summary comment whose Code Review row reads running; a
@@ -246,12 +254,19 @@ permissions investigation.
 
 ## Who executes the merge
 
-- **The merge tool does not read a change's sign-off class.** It merges on
-  checks, threads and reviewer legs. A class C change
-  ([`production-change-sign-off`](../rules/production-change-sign-off.md):
-  a trust, privacy or request-path boundary) needs the owner's explicit
-  go-ahead on that pull request first, so the seat does not start
-  `merge-bot merge` on one until that go-ahead is on record.
+- **The merge tool reads a change's sign-off class, and does not judge it.**
+  Before anything else, `merge-bot merge` reads the class from the pull
+  request's description
+  ([`production-change-sign-off`](../rules/production-change-sign-off.md)). It
+  refuses a description that states none, or an unclear one,
+  whoever or whatever opened the pull request. It refuses class C (a trust,
+  privacy or request-path boundary) and class D with no go-ahead of the owner
+  on record. The record is a line in the description, `Owner's go-ahead:
+  <link>`, with the bare link to a comment or review on that pull request and
+  nothing after it, or the approval of the present head by the owner that the
+  code-owners file's `*` line names. The command checks that the link is
+  there, not what it says or whether the class is right, so a seat does not
+  start it on a class C change until the go-ahead is on record.
 - **A PR with a live implementer seat lands via that seat's own bot merge**
   (merge-commit method). A merge monitor's standing "merge at settled
   without re-asking" grant covers only orphaned or lane-retired PRs;
@@ -488,7 +503,7 @@ on the tip completes after the request.
 
 **At most one review request per settlement push, and only for a stated reason.** A review round is spent by a
 request, and on a repository without an on-push review ruleset every
-request is the seat's own act under the operator's credential: PR #62 took
+request is the seat's own act: PR #62 took
 twenty-one explicit Copilot requests in four hours, one every ten to twelve
 minutes, while PDR-140 sat in the estate unapplied (2026-09-15). Request
 the review at most once per push that settles a round (a cure, a shape change), and
@@ -802,8 +817,8 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   short (250 at most) and the commit is neither in it nor the head, it
   fails (exit 1).
   Neither posts anything. A review of an earlier commit is posted as that:
-  the done line names the head too, and the review counts for the head only
-  if the content is the same. Reading the report for anything else
+  the done line names the head too; an approval counts only if its content
+  is the same, and a change request blocks either way. Reading the report for anything else
   private before posting is the poster's duty: it goes on the pull request
   whole.
 - `dispatch-workflow` dispatches `.github/workflows/<file-name>` on the

@@ -1,6 +1,6 @@
 In progress (2 live delivery plans)
-- Search by soil and light (alpha/delivery-plan-1.md): 3 not taken, 2 taken
-  - The search itself (alpha/work-plan-2.md): taken by sample-agent-2 (Implementer) since 2026-12-23T12:28:40Z
-  - Give back the soil of the older packets (alpha/work-plan-6.md): taken by sample-agent-8 (Implementer) since 2026-12-23T12:28:40Z
-- Warnings by message (beta/delivery-plan-6.md): 1 not taken, 1 taken
-  - Find the cold evenings (beta/work-plan-10.md): taken by sample-agent-5 (Implementer) since 2026-12-23T12:32:15Z
+- Search by soil and light (alpha/delivery-plans/delivery-plan-1.md): 3 not taken, 2 taken, 1 closed
+  - The search itself (alpha/work-plans/work-plan-2.md): taken by sample-agent-2 (Implementer) since 2026-12-23T12:28:40Z
+  - Give back the soil of the older packets (alpha/work-plans/work-plan-6.md): taken by sample-agent-8 (Implementer) since 2026-12-23T12:28:40Z
+- Warnings by message (beta/delivery-plans/delivery-plan-6.md): 1 not taken, 1 taken, 0 closed
+  - Find the cold evenings (beta/work-plans/work-plan-10.md): taken by sample-agent-5 (Implementer) since 2026-12-23T12:32:15Z

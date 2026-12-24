@@ -17,6 +17,8 @@ export interface GitGlobalReading {
   readonly subcommands: readonly number[];
   /** Whether an option can define a git alias, directly or by an include, which the guard does not resolve. */
   readonly setsAlias: boolean;
+  /** The name of each setting that an option gives, in lower case, since git reads those parts of it in any case. */
+  readonly configured: readonly string[];
 }
 
 /**
@@ -48,21 +50,20 @@ function configurationSet(text: string, next: string | undefined): string | unde
 /** Sections whose keys define an alias or include a file that can define one. */
 const ALIASING_SECTIONS: readonly string[] = ['alias.', 'include.', 'includeif.'];
 
-/** Whether the configuration can define an alias: a key in a section above, read in any case as git does. */
-function canDefineAlias(configuration: string | undefined): boolean {
-  const key = configuration?.toLowerCase() ?? '';
-  return ALIASING_SECTIONS.some((section) => key.startsWith(section));
+/** Whether a setting can define an alias: its name is in a section above. */
+function canDefineAlias(name: string): boolean {
+  return ALIASING_SECTIONS.some((section) => name.startsWith(section));
 }
 
 /**
  * Read git's own options from `start`: every word that may be the subcommand,
- * and whether an option sets an alias. Each word is reached at most once, so
- * the cost is linear in the words.
+ * the settings the options give, and whether one can define an alias. Each word
+ * is reached at most once, so the cost is linear in the words.
  */
 export function readGitGlobalOptions(words: readonly ShellWord[], start: number): GitGlobalReading {
   const reached = new Set<number>([start]);
   const subcommands: number[] = [];
-  let setsAlias = false;
+  const configured: string[] = [];
   for (const [index, word] of words.entries()) {
     if (!reached.has(index)) {
       continue;
@@ -71,8 +72,11 @@ export function readGitGlobalOptions(words: readonly ShellWord[], start: number)
       subcommands.push(index);
       continue;
     }
-    setsAlias ||= canDefineAlias(configurationSet(word.text, words[index + 1]?.text));
+    const configuration = configurationSet(word.text, words[index + 1]?.text);
+    if (configuration !== undefined) {
+      configured.push((configuration.split('=', 1)[0] ?? '').toLowerCase());
+    }
     globalOptionSteps(word.text).forEach((step) => reached.add(index + step));
   }
-  return { subcommands, setsAlias };
+  return { subcommands, setsAlias: configured.some(canDefineAlias), configured };
 }

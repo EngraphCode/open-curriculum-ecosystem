@@ -46,6 +46,15 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   merge, required contexts the tip has not reported. A refusal says the
   same names after its grounds and carries them as outstandingChecks; its
   notReported list is empty wherever the rules were not read.
+  The sign-off class comes first. It is read from the pull request's
+  description before each look, and nothing is posted or merged without it:
+  a description that states none, or an unclear one, is refused,
+  and so is class C or D with no go-ahead of the owner on record. The record
+  is a line in the description, "Owner's go-ahead: <link>", with the bare link
+  to a comment or review on this pull request and nothing after it, or the
+  approval of the present head by the owner that the code-owners file's * line
+  names. The command checks that the link is there; it does not read what it
+  says, or judge whether the class is right.
   The reviews are read from the pull request, and the command is told
   none: a review in progress is waited for (a running review check, a live
   agent run, a round asked of a bot or a person), a review of any commit of
@@ -61,8 +70,11 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   run is live and the runs were read in full. The latest
   bound local review by each reviewer speaks for it, and a reviewer whose
   latest is CHANGES REQUESTED refuses (CHANGES-REQUESTED): a guard against
-  accident, not against the poster. A push unbinds it, and one of a commit
-  a rewritten history dropped binds nothing. One by the bot that is
+  accident, not against the poster. A push does not end a change request:
+  one of an earlier commit, or of a commit a rewritten history dropped,
+  refuses until a local review of the head is posted after it by the same
+  reviewer. Any other local review a push has unbound, or of a dropped
+  commit, binds nothing. One by the bot that is
   edited, minimised or misshapen refuses (UNCLASSIFIED-EVIDENCE) until a
   local review of the head is posted after it by the reviewer its head
   names (by any reviewer where it names none). A review on GitHub the
@@ -82,7 +94,8 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   shows a review exists, is requested or is under way, and a refusal with a
   reason given says which: a reviewer in the pull request's reviewer set (a
   bot or a person asked or reviewing); a local review, bound to the head or
-  not (post one for the head, and the pull request merges as reviewed); a
+  not (post one for the head with merge-bot pull-request local-review; a
+  change request is ended only by its own reviewer's); a
   review requested of a team; a review-run listing not read in full; a
   review under way (a live agent run, a reviewer's review check queued or
   running on the tip, a summary whose Code Review row reads running); a
@@ -97,9 +110,9 @@ export const MERGE_USAGE = `merge-bot merge --pr <number> [--no-review-reason-fi
   review can still arrive between the reading and the merge call, as on
   every merge: the call is pinned to the commit, not to the reviews.
   --json puts EXACTLY the outcome object on stdout; progress moves to
-  stderr. A refusal raised before the pull request is read (the reason
-  file) has a refusal's keys, with verdictState null, no evidence and no
-  outstanding checks.
+  stderr. A refusal raised before the pull request's state is read (the
+  reason file, the sign-off class) has a refusal's keys, with verdictState
+  null, no evidence and no outstanding checks.
   Exit map: 0 merged, 1 operational failure, 2 usage, 3 typed refusal —
   an already-MERGED PR exits 3.
   The pr-lifecycle merge-base deletion sweep is NOT discharged by this

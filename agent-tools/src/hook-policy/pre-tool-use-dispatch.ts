@@ -1,5 +1,4 @@
-import { fileURLToPath } from 'node:url';
-
+import { isEntryModule } from '../core/entry-module.js';
 import { claudePolicyRoutes } from './claude-adapter.js';
 import { renderClaudeDecision } from './claude-renderer.js';
 import { dispatchPreToolUse, type RunPreToolUseDispatchOptions } from './dispatcher.js';
@@ -24,9 +23,7 @@ export async function runPreToolUseDispatch(
   return dispatchPreToolUse(claudePolicyRoutes, renderClaudeDecision, options);
 }
 
-const currentFilePath = fileURLToPath(import.meta.url);
-
-if (process.argv[1] === currentFilePath) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   const { exitCode } = await runPreToolUseDispatch();
   process.exit(exitCode);
 }

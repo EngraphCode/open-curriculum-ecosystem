@@ -76,7 +76,7 @@ pnpm test && pnpm type-check && pnpm lint
 
 If these pass, your toolchain is working. No API keys are required for unit tests, type-checking, linting, or building.
 
-**Before your first push**: install [gitleaks](https://github.com/gitleaks/gitleaks/releases) (`brew install gitleaks` on macOS; WSL/Linux: see [Windows (via WSL)](docs/engineering/setup.md#windows-via-wsl)). The pre-push hook runs a secrets scan and will block pushes if gitleaks is not installed.
+**Before your first commit**: install [gitleaks](https://github.com/gitleaks/gitleaks/releases) (`brew install gitleaks` on macOS; WSL/Linux: see [Windows (via WSL)](docs/engineering/setup.md#windows-via-wsl)). The commit and push hooks scan for secrets, and refuse the commit or the push if gitleaks is not installed.
 
 ### Get an API key (optional)
 

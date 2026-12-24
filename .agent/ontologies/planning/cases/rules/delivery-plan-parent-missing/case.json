@@ -6,7 +6,7 @@
     "delivery-plan-parent": {
       "severity": "error",
       "places": [
-        "beta/delivery-plan-7.md"
+        "beta/delivery-plans/delivery-plan-7.md"
       ]
     }
   }

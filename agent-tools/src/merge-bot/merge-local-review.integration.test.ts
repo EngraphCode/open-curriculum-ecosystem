@@ -6,6 +6,7 @@ import { runMergeExecution } from './merge.js';
 import { requestLines, scriptedGithub, writes } from './test-helpers/github-fetch-double.js';
 import { makeInput } from './test-helpers/merge-execution-input.js';
 import { SETTLED_HEAD_OID, settledReading } from './test-helpers/pr-state-reading.js';
+import { SIGN_OFF_URL, signOffAnswer } from './test-helpers/sign-off-answer.js';
 
 /**
  * The merge door over a pull request whose review is a local one, over
@@ -30,6 +31,9 @@ const RULES = [
 /** GitHub for a merge: the repository allows merge commits, and the merge succeeds. */
 function github() {
   return scriptedGithub((request) => {
+    if (request.url === SIGN_OFF_URL) {
+      return { status: 200, body: signOffAnswer() };
+    }
     if (request.url === `${REPO}/pulls/42/merge`) {
       return { status: 200, body: { merged: true, sha: 'mergesha1' } };
     }
@@ -171,6 +175,24 @@ describe('runMergeExecution, a merge on a local review', () => {
       ok: true,
       value: { kind: 'refused', verdictState: 'CHANGES-REQUESTED' },
     });
+    expect(writes(port.requests)).toStrictEqual([]);
+  });
+
+  it('refuses, naming what ends the block, where the head has no later review by the reviewer that requested changes', async () => {
+    const port = github();
+    const request = localReview({ verdict: 'CHANGES REQUESTED', commitOid: 'f'.repeat(40) });
+
+    const outcome = await runMergeExecution(
+      makeInput(reviewedLocally([request]), port.fetchImpl, { noReviewReason: 'Records only.' }),
+    );
+
+    expect(outcome).toMatchObject({
+      ok: true,
+      value: { kind: 'refused', verdictState: 'CHANGES-REQUESTED' },
+    });
+    expect(JSON.stringify(outcome)).toContain(
+      `it blocks until a local review by code-expert of the present head (${SETTLED_HEAD_OID.slice(0, 12)}) is posted after it`,
+    );
     expect(writes(port.requests)).toStrictEqual([]);
   });
 });

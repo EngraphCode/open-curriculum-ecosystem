@@ -30,12 +30,13 @@ risk.
    successor from the consolidated knowledge for owner review —
    agent-drafted, owner-approved, never auto-published. (b) *Onboarding
    signal* (internal only): when onboarding entry paths have changed
-   materially since the last persona-simulation evidence in the onboarding
-   status register, record a rerun recommendation on that register so the
-   simulation scores stay a live direction-of-travel signal. Neither check
+   materially since the last persona-simulation evidence (the conserved register
+   `.agent/plans-backlog-2026-07/developer-experience/active/onboarding-simulations-public-alpha-readiness.md`
+   holds the earlier evidence and is only read), record a rerun recommendation in
+   the field notes so the simulation scores stay a live direction-of-travel signal. Neither check
    publishes anything by itself; both convert staleness from silent decay
    into a named consolidation output.
-2. Make sure all plans are fully up to date (status lines, completion markers, cross-references). After archive/delete moves, explicitly sweep for the two most common stale-link classes: `active/` or `current/` plan paths that should now point at `archive/completed/`, and deleted platform-plan paths that should now point at the canonical repo artefact they delivered. Sweep both reference **modes**, not just links: plans reference a surface in *navigation* mode (a pointer to read) and in *prescription* mode (an edit instruction targeting the file) — a link-only sweep after a deletion silently leaves prescriptive references instructing "do impossible thing" against the deleted surface (worked instance 2026-04-21).
+2. Make sure all plans are fully up to date (status lines, completion markers, cross-references). After archive/delete moves, explicitly sweep for the two most common stale-link classes: plan paths that should now point into an `archive/` directory, and deleted platform-plan paths that should now point at the canonical repo artefact they delivered. Sweep both reference **modes**, not just links: plans reference a surface in *navigation* mode (a pointer to read) and in *prescription* mode (an edit instruction targeting the file) — a link-only sweep after a deletion silently leaves prescriptive references instructing "do impossible thing" against the deleted surface (worked instance 2026-04-21).
 3. **Sweep ephemeral surfaces and home settled content.** Identify
    any content in ephemeral locations that now functions as settled
    documentation, and home it per the
@@ -114,10 +115,10 @@ The mapping records, for every dropped scope item:
 3. **Acceptance lane** — the named todo or section in the new owner.
 4. **Rationale for move** — one-sentence reason for the route choice.
 
-The mapping lives in the receiving archive's README (e.g.
-`.agent/plans/<workspace>/archive/superseded/README.md`) or as an
-appendix on the archived source plan itself, **never as a standalone
-plan**. A standalone crosswalk plan after the supersession lands is
+The mapping lives as an appendix on the plan that was narrowed, reframed
+or superseded, **never as a standalone plan**. That plan keeps its place;
+a superseded node also names its successor in `superseded_by`
+([`plan-node-schema.md`](../../../../.agent/plans/plan-node-schema.md)). A standalone crosswalk plan after the supersession lands is
 duplicative; the audit trail belongs adjacent to the artefact it
 traces.
 

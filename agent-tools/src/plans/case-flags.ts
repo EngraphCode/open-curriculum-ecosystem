@@ -22,8 +22,9 @@ export const USAGE = `Usage: ${COMMAND} [--cases <case>,...] [--shapes <file>,..
 
 Runs cases against the rules of the planning ontology. A case is a folder with a case.json and
 the plans of each repository in it, which are laid over ${BASE_FOLDER}.
-It may hold an extra.ttl, data that the rules see beside the plans. The themes are read from the
-themes.ttl of the base set.
+A plan replaces the one of the base set at the same path, such as alpha/work-plans/work-plan-5.md.
+A case may hold an extra.ttl, data that the rules see beside the plans. The themes are read from
+the themes.ttl of the base set.
 A case is refused when a rule fires that it does not name, or one that it names does not, at
 that place and with that severity. So is one with a rule whose query is itself at fault.
 With the cases, ${THEMES_PATH} is compared with the page of impact
@@ -35,9 +36,9 @@ A run of every case takes in, from ${ALL_CASES_FOLDER}:
                         ${PRINT_FILES.slice(0, 4).join(', ')},
                         ${PRINT_FILES.slice(4).join(', ')}.
   parts/<name>.json     Lists of single changes to the base set, each a case.
-  lists/stage-<n>.json  The rows and the rules that have to be proved, for stages 1 and 2. The run
-                        fails when one is not, when a rule is on no list, whether or not it fires,
-                        or when a case cites a row that is on no list.
+  lists/<name>.json     Lists of the rows and the rules that have to be proved. The run fails when
+                        one is not, when a rule is on no list, whether or not it fires, or when a
+                        case cites a row that is on no list.
 
 In a repository's folder, of a case or of the base set, each file whose name ends in .md is a plan,
 but for a README.md, which is passed over. Any other file there is refused, and so are whatever

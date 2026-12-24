@@ -58,7 +58,8 @@ before printing. The same discipline applies to sub-agent briefs: never ask a su
 
 The repo is scanned with `gitleaks`. The `secrets:scan` stage is part of `pnpm check` (the pre-push
 gate) and CI runs it on every push to `main` and every pull request; both read every commit reachable
-from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. It catches
+from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed. The commit
+hook scans what is staged, before it is in a commit. The scan catches
 accidental credentials but does not detect PII or psychological content — the rules in
 [privacy.md](privacy.md) cover those categories.
 
@@ -96,9 +97,11 @@ Escalation path:
 
 - **Minimal dependencies**, kept current; the `update-dependencies` skill runs the full pass.
 - **Exact versions** via `pnpm-lock.yaml`.
-- **Vulnerability governance.** An audit finding is cured by a version bump or, where no fixed
-  release exists, by an annotated override floor in `pnpm-workspace.yaml`
-  ([build-system.md](../../docs/engineering/build-system.md)). Overrides are temporary controls
+- **Vulnerability governance.** An audit finding is cured by a version bump or, where the
+  package is transitive and no bump of a parent reaches every copy of it, by an annotated
+  override floor in `pnpm-workspace.yaml`
+  ([build-system.md](../../docs/engineering/build-system.md)). Where no patched version exists,
+  the `update-dependencies` skill says what to do. Overrides are temporary controls
   that must name the vulnerable dependency, why the override is safe, and the condition for
   removal — and they must survive a rebuild
   ([lockfile-rebuild-survivability](../rules/lockfile-rebuild-survivability.md)).

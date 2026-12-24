@@ -179,7 +179,8 @@ Before making changes, follow the install and verify steps in the
 
 1. **Node.js 24.x or 26.x**
 2. **pnpm**
-3. **git 2.36 or later**: the secret scans use an option that came with it.
+3. **git 2.36 or later**: the secret scans of commits use an option that
+   came with it.
 4. **bash 5.2 or later**: the repository's bash scripts, the shellcheck
    installer among them, stop on an older bash with install advice. See the
    [setup guide](docs/engineering/setup.md#prerequisites).
@@ -362,8 +363,8 @@ pnpm secrets:scan:all         # Secret scan (branches + tags + full history)
 
 Repair what they report with `pnpm fix`, then run `pnpm check` again.
 
-Pre-push hook also runs the secret scan; pushes are blocked if secrets are
-detected.
+The commit hook scans what is staged for secrets, and the push hook scans the pushed
+commits. Each refuses when it finds one.
 
 ### 4. Commit Your Changes
 
@@ -387,13 +388,7 @@ Commit types:
 - `test`: Add/update tests
 - `chore`: Maintenance tasks
 
-### 5. Push and Create PR
-
-```bash
-git push origin feat/your-feature-name
-```
-
-If you hit a push failure due to missing `gitleaks`, install it first:
+If a commit or a push is refused because `gitleaks` is missing, install it first:
 
 - `brew install gitleaks` (macOS)
 - the pinned release, as in the
@@ -406,6 +401,12 @@ The secret scan runs `gitleaks` by absolute path, never from `PATH`, and accepts
 it only at `/opt/homebrew/bin`, `/usr/local/bin` or `/usr/bin`. If yours is
 installed anywhere else (for example by `go install`, in `~/go/bin`, or by
 Linuxbrew), symlink it into one of those paths.
+
+### 5. Push and Create PR
+
+```bash
+git push origin feat/your-feature-name
+```
 
 Then create a Pull Request on GitHub.
 

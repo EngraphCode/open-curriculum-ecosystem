@@ -153,15 +153,16 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
   'regex',
   'argv',
   // The argument-aware matcher at the grammar that reads operands and the
-  // `git add` table. A build that predates this kind degrades the entry to the
-  // default mode, so an entry carrying it is still enforced before a rebuild;
-  // an `argv` entry such a build cannot parse would match nothing there.
+  // `git add` table. A build that does not know this kind, or lacks the entry's
+  // option table, reads the entry in the default mode, so there its words are
+  // enforced before a rebuild.
   'invocation',
   // A command that would print an env file's contents. The pattern is its plain
   // spelling, which a build that predates the kind matches in the default mode.
   'env-file-print',
-  // A `gh` write with no token of its own. The pattern is a label: a build that
-  // predates the kind finds it in no command.
+  // Each pattern of these is a label: a build that predates the kind finds it in no command.
+  'environment-print',
+  'hooks-path-change',
   'gh-owner-write',
 ] as const;
 
@@ -169,7 +170,7 @@ export const BLOCKED_PATTERN_MATCH_KINDS = [
  * Zod schema for the object arm of a blocked Bash-command policy entry: a
  * `pattern` (matched as a token subsequence by default; as a case-insensitive
  * substring when `match: 'substring'` — needed for shapes that hide inside one
- * quoted token, e.g. inline busy-loops; or as a case-insensitive regular
+ * quoted token, e.g. a fork bomb; or as a case-insensitive regular
  * expression over the raw command when `match: 'regex'` — needed when a
  * whitespace-stripped substring would collide with unrelated tokens, e.g. a
  * command-plus-flag fingerprint that must anchor on a token boundary; or by

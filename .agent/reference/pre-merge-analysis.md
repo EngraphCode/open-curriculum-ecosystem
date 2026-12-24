@@ -258,9 +258,8 @@ Work in dependency order:
 2. Run `pnpm lint:fix` — catches structural issues
 3. Run `pnpm test` — catches behavioural regressions
 4. Run characterisation tests — confirms your branch's wiring survived
-5. Run `pnpm check` — build + full verification. It is run by hand here because
-   no hook has run yet, and a red merge would waste the reviewers' reading. The
-   verdict on the merge is still the push hook's `pnpm check`
+5. Run no full gate by hand: the push hook's `pnpm check` is the verdict on the
+   merge, and the reviewers read once steps 1 to 4 are green
 6. Invoke specialist reviewers on the merge result
 7. Commit the merge, then verify its two parents, as steps 7 and 8 of
    [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-7-verify-and-review)
@@ -293,7 +292,7 @@ Use this checklist to ensure nothing is missed:
 - [ ] Adapted non-conflicting files that need new parameters
 - [ ] Cleaned up stale files, imports, and numbering
 - [ ] Regenerated lockfile
-- [ ] Ran full verification suite
+- [ ] Steps 1 to 4 of Phase 7 green, and no full gate run by hand
 - [ ] Invoked specialist reviewers on the merge result
 - [ ] Committed the merge, with no path given
 - [ ] Verified merge commit parent shape and target-branch ancestry

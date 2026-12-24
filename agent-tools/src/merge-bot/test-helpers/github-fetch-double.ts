@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 import type { GithubApiFetch } from '../mint-installation-token.js';
 
 /**
@@ -59,9 +61,14 @@ export function requestLines(requests: readonly RecordedRequest[]): string[] {
   return requests.map((request) => `${request.method} ${request.url}`);
 }
 
-/** The recorded requests that write (anything but a GET), for assertions that nothing was written. */
+/** A GraphQL query is a POST that reads. */
+const GRAPHQL_QUERY = z.object({ query: z.string().regex(/^\s*query\b/u) });
+
+/** The recorded requests that write, for assertions that nothing was written. */
 export function writes(requests: readonly RecordedRequest[]): RecordedRequest[] {
-  return requests.filter((request) => request.method !== 'GET');
+  return requests.filter(
+    (request) => request.method !== 'GET' && !GRAPHQL_QUERY.safeParse(request.body).success,
+  );
 }
 
 /** The one recorded request with that method and URL, for assertions on what a call carried. */

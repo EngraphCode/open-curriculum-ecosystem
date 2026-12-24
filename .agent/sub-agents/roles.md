@@ -128,15 +128,19 @@ Every role is written with the fields below, in this order, so that roles compar
   its pull requests landed; its rulings and the owner's decisions, on its lane's record as they
   occur.
 - **Handoff**: §Handoff; a live lane has one Coordinator at all times, handed over before its seat
-  takes another role.
+  takes another role. It may close its own lane: its session may close when the lane's records are
+  merged and, where there is a Lead, the Lead has signed off its closeout (the owner, 2026-12-24).
 - **Variants**: the **Lead Coordinator**, where several run, which coordinates the others (the
   owner, 2026-12-23) and holds no lane of its own. It alone puts the lanes' questions to the owner
   (§Routing). It settles clashes between lanes, sets the order of landings where the ruleset makes
   them take turns, sequences the lanes within the owner's order,
   gives work that no lane has to a lane, answers across lanes, carries the owner's words to them,
-  measures what none of them owns and names a gap in that order. It starts agents only for its own
-  records, its foundational edits and those measurements; work on anything else goes to a lane. How
-  a lane plans, builds and reviews stays with its Coordinator, and the priorities stay the owner's.
+  measures what none of them owns and names a gap in that order. Before a Coordinator closes, it
+  reviews the closeout critically and signs it off: the page a successor would start from, open work
+  with its holder, promises made to the owner, and claims of fact that favour the lane. It starts
+  agents only for its own records, its foundational edits and those measurements; work on anything
+  else goes to a lane. How a lane plans, builds and reviews stays with its Coordinator, and the
+  priorities stay the owner's.
 - **Craft**: `.agent/skills/start-right/references/director-craft.md`.
 - **Tier**: `strong`; the checks it starts run on the tiers §Reviewer gives them.
 

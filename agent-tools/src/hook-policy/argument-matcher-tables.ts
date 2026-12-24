@@ -3,8 +3,10 @@ import {
   gitBranch,
   gitClean,
   gitPush,
+  gitRebase,
   gitReset,
   gitRevert,
+  gitRm,
   gitWorktreeAdd,
   gitWorktreeList,
   gitWorktreeMove,
@@ -12,6 +14,7 @@ import {
   gitWorktreeRemove,
 } from './argv-tables-git.js';
 import { gitCheckout, gitSwitch } from './argv-tables-git-branches.js';
+import { gitAm, gitCommit } from './argv-tables-git-commits.js';
 import type { OptionSpec } from './argv-option-spec.js';
 
 /**
@@ -39,11 +42,12 @@ import type { OptionSpec } from './argv-option-spec.js';
 
 const rm: readonly OptionSpec[] = [
   { name: 'recursive', short: 'rR' },
-  { name: 'force', short: 'f', overrides: ['interactive', 'I'] },
+  { name: 'force', short: 'f' },
+  // An interactive option after `-f` cancels it, but a pipe can answer the prompt, so force stays read.
   // Only the long form takes a WHEN; the short `-i` takes none, so `-rif` is `-r -i -f`.
-  { name: 'interactive', arg: 'optional', overrides: ['force'], overridesUnless: ['never'] },
-  { name: 'i', short: 'i', shortOnly: true, implies: ['interactive'], overrides: ['force'] },
-  { name: 'I', short: 'I', shortOnly: true, overrides: ['force'] },
+  { name: 'interactive', arg: 'optional' },
+  { name: 'i', short: 'i', shortOnly: true, implies: ['interactive'] },
+  { name: 'I', short: 'I', shortOnly: true },
   { name: 'dir', short: 'd' },
   { name: 'verbose', short: 'v' },
   { name: 'one-file-system', short: 'x' },
@@ -51,7 +55,10 @@ const rm: readonly OptionSpec[] = [
   { name: 'no-preserve-root' },
 ];
 
-/** The option table for one subcommand (or, with empty `words`, for a command with no subcommands). */
+/**
+ * The option table for one subcommand (or, with empty `words`, for a command with no subcommands).
+ * A subcommand whose table lists no options is matched whole: its pattern names the subcommand alone.
+ */
 export interface SubcommandTable {
   readonly words: readonly string[];
   readonly options: readonly OptionSpec[];
@@ -73,13 +80,19 @@ export const ARGV_COMMAND_TABLES: readonly CommandTable[] = [
     command: 'git',
     subcommands: [
       { words: ['add'], options: gitAdd },
+      { words: ['commit'], options: gitCommit },
+      { words: ['am'], options: gitAm },
       { words: ['reset'], options: gitReset },
       { words: ['revert'], options: gitRevert },
       { words: ['push'], options: gitPush },
       { words: ['clean'], options: gitClean },
       { words: ['branch'], options: gitBranch },
+      { words: ['rebase'], options: gitRebase },
+      { words: ['rm'], options: gitRm },
       { words: ['checkout'], options: gitCheckout },
       { words: ['switch'], options: gitSwitch },
+      // Matched in every form, so no option of it needs reading.
+      { words: ['restore'], options: [] },
       { words: ['worktree', 'add'], options: gitWorktreeAdd },
       { words: ['worktree', 'remove'], options: gitWorktreeRemove },
       { words: ['worktree', 'move'], options: gitWorktreeMove },

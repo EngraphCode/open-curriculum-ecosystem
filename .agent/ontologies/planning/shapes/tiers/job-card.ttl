@@ -23,8 +23,7 @@ rule:job-card a sh:NodeShape ;
     rule:job-card-steps ,
     rule:job-card-scripted-part ,
     rule:job-card-replaces ,
-    rule:job-card-section-why-it-is-not-a-script ,
-    rule:job-card-section-generated .
+    rule:job-card-section-why-it-is-not-a-script .
 
 # ================================================================ what it is, and what it is for
 
@@ -39,7 +38,7 @@ rule:job-card-title a sh:PropertyShape ;
 rule:job-card-themes a sh:PropertyShape ;
   sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
   sh:nodeKind sh:IRI ;
-  sh:message "One of the `themes` is no name of a theme. Write each as a word from the list of themes of this repository, or take it out." .
+  sh:message "Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out." .
 
 rule:job-card-serves a sh:PropertyShape ;
   sh:path plan:serves ;
@@ -136,11 +135,6 @@ rule:job-card-section-why-it-is-not-a-script a sh:PropertyShape ;
   sh:node _:filled ;
   sh:message "A job card has the heading `## Why it is not a script` with text under it: what in it has to be judged. Add the heading, or write what belongs there." .
 
-rule:job-card-section-generated a sh:PropertyShape ;
-  sh:path plan:generated ;
-  sh:node _:filled ;
-  sh:message "The heading `## Generated` has nothing under it. Have the list written again, or take out the heading." .
-
 _:filled a sh:NodeShape ;
   sh:property [ sh:path plan:empty ; sh:hasValue false ] .
 
@@ -151,8 +145,9 @@ rule:job-card-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:hasTheme plan:serves plan:workKind plan:upkeepReason plan:writes plan:readsOnly plan:calledBy
     plan:capabilityTier plan:steps plan:scriptedPart plan:replaces
-    plan:whyNotScript plan:generated
+    plan:whyNotScript
   ) ;
-  sh:message "This job card has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `serves`, `kind`, `upkeep`, `writes` or `reads_only`, `called_by`, `tier`, `steps`, `scripted_part` and `replaces`; its headings are Why it is not a script and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This job card has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `serves`, `kind`, `upkeep`, `writes` or `reads_only`, `called_by`, `tier`, `steps`, `scripted_part` and `replaces`; its heading is Why it is not a script. Take out whatever else is there, or put it in the plan that it belongs to." .

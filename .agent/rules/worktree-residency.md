@@ -32,9 +32,8 @@ re-arming background tasks from a lane session.
 use** (the `EnterWorktree` tool acts on explicit instruction from the
 user or from project instructions — this rule is that instruction): an
 agent taking up a worktree lane establishes residency before its first
-lane action by one of the two mechanisms below — or, when neither
-applies (the owner may be away and the session was not launched
-resident), operates the lane NON-RESIDENT from the principal within
+lane action by one of the two mechanisms below — or, for a worktree of
+another repository, operates it NON-RESIDENT from the principal within
 the bounds clause 1 sets — and never by shell `cd`.
 
 **The platform fact every clause below rests on** (the
@@ -155,7 +154,7 @@ owner is at the keyboard.
    writing files. After ANY residency switch, verify each monitor
    first-hand (heartbeat mtime, pid, the exit notification) and re-arm
    what died from where you now reside; never exit and re-enter to
-   re-arm, since the re-entry prompts (clause 1).
+   re-arm.
 
    **Platform-isolation refinement (owner-worded fleet cure,
    2026-08-06):** Claude Code v2.1.223 landed worktree isolation
@@ -185,7 +184,8 @@ owner is at the keyboard.
    entry prompt waited, so the switch met a dead watcher. After ANY
    residency switch, verify each monitor first-hand and re-arm inside
    the worktree by the resident arm above; an n=1 seat covers the gap
-   with `comms list --since <boundary>` sweeps at boundaries. A session
+   at each boundary with the `comms list` sweep of
+   [`comms-all-channels-watcher`](comms-all-channels-watcher.md). A session
    RESTORE is the harsher sibling: it resets cwd to the primary and
    removes every background task (watcher, pr-watch alike), so re-arm
    before reading the stream (2026-09-02).
@@ -331,8 +331,12 @@ The primary checkout's pre-push hook gates the WHOLE working tree, and its
 pre-commit hook lints every workspace changed in it, so any seat's dirty or
 failing file can block every seat's commits and pushes from the primary — a resident lane commits and pushes from its own
 worktree instead, and the contention class disappears. Operational note for
-worktree pushes: give the push a 600s timeout — the 120s default kills the
-hook suite mid-run and produces an ambiguous write.
+worktree pushes: the seat sets no time limit on a push, because a timeout kills
+the hook suite mid-run and produces an ambiguous write. The push runs where no
+tool timeout can end it, with output and exit code in a log, and the seat waits
+for the exit line with a Monitor re-armed at each expiry (a Monitor lasts at most
+30 minutes, so the push does not run inside one). At each expiry the seat looks
+whether the push still runs, so that a stuck one is seen.
 
 ## Enforcement
 
@@ -343,11 +347,5 @@ session's residency live (owner-observed 2026-07-31: during the
 residency probe it displayed both the entered worktree and the
 principal's branch — where a session lives is glanceable,
 per `agent-state-observable`). Lane team-start broadcasts name the
-residency (worktree path) alongside the claim. A mid-session entry is
-announced on the stream before it is issued (Action clause 1), so a
-held prompt is visible to the Director within one check rather than
-inferred hours later from a fresh heartbeat; the Director's declared
-deadline and default on a progress-dark lane
-(`ping-before-escalate`) is the backstop that landed the 2026-09-08
-instance. A future hardening candidate, pointer-grade: a non-blocking
+residency (worktree path) alongside the claim. A future hardening candidate, pointer-grade: a non-blocking
 PostToolUse alert on the reset line, in the drift-alert taste.

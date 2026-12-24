@@ -23,10 +23,9 @@ These independent dimensions are deliberately separate:
 | TAU implementation | Not started | `current/` means NEXT. Move the plan to `active/` only when implementation begins; do not report PostHog usage evidence or automated projections as live beforehand. |
 
 [ADR-212](../../../docs/architecture/architectural-decisions/212-federated-visibility-authority-and-evidence-boundaries.md)
-owns the Accepted federated audience contract. Notion and Linear project the status above for their
-respective audiences. They must not shorten **owner-accepted, merged, and
-`DECISION-COMPLETE`** to imply that **delivery authority is ratified** or that **implementation is
-active**.
+owns the Accepted federated audience contract. Linear projects the status above for its audience. It
+must not shorten **owner-accepted, merged, and `DECISION-COMPLETE`** to imply that **delivery
+authority is ratified** or that **implementation is active**.
 
 The name expresses the loop:
 
@@ -94,7 +93,7 @@ After Stage 0 disposition and recorded owner ratification, TAU controls cross-la
 | `compliance/` | Published policy, statutory records, and external submission requirements. |
 | [`effectiveness-and-impact/`](../effectiveness-and-impact/README.md) | Owns assessment methodology for agent-facing content and delivered behaviour plus the evidence chain to real-world impact. TAU supplies governed runtime telemetry and owns its question-to-interpretation-to-decision-to-remeasurement loop; it does not own cross-product assessment methodology. |
 | `semantic-search/` | Search quality and retrieval implementation; TAU owns cross-runtime event semantics and analysis joins. |
-| stakeholder and external-system surfaces | Linear owns execution coordination and progress; Notion owns curated stakeholder narrative and status presentation; and [ADR-207](../../../docs/architecture/architectural-decisions/207-dora-delivery-metrics-as-a-structural-property.md) owns the delivery-performance projection over the intent graph joined to GitHub, Linear, deployment, and Sentry evidence. TAU owns the meaning, limits, interpretation, and decision use of its telemetry; it does not own those neighbouring surfaces. |
+| stakeholder and external-system surfaces | Linear owns execution coordination and progress, and [ADR-207](../../../docs/architecture/architectural-decisions/207-dora-delivery-metrics-as-a-structural-property.md) owns the delivery-performance projection over the intent graph joined to GitHub, Linear, deployment, and Sentry evidence. TAU owns the meaning, limits, interpretation, and decision use of its telemetry; it does not own those neighbouring surfaces. |
 | application workspaces | Own emission sites and behaviour tests. |
 
 ## Authority model, pending Stage 0 disposition and owner ratification

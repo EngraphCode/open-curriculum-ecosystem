@@ -79,7 +79,7 @@ lockfile to be committed, once the cold result is that lockfile:
 
 1. **Floors** — every advisory-carrying package resolves at or above its fixed
    version in `"$scratch/pnpm-lock.yaml"`.
-2. **Holds** — every documented major hold still holds there (this repo's
+2. **Holds** — every documented hold still holds there (this repo's
    holds, each with how it is enforced and its lift condition, are listed in
    [`docs/engineering/build-system.md`](../../docs/engineering/build-system.md)
    §Dependency updates).

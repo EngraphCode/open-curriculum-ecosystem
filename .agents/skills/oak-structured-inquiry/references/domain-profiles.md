@@ -26,7 +26,7 @@ Add source authenticity and proximity, primary versus derivative evidence, custo
 
 Select when empirical regularity, prediction, explanation, mechanism, measurement, causal effect, experiment, simulation, replication, or statistical inference is material.
 
-Add construct and operational validity, calibration, sampling, estimands, dependence, causal identification, uncertainty, severity, robustness, sensitivity, replication, validity domain, exploratory/confirmatory separation, ethics, and specialist review. Route prospective experimental design to the appropriate experimental skill. The profile does not authorise participant exposure, hazardous work, or regulated research.
+Add construct and operational validity, calibration, sampling, estimands, dependence, causal identification, uncertainty, severity, robustness, sensitivity, replication, validity domain, exploratory/confirmatory separation, ethics, and specialist review. Route prospective experimental design to the `design-experiment` stage, or for an online product experiment to `product-experiment`. The profile does not authorise participant exposure, hazardous work, or regulated research.
 
 ## Software engineering
 
@@ -38,7 +38,7 @@ Add requirements and invariants, repository/dependency provenance, static and ru
 
 Select when user need, experience, behaviour, adoption, service delivery, product strategy, or intended human/public outcome is material.
 
-Add representation of affected and excluded groups, qualitative/quantitative triangulation, instrumentation and metric validity, accessibility, dignity, autonomy, trust, harms, causal exposure, feasibility, operational burden, distribution, ecosystem effects, and a theory of change from intervention to value. Route online controlled experiments to the product-experiment skill. The profile grants no authority to track, message, expose, or release to users.
+Add representation of affected and excluded groups, qualitative/quantitative triangulation, instrumentation and metric validity, accessibility, dignity, autonomy, trust, harms, causal exposure, feasibility, operational burden, distribution, ecosystem effects, and a theory of change from intervention to value. Route online controlled experiments to the `product-experiment` stage. The profile grants no authority to track, message, expose, or release to users.
 
 ## Composition contract
 

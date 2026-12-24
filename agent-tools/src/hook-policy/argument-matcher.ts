@@ -1,6 +1,6 @@
 import type { OptionSpec } from './argv-option-spec.js';
 import { someCommand, type SegmentTest } from './argv-nested.js';
-import { collectInvocationArguments } from './argv-options.js';
+import { collectInvocationArguments, isRunByFind } from './argv-options.js';
 import {
   findCommandTable,
   findSubcommandTable,
@@ -10,6 +10,8 @@ import {
   type ArgvPatternSpec,
 } from './argv-pattern.js';
 import { readGitGlobalOptions } from './git-global-reading.js';
+import type { LineReading } from './minted-names.js';
+import { receivedWords } from './received-words.js';
 import { basename } from '../shell/interpreter-script.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
@@ -30,8 +32,9 @@ export { parseArgvPattern } from './argv-pattern.js';
  *
  * The matcher is precise where the token-subsequence mode is broad: an
  * operand after `--` is never an option, options belong to the command in
- * their own shell segment, an option a later one overrides is gone (a
- * forced removal followed by the interactive flag is interactive), and
+ * their own shell segment, an option a later one overrides is gone
+ * (`git add --all --no-all`), a forced removal stays forced whatever
+ * interactive option follows, since a pipe can answer the prompt, and
  * words are read as the command receives them
  * (quotes removed, so `rm '-rf'` is a forced removal and `"rm -rf"` is one
  * word that invokes nothing). It sees a command substitution's body,
@@ -124,17 +127,17 @@ function invocationMatches(
   if (located === 'refused') {
     return true;
   }
+  const runByFind = isRunByFind(words.slice(0, index));
   return located.some(({ options, argumentsStart }) => {
-    const { present, operands, received } = collectInvocationArguments(
+    const { present, operands } = collectInvocationArguments(
       words.slice(argumentsStart),
       options,
+      runByFind,
     );
     const named = spec.operands ?? [];
-    // Only a pattern that any operand meets turns on how many the command receives.
-    const counts = named.includes('*');
     return (
       spec.required.every((name) => present.has(name)) &&
-      (!counts || received >= named.length) &&
+      operands.length >= named.length &&
       named.every((wanted) => operands.some((given) => meetsOperand(wanted, given)))
     );
   });
@@ -143,11 +146,12 @@ function invocationMatches(
 /**
  * Whether the word before `index` is a command whose next word is its own
  * subcommand (`git rm`), so the candidate at `index` invokes that command,
- * not the one it is named after.
+ * not the one it is named after. A word the command has no table for is read
+ * as a command of its own (`sudo -u git git restore`).
  */
 function isSubcommandOf(words: readonly ShellWord[], index: number): boolean {
   const previous = index > 0 ? findCommandTable(basename(words[index - 1]?.text ?? '')) : undefined;
-  return previous?.subcommands.some((table) => table.words.length > 0) ?? false;
+  return previous?.subcommands.some((table) => table.words[0] === words[index]?.text) ?? false;
 }
 
 /**
@@ -172,10 +176,20 @@ function invocationInSegment(words: readonly ShellWord[], spec: ArgvPatternSpec)
   return false;
 }
 
-/** The test an `argv`-mode pattern makes of one simple command; one that does not parse matches nothing. */
-export function invocationTest(pattern: string): SegmentTest {
+/**
+ * The test an `argv`-mode pattern makes of one simple command, for each reading of the line; `null`
+ * for a pattern that the option tables of this build cannot parse, whose words the guard then matches
+ * instead. A redirection and its target are the shell's wherever they stand, so they are taken out
+ * before anything is read. In the line's text the quoting is blanked, so a `>` there may be quoted
+ * text and the word after it the command: there the command is looked for with them in place as well.
+ */
+export function invocationTest(pattern: string): Readonly<Record<LineReading, SegmentTest>> | null {
   const spec = parseArgvPattern(pattern);
-  return (words) => spec !== null && invocationInSegment(words, spec);
+  if (spec === null) {
+    return null;
+  }
+  const line: SegmentTest = (words) => invocationInSegment(receivedWords(words), spec);
+  return { line, text: (words) => line(words) || invocationInSegment(words, spec) };
 }
 
 /**
@@ -184,9 +198,11 @@ export function invocationTest(pattern: string): SegmentTest {
  * basename, in any position — after `sudo`, `xargs`, `find -exec`) with the
  * pattern's subcommand and every one of its required options present under
  * any accepted spelling; a command substitution's body, and a script handed
- * to a shell interpreter, are read as nested commands two levels deep. A
- * pattern that does not parse matches nothing.
+ * to a shell interpreter, are read as nested commands two levels deep. This
+ * reading finds nothing for a pattern that does not parse; the guard matches
+ * such an entry by its words (`blocked-patterns.ts`).
  */
 export function matchesArgvPattern(pattern: string, command: string): boolean {
-  return someCommand(segmentCommand(command), invocationTest(pattern));
+  const test = invocationTest(pattern);
+  return test !== null && someCommand(segmentCommand(command), test.line);
 }

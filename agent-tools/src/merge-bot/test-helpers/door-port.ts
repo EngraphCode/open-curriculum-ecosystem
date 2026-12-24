@@ -1,7 +1,8 @@
 import type { Result } from '@oaknational/result';
 
-import type { MergeOutcome } from '../merge.js';
+import type { MergeOutcome } from '../merge-outcome.js';
 import type { GithubApiFetch } from '../mint-installation-token.js';
+import { SIGN_OFF_URL, signOffAnswer } from './sign-off-answer.js';
 
 /**
  * The fetch port the merge-door suites share: a constant table by URL
@@ -44,6 +45,9 @@ export function makeDoorPort(options: DoorPortOptions = {}): DoorPort {
     return options.rulesPages[page - 1] ?? [];
   };
   const answer = (url: string): unknown => {
+    if (url === SIGN_OFF_URL) {
+      return signOffAnswer();
+    }
     if (url.endsWith('/pulls/42/merge')) {
       return { merged: true, sha: 'mergesha1' };
     }
@@ -69,7 +73,9 @@ export function mergeAsked(port: DoorPort): boolean {
 
 /** The refusal's verdict state, or undefined when the outcome was not a refusal. */
 export function refusedState(outcome: Result<MergeOutcome, Error>): string | undefined {
-  return outcome.ok && outcome.value.kind === 'refused' ? outcome.value.verdictState : undefined;
+  return outcome.ok && outcome.value.kind === 'refused'
+    ? (outcome.value.verdictState ?? undefined)
+    : undefined;
 }
 
 /** The refusal's evidence lines, or none when the outcome was not a refusal. */

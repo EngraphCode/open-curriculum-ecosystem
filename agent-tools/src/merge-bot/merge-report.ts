@@ -3,7 +3,7 @@ import type { Result } from '@oaknational/result';
 import { printable } from '../pr-watch/printable.js';
 
 import type { MergeArgs } from './merge-args.js';
-import type { MergeOutcome } from './merge.js';
+import { refusalBeforeReading, type MergeOutcome } from './merge-outcome.js';
 
 /**
  * What `merge-bot merge` SAYS: progress lines, the verdict evidence, and the
@@ -123,14 +123,6 @@ function writeRefusal(
 }
 
 /**
- * A refusal raised before the pull request is read: every key of the
- * command's refusal, and no verdict, because none was read.
- */
-type RefusalBeforeReading = Omit<Extract<MergeOutcome, { kind: 'refused' }>, 'verdictState'> & {
-  readonly verdictState: null;
-};
-
-/**
  * Report what stopped the run before the pull request was read, and answer
  * with its exit code: 1 for an operational failure, 3 for a refusal. Under
  * `--json` a refusal puts its object on stdout, as every refusal of the
@@ -150,15 +142,7 @@ export function reportStopBeforeReading(
     return 1;
   }
   if (json) {
-    const refusal: RefusalBeforeReading = {
-      kind: 'refused',
-      reason: stop.message,
-      verdictState: null,
-      awaitsSettlement: false,
-      evidence: [],
-      outstandingChecks: { pending: [], notReported: [] },
-    };
-    streams.stdout.write(`${JSON.stringify(refusal)}\n`);
+    streams.stdout.write(`${JSON.stringify(refusalBeforeReading(stop.message))}\n`);
   }
   streams.stderr.write(`merge-bot merge: refused: ${stop.message}\n`);
   return 3;

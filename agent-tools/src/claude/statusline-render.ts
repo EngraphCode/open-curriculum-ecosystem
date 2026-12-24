@@ -19,15 +19,15 @@
  * location, or the primary checkout's name, its `primary:`-prefixed branch, and a
  * worktree row (name and branch) when the session sits in a linked worktree.
  * Without a logo these render as plain lines after the summary; with a logo they
- * sit to the right of the logo-column rows (five for the default `braille-sharp`,
- * four otherwise), and a location row beyond the logo rows renders as a bare line
- * so it is never dropped.
+ * sit to the right of the logo's rows, and a location row beyond the logo's last
+ * row renders as a bare line so it is never dropped. The logo itself is passed in
+ * as data (`logo.ts`); this file knows none by name.
  *
  * @packageDocumentation
  */
 
-import { resolveLogoRows, type LogoStyle } from './logo.js';
-import { DIM, GREEN, RESET } from './statusline-ansi.js';
+import { frameAt, paintRow, rowWidth, type Logo, type LogoFrame } from './logo.js';
+import { DIM, RESET } from './statusline-ansi.js';
 import {
   buildSegments,
   joinPresent,
@@ -37,7 +37,6 @@ import {
 
 export type { StatuslineParts } from './statusline-segments.js';
 
-const LOGO_COLOUR = GREEN;
 /** Gap between the logo column and the segment text, in the multi-row layout. */
 const LOGO_GAP = '  ';
 /** Default rule glyph for the logo separator row, tiled to the logo width. */
@@ -45,15 +44,9 @@ const LOGO_SEPARATOR_GLYPH = '_';
 
 /** Optional presentation controls for {@link renderStatusline}. */
 export interface StatuslineRenderOptions {
-  /**
-   * Glyph family for the Oak mark. `none` is this option's default (the original
-   * layout without the logo column — still one or more rows depending on the
-   * error and coordination-branch lines); the deployed statusline defaults to
-   * `braille-sharp` (set by the adapter from `PRACTICE_STATUSLINE_LOGO`). Any
-   * non-`none` style renders the multi-row logo-column layout.
-   */
-  readonly logo?: LogoStyle;
-  /** Per-session counter selecting the `braille-sharp` cycle frame (other styles ignore it); defaults to 0. */
+  /** The logo to draw in a column on the left. Without one, there is no column. */
+  readonly logo?: Logo;
+  /** The session's redraw count, which selects the logo's frame; defaults to 0. */
   readonly logoFrame?: number;
   /**
    * Rule glyph for the horizontal separator beneath the logo block. **On by
@@ -68,7 +61,7 @@ export interface StatuslineRenderOptions {
  * Assemble the statusline from gathered segment values.
  *
  * @param parts - The resolved segment values.
- * @param options - Optional presentation controls (e.g. the Oak logo style).
+ * @param options - Optional presentation controls (the logo and its frame).
  * @returns The ANSI-coloured statusline (multi-line without a logo; the
  *   logo-column rows with a trailing separator with one).
  *
@@ -96,8 +89,9 @@ export function renderStatusline(
   options: StatuslineRenderOptions = {},
 ): string {
   const seg = buildSegments(parts);
-  const logo = options.logo ?? 'none';
-  return logo === 'none' ? renderNoLogo(seg) : renderWithLogo(seg, logo, options);
+  return options.logo === undefined
+    ? renderNoLogo(seg)
+    : renderWithLogo(seg, options.logo, options);
 }
 
 /**
@@ -128,19 +122,15 @@ function modelRowWithUsage(seg: Segments): string {
  * Logo layout: one rowText per segment-bearing row, zipped with the logo rows by
  * {@link composeWithLogo}. A loud error leads the block in any layout.
  */
-function renderWithLogo(
-  seg: Segments,
-  logo: Exclude<LogoStyle, 'none'>,
-  options: StatuslineRenderOptions,
-): string {
+function renderWithLogo(seg: Segments, logo: Logo, options: StatuslineRenderOptions): string {
   const rowTexts = [
     joinPresent([seg.identity, seg.indicators, seg.attention]),
     modelRowWithUsage(seg),
     ...seg.locationRows,
   ];
-  const logoRows = resolveLogoRows(logo, options.logoFrame ?? 0);
-  const content = composeWithLogo(logoRows, rowTexts);
-  const separatorRow = buildLogoSeparator(options.logoSeparator, logoRows);
+  const frame = frameAt(logo, options.logoFrame ?? 0);
+  const content = composeWithLogo(frame, rowTexts);
+  const separatorRow = buildLogoSeparator(options.logoSeparator, frame);
   const block = separatorRow === undefined ? content : `${content}\n${separatorRow}`;
   return seg.error === undefined ? block : `${seg.error}\n${block}`;
 }
@@ -148,15 +138,15 @@ function renderWithLogo(
 /**
  * Compose the logo rows with the per-row segment text. Each logo row always
  * renders (the mark stays whole); the gap and text are appended only when that
- * row has segment text. A segment row beyond the logo block — e.g. the worktree
- * row on a four-row logo, where the five-row `braille-sharp` default carries it on
- * its last row — renders as a bare text line below the mark so it is never dropped.
+ * row has segment text. A segment row beyond the logo's last row — e.g. the
+ * worktree row beside a four-row logo — renders as a bare text line below the mark
+ * so it is never dropped.
  */
-function composeWithLogo(logoRows: readonly string[], rowTexts: readonly string[]): string {
-  const rowCount = Math.max(logoRows.length, rowTexts.length);
+function composeWithLogo(frame: LogoFrame, rowTexts: readonly string[]): string {
+  const rowCount = Math.max(frame.length, rowTexts.length);
   const lines: string[] = [];
   for (let index = 0; index < rowCount; index += 1) {
-    const logoRow = logoRows[index];
+    const logoRow = frame[index];
     const text = rowTexts[index] ?? '';
     if (logoRow === undefined) {
       if (text.length > 0) {
@@ -164,7 +154,7 @@ function composeWithLogo(logoRows: readonly string[], rowTexts: readonly string[
       }
       continue;
     }
-    const mark = `${LOGO_COLOUR}${logoRow}${RESET}`;
+    const mark = paintRow(logoRow);
     lines.push(text.length > 0 ? `${mark}${LOGO_GAP}${text}` : mark);
   }
   return lines.join('\n');
@@ -172,23 +162,20 @@ function composeWithLogo(logoRows: readonly string[], rowTexts: readonly string[
 
 /**
  * Build the separator rule beneath the logo, tiled and trimmed to the logo's own
- * display width (code points, not UTF-16 units — sextant glyphs are astral).
+ * display width.
  *
  * @param separator - Rule glyph; defaults to {@link LOGO_SEPARATOR_GLYPH} when
  *   `undefined`. An empty string suppresses the rule.
- * @param logoRows - The active logo's rows; the first row's width sets the rule width.
+ * @param frame - The frame being drawn; its first row's width sets the rule width.
  * @returns The coloured separator row, or `undefined` when suppressed or no rows.
  */
-function buildLogoSeparator(
-  separator: string | undefined,
-  logoRows: readonly string[],
-): string | undefined {
+function buildLogoSeparator(separator: string | undefined, frame: LogoFrame): string | undefined {
   const glyph = separator ?? LOGO_SEPARATOR_GLYPH;
-  const firstRow = logoRows[0];
+  const firstRow = frame[0];
   if (glyph.length === 0 || firstRow === undefined) {
     return undefined;
   }
-  const width = [...firstRow].length;
+  const width = rowWidth(firstRow);
   const rule = [...glyph.repeat(width)].slice(0, width).join('');
   return `${DIM}${rule}${RESET}`;
 }

@@ -126,7 +126,7 @@ One version is pinned exactly, and raised only with a proof:
   ([vercel/turborepo#15084](https://github.com/vercel/turborepo/issues/15084),
   closed in 2.11.14). An exact version cannot be moved by a lockfile rebuild.
   **To raise it:** capture each task's input set with
-  `turbo run build type-check lint test test:e2e sdk-codegen --dry=json` on
+  `pnpm exec turbo run build type-check lint test test:e2e sdk-codegen --dry=json` on
   the current version and on the new one, and take the new version only when
   the sets are the same.
 
@@ -184,6 +184,28 @@ One audit finding is accepted and not cured:
   to record no calendar date, where
   [ADR-174](../architecture/architectural-decisions/174-dependency-vulnerability-scanning-quality-gate.md)
   asks for an accepted finding to be time-bounded.
+
+Four more findings have no cure here yet (read on 2026-12-24 with `pnpm audit`,
+`pnpm why` and `pnpm view`). This is the finding of the agents who read them,
+and not the owner's acceptance. No app was found to run the faulty function. A
+dependency pass reads each condition again:
+
+- **`minimatch` 10.2.6** ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+  and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4),
+  both moderate): patched only on 11, from 11.0.1 and 11.0.8. Five installed
+  packages declare the 10 line: `typedoc`, `@stryker-mutator/core`, `glob` 13,
+  `eslint-plugin-sonarjs` 4.2.2 (held above) and the `typescript-estree` 8.56
+  that `eslint-plugin-tsdoc` brings. **Lift condition: none of them declares
+  the 10 line.**
+- **`glob` 13.0.7** ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c),
+  moderate): patched only on 14, and reached only through
+  `@sentry/bundler-plugins` 10, at build time. **Lift condition: the Sentry
+  major**, whose `@sentry/bundler-plugins` 11 declares `glob` 14.
+- **`katex` 0.16.47** ([GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7),
+  low): patched from 0.18.2, and reached only through `markdownlint`, by way of
+  `micromark-extension-math`, which declares `^0.16.0`. **Lift condition:
+  `micromark-extension-math` declares a patched `katex`, or `markdownlint`
+  leaves it.**
 
 **Project `.npmrc` is optional.** Use it for npm-compatible registry and auth
 only (`registry`, scoped registry maps, tokens). Avoid pnpm-only keys in
@@ -359,17 +381,6 @@ knowledge. Specialised Markdown surfaces retain their owning validators; for
 example, skill or sub-agent definition changes also require their dedicated
 checks.
 
-To inspect the many-process shape without running the full gate, use:
-
-```bash
-pnpm check:profile --dry-run
-```
-
-This writes the Turbo dry graph for the `pnpm check` Turbo task set under
-`.turbo/profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
-the same graph snapshot plus wall-clock timing for the full `pnpm check`
-process.
-
 #### Aggregate gate doctrine
 
 - `pnpm check` is executable truth and the only canonical full aggregate
@@ -422,14 +433,15 @@ pnpm test:field-integrity
 
 The pre-push hook runs the whole of `pnpm check` inside a host gate slot
 (`no-unbounded-host-load` item 6). A commit takes no slot: its hook runs only the
-staged-file checks and the lint of changed workspaces. At most two full gates
-hold a slot on the host at once, counted across every estate that uses the
-slot's ports, and one at a time in a working tree. A blocked push waits and names
-the gates it waits for, and `pnpm agent-tools:gate-slot status` lists the
-holders. A wait gives up after an hour, and a gate that holds a slot past thirty
-minutes is stopped and fails. The secret scan of the pushed commits and the
-review cost gate run before the slot is taken. The slot needs POSIX process
-groups, so a gate on a native Windows host is refused; push from WSL.
+secret scan and the other checks of what is staged, and the lint of changed
+workspaces. At most two full gates hold a slot on the host at once, counted
+across every estate that uses the slot's ports, and one at a time in a working
+tree. A blocked push waits and names the gates it waits for, and
+`pnpm agent-tools:gate-slot status` lists the holders. A wait gives up after an
+hour, and a gate that holds a slot past thirty minutes is stopped and fails. The
+secret scan of the pushed commits and the review cost gate run before the slot
+is taken. The slot needs POSIX process groups, so a gate on a native Windows
+host is refused; push from WSL.
 
 ### Practice health commands
 
@@ -484,16 +496,30 @@ task-level, `turbo.json`) and remove the clamp.
 
 ### Cached tasks (fast on repeat runs)
 
-| Task                         | Cached | Notes                                                                                |
-| ---------------------------- | ------ | ------------------------------------------------------------------------------------ |
-| `build`                      | ✅     | Rebuilds only when inputs change                                                     |
-| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                                      |
-| `type-check`                 | ✅     | Re-checks only when source changes                                                   |
-| `lint`                       | ✅     | Re-lints only when source changes                                                    |
-| `test`                       | ✅     | Re-runs only when source/tests change                                                |
-| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                                   |
-| `test:ui`                    | ✅     | Re-runs only when UI tests change                                                    |
-| `validate-planning-ontology` | ✅     | Re-runs only when `agent-tools`, the planning ontology or the page of themes changes |
+| Task                         | Cached | Notes                                                                    |
+| ---------------------------- | ------ | ------------------------------------------------------------------------ |
+| `build`                      | ✅     | Rebuilds only when inputs change                                         |
+| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                          |
+| `type-check`                 | ✅     | Re-checks only when source changes                                       |
+| `lint`                       | ✅     | Re-lints only when source changes                                        |
+| `test`                       | ✅     | Re-runs only when source/tests change                                    |
+| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                       |
+| `test:ui`                    | ✅     | Re-runs only when UI tests change                                        |
+| `validate-planning-ontology` | ✅     | Re-runs only when a file that the planning cases read changes: see below |
+
+### The inputs of `validate-planning-ontology` name what its run reads
+
+The planning cases take minutes, so the task does not hash the whole of
+`agent-tools`: its `inputs` in `turbo.json` name the source files that the run
+imports, its configuration, the planning ontology and the page of themes. The
+workspace packages that it imports are in its hash through `^build`.
+`validate-workspace-config-isolation`, a leg of `repo-validators:check`, compares
+the list with the run: it follows the run's imports and records the files that the
+run opens through its file system, and fails with the name of each one that the
+inputs leave out. It cannot see what an external import opens, so it refuses a new
+one until somebody has added it to the list in `planning-run-reads.ts`. No turbo
+task runs that validator, so no cache replays its verdict. In CI the job
+`planning-ontology` uses no shared cache, so there the cases run every time.
 
 ### A task's declared outputs must cover its full write-set
 

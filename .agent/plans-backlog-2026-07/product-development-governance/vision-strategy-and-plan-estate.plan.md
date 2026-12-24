@@ -34,7 +34,7 @@ todos:
     content: "Estate hygiene (independent — no informational dependence on vision/strategy) — re-anchor dead VISION references; fix the editorial-tone vision path; clear the dead PR-76 blocker; remediate reachability/openers/stale-executables after re-verifying current counts."
     status: pending
   - id: stakeholder-visibility-contract
-    content: "Federated visibility estate (owner-set 2026-07-13) — keep durable intent in the repo; make Notion the principal narrative/status surface for non-engineering and senior stakeholders; use Linear for concrete delivery work, dependencies, and execution progress; derive delivery performance as the ADR-207 projection over the intent graph plus GitHub, Linear, deployment, and Sentry evidence; use PostHog for observed product usage after TAU instrumentation; use Sentry for operational health and engineering diagnosis; keep GitHub as the change/readiness surface. Every projection links to its source and states its freshness and evidence limits."
+    content: "Federated visibility estate (owner-set 2026-07-13) — keep durable intent in the repo; use Linear for concrete delivery work, dependencies, and execution progress; derive delivery performance as the ADR-207 projection over the intent graph plus GitHub, Linear, deployment, and Sentry evidence; use PostHog for observed product usage after TAU instrumentation; use Sentry for operational health and engineering diagnosis; keep GitHub as the change/readiness surface. Every projection links to its source and states its freshness and evidence limits."
     status: completed
 ---
 
@@ -131,26 +131,23 @@ interdependent. A strategy that treats the streams as independent misses the poi
 
 [ADR-212](../../../docs/architecture/architectural-decisions/212-federated-visibility-authority-and-evidence-boundaries.md)
 is the Accepted architectural home for the federated visibility estate: the repository remains
-the durable intent authority, while Notion, Linear, GitHub, PostHog, and Sentry each have one
+the durable intent authority, while Linear, GitHub, PostHog, and Sentry each have one
 audience-shaped responsibility. It also keeps execution-movement, delivery-performance,
 operational-health, usage/adoption, and value/impact evidence distinct. This plan applies that
 permanent contract rather than restating it.
 
 The [TAU collection index](../telemetry-and-understanding/README.md#current-status) is the canonical
 cross-surface status projection for TAU planning readiness, delivery authority, and implementation
-activity; the executable plan retains its plan-local lifecycle and gates. Notion and Linear
-projections must cite the index and preserve its independent status dimensions. A merged plan,
+activity; the executable plan retains its plan-local lifecycle and gates. Linear projections
+must cite the index and preserve its independent status dimensions. A merged plan,
 ratified operational authority, and running software are different evidence claims.
 
-Notion is the synthesis surface for senior stakeholders, not the origin of those facts.
-Its page must name source links, evidence dates, current limits, and the owner or cadence
-for refresh. Linear remains the detailed delivery surface rather than a leadership narrative.
-PostHog and Sentry remain specialist surfaces as well as evidence sources for curated Notion
-updates.
+Linear remains the detailed delivery surface. PostHog and Sentry remain specialist surfaces as
+well as evidence sources for curated readouts.
 
 TAU is the adjacent programme for the PostHog/Sentry question-to-evidence loop. This contract does
-not duplicate TAU's implementation plan, and TAU does not replace the stakeholder-facing Notion or
-delivery-facing Linear responsibilities recorded here.
+not duplicate TAU's implementation plan, and TAU does not replace the delivery-facing Linear
+responsibilities recorded here.
 
 ## Body 1 — Vision (full two-part vision authored 2026-06-20)
 
@@ -794,12 +791,10 @@ Settled (2026-06-21):
 Settled (2026-07-13):
 
 23. **Federated visibility estate and audience boundaries — settled.** The repo owns durable
-    intent; Notion is the principal narrative/status surface for non-engineering and senior
-    stakeholders; Linear owns concrete execution coordination and progress; delivery performance
+    intent; Linear owns concrete execution coordination and progress; delivery performance
     is the ADR-207 generated projection over the intent graph plus GitHub, Linear, deployment, and
     Sentry evidence; GitHub owns change readiness; PostHog owns observed product usage once TAU
-    instrumentation lands; Sentry owns operational health and engineering diagnosis. Notion
-    synthesises linked evidence but does not become a second planning authority. Usage and
+    instrumentation lands; Sentry owns operational health and engineering diagnosis. Usage and
     operational signals inform impact; they do not prove it without research, evaluation, and
     Oak-owned outcome evidence.
 

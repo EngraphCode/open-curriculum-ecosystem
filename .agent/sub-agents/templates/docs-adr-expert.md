@@ -158,10 +158,11 @@ Review for:
    - Missing usage examples where required
 3. **ADR completeness AND intent-vs-implementation discipline**
    - Significant architectural decisions without ADR updates
-   - An ADR statement that reality has moved past, with no dated amendment or
-     clarification note saying so; a statement of present fact that is false;
-     or a decision not yet true of the code that no plan in the repository
-     carries (search live plans and any frozen backlog first; report the
+   - An ADR whose body states a decision that no longer holds, unless it is
+     wholly replaced and marked with its successor; one that was changed with no
+     dated entry saying so; a statement of present fact that is false; or a
+     decision not yet true of the code that no plan in the repository carries
+     (search live plans and any frozen backlog first; report the
      missing carrier, and that you could not search tickets; never ask the ADR
      to carry the plan, or to drop or soften its decision)
    - **ADRs that prescribe HOW instead of WHAT.** An ADR that lists

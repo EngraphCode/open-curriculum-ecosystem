@@ -33,6 +33,6 @@ WHERE {
   BIND(CONCAT(
     "At most 3 delivery plans have `state: live`, and there are ", STR(?count),
     " over all the repositories read, counting those that restore: ", ?names,
-    ". Finish one, or end it as `abandoned`, before another goes live."
+    ". Finish one before another goes live."
   ) AS ?message)
 }

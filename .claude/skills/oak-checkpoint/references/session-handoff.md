@@ -56,9 +56,9 @@ knowledge-loop pair with different cadences. Handoff runs at every
 session close, inside `checkpoint`, and captures the session's landed outcome,
 live state, and surprises. When a session produces a behaviour-changing lesson that is already
 cross-session guidance, handoff may conserve it directly in `distilled.md`
-using step 6a.1. Consolidation runs only when its trigger checklist fires and
-decides what graduates out of temporary or refinement surfaces. Do not inline
-the consolidation inventory here; use this file for the session-close edge and
+using step 6a.1. Consolidation runs only when its trigger checklist fires, or at a
+Director's closeout, and decides what graduates out of temporary or refinement
+surfaces. Do not inline the consolidation inventory here; use this file for the session-close edge and
 defer cross-session inventories to `graduate`.
 
 This workflow is the continuity component `checkpoint` (the skill body)
@@ -68,7 +68,7 @@ Do **not** treat this as a full closeout ritual. Unless the user explicitly
 asks for more, this workflow must not trigger:
 
 - full review
-- commit or push
+- commit or push, beyond what `checkpoint` step 2 and the steps below ask
 - deep convergence by default
 
 ## Session Shape Check
@@ -136,6 +136,10 @@ Team member closeout:
 - Evidence:
 - Claims / queue / git state:
 - Open pull requests owned (each merged, closed out, or taken on by a named session, with its next step):
+- Session complete announcement:
+- Retained claims, if any, and handoff reason:
+- Pickup notification required for follow-on agent:
+- Heartbeat-end broadcast emitted: yes <event_id> / no (reason)
 - Surprise or changed understanding:
 - Blockers or risks:
 - Handoff needed:
@@ -168,9 +172,9 @@ landed, more to do), before a long reviewer batch, or when approaching a
 context threshold with work remaining — so a disconnect, agent swap, or
 context loss lands the next reader on coherent surfaces.
 
-Additive only, never rewrites: append a short comms entry under the session's
-identity (commits landed, decisions, next step); light-append the touched
-thread record's current waypoint and SHAs; refresh a claim only if its scope
+Additive only, never rewrites: where another seat is live, append a short comms
+entry under the session's identity (commits landed, decisions, next step);
+light-append the touched thread record's current waypoint and SHAs; refresh a claim only if its scope
 materially changed. Do NOT run consolidation moves at this cadence — no
 field notes/distilled promotion, no lesson graduation, no plan lifecycle moves,
 no retrospective memos; those are close-out work, this reference's §Steps.
@@ -238,14 +242,17 @@ shared worktree changes hands,
    - `Current session focus` (if distinct from the branch-primary lane)
    - `Repo-wide invariants / non-goals`
    - `Next safe step`
+   - `Deep consolidation status` (one line, set at step 9)
 
    Keep it compact and operational, answering only "what is live right now?".
-   Do not add a session-closeout narrative or a "deep consolidation status"
-   log: per
+   Do not add a session-closeout narrative or a history of consolidations: per
    `permanent-doc-is-the-consolidation-record` (`.agent/rules/permanent-doc-is-the-consolidation-record.md`)
    the commit and the permanent docs are the record that the session happened.
-   Continuity refreshes ride the next substantive or consolidation commit —
-   never a dedicated handover commit, and never a handover PR (owner ruling
+   Continuity refreshes land as their own `chore(continuity)` commit, never bundled
+   with a product commit (`continuity-surface-commits-as-orphans`
+   (`.agent/rules/continuity-surface-commits-as-orphans.md`), which also names the one
+   case in which they stay uncommitted). They are pushed on the branch of the work they
+   belong to, and never as a handover PR (owner ruling
    2026-07-15, verbatim: "handover commits are not necessary, and handover
    PRs are banned as a memetic pathogen"; each rotation that mints one
    breeds review treadmills that outlive their purpose). A seat transfer is
@@ -255,9 +262,7 @@ shared worktree changes hands,
    instrument, not a licence for per-seat handover PRs — a seat's own draft
    continuity PR was withdrawn the same day under this ruling. A checkpoint run
    because the owner has asked for a clean tree before compaction lands
-   as its own `chore(continuity)` commit
-   (`continuity-surface-commits-as-orphans` (`.agent/rules/continuity-surface-commits-as-orphans.md`));
-   the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
+   the same way; the owner's compaction word is the instrument, and the no-handover-PR half of the 2026-07-15 ruling
    stands unchanged. A
    checkpoint or continuity record goes, by pathspec, on the branch of the work
    it belongs to (owner, 2026-12-13, verbatim: "records can be recorded in any
@@ -266,8 +271,8 @@ shared worktree changes hands,
    records branch (owner, 2026-09-15, verbatim: "the whole point of
    coordination branches is to have a common home for things like wraps").
    Cadence, reconciled with the ruling above: commit records at each state
-   change, but push once per landed merge or shape change, never per event,
-   and where a live-state block and the routing log's last entry disagree the
+   change, but push once per landed merge or shape change, and at the session's
+   end, never per event, and where a live-state block and the routing log's last entry disagree the
    block says which line is current (2026-09-13: a records pull request
    pushed per event drew five review rounds, each finding the next stale
    line).
@@ -296,10 +301,11 @@ shared worktree changes hands,
    included).** Update
    `.agent/memory/operational/threads/<slug>.next-session.md` for
    any thread that moved this session. The thread record carries
-   identity + next-session landing + lane state. Fields (lane state
-   section): `Owning plan(s)`, `Current objective`, `Current state`,
-   `Blockers / low-confidence areas`, `Next safe step`,
-   `Promotion watchlist`. An instruction written here for the next
+   identity + next-session landing + lane state. The lane state takes
+   the shape `.agent/memory/operational/threads/README.md` gives (one
+   `### Lane:` block per lane where there are several), with
+   `Blockers / low-confidence areas` where there are any, and a
+   `Promotion watchlist` where step 4 needs one. An instruction written here for the next
    session will be followed as written: before writing one, search the
    rules and skills for its subject and read what they already require.
 
@@ -360,7 +366,7 @@ shared worktree changes hands,
    that would change next-session behaviour into `field-notes.md` using the
    structured surprise format (it then rides the PDR-014 capture → distil
    → graduate pipeline). Do not rewrite or delete the event files here —
-   archive-move rotation is the curator pass's job (ADR-199), not the
+   rotation is the curator pass's job (ADR-199), not the
    session-close edge; this step is a read-source for extraction.
    Owner-stated standing 2026-05-05; elevated to a standing obligation by
    the WS7 untrack 2026-06-14.
@@ -378,10 +384,10 @@ shared worktree changes hands,
 
    **Auxiliary input: platform-specific per-user memory.** Vendor tools
    maintain their own per-user memory and session-history surfaces outside the
-   repo, one location per platform per user. Every session-close run checks at
-   least the four-platform set below. If a surface is absent or inaccessible on
-   the current machine, record that fact in the handoff/consolidation evidence
-   instead of silently skipping it.
+   repo, one location per platform per user. Every session-close run checks its own
+   platform's surface in the list below; the others are read at `graduate` step 3.
+   If the surface is absent or inaccessible on the current machine, record that fact
+   in the handoff/consolidation evidence instead of silently skipping it.
 
    - Claude Code: `~/.claude/projects/<project>/memory/` (curated
      auto-memory; `MEMORY.md` + per-entry files)
@@ -439,8 +445,9 @@ shared worktree changes hands,
    PDR? An amendment to an existing ADR or PDR?"* If yes, add the
    candidate to the pending-graduations register at
    `.agent/memory/operational/pending-graduations.md` (`.agent/memory/operational/pending-graduations.md`)
-   per its schema (`captured-date`, `source-surface`,
-   `graduation-target`, `trigger-condition`, `status`), OR as a
+   per its schema (one inline block in backticks, never fenced:
+   `[captured: … | source: … | target: … | trigger: … | size: … | status: …]`; the
+   register's own page says how to check that it was counted), OR as a
    distinct field note with a `candidate:` tag that the next
    register refresh promotes. This is capture only; graduation
    happens at `graduate` step 7a. If nothing qualifies,
@@ -500,7 +507,7 @@ shared worktree changes hands,
    each of the platform-specific entry-point files at the repo root
    — `CLAUDE.md`, `AGENTS.md`, `skills.md`, and any
    analogous platform entry point present in the repo — plus any
-   host-specific adapter entry-point (`.codex/AGENTS.md`, etc.).
+   host-specific adapter entry-point.
 
    **Default contract**: heading + a one-line pointer to
    `.agent/directives/AGENT.md` (`.agent/directives/AGENT.md`) (or the
@@ -587,12 +594,43 @@ shared worktree changes hands,
    counts, use the branch's own upstream — `git rev-list --count @{u}..HEAD` —
    never `origin/main..HEAD`, which counts divergence-from-main: a different
    and much larger number, misreported at exactly the push-decision moment.
+   A branch pushed only by `merge-bot push` has no upstream, so `@{u}` fails on it.
    A branch cut with tracking from the default branch's remote ref keeps that
    ref as its upstream, so its `@{u}` count and the ahead/behind line of
    `git status --branch` are divergence from the default branch again and say
-   nothing of what is unpushed: there, read
-   `git ls-remote origin refs/heads/<branch>` against local `HEAD` (a handoff
-   of 2026-08-02).
+   nothing of what is unpushed (a handoff of 2026-08-02).
+
+   For these two kinds of branch, and for the proof in `checkpoint` step 2, read
+   `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, the
+   name copied from `git worktree list`. A command that fails has given no answer:
+   cure it and read again.
+
+   - The same id: the commits are pushed. Name the pull request that carries them.
+   - Another id: run `git fetch origin`, then `git log --oneline <remote id>..<branch>`.
+     A commit it lists is not on that remote branch, and is at risk unless one of
+     the two proofs in the next item holds. If
+     `git log --oneline <branch>..<remote id>` also lists one, another seat has moved
+     the branch: merge its commits in first.
+   - No output: the branch is not on the remote. Its commits are at risk unless, after
+     `git fetch origin` and `git remote set-head origin --auto`,
+     `git merge-base --is-ancestor <branch> origin/HEAD` exits 0, or its pull request
+     was merged or closed out at this same commit (its `headRefOid`), or at a later
+     one that holds it (after `git fetch origin refs/pull/<number>/head`,
+     `git merge-base --is-ancestor <branch> <headRefOid>` exits 0).
+   - A detached head: unless that ancestor test exits 0 for `HEAD`, or
+     `git ls-remote origin` lists its id, or, after `git fetch origin`,
+     `git branch -r --contains HEAD` names an `origin/` branch that
+     `git ls-remote origin` still lists, give it a branch in that worktree first
+     (`git switch -c <branch>`).
+
+   An uncommitted change is in none of these ids: commit it first. Work at risk on
+   your own branch is pushed at once, with its draft pull request if it has none, as
+   `worktree-hygiene` (`.agent/rules/worktree-hygiene.md`) §1 orders, by the route in
+   `pr-lifecycle` (`references/phase-1-before-opening.md`) and
+   `bot-identity-on-third-party-systems`
+   (`.agent/rules/bot-identity-on-third-party-systems.md`). Another seat's branch is
+   reported to that seat, never pushed for it.
+
    Never hand-construct the remote ref (`origin/<branch>`): branch names carry
    slashes, and a typo yields a non-existent ref that errors or silently reads
    as false-unpushed — `@{u}` is resolved and slash-safe, and a "ref unknown /
@@ -624,8 +662,8 @@ shared worktree changes hands,
    framing, which inverted the loss-scan's ownership. (The PDR-011 §"a handoff author
    cannot self-verify" rationale governs 6e.1 *verification* — where author bias is
    real and externalising helps; it does **not** govern loss-detection, which is the
-   one analysis the author alone can perform. PDR-011 / ADR-150 amendment pending —
-   see pending-graduations.) "Nothing survives the sweep" is a valid answer reached by
+   one analysis the author alone can perform. PDR-011 and ADR-150 both state this
+   split.) "Nothing survives the sweep" is a valid answer reached by
    asking, not by skipping.
 
    **Loss-scan and metaloss findings are ALWAYS written to the field notes** (owner
@@ -652,13 +690,11 @@ shared worktree changes hands,
 
    - If a trigger condition fired this session (a second instance
      observed; a drafting slot reached; a consumption point hit):
-     move the item from `pending` → `due`, or from `due` →
-     `graduated` with a cross-reference to the destination
-     artefact.
+     move the item from `pending` → `due`. Where its home was
+     written this session, verify the home, then remove the entry.
    - If a new candidate was captured at step 6b, ensure it now
-     appears in the register per the schema (`captured-date`,
-     `source-surface`, `graduation-target`, `trigger-condition`,
-     `status`). Field notes `candidate:` entries from step 6b that
+     appears in the register per the schema at step 6b.
+     Field notes `candidate:` entries from step 6b that
      were not directly written to the register surface here.
    - Do *not* review the whole register for stale items — that
      is consolidation work (`graduate` step 7). The
@@ -688,8 +724,7 @@ shared worktree changes hands,
       compact table column is currently named `Latest identity`; other
       Practice-bearing repos may choose a clearer `Active identities` heading.
       Update the existing identity summary column rather than renaming the
-      table during routine handoff. The summary must reflect the thread record
-      or the audit in `graduate` step 7c will flag a mismatch.
+      table during routine handoff. The summary must reflect the thread record.
 
    This is the session-close counterpart to the registration that goes with
    the session's first records commit, in
@@ -750,17 +785,16 @@ shared worktree changes hands,
       session.
    2. For every matching claim except that of an open pull request
       another session has taken on (which stays active, named per
-      `start-right` §Closeout Contract (`references/closeout.md`)), copy the full claim entry into
-      `.agent/state/collaboration/closed-claims.archive.json`, add
-      `archived_at`, and add `closure.kind: "explicit"`,
-      `closure.closed_at`, `closure.closed_by`, `closure.summary`, and
-      at least one `closure.evidence[]` reference. Evidence can cite the
-      shared communication log, the touched thread record, a plan, a
-      command output, or another durable artefact that explains the
-      closure.
-   3. Remove the closed claim from `active-claims.json`. If no matching
-      active claim exists, state that explicitly in the handoff output so
-      "no claim to close" is observable.
+      `start-right` §Closeout Contract (`references/closeout.md`)), run
+      `pnpm agent-tools:collaboration-state -- claims close --active <path> --claim-id <id> --summary <text> --platform <platform> --model <model>`,
+      the path being the absolute one of the primary checkout's
+      `active-claims.json`. It moves the claim to
+      `closed-claims.archive.json` with its closure. In the summary, name
+      the evidence: the shared communication log, the touched thread
+      record, a plan, a command output, or another durable artefact that
+      explains the closure.
+   3. If no matching active claim exists, state that explicitly in
+      the handoff output so "no claim to close" is observable.
    4. Scan `.agent/state/collaboration/conversations/*.json` for open
       decision threads on touched threads or entries where your agent
       participated. If this session changed the decision state, append the
@@ -795,7 +829,9 @@ shared worktree changes hands,
    broken code that then needed a forward revert.
 
 9. **Run the consolidation gate.** Check the trigger checklist in
-   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`).
+   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). At a Director's closeout
+   `graduate` runs whatever this step and step 10 find (`start-right` §Closeout
+   Contract (`references/closeout.md`)).
 
    - If no trigger fires, set `Deep consolidation status` to
      `not due — <reason>` in `.agent/memory/operational/repo-continuity.md` and stop here.
@@ -815,50 +851,53 @@ shared worktree changes hands,
 11. **Verify the cleanliness gate — from the commit, never a separate run.**
     A sole-contributor session or team handoff-owner closeout cannot be
     marked complete while the gate is red or carries warnings. The local
-    gate evidence is the hooks' own runs. In OCE the commit hook runs
-    Prettier and markdownlint on the staged files and lints the changed
-    workspaces, and the push hook runs the whole of `pnpm check`: a commit
-    not yet pushed has only the light gate behind it. The pull request's
-    checks run on GitHub, and the front door verdicts them before any merge. Owner ruling,
-    2026-09-14, verbatim: "the commit triggers the gates, there is no point
-    and a fair amount of cost running the gates separately as well, never,
-    ever do that." So a closing seat never runs `pnpm check` (or any
-    whole-repo gate) after or beside a commit or a push: read the hooks' output
-    and the landing of the commit and the push, note that the pull request's checks carry the
-    rest, and record that. Pending pull-request checks are named in the
-    handover with their owner, and a red one blocks the close: a handoff
-    never reads green over a suite that has not finished. A session that
-    landed no commit has nothing to gate.
-    The outcome routes one of these ways:
+    gate evidence is the hooks' own runs. In OCE the commit hook scans
+    what is staged for secrets, runs Prettier and markdownlint on the staged
+    files and lints the changed workspaces, and the push hook runs the whole of
+    `pnpm check`: a commit not yet pushed has only the light gate behind it. A
+    push that a standing owner ruling lets skip the hooks
+    (`no-verify-requires-fresh-authorisation`
+    (`.agent/rules/no-verify-requires-fresh-authorisation.md`)), such as one of
+    Markdown alone, runs no local full gate: its outcome is Pending on the pull
+    request until the required checks end. The pull request's checks run on
+    GitHub, and the front door verdicts them before any merge. Owner ruling,
+    2026-09-14, verbatim: "the commit triggers the gates, there is no point and
+    a fair amount of cost running the gates separately as well, never, ever do
+    that." So a closing seat never runs `pnpm check` (or any whole-repo gate)
+    after or beside a commit or a push: read the hooks' output and the landing
+    of the commit and the push, note that the pull request's checks carry the
+    rest, and record that. Pending pull-request checks are named in the handover
+    with their owner, and a red one blocks the close: a handoff never reads
+    green over a suite that has not finished. A session that landed no commit
+    has nothing to gate. The outcome routes one of these ways:
 
     - **Green** — handoff may complete. Record the green run in the landed
       outcome or as a no-landing-session closeout artefact.
     - **Pending on the pull request** — the local gate of the landed commit and its push is
-      green, and pull-request checks are still running. The handoff may
+      green, or a standing ruling let the push skip it, and pull-request
+      checks are still running. The handoff may
       complete, naming each pending check and its owner, and records the
       outcome as pending, never green. The owner reads the checks when they
       finish and routes a red one to its lane.
     - **Landed but not pushed** — not Green: the full gate has not run on the
-      commit. Push it before the close, or name it in the handover as
-      ungated.
+      commit. Push it before the close, as step 6e.1 says. A push that the
+      hook refuses is Red, below.
     - **Red on this session's work** — fix before declaring complete. The
       `local-broken-code-never-leaves` (`.agent/rules/local-broken-code-never-leaves.md`)
-      rule applies; the
-      `all-quality-gates-blocking-always` (`.agent/rules/dont-break-build-without-fix-plan.md`)
-      standing rule applies. Out-of-scope framings are not acceptable.
+      rule applies, and so does
+      `dont-break-build-without-fix-plan` (`.agent/rules/dont-break-build-without-fix-plan.md`).
+      Out-of-scope framings are not acceptable.
     - **Red on pre-existing unrelated breakage** — same standing rule:
       every red gate is blocking regardless of cause/location/scope. Either
       cure it in this session, or surface the blocker to the owner with
       evidence and stop. Do not bundle handoff over a red gate.
 
-    Owner-stated standing 2026-05-14 (carried by
-    `gates/SKILL-CANONICAL.md` (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`) and
-    `build-system.md` (`docs/engineering/build-system.md`)
-    § `pnpm check` - Canonical full gate): session-handoff is not complete
+    Owner-stated standing 2026-05-14: session-handoff is not complete
     in the individual-contributor or handoff-owner sense unless the full
     gate completes with no errors or warnings. Since the owner's ruling of
     2026-09-14, that evidence is the hooks' own runs, the push hook's
-    `pnpm check` for the full gate, never a separate `pnpm check`. The checks
+    `pnpm check` for the full gate (the pull request's required checks, where a
+    standing ruling let the push skip it), never a separate `pnpm check`. The checks
     the hooks do not run are the pull
     request's checks: one still running at the close does not hold it, and
     is named with its owner under the Pending outcome above; one already red
@@ -913,5 +952,5 @@ shared worktree changes hands,
 
 12. **Keep the boundary clean.** `session-handoff` includes the consolidation
     gate and can escalate into `graduate` when appropriate, but
-    ordinary sessions remain lightweight. It does not smuggle in review or git
-    actions.
+    ordinary sessions remain lightweight. It smuggles in no review or git
+    action that its steps do not name.

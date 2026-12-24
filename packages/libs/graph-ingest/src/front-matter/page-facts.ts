@@ -1,11 +1,9 @@
 /**
- * What the graph is told about a plan's page: its size, and for each level-two
- * heading whether its section is empty and a digest of its text.
+ * What the graph is told about a plan's page: its size, how it opens, and for
+ * each level-two heading whether its section is empty and a digest of its text.
  *
- * One form of heading counts, a line that starts with `##`, outside a fenced
- * block and a comment. A generated list, between its two markers, is not the
- * author's text: it is left out of the size and the digest, and it still fills
- * its section.
+ * One form of heading counts, a line that starts with `#` or `##`, outside a
+ * fenced block and a comment.
  *
  * @packageDocumentation
  */
@@ -29,17 +27,22 @@ export interface PageFacts {
   readonly lines: number;
   /** Code points, a line's end counted between two lines and not after the last. */
   readonly characters: number;
+  /** The words of the level-one heading that is the first text of the page, comments passed over. */
+  readonly heading: string | undefined;
+  /** True when text stands above the first section, other than headings and comments. */
+  readonly summary: boolean;
   readonly sections: readonly SectionFacts[];
 }
 
 /** As Markdown has it: up to three spaces before, and a space, a tab or nothing after. */
-const HEADING = /^ {0,3}##(?=[ \t]|$)/u;
+const TITLE_HEADING = /^ {0,3}#(?=[ \t]|$)/u;
+const SECTION_HEADING = /^ {0,3}##(?=[ \t]|$)/u;
 /** Hashes may close a heading too, after a space: `## Job ##` is "Job". */
 const CLOSING_HASHES = /(?:^|\s)#+$/u;
 const LOWER_HEADING = /^ {0,3}#{3,6}(?=[ \t]|$)/u;
 
 /**
- * Read the facts of a page, or every fault in its headings and markers.
+ * Read the facts of a page, or every fault in its headings and blocks.
  *
  * @param page - the text after the front matter, each line ended by one newline
  * @param headings - every level-two heading that any plan may have
@@ -52,14 +55,17 @@ export function readPageFacts(
 ): Result<PageFacts, readonly PlanFault[]> {
   const read = readPageLines(page, firstLine);
   const sections = splitSections(read.lines);
-  const faults = [...headingFaults(sections, headings, read.faults), ...read.faults];
+  const names = sections.map(({ heading }) => heading);
+  const opening = openingOf(read.lines);
+  const mayBeTitle = isEmpty(opening) ? names[0] : undefined;
+  const faults = [...nameFaults(names, new Set(headings), mayBeTitle), ...read.faults];
   if (faults.length > 0) {
     return err(faults);
   }
-  const own = read.lines.filter((line) => !line.generated).map((line) => line.text);
   return ok({
-    lines: own.length,
-    characters: Array.from(own.join('\n')).length,
+    lines: read.lines.length,
+    characters: Array.from(textOf(read.lines)).length,
+    ...readOpening(opening),
     sections: sections.map(({ heading, lines }) => ({
       heading,
       empty: isEmpty(lines),
@@ -68,19 +74,47 @@ export function readPageFacts(
   });
 }
 
+/** What stands above the first section. */
+function openingOf(lines: readonly PageLine[]): readonly PageLine[] {
+  const end = lines.findIndex((line) => isHeading(line, SECTION_HEADING));
+  return end === -1 ? lines : lines.slice(0, end);
+}
+
+function readOpening(opening: readonly PageLine[]): Pick<PageFacts, 'heading' | 'summary'> {
+  return {
+    heading: titleOf(opening),
+    summary: !isEmpty(opening.filter((line) => !isHeading(line, TITLE_HEADING))),
+  };
+}
+
+function titleOf(opening: readonly PageLine[]): string | undefined {
+  const title = opening.find((line) => isHeading(line, TITLE_HEADING));
+  if (title === undefined) {
+    return undefined;
+  }
+  const above = withoutComments(textOf(opening.slice(0, opening.indexOf(title)))).trim();
+  const words = wordsOf(title, TITLE_HEADING);
+  return above === '' && words !== '' ? words : undefined;
+}
+
+function isHeading({ text, block }: PageLine, mark: RegExp): boolean {
+  return block === undefined && mark.test(text);
+}
+
+function wordsOf({ text }: PageLine, mark: RegExp): string {
+  return text.replace(mark, '').trim().replace(CLOSING_HASHES, '').trim();
+}
+
 interface Section {
   readonly heading: string;
-  /** The line that holds the heading. */
-  readonly start: PageLine;
   readonly lines: PageLine[];
 }
 
 function splitSections(lines: readonly PageLine[]): readonly Section[] {
   const sections: Section[] = [];
   for (const line of lines) {
-    if (line.block === undefined && HEADING.test(line.text)) {
-      const heading = line.text.replace(HEADING, '').trim().replace(CLOSING_HASHES, '').trim();
-      sections.push({ heading, start: line, lines: [] });
+    if (isHeading(line, SECTION_HEADING)) {
+      sections.push({ heading: wordsOf(line, SECTION_HEADING), lines: [] });
     } else {
       sections.at(-1)?.lines.push(line);
     }
@@ -88,34 +122,19 @@ function splitSections(lines: readonly PageLine[]): readonly Section[] {
   return sections;
 }
 
-/**
- * The faults of the headings. Where a marker or a block has no end, no heading is
- * said to be in a generated list, since where the list ends is not known.
- */
-function headingFaults(
-  sections: readonly Section[],
-  headings: readonly string[],
-  lineFaults: readonly PlanFault[],
+/** @param mayBeTitle - the heading with nothing above it, perhaps the title with a `#` too many */
+function nameFaults(
+  names: readonly string[],
+  known: ReadonlySet<string>,
+  mayBeTitle: string | undefined,
 ): readonly PlanFault[] {
-  const generated = sections.filter(({ start }) => start.generated && lineFaults.length === 0);
-  const names = sections.filter((section) => !generated.includes(section)).map(nameOf);
-  return [...generated.map(inGeneratedList), ...nameFaults(names, new Set(headings))];
-}
-
-function nameOf({ heading }: Section): string {
-  return heading;
-}
-
-function inGeneratedList({ heading, start }: Section): PlanFault {
-  const rule = 'A generated list holds no headings: look at where its start marker is';
-  const message = `Line ${start.number}: the heading "${heading}" is in a generated list. ${rule}.`;
-  return { name: 'unknown-heading', key: heading, message };
-}
-
-function nameFaults(names: readonly string[], known: ReadonlySet<string>): readonly PlanFault[] {
   return [...new Set(names)].flatMap((key): readonly PlanFault[] => {
     if (!known.has(key)) {
-      return [{ name: 'unknown-heading', key, message: `No plan has the heading "${key}".` }];
+      const cure =
+        key === mayBeTitle ? ' If it is the title of the plan, write it with one `#`.' : '';
+      return [
+        { name: 'unknown-heading', key, message: `No plan has the heading "${key}".${cure}` },
+      ];
     }
     if (names.indexOf(key) !== names.lastIndexOf(key)) {
       return [{ name: 'repeated-heading', key, message: `The heading "${key}" is repeated.` }];
@@ -129,7 +148,11 @@ function isEmpty(lines: readonly PageLine[]): boolean {
     return false;
   }
   const kept = lines.filter((line) => line.block === 'comment' || !LOWER_HEADING.test(line.text));
-  return withoutComments(kept.map((line) => line.text).join('\n')).trim() === '';
+  return withoutComments(textOf(kept)).trim() === '';
+}
+
+function textOf(lines: readonly PageLine[]): string {
+  return lines.map((line) => line.text).join('\n');
 }
 
 /** A comment that is never closed can only have opened after other text, which still counts. */
@@ -143,7 +166,6 @@ function withoutComments(text: string): string {
 }
 
 function digestOf(lines: readonly PageLine[]): string {
-  const own = lines.filter((line) => !line.generated).map((line) => line.text);
-  const text = own.join('\n').replaceAll(/\s+/gu, ' ').trim();
+  const text = textOf(lines).replaceAll(/\s+/gu, ' ').trim();
   return createHash('sha256').update(text, 'utf8').digest('hex');
 }

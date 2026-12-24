@@ -29,7 +29,9 @@ again.**
      `timeout` — the founding incident's own platform) use the
      substitute `perl -e 'alarm <seconds>; exec @ARGV' -- <cmd>`. Never an
      open-ended loop the
-     spawner promises to remember.
+     spawner promises to remember. A push is the one exception: the seat sets
+     no time limit on it ([`worktree-residency`](worktree-residency.md)). In
+     this repository the gate slot bounds the full gate that the push hook runs.
    - *Owned*: the spawn is recorded (pid captured) at the moment it
      happens.
    - *Reaped with proof*: the spawning step ends with a process census —

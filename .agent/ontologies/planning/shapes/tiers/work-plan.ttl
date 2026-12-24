@@ -31,8 +31,7 @@ rule:work-plan a sh:NodeShape ;
     rule:work-plan-section-proof-first ,
     rule:work-plan-section-who-gains ,
     rule:work-plan-section-when-it-stops ,
-    rule:work-plan-section-settled-here ,
-    rule:work-plan-section-generated .
+    rule:work-plan-section-settled-here .
 
 # ================================================================ what it is, and what it is for
 
@@ -64,7 +63,7 @@ rule:work-plan-number a sh:NodeShape ;
 rule:work-plan-themes a sh:PropertyShape ;
   sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
   sh:nodeKind sh:IRI ;
-  sh:message "One of the `themes` is no name of a theme. Write each as a word from the list of themes of this repository, or take it out." .
+  sh:message "Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out." .
 
 # That one of `serves` and `restores` is there is held by work-plan-parent.
 rule:work-plan-serves a sh:PropertyShape ;
@@ -181,14 +180,14 @@ rule:work-plan-estimate-minutes a sh:PropertyShape ;
   sh:maxCount 1 ;
   sh:datatype xsd:integer ;
   sh:minInclusive 1 ;
-  sh:message "A work plan has exactly one `estimate_minutes`, a whole number from 1 up, without quotes, such as 20." .
+  sh:message "A work plan has exactly one `estimate_minutes`, a whole number from 1 up, without quotes, such as 8." .
 
 # ================================================================ its progress
 
 rule:work-plan-taken-by a sh:PropertyShape ;
   sh:path plan:takenBy ;
   sh:maxCount 1 ;
-  sh:message "A work plan is carried out by one agent, and this one has more than one `taken_by`. Keep the one that does the work." .
+  sh:message "A work plan is carried out by one agent, so it has at most one `taken_by`, written when the work is taken. Of two, keep the one that does the work." .
 
 # That neither of `taken_by` and `taken_at` stands without the other is held here alone.
 rule:work-plan-taken-at a sh:NodeShape ;
@@ -206,7 +205,7 @@ rule:work-plan-taken-at a sh:NodeShape ;
 rule:work-plan-closed a sh:PropertyShape ;
   sh:path plan:closing ;
   sh:maxCount 1 ;
-  sh:message "A work plan ends once, and this one has more than one `closed`. Keep the one that is true." .
+  sh:message "A work plan ends once, so it has at most one `closed`, written when it has ended. Of two, keep the one that is true." .
 
 # ================================================================ the sections of its page
 
@@ -245,11 +244,6 @@ rule:work-plan-section-settled-here a sh:PropertyShape ;
   sh:node _:filled ;
   sh:message "The heading `## Settled here` has nothing under it. Write what this plan decides, each with its reason, or take out the heading." .
 
-rule:work-plan-section-generated a sh:PropertyShape ;
-  sh:path plan:generated ;
-  sh:node _:filled ;
-  sh:message "The heading `## Generated` has nothing under it. Have the list written again, or take out the heading." .
-
 _:filled a sh:NodeShape ;
   sh:property [ sh:path plan:empty ; sh:hasValue false ] .
 
@@ -260,9 +254,10 @@ rule:work-plan-no-other a sh:NodeShape ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:number plan:hasTheme plan:serves plan:restores plan:takesSlotOf plan:workKind
     plan:upkeepReason plan:hasCriterion plan:hasReview plan:hasEdge plan:writes plan:estimateMinutes
     plan:takenBy plan:takenAt plan:closing
-    plan:job plan:inputs plan:proofFirst plan:whoGains plan:whenItStops plan:settledHere plan:generated
+    plan:job plan:inputs plan:proofFirst plan:whoGains plan:whenItStops plan:settledHere
   ) ;
-  sh:message "This work plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `number`, `themes`, `serves`, `restores`, `takes_slot_of`, `kind`, `upkeep`, `criteria`, `reviews`, `edges`, `writes`, `estimate_minutes`, `taken_by`, `taken_at` and `closed`; its headings are Job, Inputs, Proof first, Who gains, When it stops, Settled here and Generated. Take out whatever else is there, or put it in the plan that it belongs to." .
+  sh:message "This work plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `number`, `themes`, `serves`, `restores`, `takes_slot_of`, `kind`, `upkeep`, `criteria`, `reviews`, `edges`, `writes`, `estimate_minutes`, `taken_by`, `taken_at` and `closed`; its headings are Job, Inputs, Proof first, Who gains, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .

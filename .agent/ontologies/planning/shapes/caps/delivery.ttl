@@ -23,7 +23,7 @@ rule:cap-delivery-plans a sh:PropertyShape ;
   sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
   sh:qualifiedMaxCount 4 ;
   sh:severity sh:Warning ;
-  sh:message "More than 4 delivery plans serve this strategic plan, whatever their `state`. Take out one that is only named, join two, or move work to another strategic plan." .
+  sh:message "More than 4 delivery plans serve this strategic plan, whatever their `state`. First say what the whole plan is for, and what each delivery plan makes possible. Then split it into at least two strategic plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old result." .
 
 rule:cap-delivery-plans-by-two a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
@@ -31,7 +31,7 @@ rule:cap-delivery-plans-by-two a sh:PropertyShape ;
   sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
   sh:qualifiedMaxCount 5 ;
   sh:severity sh:Violation ;
-  sh:message "At least 6 delivery plans serve this strategic plan, whatever their `state`, and the cap is 4. Take out those that are only named, join some, or move work to another strategic plan." .
+  sh:message "At least 6 delivery plans serve this strategic plan, whatever their `state`, and the cap is 4. First say what the whole plan is for, and what each delivery plan makes possible. Then split it into at least two strategic plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old result." .
 
 rule:cap-written-ahead a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
@@ -64,7 +64,7 @@ rule:cap-live-in-strategic-plan a sh:PropertyShape ;
   ] ;
   sh:qualifiedMaxCount 1 ;
   sh:severity sh:Warning ;
-  sh:message "More than 1 delivery plan of this strategic plan has `state: live`. Finish one, or end it as `abandoned`, before another goes live." .
+  sh:message "More than 1 delivery plan of this strategic plan has `state: live`. Finish one before another goes live." .
 
 rule:cap-live-in-strategic-plan-by-two a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
@@ -75,7 +75,7 @@ rule:cap-live-in-strategic-plan-by-two a sh:PropertyShape ;
   ] ;
   sh:qualifiedMaxCount 2 ;
   sh:severity sh:Violation ;
-  sh:message "At least 3 delivery plans of this strategic plan have `state: live`, and the cap is 1. Finish them, or end them as `abandoned`, until one is live." .
+  sh:message "At least 3 delivery plans of this strategic plan have `state: live`, and the cap is 1. Finish some until 1 is live." .
 
 # ================================================================ what may have no plan below it yet
 

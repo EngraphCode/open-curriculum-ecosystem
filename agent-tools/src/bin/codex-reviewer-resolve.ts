@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-import { fileURLToPath } from 'node:url';
 import type { RepoFiles } from '../core/codex-project-agent-registry.js';
 import type { CodexProjectAgent } from '../core/codex-project-agents.js';
 import {
   listCodexProjectAgentNames,
   resolveCodexProjectAgent,
 } from '../core/codex-project-agents.js';
+import { isEntryModule } from '../core/entry-module.js';
 import { repoRoot } from '../core/runtime.js';
 import { nodeSyncFileSystem } from '../core/sync-file-system.js';
 import { writeErrorLine, writeLine } from '../core/terminal-output.js';
@@ -125,9 +125,6 @@ function exitWithError(message: string): never {
   process.exit(1);
 }
 
-const isDirectExecution =
-  process.argv[1] !== undefined && fileURLToPath(import.meta.url) === process.argv[1];
-
-if (isDirectExecution) {
+if (isEntryModule(import.meta.url, process.argv[1])) {
   run();
 }

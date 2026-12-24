@@ -47,9 +47,9 @@ pnpm profile:check --emit index.md ${SCOPE:+--emit repos/$SCOPE.md} --emit "mach
 
 A present profile that fails the check is fixed at once, never read around:
 the contract is `.agent/practice-core/schemas/operator-profile.schema.json`. When a
-session writes the profile on the operator's word, it runs the host's
-profile sync, push side, in the same breath (PDR-141 decisions 13 to 16;
-the Practice index names the command once the host binds one): the check
+session writes the profile on the operator's word, it runs
+`pnpm profile:sync push --message "<seat>: <the fact>"`, the host's profile
+sync, push side, in the same breath (PDR-141 decisions 13 to 16): the check
 runs first, the commit is the operator's with a message naming the seat and
 the fact, and no write sits unpushed across a session boundary. The sync is
 a no-op on a profile that is not a repository, and both absence and a

@@ -45,9 +45,9 @@ checkout right now it is local state. This is the existing boundary — ADR-203
 keeps the live coordination tier of `.agent/state/collaboration/` (comms,
 handoffs, the claims registry, the rendered log) untracked-by-design while its
 decision-provenance surfaces (`conversations/`, `escalations/`, `sidebars/`)
-stay tracked, and PDR-094 (v4, 2026-07-26) governs the extraction-gated
-archive disposition — full extraction first, then the raw source archives
-as obligation-free mining substrate, never as a hedge. Full
+stay tracked, and PDR-094 governs how a local state event leaves the active
+stream — deleted once its knowledge is extracted, archived within a bound
+where nothing was extracted from it, the archive never a hedge. Full
 table: `.agent/memory/README.md` §Tracking Tiers.
 
 ## Disposition of Continuity Surfaces
@@ -164,8 +164,8 @@ embedded here in the doctrine it enacts):
    that fact lived, 2026-09-17; a token grep cannot see it); the
    index-table row count is unchanged; the link-reference count is unchanged;
    `markdownlint` is clean. An *empty dropped-token set is the proof* — the "I kept
-   everything" assertion is not (the loss-detector mirrors the `semantic-merge` skill
-   §Verify and
+   everything" assertion is not (the loss-detector mirrors the step "Verify
+   losslessness" of the `semantic-merge` skill and
    [PDR-119](../practice-core/decision-records/PDR-119-agent-memory-as-an-event-graph-with-renderers.md)).
 
 ## Continuity Questions
@@ -206,7 +206,8 @@ The component's responsibilities are deliberately narrow:
 - capture surprises and corrections in the field notes;
 - run the consolidation gate.
 
-It does not imply full review, commit, push, or deep convergence.
+It does not imply full review or deep convergence. It commits and pushes only
+what makes the session's own work and records safe.
 
 ### Deep Consolidation Loop
 

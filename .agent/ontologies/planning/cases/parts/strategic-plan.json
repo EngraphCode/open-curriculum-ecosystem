@@ -1,524 +1,524 @@
 [
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "id",
     "change": "remove",
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "bad-id": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "id",
     "change": { "set": "f1d55b34-932e-49cc-b1e6-1f8ea3392d6" },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "bad-id": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "id",
     "change": { "set": ["f1d55b34-932e-49cc-b1e6-1f8ea3392d6d", "0b8f6c1e-5a1d-4c57-9d0e-3f1f5f0f7a21"] },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "bad-id": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "type",
     "change": "remove",
     "breaks": {
-      "known-type": { "severity": "error", "places": ["beta/strategic-plan-4.md"] },
-      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "known-type": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] },
+      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "type",
     "change": { "set": "Plna" },
     "breaks": {
-      "known-type": { "severity": "error", "places": ["beta/strategic-plan-4.md"] },
-      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "known-type": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] },
+      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "type",
     "change": { "set": ["StrategicPlan", "Plna"] },
     "breaks": {
-      "known-type": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "known-type": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "title",
     "change": "remove",
     "breaks": {
-      "strategic-plan-title": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-title": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "title",
     "change": { "set": 7 },
     "breaks": {
-      "strategic-plan-title": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-title": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "title",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "strategic-plan-title": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-title": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "themes",
     "change": { "set": [7] },
     "breaks": {
-      "strategic-plan-themes": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-themes": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-3.md",
+    "file": "alpha/strategic-plans/strategic-plan-3.md",
     "part": "state",
     "change": "remove",
     "breaks": {
-      "strategic-plan-state": { "severity": "error", "places": ["alpha/strategic-plan-3.md"] }
+      "strategic-plan-state": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-3.md",
+    "file": "alpha/strategic-plans/strategic-plan-3.md",
     "part": "state",
     "change": { "set": "live" },
     "breaks": {
-      "strategic-plan-state": { "severity": "error", "places": ["alpha/strategic-plan-3.md"] }
+      "strategic-plan-state": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-3.md",
+    "file": "alpha/strategic-plans/strategic-plan-3.md",
     "part": "state",
     "change": { "set": ["closed", "active"] },
     "breaks": {
-      "strategic-plan-state": { "severity": "error", "places": ["alpha/strategic-plan-3.md"] }
+      "strategic-plan-state": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-3.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "place",
     "change": "remove",
     "breaks": {
-      "strategic-plan-place": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-place": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "place",
     "change": { "set": "first" },
     "breaks": {
-      "strategic-plan-place": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-place": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "place",
     "change": { "set": [1, 2] },
     "breaks": {
-      "strategic-plan-place": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-place": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-3.md",
+    "file": "alpha/strategic-plans/strategic-plan-3.md",
     "part": "appetite",
     "change": "remove",
     "breaks": {
-      "strategic-plan-appetite": { "severity": "error", "places": ["alpha/strategic-plan-3.md"] }
+      "strategic-plan-appetite": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-3.md",
+    "file": "alpha/strategic-plans/strategic-plan-3.md",
     "part": "appetite",
     "change": { "set": "two" },
     "breaks": {
-      "strategic-plan-appetite": { "severity": "error", "places": ["alpha/strategic-plan-3.md"] }
+      "strategic-plan-appetite": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-3.md",
+    "file": "alpha/strategic-plans/strategic-plan-3.md",
     "part": "appetite",
     "change": { "set": [2, 3] },
     "breaks": {
-      "strategic-plan-appetite": { "severity": "error", "places": ["alpha/strategic-plan-3.md"] }
+      "strategic-plan-appetite": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-3.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "serves",
     "change": "remove",
     "breaks": {
-      "strategic-plan-serves": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-serves": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "serves",
     "change": { "set": "8cf911a0-6602-458d-90ed-b154aa53f5c" },
     "breaks": {
-      "strategic-plan-serves": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-serves": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "serves",
     "change": { "set": ["8cf911a0-6602-458d-90ed-b154aa53f5cf", "d94cd443-09f0-4374-a3ae-b84f89ce93f8"] },
     "breaks": {
-      "strategic-plan-serves": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-serves": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria",
     "change": "remove",
     "breaks": {
-      "strategic-plan-criteria": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-criteria": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.id",
     "change": "remove",
     "breaks": {
-      "criterion-id": { "severity": "error", "places": ["beta/strategic-plan-4.md [criteria]"] }
+      "criterion-id": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [criteria]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.id",
     "change": { "set": "c1" },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "bad-id": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.id",
     "change": { "set": ["#c1", "#c2"] },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "bad-id": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.text",
     "change": "remove",
     "breaks": {
-      "criterion-text": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "criterion-text": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.text",
     "change": { "set": 7 },
     "breaks": {
-      "criterion-text": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "criterion-text": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.text",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "criterion-text": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "criterion-text": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.proofs",
     "change": "remove",
     "breaks": {
-      "criterion-proofs": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "criterion-proofs": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.proofs.0.kind",
     "change": "remove",
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
+      "proof-kind": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [proofs]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": "guess" },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
+      "proof-kind": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [proofs]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": ["test", "measurement"] },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
+      "proof-kind": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [proofs]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.proofs.0.shows",
     "change": "remove",
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
+      "proof-shows": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [proofs]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": 7 },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
+      "proof-shows": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [proofs]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["beta/strategic-plan-4.md [proofs]"] }
+      "proof-shows": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-1.md",
+    "file": "alpha/strategic-plans/strategic-plan-1.md",
     "part": "criteria.1.proofs.0.reader",
     "change": "remove",
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [proofs]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-1.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-1.md",
+    "file": "alpha/strategic-plans/strategic-plan-1.md",
     "part": "criteria.1.proofs.0.reader",
     "change": { "set": 7 },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [proofs]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-1.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/strategic-plan-1.md",
+    "file": "alpha/strategic-plans/strategic-plan-1.md",
     "part": "criteria.1.proofs.0.reader",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plan-1.md [proofs]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/strategic-plans/strategic-plan-1.md [proofs]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.accepted",
     "change": "remove",
     "breaks": {
-      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.accepted",
     "change": { "set": "perhaps" },
     "breaks": {
-      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "criteria.0.accepted",
     "change": { "set": [true, false] },
     "breaks": {
-      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "criterion-accepted": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews",
     "change": "remove",
     "breaks": {
-      "strategic-plan-reviews": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-reviews": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.perspective",
     "change": "remove",
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.perspective",
     "change": { "set": 7 },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.perspective",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.reviewer",
     "change": "remove",
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.reviewer",
     "change": { "set": 7 },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.reviewer",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.moment",
     "change": "remove",
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-moment": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.moment",
     "change": { "set": 7 },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-moment": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.moment",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-moment": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.pull_request",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "reviews.0.pull_request",
     "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plan-4.md [reviews]"] }
+      "review-pull-request": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md [reviews]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-2.md",
+    "file": "beta/strategic-plans/strategic-plan-2.md",
     "part": "agreed",
     "change": { "set": [{ "at": "2026-12-20T13:21:47Z", "where": "notes/first-meeting.md" }, { "at": "2026-12-20T13:21:47Z", "where": "notes/second-meeting.md" }] },
     "breaks": {
-      "strategic-plan-agreed": { "severity": "error", "places": ["beta/strategic-plan-2.md"] }
+      "strategic-plan-agreed": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-2.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-2.md",
+    "file": "beta/strategic-plans/strategic-plan-2.md",
     "part": "agreed.at",
     "change": "remove",
     "breaks": {
-      "agreed-at": { "severity": "error", "places": ["beta/strategic-plan-2.md [agreed]"] }
+      "agreed-at": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-2.md [agreed]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-2.md",
+    "file": "beta/strategic-plans/strategic-plan-2.md",
     "part": "agreed.at",
     "change": { "set": "soon" },
     "breaks": {
-      "bad-value": { "severity": "error", "places": ["beta/strategic-plan-2.md"] }
+      "bad-value": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-2.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-2.md",
+    "file": "beta/strategic-plans/strategic-plan-2.md",
     "part": "agreed.at",
     "change": { "set": ["2026-12-20T13:21:47Z", "2026-12-21T13:21:47Z"] },
     "breaks": {
-      "agreed-at": { "severity": "error", "places": ["beta/strategic-plan-2.md [agreed]"] }
+      "agreed-at": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-2.md [agreed]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-2.md",
+    "file": "beta/strategic-plans/strategic-plan-2.md",
     "part": "agreed.where",
     "change": "remove",
     "breaks": {
-      "agreed-where": { "severity": "error", "places": ["beta/strategic-plan-2.md [agreed]"] }
+      "agreed-where": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-2.md [agreed]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-2.md",
+    "file": "beta/strategic-plans/strategic-plan-2.md",
     "part": "agreed.where",
     "change": { "set": 7 },
     "breaks": {
-      "agreed-where": { "severity": "error", "places": ["beta/strategic-plan-2.md [agreed]"] }
+      "agreed-where": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-2.md [agreed]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-2.md",
+    "file": "beta/strategic-plans/strategic-plan-2.md",
     "part": "agreed.where",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "agreed-where": { "severity": "error", "places": ["beta/strategic-plan-2.md [agreed]"] }
+      "agreed-where": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-2.md [agreed]"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "## Outcome",
     "change": "remove",
     "breaks": {
-      "strategic-plan-section-outcome": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-section-outcome": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "## Not done",
     "change": "remove",
     "breaks": {
-      "strategic-plan-section-not-done": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-section-not-done": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "## Who gains",
     "change": "remove",
     "breaks": {
-      "strategic-plan-section-who-gains": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-section-who-gains": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   },
   {
-    "file": "beta/strategic-plan-4.md",
+    "file": "beta/strategic-plans/strategic-plan-4.md",
     "part": "## When it stops",
     "change": "remove",
     "breaks": {
-      "strategic-plan-section-when-it-stops": { "severity": "error", "places": ["beta/strategic-plan-4.md"] }
+      "strategic-plan-section-when-it-stops": { "severity": "error", "places": ["beta/strategic-plans/strategic-plan-4.md"] }
     }
   }
 ]

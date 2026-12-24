@@ -4,7 +4,9 @@ import { invocationTest } from './argument-matcher.js';
 import { someCommand, type SegmentTest } from './argv-nested.js';
 import { readCommand, tokenizeCommand, type CommandReading } from './command-reading.js';
 import { printsEnvFile } from './env-file-print.js';
+import { printsEnvironment } from './environment-print.js';
 import { writesAsOwner } from './gh-owner-write.js';
+import { changesHooksPath } from './hooks-path-change.js';
 import {
   PRE_TOOL_USE_EVENT_NAME,
   type BlockedPatternEntry,
@@ -59,7 +61,9 @@ function compileRegexPattern(pattern: string): RegExp | null {
  * `match: 'substring'`, by case-insensitive regex over the raw command for
  * entries with `match: 'regex'`, by the invocation's parsed options for
  * entries with `match: 'argv'`, or by whether the command would print an env
- * file (`match: 'env-file-print'`) or make a `gh` write that carries no token
+ * file (`match: 'env-file-print'`), print the whole environment
+ * (`match: 'environment-print'`), change where git finds its hooks
+ * (`match: 'hooks-path-change'`) or make a `gh` write that carries no token
  * (`match: 'gh-owner-write'`).
  *
  * Token subsequence catches reordered Git arguments such as
@@ -100,28 +104,45 @@ function appliesHere(entry: BlockedPatternEntry, hasBot: () => boolean): boolean
 function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading): boolean {
   switch (entry.match) {
     // Substring mode exists because token equality cannot see inside quoted
-    // arguments: the 2026-06-11 founding DOS command carried its busy-loop as
-    // one quoted token, sailing past a token-sequence trip for the same shape.
+    // arguments, nor a fork bomb however it is spaced.
     case 'substring':
       return reading.stripped.includes(entry.pattern.toLowerCase().replaceAll(/\s+/gu, ''));
     // Argv mode reads the invocation the way the command's own parser does
     // and matches on the resolved options, so one entry names a destructive
     // MODE rather than one spelling of it (PR #100's rounds: `--h`, `-Rf`,
-    // `-r --force`, the flag after the operand). A pattern the tables cannot
-    // parse matches nothing (fail-open, like an invalid regex); the
-    // canonical-policy integration test makes that a commit-time failure.
+    // `-r --force`, the flag after the operand).
     // `invocation` is the same matcher under the kind name an older build does
     // not know, so that build reads the entry in the default mode (`types.ts`).
     case 'argv':
     case 'invocation':
-      return carriesCommand(reading, invocationTest(entry.pattern));
+      return matchesInvocation(entry, reading);
     case 'env-file-print':
       return carriesCommand(reading, printsEnvFile);
+    case 'hooks-path-change':
+      return carriesCommand(reading, changesHooksPath);
+    case 'environment-print':
+      // Not the line's text as commands: there a word such as `set` in prose is one.
+      return reading
+        .commands()
+        .some((read) => read.reading === 'line' && printsEnvironment(read.segments));
     case 'gh-owner-write':
       return writesAsOwner(reading.commands());
     default:
       return matchesText(entry, reading);
   }
+}
+
+/**
+ * Match an entry on the invocation's arguments, or by its words where the option
+ * tables cannot parse it: a policy newer than the build names a table the build
+ * lacks, and its entry is enforced in the default mode until the rebuild. The
+ * canonical-policy integration test fails on such an entry at commit time.
+ */
+function matchesInvocation(entry: BlockedPatternEntry, reading: CommandReading): boolean {
+  const test = invocationTest(entry.pattern);
+  return test === null
+    ? matchesTokenSubsequence(entry.pattern, reading.tokens)
+    : reading.commands().some((read) => someCommand(read.segments, test[read.reading]));
 }
 
 /** Match the two modes that read the command as text. */
@@ -134,7 +155,7 @@ function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boole
 }
 
 function carriesCommand(reading: CommandReading, test: SegmentTest): boolean {
-  return reading.commands().some((segments) => someCommand(segments, test));
+  return reading.commands().some(({ segments }) => someCommand(segments, test));
 }
 
 /** Token-subsequence match: pattern tokens appear in order among command tokens. */
@@ -174,7 +195,7 @@ const DEFAULT_BASH_REAPPRAISAL =
 const UNREAD_INVOCATION_NOTE =
   ' This entry also refuses a git command the guard does not read: one that sets an alias or a ' +
   'configuration include with -c or --config-env, or one with too many words or options to follow. ' +
-  'Where a shell is in the line, its text is read as commands too: write such text with the file tool.';
+  'Where a shell or chmod is in the line, its text is read as commands too: write such text with the file tool.';
 
 /**
  * Build the deny reason for a matched Bash pattern.

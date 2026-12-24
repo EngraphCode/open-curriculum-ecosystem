@@ -5,7 +5,7 @@ import { findStaleScriptInvocations } from './validate-no-stale-script-invocatio
 describe('findStaleScriptInvocations', () => {
   it('returns no findings when content uses workspace-owned commands', () => {
     const files = [
-      { path: 'docs/guide.md', content: 'Run `pnpm agent-tools:repo-check profile`.' },
+      { path: 'docs/guide.md', content: 'Run `pnpm agent-tools:repo-check knip-gate`.' },
       { path: '.github/workflows/ci.yml', content: 'run: pnpm subagents:check' },
     ];
 

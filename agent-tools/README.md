@@ -114,6 +114,21 @@ repository's own plans in the new form, in `.agent/plans/tiers`. An error in one
 fails the check, and a tripwire does not. While that folder holds no plan, it
 says so and passes.
 
+The template of each tier of plan, in `.agent/skills/planning/plan/assets`, is
+made from the planning ontology and is not edited by hand: to change its words,
+change `.agent/ontologies/planning`.
+`pnpm --filter @oaknational/agent-tools validate-planning-reference` compares
+the files with what the ontology gives, and names the first line that differs.
+`pnpm repo-validators:check` runs that comparison too.
+`validate-planning-reference:fix` writes the files; run `pnpm skills:generate` after
+it, which copies them beside the adapters of the skill. Both first put each text
+that they made through the loader of plans, and refuse to go on if it finds
+anything but values left empty. The loader stops at those values, so a field
+that is misspelt is not seen here. Both also refuse the words of a heading that
+would end the comment they stand in.
+
+`pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
+
 ## CLI Norms
 
 Every agent-tools CLI command — top-level `agent-tools`, every topic
@@ -534,12 +549,17 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, coordination glyphs, model,
 context/usage percentages, and git location. Environment controls:
 
-- `PRACTICE_STATUSLINE_LOGO` — logo style: `braille-sharp` (default),
-  `braille-sharp-compact`, `braille`, `quad`, `sextant`, or `none`
-  (hides the logo column; every present row still renders).
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`.
+  Unset or blank, there is no logo. A name that matches none shows no logo and
+  a loud statusline warning.
+- `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` shows a holiday's logo while
+  the holiday lasts, in place of the organisation's if there is one: a
+  Christmas tree from 1 December to 6 January, by the computer's local date.
+  Unset, blank or `false`, there are none; any other value is a loud warning.
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
-  `reduce` (case-insensitive) to disable the logo animation cycle;
-  other values leave motion on.
+  `reduce` (case-insensitive) to hold a logo on its first frame; other
+  values leave motion on. A logo moves one frame at each redraw, and only
+  then.
 - `PRACTICE_STATUSLINE_LOG_FILE` — diagnosis logging: set to a path ending
   `.log` and the adapter appends one timestamped line per invocation
   carrying the stdin payload as received — terminal line breaks
@@ -559,6 +579,11 @@ context/usage percentages, and git location. Environment controls:
   `".logs/statusline.log"` — the repo's gitignored log directory) and
   restart the session; usage-segment diagnosis walkthrough:
   [troubleshooting §Statusline segments missing](../docs/operations/troubleshooting.md#statusline-segments-missing-or-payload-diagnosis).
+
+Logos are data, in `src/claude/logos/`. To add one, or a holiday, write its
+data file there and list it in `src/claude/logos/index.ts`. A colour that no
+logo has used yet is one more line in `COLOURS`, in `src/claude/logo.ts`, which
+also says what a logo is.
 
 ## `claude-agent-ops` quick reference
 
@@ -622,6 +647,15 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   that ran) under `<canonical dir>/evals/results/<started-at>/`, every machine-local path scrubbed
 - `--also <canonical dir>=<name>` (repeatable) — carry another skill in the plugin, so a case that declares
   `skills_expected` (canonical names) can exercise a handoff to it; each expected skill gets its own fired indicator
+- `evals.json` declares the suite's `standing`, trigger examples included: `real` when its prompts do not name the
+  skill and a session with the skill is expected to decide better than one without it (see Evals in
+  [`skill-canonical-template.md`](../.agent/skills/skill-canonical-template.md)), `placeholder` when that is not so, or
+  not known. The run prints the standing on the line of every suite and keeps it in the manifest and the `--json` summary, so
+  a placeholder's pass is not read as approval of the skill; a result kept under a manifest `schema_version` before
+  1.5.0 carries no standing. A suite with no standing or another value is refused, and
+  so is a `real` suite with a prompt that names its skill (`/name`, `name skill` or `skill name`, with or without the
+  host prefix), since a session without the skill could then only say that it is missing. The skill-form validator
+  reads the same file by the same reader, so both refusals also come at a push
 - A case in `evals.json` may declare `workspace`, a list of `{ "path", "content" }` files the agent finds in its
   working directory when the case starts, for a method that reads a repository. Each path is relative, in letters,
   digits, `.`, `_` and `-`, with no dot segment, and names no session configuration (`.claude`, `.git`, `.mcp.json`,
@@ -662,7 +696,7 @@ every run that did not pass in the manifest (`suites[].failures`) and prints one
 arm named so a baseline failure reads as one:
 
 ```text
-cases: 3 cases, ablation with-without, USD 1.20, failed runs 2
+cases: 3 cases, ablation with-without, USD 1.20, failed runs 2, suite standing: placeholder (a pass does not show that the skill helps)
   FAIL case-01 with run 2: assertions 2, 4; expected-outcome
   FAIL case-01 without run 1: assertion 3
 ```

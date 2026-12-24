@@ -1,2 +1,3 @@
 Not ready (1)
-- Send one message (beta/work-plan-11.md): conflicts with Find the cold evenings (beta/work-plan-10.md), which is taken: the list of settings, which both change
+- Send one message (beta/work-plans/work-plan-11.md)
+  - conflicts with Find the cold evenings (beta/work-plans/work-plan-10.md), which is taken: the list of settings, which both change

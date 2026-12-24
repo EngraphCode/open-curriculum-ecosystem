@@ -11,7 +11,7 @@ fitness_line_length_rationale: >-
   noise while still flagging genuine over-runs.
 fitness_content_role: reference
 overflow_disposition: 'the Director Brief stays; in CURRENT HANDOFF STATE, leave-if-live, else graduate, then archive to a dated file proven byte-identical — never before full processing (see continuity-practice.md §Disposition of Continuity Surfaces)'
-merge_class: index-narrative
+merge_class: index-narrative-tables
 ---
 
 # Director Handoff — Central Pick-Up Point

@@ -60,7 +60,10 @@ owner-called mid-cycle handoff additionally follows PDR-063's five-step
 protocol; checkpoint supplies the depth of the record it freezes.
 
 A seat never infers the session's end from a finished task or an ambiguous boundary; it stands down
-at the owner's word. Two Codex seats wrapped early and rearmed on correction: "Owner clarified this
+at the owner's word. A Coordinator may also close its own lane, on the condition that
+[`start-right` §Closeout Contract](../start-right/references/closeout.md#closeout-contract) gives
+under "When a Coordinator may close", a Lead Coordinator's sign-off included. Two Codex seats
+wrapped early and rearmed on correction: "Owner clarified this
 is ongoing ideation, not session end" and "The 10:17Z heartbeat-end and closeout were premature and
 are superseded" (the owner's corrections relayed by Badger seeks Hush, event e40ae685 of 2026-09-23,
 and Forge herds Vapor, event 5c30f92a of 2026-09-24).
@@ -84,10 +87,9 @@ Read the file for the point you are at, in full, before acting at that point.
    these modes wearing a sequence, and every claim below carries its
    warrant.
 2. **Verify work safety with evidence.** WORK IS SAFE only when committed
-   AND pushed AND on a PR: state `git rev-list --count @{u}..HEAD` for
-   every touched branch, verbatim, the branches enumerated from `git worktree
-   list` and each worktree's status, never from memory (a wrap named three
-   branches where the list held five, two with unpushed or unpruned work,
+   AND pushed AND on a PR: state `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`
+   (unequal or empty: handoff 6e.1) for every touched branch, verbatim, the branches
+   enumerated from `git worktree list` and each worktree's status, never from memory (a wrap named three branches where the list held five, two with unpushed or unpruned work,
    2026-09-25) — never the bare words "all pushed". The push read-back
    belongs to the seat that resumes as well: after a compaction, read
    ahead/behind against the remote on every branch the checkpoint named before any
@@ -116,9 +118,8 @@ Read the file for the point you are at, in full, before acting at that point.
    class-by-class context scan, in lock-step with the knowledge safety
    sweep's discipline).
 4. **Consolidate, conditionally.** If session-handoff's consolidation gate
-   fires, summon
-   [`graduate`](../knowledge/graduate/SKILL-CANONICAL.md); the
-   trigger checklist is that skill's own — checkpoint adds no second judgement.
+   fires, or at a Director's closeout, summon
+   [`graduate`](../knowledge/graduate/SKILL-CANONICAL.md); the trigger checklist is that skill's own — checkpoint adds no second judgement.
 5. **Check the arc.** If this session closed a significant arc (cost,
    length, or shape that surprised anyone), offer the owner a
    [`retrospective`](../cognition/retrospective/SKILL-CANONICAL.md) — routed, not
@@ -199,8 +200,8 @@ Read the file for the point you are at, in full, before acting at that point.
    (a usage-limit pause ends in-flight subagents with no signal, and a
    returned in-process agent stays alive until stopped though no process
    listing shows it, 2026-09-27: relaunch the dead, stop the returned) — with the closeout broadcasts
-   session-handoff and `start-right` §Closeout Contract (`references/closeout.md`) require
-   already emitted (final heartbeat-end included).
+   session-handoff and `start-right` §Closeout Contract require already
+   emitted where a peer is live (final heartbeat-end included, if armed).
 
 **The handoff is written from the session's own dialogue, read back from the transcript.** A
 compaction summary reports problems as solved; the transcript holds the promises made to the

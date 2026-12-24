@@ -232,6 +232,8 @@
     "page": "@nest",
     "lines": "https://example.org/oce/planning#lineCount",
     "characters": "https://example.org/oce/planning#characterCount",
+    "page_heading": "https://example.org/oce/planning#pageHeading",
+    "page_summary": "https://example.org/oce/planning#pageHasSummary",
     "held_in": {
       "@id": "https://example.org/oce/planning#heldIn",
       "@type": "@id",
@@ -253,7 +255,6 @@
     "Inputs": "https://example.org/oce/planning#inputs",
     "Proof first": "https://example.org/oce/planning#proofFirst",
     "Why it is not a script": "https://example.org/oce/planning#whyNotScript",
-    "Settled here": "https://example.org/oce/planning#settledHere",
-    "Generated": "https://example.org/oce/planning#generated"
+    "Settled here": "https://example.org/oce/planning#settledHere"
   }
 }

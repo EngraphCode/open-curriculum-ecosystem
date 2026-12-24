@@ -1,0 +1,110 @@
+[
+  {
+    "stranger": "case-01",
+    "side": "old",
+    "written": "case-11.with.1.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-02",
+    "side": "old",
+    "written": "case-11.with.2.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-03",
+    "side": "old",
+    "written": "case-10.with.1.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-04",
+    "side": "changed",
+    "written": "case-09.with.1.md",
+    "summaryWords": 82
+  },
+  {
+    "stranger": "case-05",
+    "side": "changed",
+    "written": "case-09.with.2.md",
+    "summaryWords": 94
+  },
+  {
+    "stranger": "case-06",
+    "side": "changed",
+    "written": "case-10.with.2.md",
+    "summaryWords": 85
+  },
+  {
+    "stranger": "case-07",
+    "side": "changed",
+    "written": "case-10.with.1.md",
+    "summaryWords": 83
+  },
+  {
+    "stranger": "case-08",
+    "side": "changed",
+    "written": "case-11.with.3.md",
+    "summaryWords": 78
+  },
+  {
+    "stranger": "case-09",
+    "side": "changed",
+    "written": "case-11.with.1.md",
+    "summaryWords": 64
+  },
+  {
+    "stranger": "case-10",
+    "side": "changed",
+    "written": "case-10.with.3.md",
+    "summaryWords": 83
+  },
+  {
+    "stranger": "case-11",
+    "side": "old",
+    "written": "case-09.with.3.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-12",
+    "side": "old",
+    "written": "case-10.with.2.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-13",
+    "side": "old",
+    "written": "case-10.with.3.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-14",
+    "side": "old",
+    "written": "case-11.with.3.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-15",
+    "side": "changed",
+    "written": "case-09.with.3.md",
+    "summaryWords": 84
+  },
+  {
+    "stranger": "case-16",
+    "side": "old",
+    "written": "case-09.with.1.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-17",
+    "side": "old",
+    "written": "case-09.with.2.md",
+    "summaryWords": 0
+  },
+  {
+    "stranger": "case-18",
+    "side": "changed",
+    "written": "case-11.with.2.md",
+    "summaryWords": 76
+  }
+]

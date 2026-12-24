@@ -3,6 +3,7 @@ import { z } from 'zod';
 
 import { parseJsonTextResult } from '../core/json.js';
 import { parseWithSchema } from '../core/schema-parse.js';
+import { standingSchema, wordsNamingSkill } from './standing.js';
 
 /**
  * The declared eval fixtures of a canonical skill, parsed strictly at the
@@ -10,9 +11,9 @@ import { parseWithSchema } from '../core/schema-parse.js';
  *
  * @remarks
  * A skill declares its evaluation in two files under its `evals/` directory:
- * `evals.json` (the cases: a prompt, the expected outcome, the assertions a
- * judge checks and, for a case that exercises a handoff, the skills it
- * expects to reach) and `trigger-validation.json` (queries that should, or
+ * `evals.json` (the suite's standing and its cases: a prompt, the expected
+ * outcome, the assertions a judge checks and, for a case that exercises a
+ * handoff, the skills it expects to reach) and `trigger-validation.json` (queries that should, or
  * should not, make the skill fire). These schemas are that contract; the
  * types flow from them. A fixture that does not conform is refused with the
  * boundary named, never projected into a suite that would run on a guess
@@ -91,6 +92,8 @@ export type EvalCase = z.infer<typeof evalCaseSchema>;
 const fixtureSchema = z
   .object({
     skill_name: nonEmptyString,
+    /** Whether the suite's result, trigger examples included, says anything about the skill. */
+    standing: standingSchema,
     evals: z.array(evalCaseSchema).min(1),
   })
   .strict()
@@ -101,6 +104,16 @@ const fixtureSchema = z
         context.addIssue({ code: 'custom', message: `duplicate case id ${evalCase.id}` });
       }
       seen.add(evalCase.id);
+      const named =
+        fixture.standing === 'real'
+          ? wordsNamingSkill(evalCase.prompt, fixture.skill_name)
+          : undefined;
+      if (named !== undefined) {
+        context.addIssue({
+          code: 'custom',
+          message: `case ${evalCase.id} has words that name the skill ("${named}"), so a session without it can only say that it is missing; write the situation as an agent meets it and leave the skill out`,
+        });
+      }
       const paths = (evalCase.workspace ?? []).map((workspaceFile) => workspaceFile.path);
       for (const [earlier, later] of workspaceCollisions(paths)) {
         context.addIssue({

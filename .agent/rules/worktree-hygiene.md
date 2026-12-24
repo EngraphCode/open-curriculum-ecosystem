@@ -57,7 +57,7 @@ Owner ruling 2026-09-30: lanes are cut nested in the checkout,
 2026-12-21: "No branch should ever track main other than main"). Every branch, a lane or
 not, cut from a remote-tracking ref is cut with `--no-track` (`git switch --no-track -c
 <branch> origin/<base>`, `git worktree add --no-track … -b <branch> origin/<base>`), so it
-has no upstream until its own first push (`git push -u origin <branch>`) sets one. A branch
+has no upstream; its pushes go by the route that `bot-identity-on-third-party-systems` names. A branch
 that tracks the default lets a plain `git push` or `git pull` on it act on the default. A
 branch found tracking the default is mended with `git branch --unset-upstream <branch>`.
 
@@ -130,9 +130,9 @@ that owns a lane in its own worktree, see `.agent/sub-agents/roles.md`.)
 create → build (`pnpm --dir <path> install`, then `pnpm --dir <path> build`, scoped to the
 worktree because this runs from the principal, before any gate, work or entry) → reside
 (session-level residency per [`worktree-residency`](worktree-residency.md): launched
-inside the worktree, or entered mid-session only with the owner at the platform's
-approval prompt and the entry announced first; otherwise operated non-resident from the
-principal) → first commit, pushed with its draft PR
+inside the worktree, or entered mid-session with `EnterWorktree`, which does not prompt
+for a path under `.claude/worktrees/`; a worktree of another repository is operated
+non-resident from the principal) → first commit, pushed with its draft PR
 → do the bounded work → update onto `main` → mark the PR ready → merge → **remove the
 worktree AND delete the branch.** A worktree that outlives its PR's merge, or never
 opens a PR, is a hygiene violation to resolve.
@@ -220,10 +220,10 @@ found absent lines in ten files, every one superseded by a later decision,
 2026-10-02). Items passing both prune
 without a per-item ask: `git worktree remove` (never `--force` — its
 dirty-refusal is a safety net) plus `git worktree prune` for gone
-registrations, and plain branch deletion for proven local branches, with the bot's API
-delete for a proven remote branch (its freshly fetched tip an ancestor of the base). A
+registrations, and plain branch deletion for proven local branches, with
+`merge-bot retire` for a proven remote branch (its freshly fetched tip an ancestor of the base). A
 content-superseded branch (every file proven present newer on main by
-content comparison, not SHA ancestry) also deletes, with the comparison
+content comparison, not SHA ancestry) also deletes, its remote branch singly, by the bot's API delete, with the comparison
 and the tip recorded first and the tip read again immediately before. Anything
 failing either proof, the active lanes, and a peer's worktree under `.claude/worktrees/*` are NEVER touched. The grant covers
 the worktrees and branches the seat owns: a peer's dormant worktree is
@@ -335,19 +335,18 @@ build). A fresh linked worktree installs itself on its first script run and hold
 workspace package `dist`, so knip's config loader fails there until the package is built;
 knip and the dependency cruiser run inside the pre-push gate's `pnpm check`, never by hand
 beside it, so a worktree's packages are built before the push; the commit hooks run the
-formatter, markdownlint and the changed-files lint only, plus the staged profanity check
-where the estate carries it (2026-10-14). From a worktree,
-collaboration-state commands need
-the primary path passed explicitly (`comms list/watch/inbox --comms-dir`, `claims
---active`); only `comms send` auto-anchors to the primary, and a relative path silently
-lands worktree-local. Switching branches with dirty doctrine files carries a broken
-validator state into the next branch's hook run (two failed ceremonies of about eight
-minutes each, 2026-09-06): commit a dirty file before switching, and if it is not yours to
-commit, do not switch. Commit an untracked file of yours by name first; leave one that is not
-yours where it is and ask its owner; then regenerate the index. Per-seat
-stderr sinks and scratch output live in the session scratchpad, never under
-`.agent/state/collaboration/` (the coordination home holds durable cross-agent
-artefacts only; 2026-09-06).
+staged secret scan, the formatter, markdownlint and the changed-files lint only, plus the
+staged profanity check where the estate carries it (2026-10-14). From a worktree,
+collaboration-state commands need the primary path passed explicitly
+(`comms list/watch/inbox --comms-dir`, `claims --active`); only `comms send` auto-anchors to
+the primary, and a relative path silently lands worktree-local. Switching branches with
+dirty doctrine files carries a broken validator state into the next branch's hook run (two
+failed ceremonies of about eight minutes each, 2026-09-06): commit a dirty file before
+switching, and if it is not yours to commit, do not switch. Commit an untracked file of
+yours by name first; leave one that is not yours where it is and ask its owner; then
+regenerate the index. Per-seat stderr sinks and scratch output live in the session
+scratchpad, never under `.agent/state/collaboration/` (the coordination home holds durable
+cross-agent artefacts only; 2026-09-06).
 
 Repurposing an idle provisioned worktree beats re-provisioning: a merged-PR
 worktree switches to a new branch in seconds at zero install cost. Two
@@ -407,11 +406,8 @@ the default branch and an upstream mirror are not work branches, §1). Assess
 each remote work branch first-hand: wanted work goes to a pull request and
 is driven to merged, since delivered means merged; everything else is
 deleted as the bot with read-back, in §6's two circumstances only, the
-conserved copy verified first for anything unmerged. The standing target is zero open pull requests. It
-is reached by landing, never by capping intake: offered a per-seat intake
-bound as a route to it, the owner selected "No bound" (card answer,
-2026-09-26, relayed by the Director; one instance), and the Director's
-programme then read pull requests opened beside those merged.
+conserved copy verified first for anything unmerged. The standing target is zero open pull requests,
+reached by landing them.
 
 **The rule in the owner's words of 2026-10-19** (in-chat to the reviewer seat at
 n=1, after the seat reported that the relayed form "all work must be deleted or

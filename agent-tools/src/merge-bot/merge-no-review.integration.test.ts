@@ -5,6 +5,7 @@ import type { GithubApiFetch } from './mint-installation-token.js';
 import { makeInput } from './test-helpers/merge-execution-input.js';
 import { settledReading } from './test-helpers/pr-state-reading.js';
 import { failureMessage } from './test-helpers/result-failure.js';
+import { answeringSignOff } from './test-helpers/sign-off-answer.js';
 
 /**
  * A merge with no review, on the caller's stated reason, over injected
@@ -97,7 +98,7 @@ function recordingFetch(statuses: { comment?: number; merge?: number } = {}): {
   };
   const bodyOf = (suffix: string): unknown =>
     [...bodies.entries()].find(([url]) => url.endsWith(suffix))?.[1];
-  return { fetchImpl, lines, bodyOf };
+  return { fetchImpl: answeringSignOff(fetchImpl), lines, bodyOf };
 }
 
 /** The verdict a refusal fired on, or a string no assertion expects. */
@@ -105,7 +106,9 @@ function refusedOn(outcome: Awaited<ReturnType<typeof runMergeExecution>>): stri
   if (!outcome.ok) {
     return `(failed: ${outcome.error.message})`;
   }
-  return outcome.value.kind === 'refused' ? outcome.value.verdictState : '(merged)';
+  return outcome.value.kind === 'refused'
+    ? (outcome.value.verdictState ?? '(before the verdict)')
+    : '(merged)';
 }
 
 describe('runMergeExecution, a merge with no review', () => {

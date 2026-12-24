@@ -4,8 +4,8 @@ import type { ShellWord } from '../shell/shell-words.js';
 
 /**
  * Whether a command would print the contents of an env file (`.env`,
- * `.env.local`, …; the tracked `.env.example`, `.env.sample` and
- * `.env.template` hold no value). Loading the file, copying it, listing it and
+ * `.env.local`, …; a tracked template, whose name ends in `.example`, `.sample`
+ * or `.template`, holds no value). Loading the file, copying it, listing it and
  * counting its lines print nothing.
  *
  * @packageDocumentation
@@ -35,17 +35,18 @@ const GIVES_PATTERN = /^(?:-[A-Za-z]*[ef]|--(?:regexp|file|expression))/u;
 
 /** A search's option whose next word is a pattern. */
 const PATTERN_IS_NEXT = /^(?:-[Finosvwx]*e|--regexp)$/u;
-/** The env files that are tracked and hold no value. */
-const HOLDS_NO_VALUE: ReadonlySet<string> = new Set([
-  '.env.example',
-  '.env.sample',
-  '.env.template',
-]);
+/** How the name of a tracked template, which holds no value, ends (`.env.example`, `.env.local.example`). */
+const HOLDS_NO_VALUE = /\.(?:example|sample|template)$/u;
+/** A git pathspec that leaves files out (`:!apps/.env*`, `:^apps/.env`, `:(exclude)apps/.env`). */
+const EXCLUDES = /^:(?:[!^]|\([^)]*exclude)/u;
 
 /** Whether a word names an env file, alone, at the end of a path or as an option's value (`if=.env`). */
 function namesEnvFile(text: string): boolean {
+  if (EXCLUDES.test(text)) {
+    return false;
+  }
   const name = text.replace(/^\d*</u, '').split(/[/:=]/u).at(-1)?.toLowerCase() ?? '';
-  return /^\.env(?![a-z])/u.test(name) && !HOLDS_NO_VALUE.has(name);
+  return /^\.env(?![a-z])/u.test(name) && !HOLDS_NO_VALUE.test(name);
 }
 
 /** The operands among the words the command receives; a pattern that a search's option gives is left out. */

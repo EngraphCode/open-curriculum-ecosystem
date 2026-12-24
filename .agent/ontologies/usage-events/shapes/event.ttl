@@ -1,0 +1,275 @@
+@prefix usage: <https://example.org/oce/usage-events#> .
+@prefix rule:  <https://example.org/oce/usage-events-shapes#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# The rules of a usage event that SHACL can state. Those that compare two values, or an order in a list,
+# are queries: ../queries/form/.
+#
+# - The name of each shape that reports starts with the rule that it is a part of. There are ten rules,
+#   and `RULES` in agent-tools/src/usage-events/types.ts has them in their order.
+# - The message of each is the field that is at fault, as an event spells it, and nothing else. The
+#   program adds the file and the rule.
+# - The shapes start from the file, by usage:heldIn, and not from the class, so that an event with a
+#   wrong `type` is judged too.
+# - Whether a field is there is settled before the graph is made, on the JSON. Where a count of one is
+#   asked for here, it is because a wrong word can leave no statement in the graph at all.
+
+rule:event a sh:NodeShape ;
+  sh:targetSubjectsOf usage:heldIn ;
+  sh:property
+    rule:field-value-type ,
+    rule:field-value-form ,
+    rule:field-value-serves ,
+    rule:field-value-run ,
+    rule:field-value-role ,
+    rule:field-value-started-by ,
+    rule:field-value-continues ,
+    rule:field-value-started-at ,
+    rule:field-value-ended-at ,
+    rule:field-value-active-seconds ,
+    rule:field-value-turns ,
+    rule:field-value-compactions ,
+    rule:field-value-brief-characters ,
+    rule:field-value-proofs-passed-at ,
+    rule:field-value-web-searches ,
+    rule:field-value-web-fetches ,
+    rule:field-value-host ,
+    rule:field-value-harness ,
+    rule:field-value-ended ,
+    rule:field-value-counts ,
+    rule:tokens-entries-one ,
+    rule:open-string-harness-versions .
+
+rule:tokens a sh:NodeShape ;
+  sh:targetObjectsOf usage:tokens ;
+  sh:property
+    rule:open-string-model ,
+    rule:field-value-effort ,
+    rule:field-value-input ,
+    rule:field-value-cache-write-1h ,
+    rule:field-value-cache-write-5m ,
+    rule:field-value-cache-read ,
+    rule:field-value-output .
+
+rule:stretch a sh:NodeShape ;
+  sh:targetSubjectsOf usage:from ;
+  sh:property
+    rule:field-value-from ,
+    rule:field-value-to .
+
+# ================================================================ kinds of value
+
+# A time in UTC, to the millisecond, in the one way of writing it. That the day exists is the query
+# field-value-time-exists.
+rule:is-time a sh:NodeShape ;
+  sh:datatype xsd:dateTime ;
+  sh:pattern "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d\\.\\d{3}Z$" .
+
+# A lower bound alone would let a number pass that is not whole.
+rule:is-whole a sh:NodeShape ;
+  sh:datatype xsd:integer ;
+  sh:minInclusive 0 .
+
+rule:is-event-or-none a sh:NodeShape ;
+  sh:or (
+    [ sh:pattern "^https://example\\.org/oce/usage-events/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" ]
+    [ sh:in ( usage:none usage:notKnown ) ]
+  ) .
+
+# ================================================================ event-id
+
+# That the `id` is also the name of the file is held by the program.
+rule:event-id a sh:NodeShape ;
+  sh:targetSubjectsOf usage:heldIn ;
+  sh:pattern "^https://example\\.org/oce/usage-events/[0-9a-f]{8}-[0-9a-f]{4}-5[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$" ;
+  sh:message "id" .
+
+# ================================================================ field-value
+
+# ---------------------------------------------------------------- the type and the form
+
+rule:field-value-type a sh:PropertyShape ;
+  sh:path rdf:type ;
+  sh:hasValue usage:UsageEvent ;
+  sh:message "type" .
+
+rule:field-value-form a sh:PropertyShape ;
+  sh:path usage:form ;
+  sh:hasValue 1 ;
+  sh:message "form" .
+
+# ---------------------------------------------------------------- identifiers
+
+rule:field-value-serves a sh:PropertyShape ;
+  sh:path usage:serves ;
+  sh:minCount 1 ;
+  sh:or (
+    [ sh:pattern "^https://example\\.org/oce/planning/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" ]
+    [ sh:in ( usage:none usage:notKnown ) ]
+  ) ;
+  sh:message "serves" .
+
+rule:field-value-started-by a sh:PropertyShape ;
+  sh:path usage:startedBy ;
+  sh:minCount 1 ;
+  sh:node rule:is-event-or-none ;
+  sh:message "started_by" .
+
+rule:field-value-continues a sh:PropertyShape ;
+  sh:path usage:continues ;
+  sh:minCount 1 ;
+  sh:node rule:is-event-or-none ;
+  sh:message "continues" .
+
+# ---------------------------------------------------------------- words
+
+rule:field-value-run a sh:PropertyShape ;
+  sh:path usage:run ;
+  sh:minCount 1 ;
+  sh:or ( [ sh:class usage:RunKind ] [ sh:in ( usage:notSaid ) ] ) ;
+  sh:message "run" .
+
+rule:field-value-role a sh:PropertyShape ;
+  sh:path usage:role ;
+  sh:minCount 1 ;
+  sh:or ( [ sh:class usage:Role ] [ sh:in ( usage:notKnown ) ] ) ;
+  sh:message "role" .
+
+rule:field-value-host a sh:PropertyShape ;
+  sh:path usage:host ;
+  sh:minCount 1 ;
+  sh:or ( [ sh:class usage:Host ] [ sh:in ( usage:notKnown ) ] ) ;
+  sh:message "host" .
+
+rule:field-value-harness a sh:PropertyShape ;
+  sh:path usage:harness ;
+  sh:minCount 1 ;
+  sh:class usage:Harness ;
+  sh:message "harness" .
+
+rule:field-value-ended a sh:PropertyShape ;
+  sh:path usage:ended ;
+  sh:minCount 1 ;
+  sh:or ( [ sh:class usage:Ending ] [ sh:in ( usage:notKnown ) ] ) ;
+  sh:message "ended" .
+
+rule:field-value-counts a sh:PropertyShape ;
+  sh:path usage:counts ;
+  sh:minCount 1 ;
+  sh:class usage:Completeness ;
+  sh:message "counts" .
+
+rule:field-value-effort a sh:PropertyShape ;
+  sh:path usage:effort ;
+  sh:minCount 1 ;
+  sh:or ( [ sh:class usage:Effort ] [ sh:in ( usage:notKnown ) ] ) ;
+  sh:message "effort" .
+
+# ---------------------------------------------------------------- times
+
+rule:field-value-started-at a sh:PropertyShape ;
+  sh:path usage:startedAt ;
+  sh:node rule:is-time ;
+  sh:message "started_at" .
+
+rule:field-value-ended-at a sh:PropertyShape ;
+  sh:path usage:endedAt ;
+  sh:node rule:is-time ;
+  sh:message "ended_at" .
+
+rule:field-value-proofs-passed-at a sh:PropertyShape ;
+  sh:path usage:proofsPassedAt ;
+  sh:node rule:is-time ;
+  sh:message "proofs_passed_at" .
+
+rule:field-value-from a sh:PropertyShape ;
+  sh:path usage:from ;
+  sh:node rule:is-time ;
+  sh:message "from" .
+
+rule:field-value-to a sh:PropertyShape ;
+  sh:path usage:to ;
+  sh:node rule:is-time ;
+  sh:message "to" .
+
+# ---------------------------------------------------------------- numbers
+
+rule:field-value-active-seconds a sh:PropertyShape ;
+  sh:path usage:activeSeconds ;
+  sh:node rule:is-whole ;
+  sh:message "active_seconds" .
+
+rule:field-value-turns a sh:PropertyShape ;
+  sh:path usage:turns ;
+  sh:node rule:is-whole ;
+  sh:message "turns" .
+
+rule:field-value-compactions a sh:PropertyShape ;
+  sh:path usage:compactions ;
+  sh:node rule:is-whole ;
+  sh:message "compactions" .
+
+rule:field-value-web-searches a sh:PropertyShape ;
+  sh:path usage:webSearches ;
+  sh:node rule:is-whole ;
+  sh:message "web_searches" .
+
+rule:field-value-web-fetches a sh:PropertyShape ;
+  sh:path usage:webFetches ;
+  sh:node rule:is-whole ;
+  sh:message "web_fetches" .
+
+rule:field-value-input a sh:PropertyShape ;
+  sh:path usage:input ;
+  sh:node rule:is-whole ;
+  sh:message "input" .
+
+rule:field-value-cache-write-1h a sh:PropertyShape ;
+  sh:path usage:cacheWrite1h ;
+  sh:node rule:is-whole ;
+  sh:message "cache_write_1h" .
+
+rule:field-value-cache-write-5m a sh:PropertyShape ;
+  sh:path usage:cacheWrite5m ;
+  sh:node rule:is-whole ;
+  sh:message "cache_write_5m" .
+
+rule:field-value-cache-read a sh:PropertyShape ;
+  sh:path usage:cacheRead ;
+  sh:node rule:is-whole ;
+  sh:message "cache_read" .
+
+rule:field-value-output a sh:PropertyShape ;
+  sh:path usage:output ;
+  sh:node rule:is-whole ;
+  sh:message "output" .
+
+# An agent always has a brief, so its size is above 0.
+rule:field-value-brief-characters a sh:PropertyShape ;
+  sh:path usage:briefCharacters ;
+  sh:datatype xsd:integer ;
+  sh:minInclusive 1 ;
+  sh:message "brief_characters" .
+
+# ================================================================ tokens-entries
+
+# That no two entries have the same model and effort is the query tokens-entries-twice.
+rule:tokens-entries-one a sh:PropertyShape ;
+  sh:path usage:tokens ;
+  sh:minCount 1 ;
+  sh:message "tokens" .
+
+# ================================================================ open-string
+
+# The only two open strings. A new family of models is one word added to the first pattern.
+rule:open-string-model a sh:PropertyShape ;
+  sh:path usage:model ;
+  sh:pattern "^claude-(opus|sonnet|haiku|fable)-\\d+(-\\d+)*(\\[1m\\])?$" ;
+  sh:message "model" .
+
+rule:open-string-harness-versions a sh:PropertyShape ;
+  sh:path ( usage:harnessVersions [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+  sh:pattern "^\\d+\\.\\d+\\.\\d+$" ;
+  sh:message "harness_versions" .

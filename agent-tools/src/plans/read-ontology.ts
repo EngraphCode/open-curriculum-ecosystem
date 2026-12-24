@@ -45,12 +45,12 @@ const isShapes = (name: string): boolean => name.endsWith(SHAPES_ENDING);
 const isQuery = (name: string): boolean => name.endsWith(QUERY_ENDING);
 
 /**
- * Read the files of one folder of rules, which has to be there: without it, every plan would pass.
+ * Read the files of one folder of rules, which has to be there: without it, everything would pass.
  *
  * Anything else in it is refused, since it may be a rule under another ending, but for what
  * macOS writes into a folder.
  */
-async function readRuleFolder(
+export async function readRuleFolder(
   fileSystem: PlanFileSystem,
   folder: string,
   ending: string,

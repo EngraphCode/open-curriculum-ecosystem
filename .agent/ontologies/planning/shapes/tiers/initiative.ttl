@@ -18,8 +18,7 @@ rule:initiative a sh:NodeShape ;
     rule:initiative-agreed ,
     rule:initiative-section-the-change-wanted ,
     rule:initiative-section-for-whom ,
-    rule:initiative-section-how-it-would-be-seen ,
-    rule:initiative-section-generated .
+    rule:initiative-section-how-it-would-be-seen .
 
 # ================================================================ the front matter
 
@@ -34,7 +33,7 @@ rule:initiative-title a sh:PropertyShape ;
 rule:initiative-themes a sh:PropertyShape ;
   sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
   sh:nodeKind sh:IRI ;
-  sh:message "One of the `themes` is not a name. Write each as a name from the repository's list of themes, or take it out." .
+  sh:message "Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out." .
 
 rule:initiative-state a sh:PropertyShape ;
   sh:path plan:state ;
@@ -81,20 +80,16 @@ rule:initiative-section-how-it-would-be-seen a sh:PropertyShape ;
   sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
   sh:message "The heading `## How it would be seen` is missing, or nothing stands under it. Write there what would show that the change has come about." .
 
-rule:initiative-section-generated a sh:PropertyShape ;
-  sh:path plan:generated ;
-  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
-  sh:message "Nothing stands under the heading `## Generated`. Write there the list that a program makes, between its markers, or take the heading out." .
-
 # ================================================================ nothing else
 
-# What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
+# What a program adds to every plan is allowed, in the first two lines of the list.
 rule:initiative-no-other a sh:NodeShape ;
   sh:targetClass plan:Initiative ;
   sh:closed true ;
   sh:ignoredProperties (
     rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:pageHeading plan:pageHasSummary
     plan:title plan:hasTheme plan:state plan:priority plan:hasReview plan:agreed
-    plan:changeWanted plan:forWhom plan:howSeen plan:generated
+    plan:changeWanted plan:forWhom plan:howSeen
   ) ;
-  sh:message "An initiative holds a field or a heading of another tier. It has `title`, `themes`, `state`, `priority`, `reviews` and `agreed`, and the headings The change wanted, For whom, How it would be seen and Generated. Take out whatever else is there." .
+  sh:message "An initiative holds a field or a heading of another tier. It has `title`, `themes`, `state`, `priority`, `reviews` and `agreed`, and the headings The change wanted, For whom and How it would be seen. Take out whatever else is there." .

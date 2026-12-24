@@ -26,15 +26,25 @@ full `checkpoint`, only when a named closeout owner is live to read it. A seat
 that cannot name that owner runs `checkpoint` itself: a session that ends with
 no checkpoint loses what only its context held.
 
-**Director closeout runs before the final coordination merge**
+**A Coordinator's closeout runs before its last records merge**
 ([PDR-064](../../../../.agent/practice-core/decision-records/PDR-064-coordinator-handoff-two-moments.md)
 §Director-session closeout obligations; owner-standing, 2026-06-12). At every
-Director closeout the Director runs `checkpoint` with its full session handoff
-and `graduate`, and runs both before merging the final coordination-branch pull
-request, so their writes ride that pull request and do not force a further one.
-The Director session is not closed until that pull request is merged. This
-adds an ordering and an unconditional `graduate` for the Director; it removes
+closeout the Coordinator runs `checkpoint` with its full session handoff
+and `graduate`, and runs both before merging the pull request that carries its
+lane's last records, so their writes ride that pull request and do not force a further one.
+The Coordinator makes `graduate`'s judgements and its edits to the foundational
+documents (PDR-003) and to its own records; a delegate makes every
+other edit (`.agent/sub-agents/roles.md`, Coordinator). This
+adds an ordering and an unconditional `graduate` for the Coordinator; it removes
 nothing from the seats in the table above.
+
+**When a Coordinator may close.** The owner, 2026-12-24: "A Coordinator can close their own lane,
+but if there is a Lead Coordinator then the closing Coordinator needs sign off from the Lead after
+critical review by the Lead". So a Coordinator's session may close when its own lane's records are
+merged and, where there is a Lead Coordinator, the Lead has reviewed the closeout critically and
+signed it off. The Lead reviews the page a successor would start from, the open work with its
+holder, the promises made to the owner, and the claims of fact that favour the lane. A Lead's
+session is not closed until its own last records are merged.
 
 Every participating agent must close their own team presence explicitly before
 leaving the session, even when they did not own the full handoff. At minimum,
@@ -46,7 +56,7 @@ work remains in their boundary, and state the claim disposition.
 A seat that armed no heartbeat owes no final one.
 When any other agent closes out cleanly, they MUST emit a final heartbeat event
 with body naming the session-end state and the disposition of their
-heartbeat cron (stopped explicitly, or letting it die with the session).
+heartbeat cron, which they stop before they emit this event.
 This prevents the 10-minute retirement rule from firing false-positive on
 an agent who closed cleanly but whose heartbeat cron stopped emitting.
 Symmetrically, an observer who reads a 10-minute silence MUST apply
@@ -111,8 +121,7 @@ canonical continuity surfaces.
 
 ## Closeout consolidation discipline for failure-mode events
 
-Per ADR-183 §"Skill amendments" closeout discipline, once the
-failure-mode capture substrate is live (both ADR-183 tranches landed),
+Per ADR-183 §"Skill amendments" closeout discipline,
 agents at session close read their OWN session's failure-mode
 comms-events from `.agent/state/collaboration/comms/` and consolidate
 them into field notes / `distilled.md` entries — rather than capturing

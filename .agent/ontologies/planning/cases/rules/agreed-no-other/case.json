@@ -4,7 +4,7 @@
     "agreed-no-other": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-1.md [agreed]"
+        "alpha/delivery-plans/delivery-plan-1.md [agreed]"
       ]
     }
   }

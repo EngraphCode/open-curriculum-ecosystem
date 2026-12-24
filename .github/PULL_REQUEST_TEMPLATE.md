@@ -64,7 +64,11 @@ checks, screenshots, or a reason a validation type is not applicable.
 <!--
 Describe compatibility, migration, deployment, monitoring, rollback, or
 follow-up considerations. Write "None" when there are no relevant risks.
+Always fill in the sign-off class: keep one letter and give the reason. The classes are in
+docs/engineering/production-change-sign-off.md. While the choice is open, `merge-bot merge` refuses.
 -->
+
+Sign-off class: A, B, C or D, because REASON
 
 ## Checklist
 

@@ -1,4 +1,5 @@
 import { runsGivenText, segmentGivenText } from './given-text.js';
+import type { LineReading } from './minted-names.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -7,7 +8,11 @@ import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
  * @packageDocumentation
  */
 
-type Segments = readonly (readonly ShellWord[])[];
+/** The commands one reading of the line finds, and how that reading was made. */
+export interface ReadCommands {
+  readonly segments: readonly (readonly ShellWord[])[];
+  readonly reading: LineReading;
+}
 
 /** The readings of one command line; each parsed one is made once, on first use, however many entries need it. */
 export interface CommandReading {
@@ -16,11 +21,12 @@ export interface CommandReading {
   /** Whitespace-stripped and lower-cased, so spacing cannot smuggle a shape past a substring probe. */
   readonly stripped: string;
   /**
-   * The line's commands, and its text as commands where something in it may run
-   * that text. The order is a contract: the first is always the line as the shell
-   * reads it, and any after it is text with its quoting blanked.
+   * The line's commands as a shell may read them, once for each way of reading a
+   * hash after a parenthesis; and, where something in the line may run its text,
+   * that text as commands, with the quoting blanked. Each is a reading of the
+   * whole line, to be judged by itself: nothing found in one bears on another.
    */
-  readonly commands: () => readonly Segments[];
+  readonly commands: () => readonly ReadCommands[];
 }
 
 /**
@@ -39,15 +45,32 @@ function once<T>(compute: () => T): () => T {
   return () => (kept ??= { value: compute() }).value;
 }
 
+/**
+ * The line; and, where a hash follows a parenthesis, also the line with that hash read as a zsh glob
+ * flag's, and with it read as the start of a note in a substitution. A shell's options decide which.
+ */
+function readingsOfHash(command: string): readonly string[] {
+  const asFlag = command.replaceAll(/\(#(?=[^\s()'"]+\))/gu, '(');
+  const asNote = command.replaceAll(/\$\(#[^\n]*/gu, '$(');
+  return [...new Set([command, asFlag, asNote])];
+}
+
+function readCommands(command: string): readonly ReadCommands[] {
+  const lines = readingsOfHash(command).map((line): ReadCommands => ({
+    segments: segmentCommand(line),
+    reading: 'line',
+  }));
+  return lines.some(({ segments }) => runsGivenText(segments))
+    ? [...lines, { segments: segmentGivenText(command), reading: 'text' }]
+    : lines;
+}
+
 /** Read a command line for the match modes. */
 export function readCommand(command: string): CommandReading {
-  const segments = once(() => segmentCommand(command));
   return {
     command,
     tokens: tokenizeCommand(command),
     stripped: command.toLowerCase().replaceAll(/\s+/gu, ''),
-    commands: once(() =>
-      runsGivenText(segments()) ? [segments(), segmentGivenText(command)] : [segments()],
-    ),
+    commands: once(() => readCommands(command)),
   };
 }

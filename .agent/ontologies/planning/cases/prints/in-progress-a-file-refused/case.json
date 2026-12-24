@@ -4,7 +4,7 @@
   "breaks": {
     "no-front-matter": {
       "severity": "error",
-      "places": ["alpha/work-plan-5.md"]
+      "places": ["alpha/work-plans/work-plan-5.md"]
     }
   }
 }

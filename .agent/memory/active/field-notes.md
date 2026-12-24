@@ -13,7 +13,7 @@ fitness_content_role: drainable-buffer
 Current-session observations. Archived rotations sit under `archive/`; those written before
 2026-12-02 are named `napkin-<date>.md`.
 
-Append below. Rotate when over ~400 lines (`graduate`
+Append below. Rotate when over ~500 lines (`graduate`
 step 6): extract every behaviour-changing entry, merge into `distilled.md` or graduate to a
 permanent home, verify the home, then archive and start fresh. Rotation is the preservation
 step AFTER processing — never a fitness-relief move or a queue (owner correction, 2026-07-06).
@@ -2780,6 +2780,8 @@ Coordinator from its dialogue.
 
 - **An agent told that its brief is all it needs still loads the project's instructions.** A definition
   with `omitClaudeMd: true`, or a session started with `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, does not.
+  Started with `--agent`, the session loaded them in spite of `omitClaudeMd` (Claude Code 2.1.357,
+  one instance, 2026-12-23).
 - **Candidate for the `experiment` skill:** its page has no line for the owner's own questions, each
   with whether this run answers it, and none for what was left out of the cases, and by whom.
 
@@ -3078,3 +3080,61 @@ Written by an Implementer from the Coordinator's notes. One piece of work, this 
   in the hour, from this page alone?" said no, and the page was then cut to a quarter. What it
   changes: a page for a person's limited time is first read cold for its use, by somebody who is
   asked that question, and only then checked for its facts.
+- **A message asking a running agent for what its context held, its reasoning included, was
+  refused by the platform and ended the agent.** Ask what is done, what is left, which files hold
+  the results and what is running (one instance, 2026-12-16).
+- **A running checkpoint was stopped because the owner asked for a quick one:** a request for a
+  thing while one like it is running was a request for another (one instance, 2026-12-21).
+- **Two small jobs, one read-only and one mechanical, were started without a say-back and premise
+  review;** the mechanical one was told instead to list what it found and stop if that differed
+  from the brief (one session, 2026-12-21).
+
+## 2026-12-24 — an Implementer for Aurora spins Gloom (f39742): a check over a graph
+
+- **A wrong value became right between two readers of it, so the check that came after passed it.**
+  A program read a JSON file, made a graph of it with JSON-LD, and held the graph to SHACL shapes.
+  JSON-LD wrote the number `1e-7` as the whole number 0, and gave a whole address in a word's
+  field the same address as the word itself. Both wrong files passed, though each shape was
+  right. 129 cases had given what they said, and none held such a value. A reviewer found it by
+  making wrong values that no case had. What it changes: whoever checks a value after a
+  conversion also asks what the conversion can turn into a right value, and makes a test of
+  each by giving the wrong value to the first reader and not to the check. Seen in one program,
+  in two kinds of value.
+
+## 2026-12-24 — Anvil tracks Brimstone (fcbd75), Coordinator: what a planning lane showed about plans
+
+Written by an Implementer from the Coordinator's notes. One lane, the night of 23 to 24 December;
+one instance each, but for the fourth, which is a measurement.
+
+- **A list of owed edits went stale within a day.** It was kept in a temporary folder. The edits
+  were made and the list was not kept up: of its first 77 points, two were still edits to make and
+  four were work still to be placed. What it changes: an owed edit goes, on the day it is found,
+  into the plan that will do it.
+- **A plan handed work to another plan that did not name it.** The first said that a set of duties
+  belonged to the second, and the second did not mention them. What it changes: whoever writes
+  that work belongs elsewhere opens the other plan and finds it there.
+- **A price made from an average for each agent was two to four times too low.** The average came
+  from eighteen early runs. What it changes: the measure is what a whole work plan cost, with its
+  reviews, its mends and its landing. The entry of 2026-12-23 on sorting the rules has an estimate
+  that fell short in the same way, with the checking left out.
+- **Past a certain size, a fresh agent is cheaper than waking the old one.** After a pause of more
+  than five minutes an agent's whole context is written again. Measured over 295 agents: above
+  about 250,000 tokens of context a fresh agent with a short brief is cheaper, and below about
+  200,000 the old one is. This puts figures to what the entries of 2026-12-22 and 2026-12-23 say
+  of an agent's context.
+- **A reader who held nothing else stopped at four places in a question that three had passed.**
+  The text was a card for the owner; its author and two readers had found it clear. What it
+  changes: the last reader of a question knows as little as the person who will be asked it.
+- **One question took out what two rounds of mending had left in.** A reader who had not written
+  the plan asked of each of its work plans: "What could nobody do the day after, if this were left
+  out?" Three of the twelve went, and one question to the owner went with them. The two mending
+  rounds before had taken out none. What it changes: a finished plan is asked this, one work plan
+  at a time, by somebody who did not write it.
+
+## 2026-12-24 — the reason for a check, tried on the real tool
+
+- **A check was about to be changed for a reason that was not true** (one instance). It was
+  believed that a header with `!` makes a major version, because the check's file is named
+  `prevent-accidental-major-version`. The real analyser made no release from such a header, and the
+  check's message and the documentation had to be written again. What it changes: before a check is
+  changed for a reason, the reason is tried on the real tool, before anybody builds.

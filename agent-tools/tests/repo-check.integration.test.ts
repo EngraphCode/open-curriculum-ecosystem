@@ -1,12 +1,6 @@
-import { randomUUID } from 'node:crypto';
-import { join as pathJoin } from 'node:path';
-
 import { describe, expect, it } from 'vitest';
 
 import {
-  buildCheckProfileArtifact,
-  classifyCheckFailurePhase,
-  profilePostTurboGateStatus,
   runKnipGate,
   runMarkdownlintStaged,
   runMarkdownlintTracked,
@@ -14,7 +8,6 @@ import {
   runPrettierTracked,
   type RepoCheckRuntime,
 } from '../src/repo-check/repo-check';
-import { readCheckLegs } from '../src/repo-check/repo-check-check-legs';
 import { normaliseSpawnResult } from '../src/repo-check/repo-check-runtime';
 import { readTrackedTree } from '../src/repo-check/repo-check-universe';
 
@@ -117,15 +110,6 @@ function knipRuntime(input: {
       },
     },
   };
-}
-
-/** The check legs a manifest's scripts declare, thrown on a refusal. */
-function legsOf(manifestScripts: Readonly<Record<string, string>>) {
-  const result = readCheckLegs(manifestScripts);
-  if (!result.ok) {
-    throw result.error;
-  }
-  return result.value;
 }
 
 describe('repo-check staged scanners', () => {
@@ -417,169 +401,5 @@ describe('repo-check runtime', () => {
     expect(result.status).toBe(1);
     expect(result.stdout).toBe('');
     expect(result.stderr).toContain('pnpm: spawn EACCES');
-  });
-});
-
-describe('repo-check profile artifact helpers', () => {
-  // Fixture path strings — never touched on disk, but computed with a synthetic
-  // namespace so Sonar does not classify them as publicly writable paths.
-  const environment = {
-    nodeVersion: 'v24.15.0',
-    platform: 'darwin',
-    arch: 'arm64',
-    pnpmStorePath: pathJoin('__profile-fixtures__', `pnpm-store-${randomUUID()}`),
-    playwrightBrowserCachePath: pathJoin('__profile-fixtures__', `ms-playwright-${randomUUID()}`),
-    playwrightBrowserCacheExists: true,
-    sandboxNote: 'sandbox evidence note',
-  } as const;
-
-  // A check chain shaped like the root one: a leg before turbo, a turbo leg,
-  // and two legs after it.
-  const scripts = {
-    check: 'pnpm format-check:root && pnpm lint && pnpm knip && pnpm depcruise',
-    'format-check:root': 'pnpm agent-tools:repo-check prettier-tracked',
-    lint: 'turbo run lint',
-    knip: 'knip',
-    depcruise: 'depcruise agent-tools tooling demos',
-  };
-  const legs = legsOf(scripts);
-  const checkEcho = `$ ${scripts.check}`;
-  const formatStart = '$ pnpm agent-tools:repo-check prettier-tracked';
-  const lintStart = '$ turbo run lint';
-  const knipStart = '$ knip';
-  const depcruiseStart = '$ depcruise agent-tools tooling demos';
-
-  it('reads the fixture legs', () => {
-    expect(legs.map((leg) => leg.name)).toStrictEqual([
-      'format-check:root',
-      'lint',
-      'knip',
-      'depcruise',
-    ]);
-  });
-
-  it('classifies macOS Chromium launch failures as environment failures', () => {
-    expect(
-      classifyCheckFailurePhase({
-        exitCode: 1,
-        output: 'browserType.launch failed: MachPortRendezvous permission denied',
-        legs,
-      }),
-    ).toBe('environment');
-  });
-
-  it('classifies a failure in a turbo leg as a turbo-task failure', () => {
-    const output = [
-      checkEcho,
-      formatStart,
-      lintStart,
-      'Failed: @oaknational/agent-tools#lint',
-    ].join('\n');
-
-    expect(classifyCheckFailurePhase({ exitCode: 1, output, legs })).toBe('turbo-task');
-    expect(
-      profilePostTurboGateStatus({
-        outputCaptured: true,
-        failurePhase: 'turbo-task',
-        output,
-        legs,
-      }),
-    ).toBe('skipped-after-turbo-failure');
-  });
-
-  it('classifies a failure in a leg after the last turbo leg as a post-turbo gate failure', () => {
-    const output = [checkEcho, formatStart, lintStart, knipStart, depcruiseStart, 'error'].join(
-      '\n',
-    );
-
-    expect(classifyCheckFailurePhase({ exitCode: 1, output, legs })).toBe('post-turbo-gate');
-    expect(
-      profilePostTurboGateStatus({
-        outputCaptured: true,
-        failurePhase: 'post-turbo-gate',
-        output,
-        legs,
-      }),
-    ).toBe('ran');
-  });
-
-  it('does not read post-turbo legs as run because the check echo names them', () => {
-    // The echo of the check script contains `pnpm knip` and `pnpm depcruise`
-    // on every run; only their own start lines show they ran.
-    const output = [checkEcho, formatStart, 'Code style issues found'].join('\n');
-
-    expect(classifyCheckFailurePhase({ exitCode: 1, output, legs })).toBe('check-command');
-    expect(
-      profilePostTurboGateStatus({
-        outputCaptured: true,
-        failurePhase: 'check-command',
-        output,
-        legs,
-      }),
-    ).toBe('not-observed');
-  });
-
-  it('reads no leg as post-turbo in a chain that runs no turbo leg', () => {
-    const noTurboLegs = legsOf({
-      check: 'pnpm knip && pnpm depcruise',
-      knip: 'knip',
-      depcruise: 'depcruise agent-tools',
-    });
-    const output = ['$ knip', '$ depcruise agent-tools', 'error'].join('\n');
-
-    expect(classifyCheckFailurePhase({ exitCode: 1, output, legs: noTurboLegs })).toBe(
-      'check-command',
-    );
-    expect(
-      profilePostTurboGateStatus({
-        outputCaptured: true,
-        failurePhase: 'check-command',
-        output,
-        legs: noTurboLegs,
-      }),
-    ).toBe('not-observed');
-  });
-
-  it('names the leg a failed run stopped in', () => {
-    const artifact = buildCheckProfileArtifact({
-      startedAt: '2026-05-12T07:31:30.160Z',
-      finishedAt: '2026-05-12T07:33:57.773Z',
-      durationMs: 1_000,
-      exitCode: 1,
-      turboDryGraph: '.logs/check-profiles/check-turbo-graph.json',
-      environment,
-      output: [checkEcho, formatStart, 'Code style issues found'].join('\n'),
-      legs,
-    });
-
-    expect(artifact.failurePhase).toBe('check-command');
-    expect(artifact.failedLeg).toBe('format-check:root');
-  });
-
-  it('records output log pointers, environment evidence, and post-Turbo status', () => {
-    const artifact = buildCheckProfileArtifact({
-      startedAt: '2026-05-12T07:31:30.160Z',
-      finishedAt: '2026-05-12T07:33:57.773Z',
-      durationMs: 147_613,
-      exitCode: 0,
-      turboDryGraph: '.logs/check-profiles/check-turbo-graph.json',
-      environment,
-      outputLog: '.logs/check-profiles/check-output.log',
-      output: [checkEcho, formatStart, lintStart, knipStart, depcruiseStart].join('\n'),
-      legs,
-    });
-
-    expect(artifact).toStrictEqual({
-      command: 'pnpm check',
-      startedAt: '2026-05-12T07:31:30.160Z',
-      finishedAt: '2026-05-12T07:33:57.773Z',
-      durationMs: 147_613,
-      exitCode: 0,
-      turboDryGraph: '.logs/check-profiles/check-turbo-graph.json',
-      environment,
-      outputLog: '.logs/check-profiles/check-output.log',
-      failurePhase: 'passed',
-      postTurboGateStatus: 'ran',
-    });
   });
 });

@@ -33,6 +33,8 @@ WHERE {
   BIND(CONCAT(
     "A delivery plan has at most 12 work plans, and this one has ", STR(?count),
     ", counting those that are closed and those that take its slot: ", ?names,
-    ". Join two of them, or move work to another delivery plan."
+    ". First say what the whole plan is for, and what each work plan makes possible. ",
+    "Then split it into at least two delivery plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. ",
+    "Lose no criterion, and rewrite the old result."
   ) AS ?message)
 }

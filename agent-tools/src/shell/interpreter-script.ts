@@ -66,8 +66,15 @@ function firstInterpreter(words: readonly ShellWord[], operands: boolean): numbe
 
 /**
  * The words an interpreter in the segment reads as its scripts, each with
- * whitespace in it (a one-word script carries no command with an argument):
- * for the first sh-like shell, every such operand after the option cluster
+ * whitespace in it: a one-word script carries no command with an argument.
+ */
+export function interpreterScriptWords(words: readonly ShellWord[]): readonly ShellWord[] {
+  return interpreterScripts(words).filter(isScriptWord);
+}
+
+/**
+ * The words an interpreter in the segment reads as its scripts, one-word ones
+ * included: for the first sh-like shell, every operand after the option cluster
  * carrying `c`, since the shell reads options after it (`-o posix`,
  * `+x`, `--`) and a later operand can be a script that the first one runs
  * (`'eval "$1"' _ 'S'`); for the first `eval` or `ssh`, its later operands
@@ -76,7 +83,7 @@ function firstInterpreter(words: readonly ShellWord[], operands: boolean): numbe
  * shell after it. A path handed to `bash` without `-c` is a file, not source
  * text.
  */
-export function interpreterScriptWords(words: readonly ShellWord[]): readonly ShellWord[] {
+export function interpreterScripts(words: readonly ShellWord[]): readonly ShellWord[] {
   const shell = firstInterpreter(words, false);
   const rest = shell === -1 ? [] : words.slice(shell + 1);
   const commandFlag = rest.findIndex((word) => isCommandFlagCluster(word.text));
@@ -86,7 +93,7 @@ export function interpreterScriptWords(words: readonly ShellWord[]): readonly Sh
     operand === -1
       ? []
       : joinedOperands(words.slice(operand + 1), basename(words[operand]?.text ?? '') === 'ssh');
-  return [...scripts, ...joined].filter(isScriptWord);
+  return [...scripts, ...joined];
 }
 
 /** The ssh options that take a value, so the word after one of them is not the host. */
@@ -153,6 +160,6 @@ function joinedOperands(rest: readonly ShellWord[], skipHost: boolean): readonly
 const OPTION_CLUSTER = /^[-+][A-Za-z][A-Za-z+]*$/u;
 
 /** An option cluster carrying `c`, which hands the shell its script. */
-function isCommandFlagCluster(text: string): boolean {
+export function isCommandFlagCluster(text: string): boolean {
   return OPTION_CLUSTER.test(text) && text.includes('c');
 }

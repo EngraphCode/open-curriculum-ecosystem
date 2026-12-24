@@ -93,17 +93,22 @@ git commit -m "refactor: extract validation helper from tool executor"
 
 Common prefixes: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`.
 
-The pre-commit hook is light. It refuses a commit on a default branch, checks
-formatting and Markdown in the staged files, and lints the workspaces changed
-since `HEAD`. The commit-msg hook refuses an accidental major version bump, then
-runs commitlint on the message.
+The pre-commit hook is light. It refuses a commit on a default branch, scans
+what is staged for secrets, checks formatting and Markdown in the staged
+files, and lints the workspaces changed since `HEAD`. The commit-msg hook
+refuses a message marked as a breaking change, then runs commitlint on the
+message.
+
+A commit that stages what looks like a secret is refused, with the file, the line and
+the rule. Take the value out, stage the file again and commit again. Without
+`gitleaks` the commit is refused too, and the message says what to install and where.
 
 ## 5. Push
 
 The pre-push hook is full. On a push that sends commits it runs `gitleaks detect` over
 those commits, each two-parent merge's own changes included, to scan for secrets, then the review cost gate, then `pnpm check`.
 
-If gitleaks is not installed, the push will fail — install from [gitleaks releases](https://github.com/gitleaks/gitleaks/releases).
+Without gitleaks the push is refused too, with the same message as at the commit.
 
 `pnpm check` runs `lint:shell`, the pinned shellcheck over every tracked
 shell script outside the vendored skills. If it cannot run the pinned version, the push fails —
