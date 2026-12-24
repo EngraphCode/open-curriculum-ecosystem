@@ -33,7 +33,7 @@ resolution is sufficient.
 
 ## Phase 1: Measure the Divergence
 
-Run the commands in [Phase 1 of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-1-measure-the-divergence),
+Run the commands in [Phase 1 of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#phase-1-measure-the-divergence),
 which measure each side from the fork point.
 
 Understand the scale before planning. A 10-file merge and a 700-file merge
@@ -43,7 +43,7 @@ need different levels of rigour.
 
 ### 2a. Dry-run merge for text conflicts
 
-Follow [2a of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2a-text-conflicts-dry-run-merge),
+Follow [2a of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#2a-text-conflicts-dry-run-merge),
 its check for a merge already open included.
 
 Capture the full output — it shows both content conflicts and
@@ -51,14 +51,14 @@ modify/delete conflicts.
 
 ### 2b. Find files changed on both sides
 
-List them with the command in [2b of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2b-files-changed-on-both-sides).
+List them with the command in [2b of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#2b-files-changed-on-both-sides).
 
 Files in this intersection are the risk zone — even if they auto-merge, they
 may have semantic conflicts.
 
 ### 2c. Find files the other branch deleted
 
-List them with the command in [2c of the workflow](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#2c-deleted-file-cascade-analysis).
+List them with the command in [2c of the workflow](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#2c-deleted-file-cascade-analysis).
 
 For each deleted file, grep your branch for imports of it. Files that
 auto-merge cleanly but import a deleted module will fail at type-check time
@@ -261,7 +261,7 @@ Work in dependency order:
    merge, and the reviewers read once steps 1 to 4 are green
 6. Invoke specialist reviewers on the merge result
 7. Commit the merge, then verify its two parents, as steps 7 and 8 of
-   [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/shared/complex-merge.md#phase-7-verify-and-review)
+   [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#phase-7-verify-and-review)
    say
 
 ## Checklist

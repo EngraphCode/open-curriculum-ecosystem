@@ -15,7 +15,7 @@ Structured workflow for merging significantly diverged branches. Use when either
 
 ## Goal
 
-Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and enforce its
+Load [`references/complex-merge.md`](references/complex-merge.md) and enforce its
 7-phase process in the current session.
 
 ## When to Use
@@ -28,7 +28,7 @@ Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and en
 
 ## Workflow
 
-1. Read `.agent/skills/change-custody/complex-merge/shared/complex-merge.md`.
+1. Read [`references/complex-merge.md`](references/complex-merge.md).
 2. Resolve and read the referenced documents:
    - `.agent/rules/pre-merge-divergence-analysis.md`
    - `.agent/reference/pre-merge-analysis.md`
