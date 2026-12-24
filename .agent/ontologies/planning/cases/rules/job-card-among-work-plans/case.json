@@ -1,0 +1,16 @@
+{
+  "rows": [
+    202
+  ],
+  "without": [
+    "alpha/job-cards/job-card-1.md"
+  ],
+  "breaks": {
+    "wrong-place": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/job-card-1.md"
+      ]
+    }
+  }
+}

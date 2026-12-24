@@ -8,6 +8,12 @@
       "places": [
         "alpha"
       ]
+    },
+    "wrong-place": {
+      "severity": "error",
+      "places": [
+        "alpha/vision-2.md"
+      ]
     }
   }
 }
