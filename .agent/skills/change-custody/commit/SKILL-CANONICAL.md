@@ -203,21 +203,9 @@ Additional prohibitions:
   `git branch <name> main`, and land that branch by a pull request; local
   `main` then fast-forwards.
 - **Never** force-push to `main` / `master`.
-- **Never** amend commits already pushed to remote. The precondition needs one
-  extra clause, because the plain form does not hold under backgrounding: the
-  question is not "has this been pushed?" but **"has this been pushed — as of
-  now, with nothing in flight that could change the answer?"** Read the remote
-  ref at the instant of the amend, not before the reasoning that leads to it,
-  AND confirm no push, background task, or other seat's operation is running
-  against that ref. Worked instance 2026-08-05: a seat read the remote ref, got
-  a correct "not pushed" answer, and amended — while its own backgrounded
-  commit-and-push task was still in flight and landed in between. The push was
-  then correctly refused as non-fast-forward, so nothing was lost, and the
-  reconciliation was cheap only because the amend had changed the message alone;
-  an amend that also touched content would have left divergent content with no
-  clean pointer move available. The general shape is the pattern
-  `observation-that-does-not-bear-on-the-claim` § the race; the operative
-  discipline is that an in-flight task's partial log is never a completed result.
+- **Never** amend a commit, pushed or not: the Claude Code settings and the Codex
+  rules refuse it. Make a new commit instead
+  ([`footer-trap-amend.md`](references/footer-trap-amend.md)).
 - **Never** skip a hook outside the owner's standing rulings in
   [`no-verify-requires-fresh-authorisation`](../../../rules/no-verify-requires-fresh-authorisation.md),
   and never propose it: only he may start that. If a hook fails, **fix the
