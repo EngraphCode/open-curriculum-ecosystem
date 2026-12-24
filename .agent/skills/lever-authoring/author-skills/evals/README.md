@@ -6,6 +6,8 @@ The people and the library in the cases are invented. `standing` is `placeholder
 
 **No difference shown yet.** In a first look on 24 December 2026, with one run a side on claude-opus-5-6, the skill was opened in all four cases and both sides decided well in each. Cases 1 and 3 were then redrawn, and case 2 mended: its prompt had hinted at the answer. The new draws have not been run.
 
+That look is kept in `results/2026-12-24T17-56-20Z/`. Its cases 1, 2 and 3 are the first draws, which `evals.json` no longer holds. Case 4 is unchanged. Its manifest says `real`, as the suite was marked before the look showed that it is not.
+
 ## The cases
 
 | Case | What is asked | What is right | What it comes from |

@@ -213,7 +213,11 @@ Every skill has evals. That means:
 
 ### The test of a real suite
 
-The test, and what makes a case worth its price, have one home:
+A suite is real only when the skill could fail it: each case comes from a real
+failure or a tempting act that this repository forbids, and a session without
+the skill was seen to decide worse. A twin case shows where the skill should
+hold back. The whole test has one home, and a suite meets all of it before its
+`standing` is `real`:
 `.agent/skills/lever-authoring/author-skills/references/how-a-case-is-written.md`.
 How a run is made and read is beside it, in `how-a-skill-is-tested.md`.
 
