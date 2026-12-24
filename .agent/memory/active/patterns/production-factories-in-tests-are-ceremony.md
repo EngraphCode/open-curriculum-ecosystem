@@ -76,10 +76,10 @@ Three moves, in order of preference:
 ## Legitimate Exceptions
 
 The factory IS the subject under test. The tests FOR
-`loadRuntimeConfig` legitimately import and call it (they prove its
-contract). These exceptions are declared as per-file allowlists in
+`createHttpObservability` legitimately import and call it (they prove
+its contract). These exceptions are declared as per-file allowlists in
 the relevant workspace's `eslint.config.ts`, not as repo-wide rule
-relaxations.
+relaxations. A factory that reads `.env` files has no such exception.
 
 ## Enforcement
 

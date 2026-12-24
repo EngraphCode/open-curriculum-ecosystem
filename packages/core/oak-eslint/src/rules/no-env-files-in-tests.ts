@@ -5,7 +5,7 @@ import { isProcessIdentifier, isPropertyNamed } from './process-global.js';
 import { isFileThatTestsRun } from './test-files.js';
 
 /** `dotenv`, and an application's `runtime-config`: all they offer reads `.env` files. */
-const MODULES_THAT_READ = [/^dotenv(?:\/|$)/u, /(?:^|\/)runtime-config(?:\.js)?$/u];
+const MODULES_THAT_READ = [/^dotenv(?:\/|$)/u, /(?:^|\/)runtime-config(?:\.js|\/.*)?$/u];
 
 const ENV_RESOLUTION = '@oaknational/env-resolution';
 const ENV_RESOLUTION_READER = 'resolveEnv';

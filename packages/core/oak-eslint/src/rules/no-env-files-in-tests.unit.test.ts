@@ -11,6 +11,9 @@ const FILES_THE_RULE_READS = [
   'packages/example/tests/support.ts',
   'packages/example/src/test-helpers/config.ts',
   'packages/example/src/test-helpers.ts',
+  'packages/example/code-generation/test-fakes.ts',
+  'packages/example/src/__tests__/support.ts',
+  'packages/example/operations/audit.test-support.ts',
   'packages/example/smoke-tests/run.ts',
   'packages/example/e2e-tests/helpers/server.ts',
   'packages/example/src/test.setup.ts',
@@ -26,6 +29,7 @@ const FILES_THE_RULE_LEAVES = [
   'packages/example/smoke-test-env.ts',
   'packages/example/evaluation/experiments/current/comparison.experiment.ts',
   'apps/oak-curriculum-mcp-streamable-http/src/app/oauth-and-caching-setup.ts',
+  'apps/oak-curriculum-mcp-streamable-http/src/test-error/test-error-route.ts',
 ];
 
 const REFUSED = [
@@ -63,6 +67,7 @@ const REFUSED = [
   "import { loadRuntimeConfig } from '../../src/runtime-config';",
   "import { type RuntimeConfig, loadRuntimeConfig } from '../runtime-config.js';",
   "import { load } from '@oaknational/x/runtime-config';",
+  "import { load } from '../runtime-config/index.js';",
   "export { loadRuntimeConfig } from '../runtime-config.js';",
   "const { loadRuntimeConfig } = await import('./runtime-config.js');",
 ];
@@ -73,6 +78,7 @@ const LET_THROUGH = [
   "import { type RuntimeConfig } from './runtime-config.js';",
   "export type { RuntimeConfig } from './runtime-config.js';",
   "export { type RuntimeConfig } from './runtime-config.js';",
+  "export type * from './runtime-config.js';",
   "import type { DotenvParseOutput } from 'dotenv';",
   "import type { EnvResolutionError, resolveEnv } from '@oaknational/env-resolution';",
   // Another export of the same package.

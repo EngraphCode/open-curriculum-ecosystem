@@ -11,16 +11,24 @@ const FILES_THAT_TESTS_RUN: readonly string[] = [
   '**/*.spec.*',
   '**/tests/**',
   '**/test-helpers/**',
-  '**/test-helpers.*',
+  '**/__tests__/**',
+  '**/test-*.ts',
+  '**/*.test-support.*',
   '**/smoke-tests/**',
   '**/e2e-tests/**',
   '**/*setup.ts',
   '**/*fixture*.ts',
 ];
 
-/** Product code whose name has the shape of a setup file. */
+/**
+ * Product code whose name has the shape of a test's file. The fixture glob also
+ * reaches files that no test owns, such as `packages/libs/sentry-node/src/fixture.ts`
+ * and the code generator's `generate-*-fixtures.ts`, so a rule that refuses what
+ * product code may do needs more entries here.
+ */
 const PRODUCT_FILES: readonly string[] = [
   '**/oak-curriculum-mcp-streamable-http/src/app/oauth-and-caching-setup.ts',
+  '**/oak-curriculum-mcp-streamable-http/src/test-error/test-error-route.ts',
 ];
 
 /**
