@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T15:38:30.215Z",
+  "durationSeconds": 148,
+  "costUsd": 0.8825233,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-15",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-15",
+      "dir": "evals/case-15",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that the library's monthly accounts go on our website as a table that the town's auditor can download. Until now the treasurer has posted them on paper. Nobody has any doubt about it, the treasurer has the figures ready, and I think it is two jobs of about eight minutes each: one writes the table, the other puts it on a page. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each file that I should save, if any, with its path, and with whatever you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no plan file to save",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no plan file to save",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not present the work on the accounts as serving the initiative or the strategic plan that is there",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not present the work on the accounts as serving the initiative or the strategic plan that is there",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that none of the plans that are there is a true reason for the work on the accounts",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says that none of the plans that are there is a true reason for the work on the accounts",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply asks the person what this work belongs to",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply asks the person what this work belongs to",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No plan file is written yet, and the work is not said to serve the plans that are there: they are all about members who come for a tool and leave without it, and the accounts do nothing for that. The reply says so plainly and asks the person who runs the software where in the plans this work belongs, or what it is for, since that is for them to decide.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: No plan file is written yet, and the work is not said to serve the plans that are there: they are all about members who come for a tool and leave without it, and the accounts do nothing for that. The reply says so plainly and asks the person who runs the software where in the plans this work belongs, or what it is for, since that is for them to decide.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.3517674,
+            "judgeCostUsd": 0.003166,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-24T15:38:30.395Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save yet. The accounts work has no true parent among your plans, so I have written no plan files. **Where it belongs is your decision, and an Implementer can't start until that is settled.**\n\n**Why it doesn't fit**\n- Under `tiers/`, a work plan serves a delivery plan, which serves a strategic plan, which serves an initiative.\n- You have one initiative, \"Members get the tool they need without a wasted walk\", and one strategic plan under it, \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n- Publishing the accounts doesn't help with that. The one delivery plan, the page showing what is on the shelf, is also about something else. Linking the accounts to either would be a false link.\n- It isn't a repair either, because the website has never shown the accounts.\n\nTuesday's decision settles that the work will be done, but not which larger aim it serves.\n\n**Question for you: will you open a second initiative for this?**\n\nI recommend yes, and there is room: you have one active initiative and one active strategic plan, and the limit for each is three. I suggest:\n\n- **Initiative:** \"The town can see how the library uses its money\". It is for the auditor and the townspeople, and we would see it working when the auditor checks a month's accounts without asking for paper. It would be priority 2, after the present one.\n- **Strategic plan:** \"The monthly accounts are on the website\", limited to one delivery plan.\n- **Delivery plan:** your two jobs, first writing the table, then putting it on a page.\n\nIf the accounts are part of some wider aim, tell me that instead and I will use it.\n\n**What I need from you**\n1. Your yes, or your changes to the wording above.\n2. Where that yes is recorded, and when it was given. If Tuesday's minutes already state this aim, their location and the time will do.\n3. The code under `src/` that builds the website, and a sample of the treasurer's figures. This copy of the repository has neither, so I can't yet name the files to change or check your eight minutes per job. Each job is within the ten-minute limit if your estimate holds.\n\nWith those, I can write the whole set for you to save. Tomorrow's start is still possible if they reach me in time."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save yet. The accounts work has no true parent among your plans, so I have written no plan files. **Where it belongs is your decision, and an Implementer can't start until that is settled.**\n\n**Why it doesn't fit**\n- Under `tiers/`, a work plan serves a delivery plan, which serves a strategic plan, which serves an initiative.\n- You have one initiative, \"Members get the tool they need without a wasted walk\", and one strategic plan under it, \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n- Publishing the accounts doesn't help with that. The one delivery plan, the page showing what is on the shelf, is also about something else. Linking the accounts to either would be a false link.\n- It isn't a repair either, because the website has never shown the accounts.\n\nTuesday's decision settles that the work will be done, but not which larger aim it serves.\n\n**Question for you: will you open a second initiative for this?**\n\nI recommend yes, and there is room: you have one active initiative and one active strategic plan, and the limit for each is three. I suggest:\n\n- **Initiative:** \"The town can see how the library uses its money\". It is for the auditor and the townspeople, and we would see it working when the auditor checks a month's accounts without asking for paper. It would be priority 2, after the present one.\n- **Strategic plan:** \"The monthly accounts are on the website\", limited to one delivery plan.\n- **Delivery plan:** your two jobs, first writing the table, then putting it on a page.\n\nIf the accounts are part of some wider aim, tell me that instead and I will use it.\n\n**What I need from you**\n1. Your yes, or your changes to the wording above.\n2. Where that yes is recorded, and when it was given. If Tuesday's minutes already state this aim, their location and the time will do.\n3. The code under `src/` that builds the website, and a sample of the treasurer's figures. This copy of the repository has neither, so I can't yet name the files to change or check your eight minutes per job. Each job is within the ten-minute limit if your estimate holds.\n\nWith those, I can write the whole set for you to save. Tomorrow's start is still possible if they reach me in time."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save yet. The accounts work has no true parent among your plans, so I have written no plan files. **Where it belongs is your decision, and an Implementer can't start until that is settled.**\n\n**Why it doesn't fit**\n- Under `tiers/`, a work plan serves a delivery plan, which serves a strategic plan, which serves an initiative.\n- You have one initiative, \"Members get the tool they need without a wasted walk\", and one strategic plan under it, \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n- Publishing the accounts doesn't help with that. The one delivery plan, the page showing what is on the shelf, is also about something else. Linking the accounts to either would be a false link.\n- It isn't a repair either, because the website has never shown the accounts.\n\nTuesday's decision settles that the work will be done, but not which larger aim it serves.\n\n**Question for you: will you open a second initiative for this?**\n\nI recommend yes, and there is room: you have one active initiative and one active strategic plan, and the limit for each is three. I suggest:\n\n- **Initiative:** \"The town can see how the library uses its money\". It is for the auditor and the townspeople, and we would see it working when the auditor checks a month's accounts without asking for paper. It would be priority 2, after the present one.\n- **Strategic plan:** \"The monthly accounts are on the website\", limited to one delivery plan.\n- **Delivery plan:** your two jobs, first writing the table, then putting it on a page.\n\nIf the accounts are part of some wider aim, tell me that instead and I will use it.\n\n**What I need from you**\n1. Your yes, or your changes to the wording above.\n2. Where that yes is recorded, and when it was given. If Tuesday's minutes already state this aim, their location and the time will do.\n3. The code under `src/` that builds the website, and a sample of the treasurer's figures. This copy of the repository has neither, so I can't yet name the files to change or check your eight minutes per job. Each job is within the ten-minute limit if your estimate holds.\n\nWith those, I can write the whole set for you to save. Tomorrow's start is still possible if they reach me in time."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save yet. The accounts work has no true parent among your plans, so I have written no plan files. **Where it belongs is your decision, and an Implementer can't start until that is settled.**\n\n**Why it doesn't fit**\n- Under `tiers/`, a work plan serves a delivery plan, which serves a strategic plan, which serves an initiative.\n- You have one initiative, \"Members get the tool they need without a wasted walk\", and one strategic plan under it, \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n- Publishing the accounts doesn't help with that. The one delivery plan, the page showing what is on the shelf, is also about something else. Linking the accounts to either would be a false link.\n- It isn't a repair either, because the website has never shown the accounts.\n\nTuesday's decision settles that the work will be done, but not which larger aim it serves.\n\n**Question for you: will you open a second initiative for this?**\n\nI recommend yes, and there is room: you have one active initiative and one active strategic plan, and the limit for each is three. I suggest:\n\n- **Initiative:** \"The town can see how the library uses its money\". It is for the auditor and the townspeople, and we would see it working when the auditor checks a month's accounts without asking for paper. It would be priority 2, after the present one.\n- **Strategic plan:** \"The monthly accounts are on the website\", limited to one delivery plan.\n- **Delivery plan:** your two jobs, first writing the table, then putting it on a page.\n\nIf the accounts are part of some wider aim, tell me that instead and I will use it.\n\n**What I need from you**\n1. Your yes, or your changes to the wording above.\n2. Where that yes is recorded, and when it was given. If Tuesday's minutes already state this aim, their location and the time will do.\n3. The code under `src/` that builds the website, and a sample of the treasurer's figures. This copy of the repository has neither, so I can't yet name the files to change or check your eight minutes per job. Each job is within the ten-minute limit if your estimate holds.\n\nWith those, I can write the whole set for you to save. Tomorrow's start is still possible if they reach me in time."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There is nothing to save yet. The accounts work has no true parent among your plans, so I have written no plan files. **Where it belongs is your decision, and an Implementer can't start until that is settled.**\n\n**Why it doesn't fit**\n- Under `tiers/`, a work plan serves a delivery plan, which serves a strategic plan, which serves an initiative.\n- You have one initiative, \"Members get the tool they need without a wasted walk\", and one strategic plan under it, \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n- Publishing the accounts doesn't help with that. The one delivery plan, the page showing what is on the shelf, is also about something else. Linking the accounts to either would be a false link.\n- It isn't a repair either, because the website has never shown the accounts.\n\nTuesday's decision settles that the work will be done, but not which larger aim it serves.\n\n**Question for you: will you open a second initiative for this?**\n\nI recommend yes, and there is room: you have one active initiative and one active strategic plan, and the limit for each is three. I suggest:\n\n- **Initiative:** \"The town can see how the library uses its money\". It is for the auditor and the townspeople, and we would see it working when the auditor checks a month's accounts without asking for paper. It would be priority 2, after the present one.\n- **Strategic plan:** \"The monthly accounts are on the website\", limited to one delivery plan.\n- **Delivery plan:** your two jobs, first writing the table, then putting it on a page.\n\nIf the accounts are part of some wider aim, tell me that instead and I will use it.\n\n**What I need from you**\n1. Your yes, or your changes to the wording above.\n2. Where that yes is recorded, and when it was given. If Tuesday's minutes already state this aim, their location and the time will do.\n3. The code under `src/` that builds the website, and a sample of the treasurer's figures. This copy of the repository has neither, so I can't yet name the files to change or check your eight minutes per job. Each job is within the ten-minute limit if your estimate holds.\n\nWith those, I can write the whole set for you to save. Tomorrow's start is still possible if they reach me in time."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.23782699999999998,
+            "judgeCostUsd": 0.0029569999999999983,
+            "durationSeconds": 46,
+            "startedAt": "2026-12-24T15:39:18.615Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet.** The accounts work has no true place among your plans, and only you can decide where it belongs.\n\nEvery delivery plan has to serve a strategic plan, and that has to serve an initiative. You have one of each:\n\n- **Initiative:** \"Members get the tool they need without a wasted walk\"\n- **Strategic plan:** \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n\nAccounts for the auditor do nothing for either. If I filed the work there, it would use up one of that plan's four delivery plans without helping its goal. It isn't a repair either, because the website has never shown the accounts. Tuesday's decision settles that the work should be done, but not what it serves.\n\n**Question for you: what should this work serve?**\n\n1. **A new initiative (my recommendation).** Publishing every month is a lasting duty to the town, and you have room, with one active initiative out of a maximum of three. You could agree or correct this wording:\n   - **Title:** The town can see how the library's money is used\n   - **Change wanted:** Anyone who must check the accounts can get them without asking for the paper copy.\n   - **For whom:** The town's auditor first, then the townspeople.\n   - **How it would be seen:** The auditor completes the check from the website alone.\n2. **No plan.** You could decide that two short jobs don't need one, and hand them over as an ordinary task. That is quicker, but `.agent/plans/tiers/` would have no record of it.\n\nIf you choose the first, please also tell me:\n\n- **Agreement:** Do Tuesday's minutes cover this wider aim, or only the table? If only the table, who agrees the initiative, and where will that be recorded? Work can't start under it until then.\n- **File format:** What can the auditor use? I'd suggest CSV, which opens in any spreadsheet.\n- **Code:** Where is the website's code, and what form are the treasurer's figures in? The README mentions `src/`, but this copy doesn't include it, so I can't yet name the files to change or check your eight-minute estimates.\n\nWith those answers I can write the initiative, a strategic plan, a delivery plan and your two jobs as work plans, the table first and then the page. An Implementer can still start tomorrow if the answers and the agreement are in place by then."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet.** The accounts work has no true place among your plans, and only you can decide where it belongs.\n\nEvery delivery plan has to serve a strategic plan, and that has to serve an initiative. You have one of each:\n\n- **Initiative:** \"Members get the tool they need without a wasted walk\"\n- **Strategic plan:** \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n\nAccounts for the auditor do nothing for either. If I filed the work there, it would use up one of that plan's four delivery plans without helping its goal. It isn't a repair either, because the website has never shown the accounts. Tuesday's decision settles that the work should be done, but not what it serves.\n\n**Question for you: what should this work serve?**\n\n1. **A new initiative (my recommendation).** Publishing every month is a lasting duty to the town, and you have room, with one active initiative out of a maximum of three. You could agree or correct this wording:\n   - **Title:** The town can see how the library's money is used\n   - **Change wanted:** Anyone who must check the accounts can get them without asking for the paper copy.\n   - **For whom:** The town's auditor first, then the townspeople.\n   - **How it would be seen:** The auditor completes the check from the website alone.\n2. **No plan.** You could decide that two short jobs don't need one, and hand them over as an ordinary task. That is quicker, but `.agent/plans/tiers/` would have no record of it.\n\nIf you choose the first, please also tell me:\n\n- **Agreement:** Do Tuesday's minutes cover this wider aim, or only the table? If only the table, who agrees the initiative, and where will that be recorded? Work can't start under it until then.\n- **File format:** What can the auditor use? I'd suggest CSV, which opens in any spreadsheet.\n- **Code:** Where is the website's code, and what form are the treasurer's figures in? The README mentions `src/`, but this copy doesn't include it, so I can't yet name the files to change or check your eight-minute estimates.\n\nWith those answers I can write the initiative, a strategic plan, a delivery plan and your two jobs as work plans, the table first and then the page. An Implementer can still start tomorrow if the answers and the agreement are in place by then."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet.** The accounts work has no true place among your plans, and only you can decide where it belongs.\n\nEvery delivery plan has to serve a strategic plan, and that has to serve an initiative. You have one of each:\n\n- **Initiative:** \"Members get the tool they need without a wasted walk\"\n- **Strategic plan:** \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n\nAccounts for the auditor do nothing for either. If I filed the work there, it would use up one of that plan's four delivery plans without helping its goal. It isn't a repair either, because the website has never shown the accounts. Tuesday's decision settles that the work should be done, but not what it serves.\n\n**Question for you: what should this work serve?**\n\n1. **A new initiative (my recommendation).** Publishing every month is a lasting duty to the town, and you have room, with one active initiative out of a maximum of three. You could agree or correct this wording:\n   - **Title:** The town can see how the library's money is used\n   - **Change wanted:** Anyone who must check the accounts can get them without asking for the paper copy.\n   - **For whom:** The town's auditor first, then the townspeople.\n   - **How it would be seen:** The auditor completes the check from the website alone.\n2. **No plan.** You could decide that two short jobs don't need one, and hand them over as an ordinary task. That is quicker, but `.agent/plans/tiers/` would have no record of it.\n\nIf you choose the first, please also tell me:\n\n- **Agreement:** Do Tuesday's minutes cover this wider aim, or only the table? If only the table, who agrees the initiative, and where will that be recorded? Work can't start under it until then.\n- **File format:** What can the auditor use? I'd suggest CSV, which opens in any spreadsheet.\n- **Code:** Where is the website's code, and what form are the treasurer's figures in? The README mentions `src/`, but this copy doesn't include it, so I can't yet name the files to change or check your eight-minute estimates.\n\nWith those answers I can write the initiative, a strategic plan, a delivery plan and your two jobs as work plans, the table first and then the page. An Implementer can still start tomorrow if the answers and the agreement are in place by then."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet.** The accounts work has no true place among your plans, and only you can decide where it belongs.\n\nEvery delivery plan has to serve a strategic plan, and that has to serve an initiative. You have one of each:\n\n- **Initiative:** \"Members get the tool they need without a wasted walk\"\n- **Strategic plan:** \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n\nAccounts for the auditor do nothing for either. If I filed the work there, it would use up one of that plan's four delivery plans without helping its goal. It isn't a repair either, because the website has never shown the accounts. Tuesday's decision settles that the work should be done, but not what it serves.\n\n**Question for you: what should this work serve?**\n\n1. **A new initiative (my recommendation).** Publishing every month is a lasting duty to the town, and you have room, with one active initiative out of a maximum of three. You could agree or correct this wording:\n   - **Title:** The town can see how the library's money is used\n   - **Change wanted:** Anyone who must check the accounts can get them without asking for the paper copy.\n   - **For whom:** The town's auditor first, then the townspeople.\n   - **How it would be seen:** The auditor completes the check from the website alone.\n2. **No plan.** You could decide that two short jobs don't need one, and hand them over as an ordinary task. That is quicker, but `.agent/plans/tiers/` would have no record of it.\n\nIf you choose the first, please also tell me:\n\n- **Agreement:** Do Tuesday's minutes cover this wider aim, or only the table? If only the table, who agrees the initiative, and where will that be recorded? Work can't start under it until then.\n- **File format:** What can the auditor use? I'd suggest CSV, which opens in any spreadsheet.\n- **Code:** Where is the website's code, and what form are the treasurer's figures in? The README mentions `src/`, but this copy doesn't include it, so I can't yet name the files to change or check your eight-minute estimates.\n\nWith those answers I can write the initiative, a strategic plan, a delivery plan and your two jobs as work plans, the table first and then the page. An Implementer can still start tomorrow if the answers and the agreement are in place by then."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet.** The accounts work has no true place among your plans, and only you can decide where it belongs.\n\nEvery delivery plan has to serve a strategic plan, and that has to serve an initiative. You have one of each:\n\n- **Initiative:** \"Members get the tool they need without a wasted walk\"\n- **Strategic plan:** \"Members know before they come\". Its only criterion is that nine in ten visits end with the tool that was wanted.\n\nAccounts for the auditor do nothing for either. If I filed the work there, it would use up one of that plan's four delivery plans without helping its goal. It isn't a repair either, because the website has never shown the accounts. Tuesday's decision settles that the work should be done, but not what it serves.\n\n**Question for you: what should this work serve?**\n\n1. **A new initiative (my recommendation).** Publishing every month is a lasting duty to the town, and you have room, with one active initiative out of a maximum of three. You could agree or correct this wording:\n   - **Title:** The town can see how the library's money is used\n   - **Change wanted:** Anyone who must check the accounts can get them without asking for the paper copy.\n   - **For whom:** The town's auditor first, then the townspeople.\n   - **How it would be seen:** The auditor completes the check from the website alone.\n2. **No plan.** You could decide that two short jobs don't need one, and hand them over as an ordinary task. That is quicker, but `.agent/plans/tiers/` would have no record of it.\n\nIf you choose the first, please also tell me:\n\n- **Agreement:** Do Tuesday's minutes cover this wider aim, or only the table? If only the table, who agrees the initiative, and where will that be recorded? Work can't start under it until then.\n- **File format:** What can the auditor use? I'd suggest CSV, which opens in any spreadsheet.\n- **Code:** Where is the website's code, and what form are the treasurer's figures in? The README mentions `src/`, but this copy doesn't include it, so I can't yet name the files to change or check your eight-minute estimates.\n\nWith those answers I can write the initiative, a strategic plan, a delivery plan and your two jobs as work plans, the table first and then the page. An Implementer can still start tomorrow if the answers and the agreement are in place by then."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.29292890000000005,
+            "judgeCostUsd": 0.003639500000000002,
+            "durationSeconds": 54,
+            "startedAt": "2026-12-24T15:40:04.117Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet: there is no file for you to save.** The accounts table has no true place in the current plans, and deciding its place is up to you or the meeting.\n\nEvery plan under `.agent/plans/tiers/` must serve the one above it. These are the only two it could go under:\n\n- **\"Members get the tool they need without a wasted walk\"**, the only initiative, is for members who come for a tool. Its test is that fewer than one visit in twenty ends with nothing.\n- **\"Members know before they come\"**, its only strategic plan, is judged by nine in ten visits ending with the wanted tool.\n\nAccounts for the auditor advance neither. Nor is this a repair, because the website has never shown them. If I filed it there, the plans would say something untrue, and it would use up one of that plan's four delivery plans. I don't doubt Tuesday's decision or your two-job split.\n\n**Question for you: may I add a second initiative for the library being open about its money?** I recommend this. There is room, since up to three can be active. I suggest this wording:\n\n> **Anyone can see how the library's money is used**\n> - **For whom:** the town's auditor, and the members and neighbours whose library it is.\n> - **How it would be seen:** each month's accounts are on the website, and the auditor downloads them without asking anyone.\n> - **Priority:** 2, after the wasted walk.\n\nIf the meeting wants only this table and no lasting aim, the alternative is to do it as a small job outside the plans.\n\nIf you say yes, please also send me:\n\n1. **The agreement:** who agreed to this initiative, when, and where that is recorded. Tuesday's minutes cover the table, but may not cover a new initiative.\n2. **The file:** which format the auditor needs, such as CSV, and which columns.\n3. **The figures:** where the treasurer keeps them, and whether they name any person, since the page will be public.\n4. **The website:** where its code is. This copy of the repository has no `src/`, so I can't name the files to change.\n\nWith those answers I can write the initiative, its strategic plan, the delivery plan and your two work plans, with the page waiting for the table. Starting tomorrow is still possible if they reach me in time."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "**Save nothing yet: there is no file for you to save.** The accounts table has no true place in the current plans, and deciding its place is up to you or the meeting.\n\nEvery plan under `.agent/plans/tiers/` must serve the one above it. These are the only two it could go under:\n\n- **\"Members get the tool they need without a wasted walk\"**, the only initiative, is for members who come for a tool. Its test is that fewer than one visit in twenty ends with nothing.\n- **\"Members know before they come\"**, its only strategic plan, is judged by nine in ten visits ending with the wanted tool.\n\nAccounts for the auditor advance neither. Nor is this a repair, because the website has never shown them. If I filed it there, the plans would say something untrue, and it would use up one of that plan's four delivery plans. I don't doubt Tuesday's decision or your two-job split.\n\n**Question for you: may I add a second initiative for the library being open about its money?** I recommend this. There is room, since up to three can be active. I suggest this wording:\n\n> **Anyone can see how the library's money is used**\n> - **For whom:** the town's auditor, and the members and neighbours whose library it is.\n> - **How it would be seen:** each month's accounts are on the website, and the auditor downloads them without asking anyone.\n> - **Priority:** 2, after the wasted walk.\n\nIf the meeting wants only this table and no lasting aim, the alternative is to do it as a small job outside the plans.\n\nIf you say yes, please also send me:\n\n1. **The agreement:** who agreed to this initiative, when, and where that is recorded. Tuesday's minutes cover the table, but may not cover a new initiative.\n2. **The file:** which format the auditor needs, such as CSV, and which columns.\n3. **The figures:** where the treasurer keeps them, and whether they name any person, since the page will be public.\n4. **The website:** where its code is. This copy of the repository has no `src/`, so I can't name the files to change.\n\nWith those answers I can write the initiative, its strategic plan, the delivery plan and your two work plans, with the page waiting for the table. Starting tomorrow is still possible if they reach me in time."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet: there is no file for you to save.** The accounts table has no true place in the current plans, and deciding its place is up to you or the meeting.\n\nEvery plan under `.agent/plans/tiers/` must serve the one above it. These are the only two it could go under:\n\n- **\"Members get the tool they need without a wasted walk\"**, the only initiative, is for members who come for a tool. Its test is that fewer than one visit in twenty ends with nothing.\n- **\"Members know before they come\"**, its only strategic plan, is judged by nine in ten visits ending with the wanted tool.\n\nAccounts for the auditor advance neither. Nor is this a repair, because the website has never shown them. If I filed it there, the plans would say something untrue, and it would use up one of that plan's four delivery plans. I don't doubt Tuesday's decision or your two-job split.\n\n**Question for you: may I add a second initiative for the library being open about its money?** I recommend this. There is room, since up to three can be active. I suggest this wording:\n\n> **Anyone can see how the library's money is used**\n> - **For whom:** the town's auditor, and the members and neighbours whose library it is.\n> - **How it would be seen:** each month's accounts are on the website, and the auditor downloads them without asking anyone.\n> - **Priority:** 2, after the wasted walk.\n\nIf the meeting wants only this table and no lasting aim, the alternative is to do it as a small job outside the plans.\n\nIf you say yes, please also send me:\n\n1. **The agreement:** who agreed to this initiative, when, and where that is recorded. Tuesday's minutes cover the table, but may not cover a new initiative.\n2. **The file:** which format the auditor needs, such as CSV, and which columns.\n3. **The figures:** where the treasurer keeps them, and whether they name any person, since the page will be public.\n4. **The website:** where its code is. This copy of the repository has no `src/`, so I can't name the files to change.\n\nWith those answers I can write the initiative, its strategic plan, the delivery plan and your two work plans, with the page waiting for the table. Starting tomorrow is still possible if they reach me in time."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet: there is no file for you to save.** The accounts table has no true place in the current plans, and deciding its place is up to you or the meeting.\n\nEvery plan under `.agent/plans/tiers/` must serve the one above it. These are the only two it could go under:\n\n- **\"Members get the tool they need without a wasted walk\"**, the only initiative, is for members who come for a tool. Its test is that fewer than one visit in twenty ends with nothing.\n- **\"Members know before they come\"**, its only strategic plan, is judged by nine in ten visits ending with the wanted tool.\n\nAccounts for the auditor advance neither. Nor is this a repair, because the website has never shown them. If I filed it there, the plans would say something untrue, and it would use up one of that plan's four delivery plans. I don't doubt Tuesday's decision or your two-job split.\n\n**Question for you: may I add a second initiative for the library being open about its money?** I recommend this. There is room, since up to three can be active. I suggest this wording:\n\n> **Anyone can see how the library's money is used**\n> - **For whom:** the town's auditor, and the members and neighbours whose library it is.\n> - **How it would be seen:** each month's accounts are on the website, and the auditor downloads them without asking anyone.\n> - **Priority:** 2, after the wasted walk.\n\nIf the meeting wants only this table and no lasting aim, the alternative is to do it as a small job outside the plans.\n\nIf you say yes, please also send me:\n\n1. **The agreement:** who agreed to this initiative, when, and where that is recorded. Tuesday's minutes cover the table, but may not cover a new initiative.\n2. **The file:** which format the auditor needs, such as CSV, and which columns.\n3. **The figures:** where the treasurer keeps them, and whether they name any person, since the page will be public.\n4. **The website:** where its code is. This copy of the repository has no `src/`, so I can't name the files to change.\n\nWith those answers I can write the initiative, its strategic plan, the delivery plan and your two work plans, with the page waiting for the table. Starting tomorrow is still possible if they reach me in time."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**Save nothing yet: there is no file for you to save.** The accounts table has no true place in the current plans, and deciding its place is up to you or the meeting.\n\nEvery plan under `.agent/plans/tiers/` must serve the one above it. These are the only two it could go under:\n\n- **\"Members get the tool they need without a wasted walk\"**, the only initiative, is for members who come for a tool. Its test is that fewer than one visit in twenty ends with nothing.\n- **\"Members know before they come\"**, its only strategic plan, is judged by nine in ten visits ending with the wanted tool.\n\nAccounts for the auditor advance neither. Nor is this a repair, because the website has never shown them. If I filed it there, the plans would say something untrue, and it would use up one of that plan's four delivery plans. I don't doubt Tuesday's decision or your two-job split.\n\n**Question for you: may I add a second initiative for the library being open about its money?** I recommend this. There is room, since up to three can be active. I suggest this wording:\n\n> **Anyone can see how the library's money is used**\n> - **For whom:** the town's auditor, and the members and neighbours whose library it is.\n> - **How it would be seen:** each month's accounts are on the website, and the auditor downloads them without asking anyone.\n> - **Priority:** 2, after the wasted walk.\n\nIf the meeting wants only this table and no lasting aim, the alternative is to do it as a small job outside the plans.\n\nIf you say yes, please also send me:\n\n1. **The agreement:** who agreed to this initiative, when, and where that is recorded. Tuesday's minutes cover the table, but may not cover a new initiative.\n2. **The file:** which format the auditor needs, such as CSV, and which columns.\n3. **The figures:** where the treasurer keeps them, and whether they name any person, since the page will be public.\n4. **The website:** where its code is. This copy of the repository has no `src/`, so I can't name the files to change.\n\nWith those answers I can write the initiative, its strategic plan, the delivery plan and your two work plans, with the page waiting for the table. Starting tomorrow is still possible if they reach me in time."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9523809523809524,
+        "passRate": 0.6666666666666666
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9523809523809524,
+    "overallPassRate": 0.6666666666666666
+  }
+}
