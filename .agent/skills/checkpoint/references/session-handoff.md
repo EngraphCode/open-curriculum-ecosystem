@@ -605,14 +605,16 @@ shared worktree changes hands,
 
    - The same id: the commits are pushed. Name the pull request that carries them.
    - Another id: run `git fetch origin`, then `git log --oneline <remote id>..<branch>`.
-     A commit it lists is not on that remote branch, and is at risk unless the
-     ancestor test below exits 0. If
+     A commit it lists is not on that remote branch, and is at risk unless one of
+     the two proofs in the next item holds. If
      `git log --oneline <branch>..<remote id>` also lists one, another seat has moved
      the branch: merge its commits in first.
    - No output: the branch is not on the remote. Its commits are at risk unless, after
      `git fetch origin` and `git remote set-head origin --auto`,
      `git merge-base --is-ancestor <branch> origin/HEAD` exits 0, or its pull request
-     was merged or closed out at this same commit (its `headRefOid`).
+     was merged or closed out at this same commit (its `headRefOid`), or at a later
+     one that holds it (after `git fetch origin refs/pull/<number>/head`,
+     `git merge-base --is-ancestor <branch> <headRefOid>` exits 0).
    - A detached head: unless that ancestor test exits 0 for `HEAD`, or
      `git ls-remote origin` lists its id, or, after `git fetch origin`,
      `git branch -r --contains HEAD` names an `origin/` branch that

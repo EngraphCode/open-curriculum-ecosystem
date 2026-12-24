@@ -106,7 +106,7 @@ not full of substance to remove, it is full of substance to graduate.
     - **Host-local reference material** (platform-specific notes, ecosystem-specific examples, scripts) → `.agent/reference/` (host-local; does not travel).
     - **Exploratory material** → `.agent/research/`.
 
-    At consolidation, any file but the README in `.agent/practice-context/outgoing/` is homed by this list, or removed when it holds nothing useful. New insights from completed work route to the appropriate home by substance shape, not by legacy "put it in outgoing" habit.
+    At consolidation, any file but the README in `.agent/practice-context/outgoing/` is homed by this list, or by step 7's for an engineering lesson, or removed when it holds nothing useful. New insights from completed work route to the appropriate home by substance shape, not by legacy "put it in outgoing" habit.
 
     Practice Core structural changes (new Core directories, changes to the contract) are proposed as PDRs against the Core contract, with user approval.
 
