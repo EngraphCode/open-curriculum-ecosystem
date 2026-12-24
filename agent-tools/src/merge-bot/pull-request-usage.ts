@@ -74,8 +74,9 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     to the head, it settles a pull request no reviewer on GitHub is asked
     for or reviewing (merge-bot merge), once no review run is live and the
     runs were read in full. A reviewer
-    whose latest bound review is CHANGES REQUESTED blocks the merge; a push
-    unbinds it. The report ENDS with its one verdict line, from column
+    whose latest bound review is CHANGES REQUESTED blocks the merge, and a
+    push does not end the block: a later review of the head by the same
+    reviewer does. The report ENDS with its one verdict line, from column
     zero: "**Verdict**: APPROVED", "**Verdict**: APPROVED WITH SUGGESTIONS"
     or "**Verdict**: CHANGES REQUESTED"; a reviewer whose template ends
     with a Status line is briefed to end with this line instead.
