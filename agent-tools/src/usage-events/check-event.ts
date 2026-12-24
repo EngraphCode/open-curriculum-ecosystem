@@ -114,7 +114,7 @@ export async function checkEvent(
     return ok(read.error);
   }
   const { id } = read.value;
-  return id === posix.basename(path, '.json') && isPlain(id)
+  return posix.basename(path) === `${String(id)}.json` && isPlain(id)
     ? checkValues(read.value, path, ontology)
     : ok({ rule: 'event-id', field: 'id' });
 }

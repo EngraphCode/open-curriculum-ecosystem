@@ -75,8 +75,20 @@ describe('a value of which JSON-LD makes no statement, or no graph at all', () =
   });
 });
 
+describe('a number that is not whole, or is below 0', () => {
+  // JSON-LD would write each as the whole number 0.
+  it.each([
+    ['a very small one', { turns: 1e-7 }, 'turns'],
+    ['a very small one below 0', { turns: -1e-7 }, 'turns'],
+    ['one in an entry of tokens', { tokens: [{ ...tokens[0], input: 1e-7 }] }, 'input'],
+  ])('is refused, though written with no point: %s', async (_, change, field) => {
+    expect(await checkChanged(change)).toStrictEqual(refused('field-value', field));
+  });
+});
+
 describe('event-id', () => {
   it.each([
+    ['the name of the file has no ending', {}, `2027-01-04/${id}`],
     ['the file has another name', {}, '2027-01-04/another.json'],
     ['the name could be no address', { id: 'a"b' }, '2027-01-04/a"b.json'],
     ['it is a number', { id: 41 }, '2027-01-04/41.json'],
@@ -132,7 +144,7 @@ describe('of several broken rules', () => {
     [
       'a time that is none, and not what follows from it',
       { started_at: 41, ended_at: 'x' },
-      ['field-value', 'ended_at'],
+      ['field-value', 'started_at'],
     ],
   ])('reports %s', async (_, change, [rule = '', field = '']) => {
     expect(await checkChanged(change)).toStrictEqual(refused(rule, field));

@@ -60,7 +60,10 @@ function readTurtle(files: readonly TextFile[]): Result<readonly Quad[], CouldNo
     const parsed = parseTurtle(text);
     if (!parsed.ok) {
       const { error } = parsed;
-      const why = error.kind === 'turtle-syntax' ? error.message : error.kind;
+      const why =
+        error.kind === 'turtle-syntax'
+          ? error.message
+          : `a ${error.termType} cannot be the ${error.position} of a statement`;
       return err({ name: 'bad-turtle', message: `${file}: ${why}` });
     }
     quads.push(...parsed.value.dataset);

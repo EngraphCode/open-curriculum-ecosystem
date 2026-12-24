@@ -11,6 +11,7 @@ import { parseJsonLdCompatible } from '@oaknational/graph-ingest/jsonld-compatib
 import { ok, type Result } from '@oaknational/result';
 import { typeSafeEntries } from '@oaknational/type-helpers';
 
+import { getJsonValue, isJsonObject } from '../core/json.js';
 import type { CouldNotRunError } from '../plans/command-result.js';
 import { couldNotCheck } from './could-not-check.js';
 import type { EventFields } from './read-event.js';
@@ -19,20 +20,20 @@ import { EVENT_BASE, HELD_IN } from './vocabulary.js';
 /** How an identifier and a word are written: letters and digits, with single spaces or hyphens between. */
 const PLAIN = /^[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$/;
 
-/** The fields whose value becomes an address: identifiers and words. */
-const ADDRESSES: ReadonlySet<string> = new Set([
-  'type',
-  'serves',
-  'run',
-  'role',
-  'started_by',
-  'continues',
-  'effort',
-  'host',
-  'harness',
-  'ended',
-  'counts',
-] satisfies readonly (keyof EventFields | keyof EventFields['tokens'][number])[]);
+/**
+ * The fields whose value becomes an address, identifiers and words, as the
+ * context itself has them.
+ */
+function addressesIn(context: JsonLdContext): ReadonlySet<string> {
+  return new Set(
+    typeSafeEntries(context)
+      .filter(
+        ([, term]) =>
+          term === '@type' || (isJsonObject(term) && getJsonValue(term, '@type') === '@vocab'),
+      )
+      .map(([field]) => String(field)),
+  );
+}
 
 /** Whether a value is written as an identifier or a word is, though it may be neither. */
 export function isPlain(value: unknown): boolean {
@@ -40,15 +41,23 @@ export function isPlain(value: unknown): boolean {
 }
 
 /**
- * The fields, without an identifier or a word that is not written as one.
+ * The fields, so that JSON-LD makes no wrong value into a right one.
  *
- * JSON-LD makes several spellings into one address: a whole address, or `./`
- * before an identifier, would pass as the identifier itself. A value left out
- * leaves no statement, and the rules refuse a field that has none.
+ * - It makes several spellings into one address: a whole address, or `./` before
+ *   an identifier, would pass as the identifier itself. Such a value is left out,
+ *   and the rules refuse a field that has no statement. A list is no address:
+ *   what `not_known` may name was settled before.
+ * - It writes a number such as `1e-7` as the whole number 0. One that is not
+ *   whole is given as text, and the rules refuse a text where a number belongs.
  */
-function withoutOddAddresses<T>(fields: T) {
+function withNoneMended<T>(fields: T, addresses: ReadonlySet<string>) {
   return Object.fromEntries(
-    typeSafeEntries(fields).filter(([key, value]) => !ADDRESSES.has(key) || isPlain(value)),
+    typeSafeEntries(fields)
+      .filter(([key, value]) => !addresses.has(key) || Array.isArray(value) || isPlain(value))
+      .map(([key, value]) => [
+        key,
+        typeof value === 'number' && !Number.isInteger(value) ? String(value) : value,
+      ]),
   );
 }
 
@@ -63,9 +72,10 @@ export async function toGraph(
   path: string,
   context: JsonLdContext,
 ): Promise<Result<readonly Quad[], CouldNotRunError>> {
+  const addresses = addressesIn(context);
   const parsed = await parseJsonLdCompatible({
-    ...withoutOddAddresses(event),
-    tokens: event.tokens.map(withoutOddAddresses),
+    ...withNoneMended(event, addresses),
+    tokens: event.tokens.map((entry) => withNoneMended(entry, addresses)),
     '@context': context,
   });
   if (!parsed.ok) {

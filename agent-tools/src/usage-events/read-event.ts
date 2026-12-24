@@ -25,7 +25,10 @@ import {
   type UsageEvent,
 } from './types.js';
 
-/** One value, right or wrong. */
+/**
+ * One value, right or wrong. No `z.number()`, since that refuses `1e999`, which
+ * JSON reads as an infinite number: a wrong value, and no field that is missing.
+ */
 const ONE = z.custom<string | number | boolean>(
   (value) => typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean',
 );
@@ -152,6 +155,10 @@ export function readEvent(text: string): Result<EventFields, EventRefusal> {
   if (unknown !== undefined) {
     return err({ rule: 'unknown-key', field: unknown });
   }
+  // The first value of a key that stands twice is lost before it is looked through. An unknown key in
+  // it is refused all the same, by the key that stands twice.
   const twice = keyHeldTwice(text);
-  return twice === undefined ? readFields(json.value) : err({ rule: 'field-there', field: twice });
+  return twice === undefined
+    ? readFields(json.value)
+    : err({ rule: KEYS_IN_ORDER.includes(twice) ? 'field-there' : 'unknown-key', field: twice });
 }

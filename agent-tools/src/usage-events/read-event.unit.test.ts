@@ -47,6 +47,15 @@ describe('unknown-key', () => {
       error: { rule: 'unknown-key', field },
     });
   });
+
+  it('is refused by its name where it stands twice in a value that is itself overwritten', () => {
+    const lost = changed({}).replace('"serves":', '"serves":{"cost":1,"cost":2},"serves":');
+
+    expect(readEvent(lost)).toStrictEqual({
+      ok: false,
+      error: { rule: 'unknown-key', field: 'cost' },
+    });
+  });
 });
 
 describe('field-there', () => {
