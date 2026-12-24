@@ -117,7 +117,7 @@ Failure semantics:
   invocation must carry (`git add .`); one that ends in `*` is a prefix, so
   `git push :*` is a push with a refspec that deletes a remote branch. A
   subcommand whose option table is empty is matched whole, by its name alone
-  (`git restore`). One `argv` entry therefore names a destructive MODE rather
+  (`git restore`, `git send-pack`). One `argv` entry therefore names a destructive MODE rather
   than one spelling of it; the option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
   the canonical-policy test at the push gate.

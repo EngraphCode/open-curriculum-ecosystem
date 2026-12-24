@@ -54,6 +54,20 @@
           "reappraisal": "A refspec that begins with a colon deletes that remote branch. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it."
         },
         {
+          "pattern": "git push --prune",
+          "match": "invocation",
+          "concept": "remote-branch-deletion",
+          "citation": ".agent/rules/deletions-never-ride-a-push.md",
+          "reappraisal": "This deletes every remote branch that has no local branch of the same name. Push the one branch you mean, by name. An agent deletes nothing by push. Retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`, which proves it landed first; an explicitly abandoned branch follows worktree-hygiene §6; leave any other branch in place and report it. To drop stale remote-tracking refs from this clone, use `git fetch --prune`."
+        },
+        {
+          "pattern": "git send-pack",
+          "match": "invocation",
+          "concept": "gate-bypass",
+          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
+          "reappraisal": "This pushes and runs no hook, so nothing checks what it sends. Push with `pnpm agent-tools merge-bot push --branch <name>`. An agent deletes nothing by push: retire a merged branch with `pnpm agent-tools merge-bot retire --branch <name>`; an explicitly abandoned branch follows worktree-hygiene §6."
+        },
+        {
           "pattern": "git rebase -i",
           "match": "invocation",
           "concept": "history-destruction",
