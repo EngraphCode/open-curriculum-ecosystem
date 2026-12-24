@@ -21,7 +21,7 @@ state:
 # The plan's position in the order in which its parent's plans are taken up, counted from 1.
 # A strategic plan has exactly one `place`, a whole number from 1 up: its place among the strategic plans of its initiative.
 place:
-# How much the bet is worth, as the number of delivery plans that may be started for it, those later abandoned included.
+# How much the bet is worth, as the number of delivery plans that may be started for it, those later stopped included.
 # A strategic plan has one `appetite`, a whole number from 1 to 4: how many delivery plans it may have. Only a plan with `state: sketch` may leave it out.
 appetite:
 # The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request.
@@ -47,7 +47,7 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins.
+        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.

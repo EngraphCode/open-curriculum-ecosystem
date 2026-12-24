@@ -1,7 +1,7 @@
 # What a work plan waits for: each ordering edge to a plan that is not met. One row for each.
 #
 # An edge is met when the work plan that it points to is closed as `done`, or the delivery plan has
-# `state: done`. One that was abandoned never meets it, and ?reason is then `abandoned` in place of
+# `state: done`. One that was stopped never meets it, and ?reason is then `stopped` in place of
 # `ordering`. Neither does an address that is no plan here, which has no ?otherTitle.
 #
 # An edge of a delivery plan holds for each work plan that serves it, but for the one that the edge itself
@@ -24,9 +24,9 @@ WHERE {
   OPTIONAL { ?other plan:title ?otherTitle }
   OPTIONAL { ?edge plan:edgeResult ?result }
   BIND(IF(
-    EXISTS { ?other plan:closing/plan:closedAs plan:abandoned } ||
-      EXISTS { ?other a plan:DeliveryPlan ; plan:state plan:abandoned },
-    "abandoned", "ordering"
+    EXISTS { ?other plan:closing/plan:closedAs plan:stopped } ||
+      EXISTS { ?other a plan:DeliveryPlan ; plan:state plan:stopped },
+    "stopped", "ordering"
   ) AS ?reason)
 }
 ORDER BY ?plan ?other ?result

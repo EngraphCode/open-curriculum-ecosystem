@@ -52,7 +52,9 @@ added section and, in a strategic node, no list of work items. A plan under
    estate carries that gate (OCE's `agent-tools review-cost`, 2026-09-12).
    The plan's estimate is coarse by
    design — a slice that would need more than the declared default is a slice
-   to split, not a larger number. Slicing at pickup CONSUMES the plan's disposition
+   to split, not a larger number. A delivery node is one step of a lane, never
+   the lane: a node reframed as "the lane's design step" authors the per-step
+   nodes rather than absorbing them. Slicing at pickup CONSUMES the plan's disposition
    ledger
    ([PDR-140](../../../../practice-core/decision-records/PDR-140-review-response-pricing.md)):
    the canonical ledger surface is a `## Review dispositions` section

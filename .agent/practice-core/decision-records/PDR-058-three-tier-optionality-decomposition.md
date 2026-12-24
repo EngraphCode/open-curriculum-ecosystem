@@ -27,6 +27,13 @@ owner-named reformulation.
 
 ## Amendment Log
 
+- **2026-12-24** (the owner approved the principle that a second consumer makes a
+  refactor due, and that this record be brought into line with it): **wording only.**
+  Surface 2 governs how open a shape is, and `consolidate-at-second-consumer` governs
+  when a refactor is due. The earlier words said that a second instance forces the
+  decomposition, and that the rule governs when to extract, which read as if code
+  could not be factored out before one.
+
 - **2026-06-16** (Accepted; decision-debt drain, Skunk hunts Crescent):
   **Surface 2's diagnostic carries an innovation-context precondition.** The
   Surface 2 (Design Optionality) diagnostic fires only when the author/reviewer
@@ -195,7 +202,7 @@ optional surface).
 
 **Cure**: the closed-shape rule. Author the closed shape that the
 known instances need. The configurable / extensible surface is
-deferred until a real second instance forces the decomposition
+deferred until a real second instance needs it
 (see also the `consolidate-at-second-consumer` discipline;
 two is not three; speculative configurability is not consolidation).
 
@@ -351,8 +358,8 @@ authored at host-specific shapes only as evidence forces them.
   the host's existing authoring-time check, not a new rule file
   (rule-vs-clause routing; always-loaded directive budget).
 - Replace consolidate-at-second-consumer. The second-consumer rule
-  governs *when to extract*; design-optionality governs *when to
-  shape*. They compose; they do not substitute.
+  governs *when a refactor is due*; design-optionality governs *how
+  open a shape is*. They compose; they do not substitute.
 
 ## Rationale
 
