@@ -111,7 +111,7 @@ use `codex exec` and `codex exec resume` (§6).
   alone passes. It is the instrument by which a Codex seat's landing path is
   judged from the harness's own records rather than the model's text.
 
-The topic lives at `agent-tools/src/codex-exec/` alongside `commit-queue`
+The topic lives at `agent-tools/src/codex-exec/` alongside the other topics
 and follows the same dispatcher/topic pattern established in ADR-178.
 
 A richer surface (`run` subcommand wrapping `codex exec` with a built-in

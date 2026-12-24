@@ -1,6 +1,6 @@
 # ADR-119: Agentic Engineering Practice
 
-**Status**: Accepted
+**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn; no decision changes.
 **Date**: 2026-02-22
 **Related**: [Vision](../../../VISION.md), [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-117 (Plan Templates and Components)](117-plan-templates-and-components.md), [ADR-124 (Practice Propagation Model)](124-practice-propagation-model.md), [How the Agentic Engineering System Works](../../foundation/agentic-engineering-system.md) (human-readable engineering narrative)
 
@@ -86,7 +86,7 @@ codebase:
 - **Learning mechanisms** — field notes, distilled learnings, experience
   records
 - **Agent-to-agent coordination** — shared communication log, active
-  claims, advisory commit queue, closed claim history, decision threads,
+  claims, closed claim history, decision threads,
   sidebars, joint decisions, and escalations
 - **Operational state** — repo-owned live state that start-right,
   session-handoff, and graduate read or update

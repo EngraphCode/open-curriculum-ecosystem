@@ -149,6 +149,9 @@ records on the branch of its work, never on the default branch.
 
 ## Change log
 
+- 2026-12-24 — The commit queue is withdrawn, and no commit opens a `git:index/head` claim or writes a
+  registry: each lane commits by path in its own worktree. Context keeps the account of its day. The
+  decision is unchanged: the claims file, the closed-claims archive and the messages have one home.
 - 2026-12-23 — The coordination home stays the Director's primary checkout, because the untracked
   registry state lives there, and the branch it is on becomes the default branch. The owner,
   2026-12-11: "The primary checkout stays on main and is kept up to date, the coordination branch

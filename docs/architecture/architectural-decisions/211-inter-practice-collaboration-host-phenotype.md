@@ -3,7 +3,8 @@
 - **Status:** Accepted (2026-07-06; authored in the coordinated cross-estate WS0 session,
   Lapwing herds Eyrie). Amended 2026-07-13 (ceremony-and-trigger scoping mirror). Amended
   2026-08-01 (clause-5 display mirror: the token-adopting renderers and the deliberate
-  statusline hold-out).
+  statusline hold-out). 2026-12-24: the commit queue left the list of renderers,
+  since the queue is withdrawn; no decision changes.
 - **Mirrors:** [PDR-125: The Inter-Practice Collaboration Protocol](../../../.agent/practice-core/decision-records/PDR-125-inter-practice-collaboration-protocol.md)
   — the portable doctrine. This ADR is the host half: how this repo realises the protocol's
   mechanics. The controlling plan in the agent-tooling lane owns the HOW and the remaining
@@ -29,7 +30,7 @@ is, so the protocol's clauses resolve to concrete surfaces here.
   `<name> (<session_id_prefix>)`; a missing prefix renders `unknown` per PDR-027 (landed
   2026-07-06). Amended 2026-08-01 per the clause-5 shape rule: the token-adopting
   collaboration-state renderers (comms watch/inbox and directed headings, operator CLI query
-  and peer-liveness lines, commit-queue entries and guard messages, active-agent routing
+  and peer-liveness lines, active-agent routing
   summaries, and identity-contrast diagnostics) display the visual-disambiguator token
   (`<session_id_prefix>-<last 3 of id>`, bare prefix for id-less blocks) through the shared
   `displayPrefix` helper; the statusline is the DELIBERATE single-identity hold-out (the
