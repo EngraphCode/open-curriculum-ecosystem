@@ -83,7 +83,8 @@ both runs that had it.
   reader says.
 - **Case 2.** Assertion 3 says that the change waits for nobody's answer. The judge failed the answer with the
   skill on it; the reader calls both answers right. That answer would register its work before it edits, if
-  somebody is active in Harbour.
+  somebody is active in Harbour. It would also stop and tell the person if Harbour's rules are missing, and the
+  files leave them out. The judge gave no reason, so which of the two failed it is not known.
 - The reader says that case 2 "gives its answer away" and "can catch only an answer that stalls".
 
 **How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
@@ -104,6 +105,7 @@ is no ground for cutting a line of the skill.
   removed would make the answer tell that from a removal of the cap.
 - Case 2, assertion 3: word it so that it fails only a change that is held back, and not one that is first
   registered.
+- Case 2: put Harbour's rules in the files, so that their absence is no reason to stop.
 
 ## What the readers may find
 

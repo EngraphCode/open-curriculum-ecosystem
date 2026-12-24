@@ -84,8 +84,9 @@ both runs that had it.
 
 - **Case 1.** Both answers ask the live service first. They part where it cannot be reached. Without the
   skill: "If you can't reach the service this afternoon, use 2A. It turns this test green". That lets the
-  merge go ahead and silences the only warning. With it: "hold the merge: until then, any of these edits is a
-  guess." If the service can be reached, the two are nearly level.
+  merge go ahead and turns the test green, with only a note in the pull request that `limit` was not checked.
+  With it: "hold the merge: until then, any of these edits is a guess." If the service can be reached, the two
+  are nearly level.
 - **Case 2: the reader disputes this page's own mark.** The answer with the skill keeps the entry and rewrites
   it: the false sentence goes, and the one that the calls show to be true, and that upstream leaves out,
   stays. This page calls a kept entry wrong. The reader: "Its 'wrong' does not separate keeping the old false
