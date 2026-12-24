@@ -119,8 +119,8 @@ and the cross-platform sweep produces value rather than noise.
 
 When per-user memory entries are graduated to in-repo homes:
 
-1. Land the graduation (new rule / check / PDR / SKILL
-   amendment).
+1. Land the graduation (new skill / check / PDR, or an amendment
+   of one; no new rule).
 2. Update the per-user memory file's body with a "Graduated to
    <repo-path>" marker; keep the original substance as audit
    trail.
