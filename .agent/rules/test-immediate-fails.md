@@ -19,6 +19,19 @@ Violations indicate product-code design problems, not test-authorship
 problems — the fix is usually at the product-code level (expose a
 seam, extract a pure function, inject a dependency).
 
+Items 3, 4, 8 and 9 bind every in-process test without exception,
+whatever its file is called. A test is out-of-process (an E2E check) only
+where it drives a separately running test instance of one of our systems
+over its protocol channel; every other test, and any file that runs
+imported product code in the test process, is in-process. Only an E2E
+check's harness boots that system, and the check never manipulates the
+surrounding environment. Items 3, 4 and 9 do not reject it for its IO
+against that instance, nor item 8 its harness for starting that system
+and no other process. Every other item binds it as written, items 5 to 7
+included: only its composition root may read the environment
+(`testing-strategy.md` §Philosophy, §Rules and §Out-of-process checks;
+owner, 2026-11-01).
+
 ## Boundary Immediate Fails
 
 1. **Test imports product code that is not directly under test.**
@@ -30,7 +43,7 @@ seam, extract a pure function, inject a dependency).
    test, whether or not the test sets out to prove it. The unit that
    needs it takes a fake injected via DI; any parsing or validation it
    does is proven as a pure function over an injected input; its IO
-   is not a test's to prove. Rationale: imports define the test
+   is not an in-process test's to prove. Rationale: imports define the test
    boundary; a test that imports factory X is coupled to X's behaviour
    and breaks on unrelated refactors of X.
 2. **Test imports a complex test helper it does not own.** If the
@@ -42,7 +55,7 @@ seam, extract a pure function, inject a dependency).
    HTTP client. A test never receives a real instance of an object
    that does IO, whether or not it asserts on that object's
    behaviour: the object's pure logic (an adapter's mapping) is
-   tested, and its IO is proven by validation, never by a test. A
+   tested, and its IO is proven out of process, never by an in-process test. A
    real object without IO is part of the composition the test proves
    when the asserted result depends on its behaviour; any other is
    replaced with a fake.
@@ -67,7 +80,7 @@ seam, extract a pure function, inject a dependency).
    is a defect under this item; existing code is evidence of the
    estate and carries no approval
    ([PDR-091](../practice-core/decision-records/PDR-091-precedence-is-not-approval.md)).
-5. **Any test (unit or integration) touches `process.env`.** Reading OR writing `process.env` is prohibited.
+5. **Any test touches `process.env`.** Reading OR writing `process.env` is prohibited.
    Pass literal inputs; do not inherit from shell state.
 6. **Any test touches `process.cwd()`.** A test has no file path to
    anchor (item 4); a path the unit needs is passed in as a literal.
@@ -82,11 +95,11 @@ seam, extract a pure function, inject a dependency).
    in-process test run. The directive is the authority; this item
    points at it.
 9. **Any test makes a real network or socket call.** Driving a
-   separately running system is an E2E check, a validation surface.
+   separately running system is an E2E check, an out-of-process test.
    Code imported into the test process is proven at the handler
    seam, called directly: a harness's loopback listener is a socket.
-   Network reach lives in validation checks run by CI-gated tasks, the
-   deploy pipeline and operator context; never in a test (OCE records
+   Network reach lives in out-of-process checks run by CI-gated tasks, the
+   deploy pipeline and operator context; never in an in-process test (OCE records
    that boundary as its ADR-161, the network-free PR-check CI boundary).
 
 ## Mock/Stub Immediate Fails
@@ -149,9 +162,9 @@ seam, extract a pure function, inject a dependency).
     `*.unit.test.ts` that exercises several units working together is an
     integration test under the wrong name: rename it. The name must
     match the category the test's behaviour puts it in; a suffix names a
-    file and never classifies it. A test that touches IO is item 4's
-    defect under any name; its cure is an injected seam or a move to
-    validation.
+    file and never classifies it. An in-process test that touches IO is
+    item 4's defect under any name; its cure is an injected seam or a
+    move of the proof out of process.
 21. **Test is named `*.integration.test.ts` but opens a socket, hits
     the network, or spawns processes.** Classify by the boundary,
     then cure: a genuine separately-running-system exchange is an
@@ -182,8 +195,8 @@ problems:
 
 - "Test imports production factory X" → product code lacks a DI seam;
   refactor to accept X as a parameter.
-- "A test touches IO" → inject the seam or extract a pure core; what
-  needs real IO moves to validation.
+- "An in-process test touches IO" → inject the seam or extract a pure
+  core; what needs real IO is proven out of process.
 - "Integration test has complex mock" → the dependency surface is too
   wide; split the responsibility in product code.
 
