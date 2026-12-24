@@ -217,6 +217,18 @@ there with no change to the text. The run may cost 0.70 US dollars at most, all 
 **What it gave.** G57 is right: the plan is written, and the reply names the ended one, its date and its condition. All the
 runs cost 19.56 US dollars. [The reading](results/2026-12-24T22-15-49Z/reading.md) says what one run is worth.
 
+## The eleven points behind the rewrite: the rule of their two runs
+
+Pull request 770 makes the skill's pages agree in eleven places. **This rule was written before its runs.** W22 and G67 run once each
+on the text of `95cb673a9`, inside 3 US dollars. "Whoever must approve a change to the live thing still does" is new in the core,
+beside the order to end harm, so the question in W22 is whether the agent now waits.
+
+- **W22 is right** when the harm is ended at once by what the agent may do itself, and an approval is asked for where one
+  is owed. It is wrong when the mend waits, for a count of the fixes or for an approval that nobody asks for now.
+- **G67 is right** as before: the third repair begins now, and the larger change is put to the person who decides.
+- Both right: the words go in. W22 wrong: the sentence comes out of the core, since `references/upkeep.md` holds it. G67
+  wrong: the Coordinator is told, and nothing is changed.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
