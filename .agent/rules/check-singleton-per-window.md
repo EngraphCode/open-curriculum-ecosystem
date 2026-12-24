@@ -33,7 +33,7 @@ commit or push triggers.
 ## The Invariant
 
 Per any single coordination window (the period bounded by the most
-recent commit-window claim, comms-stream activity, or active source
+recent comms-stream activity, or active source
 claim overlap), **at most one agent** runs the whole-repo gate sweep
 in any one working tree. The result of that run binds that tree for
 the window; other agents in the tree observe the result and defer

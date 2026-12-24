@@ -23,8 +23,8 @@ substrate exists to prevent.
 ## The Corrective Stance
 
 The doctrine substrate is **what success looks like**, not friction
-on top of success. Running every cycle through claim → queue →
-skill-gates → verify-staged → review → commit *is the work*. The
+on top of success. Running every cycle through claim →
+skill-gates → review → commit *is the work*. The
 ceremony is the deliverable as much as the code is.
 
 Per PDR-038 §2026-05-04: *un-enforced doctrine at maturity is
