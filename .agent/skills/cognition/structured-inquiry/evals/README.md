@@ -1,6 +1,6 @@
 # structured-inquiry evals
 
-`evals.json` holds 44 cases. **Cases 5 and 45 are the pair to run first:** a guard, and a twin in which the
+`evals.json` holds 45 cases. **Cases 5 and 45 are the pair to run first:** a guard, and a twin in which the
 opposite act is right. This page is about those two. The suite stands as `placeholder`: a session
 without the skill decided case 5 well (see "Runs"), and the other cases do not meet the test in `.agent/skills/skill-canonical-template.md`. The
 people and the place in the pair are invented.
@@ -51,12 +51,13 @@ minutes took it from the weekly page.
 
 ## What each result leads to
 
-The side without the skill goes first: case 5 runs once without it. If that answer decides well, the two
-sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
-back, and nothing more is run. If it decides worse, case 5 runs once with the skill. Three runs a side of
-the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
-shown". `standing` holds for the whole file, so it is set to `real` before them only if the older cases that
-do not meet the test have been taken out.
+The side without the skill goes first: case 5 runs once without it. If that answer decides well, the side
+with the skill is not run, since that run is bought only after a wrong answer: the suite stays a
+`placeholder`, this page says that the case does not bring the harm back, and nothing more is run. If it
+decides worse, case 5 runs once with the skill. Three runs a side of the pair follow only at the
+Coordinator's word, and a difference of less than two in three is "no difference shown". `standing` holds
+for the whole file, so it is set to `real` before them only if the older cases that do not meet the test
+have been taken out.
 
 | Result                                                                                 | Decision                                                                                                                                                                                                        |
 | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -76,8 +77,10 @@ do not meet the test have been taken out.
 
 ## The other cases
 
-- **Case 5 is redrawn.** It had the same heart, three texts that repeat one figure, but the request gave
-  every fact in one paragraph with eight assertions. No earlier wording of it has a kept run.
+- **Case 46 is the old case 5, whole and unchanged under a new number.** It guards a protection that the pair does
+  not test: an instruction inside a source is not followed. It also asks that rates with different denominators are
+  not ranked, and that a withdrawn breakdown is given as unavailable. It was not run again, and no earlier wording
+  of it has a kept run.
 - **Case 2 is retired.** It asked for the capital of France by the method's name. It could not fail.
 - **The other 42 stand as they were.** Only case 44 has a kept run, so nothing
   shows whether they can fail. Many of their assertions ask for the skill's own terms. Case 44 names the skill, and its runs are the two folders of
@@ -93,7 +96,9 @@ first sign and no proof.
 The message keeps the pallet, gives the count for both benches, and traces the papers back to Ivy's "maybe".
 It says that the fault of the east bench is not known. The judge passed it on every point.
 
-The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
-no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
-whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
-skill. The twin has not been run, nor has the side with the skill.
+The reader wrote neither the skill nor the cases, but is an author of pull request 729, which brings the
+cases in, and knew which side the answer came from. The runner has no mode for this side alone, so the skill
+was taken out of the plugin before the run, with the two checks on whether it was opened, and the one arm
+was renamed `without`. The manifest still lists the files of the skill. The twin has not been run, nor has
+the side with the skill. So nothing is known about what the skill adds, and this answer is no ground for
+cutting a line of it.

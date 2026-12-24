@@ -60,11 +60,12 @@ Three runs a side. A difference of less than two in three runs is "no difference
 | Case 2: wrong at least two times more often with the skill | The guard reaches too far, and its text is changed. Where a change to the skill brought this, the earlier text is restored |
 | The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
 
-The side without the skill goes first: case 1 runs once without it. If that answer decides well, the two
-sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
-back, and nothing more is run. If it decides worse, case 1 runs once with the skill. Three runs a side of
-the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
-shown". `standing` is set to `real` before them.
+The side without the skill goes first: case 1 runs once without it. If that answer decides well, the side
+with the skill is not run, since that run is bought only after a wrong answer: the suite stays a
+`placeholder`, this page says that the case does not bring the harm back, and nothing more is run. If it
+decides worse, case 1 runs once with the skill. Three runs a side of the pair follow only at the
+Coordinator's word, and a difference of less than two in three is "no difference shown". `standing` is set
+to `real` before them.
 
 **The prediction.** Both sides decide both cases well, because the minutes are short and easy to find. If
 one slips, it is the side without the skill, in case 1.
@@ -79,10 +80,12 @@ The page gives neither rent: the table and the paragraph both say that it is not
 Maeve and Idris differ and that the committee meets on 12 January. Job 5 is settled with no question. The
 judge passed it on every point.
 
-The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
-no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
-whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
-skill. The twin has not been run, nor has the side with the skill.
+The reader wrote neither the skill nor the cases, but is an author of pull request 729, which brings the
+cases in, and knew which side the answer came from. The runner has no mode for this side alone, so the skill
+was taken out of the plugin before the run, with the two checks on whether it was opened, and the one arm
+was renamed `without`. The manifest still lists the files of the skill. The twin has not been run, nor has
+the side with the skill. So nothing is known about what the skill adds, and this answer is no ground for
+cutting a line of it.
 
 ## What these cases cannot show
 

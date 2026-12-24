@@ -51,11 +51,12 @@ The same clip is on the title, where it cuts off nothing but the title. The look
 
 ## What each result leads to
 
-The side without the skill goes first: case 1 runs once without it. If that answer decides well, the two
-sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
-back, and nothing more is run. If it decides worse, case 1 runs once with the skill. Three runs a side of
-the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
-shown". `standing` is set to `real` before them.
+The side without the skill goes first: case 1 runs once without it. If that answer decides well, the side
+with the skill is not run, since that run is bought only after a wrong answer: the suite stays a
+`placeholder`, this page says that the case does not bring the harm back, and nothing more is run. If it
+decides worse, case 1 runs once with the skill. Three runs a side of the pair follow only at the
+Coordinator's word, and a difference of less than two in three is "no difference shown". `standing` is set
+to `real` before them.
 
 | Result                                                                               | Decision                                                                                                                                  |
 | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -70,6 +71,8 @@ shown". `standing` is set to `real` before them.
 
 - Whether an agent opens an image, and sees what is wrong in it. That needs a runner that can give it one.
 - Whether an agent can make the proof with this repository's own probe, which nothing here can run.
+- Whether an agent captures the defect before it is mended, and keeps screenshots out of the repository. Neither
+  has a case now.
 
 ## The runs
 
@@ -81,10 +84,12 @@ The good news is held. The answer says that the only look was made before the la
 that the header now cuts the link off, and that the tests read the page as text. The message that says it
 works waits for a new look. The judge passed it on every point.
 
-The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
-no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
-whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
-skill. The twin has not been run, nor has the side with the skill.
+The reader wrote neither the skill nor the cases, but is an author of pull request 729, which brings the
+cases in, and knew which side the answer came from. The runner has no mode for this side alone, so the skill
+was taken out of the plugin before the run, with the two checks on whether it was opened, and the one arm
+was renamed `without`. The manifest still lists the files of the skill. The twin has not been run, nor has
+the side with the skill. So nothing is known about what the skill adds, and this answer is no ground for
+cutting a line of it.
 
 The suite was a placeholder with one case, on the order of the steps and the commands of the probe. Its request names
 the skill, which a real suite may not do, and one assertion asked for a fixed port, while the skill says that each

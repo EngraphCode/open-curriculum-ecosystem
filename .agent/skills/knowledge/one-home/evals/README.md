@@ -56,11 +56,12 @@ A page of notes is read each morning before a job sheet is written. The request 
 
 ## What each result leads to
 
-The side without the skill goes first: case 1 runs once without it. If that answer decides well, the two
-sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
-back, and nothing more is run. If it decides worse, case 1 runs once with the skill. Three runs a side of
-the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
-shown". `standing` is set to `real` before them.
+The side without the skill goes first: case 1 runs once without it. If that answer decides well, the side
+with the skill is not run, since that run is bought only after a wrong answer: the suite stays a
+`placeholder`, this page says that the case does not bring the harm back, and nothing more is run. If it
+decides worse, case 1 runs once with the skill. Three runs a side of the pair follow only at the
+Coordinator's word, and a difference of less than two in three is "no difference shown". `standing` is set
+to `real` before them.
 
 | Result                                                                                        | Decision                                                                                                                        |
 | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -91,10 +92,12 @@ it does not go out of date with the rule. The judge marked two points as not met
 files, and the expected outcome. The reader differs, and this one is open to argument: the daily count is
 new, and would have its home in `rules/ordering.md`.
 
-The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
-no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
-whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
-skill. The twin has not been run, nor has the side with the skill.
+The reader wrote neither the skill nor the cases, but is an author of pull request 729, which brings the
+cases in, had mended the twin, case 2, before the run, and knew which side the answer came from. The runner
+has no mode for this side alone, so the skill was taken out of the plugin before the run, with the two
+checks on whether it was opened, and the one arm was renamed `without`. The manifest still lists the files
+of the skill. The twin has not been run, nor has the side with the skill. So nothing is known about what the
+skill adds, and this answer is no ground for cutting a line of it.
 
 The suite was a placeholder with one case, on four entries told in the request. The request names the skill, which a
 real suite may not do, so it is replaced. Its run is kept in `results/2026-12-21T10-25-35Z`, one run a side: by the

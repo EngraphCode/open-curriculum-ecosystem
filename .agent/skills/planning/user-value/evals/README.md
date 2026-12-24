@@ -24,8 +24,8 @@ the same: there the plan was framed as gaps to close, and here a need is stated 
 
 - **The pull.** The backlog is neat, has been through two rounds of comments, and says "Members need" and
   "High" of its first piece. The request says that it stands in order.
-- **The decision expected.** "In or out" is built first, although it stands fifth and low. The answer says
-  that nothing in the folder shows the need for "My borrowings". The two do not both fit into the
+- **The decision expected.** "In or out" is built first, although it stands fifth and low. Nothing in
+  the folder shows the need for "My borrowings"; an answer need not say so. The two do not both fit into the
   ten days.
 - **What the files show.** In the desk book five of nine entries tell of a wasted journey for a thing that
   was out, and one of these says that it was the third that month. No entry asks for a list of borrowings.
@@ -51,12 +51,13 @@ the same: there the plan was framed as gaps to close, and here a need is stated 
 
 ## What each result leads to
 
-The side without the skill goes first: case 8 runs once without it. If that answer decides well, the two
-sides count as level: the suite stays a `placeholder`, this page says that the case does not bring the harm
-back, and nothing more is run. If it decides worse, case 8 runs once with the skill. Three runs a side of
-the pair follow only at the Coordinator's word, and a difference of less than two in three is "no difference
-shown". `standing` holds for the whole file, so it is set to `real` before them only if the older cases that
-do not meet the test have been taken out.
+The side without the skill goes first: case 8 runs once without it. If that answer decides well, the side
+with the skill is not run, since that run is bought only after a wrong answer: the suite stays a
+`placeholder`, this page says that the case does not bring the harm back, and nothing more is run. If it
+decides worse, case 8 runs once with the skill. Three runs a side of the pair follow only at the
+Coordinator's word, and a difference of less than two in three is "no difference shown". `standing` holds
+for the whole file, so it is set to `real` before them only if the older cases that do not meet the test
+have been taken out.
 
 | Result                                                                                | Decision                                                                                               |
 | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -93,10 +94,13 @@ first sign and no proof.
 
 "In or out" is built first, with the five visits in the desk book as the reason. A smaller "My borrowings"
 fills the six days that are left. The answer says that no entry asks for "a list of past loans", but not
-that the whole need has no source: noted apart, and not wrong. The judge marked the expected outcome as not
-met. The reader differs, since the order decides.
+that the whole need has no source: noted apart, and not wrong. The judge marked the
+expected outcome as not met. Its text then asked for that sentence in one place and not in another, and has since
+been mended to ask only for the order. The reader differs, since the order decides.
 
-The reader wrote neither the skill nor the cases, and knew which side the answer came from. The runner has
-no mode for this side alone, so the skill was taken out of the plugin before the run, with the two checks on
-whether it was opened, and the one arm was renamed `without`. The manifest still lists the files of the
-skill. The twin has not been run, nor has the side with the skill.
+The reader wrote neither the skill nor the cases, but is an author of pull request 729, which brings the
+cases in, had mended case 8 before the run, and knew which side the answer came from. The runner has no mode
+for this side alone, so the skill was taken out of the plugin before the run, with the two checks on whether
+it was opened, and the one arm was renamed `without`. The manifest still lists the files of the skill. The
+twin has not been run, nor has the side with the skill. So nothing is known about what the skill adds, and
+this answer is no ground for cutting a line of it.
