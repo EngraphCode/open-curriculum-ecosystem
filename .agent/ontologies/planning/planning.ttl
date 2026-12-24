@@ -580,7 +580,7 @@ plan:pullRequest a owl:ObjectProperty ;
 
 plan:agreed a owl:ObjectProperty ;
   rdfs:label "agreed"@en ;
-  skos:definition "The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified."@en ;
+  skos:definition "The owner's agreement to this plan. Work starts only under an agreed strategic plan or delivery plan; for upkeep that `restores` something, an agreed initiative is enough."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Initiative plan:StrategicPlan plan:DeliveryPlan ) ] ;
   rdfs:range plan:Agreement .
 

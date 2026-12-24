@@ -44,7 +44,7 @@ function blockerLine(blocker: Blocker): BlockerLine {
     case 'no-who-gains':
       return missing(3, 'has no Who gains');
     case 'not-agreed':
-      return missing(4, 'nothing above it is agreed');
+      return missing(4, 'no agreed plan above it lets it start');
     default:
       return edgeLine(blocker);
   }

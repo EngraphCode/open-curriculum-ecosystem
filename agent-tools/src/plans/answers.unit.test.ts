@@ -35,7 +35,7 @@ describe('what is ready and what is not', () => {
     expect(notReady).toStrictEqual([
       'Not ready (2)',
       '- The a (alpha/a.md)',
-      '  - nothing above it is agreed',
+      '  - no agreed plan above it lets it start',
       '- The c (alpha/c.md)',
       '  - has no estimate',
     ]);
@@ -79,7 +79,7 @@ describe('what is ready and what is not', () => {
       '  - has no criteria with their proofs',
       '  - has no estimate',
       '  - has no Who gains',
-      '  - nothing above it is agreed',
+      '  - no agreed plan above it lets it start',
       '  - waits for Zinc (alpha/b.md)',
       '  - waits for The c (alpha/c.md): its list',
       '  - waits for The d (alpha/d.md), which was stopped: x',
