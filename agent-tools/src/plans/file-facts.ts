@@ -2,7 +2,9 @@
  * The file of each plan, as statements that a rule can ask for.
  *
  * They are said of the file and never of the plan, since the closed shape of each
- * tier refuses a plan with a property that it does not name.
+ * tier refuses a plan with a property that it does not name. A rule takes the plan
+ * as its subject and reaches the file through `plan:holds`: a finding on the file
+ * itself is placed in no plan.
  *
  * @packageDocumentation
  */

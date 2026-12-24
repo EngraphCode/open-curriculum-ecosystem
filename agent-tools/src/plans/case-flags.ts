@@ -22,6 +22,7 @@ export const USAGE = `Usage: ${COMMAND} [--cases <case>,...] [--shapes <file>,..
 
 Runs cases against the rules of the planning ontology. A case is a folder with a case.json and
 the plans of each repository in it, which are laid over ${BASE_FOLDER}.
+A plan replaces the one of the base set at the same path, such as alpha/work-plans/work-plan-5.md.
 It may hold an extra.ttl, data that the rules see beside the plans. The themes are read from the
 themes.ttl of the base set.
 A case is refused when a rule fires that it does not name, or one that it names does not, at

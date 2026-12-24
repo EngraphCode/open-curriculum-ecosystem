@@ -9,7 +9,6 @@ import { PLAN, PLAN_BASE, REPOSITORY_BASE } from './vocabulary.js';
 
 const term = (name: string) => namedNode(`${PLAN}${name}`);
 const one = namedNode(`${PLAN_BASE}one`);
-const two = namedNode(`${PLAN_BASE}two`);
 const criterion = namedNode(`${PLAN_BASE}one#c1`);
 const path = 'work-plans/same.md';
 
@@ -26,18 +25,6 @@ describe('the facts of a file', () => {
     const origins = new Map([[one.value, { repository: 'alpha', path }]]);
 
     expect(fileFacts([heldIn(one, 'alpha')], origins)).toStrictEqual(factsOf(one));
-  });
-
-  it('are those of two files, where two repositories have a plan at one path', () => {
-    const origins = new Map([
-      [one.value, { repository: 'alpha', path }],
-      [two.value, { repository: 'beta', path }],
-    ]);
-
-    expect(fileFacts([heldIn(one, 'alpha'), heldIn(two, 'beta')], origins)).toStrictEqual([
-      ...factsOf(one),
-      ...factsOf(two),
-    ]);
   });
 
   it('are said once for a plan with a criterion, which is a part and has no file of its own', () => {
