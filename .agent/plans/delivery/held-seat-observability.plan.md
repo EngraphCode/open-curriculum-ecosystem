@@ -1,7 +1,7 @@
 ---
 id: held-seat-observability
 node_type: delivery
-name: "The statusline shows whether the human engineer is here, and which sessions need them"
+name: 'The statusline shows whether the human engineer is here, and which sessions need them'
 overview: >-
   One command says whether the human engineer is at the computer, and every
   session's statusline shows that answer and names the sessions that need them.
@@ -81,8 +81,9 @@ when they are here.
 Claude Code keeps one small file for each running session, `<pid>.json` in its
 `sessions` folder. Each reader opens those files itself, about ten of them. No
 program is started while nobody waits, no window asks for the others, and
-nothing is shared or locked. The fields used are `pid`, `procStart`, `sessionId`, `name`,
-`status`, `statusUpdatedAt`, `waitingFor` and `promptedAt`.
+nothing is shared or locked. The fields used are `pid`, `procStart`,
+`sessionId`, `name`, `status`, `statusUpdatedAt`, `waitingFor`, `startedAt` and
+`promptedAt`.
 
 **What was observed on 2026-12-24.** For ten sessions read at one moment, the
 files and `claude agents --json` gave the same status and the same reason, one
@@ -106,30 +107,36 @@ facts, at about 0.14 s a call, with one window asking for the rest.
 **A process number can be used again.** A window that dies while it waits may
 leave its file, and another program may get its number. So a file counts only if
 the process with that number is the one that wrote it: its start, as
-`ps -o lstart=` prints it, is the file's `procStart`. The two were the same, to
-the letter, for the five sessions compared. They were compared when local time
-was UTC, so which of the two the file uses is not known, and a match in either
-counts. This is looked up only for a session about to be named, or counted by
-rule 4. It took about 0.01 s, and costs nothing while nobody waits.
+`ps -o lstart=` prints it in UTC, is the file's `procStart`. The two were the
+same, to the letter, for the eight sessions compared, and a session started with
+another time zone wrote UTC too. This is looked up only for a session about to
+be named, or counted by rule 4. It took about 0.01 s, and costs nothing while
+nobody waits.
 
 **When it cannot be told.** A file whose process has ended is ignored. The
 answer is "cannot tell" if the folder cannot be read; if the reading session's
 own file is not in it; if a start has to be looked up and cannot be; or if the
 file of a running process cannot be parsed, or holds a status or a reason that
-the code does not know. A file that fails to parse is read once more first,
-since it may be half written. "Cannot tell" is always shown, and never shown as
-nobody waiting.
+the code does not know. A session that has just started has no status in its
+file yet: that is no fault for a minute, and "cannot tell" after it. A
+`claude -p` run was watched for 69 seconds: its status came 56 ms after its file
+and stayed. No session of another kind was running to be looked at. A file that
+fails to parse is read once more first, since it may be half written. "Cannot
+tell" is always shown, and never shown as nobody waiting.
 
 ### Step 1a: which sessions need them
 
-`needs you:` and the names of the sessions that are `waiting` for
-`input needed` or `permission prompt`, on a line of its own above the rest, in
-every window. `dialog open` is not named, since it may be a menu that they
-opened themselves. A name ends at its first bracket; a session with no name
-shows the first six characters of its id; control characters are removed,
-since names reach the terminal. All sessions on the computer count, not only
-this repository's. With nobody waiting there is no line. When it cannot be told,
-the line says `needs you: ?`.
+`needs you:` and the names of the sessions that are `waiting` for a person, with
+the reason `input needed`, `permission prompt`, `sandbox request` or
+`worker request`, on a line of its own above the rest, in every window.
+`dialog open` is not named, since it may be a menu that they opened themselves.
+A name ends at its first bracket; a session with no name shows the first six
+characters of its id; control characters are removed, since names reach the
+terminal. All sessions on the computer count, not only this repository's. With
+nobody waiting there is no line. When it cannot be told, the line says
+`needs you: ?`, with the names that are known after it. Claude Code cuts a line
+that is too long for the window, so names that do not fit are counted:
+`needs you: Kestrel +3`.
 
 ### Step 1b: whether the human engineer is here
 
@@ -156,14 +163,14 @@ does. The idle time and the lock are read with `ioreg`, which needs no special
 right; one reading of each took about 0.02 s.
 
 **Rule 4** uses step 1a's reader. It takes the session that has been `waiting`
-longest for `input needed` or `permission prompt`. It matches when that wait
-began more than ten minutes ago and no session has a `promptedAt` later than
-its beginning. So it stops matching when that question is answered, when its
-window closes, or when they type to any session. No hook writes or clears
-anything. One limit is accepted, since the answer is a best guess: if they
-answer a newer card and leave the old one standing, the files do not show it,
-and the answer is `away` until they type or deal with the old one. If the files
-cannot be told, rule 4 is passed over.
+longest for a person, by the four reasons that step 1a names. It matches when
+that wait began more than ten minutes ago and no session has a `promptedAt`
+later than its beginning. So it stops matching when that question is answered,
+when its window closes, or when they type to any session. No hook writes or
+clears anything. One limit is accepted, since the answer is a best guess: if
+they answer a newer card and leave the old one standing, the files do not show
+it, and the answer is `away` until they type or deal with the old one. If the
+files cannot be told, rule 4 is passed over.
 
 **Rule 3** may come from the same field: a `promptedAt` later than the last use
 of a key or the mouse here means that the message was typed somewhere else. It
@@ -234,9 +241,9 @@ After, by the holder of the roles: `start-right`'s `claims-and-identity.md` and
 Step 1a:
 
 1. **A session that waits is named.** `repo-safe`: of sessions that are `busy`,
-   `idle`, `waiting` for each of the two reasons and `waiting` for `dialog
-   open`, the line names two. A session whose process has ended is not named,
-   nor is one whose number now belongs to a process with another start. A name
+   `idle`, `waiting` for each of the four reasons and `waiting` for
+   `dialog open`, the line names four. A session whose process has ended is not
+   named, nor is one whose number now belongs to a process with another start. A name
    with an escape character renders without it. With nobody waiting, no start is
    looked up.
 2. **Not knowing is shown.** `repo-safe`: each case under "When it cannot be
@@ -244,6 +251,9 @@ Step 1a:
 3. **It is right in use.** `owner-held`: a card opened in one session is named in
    another's statusline within 20 seconds, and gone within 20 seconds of the
    answer. The times are read from the clock and recorded on the pull request.
+   Seen on 2026-12-24 with the built statusline, under a time zone 5.5 hours from
+   UTC: two made waiting sessions, each with the start of a real process, were
+   both named, and no longer once those processes had ended.
 
 Step 1b:
 
@@ -278,11 +288,11 @@ Step 1c:
 
 Each is one pull request, with a budget of two review rounds.
 
-| Step | What the human engineer then sees | It waits for |
-| --- | --- | --- |
-| 1a. The "needs you" line | The names of the sessions that need them, in every window | Nothing |
-| 1b. The command, and the sound that asks it | The sound plays only when they are here, and no card is raised while they are away | 1a, for its reader of the session files; and the observations below |
-| 1c. The icon, the phone, and the five icons gone | `💻` or `🚶` in every window; alerts on the phone when away | 1b |
+| Step                                             | What the human engineer then sees                                                  | It waits for                                                        |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 1a. The "needs you" line                         | The names of the sessions that need them, in every window                          | Nothing                                                             |
+| 1b. The command, and the sound that asks it      | The sound plays only when they are here, and no card is raised while they are away | 1a, for its reader of the session files; and the observations below |
+| 1c. The icon, the phone, and the five icons gone | `💻` or `🚶` in every window; alerts on the phone when away                        | 1b                                                                  |
 
 **To observe before 1b is built:**
 
@@ -313,10 +323,10 @@ Spend by component, summed over every turn, for one builder and two readers.
 Plain input is under 1,000 tokens a step and is left out.
 
 | Step | Turns | Cache creation | Cache read | Output | List price |
-| --- | --- | --- | --- | --- | --- |
-| 1a | 75 | 1.3M | 11.3M | 74k | $10.24 |
-| 1b | 80 | 1.35M | 12.3M | 81k | $10.83 |
-| 1c | 75 | 1.3M | 11.3M | 74k | $10.24 |
+| ---- | ----- | -------------- | ---------- | ------ | ---------- |
+| 1a   | 75    | 1.3M           | 11.3M      | 74k    | $10.24     |
+| 1b   | 80    | 1.35M          | 12.3M      | 81k    | $10.83     |
+| 1c   | 75    | 1.3M           | 11.3M      | 74k    | $10.24     |
 
 **The price** is Anthropic's list price for Claude Opus 5.6, read on 2026-12-24
 from [its pricing page](https://platform.claude.com/docs/en/about-claude/pricing):

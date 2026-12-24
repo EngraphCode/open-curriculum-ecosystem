@@ -223,7 +223,11 @@ see step 3). The wiring is:
    role, team shape (solo / peer / directed), and ArcAngel liveness — from two
    cheap reads of the primary checkout (the active-claims registry's optional
    `role` field and the experiments-directory listing; never the comms corpus).
-4. `renderStatusline` composes the multi-row glance surface — the identity
+   It also reads Claude Code's own session files, for the sessions that wait for
+   the human engineer. What is in those files is undocumented; the documented
+   way to the same facts is `claude agents --json`.
+4. `renderStatusline` composes the multi-row glance surface — the
+   `needs you:` line when a session waits for the human engineer, the identity
    row (with a Director demark when the session's fresh claim carries
    `role: director` and the team-shape / ArcAngel indicators), the model and
    usage-gauge row, the git location rows, the owner-jobs segment, and the

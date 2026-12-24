@@ -121,6 +121,13 @@ describe('cloud-seat seed resolution', () => {
     });
   });
 
+  it('keeps the payload session_id as the session id, whatever the seed is', () => {
+    const plan = planStatuslineExecution(JSON.stringify({ session_id: ' harness-uuid ' }), {
+      PRACTICE_AGENT_SESSION_ID_CLAUDE: 'operator-seed',
+    });
+    expect(plan).toMatchObject({ inputs: { seed: 'operator-seed', sessionId: 'harness-uuid' } });
+  });
+
   it('keeps the payload session_id when no platform id is present', () => {
     const plan = planStatuslineExecution(JSON.stringify({ session_id: 'harness-uuid' }));
 

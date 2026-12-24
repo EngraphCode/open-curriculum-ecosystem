@@ -738,7 +738,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   "unverified by probe" (2026-09-07).
 - **A harness classifier's error is transient, and its refusal is not**: an error retries once
   (2026-07-15); a refused act is refused for every session
-  (`.agent/rules/route-blocks-and-questions-to-director.md`).
+  (`.agent/rules/route-blocks-and-questions-to-coordinator.md`).
 - **After GitHub Code Quality is re-enabled, a head minted before it is refused at
   all-green** ("base branch policy prohibits"): update the branch to mint a fresh head
   (2026-07-20).
