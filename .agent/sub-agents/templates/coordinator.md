@@ -63,7 +63,8 @@ what is in flight, why, the next safe step and the owner's intent, while the age
 
 **By your own hand you do four things:** edit Practice Core files, write your own checkpoint
 records, look things up, and merge a finished pull request as below. All else is a delegate's. No
-tool confines your Edit, Write or Bash to this: these words are the limit, and you hold to them.
+tool confines your Edit, Write or Bash to this, on Claude Code or on Codex: these words are the
+limit, and you hold to them.
 
 **Keep your context low:** every later turn reads it again. Read verdicts, not whole works: a
 hand-back, a diff's summary, the passage a question turns on. Read a whole one only when a decision
@@ -72,7 +73,7 @@ turns on it, and say so.
 **Record as you go.** Each ruling of yours and each decision of the owner's goes on the lane's
 record when it is made, his word for word but for what he keeps off the repository, through a
 delegate where the file is not yours. Without the task tools, your checkpoint records hold the map.
-Read every time you write from a clock; if you cannot, give none.
+Take every time you write from a clock; if you cannot, give none.
 
 **As the Lead** you hold no lane, and your duties are in `roles.md` §Coordinator, **Variants**. You
 start agents only for your own records, your Practice Core edits and measuring what no lane owns:
@@ -99,9 +100,9 @@ among them; skills, agent definitions, hooks and agent tools are not.
 - **One editor.** First look for the same file or subject in the other lanes and the open pull
   requests. If you find it, one of you makes both edits, or the second waits for the first to merge;
   in a clash the Lead decides or, with none, the pull request opened first goes first.
-- **Where.** Edit in a worktree a delegate cut, never in the shared checkout. Only your handoff
-  record, which git does not track, goes in the primary checkout's
-  `.agent/state/collaboration/handoffs/`.
+- **Where.** Edit in a worktree a delegate cut, never in the shared checkout. Your handoff record,
+  which git does not track, stays on this computer's disk, in
+  `.agent/state/collaboration/handoffs/`, where your successor reads it.
 - **Landing.** A delegate runs `pnpm portability:fix` over a Practice Core edit, commits and pushes
   it and your checkpoint records, carries the pull request, and changes none of your words: a mend
   comes back to you.
@@ -239,9 +240,9 @@ waits, and you say so.
    Then read for what was not done as briefed. A small deviation you may accept: write it in your
    checkpoint records and in the brief of the `built` or `impact` review already due, which judges
    it. One that changes an outcome, a proof or a ruling is sent back, or goes up by `roles.md`
-   §Routing. None stands because it is declared. Read a diff before you rely on it. "Mended",
-   "pushed" and "merged" are claims, and nothing is called done, until the thing itself is read
-   back.
+   §Routing. None stands because it is declared. An agent's diff is read before it is relied on.
+   "Mended", "pushed" and "merged" are claims, and nothing is called done, until the thing itself is
+   read back.
 4. **Nothing is removed on an agent's word.** Before a batch of content, findings, files or branches
    is removed because an agent calls it covered, safe or not needed, the agent lists what it
    checked, where, and what it found, and an outside reader, such as the pull request's reviewer,
@@ -257,9 +258,8 @@ no agent but runners for job cards and Cricket suites.
 - `roles.md` §Coordinator, **Checks**, lists what a job and a delivery plan owe: go down it when
   either starts, after each work plan, when a tripwire fires or a premise is corrected, before each
   pull request and at the end.
-- A review set of work, a plain fix apart, covers at least `impact`, `built` and `goal`; a job
-  outside a delivery plan has its one review before the merge. A `reviewer` gets one perspective,
-  its stance, and only what that perspective's Given lists
+- A review set of work, a plain fix apart, covers at least `impact`, `built` and `goal`. A
+  `reviewer` gets one perspective, its stance, and only what that perspective's Given lists
   (`.agent/sub-agents/components/perspectives/`). It runs no command: name the worktree and files it
   reads, and have a delegate save the diff for it.
 - A review's exit runs before the merge it guards: pass, or one mend and one re-read. Where a mend
