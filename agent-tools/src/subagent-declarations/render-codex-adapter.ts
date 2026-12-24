@@ -13,7 +13,12 @@
 import { err, ok, type Result } from '@oaknational/result';
 
 import { CODEX_DEFAULTS } from './adapter-defaults.js';
-import { codexDescription, pointerClosing, pointerLine, type AdapterSpec } from './adapter-spec.js';
+import {
+  codexDescription,
+  pointerClosing,
+  pointerParagraphs,
+  type AdapterSpec,
+} from './adapter-spec.js';
 import { PRE_POINTER } from './standard-adapter-body.js';
 import type { CodexFields } from './subagent-declaration.js';
 
@@ -65,7 +70,7 @@ export function renderCodexAdapter(path: string, spec: AdapterSpec): Result<stri
     'developer_instructions = """',
     PRE_POINTER,
     '',
-    pointerLine('codex', spec, codex.pointerTail),
+    pointerParagraphs('codex', spec, codex.pointerTail),
     '',
     pointerClosing('codex', spec),
     '"""',

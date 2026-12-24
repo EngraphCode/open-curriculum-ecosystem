@@ -42,17 +42,22 @@ export const PRE_POINTER =
   'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.';
 
 /**
- * How to read the template, after the pointer sentence and any tail it declares, and what to read
- * again after a compaction: on Claude Code the adapter comes back then and the template mostly
- * does not (Codex was not measured). It names the file and not "it", since a tail may end on
- * another noun. Codex has no Read tool to name.
+ * How to read the template, after the pointer sentence and any tail it declares. It names the
+ * file and not "it", since a tail may end on another noun. Codex has no Read tool to name.
  */
 export const READ_WHOLE: Readonly<Record<SubagentPlatform, string>> = {
   claude:
-    'Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.',
-  codex:
-    'Read that file whole, and read on to its end where one call does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.',
+    'Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it.',
+  codex: 'Read that file whole, and read on to its end where one call does not give you all of it.',
 };
+
+/**
+ * What to read again after a compaction, a paragraph of its own after the pointer on both
+ * platforms. On Claude Code the adapter comes back then and the template mostly does not; Codex
+ * was not measured. It names what the agent sees, a summary, since it does not see the event.
+ */
+export const AFTER_COMPACTION =
+  'When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.';
 
 /**
  * What every pointer adapter whose agent has a shell carries after its closing prose. It is

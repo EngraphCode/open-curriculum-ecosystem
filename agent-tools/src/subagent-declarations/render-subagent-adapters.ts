@@ -30,7 +30,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import {
   pointerClosing,
-  pointerLine,
+  pointerParagraphs,
   specsOf,
   SUBAGENT_SURFACES,
   TEMPLATES_DIR,
@@ -66,7 +66,7 @@ const CLAUDE_KEY_ORDER = [
 ] as const;
 
 function pointerBody(spec: AdapterSpec): string {
-  return `\n# ${spec.title}\n\n${PRE_POINTER}\n\n${pointerLine('claude', spec, spec.claude?.pointerTail)}\n\n${pointerClosing('claude', spec)}\n`;
+  return `\n# ${spec.title}\n\n${PRE_POINTER}\n\n${pointerParagraphs('claude', spec, spec.claude?.pointerTail)}\n\n${pointerClosing('claude', spec)}\n`;
 }
 
 /**

@@ -11,7 +11,9 @@ permissionMode: plan
 
 The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.
 
-Your first action MUST be to read and internalise `.agent/sub-agents/templates/architecture-expert.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it. After a compaction, read that file again, whole, before you act, and load again, with the Skill tool where you have it, each skill that you still need and can no longer see.
+Your first action MUST be to read and internalise `.agent/sub-agents/templates/architecture-expert.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it.
+
+When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.
 
 Read and apply `.agent/sub-agents/components/personas/barney.md` for your persona identity and review lens.
 

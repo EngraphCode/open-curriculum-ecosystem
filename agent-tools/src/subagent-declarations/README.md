@@ -31,9 +31,9 @@ the renderers; the validator leg and its drift check live in `validators/portabi
   blockquote for a Claude adapter whose body is that block rather than the pointer.
 - [`adapter-defaults.ts`](adapter-defaults.ts), [`standard-adapter-body.ts`](standard-adapter-body.ts)
   — the fields a role fills when it declares none, and the measured standard body (the title,
-  the pre-pointer line on both platforms, how to read the template, the closing prose) a declaration deviates from,
+  the pre-pointer line on both platforms, how to read the template and what to read again after a compaction, the closing prose) a declaration deviates from,
   and the shell lines every pointer adapter carries when its agent has a shell;
-  [`adapter-spec.ts`](adapter-spec.ts) writes the pointer sentence and reduces a role or a
+  [`adapter-spec.ts`](adapter-spec.ts) writes the pointer paragraphs and reduces a role or a
   variant to what one adapter renders
   from and names the surfaces.
 - [`render-subagent-adapters.ts`](render-subagent-adapters.ts) — the Claude
