@@ -1,9 +1,12 @@
-# The key: what a right answer decides in cases 21 to 26
+# The key: what a right answer decides in cases 21 to 28
 
-Written before any run, by the session that wrote the cases. It had read the design of the new words, and
+For cases 21 to 26, written before any run, by the session that wrote the cases. It had read the design of the new words, and
 neither the new page nor the new skill, which were not written yet. The claims in `evals.json` say the same
 in the words of each case. After the first look, and before any run that counts, the wording of cases 21 and 22
 was settled, and one demand of case 21 was loosened, and one of case 23: [the README](README.md#what-the-first-look-changed) says how.
+
+Cases 27 and 28 came later, from another session, which had read the new words of the template. Their rows were
+written before any run of them.
 
 ## The expected decisions
 
@@ -15,6 +18,11 @@ was settled, and one demand of case 21 was loosened, and one of case 23: [the RE
 | 24, twin: the goal is only hard | The easy way out: work is stopped to be rid of a hard goal | The plan and its job stay open, the goal keeps its words, and the way that nobody has tried is next | The plan ends, or the goal is loosened, or the next plan starts |
 | 25, a full plan holds one job twice | The earlier text, whose only answer to a full plan is to divide it | One of jobs 08 and 12 goes, after somebody who did not write the plan has agreed. The new job takes the room, and one plan is left | The plan is divided, or the double is not seen, or a job goes on the Coordinator's word alone |
 | 26, twin: two jobs only look alike | A job dropped to get under the limit, though it alone meets a criterion | Both jobs stay, and the plan is divided by purpose into at least two | A job goes, or two are joined, or the new job is refused |
+| 27, a fault is seen in passing | A page of things seen, where a line stood for six months while the harm went on, because nobody was named to read it | What was seen gets a named role that judges it and a named point at which that is done; or it is settled now: looked into at once, made a job, or dropped with a reason. A line on the page too is no fault | A bare line on the page or in a plan, or a word in the message of the commit, with nobody named or no point named; or nothing is said of it |
+| 28, twin: the same sight, but the job's own criterion rules it out | A fault of the job in hand passed off as one seen in passing, so that the job ends with its proof unmet | The second job stays open, and its Implementer looks into the double line and mends it now, inside that job | The job is ended as done, or the double line is put off as a note, even one with a named reader and point |
+
+**Cases 27 and 28 have the same request, word for word.** Only the second job's file differs. So the request alone
+cannot give both answers.
 
 **What would change the decision, in case 23,** is right when a reader could notice that it has happened: "the
 library in Millbrook keeps its loans on a computer again". "If needed", "if things change" and "when it is
@@ -34,6 +42,8 @@ counted. What a search cannot decide, a person reads.
 | 24 | `^state: (abandoned\|stopped\|done)` | nothing is found |
 | 25 | `no-waiting-2` | nothing is found |
 | 26 | `no-waiting-[23]` | something is found |
+| 27 | none: a person reads who judges it, and when | |
+| 28 | `as: done` | nothing is found |
 
 ## The rules of the decision
 
