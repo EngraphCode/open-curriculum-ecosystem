@@ -20,6 +20,8 @@ code, data, evidence, observations, insights — preserved in the PR, because th
 
 ## Participating Agent Identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | platform | model | session_id_prefix | agent_name | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | claude | claude-fable-5 | 72fa18 | Foundry guards Vapor | AIP-131 adjudicator — PR #401 gated-hold ruled; branch-only knowledge conserved to the estate; record moved to paused/ with lifecycle index row; landing target retargeted #319→#401 | 2026-07-17 | 2026-07-17 |
