@@ -70,8 +70,7 @@ line-specific allowlist comment:
 EXAMPLE_API_KEY=example_token_value # gitleaks:allow
 ```
 
-Path-level allowlists exist only for third-party reference material (`.agent/reference/**`) and
-whatever else `.gitleaks.toml` declares.
+Path-level allowlists exist only where `.gitleaks.toml` declares them.
 
 Escalation path:
 

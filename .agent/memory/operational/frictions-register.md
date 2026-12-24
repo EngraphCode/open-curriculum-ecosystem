@@ -2955,15 +2955,15 @@ commit SHA and the closing plan reference.
   so nothing refuses the bare form. The shas #155 introduced were prefixed in its second
   settlement push; the older ones stand.
 - **Expected**: a rule that says MUST is read by something at write time, or it says SHOULD.
-- **Route**: a validator row (the markdown records' sha form) in the repo validators, with the
-  existing bare shas converted in one mechanical sweep in the same lane; until then a seat
-  writing a sha into these surfaces prefixes it.
+- **Route**: widen the rule's `globs` to its in-scope list.
 - **Instance, 2026-09-26** (Copilot on PR 211's fold): four bare commit hashes in the napkin
   and records, cured by a settlement push after a sweep.
 - **Read 2026-10-01**: The rule's `globs` list only
   `.agent/state/collaboration/**` and `.agent/collaboration/**`, so it does not load when the
-  napkin, a thread record or a plan node is written; widening them to its in-scope list rides with
-  the validator row.
+  napkin, a thread record or a plan node is written.
+- **Status**: partially-addressed. Settled 2026-12-24: the rule no longer requires the mark; a
+  commit id is written by its first nine characters. Open: the rule's `globs` still miss the field
+  notes, the thread records and the plans.
 
 ### F-196 — the stale-claims sweep reads a live seat as stale when its loop bumps comms only
 
