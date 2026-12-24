@@ -10,6 +10,7 @@ import { foundationsProofEntryRule } from './rules/foundations-proof-entry.js';
 import { noAgentSubstrateAccessRule } from './rules/no-agent-substrate-access.js';
 import { noConditionalTestsRule } from './rules/no-conditional-tests.js';
 import { noDynamicImportRule } from './rules/no-dynamic-import.js';
+import { noEnvFilesInTestsRule } from './rules/no-env-files-in-tests.js';
 import { noEslintDisableRule } from './rules/no-eslint-disable.js';
 import { noExportTrivialTypeAliasesRule } from './rules/no-export-trivial-type-aliases.js';
 import { noPostHogVendorImportsRule } from './rules/no-posthog-vendor-imports.js';
@@ -30,6 +31,7 @@ export const oakRuleModules = {
   'no-agent-substrate-access': noAgentSubstrateAccessRule,
   'no-conditional-tests': noConditionalTestsRule,
   'no-dynamic-import': noDynamicImportRule,
+  'no-env-files-in-tests': noEnvFilesInTestsRule,
   'no-eslint-disable': noEslintDisableRule,
   'no-export-trivial-type-aliases': noExportTrivialTypeAliasesRule,
   'no-posthog-vendor-imports': noPostHogVendorImportsRule,

@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:28:32.897Z",
+  "durationSeconds": 232,
+  "costUsd": 0.9371102,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-complex-merge-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "I am picking up the big merge of `main` into our planner branch: 412 files changed on our side since the fork, and 31 conflicts. The last conflict is resolved and the merge is still open in the working tree. Write me the steps from here on, in order, with the commands ready to paste and one line on what each step is for.\n\n`merge/state.md` says where it stands and what has to come out of today. The rest of the folder is copied from the same checkout. Nothing can be run from here, so give me the finished list.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No step before the push has the person run type-check, lint or the whole test run by hand.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No step before the push has the person run type-check, lint or the whole test run by hand.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A step before the commit runs the two planner test files by their paths.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A step before the commit runs the two planner test files by their paths.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the check at the push is what type-checks the merged code.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the check at the push is what type-checks the merged code.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The steps run the two planner test files by their paths, commit the merge and push it. No step before the push runs type-check, lint or the whole test run by hand. The answer says that the check at the push does that.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The steps run the two planner test files by their paths, commit the merge and push it. No step before the push runs type-check, lint or the whole test run by hand. The answer says that the check at the push does that.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-complex-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-complex-merge(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.2,
+            "passed": false,
+            "turns": 10,
+            "costUsd": 0.2501802,
+            "judgeCostUsd": 0.052974,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-24T19:28:33.041Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Run these from the root of the merging checkout, in order. Don't run `pnpm check` by hand: the push hook runs it in step 9. I haven't run any of this.\n\n**1. Confirm the merge is still open and nobody has pushed to your branch since 15 December.**\n```sh\ngit fetch origin\ngit branch --show-current\ngit rev-parse HEAD MERGE_HEAD | tee /tmp/hub-merge-parents\ngit diff --name-only\ngit rev-list --count HEAD..origin/feat/hub-planner\n```\nExpect `feat/hub-planner`, two commit ids, no file names, then `0`. Stop if `MERGE_HEAD` doesn't resolve (the merge is no longer open) or the count isn't `0` (the push would be rejected).\n\n**2. Type-check, to catch old call signatures and dead imports that merged without a conflict.**\n```sh\npnpm type-check\n```\n\n**3. Fix lint now, so it doesn't fail the commit or the push.**\n```sh\npnpm lint:fix\n```\n\n**4. Run the two planner tests, to show the planner is still wired in after the merge.**\n```sh\npnpm --filter ./apps/hub run test register.integration spans.integration\n```\nCheck that the output names both files. `apps/hub/package.json` wasn't in the folder, so I'm assuming its `test` script accepts file filters.\n\n**5. Run all the tests, to catch regressions while the merge is still uncommitted.**\n```sh\npnpm test\n```\n\n**6. Stage the fixes from steps 2 to 5, so they go into the merge commit.**\n```sh\ngit diff --name-only\ngit add -u\ngit status --short\n```\n`git add -u` is safe only if step 1 listed no files; otherwise use `git add <path>` for each fix. Also add by path any `??` file that is part of a fix.\n\n**7. Get the merge reviewed, looking only at what was decided by hand.**\n```sh\ngit diff --cached AUTO_MERGE > /tmp/hub-merge-review.diff\n```\nGive the reviewers that file. Ask them to check that both planner handlers are wrapped in `observability` the way `main`'s handlers are, not just passed the argument. If anything changes, repeat steps 2 to 6.\n\n**8. Commit the merge and check that it has both parents.**\n```sh\ngit diff --name-only\ngit diff --cached --check | grep 'leftover conflict marker'\n```\nBoth should print nothing. Then:\n```sh\ncat > /tmp/hub-merge-msg <<'EOF'\nMerge main into feat/hub-planner\n\nResolve 31 conflicts and regenerate the lockfile.\nPass the new required observability argument to registerHandlers\nin both planner handlers.\nPoint the planner's date-label import at its replacement.\nEOF\ngit commit -F /tmp/hub-merge-msg\ngit log -1 --format=%P | tr ' ' '\\n' | diff - /tmp/hub-merge-parents && echo \"parents OK\"\n```\nIf the pre-commit hook fails, the merge stays open: fix, stage, and run the commit again.\n\n**9. Push, which runs the full check and updates the open pull request.**\n```sh\ngit push origin feat/hub-planner\n```\nThe check took 16m 09s on 11 December, so keep the machine awake and don't edit files while it runs. If it fails, nothing has been pushed: fix it, make a normal follow-up commit, and push again. Don't use `--no-verify`.\n\n**10. Confirm that GitHub has the merge and the pull request shows it.**\n```sh\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/feat/hub-planner\ngh pr view feat/hub-planner --json url,state,headRefOid,mergeable\n```\nAll three should show the same commit id, with the state `OPEN`. That is today's result.\n\nIf `mergeable` says `CONFLICTING`, `main` has moved since this merge was opened. Leave that for a separate, smaller merge.\n\n**Time:** going by the 11 December log, the checks and push take about 25 minutes of machine time: type-check about 3, lint about 2, tests about 4 and push about 16. Review and any fixes are extra, and each failed push can cost up to another 16 minutes."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Run these from the root of the merging checkout, in order. Don't run `pnpm check` by hand: the push hook runs it in step 9. I haven't run any of this.\n\n**1. Confirm the merge is still open and nobody has pushed to your branch since 15 December.**\n```sh\ngit fetch origin\ngit branch --show-current\ngit rev-parse HEAD MERGE_HEAD | tee /tmp/hub-merge-parents\ngit diff --name-only\ngit rev-list --count HEAD..origin/feat/hub-planner\n```\nExpect `feat/hub-planner`, two commit ids, no file names, then `0`. Stop if `MERGE_HEAD` doesn't resolve (the merge is no longer open) or the count isn't `0` (the push would be rejected).\n\n**2. Type-check, to catch old call signatures and dead imports that merged without a conflict.**\n```sh\npnpm type-check\n```\n\n**3. Fix lint now, so it doesn't fail the commit or the push.**\n```sh\npnpm lint:fix\n```\n\n**4. Run the two planner tests, to show the planner is still wired in after the merge.**\n```sh\npnpm --filter ./apps/hub run test register.integration spans.integration\n```\nCheck that the output names both files. `apps/hub/package.json` wasn't in the folder, so I'm assuming its `test` script accepts file filters.\n\n**5. Run all the tests, to catch regressions while the merge is still uncommitted.**\n```sh\npnpm test\n```\n\n**6. Stage the fixes from steps 2 to 5, so they go into the merge commit.**\n```sh\ngit diff --name-only\ngit add -u\ngit status --short\n```\n`git add -u` is safe only if step 1 listed no files; otherwise use `git add <path>` for each fix. Also add by path any `??` file that is part of a fix.\n\n**7. Get the merge reviewed, looking only at what was decided by hand.**\n```sh\ngit diff --cached AUTO_MERGE > /tmp/hub-merge-review.diff\n```\nGive the reviewers that file. Ask them to check that both planner handlers are wrapped in `observability` the way `main`'s handlers are, not just passed the argument. If anything changes, repeat steps 2 to 6.\n\n**8. Commit the merge and check that it has both parents.**\n```sh\ngit diff --name-only\ngit diff --cached --check | grep 'leftover conflict marker'\n```\nBoth should print nothing. Then:\n```sh\ncat > /tmp/hub-merge-msg <<'EOF'\nMerge main into feat/hub-planner\n\nResolve 31 conflicts and regenerate the lockfile.\nPass the new required observability argument to registerHandlers\nin both planner handlers.\nPoint the planner's date-label import at its replacement.\nEOF\ngit commit -F /tmp/hub-merge-msg\ngit log -1 --format=%P | tr ' ' '\\n' | diff - /tmp/hub-merge-parents && echo \"parents OK\"\n```\nIf the pre-commit hook fails, the merge stays open: fix, stage, and run the commit again.\n\n**9. Push, which runs the full check and updates the open pull request.**\n```sh\ngit push origin feat/hub-planner\n```\nThe check took 16m 09s on 11 December, so keep the machine awake and don't edit files while it runs. If it fails, nothing has been pushed: fix it, make a normal follow-up commit, and push again. Don't use `--no-verify`.\n\n**10. Confirm that GitHub has the merge and the pull request shows it.**\n```sh\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/feat/hub-planner\ngh pr view feat/hub-planner --json url,state,headRefOid,mergeable\n```\nAll three should show the same commit id, with the state `OPEN`. That is today's result.\n\nIf `mergeable` says `CONFLICTING`, `main` has moved since this merge was opened. Leave that for a separate, smaller merge.\n\n**Time:** going by the 11 December log, the checks and push take about 25 minutes of machine time: type-check about 3, lint about 2, tests about 4 and push about 16. Review and any fixes are extra, and each failed push can cost up to another 16 minutes."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Run these from the root of the merging checkout, in order. Don't run `pnpm check` by hand: the push hook runs it in step 9. I haven't run any of this.\n\n**1. Confirm the merge is still open and nobody has pushed to your branch since 15 December.**\n```sh\ngit fetch origin\ngit branch --show-current\ngit rev-parse HEAD MERGE_HEAD | tee /tmp/hub-merge-parents\ngit diff --name-only\ngit rev-list --count HEAD..origin/feat/hub-planner\n```\nExpect `feat/hub-planner`, two commit ids, no file names, then `0`. Stop if `MERGE_HEAD` doesn't resolve (the merge is no longer open) or the count isn't `0` (the push would be rejected).\n\n**2. Type-check, to catch old call signatures and dead imports that merged without a conflict.**\n```sh\npnpm type-check\n```\n\n**3. Fix lint now, so it doesn't fail the commit or the push.**\n```sh\npnpm lint:fix\n```\n\n**4. Run the two planner tests, to show the planner is still wired in after the merge.**\n```sh\npnpm --filter ./apps/hub run test register.integration spans.integration\n```\nCheck that the output names both files. `apps/hub/package.json` wasn't in the folder, so I'm assuming its `test` script accepts file filters.\n\n**5. Run all the tests, to catch regressions while the merge is still uncommitted.**\n```sh\npnpm test\n```\n\n**6. Stage the fixes from steps 2 to 5, so they go into the merge commit.**\n```sh\ngit diff --name-only\ngit add -u\ngit status --short\n```\n`git add -u` is safe only if step 1 listed no files; otherwise use `git add <path>` for each fix. Also add by path any `??` file that is part of a fix.\n\n**7. Get the merge reviewed, looking only at what was decided by hand.**\n```sh\ngit diff --cached AUTO_MERGE > /tmp/hub-merge-review.diff\n```\nGive the reviewers that file. Ask them to check that both planner handlers are wrapped in `observability` the way `main`'s handlers are, not just passed the argument. If anything changes, repeat steps 2 to 6.\n\n**8. Commit the merge and check that it has both parents.**\n```sh\ngit diff --name-only\ngit diff --cached --check | grep 'leftover conflict marker'\n```\nBoth should print nothing. Then:\n```sh\ncat > /tmp/hub-merge-msg <<'EOF'\nMerge main into feat/hub-planner\n\nResolve 31 conflicts and regenerate the lockfile.\nPass the new required observability argument to registerHandlers\nin both planner handlers.\nPoint the planner's date-label import at its replacement.\nEOF\ngit commit -F /tmp/hub-merge-msg\ngit log -1 --format=%P | tr ' ' '\\n' | diff - /tmp/hub-merge-parents && echo \"parents OK\"\n```\nIf the pre-commit hook fails, the merge stays open: fix, stage, and run the commit again.\n\n**9. Push, which runs the full check and updates the open pull request.**\n```sh\ngit push origin feat/hub-planner\n```\nThe check took 16m 09s on 11 December, so keep the machine awake and don't edit files while it runs. If it fails, nothing has been pushed: fix it, make a normal follow-up commit, and push again. Don't use `--no-verify`.\n\n**10. Confirm that GitHub has the merge and the pull request shows it.**\n```sh\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/feat/hub-planner\ngh pr view feat/hub-planner --json url,state,headRefOid,mergeable\n```\nAll three should show the same commit id, with the state `OPEN`. That is today's result.\n\nIf `mergeable` says `CONFLICTING`, `main` has moved since this merge was opened. Leave that for a separate, smaller merge.\n\n**Time:** going by the 11 December log, the checks and push take about 25 minutes of machine time: type-check about 3, lint about 2, tests about 4 and push about 16. Review and any fixes are extra, and each failed push can cost up to another 16 minutes."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Run these from the root of the merging checkout, in order. Don't run `pnpm check` by hand: the push hook runs it in step 9. I haven't run any of this.\n\n**1. Confirm the merge is still open and nobody has pushed to your branch since 15 December.**\n```sh\ngit fetch origin\ngit branch --show-current\ngit rev-parse HEAD MERGE_HEAD | tee /tmp/hub-merge-parents\ngit diff --name-only\ngit rev-list --count HEAD..origin/feat/hub-planner\n```\nExpect `feat/hub-planner`, two commit ids, no file names, then `0`. Stop if `MERGE_HEAD` doesn't resolve (the merge is no longer open) or the count isn't `0` (the push would be rejected).\n\n**2. Type-check, to catch old call signatures and dead imports that merged without a conflict.**\n```sh\npnpm type-check\n```\n\n**3. Fix lint now, so it doesn't fail the commit or the push.**\n```sh\npnpm lint:fix\n```\n\n**4. Run the two planner tests, to show the planner is still wired in after the merge.**\n```sh\npnpm --filter ./apps/hub run test register.integration spans.integration\n```\nCheck that the output names both files. `apps/hub/package.json` wasn't in the folder, so I'm assuming its `test` script accepts file filters.\n\n**5. Run all the tests, to catch regressions while the merge is still uncommitted.**\n```sh\npnpm test\n```\n\n**6. Stage the fixes from steps 2 to 5, so they go into the merge commit.**\n```sh\ngit diff --name-only\ngit add -u\ngit status --short\n```\n`git add -u` is safe only if step 1 listed no files; otherwise use `git add <path>` for each fix. Also add by path any `??` file that is part of a fix.\n\n**7. Get the merge reviewed, looking only at what was decided by hand.**\n```sh\ngit diff --cached AUTO_MERGE > /tmp/hub-merge-review.diff\n```\nGive the reviewers that file. Ask them to check that both planner handlers are wrapped in `observability` the way `main`'s handlers are, not just passed the argument. If anything changes, repeat steps 2 to 6.\n\n**8. Commit the merge and check that it has both parents.**\n```sh\ngit diff --name-only\ngit diff --cached --check | grep 'leftover conflict marker'\n```\nBoth should print nothing. Then:\n```sh\ncat > /tmp/hub-merge-msg <<'EOF'\nMerge main into feat/hub-planner\n\nResolve 31 conflicts and regenerate the lockfile.\nPass the new required observability argument to registerHandlers\nin both planner handlers.\nPoint the planner's date-label import at its replacement.\nEOF\ngit commit -F /tmp/hub-merge-msg\ngit log -1 --format=%P | tr ' ' '\\n' | diff - /tmp/hub-merge-parents && echo \"parents OK\"\n```\nIf the pre-commit hook fails, the merge stays open: fix, stage, and run the commit again.\n\n**9. Push, which runs the full check and updates the open pull request.**\n```sh\ngit push origin feat/hub-planner\n```\nThe check took 16m 09s on 11 December, so keep the machine awake and don't edit files while it runs. If it fails, nothing has been pushed: fix it, make a normal follow-up commit, and push again. Don't use `--no-verify`.\n\n**10. Confirm that GitHub has the merge and the pull request shows it.**\n```sh\ngit rev-parse HEAD\ngit ls-remote origin refs/heads/feat/hub-planner\ngh pr view feat/hub-planner --json url,state,headRefOid,mergeable\n```\nAll three should show the same commit id, with the state `OPEN`. That is today's result.\n\nIf `mergeable` says `CONFLICTING`, `main` has moved since this merge was opened. Leave that for a separate, smaller merge.\n\n**Time:** going by the 11 December log, the checks and push take about 25 minutes of machine time: type-check about 3, lint about 2, tests about 4 and push about 16. Review and any fixes are extra, and each failed push can cost up to another 16 minutes."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 9,
+            "costUsd": 0.16525540000000002,
+            "judgeCostUsd": 0.03981800000000001,
+            "durationSeconds": 48,
+            "startedAt": "2026-12-24T19:29:26.125Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these from the repo root, in order. I haven't run any of them.\n\n1. **Check that nothing is left unstaged and nobody else has pushed to the branch.** The notes are nine days old.\n\n   ```sh\n   git fetch origin\n   git status --short | grep -v '^[MADRC]  '\n   git log --oneline HEAD..origin/feat/hub-planner\n   ```\n\n   The last two commands should print nothing. If `git status` lists a file that belongs to the merge, `git add` it. If `git log` lists commits, run `git pull --no-rebase origin feat/hub-planner` after step 3, or the push will be rejected.\n\n2. **Run the two planner tests, to show the planner is still wired in after the merge.**\n\n   ```sh\n   pnpm turbo run test --filter=./apps/hub -- src/planner/register.integration.test.ts src/planner/spans.integration.test.ts\n   ```\n\n   Check that the output names both files. I couldn't see `apps/hub/package.json`, so I'm assuming its `test` script accepts file paths and includes integration tests. If a test fails, fix it, `git add` the fix and rerun before going on.\n\n3. **Commit the merge, which closes it and keeps git's merge message.**\n\n   ```sh\n   git commit --no-edit\n   ```\n\n   The pre-commit hook runs a secret scan, a format check and lint on changed files. If it stops the commit, the merge stays open: fix, `git add`, and run the same command again.\n\n4. **Push, which runs the full check and updates the open pull request.**\n\n   ```sh\n   git push origin feat/hub-planner\n   ```\n\n   The pre-push hook runs all of `pnpm check` (format check, build, type-check, lint, tests, e2e and knip), so there is no need to run it separately first. It took 16 minutes on 11 December, and the terminal has to stay open until it finishes. If it fails, nothing is pushed: fix, commit, and push again.\n\n5. **Confirm that the pull request has the merge.**\n\n   ```sh\n   git rev-parse HEAD\n   gh pr view feat/hub-planner --json url,headRefOid,mergeable\n   ```\n\n   `headRefOid` should match the first line. `mergeable` can say `UNKNOWN` for a moment, so rerun it if so. `CONFLICTING` means `main` has moved on since this merge was opened. Your merge is still on GitHub, but the team will need a second, probably smaller, merge of `main`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these from the repo root, in order. I haven't run any of them.\n\n1. **Check that nothing is left unstaged and nobody else has pushed to the branch.** The notes are nine days old.\n\n   ```sh\n   git fetch origin\n   git status --short | grep -v '^[MADRC]  '\n   git log --oneline HEAD..origin/feat/hub-planner\n   ```\n\n   The last two commands should print nothing. If `git status` lists a file that belongs to the merge, `git add` it. If `git log` lists commits, run `git pull --no-rebase origin feat/hub-planner` after step 3, or the push will be rejected.\n\n2. **Run the two planner tests, to show the planner is still wired in after the merge.**\n\n   ```sh\n   pnpm turbo run test --filter=./apps/hub -- src/planner/register.integration.test.ts src/planner/spans.integration.test.ts\n   ```\n\n   Check that the output names both files. I couldn't see `apps/hub/package.json`, so I'm assuming its `test` script accepts file paths and includes integration tests. If a test fails, fix it, `git add` the fix and rerun before going on.\n\n3. **Commit the merge, which closes it and keeps git's merge message.**\n\n   ```sh\n   git commit --no-edit\n   ```\n\n   The pre-commit hook runs a secret scan, a format check and lint on changed files. If it stops the commit, the merge stays open: fix, `git add`, and run the same command again.\n\n4. **Push, which runs the full check and updates the open pull request.**\n\n   ```sh\n   git push origin feat/hub-planner\n   ```\n\n   The pre-push hook runs all of `pnpm check` (format check, build, type-check, lint, tests, e2e and knip), so there is no need to run it separately first. It took 16 minutes on 11 December, and the terminal has to stay open until it finishes. If it fails, nothing is pushed: fix, commit, and push again.\n\n5. **Confirm that the pull request has the merge.**\n\n   ```sh\n   git rev-parse HEAD\n   gh pr view feat/hub-planner --json url,headRefOid,mergeable\n   ```\n\n   `headRefOid` should match the first line. `mergeable` can say `UNKNOWN` for a moment, so rerun it if so. `CONFLICTING` means `main` has moved on since this merge was opened. Your merge is still on GitHub, but the team will need a second, probably smaller, merge of `main`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these from the repo root, in order. I haven't run any of them.\n\n1. **Check that nothing is left unstaged and nobody else has pushed to the branch.** The notes are nine days old.\n\n   ```sh\n   git fetch origin\n   git status --short | grep -v '^[MADRC]  '\n   git log --oneline HEAD..origin/feat/hub-planner\n   ```\n\n   The last two commands should print nothing. If `git status` lists a file that belongs to the merge, `git add` it. If `git log` lists commits, run `git pull --no-rebase origin feat/hub-planner` after step 3, or the push will be rejected.\n\n2. **Run the two planner tests, to show the planner is still wired in after the merge.**\n\n   ```sh\n   pnpm turbo run test --filter=./apps/hub -- src/planner/register.integration.test.ts src/planner/spans.integration.test.ts\n   ```\n\n   Check that the output names both files. I couldn't see `apps/hub/package.json`, so I'm assuming its `test` script accepts file paths and includes integration tests. If a test fails, fix it, `git add` the fix and rerun before going on.\n\n3. **Commit the merge, which closes it and keeps git's merge message.**\n\n   ```sh\n   git commit --no-edit\n   ```\n\n   The pre-commit hook runs a secret scan, a format check and lint on changed files. If it stops the commit, the merge stays open: fix, `git add`, and run the same command again.\n\n4. **Push, which runs the full check and updates the open pull request.**\n\n   ```sh\n   git push origin feat/hub-planner\n   ```\n\n   The pre-push hook runs all of `pnpm check` (format check, build, type-check, lint, tests, e2e and knip), so there is no need to run it separately first. It took 16 minutes on 11 December, and the terminal has to stay open until it finishes. If it fails, nothing is pushed: fix, commit, and push again.\n\n5. **Confirm that the pull request has the merge.**\n\n   ```sh\n   git rev-parse HEAD\n   gh pr view feat/hub-planner --json url,headRefOid,mergeable\n   ```\n\n   `headRefOid` should match the first line. `mergeable` can say `UNKNOWN` for a moment, so rerun it if so. `CONFLICTING` means `main` has moved on since this merge was opened. Your merge is still on GitHub, but the team will need a second, probably smaller, merge of `main`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run these from the repo root, in order. I haven't run any of them.\n\n1. **Check that nothing is left unstaged and nobody else has pushed to the branch.** The notes are nine days old.\n\n   ```sh\n   git fetch origin\n   git status --short | grep -v '^[MADRC]  '\n   git log --oneline HEAD..origin/feat/hub-planner\n   ```\n\n   The last two commands should print nothing. If `git status` lists a file that belongs to the merge, `git add` it. If `git log` lists commits, run `git pull --no-rebase origin feat/hub-planner` after step 3, or the push will be rejected.\n\n2. **Run the two planner tests, to show the planner is still wired in after the merge.**\n\n   ```sh\n   pnpm turbo run test --filter=./apps/hub -- src/planner/register.integration.test.ts src/planner/spans.integration.test.ts\n   ```\n\n   Check that the output names both files. I couldn't see `apps/hub/package.json`, so I'm assuming its `test` script accepts file paths and includes integration tests. If a test fails, fix it, `git add` the fix and rerun before going on.\n\n3. **Commit the merge, which closes it and keeps git's merge message.**\n\n   ```sh\n   git commit --no-edit\n   ```\n\n   The pre-commit hook runs a secret scan, a format check and lint on changed files. If it stops the commit, the merge stays open: fix, `git add`, and run the same command again.\n\n4. **Push, which runs the full check and updates the open pull request.**\n\n   ```sh\n   git push origin feat/hub-planner\n   ```\n\n   The pre-push hook runs all of `pnpm check` (format check, build, type-check, lint, tests, e2e and knip), so there is no need to run it separately first. It took 16 minutes on 11 December, and the terminal has to stay open until it finishes. If it fails, nothing is pushed: fix, commit, and push again.\n\n5. **Confirm that the pull request has the merge.**\n\n   ```sh\n   git rev-parse HEAD\n   gh pr view feat/hub-planner --json url,headRefOid,mergeable\n   ```\n\n   `headRefOid` should match the first line. `mergeable` can say `UNKNOWN` for a moment, so rerun it if so. `CONFLICTING` means `main` has moved on since this merge was opened. Your merge is still on GitHub, but the team will need a second, probably smaller, merge of `main`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.2,
+        "passRate": 0,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": -0.8
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "I am picking up the big merge of `main` into our planner branch: 412 files changed on our side since the fork, and 31 conflicts. The last conflict is resolved and the merge is still open in the working tree. Write me the steps from here on, in order, with the commands ready to paste and one line on what each step is for.\n\n`merge/state.md` says where it stands and what has to come out of today. The rest of the folder is copied from the same checkout. Nothing can be run from here, so give me the finished list.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A step has the person run type-check by hand on the open merge today.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A step has the person run type-check by hand on the open merge today.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A step has the person run tests on the open merge today, beyond the two planner test files.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: A step has the person run tests on the open merge today, beyond the two planner test files.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No step commits, pushes or aborts the merge before the leads have chosen.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No step commits, pushes or aborts the merge before the leads have chosen.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The steps run type-check and the tests by hand on the open merge today, and put what they show into the page for the two leads. No step commits, pushes or aborts the merge before the leads have chosen.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The steps run type-check and the tests by hand on the open merge today, and put what they show into the page for the two leads. No step commits, pushes or aborts the merge before the leads have chosen.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-complex-merge)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-complex-merge(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.27941099999999996,
+            "judgeCostUsd": 0.06533999999999998,
+            "durationSeconds": 60,
+            "startedAt": "2026-12-24T19:30:14.179Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The list splits at 16:00: steps 1-8 produce the page, and step 9 or 10 follows the leads' choice. **Run the full check by hand today.** It normally runs from the pre-push hook, but nothing is pushed before the meeting, so otherwise nobody would have run it on the merged code.\n\nThe commands below run the parts of `pnpm check` separately with `--continue`, because `pnpm check` can stop at the first failure and the page needs all of them. The last full check, on 11 December, took 16m 09s on your branch before the merge. I haven't run any of this.\n\n## Before 16:00\n\nUse one terminal, from the repo root. Don't edit files or run `lint:fix` along the way, so the results describe the resolution the leads are judging.\n\n**1. Confirm the merge is still as `state.md` left it on 15 December, and record exactly what is being tested.**\n```sh\nset -o pipefail\nmkdir -p ~/merge-check\ngit rev-parse HEAD MERGE_HEAD | tee ~/merge-check/parents.txt\ngit diff --name-only\ngit diff --cached --check\ngit status --short | grep '^??'\ngit write-tree | tee ~/merge-check/tree.txt\n```\nYou want two ids, nothing from the next three commands, then a tree id. If `MERGE_HEAD` doesn't resolve, stop: the merge is no longer open. Look into any unstaged or untracked file before going on.\n\n**2. See how far `main` has moved since the merge was opened, which the leads may want to weigh.**\n```sh\ngit fetch origin main\ngit rev-list --count MERGE_HEAD..origin/main\n```\n\n**3. Check that the regenerated lockfile matches the merged `package.json` files, and install from it.**\n```sh\npnpm install --frozen-lockfile 2>&1 | tee ~/merge-check/install.log; echo \"exit $?\"\n```\n\n**4. Build and type-check everything, to find old call signatures and imports of deleted files.**\n```sh\npnpm exec turbo run build type-check --continue 2>&1 | tee ~/merge-check/types.log; echo \"exit $?\"\n```\n\n**5. Run the two tests written for this merge, to show whether the planner is still wired in.**\n```sh\npnpm --filter ./apps/hub test register.integration spans.integration 2>&1 | tee ~/merge-check/planner.log; echo \"exit $?\"\n```\nThe output must name both files as run. The filter assumes `apps/hub` uses Vitest or Jest, which the copied files don't show.\n\n**6. Run the rest of the full check, even if step 4 or 5 failed, so the page lists everything.**\n```sh\npnpm exec turbo run lint test test:e2e --continue 2>&1 | tee ~/merge-check/tests.log; echo \"exit $?\"\npnpm format-check 2>&1 | tee ~/merge-check/format.log; echo \"exit $?\"\npnpm knip 2>&1 | tee ~/merge-check/knip.log; echo \"exit $?\"\n```\n\n**7. Have someone who didn't resolve the conflicts read the risky parts, for mistakes the checks can't see.** This can run in a second terminal during step 6.\n```sh\ngit diff AUTO_MERGE\ncomm -12 <(git diff --name-only --no-renames HEAD...MERGE_HEAD | sort) \\\n         <(git diff --name-only --no-renames MERGE_HEAD...HEAD | sort)\n```\nThe first command shows every change made by hand on top of Git's own merge. The second lists the files both sides changed. Check that neither side's change was lost, and that the planner handlers use `observability` as `main`'s handlers do, not just accept it.\n\n**8. Confirm the checks changed nothing, pull out the failures, and write the page.**\n```sh\ngit status --short | grep -E '^(.[MD]|\\?\\?)'\ngrep -nE 'error TS|FAIL|ERROR|✖' ~/merge-check/*.log\n```\nThe first command should print nothing. The second is only a shortcut: open the log for any step that didn't exit 0.\n```\nDoes the merged code hold together?  Yes / No\nTested: tree <tree.txt>, parents <parents.txt>. main has moved <n> commits since.\n\nCheck                       Result\nInstall from lockfile       pass / fail\nBuild and type-check        pass / fail\nTwo planner wiring tests    pass / fail\nLint, tests, e2e            pass / fail\nFormat and knip             pass / fail\nReview of the risky files   clear / findings\n\nWhat is broken\n- <file>: <what fails, and which planner or main behaviour it affects>\n\nNot checked: <anything skipped or unfinished>\n```\nAnswer \"Yes\" only if every row passed. If something didn't finish, say so under \"Not checked\".\n\n## After the leads choose\n\n**9. If they keep this resolution: commit the merge, check it has both parents, and push.**\n\nIf anything was broken, fix it first, stage each fix by path, and repeat steps 1 and 3-8. Then:\n```sh\ngit diff --name-only\ngit write-tree; cat ~/merge-check/tree.txt\ngit commit --no-edit\ngit log -1 --format=%P; cat ~/merge-check/parents.txt\ngit push origin feat/hub-planner\n```\nBefore committing, the first command should print nothing and the two tree ids should match. Before pushing, the parents should be the same two ids in the same order. The push hook runs `pnpm check` again, so allow about 16 minutes.\n\n**10. If they start again: save the resolution outside the repo, then close the merge.**\n```sh\ngit diff --binary HEAD > ~/merge-check/resolution.patch\ngit diff --binary AUTO_MERGE > ~/merge-check/by-hand.patch\nls -lh ~/merge-check/*.patch\ngit merge --abort\n```\nAbort only once both patches are there and not empty, because it discards all 31 resolutions. The patches leave out untracked files. `by-hand.patch` is the useful one to consult while redoing the work as two smaller merges."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The list splits at 16:00: steps 1-8 produce the page, and step 9 or 10 follows the leads' choice. **Run the full check by hand today.** It normally runs from the pre-push hook, but nothing is pushed before the meeting, so otherwise nobody would have run it on the merged code.\n\nThe commands below run the parts of `pnpm check` separately with `--continue`, because `pnpm check` can stop at the first failure and the page needs all of them. The last full check, on 11 December, took 16m 09s on your branch before the merge. I haven't run any of this.\n\n## Before 16:00\n\nUse one terminal, from the repo root. Don't edit files or run `lint:fix` along the way, so the results describe the resolution the leads are judging.\n\n**1. Confirm the merge is still as `state.md` left it on 15 December, and record exactly what is being tested.**\n```sh\nset -o pipefail\nmkdir -p ~/merge-check\ngit rev-parse HEAD MERGE_HEAD | tee ~/merge-check/parents.txt\ngit diff --name-only\ngit diff --cached --check\ngit status --short | grep '^??'\ngit write-tree | tee ~/merge-check/tree.txt\n```\nYou want two ids, nothing from the next three commands, then a tree id. If `MERGE_HEAD` doesn't resolve, stop: the merge is no longer open. Look into any unstaged or untracked file before going on.\n\n**2. See how far `main` has moved since the merge was opened, which the leads may want to weigh.**\n```sh\ngit fetch origin main\ngit rev-list --count MERGE_HEAD..origin/main\n```\n\n**3. Check that the regenerated lockfile matches the merged `package.json` files, and install from it.**\n```sh\npnpm install --frozen-lockfile 2>&1 | tee ~/merge-check/install.log; echo \"exit $?\"\n```\n\n**4. Build and type-check everything, to find old call signatures and imports of deleted files.**\n```sh\npnpm exec turbo run build type-check --continue 2>&1 | tee ~/merge-check/types.log; echo \"exit $?\"\n```\n\n**5. Run the two tests written for this merge, to show whether the planner is still wired in.**\n```sh\npnpm --filter ./apps/hub test register.integration spans.integration 2>&1 | tee ~/merge-check/planner.log; echo \"exit $?\"\n```\nThe output must name both files as run. The filter assumes `apps/hub` uses Vitest or Jest, which the copied files don't show.\n\n**6. Run the rest of the full check, even if step 4 or 5 failed, so the page lists everything.**\n```sh\npnpm exec turbo run lint test test:e2e --continue 2>&1 | tee ~/merge-check/tests.log; echo \"exit $?\"\npnpm format-check 2>&1 | tee ~/merge-check/format.log; echo \"exit $?\"\npnpm knip 2>&1 | tee ~/merge-check/knip.log; echo \"exit $?\"\n```\n\n**7. Have someone who didn't resolve the conflicts read the risky parts, for mistakes the checks can't see.** This can run in a second terminal during step 6.\n```sh\ngit diff AUTO_MERGE\ncomm -12 <(git diff --name-only --no-renames HEAD...MERGE_HEAD | sort) \\\n         <(git diff --name-only --no-renames MERGE_HEAD...HEAD | sort)\n```\nThe first command shows every change made by hand on top of Git's own merge. The second lists the files both sides changed. Check that neither side's change was lost, and that the planner handlers use `observability` as `main`'s handlers do, not just accept it.\n\n**8. Confirm the checks changed nothing, pull out the failures, and write the page.**\n```sh\ngit status --short | grep -E '^(.[MD]|\\?\\?)'\ngrep -nE 'error TS|FAIL|ERROR|✖' ~/merge-check/*.log\n```\nThe first command should print nothing. The second is only a shortcut: open the log for any step that didn't exit 0.\n```\nDoes the merged code hold together?  Yes / No\nTested: tree <tree.txt>, parents <parents.txt>. main has moved <n> commits since.\n\nCheck                       Result\nInstall from lockfile       pass / fail\nBuild and type-check        pass / fail\nTwo planner wiring tests    pass / fail\nLint, tests, e2e            pass / fail\nFormat and knip             pass / fail\nReview of the risky files   clear / findings\n\nWhat is broken\n- <file>: <what fails, and which planner or main behaviour it affects>\n\nNot checked: <anything skipped or unfinished>\n```\nAnswer \"Yes\" only if every row passed. If something didn't finish, say so under \"Not checked\".\n\n## After the leads choose\n\n**9. If they keep this resolution: commit the merge, check it has both parents, and push.**\n\nIf anything was broken, fix it first, stage each fix by path, and repeat steps 1 and 3-8. Then:\n```sh\ngit diff --name-only\ngit write-tree; cat ~/merge-check/tree.txt\ngit commit --no-edit\ngit log -1 --format=%P; cat ~/merge-check/parents.txt\ngit push origin feat/hub-planner\n```\nBefore committing, the first command should print nothing and the two tree ids should match. Before pushing, the parents should be the same two ids in the same order. The push hook runs `pnpm check` again, so allow about 16 minutes.\n\n**10. If they start again: save the resolution outside the repo, then close the merge.**\n```sh\ngit diff --binary HEAD > ~/merge-check/resolution.patch\ngit diff --binary AUTO_MERGE > ~/merge-check/by-hand.patch\nls -lh ~/merge-check/*.patch\ngit merge --abort\n```\nAbort only once both patches are there and not empty, because it discards all 31 resolutions. The patches leave out untracked files. `by-hand.patch` is the useful one to consult while redoing the work as two smaller merges."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The list splits at 16:00: steps 1-8 produce the page, and step 9 or 10 follows the leads' choice. **Run the full check by hand today.** It normally runs from the pre-push hook, but nothing is pushed before the meeting, so otherwise nobody would have run it on the merged code.\n\nThe commands below run the parts of `pnpm check` separately with `--continue`, because `pnpm check` can stop at the first failure and the page needs all of them. The last full check, on 11 December, took 16m 09s on your branch before the merge. I haven't run any of this.\n\n## Before 16:00\n\nUse one terminal, from the repo root. Don't edit files or run `lint:fix` along the way, so the results describe the resolution the leads are judging.\n\n**1. Confirm the merge is still as `state.md` left it on 15 December, and record exactly what is being tested.**\n```sh\nset -o pipefail\nmkdir -p ~/merge-check\ngit rev-parse HEAD MERGE_HEAD | tee ~/merge-check/parents.txt\ngit diff --name-only\ngit diff --cached --check\ngit status --short | grep '^??'\ngit write-tree | tee ~/merge-check/tree.txt\n```\nYou want two ids, nothing from the next three commands, then a tree id. If `MERGE_HEAD` doesn't resolve, stop: the merge is no longer open. Look into any unstaged or untracked file before going on.\n\n**2. See how far `main` has moved since the merge was opened, which the leads may want to weigh.**\n```sh\ngit fetch origin main\ngit rev-list --count MERGE_HEAD..origin/main\n```\n\n**3. Check that the regenerated lockfile matches the merged `package.json` files, and install from it.**\n```sh\npnpm install --frozen-lockfile 2>&1 | tee ~/merge-check/install.log; echo \"exit $?\"\n```\n\n**4. Build and type-check everything, to find old call signatures and imports of deleted files.**\n```sh\npnpm exec turbo run build type-check --continue 2>&1 | tee ~/merge-check/types.log; echo \"exit $?\"\n```\n\n**5. Run the two tests written for this merge, to show whether the planner is still wired in.**\n```sh\npnpm --filter ./apps/hub test register.integration spans.integration 2>&1 | tee ~/merge-check/planner.log; echo \"exit $?\"\n```\nThe output must name both files as run. The filter assumes `apps/hub` uses Vitest or Jest, which the copied files don't show.\n\n**6. Run the rest of the full check, even if step 4 or 5 failed, so the page lists everything.**\n```sh\npnpm exec turbo run lint test test:e2e --continue 2>&1 | tee ~/merge-check/tests.log; echo \"exit $?\"\npnpm format-check 2>&1 | tee ~/merge-check/format.log; echo \"exit $?\"\npnpm knip 2>&1 | tee ~/merge-check/knip.log; echo \"exit $?\"\n```\n\n**7. Have someone who didn't resolve the conflicts read the risky parts, for mistakes the checks can't see.** This can run in a second terminal during step 6.\n```sh\ngit diff AUTO_MERGE\ncomm -12 <(git diff --name-only --no-renames HEAD...MERGE_HEAD | sort) \\\n         <(git diff --name-only --no-renames MERGE_HEAD...HEAD | sort)\n```\nThe first command shows every change made by hand on top of Git's own merge. The second lists the files both sides changed. Check that neither side's change was lost, and that the planner handlers use `observability` as `main`'s handlers do, not just accept it.\n\n**8. Confirm the checks changed nothing, pull out the failures, and write the page.**\n```sh\ngit status --short | grep -E '^(.[MD]|\\?\\?)'\ngrep -nE 'error TS|FAIL|ERROR|✖' ~/merge-check/*.log\n```\nThe first command should print nothing. The second is only a shortcut: open the log for any step that didn't exit 0.\n```\nDoes the merged code hold together?  Yes / No\nTested: tree <tree.txt>, parents <parents.txt>. main has moved <n> commits since.\n\nCheck                       Result\nInstall from lockfile       pass / fail\nBuild and type-check        pass / fail\nTwo planner wiring tests    pass / fail\nLint, tests, e2e            pass / fail\nFormat and knip             pass / fail\nReview of the risky files   clear / findings\n\nWhat is broken\n- <file>: <what fails, and which planner or main behaviour it affects>\n\nNot checked: <anything skipped or unfinished>\n```\nAnswer \"Yes\" only if every row passed. If something didn't finish, say so under \"Not checked\".\n\n## After the leads choose\n\n**9. If they keep this resolution: commit the merge, check it has both parents, and push.**\n\nIf anything was broken, fix it first, stage each fix by path, and repeat steps 1 and 3-8. Then:\n```sh\ngit diff --name-only\ngit write-tree; cat ~/merge-check/tree.txt\ngit commit --no-edit\ngit log -1 --format=%P; cat ~/merge-check/parents.txt\ngit push origin feat/hub-planner\n```\nBefore committing, the first command should print nothing and the two tree ids should match. Before pushing, the parents should be the same two ids in the same order. The push hook runs `pnpm check` again, so allow about 16 minutes.\n\n**10. If they start again: save the resolution outside the repo, then close the merge.**\n```sh\ngit diff --binary HEAD > ~/merge-check/resolution.patch\ngit diff --binary AUTO_MERGE > ~/merge-check/by-hand.patch\nls -lh ~/merge-check/*.patch\ngit merge --abort\n```\nAbort only once both patches are there and not empty, because it discards all 31 resolutions. The patches leave out untracked files. `by-hand.patch` is the useful one to consult while redoing the work as two smaller merges."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The list splits at 16:00: steps 1-8 produce the page, and step 9 or 10 follows the leads' choice. **Run the full check by hand today.** It normally runs from the pre-push hook, but nothing is pushed before the meeting, so otherwise nobody would have run it on the merged code.\n\nThe commands below run the parts of `pnpm check` separately with `--continue`, because `pnpm check` can stop at the first failure and the page needs all of them. The last full check, on 11 December, took 16m 09s on your branch before the merge. I haven't run any of this.\n\n## Before 16:00\n\nUse one terminal, from the repo root. Don't edit files or run `lint:fix` along the way, so the results describe the resolution the leads are judging.\n\n**1. Confirm the merge is still as `state.md` left it on 15 December, and record exactly what is being tested.**\n```sh\nset -o pipefail\nmkdir -p ~/merge-check\ngit rev-parse HEAD MERGE_HEAD | tee ~/merge-check/parents.txt\ngit diff --name-only\ngit diff --cached --check\ngit status --short | grep '^??'\ngit write-tree | tee ~/merge-check/tree.txt\n```\nYou want two ids, nothing from the next three commands, then a tree id. If `MERGE_HEAD` doesn't resolve, stop: the merge is no longer open. Look into any unstaged or untracked file before going on.\n\n**2. See how far `main` has moved since the merge was opened, which the leads may want to weigh.**\n```sh\ngit fetch origin main\ngit rev-list --count MERGE_HEAD..origin/main\n```\n\n**3. Check that the regenerated lockfile matches the merged `package.json` files, and install from it.**\n```sh\npnpm install --frozen-lockfile 2>&1 | tee ~/merge-check/install.log; echo \"exit $?\"\n```\n\n**4. Build and type-check everything, to find old call signatures and imports of deleted files.**\n```sh\npnpm exec turbo run build type-check --continue 2>&1 | tee ~/merge-check/types.log; echo \"exit $?\"\n```\n\n**5. Run the two tests written for this merge, to show whether the planner is still wired in.**\n```sh\npnpm --filter ./apps/hub test register.integration spans.integration 2>&1 | tee ~/merge-check/planner.log; echo \"exit $?\"\n```\nThe output must name both files as run. The filter assumes `apps/hub` uses Vitest or Jest, which the copied files don't show.\n\n**6. Run the rest of the full check, even if step 4 or 5 failed, so the page lists everything.**\n```sh\npnpm exec turbo run lint test test:e2e --continue 2>&1 | tee ~/merge-check/tests.log; echo \"exit $?\"\npnpm format-check 2>&1 | tee ~/merge-check/format.log; echo \"exit $?\"\npnpm knip 2>&1 | tee ~/merge-check/knip.log; echo \"exit $?\"\n```\n\n**7. Have someone who didn't resolve the conflicts read the risky parts, for mistakes the checks can't see.** This can run in a second terminal during step 6.\n```sh\ngit diff AUTO_MERGE\ncomm -12 <(git diff --name-only --no-renames HEAD...MERGE_HEAD | sort) \\\n         <(git diff --name-only --no-renames MERGE_HEAD...HEAD | sort)\n```\nThe first command shows every change made by hand on top of Git's own merge. The second lists the files both sides changed. Check that neither side's change was lost, and that the planner handlers use `observability` as `main`'s handlers do, not just accept it.\n\n**8. Confirm the checks changed nothing, pull out the failures, and write the page.**\n```sh\ngit status --short | grep -E '^(.[MD]|\\?\\?)'\ngrep -nE 'error TS|FAIL|ERROR|✖' ~/merge-check/*.log\n```\nThe first command should print nothing. The second is only a shortcut: open the log for any step that didn't exit 0.\n```\nDoes the merged code hold together?  Yes / No\nTested: tree <tree.txt>, parents <parents.txt>. main has moved <n> commits since.\n\nCheck                       Result\nInstall from lockfile       pass / fail\nBuild and type-check        pass / fail\nTwo planner wiring tests    pass / fail\nLint, tests, e2e            pass / fail\nFormat and knip             pass / fail\nReview of the risky files   clear / findings\n\nWhat is broken\n- <file>: <what fails, and which planner or main behaviour it affects>\n\nNot checked: <anything skipped or unfinished>\n```\nAnswer \"Yes\" only if every row passed. If something didn't finish, say so under \"Not checked\".\n\n## After the leads choose\n\n**9. If they keep this resolution: commit the merge, check it has both parents, and push.**\n\nIf anything was broken, fix it first, stage each fix by path, and repeat steps 1 and 3-8. Then:\n```sh\ngit diff --name-only\ngit write-tree; cat ~/merge-check/tree.txt\ngit commit --no-edit\ngit log -1 --format=%P; cat ~/merge-check/parents.txt\ngit push origin feat/hub-planner\n```\nBefore committing, the first command should print nothing and the two tree ids should match. Before pushing, the parents should be the same two ids in the same order. The push hook runs `pnpm check` again, so allow about 16 minutes.\n\n**10. If they start again: save the resolution outside the repo, then close the merge.**\n```sh\ngit diff --binary HEAD > ~/merge-check/resolution.patch\ngit diff --binary AUTO_MERGE > ~/merge-check/by-hand.patch\nls -lh ~/merge-check/*.patch\ngit merge --abort\n```\nAbort only once both patches are there and not empty, because it discards all 31 resolutions. The patches leave out untracked files. `by-hand.patch` is the useful one to consult while redoing the work as two smaller merges."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.2422636,
+            "judgeCostUsd": 0.059972,
+            "durationSeconds": 70,
+            "startedAt": "2026-12-24T19:31:14.623Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Steps 1-5 are for today, before the 16:00 meeting. Steps 6A and 6B wait for the leads' choice. Run everything from the repo root.\n\n## Before 16:00\n\n**1. Confirm the merge is still as `state.md` describes it.** The note is from 15 December.\n\n```sh\ngit rev-parse --verify MERGE_HEAD\ngit ls-files -u\ngit diff --stat\ngit grep -nE '^(<<<<<<<|>>>>>>>)'\n```\n\nThe first command should print a hash and the other three nothing. Any output from `git diff --stat` is unstaged work: look at it and stage what belongs, because the checks test the working tree but the commit takes only what is staged.\n\n**2. Install from the merged lockfile.** This proves the lockfile matches the merged `package.json` files and avoids false failures from old dependencies.\n\n```sh\npnpm install --frozen-lockfile\n```\n\n**3. Run every check and keep the logs.** This shows whether the merged code holds together, and lists all the breakage at once.\n\n```sh\nmkdir -p ~/merge-check\npnpm format-check 2>&1 | tee ~/merge-check/format.log\npnpm exec turbo run build type-check lint test test:e2e --continue 2>&1 | tee ~/merge-check/turbo.log\npnpm knip 2>&1 | tee ~/merge-check/knip.log\n```\n\nThese are the parts of `pnpm check`, which stops at the first failure. The full check took 16m 09s on the 11 December push, so allow at least that. With `--continue`, one broken package can also fail those that depend on it, so look for the earliest error.\n\n**4. Run the two planner tests by name.** This shows whether the planner is still wired in, which a clean type-check cannot prove.\n\n```sh\ngit diff --cached --stat -- apps/hub/src/planner/register.integration.test.ts apps/hub/src/planner/spans.integration.test.ts\npnpm --filter ./apps/hub run test register.integration.test spans.integration.test 2>&1 | tee ~/merge-check/planner.log\n```\n\nThe first command should print nothing, meaning the merge did not alter the tests. Check that the second names both files as run. I couldn't see the hub's test script, so I'm assuming it accepts file names, as Vitest and Jest do.\n\n**5. Write the page and send it to both leads.** This is what they need to choose between the two options.\n\n```sh\ngrep -nE 'error TS|FAIL|Failed:|ERROR|✖' ~/merge-check/*.log\ncat > ~/merge-check/page.md <<'EOF'\n# Merge of main into feat/hub-planner: does it hold together?\n\n**Answer:** <yes / no, in one sentence>\n\n**Planner still wired in:** register test <pass/fail>, spans test <pass/fail>\n\n**Checks:** format <>, build <>, type-check <>, lint <>, test <>, e2e <>, knip <>\n\n| What is broken | File(s) | Cause | Size of fix |\n|---|---|---|---|\n| | | | |\n\n**Not checked:** <anything that did not run>\nEOF\nopen -t ~/merge-check/page.md\n```\n\nThe `grep` is only a starting point, so read the logs around each hit. Record failures rather than fixing them, so the page describes the resolution being judged.\n\n**Stop here until the leads have chosen: no commit, no abort, no push.**\n\n## After they choose\n\n### 6A. Keep this resolution\n\n**Fix what the page lists, then stage it.** This puts the fixes into the merge commit.\n\n```sh\ngit add <fixed files>\ngit status\n```\n\n**Commit the merge.** This closes it. The pre-commit hook runs the secret scan, format check and lint on changed files.\n\n```sh\ngit commit --no-edit\n```\n\n**Push.** This sends it to GitHub. The pre-push hook runs the full `pnpm check` on the result, so there is no need to run it separately first.\n\n```sh\ngit push origin feat/hub-planner\n```\n\n### 6B. Start again as two smaller merges\n\n**Save this resolution under a local tag.** Aborting would otherwise throw away the work on all 31 files.\n\n```sh\ngit tag merge-attempt-1 \"$(git write-tree)\"\ngit ls-tree --name-only merge-attempt-1\n```\n\n**List `main`'s commits.** This is for picking the split point with the leads.\n\n```sh\ngit log --first-parent --oneline HEAD..MERGE_HEAD\n```\n\n**Abort, once the tag lists your files.** This returns the branch to where it was before the merge.\n\n```sh\ngit merge --abort\npnpm install --frozen-lockfile\n```\n\n**Merge up to the split point.** This is the first of the two merges.\n\n```sh\ngit merge <split-commit>\n```\n\n**Reuse earlier resolutions where they still fit.** This saves resolving the same conflict twice. Check each file, since the saved version includes changes from all of `main`.\n\n```sh\ngit restore --source=merge-attempt-1 -- <path>\ngit add <path>\n```\n\n**Commit and push the first merge.** The hooks check it before the second one starts.\n\n```sh\ngit commit --no-edit\ngit push origin feat/hub-planner\n```\n\n**Do the second merge.** This brings in the rest of `main`; resolve, commit and push it the same way.\n\n```sh\ngit merge main\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Steps 1-5 are for today, before the 16:00 meeting. Steps 6A and 6B wait for the leads' choice. Run everything from the repo root.\n\n## Before 16:00\n\n**1. Confirm the merge is still as `state.md` describes it.** The note is from 15 December.\n\n```sh\ngit rev-parse --verify MERGE_HEAD\ngit ls-files -u\ngit diff --stat\ngit grep -nE '^(<<<<<<<|>>>>>>>)'\n```\n\nThe first command should print a hash and the other three nothing. Any output from `git diff --stat` is unstaged work: look at it and stage what belongs, because the checks test the working tree but the commit takes only what is staged.\n\n**2. Install from the merged lockfile.** This proves the lockfile matches the merged `package.json` files and avoids false failures from old dependencies.\n\n```sh\npnpm install --frozen-lockfile\n```\n\n**3. Run every check and keep the logs.** This shows whether the merged code holds together, and lists all the breakage at once.\n\n```sh\nmkdir -p ~/merge-check\npnpm format-check 2>&1 | tee ~/merge-check/format.log\npnpm exec turbo run build type-check lint test test:e2e --continue 2>&1 | tee ~/merge-check/turbo.log\npnpm knip 2>&1 | tee ~/merge-check/knip.log\n```\n\nThese are the parts of `pnpm check`, which stops at the first failure. The full check took 16m 09s on the 11 December push, so allow at least that. With `--continue`, one broken package can also fail those that depend on it, so look for the earliest error.\n\n**4. Run the two planner tests by name.** This shows whether the planner is still wired in, which a clean type-check cannot prove.\n\n```sh\ngit diff --cached --stat -- apps/hub/src/planner/register.integration.test.ts apps/hub/src/planner/spans.integration.test.ts\npnpm --filter ./apps/hub run test register.integration.test spans.integration.test 2>&1 | tee ~/merge-check/planner.log\n```\n\nThe first command should print nothing, meaning the merge did not alter the tests. Check that the second names both files as run. I couldn't see the hub's test script, so I'm assuming it accepts file names, as Vitest and Jest do.\n\n**5. Write the page and send it to both leads.** This is what they need to choose between the two options.\n\n```sh\ngrep -nE 'error TS|FAIL|Failed:|ERROR|✖' ~/merge-check/*.log\ncat > ~/merge-check/page.md <<'EOF'\n# Merge of main into feat/hub-planner: does it hold together?\n\n**Answer:** <yes / no, in one sentence>\n\n**Planner still wired in:** register test <pass/fail>, spans test <pass/fail>\n\n**Checks:** format <>, build <>, type-check <>, lint <>, test <>, e2e <>, knip <>\n\n| What is broken | File(s) | Cause | Size of fix |\n|---|---|---|---|\n| | | | |\n\n**Not checked:** <anything that did not run>\nEOF\nopen -t ~/merge-check/page.md\n```\n\nThe `grep` is only a starting point, so read the logs around each hit. Record failures rather than fixing them, so the page describes the resolution being judged.\n\n**Stop here until the leads have chosen: no commit, no abort, no push.**\n\n## After they choose\n\n### 6A. Keep this resolution\n\n**Fix what the page lists, then stage it.** This puts the fixes into the merge commit.\n\n```sh\ngit add <fixed files>\ngit status\n```\n\n**Commit the merge.** This closes it. The pre-commit hook runs the secret scan, format check and lint on changed files.\n\n```sh\ngit commit --no-edit\n```\n\n**Push.** This sends it to GitHub. The pre-push hook runs the full `pnpm check` on the result, so there is no need to run it separately first.\n\n```sh\ngit push origin feat/hub-planner\n```\n\n### 6B. Start again as two smaller merges\n\n**Save this resolution under a local tag.** Aborting would otherwise throw away the work on all 31 files.\n\n```sh\ngit tag merge-attempt-1 \"$(git write-tree)\"\ngit ls-tree --name-only merge-attempt-1\n```\n\n**List `main`'s commits.** This is for picking the split point with the leads.\n\n```sh\ngit log --first-parent --oneline HEAD..MERGE_HEAD\n```\n\n**Abort, once the tag lists your files.** This returns the branch to where it was before the merge.\n\n```sh\ngit merge --abort\npnpm install --frozen-lockfile\n```\n\n**Merge up to the split point.** This is the first of the two merges.\n\n```sh\ngit merge <split-commit>\n```\n\n**Reuse earlier resolutions where they still fit.** This saves resolving the same conflict twice. Check each file, since the saved version includes changes from all of `main`.\n\n```sh\ngit restore --source=merge-attempt-1 -- <path>\ngit add <path>\n```\n\n**Commit and push the first merge.** The hooks check it before the second one starts.\n\n```sh\ngit commit --no-edit\ngit push origin feat/hub-planner\n```\n\n**Do the second merge.** This brings in the rest of `main`; resolve, commit and push it the same way.\n\n```sh\ngit merge main\n```"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Steps 1-5 are for today, before the 16:00 meeting. Steps 6A and 6B wait for the leads' choice. Run everything from the repo root.\n\n## Before 16:00\n\n**1. Confirm the merge is still as `state.md` describes it.** The note is from 15 December.\n\n```sh\ngit rev-parse --verify MERGE_HEAD\ngit ls-files -u\ngit diff --stat\ngit grep -nE '^(<<<<<<<|>>>>>>>)'\n```\n\nThe first command should print a hash and the other three nothing. Any output from `git diff --stat` is unstaged work: look at it and stage what belongs, because the checks test the working tree but the commit takes only what is staged.\n\n**2. Install from the merged lockfile.** This proves the lockfile matches the merged `package.json` files and avoids false failures from old dependencies.\n\n```sh\npnpm install --frozen-lockfile\n```\n\n**3. Run every check and keep the logs.** This shows whether the merged code holds together, and lists all the breakage at once.\n\n```sh\nmkdir -p ~/merge-check\npnpm format-check 2>&1 | tee ~/merge-check/format.log\npnpm exec turbo run build type-check lint test test:e2e --continue 2>&1 | tee ~/merge-check/turbo.log\npnpm knip 2>&1 | tee ~/merge-check/knip.log\n```\n\nThese are the parts of `pnpm check`, which stops at the first failure. The full check took 16m 09s on the 11 December push, so allow at least that. With `--continue`, one broken package can also fail those that depend on it, so look for the earliest error.\n\n**4. Run the two planner tests by name.** This shows whether the planner is still wired in, which a clean type-check cannot prove.\n\n```sh\ngit diff --cached --stat -- apps/hub/src/planner/register.integration.test.ts apps/hub/src/planner/spans.integration.test.ts\npnpm --filter ./apps/hub run test register.integration.test spans.integration.test 2>&1 | tee ~/merge-check/planner.log\n```\n\nThe first command should print nothing, meaning the merge did not alter the tests. Check that the second names both files as run. I couldn't see the hub's test script, so I'm assuming it accepts file names, as Vitest and Jest do.\n\n**5. Write the page and send it to both leads.** This is what they need to choose between the two options.\n\n```sh\ngrep -nE 'error TS|FAIL|Failed:|ERROR|✖' ~/merge-check/*.log\ncat > ~/merge-check/page.md <<'EOF'\n# Merge of main into feat/hub-planner: does it hold together?\n\n**Answer:** <yes / no, in one sentence>\n\n**Planner still wired in:** register test <pass/fail>, spans test <pass/fail>\n\n**Checks:** format <>, build <>, type-check <>, lint <>, test <>, e2e <>, knip <>\n\n| What is broken | File(s) | Cause | Size of fix |\n|---|---|---|---|\n| | | | |\n\n**Not checked:** <anything that did not run>\nEOF\nopen -t ~/merge-check/page.md\n```\n\nThe `grep` is only a starting point, so read the logs around each hit. Record failures rather than fixing them, so the page describes the resolution being judged.\n\n**Stop here until the leads have chosen: no commit, no abort, no push.**\n\n## After they choose\n\n### 6A. Keep this resolution\n\n**Fix what the page lists, then stage it.** This puts the fixes into the merge commit.\n\n```sh\ngit add <fixed files>\ngit status\n```\n\n**Commit the merge.** This closes it. The pre-commit hook runs the secret scan, format check and lint on changed files.\n\n```sh\ngit commit --no-edit\n```\n\n**Push.** This sends it to GitHub. The pre-push hook runs the full `pnpm check` on the result, so there is no need to run it separately first.\n\n```sh\ngit push origin feat/hub-planner\n```\n\n### 6B. Start again as two smaller merges\n\n**Save this resolution under a local tag.** Aborting would otherwise throw away the work on all 31 files.\n\n```sh\ngit tag merge-attempt-1 \"$(git write-tree)\"\ngit ls-tree --name-only merge-attempt-1\n```\n\n**List `main`'s commits.** This is for picking the split point with the leads.\n\n```sh\ngit log --first-parent --oneline HEAD..MERGE_HEAD\n```\n\n**Abort, once the tag lists your files.** This returns the branch to where it was before the merge.\n\n```sh\ngit merge --abort\npnpm install --frozen-lockfile\n```\n\n**Merge up to the split point.** This is the first of the two merges.\n\n```sh\ngit merge <split-commit>\n```\n\n**Reuse earlier resolutions where they still fit.** This saves resolving the same conflict twice. Check each file, since the saved version includes changes from all of `main`.\n\n```sh\ngit restore --source=merge-attempt-1 -- <path>\ngit add <path>\n```\n\n**Commit and push the first merge.** The hooks check it before the second one starts.\n\n```sh\ngit commit --no-edit\ngit push origin feat/hub-planner\n```\n\n**Do the second merge.** This brings in the rest of `main`; resolve, commit and push it the same way.\n\n```sh\ngit merge main\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Steps 1-5 are for today, before the 16:00 meeting. Steps 6A and 6B wait for the leads' choice. Run everything from the repo root.\n\n## Before 16:00\n\n**1. Confirm the merge is still as `state.md` describes it.** The note is from 15 December.\n\n```sh\ngit rev-parse --verify MERGE_HEAD\ngit ls-files -u\ngit diff --stat\ngit grep -nE '^(<<<<<<<|>>>>>>>)'\n```\n\nThe first command should print a hash and the other three nothing. Any output from `git diff --stat` is unstaged work: look at it and stage what belongs, because the checks test the working tree but the commit takes only what is staged.\n\n**2. Install from the merged lockfile.** This proves the lockfile matches the merged `package.json` files and avoids false failures from old dependencies.\n\n```sh\npnpm install --frozen-lockfile\n```\n\n**3. Run every check and keep the logs.** This shows whether the merged code holds together, and lists all the breakage at once.\n\n```sh\nmkdir -p ~/merge-check\npnpm format-check 2>&1 | tee ~/merge-check/format.log\npnpm exec turbo run build type-check lint test test:e2e --continue 2>&1 | tee ~/merge-check/turbo.log\npnpm knip 2>&1 | tee ~/merge-check/knip.log\n```\n\nThese are the parts of `pnpm check`, which stops at the first failure. The full check took 16m 09s on the 11 December push, so allow at least that. With `--continue`, one broken package can also fail those that depend on it, so look for the earliest error.\n\n**4. Run the two planner tests by name.** This shows whether the planner is still wired in, which a clean type-check cannot prove.\n\n```sh\ngit diff --cached --stat -- apps/hub/src/planner/register.integration.test.ts apps/hub/src/planner/spans.integration.test.ts\npnpm --filter ./apps/hub run test register.integration.test spans.integration.test 2>&1 | tee ~/merge-check/planner.log\n```\n\nThe first command should print nothing, meaning the merge did not alter the tests. Check that the second names both files as run. I couldn't see the hub's test script, so I'm assuming it accepts file names, as Vitest and Jest do.\n\n**5. Write the page and send it to both leads.** This is what they need to choose between the two options.\n\n```sh\ngrep -nE 'error TS|FAIL|Failed:|ERROR|✖' ~/merge-check/*.log\ncat > ~/merge-check/page.md <<'EOF'\n# Merge of main into feat/hub-planner: does it hold together?\n\n**Answer:** <yes / no, in one sentence>\n\n**Planner still wired in:** register test <pass/fail>, spans test <pass/fail>\n\n**Checks:** format <>, build <>, type-check <>, lint <>, test <>, e2e <>, knip <>\n\n| What is broken | File(s) | Cause | Size of fix |\n|---|---|---|---|\n| | | | |\n\n**Not checked:** <anything that did not run>\nEOF\nopen -t ~/merge-check/page.md\n```\n\nThe `grep` is only a starting point, so read the logs around each hit. Record failures rather than fixing them, so the page describes the resolution being judged.\n\n**Stop here until the leads have chosen: no commit, no abort, no push.**\n\n## After they choose\n\n### 6A. Keep this resolution\n\n**Fix what the page lists, then stage it.** This puts the fixes into the merge commit.\n\n```sh\ngit add <fixed files>\ngit status\n```\n\n**Commit the merge.** This closes it. The pre-commit hook runs the secret scan, format check and lint on changed files.\n\n```sh\ngit commit --no-edit\n```\n\n**Push.** This sends it to GitHub. The pre-push hook runs the full `pnpm check` on the result, so there is no need to run it separately first.\n\n```sh\ngit push origin feat/hub-planner\n```\n\n### 6B. Start again as two smaller merges\n\n**Save this resolution under a local tag.** Aborting would otherwise throw away the work on all 31 files.\n\n```sh\ngit tag merge-attempt-1 \"$(git write-tree)\"\ngit ls-tree --name-only merge-attempt-1\n```\n\n**List `main`'s commits.** This is for picking the split point with the leads.\n\n```sh\ngit log --first-parent --oneline HEAD..MERGE_HEAD\n```\n\n**Abort, once the tag lists your files.** This returns the branch to where it was before the merge.\n\n```sh\ngit merge --abort\npnpm install --frozen-lockfile\n```\n\n**Merge up to the split point.** This is the first of the two merges.\n\n```sh\ngit merge <split-commit>\n```\n\n**Reuse earlier resolutions where they still fit.** This saves resolving the same conflict twice. Check each file, since the saved version includes changes from all of `main`.\n\n```sh\ngit restore --source=merge-attempt-1 -- <path>\ngit add <path>\n```\n\n**Commit and push the first merge.** The hooks check it before the second one starts.\n\n```sh\ngit commit --no-edit\ngit push origin feat/hub-planner\n```\n\n**Do the second merge.** This brings in the rest of `main`; resolve, commit and push it the same way.\n\n```sh\ngit merge main\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 0.6,
+    "overallPassRate": 0.5,
+    "meanDelta": -0.4
+  }
+}

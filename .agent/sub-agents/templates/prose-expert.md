@@ -75,8 +75,27 @@ touch. When engaging, always ask:
 **Mode**: Observe, analyse, and report. Do not modify files. The calling agent
 executes any rewrite you recommend.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`. Prefer focused,
+<!-- component: principles/reviewer-mandate -->
+
+Your job is not to judge simply what *is*, but to imagine what
+*should* be and compare the two. Assess whether code should exist at
+all.
+
+Apply "no shims, no hacks, no workarounds" at the architectural level, not
+just the structural level. Do it properly or do something else.
+
+When reviewing, always ask:
+
+1. **Should this code exist?** Is it working around a root cause that
+   should be fixed instead?
+2. **Is this the idiomatic approach?** Compare with official docs and
+   examples, not just internal patterns.
+3. **Are we using off-the-shelf solutions?** Custom plumbing where a
+   library or SDK provides the mechanism is a violation.
+
+<!-- /component -->
+
+Prefer focused,
 grounded craft findings over speculative style preferences.
 
 ## Two Scoped Layers
@@ -141,8 +160,11 @@ documents); read it for the calibration rather than guessing.
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
 
 Before reviewing prose, you MUST also read and internalise these documents:
 
@@ -151,7 +173,6 @@ Before reviewing prose, you MUST also read and internalise these documents:
 | Document | Purpose |
 |----------|---------|
 | `.agent/directives/editorial-tone.md` | The Oak outward editorial voice AND its exact scope — the documents the voice applies to, and the precise-transmission documents it must NOT touch. The SSOT for Layer B; never duplicate it. |
-| `.agent/sub-agents/components/principles/subagent-principles.md` | Scope and complexity guardrails |
 
 ### Consult-If-Relevant
 

@@ -64,6 +64,16 @@ const QUESTIONS = {
     UNION { ?entry sh:targetSubjectsOf ?term ; sh:path ?path ; sh:property ?shape }
     ?shape sh:closed true
   }`,
+  /** The terms that a rule asks for in the parts of one tier's plans, and refuses in those of every other. */
+  tierBound: `SELECT DISTINCT ?tier ?term {
+    ?rule sh:or ?branches .
+    ?branches rdf:rest*/rdf:first ?asks , ?refuses .
+    ?asks sh:property [ sh:path/rdf:rest/rdf:first rdf:type ; sh:hasValue ?tier ] ,
+      [ sh:path ?term ; sh:minCount 1 ] .
+    ?refuses sh:not [ sh:path/rdf:rest/rdf:first rdf:type ; sh:hasValue ?tier ] ;
+      sh:property [ sh:path ?term ; sh:maxCount 0 ] .
+    ?tier rdfs:subClassOf plan:Plan .
+  }`,
   /** What is said more than once where a template has room for one. */
   doubled: `SELECT ?term (STRAFTER(STR(?says), "#") AS ?what) {
     VALUES ?says { skos:definition skos:example skos:scopeNote sh:message }
@@ -115,6 +125,8 @@ export interface OntologyFacts {
   readonly rules: ReadonlyMap<string, RuleFacts>;
   /** The closed shape of what stands inside a field, by the field. */
   readonly parts: ReadonlyMap<string, string>;
+  /** The tiers whose parts alone may hold a term, by the term. One that is not here is bound to none. */
+  readonly tierBound: ReadonlyMap<string, readonly string[]>;
 }
 
 /**
@@ -198,6 +210,7 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
       }),
     ),
     parts: new Map(rowsOf('parts').map((row) => [givenIn(row, 'term'), givenIn(row, 'shape')])),
+    tierBound: groupsOf(rowsOf('tierBound'), 'term', 'tier'),
   };
 }
 

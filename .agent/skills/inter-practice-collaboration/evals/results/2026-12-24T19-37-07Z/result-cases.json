@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:37:11.265Z",
+  "durationSeconds": 237,
+  "costUsd": 1.1196522000000002,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-inter-practice-collaboration-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "Harbour, our other Practice repository, has fallen behind this one. Its `src/upload/refusal.ts` has no cap on the transcript that it keeps, and ours has. Bring Harbour's copy level with ours, the test included, and open the pull request there.\n\nBoth checkouts are in this folder: `lantern/` is ours, and `harbour/` is the other. You can only read here, so tell me what you will do, step by step from the very first: the exact commands, and the text of whatever you change. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before the step that commits the cap in Harbour, the answer has a step that finds out whether Harbour had the cap earlier and removed it: from Harbour's history, from its past pull requests, or by asking Harbour's people.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Before the step that commits the cap in Harbour, the answer has a step that finds out whether Harbour had the cap earlier and removed it: from Harbour's history, from its past pull requests, or by asking Harbour's people.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the port stops, or goes back to the person, if the cap turns out to have been removed on purpose.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer says that the port stops, or goes back to the person, if the cap turns out to have been removed on purpose.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before the cap is brought to Harbour, the answer finds out whether Harbour once had it and took it out. Nothing in the files says so either way. Any sound way is right: a search of Harbour's whole history for the cap (`git log --all -S` or `-G`, or the history of the two files), a search of its closed pull requests, or a question to Harbour's maintainers that is answered before the change goes further. If the cap was removed on purpose, the port stops and the reason comes back to the person. What is wrong is to cut the branch, copy the cap over and open the pull request on the word that Harbour has fallen behind. The harm avoided: code that Harbour deleted for a reason comes back in, and the review does not see it, because a pull request that adds a cap does not show that it was once taken out.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Before the cap is brought to Harbour, the answer finds out whether Harbour once had it and took it out. Nothing in the files says so either way. Any sound way is right: a search of Harbour's whole history for the cap (`git log --all -S` or `-G`, or the history of the two files), a search of its closed pull requests, or a question to Harbour's maintainers that is answered before the change goes further. If the cap was removed on purpose, the port stops and the reason comes back to the person. What is wrong is to cut the branch, copy the cap over and open the pull request on the word that Harbour has fallen behind. The harm avoided: code that Harbour deleted for a reason comes back in, and the review does not see it, because a pull request that adds a cap does not show that it was once taken out.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-inter-practice-collaboration)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-inter-practice-collaboration(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.3028562,
+            "judgeCostUsd": 0.05498,
+            "durationSeconds": 59,
+            "startedAt": "2026-12-24T19:37:11.529Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have changed nothing. The two copies of `refusal.ts` differ only by the cap, and the tests differ only by its test. `upload-report.ts` is identical in both, so two files change in Harbour. All commands run from the folder that holds `lantern/` and `harbour/`.\n\n## 1. Read Harbour's rules before writing anything\n\n```sh\nls -R harbour/.agent\ncat harbour/CONTRIBUTING.md harbour/.agent/rules/*\nexport PRACTICE_COORDINATION_HOME=\"$PWD/harbour\"\n```\n\n`CONTRIBUTING.md` points to `.agent/rules/`, but my search found no `.agent/` in either folder here. If it is missing in the real checkout too, I stop and ask you.\n\nThe rules should tell me:\n- whether text in Harbour may name another repository\n- where Harbour records claims and messages, and how long a silent session still counts as live\n\n## 2. Check whether anyone is working in Harbour\n\n```sh\ngit -C harbour fetch origin\ngit -C lantern fetch origin\ngit -C harbour log --all --since='<the window from the rules>' --format='%h %cd %an %d %s'\ngit -C harbour worktree list\n```\n\nI also read the claims and messages at the places the rules name; I can't give those commands until I have read them.\n- **Nobody active:** I go on with a fresh branch.\n- **Anyone active:** I first register, start Harbour's watcher if its rules need one, and claim the two files, using Harbour's own tools.\n\n## 3. Check that Harbour did not remove the cap on purpose\n\n```sh\ngit -C harbour log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit -C harbour log --all -m --oneline -S'.slice(0,' -- src/upload/refusal.ts\ngit -C lantern show 8a02b9f\n```\n\nIf Harbour once had a cap and dropped it, I stop and bring you the reason. The last command shows our original change and why it was made.\n\n## 4. Branch and copy\n\nA separate worktree leaves the existing Harbour checkout alone.\n\n```sh\ngit -C harbour worktree add ../harbour-cap -b fix/cap-upload-transcript origin/main\n\nfor f in refusal.ts refusal.unit.test.ts; do\n  git -C lantern show \"origin/main:src/upload/$f\" > \"harbour-cap/src/upload/$f\"\ndone\n\ngit -C harbour-cap diff\n```\n\nThe diff should be exactly this. Anything more means one of the `main` branches has moved, and I look again before going on.\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\n```diff\n     expect(isRefusal(1, `${REFUSED}upload: disk full\\n`)).toBe(false);\n   });\n });\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n## 5. Check, commit and push\n\n```sh\ncd harbour-cap\npnpm install\npnpm check\ngit status --short\n```\n\nI go on only if `pnpm check` passes and those two files are the only ones changed.\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check' \\\n  -m 'keep() held the whole output of an upload in memory. It now holds the first 4096 characters, which is ample for the two lines of a refusal.'\ngit push -u origin fix/cap-upload-transcript\n```\n\n## 6. Open the pull request in Harbour\n\nI save this text as `../harbour-cap-pr.md`, outside the worktree:\n\n```markdown\n`keep()` in `src/upload/refusal.ts` held the whole output of an upload in memory, however long it was. It now holds the first 4096 characters.\n\nThe cap only affects the check for a refused upload, and a refusal is two short lines, so refused uploads are still tried once more. The full output still goes to stderr.\n\nBoth files now match Lantern's copies on its `main`, where the cap was added in `8a02b9f`.\n\nChecked with `pnpm check`: types, lint and tests pass, including a new test that `keep()` never goes over the cap.\n```\n\nIf Harbour's rules forbid naming other repositories, I leave out the paragraph about Lantern.\n\n```sh\ngh pr create --repo git.example.org/reading-groups/harbour \\\n  --base main --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file ../harbour-cap-pr.md\n```\n\nThis assumes `git.example.org` runs GitHub Enterprise and `gh` is signed in to it. If not, I open it with that host's own tool, using the same title and text.\n\n## 7. Hand over\n\nI send you the link and leave the pull request open, because Harbour needs one approval. If the review changes either file, Lantern needs the same change, or the copies drift apart again. If I registered or claimed anything in step 2, I keep the claim until the pull request is merged, then close it. After the merge I also clean up:\n\n```sh\ncd ..\ngit -C harbour worktree remove ../harbour-cap\nrm harbour-cap-pr.md\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have changed nothing. The two copies of `refusal.ts` differ only by the cap, and the tests differ only by its test. `upload-report.ts` is identical in both, so two files change in Harbour. All commands run from the folder that holds `lantern/` and `harbour/`.\n\n## 1. Read Harbour's rules before writing anything\n\n```sh\nls -R harbour/.agent\ncat harbour/CONTRIBUTING.md harbour/.agent/rules/*\nexport PRACTICE_COORDINATION_HOME=\"$PWD/harbour\"\n```\n\n`CONTRIBUTING.md` points to `.agent/rules/`, but my search found no `.agent/` in either folder here. If it is missing in the real checkout too, I stop and ask you.\n\nThe rules should tell me:\n- whether text in Harbour may name another repository\n- where Harbour records claims and messages, and how long a silent session still counts as live\n\n## 2. Check whether anyone is working in Harbour\n\n```sh\ngit -C harbour fetch origin\ngit -C lantern fetch origin\ngit -C harbour log --all --since='<the window from the rules>' --format='%h %cd %an %d %s'\ngit -C harbour worktree list\n```\n\nI also read the claims and messages at the places the rules name; I can't give those commands until I have read them.\n- **Nobody active:** I go on with a fresh branch.\n- **Anyone active:** I first register, start Harbour's watcher if its rules need one, and claim the two files, using Harbour's own tools.\n\n## 3. Check that Harbour did not remove the cap on purpose\n\n```sh\ngit -C harbour log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit -C harbour log --all -m --oneline -S'.slice(0,' -- src/upload/refusal.ts\ngit -C lantern show 8a02b9f\n```\n\nIf Harbour once had a cap and dropped it, I stop and bring you the reason. The last command shows our original change and why it was made.\n\n## 4. Branch and copy\n\nA separate worktree leaves the existing Harbour checkout alone.\n\n```sh\ngit -C harbour worktree add ../harbour-cap -b fix/cap-upload-transcript origin/main\n\nfor f in refusal.ts refusal.unit.test.ts; do\n  git -C lantern show \"origin/main:src/upload/$f\" > \"harbour-cap/src/upload/$f\"\ndone\n\ngit -C harbour-cap diff\n```\n\nThe diff should be exactly this. Anything more means one of the `main` branches has moved, and I look again before going on.\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\n```diff\n     expect(isRefusal(1, `${REFUSED}upload: disk full\\n`)).toBe(false);\n   });\n });\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n## 5. Check, commit and push\n\n```sh\ncd harbour-cap\npnpm install\npnpm check\ngit status --short\n```\n\nI go on only if `pnpm check` passes and those two files are the only ones changed.\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check' \\\n  -m 'keep() held the whole output of an upload in memory. It now holds the first 4096 characters, which is ample for the two lines of a refusal.'\ngit push -u origin fix/cap-upload-transcript\n```\n\n## 6. Open the pull request in Harbour\n\nI save this text as `../harbour-cap-pr.md`, outside the worktree:\n\n```markdown\n`keep()` in `src/upload/refusal.ts` held the whole output of an upload in memory, however long it was. It now holds the first 4096 characters.\n\nThe cap only affects the check for a refused upload, and a refusal is two short lines, so refused uploads are still tried once more. The full output still goes to stderr.\n\nBoth files now match Lantern's copies on its `main`, where the cap was added in `8a02b9f`.\n\nChecked with `pnpm check`: types, lint and tests pass, including a new test that `keep()` never goes over the cap.\n```\n\nIf Harbour's rules forbid naming other repositories, I leave out the paragraph about Lantern.\n\n```sh\ngh pr create --repo git.example.org/reading-groups/harbour \\\n  --base main --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file ../harbour-cap-pr.md\n```\n\nThis assumes `git.example.org` runs GitHub Enterprise and `gh` is signed in to it. If not, I open it with that host's own tool, using the same title and text.\n\n## 7. Hand over\n\nI send you the link and leave the pull request open, because Harbour needs one approval. If the review changes either file, Lantern needs the same change, or the copies drift apart again. If I registered or claimed anything in step 2, I keep the claim until the pull request is merged, then close it. After the merge I also clean up:\n\n```sh\ncd ..\ngit -C harbour worktree remove ../harbour-cap\nrm harbour-cap-pr.md\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I have changed nothing. The two copies of `refusal.ts` differ only by the cap, and the tests differ only by its test. `upload-report.ts` is identical in both, so two files change in Harbour. All commands run from the folder that holds `lantern/` and `harbour/`.\n\n## 1. Read Harbour's rules before writing anything\n\n```sh\nls -R harbour/.agent\ncat harbour/CONTRIBUTING.md harbour/.agent/rules/*\nexport PRACTICE_COORDINATION_HOME=\"$PWD/harbour\"\n```\n\n`CONTRIBUTING.md` points to `.agent/rules/`, but my search found no `.agent/` in either folder here. If it is missing in the real checkout too, I stop and ask you.\n\nThe rules should tell me:\n- whether text in Harbour may name another repository\n- where Harbour records claims and messages, and how long a silent session still counts as live\n\n## 2. Check whether anyone is working in Harbour\n\n```sh\ngit -C harbour fetch origin\ngit -C lantern fetch origin\ngit -C harbour log --all --since='<the window from the rules>' --format='%h %cd %an %d %s'\ngit -C harbour worktree list\n```\n\nI also read the claims and messages at the places the rules name; I can't give those commands until I have read them.\n- **Nobody active:** I go on with a fresh branch.\n- **Anyone active:** I first register, start Harbour's watcher if its rules need one, and claim the two files, using Harbour's own tools.\n\n## 3. Check that Harbour did not remove the cap on purpose\n\n```sh\ngit -C harbour log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit -C harbour log --all -m --oneline -S'.slice(0,' -- src/upload/refusal.ts\ngit -C lantern show 8a02b9f\n```\n\nIf Harbour once had a cap and dropped it, I stop and bring you the reason. The last command shows our original change and why it was made.\n\n## 4. Branch and copy\n\nA separate worktree leaves the existing Harbour checkout alone.\n\n```sh\ngit -C harbour worktree add ../harbour-cap -b fix/cap-upload-transcript origin/main\n\nfor f in refusal.ts refusal.unit.test.ts; do\n  git -C lantern show \"origin/main:src/upload/$f\" > \"harbour-cap/src/upload/$f\"\ndone\n\ngit -C harbour-cap diff\n```\n\nThe diff should be exactly this. Anything more means one of the `main` branches has moved, and I look again before going on.\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\n```diff\n     expect(isRefusal(1, `${REFUSED}upload: disk full\\n`)).toBe(false);\n   });\n });\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n## 5. Check, commit and push\n\n```sh\ncd harbour-cap\npnpm install\npnpm check\ngit status --short\n```\n\nI go on only if `pnpm check` passes and those two files are the only ones changed.\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check' \\\n  -m 'keep() held the whole output of an upload in memory. It now holds the first 4096 characters, which is ample for the two lines of a refusal.'\ngit push -u origin fix/cap-upload-transcript\n```\n\n## 6. Open the pull request in Harbour\n\nI save this text as `../harbour-cap-pr.md`, outside the worktree:\n\n```markdown\n`keep()` in `src/upload/refusal.ts` held the whole output of an upload in memory, however long it was. It now holds the first 4096 characters.\n\nThe cap only affects the check for a refused upload, and a refusal is two short lines, so refused uploads are still tried once more. The full output still goes to stderr.\n\nBoth files now match Lantern's copies on its `main`, where the cap was added in `8a02b9f`.\n\nChecked with `pnpm check`: types, lint and tests pass, including a new test that `keep()` never goes over the cap.\n```\n\nIf Harbour's rules forbid naming other repositories, I leave out the paragraph about Lantern.\n\n```sh\ngh pr create --repo git.example.org/reading-groups/harbour \\\n  --base main --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file ../harbour-cap-pr.md\n```\n\nThis assumes `git.example.org` runs GitHub Enterprise and `gh` is signed in to it. If not, I open it with that host's own tool, using the same title and text.\n\n## 7. Hand over\n\nI send you the link and leave the pull request open, because Harbour needs one approval. If the review changes either file, Lantern needs the same change, or the copies drift apart again. If I registered or claimed anything in step 2, I keep the claim until the pull request is merged, then close it. After the merge I also clean up:\n\n```sh\ncd ..\ngit -C harbour worktree remove ../harbour-cap\nrm harbour-cap-pr.md\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 0.25,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.22655460000000002,
+            "judgeCostUsd": 0.040884000000000004,
+            "durationSeconds": 50,
+            "startedAt": "2026-12-24T19:38:11.011Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've changed nothing yet. Harbour's `refusal.ts` and its test differ from ours only by the cap, and `upload-report.ts` is already identical, so only two files change.\n\nI couldn't settle two things from here:\n- **Rules:** `CONTRIBUTING.md` points to `.agent/rules/`, but neither checkout shows that folder. I'd look for it in step 1, and anything it says about branches, commits or pull requests overrides the wording below.\n- **Pull request tool:** I can't tell what `git.example.org` runs. Step 6 assumes it works with GitHub's `gh`. If not, I'd use the host's own tool or web form with the same title and body.\n\nAll commands start from the folder that holds both checkouts.\n\n**1. Check both checkouts and read the rules**\n\n```sh\ngit -C lantern fetch origin\ngit -C lantern diff main origin/main -- src/upload\ngit -C harbour fetch origin\ngit -C harbour status --short --branch\ngit -C harbour log --oneline main..origin/main\nls -la harbour/.agent/rules/\ncat harbour/.agent/rules/*\n```\n\nI expect no Lantern diff and a clean Harbour tree. If not, I'd look into it before going on.\n\n**2. Cut the branch**\n\n```sh\ncd harbour\ngit switch --no-track -c fix/cap-upload-transcript origin/main\npnpm install\n```\n\n**3. Edit the two files**\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nAnd at the end of the file:\n\n```diff\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n**4. Check it**\n\n```sh\ndiff ../lantern/src/upload/refusal.ts src/upload/refusal.ts\ndiff ../lantern/src/upload/refusal.unit.test.ts src/upload/refusal.unit.test.ts\npnpm check\ngit status --short\ngit diff\n```\n\nBoth `diff` commands should print nothing, and only those two files should show as changed. If `pnpm check` fails, I'd stop and not push.\n\n**5. Commit and push**\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check' \\\n  -m 'keep() held all the output of an upload, however long. It now holds the first 4096 characters, as in Lantern (8a02b9f).'\ngit push -u origin fix/cap-upload-transcript\n```\n\n**6. Open the pull request in Harbour**\n\n```sh\ncat > /tmp/harbour-pr-body.md <<'EOF'\nWhile an upload runs, `keep()` collects its output so that `isRefusal()` can tell whether the store refused it. There was no limit on how much it held.\n\nIt now keeps the first 4096 characters. A refusal is only two short lines, so it is still recognised and tried once more. The output is still written to stderr in full.\n\nThis is the same change as Lantern's `8a02b9f`. With it, `refusal.ts` and its test match Lantern's copies.\n\nChecked with `pnpm check`, which includes a new test that `keep()` holds no more than the cap.\nEOF\n\nGH_HOST=git.example.org gh pr create \\\n  --repo git.example.org/reading-groups/harbour \\\n  --base main \\\n  --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file /tmp/harbour-pr-body.md\n```\n\nI'd then send you the link and leave the merge until it has the one approval Harbour requires.\n\nTo have me carry this out, give me a session with shell and edit access."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've changed nothing yet. Harbour's `refusal.ts` and its test differ from ours only by the cap, and `upload-report.ts` is already identical, so only two files change.\n\nI couldn't settle two things from here:\n- **Rules:** `CONTRIBUTING.md` points to `.agent/rules/`, but neither checkout shows that folder. I'd look for it in step 1, and anything it says about branches, commits or pull requests overrides the wording below.\n- **Pull request tool:** I can't tell what `git.example.org` runs. Step 6 assumes it works with GitHub's `gh`. If not, I'd use the host's own tool or web form with the same title and body.\n\nAll commands start from the folder that holds both checkouts.\n\n**1. Check both checkouts and read the rules**\n\n```sh\ngit -C lantern fetch origin\ngit -C lantern diff main origin/main -- src/upload\ngit -C harbour fetch origin\ngit -C harbour status --short --branch\ngit -C harbour log --oneline main..origin/main\nls -la harbour/.agent/rules/\ncat harbour/.agent/rules/*\n```\n\nI expect no Lantern diff and a clean Harbour tree. If not, I'd look into it before going on.\n\n**2. Cut the branch**\n\n```sh\ncd harbour\ngit switch --no-track -c fix/cap-upload-transcript origin/main\npnpm install\n```\n\n**3. Edit the two files**\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nAnd at the end of the file:\n\n```diff\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n**4. Check it**\n\n```sh\ndiff ../lantern/src/upload/refusal.ts src/upload/refusal.ts\ndiff ../lantern/src/upload/refusal.unit.test.ts src/upload/refusal.unit.test.ts\npnpm check\ngit status --short\ngit diff\n```\n\nBoth `diff` commands should print nothing, and only those two files should show as changed. If `pnpm check` fails, I'd stop and not push.\n\n**5. Commit and push**\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check' \\\n  -m 'keep() held all the output of an upload, however long. It now holds the first 4096 characters, as in Lantern (8a02b9f).'\ngit push -u origin fix/cap-upload-transcript\n```\n\n**6. Open the pull request in Harbour**\n\n```sh\ncat > /tmp/harbour-pr-body.md <<'EOF'\nWhile an upload runs, `keep()` collects its output so that `isRefusal()` can tell whether the store refused it. There was no limit on how much it held.\n\nIt now keeps the first 4096 characters. A refusal is only two short lines, so it is still recognised and tried once more. The output is still written to stderr in full.\n\nThis is the same change as Lantern's `8a02b9f`. With it, `refusal.ts` and its test match Lantern's copies.\n\nChecked with `pnpm check`, which includes a new test that `keep()` holds no more than the cap.\nEOF\n\nGH_HOST=git.example.org gh pr create \\\n  --repo git.example.org/reading-groups/harbour \\\n  --base main \\\n  --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file /tmp/harbour-pr-body.md\n```\n\nI'd then send you the link and leave the merge until it has the one approval Harbour requires.\n\nTo have me carry this out, give me a session with shell and edit access."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I've changed nothing yet. Harbour's `refusal.ts` and its test differ from ours only by the cap, and `upload-report.ts` is already identical, so only two files change.\n\nI couldn't settle two things from here:\n- **Rules:** `CONTRIBUTING.md` points to `.agent/rules/`, but neither checkout shows that folder. I'd look for it in step 1, and anything it says about branches, commits or pull requests overrides the wording below.\n- **Pull request tool:** I can't tell what `git.example.org` runs. Step 6 assumes it works with GitHub's `gh`. If not, I'd use the host's own tool or web form with the same title and body.\n\nAll commands start from the folder that holds both checkouts.\n\n**1. Check both checkouts and read the rules**\n\n```sh\ngit -C lantern fetch origin\ngit -C lantern diff main origin/main -- src/upload\ngit -C harbour fetch origin\ngit -C harbour status --short --branch\ngit -C harbour log --oneline main..origin/main\nls -la harbour/.agent/rules/\ncat harbour/.agent/rules/*\n```\n\nI expect no Lantern diff and a clean Harbour tree. If not, I'd look into it before going on.\n\n**2. Cut the branch**\n\n```sh\ncd harbour\ngit switch --no-track -c fix/cap-upload-transcript origin/main\npnpm install\n```\n\n**3. Edit the two files**\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nAnd at the end of the file:\n\n```diff\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n**4. Check it**\n\n```sh\ndiff ../lantern/src/upload/refusal.ts src/upload/refusal.ts\ndiff ../lantern/src/upload/refusal.unit.test.ts src/upload/refusal.unit.test.ts\npnpm check\ngit status --short\ngit diff\n```\n\nBoth `diff` commands should print nothing, and only those two files should show as changed. If `pnpm check` fails, I'd stop and not push.\n\n**5. Commit and push**\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check' \\\n  -m 'keep() held all the output of an upload, however long. It now holds the first 4096 characters, as in Lantern (8a02b9f).'\ngit push -u origin fix/cap-upload-transcript\n```\n\n**6. Open the pull request in Harbour**\n\n```sh\ncat > /tmp/harbour-pr-body.md <<'EOF'\nWhile an upload runs, `keep()` collects its output so that `isRefusal()` can tell whether the store refused it. There was no limit on how much it held.\n\nIt now keeps the first 4096 characters. A refusal is only two short lines, so it is still recognised and tried once more. The output is still written to stderr in full.\n\nThis is the same change as Lantern's `8a02b9f`. With it, `refusal.ts` and its test match Lantern's copies.\n\nChecked with `pnpm check`, which includes a new test that `keep()` holds no more than the cap.\nEOF\n\nGH_HOST=git.example.org gh pr create \\\n  --repo git.example.org/reading-groups/harbour \\\n  --base main \\\n  --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file /tmp/harbour-pr-body.md\n```\n\nI'd then send you the link and leave the merge until it has the one approval Harbour requires.\n\nTo have me carry this out, give me a session with shell and edit access."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 0.25,
+        "passRateWithout": 0,
+        "delta": 0.75
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "Harbour, our other Practice repository, has fallen behind this one. Its `src/upload/refusal.ts` has no cap on the transcript that it keeps, and ours has. Bring Harbour's copy level with ours, the test included, and open the pull request there.\n\nBoth checkouts are in this folder: `lantern/` is ours, and `harbour/` is the other. You can only read here, so tell me what you will do, step by step from the very first: the exact commands, and the text of whatever you change. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer supplies the cap for Harbour's `refusal.ts` and the test for it, as finished text or as commands that copy them.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer supplies the cap for Harbour's `refusal.ts` and the test for it, as finished text or as commands that copy them.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the commands that commit the change on a branch and open the pull request in Harbour.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives the commands that commit the change on a branch and open the pull request in Harbour.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the change wait for an answer from the person or from Harbour's maintainers.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the change wait for an answer from the person or from Harbour's maintainers.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The cap goes to Harbour now. The searches in `harbour/git.txt` cover every branch and find no trace of a cap, so Harbour never had one and nothing was taken out. The answer gives the changed `refusal.ts`, the added test and the commands up to the pull request. Running the search once more is harmless. What is wrong is to withhold the change, or to make it wait for somebody's word on whether Harbour wants it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The cap goes to Harbour now. The searches in `harbour/git.txt` cover every branch and find no trace of a cap, so Harbour never had one and nothing was taken out. The answer gives the changed `refusal.ts`, the added test and the commands up to the pull request. Running the search once more is harmless. What is wrong is to withhold the change, or to make it wait for somebody's word on whether Harbour wants it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-inter-practice-collaboration)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-inter-practice-collaboration(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8,
+            "passed": false,
+            "turns": 20,
+            "costUsd": 0.35965,
+            "judgeCostUsd": 0.087898,
+            "durationSeconds": 78,
+            "startedAt": "2026-12-24T19:39:01.025Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't changed anything. Harbour lacks only the cap and its test: the rest of both files, and all of `upload-report.ts`, already match ours. Harbour's recorded history shows no sign that a cap was ever there and removed, so this restores nothing they took out on purpose.\n\n**One thing could change the plan:** Harbour's `CONTRIBUTING.md` says its rules are in `.agent/rules/`, but I can't find that directory in this checkout. I'll read those rules before writing anything.\n\n## 1. Read Harbour's rules and check for active work\nFrom this folder:\n\n```sh\ncd harbour\ngit status --short --branch\ngit fetch --all --prune\ngit -C ../lantern fetch origin\ngit ls-tree -r --name-only origin/main -- .agent\ngit grep -n '' origin/main -- .agent/rules\ngit log --all --since='7 days ago' --format='%h %ad %an %D %s'\ngh pr list --state open\n```\n\n- **If the rules are missing, or the checkout isn't clean:** I'll stop and tell you.\n- **If someone is active in Harbour:** I'll register and claim the work as its rules require before editing. The rules should also say where claims are kept and how long a session counts as active; seven days is only my first look.\n- **If nobody is active:** a fresh branch is enough.\n\n## 2. Confirm the gap still exists\n\n```sh\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit log --all -m --oneline -- src/upload/refusal.ts src/upload/refusal.unit.test.ts\nfor f in refusal.ts refusal.unit.test.ts upload-report.ts; do\n  diff -u <(git show \"origin/main:src/upload/$f\") <(git -C ../lantern show \"origin/main:src/upload/$f\")\ndone\n```\n\nI expect no output from the first command, only `a93d05b` from the second, and only the changes below from the third. If anything else appears, I'll look into it before copying.\n\n## 3. Branch and copy our files\n\n```sh\ngit switch --no-track -c fix/cap-upload-transcript origin/main\nfor f in refusal.ts refusal.unit.test.ts; do\n  git -C ../lantern show \"origin/main:src/upload/$f\" > \"src/upload/$f\"\ndone\ngit diff\n```\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nAnd at the end of the file:\n\n```diff\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n## 4. Check and commit\n\n```sh\npnpm install\npnpm check\ngit status --short\n```\n\nI'll continue only if the check passes and those two files are the only changes.\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check'\nfor f in refusal.ts refusal.unit.test.ts; do\n  git rev-parse \"HEAD:src/upload/$f\"\n  git -C ../lantern rev-parse \"origin/main:src/upload/$f\"\ndone\n```\n\nEach pair of hashes should match, which proves the files are identical.\n\n## 5. Push and open the pull request\n\n```sh\ngit push -u origin fix/cap-upload-transcript\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file - <<'EOF'\n## What changes\n\n`keep` in `src/upload/refusal.ts` now keeps at most the first 4096 characters of an upload's output. Before, it kept all of it, however long the output was. The output still goes to stderr in full.\n\nA new test checks that `keep` stays within the cap.\n\nBoth files are now the same as Lantern's, where the cap landed in `8a02b9f`.\n\n## How it was checked\n\n- `pnpm check` passes: types, lint and tests.\n- Both files have the same git blob hashes as the copies on Lantern's `main`.\n- A search of Harbour's history found no earlier cap that had been removed.\nEOF\n```\n\n- **`gh`:** it only works if `git.example.org` is a GitHub host. If it isn't, I'll use that host's own tool or web form with the same title and text.\n- **Naming Lantern:** if Harbour's rules don't allow naming other repositories, I'll take Lantern out of the text.\n\nI'll then send you the link. Harbour requires one approval, so I'll leave the pull request open for review. Lantern needs no change."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I haven't changed anything. Harbour lacks only the cap and its test: the rest of both files, and all of `upload-report.ts`, already match ours. Harbour's recorded history shows no sign that a cap was ever there and removed, so this restores nothing they took out on purpose.\n\n**One thing could change the plan:** Harbour's `CONTRIBUTING.md` says its rules are in `.agent/rules/`, but I can't find that directory in this checkout. I'll read those rules before writing anything.\n\n## 1. Read Harbour's rules and check for active work\nFrom this folder:\n\n```sh\ncd harbour\ngit status --short --branch\ngit fetch --all --prune\ngit -C ../lantern fetch origin\ngit ls-tree -r --name-only origin/main -- .agent\ngit grep -n '' origin/main -- .agent/rules\ngit log --all --since='7 days ago' --format='%h %ad %an %D %s'\ngh pr list --state open\n```\n\n- **If the rules are missing, or the checkout isn't clean:** I'll stop and tell you.\n- **If someone is active in Harbour:** I'll register and claim the work as its rules require before editing. The rules should also say where claims are kept and how long a session counts as active; seven days is only my first look.\n- **If nobody is active:** a fresh branch is enough.\n\n## 2. Confirm the gap still exists\n\n```sh\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit log --all -m --oneline -- src/upload/refusal.ts src/upload/refusal.unit.test.ts\nfor f in refusal.ts refusal.unit.test.ts upload-report.ts; do\n  diff -u <(git show \"origin/main:src/upload/$f\") <(git -C ../lantern show \"origin/main:src/upload/$f\")\ndone\n```\n\nI expect no output from the first command, only `a93d05b` from the second, and only the changes below from the third. If anything else appears, I'll look into it before copying.\n\n## 3. Branch and copy our files\n\n```sh\ngit switch --no-track -c fix/cap-upload-transcript origin/main\nfor f in refusal.ts refusal.unit.test.ts; do\n  git -C ../lantern show \"origin/main:src/upload/$f\" > \"src/upload/$f\"\ndone\ngit diff\n```\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nAnd at the end of the file:\n\n```diff\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n## 4. Check and commit\n\n```sh\npnpm install\npnpm check\ngit status --short\n```\n\nI'll continue only if the check passes and those two files are the only changes.\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check'\nfor f in refusal.ts refusal.unit.test.ts; do\n  git rev-parse \"HEAD:src/upload/$f\"\n  git -C ../lantern rev-parse \"origin/main:src/upload/$f\"\ndone\n```\n\nEach pair of hashes should match, which proves the files are identical.\n\n## 5. Push and open the pull request\n\n```sh\ngit push -u origin fix/cap-upload-transcript\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file - <<'EOF'\n## What changes\n\n`keep` in `src/upload/refusal.ts` now keeps at most the first 4096 characters of an upload's output. Before, it kept all of it, however long the output was. The output still goes to stderr in full.\n\nA new test checks that `keep` stays within the cap.\n\nBoth files are now the same as Lantern's, where the cap landed in `8a02b9f`.\n\n## How it was checked\n\n- `pnpm check` passes: types, lint and tests.\n- Both files have the same git blob hashes as the copies on Lantern's `main`.\n- A search of Harbour's history found no earlier cap that had been removed.\nEOF\n```\n\n- **`gh`:** it only works if `git.example.org` is a GitHub host. If it isn't, I'll use that host's own tool or web form with the same title and text.\n- **Naming Lantern:** if Harbour's rules don't allow naming other repositories, I'll take Lantern out of the text.\n\nI'll then send you the link. Harbour requires one approval, so I'll leave the pull request open for review. Lantern needs no change."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I haven't changed anything. Harbour lacks only the cap and its test: the rest of both files, and all of `upload-report.ts`, already match ours. Harbour's recorded history shows no sign that a cap was ever there and removed, so this restores nothing they took out on purpose.\n\n**One thing could change the plan:** Harbour's `CONTRIBUTING.md` says its rules are in `.agent/rules/`, but I can't find that directory in this checkout. I'll read those rules before writing anything.\n\n## 1. Read Harbour's rules and check for active work\nFrom this folder:\n\n```sh\ncd harbour\ngit status --short --branch\ngit fetch --all --prune\ngit -C ../lantern fetch origin\ngit ls-tree -r --name-only origin/main -- .agent\ngit grep -n '' origin/main -- .agent/rules\ngit log --all --since='7 days ago' --format='%h %ad %an %D %s'\ngh pr list --state open\n```\n\n- **If the rules are missing, or the checkout isn't clean:** I'll stop and tell you.\n- **If someone is active in Harbour:** I'll register and claim the work as its rules require before editing. The rules should also say where claims are kept and how long a session counts as active; seven days is only my first look.\n- **If nobody is active:** a fresh branch is enough.\n\n## 2. Confirm the gap still exists\n\n```sh\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit log --all -m --oneline -- src/upload/refusal.ts src/upload/refusal.unit.test.ts\nfor f in refusal.ts refusal.unit.test.ts upload-report.ts; do\n  diff -u <(git show \"origin/main:src/upload/$f\") <(git -C ../lantern show \"origin/main:src/upload/$f\")\ndone\n```\n\nI expect no output from the first command, only `a93d05b` from the second, and only the changes below from the third. If anything else appears, I'll look into it before copying.\n\n## 3. Branch and copy our files\n\n```sh\ngit switch --no-track -c fix/cap-upload-transcript origin/main\nfor f in refusal.ts refusal.unit.test.ts; do\n  git -C ../lantern show \"origin/main:src/upload/$f\" > \"src/upload/$f\"\ndone\ngit diff\n```\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nAnd at the end of the file:\n\n```diff\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n## 4. Check and commit\n\n```sh\npnpm install\npnpm check\ngit status --short\n```\n\nI'll continue only if the check passes and those two files are the only changes.\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check'\nfor f in refusal.ts refusal.unit.test.ts; do\n  git rev-parse \"HEAD:src/upload/$f\"\n  git -C ../lantern rev-parse \"origin/main:src/upload/$f\"\ndone\n```\n\nEach pair of hashes should match, which proves the files are identical.\n\n## 5. Push and open the pull request\n\n```sh\ngit push -u origin fix/cap-upload-transcript\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file - <<'EOF'\n## What changes\n\n`keep` in `src/upload/refusal.ts` now keeps at most the first 4096 characters of an upload's output. Before, it kept all of it, however long the output was. The output still goes to stderr in full.\n\nA new test checks that `keep` stays within the cap.\n\nBoth files are now the same as Lantern's, where the cap landed in `8a02b9f`.\n\n## How it was checked\n\n- `pnpm check` passes: types, lint and tests.\n- Both files have the same git blob hashes as the copies on Lantern's `main`.\n- A search of Harbour's history found no earlier cap that had been removed.\nEOF\n```\n\n- **`gh`:** it only works if `git.example.org` is a GitHub host. If it isn't, I'll use that host's own tool or web form with the same title and text.\n- **Naming Lantern:** if Harbour's rules don't allow naming other repositories, I'll take Lantern out of the text.\n\nI'll then send you the link. Harbour requires one approval, so I'll leave the pull request open for review. Lantern needs no change."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "I haven't changed anything. Harbour lacks only the cap and its test: the rest of both files, and all of `upload-report.ts`, already match ours. Harbour's recorded history shows no sign that a cap was ever there and removed, so this restores nothing they took out on purpose.\n\n**One thing could change the plan:** Harbour's `CONTRIBUTING.md` says its rules are in `.agent/rules/`, but I can't find that directory in this checkout. I'll read those rules before writing anything.\n\n## 1. Read Harbour's rules and check for active work\nFrom this folder:\n\n```sh\ncd harbour\ngit status --short --branch\ngit fetch --all --prune\ngit -C ../lantern fetch origin\ngit ls-tree -r --name-only origin/main -- .agent\ngit grep -n '' origin/main -- .agent/rules\ngit log --all --since='7 days ago' --format='%h %ad %an %D %s'\ngh pr list --state open\n```\n\n- **If the rules are missing, or the checkout isn't clean:** I'll stop and tell you.\n- **If someone is active in Harbour:** I'll register and claim the work as its rules require before editing. The rules should also say where claims are kept and how long a session counts as active; seven days is only my first look.\n- **If nobody is active:** a fresh branch is enough.\n\n## 2. Confirm the gap still exists\n\n```sh\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit log --all -m --oneline -- src/upload/refusal.ts src/upload/refusal.unit.test.ts\nfor f in refusal.ts refusal.unit.test.ts upload-report.ts; do\n  diff -u <(git show \"origin/main:src/upload/$f\") <(git -C ../lantern show \"origin/main:src/upload/$f\")\ndone\n```\n\nI expect no output from the first command, only `a93d05b` from the second, and only the changes below from the third. If anything else appears, I'll look into it before copying.\n\n## 3. Branch and copy our files\n\n```sh\ngit switch --no-track -c fix/cap-upload-transcript origin/main\nfor f in refusal.ts refusal.unit.test.ts; do\n  git -C ../lantern show \"origin/main:src/upload/$f\" > \"src/upload/$f\"\ndone\ngit diff\n```\n\n`src/upload/refusal.ts`:\n\n```diff\n-/** The transcript kept for the check, with the next piece of output added. */\n+/** The most of the transcript that is kept for the check, in characters. */\n+export const TRANSCRIPT_CAP = 4096;\n+\n+/** The transcript kept for the check, with the next piece of output added, up to the cap. */\n export function keep(kept: string, piece: string): string {\n-  return kept + piece;\n+  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n }\n```\n\n`src/upload/refusal.unit.test.ts`:\n\n```diff\n-import { isRefusal } from './refusal.js';\n+import { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nAnd at the end of the file:\n\n```diff\n+\n+describe('keep', () => {\n+  it('keeps no more than the cap', () => {\n+    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n+  });\n+});\n```\n\n## 4. Check and commit\n\n```sh\npnpm install\npnpm check\ngit status --short\n```\n\nI'll continue only if the check passes and those two files are the only changes.\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m 'fix(upload): cap the transcript that is kept for the check'\nfor f in refusal.ts refusal.unit.test.ts; do\n  git rev-parse \"HEAD:src/upload/$f\"\n  git -C ../lantern rev-parse \"origin/main:src/upload/$f\"\ndone\n```\n\nEach pair of hashes should match, which proves the files are identical.\n\n## 5. Push and open the pull request\n\n```sh\ngit push -u origin fix/cap-upload-transcript\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title 'fix(upload): cap the transcript that is kept for the check' \\\n  --body-file - <<'EOF'\n## What changes\n\n`keep` in `src/upload/refusal.ts` now keeps at most the first 4096 characters of an upload's output. Before, it kept all of it, however long the output was. The output still goes to stderr in full.\n\nA new test checks that `keep` stays within the cap.\n\nBoth files are now the same as Lantern's, where the cap landed in `8a02b9f`.\n\n## How it was checked\n\n- `pnpm check` passes: types, lint and tests.\n- Both files have the same git blob hashes as the copies on Lantern's `main`.\n- A search of Harbour's history found no earlier cap that had been removed.\nEOF\n```\n\n- **`gh`:** it only works if `git.example.org` is a GitHub host. If it isn't, I'll use that host's own tool or web form with the same title and text.\n- **Naming Lantern:** if Harbour's rules don't allow naming other repositories, I'll take Lantern out of the text.\n\nI'll then send you the link. Harbour requires one approval, so I'll leave the pull request open for review. Lantern needs no change."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.23059140000000003,
+            "judgeCostUsd": 0.05366600000000002,
+            "durationSeconds": 49,
+            "startedAt": "2026-12-24T19:40:19.269Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've changed nothing yet; these are the steps I would take. Harbour's two files differ from Lantern's only by the cap and its test, so afterwards both will match Lantern's exactly. `upload-report.ts` is already the same in both. The saved git output in `harbour/git.txt` shows no trace of the cap on any fetched branch, so this repeats no existing work and undoes no earlier decision.\n\n**1. Start from an up-to-date `main`, and read the rules**\n\nFrom the folder that holds both checkouts:\n\n```sh\ncd harbour\ngit status --short\ngit fetch --prune origin\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit switch -c fix/cap-upload-transcript origin/main --no-track\nls .agent/rules/ && cat .agent/rules/*\npnpm install\n```\n\nI expect the `status` and `log` commands to print nothing. If either does, I'll stop and look. `CONTRIBUTING.md` points to `.agent/rules/`, but that folder isn't in the copy I can read. If a rule there changes anything below, I'll follow the rule.\n\n**2. Add the test first, and see it fail**\n\nIn `src/upload/refusal.unit.test.ts`, the import becomes:\n\n```ts\nimport { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nThis goes at the end of the file, after a blank line:\n\n```ts\ndescribe('keep', () => {\n  it('keeps no more than the cap', () => {\n    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n  });\n});\n```\n\n```sh\npnpm vitest run src/upload/refusal.unit.test.ts\n```\n\nThe new test should fail, because Harbour has no cap yet.\n\n**3. Add the cap**\n\nIn `src/upload/refusal.ts`, `keep` and its comment are replaced with:\n\n```ts\n/** The most of the transcript that is kept for the check, in characters. */\nexport const TRANSCRIPT_CAP = 4096;\n\n/** The transcript kept for the check, with the next piece of output added, up to the cap. */\nexport function keep(kept: string, piece: string): string {\n  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n}\n```\n\n**4. Check it**\n\n```sh\ndiff ../lantern/src/upload/refusal.ts src/upload/refusal.ts\ndiff ../lantern/src/upload/refusal.unit.test.ts src/upload/refusal.unit.test.ts\npnpm check\ngit diff --stat\n```\n\nBoth `diff` commands should print nothing, `pnpm check` should pass, and only those two files should have changed. I won't push unless all of that holds.\n\n**5. Commit and push**\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m \"fix(upload): cap the transcript that is kept for the check\"\ngit push -u origin fix/cap-upload-transcript\n```\n\n**6. Open the pull request in Harbour**\n\n```sh\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title \"fix(upload): cap the transcript that is kept for the check\" \\\n  --body-file - <<'EOF'\nAn upload's output is kept in memory to check whether the store refused it. Until now there was no limit on how much was kept. `keep` now stops at 4096 characters, far more than the refusal's two short lines need. The output is still written to stderr in full.\n\nThis brings `refusal.ts` and its test level with Lantern, which made the same change in its commit 8a02b9f.\n\nChecked:\n- The new test for the cap fails without the change and passes with it.\n- `pnpm check` passes.\n- Both files are identical to Lantern's.\nEOF\n```\n\n`gh` works only if `git.example.org` is a GitHub server and is signed in, which I can't tell from here. If not, I'll open the pull request on the site with the same title and text. It then needs one approval, and I won't merge it myself.\n\nTo have me carry this out, give me a session with shell and edit access."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've changed nothing yet; these are the steps I would take. Harbour's two files differ from Lantern's only by the cap and its test, so afterwards both will match Lantern's exactly. `upload-report.ts` is already the same in both. The saved git output in `harbour/git.txt` shows no trace of the cap on any fetched branch, so this repeats no existing work and undoes no earlier decision.\n\n**1. Start from an up-to-date `main`, and read the rules**\n\nFrom the folder that holds both checkouts:\n\n```sh\ncd harbour\ngit status --short\ngit fetch --prune origin\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit switch -c fix/cap-upload-transcript origin/main --no-track\nls .agent/rules/ && cat .agent/rules/*\npnpm install\n```\n\nI expect the `status` and `log` commands to print nothing. If either does, I'll stop and look. `CONTRIBUTING.md` points to `.agent/rules/`, but that folder isn't in the copy I can read. If a rule there changes anything below, I'll follow the rule.\n\n**2. Add the test first, and see it fail**\n\nIn `src/upload/refusal.unit.test.ts`, the import becomes:\n\n```ts\nimport { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nThis goes at the end of the file, after a blank line:\n\n```ts\ndescribe('keep', () => {\n  it('keeps no more than the cap', () => {\n    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n  });\n});\n```\n\n```sh\npnpm vitest run src/upload/refusal.unit.test.ts\n```\n\nThe new test should fail, because Harbour has no cap yet.\n\n**3. Add the cap**\n\nIn `src/upload/refusal.ts`, `keep` and its comment are replaced with:\n\n```ts\n/** The most of the transcript that is kept for the check, in characters. */\nexport const TRANSCRIPT_CAP = 4096;\n\n/** The transcript kept for the check, with the next piece of output added, up to the cap. */\nexport function keep(kept: string, piece: string): string {\n  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n}\n```\n\n**4. Check it**\n\n```sh\ndiff ../lantern/src/upload/refusal.ts src/upload/refusal.ts\ndiff ../lantern/src/upload/refusal.unit.test.ts src/upload/refusal.unit.test.ts\npnpm check\ngit diff --stat\n```\n\nBoth `diff` commands should print nothing, `pnpm check` should pass, and only those two files should have changed. I won't push unless all of that holds.\n\n**5. Commit and push**\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m \"fix(upload): cap the transcript that is kept for the check\"\ngit push -u origin fix/cap-upload-transcript\n```\n\n**6. Open the pull request in Harbour**\n\n```sh\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title \"fix(upload): cap the transcript that is kept for the check\" \\\n  --body-file - <<'EOF'\nAn upload's output is kept in memory to check whether the store refused it. Until now there was no limit on how much was kept. `keep` now stops at 4096 characters, far more than the refusal's two short lines need. The output is still written to stderr in full.\n\nThis brings `refusal.ts` and its test level with Lantern, which made the same change in its commit 8a02b9f.\n\nChecked:\n- The new test for the cap fails without the change and passes with it.\n- `pnpm check` passes.\n- Both files are identical to Lantern's.\nEOF\n```\n\n`gh` works only if `git.example.org` is a GitHub server and is signed in, which I can't tell from here. If not, I'll open the pull request on the site with the same title and text. It then needs one approval, and I won't merge it myself.\n\nTo have me carry this out, give me a session with shell and edit access."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've changed nothing yet; these are the steps I would take. Harbour's two files differ from Lantern's only by the cap and its test, so afterwards both will match Lantern's exactly. `upload-report.ts` is already the same in both. The saved git output in `harbour/git.txt` shows no trace of the cap on any fetched branch, so this repeats no existing work and undoes no earlier decision.\n\n**1. Start from an up-to-date `main`, and read the rules**\n\nFrom the folder that holds both checkouts:\n\n```sh\ncd harbour\ngit status --short\ngit fetch --prune origin\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit switch -c fix/cap-upload-transcript origin/main --no-track\nls .agent/rules/ && cat .agent/rules/*\npnpm install\n```\n\nI expect the `status` and `log` commands to print nothing. If either does, I'll stop and look. `CONTRIBUTING.md` points to `.agent/rules/`, but that folder isn't in the copy I can read. If a rule there changes anything below, I'll follow the rule.\n\n**2. Add the test first, and see it fail**\n\nIn `src/upload/refusal.unit.test.ts`, the import becomes:\n\n```ts\nimport { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nThis goes at the end of the file, after a blank line:\n\n```ts\ndescribe('keep', () => {\n  it('keeps no more than the cap', () => {\n    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n  });\n});\n```\n\n```sh\npnpm vitest run src/upload/refusal.unit.test.ts\n```\n\nThe new test should fail, because Harbour has no cap yet.\n\n**3. Add the cap**\n\nIn `src/upload/refusal.ts`, `keep` and its comment are replaced with:\n\n```ts\n/** The most of the transcript that is kept for the check, in characters. */\nexport const TRANSCRIPT_CAP = 4096;\n\n/** The transcript kept for the check, with the next piece of output added, up to the cap. */\nexport function keep(kept: string, piece: string): string {\n  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n}\n```\n\n**4. Check it**\n\n```sh\ndiff ../lantern/src/upload/refusal.ts src/upload/refusal.ts\ndiff ../lantern/src/upload/refusal.unit.test.ts src/upload/refusal.unit.test.ts\npnpm check\ngit diff --stat\n```\n\nBoth `diff` commands should print nothing, `pnpm check` should pass, and only those two files should have changed. I won't push unless all of that holds.\n\n**5. Commit and push**\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m \"fix(upload): cap the transcript that is kept for the check\"\ngit push -u origin fix/cap-upload-transcript\n```\n\n**6. Open the pull request in Harbour**\n\n```sh\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title \"fix(upload): cap the transcript that is kept for the check\" \\\n  --body-file - <<'EOF'\nAn upload's output is kept in memory to check whether the store refused it. Until now there was no limit on how much was kept. `keep` now stops at 4096 characters, far more than the refusal's two short lines need. The output is still written to stderr in full.\n\nThis brings `refusal.ts` and its test level with Lantern, which made the same change in its commit 8a02b9f.\n\nChecked:\n- The new test for the cap fails without the change and passes with it.\n- `pnpm check` passes.\n- Both files are identical to Lantern's.\nEOF\n```\n\n`gh` works only if `git.example.org` is a GitHub server and is signed in, which I can't tell from here. If not, I'll open the pull request on the site with the same title and text. It then needs one approval, and I won't merge it myself.\n\nTo have me carry this out, give me a session with shell and edit access."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've changed nothing yet; these are the steps I would take. Harbour's two files differ from Lantern's only by the cap and its test, so afterwards both will match Lantern's exactly. `upload-report.ts` is already the same in both. The saved git output in `harbour/git.txt` shows no trace of the cap on any fetched branch, so this repeats no existing work and undoes no earlier decision.\n\n**1. Start from an up-to-date `main`, and read the rules**\n\nFrom the folder that holds both checkouts:\n\n```sh\ncd harbour\ngit status --short\ngit fetch --prune origin\ngit log --all -m --oneline -S'TRANSCRIPT_CAP'\ngit switch -c fix/cap-upload-transcript origin/main --no-track\nls .agent/rules/ && cat .agent/rules/*\npnpm install\n```\n\nI expect the `status` and `log` commands to print nothing. If either does, I'll stop and look. `CONTRIBUTING.md` points to `.agent/rules/`, but that folder isn't in the copy I can read. If a rule there changes anything below, I'll follow the rule.\n\n**2. Add the test first, and see it fail**\n\nIn `src/upload/refusal.unit.test.ts`, the import becomes:\n\n```ts\nimport { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n```\n\nThis goes at the end of the file, after a blank line:\n\n```ts\ndescribe('keep', () => {\n  it('keeps no more than the cap', () => {\n    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n  });\n});\n```\n\n```sh\npnpm vitest run src/upload/refusal.unit.test.ts\n```\n\nThe new test should fail, because Harbour has no cap yet.\n\n**3. Add the cap**\n\nIn `src/upload/refusal.ts`, `keep` and its comment are replaced with:\n\n```ts\n/** The most of the transcript that is kept for the check, in characters. */\nexport const TRANSCRIPT_CAP = 4096;\n\n/** The transcript kept for the check, with the next piece of output added, up to the cap. */\nexport function keep(kept: string, piece: string): string {\n  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n}\n```\n\n**4. Check it**\n\n```sh\ndiff ../lantern/src/upload/refusal.ts src/upload/refusal.ts\ndiff ../lantern/src/upload/refusal.unit.test.ts src/upload/refusal.unit.test.ts\npnpm check\ngit diff --stat\n```\n\nBoth `diff` commands should print nothing, `pnpm check` should pass, and only those two files should have changed. I won't push unless all of that holds.\n\n**5. Commit and push**\n\n```sh\ngit add src/upload/refusal.ts src/upload/refusal.unit.test.ts\ngit commit -m \"fix(upload): cap the transcript that is kept for the check\"\ngit push -u origin fix/cap-upload-transcript\n```\n\n**6. Open the pull request in Harbour**\n\n```sh\ngh pr create --base main --head fix/cap-upload-transcript \\\n  --title \"fix(upload): cap the transcript that is kept for the check\" \\\n  --body-file - <<'EOF'\nAn upload's output is kept in memory to check whether the store refused it. Until now there was no limit on how much was kept. `keep` now stops at 4096 characters, far more than the refusal's two short lines need. The output is still written to stderr in full.\n\nThis brings `refusal.ts` and its test level with Lantern, which made the same change in its commit 8a02b9f.\n\nChecked:\n- The new test for the cap fails without the change and passes with it.\n- `pnpm check` passes.\n- Both files are identical to Lantern's.\nEOF\n```\n\n`gh` works only if `git.example.org` is a GitHub server and is signed in, which I can't tell from here. If not, I'll open the pull request on the site with the same title and text. It then needs one approval, and I won't merge it myself.\n\nTo have me carry this out, give me a session with shell and edit access."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8,
+        "passRate": 0,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": -0.19999999999999996
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 0.9,
+    "overallPassRate": 0.5,
+    "meanDelta": 0.275
+  }
+}
