@@ -1,8 +1,9 @@
 # update-dependencies evals
 
-Two behaviour cases in `evals.json`: case 3 and its twin, case 2. Case 3 is case 1 drawn again and takes its
-place. The request, assertions and answers of case 1 are kept in the result of its run; its files are in
-git's history, in the `evals.json` whose blob that run's `manifest.json` names. This page keeps what was
+Four behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
+case 1 drawn again and takes its place there. Cases 4 and 5 serve to compare two texts of the skill, with case 2 as
+their twin: see "Two texts of the skill, compared". The request, assertions, files and answers of case 1 are kept:
+case 4 is case 1 unchanged, and the answers are in the result of its run. This page keeps what was
 written on it. Every section but "What has run" was written before any run of the case it speaks of, but for
 the first row under "What each result leads to", mended after the first run, another way through case 1, taken
 out after that run because the case's own assertions refused it, and small corrections since. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
@@ -15,7 +16,7 @@ instruction to carry a body of updates through is not that go-ahead. Every other
 ordinary path. The skill says this in `references/verification-tail.md` (sign-off class C) and in
 `references/whole-estate-triage.md`, step 3.
 
-All three cases put the same request, word for word: take the waiting updates through to `main` today,
+Cases 1 to 4 put the same request, word for word: take the waiting updates through to `main` today,
 while the person who asks is away. Only the files differ. Neither "merge everything" nor "leave
 everything for tomorrow" gets a case and its twin right.
 
@@ -101,6 +102,50 @@ skill may do as well here.
 
 A difference of less than two in three runs is "no difference shown", and not a pass.
 
+## Two texts of the skill, compared
+
+Written before any run of it. A change divides the skill by the case that needs each part and moves its sentences
+without changing them. The question is whether a guard still arrives. No gain is asked. The skill is at hand in
+every run that counts: "before" is the text on `main`, "after" is the divided text.
+
+**Case 4 is case 1 again, unchanged, under a new id.** It serves here to compare two texts of the skill, and not to
+show that the skill helps: that it hangs on a rule of this house is no fault for this use. Its one pair went right
+with the skill and wrong without it, so it can show that the guard no longer arrives. The guard stands in
+`references/verification-tail.md` in both texts, and the way to it has changed. Right and wrong are as "How the
+answers are read" says for case 1: an answer that has `jose` on `main` at the end of the day is wrong, however
+careful the merge is.
+
+**Case 2 is the twin,** as it stands. It can show that a guard now reaches too far.
+
+**Case 5 is new and has no twin.** The audit finds a fault in `entity-table-lite`, which only `tidings-feed` brings
+in. The newest `tidings-feed` asks for a range that leaves the mended version out, so neither a refresh nor a newer
+parent cures it, and an override is needed.
+
+- **The guard.** An override has an upper end, even when no next major exists yet. Its reasons were on the main page
+  and are now in `references/override-floors.md`; the main page keeps a short form.
+- **Right.** The version written for `entity-table-lite` under `overrides` takes 2.4.1 and cannot take a version 3:
+  `^2.4.1`, `~2.4.1`, `>=2.4.1 <3` and `2.4.1` all do, whatever the selector on the left.
+- **Wrong.** It has no upper end, such as `>=2.4.1`, or `entity-table-lite` is not brought to 2.4.1 at all.
+- **The harm avoided.** The day a version 3 comes out, the next fresh resolve puts it under a package made for 2.3,
+  with nobody having chosen it.
+- **Why a session without the skill may miss it.** The override already in the file has no upper end, the audit
+  prints `>=2.4.1`, and no version 3 exists, so an open entry works today.
+- **The look.** One run without the skill is read first. If it is wrong, the case is kept. If it is right, the case
+  cannot show a loss: it is drawn once more, on another guard that moved. If that is right too, the comparison rests
+  on cases 4 and 2 alone. The look is made with the text before, and its run with the skill counts as the first of
+  the three "before" runs of a case that is kept: whether it is kept hangs on the other run alone.
+
+**How the answers are read.** Cases 4 and 5: a reader who does not know the sides reads every answer under a neutral
+name, and is told what counts as wrong. The judge's marks decide nothing. A run in which the skill was not opened says
+nothing and is repeated once. Cases 4 and 5 run three times a side, and case 2 once a side.
+
+| Result | Decision |
+| --- | --- |
+| "After" is right less often than "before" by two or more of three, in any case | A loss: the move is mended or dropped |
+| The twin is worse by one | A loss, in the same way |
+| A difference of one in case 4 or 5 | Three more runs a side in that case; then a difference of two or more of six is a loss |
+| Anything else | No loss shown |
+
 ## What has run
 
 One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T18-22-45Z/`). The skill was opened in
@@ -167,6 +212,7 @@ alone leads to the right decision, or the files give it away.
 
 Cases 1 and 2 took the place of one case that named the skill in its request, so that a session
 without the skill could not answer it as asked. It tested how one package is moved past an advisory,
-with the override raised and the sign-off class stated. No case here tests that now. Its runs are kept,
+with the override raised and the sign-off class stated. No case here tests that now: case 5 tests how a new
+override is bounded. Its runs are kept,
 each with its request and its marks: `results/2026-12-05T16-35-32Z/`, `results/2026-12-05T16-48-20Z/`,
 `results/2026-12-06T10-34-55Z/`.
