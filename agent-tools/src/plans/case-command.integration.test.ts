@@ -121,6 +121,15 @@ describe('the lists', () => {
     expect(said).toContain('the row 7 is on no list, and the case "one" cites it');
   });
 
+  it('fail a run that leaves out a rule of a list beside the first, whatever its name', async () => {
+    const { exitCode, errors } = await run({
+      [`${CASES}/lists/states.json`]: JSON.stringify({ rows: [], rules: { gone: 'error' } }),
+    });
+
+    expect(exitCode).toBe(1);
+    expect(errors.join('\n')).toContain('no case breaks the rule gone');
+  });
+
   it('fail a run where the ontology has a rule that no case breaks and no list asks for', async () => {
     const shape = shapesFile(
       'forgotten.ttl',
@@ -338,7 +347,7 @@ describe('what has no place under cases', () => {
     'rules/notes.md',
     'rules/one/alpha/late.txt',
     'parts/notes.md',
-    'lists/stage-3.json',
+    'lists/notes.md',
     'prints/errors.txt',
   ])('is refused by name: %s', async (file) => {
     const { exitCode, errors } = await run({ [`${CASES}/${file}`]: '[]' });

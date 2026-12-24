@@ -7,7 +7,7 @@
     "cap-live-in-strategic-plan": {
       "severity": "warning",
       "places": [
-        "alpha/strategic-plan-1.md"
+        "alpha/strategic-plans/strategic-plan-1.md"
       ]
     }
   }

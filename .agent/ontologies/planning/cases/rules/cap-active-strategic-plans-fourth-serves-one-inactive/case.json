@@ -7,7 +7,7 @@
     "inactive-holds-more": {
       "severity": "error",
       "places": [
-        "beta/initiative-3.md"
+        "beta/initiatives/initiative-3.md"
       ]
     }
   }

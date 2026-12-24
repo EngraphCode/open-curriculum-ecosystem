@@ -300,10 +300,11 @@ shared worktree changes hands,
    included).** Update
    `.agent/memory/operational/threads/<slug>.next-session.md` for
    any thread that moved this session. The thread record carries
-   identity + next-session landing + lane state. Fields (lane state
-   section): `Owning plan(s)`, `Current objective`, `Current state`,
-   `Blockers / low-confidence areas`, `Next safe step`,
-   `Promotion watchlist`. An instruction written here for the next
+   identity + next-session landing + lane state. The lane state takes
+   the shape `.agent/memory/operational/threads/README.md` gives (one
+   `### Lane:` block per lane where there are several), with
+   `Blockers / low-confidence areas` where there are any, and a
+   `Promotion watchlist` where step 4 needs one. An instruction written here for the next
    session will be followed as written: before writing one, search the
    rules and skills for its subject and read what they already require.
 

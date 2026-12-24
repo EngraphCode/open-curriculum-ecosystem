@@ -1,1008 +1,1008 @@
 [
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "id",
     "change": "remove",
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "bad-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "id",
     "change": { "set": "212bbcfb-0f5b-4a59-b5c6-cd5b50a8542" },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "bad-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "id",
     "change": { "set": ["212bbcfb-0f5b-4a59-b5c6-cd5b50a85420", "0b8f6c1e-5a1d-4c57-9d0e-3f1f5f0f7a21"] },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "bad-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "type",
     "change": "remove",
     "breaks": {
-      "known-type": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "known-type": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "type",
     "change": { "set": "Plna" },
     "breaks": {
-      "known-type": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "known-type": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "type",
     "change": { "set": ["DeliveryPlan", "Plna"] },
     "breaks": {
-      "known-type": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "known-type": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "title",
     "change": "remove",
     "breaks": {
-      "delivery-plan-title": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-title": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "title",
     "change": { "set": 7 },
     "breaks": {
-      "delivery-plan-title": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-title": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "title",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "delivery-plan-title": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-title": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "themes",
     "change": { "set": [7] },
     "breaks": {
-      "delivery-plan-themes": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-themes": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "state",
     "change": "remove",
     "breaks": {
-      "delivery-plan-state": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-state": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "state",
     "change": { "set": "active" },
     "breaks": {
-      "delivery-plan-state": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-state": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "state",
     "change": { "set": ["written", "done"] },
     "breaks": {
-      "delivery-plan-state": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-state": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "place",
     "change": "remove",
     "breaks": {
-      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "place",
     "change": { "set": "third" },
     "breaks": {
-      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "place",
     "change": { "set": [3, 4] },
     "breaks": {
-      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "serves",
     "change": "remove",
     "breaks": {
-      "delivery-plan-parent": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] },
-      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] },
-      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-parent": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] },
+      "delivery-plan-place": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] },
+      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "serves",
     "change": { "set": "64a5e430-2125-4d4c-84c5-9847f9ec7a3" },
     "breaks": {
-      "delivery-plan-serves": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] },
-      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-serves": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] },
+      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "serves",
     "change": { "set": ["64a5e430-2125-4d4c-84c5-9847f9ec7a36", "3b0f5592-6614-4a1f-93d7-4a8a19f5bc55"] },
     "breaks": {
-      "delivery-plan-serves": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-serves": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "restores",
     "change": "remove",
     "breaks": {
-      "delivery-plan-parent": { "severity": "error", "places": ["beta/delivery-plan-7.md"] }
+      "delivery-plan-parent": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "restores",
     "change": { "set": "64a5e430-2125-4d4c-84c5-9847f9ec7a3#c1" },
     "breaks": {
-      "delivery-plan-restores": { "severity": "error", "places": ["beta/delivery-plan-7.md"] }
+      "delivery-plan-restores": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "restores",
     "change": { "set": ["pkg:npm/sample-station-reader", "pkg:npm/sample-station-writer"] },
     "breaks": {
-      "delivery-plan-restores": { "severity": "error", "places": ["beta/delivery-plan-7.md"] }
+      "delivery-plan-restores": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "kind",
     "change": "remove",
     "breaks": {
-      "delivery-plan-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] },
-      "work-plan-kind": { "severity": "error", "places": ["alpha/work-plan-7.md"] }
+      "delivery-plan-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] },
+      "work-plan-kind": { "severity": "error", "places": ["alpha/work-plans/work-plan-7.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "kind",
     "change": { "set": "chore" },
     "breaks": {
-      "delivery-plan-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "kind",
     "change": { "set": ["new work", "bug fix"] },
     "breaks": {
-      "delivery-plan-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep",
     "change": "remove",
     "breaks": {
-      "delivery-plan-upkeep": { "severity": "error", "places": ["beta/delivery-plan-7.md"] }
+      "delivery-plan-upkeep": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep",
     "change": { "set": [{ "source": "https://example.org/advisories/1", "rating": "critical" }, { "source": "https://example.org/advisories/2", "rating": "critical" }] },
     "breaks": {
-      "delivery-plan-upkeep": { "severity": "error", "places": ["beta/delivery-plan-7.md"] }
+      "delivery-plan-upkeep": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.source",
     "change": "remove",
     "breaks": {
-      "upkeep-source": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-source": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.source",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-source": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-source": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.source",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-source": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-source": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.rating",
     "change": "remove",
     "breaks": {
-      "upkeep-rating": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-rating": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.rating",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-rating": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-rating": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.rating",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-rating": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-rating": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.changed_outside",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.changed_outside",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-changed-outside": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-changed-outside": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.unused",
     "change": { "set": 7 },
     "breaks": {
-      "upkeep-unused": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-unused": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "beta/delivery-plan-7.md",
+    "file": "beta/delivery-plans/delivery-plan-7.md",
     "part": "upkeep.unused",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "upkeep-unused": { "severity": "error", "places": ["beta/delivery-plan-7.md [upkeep]"] }
+      "upkeep-unused": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-7.md [upkeep]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria",
     "change": "remove",
     "breaks": {
-      "delivery-plan-criteria": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-criteria": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.id",
     "change": "remove",
     "breaks": {
-      "criterion-id": { "severity": "error", "places": ["alpha/delivery-plan-2.md [criteria]"] }
+      "criterion-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [criteria]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.id",
     "change": { "set": "c1" },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "bad-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.id",
     "change": { "set": ["#c1", "#c2"] },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "bad-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.text",
     "change": "remove",
     "breaks": {
-      "criterion-text": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "criterion-text": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.text",
     "change": { "set": 7 },
     "breaks": {
-      "criterion-text": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "criterion-text": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.text",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "criterion-text": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "criterion-text": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs",
     "change": "remove",
     "breaks": {
-      "criterion-proofs": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "criterion-proofs": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.kind",
     "change": "remove",
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": "guess" },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.kind",
     "change": { "set": ["test", "measurement"] },
     "breaks": {
-      "proof-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.shows",
     "change": "remove",
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-shows": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": 7 },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-shows": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.shows",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "proof-shows": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-shows": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.reader",
     "change": { "set": 7 },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "criteria.0.proofs.0.reader",
     "change": { "set": ["Reviewer", "Desk volunteer"] },
     "breaks": {
-      "proof-reader": { "severity": "error", "places": ["alpha/delivery-plan-2.md [proofs]"] }
+      "proof-reader": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [proofs]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "advances",
     "change": "remove",
     "breaks": {
-      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "advances",
     "change": { "set": ["64a5e430-2125-4d4c-84c5-9847f9ec7a3#c2"] },
     "breaks": {
-      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-3.md",
+    "file": "alpha/delivery-plans/delivery-plan-3.md",
     "part": "advances",
     "change": { "set": [7] },
     "breaks": {
-      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plan-3.md"] }
+      "delivery-plan-advances": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-3.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews",
     "change": "remove",
     "breaks": {
-      "delivery-plan-reviews": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-reviews": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.perspective",
     "change": "remove",
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.perspective",
     "change": { "set": 7 },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.perspective",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.reviewer",
     "change": "remove",
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.reviewer",
     "change": { "set": 7 },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.reviewer",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.moment",
     "change": "remove",
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.moment",
     "change": { "set": 7 },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "reviews.0.moment",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/delivery-plan-2.md [reviews]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "reviews.0.pull_request",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plan-1.md [reviews]"] }
+      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "reviews.0.pull_request",
     "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plan-1.md [reviews]"] }
+      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "agreed",
     "change": { "set": [{ "at": "2026-12-20T13:21:47Z", "where": "notes/first-meeting.md" }, { "at": "2026-12-20T13:21:47Z", "where": "notes/second-meeting.md" }] },
     "breaks": {
-      "delivery-plan-agreed": { "severity": "error", "places": ["alpha/delivery-plan-1.md"] }
+      "delivery-plan-agreed": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "agreed.at",
     "change": "remove",
     "breaks": {
-      "agreed-at": { "severity": "error", "places": ["alpha/delivery-plan-1.md [agreed]"] }
+      "agreed-at": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [agreed]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "agreed.at",
     "change": { "set": "soon" },
     "breaks": {
-      "bad-value": { "severity": "error", "places": ["alpha/delivery-plan-1.md"] }
+      "bad-value": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "agreed.at",
     "change": { "set": ["2026-12-20T13:21:47Z", "2026-12-21T13:21:47Z"] },
     "breaks": {
-      "agreed-at": { "severity": "error", "places": ["alpha/delivery-plan-1.md [agreed]"] }
+      "agreed-at": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [agreed]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "agreed.where",
     "change": "remove",
     "breaks": {
-      "agreed-where": { "severity": "error", "places": ["alpha/delivery-plan-1.md [agreed]"] }
+      "agreed-where": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [agreed]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "agreed.where",
     "change": { "set": 7 },
     "breaks": {
-      "agreed-where": { "severity": "error", "places": ["alpha/delivery-plan-1.md [agreed]"] }
+      "agreed-where": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [agreed]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-1.md",
+    "file": "alpha/delivery-plans/delivery-plan-1.md",
     "part": "agreed.where",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "agreed-where": { "severity": "error", "places": ["alpha/delivery-plan-1.md [agreed]"] }
+      "agreed-where": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md [agreed]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews",
     "change": "remove",
     "breaks": {
-      "delivery-plan-work-plan-reviews": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-work-plan-reviews": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.perspective",
     "change": "remove",
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.perspective",
     "change": { "set": 7 },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.perspective",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-perspective": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.reviewer",
     "change": "remove",
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.reviewer",
     "change": { "set": 7 },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.reviewer",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-reviewer": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.moment",
     "change": "remove",
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.moment",
     "change": { "set": 7 },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.moment",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "review-moment": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-moment": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.pull_request",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "work_plan_reviews.0.pull_request",
     "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
     "breaks": {
-      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plan-2.md [work_plan_reviews]"] }
+      "review-pull-request": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "briefed_by",
     "change": "remove",
     "breaks": {
-      "delivery-plan-briefed-by": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-briefed-by": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "briefed_by",
     "change": { "set": 7 },
     "breaks": {
-      "delivery-plan-briefed-by": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-briefed-by": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "briefed_by",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "delivery-plan-briefed-by": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-briefed-by": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "checkpoints",
     "change": "remove",
     "breaks": {
-      "delivery-plan-checkpoints": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-checkpoints": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "checkpoints",
     "change": { "set": ["tripwire", "sometime"] },
     "breaks": {
-      "delivery-plan-checkpoints": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-checkpoints": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "stages",
     "change": "remove",
     "breaks": {
-      "delivery-plan-stages": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-stages": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "stages",
     "change": { "set": [["e5178df0-d0ac-4d03-8fde-15927e2e81b"]] },
     "breaks": {
-      "delivery-plan-stages": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-stages": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-6.md",
+    "file": "beta/delivery-plans/delivery-plan-6.md",
     "part": "midpoint",
     "change": "remove",
     "breaks": {
-      "delivery-plan-midpoint": { "severity": "error", "places": ["beta/delivery-plan-6.md"] }
+      "delivery-plan-midpoint": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-6.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-6.md",
+    "file": "beta/delivery-plans/delivery-plan-6.md",
     "part": "midpoint",
     "change": { "set": "b83c0551-9d6b-4279-872a-019fe181d92" },
     "breaks": {
-      "delivery-plan-midpoint": { "severity": "error", "places": ["beta/delivery-plan-6.md"] }
+      "delivery-plan-midpoint": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-6.md"] }
     }
   },
   {
-    "file": "beta/delivery-plan-6.md",
+    "file": "beta/delivery-plans/delivery-plan-6.md",
     "part": "midpoint",
     "change": { "set": ["b83c0551-9d6b-4279-872a-019fe181d92d", "609a9d3b-24bb-4749-b814-454f6e95227e"] },
     "breaks": {
-      "delivery-plan-midpoint": { "severity": "error", "places": ["beta/delivery-plan-6.md"] }
+      "delivery-plan-midpoint": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-6.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests",
     "change": "remove",
     "breaks": {
-      "delivery-plan-pull-requests": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-pull-requests": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.id",
     "change": "remove",
     "breaks": {
-      "pull-request-id": { "severity": "error", "places": ["alpha/delivery-plan-2.md [pull_requests]"] }
+      "pull-request-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [pull_requests]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.id",
     "change": { "set": "A" },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "bad-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.id",
     "change": { "set": ["#A", "#B"] },
     "breaks": {
-      "bad-id": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "bad-id": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.repository",
     "change": "remove",
     "breaks": {
-      "pull-request-repository": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-repository": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.repository",
     "change": { "set": 7 },
     "breaks": {
-      "pull-request-repository": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-repository": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.repository",
     "change": { "set": ["alpha", "gamma"] },
     "breaks": {
-      "pull-request-repository": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-repository": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.risk",
     "change": "remove",
     "breaks": {
-      "pull-request-risk": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-risk": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.risk",
     "change": { "set": "severe" },
     "breaks": {
-      "pull-request-risk": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-risk": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.risk",
     "change": { "set": ["plain", "high"] },
     "breaks": {
-      "pull-request-risk": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-risk": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.work_plans",
     "change": "remove",
     "breaks": {
-      "pull-request-work-plans": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-work-plans": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "pull_requests.0.work_plans",
     "change": { "set": ["e5178df0-d0ac-4d03-8fde-15927e2e81b"] },
     "breaks": {
-      "pull-request-work-plans": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "pull-request-work-plans": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges",
     "change": "remove",
     "breaks": {
-      "delivery-plan-edges": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-edges": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.kind",
     "change": "remove",
     "breaks": {
-      "edge-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.kind",
     "change": { "set": "blocking" },
     "breaks": {
-      "edge-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.kind",
     "change": { "set": ["ordering", "interface"] },
     "breaks": {
-      "edge-kind": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-kind": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.plan",
     "change": "remove",
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.plan",
     "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235" },
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.plan",
     "change": { "set": ["775b34a8-836c-4a8e-8536-da2eeefd235b", "6b7f3d19-b0fd-43c6-8a35-753da01ae174"] },
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.pull_request",
     "change": { "set": "6b7f3d19-b0fd-43c6-8a35-753da01ae17#A" },
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] },
-      "edge-pull-request": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] },
+      "edge-pull-request": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.pull_request",
     "change": { "set": ["6b7f3d19-b0fd-43c6-8a35-753da01ae174#A", "https://example.org/gamma/pull/12"] },
     "breaks": {
-      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] },
-      "edge-pull-request": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-plan": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] },
+      "edge-pull-request": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.result",
     "change": "remove",
     "breaks": {
-      "edge-result": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-result": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.result",
     "change": { "set": 7 },
     "breaks": {
-      "edge-result": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-result": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "edges.0.result",
     "change": { "set": ["one text", "another text"] },
     "breaks": {
-      "edge-result": { "severity": "error", "places": ["alpha/delivery-plan-2.md [edges]"] }
+      "edge-result": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md [edges]"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "## Intent",
     "change": "remove",
     "breaks": {
-      "delivery-plan-section-intent": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-section-intent": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "## Who gains",
     "change": "remove",
     "breaks": {
-      "delivery-plan-section-who-gains": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-section-who-gains": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "## Riskiest assumption",
     "change": "remove",
     "breaks": {
-      "delivery-plan-section-riskiest-assumption": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-section-riskiest-assumption": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   },
   {
-    "file": "alpha/delivery-plan-2.md",
+    "file": "alpha/delivery-plans/delivery-plan-2.md",
     "part": "## When it stops",
     "change": "remove",
     "breaks": {
-      "delivery-plan-section-when-it-stops": { "severity": "error", "places": ["alpha/delivery-plan-2.md"] }
+      "delivery-plan-section-when-it-stops": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-2.md"] }
     }
   }
 ]
