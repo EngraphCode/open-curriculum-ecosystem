@@ -190,8 +190,9 @@ Conditions that keep the policy honest:
      Its exit code speaks of leaks alone, so read its log too: a line of level
      `ERR` means the scan did not finish, and nothing is pushed until it does
      (first push of a branch: range from the default branch's ref on `origin`). It shows nothing of a
-     merge of three or more parents: `git rev-list --min-parents=3 origin/<branch>..HEAD` must print
-     nothing, or the branches are merged again one at a time. That range covers
+     merge of three or more parents: `git rev-list --min-parents=3 origin/<branch>..HEAD` must exit 0
+     and print nothing. If it fails, nothing is pushed; if it names a merge, the branches are merged
+     again one at a time. That range covers
      the one push shape this policy authorises — the checked-out branch to its
      matching `origin` branch. A push naming anything else (a tag, another
      branch, multiple refs) is outside that shape: scan it with the repo's
