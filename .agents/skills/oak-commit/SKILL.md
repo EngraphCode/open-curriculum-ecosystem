@@ -84,23 +84,22 @@ Run these steps **before** formulating the commit message.
 
 ## Where the rest is
 
-Every commit reads one of the first two files, by checkout. Read the file for the point you are at, in full, before acting at that point.
+Every commit reads the first file. Read the file for the point you are at, in full, before acting at that point.
 
 | Read | When |
 | --- | --- |
-| [`references/worktree.md`](../../../.agent/skills/change-custody/commit/references/worktree.md) | Before staging, when the commit is made in a lane worktree: any checkout other than the shared primary. A plain pathspec commit with no queue intent and no window claim, so the moves Process names are not used there |
-| [`references/primary-queue.md`](../../../.agent/skills/change-custody/commit/references/primary-queue.md) | Before staging, when the commit is made in the shared primary checkout: this is the four-move protocol Process names. Also when an attempt is abandoned there |
-| [`references/merge.md`](../../../.agent/skills/change-custody/commit/references/merge.md) | Before recording a merge commit, in any checkout. On the shared primary it also uses moves 1 and 4 of `primary-queue.md` |
+| [`references/worktree.md`](../../../.agent/skills/change-custody/commit/references/worktree.md) | Before staging, in any checkout: where a commit is made, staging and committing by path, and a path that was moved, removed or untracked |
+| [`references/merge.md`](../../../.agent/skills/change-custody/commit/references/merge.md) | Before recording a merge commit, in any checkout |
 | [`references/index-lock.md`](../../../.agent/skills/change-custody/commit/references/index-lock.md) | When git reports an index lock, before any other act: never delete, poll or wait on the lock file. Also when a commit lands with content or parents you did not stage |
-| [`references/chatgpt-work.md`](../../../.agent/skills/change-custody/commit/references/chatgpt-work.md) | When the host classifies as ChatGPT Work cloud, before any package-manager, queue, hook, identity or gate work. It replaces the first two files. Its hand check also needs the second trap in `footer-trap-amend.md` and step 5 in `change-kinds.md` |
+| [`references/chatgpt-work.md`](../../../.agent/skills/change-custody/commit/references/chatgpt-work.md) | When the host classifies as ChatGPT Work cloud, before any package-manager, hook, identity or gate work. It replaces the first file. Its hand check also needs the second trap in `footer-trap-amend.md` and step 5 in `change-kinds.md` |
 | [`references/footer-trap-amend.md`](../../../.agent/skills/change-custody/commit/references/footer-trap-amend.md) | When a wrapped body line starts with one word and a colon, when `footer-leading-blank` refuses a message, and before any `git commit --amend`, an unpushed commit included |
 | [`references/checks-and-hooks.md`](../../../.agent/skills/change-custody/commit/references/checks-and-hooks.md) | When any check or hook refuses, warns or looks void, in any checkout, before proposing a response: advisory or blocking, repair or escalate. Also when hooks do not run under a standing `HUSKY=0` ruling (the substitute set is blocking per commit), when the advisory orchestrator is run directly on a draft message, and when a commit command's exit code needs reading |
-| [`references/launch-forms.md`](../../../.agent/skills/change-custody/commit/references/launch-forms.md) | When `git commit` output is cut off mid-hook, or `commit-queue -- commit` fails: no other route lands that commit. Also for how a message of several lines is passed, and when a chain script opens a push window |
+| [`references/launch-forms.md`](../../../.agent/skills/change-custody/commit/references/launch-forms.md) | When `git commit` output is cut off mid-hook. Also for how a message of several lines is passed, and when a chain script opens a push window |
 | [`references/change-kinds.md`](../../../.agent/skills/change-custody/commit/references/change-kinds.md) | When the change edits a canonical skill file (render the adapters before the commit), has a message with a breaking-change word or a line that starts `type!:` or `type(scope)!:` (refused: step 5 of Before You Draft, here) or is a generalisation move (its trailer). Also why this skill is built as it is, and its related records |
 
 ## Process
 
-Before opening the four-move protocol (`primary-queue.md`):
+For every commit:
 
 1. `git status`, then the two reads that `stage-by-explicit-pathspec` orders
    before staging, each in its own call — understand what will be committed.
@@ -112,25 +111,17 @@ Before opening the four-move protocol (`primary-queue.md`):
    either, and never pre-run one of the hook's instruments (Prettier,
    markdownlint) on the staged files. When the hook refuses, fix what
    the refusal names and commit again. After an interrupted or refused
-   ceremony, read `git log -1` before the next act: a commit that an
-   interrupt appeared to stop had landed, and the re-run ceremony was
-   refused by the queue for an empty bundle (2026-09-20). The commit tool read
-   an empty staged set seconds after `git add` had filled it on three dates
-   (2026-09-20, 2026-09-21, 2026-09-23; cause unread, a concurrent writer to
-   the shared index the untested candidate; F-200): a refusal "staged files do
-   not match" reports what the tool READ, which the queue's own record keeps
-   (`staged_name_status`), so read that record before touching the index. A
+   commit, read `git log -1` before the next act: a commit that an
+   interrupt appeared to stop had landed (2026-09-20). A
    gate-bearing commit or push runs under an event-driven watch that reports
    progress on a cadence and the exit code at the end; its captured log can
    stay empty while the pre-push runs (`merge-bot push` under redirection,
    2026-09-23 and 2026-09-24; F-202), so progress is read from the process
    tree (CPU per child) and the outcome from the remote tip.
 3. Stage selectively — never blindly `git add .`. Skip `.env`,
-   credentials, `bulk-downloads/`. The `commit-queue` enqueue +
-   guard chain in move 2 enforces explicit pathspecs by design.
+   credentials, `bulk-downloads/`.
 4. Draft the message against the constraints above and check its file
-   yourself (Commit Message Template): the orchestrator in move 3
-   stops at its first failure and may never reach the message.
+   yourself (Commit Message Template).
 5. On harness platforms, run long `git commit` invocations via the
    platform's background-task mechanism (`run_in_background`), never a
    shell-level detach — `& disown` inside a foreground call severs the

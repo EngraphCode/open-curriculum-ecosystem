@@ -22,8 +22,7 @@ Enforce this file's directives in the current session before substantial work. I
    - let the hooks run the quality gates, and read and cure a refusal through the `gates` skill;
    - include explicit re-grounding points in any long-running execution plan;
    - enforce reviewer invocation discipline per `invoke-code-experts`;
-   - check live claims, comms, and git state before edits or commit-window
-     activity.
+   - check live claims, comms, and git state before edits or a commit.
 5. Post a concise grounding summary to the user that confirms the thorough
    workflow is active.
 6. Continue the user task while enforcing these commitments.
@@ -89,11 +88,6 @@ says). Then register
 your own claim covering the areas you intend to touch, using the
 collaboration-state helper when available.
 
-Alongside the claims read, surface any fresh advisory commit-queue intents
-(`pnpm agent-tools:commit-queue -- list`) as commit-ordering signals:
-`intent_id`, `agent_id`, files, subject, phase, and expiry. Queue entries
-are discovery and ordering signals, not mechanical refusals.
-
 The thread identity row goes on the branch of the session's work, with its first
 records commit there; a session whose work has no thread writes no row, since its
 claim carries its identity. When writing the row, prefer an existing owner-assigned
@@ -117,13 +111,9 @@ Codex sessions with `CODEX_THREAD_ID` available must use the derived
 `SessionStart` hooks may inject the same block as developer context, but the
 preflight command remains the correctness check.
 
-Before staging or committing, use the always-active commit skill. On the
-shared primary checkout it
-checks for fresh commit-queue intents and `git:index/head` commit-window
-claims, enqueues your intended bundle before staging, verifies the staged
-bundle exactly before `git commit`, and clears the queue entry after success;
-in a linked worktree it commits by plain pathspec with an audit line and no
-queue or window claim (owner ruling 2026-09-07).
+Before staging or committing, use the always-active commit skill. Commit in a
+worktree: the primary checkout stays on the default branch, and the hook refuses
+a commit there.
 
 ## Knowledge-Loop Surfaces
 

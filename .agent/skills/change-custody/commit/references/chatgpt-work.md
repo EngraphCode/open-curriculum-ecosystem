@@ -1,15 +1,15 @@
 # Commit: the ChatGPT Work cloud fast path
 
-Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when the host classifies as ChatGPT Work cloud, before any package-manager, queue, hook, identity or gate work.
+Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when the host classifies as ChatGPT Work cloud, before any package-manager, hook, identity or gate work.
 
 ## ChatGPT Work Cloud Fast Path
 
-Before package-manager, queue, hook, identity or gate work, use the tri-state
+Before package-manager, hook, identity or gate work, use the tri-state
 classification in
 [`cloud-environment-routing.md`](../../../references/cloud-environment-routing.md).
 When it selects ChatGPT Work, use this section instead of Tooling, the
 package-manager invocations in Before You Draft (its constraint enumeration
-still applies, as text), Commit Queue and Window Protocol, Process execution
+still applies, as text), `worktree.md`, Process execution
 and local-gate instructions in the other files. The Safety Rules still bind except for the
 exact standing `HUSKY=0` ruling recorded in
 [`no-verify-requires-fresh-authorisation`](../../../../rules/no-verify-requires-fresh-authorisation.md).

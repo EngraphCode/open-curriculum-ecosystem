@@ -104,9 +104,8 @@ conventional title _"Coordinator pre-positioning: \<outgoing\> →
 work, standing notes, and the proposed incoming coordinator (or the
 criteria for self-selection if not yet known). Pre-positioning is
 information transfer only — the outgoing coordinator retains all
-routing authority, all scheduled coordinator-loop ticks, all
-reviewer-dispatch authority, and all commit-window mediation
-authority.
+routing authority, all scheduled coordinator-loop ticks, and all
+reviewer-dispatch authority.
 
 **Moment 2 — Active-acknowledgement (authority transfer).** Authority
 transfers only when the incoming coordinator broadcasts a distinct
@@ -137,17 +136,12 @@ duty rides the (re-broadcast if stale) Moment 1 pre-positioning
 event to the owner-designated pickup.
 
 **Singleton-authority roles beyond coordinator.** The same two-moments
-discipline governs any singleton-authority role — notably the
-`commit-warden` (the one owner of `git:index/head`). The invariant is
+discipline governs any singleton-authority role, such as the one seat that
+runs git in the coordination worktree. The invariant is
 **exactly one holder at all times**: never zero (a gap — for a coordinator,
-work goes unrouted; for a warden, commits stall) and never two (a collision —
-contending pre-commit gates, the singleton-per-window violation). The
-outgoing holder's claim and window close only once the incoming holder's
-claim is open and their active-acknowledgement has landed. Worked instance:
-the 2026-06-06 commit-warden handoff (Dusky → Pearly) — the outgoing
-warden's `git:index/head` claim closed as the incoming warden opened theirs
-and broadcast the takeover, the outgoing warden's acknowledgement mirroring
-Moment 2.
+work goes unrouted; for that seat, commits stall) and never two (a collision —
+two seats in one index). The outgoing holder's claim closes only once the
+incoming holder's claim is open and their active-acknowledgement has landed.
 
 **Intersection with PDR-063.** When the owner calls the outgoing
 coordinator's handoff mid-cycle, BOTH protocols fire. The

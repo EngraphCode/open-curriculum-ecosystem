@@ -98,7 +98,6 @@ editing canonical continuity surfaces, collect or reread:
 - team-member closeout syntheses;
 - recent shared comms and directed messages;
 - active claims and closed-claim residue;
-- active commit queue state;
 - git status and recent log;
 - the relevant active plan.
 

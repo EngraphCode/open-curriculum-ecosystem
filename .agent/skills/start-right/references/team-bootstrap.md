@@ -40,8 +40,8 @@ a Codex one.
    canonical comms watcher, unless the direct-messaging exemption above
    applies.** ArcAngel carries dialogue only. Heartbeats,
    comms-carried commit intents, owner gates, and team-bootstrap events live
-   on the canonical stream; claims and commit-queue state are separate
-   canonical coordination surfaces that still require their own reads. A
+   on the canonical stream; claims are a separate
+   canonical coordination surface that still needs its own read. A
    session tailing only ArcAngel is therefore blind to coordination that
    matters (see
    [`.agent/reference/arc-rapid-communication.md`](../../../reference/arc-rapid-communication.md)
@@ -146,7 +146,7 @@ Silent agent retirement going undetected by the team is the third
 failure mode this order exists to prevent — see
 [`.agent/rules/liveness-heartbeat-cron.md`](../../../rules/liveness-heartbeat-cron.md).
 
-Before bundling work into one queue intent, commit, or push window, apply
+Before bundling work into one commit or push window, apply
 [`ship-independent-coordinate-dependent`](../../../rules/ship-independent-coordinate-dependent.md):
 independently shippable fixes should land and expose their impact artefact
 before coordination-dependent substance, unless the owner explicitly asks to
