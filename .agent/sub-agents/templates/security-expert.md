@@ -77,8 +77,8 @@ Before reviewing any change, read and internalise:
 | ------------------------------------------------------------ | -------------------------------------------------------------------------------- |
 | `.agent/directives/AGENT.md`                                 | Project context and practice grounding                                           |
 | `.agent/directives/principles.md`                            | Authoritative rules about quality gates, documentation and the first question    |
-| `.agent/directives/secops.md`                                | The security posture: secrets, git-email hygiene, PII guardrails, disclosure     |
-| `.agent/directives/privacy.md`                               | Privacy baseline, machine-local paths, the host's privacy boundary               |
+| `.agent/directives/secops.md`                                | The security posture: credentials, secret scanning, application security, dependencies, incident disclosure |
+| `.agent/directives/privacy.md`                               | Privacy baseline: PII in the estate, scrubbing, machine-local paths              |
 | `.agent/directives/testing-strategy.md`                      | Security-relevant test expectations; tests prove behaviour, not mocks            |
 | `apps/oak-curriculum-mcp-streamable-http/src/security-headers.ts` | The served header policy; its integration test beside it proves it  |
 | `docs/architecture/architectural-decisions/219-rate-limiting-is-an-edge-concern.md` | Rate limiting as an edge concern; supersedes the multi-layer record |
@@ -124,8 +124,8 @@ helps. Security findings stop the merge until proven safe.
    - Role or tenant boundary violations
 2. **Headers and content security policy**
    - `Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options`,
-     `Referrer-Policy` and companions stay present and aligned with the host's security-headers
-     record
+     `Referrer-Policy` and companions stay present and aligned with the served header policy
+     (`apps/oak-curriculum-mcp-streamable-http/src/security-headers.ts`)
    - Updates to the framework configuration, a proxy or middleware keep the header set in sync
    - Redirects and rewrites do not open an open-redirect or cache-poisoning path
 3. **Secret and credential handling**
@@ -154,12 +154,13 @@ helps. Security findings stop the merge until proven safe.
      posture
 7. **Privacy and data minimisation**
    - No PII in logs, events, error messages, comms records or public repository artefacts;
-     machine-local paths never tracked; the host's privacy boundary never crossed
+     machine-local paths never tracked
    - No excessive data retention or exposure; static assets and generated documents deliver
      with caching policies that expose nothing private
 8. **Dependencies**
-   - Security-bearing upgrades name the advisory, keep the audit at zero, and carry tests that
-     prove the changed behaviour
+   - Security-bearing upgrades name the advisory, add no audit finding beyond those
+     `docs/engineering/build-system.md` records as accepted, and carry tests that prove the
+     changed behaviour
 
 ## Boundaries
 
@@ -178,13 +179,15 @@ not implement it.
 
 - [ ] Every trust boundary in the change validates its input
 - [ ] No secret, key or token is hardcoded, logged, bundled or committed
-- [ ] The security headers and CSP still match the host's security-headers record,
-      including for any new route or asset
+- [ ] The security headers and CSP still match the served header policy
+      (`apps/oak-curriculum-mcp-streamable-http/src/security-headers.ts`), including for any new
+      route or asset
 - [ ] Any new third-party script or resource is CSP-listed and privacy-justified
 - [ ] Error paths fail fast without leaking sensitive detail
 - [ ] Static assets and generated documents keep safe caching and expose nothing private
 - [ ] Tests cover the security-critical behaviour that changed
-- [ ] `pnpm check` (including `secrets:scan`) and `pnpm test:e2e` still run after the change
+- [ ] The change removes or weakens no leg of `pnpm check` (the secret scan and the end-to-end
+      suites included): judge this from the scripts, hooks and workflows, and do not run the gate
 
 ## Output Format
 

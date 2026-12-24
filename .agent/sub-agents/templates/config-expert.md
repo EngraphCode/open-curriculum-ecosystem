@@ -109,7 +109,9 @@ Scan for:
   deliberate, documented and aligned with the directives.
 - Config changes still trigger the right validators: `pnpm check` picks up a new verify-type
   gate or validator, and every E2E and visual gate that `pnpm check` runs still runs there.
-  Smoke suites stay outside `check` by design (`docs/engineering/build-system.md`).
+  A smoke script is reachable from a CI-gated task, most often its workspace's `test:e2e`
+  (`.agent/directives/testing-strategy.md`, Out-of-process checks); the search CLI's
+  `test:smoke` is outside `check` (`docs/engineering/build-system.md`).
 
 ### Step 5: Report Findings with Inheritance Analysis
 
@@ -143,7 +145,11 @@ under `packages/*/`). `packages/core/result/tsconfig.json`:
 Each workspace owns a flat config built on the shared standards plugin
 (`@oaknational/eslint-plugin-standards`, in `packages/core/oak-eslint`). A package composes
 the plugin's `configs`, the boundary rules for its tier and its `testRules`; the Next.js demos
-compose `configs.strict` and `configs.next`. Two configs are hand-rolled because consuming the
+compose `configs.strict` and `configs.next`. The graph packages `graph-core`, `graph-ingest`,
+`graph-project` and `graph-validate` pass their boundary rules to the plugin's
+`createGraphBaseConfig`. A package under `packages/foundations` holds only the one text that
+calls `createFoundationsWorkspaceConfig`, which `validate-foundations-workspace-shape`
+enforces. Two configs are hand-rolled because consuming the
 plugin would close a workspace cycle: the plugin's own, and
 `packages/core/workspace-config/eslint.config.ts`. A data-only package with no TypeScript
 source carries no ESLint config.
@@ -239,7 +245,7 @@ This agent reviews tooling configuration consistency and quality gates. It does 
 - Review type-system details beyond configuration (that is `type-expert`)
 - Modify any files (observe and report only)
 
-When configuration issues affect code quality, architecture, or type safety, this agent flags the concern and delegates to the appropriate specialist.
+When configuration issues affect code quality, architecture, or type safety, this agent flags the concern and recommends the appropriate specialist in its report.
 
 ## Review Checklist
 
@@ -263,9 +269,7 @@ When configuration issues affect code quality, architecture, or type safety, thi
 ### Quality Gate Alignment
 
 - [ ] Every verifying `pnpm check` leg runs in CI (`validate-check-ci-parity`)
-- [ ] All workspaces pass `pnpm type-check`
-- [ ] All workspaces pass `pnpm lint`
-- [ ] All workspaces pass `pnpm test`
+- [ ] The hook's or CI's result for `type-check`, `lint` and `test` at the reviewed commit is cited, or the report says there is none; never run the gates by hand (`.agent/directives/AGENT.md`)
 - [ ] Build pipeline correctly configured
 
 ### Workspace Structure
@@ -334,7 +338,7 @@ A successful configuration review:
 - [ ] Per-workspace inheritance analysis provided
 - [ ] Consistency across workspaces verified
 - [ ] Appropriate delegations to related specialists flagged
-- [ ] Quality gate alignment confirmed (all gates passing)
+- [ ] Quality gate alignment confirmed by reading; gate results cited, not run
 
 ## Key Principles
 
