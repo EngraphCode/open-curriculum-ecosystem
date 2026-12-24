@@ -1,4 +1,4 @@
 In progress (2 live delivery plans)
-- Search by soil and light (alpha/delivery-plan-1.md): 1 not taken, 0 taken
-- Warnings by message (beta/delivery-plan-6.md): 1 not taken, 1 taken
+- Search by soil and light (alpha/delivery-plan-1.md): 1 not taken, 0 taken, 5 closed
+- Warnings by message (beta/delivery-plan-6.md): 1 not taken, 1 taken, 0 closed
   - Find the cold evenings (beta/work-plan-10.md): taken by sample-agent-5 (Implementer) since 2026-12-23T12:32:15Z

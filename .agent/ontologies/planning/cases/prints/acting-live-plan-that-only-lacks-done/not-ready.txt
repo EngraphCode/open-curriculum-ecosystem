@@ -1,7 +1,12 @@
-Not ready (6)
-- The search itself (alpha/work-plan-2.md): waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
-- Labels that carry the soil (alpha/work-plan-3.md): waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
-- Labels that carry the light (alpha/work-plan-4.md): waits for The search itself (alpha/work-plan-2.md): the three steps as the search uses them
-- Labels that carry the light (alpha/work-plan-4.md): waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
-- Follow the new size of the seed trays (alpha/work-plan-5.md): waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
-- Give back the soil of the older packets (alpha/work-plan-6.md): waits for Warnings by message (beta/delivery-plan-6.md): the list of towns
+Not ready (5)
+- The search itself (alpha/work-plan-2.md)
+  - waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
+- Labels that carry the soil (alpha/work-plan-3.md)
+  - waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
+- Labels that carry the light (alpha/work-plan-4.md)
+  - waits for The search itself (alpha/work-plan-2.md): the three steps as the search uses them
+  - waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
+- Follow the new size of the seed trays (alpha/work-plan-5.md)
+  - waits for Warnings by message (beta/delivery-plan-6.md): the form of a town name
+- Give back the soil of the older packets (alpha/work-plan-6.md)
+  - waits for Warnings by message (beta/delivery-plan-6.md): the list of towns
