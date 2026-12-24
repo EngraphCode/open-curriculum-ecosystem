@@ -249,19 +249,17 @@ Work in dependency order:
    parameters added
 6. **Stale file cleanup** — delete files, fix imports, renumber collisions
 7. **Regenerate lockfile** — `pnpm install`
-8. **Verify** — `pnpm type-check` catches most merge errors
 
 ## Phase 7: Verify and Review
 
-1. Run `pnpm type-check` immediately after resolving all conflicts — this
-   catches the silent breaks that gap analysis predicted
-2. Run `pnpm lint:fix` — catches structural issues
-3. Run `pnpm test` — catches behavioural regressions
-4. Run characterisation tests — confirms your branch's wiring survived
-5. Run no full gate by hand: the push hook's `pnpm check` is the verdict on the
-   merge, and the reviewers read once steps 1 to 4 are green
-6. Invoke specialist reviewers on the merge result
-7. Commit the merge, then verify its two parents, as steps 7 and 8 of
+1. Run characterisation tests, by their own files — confirms your branch's wiring survived
+2. Run no gate by hand, type-check, lint and the whole test run included: the push hook's
+   `pnpm check` and CI are the verdict on the merge, and nothing merges until they are
+   green. The reviewers read once step 1 is green. Where no commit or push is coming and a
+   decision rests on a check, such as a choice between two ways to resolve, run by hand
+   the checks that decide it, and no others
+3. Invoke specialist reviewers on the merge result
+4. Commit the merge, then verify its two parents, as steps 4 and 5 of
    [the workflow's Phase 7](../../.agent/skills/change-custody/complex-merge/references/complex-merge.md#phase-7-verify-and-review)
    say
 
@@ -292,7 +290,7 @@ Use this checklist to ensure nothing is missed:
 - [ ] Adapted non-conflicting files that need new parameters
 - [ ] Cleaned up stale files, imports, and numbering
 - [ ] Regenerated lockfile
-- [ ] Steps 1 to 4 of Phase 7 green, and no full gate run by hand
+- [ ] Step 1 of Phase 7 green, and no gate run by hand but as step 2 allows
 - [ ] Invoked specialist reviewers on the merge result
 - [ ] Committed the merge, with no path given
 - [ ] Verified merge commit parent shape and target-branch ancestry

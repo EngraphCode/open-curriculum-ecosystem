@@ -58,8 +58,8 @@ Load [`references/complex-merge.md`](../../../.agent/skills/change-custody/compl
 
 ## Failure Handling
 
-If type-check fails after merge, do not proceed to further phases. Diagnose
-the break using the gap analysis findings. If the break was not predicted by
+If the commit hook or the push's check refuses the merge, cure that before
+anything else is built on it. Diagnose the break using the gap analysis findings. If the break was not predicted by
 gap analysis, add it to the session field notes as a process improvement.
 
 ## Handoff-Safe Abort
