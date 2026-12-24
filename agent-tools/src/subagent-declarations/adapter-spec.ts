@@ -13,6 +13,7 @@ import type { Capability } from './capabilities.js';
 import type { ClaudeFields } from './claude-fields.js';
 import { CLAUDE_DEFAULTS } from './adapter-defaults.js';
 import {
+  AFTER_COMPACTION,
   canonicalAdapterTitle,
   READ_WHOLE,
   SHELL_LINES,
@@ -135,13 +136,13 @@ export function codexDescription(spec: AdapterSpec): string {
   return spec.codex?.description ?? spec.description;
 }
 
-/** The pointer sentence with its declared tail, or the plain stop, then how to read the template. */
-export function pointerLine(
+/** The pointer sentence with its declared tail, or the plain stop, then how to read the template; and, as a second paragraph, what to read again after a compaction. */
+export function pointerParagraphs(
   platform: SubagentPlatform,
   spec: AdapterSpec,
   tail: string | undefined,
 ): string {
-  const pointed = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'} ${READ_WHOLE[platform]}`;
+  const pointed = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'} ${READ_WHOLE[platform]}\n\n${AFTER_COMPACTION}`;
   return platform === 'codex'
     ? `Read and follow ${pointed}`
     : `Your first action MUST be to read and internalise ${pointed}`;

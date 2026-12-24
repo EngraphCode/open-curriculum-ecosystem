@@ -26,8 +26,8 @@ WHERE {
     FILTER NOT EXISTS { ?plan plan:whoGains/plan:empty false }
     BIND("no-who-gains" AS ?reason)
   } UNION {
-    # Its line upwards runs by `serves` and, through the criterion restored, by `restores`. The delivery
-    # plan whose slot it takes is not on it. An agreement has both its parts.
+    # Its line upwards runs by `serves` and, through the criterion restored, by `restores`.
+    # An agreement has both its parts.
     ?plan a plan:WorkPlan .
     FILTER NOT EXISTS {
       ?plan (plan:serves|(plan:restores/^plan:hasCriterion))+/plan:agreed ?agreement .

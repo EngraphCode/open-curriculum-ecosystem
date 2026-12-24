@@ -1,0 +1,14 @@
+{
+  "rows": [
+    140,
+    142,
+    143
+  ],
+  "rules": {
+    "issue-seen": "error",
+    "issue-evidence": "error",
+    "issue-reader": "error",
+    "issue-no-other": "error",
+    "issue-left": "error"
+  }
+}

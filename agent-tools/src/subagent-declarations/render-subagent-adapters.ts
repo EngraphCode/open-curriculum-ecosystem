@@ -2,7 +2,7 @@
  * The sub-agent adapter generator (closure item 6, 2b-ii): every template's declaration
  * renders its Claude and Codex adapters, byte for byte, in the estate's one adapter
  * shape (`standard-adapter-body.ts`): the frontmatter or the TOML head, the title, the
- * Claude pre-pointer line, the pointer sentence, the closing prose, and the shell lines where
+ * pre-pointer line, the pointer sentence, the closing prose, and the shell lines where
  * the agent has a shell. A ROLE renders
  * from the defaults it does not deviate from (`adapter-defaults.ts`); a VARIANT
  * renders exactly what it declares, no default filled. The adapters are outputs: the
@@ -30,7 +30,7 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import {
   pointerClosing,
-  pointerLine,
+  pointerParagraphs,
   specsOf,
   SUBAGENT_SURFACES,
   TEMPLATES_DIR,
@@ -42,7 +42,7 @@ import type { CapabilityModels } from './capabilities.js';
 import { ZERO_TOOLS, type ClaudeFields } from './claude-fields.js';
 import type { SubagentPlatform } from './declaration-scalars.js';
 import { renderCodexAdapter } from './render-codex-adapter.js';
-import { CLAUDE_PRE_POINTER, systemPromptClosing } from './standard-adapter-body.js';
+import { PRE_POINTER, systemPromptClosing } from './standard-adapter-body.js';
 import { capabilityModelIssue, type SubagentDeclaration } from './subagent-declaration.js';
 import { yamlQuoted, yamlScalar } from './yaml-scalar.js';
 
@@ -66,7 +66,7 @@ const CLAUDE_KEY_ORDER = [
 ] as const;
 
 function pointerBody(spec: AdapterSpec): string {
-  return `\n# ${spec.title}\n\n${CLAUDE_PRE_POINTER}\n\n${pointerLine('claude', spec, spec.claude?.pointerTail)}\n\n${pointerClosing('claude', spec)}\n`;
+  return `\n# ${spec.title}\n\n${PRE_POINTER}\n\n${pointerParagraphs('claude', spec, spec.claude?.pointerTail)}\n\n${pointerClosing('claude', spec)}\n`;
 }
 
 /**

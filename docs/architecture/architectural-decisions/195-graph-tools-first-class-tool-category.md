@@ -59,6 +59,11 @@ captures — EEF graph-tooling rebuild); the EEF plan's Ratified Decisions in
 > signed off the narrower scope on 2026-09-03; sequencing value moves to the thread-graph of
 > coherently sequenced units (`get-thread-progressions`), paired with these statements. See
 > MCP-671 / PR #958.
+>
+> **Amendment (2026-12-24 — when shared mechanics are factored out).** As the human engineer
+> approved on that date, the alternative "a generic corpus-tool factory from the first tool" no
+> longer says that shared mechanics wait for a second consumer: they may be factored out at any
+> time, and a second tool that needs them makes that due. Each tool keeps its own formatter.
 
 ## Context
 
@@ -226,7 +231,8 @@ projection under ADR-191, not relevance judgement.
 - **Runtime budget caps as the bound.** Rejected: budget shapes design (§5); a cap converts a
   scoping bug into silent data loss.
 - **A generic corpus-tool factory from the first tool.** Not taken: each tool is a thin per-view
-  formatter; shared mechanics are a consolidate-at-second-consumer decision, never presupposed.
+  formatter. Shared mechanics may be factored out at any time, on their design merits, and a second
+  tool that needs the same mechanics makes that due (`consolidate-at-second-consumer`).
 
 ## Open questions / future revision
 
