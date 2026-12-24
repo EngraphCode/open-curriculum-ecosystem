@@ -263,9 +263,10 @@ The order guides judgement. Work in hand finishes the work plan or job card it i
    size of a delivery plan serves the strategic plan that it keeps, while that is open, and counts
    against its appetite with no recorded advance.
 
-An item found with no outside signal is, at once, a step in a live plan, put to the owner, or not
-done with the reason. The same thing repaired a third time is a step back: removing the cause is a
-bet put to the owner.
+An item found with no outside signal is done now, placed in a plan, or not done, with the reason.
+Done now is for work that needs no new yes, and for one job no larger than a work plan, whose commit
+says what shows that it is done and who checked it. What needs a second job is placed in a plan. The
+same thing repaired a third time is a step back: removing the cause is a bet put to the owner.
 
 ### Judgement, not machinery
 
