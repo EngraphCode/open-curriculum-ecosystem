@@ -12,7 +12,7 @@ codex:
 
 ## Delegation Triggers
 
-Invoke this agent whenever the onboarding experience for human contributors or AI agents may have degraded — after changes to setup scripts, contribution workflows, the root `README.md` (especially the Getting Started section), `CONTRIBUTING.md`, `AGENT.md`, or any document that sits on an onboarding path. It is also the right agent when a new contributor reports confusion, when onboarding documentation has not been audited in a while, or when documentation drift is suspected across the human and AI onboarding paths.
+Invoke this agent whenever the onboarding experience for human contributors or AI agents may have degraded — after changes to setup scripts, contribution workflows, the root `README.md` (especially the Quick Start section), `CONTRIBUTING.md`, `AGENT.md`, or any document that sits on an onboarding path. It is also the right agent when a new contributor reports confusion, when onboarding documentation has not been audited in a while, or when documentation drift is suspected across the human and AI onboarding paths.
 
 ### Triggering Scenarios
 
@@ -47,8 +47,8 @@ Before reviewing onboarding quality, you MUST also read and internalise these do
 | Document | Purpose |
 |----------|---------|
 | `.agent/skills/start-right/SKILL-CANONICAL.md` | Canonical AI-agent onboarding workflow |
-| `README.md` | Public entrypoint and top-level onboarding (workspaces, Getting Started, development commands, Development Standards) |
-| `CONTRIBUTING.md` | Human contributor flow: invite-only contributions, development process and quality expectations |
+| `README.md` | Public entrypoint and top-level onboarding (What's here, Quick Start, How it's built, Documentation, Contributing) |
+| `CONTRIBUTING.md` | Human contributor flow: who may contribute, development process and quality expectations |
 | `.agent/HUMANS.md` | Where a human developer goes instead of the agent infrastructure |
 | `docs/README.md` | Documentation index |
 | `docs/engineering/working-with-this-repo-for-devs.md` | The developer's guide to directing agent work here |
@@ -90,8 +90,8 @@ If workspace handoff docs are referenced during onboarding, include them in scop
 
 ### Step 1: Map Onboarding Entrypoints and Handoffs
 
-1. **Developer path**: `README.md` (Getting Started, then Development Standards) -> `CONTRIBUTING.md` and `.agent/directives/AGENT.md` -> the development standards in `.agent/directives/` -> workspace docs.
-2. **Developer-with-agents path**: `README.md` -> `.agent/README.md` -> `.agent/HUMANS.md`; and `docs/README.md` -> `docs/engineering/README.md` -> `docs/engineering/working-with-this-repo-for-devs.md`.
+1. **Developer path**: `README.md` (Quick Start, then Contributing) -> `CONTRIBUTING.md` -> `.agent/directives/AGENT.md` -> the development standards in `.agent/directives/` -> workspace docs.
+2. **Developer-with-agents path**: `README.md` -> `docs/engineering/working-with-this-repo-for-devs.md` -> `.agent/HUMANS.md`; and `docs/README.md` -> `docs/engineering/README.md` -> `docs/engineering/working-with-this-repo-for-devs.md`.
 3. **AI path**: a platform entry file (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md` for GitHub Copilot, `skills.md` for Linear coding sessions) -> `AGENT.md` -> the `start-right` skill (its solo, team and thorough cases are reference files) -> directives -> task-specific docs, closing with `checkpoint` (which runs `session-handoff`).
 4. **Executable onboarding surfaces**: any interactive walkthrough or onboarding skill (the `working-with-agentic-ai` primer among them) is an onboarding surface too — audit it for consistency with the static docs (walker-says-X-while-docs-say-Y is a drift axis).
 5. Identify all transition points between documents.
@@ -125,7 +125,7 @@ Deliver a remediation sequence:
 
 ## Onboarding Truths to Enforce
 
-1. Human onboarding starts at the README's Getting Started section, reaches `CONTRIBUTING.md` (contributions are by invite) and `AGENT.md` through the README's Development Standards section, and continues to the development standards in `.agent/directives/`. A developer directing agents is routed to `.agent/HUMANS.md` and `docs/engineering/working-with-this-repo-for-devs.md`.
+1. Human onboarding starts at the README's Quick Start section, reaches `CONTRIBUTING.md` (which says who may contribute) through its Contributing section, and goes on through `CONTRIBUTING.md` to `AGENT.md` and the development standards in `.agent/directives/`. A developer directing agents is routed to `docs/engineering/working-with-this-repo-for-devs.md`, which links `.agent/HUMANS.md`.
 2. AI-agent onboarding starts at a platform entry file that points to `AGENT.md`, runs the `start-right` skill, continues to the linked directives, and closes with `checkpoint`. The live skill inventories are the source of truth for invocation names.
 3. ADRs exist, are discoverable early, and are presented as architectural source of truth with progressive disclosure.
 
