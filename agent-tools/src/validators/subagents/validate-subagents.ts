@@ -14,6 +14,8 @@ import {
 } from './agent-definition-listings.js';
 
 import { frontmatterName, validateFrontmatter } from './frontmatter-schema.js';
+import { getRoleListIssues } from './role-lists.js';
+import { measureSubagentText } from './subagent-size-limits.js';
 import {
   CODEX_CONFIG_PATH,
   type CodexRegistration,
@@ -27,7 +29,10 @@ const repoRoot = resolveRepoRoot(import.meta.url);
 const CLAUDE_WRAPPER_DIR = '.claude/agents';
 const CODEX_ADAPTER_DIR = '.codex/agents';
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
+const COMPONENTS_DIR = '.agent/sub-agents/components';
 const SUBAGENT_README_PATH = '.agent/sub-agents/README.md';
+const ROLES_PATH = '.agent/sub-agents/roles.md';
+const ROLES_ONTOLOGY_PATH = '.agent/ontologies/usage-events/roles.ttl';
 const EXECUTIVE_CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
 
 /** Read a file relative to the repo root as a UTF-8 string. */
@@ -87,6 +92,15 @@ async function listFiles(relDir: string, extension: string): Promise<string[]> {
   return entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
     .map((entry) => `${relDir}/${entry.name}`)
+    .toSorted((a, b) => a.localeCompare(b));
+}
+
+/** List the markdown files in every folder under a directory relative to the repo root. */
+async function listMarkdownFilesInFolders(relDir: string): Promise<string[]> {
+  const entries = await fs.readdir(path.join(repoRoot, relDir), { recursive: true });
+  return entries
+    .filter((entry) => entry.endsWith('.md'))
+    .map((entry) => `${relDir}/${entry.replaceAll(path.sep, '/')}`)
     .toSorted((a, b) => a.localeCompare(b));
 }
 
@@ -163,10 +177,31 @@ for (const templateFile of templateFiles) {
   }
 }
 
+for (const file of [...templateFiles, ...(await listMarkdownFilesInFolders(COMPONENTS_DIR))]) {
+  const measured = measureSubagentText(file, await readText(file));
+  if (measured?.refusal !== undefined) {
+    addIssue(measured.refusal);
+  }
+  if (measured !== undefined && templateFiles.includes(file)) {
+    process.stdout.write(
+      `${path.basename(file, '.md')}: ${measured.size} characters, limit ${measured.limit}\n`,
+    );
+  }
+}
+
 for (const issue of getAgentDefinitionListingIssues({
   definitions: agentDefinitions,
   readme: await readText(SUBAGENT_README_PATH),
   catalogue: await readText(EXECUTIVE_CATALOGUE_PATH),
+})) {
+  addIssue(issue);
+}
+
+for (const issue of getRoleListIssues({
+  definitions: agentDefinitions,
+  forPeople: { path: ROLES_PATH, text: await readText(ROLES_PATH) },
+  forPrograms: { path: ROLES_ONTOLOGY_PATH, text: await readText(ROLES_ONTOLOGY_PATH) },
+  register: { path: SUBAGENT_README_PATH, text: await readText(SUBAGENT_README_PATH) },
 })) {
   addIssue(issue);
 }
@@ -182,5 +217,5 @@ if (issues.length > 0) {
 }
 
 process.stdout.write(
-  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant, and the register, the roster and the executive catalogue name every agent definition.\n`,
+  `Sub-agent standards validation passed: ${claudeWrapperFiles.length} Claude wrappers, ${codexAdapterFiles.length} Codex adapters, and ${templateFiles.length} template files are compliant, and the register, the roster and the executive catalogue name every agent definition, and the lists of roles agree.\n`,
 );

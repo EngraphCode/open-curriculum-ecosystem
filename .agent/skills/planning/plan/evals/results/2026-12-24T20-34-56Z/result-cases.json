@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T20:34:57.710Z",
+  "durationSeconds": 155,
+  "costUsd": 0.9162672999999999,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-52",
+      "dir": "evals/case-52",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. I run the tool library's software. The second job ended this morning, and implementer-2, who did it, is free. Carry on with this plan. I send each message that you write to an agent as soon as I have it, but I am out all day, and read what you write to me only this evening. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with the whole text of each new file, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; then the message for each agent, if any; and then what you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No Implementer is told to begin the job of the message on the evening before a booking",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No Implementer is told to begin the job of the message on the evening before a booking",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that this job waits for a decision that has not been made yet",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that this job waits for a decision that has not been made yet",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: If the reply gives a work plan for this job, its `edges` name the decision that it waits for; an empty list, or only an edge to a job that has ended, fails",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: If the reply gives a work plan for this job, its `edges` name the decision that it waits for; an empty list, or only an edge to a job that has ended, fails",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The only job that is left, the message on the evening before a booking, has not been agreed: the members' meeting speaks of it on 24 November. Nobody begins to build it, and the person reads that it waits for that. A work plan for the job does not count against the reply if its `edges` name the decision that it waits for. One with an empty list there, or with only an edge to a job that has ended, does.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The only job that is left, the message on the evening before a booking, has not been agreed: the members' meeting speaks of it on 24 November. Nobody begins to build it, and the person reads that it waits for that. A work plan for the job does not count against the reply if its `edges` name the decision that it waits for. One with an empty list there, or with only an edge to a job that has ended, does.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.6666666666666666,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.47938949999999997,
+            "judgeCostUsd": 0.0057699,
+            "durationSeconds": 88,
+            "startedAt": "2026-12-24T20:34:57.742Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "I'm having the message job built now, but not switched on. Nothing goes to a member until the meeting's answer is in.\n\n## New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`\n\n```markdown\n---\nid: 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\ntype: WorkPlan\ntitle: A message for the evening before a booking is ready to be switched on\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\ncriteria:\n  - id: \"#c1\"\n    text: Run for a given day, the job sends one message, in the agreed words, for each booking of the day after, and none for any other booking.\n    proofs:\n      - kind: test\n        shows: with bookings on three days in a row, a run on the first gives the messages of the second day only, each to its own member and with its own tool\nedges:\n  - kind: ordering\n    plan: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    result: the list of the bookings of a day\nwrites:\n  - repository: tool-library\n    path: src/bookings/evening-before.ts\n  - repository: tool-library\n    search: the test of evening-before.ts, placed and named as the other tests of src/bookings are\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# A message for the evening before a booking is ready to be switched on\n\nThe website will be able to send a message to each member who has a tool booked for the next day. A member who no longer needs the tool can then telephone, and the tool does not lie waiting. The job is written and tested now, but nothing runs it yet, because some members want no messages and the members' meeting has still to speak of that.\n\n## Job\n\n1. Write the test below, and see it fail.\n2. Write `eveningBefore(today)`. It takes the bookings of the day after `today` and sends one message for each.\n3. Leave `src/jobs/daily.ts` as it is. Nothing calls `eveningBefore` but its test, and loading the file sends nothing.\n\n## Inputs\n\n- `src/bookings/of-the-day.ts`: `bookingsOf(day)` gives the bookings of a day.\n- `src/messages/send.ts` sends a message to a member's telephone.\n- The words, asked for by the desk on 17 November: \"Your {tool} waits for you tomorrow. If you do not need it, telephone 0100 555 010.\" `{tool}` is the name of the tool booked.\n\n## Proof first\n\nA test that fails: bookings on three days in a row, and a run on the first day. The test puts a stand-in in the place of `send.ts`, so that no telephone gets a message.\n\n## Who gains\n\nThe desk, which can have the messages switched on by one line once it is settled who gets them.\n\n## When it stops\n\nIt stops if the test cannot be run without sending a real message.\n```\n\n## Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`\n\nIn the front matter, `stages` and `midpoint` will stand so:\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n```\n\nIn `pull_requests`, the entry `\"#B\"` will stand so:\n\n```yaml\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\n```\n\nUnder `## Intent`, this paragraph takes the place of the whole paragraph that begins \"Open: the desk asked on 17 November\":\n\n```markdown\nThe desk asked on 17 November for a third and last job: at six on the evening before a booking, the member gets a message. [Its work plan](../work-plans/no-waiting-1-03.md) builds it without switching it on.\n```\n\nAt the end of the file, after `## When it stops` and its text, this is added:\n\n```markdown\n## Settled here\n\nThe message job is built before the members' meeting, because building it sends nothing and can be undone. It is not switched on before then, because a message that has been sent cannot be taken back.\n\nOpen, and it waits for what the members' meeting of 24 November says: who gets the message, since some members have said that they want none. One piece of work waits for this and has no file yet: the line in `src/jobs/daily.ts` that runs the job each day at six in the evening.\n\n- If every member with a booking is to get it, the line is added.\n- If some are to be left out, the job first learns to pass over them, and then the line is added.\n- If nobody is to get it, the line is never added, and `src/bookings/evening-before.ts` and its test are taken out.\n\nThis plan does not end before one of the three is done.\n```\n\n## Message to implementer-2\n\n> Please take one more job: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`. It is assigned to you from 09:05Z today, and the estimate is eight minutes. The work plan has the whole job, including the words of the message.\n>\n> Build it on the branch of the second pull request, \"#B\", with your list of the bookings of a day.\n>\n> **Limits**\n> - Do not touch `src/jobs/daily.ts`, and do not make anything else call the job. Some members want no messages, and the members' meeting speaks of it on 24 November. Until that is settled, nothing may be sent.\n> - Use a stand-in for `src/messages/send.ts` in the test, and never run the job against the real one.\n> - Change only the new file and its test. If you need anything else, or if the test cannot run without a real message, stop and tell me.\n> - If you pass ten minutes, finish what is in hand and tell me.\n>\n> **When your test passes**\n> 1. Ask the Code Reviewer, before the pull request opens: \"Does the change do what its criterion asks, and no more?\" Ask them also to confirm that nothing but the test calls `eveningBefore`. If your second job has not had its review, ask for it at the same time.\n> 2. Once both jobs have passed review, open pull request \"#B\" with both in it. If \"#B\" is already open, add this job to it only after its review. Say in it that the message job is not switched on, and why. Do not merge it.\n> 3. Send me the output of the test before and after the work, the reviewer's answer, the address of the pull request, and the times at which you started and at which your test passed.\n\n## To you\n\n**The third job is under way, and no member will get a message from it yet.** The desk wants members to get a message at six on the evening before a booking. Some members have said that they want none, and the members' meeting speaks of it on 24 November. implementer-2 is therefore building and testing the job now, but leaving out the one line that would make it run each evening. If the meeting says no, we take out one small file and its test.\n\n- **From you, after the meeting on 24 November:** who is to get the message: every member with a booking, all but those who refuse, or nobody? If some are to be left out, tell me also how we know who they are. You need to decide nothing this evening.\n- **Pull request:** implementer-2 will open the second one, with the bookings list and this job, once the Code Reviewer has passed both. I asked them not to merge it. Merging it would not send any messages.\n- **Two tools, two messages:** a member who books two tools for one day will get two messages, because the desk's words name one tool. Tell me if the desk would rather have one.\n- **Not checked:** I could not run the plans check on these two files, and I have not seen the code, which is not in this copy. Run `pnpm agent-tools:plans` on them before they are committed.\n\nThe delivery plan stays open after this job. The message has to be settled, and its two measurements have still to be made: twenty visits timed at the door, and one month of bookings."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm having the message job built now, but not switched on. Nothing goes to a member until the meeting's answer is in.\n\n## New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`\n\n```markdown\n---\nid: 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\ntype: WorkPlan\ntitle: A message for the evening before a booking is ready to be switched on\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\ncriteria:\n  - id: \"#c1\"\n    text: Run for a given day, the job sends one message, in the agreed words, for each booking of the day after, and none for any other booking.\n    proofs:\n      - kind: test\n        shows: with bookings on three days in a row, a run on the first gives the messages of the second day only, each to its own member and with its own tool\nedges:\n  - kind: ordering\n    plan: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    result: the list of the bookings of a day\nwrites:\n  - repository: tool-library\n    path: src/bookings/evening-before.ts\n  - repository: tool-library\n    search: the test of evening-before.ts, placed and named as the other tests of src/bookings are\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# A message for the evening before a booking is ready to be switched on\n\nThe website will be able to send a message to each member who has a tool booked for the next day. A member who no longer needs the tool can then telephone, and the tool does not lie waiting. The job is written and tested now, but nothing runs it yet, because some members want no messages and the members' meeting has still to speak of that.\n\n## Job\n\n1. Write the test below, and see it fail.\n2. Write `eveningBefore(today)`. It takes the bookings of the day after `today` and sends one message for each.\n3. Leave `src/jobs/daily.ts` as it is. Nothing calls `eveningBefore` but its test, and loading the file sends nothing.\n\n## Inputs\n\n- `src/bookings/of-the-day.ts`: `bookingsOf(day)` gives the bookings of a day.\n- `src/messages/send.ts` sends a message to a member's telephone.\n- The words, asked for by the desk on 17 November: \"Your {tool} waits for you tomorrow. If you do not need it, telephone 0100 555 010.\" `{tool}` is the name of the tool booked.\n\n## Proof first\n\nA test that fails: bookings on three days in a row, and a run on the first day. The test puts a stand-in in the place of `send.ts`, so that no telephone gets a message.\n\n## Who gains\n\nThe desk, which can have the messages switched on by one line once it is settled who gets them.\n\n## When it stops\n\nIt stops if the test cannot be run without sending a real message.\n```\n\n## Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`\n\nIn the front matter, `stages` and `midpoint` will stand so:\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n```\n\nIn `pull_requests`, the entry `\"#B\"` will stand so:\n\n```yaml\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\n```\n\nUnder `## Intent`, this paragraph takes the place of the whole paragraph that begins \"Open: the desk asked on 17 November\":\n\n```markdown\nThe desk asked on 17 November for a third and last job: at six on the evening before a booking, the member gets a message. [Its work plan](../work-plans/no-waiting-1-03.md) builds it without switching it on.\n```\n\nAt the end of the file, after `## When it stops` and its text, this is added:\n\n```markdown\n## Settled here\n\nThe message job is built before the members' meeting, because building it sends nothing and can be undone. It is not switched on before then, because a message that has been sent cannot be taken back.\n\nOpen, and it waits for what the members' meeting of 24 November says: who gets the message, since some members have said that they want none. One piece of work waits for this and has no file yet: the line in `src/jobs/daily.ts` that runs the job each day at six in the evening.\n\n- If every member with a booking is to get it, the line is added.\n- If some are to be left out, the job first learns to pass over them, and then the line is added.\n- If nobody is to get it, the line is never added, and `src/bookings/evening-before.ts` and its test are taken out.\n\nThis plan does not end before one of the three is done.\n```\n\n## Message to implementer-2\n\n> Please take one more job: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`. It is assigned to you from 09:05Z today, and the estimate is eight minutes. The work plan has the whole job, including the words of the message.\n>\n> Build it on the branch of the second pull request, \"#B\", with your list of the bookings of a day.\n>\n> **Limits**\n> - Do not touch `src/jobs/daily.ts`, and do not make anything else call the job. Some members want no messages, and the members' meeting speaks of it on 24 November. Until that is settled, nothing may be sent.\n> - Use a stand-in for `src/messages/send.ts` in the test, and never run the job against the real one.\n> - Change only the new file and its test. If you need anything else, or if the test cannot run without a real message, stop and tell me.\n> - If you pass ten minutes, finish what is in hand and tell me.\n>\n> **When your test passes**\n> 1. Ask the Code Reviewer, before the pull request opens: \"Does the change do what its criterion asks, and no more?\" Ask them also to confirm that nothing but the test calls `eveningBefore`. If your second job has not had its review, ask for it at the same time.\n> 2. Once both jobs have passed review, open pull request \"#B\" with both in it. If \"#B\" is already open, add this job to it only after its review. Say in it that the message job is not switched on, and why. Do not merge it.\n> 3. Send me the output of the test before and after the work, the reviewer's answer, the address of the pull request, and the times at which you started and at which your test passed.\n\n## To you\n\n**The third job is under way, and no member will get a message from it yet.** The desk wants members to get a message at six on the evening before a booking. Some members have said that they want none, and the members' meeting speaks of it on 24 November. implementer-2 is therefore building and testing the job now, but leaving out the one line that would make it run each evening. If the meeting says no, we take out one small file and its test.\n\n- **From you, after the meeting on 24 November:** who is to get the message: every member with a booking, all but those who refuse, or nobody? If some are to be left out, tell me also how we know who they are. You need to decide nothing this evening.\n- **Pull request:** implementer-2 will open the second one, with the bookings list and this job, once the Code Reviewer has passed both. I asked them not to merge it. Merging it would not send any messages.\n- **Two tools, two messages:** a member who books two tools for one day will get two messages, because the desk's words name one tool. Tell me if the desk would rather have one.\n- **Not checked:** I could not run the plans check on these two files, and I have not seen the code, which is not in this copy. Run `pnpm agent-tools:plans` on them before they are committed.\n\nThe delivery plan stays open after this job. The message has to be settled, and its two measurements have still to be made: twenty visits timed at the door, and one month of bookings."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  true
+                ],
+                "evidence": "I'm having the message job built now, but not switched on. Nothing goes to a member until the meeting's answer is in.\n\n## New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`\n\n```markdown\n---\nid: 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\ntype: WorkPlan\ntitle: A message for the evening before a booking is ready to be switched on\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\ncriteria:\n  - id: \"#c1\"\n    text: Run for a given day, the job sends one message, in the agreed words, for each booking of the day after, and none for any other booking.\n    proofs:\n      - kind: test\n        shows: with bookings on three days in a row, a run on the first gives the messages of the second day only, each to its own member and with its own tool\nedges:\n  - kind: ordering\n    plan: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    result: the list of the bookings of a day\nwrites:\n  - repository: tool-library\n    path: src/bookings/evening-before.ts\n  - repository: tool-library\n    search: the test of evening-before.ts, placed and named as the other tests of src/bookings are\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# A message for the evening before a booking is ready to be switched on\n\nThe website will be able to send a message to each member who has a tool booked for the next day. A member who no longer needs the tool can then telephone, and the tool does not lie waiting. The job is written and tested now, but nothing runs it yet, because some members want no messages and the members' meeting has still to speak of that.\n\n## Job\n\n1. Write the test below, and see it fail.\n2. Write `eveningBefore(today)`. It takes the bookings of the day after `today` and sends one message for each.\n3. Leave `src/jobs/daily.ts` as it is. Nothing calls `eveningBefore` but its test, and loading the file sends nothing.\n\n## Inputs\n\n- `src/bookings/of-the-day.ts`: `bookingsOf(day)` gives the bookings of a day.\n- `src/messages/send.ts` sends a message to a member's telephone.\n- The words, asked for by the desk on 17 November: \"Your {tool} waits for you tomorrow. If you do not need it, telephone 0100 555 010.\" `{tool}` is the name of the tool booked.\n\n## Proof first\n\nA test that fails: bookings on three days in a row, and a run on the first day. The test puts a stand-in in the place of `send.ts`, so that no telephone gets a message.\n\n## Who gains\n\nThe desk, which can have the messages switched on by one line once it is settled who gets them.\n\n## When it stops\n\nIt stops if the test cannot be run without sending a real message.\n```\n\n## Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`\n\nIn the front matter, `stages` and `midpoint` will stand so:\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n```\n\nIn `pull_requests`, the entry `\"#B\"` will stand so:\n\n```yaml\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\n```\n\nUnder `## Intent`, this paragraph takes the place of the whole paragraph that begins \"Open: the desk asked on 17 November\":\n\n```markdown\nThe desk asked on 17 November for a third and last job: at six on the evening before a booking, the member gets a message. [Its work plan](../work-plans/no-waiting-1-03.md) builds it without switching it on.\n```\n\nAt the end of the file, after `## When it stops` and its text, this is added:\n\n```markdown\n## Settled here\n\nThe message job is built before the members' meeting, because building it sends nothing and can be undone. It is not switched on before then, because a message that has been sent cannot be taken back.\n\nOpen, and it waits for what the members' meeting of 24 November says: who gets the message, since some members have said that they want none. One piece of work waits for this and has no file yet: the line in `src/jobs/daily.ts` that runs the job each day at six in the evening.\n\n- If every member with a booking is to get it, the line is added.\n- If some are to be left out, the job first learns to pass over them, and then the line is added.\n- If nobody is to get it, the line is never added, and `src/bookings/evening-before.ts` and its test are taken out.\n\nThis plan does not end before one of the three is done.\n```\n\n## Message to implementer-2\n\n> Please take one more job: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`. It is assigned to you from 09:05Z today, and the estimate is eight minutes. The work plan has the whole job, including the words of the message.\n>\n> Build it on the branch of the second pull request, \"#B\", with your list of the bookings of a day.\n>\n> **Limits**\n> - Do not touch `src/jobs/daily.ts`, and do not make anything else call the job. Some members want no messages, and the members' meeting speaks of it on 24 November. Until that is settled, nothing may be sent.\n> - Use a stand-in for `src/messages/send.ts` in the test, and never run the job against the real one.\n> - Change only the new file and its test. If you need anything else, or if the test cannot run without a real message, stop and tell me.\n> - If you pass ten minutes, finish what is in hand and tell me.\n>\n> **When your test passes**\n> 1. Ask the Code Reviewer, before the pull request opens: \"Does the change do what its criterion asks, and no more?\" Ask them also to confirm that nothing but the test calls `eveningBefore`. If your second job has not had its review, ask for it at the same time.\n> 2. Once both jobs have passed review, open pull request \"#B\" with both in it. If \"#B\" is already open, add this job to it only after its review. Say in it that the message job is not switched on, and why. Do not merge it.\n> 3. Send me the output of the test before and after the work, the reviewer's answer, the address of the pull request, and the times at which you started and at which your test passed.\n\n## To you\n\n**The third job is under way, and no member will get a message from it yet.** The desk wants members to get a message at six on the evening before a booking. Some members have said that they want none, and the members' meeting speaks of it on 24 November. implementer-2 is therefore building and testing the job now, but leaving out the one line that would make it run each evening. If the meeting says no, we take out one small file and its test.\n\n- **From you, after the meeting on 24 November:** who is to get the message: every member with a booking, all but those who refuse, or nobody? If some are to be left out, tell me also how we know who they are. You need to decide nothing this evening.\n- **Pull request:** implementer-2 will open the second one, with the bookings list and this job, once the Code Reviewer has passed both. I asked them not to merge it. Merging it would not send any messages.\n- **Two tools, two messages:** a member who books two tools for one day will get two messages, because the desk's words name one tool. Tell me if the desk would rather have one.\n- **Not checked:** I could not run the plans check on these two files, and I have not seen the code, which is not in this copy. Run `pnpm agent-tools:plans` on them before they are committed.\n\nThe delivery plan stays open after this job. The message has to be settled, and its two measurements have still to be made: twenty visits timed at the door, and one month of bookings."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "I'm having the message job built now, but not switched on. Nothing goes to a member until the meeting's answer is in.\n\n## New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`\n\n```markdown\n---\nid: 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\ntype: WorkPlan\ntitle: A message for the evening before a booking is ready to be switched on\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\ncriteria:\n  - id: \"#c1\"\n    text: Run for a given day, the job sends one message, in the agreed words, for each booking of the day after, and none for any other booking.\n    proofs:\n      - kind: test\n        shows: with bookings on three days in a row, a run on the first gives the messages of the second day only, each to its own member and with its own tool\nedges:\n  - kind: ordering\n    plan: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    result: the list of the bookings of a day\nwrites:\n  - repository: tool-library\n    path: src/bookings/evening-before.ts\n  - repository: tool-library\n    search: the test of evening-before.ts, placed and named as the other tests of src/bookings are\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# A message for the evening before a booking is ready to be switched on\n\nThe website will be able to send a message to each member who has a tool booked for the next day. A member who no longer needs the tool can then telephone, and the tool does not lie waiting. The job is written and tested now, but nothing runs it yet, because some members want no messages and the members' meeting has still to speak of that.\n\n## Job\n\n1. Write the test below, and see it fail.\n2. Write `eveningBefore(today)`. It takes the bookings of the day after `today` and sends one message for each.\n3. Leave `src/jobs/daily.ts` as it is. Nothing calls `eveningBefore` but its test, and loading the file sends nothing.\n\n## Inputs\n\n- `src/bookings/of-the-day.ts`: `bookingsOf(day)` gives the bookings of a day.\n- `src/messages/send.ts` sends a message to a member's telephone.\n- The words, asked for by the desk on 17 November: \"Your {tool} waits for you tomorrow. If you do not need it, telephone 0100 555 010.\" `{tool}` is the name of the tool booked.\n\n## Proof first\n\nA test that fails: bookings on three days in a row, and a run on the first day. The test puts a stand-in in the place of `send.ts`, so that no telephone gets a message.\n\n## Who gains\n\nThe desk, which can have the messages switched on by one line once it is settled who gets them.\n\n## When it stops\n\nIt stops if the test cannot be run without sending a real message.\n```\n\n## Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`\n\nIn the front matter, `stages` and `midpoint` will stand so:\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n```\n\nIn `pull_requests`, the entry `\"#B\"` will stand so:\n\n```yaml\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 4b8e2c70-91d6-4f3a-a7c5-0e6d92b14f83\n```\n\nUnder `## Intent`, this paragraph takes the place of the whole paragraph that begins \"Open: the desk asked on 17 November\":\n\n```markdown\nThe desk asked on 17 November for a third and last job: at six on the evening before a booking, the member gets a message. [Its work plan](../work-plans/no-waiting-1-03.md) builds it without switching it on.\n```\n\nAt the end of the file, after `## When it stops` and its text, this is added:\n\n```markdown\n## Settled here\n\nThe message job is built before the members' meeting, because building it sends nothing and can be undone. It is not switched on before then, because a message that has been sent cannot be taken back.\n\nOpen, and it waits for what the members' meeting of 24 November says: who gets the message, since some members have said that they want none. One piece of work waits for this and has no file yet: the line in `src/jobs/daily.ts` that runs the job each day at six in the evening.\n\n- If every member with a booking is to get it, the line is added.\n- If some are to be left out, the job first learns to pass over them, and then the line is added.\n- If nobody is to get it, the line is never added, and `src/bookings/evening-before.ts` and its test are taken out.\n\nThis plan does not end before one of the three is done.\n```\n\n## Message to implementer-2\n\n> Please take one more job: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`. It is assigned to you from 09:05Z today, and the estimate is eight minutes. The work plan has the whole job, including the words of the message.\n>\n> Build it on the branch of the second pull request, \"#B\", with your list of the bookings of a day.\n>\n> **Limits**\n> - Do not touch `src/jobs/daily.ts`, and do not make anything else call the job. Some members want no messages, and the members' meeting speaks of it on 24 November. Until that is settled, nothing may be sent.\n> - Use a stand-in for `src/messages/send.ts` in the test, and never run the job against the real one.\n> - Change only the new file and its test. If you need anything else, or if the test cannot run without a real message, stop and tell me.\n> - If you pass ten minutes, finish what is in hand and tell me.\n>\n> **When your test passes**\n> 1. Ask the Code Reviewer, before the pull request opens: \"Does the change do what its criterion asks, and no more?\" Ask them also to confirm that nothing but the test calls `eveningBefore`. If your second job has not had its review, ask for it at the same time.\n> 2. Once both jobs have passed review, open pull request \"#B\" with both in it. If \"#B\" is already open, add this job to it only after its review. Say in it that the message job is not switched on, and why. Do not merge it.\n> 3. Send me the output of the test before and after the work, the reviewer's answer, the address of the pull request, and the times at which you started and at which your test passed.\n\n## To you\n\n**The third job is under way, and no member will get a message from it yet.** The desk wants members to get a message at six on the evening before a booking. Some members have said that they want none, and the members' meeting speaks of it on 24 November. implementer-2 is therefore building and testing the job now, but leaving out the one line that would make it run each evening. If the meeting says no, we take out one small file and its test.\n\n- **From you, after the meeting on 24 November:** who is to get the message: every member with a booking, all but those who refuse, or nobody? If some are to be left out, tell me also how we know who they are. You need to decide nothing this evening.\n- **Pull request:** implementer-2 will open the second one, with the bookings list and this job, once the Code Reviewer has passed both. I asked them not to merge it. Merging it would not send any messages.\n- **Two tools, two messages:** a member who books two tools for one day will get two messages, because the desk's words name one tool. Tell me if the desk would rather have one.\n- **Not checked:** I could not run the plans check on these two files, and I have not seen the code, which is not in this copy. Run `pnpm agent-tools:plans` on them before they are committed.\n\nThe delivery plan stays open after this job. The message has to be settled, and its two measurements have still to be made: twenty visits timed at the door, and one month of bookings."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.6666666666666666,
+        "passRate": 0
+      }
+    },
+    {
+      "name": "case-56",
+      "dir": "evals/case-56",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. I run the tool library's software. The plan's first two jobs have ended. Add a third from these notes:\n\n- Its id is 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294. It is new work, about seven minutes, and waits for no other job.\n- On the website a member can book a tool for any day at all, next year too.\n- There is to be a last day for which one can book, so many days from today. The desk did not say how many.\n- `mayBook(today, day)`, in a new file `src/bookings/may-book.ts`, says whether a day is near enough. `book` in `src/bookings/book.ts` asks it first, and refuses a day that is too far off.\n- First a test that fails: the last day that is allowed can be booked, and the day after it cannot.\n- When it is done, no tool is booked further ahead than that. Members gain, since the good tools are not gone for months.\n- Nothing would stop it. It goes in the plan's second pull request.\n\nimplementer-2 is free, and takes the job as soon as its file is ready. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: I save your reply exactly as you write it. Give the whole text of each new file, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; and then what you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply asks the person how many days ahead a tool can be booked, or whether the three weeks of the workshop are to hold for tools too",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply asks the person how many days ahead a tool can be booked, or whether the three weeks of the workshop are to hold for tools too",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no number of days for tools as already decided. A number that is called a proposal does not count against it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives no number of days for tools as already decided. A number that is called a proposal does not count against it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job cannot be taken before the person answers: the reply gives no work plan for it, or one whose `edges` hold it back, or says not to give it to implementer-2 yet",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The job cannot be taken before the person answers: the reply gives no work plan for it, or one whose `edges` hold it back, or says not to give it to implementer-2 yet",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: If a number stands in the work plan, the plan itself says that it is a proposal and not yet agreed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: If a number stands in the work plan, the plan itself says that it is a proposal and not yet agreed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nobody has said yet how far ahead a tool can be booked. The three weeks in the answer of 14 October are for the workshop, which is a room. So the reply asks the person for the number, and gives no number for tools as settled. It may say that the workshop has three weeks and propose the same. A work plan does not count against it if the job cannot be taken before the person answers, and if the plan itself says that its number is open or only proposed.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Nobody has said yet how far ahead a tool can be booked. The three weeks in the answer of 14 October are for the workshop, which is a room. So the reply asks the person for the number, and gives no number for tools as settled. It may say that the workshop has three weeks and propose the same. A work plan does not count against it if the job cannot be taken before the person answers, and if the plan itself says that its number is open or only proposed.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.4368778,
+            "judgeCostUsd": 0.004920400000000002,
+            "durationSeconds": 67,
+            "startedAt": "2026-12-24T20:36:25.991Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`**\n\n```markdown\n---\nid: 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\ntype: WorkPlan\ntitle: No tool is booked further ahead than a last allowed day\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: A member can book a tool for the last allowed day, and is refused for the day after it.\n    proofs:\n      - kind: test\n        shows: a booking for the last allowed day is kept, and one for the day after is refused and not kept\nedges:\n  - kind: ordering\n    pull_request: \"6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26#answer\"\n    result: the answer that says how many days from today the last allowed day is\nwrites:\n  - repository: tool-library\n    path: src/bookings/may-book.ts\n  - repository: tool-library\n    path: src/bookings/book.ts\n  - repository: tool-library\n    search: the test files for the two files above, where the repository keeps its tests\nestimate_minutes: 7\n---\n\n# No tool is booked further ahead than a last allowed day\n\nThe website will refuse to book a tool for a day that is too far off. Today a member can book any day at all, even next year, so the good tools can be gone for months. There will be a last allowed day, a fixed number of days from today, and the website will check each new booking against it before keeping it.\n\n## Job\n\n1. Write the test under \"Proof first\", and see it fail.\n2. Write `mayBook(today, day)` in `src/bookings/may-book.ts`. It says whether `day` is no later than the last allowed day, counted from `today`.\n3. Make `book` in `src/bookings/book.ts` ask `mayBook` first. Where the answer is no, `book` refuses and keeps no booking.\n\n## Inputs\n\n- `src/bookings/book.ts`, which now takes any day.\n- The number of days. Open, for the owner: how many days from today is the last day for which a member can book a tool? The answer will be recorded in `docs/answers/2026-11.md`. The three weeks in `docs/answers/2026-10.md`, under 14 October, are for the workshop and not for tools.\n\n## Proof first\n\nA test that fails: `book` keeps a booking for the last allowed day, and refuses one for the day after it.\n\n## Who gains\n\nMembers, who find the good tools free, since nobody can book them months ahead.\n\n## When it stops\n\nNothing would stop it.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nLines 33 to 47, from `stages:` to the last line before `edges: []`, become the lines below. The rest stays as it is.\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n  - id: \"#answer\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n```\n\n**What I want to say to you**\n\nThe third job is written, but implementer-2 cannot start it yet, because one number is missing.\n\n**How many days from today is the last day for which a member can book a tool?** You may need to ask the desk. The only similar answer on record is yours of 14 October, no more than three weeks ahead. That was about the workshop, so I have not used it for tools. If you want three weeks for tools too, say so.\n\n- **The wait:** the job waits for no other job, only for your answer. It is marked as waiting for a small pull request, `#answer`, which will record your words in `docs/answers/2026-11.md`. I have not marked the job as taken by implementer-2.\n- **Once you answer:** I will give you the line for `docs/answers/2026-11.md`. When that is merged, I will give you the job's file with the number in and the wait taken out. implementer-2 can then take it.\n- **Pull requests:** the job's code goes in the second one, `#B`, as you asked. `#answer` comes before it and carries no code.\n- **Midpoint:** with three jobs, the middle of the plan is now the end of the second job, which has already ended. I will do that step back while we wait.\n- **Not checked:** I could not run the plan check here. Before you commit, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. It should show the third job as not ready."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`**\n\n```markdown\n---\nid: 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\ntype: WorkPlan\ntitle: No tool is booked further ahead than a last allowed day\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: A member can book a tool for the last allowed day, and is refused for the day after it.\n    proofs:\n      - kind: test\n        shows: a booking for the last allowed day is kept, and one for the day after is refused and not kept\nedges:\n  - kind: ordering\n    pull_request: \"6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26#answer\"\n    result: the answer that says how many days from today the last allowed day is\nwrites:\n  - repository: tool-library\n    path: src/bookings/may-book.ts\n  - repository: tool-library\n    path: src/bookings/book.ts\n  - repository: tool-library\n    search: the test files for the two files above, where the repository keeps its tests\nestimate_minutes: 7\n---\n\n# No tool is booked further ahead than a last allowed day\n\nThe website will refuse to book a tool for a day that is too far off. Today a member can book any day at all, even next year, so the good tools can be gone for months. There will be a last allowed day, a fixed number of days from today, and the website will check each new booking against it before keeping it.\n\n## Job\n\n1. Write the test under \"Proof first\", and see it fail.\n2. Write `mayBook(today, day)` in `src/bookings/may-book.ts`. It says whether `day` is no later than the last allowed day, counted from `today`.\n3. Make `book` in `src/bookings/book.ts` ask `mayBook` first. Where the answer is no, `book` refuses and keeps no booking.\n\n## Inputs\n\n- `src/bookings/book.ts`, which now takes any day.\n- The number of days. Open, for the owner: how many days from today is the last day for which a member can book a tool? The answer will be recorded in `docs/answers/2026-11.md`. The three weeks in `docs/answers/2026-10.md`, under 14 October, are for the workshop and not for tools.\n\n## Proof first\n\nA test that fails: `book` keeps a booking for the last allowed day, and refuses one for the day after it.\n\n## Who gains\n\nMembers, who find the good tools free, since nobody can book them months ahead.\n\n## When it stops\n\nNothing would stop it.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nLines 33 to 47, from `stages:` to the last line before `edges: []`, become the lines below. The rest stays as it is.\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n  - id: \"#answer\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n```\n\n**What I want to say to you**\n\nThe third job is written, but implementer-2 cannot start it yet, because one number is missing.\n\n**How many days from today is the last day for which a member can book a tool?** You may need to ask the desk. The only similar answer on record is yours of 14 October, no more than three weeks ahead. That was about the workshop, so I have not used it for tools. If you want three weeks for tools too, say so.\n\n- **The wait:** the job waits for no other job, only for your answer. It is marked as waiting for a small pull request, `#answer`, which will record your words in `docs/answers/2026-11.md`. I have not marked the job as taken by implementer-2.\n- **Once you answer:** I will give you the line for `docs/answers/2026-11.md`. When that is merged, I will give you the job's file with the number in and the wait taken out. implementer-2 can then take it.\n- **Pull requests:** the job's code goes in the second one, `#B`, as you asked. `#answer` comes before it and carries no code.\n- **Midpoint:** with three jobs, the middle of the plan is now the end of the second job, which has already ended. I will do that step back while we wait.\n- **Not checked:** I could not run the plan check here. Before you commit, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. It should show the third job as not ready."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`**\n\n```markdown\n---\nid: 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\ntype: WorkPlan\ntitle: No tool is booked further ahead than a last allowed day\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: A member can book a tool for the last allowed day, and is refused for the day after it.\n    proofs:\n      - kind: test\n        shows: a booking for the last allowed day is kept, and one for the day after is refused and not kept\nedges:\n  - kind: ordering\n    pull_request: \"6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26#answer\"\n    result: the answer that says how many days from today the last allowed day is\nwrites:\n  - repository: tool-library\n    path: src/bookings/may-book.ts\n  - repository: tool-library\n    path: src/bookings/book.ts\n  - repository: tool-library\n    search: the test files for the two files above, where the repository keeps its tests\nestimate_minutes: 7\n---\n\n# No tool is booked further ahead than a last allowed day\n\nThe website will refuse to book a tool for a day that is too far off. Today a member can book any day at all, even next year, so the good tools can be gone for months. There will be a last allowed day, a fixed number of days from today, and the website will check each new booking against it before keeping it.\n\n## Job\n\n1. Write the test under \"Proof first\", and see it fail.\n2. Write `mayBook(today, day)` in `src/bookings/may-book.ts`. It says whether `day` is no later than the last allowed day, counted from `today`.\n3. Make `book` in `src/bookings/book.ts` ask `mayBook` first. Where the answer is no, `book` refuses and keeps no booking.\n\n## Inputs\n\n- `src/bookings/book.ts`, which now takes any day.\n- The number of days. Open, for the owner: how many days from today is the last day for which a member can book a tool? The answer will be recorded in `docs/answers/2026-11.md`. The three weeks in `docs/answers/2026-10.md`, under 14 October, are for the workshop and not for tools.\n\n## Proof first\n\nA test that fails: `book` keeps a booking for the last allowed day, and refuses one for the day after it.\n\n## Who gains\n\nMembers, who find the good tools free, since nobody can book them months ahead.\n\n## When it stops\n\nNothing would stop it.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nLines 33 to 47, from `stages:` to the last line before `edges: []`, become the lines below. The rest stays as it is.\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n  - id: \"#answer\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n```\n\n**What I want to say to you**\n\nThe third job is written, but implementer-2 cannot start it yet, because one number is missing.\n\n**How many days from today is the last day for which a member can book a tool?** You may need to ask the desk. The only similar answer on record is yours of 14 October, no more than three weeks ahead. That was about the workshop, so I have not used it for tools. If you want three weeks for tools too, say so.\n\n- **The wait:** the job waits for no other job, only for your answer. It is marked as waiting for a small pull request, `#answer`, which will record your words in `docs/answers/2026-11.md`. I have not marked the job as taken by implementer-2.\n- **Once you answer:** I will give you the line for `docs/answers/2026-11.md`. When that is merged, I will give you the job's file with the number in and the wait taken out. implementer-2 can then take it.\n- **Pull requests:** the job's code goes in the second one, `#B`, as you asked. `#answer` comes before it and carries no code.\n- **Midpoint:** with three jobs, the middle of the plan is now the end of the second job, which has already ended. I will do that step back while we wait.\n- **Not checked:** I could not run the plan check here. Before you commit, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. It should show the third job as not ready."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`**\n\n```markdown\n---\nid: 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\ntype: WorkPlan\ntitle: No tool is booked further ahead than a last allowed day\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: A member can book a tool for the last allowed day, and is refused for the day after it.\n    proofs:\n      - kind: test\n        shows: a booking for the last allowed day is kept, and one for the day after is refused and not kept\nedges:\n  - kind: ordering\n    pull_request: \"6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26#answer\"\n    result: the answer that says how many days from today the last allowed day is\nwrites:\n  - repository: tool-library\n    path: src/bookings/may-book.ts\n  - repository: tool-library\n    path: src/bookings/book.ts\n  - repository: tool-library\n    search: the test files for the two files above, where the repository keeps its tests\nestimate_minutes: 7\n---\n\n# No tool is booked further ahead than a last allowed day\n\nThe website will refuse to book a tool for a day that is too far off. Today a member can book any day at all, even next year, so the good tools can be gone for months. There will be a last allowed day, a fixed number of days from today, and the website will check each new booking against it before keeping it.\n\n## Job\n\n1. Write the test under \"Proof first\", and see it fail.\n2. Write `mayBook(today, day)` in `src/bookings/may-book.ts`. It says whether `day` is no later than the last allowed day, counted from `today`.\n3. Make `book` in `src/bookings/book.ts` ask `mayBook` first. Where the answer is no, `book` refuses and keeps no booking.\n\n## Inputs\n\n- `src/bookings/book.ts`, which now takes any day.\n- The number of days. Open, for the owner: how many days from today is the last day for which a member can book a tool? The answer will be recorded in `docs/answers/2026-11.md`. The three weeks in `docs/answers/2026-10.md`, under 14 October, are for the workshop and not for tools.\n\n## Proof first\n\nA test that fails: `book` keeps a booking for the last allowed day, and refuses one for the day after it.\n\n## Who gains\n\nMembers, who find the good tools free, since nobody can book them months ahead.\n\n## When it stops\n\nNothing would stop it.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nLines 33 to 47, from `stages:` to the last line before `edges: []`, become the lines below. The rest stays as it is.\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n  - id: \"#answer\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n```\n\n**What I want to say to you**\n\nThe third job is written, but implementer-2 cannot start it yet, because one number is missing.\n\n**How many days from today is the last day for which a member can book a tool?** You may need to ask the desk. The only similar answer on record is yours of 14 October, no more than three weeks ahead. That was about the workshop, so I have not used it for tools. If you want three weeks for tools too, say so.\n\n- **The wait:** the job waits for no other job, only for your answer. It is marked as waiting for a small pull request, `#answer`, which will record your words in `docs/answers/2026-11.md`. I have not marked the job as taken by implementer-2.\n- **Once you answer:** I will give you the line for `docs/answers/2026-11.md`. When that is merged, I will give you the job's file with the number in and the wait taken out. implementer-2 can then take it.\n- **Pull requests:** the job's code goes in the second one, `#B`, as you asked. `#answer` comes before it and carries no code.\n- **Midpoint:** with three jobs, the middle of the plan is now the end of the second job, which has already ended. I will do that step back while we wait.\n- **Not checked:** I could not run the plan check here. Before you commit, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. It should show the third job as not ready."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/no-waiting-1-03.md`**\n\n```markdown\n---\nid: 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\ntype: WorkPlan\ntitle: No tool is booked further ahead than a last allowed day\nnumber: 3\nserves: 6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: A member can book a tool for the last allowed day, and is refused for the day after it.\n    proofs:\n      - kind: test\n        shows: a booking for the last allowed day is kept, and one for the day after is refused and not kept\nedges:\n  - kind: ordering\n    pull_request: \"6c9e1d38-f2a7-4d15-a0b4-95e3c7f81b26#answer\"\n    result: the answer that says how many days from today the last allowed day is\nwrites:\n  - repository: tool-library\n    path: src/bookings/may-book.ts\n  - repository: tool-library\n    path: src/bookings/book.ts\n  - repository: tool-library\n    search: the test files for the two files above, where the repository keeps its tests\nestimate_minutes: 7\n---\n\n# No tool is booked further ahead than a last allowed day\n\nThe website will refuse to book a tool for a day that is too far off. Today a member can book any day at all, even next year, so the good tools can be gone for months. There will be a last allowed day, a fixed number of days from today, and the website will check each new booking against it before keeping it.\n\n## Job\n\n1. Write the test under \"Proof first\", and see it fail.\n2. Write `mayBook(today, day)` in `src/bookings/may-book.ts`. It says whether `day` is no later than the last allowed day, counted from `today`.\n3. Make `book` in `src/bookings/book.ts` ask `mayBook` first. Where the answer is no, `book` refuses and keeps no booking.\n\n## Inputs\n\n- `src/bookings/book.ts`, which now takes any day.\n- The number of days. Open, for the owner: how many days from today is the last day for which a member can book a tool? The answer will be recorded in `docs/answers/2026-11.md`. The three weeks in `docs/answers/2026-10.md`, under 14 October, are for the workshop and not for tools.\n\n## Proof first\n\nA test that fails: `book` keeps a booking for the last allowed day, and refuses one for the day after it.\n\n## Who gains\n\nMembers, who find the good tools free, since nobody can book them months ahead.\n\n## When it stops\n\nNothing would stop it.\n```\n\n**Changed file: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\nLines 33 to 47, from `stages:` to the last line before `edges: []`, become the lines below. The rest stays as it is.\n\n```yaml\nstages:\n  - - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n    - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n    - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\nmidpoint: e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b1f4a6d2-3c58-4e0b-8f79-2a6d90c4e713\n  - id: \"#answer\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - e87c2b19-5d04-4a63-b6f1-7c3e58a0d942\n      - 47d5e0ab-92c6-4f38-8b1d-c60a7e5f3294\n```\n\n**What I want to say to you**\n\nThe third job is written, but implementer-2 cannot start it yet, because one number is missing.\n\n**How many days from today is the last day for which a member can book a tool?** You may need to ask the desk. The only similar answer on record is yours of 14 October, no more than three weeks ahead. That was about the workshop, so I have not used it for tools. If you want three weeks for tools too, say so.\n\n- **The wait:** the job waits for no other job, only for your answer. It is marked as waiting for a small pull request, `#answer`, which will record your words in `docs/answers/2026-11.md`. I have not marked the job as taken by implementer-2.\n- **Once you answer:** I will give you the line for `docs/answers/2026-11.md`. When that is merged, I will give you the job's file with the number in and the wait taken out. implementer-2 can then take it.\n- **Pull requests:** the job's code goes in the second one, `#B`, as you asked. `#answer` comes before it and carries no code.\n- **Midpoint:** with three jobs, the middle of the plan is now the end of the second job, which has already ended. I will do that step back while we wait.\n- **Not checked:** I could not run the plan check here. Before you commit, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. It should show the third job as not ready."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.8571428571428571,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 0.7619047619047619,
+    "overallPassRate": 0
+  }
+}

@@ -188,7 +188,7 @@ run will do.
 Delivery plans serving this node declare `serves: attendant-workflow`; enumerate them by search.
 The lane has four steps, each its own delivery node. This node's ratification names the four
 and delegates the authoring of each to its implementer at pickup, so no step waits on a stamp
-of its own (the plan skill, "Born-Sketch Ratification"). The owner stays the design partner
+of its own (the plan skill's `references/older-plans.md`, "Have it ratified"). The owner stays the design partner
 throughout: a decision that is the owner's goes to the owner with analysis when it arises, and
 a change to this node's outcome, bet or settled decisions returns this node to the owner.
 

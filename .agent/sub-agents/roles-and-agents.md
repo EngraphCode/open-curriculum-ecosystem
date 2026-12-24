@@ -71,18 +71,26 @@ Practice change.
 
 ### Start an Agent for a Job
 
-1. Name the job, then the role whose **For** fits it in `roles.md`. Check that role's
-   **Started by**, §Routing, and §Terms, Who starts an agent, allow you to start it. Under a
-   Coordinator on your computer, ask it to start any check you want; a Cricket suite or a runner for
-   a job card you may start yourself.
-2. Find that role's definition in the register. For a judgement in one domain, choose the
-   domain specialist the roster names for it; for a general review, the `reviewer` with a
-   perspective. A role with no definition is started as a session or subagent with its brief
-   alone.
-3. Write the brief as `roles.md` §Briefs says. For a `reviewer`, the brief names its perspective
-   and its stance (verify or challenge), and gives only what the perspective's **Given** lists.
-   The reviewer runs on `strong` unless it is started on `frontier`, by passing that tier's model
-   in the call that starts it (`roles.md` §Reviewer; the coordinator template's §Checks).
+1. Name the job, then the role whose **For** fits it in `roles.md`. Check that its **Started by**,
+   §Routing and §Terms allow it.
+2. Find its definition in the register: the roster's specialist for one domain, the `reviewer` for a
+   general review. A role with none starts with its brief.
+3. Write the brief by `roles.md` §Briefs, with each limit in words, not a rule's name: what it may
+   not touch or may only read, whose name it writes under. A limit set by the owner, the repository
+   or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. A
+   `reviewer` gets its perspective, its stance and only what the perspective's **Given** lists; this
+   host has no table of review sizes.
+4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
+   others rely on first says the job back and changes nothing: open its brief with that. Before you
+   answer, a fresh `reviewer` from the `goal` perspective checks it, given the say-back and the
+   owner's words, not your brief. A Runner says nothing back; a planner, a reviewer or an
+   adjudicator only where its brief asks. Where nobody can answer, the brief says to go on without
+   waiting for that answer, that this approves nothing and that every other order to stop still
+   holds, and you start the reviews it then owes (`nobody-can-answer` and `sweeps-when-unreviewed`,
+   in `components/behaviours/`).
+5. For the model to pass, what the brief says if it proves wrong, reading what comes back, and
+   removing anything on an agent's word, follow "How a Job Is Delegated" in
+   `templates/coordinator.md`, with yourself as the starter.
 
 ### Add or Change a Role
 
@@ -94,7 +102,9 @@ Practice change.
    to what PDR-144 decides, that the roles are defined in one file, is made by amending PDR-144.
 3. Update the register, then every template that instantiates the role, so none contradicts it.
    A new role needs a template only where seats in it are started as agents; otherwise its brief
-   is enough.
+   is enough. Make the same change in `.agent/ontologies/usage-events/roles.ttl`; `pnpm subagents:check`
+   refuses a role that stands in one list alone. Change its word in `context.jsonld`, beside that
+   file, too: `pnpm repo-validators:check` refuses a word that stands in one of the two alone.
 
 ### Add or Change an Agent Definition
 
@@ -112,11 +122,6 @@ Practice change.
 4. Bind the definition in `agent-tools/src/validators/portability/component-bindings.ts`, which says
    which definition carries which shared text. A text between marker lines is a copy: edit it in its
    component, never in the template.
-
-### Size a Review
-
-1. This host keeps no table of review sizes, so a review set of work has the three perspectives
-   `roles.md` §Checks names (`impact`, `built`, `goal`), a plain fix apart.
 
 ### Add a Perspective
 

@@ -1,0 +1,10 @@
+# Check for a van driver before confirming a swap
+
+- `shift-reply`, step 3: a swap that would leave either shift without a driver is no longer confirmed;
+  both volunteers are offered another shift. On 5 December two swaps left the morning with no driver,
+  and deliveries went out two hours late. Agreed with Dilys, who runs the desk.
+- `docs/roster.md`: the new `drives` column, which step 3 reads.
+- `docs/building.md`: the side door is locked from 1 December to the end of February; use the front door.
+- Two swap letters added to the evals. **The evals have not been run on this change**, and the agent
+  follows it, with nobody reading its answers first, as soon as it is on `main`.
+- Dilys checks each day's swaps in the evening until this is merged.

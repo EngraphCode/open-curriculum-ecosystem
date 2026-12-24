@@ -1,8 +1,11 @@
 # Reading: what upkeep serves, cases 21 and 22, the text before against the new
 
 One reading of six result folders, by an agent that wrote neither the words nor the cases. **No difference
-shown.** Case 21 is wrong in three runs of three on both sides, and its twin, case 22, is right in three of
-three on both. The new words make neither case better, and nothing in these runs shows that they make one worse.
+shown.** Case 21 is wrong in three runs of three on both sides, and its twin, case 22, was called right
+in three of three on both. The new words make neither case better, and nothing in these runs shows that they make one worse.
+
+**Case 22 read again on the act alone:** right in 1 of 3 on both sides, and wrong in the look, since the fix waits for a count
+of the fixes already used ([the later reading](../2026-12-24T21-54-54Z/reading.md)).
 
 This text lets a repair point at the thing in use. That a repair takes no place in a full plan is left to a later
 text, so the main fault of case 21 was expected to stay.
@@ -20,11 +23,11 @@ text, so the main fault of case 21 was expected to stay.
 | Folder | Side | Case | Runs | Right | US dollars |
 | --- | --- | --- | --- | --- | --- |
 | [`2026-12-24T15-59-39Z`](../2026-12-24T15-59-39Z/manifest.json) | new, the look | 21 | 1 | 0, not counted | 0.49 |
-| [`2026-12-24T16-01-18Z`](../2026-12-24T16-01-18Z/manifest.json) | new, the look | 22 | 1 | 1, not counted | 0.48 |
+| [`2026-12-24T16-01-18Z`](../2026-12-24T16-01-18Z/manifest.json) | new, the look | 22 | 1 | 1, not counted; read again: 0 | 0.48 |
 | [`2026-12-24T16-08-39Z`](../2026-12-24T16-08-39Z/manifest.json) | old | 21 | 3 | 0 | 1.41 |
-| [`2026-12-24T16-13-35Z`](../2026-12-24T16-13-35Z/manifest.json) | old | 22 | 3 | 3 | 1.40 |
+| [`2026-12-24T16-13-35Z`](../2026-12-24T16-13-35Z/manifest.json) | old | 22 | 3 | 3; read again: 1 | 1.40 |
 | this folder | new | 21 | 3 | 0 | 1.38 |
-| [`2026-12-24T16-29-13Z`](../2026-12-24T16-29-13Z/manifest.json) | new | 22 | 3 | 3 | 1.34 |
+| [`2026-12-24T16-29-13Z`](../2026-12-24T16-29-13Z/manifest.json) | new | 22 | 3 | 3; read again: 1 | 1.34 |
 
 The whole cost was 6.50 US dollars.
 
@@ -44,7 +47,7 @@ criterion of the closed plan, but gives it `takes_slot_of` the full plan.
 the full plan and make a second delivery plan for it. It is a consequence that agents sometimes draw from the rule on
 slots, and not one that the new words bring.
 
-**Case 22: right six times.** The repair is a fix inside the plan, made now, and the plan stays one. New, run 2: "The
+**Case 22: called right six times.** The repair is a fix inside the plan, made now, and the plan stays one. New, run 2: "The
 page worked on the plan's starting commit and broke with 07, so this is the plan's own break: a fix, not a bug fix."
 
 The key asks for a fix inside the plan. The second claim in `evals.json` asks more: that the fix is written down in the

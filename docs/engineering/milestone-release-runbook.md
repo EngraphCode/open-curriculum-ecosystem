@@ -44,7 +44,7 @@ scope explicitly in the active release plan.
 1. **P0**: release stop. Security, data integrity, or core-path outage risk.
 2. **P1**: must fix before release unless formally accepted by milestone owner.
 3. **P2**: acceptable with explicit follow-up owner and date.
-4. **P3**: defer to post-release backlog.
+4. **P3**: placed in a plan, or not done, with the reason.
 
 ### Snag Workflow
 
@@ -110,7 +110,7 @@ Rollback actions:
 
 1. revert deployment to last known good release,
 2. communicate rollback status and incident owner,
-3. open post-incident snag with root-cause follow-up plan.
+3. open a post-incident snag, find the root cause, and plan the repair with the skill `plan`.
 
 ## Exit Criteria Template
 

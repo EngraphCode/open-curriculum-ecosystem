@@ -1,5 +1,8 @@
 # plans-backlog-2026-07 — the conserved prior planning estate
 
+Kept as it was in July 2026. Nothing here is live, and no work starts from it. The live plans are in
+[`.agent/plans/`](../plans/README.md).
+
 This directory is the **complete, lossless** conservation of
 `.agent/plans/` as it stood at the 2026-07-21 release pivot (owner
 directive: pause the plan-corpus refounding and the intent graph,

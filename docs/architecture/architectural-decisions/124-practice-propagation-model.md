@@ -1,6 +1,6 @@
 # ADR-124: Practice Propagation Model
 
-**Status**: Accepted
+**Status**: Accepted. 2026-12-24: one mention of the commit queue taken out, since the queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 **Date**: 2026-03-02
 **Related**: [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md)
 
@@ -84,7 +84,7 @@ The practice-index carries navigable links to the local repo's:
 - **Tools and workflows** — commands, skills, rules
 - **Artefact directories** — `.agent/`, `.claude/`, `docs/`
 - **Live coordination state** — collaboration-state directories such as
-  shared logs, active claims, advisory commit queue, closed claim history,
+  shared logs, active claims, closed claim history,
   decision threads, sidebars, joint decisions, and escalations
 
 The format is specified by `practice-bootstrap.md` with a template

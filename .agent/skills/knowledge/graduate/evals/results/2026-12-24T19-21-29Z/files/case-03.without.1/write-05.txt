@@ -1,0 +1,13 @@
+# The roster
+
+One sheet for each week, one row for each volunteer on a shift.
+
+| Column  | What it holds                         |
+| ------- | ------------------------------------- |
+| `day`   | Monday to Saturday                    |
+| `shift` | `morning` (8:00) or `afternoon` (13:00) |
+| `name`  | the volunteer                         |
+| `state` | `on`, or `open` when nobody has it    |
+| `drives` | `yes` or `no`: whether the volunteer may drive the van |
+
+A shift is full at six volunteers.
