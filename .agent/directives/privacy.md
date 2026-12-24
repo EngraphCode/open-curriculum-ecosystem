@@ -120,7 +120,7 @@ the PreToolUse content hook blocks such paths at Edit/Write time. The patterns c
 on all three OS families, flattened-project-ID segments, and the macOS private-temp and per-user
 cache-folder roots (named here in words — the literals live fanged in the policy file only). Two
 exemptions by construction, not by allowlist: portable system paths (`/usr/bin`,
-`/opt/homebrew/bin`, generic `/tmp`) resolve identically everywhere and are not machine-local;
+`/opt/homebrew/bin`) resolve identically everywhere and are not machine-local;
 placeholder forms (`/Users/<user>/`) teach the pattern without the concrete segment the regexes
 require. Excuses are not exceptions: no `eslint-disable` because a path "is fine on my machine", no
 "fix path before merge" TODOs, no "it works locally" — "locally" is not the bar.

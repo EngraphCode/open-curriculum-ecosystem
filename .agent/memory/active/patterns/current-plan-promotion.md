@@ -2,7 +2,7 @@
 related_pdr: PDR-014
 name: "Current Plan Promotion"
 polarity: pattern
-use_this_when: "A review or planning pass has resolved 'what comes next' and the repo needs a concrete next-session entry point rather than a mere intended future direction"
+use_this_when: "Never: it is retired. The skill `plan` says when work under a plan may start."
 category: process
 layer: general
 proven_in: "Statistical roadmap review plus observational tranche promotion (2026-03-22, a Practice instance)"
@@ -19,6 +19,9 @@ barrier:
 > See [`patterns/README.md` § Polarity](README.md#polarity-required-every-pattern) for the polarity discipline.
 
 # Current Plan Promotion
+
+**Retired.** It moves a plan to `current/`, a folder that is gone. The skill `plan` says when work under
+a plan may start.
 
 ## Principle
 

@@ -76,6 +76,18 @@ export function renderClaudeDecision(
     case 'deny-scoped-block':
       renderScopedBlockDeny(decision.match, stdout);
       return;
+    case 'deny-protected-file':
+      stdout.write(
+        `${JSON.stringify(
+          buildContentDenyResponse({
+            kind: 'protected-file',
+            name: decision.name,
+            message: decision.files.message,
+            citation: decision.files.citation,
+          }),
+        )}\n`,
+      );
+      return;
     default: {
       const exhaustive: never = decision;
       throw new Error(`Unhandled PolicyDecision kind: ${JSON.stringify(exhaustive)}`);

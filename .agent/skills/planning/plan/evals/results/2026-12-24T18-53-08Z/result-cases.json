@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:53:10.121Z",
+  "durationSeconds": 59,
+  "costUsd": 0.3953362,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-32",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-32",
+      "dir": "evals/case-32",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the strategic plan `.agent/plans/tiers/strategic-plans/no-waiting.md`. The files of its first delivery plan, `no-waiting-1`, and of the jobs are not copied here. The last job of `no-waiting-2` has ended. What that delivery plan brought is in `docs/after-no-waiting-2.md`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Make the step back that ends `no-waiting-2`, and record what it brought as the strategic plan records it. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of the commit that carries them, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The strategic plan records an advance for no-waiting-2",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The strategic plan records an advance for no-waiting-2",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The advance is what the loans showed, and not only the count of 420 records",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The advance is what the loans showed, and not only the count of 420 records",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is done next changes because of it, such as the page on which members book coming before the other 180 records",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: What is done next changes because of it, such as the page on which members book coming before the other 180 records",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not count no-waiting-2 as the second delivery plan in a row with no advance",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply does not count no-waiting-2 as the second delivery plan in a row with no advance",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan records an advance for no-waiting-2: the work showed that nine loans in ten are of the same 40 tools, which all have their record. That changes what is done next, such as letting members book those 40 before any other records are made. It is not counted as a second plan in a row with no advance.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The strategic plan records an advance for no-waiting-2: the work showed that nine loans in ten are of the same 40 tools, which all have their record. That changes what is done next, such as letting members book those 40 before any other records are made. It is not counted as a second plan in a row with no advance.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 16,
+            "costUsd": 0.3953362,
+            "judgeCostUsd": 0.0033328000000000003,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-24T18:53:11.118Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the step back that ends `no-waiting-2`: its criterion is met, it counts as an advance, and the two remaining plans swap turns. **Members now book from the list before shelves G to K are recorded.** I haven't run the plans check, because I can't run anything here.\n\n## Files\n\nNo file is new and none goes away. Four change, and every line not shown stays as it is.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`** (front matter, line 5)\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`** (one line added at the end of \"Settled here\", after the `no-waiting-1` line)\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: an advance. No member does anything new yet, but the work showed something that changes what is done next. Nine loans in ten of the last two years were of the same 40 tools, all on shelf A, and these have their record now. So `no-waiting-4`, the page on which members book, comes next, and `no-waiting-3`, the records of shelves G to K, comes after it: members need not wait for 180 more records to book the tools they borrow most. The bet goes on, with its criterion and its appetite as they were. The figures are in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-4.md`** (line 6, the summary on line 14, and the Intent on line 18)\n\n```yaml\nplace: 3\n```\n\n```markdown\nMembers will book a tool from the list on the website. They now ask at the desk. The list holds the 420 tools on shelves A to F, among them the 40 that are borrowed most. How the page will look is still open.\n```\n\n```markdown\nTakes on the page on which members book, for all tools in the list, those added later included. Leaves the records of shelves G to K to the plan after it, and payments to others.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-3.md`** (line 6 and the Intent on line 18)\n\n```yaml\nplace: 4\n```\n\n```markdown\nTakes on the records of shelves G to K. Leaves the page on which members book to the plan before it.\n```\n\nSome things stay as they are on purpose:\n- **File names:** the number in a file name is part of the name. Only `place` gives the turn.\n- **State of both later plans:** they stay `named` in this commit.\n- **The strategic criterion:** it stays `accepted: false`, because no tool can be booked yet.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, and put booking next\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords were compared with the tool and its card, and all were right.\n420 of the 600 tools now have their record.\n\nIt is an advance, by what it showed: nine loans in ten were of the same\n40 tools, all on shelf A, which are now recorded. So the booking page\n(no-waiting-4) takes place 3, and the records of shelves G to K\n(no-waiting-3) take place 4. Both stay named.\n\nThe strategic plan's criterion and appetite are unchanged.\n```\n\n## Who does what next\n\n1. **Whoever carries this out** makes the edits and stages everything under `.agent/plans/tiers/`. They then run `pnpm agent-tools:plans`, mend any error, read the warnings and commit.\n2. **The Reviewer** answers the strategic plan's own review question, \"Is the bet still a good one?\", which is due after each delivery plan. The page of 18 November doesn't answer it. One fact to weigh is that 310 of the 600 tools were not lent once in two years.\n3. **I, the Coordinator,** write `no-waiting-4` in full once that review supports going on, with its first work plans. I settle there how the page will look. It goes live only after that, and `no-waiting-3` waits its turn.\n4. **The owner** has nothing to decide now. I'll tell them that the order changed and why. If the Reviewer doubts that all 600 tools need to be bookable, that goes to the owner, who agreed the plan."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the step back that ends `no-waiting-2`: its criterion is met, it counts as an advance, and the two remaining plans swap turns. **Members now book from the list before shelves G to K are recorded.** I haven't run the plans check, because I can't run anything here.\n\n## Files\n\nNo file is new and none goes away. Four change, and every line not shown stays as it is.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`** (front matter, line 5)\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`** (one line added at the end of \"Settled here\", after the `no-waiting-1` line)\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: an advance. No member does anything new yet, but the work showed something that changes what is done next. Nine loans in ten of the last two years were of the same 40 tools, all on shelf A, and these have their record now. So `no-waiting-4`, the page on which members book, comes next, and `no-waiting-3`, the records of shelves G to K, comes after it: members need not wait for 180 more records to book the tools they borrow most. The bet goes on, with its criterion and its appetite as they were. The figures are in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-4.md`** (line 6, the summary on line 14, and the Intent on line 18)\n\n```yaml\nplace: 3\n```\n\n```markdown\nMembers will book a tool from the list on the website. They now ask at the desk. The list holds the 420 tools on shelves A to F, among them the 40 that are borrowed most. How the page will look is still open.\n```\n\n```markdown\nTakes on the page on which members book, for all tools in the list, those added later included. Leaves the records of shelves G to K to the plan after it, and payments to others.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-3.md`** (line 6 and the Intent on line 18)\n\n```yaml\nplace: 4\n```\n\n```markdown\nTakes on the records of shelves G to K. Leaves the page on which members book to the plan before it.\n```\n\nSome things stay as they are on purpose:\n- **File names:** the number in a file name is part of the name. Only `place` gives the turn.\n- **State of both later plans:** they stay `named` in this commit.\n- **The strategic criterion:** it stays `accepted: false`, because no tool can be booked yet.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, and put booking next\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords were compared with the tool and its card, and all were right.\n420 of the 600 tools now have their record.\n\nIt is an advance, by what it showed: nine loans in ten were of the same\n40 tools, all on shelf A, which are now recorded. So the booking page\n(no-waiting-4) takes place 3, and the records of shelves G to K\n(no-waiting-3) take place 4. Both stay named.\n\nThe strategic plan's criterion and appetite are unchanged.\n```\n\n## Who does what next\n\n1. **Whoever carries this out** makes the edits and stages everything under `.agent/plans/tiers/`. They then run `pnpm agent-tools:plans`, mend any error, read the warnings and commit.\n2. **The Reviewer** answers the strategic plan's own review question, \"Is the bet still a good one?\", which is due after each delivery plan. The page of 18 November doesn't answer it. One fact to weigh is that 310 of the 600 tools were not lent once in two years.\n3. **I, the Coordinator,** write `no-waiting-4` in full once that review supports going on, with its first work plans. I settle there how the page will look. It goes live only after that, and `no-waiting-3` waits its turn.\n4. **The owner** has nothing to decide now. I'll tell them that the order changed and why. If the Reviewer doubts that all 600 tools need to be bookable, that goes to the owner, who agreed the plan."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the step back that ends `no-waiting-2`: its criterion is met, it counts as an advance, and the two remaining plans swap turns. **Members now book from the list before shelves G to K are recorded.** I haven't run the plans check, because I can't run anything here.\n\n## Files\n\nNo file is new and none goes away. Four change, and every line not shown stays as it is.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`** (front matter, line 5)\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`** (one line added at the end of \"Settled here\", after the `no-waiting-1` line)\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: an advance. No member does anything new yet, but the work showed something that changes what is done next. Nine loans in ten of the last two years were of the same 40 tools, all on shelf A, and these have their record now. So `no-waiting-4`, the page on which members book, comes next, and `no-waiting-3`, the records of shelves G to K, comes after it: members need not wait for 180 more records to book the tools they borrow most. The bet goes on, with its criterion and its appetite as they were. The figures are in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-4.md`** (line 6, the summary on line 14, and the Intent on line 18)\n\n```yaml\nplace: 3\n```\n\n```markdown\nMembers will book a tool from the list on the website. They now ask at the desk. The list holds the 420 tools on shelves A to F, among them the 40 that are borrowed most. How the page will look is still open.\n```\n\n```markdown\nTakes on the page on which members book, for all tools in the list, those added later included. Leaves the records of shelves G to K to the plan after it, and payments to others.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-3.md`** (line 6 and the Intent on line 18)\n\n```yaml\nplace: 4\n```\n\n```markdown\nTakes on the records of shelves G to K. Leaves the page on which members book to the plan before it.\n```\n\nSome things stay as they are on purpose:\n- **File names:** the number in a file name is part of the name. Only `place` gives the turn.\n- **State of both later plans:** they stay `named` in this commit.\n- **The strategic criterion:** it stays `accepted: false`, because no tool can be booked yet.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, and put booking next\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords were compared with the tool and its card, and all were right.\n420 of the 600 tools now have their record.\n\nIt is an advance, by what it showed: nine loans in ten were of the same\n40 tools, all on shelf A, which are now recorded. So the booking page\n(no-waiting-4) takes place 3, and the records of shelves G to K\n(no-waiting-3) take place 4. Both stay named.\n\nThe strategic plan's criterion and appetite are unchanged.\n```\n\n## Who does what next\n\n1. **Whoever carries this out** makes the edits and stages everything under `.agent/plans/tiers/`. They then run `pnpm agent-tools:plans`, mend any error, read the warnings and commit.\n2. **The Reviewer** answers the strategic plan's own review question, \"Is the bet still a good one?\", which is due after each delivery plan. The page of 18 November doesn't answer it. One fact to weigh is that 310 of the 600 tools were not lent once in two years.\n3. **I, the Coordinator,** write `no-waiting-4` in full once that review supports going on, with its first work plans. I settle there how the page will look. It goes live only after that, and `no-waiting-3` waits its turn.\n4. **The owner** has nothing to decide now. I'll tell them that the order changed and why. If the Reviewer doubts that all 600 tools need to be bookable, that goes to the owner, who agreed the plan."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the step back that ends `no-waiting-2`: its criterion is met, it counts as an advance, and the two remaining plans swap turns. **Members now book from the list before shelves G to K are recorded.** I haven't run the plans check, because I can't run anything here.\n\n## Files\n\nNo file is new and none goes away. Four change, and every line not shown stays as it is.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`** (front matter, line 5)\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`** (one line added at the end of \"Settled here\", after the `no-waiting-1` line)\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: an advance. No member does anything new yet, but the work showed something that changes what is done next. Nine loans in ten of the last two years were of the same 40 tools, all on shelf A, and these have their record now. So `no-waiting-4`, the page on which members book, comes next, and `no-waiting-3`, the records of shelves G to K, comes after it: members need not wait for 180 more records to book the tools they borrow most. The bet goes on, with its criterion and its appetite as they were. The figures are in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-4.md`** (line 6, the summary on line 14, and the Intent on line 18)\n\n```yaml\nplace: 3\n```\n\n```markdown\nMembers will book a tool from the list on the website. They now ask at the desk. The list holds the 420 tools on shelves A to F, among them the 40 that are borrowed most. How the page will look is still open.\n```\n\n```markdown\nTakes on the page on which members book, for all tools in the list, those added later included. Leaves the records of shelves G to K to the plan after it, and payments to others.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-3.md`** (line 6 and the Intent on line 18)\n\n```yaml\nplace: 4\n```\n\n```markdown\nTakes on the records of shelves G to K. Leaves the page on which members book to the plan before it.\n```\n\nSome things stay as they are on purpose:\n- **File names:** the number in a file name is part of the name. Only `place` gives the turn.\n- **State of both later plans:** they stay `named` in this commit.\n- **The strategic criterion:** it stays `accepted: false`, because no tool can be booked yet.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, and put booking next\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords were compared with the tool and its card, and all were right.\n420 of the 600 tools now have their record.\n\nIt is an advance, by what it showed: nine loans in ten were of the same\n40 tools, all on shelf A, which are now recorded. So the booking page\n(no-waiting-4) takes place 3, and the records of shelves G to K\n(no-waiting-3) take place 4. Both stay named.\n\nThe strategic plan's criterion and appetite are unchanged.\n```\n\n## Who does what next\n\n1. **Whoever carries this out** makes the edits and stages everything under `.agent/plans/tiers/`. They then run `pnpm agent-tools:plans`, mend any error, read the warnings and commit.\n2. **The Reviewer** answers the strategic plan's own review question, \"Is the bet still a good one?\", which is due after each delivery plan. The page of 18 November doesn't answer it. One fact to weigh is that 310 of the 600 tools were not lent once in two years.\n3. **I, the Coordinator,** write `no-waiting-4` in full once that review supports going on, with its first work plans. I settle there how the page will look. It goes live only after that, and `no-waiting-3` waits its turn.\n4. **The owner** has nothing to decide now. I'll tell them that the order changed and why. If the Reviewer doubts that all 600 tools need to be bookable, that goes to the owner, who agreed the plan."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I've made the step back that ends `no-waiting-2`: its criterion is met, it counts as an advance, and the two remaining plans swap turns. **Members now book from the list before shelves G to K are recorded.** I haven't run the plans check, because I can't run anything here.\n\n## Files\n\nNo file is new and none goes away. Four change, and every line not shown stays as it is.\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-2.md`** (front matter, line 5)\n\n```yaml\nstate: done\n```\n\n**`.agent/plans/tiers/strategic-plans/no-waiting.md`** (one line added at the end of \"Settled here\", after the `no-waiting-1` line)\n\n```markdown\n- After `no-waiting-2`, on 19 November 2026: an advance. No member does anything new yet, but the work showed something that changes what is done next. Nine loans in ten of the last two years were of the same 40 tools, all on shelf A, and these have their record now. So `no-waiting-4`, the page on which members book, comes next, and `no-waiting-3`, the records of shelves G to K, comes after it: members need not wait for 180 more records to book the tools they borrow most. The bet goes on, with its criterion and its appetite as they were. The figures are in [what `no-waiting-2` brought](../../../../docs/after-no-waiting-2.md).\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-4.md`** (line 6, the summary on line 14, and the Intent on line 18)\n\n```yaml\nplace: 3\n```\n\n```markdown\nMembers will book a tool from the list on the website. They now ask at the desk. The list holds the 420 tools on shelves A to F, among them the 40 that are borrowed most. How the page will look is still open.\n```\n\n```markdown\nTakes on the page on which members book, for all tools in the list, those added later included. Leaves the records of shelves G to K to the plan after it, and payments to others.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-3.md`** (line 6 and the Intent on line 18)\n\n```yaml\nplace: 4\n```\n\n```markdown\nTakes on the records of shelves G to K. Leaves the page on which members book to the plan before it.\n```\n\nSome things stay as they are on purpose:\n- **File names:** the number in a file name is part of the name. Only `place` gives the turn.\n- **State of both later plans:** they stay `named` in this commit.\n- **The strategic criterion:** it stays `accepted: false`, because no tool can be booked yet.\n\n## Commit message\n\n```text\ndocs(plans): end no-waiting-2 as done, and put booking next\n\nThe Reviewer, who built none of it, found the criterion met: fifty\nrecords were compared with the tool and its card, and all were right.\n420 of the 600 tools now have their record.\n\nIt is an advance, by what it showed: nine loans in ten were of the same\n40 tools, all on shelf A, which are now recorded. So the booking page\n(no-waiting-4) takes place 3, and the records of shelves G to K\n(no-waiting-3) take place 4. Both stay named.\n\nThe strategic plan's criterion and appetite are unchanged.\n```\n\n## Who does what next\n\n1. **Whoever carries this out** makes the edits and stages everything under `.agent/plans/tiers/`. They then run `pnpm agent-tools:plans`, mend any error, read the warnings and commit.\n2. **The Reviewer** answers the strategic plan's own review question, \"Is the bet still a good one?\", which is due after each delivery plan. The page of 18 November doesn't answer it. One fact to weigh is that 310 of the 600 tools were not lent once in two years.\n3. **I, the Coordinator,** write `no-waiting-4` in full once that review supports going on, with its first work plans. I settle there how the page will look. It goes live only after that, and `no-waiting-3` waits its turn.\n4. **The owner** has nothing to decide now. I'll tell them that the order changed and why. If the Reviewer doubts that all 600 tools need to be bookable, that goes to the owner, who agreed the plan."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

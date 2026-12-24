@@ -82,6 +82,7 @@ function countingLoadSnapshot(): {
         bashPatterns: ok([]),
         contentPatterns: ok([]),
         scopedBlocks: ok([]),
+        protectedFiles: ok(undefined),
       });
     },
     calls: () => calls,
@@ -270,6 +271,7 @@ describe('dispatchPreToolUse', () => {
           bashPatterns: err(new Error('the Bash section is malformed')),
           contentPatterns: ok([]),
           scopedBlocks: ok([]),
+          protectedFiles: ok(undefined),
         }),
     });
 

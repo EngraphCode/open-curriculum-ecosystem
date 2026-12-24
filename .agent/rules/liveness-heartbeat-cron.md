@@ -510,8 +510,8 @@ When an agent crosses the 10-minute threshold without heartbeat:
    `behaviour-note` if it is a normal session-end without explicit
    closeout broadcast). The
    [`ping-before-escalate`](ping-before-escalate.md) discipline applies
-   — cross-check git work-evidence, commit queue, and directed inbox
-   before broadcasting; direct-ping first.
+   — cross-check git work-evidence and directed inbox before
+   broadcasting; direct-ping first.
 2. **Per-claim disposition**:
    - **Claims with `handoff_record_path` field set**: read the named
      handoff record (PDR-063); surface to the natural-next
@@ -536,8 +536,7 @@ not a retirement signal:
   start-right discipline; the outgoing coordinator continues
   heartbeats until Moment 2 lands and authority transfers cleanly.
 - **Marshal-cycle contiguous-execution exemption**: while a marshal is
-  inside a cycle (husky gate-chain in flight, staging window open,
-  commit window open), cycle-boundary broadcasts (stage-complete,
+  inside a cycle (staging, husky gate-chain, commit), cycle-boundary broadcasts (stage-complete,
   gate-green, commit-landed, tree-green) satisfy heartbeat semantics
   during the contiguous window. The marshal MUST emit an explicit
   heartbeat-tagged event during idle windows between cycles.

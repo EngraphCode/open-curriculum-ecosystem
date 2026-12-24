@@ -58,6 +58,16 @@ describe('runStagedSecretScan', () => {
     expect(said).not.toContain('FOUND TEXT');
   });
 
+  it('says how a git commit id is written, so that nobody takes it out', () => {
+    const report = [finding('notes/a.md', 3, 'generic-api-key')];
+    const { exit, said } = scan({ passes: false, stdout: JSON.stringify(report) });
+
+    expect(exit).toBe(1);
+    expect(said).toContain('git commit id');
+    expect(said).toContain('git cat-file -t <its first nine characters>');
+    expect(said).toContain('write those nine characters');
+  });
+
   it.each([
     ['found nothing before its error', '[]'],
     ['printed no report', ''],

@@ -1,7 +1,9 @@
 # PDR-003: Sub-Agent Protection of Foundational Practice Docs
 
 **Status**: Accepted; amended 2026-12-22 (owner-directed): only the Director or, where none
-runs, a solo session with the owner's permission, edits the foundational documents
+runs, a solo session with the owner's permission, edits the foundational documents; amended
+2026-12-24: a Coordinator holds that authority where the Director did, since the owner approved
+defining no Director (2026-12-23, [PDR-144](PDR-144-the-practices-roles-are-defined-in-one-place.md))
 **Date**: 2026-04-17
 **Related**: [PDR-002](PDR-002-pedagogical-reinforcement-in-foundational-practice-docs.md)
 (substantive doctrine this PDR operationalises).
@@ -72,7 +74,7 @@ rules can cite this PDR as their justification:
 
 Therefore: **sub-agents MUST NOT create, edit, delete, or
 rename files in the foundational Practice document set**. Only
-the Director edits these documents or, where none runs, a solo
+a Coordinator edits these documents or, where none runs, a solo
 session with the owner's permission (the owner, 2026-12-22). An edit that
 only records a ruling of the owner's, or corrects a fact, has the owner's
 consent and is listed to the owner after it merges. In dedicated

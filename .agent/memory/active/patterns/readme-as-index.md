@@ -22,10 +22,9 @@ barrier:
 
 ## Principle
 
-Every `README.md` inside a plan directory (`current/`, `active/`, `future/`, `archive/`) is
-strictly an index file. It lists plans, links companion material, and provides high-level
-navigation. It never contains plan content: no detailed narratives, step-by-step session
-instructions, outcome summaries, or design rationale.
+Every `README.md` inside a folder of plans is strictly an index file. It lists plans,
+links companion material, and provides high-level navigation. It never contains plan content: no
+detailed narratives, step-by-step session instructions, outcome summaries, or design rationale.
 
 ## Pattern
 
@@ -35,7 +34,7 @@ instructions, outcome summaries, or design rationale.
 - **READMEs** contain: a one-line domain description, a plan table (name and status), a companion
   material table, a brief next-session entry point (pointers, not procedures), and optional recent
   archive links.
-- When a plan is promoted, archived, or completed, the README update is a table-row edit, not a
+- When a plan is added, or ends, the README update is a table-row edit, not a
   content rewrite.
 
 ## Anti-pattern

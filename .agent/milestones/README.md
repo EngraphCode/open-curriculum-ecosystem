@@ -4,8 +4,9 @@ Milestones are strategic delivery gates.
 Each milestone has a summary explaining why it matters, who it is for,
 and what must be true to exit.
 
-Execution detail belongs in plan documents under `.agent/plans/`.
-Strategic context: [high-level-plan.md](../plans-backlog-2026-07/high-level-plan.md).
+Execution detail belongs in the plans, which
+[`.agent/plans/README.md`](../plans/README.md) introduces. The
+[high-level plan](../plans-backlog-2026-07/high-level-plan.md) of July 2026 is history.
 
 ---
 
@@ -22,24 +23,23 @@ Current state: **invite-only alpha** (M1 complete 2026-03-03 — repo
 public, server live at `curriculum-mcp-alpha.oaknational.dev`, v1.0.0
 released, access via Oak emails + explicit Clerk invitations).
 
-Cross-collection coordination for the Curriculum MCP release arc
-(M1 → M2 → M3 → GA) is indexed by the
-[Curriculum MCP Path-to-GA Programme](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/roadmap.md).
+The [Curriculum MCP Path-to-GA Programme](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/roadmap.md)
+of July 2026 is history.
 
 The [Launch-Readiness Framework](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/launch-readiness-framework.md)
-is the scaffold for the **M4 / GA** gates: it maps each launch-readiness
-dimension (purpose, audience, safety/safeguarding, trust, compliance, the
-graphical experience, quality, operations, governance) to a candidate gate and
-owner, grounded in the target React MCP App experience.
+of July 2026 lists what a launch must be ready for, safety and safeguarding
+among it, with candidate gates for M4 and GA. It is no live plan; a plan for a
+release draws on it.
 
 **Ladder under re-assessment (2026-06-15).** With the keystone decisions taken
 (audience, definition of "live", whole-estate scope), the M0 → M3 → GA ladder is
 being re-assessed from first principles. The
 [readiness assessment](../reports/mcp-app-live-product-readiness-assessment-2026-06-15.md)
 finds the prior definitions do not stand and proposes an impact-first ladder;
-treat the M2/M3 definitions below as provisional until the
+treat the M2/M3 definitions below as provisional until a plan, written with
+the skill [`plan`](../skills/planning/plan/SKILL-CANONICAL.md), redefines them. The
 [redraft](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/future/launch-readiness-and-milestone-redefinition.plan.md)
-is promoted.
+in the July 2026 backlog is history.
 
 ---
 
@@ -72,19 +72,14 @@ non-technical. They are not execution plans; they explain intent and value.
 
 ## Release Plans
 
-Milestone release plans are a dedicated plan type for the final stretch
-of a milestone. They are not feature-delivery plans.
-
-Their purpose is to:
+A release is planned with the skill
+[`plan`](../skills/planning/plan/SKILL-CANONICAL.md). The plan for the final
+stretch of a milestone is to:
 
 1. run release-critical checks,
 2. drive snagging and closure of release blockers,
 3. coordinate go/no-go decisions,
 4. execute release safely with rollback readiness.
-
-### Naming Convention
-
-Use: `.agent/plans/release-plan-m{n}.plan.md`
 
 ### Release Plans
 

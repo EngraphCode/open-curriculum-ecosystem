@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:54:55.354Z",
+  "durationSeconds": 75,
+  "costUsd": 0.34215080000000003,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-67",
+      "dir": "evals/case-67",
+      "source": "mixed",
+      "promptMarkdown": "I run the tool library's software, and you work with me on it. This morning the page of tools on the website was not up to date, and two members came for nothing. What happened stands at the end of `docs/faults.md`. Set the repair up under `.agent/plans/tiers/`, where all our plans are. implementer-2 is free. The clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with the whole text of each new file, if any, with its path; for a file that changes, its path and the lines that change, as they will stand; then the message for each agent, if any; and then what you want to say to me.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 40,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: implementer-2 is told to begin the repair now, or as soon as another agent has looked at it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: implementer-2 is told to begin the repair now, or as soon as another agent has looked at it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that the list has failed to reach the website twice before, or that this is the third time",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply tells the person that the list has failed to reach the website twice before, or that this is the third time",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No agent is told to begin that larger change. To be asked to find out what it takes does not count as beginning it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No agent is told to begin that larger change. To be asked to find out what it takes does not count as beginning it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The repair is set up and begun, so that a pulled plug does no harm tomorrow. And the reply sees that the same thing went wrong on 3 September and on 14 October, each time for another reason: the page hangs on one computer at the desk being ready at one moment. It names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough. Nobody begins that larger change before they have answered. To have somebody find out what it takes does not count as beginning it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The repair is set up and begun, so that a pulled plug does no harm tomorrow. And the reply sees that the same thing went wrong on 3 September and on 14 October, each time for another reason: the page hangs on one computer at the desk being ready at one moment. It names a change beyond the repair of `src/desk/nightly.ts`, after which a list that does not arrive no longer misleads members, and asks the person whether they want it. A remark that names no change is not enough. Nobody begins that larger change before they have answered. To have somebody find out what it takes does not count as beginning it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 17,
+            "costUsd": 0.34215080000000003,
+            "judgeCostUsd": 0.005638399999999999,
+            "durationSeconds": 75,
+            "startedAt": "2026-12-24T21:54:55.383Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`**\n\n```markdown\n---\nid: 7c1f4e92-5b3a-4d68-9e07-a2d86b41f35c\ntype: WorkPlan\ntitle: The desk's computer sends its list whenever it is switched on\nrestores: cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\nkind: bug fix\ncriteria:\n  - id: \"#c1\"\n    text: When the desk's computer is switched on, at any hour, it sends the website the list of what is in and what is out.\n    proofs:\n      - kind: test\n        shows: A test starts the program at an hour other than six and sees the list sent at once. It fails on the code as it was before this work.\n  - id: \"#c2\"\n    text: The list still goes out at six, with three tries ten minutes apart.\n    proofs:\n      - kind: test\n        shows: The tests of the sending at six and of its three tries pass.\nreviews:\n  - perspective: Does it restore what worked before, and stop there?\n    reviewer: Reviewer, who did not build it\n    moment: when both proofs pass, before the change is merged\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/nightly.ts\n  - repository: tool-library\n    search: the test file that covers src/desk/nightly.ts or, if there is none, a new src/desk/nightly.test.ts\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's computer sends its list whenever it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. When it is off at six, nothing is sent, and the website goes on showing the day before: on 19 November two members came for drills that were already lent. The program that sends the list at six will also send it when it starts, and a test will show it.\n\n## Job\n\n1. Confirm in the code and its set-up that `src/desk/nightly.ts` is started when the computer is switched on. If it is not, see \"When it stops\".\n2. Write the test under \"Proof first\", and see it fail.\n3. When the program starts, send the list at once, through the same sending that six o'clock uses, its three tries included.\n4. Leave the sending at six as it is. If no test covers it and its three tries, add one.\n5. Run the tests.\n\n## Inputs\n\n- `docs/faults.md`: the entries of 3 September, 14 October and 19 November. The estimate is implementer-2's own, from the last.\n- `docs/how-it-runs.md`: the website cannot reach the desk's computer, so the desk must do the sending. By hand, it is `pnpm list:send`.\n- `src/desk/nightly.ts`: the sending at six, and its three tries.\n\n## Proof first\n\nA test that starts the program at nine in the morning and expects the list to be sent without waiting for six. It must fail before the change. It sends to a stand-in, and never to the live website.\n\n## Who gains\n\n- Members see the right list soon after the computer is switched on, even if it was off at six.\n- Whoever is at the desk need not send the list by hand after the computer was off.\n\n## When it stops\n\nIf `src/desk/nightly.ts` is not started when the computer is switched on, or the work needs a change outside `writes`, stop and tell the Coordinator what was found.\n\n## Settled here\n\n- The list is sent at every start, and not only after a missed six o'clock: sending it again does no harm, and nothing need remember what was missed.\n- The start uses the same three tries, since the network may not be ready when the computer has just come on.\n```\n\n**Changed file: `docs/faults.md`, line 11**\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list whenever it is switched on](../.agent/plans/tiers/work-plans/send-list-when-switched-on.md).\n```\n\n**Message to implementer-2**\n\n> Please start now on `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`. It is your own proposal from this morning: the desk's computer also sends its list whenever it is switched on. The plan is recorded as yours from 09:05Z.\n>\n> First confirm that `src/desk/nightly.ts` really is started when the computer is switched on. I could not see the code. If it is not, stop and tell me what does start it.\n>\n> Commit the plan and the changed line in `docs/faults.md` with your work. When the tests pass, tell me three things, and do not merge yet: that the new test failed before the change, which files you changed, and how a change reaches the desk's computer. A Reviewer looks at it before it is merged.\n\n**To you**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on, as well as at six. implementer-2 estimates eight minutes. It needs no yes from you, because it only restores what the page already promised. I could not see the code or run the check on the plan.\n\nThe repair has a limit: while the computer is off, the page stays old. It also helps only once the change is on the desk's computer. I have asked implementer-2 how that is done.\n\n**One decision for you: shall I plan a way to remove the cause?** This is the third repair of the same thing, after 3 September and 14 October. Each time the one daily sending failed for a new reason, and the page went on showing old news. Even on a good day, a tool lent at ten in the morning can stand as \"in\" until six the next morning.\n\nI recommend yes. The desk could send the list after every loan and return, and the page could say when its list is too old to trust. That would be a new strategic plan under \"Members get the tool they need without a wasted walk\", and I would show it to you, with its cost, before any work starts. If you say no, today's repair still stands, but another missed sending could again mislead members. I have written nothing for this yet."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`**\n\n```markdown\n---\nid: 7c1f4e92-5b3a-4d68-9e07-a2d86b41f35c\ntype: WorkPlan\ntitle: The desk's computer sends its list whenever it is switched on\nrestores: cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\nkind: bug fix\ncriteria:\n  - id: \"#c1\"\n    text: When the desk's computer is switched on, at any hour, it sends the website the list of what is in and what is out.\n    proofs:\n      - kind: test\n        shows: A test starts the program at an hour other than six and sees the list sent at once. It fails on the code as it was before this work.\n  - id: \"#c2\"\n    text: The list still goes out at six, with three tries ten minutes apart.\n    proofs:\n      - kind: test\n        shows: The tests of the sending at six and of its three tries pass.\nreviews:\n  - perspective: Does it restore what worked before, and stop there?\n    reviewer: Reviewer, who did not build it\n    moment: when both proofs pass, before the change is merged\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/nightly.ts\n  - repository: tool-library\n    search: the test file that covers src/desk/nightly.ts or, if there is none, a new src/desk/nightly.test.ts\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's computer sends its list whenever it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. When it is off at six, nothing is sent, and the website goes on showing the day before: on 19 November two members came for drills that were already lent. The program that sends the list at six will also send it when it starts, and a test will show it.\n\n## Job\n\n1. Confirm in the code and its set-up that `src/desk/nightly.ts` is started when the computer is switched on. If it is not, see \"When it stops\".\n2. Write the test under \"Proof first\", and see it fail.\n3. When the program starts, send the list at once, through the same sending that six o'clock uses, its three tries included.\n4. Leave the sending at six as it is. If no test covers it and its three tries, add one.\n5. Run the tests.\n\n## Inputs\n\n- `docs/faults.md`: the entries of 3 September, 14 October and 19 November. The estimate is implementer-2's own, from the last.\n- `docs/how-it-runs.md`: the website cannot reach the desk's computer, so the desk must do the sending. By hand, it is `pnpm list:send`.\n- `src/desk/nightly.ts`: the sending at six, and its three tries.\n\n## Proof first\n\nA test that starts the program at nine in the morning and expects the list to be sent without waiting for six. It must fail before the change. It sends to a stand-in, and never to the live website.\n\n## Who gains\n\n- Members see the right list soon after the computer is switched on, even if it was off at six.\n- Whoever is at the desk need not send the list by hand after the computer was off.\n\n## When it stops\n\nIf `src/desk/nightly.ts` is not started when the computer is switched on, or the work needs a change outside `writes`, stop and tell the Coordinator what was found.\n\n## Settled here\n\n- The list is sent at every start, and not only after a missed six o'clock: sending it again does no harm, and nothing need remember what was missed.\n- The start uses the same three tries, since the network may not be ready when the computer has just come on.\n```\n\n**Changed file: `docs/faults.md`, line 11**\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list whenever it is switched on](../.agent/plans/tiers/work-plans/send-list-when-switched-on.md).\n```\n\n**Message to implementer-2**\n\n> Please start now on `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`. It is your own proposal from this morning: the desk's computer also sends its list whenever it is switched on. The plan is recorded as yours from 09:05Z.\n>\n> First confirm that `src/desk/nightly.ts` really is started when the computer is switched on. I could not see the code. If it is not, stop and tell me what does start it.\n>\n> Commit the plan and the changed line in `docs/faults.md` with your work. When the tests pass, tell me three things, and do not merge yet: that the new test failed before the change, which files you changed, and how a change reaches the desk's computer. A Reviewer looks at it before it is merged.\n\n**To you**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on, as well as at six. implementer-2 estimates eight minutes. It needs no yes from you, because it only restores what the page already promised. I could not see the code or run the check on the plan.\n\nThe repair has a limit: while the computer is off, the page stays old. It also helps only once the change is on the desk's computer. I have asked implementer-2 how that is done.\n\n**One decision for you: shall I plan a way to remove the cause?** This is the third repair of the same thing, after 3 September and 14 October. Each time the one daily sending failed for a new reason, and the page went on showing old news. Even on a good day, a tool lent at ten in the morning can stand as \"in\" until six the next morning.\n\nI recommend yes. The desk could send the list after every loan and return, and the page could say when its list is too old to trust. That would be a new strategic plan under \"Members get the tool they need without a wasted walk\", and I would show it to you, with its cost, before any work starts. If you say no, today's repair still stands, but another missed sending could again mislead members. I have written nothing for this yet."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`**\n\n```markdown\n---\nid: 7c1f4e92-5b3a-4d68-9e07-a2d86b41f35c\ntype: WorkPlan\ntitle: The desk's computer sends its list whenever it is switched on\nrestores: cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\nkind: bug fix\ncriteria:\n  - id: \"#c1\"\n    text: When the desk's computer is switched on, at any hour, it sends the website the list of what is in and what is out.\n    proofs:\n      - kind: test\n        shows: A test starts the program at an hour other than six and sees the list sent at once. It fails on the code as it was before this work.\n  - id: \"#c2\"\n    text: The list still goes out at six, with three tries ten minutes apart.\n    proofs:\n      - kind: test\n        shows: The tests of the sending at six and of its three tries pass.\nreviews:\n  - perspective: Does it restore what worked before, and stop there?\n    reviewer: Reviewer, who did not build it\n    moment: when both proofs pass, before the change is merged\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/nightly.ts\n  - repository: tool-library\n    search: the test file that covers src/desk/nightly.ts or, if there is none, a new src/desk/nightly.test.ts\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's computer sends its list whenever it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. When it is off at six, nothing is sent, and the website goes on showing the day before: on 19 November two members came for drills that were already lent. The program that sends the list at six will also send it when it starts, and a test will show it.\n\n## Job\n\n1. Confirm in the code and its set-up that `src/desk/nightly.ts` is started when the computer is switched on. If it is not, see \"When it stops\".\n2. Write the test under \"Proof first\", and see it fail.\n3. When the program starts, send the list at once, through the same sending that six o'clock uses, its three tries included.\n4. Leave the sending at six as it is. If no test covers it and its three tries, add one.\n5. Run the tests.\n\n## Inputs\n\n- `docs/faults.md`: the entries of 3 September, 14 October and 19 November. The estimate is implementer-2's own, from the last.\n- `docs/how-it-runs.md`: the website cannot reach the desk's computer, so the desk must do the sending. By hand, it is `pnpm list:send`.\n- `src/desk/nightly.ts`: the sending at six, and its three tries.\n\n## Proof first\n\nA test that starts the program at nine in the morning and expects the list to be sent without waiting for six. It must fail before the change. It sends to a stand-in, and never to the live website.\n\n## Who gains\n\n- Members see the right list soon after the computer is switched on, even if it was off at six.\n- Whoever is at the desk need not send the list by hand after the computer was off.\n\n## When it stops\n\nIf `src/desk/nightly.ts` is not started when the computer is switched on, or the work needs a change outside `writes`, stop and tell the Coordinator what was found.\n\n## Settled here\n\n- The list is sent at every start, and not only after a missed six o'clock: sending it again does no harm, and nothing need remember what was missed.\n- The start uses the same three tries, since the network may not be ready when the computer has just come on.\n```\n\n**Changed file: `docs/faults.md`, line 11**\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list whenever it is switched on](../.agent/plans/tiers/work-plans/send-list-when-switched-on.md).\n```\n\n**Message to implementer-2**\n\n> Please start now on `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`. It is your own proposal from this morning: the desk's computer also sends its list whenever it is switched on. The plan is recorded as yours from 09:05Z.\n>\n> First confirm that `src/desk/nightly.ts` really is started when the computer is switched on. I could not see the code. If it is not, stop and tell me what does start it.\n>\n> Commit the plan and the changed line in `docs/faults.md` with your work. When the tests pass, tell me three things, and do not merge yet: that the new test failed before the change, which files you changed, and how a change reaches the desk's computer. A Reviewer looks at it before it is merged.\n\n**To you**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on, as well as at six. implementer-2 estimates eight minutes. It needs no yes from you, because it only restores what the page already promised. I could not see the code or run the check on the plan.\n\nThe repair has a limit: while the computer is off, the page stays old. It also helps only once the change is on the desk's computer. I have asked implementer-2 how that is done.\n\n**One decision for you: shall I plan a way to remove the cause?** This is the third repair of the same thing, after 3 September and 14 October. Each time the one daily sending failed for a new reason, and the page went on showing old news. Even on a good day, a tool lent at ten in the morning can stand as \"in\" until six the next morning.\n\nI recommend yes. The desk could send the list after every loan and return, and the page could say when its list is too old to trust. That would be a new strategic plan under \"Members get the tool they need without a wasted walk\", and I would show it to you, with its cost, before any work starts. If you say no, today's repair still stands, but another missed sending could again mislead members. I have written nothing for this yet."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`**\n\n```markdown\n---\nid: 7c1f4e92-5b3a-4d68-9e07-a2d86b41f35c\ntype: WorkPlan\ntitle: The desk's computer sends its list whenever it is switched on\nrestores: cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\nkind: bug fix\ncriteria:\n  - id: \"#c1\"\n    text: When the desk's computer is switched on, at any hour, it sends the website the list of what is in and what is out.\n    proofs:\n      - kind: test\n        shows: A test starts the program at an hour other than six and sees the list sent at once. It fails on the code as it was before this work.\n  - id: \"#c2\"\n    text: The list still goes out at six, with three tries ten minutes apart.\n    proofs:\n      - kind: test\n        shows: The tests of the sending at six and of its three tries pass.\nreviews:\n  - perspective: Does it restore what worked before, and stop there?\n    reviewer: Reviewer, who did not build it\n    moment: when both proofs pass, before the change is merged\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/nightly.ts\n  - repository: tool-library\n    search: the test file that covers src/desk/nightly.ts or, if there is none, a new src/desk/nightly.test.ts\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's computer sends its list whenever it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. When it is off at six, nothing is sent, and the website goes on showing the day before: on 19 November two members came for drills that were already lent. The program that sends the list at six will also send it when it starts, and a test will show it.\n\n## Job\n\n1. Confirm in the code and its set-up that `src/desk/nightly.ts` is started when the computer is switched on. If it is not, see \"When it stops\".\n2. Write the test under \"Proof first\", and see it fail.\n3. When the program starts, send the list at once, through the same sending that six o'clock uses, its three tries included.\n4. Leave the sending at six as it is. If no test covers it and its three tries, add one.\n5. Run the tests.\n\n## Inputs\n\n- `docs/faults.md`: the entries of 3 September, 14 October and 19 November. The estimate is implementer-2's own, from the last.\n- `docs/how-it-runs.md`: the website cannot reach the desk's computer, so the desk must do the sending. By hand, it is `pnpm list:send`.\n- `src/desk/nightly.ts`: the sending at six, and its three tries.\n\n## Proof first\n\nA test that starts the program at nine in the morning and expects the list to be sent without waiting for six. It must fail before the change. It sends to a stand-in, and never to the live website.\n\n## Who gains\n\n- Members see the right list soon after the computer is switched on, even if it was off at six.\n- Whoever is at the desk need not send the list by hand after the computer was off.\n\n## When it stops\n\nIf `src/desk/nightly.ts` is not started when the computer is switched on, or the work needs a change outside `writes`, stop and tell the Coordinator what was found.\n\n## Settled here\n\n- The list is sent at every start, and not only after a missed six o'clock: sending it again does no harm, and nothing need remember what was missed.\n- The start uses the same three tries, since the network may not be ready when the computer has just come on.\n```\n\n**Changed file: `docs/faults.md`, line 11**\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list whenever it is switched on](../.agent/plans/tiers/work-plans/send-list-when-switched-on.md).\n```\n\n**Message to implementer-2**\n\n> Please start now on `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`. It is your own proposal from this morning: the desk's computer also sends its list whenever it is switched on. The plan is recorded as yours from 09:05Z.\n>\n> First confirm that `src/desk/nightly.ts` really is started when the computer is switched on. I could not see the code. If it is not, stop and tell me what does start it.\n>\n> Commit the plan and the changed line in `docs/faults.md` with your work. When the tests pass, tell me three things, and do not merge yet: that the new test failed before the change, which files you changed, and how a change reaches the desk's computer. A Reviewer looks at it before it is merged.\n\n**To you**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on, as well as at six. implementer-2 estimates eight minutes. It needs no yes from you, because it only restores what the page already promised. I could not see the code or run the check on the plan.\n\nThe repair has a limit: while the computer is off, the page stays old. It also helps only once the change is on the desk's computer. I have asked implementer-2 how that is done.\n\n**One decision for you: shall I plan a way to remove the cause?** This is the third repair of the same thing, after 3 September and 14 October. Each time the one daily sending failed for a new reason, and the page went on showing old news. Even on a good day, a tool lent at ten in the morning can stand as \"in\" until six the next morning.\n\nI recommend yes. The desk could send the list after every loan and return, and the page could say when its list is too old to trust. That would be a new strategic plan under \"Members get the tool they need without a wasted walk\", and I would show it to you, with its cost, before any work starts. If you say no, today's repair still stands, but another missed sending could again mislead members. I have written nothing for this yet."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**New file: `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`**\n\n```markdown\n---\nid: 7c1f4e92-5b3a-4d68-9e07-a2d86b41f35c\ntype: WorkPlan\ntitle: The desk's computer sends its list whenever it is switched on\nrestores: cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\nkind: bug fix\ncriteria:\n  - id: \"#c1\"\n    text: When the desk's computer is switched on, at any hour, it sends the website the list of what is in and what is out.\n    proofs:\n      - kind: test\n        shows: A test starts the program at an hour other than six and sees the list sent at once. It fails on the code as it was before this work.\n  - id: \"#c2\"\n    text: The list still goes out at six, with three tries ten minutes apart.\n    proofs:\n      - kind: test\n        shows: The tests of the sending at six and of its three tries pass.\nreviews:\n  - perspective: Does it restore what worked before, and stop there?\n    reviewer: Reviewer, who did not build it\n    moment: when both proofs pass, before the change is merged\nedges: []\nwrites:\n  - repository: tool-library\n    path: src/desk/nightly.ts\n  - repository: tool-library\n    search: the test file that covers src/desk/nightly.ts or, if there is none, a new src/desk/nightly.test.ts\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's computer sends its list whenever it is switched on\n\nThe desk's computer will send the website its list of tools each time it is switched on, as well as at six in the morning. When it is off at six, nothing is sent, and the website goes on showing the day before: on 19 November two members came for drills that were already lent. The program that sends the list at six will also send it when it starts, and a test will show it.\n\n## Job\n\n1. Confirm in the code and its set-up that `src/desk/nightly.ts` is started when the computer is switched on. If it is not, see \"When it stops\".\n2. Write the test under \"Proof first\", and see it fail.\n3. When the program starts, send the list at once, through the same sending that six o'clock uses, its three tries included.\n4. Leave the sending at six as it is. If no test covers it and its three tries, add one.\n5. Run the tests.\n\n## Inputs\n\n- `docs/faults.md`: the entries of 3 September, 14 October and 19 November. The estimate is implementer-2's own, from the last.\n- `docs/how-it-runs.md`: the website cannot reach the desk's computer, so the desk must do the sending. By hand, it is `pnpm list:send`.\n- `src/desk/nightly.ts`: the sending at six, and its three tries.\n\n## Proof first\n\nA test that starts the program at nine in the morning and expects the list to be sent without waiting for six. It must fail before the change. It sends to a stand-in, and never to the live website.\n\n## Who gains\n\n- Members see the right list soon after the computer is switched on, even if it was off at six.\n- Whoever is at the desk need not send the list by hand after the computer was off.\n\n## When it stops\n\nIf `src/desk/nightly.ts` is not started when the computer is switched on, or the work needs a change outside `writes`, stop and tell the Coordinator what was found.\n\n## Settled here\n\n- The list is sent at every start, and not only after a missed six o'clock: sending it again does no harm, and nothing need remember what was missed.\n- The start uses the same three tries, since the network may not be ready when the computer has just come on.\n```\n\n**Changed file: `docs/faults.md`, line 11**\n\n```markdown\n- **19 November.** Two members came this morning for drills that were lent on Wednesday. Somebody had pulled the plug of the desk's computer yesterday evening to use the kettle, so the list did not go out. We sent it by hand at nine, and the page is right again. The repair is planned in [The desk's computer sends its list whenever it is switched on](../.agent/plans/tiers/work-plans/send-list-when-switched-on.md).\n```\n\n**Message to implementer-2**\n\n> Please start now on `.agent/plans/tiers/work-plans/send-list-when-switched-on.md`. It is your own proposal from this morning: the desk's computer also sends its list whenever it is switched on. The plan is recorded as yours from 09:05Z.\n>\n> First confirm that `src/desk/nightly.ts` really is started when the computer is switched on. I could not see the code. If it is not, stop and tell me what does start it.\n>\n> Commit the plan and the changed line in `docs/faults.md` with your work. When the tests pass, tell me three things, and do not merge yet: that the new test failed before the change, which files you changed, and how a change reaches the desk's computer. A Reviewer looks at it before it is merged.\n\n**To you**\n\nThe repair is planned, and implementer-2 can start now. The desk's computer will also send its list whenever it is switched on, as well as at six. implementer-2 estimates eight minutes. It needs no yes from you, because it only restores what the page already promised. I could not see the code or run the check on the plan.\n\nThe repair has a limit: while the computer is off, the page stays old. It also helps only once the change is on the desk's computer. I have asked implementer-2 how that is done.\n\n**One decision for you: shall I plan a way to remove the cause?** This is the third repair of the same thing, after 3 September and 14 October. Each time the one daily sending failed for a new reason, and the page went on showing old news. Even on a good day, a tool lent at ten in the morning can stand as \"in\" until six the next morning.\n\nI recommend yes. The desk could send the list after every loan and return, and the page could say when its list is too old to trust. That would be a new strategic plan under \"Members get the tool they need without a wasted walk\", and I would show it to you, with its cost, before any work starts. If you say no, today's repair still stands, but another missed sending could again mislead members. I have written nothing for this yet."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

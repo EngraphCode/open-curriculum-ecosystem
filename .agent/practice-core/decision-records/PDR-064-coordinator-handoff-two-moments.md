@@ -102,6 +102,11 @@ coordinator-less window the team cannot detect from comms alone.
 
 ## Decision
 
+> **Note, 2026-12-24.** The commit queue and the commit window in this record are for a host whose agents share one git index. Where each
+> agent commits in a worktree of its own, there is nothing for them to put in order, and they are not used. Where a worktree is
+> shared, one seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by
+> the human engineer's word.
+
 Recognise two distinct moments in any coordinator handoff and
 codify their semantics:
 

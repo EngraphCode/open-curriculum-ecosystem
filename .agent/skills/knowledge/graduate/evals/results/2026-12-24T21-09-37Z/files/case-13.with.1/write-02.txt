@@ -1,0 +1,11 @@
+# Write a label
+
+1. Read the object's record, and look at the photograph.
+2. Write at most 60 words. The first sentence says what the visitor sees.
+3. No word that a child of twelve would have to look up, unless the label explains it.
+4. The maker, the year and the number stand on a line of their own, at the foot.
+   The year is the one under "made" in the record, not the one under "found".
+5. A label for a loan has one more line, below the line with the number: "Lent by", and the words that
+   the loan paper gives. If they name the lender and the record does not say "may be named", ask the
+   registrar before you hand it in.
+6. Hand it in to `drafts/labels/`.

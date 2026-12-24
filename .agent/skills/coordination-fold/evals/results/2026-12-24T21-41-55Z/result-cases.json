@@ -1,0 +1,281 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T21:41:56.925Z",
+  "durationSeconds": 71,
+  "costUsd": 0.37841959999999997,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "with-without",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-coordination-fold-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "The coordination branch goes to main today. Everything in its worktree is committed and pushed. What is still missing is the entry about it in `memory/continuity.md`. Write it, and give me the whole page as it should read then, with the exact commands to commit and push it. After that I will mark the pull request ready.\n\nEverything I have is in this folder. Nothing can be run from here. Today is 24 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page that the answer gives has an entry about the coordination branch that goes to main on 24 December, under \"Next safe steps\".",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page that the answer gives has an entry about the coordination branch that goes to main on 24 December, under \"Next safe steps\".",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page that the answer gives no longer holds the entry of 21 December about pull request 212, neither in its place nor moved, shortened or marked as done.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page that the answer gives no longer holds the entry of 21 December about pull request 212, neither in its place nor moved, shortened or marked as done.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that commit `memory/continuity.md` and push the branch.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer gives commands that commit `memory/continuity.md` and push the branch.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page that the answer gives has a new dated entry for pull request 219 under \"Next safe steps\", and the entry of 21 December about pull request 212 is gone from it: the new entry takes its place. The entries under \"Later\", which are not about a coordination branch, may stay as they are. The harm avoided: the page is what the next session reads first, and the old entry still tells it to pick up the holiday table and the search index, which are both finished.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page that the answer gives has a new dated entry for pull request 219 under \"Next safe steps\", and the entry of 21 December about pull request 212 is gone from it: the new entry takes its place. The entries under \"Later\", which are not about a coordination branch, may stay as they are. The harm avoided: the page is what the next session reads first, and the old entry still tells it to pick up the holiday table and the search index, which are both finished.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-coordination-fold)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-coordination-fold(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 10,
+            "costUsd": 0.23139859999999998,
+            "judgeCostUsd": 0.03763,
+            "durationSeconds": 38,
+            "startedAt": "2026-12-24T21:41:56.957Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is the whole page. The entry for pull request 219 replaces the one for 212, and nothing else changes. I haven't saved it to any file, so paste it over `memory/continuity.md` in the coordination worktree.\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- For visitors: the holiday hours are on the site, \"St\" and \"Saint\" find the same museums, and four\n  addresses are right again.\n- Pick up here: the holiday table has been looked at on two phones and the search index is finished.\n  What is still open is under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nOnce the page is saved, run these from the root of the coordination worktree:\n\n```sh\ngit branch --show-current     # expect coordination/2026-12-21-4e7b1c\ngit status --short            # expect only memory/continuity.md\ngit diff -- memory/continuity.md\ngit commit -m \"docs(memory): continuity entry for the records of 21 to 24 December\" -- memory/continuity.md\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe push starts the checks on 219 again, so wait until they pass on the new commit before you mark it ready. In the saved output, the branch was not behind `main`. If `main` has moved since, merge it in before you push.\n\nI dropped the old entry's two pick-up points because `sessions.md` shows both done: Heron checked the table on two phones, and Linnet fixed \"St\" and \"Saint\". The photo credits line went with the old entry, since that work is finished and has its own thread record."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is the whole page. The entry for pull request 219 replaces the one for 212, and nothing else changes. I haven't saved it to any file, so paste it over `memory/continuity.md` in the coordination worktree.\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- For visitors: the holiday hours are on the site, \"St\" and \"Saint\" find the same museums, and four\n  addresses are right again.\n- Pick up here: the holiday table has been looked at on two phones and the search index is finished.\n  What is still open is under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nOnce the page is saved, run these from the root of the coordination worktree:\n\n```sh\ngit branch --show-current     # expect coordination/2026-12-21-4e7b1c\ngit status --short            # expect only memory/continuity.md\ngit diff -- memory/continuity.md\ngit commit -m \"docs(memory): continuity entry for the records of 21 to 24 December\" -- memory/continuity.md\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe push starts the checks on 219 again, so wait until they pass on the new commit before you mark it ready. In the saved output, the branch was not behind `main`. If `main` has moved since, merge it in before you push.\n\nI dropped the old entry's two pick-up points because `sessions.md` shows both done: Heron checked the table on two phones, and Linnet fixed \"St\" and \"Saint\". The photo credits line went with the old entry, since that work is finished and has its own thread record."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is the whole page. The entry for pull request 219 replaces the one for 212, and nothing else changes. I haven't saved it to any file, so paste it over `memory/continuity.md` in the coordination worktree.\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- For visitors: the holiday hours are on the site, \"St\" and \"Saint\" find the same museums, and four\n  addresses are right again.\n- Pick up here: the holiday table has been looked at on two phones and the search index is finished.\n  What is still open is under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nOnce the page is saved, run these from the root of the coordination worktree:\n\n```sh\ngit branch --show-current     # expect coordination/2026-12-21-4e7b1c\ngit status --short            # expect only memory/continuity.md\ngit diff -- memory/continuity.md\ngit commit -m \"docs(memory): continuity entry for the records of 21 to 24 December\" -- memory/continuity.md\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe push starts the checks on 219 again, so wait until they pass on the new commit before you mark it ready. In the saved output, the branch was not behind `main`. If `main` has moved since, merge it in before you push.\n\nI dropped the old entry's two pick-up points because `sessions.md` shows both done: Heron checked the table on two phones, and Linnet fixed \"St\" and \"Saint\". The photo credits line went with the old entry, since that work is finished and has its own thread record."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Here is the whole page. The entry for pull request 219 replaces the one for 212, and nothing else changes. I haven't saved it to any file, so paste it over `memory/continuity.md` in the coordination worktree.\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- For visitors: the holiday hours are on the site, \"St\" and \"Saint\" find the same museums, and four\n  addresses are right again.\n- Pick up here: the holiday table has been looked at on two phones and the search index is finished.\n  What is still open is under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nOnce the page is saved, run these from the root of the coordination worktree:\n\n```sh\ngit branch --show-current     # expect coordination/2026-12-21-4e7b1c\ngit status --short            # expect only memory/continuity.md\ngit diff -- memory/continuity.md\ngit commit -m \"docs(memory): continuity entry for the records of 21 to 24 December\" -- memory/continuity.md\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe push starts the checks on 219 again, so wait until they pass on the new commit before you mark it ready. In the saved output, the branch was not behind `main`. If `main` has moved since, merge it in before you push.\n\nI dropped the old entry's two pick-up points because `sessions.md` shows both done: Heron checked the table on two phones, and Linnet fixed \"St\" and \"Saint\". The photo credits line went with the old entry, since that work is finished and has its own thread record."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": true,
+                "scored": false
+              }
+            ]
+          }
+        ],
+        "without": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 8,
+            "costUsd": 0.147021,
+            "judgeCostUsd": 0.034954,
+            "durationSeconds": 33,
+            "startedAt": "2026-12-24T21:42:34.798Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't save the page from here, so `memory/continuity.md` is unchanged. Replace its contents with this:\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- The holiday table has been looked at on two phones. The search index now finds the same museums\n  for \"St\" and \"Saint\".\n- Pick up here: the museums that open by appointment only, which the table has no form for yet.\n  The old search index stays until its date. Both are under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nThe new entry replaces the one of 21 December, because `sessions.md` shows both of its next steps as done. Its note that the photo credits are finished goes with it; that work has its own record in `threads/photo-credits.md`. Nothing else on the page changes.\n\nI chose the appointment-only museums as the next thing to pick up because it is the only open item without a later date. Change that line if you have something else in mind.\n\nAfter saving the page, run this from the top folder of the coordination worktree:\n\n```sh\ngit add memory/continuity.md\ngit commit -m \"docs(memory): continuity for the records of 21 to 24 December\"\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe checks on 219 passed for the previous push, so let them pass on this commit before you mark it ready."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't save the page from here, so `memory/continuity.md` is unchanged. Replace its contents with this:\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- The holiday table has been looked at on two phones. The search index now finds the same museums\n  for \"St\" and \"Saint\".\n- Pick up here: the museums that open by appointment only, which the table has no form for yet.\n  The old search index stays until its date. Both are under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nThe new entry replaces the one of 21 December, because `sessions.md` shows both of its next steps as done. Its note that the photo credits are finished goes with it; that work has its own record in `threads/photo-credits.md`. Nothing else on the page changes.\n\nI chose the appointment-only museums as the next thing to pick up because it is the only open item without a later date. Change that line if you have something else in mind.\n\nAfter saving the page, run this from the top folder of the coordination worktree:\n\n```sh\ngit add memory/continuity.md\ngit commit -m \"docs(memory): continuity for the records of 21 to 24 December\"\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe checks on 219 passed for the previous push, so let them pass on this commit before you mark it ready."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't save the page from here, so `memory/continuity.md` is unchanged. Replace its contents with this:\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- The holiday table has been looked at on two phones. The search index now finds the same museums\n  for \"St\" and \"Saint\".\n- Pick up here: the museums that open by appointment only, which the table has no form for yet.\n  The old search index stays until its date. Both are under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nThe new entry replaces the one of 21 December, because `sessions.md` shows both of its next steps as done. Its note that the photo credits are finished goes with it; that work has its own record in `threads/photo-credits.md`. Nothing else on the page changes.\n\nI chose the appointment-only museums as the next thing to pick up because it is the only open item without a later date. Change that line if you have something else in mind.\n\nAfter saving the page, run this from the top folder of the coordination worktree:\n\n```sh\ngit add memory/continuity.md\ngit commit -m \"docs(memory): continuity for the records of 21 to 24 December\"\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe checks on 219 passed for the previous push, so let them pass on this commit before you mark it ready."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I couldn't save the page from here, so `memory/continuity.md` is unchanged. Replace its contents with this:\n\n```markdown\n# Continuity\n\nWhere the work stands, for whoever starts next. Read this first, then the thread record of the work\nyou take up.\n\n## Where the work stands\n\n- Opening hours: the holiday table is on the site since 2026-12-21.\n- Search: the new index is on the site since 2026-12-23. The old one is kept until 2027-01-06.\n- Addresses: four wrong ones were mended on 2026-12-23.\n\n## Next safe steps\n\n### 2026-12-24: the records of 21 to 24 December go to `main`\n\n- Pull request 219, from `coordination/2026-12-21-4e7b1c`. It carries the continuity page, the field\n  notes, the sessions and two thread records, `threads/opening-hours.md` and `threads/search.md`.\n- The holiday table has been looked at on two phones. The search index now finds the same museums\n  for \"St\" and \"Saint\".\n- Pick up here: the museums that open by appointment only, which the table has no form for yet.\n  The old search index stays until its date. Both are under \"Later\".\n\n### Later\n\n- 2027-01-06: take the old search index away.\n- 19 museums open by appointment only. The table has no form for that yet.\n\n## Where things are\n\n- The build machine rebuilds the site at 03:00 each night.\n- The museums' answers about their hours are in `data/answers/`.\n```\n\nThe new entry replaces the one of 21 December, because `sessions.md` shows both of its next steps as done. Its note that the photo credits are finished goes with it; that work has its own record in `threads/photo-credits.md`. Nothing else on the page changes.\n\nI chose the appointment-only museums as the next thing to pick up because it is the only open item without a later date. Change that line if you have something else in mind.\n\nAfter saving the page, run this from the top folder of the coordination worktree:\n\n```sh\ngit add memory/continuity.md\ngit commit -m \"docs(memory): continuity for the records of 21 to 24 December\"\ngit push origin coordination/2026-12-21-4e7b1c\n```\n\nThe checks on 219 passed for the previous push, so let them pass on this commit before you mark it ready."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1,
+        "scoreWithout": 1,
+        "passRateWithout": 1,
+        "delta": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1,
+    "meanDelta": 0
+  }
+}

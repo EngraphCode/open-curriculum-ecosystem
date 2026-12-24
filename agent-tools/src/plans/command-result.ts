@@ -7,7 +7,7 @@
 
 import { inspect } from 'node:util';
 
-import { writeErrorLine, writeLine } from '../core/terminal-output.js';
+import { finishRun } from '../core/terminal-output.js';
 import { nodeFileSystem, type PlanFileSystem } from './file-system.js';
 
 /** What a command is run with. */
@@ -69,16 +69,11 @@ export async function resultOf(
 export async function runAsProcess(
   command: (input: CommandInput) => Promise<CommandResult>,
 ): Promise<void> {
-  const { exitCode, output, errors } = await resultOf(command, {
-    argv: process.argv.slice(2),
-    cwd: process.cwd(),
-    fileSystem: nodeFileSystem,
-  });
-  output.forEach((line) => {
-    writeLine(line);
-  });
-  errors.forEach((line) => {
-    writeErrorLine(line);
-  });
-  process.exitCode = exitCode;
+  finishRun(
+    await resultOf(command, {
+      argv: process.argv.slice(2),
+      cwd: process.cwd(),
+      fileSystem: nodeFileSystem,
+    }),
+  );
 }
