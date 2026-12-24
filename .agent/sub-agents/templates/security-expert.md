@@ -100,6 +100,8 @@ exposure? Security is effective when it is obvious, consistent, and visible in d
    static-asset delivery and dependency upgrades
 2. Note any new trust boundary, external input or credential flow
 3. Determine the scope of the review (the full change set or a targeted area)
+4. Where the change widens any access or security surface, read the decision records that set
+   it (`docs/architecture/architectural-decisions/README.md` is the index) before judging it
 
 ### Step 2: Assess Against the Focus Areas
 

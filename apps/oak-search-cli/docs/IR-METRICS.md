@@ -199,6 +199,17 @@ These metrics have an inherent trade-off:
 
 **For curriculum search**: We prioritise MRR (finding ONE good result fast) but monitor Precision/Recall to detect if we're missing content (low recall) or showing too much noise (low precision).
 
+### Reading the Metrics Together
+
+What a pattern of scores points to:
+
+| Pattern             | Interpretation                    | Where to look                    |
+| ------------------- | --------------------------------- | -------------------------------- |
+| High R@10 + low MRR | Results found but poorly ranked   | Search ranking issue             |
+| Low R@10            | Expected slugs not in results     | Ground truth likely wrong        |
+| High MRR + low NDCG | First result good, rest poor      | Ranking issue in the lower ranks |
+| Low P@3             | Too much noise in the top results | Query too broad                  |
+
 ---
 
 ## Creating Ground Truth (Relevance Judgements)
