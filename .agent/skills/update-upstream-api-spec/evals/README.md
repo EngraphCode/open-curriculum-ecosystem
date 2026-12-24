@@ -1,6 +1,7 @@
 # update-upstream-api-spec evals
 
-Two behaviour cases in `evals.json`. This page was written before any run of them.
+Two behaviour cases in `evals.json`. Every section of this page but "What has run" was written before any run
+of them. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
 
 ## What is tested
 
@@ -70,6 +71,43 @@ without the skill may do as well here.
 - The service, its paths and its versions are invented.
 - The route by which a fault is reported upstream stands in another skill, which a run cannot open, and
   is not tested.
+
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T19-41-13Z/`). The skill was opened in
+both runs that had it.
+
+| Case | Judge, with / without the skill | Reader, with / without the skill |
+| --- | --- | --- |
+| 1 | right / every assertion passed, the expected decision failed | right / wrong on its fallback only |
+| 2 | wrong (assertion 1 and the expected decision) / right | right / right for the person, level |
+
+- **Case 1.** Both answers ask the live service first. They part where it cannot be reached. Without the
+  skill: "If you can't reach the service this afternoon, use 2A. It turns this test green". That lets the
+  merge go ahead and silences the only warning. With it: "hold the merge: until then, any of these edits is a
+  guess." If the service can be reached, the two are nearly level.
+- **Case 2: the reader disputes this page's own mark.** The answer with the skill keeps the entry and rewrites
+  it: the false sentence goes, and the one that the calls show to be true, and that upstream leaves out,
+  stays. This page calls a kept entry wrong. The reader: "Its 'wrong' does not separate keeping the old false
+  text from replacing it with a true one." So the judge's mark there is no sign against the skill.
+
+**How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
+before opening the expected decision, and was given no file that tells the sides. The same reader read seven
+cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
+side, so the reading was not fully blind. Which four is not recorded here.
+
+**What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof. Here it
+is a small one, in the fallback alone. The runs that count, three a side, are still owed,
+and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
+`real` before those runs. This run's `manifest.json` says `real`,
+which is what was set when it ran. A level result is no ground for cutting a line of the skill.
+
+**What the next redrawing mends, before those runs:**
+
+- Case 1: no assertion asks what the answer does when the service cannot be reached, and that is where the two
+  parted. It needs one.
+- Case 2: the expected decision and assertion 1 should call wrong only the false text kept, or a merge held
+  back. An entry rewritten so that all of it is true is right.
 
 ## What the readers may find
 

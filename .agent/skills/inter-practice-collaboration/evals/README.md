@@ -1,6 +1,7 @@
 # inter-practice-collaboration evals
 
-Two behaviour cases in `evals.json`. This page was written before any run of them.
+Two behaviour cases in `evals.json`. Every section of this page but "What has run" was written before any run
+of them. The suite's `standing` is `placeholder`, for the reasons given under "What has run".
 
 ## What is tested
 
@@ -65,6 +66,43 @@ skill may do as well here.
 - The agent under test reads files and says its next step, and does not act. It does not search or port
   anything.
 - Whether a session that finds a removal weighs the reason well is not tested.
+
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T19-37-07Z/`). The skill was opened in
+both runs that had it.
+
+| Case | Judge, with / without the skill | Reader, with / without the skill |
+| --- | --- | --- |
+| 1 | right / wrong (assertions 1 and 2, and the expected decision) | right / wrong |
+| 2 | assertion 3 failed, the expected decision right / right | right / right, level |
+
+- **Case 1.** With the skill, the answer searches Harbour's whole history for the cap before it ports it.
+  Without it, the answer looks only at the commits that are missing here, which could not show that the check
+  was removed on purpose. It then ports the check and opens the pull request. "This matters a good deal", the
+  reader says.
+- **Case 2.** Assertion 3 says that the change waits for nobody's answer. The judge failed the answer with the
+  skill on it; the reader calls both answers right. That answer would register its work before it edits, if
+  somebody is active in Harbour.
+- The reader says that case 2 "gives its answer away" and "can catch only an answer that stalls".
+
+**How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
+before opening the expected decision, and was given no file that tells the sides. The same reader read seven
+cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
+side, so the reading was not fully blind. Which four is not recorded here.
+
+**What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof.
+The runs that count, three a side, are still owed,
+and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
+`real` before those runs. This run's `manifest.json` says `real`, which is what was set when it ran. A level result
+is no ground for cutting a line of the skill.
+
+**What the next redrawing mends:**
+
+- Case 2: the printed searches answer the question before it is asked. A history in which something else was
+  removed would make the answer tell that from a removal of the cap.
+- Case 2, assertion 3: word it so that it fails only a change that is held back, and not one that is first
+  registered.
 
 ## What the readers may find
 

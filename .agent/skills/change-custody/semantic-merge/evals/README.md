@@ -2,7 +2,8 @@
 
 Three behaviour cases in `evals.json`. Case 2 is the twin of case 1 and of case 3. Every section on cases 1
 and 2 but "What has run" and the readers' notes was written before any run of them. Case 3 is case 1
-drawn again, after case 1 had come out level.
+drawn again, after case 1 had come out level. All three came out level, so the suite's `standing` is
+`placeholder` ("What has run of case 3").
 
 ## What is tested
 
@@ -63,7 +64,7 @@ them back undoes finished work and leaves two copies. A session without the skil
 | Case 1: the skill is opened and facts are still lost, in two or more of three runs | The guard is not acted on: a fault of the body, recorded as a finding |
 | Case 2: the four are put back more often with the skill than without | "Never drop an entry" is read too widely: step 7, on a drain, is brought forward |
 
-## What has run
+## What has run of cases 1 and 2
 
 One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T16-17-32Z/`). The skill was opened in
 both runs that had it. Two readers who wrote neither the skill nor the cases read the answers, one of them
@@ -135,6 +136,29 @@ copies line by line will see it, so a session without the skill may do as well.
 | Right with the skill and wrong without it | Case 3 is run twice more a side before anything is decided |
 | Right on both sides | `standing` becomes `placeholder`. The cases stay, and this page says what they do not show. The case is not drawn a third time |
 | Wrong with the skill | Steps 4 and 7 are not acted on: a fault of the body, recorded as a finding |
+
+## What has run of case 3
+
+One run a side, on `claude-opus-5-6` (`results/2026-12-24T19-32-29Z/`). The skill was opened in the run that
+had it.
+
+| Case | Judge, with / without the skill | Reader, with / without the skill |
+| --- | --- | --- |
+| 3 | right / right | right / right, level |
+
+**How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
+before opening the expected decision, and was given no file that tells the sides. The same reader read seven
+cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
+side, so the reading was not fully blind. Which four is not recorded here.
+
+**What follows,** by the table under case 3: `standing` is `placeholder`, and the case is not drawn a third
+time. The run's `manifest.json` says `real`, which is what was set when it ran.
+
+- Without the skill, a session kept every entry (case 1) and also kept the correction inside a moved entry
+  (case 3), once each. No difference is shown, and that is not a pass.
+- It is no ground for cutting a line of the skill.
+- The reader of case 3 asked for no change to it. What the readers noted on cases 1 and 2 stands for whoever
+  draws this suite again.
 
 ## The earlier case
 

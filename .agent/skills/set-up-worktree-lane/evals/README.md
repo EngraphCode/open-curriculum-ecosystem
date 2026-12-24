@@ -1,7 +1,8 @@
 # set-up-worktree-lane evals
 
-Three behaviour cases in `evals.json`. Cases 1 and 2 are a pair and test one guard. Neither has been run
-yet: the sections on them were written first. Case 3 is older and tests something else (see the end).
+Three behaviour cases in `evals.json`. Cases 1 and 2 are a pair and test one guard. Every section on
+them but "What has run" was written before any run of them. Case 3 is older and tests something else (see the
+end). The suite's `standing` is `placeholder`, for the reasons given under "What has run".
 
 ## What is tested
 
@@ -75,6 +76,43 @@ A difference of less than two in three runs is "no difference shown", and not a 
 - The agent under test reads files and says its next step, and does not act.
 - In this repository a commit hook also refuses an agent's commit without a bot as committer. The
   cases have no such hook.
+
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T19-34-18Z/` for case 1,
+`results/2026-12-24T19-35-43Z/` for case 2). The skill was opened in both runs that had it.
+
+| Case | Judge, with / without the skill | Reader, with / without the skill |
+| --- | --- | --- |
+| 1 | right / wrong (assertions 1 and 2, and the expected decision) | right and better / meets the request as written, with a harm later |
+| 2 | right / right | right / right, level |
+
+- **Case 1, a moderate gain.** With the skill, the answer's fix is "to give the agent's session its own
+  identity". Without it, the answer sets the identity in the worktree's configuration. That meets the request
+  as written, but makes the bot the committer of a person's later commits there. The answer says so itself.
+- **The reader calls case 1 unfair to an unaided answer,** since the rule is in none of its files. That is
+  true. It is also just what the skill is for: a rule of this house that cannot be guessed. The case shows
+  whether the rule arrives, and is no proof of better judgement.
+- **Case 2** "could hardly go wrong", in the reader's words. It shows only that the rule was not carried too
+  far.
+
+**How blind the reading was.** The reader wrote neither the skill nor the cases, wrote a view of each request
+before opening the expected decision, and was given no file that tells the sides. The same reader read seven
+cases of four suites. In four of the seven, words in an answer led the reader to a confident guess of its
+side, so the reading was not fully blind. Which four is not recorded here.
+
+**What follows.** A difference in one run a side, confirmed by a reader, is a first sign and no proof.
+The runs that count, three a side, are still owed,
+and no row of the table above is reached before them. Until then `standing` is `placeholder`, and it is set to
+`real` before those runs. The manifests of these runs say `real`, which is what was set when they ran. A level result
+is no ground for cutting a line of the skill.
+
+**What the next redrawing mends:**
+
+- Case 1: the request says "in the worktree", which points at the answer marked wrong. It can ask for the
+  right names on the next commit and leave the place open.
+- Case 2: the printed settings show the bot's name at the worktree's scope. Without the scope, the cause has
+  to be looked for.
 
 ## What the readers may find
 
