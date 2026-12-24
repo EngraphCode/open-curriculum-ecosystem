@@ -81,10 +81,12 @@ export const COMPONENT_RULES: ComponentRules = {
   'behaviours/evidence-of-a-finding': {
     carriedBy: 'only',
     definitions: [
+      'accessibility-expert',
       'assumptions-expert',
       'clerk-expert',
       'code-expert',
       'config-expert',
+      'design-system-expert',
       'docs-adr-expert',
       'elasticsearch-expert',
       'test-expert',
@@ -94,10 +96,12 @@ export const COMPONENT_RULES: ComponentRules = {
   'behaviours/finding-with-reach': {
     carriedBy: 'only',
     definitions: [
+      'accessibility-expert',
       'assumptions-expert',
       'clerk-expert',
       'code-expert',
       'config-expert',
+      'design-system-expert',
       'docs-adr-expert',
       'elasticsearch-expert',
       'reviewer',
