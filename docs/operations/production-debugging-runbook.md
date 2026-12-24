@@ -307,7 +307,7 @@ jq 'select(.level == "error")' logs.txt | \
 #### Take Action Based on Patterns
 
 - **Time-based**: Peak load issues → implement auto-scaling, caching
-- **Path/tool-specific**: Performance issue in specific code → optimize that operation
+- **Path-specific**: Performance issue in specific code → optimize that operation
 - **Error pattern**: Upstream dependency issue → implement circuit breaker, fallbacks
 - **Random**: External service issues → add monitoring, alerting
 
@@ -357,6 +357,8 @@ Expected sequence:
   { "level": "error", "message": "Request error", "correlationId": "...", "duration": "2.34s" }
 ]
 ```
+
+A failed tool call is not a `Request error`. Look for the warnings `MCP tool validation failed`, `Undocumented upstream response` and `Tool execution auth error`, by `toolName` and time.
 
 **Step 3: Extract Root Cause**
 
@@ -582,6 +584,8 @@ Set up log drains to send logs to monitoring platforms:
    - `level == "error"` count exceeds threshold
    - `slowRequest == true` frequency increases
    - Specific error messages appear
+
+For alerts on errors in Sentry, see [Configure Alerting](./sentry-deployment-runbook.md#step-5-configure-alerting).
 
 ## Best Practices
 
