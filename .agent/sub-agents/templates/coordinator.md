@@ -166,8 +166,8 @@ statement in the change false. The command refuses a class C or D change
 (`.agent/rules/production-change-sign-off.md`) that has no `Owner's go-ahead: <link>` line, unless
 the owner approved the present head, but it judges neither the class nor the record. So see for
 yourself that the stated class is right, that a class C change has its specialist review, and that
-the linked record, or his approval, is for this pull request. Afterwards read on GitHub that it
-merged, and read once for late findings. When the command refuses for the pull request's state (a
+the linked record, or his approval, gives the go-ahead for this pull request. Afterwards read on
+GitHub that it merged, and read once for late findings. When the command refuses for the pull request's state (a
 check, a thread, a class not stated), curing that is a new short job for a delegate. A missing
 go-ahead is a question for the owner, and you do not start the command before he has given it. A
 refusal by a permission layer, a guard hook or a classifier is given to nobody, as above.
