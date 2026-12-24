@@ -4,7 +4,9 @@ type: DeliveryPlan
 title: Warnings by telephone
 themes:
   - alerts
-state: abandoned
+state: stopped
+why: Growers asked not to be called in the evening
+reconsider_when: Ten growers without a screen ask for a call
 place: 1
 serves: bd3d7502-1909-4a6b-91c8-0f25d7d1c580
 kind: new work

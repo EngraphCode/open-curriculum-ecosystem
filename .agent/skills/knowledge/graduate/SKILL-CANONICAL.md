@@ -38,7 +38,7 @@ This is the deep convergence pass. It is **not** the default end-of-session flow
 
 No role is needed to run it. The seat that runs a session's `checkpoint` runs
 `graduate` when that checkpoint's consolidation gate fires: the seat itself in a
-one-seat session, the closeout owner in a team, the Director where there is one
+one-seat session, the closeout owner in a team, the Coordinator where there is one
 (who runs it at every closeout). A dedicated pass belongs to whichever seat the
 owner gives it to.
 

@@ -265,6 +265,19 @@ describe('renderStatusline — error and context usage', () => {
   });
 });
 
+describe('renderStatusline — the line naming the sessions that need the human engineer', () => {
+  it.each([
+    ['without a logo', {}],
+    ['beside a logo', { logo: STILL }],
+  ])('stands alone above everything else, %s', (_layout, options) => {
+    const parts = { ...base, identity: 'Fragrant Sapling', error: 'branch unresolved' };
+    const rest = renderStatusline(parts, options);
+    expect(renderStatusline(parts, { ...options, needsYou: 'needs you: Kestrel' })).toBe(
+      `needs you: Kestrel\n${rest}`,
+    );
+  });
+});
+
 describe('renderStatusline — identity shows the session join key (inter-Practice WS3)', () => {
   // One agent can carry a different name per estate (per-repo derivations); the
   // session_id_prefix is the only cross-repo join key, so the identity segment

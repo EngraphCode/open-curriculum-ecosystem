@@ -8,6 +8,7 @@ import {
   skillSilentGrader,
 } from './graders.js';
 import type { ProjectedFile } from './projected-file.js';
+import { promptFile } from './prompt-file.js';
 import { skillRefusal } from './skill-refusal.js';
 import { hasWorkspace, scaffoldContextLines, workspaceFiles } from './workspace.js';
 
@@ -78,21 +79,6 @@ function allSkills(input: ProjectionInput): readonly PluginSkill[] {
   return [input.skill, ...input.carried];
 }
 
-/** The runner's prompt file: run limits in the frontmatter, the prompt as the body. */
-function promptFile(name: string, maxTurns: number, timeoutSeconds: number, body: string): string {
-  return [
-    '---',
-    `name: ${name}`,
-    `max_turns: ${maxTurns}`,
-    `timeout_seconds: ${timeoutSeconds}`,
-    'allowed_tools: [Read, Glob, Grep, Skill]',
-    '---',
-    '',
-    body,
-    '',
-  ].join('\n');
-}
-
 /** The runner's case context: the name, and whatever lines the case's workspace adds. */
 function caseYaml(name: string, contextLines: readonly string[]): string {
   return ['schema_version: "1.1"', `name: ${name}`, ...contextLines, ''].join('\n');
@@ -135,16 +121,18 @@ function expectedSkillGraders(
 function projectCase(input: ProjectionInput, evalCase: EvalCase): readonly ProjectedFile[] {
   const name = caseName(evalCase.id);
   const dir = `evals/${name}`;
+  const { maxTurns, timeoutSeconds } = input;
+  const writes = evalCase.writes !== undefined;
   return [
     file(
       `${dir}/prompt.md`,
-      promptFile(name, input.maxTurns, input.timeoutSeconds, evalCase.prompt),
+      promptFile({ name, maxTurns, timeoutSeconds, writes, body: evalCase.prompt }),
     ),
     ...commonFiles(dir, name, input, scaffoldContextLines(evalCase)),
     ...workspaceFiles(dir, name, evalCase),
     file(`${dir}/graders/skill-fired.md`, skillFiredGrader(input.skill.hostSkill)),
     ...expectedSkillGraders(dir, input, evalCase),
-    ...judgeGraders(evalCase.expected_output, evalCase.assertions).map((judge) =>
+    ...judgeGraders(evalCase).map((judge) =>
       file(`${dir}/graders/${judge.name}.md`, judge.content),
     ),
   ];
@@ -158,13 +146,14 @@ function projectTrigger(
 ): readonly ProjectedFile[] {
   const name = triggerName(index, example.should_trigger);
   const dir = `evals/${name}`;
+  const { triggerMaxTurns: maxTurns, timeoutSeconds } = input;
   const grader = example.should_trigger
     ? file(`${dir}/graders/skill-fired.md`, skillFiredGrader(input.skill.hostSkill))
     : file(`${dir}/graders/skill-silent.md`, skillSilentGrader(input.skill.hostSkill));
   return [
     file(
       `${dir}/prompt.md`,
-      promptFile(name, input.triggerMaxTurns, input.timeoutSeconds, example.query),
+      promptFile({ name, maxTurns, timeoutSeconds, writes: false, body: example.query }),
     ),
     ...commonFiles(dir, name, input),
     grader,
@@ -234,4 +223,18 @@ export function scaffoldedCaseNames(input: ProjectionInput): readonly string[] {
     .filter(hasWorkspace)
     .map((evalCase) => caseName(evalCase.id))
     .toSorted(byNumericName);
+}
+
+/** The paths of the files each case that writes is to write, by the case's projected name. */
+export type DeclaredWrites = ReadonlyMap<string, readonly string[]>;
+
+/** The files the suite's cases are to write; a case that writes none is not named. */
+export function declaredWrites(input: ProjectionInput): DeclaredWrites {
+  return new Map(
+    input.fixture.evals.flatMap((evalCase): (readonly [string, readonly string[]])[] =>
+      evalCase.writes === undefined
+        ? []
+        : [[caseName(evalCase.id), evalCase.writes.map((written) => written.path)]],
+    ),
+  );
 }

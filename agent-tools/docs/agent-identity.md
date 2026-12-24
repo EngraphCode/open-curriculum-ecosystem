@@ -225,7 +225,11 @@ see step 3). The wiring is:
    `role` field and the experiments-directory listing; never the comms corpus).
    It also reads `lead.txt`, from the primary checkout of `CLAUDE_PROJECT_DIR`,
    for the marks of the Lead and of a finished job.
-4. `renderStatusline` composes the multi-row glance surface — the identity
+   It also reads Claude Code's own session files, for the sessions that wait for
+   the human engineer. What is in those files is undocumented; the documented
+   way to the same facts is `claude agents --json`.
+4. `renderStatusline` composes the multi-row glance surface — the
+   `needs you:` line when a session waits for the human engineer, the identity
    row (with a Director demark when the session's fresh claim carries
    `role: director`, the `Lead` and `finished:` marks, and the team-shape /
    ArcAngel indicators), the model and

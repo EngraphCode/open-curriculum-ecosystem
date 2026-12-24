@@ -103,6 +103,28 @@ const withWorkspaces: ProjectionInput = {
   triggers: [],
 };
 
+/** A case that writes two files beside a case that writes none, and two trigger examples. */
+const withWrites: ProjectionInput = {
+  ...input,
+  fixture: {
+    skill_name: 'user-value',
+    standing: 'placeholder',
+    evals: [
+      {
+        id: 3,
+        prompt: 'Merge the notes.',
+        expected_output: 'The notes are merged.',
+        assertions: ['Says where the merged note is'],
+        writes: [
+          { path: 'merged.md', assertions: ['Holds both notes', 'Repeats no line'] },
+          { path: 'logs/record.md', assertions: ['Names the merge'] },
+        ],
+      },
+      { id: 8, prompt: 'p', expected_output: 'e', assertions: ['a'] },
+    ],
+  },
+};
+
 function fileAt(files: readonly ProjectedFile[], path: string): ProjectedFile {
   const found = files.find((candidate) => candidate.path === path);
   expect(found, path).toBeDefined();
@@ -139,7 +161,6 @@ describe('projectSuite', () => {
     expect(frontmatter).toContain('name: case-03');
     expect(frontmatter).toContain('max_turns: 12');
     expect(frontmatter).toContain('timeout_seconds: 600');
-    expect(frontmatter).toContain('allowed_tools: [Read, Glob, Grep, Skill]');
     expect(body).toBe('Implement a stable priority queue over a tested heap.\n');
     expect(fileAt(files, 'evals/trigger-01-fires/prompt.md').content).toContain('max_turns: 4');
   });
@@ -235,6 +256,44 @@ describe('projectSuite', () => {
     );
     expect(judges).toHaveLength(4);
     expect(judges.every((judge) => judge.content.includes('\nweight: 1\n'))).toBe(true);
+  });
+
+  it('gives Write and Edit to a case that declares files to be written', () => {
+    const files = unwrapOrThrow(projectSuite(withWrites));
+    const writing = fileAt(files, 'evals/case-03/prompt.md').content;
+    expect(writing).toContain('\nallowed_tools: [Read, Glob, Grep, Skill, Write, Edit]\n');
+    expect(writing).not.toContain('disallowed_tools');
+  });
+
+  it.each([{ name: 'case-08' }, { name: 'trigger-01-fires' }, { name: 'trigger-02-silent' }])(
+    'keeps Write and Edit from $name, which declares no file to be written',
+    ({ name }) => {
+      const files = unwrapOrThrow(projectSuite(withWrites));
+      const other = fileAt(files, `evals/${name}/prompt.md`).content;
+      expect(other).toContain('\nallowed_tools: [Read, Glob, Grep, Skill]\n');
+      expect(other).toContain('\ndisallowed_tools: [Write, Edit]\n');
+    },
+  );
+
+  it('gives each assertion about a file its own judge, which is shown that file and reads that assertion alone', () => {
+    const files = unwrapOrThrow(projectSuite(withWrites));
+    const second = fileAt(files, 'evals/case-03/graders/write-01-assertion-02.md').content;
+    expect(second.startsWith('---\ntype: llm\nweight: 1\n')).toBe(true);
+    expect(second).toContain('\nfocus: { source: file, path: "merged.md" }\n');
+    expect(second).toContain('Assertion: Repeats no line');
+    expect(second).not.toContain('Holds both notes');
+    expect(fileAt(files, 'evals/case-03/graders/write-02-assertion-01.md').content).toContain(
+      'path: "logs/record.md"',
+    );
+    expect(files.filter((each) => each.path.includes('/graders/write-'))).toHaveLength(3);
+  });
+
+  it('tells the judge of the expected outcome which files the case also leaves, only for a case that writes', () => {
+    const files = unwrapOrThrow(projectSuite(withWrites));
+    const rubricOf = (name: string): string =>
+      fileAt(files, `evals/${name}/graders/expected-outcome.md`).content.replaceAll(/\s+/gu, ' ');
+    expect(rubricOf('case-03')).toContain('merged.md, logs/record.md');
+    expect(rubricOf('case-08')).toContain('Judge only what the response says');
   });
 
   it('grades a negative trigger example by the Skill tool never being called with the host skill, so a carried sibling may take it', () => {

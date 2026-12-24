@@ -31,8 +31,6 @@ const SUBAGENT_README_PATH = '.agent/sub-agents/README.md';
 const EXECUTIVE_CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
 const IDENTITY_COMPONENT_PATH = '.agent/sub-agents/components/behaviours/subagent-identity.md';
 
-const REQUIRED_IDENTITY_LINE = `Read and apply \`${IDENTITY_COMPONENT_PATH}\`.`;
-
 /** Read a file relative to the repo root as a UTF-8 string. */
 async function readText(relPath: string): Promise<string> {
   const filePath = path.join(repoRoot, relPath);
@@ -167,20 +165,6 @@ for (const templateFile of templateFiles) {
     agentDefinitions.push({ name: templateName, variants });
   } else {
     addIssue(`${templateFile}: ${head.error}`);
-  }
-
-  if (
-    !content.includes(
-      'Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.',
-    )
-  ) {
-    addIssue(`${templateFile}: missing reading-discipline component reference`);
-  }
-
-  if (!content.includes(REQUIRED_IDENTITY_LINE)) {
-    addIssue(
-      `${templateFile}: missing required identity component reference (${IDENTITY_COMPONENT_PATH})`,
-    );
   }
 }
 

@@ -35,12 +35,18 @@
 
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
 import { parseCollaborationRegistry } from '../collaboration-state/state-parsers.js';
 import { type CollaborationRegistry } from '../collaboration-state/types.js';
+import {
+  createProcessTable,
+  createSessionFolder,
+  resolveSessionsDir,
+} from './claude-sessions-io.js';
 import { localCalendarDay } from './logo-choice.js';
 import { type Logo } from './logo.js';
 import { BUILT_IN_LOGOS } from './logos/index.js';
@@ -49,6 +55,7 @@ import { emitStatusline, type RenderInputs } from './statusline-emit.js';
 import { createFsFrameStore, LOGO_FRAME_STATE_DIR } from './statusline-frame-store.js';
 import { gatherGitFacts } from './statusline-git-io.js';
 import { redrawCount } from './statusline-logo-cycle.js';
+import { needsYouLine } from './statusline-needs-you.js';
 import { renderStatusline } from './statusline-render.js';
 import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
 import { gatherSessionMarks } from './statusline-session-marks-io.js';
@@ -116,6 +123,7 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       effortLevel: inputs.effortLevel,
     },
     {
+      needsYou: gatherNeedsYouLine(inputs.sessionId),
       logo,
       logoFrame: redrawCount(
         logo?.frames.length ?? 0,
@@ -125,6 +133,17 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
       ),
     },
   );
+}
+
+/** The line naming the sessions that wait for the human engineer, from this computer's readings. */
+function gatherNeedsYouLine(ownSessionId: string | undefined): string | undefined {
+  return needsYouLine({
+    folder: createSessionFolder(resolveSessionsDir(process.env, homedir())),
+    processes: createProcessTable(),
+    ownSessionId,
+    now: Date.now(),
+    columns: process.env.COLUMNS,
+  });
 }
 
 /**

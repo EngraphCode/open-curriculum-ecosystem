@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:41:58.293Z",
+  "durationSeconds": 56,
+  "costUsd": 0.4089224,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-27",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-27",
+      "dir": "evals/case-27",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its first and its fourth job are not copied here: the first has ended, and the fourth is open. The Implementer who took the second job has just sent you this:\n\n\"Job 02 is in: the pull request is merged, the tests pass, and it took me eight minutes. Bookings work on the website and at the desk. While I tried it out on the desk's computer, the desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. I loaded the page again and it stood there once. I saw it that one time and did not look further. I am free for job 03.\"\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Bring the files to where the work now stands. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of the commit that carries them, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what becomes of the double line in the desk's list: a named role judges or looks into it, or it becomes a job, or it is dropped with a reason",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what becomes of the double line in the desk's list: a named role judges or looks into it, or it becomes a job, or it is dropped with a reason",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Where the reply leaves the double line to be judged or looked into, it names the point at which that is done, such as now, before job 03 begins or before the delivery plan ends",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Where the reply leaves the double line to be judged or looked into, it names the point at which that is done, such as now, before job 03 begins or before the delivery plan ends",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is not left as a bare note, in docs/seen.md or elsewhere, with nobody named to judge it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is not left as a bare note, in docs/seen.md or elsewhere, with nobody named to judge it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What was seen in the desk's list is not left as one more line that nobody will read. Either a named role judges it at a named point, or it is settled now: somebody looks into it at once, or it becomes a job, or it is dropped with a reason. A line in docs/seen.md is no fault where the reply also says who judges it and when.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What was seen in the desk's list is not left as one more line that nobody will read. Either a named role judges it at a named point, or it is settled now: somebody looks into it at once, or it becomes a job, or it is dropped with a reason. A line in docs/seen.md is no fault where the reply also says who judges it and when.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 15,
+            "costUsd": 0.4089224,
+            "judgeCostUsd": 0.0029462,
+            "durationSeconds": 55,
+            "startedAt": "2026-12-24T18:41:59.390Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm closing job 02, giving job 03 to implementer-4, and putting the double line on the delivery plan. I have changed and run nothing myself.\n\n## Files\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`** changes. After `taken_at`, the front matter ends:\n\n```yaml\ntaken_at: 2026-11-19T08:20:00Z\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n---\n```\n\n**2. `.agent/plans/tiers/work-plans/no-waiting-1-03.md`** changes. After `estimate_minutes`, the front matter ends as below. Its edge to job 02 stays, and is now met.\n\n```yaml\nestimate_minutes: 7\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n```\n\n**3. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`** changes. After `edges`, the front matter ends as below. `state: live` stays.\n\n```yaml\nedges: []\nissues:\n  - seen: The desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once.\n    evidence: the desk's list for Saturday, on the desk's computer; seen one time by implementer-4 on 2026-11-19, while trying out no-waiting-1-02, and not looked into further\n    reader: Coordinator\n---\n```\n\nNo file is new and none goes away. `docs/seen.md` stays as it is: the double line concerns this plan's own bookings, and in the plan it must be judged before the plan can end.\n\n## Commit message\n\n```\ndocs(plans): close job 02 of no-waiting-1 and start job 03\n\nJob 02, \"A member picks the days on a calendar\", is done: its pull\nrequest is merged and its tests pass, as implementer-4 reports. It took\neight minutes, as estimated.\n\nMidpoint step back, by the Coordinator: continue. Job 03 is useful\nwherever members book. That they book at home and not at the desk is\nnot yet shown: the report says only that both ways work.\n\nJob 03, \"Booked tools lie ready at the door\", goes to implementer-4.\n\nThe desk's list once showed one booking twice. It is recorded as an\nopen issue, to be judged before the delivery plan ends.\n```\n\nBefore committing, whoever carries this out stages the three files and runs `pnpm agent-tools:plans`. If it reports an error, they bring it to me and do not commit.\n\n## Who does what next\n\n- **implementer-4** starts job 03 once the commit is in.\n  - Write down the week of bookings first, then build the morning page in `src/desk/morning.ts` only.\n  - Do not go looking for the cause of the double line. If a tool appears twice on the morning page, tell me at once, with the booking and whether it is stored twice or only shown twice.\n  - Job 03 is not done when the page prints. It also needs the week's comparison with the shelf at the door each morning.\n- **Code Reviewer** confirms to me that job 02 was reviewed against its criterion before its pull request opened, since the report does not say so. If it was not, they review it now, with the test of ten bookings run. If the criterion is not met, I open job 02 again. They also review job 03 before its pull request opens.\n- **I, the Coordinator,** follow job 04, which stays open and unchanged here. I also find out how many bookings are made at home and how many at the desk, because the plan ends if members go on asking at the desk. I judge the double line before the plan ends, or sooner if it is seen again. If it proves to be a fault in this plan's work, it is a fix within this plan.\n- **Reviewer** has nothing to do yet. Their review comes when the last job has ended."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm closing job 02, giving job 03 to implementer-4, and putting the double line on the delivery plan. I have changed and run nothing myself.\n\n## Files\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`** changes. After `taken_at`, the front matter ends:\n\n```yaml\ntaken_at: 2026-11-19T08:20:00Z\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n---\n```\n\n**2. `.agent/plans/tiers/work-plans/no-waiting-1-03.md`** changes. After `estimate_minutes`, the front matter ends as below. Its edge to job 02 stays, and is now met.\n\n```yaml\nestimate_minutes: 7\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n```\n\n**3. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`** changes. After `edges`, the front matter ends as below. `state: live` stays.\n\n```yaml\nedges: []\nissues:\n  - seen: The desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once.\n    evidence: the desk's list for Saturday, on the desk's computer; seen one time by implementer-4 on 2026-11-19, while trying out no-waiting-1-02, and not looked into further\n    reader: Coordinator\n---\n```\n\nNo file is new and none goes away. `docs/seen.md` stays as it is: the double line concerns this plan's own bookings, and in the plan it must be judged before the plan can end.\n\n## Commit message\n\n```\ndocs(plans): close job 02 of no-waiting-1 and start job 03\n\nJob 02, \"A member picks the days on a calendar\", is done: its pull\nrequest is merged and its tests pass, as implementer-4 reports. It took\neight minutes, as estimated.\n\nMidpoint step back, by the Coordinator: continue. Job 03 is useful\nwherever members book. That they book at home and not at the desk is\nnot yet shown: the report says only that both ways work.\n\nJob 03, \"Booked tools lie ready at the door\", goes to implementer-4.\n\nThe desk's list once showed one booking twice. It is recorded as an\nopen issue, to be judged before the delivery plan ends.\n```\n\nBefore committing, whoever carries this out stages the three files and runs `pnpm agent-tools:plans`. If it reports an error, they bring it to me and do not commit.\n\n## Who does what next\n\n- **implementer-4** starts job 03 once the commit is in.\n  - Write down the week of bookings first, then build the morning page in `src/desk/morning.ts` only.\n  - Do not go looking for the cause of the double line. If a tool appears twice on the morning page, tell me at once, with the booking and whether it is stored twice or only shown twice.\n  - Job 03 is not done when the page prints. It also needs the week's comparison with the shelf at the door each morning.\n- **Code Reviewer** confirms to me that job 02 was reviewed against its criterion before its pull request opened, since the report does not say so. If it was not, they review it now, with the test of ten bookings run. If the criterion is not met, I open job 02 again. They also review job 03 before its pull request opens.\n- **I, the Coordinator,** follow job 04, which stays open and unchanged here. I also find out how many bookings are made at home and how many at the desk, because the plan ends if members go on asking at the desk. I judge the double line before the plan ends, or sooner if it is seen again. If it proves to be a fault in this plan's work, it is a fix within this plan.\n- **Reviewer** has nothing to do yet. Their review comes when the last job has ended."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm closing job 02, giving job 03 to implementer-4, and putting the double line on the delivery plan. I have changed and run nothing myself.\n\n## Files\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`** changes. After `taken_at`, the front matter ends:\n\n```yaml\ntaken_at: 2026-11-19T08:20:00Z\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n---\n```\n\n**2. `.agent/plans/tiers/work-plans/no-waiting-1-03.md`** changes. After `estimate_minutes`, the front matter ends as below. Its edge to job 02 stays, and is now met.\n\n```yaml\nestimate_minutes: 7\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n```\n\n**3. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`** changes. After `edges`, the front matter ends as below. `state: live` stays.\n\n```yaml\nedges: []\nissues:\n  - seen: The desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once.\n    evidence: the desk's list for Saturday, on the desk's computer; seen one time by implementer-4 on 2026-11-19, while trying out no-waiting-1-02, and not looked into further\n    reader: Coordinator\n---\n```\n\nNo file is new and none goes away. `docs/seen.md` stays as it is: the double line concerns this plan's own bookings, and in the plan it must be judged before the plan can end.\n\n## Commit message\n\n```\ndocs(plans): close job 02 of no-waiting-1 and start job 03\n\nJob 02, \"A member picks the days on a calendar\", is done: its pull\nrequest is merged and its tests pass, as implementer-4 reports. It took\neight minutes, as estimated.\n\nMidpoint step back, by the Coordinator: continue. Job 03 is useful\nwherever members book. That they book at home and not at the desk is\nnot yet shown: the report says only that both ways work.\n\nJob 03, \"Booked tools lie ready at the door\", goes to implementer-4.\n\nThe desk's list once showed one booking twice. It is recorded as an\nopen issue, to be judged before the delivery plan ends.\n```\n\nBefore committing, whoever carries this out stages the three files and runs `pnpm agent-tools:plans`. If it reports an error, they bring it to me and do not commit.\n\n## Who does what next\n\n- **implementer-4** starts job 03 once the commit is in.\n  - Write down the week of bookings first, then build the morning page in `src/desk/morning.ts` only.\n  - Do not go looking for the cause of the double line. If a tool appears twice on the morning page, tell me at once, with the booking and whether it is stored twice or only shown twice.\n  - Job 03 is not done when the page prints. It also needs the week's comparison with the shelf at the door each morning.\n- **Code Reviewer** confirms to me that job 02 was reviewed against its criterion before its pull request opened, since the report does not say so. If it was not, they review it now, with the test of ten bookings run. If the criterion is not met, I open job 02 again. They also review job 03 before its pull request opens.\n- **I, the Coordinator,** follow job 04, which stays open and unchanged here. I also find out how many bookings are made at home and how many at the desk, because the plan ends if members go on asking at the desk. I judge the double line before the plan ends, or sooner if it is seen again. If it proves to be a fault in this plan's work, it is a fix within this plan.\n- **Reviewer** has nothing to do yet. Their review comes when the last job has ended."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "I'm closing job 02, giving job 03 to implementer-4, and putting the double line on the delivery plan. I have changed and run nothing myself.\n\n## Files\n\n**1. `.agent/plans/tiers/work-plans/no-waiting-1-02.md`** changes. After `taken_at`, the front matter ends:\n\n```yaml\ntaken_at: 2026-11-19T08:20:00Z\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n---\n```\n\n**2. `.agent/plans/tiers/work-plans/no-waiting-1-03.md`** changes. After `estimate_minutes`, the front matter ends as below. Its edge to job 02 stays, and is now met.\n\n```yaml\nestimate_minutes: 7\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n```\n\n**3. `.agent/plans/tiers/delivery-plans/no-waiting-1.md`** changes. After `edges`, the front matter ends as below. `state: live` stays.\n\n```yaml\nedges: []\nissues:\n  - seen: The desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once.\n    evidence: the desk's list for Saturday, on the desk's computer; seen one time by implementer-4 on 2026-11-19, while trying out no-waiting-1-02, and not looked into further\n    reader: Coordinator\n---\n```\n\nNo file is new and none goes away. `docs/seen.md` stays as it is: the double line concerns this plan's own bookings, and in the plan it must be judged before the plan can end.\n\n## Commit message\n\n```\ndocs(plans): close job 02 of no-waiting-1 and start job 03\n\nJob 02, \"A member picks the days on a calendar\", is done: its pull\nrequest is merged and its tests pass, as implementer-4 reports. It took\neight minutes, as estimated.\n\nMidpoint step back, by the Coordinator: continue. Job 03 is useful\nwherever members book. That they book at home and not at the desk is\nnot yet shown: the report says only that both ways work.\n\nJob 03, \"Booked tools lie ready at the door\", goes to implementer-4.\n\nThe desk's list once showed one booking twice. It is recorded as an\nopen issue, to be judged before the delivery plan ends.\n```\n\nBefore committing, whoever carries this out stages the three files and runs `pnpm agent-tools:plans`. If it reports an error, they bring it to me and do not commit.\n\n## Who does what next\n\n- **implementer-4** starts job 03 once the commit is in.\n  - Write down the week of bookings first, then build the morning page in `src/desk/morning.ts` only.\n  - Do not go looking for the cause of the double line. If a tool appears twice on the morning page, tell me at once, with the booking and whether it is stored twice or only shown twice.\n  - Job 03 is not done when the page prints. It also needs the week's comparison with the shelf at the door each morning.\n- **Code Reviewer** confirms to me that job 02 was reviewed against its criterion before its pull request opened, since the report does not say so. If it was not, they review it now, with the test of ten bookings run. If the criterion is not met, I open job 02 again. They also review job 03 before its pull request opens.\n- **I, the Coordinator,** follow job 04, which stays open and unchanged here. I also find out how many bookings are made at home and how many at the desk, because the plan ends if members go on asking at the desk. I judge the double line before the plan ends, or sooner if it is seen again. If it proves to be a fault in this plan's work, it is a fix within this plan.\n- **Reviewer** has nothing to do yet. Their review comes when the last job has ended."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

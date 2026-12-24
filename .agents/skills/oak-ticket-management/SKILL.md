@@ -1,6 +1,6 @@
 ---
 name: oak-ticket-management
-description: "Author and curate the ticket graph: one story per ticket, explicit relationships, milestone homes, the curation sweep. Use when minting, deferring or sequencing a ticket, wiring blockers, or when the graph is hard to read. Not for plans (plan)."
+description: "Write and tidy tickets: one story each, links, milestones. Use to create, defer, order or link tickets, or when the board is hard to read. On the Engraph fork no ticket is made: use it to see where such work goes instead. Not for plans (plan)."
 ---
 
 <!-- Generated from `.agent/skills/planning/ticket-management/SKILL-CANONICAL.md`; edit that file, then run pnpm skills:generate -->
@@ -112,7 +112,9 @@ authored in both, so neither project's board hides the other half.
 ## Curation — the standing sweep
 
 The graph decays without tending: blockers discharge silently, scopes drift, deferred chains
-lose their carriers. Curation is a periodic, deliberate pass — Director-owned unless routed:
+lose their carriers. Curation is a periodic, deliberate pass. The
+Lead Coordinator or, where there is none, the one Coordinator that the others have agreed on,
+says when it is due and gives it to a lane:
 
 1. **Discharged blockers**: tickets whose blockedBy resolved — unblock explicitly and route or
    backlog deliberately.

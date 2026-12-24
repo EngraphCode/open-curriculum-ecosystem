@@ -18,7 +18,9 @@ writes:
 estimate_minutes: 20
 closed:
   at: 2026-12-23T11:28:40Z
-  as: abandoned
+  as: stopped
+  why: Few borrowers choose by height
+  reconsider_when: Five borrowers in one month ask at the desk for a height
 ---
 
 # The height on each packet

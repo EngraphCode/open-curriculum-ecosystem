@@ -3,7 +3,7 @@
  * across the estate's adapters on 2026-09-14: the canonical title (the template name in
  * title case) and the closing prose (one fixed paragraph pair per platform; twenty-one
  * Claude and twenty-five Codex adapters carry exactly these). The rest of the skeleton (the
- * frontmatter key order and the `name` field, the Claude pre-pointer line, the one-line
+ * frontmatter key order and the `name` field, the pre-pointer line, the one-line
  * pointer sentence ending in a stop, how to read its template, Codex `sandbox_mode`,
  * `approval_policy` and the instructions block form, the registry entry shape) is constant
  * across every adapter, is not declared, and is the generator's to hold (closure item 6,
@@ -34,11 +34,11 @@ export const STANDARD_CLOSINGS: Readonly<Record<SubagentPlatform, string>> = {
 };
 
 /**
- * The one line a Claude adapter carries between its title and its pointer; a Codex adapter
- * carries nothing before its pointer. The generator renders no other line there (the #77
+ * The one line every pointer adapter carries before its pointer: after the title on Claude,
+ * first in the instructions on Codex. The generator renders no other line there (the #77
  * round-two findings): a declaration has no place to carry one.
  */
-export const CLAUDE_PRE_POINTER =
+export const PRE_POINTER =
   'The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.';
 
 /**
@@ -52,6 +52,14 @@ export const READ_WHOLE: Readonly<Record<SubagentPlatform, string>> = {
 };
 
 /**
+ * What to read again after a compaction, a paragraph of its own after the pointer on both
+ * platforms. On Claude Code the adapter comes back then and the template mostly does not; Codex
+ * was not measured. It names what the agent sees, a summary, since it does not see the event.
+ */
+export const AFTER_COMPACTION =
+  'When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.';
+
+/**
  * What every pointer adapter whose agent has a shell carries after its closing prose. It is
  * here, and not in a component a template points to, because the adapter is the agent's own
  * prompt: nothing has to be opened to meet it. Every such agent carries every line on every
@@ -61,7 +69,7 @@ export const SHELL_LINES = [
   'Shell commands (detail: `.agent/reference/running-commands-writing-the-command.md`, `.agent/reference/running-commands-reading-the-outcome.md`, `.agent/reference/running-commands-zsh.md`):',
   '',
   '- One plain command per call: a joined line can stop at a permission prompt that nobody answers. Put longer work in a script file and run it, if you have a tool that writes files and your role lets you write one; otherwise make several plain calls. Never script a stopped or refused command to get past the stop. Never write a zsh expansion with a flag in brackets, such as `${(f)name}`.',
-  '- Take the exit code from the command itself, run alone, never through a pipe: behind `| tail` a failure reads as success. In a script file, use `rc=0; cmd > <scratch>/out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; (exit $rc)`, then read the output.',
+  '- Take the exit code from the command itself, run alone, never through a pipe: behind `| tail` a failure reads as success. In a script file, use `rc=0; cmd > <scratch>/<name>.out 2>&1 || rc=$?; echo "CMD_EXIT:$rc"; (exit $rc)`, with a name that no other command uses, then read the output.',
   '- After a commit, a push or any other write, read the state it should have changed, and always before a retry.',
   '- In a script, make each step depend on the one before (`&&` or `set -e`).',
   "- Keep scratch files in a folder of your own, named for your job, inside the session's scratch directory, which other agents share. Write no absolute home or temporary path into any file, scripts included: pass a script its folders as arguments.",

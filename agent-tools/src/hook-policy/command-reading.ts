@@ -1,5 +1,6 @@
 import { runsGivenText, segmentGivenText } from './given-text.js';
-import type { LineReading } from './minted-names.js';
+import { readCommandWord, type CommandWord } from './gh-command-word.js';
+import { namesWithin, type LineReading } from './minted-names.js';
 import { segmentCommand, type ShellWord } from '../shell/shell-words.js';
 
 /**
@@ -29,13 +30,18 @@ export interface CommandReading {
   readonly commands: () => readonly ReadCommands[];
 }
 
+/** One simple command read by itself, with nothing before it on the line. */
+export function commandOf(words: readonly ShellWord[]): CommandWord {
+  return readCommandWord(words, { exported: false, names: namesWithin(null), reading: 'line' });
+}
+
 /**
  * Split a shell command into simple whitespace-delimited tokens.
  *
  * Intentionally conservative: the blocked patterns in `policy.json` are plain
  * token sequences, so a lightweight tokenizer is sufficient.
  */
-export function tokenizeCommand(command: string): string[] {
+function tokenizeCommand(command: string): string[] {
   return command.trim().split(/\s+/u).filter(Boolean);
 }
 
@@ -73,4 +79,25 @@ export function readCommand(command: string): CommandReading {
     stripped: command.toLowerCase().replaceAll(/\s+/gu, ''),
     commands: once(() => readCommands(command)),
   };
+}
+
+/** Token-subsequence match: pattern tokens appear in order among command tokens. */
+export function matchesTokenSubsequence(
+  pattern: string,
+  commandTokens: readonly string[],
+): boolean {
+  const patternTokens = tokenizeCommand(pattern);
+  let patternIndex = 0;
+
+  for (const commandToken of commandTokens) {
+    if (commandToken === patternTokens[patternIndex]) {
+      patternIndex += 1;
+    }
+
+    if (patternIndex === patternTokens.length) {
+      return true;
+    }
+  }
+
+  return false;
 }

@@ -44,6 +44,8 @@ const LOGO_SEPARATOR_GLYPH = '_';
 
 /** Optional presentation controls for {@link renderStatusline}. */
 export interface StatuslineRenderOptions {
+  /** The line naming the sessions that need the human engineer, drawn above the rest in any layout. */
+  readonly needsYou?: string;
   /** The logo to draw in a column on the left. Without one, there is no column. */
   readonly logo?: Logo;
   /** The session's redraw count, which selects the logo's frame; defaults to 0. */
@@ -89,9 +91,9 @@ export function renderStatusline(
   options: StatuslineRenderOptions = {},
 ): string {
   const seg = buildSegments(parts);
-  return options.logo === undefined
-    ? renderNoLogo(seg)
-    : renderWithLogo(seg, options.logo, options);
+  const rows =
+    options.logo === undefined ? renderNoLogo(seg) : renderWithLogo(seg, options.logo, options);
+  return options.needsYou === undefined ? rows : `${options.needsYou}\n${rows}`;
 }
 
 /**

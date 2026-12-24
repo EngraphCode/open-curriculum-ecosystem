@@ -1,8 +1,4 @@
-import {
-  PRE_TOOL_USE_EVENT_NAME,
-  type ContentDenyInput,
-  type PreToolUseDenyResponse,
-} from './types.js';
+import { PRE_TOOL_USE_EVENT_NAME, type PreToolUseDenyResponse } from './types.js';
 
 /**
  * Deny-payload construction for the PreToolUse content guard.
@@ -15,6 +11,32 @@ import {
  *
  * @packageDocumentation
  */
+
+/**
+ * Discriminated input for the content guard's deny-message builder. The two
+ * variants produce deliberately different framings:
+ * - `owner-marker` — the path-agnostic owner-approval marker, which only the
+ *   project owner may author; the message states that permission fact;
+ * - `concept` — a path-scoped doctrine block group; the message names the
+ *   concept and carries the citation plus the positive reappraisal direction,
+ *   so it frames a concept to reappraise rather than a word to rephrase.
+ *
+ * The discriminant makes the branch total and type-checked: no string-sniffing
+ * and no `unknown` are needed to decide which framing applies.
+ *
+ * Intentionally NOT schema-derived: this is an internal builder argument
+ * composed in-process from already-validated policy data, not a value parsed
+ * from a trust boundary, so it has no runtime-validation surface to flow from.
+ */
+export type ContentDenyInput =
+  | { readonly kind: 'owner-marker'; readonly pattern: string }
+  | {
+      readonly kind: 'concept';
+      readonly pattern: string;
+      readonly concept: string;
+      readonly citation: string;
+      readonly reappraisal?: string;
+    };
 
 /**
  * The default reappraisal direction surfaced when a concept group has no

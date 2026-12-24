@@ -63,7 +63,7 @@ describe('what is ready and what is not', () => {
         blocked('a', { reason: 'pull-request', other: at('b#A'), result: 'merged' }),
         blocked('a', { reason: 'ordering', other: at('gone'), result: 'x' }),
         waitsFor('a', 'c'),
-        blocked('a', { reason: 'abandoned', other: at('d'), otherTitle: 'The d', result: 'x' }),
+        blocked('a', { reason: 'stopped', other: at('d'), otherTitle: 'The d', result: 'x' }),
         blocked('a', { reason: 'ordering', ...other }),
         blocked('a', { reason: 'not-agreed' }),
         blocked('a', { reason: 'no-who-gains' }),
@@ -82,7 +82,7 @@ describe('what is ready and what is not', () => {
       '  - nothing above it is agreed',
       '  - waits for Zinc (alpha/b.md)',
       '  - waits for The c (alpha/c.md): its list',
-      '  - waits for The d (alpha/d.md), which was abandoned: x',
+      '  - waits for The d (alpha/d.md), which was stopped: x',
       '  - waits for gone, which is no plan here',
       '  - waits for pull request b#A: merged',
       '  - waits for pull request https://example.org/pull/1: x',
@@ -229,7 +229,6 @@ describe('what was taken long ago', () => {
 
 describe('what is stated with nobody acting', () => {
   const inD = (plan: string): Row => servesRow(plan, { parent: at('d') });
-  const inSlot = (plan: string): Row => servesRow(plan, { slot: at('d') });
   const inE = (plan: string): Row => servesRow(plan, { parent: at('e') });
   const pull = { reason: 'pull-request', other: 'https://example.org/pull/1' };
   const READY_NOT_TAKEN = '- The d (alpha/d.md): has ready work and nothing taken';
@@ -253,11 +252,6 @@ describe('what is stated with nobody acting', () => {
     [
       'ready work and nothing taken',
       { candidates: [candidate('a')], livePlans: [live('d', '1')], serves: [inD('a')] },
-      READY_NOT_TAKEN,
-    ],
-    [
-      'a ready repair in its slot, and nothing taken',
-      { candidates: [candidate('a')], livePlans: [live('d', '1')], serves: [inSlot('a')] },
       READY_NOT_TAKEN,
     ],
     [
@@ -285,10 +279,10 @@ describe('what is stated with nobody acting', () => {
       'lacks something, and waits for a pull request',
       [blocked('a', { reason: 'no-estimate' }), blocked('a', pull)],
     ],
-    ['waits for work that was abandoned', [blocked('a', { reason: 'abandoned', other: at('h') })]],
+    ['waits for work that was stopped', [blocked('a', { reason: 'stopped', other: at('h') })]],
     [
-      'waits for a pull request, and for work that was abandoned',
-      [blocked('a', pull), blocked('a', { reason: 'abandoned', other: at('h') })],
+      'waits for a pull request, and for work that was stopped',
+      [blocked('a', pull), blocked('a', { reason: 'stopped', other: at('h') })],
     ],
     ['waits for a work plan that is in no live delivery plan', [waitsFor('a', 'g')]],
     ['waits for its own delivery plan', [waitsFor('a', 'd')]],
@@ -302,7 +296,7 @@ describe('what is stated with nobody acting', () => {
       blocked: [...rows, blocked('b', pull)],
       livePlans: [live('d', '2'), live('e', '1', '1')],
       taken: other.taken,
-      serves: [inD('a'), inSlot('b'), inE('h'), inE('c')],
+      serves: [inD('a'), inD('b'), inE('h'), inE('c')],
     });
 
     expect(nobodyActing).toStrictEqual(['Stated with nobody acting (1)', NOTHING_MOVING]);
@@ -320,7 +314,7 @@ describe('what is stated with nobody acting', () => {
       blocked: [...rows, waitsFor('b', 'h')],
       livePlans: [live('d', '2'), ...other.livePlans],
       taken: other.taken,
-      serves: [inD('a'), inSlot('b'), inE('h')],
+      serves: [inD('a'), inD('b'), inE('h')],
     });
 
     expect(nobodyActing).toStrictEqual(['Stated with nobody acting (0)', 'none']);
@@ -337,6 +331,44 @@ describe('what is stated with nobody acting', () => {
     ],
   ])('leaves out a live delivery plan with %s', (_, rows) => {
     expect(print(rows).nobodyActing).toStrictEqual(['Stated with nobody acting (0)', 'none']);
+  });
+
+  it.each<[string, Partial<AnswerRows>]>([
+    ['is ready', { candidates: [candidate('a'), candidate('g')], blocked: [waitsFor('a', 'g')] }],
+    [
+      'is taken',
+      {
+        candidates: [candidate('a')],
+        blocked: [waitsFor('a', 'g')],
+        taken: [held('g', 'Oak')],
+      },
+    ],
+    [
+      'itself waits for a pull request',
+      {
+        candidates: [candidate('a'), candidate('g')],
+        blocked: [waitsFor('a', 'g'), blocked('g', pull)],
+      },
+    ],
+  ])('leaves out a live delivery plan that waits for a repair, in no plan, that %s', (_, rows) => {
+    const { nobodyActing } = print({
+      ...rows,
+      livePlans: [live('d', '1')],
+      serves: [inD('a'), servesRow('g', { top: 'restores' })],
+    });
+
+    expect(nobodyActing).toStrictEqual(['Stated with nobody acting (0)', 'none']);
+  });
+
+  it('names a live delivery plan that waits for a repair that lacks something', () => {
+    const { nobodyActing } = print({
+      candidates: [candidate('a'), candidate('g')],
+      blocked: [waitsFor('a', 'g'), blocked('g', { reason: 'no-estimate' })],
+      livePlans: [live('d', '1')],
+      serves: [inD('a'), servesRow('g', { top: 'restores' })],
+    });
+
+    expect(nobodyActing).toStrictEqual(['Stated with nobody acting (1)', NOTHING_MOVING]);
   });
 
   describe('where two live delivery plans wait for each other', () => {
@@ -375,7 +407,7 @@ describe('the map', () => {
         servesRow('c', { top: 'initiative', order: '10' }),
         servesRow('b', { top: 'initiative', order: '9' }),
         servesRow('e', { parent: at('b'), order: '1' }),
-        servesRow('d', { top: 'restores', slot: at('f'), order: '3' }),
+        servesRow('d', { top: 'restores', order: '3' }),
         servesRow('h', { parent: at('d') }),
         servesRow('g', { parent: at('d') }),
         servesRow('f', { top: 'restores' }),

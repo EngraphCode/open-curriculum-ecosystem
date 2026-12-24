@@ -21,7 +21,7 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
    When the update touches agent memory/state files, author the union by hand
    per the `semantic-merge` skill — a git line-merge silently corrupts them.
    Tripwire: a conflict beyond trivial union-append on `.agent`
-   continuity/state/memory files STOPS the merge and routes to the Director —
+   continuity/state/memory files STOPS the merge and routes to your Coordinator —
    resolving it solo is how approved versions get silently reverted.
 2. **Tree and gates**: working tree clean. A push whose pre-push hook ran has
    already run the full gate suite, so a clean push IS the local-green proof —

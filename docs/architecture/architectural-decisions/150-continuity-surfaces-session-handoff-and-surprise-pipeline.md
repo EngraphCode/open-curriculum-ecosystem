@@ -17,6 +17,9 @@ doctrine carried forward in the parallel PDR-011 amendment)
 
 ## Amendment Log
 
+- **2026-12-24 — §4 no longer names the `GO` workflow.** The platform's own loop and goal
+  mechanisms do its work, and the skill was deleted by the owner's choice of 2026-12-24. When to
+  re-ground is unchanged. The human engineer approved this change on 2026-12-24.
 - **2026-12-24 — the continuity component commits and pushes the session's own records.** At
   the owner's yes of this date, and corrected in place in §1, which said that the component must
   not trigger a commit or a push. His words behind it: "uncommitted work is not safe"
@@ -289,14 +292,14 @@ authoritative for scope, sequencing, acceptance criteria, and validation.
 The continuation prompt is a behavioural entry surface; it does not host
 continuity state.
 
-### 4. `GO` is a mid-session execution cadence
+### 4. Re-grounding during a session
 
-Retain `GO` as a complementary execution workflow. It starts from
-three things: the `start-right` skill's grounding; the canonical continuity
-surface, with the relevant workstream brief it links to; and the active plan
-set for the current lane.
+Re-ground during a session with the platform's own loop and goal mechanisms,
+against the `start-right` skill's grounding, the canonical continuity surface,
+the relevant thread record and the active plan set. `continuity-practice.md`,
+"Execution cadence", says when.
 
-It is not a handoff surface. Session closeout goes through `checkpoint` (which runs
+Re-grounding is not a handoff. Session closeout goes through `checkpoint` (which runs
 `session-handoff`; amended 2026-07-28). Deep convergence goes through
 `graduate` when the trigger checklist fires.
 
@@ -343,10 +346,10 @@ per-workstream briefs and single-writer track cards, and easier to
 discover on a fresh checkout. Active plans remain authoritative for
 everything that should not be duplicated.
 
-### Why revive `GO`
+### Why re-ground during a session
 
-`GO` proved useful as a structured execution cadence in longer sessions. Its
-value is in mid-session re-grounding, not in end-of-session closure.
+In a long session, direction drifts as context builds up. Re-grounding corrects
+that while the work goes on. It does not close a session.
 
 ### Why formalise surprise
 

@@ -17,6 +17,8 @@ existence at multi-session scope, not before).
 
 ## Participating agent identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | platform | model | session_id_prefix | agent_name | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | claude | Opus 4.8 | e756f7 | Moonlit Waxing Nebula | upstream-realignment-specialist | 2026-06-03 | 2026-06-03 |

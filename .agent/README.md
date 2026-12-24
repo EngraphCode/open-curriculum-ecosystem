@@ -53,8 +53,8 @@ The plans under `plans/tiers/` are governed by the shapes and rule queries in
 `ontologies/planning/`. `pnpm agent-tools:plans` checks them and prints what is
 ready; for another repository's plans, give it
 `--root <repository>=<whole path>`. Work under one starts only when the line
-upwards from it reaches something that has `agreed` or, through a critical
-advisory, ends at a thing we run. The `*.plan.md` nodes under `plans/` — `strategic/`, `delivery/`,
+upwards from it reaches something that has `agreed` or, through upkeep,
+ends at a thing in use. The `*.plan.md` nodes under `plans/` — `strategic/`, `delivery/`,
 `runbooks/` — are governed by
 [`plans/plan-node-schema.md`](plans/plan-node-schema.md). Every such node is
 born `status: sketch` and governs no work until it carries an owner

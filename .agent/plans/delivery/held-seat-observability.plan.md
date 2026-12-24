@@ -1,12 +1,10 @@
 ---
 id: held-seat-observability
 node_type: delivery
-name: "Held seats are observable, and the known holding shapes are refused"
+name: 'The statusline shows whether the human engineer is here, and which sessions need them'
 overview: >-
-  A seat held at a tool call it cannot see is distinguishable from a seat
-  working heads-down within one poll of the Director's peer read, and the
-  two call shapes that have held seats three times are refused at the guard
-  before they can hold.
+  One command says whether the human engineer is at the computer, and every
+  session's statusline shows that answer and names the sessions that need them.
 status: sketch
 ratified_by: null
 ratified_date: null
@@ -16,209 +14,367 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-09-09
+last_updated: 2026-12-24
 ---
 
-# Held seats are observable, and the known holding shapes are refused
+# The statusline shows whether the human engineer is here, and which sessions need them
+
+Revised on 2026-12-24 to what the human engineer decided that day. The `id` is
+the one this node was born with, since an id never changes. The node is still a
+sketch: their answers settle what they will see, and they have not yet been
+shown this plan. Step 1, which is all of its work, rests on those answers and
+not on this plan's status.
+
+## What the human engineer decided
+
+On question cards, on 2026-12-24:
+
+- **Four states of an open session.** _Working_: it, or something it started,
+  is running. _Needs you_: only the human engineer can move it on, because of a
+  question, a permission prompt, a usage limit or an expired sign-in.
+  _Resting_: nothing is running and nothing is asked of them. _Stuck_: its job
+  is not finished and nothing will move it on.
+- **What the statusline marks:** which sessions need them, a finished job, and
+  which session is the Lead. The five team icons go; the feather and the bell
+  stay. A stuck session gets no mark, because nobody can detect it reliably.
+- **A short sound** for question cards and permission prompts.
+- **Whether they are at the computer:** "Yes, measure it". One answer is kept
+  for the whole computer. When they are here they hear the sound; when they are
+  away their phone gets the alert. Saying "I'm away" wins.
+- **The icon,** in their own words: "both. I know if I am here or not, but I
+  don't necessarily know what you believe". So one icon for here and one for
+  away, and one of them always shows.
+
+Typed by them the same day, and relayed:
+
+- "it needs to be a best guess, so if I haven't typed anything for 15 minutes
+  assume I am away, if I type something but remote remote control, that means I
+  am away, and I am sure there are other cases. Unless the Mac can directly
+  detect my presence and you can read that";
+- "if you try and get my attention and I don't respond, then after say ten
+  minutes assume I am not present".
+
+The six rules below are ours, made from those words. The Lead's mark and
+"finished" are in
+[`seat-register-liveness-separation`](seat-register-liveness-separation.plan.md).
 
 ## Goal
 
-Three times in three days (2026-09-07, 08, 09) a lane seat was held for
-between three and a half and nine hours at a tool call whose permission
-prompt the session itself cannot see, while its liveness surfaces read
-fresh; the Director's deadline-and-default carried each lane, at the cost
-of thirty or more minutes of silence before the default could be judged
-safe to fire. Two of the three holds had the same shape, and the second was
-taken with the lesson against it already recorded — a passive lesson does
-not fire under a fluent framing. When this lands: a held seat reads
-`held since <time> at <tool>` on the Director's peer read within one poll,
-so the default fires on evidence rather than on silence and never on a
-seat that is merely heads-down; and the two shapes that held seats —
-initialising a repository outside the estate's checkouts, and entering a
-sibling-directory worktree from a running session — are refused at the
-guard with a reason naming this class, so the seat gets a message instead
-of a hold.
+The human engineer looks at any session's statusline and sees what the
+sessions believe about whether they are here, and which sessions wait for them.
+A session asks with a card only when they are here, and the sound plays only
+when they are here.
 
 ## User groups and value
 
-- **The Director.** Fires the deadline-and-default on a reading ("held at
-  a shell call since 10:44Z") instead of on an absence, and does not fire it
-  on a seat that is thirty minutes into a legitimate gate run. Saves the
-  silence window on every held lane and the risk of a wrong default on a
-  working one.
-- **Lane seats.** A refused call costs one message and names the cure; a
-  hold cost three and a half, four and nine hours, and the seat learned of
-  it only on return. A held seat is also visible to its peers, so its lane
-  is picked up sooner.
-- **The owner.** The fleet's held state is a fact on the board rather than a
-  deduction from silence, which is the observability the owner has asked
-  for over speed (`agent-state-observable`, the owner's glance surfaces).
+- **The human engineer.** A question or a prompt in another window shows within
+  about ten seconds, in whichever window they are looking at. Until now some
+  questions waited over an hour, and the session that asked stood still.
+- **Sessions.** Each can ask, with one command, whether to raise a card or to
+  record the question and send a push notification. `start-right` already
+  requires that choice, and nothing has told a session the answer until now.
 
 ## Mechanism
 
-Two halves, because a prompt the seat cannot see has two cures: remove the
-prompts an unattended seat can raise, and make a held seat visible if one
-ever recurs. The Director's deadline-and-default remains the response
-either way.
+### One source for what sessions are doing
 
-**The prevention half — the no-prompts fix, a delivery slice on the
-Director's seat that names this node as the plan it serves.** Every `ask`
-in the tracked platform settings becomes `deny` (the destructive git
-operations, recursive forced removal, forced worktree removal; the revert
-command loses its ask), the shell guard gains the same shapes with
-reappraisals, and a rule, `unattended-seats-never-prompt`, states the four
-disciplines — no ask rules; one plain command per call; no git outside the
-registered worktrees; never recursive forced removal — with the Director's
-deadline-and-default as the other half of the contract. Its todo row below
-takes the pull request number when it lands.
+Claude Code keeps one small file for each running session, `<pid>.json` in its
+`sessions` folder. Each reader opens those files itself, about ten of them. No
+program is started while nobody waits, no window asks for the others, and
+nothing is shared or locked. The fields used are `pid`, `procStart`,
+`sessionId`, `name`, `status`, `statusUpdatedAt`, `waitingFor`, `startedAt` and
+`promptedAt`.
 
-**The observability half — this node's own units.** The seat cannot see its
-own prompt, so the fact is written by the one process that runs before it:
-the guard.
+**What was observed on 2026-12-24.** For ten sessions read at one moment, the
+files and `claude agents --json` gave the same status and the same reason, one
+of them `waiting` for a `permission prompt`. That prompt was inside an agent, so
+such a prompt shows on the session that started the agent, and
+`statusUpdatedAt` was the second at which it opened. In each of the seven
+sessions that had a `promptedAt`, it was within ten seconds of the last message
+typed there. The other three had had, since they started, only messages from
+other sessions and reports from their own tasks. So `promptedAt` says when a
+person last wrote to a session.
 
-1. **A call marker, written before the permission decision.** The repo's
-   PreToolUse guard already returns its refusals to the harness
-   (`permissionDecision: "deny"` in the renderer), which is the in-repo evidence
-   that it runs ahead of the permission gate; the harness's hooks reference
-   (read 2026-09-09) does not state the ordering, so the ordering is
-   proven live before it is claimed (criterion 3). A fourth activation,
-   matching every tool, writes one marker FILE PER INVOCATION under the
-   PRIMARY coordination home, in a directory per seat —
-   `.agent/state/collaboration/tool-calls/<canonical routing key>/<tool_use_id>.json`,
-   the directory keyed by the id-bearing routing key the peer poll and the
-   seen-files already use (display names collide and persist), the file by
-   the hook's `tool_use_id`, all untracked by design like the comms
-   seen-files — each file holding the seat identity and display name, the
-   tool name and a start time, and NEVER the tool input (a command line
-   can carry a token path or a secret). Open is a create and close is an
-   unlink; no file is ever rewritten, so two parallel hooks cannot race a
-   read-modify-write and drop each other's call, and the reading lists the
-   directory. Each close removes only its own file, so an early completion
-   never erases a call still running or still at a prompt. The marker is closed on every terminal path the repository
-   controls: a PostToolUse activation with the same matcher closes the
-   entry whose `tool_use_id` it carries (PostToolUse fires only when a call
-   succeeds); the guard's own deny writes the close for that entry before
-   it returns the decision; and a Stop activation and an `idle_prompt`
-   notification activation — the turn has ended, the seat is at its own
-   prompt, not held — clear every entry. The one path outside those is a
-   tool that ran and errored with no later call in the turn, which the
-   Stop close covers at the turn's end. A marker entry that stays open is
-   therefore a call that has not come back — a prompt, a crash, or a long
-   legitimate run — and each is a state a peer should be able to see. The
-   harness also lists `permission_prompt` among its notification matcher
-   types without documenting that event's schema; the first slice probes
-   it, and if it fires on a prompt it becomes the marker's direct signal
-   beside the call-age reading.
-2. **A `held` reading on the peer poll.** `comms peer-liveness` gains a
-   classification with two signals. The primary is the harness's
-   `permission_prompt` notification where the platform delivers it (item 1
-   probes it): a seat whose latest such notification has no later close
-   reads `held at <tool>` at once. The fallback is the age reading: a seat
-   whose OLDEST open marker file has been open longer than the held
-   threshold reads `held since <start> at <tool>`, and the threshold is set
-   ABOVE the longest routine single call measured in the estate — the full
-   gate run, which this node's own opening puts at thirty minutes — so the
-   default is forty-five minutes, configurable, and a gate call under it is
-   never called held; the rendered line names the tool, so a gate at the
-   threshold is legible as one. Either reading holds whatever the seat's
-   heartbeat or claim says. Like `retired`, the reading is
-   input-to-verify, never a verdict: the F-75 alert recipe in the
-   liveness-heartbeat rule emits transitions INTO `held` exactly as it emits
-   transitions into `retired`, and the Director's work-evidence cross-check
-   stays in front of any default. The two facts stay separate: a heartbeat
-   says the seat's loop is alive; a marker says one call has not come back.
-3. **Refusal of the two holding shapes the fix's deny set does not carry.**
-   The canonical hook policy gains blocked-pattern entries under a
-   `held-seat` concept for repository initialisation in a shell call (the
-   rule's discipline, made active: a seat runs git only in the registered
-   worktrees, and a recipe is proven by file copy and plain shell with no
-   repository), and the dispatcher gains a route for the platform's
-   worktree-entry tool that refuses a path outside the platform's own
-   worktree directory (the documented always-prompting shape; the hold-free
-   forms are launching the session inside the sibling worktree, or `git -C`
-   from the primary). Each refusal's reappraisal names this class and the
-   hold-free form, so the block is the question it is meant to be.
+**A file's age is not a fault.** `updatedAt` changes with the status, not on a
+timer: one session had been `busy` for over three hours with a file as old as
+that, and it was right.
 
-The literal command strings live only in `.agent/hooks/policy.json`, their
-canonical home; every other surface, this node included, describes the
-shapes generically (`hook-policy-substring-discipline`).
+**Nothing promises these files.** Claude Code's documentation does not describe
+them, so a version may change them. What it does describe, for this use, is
+`claude agents --json`. That is the way back if the files change: the same
+facts, at about 0.14 s a call, with one window asking for the rest.
 
-## Acceptance criteria (each with a proof — required)
+**A process number can be used again.** A window that dies while it waits may
+leave its file, and another program may get its number. So a file counts only if
+the process with that number is the one that wrote it: its start, as
+`ps -o lstart=` prints it in UTC, is the file's `procStart`. The two were the
+same, to the letter, for the eight sessions compared, and a session started with
+another time zone wrote UTC too. This is looked up only for a session about to
+be named, or counted by rule 4. It took about 0.01 s, and costs nothing while
+nobody waits.
 
-1. **A held seat reads `held`.** With a fixture prompt signal open, or a
-   fixture marker file open past the threshold, and the seat's other
-   liveness evidence fresh, `comms peer-liveness` classifies the seat
-   `held` naming the tool and the start time; with the marker closed, or
-   open for less than the threshold and no prompt signal, it does not. Proof: `repo-safe` — unit tests on the classifier and an
-   integration test on the CLI's rendered line.
-2. **The marker never carries tool input, and closes per invocation.** A
-   marker written for a call whose input contains a sentinel string does
-   not contain the sentinel; with two calls open, the first to finish
-   closes only its own file and the other stays open (out-of-order
-   completion); two hooks writing at the same instant leave both files
-   present (simultaneous write). Proof: `repo-safe` — unit tests on the
-   marker writer and closer.
-3. **The marker is written before the prompt and closed after the call.**
-   In a live Claude Code session, a call that raises a permission prompt
-   reads `held` on a peer's poll while the prompt stands, and the reading
-   clears within one poll of the prompt being answered; a call the guard
-   denies, and a call that errors, leave no open entry once the turn ends.
-   Proof:
-   `owner-held` — the harness's ordering is a platform fact the repository
-   cannot prove by test; the owner, or a seat at the owner's word, runs
-   the prompting call once and the Director records the two readings with
-   their times on the landing PR.
-4. **The holding shapes are refused with the class named.** Repository
-   initialisation in a shell call, and worktree entry to a path outside the
-   platform's worktree directory, are refused by the guard with a
-   reappraisal that names the held-seat class and the hold-free form.
-   Proof: `repo-safe` — blocked-pattern and dispatcher unit tests, and the
-   policy snapshot test.
-5. **The alert recipe emits the transition.** The F-75 recipe's extract
-   filter passes a `held` line and leaks nothing else, proven against real
-   `peer-liveness` output before the rule text changes. Proof: `repo-safe`
-   — the recipe's corpus test, as the liveness-heartbeat rule already
-   requires for `retired`.
+**When it cannot be told.** A file whose process has ended is ignored. The
+answer is "cannot tell" if the folder cannot be read; if the reading session's
+own file is not in it; if a start has to be looked up and cannot be; or if the
+file of a running process cannot be parsed, or holds a status or a reason that
+the code does not know. A session that has just started has no status in its
+file yet: that is no fault for a minute, and "cannot tell" after it. A
+`claude -p` run was watched for 69 seconds: its status came 56 ms after its file
+and stayed. No session of another kind was running to be looked at. A file that
+fails to parse is read once more first, since it may be half written. "Cannot
+tell" is always shown, and never shown as nobody waiting.
 
-## Todos (optional; proofs on todos optional)
+### Step 1a: which sessions need them
 
-Four slices, each a single-story PR within the default two-round budget;
-each opens with the round tally and, for the mixed slices, the PDR-140
-intake contract declared at open.
+`needs you:` and the names of the sessions that are `waiting` for a person, with
+the reason `input needed`, `permission prompt`, `sandbox request` or
+`worker request`, on a line of its own above the rest, in every window.
+`dialog open` is not named, since it may be a menu that they opened themselves.
+A name ends at its first bracket; a session with no name shows the first six
+characters of its id; control characters are removed, since names reach the
+terminal. All sessions on the computer count, not only this repository's. With
+nobody waiting there is no line. When it cannot be told, the line says
+`needs you: ?`, with the names that are known after it. Claude Code cuts a line
+that is too long for the window, so names that do not fit are counted:
+`needs you: Kestrel +3`.
 
-0. **The no-prompts fix** (the prevention half, the Director's seat): the
-   settings, the guard shapes and the `unattended-seats-never-prompt` rule.
-   Its pull request is #100 (the number is the fix's identity whether or not
-   it has landed; this node claims nothing about its landing).
-1. **The marker.** Writer and closer in the hook-policy module; the two
-   activations in the Claude Code settings; PRIMARY-home resolution reused
-   from the collaboration-state tooling; tests for AC 2. Code-class.
-2. **The reading.** The `held` classification in `comms peer-liveness`, the
-   rendered line, the recipe amendment and its corpus test, the rule text
-   in `liveness-heartbeat-cron` and `comms-all-channels-watcher`; tests for
-   AC 1 and 5. Mixed. AC 3 is recorded on this slice's PR.
-3. **The refusals.** The policy entries, the dispatcher route, the hooks
-   README mirror; tests for AC 4. Code-class.
+### Step 1b: whether the human engineer is here
+
+A new command, `presence`, prints `here`, `away` or `unknown`, and the reason.
+The first rule that matches decides:
+
+1. They said "I'm away", and have not said "I'm back" since: away.
+2. The screen is locked, or the display is asleep: away.
+3. Their latest message came by Remote Control, and no key or mouse has been
+   used here since: away. **Only if that can be told**; otherwise this rule is
+   left out, and rule 6 gives the answer after 15 minutes.
+4. Something asked for their attention more than ten minutes ago, and they have
+   not responded: away.
+5. A key or the mouse was used here in the last 15 minutes: here.
+6. Otherwise, or if it cannot be read: away.
+
+"I'm back" goes back to measuring. It does not fix "here", since that would
+lose their alerts the next time they leave.
+
+**Rules 1, 2 and 5.** `presence away` and `presence back`, run by whichever
+session they tell, write and remove one small file in the user's state
+directory, resolved as `resolveFrameStateDir` in `statusline-frame-store.ts`
+does. The idle time and the lock are read with `ioreg`, which needs no special
+right; one reading of each took about 0.02 s.
+
+**Rule 4** uses step 1a's reader. It takes the session that has been `waiting`
+longest for a person, by the four reasons that step 1a names. It matches when
+that wait began more than ten minutes ago and no session has a `promptedAt`
+later than its beginning. So it stops matching when that question is answered,
+when its window closes, or when they type to any session. No hook writes or
+clears anything. One limit is accepted, since the answer is a best guess: if
+they answer a newer card and leave the old one standing, the files do not show
+it, and the answer is `away` until they type or deal with the old one. If the
+files cannot be told, rule 4 is passed over.
+
+**Rule 3** may come from the same field: a `promptedAt` later than the last use
+of a key or the mouse here means that the message was typed somewhere else. It
+is built only if a message sent by Remote Control is seen to set `promptedAt`,
+and a message that waited in the queue is not mistaken for one.
+
+**On a computer that is not a Mac** the answer is `unknown`: no icon and no
+sound. `unknown` means only that. A Mac whose reading fails is `away`, by
+rule 6.
+
+**Who asks it:** the hook that plays the sound, in the local settings file; and
+every session before it opens a question card.
+
+### Step 1c: the icon and the phone
+
+**The icon.** `💻` for here and `🚶` for away, in the place of the team icon and
+beside the feather. If either fails in the human engineer's terminal, the words
+`here` and `away` take their place.
+
+**The five icons go.** The team shape, the Director's mark, the reading of the
+session's own role and the registry read that only they use are deleted, with
+their tests. What is left of `statusline-session-shape.ts` is whether a rapid
+channel is live.
+
+**The phone.** Claude Code skips its push notifications for permission prompts
+and questions while the file named by `CLAUDE_CLIENT_PRESENCE_FILE` exists; its
+documentation says to create that file on arriving and delete it on leaving. At
+each redraw the statusline creates it when the answer is `here`, and removes it
+when it is not. The local settings file gains the line that names it; without
+that line, nothing is written.
+
+## What this change makes untrue
+
+Searched on 2026-12-24 for the icons, `teamShape`, `team-shape`, `demark`,
+"presence" and "director", in `docs/`, `agent-tools/`, `.agent/rules/`, the
+skills with their references, and `.agent/sub-agents/`.
+
+With step 1a: `docs/engineering/developer-experience.md` gains the line, and what
+`needs you: ?` means.
+
+With step 1b:
+
+- `owner-attention-at-action-moments.md`: "presence is evidenced, never
+  inferred", and the sentences under it on when to treat the owner as present.
+  They contradict the command. The edit is a Coordinator's.
+- `start-right`, the item "If they are away": it names the command.
+
+With step 1c:
+
+- `docs/engineering/developer-experience.md`: the identity row's glyphs, and
+  "Director demark and team glyphs" under why a segment may be absent.
+- `docs/engineering/working-with-this-repo-for-devs.md`, "Reading the
+  statusline".
+- `agent-tools/docs/agent-identity.md`, "Claude Code statusline wiring", items
+  3 and 4.
+- The description of `role` in `active-claims.schema.json`, which calls
+  `director` evidence of a directed team, and the header comments of the
+  statusline's own modules.
+- `arc-colour-statusline.plan.md`: its item `ws-b4-c3-observing-directed` adds
+  a team shape that no longer exists. It takes a dated note saying so.
+
+After, by the holder of the roles: `start-right`'s `claims-and-identity.md` and
+`team-bootstrap.md` say that the statusline shows the team's shape from
+`--role`.
+
+## Acceptance criteria (each with a proof)
+
+Step 1a:
+
+1. **A session that waits is named.** `repo-safe`: of sessions that are `busy`,
+   `idle`, `waiting` for each of the four reasons and `waiting` for
+   `dialog open`, the line names four. A session whose process has ended is not
+   named, nor is one whose number now belongs to a process with another start. A name
+   with an escape character renders without it. With nobody waiting, no start is
+   looked up.
+2. **Not knowing is shown.** `repo-safe`: each case under "When it cannot be
+   told" renders `needs you: ?`, and an old file with a known status does not.
+3. **It is right in use.** `owner-held`: a card opened in one session is named in
+   another's statusline within 20 seconds, and gone within 20 seconds of the
+   answer. The times are read from the clock and recorded on the pull request.
+   Seen on 2026-12-24 with the built statusline, under a time zone 5.5 hours from
+   UTC: two made waiting sessions, each with the start of a real process, were
+   both named, and no longer once those processes had ended.
+
+Step 1b:
+
+4. **The first matching rule decides.** `repo-safe`: unit tests of rules 1, 2, 4,
+   5 and 6, each alone, and of three pairs where the earlier must win: "I'm
+   away" with a key just used; a locked screen with a key just used; a question
+   eleven minutes old with a key just used. Rule 3 has its test only if it is
+   built. A failed reading is `away`; another kind of computer is `unknown`.
+5. **A response ends rule 4.** `repo-safe`: with a question eleven minutes old, a
+   `promptedAt` after its beginning gives `here`; so does the end of the wait,
+   and so does the end of that session's process.
+6. **A long approved command leaves them here.** `owner-held`: a command that
+   runs for over ten minutes is approved at a prompt, the computer is used
+   meanwhile, and the command says `here` after eleven minutes. The session that
+   runs it records the readings on the pull request.
+7. **The sound follows the answer.** `owner-held`: with "I'm away" said, a card
+   makes no sound; after "I'm back", one does. The human engineer confirms, on
+   the pull request.
+
+Step 1c:
+
+8. **The icon follows the command, and the five icons are gone.** `repo-safe`:
+   render tests for here, away and unknown, in which the feather and the bell
+   still render. `owner-held`: the human engineer reads both icons in their
+   terminal.
+9. **The phone follows the answer.** `repo-safe`: the file is created on `here`,
+   removed on `away` and on `unknown`, and never touched without the setting.
+   `owner-held`: with the screen locked, a question reaches their phone; while
+   they are here, it does not. Recorded on the pull request.
+
+## Todos
+
+Each is one pull request, with a budget of two review rounds.
+
+| Step                                             | What the human engineer then sees                                                  | It waits for                                                        |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| 1a. The "needs you" line                         | The names of the sessions that need them, in every window                          | Nothing                                                             |
+| 1b. The command, and the sound that asks it      | The sound plays only when they are here, and no card is raised while they are away | 1a, for its reader of the session files; and the observations below |
+| 1c. The icon, the phone, and the five icons gone | `💻` or `🚶` in every window; alerts on the phone when away                        | 1b                                                                  |
+
+**To observe before 1b is built:**
+
+- **That `waiting` ends when a prompt is approved, and not when the approved
+  command ends.** The prompts tried so far were for commands that ended at once,
+  so they cannot tell the two apart. If it ends only with the command, rule 4
+  as written would call them away while they work, and must be changed first.
+- **That `waiting` ends when a prompt is refused.** A window that closed while
+  it waited did leave the list.
+- **How the display's sleep reads**, by reading it once while asleep.
+- **Whether a message by Remote Control sets `promptedAt`.** This decides only
+  whether rule 3 is built, and holds up nothing else.
+
+**Fit with work under way in the same code.** Changes to the statusline's code
+land in this order: the mend of the index lock, the logos, step 1a, step 1c. The
+bell may land any time after step 1a, and does not wait for 1c. Step 1b does not
+touch that code.
+Deriving the name without its own program, and letting the logo give way in a
+narrow window, change `statusline-identity.ts` and `statusline-render.ts`; steps
+1a and 1c each take `main` after whichever of them has landed, and add modules
+of their own with one line in each of those two files. The "needs you" line is
+outside the logo's block, as the error token is, so it does not depend on the
+logo's width. The bell's reader and the launcher's messages are untouched.
+
+## Estimate
+
+Spend by component, summed over every turn, for one builder and two readers.
+Plain input is under 1,000 tokens a step and is left out.
+
+| Step | Turns | Cache creation | Cache read | Output | List price |
+| ---- | ----- | -------------- | ---------- | ------ | ---------- |
+| 1a   | 75    | 1.3M           | 11.3M      | 74k    | $10.24     |
+| 1b   | 80    | 1.35M          | 12.3M      | 81k    | $10.83     |
+| 1c   | 75    | 1.3M           | 11.3M      | 74k    | $10.24     |
+
+**The price** is Anthropic's list price for Claude Opus 5.6, read on 2026-12-24
+from [its pricing page](https://platform.claude.com/docs/en/about-claude/pricing):
+$5 for a million tokens written to the five-minute cache, $0.20 for a million
+read from it, and $20 for a million of output. The five-minute cache is assumed
+because every cache write of the six measured agents was of that kind. The work
+of the session that starts them, and of the pull requests, is not included.
+
+**What it is based on.** The transcripts of two agents that changed the
+statusline on 2026-12-24, and of the four readers of their work. The larger
+change (26 files, 1,029 lines added) took 129 turns: 0.91M created, 29.2M read,
+159k out. The smaller (2 files) took 39 turns: 0.82M, 6.2M and 28k. A pair of
+readers took 17 to 29 turns: 0.36M to 0.65M, 1.8M to 4.0M, and about 30k. Each
+step's turns are judged from the files it changes, and its spend lies between
+those two on that count. The turns are the uncertain part.
+
+**Where to stop and look:** when a step reaches twice its figures, or needs a
+third review round.
+
+## What was cut from this plan, and why
+
+- **The marker file for each tool call, its hooks, the `held` reading in
+  `comms peer-liveness`, its 45-minute threshold and its alert.** Claude Code
+  already keeps the fact, and it was seen to say `permission prompt`.
+- **Refusing two call shapes at the guard.** A session held by either now shows
+  within about ten seconds. The rule `unattended-seats-never-prompt`, which this
+  plan's first slice brought, forbids the first and records what the second cost.
 
 ## Out of scope
 
-- **The prompts the fix removes.** Their removal is the fix's slice and
-  its rule; this node records the shape and takes the row, nothing more.
-- **Suppressing the worktree-entry prompt itself.** The platform documents
-  it as unsuppressable short of the permissions-bypass mode; whether to run
-  seats in that mode is the owner's settings decision, not this node's.
-- **Firing the default automatically from a `held` reading.** The reading
-  is input-to-verify; the Director's judgement and the work-evidence
-  cross-check stay in front of every default.
-- **Codex and Cursor marker writers.** The marker shape and the reader are
-  platform-neutral; each other platform adds its own writer as its own
-  step when its hook surface is verified.
-- **Replacing heartbeats with markers.** Two different facts: a heartbeat
-  is the seat's loop alive; a marker is one call in flight.
-- **Making the seat see its own prompt.** Impossible by construction; this
-  node makes the fact visible to everyone else instead.
+- **A usage limit and an expired sign-in.** The human engineer named both as
+  needing them, and they will be marked. They are not estimated, because nobody
+  has yet read what a session's file says during either. The first session to
+  see a real limit records it here; it may need little or no code.
+- **A mark for a stuck session.** By decision: it would be a guess.
+- **Which events play the sound.** That is being tested in local settings and
+  needs no plan. Step 1b gives it its answer.
+- **Key presses made by our own tools.** If they count as use of the computer,
+  the answer can be `here` too long while a session drives the screen. Rules 1,
+  2 and 4 still give `away`.
+- **A question written in ordinary text.** Nothing can detect it; sessions ask
+  with a card, as the rules require.
 
 ## Review dispositions
 
-None yet. One dated row per routed finding, naming the source PR, the
-finding in one line, and the routing rationale.
+- 2026-12-24, a reader of this plan, before any pull request: the hooks that
+  wrote and cleared each ask would have called the human engineer away during a
+  long approved command. Taken: rule 4 reads the session files, and criterion 6
+  tests it.
+- 2026-12-24, the same reader: a process number can be used again, so a dead
+  window could be named. Taken: the start is compared, and criterion 1 tests it.

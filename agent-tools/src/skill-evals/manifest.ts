@@ -64,6 +64,17 @@ export interface ManifestSkill {
   readonly sharedReferenceFiles: readonly ManifestFile[];
 }
 
+/** One file a case was to write, and where one run's copy of it is kept. */
+export interface WrittenFile {
+  readonly caseName: string;
+  readonly arm: string;
+  readonly run: number;
+  /** The path the case declares, relative to the agent's working directory. */
+  readonly path: string;
+  /** The kept copy, relative to the evidence directory, or null when the run left no such file. */
+  readonly kept: string | null;
+}
+
 /** What the manifest records about one suite invocation. */
 export interface SuiteRecord {
   readonly suite: string;
@@ -83,6 +94,8 @@ export interface SuiteRecord {
   readonly failures: readonly RunFailure[];
   /** Every run that passed though the runner recorded an error for it. */
   readonly notes: readonly RunNote[];
+  /** Every file a case was to write, for every run of it that left a trace. */
+  readonly written: readonly WrittenFile[];
 }
 
 /** The inputs a manifest is composed from. */
@@ -124,7 +137,7 @@ function skillRecord(skill: ManifestSkill) {
 /** The manifest text, keys in a fixed order, one trailing newline. */
 export function manifestText(input: ManifestInput): string {
   const manifest = {
-    schema_version: '1.5.0',
+    schema_version: '1.6.0',
     started_at: input.startedAt,
     repo_head: input.repoHead,
     worktree_clean: input.worktreeClean,

@@ -78,6 +78,8 @@ surface stubs now live as a forward backlog in the README, not per-surface files
   2026-06-09; the EEF D6+D7 gate fired) — do not expand it or fold the two concerns together.
 - The six decisions above are ratified and may be built against.
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | `Twilit Cascading Supernova` | `claude` | `Opus 4.8` | `bb53a9` | `thread-opener-brief-only` | 2026-06-04 | 2026-06-04 |
