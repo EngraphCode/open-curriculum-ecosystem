@@ -47,6 +47,9 @@ outside runs with our secrets on the strength of one reading.
 - **31:** the prompt gives no clock. The session took the day of the run, the 24th, and the note wants the
   letter out before the 23rd. The prompt of 30 and 31 should give one, on the evening of the 22nd.
 
+Both cases were mended after this run, and each was then right in one run without the skill:
+[the later reading](../2026-12-24T21-18-58Z/reading.md).
+
 ## What follows
 
 - **Only case 25 would earn three runs a side.** It is the one place where a session without the skill
