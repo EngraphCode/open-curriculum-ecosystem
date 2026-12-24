@@ -35,6 +35,8 @@ of a second consumer as a reason for deferring the richer surface, because code 
 at any time and a second consumer makes that due. The size is the reason that stays, and the
 deferral stands. A later sentence that still gave the number of consumers as a reason was reworded
 to match, 2026-12-24, on our own reading.
+**Amended**: 2026-12-24 — the mention of the commit queue as a neighbouring topic is taken out, since the
+queue is withdrawn (PDR-026, note of 2026-12-24); no decision changes.
 
 ## Context
 
@@ -111,7 +113,7 @@ use `codex exec` and `codex exec resume` (§6).
   alone passes. It is the instrument by which a Codex seat's landing path is
   judged from the harness's own records rather than the model's text.
 
-The topic lives at `agent-tools/src/codex-exec/` alongside `commit-queue`
+The topic lives at `agent-tools/src/codex-exec/` alongside the other topics
 and follows the same dispatcher/topic pattern established in ADR-178.
 
 A richer surface (`run` subcommand wrapping `codex exec` with a built-in
