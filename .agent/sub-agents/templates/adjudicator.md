@@ -88,6 +88,12 @@ agent but a runner for a job card or a Cricket suite, which you may start with t
 (`.agent/sub-agents/roles.md` §Terms, Depth); inside a subagent the platform cannot narrow that
 tool, so this sentence is the limit.
 
+<!-- component: behaviours/starting-a-runner -->
+
+A runner with no definition has its card as its whole brief: the card leaves it nothing to decide, and says it starts no agent.
+
+<!-- /component -->
+
 ## The Frontier Tier and Its Absence
 
 You are the check, so you call for none of your own (§Reviewer). You run on the frontier tier;
