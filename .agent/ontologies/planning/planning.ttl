@@ -17,6 +17,9 @@
 #   written once, and a rule reads the list by its class, so there is no owl:oneOf to keep in step.
 # - A field whose order matters, or which must be seen to be empty, has an RDF list as its range. The
 #   definition says what the list holds. This is outside OWL DL, which nothing here relies on.
+# - The templates of the plans are made from this file. There, `skos:example` is a value as an author
+#   writes it, true wherever the term stands; one that begins with "- " stands for a list. The
+#   `skos:scopeNote` of a tier is said once, at the head of its template.
 # - The namespace is a placeholder until the ontology is published at an address of its own.
 
 <https://example.org/oce/planning>
@@ -49,7 +52,8 @@ plan:StrategicPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
 
 plan:DeliveryPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Delivery plan"@en ;
-  skos:definition "The steering of a set of work plans. It delivers a result its users can use, or evidence that changes the decision to continue, reshape or stop its strategic plan."@en .
+  skos:definition "The steering of a set of work plans. It delivers a result its users can use, or evidence that changes the decision to continue, reshape or stop its strategic plan."@en ;
+  skos:scopeNote "For a plan that is only named, keep `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, and, where it serves, `place` and `advances`, and of the headings only Intent."@en .
 
 plan:WorkPlan a owl:Class ; rdfs:subClassOf plan:Plan ;
   rdfs:label "Work plan"@en ;
@@ -399,7 +403,8 @@ plan:themesOf a owl:ObjectProperty ;
 
 plan:repository a owl:ObjectProperty ;
   rdfs:label "repository"@en ;
-  skos:definition "The repository concerned: the one a vision is for, the one a pull request is made to, or the one a changed place is in."@en ;
+  skos:definition "The repository concerned: the one a vision is for, which is the one that holds its file, the one a pull request is made to, or the one a changed place is in."@en ;
+  skos:example "open-curriculum-ecosystem"@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Vision plan:PullRequest plan:WriteTarget ) ] ;
   rdfs:range plan:Repository .
 
@@ -441,7 +446,8 @@ plan:restores a owl:ObjectProperty ;
 
 plan:takesSlotOf a owl:ObjectProperty ;
   rdfs:label "takes slot of"@en ;
-  skos:definition "The delivery plan against whose limits a work plan that restores something is counted. It is not that work plan's parent."@en ;
+  skos:definition "The delivery plan, live while the work is open, against whose limits a work plan that restores something is counted. It is not that work plan's parent. Where none is live, leave it out."@en ;
+  skos:example "<the id of a live delivery plan>"@en ;
   rdfs:domain plan:WorkPlan ; rdfs:range plan:DeliveryPlan .
 
 # ---------------------------------------------------------------- the kind of work
@@ -519,6 +525,7 @@ plan:reader a owl:DatatypeProperty ;
 plan:advances a owl:ObjectProperty ;
   rdfs:label "advances"@en ;
   skos:definition "A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved."@en ;
+  skos:example "- <the id of the strategic plan>#c1"@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range plan:Criterion .
 
 # ---------------------------------------------------------------- reviews and agreement
@@ -585,12 +592,14 @@ plan:hasCheckpoint a owl:ObjectProperty ;
 
 plan:stages a owl:ObjectProperty ;
   rdfs:label "stages"@en ;
-  skos:definition "The parts into which the delivery plan's work falls, in order: a list with one list of work plans for each. The boundary between two stages is the midpoint."@en ;
+  skos:definition "The one or two parts into which the delivery plan's work falls, in order: a list with one list of work plans for each. The boundary between two stages is the midpoint."@en ;
+  skos:example "- [<the id of a work plan>, <the id of another>]"@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range rdf:List .
 
 plan:midpoint a owl:ObjectProperty ;
   rdfs:label "midpoint"@en ;
-  skos:definition "In a delivery plan of one stage, the work plan whose end is the middle of the work."@en ;
+  skos:definition "In a delivery plan of one stage with more than one work plan, and in no other, the work plan whose end is the middle of the work."@en ;
+  skos:example "<the id of a work plan in the stages>"@en ;
   rdfs:domain plan:DeliveryPlan ; rdfs:range plan:WorkPlan .
 
 plan:pullRequests a owl:ObjectProperty ;
@@ -635,6 +644,7 @@ plan:edgeResult a owl:DatatypeProperty ;
 plan:writes a owl:ObjectProperty ;
   rdfs:label "writes"@en ;
   skos:definition "A place the work is allowed to change. What is not named is not to be changed."@en ;
+  skos:example "- { repository: open-curriculum-ecosystem, path: <a file or folder> }"@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:WorkPlan plan:JobCard ) ] ;
   rdfs:range plan:WriteTarget .
 

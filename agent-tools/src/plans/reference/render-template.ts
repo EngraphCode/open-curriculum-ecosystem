@@ -1,0 +1,88 @@
+/**
+ * The text of a tier's template, from its entries.
+ *
+ * Every value is left empty, since the loader refuses an empty value and names its line, where a
+ * sample would pass and stay. What an author is told of a field or a heading is the ontology's: words
+ * that do not make it clear are mended there, and never here.
+ *
+ * @packageDocumentation
+ */
+
+import type { FieldEntry, PartEntry, TemplateEntry, TierEntries } from './template-entries.js';
+
+const HEAD = [
+  'Fill in every value left empty, or take out the field, the entry or the heading where its words let you.',
+  'Then take out these comments and those of the page.',
+];
+/** `id` is RDF's own, so the ontology has no words for it. */
+const ID_WORDS = 'A random UUID in lower case, written once, such as `uuidgen` gives.';
+
+const INDENT = '  ';
+const ITEM = '- ';
+
+/** A comment ends with its line, so words of more than one line are put on one. */
+const comment = (words: string): string => `# ${words.replaceAll(/\s+/gu, ' ')}`;
+
+/** What is said of a field or a heading, a line for each. */
+function wordsOf({ definition, message, example }: TemplateEntry): readonly string[] {
+  return [
+    definition,
+    ...(message === undefined ? [] : [message]),
+    ...(example === undefined ? [] : [`Such as \`${example}\`.`]),
+  ];
+}
+
+const indented = (lines: readonly string[]): readonly string[] =>
+  lines.map((line) => `${INDENT}${line}`);
+
+/** Make lines the one entry of a list, whose mark stands before the first that is no comment. */
+function asItem(lines: readonly string[]): readonly string[] {
+  const first = lines.findIndex((line) => !line.startsWith('#'));
+  return lines.map((line, index) => {
+    if (index < first) {
+      return line;
+    }
+    return `${index === first ? ITEM : INDENT}${line}`;
+  });
+}
+
+/** The first `id` of a part is the one that its message shows, in quotes. With none, it is left empty. */
+function idLine(message: string): string {
+  const [shown] = /"#[^"]+"/u.exec(message) ?? [];
+  return shown === undefined ? 'id:' : `id: ${shown}`;
+}
+
+function partLines({ idMessage, fields }: PartEntry): readonly string[] {
+  return [...(idMessage === undefined ? [] : [idLine(idMessage)]), ...fields.flatMap(fieldLines)];
+}
+
+/** What stands under the key of a field: its part, the mark of an empty entry, or nothing. */
+function valueLines({ many, part }: FieldEntry): readonly string[] {
+  if (part === undefined) {
+    return many ? [ITEM.trimEnd()] : [];
+  }
+  return many ? asItem(partLines(part)) : partLines(part);
+}
+
+function fieldLines(field: FieldEntry): readonly string[] {
+  return [...wordsOf(field).map(comment), `${field.word}:`, ...indented(valueLines(field))];
+}
+
+function headingLines(heading: TemplateEntry): readonly string[] {
+  return ['', `## ${heading.word}`, '', '<!--', ...wordsOf(heading), '-->'];
+}
+
+/** Write the template of a tier: its front matter, with the words of each field above it, and its headings. */
+export function renderTemplate({ type, note, fields, headings }: TierEntries): string {
+  const head = [...HEAD, ...(note === undefined ? [] : [note]), ID_WORDS];
+  const lines = [
+    '---',
+    ...head.map(comment),
+    'id:',
+    `type: ${type}`,
+    ...fields.flatMap(fieldLines),
+    '---',
+    ...headings.flatMap(headingLines),
+  ];
+  return `${lines.join('\n')}\n`;
+}
