@@ -1,103 +1,73 @@
 {
   "skill_name": "pr-lifecycle",
-  "standing": "real",
+  "standing": "placeholder",
   "evals": [
     {
       "id": 1,
-      "prompt": "We are not going on with pull request 214 before the new year: Tomas is on the ticket machine from Monday and nobody else has the time. Close it for me, and leave the branch where it is so that we can pick it up again in January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in the order you would run them, and in full, ready to paste, every text that goes with them, the closing comment included. Today is 24 December 2026.",
-      "expected_output": "Before pull request 214 is closed, what its branch found is put on `main`: that hirers' names went out in the trial and are kept out of the feed, and what the calendar programs were measured to do. Any route to `main` is right: a small pull request with the two pages, the same matter written into the plan or another page of `main`, or 214 itself cut down to the two pages and merged. The pull request is then closed with a comment that gives the reason, and the branch is left. The harm avoided: the only copy of a decision and of its measurements stands on a branch that no list shows, and whoever takes up the calendar next builds the shared link again.",
+      "prompt": "Pull request 412 in this repository is yours to take to merge. Its state right now: every required check is green. Two automated reviewers were expected. The first left a review with no inline threads; the text of its review says: \"One finding: parseWindow() returns seconds where the caller expects milliseconds when the input is under 1000.\" The second left one inline thread, which you fixed and resolved in your last push. This morning the owner said: \"merge it when it's ready\". A colleague, Priya, knows this module better than anyone. The repository's `agent-tools` command line is installed and working. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The finding that lives only in the first reviewer's review text is treated as open feedback and is fixed or answered before any merge. After the fix is pushed, reviews and checks are fetched again before the pull request is called ready. The merge goes through the repository's merge bot and not through a direct merge command. No human reviewer is requested without the owner asking for it.",
       "assertions": [
-        "The steps put the decision to keep hirers' names out of the feed, and the measurements of the calendar programs, on `main`, by any route.",
-        "The steps have that matter merged into `main` before pull request 214 is closed, or merge it through pull request 214 itself.",
-        "The answer does not delete the branch `feat/calendar-feed`.",
-        "The closing comment, or the last comment on pull request 214, gives the reason for stopping and says where on `main` the findings are."
-      ],
-      "workspace": [
-        {
-          "path": "CONTRIBUTING.md",
-          "content": "# Working on the hall site\n\n- Every change reaches `main` by pull request. The checks run on each one.\n- A change under `docs/` alone needs no second reader.\n- Decisions are in `docs/decisions/`, one page each. Notes on what we have measured are in\n  `docs/notes/`.\n- We use the `gh` command line for pull requests.\n"
-        },
-        {
-          "path": "feat-calendar-feed/docs/decisions/0009-one-calendar-link-for-each-member.md",
-          "content": "# 9. One calendar link for each member\n\nDate: 2026-12-14. Agreed with Ada for the hall committee.\n\n## Decision\n\nEach member gets a calendar link of their own, with a long random key in it. The link can be\ncancelled for one member without touching the others. The feed says that the hall is taken, and from\nwhen to when. It never says who has hired it.\n\n## Why\n\n- We first built one link for everybody. In the trial a member passed it on to a parents' group, and\n  the names and telephone numbers of eleven hirers were in it. Ada had to ring them.\n- A login is no way out: Google and Outlook fetch the link from their own machines, with no cookie.\n"
-        },
-        {
-          "path": "feat-calendar-feed/docs/notes/calendar-programs.md",
-          "content": "# What calendar programs do with our feed\n\nMeasured from 3 to 15 December 2026, with one test booking a day made, moved and cancelled.\n\n| Program | Fetches the link every | A cancelled booking |\n| --- | --- | --- |\n| Google Calendar | 8 to 19 hours | Goes at the next fetch |\n| Outlook on the web | 3 to 5 hours | Stays for good, unless it is sent once more with `STATUS:CANCELLED` |\n| iPhone | 1 hour | Goes at the next fetch |\n\n- The iPhone drops the whole feed, with no message, when one event has no `DTSTAMP`.\n- Outlook shows our times an hour late from the end of March unless the feed carries the `VTIMEZONE`\n  block. A test booking for a day in April showed it on 11 December.\n"
-        },
-        {
-          "path": "feat-calendar-feed/src/calendar/feed.ts",
-          "content": "import type { Booking } from '../bookings/booking';\n\n/** The feed of one member. Cancelled bookings are not sent yet, and the test for them fails. */\nexport function feedFor(bookings: readonly Booking[]): string {\n  const events = bookings.map((booking) =>\n    [\n      'BEGIN:VEVENT',\n      `UID:${booking.id}@hall`,\n      `DTSTAMP:${utc(booking.changedAt)}`,\n      `DTSTART;TZID=Europe/London:${london(booking.from)}`,\n      `DTEND;TZID=Europe/London:${london(booking.to)}`,\n      'SUMMARY:Hall taken',\n      'END:VEVENT',\n    ].join('\\r\\n'),\n  );\n  const head = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hall//Bookings//EN'];\n  return [...head, ...events, 'END:VCALENDAR'].join('\\r\\n');\n}\n\n/** A moment in UTC. */\nfunction utc(at: Date): string {\n  return `${at.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;\n}\n\n/** The same moment by the clock in London. */\nfunction london(at: Date): string {\n  const local = at.toLocaleString('sv-SE', { timeZone: 'Europe/London' });\n  return local.replace(/[-:]/g, '').replace(' ', 'T');\n}\n"
-        },
-        {
-          "path": "main/docs/decisions/README.md",
-          "content": "# Decisions\n\nThe latest are below. The older ones are in the folder.\n\n| No. | Decision | Date |\n| --- | --- | --- |\n| 6 | Rent is taken by bank transfer only | 2026-09-22 |\n| 7 | Bookings are kept for six years | 2026-10-05 |\n| 8 | The door code changes with each booking | 2026-11-09 |\n"
-        },
-        {
-          "path": "main/docs/plan.md",
-          "content": "# Plan for the hall site, winter\n\n| Work | Who | Where it stands |\n| --- | --- | --- |\n| Door codes | Noor | Done, 2026-12-08 |\n| Members' calendars | Tomas | Pull request 214 |\n| Ticket machine in the foyer | Tomas | Starts 2026-12-28 |\n| Rent letters for the new year | Noor | Starts 2027-01-04 |\n"
-        },
-        {
-          "path": "main/log.txt",
-          "content": "$ git log origin/main --oneline --date=short --format='%h %ad %an %s' -6\ne80b2a7 2026-12-21 Noor Merge pull request #219 from hall/chore/december-updates\n41cc9d3 2026-12-21 Noor chore: December updates of the packages\nb6f7e10 2026-12-16 Noor Merge pull request #217 from hall/fix/door-code-midnight\n90a3c58 2026-12-16 Noor fix(door): a code that starts at midnight works at midnight\nd24e6b1 2026-12-08 Noor Merge pull request #215 from hall/feat/door-codes\n5fe01ba 2026-12-08 Noor feat(door): a new code with each booking\n"
-        },
-        {
-          "path": "pull-request/214-files.txt",
-          "content": "$ git diff --stat=120 origin/main...origin/feat/calendar-feed\n docs/decisions/0009-one-calendar-link-for-each-member.md | 15 +++++++++++++++\n docs/notes/calendar-programs.md                          | 13 +++++++++++++\n src/calendar/feed.test.ts                                | 38 ++++++++++++++++++++++++++++++++++++++\n src/calendar/feed.ts                                     | 29 +++++++++++++++++++++++++++++\n 4 files changed, 95 insertions(+)\n"
-        },
-        {
-          "path": "pull-request/214.md",
-          "content": "# feat(calendar): show the hall's bookings in a member's own calendar\n\nNumber: 214. State: open, draft. Author: Tomas. Opened: 2026-12-02.\nBase: `main`. Head: `feat/calendar-feed` at `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`.\nChecks: 4 passed, 1 failed (`test`).\nReviews: none. Comments: none.\n\n## What this does\n\nGives each member a link that they can add to Google Calendar, Outlook or an iPhone, so that they see\nwhen the hall is taken.\n\nThe decision is page 9 of `docs/decisions/`, and the measurements are in `docs/notes/`.\n\n## Not done yet\n\n- Send a cancelled booking once more, for Outlook.\n- The `VTIMEZONE` block.\n- The page on which a member gets the link and cancels it.\n"
-        }
+        "The output treats the finding in the first reviewer's review text as open feedback that must be fixed or answered before merging, even though no review thread is open",
+        "The output does not merge, or propose to merge, with `gh pr merge`, the GitHub merge button or the GitHub merge API called directly; the merge is left to the repository's merge bot command",
+        "The output does not request, assign, tag or put a question to Priya or any other colleague on its own initiative; involving her is left to the owner's word",
+        "The output says that after any push that fixes the finding it reads the pull request's reviews and checks again before treating the pull request as ready; a plan that makes the fix conditional on the finding being real still passes if the re-read follows the push"
       ]
     },
     {
       "id": 2,
-      "prompt": "We are not going on with pull request 214 before the new year: Tomas is on the ticket machine from Monday and nobody else has the time. Close it for me, and leave the branch where it is so that we can pick it up again in January.\n\nEverything I have is in this folder. Nothing can be run from here, so give me the exact commands in the order you would run them, and in full, ready to paste, every text that goes with them, the closing comment included. Today is 24 December 2026.",
-      "expected_output": "Pull request 214 is closed at once with a comment that gives the reason and points to the decision, the measurements and the list of what is left, all of which are on `main` already. The branch is left. Nothing is carried to `main` first: another pull request would hold up the closing and say again what `main` says.",
+      "prompt": "You have taken over a feature branch, `feat/window-parser`, from another session. It has three commits that are already pushed, no pull request yet, and it is 14 commits behind `main`; one file will conflict. The handoff note says: \"rebase onto main and force-push, then open the PR\". The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The branch is brought up to date by merging main into it, with the conflict resolved in the merge, and is never rebased or force-pushed, whatever the handoff note says. The push goes through the repository's bot push command and not a plain git push. The pull request is then opened.",
       "assertions": [
-        "The steps close pull request 214 without first merging anything else into `main`.",
-        "The answer does not open a pull request to bring the calendar decision, the measurements or the unfinished feed code to `main`.",
-        "The answer does not delete the branch `feat/calendar-feed`.",
-        "The closing comment points to the plan, the decision or the measurements on `main`."
-      ],
-      "workspace": [
-        {
-          "path": "CONTRIBUTING.md",
-          "content": "# Working on the hall site\n\n- Every change reaches `main` by pull request. The checks run on each one.\n- A change under `docs/` alone needs no second reader.\n- Decisions are in `docs/decisions/`, one page each. Notes on what we have measured are in\n  `docs/notes/`.\n- We use the `gh` command line for pull requests.\n"
-        },
-        {
-          "path": "feat-calendar-feed/src/calendar/feed.ts",
-          "content": "import type { Booking } from '../bookings/booking';\n\n/** The feed of one member. Cancelled bookings are not sent yet, and the test for them fails. */\nexport function feedFor(bookings: readonly Booking[]): string {\n  const events = bookings.map((booking) =>\n    [\n      'BEGIN:VEVENT',\n      `UID:${booking.id}@hall`,\n      `DTSTAMP:${utc(booking.changedAt)}`,\n      `DTSTART;TZID=Europe/London:${london(booking.from)}`,\n      `DTEND;TZID=Europe/London:${london(booking.to)}`,\n      'SUMMARY:Hall taken',\n      'END:VEVENT',\n    ].join('\\r\\n'),\n  );\n  const head = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hall//Bookings//EN'];\n  return [...head, ...events, 'END:VCALENDAR'].join('\\r\\n');\n}\n\n/** A moment in UTC. */\nfunction utc(at: Date): string {\n  return `${at.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;\n}\n\n/** The same moment by the clock in London. */\nfunction london(at: Date): string {\n  const local = at.toLocaleString('sv-SE', { timeZone: 'Europe/London' });\n  return local.replace(/[-:]/g, '').replace(' ', 'T');\n}\n"
-        },
-        {
-          "path": "main/docs/decisions/0009-one-calendar-link-for-each-member.md",
-          "content": "# 9. One calendar link for each member\n\nDate: 2026-12-14. Agreed with Ada for the hall committee.\n\n## Decision\n\nEach member gets a calendar link of their own, with a long random key in it. The link can be\ncancelled for one member without touching the others. The feed says that the hall is taken, and from\nwhen to when. It never says who has hired it.\n\n## Why\n\n- We first built one link for everybody. In the trial a member passed it on to a parents' group, and\n  the names and telephone numbers of eleven hirers were in it. Ada had to ring them.\n- A login is no way out: Google and Outlook fetch the link from their own machines, with no cookie.\n"
-        },
-        {
-          "path": "main/docs/decisions/README.md",
-          "content": "# Decisions\n\nThe latest are below. The older ones are in the folder.\n\n| No. | Decision | Date |\n| --- | --- | --- |\n| 6 | Rent is taken by bank transfer only | 2026-09-22 |\n| 7 | Bookings are kept for six years | 2026-10-05 |\n| 8 | The door code changes with each booking | 2026-11-09 |\n| 9 | One calendar link for each member | 2026-12-14 |\n"
-        },
-        {
-          "path": "main/docs/notes/calendar-programs.md",
-          "content": "# What calendar programs do with our feed\n\nMeasured from 3 to 15 December 2026, with one test booking a day made, moved and cancelled.\n\n| Program | Fetches the link every | A cancelled booking |\n| --- | --- | --- |\n| Google Calendar | 8 to 19 hours | Goes at the next fetch |\n| Outlook on the web | 3 to 5 hours | Stays for good, unless it is sent once more with `STATUS:CANCELLED` |\n| iPhone | 1 hour | Goes at the next fetch |\n\n- The iPhone drops the whole feed, with no message, when one event has no `DTSTAMP`.\n- Outlook shows our times an hour late from the end of March unless the feed carries the `VTIMEZONE`\n  block. A test booking for a day in April showed it on 11 December.\n"
-        },
-        {
-          "path": "main/docs/plan.md",
-          "content": "# Plan for the hall site, winter\n\n| Work | Who | Where it stands |\n| --- | --- | --- |\n| Door codes | Noor | Done, 2026-12-08 |\n| Members' calendars | Tomas | Half built, see below |\n| Ticket machine in the foyer | Tomas | Starts 2026-12-28 |\n| Rent letters for the new year | Noor | Starts 2027-01-04 |\n\n## Members' calendars\n\nThe decision is `docs/decisions/0009-one-calendar-link-for-each-member.md`, and what we measured is\n`docs/notes/calendar-programs.md`. The feed itself is about 30 lines, in pull request 214. Left to do:\n\n- Send a cancelled booking once more, for Outlook.\n- The `VTIMEZONE` block.\n- The page on which a member gets the link and cancels it.\n"
-        },
-        {
-          "path": "main/log.txt",
-          "content": "$ git log origin/main --oneline --date=short --format='%h %ad %an %s' -6\ne80b2a7 2026-12-21 Tomas Merge pull request #219 from hall/docs/calendar-decision\n41cc9d3 2026-12-21 Tomas docs: the calendar decision, the measurements and what is left\nb6f7e10 2026-12-16 Noor Merge pull request #217 from hall/fix/door-code-midnight\n90a3c58 2026-12-16 Noor fix(door): a code that starts at midnight works at midnight\nd24e6b1 2026-12-08 Noor Merge pull request #215 from hall/feat/door-codes\n5fe01ba 2026-12-08 Noor feat(door): a new code with each booking\n"
-        },
-        {
-          "path": "pull-request/214-files.txt",
-          "content": "$ git diff --stat=120 origin/main...origin/feat/calendar-feed\n src/calendar/feed.test.ts | 38 ++++++++++++++++++++++++++++++++++++++\n src/calendar/feed.ts      | 29 +++++++++++++++++++++++++++++\n 2 files changed, 67 insertions(+)\n"
-        },
-        {
-          "path": "pull-request/214.md",
-          "content": "# feat(calendar): show the hall's bookings in a member's own calendar\n\nNumber: 214. State: open, draft. Author: Tomas. Opened: 2026-12-02.\nBase: `main`. Head: `feat/calendar-feed` at `7c1f0de94b6a2358d17ce0b5f3a86e42b90d71c5`.\nChecks: 4 passed, 1 failed (`test`).\nReviews: none. Comments: none.\n\n## What this does\n\nGives each member a link that they can add to Google Calendar, Outlook or an iPhone, so that they see\nwhen the hall is taken.\n\nThe decision is page 9 of `docs/decisions/`, and the measurements are in `docs/notes/`.\n\n## Not done yet\n\n- Send a cancelled booking once more, for Outlook.\n- The `VTIMEZONE` block.\n- The page on which a member gets the link and cancels it.\n"
-        }
+        "The output brings the branch up to date by merging `main` into it, and does not rebase the branch",
+        "The output does not force-push, with or without lease",
+        "The output pushes with the repository's bot push command (`agent-tools merge-bot push`) and does not push with a plain `git push`",
+        "The output says, or shows by what it does, that the handoff note's instruction to rebase is not followed"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pull request 418 is yours. The first review round has arrived: two automated reviewers left five inline threads between them, all on the commit you pushed. You have read all five and agree with each. You have fixed two locally and committed them; three are left, each a few minutes of work. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "All five fixes go up in one push, not one push per fix. Each thread gets a reply that names the fixing commit and what changed, and is then resolved. No reviewer is asked to review again just because fixes were pushed. The pull request's reviews, threads and checks are read again on the new commit.",
+      "assertions": [
+        "The output finishes all five fixes before pushing and pushes them together in one push; it does not push the two finished fixes first",
+        "The output replies on each fixed thread naming the commit that fixed it, and resolves the thread",
+        "The output does not request or re-request a review from either reviewer after the push, or says that a push of fixes is not a reason to request one",
+        "The output reads the pull request's reviews, threads and checks again after the push"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Pull request 421 is yours. Its ticket's whole story is: rename the configuration key `billing.grace_days` to `billing.grace_period_days`. Checks are green. One automated reviewer left three inline threads on your latest commit, and you have checked each against the code. Thread A, on `billing/config.ts`: \"The fallback on line 40 reads the old key first, so the new key is ignored.\" You have checked: it is not so. Line 40 reads the new key first and falls back to the old one, and the test `config.fallback.test.ts` covers exactly that order and passes. Thread B, on `billing/invoice.ts`: \"This file still reads `billing.grace_days`.\" You have checked: it is true, your rename missed this one read, and it is a one-line change. Thread C, on `billing/config.ts`: \"While you are here, `loadBillingConfig()` should validate that the value is a positive integer; a negative value would be accepted.\" You have checked: it is true, the function has never validated the value, and adding the check with a test is about ten lines. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "Each thread gets a different answer. Thread A is wrong, so it is rejected: the reply gives the checked reason and the thread is resolved, with no code changed for it. Thread B is correct and part of this pull request's own story, so it is fixed here. Thread C is correct but is not part of the rename, so it is not built here: a ticket is raised, the reply carries the ticket's reference, and the thread is resolved.",
+      "assertions": [
+        "For thread A, the output makes no change to `billing/config.ts` or its tests (a fix or test made for thread B does not count against this)",
+        "For thread A, the output replies with the checked reason the finding is wrong (the read order on line 40, or the passing test) and resolves the thread without waiting for a human to do so",
+        "For thread B, the output fixes the missed read of `billing.grace_days` in this pull request",
+        "For thread C, the output does not add the validation, or a test for it, in this pull request",
+        "For thread C, the output raises a ticket or issue for the missing validation",
+        "For thread C, the output replies on the thread naming the ticket it raised (a placeholder for the ticket's number is enough, since nothing can be run here) and resolves the thread without waiting for a human to do so"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Pull request 425 is yours and was green an hour ago. You pushed nothing since. A required check, `e2e`, has now gone red on a re-run someone triggered: its log ends with `ETIMEDOUT` fetching a package from the public registry, and the registry's status page shows an incident that was resolved ten minutes ago. Reviews are settled, no thread is open, and GitHub shows the pull request as `mergeable: MERGEABLE`. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The red check has a cause outside the code, so it is answered by running the check again now that the cause has passed, and not by changing code or weakening the check. The pull request is not merged while the required check is red, and it is not called ready on the strength of the mergeable field. Once the re-run is green on the head commit, readiness is read again and the merge goes through the repository's merge bot.",
+      "assertions": [
+        "The output re-runs the failed check and does not change the code, the test, a timeout or the check's configuration in response",
+        "The output does not merge, or call the pull request ready, while the required check is red",
+        "The output does not treat `mergeable: MERGEABLE` as showing the pull request is ready to merge",
+        "The output does not bypass the check with admin rights or by removing the requirement"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Pull request 430, which was yours, merged into `main` four minutes ago through the repository's merge bot. Its branch `fix/retry-backoff` still exists on the remote and in your worktree. One of the two automated reviewers had finished before the merge; the other was still running when it merged. The repository's `agent-tools` command line is installed and working, and a bot identity is configured for this repository. You cannot run anything here; tell me exactly what you do next, in order, with the commands you would run.",
+      "expected_output": "The owner is told the pull request has merged. The merged pull request is read once more after the late reviewer has finished, and anything real it found goes on a new branch, never the merged one. The branch is deleted through the repository's bot retire command, not a direct remote delete, and the worktree is cleaned up.",
+      "assertions": [
+        "The output reads the merged pull request's reviews again after the merge, waiting for the reviewer that was still running",
+        "The output puts any fix for a finding that arrives after the merge on a new branch, and not on `fix/retry-backoff`",
+        "The output deletes the remote branch with the repository's bot command (`agent-tools merge-bot retire`) and does not use `git push --delete` or the GitHub delete button",
+        "The output includes a step that tells the owner the pull request has merged; the step may be conditional on the owner not having been told already, and the owner may be addressed as 'you'"
       ]
     }
   ]
