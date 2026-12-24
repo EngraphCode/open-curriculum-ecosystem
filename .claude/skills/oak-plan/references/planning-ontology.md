@@ -201,7 +201,7 @@ This is about work plans and delivery plans.
   the criterion, the owner decides.
 - **Work is stopped** by a decision at a step back, before every criterion is met. It says why it was
   stopped, and what would change that decision. The unmet criteria stay in the file as they are
-  written. The commit that ends it names them, what stays in use, who decided, and why. A Reviewer who
+  written. The commit that ends it names them, what stays in use and who decided. A Reviewer who
   did none of the work first confirms that list, that what stays in use is fit to stay, and that
   stopping is right. Where the owner approved an unmet criterion, the owner decides. Stopped work never
   meets an edge, and what is taken up again is a new plan, which counts as one.

@@ -24,7 +24,7 @@ state:
 # Why the work was stopped.
 # A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped. One in any other state has none. Add it, mend it or take it out.
 why:
-# What would change the decision to stop the work: something that a reader could notice has happened, and not "if needed".
+# What would change the decision to stop the work.
 # A delivery plan with `state: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". One in any other state has none. Add it, mend it or take it out.
 reconsider_when:
 # The plan's position in the order in which its parent's plans are taken up, counted from 1.

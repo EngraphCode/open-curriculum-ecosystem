@@ -422,7 +422,7 @@ plan:why a owl:DatatypeProperty ;
 
 plan:reconsiderWhen a owl:DatatypeProperty ;
   rdfs:label "reconsider when"@en ;
-  skos:definition "What would change the decision to stop the work: something that a reader could notice has happened, and not \"if needed\"."@en ;
+  skos:definition "What would change the decision to stop the work."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:Closing ) ] ;
   rdfs:range xsd:string .
 

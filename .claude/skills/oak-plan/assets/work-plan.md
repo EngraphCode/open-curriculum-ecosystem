@@ -148,7 +148,7 @@ closed:
   # Why the work was stopped.
   # `closed` with `as: stopped` has one `why`, in words: why the work was stopped. With `as: done` it has none. Add it, mend it or take it out.
   why:
-  # What would change the decision to stop the work: something that a reader could notice has happened, and not "if needed".
+  # What would change the decision to stop the work.
   # `closed` with `as: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". With `as: done` it has none. Add it, mend it or take it out.
   reconsider_when:
 ---
