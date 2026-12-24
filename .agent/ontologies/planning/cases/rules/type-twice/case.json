@@ -6,7 +6,7 @@
     "known-type": {
       "severity": "error",
       "places": [
-        "beta/initiative-5.md"
+        "beta/initiatives/initiative-5.md"
       ]
     },
     "one-vision": {
@@ -18,19 +18,19 @@
     "vision-repository": {
       "severity": "error",
       "places": [
-        "beta/initiative-5.md"
+        "beta/initiatives/initiative-5.md"
       ]
     },
     "vision-section-the-vision": {
       "severity": "error",
       "places": [
-        "beta/initiative-5.md"
+        "beta/initiatives/initiative-5.md"
       ]
     },
     "vision-no-other": {
       "severity": "error",
       "places": [
-        "beta/initiative-5.md"
+        "beta/initiatives/initiative-5.md"
       ]
     }
   }

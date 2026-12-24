@@ -24,9 +24,8 @@ import { ALL_CASES_FOLDER, CASE_FOLDERS } from './read-cases.js';
 /** Everything that may stand under `cases/`. */
 const FOLDERS: readonly string[] = typeSafeValues(CASE_FOLDERS);
 
-/** The list that has to be there. The second comes with the rules of its stage. */
+/** The list that has to be there. Any other may stand beside it. */
 const FIRST_LIST = 'stage-1.json';
-const LISTS: readonly string[] = [FIRST_LIST, 'stage-2.json'];
 
 /** The files that stand beside the cases, each known by its path from `cases/`. */
 interface ListFiles {
@@ -86,8 +85,8 @@ export async function readListFiles(
     return parts;
   }
   const lists = await readOneFolder(
-    { folder, name: CASE_FOLDERS.lists, holds: LISTS.join(' and ') },
-    (name) => LISTS.includes(name),
+    { folder, name: CASE_FOLDERS.lists, holds: 'files whose names end in .json' },
+    (name) => name.endsWith('.json'),
     fileSystem,
   );
   if (!lists.ok) {

@@ -7,13 +7,13 @@
     "cap-work-plans": {
       "severity": "warning",
       "places": [
-        "alpha/delivery-plan-1.md"
+        "alpha/delivery-plans/delivery-plan-1.md"
       ]
     },
     "cap-work-plans-by-two": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-1.md"
+        "alpha/delivery-plans/delivery-plan-1.md"
       ]
     }
   }

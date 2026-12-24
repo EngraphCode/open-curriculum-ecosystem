@@ -1,3 +1,3 @@
 Taken long ago: ask (2)
-- The search itself (alpha/work-plan-2.md): taken by sample-agent-2 (Implementer) since 2026-12-23T14:28:40+02:00, and not closed
-- One picture for each soil (alpha/work-plan-7.md): taken by sample-agent-7 (Implementer) since 2026-12-23T12:20:15Z, and not closed
+- The search itself (alpha/work-plans/work-plan-2.md): taken by sample-agent-2 (Implementer) since 2026-12-23T14:28:40+02:00, and not closed
+- One picture for each soil (alpha/work-plans/work-plan-7.md): taken by sample-agent-7 (Implementer) since 2026-12-23T12:20:15Z, and not closed

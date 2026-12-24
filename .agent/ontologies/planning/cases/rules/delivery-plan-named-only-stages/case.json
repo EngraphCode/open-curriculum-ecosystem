@@ -4,13 +4,13 @@
     "delivery-plan-named-only": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-stages": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     }
   }

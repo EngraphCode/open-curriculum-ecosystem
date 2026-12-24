@@ -7,7 +7,7 @@
     "cap-written-ahead": {
       "severity": "warning",
       "places": [
-        "alpha/strategic-plan-1.md"
+        "alpha/strategic-plans/strategic-plan-1.md"
       ]
     }
   }

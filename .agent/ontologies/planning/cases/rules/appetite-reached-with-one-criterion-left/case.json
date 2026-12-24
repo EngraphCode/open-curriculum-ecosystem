@@ -6,7 +6,7 @@
     "appetite-reached": {
       "severity": "warning",
       "places": [
-        "beta/strategic-plan-2.md"
+        "beta/strategic-plans/strategic-plan-2.md"
       ]
     }
   }

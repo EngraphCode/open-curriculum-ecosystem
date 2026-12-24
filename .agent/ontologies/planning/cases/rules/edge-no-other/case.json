@@ -4,7 +4,7 @@
     "edge-no-other": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-2.md [edges]"
+        "alpha/delivery-plans/delivery-plan-2.md [edges]"
       ]
     }
   }

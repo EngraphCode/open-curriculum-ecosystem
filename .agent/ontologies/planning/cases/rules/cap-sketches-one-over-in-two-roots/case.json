@@ -7,7 +7,7 @@
     "cap-sketches": {
       "severity": "warning",
       "places": [
-        "beta/initiative-3.md"
+        "beta/initiatives/initiative-3.md"
       ]
     }
   }

@@ -6,13 +6,13 @@
     "delivery-plan-serves": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     },
     "delivery-plan-advances": {
       "severity": "error",
       "places": [
-        "alpha/delivery-plan-3.md"
+        "alpha/delivery-plans/delivery-plan-3.md"
       ]
     }
   }
