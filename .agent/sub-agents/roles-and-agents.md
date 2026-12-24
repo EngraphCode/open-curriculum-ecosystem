@@ -82,11 +82,12 @@ Practice change.
    host has no table of review sizes.
 4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
    others rely on first says the job back and changes nothing: open its brief with that. Before you
-   answer, a fresh `reviewer` from the `goal` perspective checks it against the brief and the owner's
-   words. A Runner says nothing back; a planner, a reviewer or an adjudicator only where its brief
-   asks. Where nobody can answer, the brief says to go on without waiting for that answer, that this
-   approves nothing and that every other order to stop still holds, and you start the reviews it
-   then owes (`nobody-can-answer` and `sweeps-when-unreviewed`, in `components/behaviours/`).
+   answer, a fresh `reviewer` from the `goal` perspective checks it, given the say-back and the
+   owner's words, not your brief. A Runner says nothing back; a planner, a reviewer or an
+   adjudicator only where its brief asks. Where nobody can answer, the brief says to go on without
+   waiting for that answer, that this approves nothing and that every other order to stop still
+   holds, and you start the reviews it then owes (`nobody-can-answer` and `sweeps-when-unreviewed`,
+   in `components/behaviours/`).
 5. For the model to pass, what the brief says if it proves wrong, reading what comes back, and
    removing anything on an agent's word, follow "How a Job Is Delegated" in
    `templates/coordinator.md`, with yourself as the starter.
