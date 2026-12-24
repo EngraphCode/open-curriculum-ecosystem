@@ -15,7 +15,7 @@ Operationalises
 
 Continuity-surface edits include: `field-notes.md`, `repo-continuity.md`, thread next-session records under `threads/`, `pending-graduations.md`, experience files under `.agent/experience/`, comms-event drift, `comms-seen/*.json` watcher state, `active-claims.json` after closures, `closed-claims.archive.json`, and the regenerated `shared-comms-log.md`.
 
-At session-end, the closing agent commits its own tracked continuity-surface drift with a `chore(continuity)` subject, on the branch of the work it belongs to or on the coordination branch, in that branch's own worktree, and pushes it. It makes no handover pull request for it. A lane's worktree needs no commit window, so another agent's window is no reason to leave the drift. In the coordination worktree one seat at a time runs git ([`coordination-branch-rotation`](coordination-branch-rotation.md), Action 5): any other seat names its files to that seat, which commits and pushes them before the writer's session ends. This rule gives no leave to commit another agent's files. Only the owner's word to do no git act leaves the drift uncommitted: the agent then names the files to the next agent and to the owner.
+At session-end, the closing agent commits its own continuity-surface drift, new files included and ignored files left out, with a `chore(continuity)` subject, on the branch of the work it belongs to or on the coordination branch, in that branch's own worktree, and pushes it. It makes no handover pull request for it. A lane's worktree needs no commit window, so another agent's window is no reason to leave the drift. In the coordination worktree one seat at a time runs git ([`coordination-branch-rotation`](coordination-branch-rotation.md), Action 5): any other seat names its files to that seat, which commits and pushes them before the writer's session ends. Beyond files so named, this rule gives no leave to commit another agent's files. Only the owner's word to do no git act leaves the drift uncommitted: the agent then names the files to the next agent and to the owner.
 
 ## Why orphan, not bundled
 
@@ -45,7 +45,7 @@ Body should name:
 Applies across all team topologies:
 
 - **Solo**: the agent who closes the session commits.
-- **Hub-and-spoke (coordinator + helpers)**: the coordinator at session-end commits.
+- **Hub-and-spoke (coordinator + helpers)**: each helper commits and pushes its own before it closes; the coordinator does so for its own at session-end.
 - **Peer-primary**: each agent at their own session-close commits.
 - **Rotating-cast / mid-cycle retirement**: the retiring agent commits and pushes its continuity drift before it retires; its unfinished work is handed off per PDR-063's mid-cycle retirement protocol.
 
