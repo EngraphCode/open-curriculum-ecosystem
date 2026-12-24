@@ -6,7 +6,6 @@
  * @packageDocumentation
  */
 
-import type { GraphError } from '@oaknational/graph-validate';
 import { err, ok, type Result } from '@oaknational/result';
 
 import type { JsonObject } from '../../core/json.js';
@@ -14,10 +13,11 @@ import { ruleName, type PlanningOntology } from '../build-graph.js';
 import { PLAN, RDF_TYPE } from '../vocabulary.js';
 import {
   askOntology,
-  type ContextError,
+  type FactsError,
   type OntologyFacts,
   type RuleFacts,
   type TierFacts,
+  shortName,
   wordOf,
   wordsIn,
 } from './ontology-facts.js';
@@ -77,7 +77,7 @@ export interface TemplateGap {
 }
 
 /** Why no template can be made. */
-export type TemplateError = TemplateGap | GraphError | ContextError;
+export type TemplateError = TemplateGap | FactsError;
 
 /**
  * What a closed list allows and no author writes as a field: a plan's type, which the template
@@ -113,7 +113,7 @@ function gapWhere(
   if (!isLacking) {
     return [];
   }
-  const short = term.startsWith(PLAN) ? `plan:${term.slice(PLAN.length)}` : term;
+  const short = shortName(term);
   const message = `${within}: ${short} lacks ${lacks}.`;
   return [{ name: 'template-gap', term: short, within, lacks, message }];
 }
@@ -225,15 +225,15 @@ function readTier({ tier, note, shape }: TierFacts, facts: OntologyFacts): Read<
 /**
  * Give what the template of every tier needs, in the order of the tiers' names.
  *
- * @returns the entries of each tier; or the error of the context or of the engine; or every gap in
- *   the ontology, each once, though a part may stand in several tiers
+ * @returns the entries of each tier; or why the ontology gives no facts; or every gap in the
+ *   ontology, each once, though a part may stand in several tiers
  */
 export function templateEntries(
   ontology: PlanningOntology,
 ): Result<readonly TierEntries[], readonly TemplateError[]> {
   const facts = askOntology(ontology);
   if (!facts.ok) {
-    return err([facts.error]);
+    return facts;
   }
   const tiers = together(facts.value.tiers.map((tier) => readTier(tier, facts.value)));
   return tiers.ok

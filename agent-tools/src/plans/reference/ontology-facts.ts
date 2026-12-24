@@ -66,6 +66,11 @@ const QUESTIONS = {
     UNION { ?entry sh:targetSubjectsOf ?term ; sh:path ?path ; sh:property ?shape }
     ?shape sh:closed true
   }`,
+  /** What is said more than once where a template has room for one. */
+  doubled: `SELECT ?term (STRAFTER(STR(?says), "#") AS ?what) {
+    VALUES ?says { skos:definition skos:example skos:scopeNote sh:message }
+    ?term ?says ?text . FILTER(isIRI(?term))
+  } GROUP BY ?term ?says HAVING(COUNT(DISTINCT ?text) > 1) ORDER BY ?term ?says`,
 } as const;
 
 type Question = keyof typeof QUESTIONS;
@@ -112,6 +117,28 @@ export interface ContextError {
   readonly name: 'bad-context';
   readonly message: string;
   readonly cause?: Error;
+}
+
+/** A term or a rule says something twice, and the order of the triples would choose the words. */
+export interface DoubledError {
+  readonly name: 'doubled-answer';
+  /** The term or the rule, such as `plan:title` or `work-plan-title`. */
+  readonly term: string;
+  readonly message: string;
+}
+
+/** Why the ontology gives no facts. */
+export type FactsError = GraphError | ContextError | DoubledError;
+
+/** The name of a term, such as `plan:title`, or of a rule. */
+export function shortName(address: string): string {
+  return address.startsWith(PLAN) ? `plan:${address.slice(PLAN.length)}` : ruleName(address);
+}
+
+function readDoubled(row: Row): DoubledError {
+  const term = shortName(givenIn(row, 'term'));
+  const message = `${term} has more than one ${givenIn(row, 'what')}.`;
+  return { name: 'doubled-answer', term, message };
 }
 
 /** The words of the `@context` that an object holds, where it holds one. */
@@ -190,28 +217,30 @@ function readAnswers(rowsOf: (question: Question) => readonly Row[]): Omit<Ontol
  * Ask the ontology everything that its templates need.
  *
  * @returns the answers; or the error of the context, or of the first question that the engine cannot
- *   answer
+ *   answer; or everything that is said twice
  */
 export function askOntology({
   context,
   terms,
   shapes,
-}: PlanningOntology): Result<OntologyFacts, GraphError | ContextError> {
+}: PlanningOntology): Result<OntologyFacts, readonly FactsError[]> {
   const words = readContext(context);
   if (!words.ok) {
-    return words;
+    return err([words.error]);
   }
   const graph = openGraph([...terms, ...shapes]);
   if (!graph.ok) {
-    return graph;
+    return err([graph.error]);
   }
   const answers = new Map<Question, readonly Row[]>();
   for (const [question, query] of typeSafeEntries(QUESTIONS)) {
     const rows = select(graph.value, `${PREFIXES}${query}`, {});
     if (!rows.ok) {
-      return rows;
+      return err([rows.error]);
     }
     answers.set(question, rows.value);
   }
-  return ok({ words: words.value, ...readAnswers((question) => answers.get(question) ?? []) });
+  const rowsOf = (question: Question): readonly Row[] => answers.get(question) ?? [];
+  const doubled = rowsOf('doubled').map(readDoubled);
+  return doubled.length === 0 ? ok({ words: words.value, ...readAnswers(rowsOf) }) : err(doubled);
 }

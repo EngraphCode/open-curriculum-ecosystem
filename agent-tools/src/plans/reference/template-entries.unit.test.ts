@@ -115,6 +115,11 @@ const GAPS = [
     }),
   },
   {
+    lacks: 'a spelling',
+    term: 'NotePlan',
+    ontology: ontologyOf(TITLE_TERMS, `${TITLE_LIST}${TITLE_RULE}`, { title: `${PLAN}title` }),
+  },
+  {
     lacks: 'a closed shape',
     term: 'NotePlan',
     ontology: ontologyOf(TITLE_TERMS, TITLE_RULE, TITLE_WORDS),
@@ -132,6 +137,26 @@ const GAPS = [
     lacks: 'a rule or an example',
     term: 'title',
     ontology: ontologyOf(TITLE_TERMS, TITLE_LIST, TITLE_WORDS),
+  },
+];
+
+/** What is said twice, each in statements that are added to an ontology without a gap. */
+const DOUBLED = [
+  {
+    term: 'plan:title',
+    doubled: 'definition',
+    added: 'plan:title skos:definition "Its label."@en .',
+  },
+  { term: 'plan:title', doubled: 'example', added: 'plan:title skos:example "Peas" , "Beans" .' },
+  {
+    term: 'note-plan-title',
+    doubled: 'message',
+    added: 'rule:note-plan-title sh:message "A name." .',
+  },
+  {
+    term: 'plan:NotePlan',
+    doubled: 'scopeNote',
+    added: 'plan:NotePlan skos:scopeNote "Short." , "Brief." .',
   },
 ];
 
@@ -255,6 +280,43 @@ describe('the entries of a template', () => {
         { within: 'bed', term: 'plan:soil', lacks: 'a definition' },
         { within: 'garden-plan', term: 'plan:jobs', lacks: 'a message in its rule' },
       ],
+    });
+  });
+
+  it('are refused where the rule that asks for an id has no message', () => {
+    const shapes = GARDEN_SHAPES.replace('; sh:message "Give the bed an id."', '');
+
+    expect(templateEntries(ontologyOf(GARDEN_TERMS, shapes, GARDEN_WORDS))).toMatchObject({
+      ok: false,
+      error: [{ within: 'bed', term: 'id', lacks: 'a message in its rule' }],
+    });
+  });
+
+  it('are refused once for a gap in a part that two tiers have', () => {
+    const garden = ontologyOf(
+      `${GARDEN_TERMS.replace('skos:definition "What the bed is filled with."@en', 'a rdf:Property')}
+        plan:ParkPlan rdfs:subClassOf plan:Plan .`,
+      `${GARDEN_SHAPES}
+        rule:park-plan-no-other sh:targetClass plan:ParkPlan ; sh:closed true ;
+          sh:ignoredProperties ( plan:hasBed ) .
+        rule:park-plan-beds sh:path plan:hasBed ; sh:message "At least one bed." .`,
+      { ...GARDEN_WORDS, ParkPlan: `${PLAN}ParkPlan` },
+    );
+
+    expect(templateEntries(garden)).toMatchObject({
+      ok: false,
+      error: [{ within: 'bed', term: 'plan:soil', lacks: 'a definition' }],
+    });
+  });
+
+  it.each(DOUBLED)('are refused where $term has more than one $doubled', (twice) => {
+    const { term, doubled, added } = twice;
+    const shapes = `${TITLE_LIST}${TITLE_RULE}${added}`;
+    const entries = templateEntries(ontologyOf(TITLE_TERMS, shapes, TITLE_WORDS));
+
+    expect(entries).toMatchObject({
+      ok: false,
+      error: [{ name: 'doubled-answer', term, message: `${term} has more than one ${doubled}.` }],
     });
   });
 
