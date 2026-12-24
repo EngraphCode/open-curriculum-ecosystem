@@ -341,6 +341,7 @@ demos/oak-design-showcase/demo-evidence/
 packages/design/design-import/
 __pycache__/
 .agent/state/collaboration/owner-jobs.md
+.agent/state/collaboration/lead.txt
 
 # design-sync (machine state; durable inputs under .design-sync/ ARE committed)
 .ds-sync/

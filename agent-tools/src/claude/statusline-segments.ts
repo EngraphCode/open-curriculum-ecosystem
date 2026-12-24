@@ -17,6 +17,7 @@ import { BOLD, DIM, RED, RESET, HORIZONTAL_SEPARATOR } from './statusline-ansi.j
 import { formatIdentity, formatSessionIndicators } from './statusline-indicators.js';
 import { buildLocationRows } from './statusline-location-rows.js';
 import { formatOwnerAttention } from './statusline-owner-jobs.js';
+import { formatSessionMarks, type SessionMarks } from './statusline-session-marks.js';
 import { type SessionShape } from './statusline-session-shape.js';
 import { formatContext, rateLimitGauge } from './statusline-usage.js';
 
@@ -40,6 +41,8 @@ export interface StatuslineParts {
    * shown must BE the join key.
    */
   readonly identityPrefix: string | undefined;
+  /** Whether this session is the Lead, and its finished job; undefined when no file says. */
+  readonly sessionMarks: SessionMarks | undefined;
   /** Current workspace directory basename. */
   readonly dir: string;
   /** Current git branch (or short SHA), if inside a repository. */
@@ -108,6 +111,8 @@ export interface StatuslineParts {
 /** The ANSI-coloured statusline segments, each absent when its value is. */
 export interface Segments {
   readonly identity: string | undefined;
+  /** `Lead` and `finished: <job>`, beside the name; absent on every other session. */
+  readonly marks: string | undefined;
   readonly indicators: string | undefined;
   /** The owner-attention bell and open-job count; absent when nothing awaits the owner. */
   readonly attention: string | undefined;
@@ -134,6 +139,7 @@ const ERROR_MARK = '⚠';
 export function buildSegments(parts: StatuslineParts): Segments {
   return {
     identity: formatIdentity(parts.identity, parts.identityPrefix, parts.sessionShape?.ownRole),
+    marks: formatSessionMarks(parts.sessionMarks),
     indicators: formatSessionIndicators(parts.sessionShape),
     attention: formatOwnerAttention(parts.ownerJobsOpen, parts.ownerJobsLink),
     rateLimits: formatRateLimits(parts),

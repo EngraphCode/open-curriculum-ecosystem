@@ -75,6 +75,11 @@ state support, and deliberately drops what is absent.
   - 👀 — others are active and this session is not registered
     (be collision-aware);
   - 🪶 — a live ArcAngel rapid-comms channel involves this session.
+
+  Two marks may follow the name: `Lead` on the Lead Coordinator's own session, and `finished: <job>` on a session whose job the
+  Lead Coordinator has signed off. See
+  [Where the two marks come from](#where-the-two-marks-come-from).
+
 - **Model and usage row** — the model name, then the usage gauges:
   `ctx:` (context-window %), `s:` (session / five-hour usage %), `w:`
   (weekly / seven-day usage %); the two rate-limit gauges append a
@@ -102,6 +107,29 @@ state support, and deliberately drops what is absent.
   organisation's logo, and a Christmas tree from 1 December to 6 January (see
   the controls below). A logo with several frames moves one frame at each
   redraw.
+
+#### Where the two marks come from
+
+The Lead Coordinator writes them by hand in
+`.agent/state/collaboration/lead.txt`, in the primary checkout of the
+repository that the sessions were started in. Git ignores the file, so it
+belongs to one computer:
+
+```text
+lead: a1b2c3 2026-12-24T16:30:00Z
+finished: d4e5f6 the new names of the roles
+```
+
+- `lead:` names the Lead's session, by the first six characters of its id, which
+  the statusline shows after the name, and gives the time of writing in UTC,
+  read from the clock. There is one such line; with two, neither session is
+  marked.
+- `finished:` names a session and its job. The line is added after the job is
+  signed off, and removed when that session gets a new job.
+
+The marks stay until the file is changed, however old it is. The file shows who
+the Lead is, and never decides it. A line of any other form shows nothing, and
+so does one with a control or other invisible character in it.
 
 #### Why a segment may be absent
 

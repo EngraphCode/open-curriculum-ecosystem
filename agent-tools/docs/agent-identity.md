@@ -223,9 +223,12 @@ see step 3). The wiring is:
    role, team shape (solo / peer / directed), and ArcAngel liveness — from two
    cheap reads of the primary checkout (the active-claims registry's optional
    `role` field and the experiments-directory listing; never the comms corpus).
+   It also reads `lead.txt`, from the primary checkout of `CLAUDE_PROJECT_DIR`,
+   for the marks of the Lead and of a finished job.
 4. `renderStatusline` composes the multi-row glance surface — the identity
    row (with a Director demark when the session's fresh claim carries
-   `role: director` and the team-shape / ArcAngel indicators), the model and
+   `role: director`, the `Lead` and `finished:` marks, and the team-shape /
+   ArcAngel indicators), the model and
    usage-gauge row, the git location rows, the owner-jobs segment, and the
    logo column — which Claude Code renders in the statusline. Each segment
    and each row drop cleanly when absent; the full current-behaviour

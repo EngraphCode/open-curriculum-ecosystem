@@ -49,6 +49,7 @@ import { gatherGitFacts } from './statusline-git-io.js';
 import { redrawCount } from './statusline-logo-cycle.js';
 import { renderStatusline } from './statusline-render.js';
 import { gatherOwnerJobs } from './statusline-owner-jobs-io.js';
+import { gatherSessionMarks } from './statusline-session-marks-io.js';
 import {
   resolveSessionShape,
   type ExperimentsEntry,
@@ -82,13 +83,15 @@ function renderFromInputs(inputs: RenderInputs, logo: Logo | undefined): string 
   const cwd = inputs.cwd ?? process.cwd();
   const identity = deriveIdentity(inputs.seed);
   const git = gatherGitFacts(cwd);
+  const identityPrefix = inputs.seed === undefined ? undefined : sessionIdPrefix(inputs.seed);
   return renderStatusline(
     {
       identity,
       // The PDR-027 cross-repo join key, derived by the one canonical helper.
       // Not folded into `identity`: the raw name below also feeds session-shape
       // registry matching, which matches on the bare agent_name.
-      identityPrefix: inputs.seed === undefined ? undefined : sessionIdPrefix(inputs.seed),
+      identityPrefix,
+      sessionMarks: gatherSessionMarks(process.env.CLAUDE_PROJECT_DIR, identityPrefix),
       dir: basename(cwd),
       branch: git.branch,
       dirty: git.dirty,
