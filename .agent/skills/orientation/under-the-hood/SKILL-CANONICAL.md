@@ -133,7 +133,7 @@ nothing else, and on those it is **complete as it stands**: how you orient
 someone is defined here, not fetched from anywhere. What it deliberately does
 not carry is **fact**. Every command, prerequisite, level description,
 architectural claim, and statement of current status belongs to the source
-documents mapped below, and is read from them at answer time. On any such
+documents in the document map, and is read from them at answer time. On any such
 factual point the source document is authoritative: where a fact stated here
 and the same fact in a source document disagree, the document is right — this
 text can age, and the documents are live.
@@ -150,10 +150,9 @@ gives you, never a baked copy:
   `https://raw.githubusercontent.com/oaknational/oak-open-curriculum-ecosystem/main/<path>`
   (human-readable at the `…/blob/main/<path>` URL).
 
-A fact here disagreeing with a live document is worth flagging on the onboarding
-status register
-(`.agent/plans-backlog-2026-07/developer-experience/active/onboarding-simulations-public-alpha-readiness.md`,
-conserved in the pre-2026-07 planning backlog).
+A fact here disagreeing with a live document is a fault of this text: in a checkout,
+record it in the field notes (`.agent/memory/active/field-notes.md`), so that it is
+mended here.
 
 ## Access-Aware Fork (teammate vs external visitor)
 
@@ -183,7 +182,7 @@ without re-detection.
 
 ## Honesty Invariants
 
-Both must hold in every mode:
+All must hold in every mode:
 
 - **Setup-completion attribution.** Distinguish what was set up *this visit* from
   what was already in place — never claim pre-existing work as something you did,
@@ -219,6 +218,6 @@ Both must hold in every mode:
 ## Failure Handling
 
 If a source document is missing or unreadable, report the exact path, continue
-from the remaining sources, note the gap, and suggest flagging it on the
-onboarding status register. Never substitute remembered content for an unreadable
+from the remaining sources, note the gap, and in a checkout suggest recording it in
+the field notes. Never substitute remembered content for an unreadable
 document.

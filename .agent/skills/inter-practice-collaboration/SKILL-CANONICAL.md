@@ -130,7 +130,9 @@ Two situations have their own file. When one applies, read its file in full befo
    this repo, beside the `comms peer-liveness` poll). A watcher is a writer: its heartbeat and seen files are
    writes into the home substrate, so the home's CLI — never your
    native repo's — runs it. Assert watcher liveness with the home's
-   own assertion command before opening any claim.
+   own assertion command before opening any claim. Where the home's rules
+   need none, arm none and open the claim as they say. Where they
+   arm it before registration, do this before step 4.
 6. **Post an adoption event** naming what you are picking up (lane,
    claim, boundary) so the home team sees the pickup; open claims in
    the home's repo-qualified area form.
@@ -206,10 +208,11 @@ Two situations have their own file. When one applies, read its file in full befo
 
 ## Leaving
 
-Close claims you opened (an open pull request is first merged or closed out;
-its claim stays active only where another session has taken it on), stand the watcher down cleanly (a
-final-heartbeat-end event, so the home team reads intent rather than
-silence), and leave a closeout event naming what remains and where the
-lane resumes. An orphaned guest watcher emits false liveness into a
+First merge or close out each open pull request you opened; its claim stays active
+only where another session has taken it on. If you ran a heartbeat, stop its loop,
+then post the final heartbeat-end event while a claim of yours is still open, so the
+home team reads intent rather than silence. Then close every other claim you opened,
+leave a closeout event naming what remains and where the lane resumes, and stand any
+watcher you armed down last. An orphaned guest watcher emits false liveness into a
 foreign estate — supervise it (`--supervisor-pid` or the home's
 equivalent) so it dies with your session.

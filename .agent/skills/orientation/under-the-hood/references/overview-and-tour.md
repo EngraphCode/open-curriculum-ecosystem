@@ -19,7 +19,7 @@ offer the rest — do not dump all five at once):
 5. **Where it is going** — the strategic plans (`.agent/plans/strategic/`).
 
 For an area-scoped overview, draw the same shape from that area's docs (the
-document map below pairs topics with sources). Close with one line offering
+document map pairs topics with sources). Close with one line offering
 depth on any part, or the hands-on walk.
 
 ## Guided tour

@@ -124,12 +124,17 @@ root from recursive commands — where it is missing, add
 
 | Tier                        | Examples                                              | Proof                                                                 |
 | --------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------- |
-| Type-neutral dev tooling    | eslint core, vitest                                   | one in-range sweep commit; lint + knip + type-check + tests firsthand |
+| Type-neutral dev tooling    | eslint core, vitest                                   | one in-range sweep commit; lint, knip, type-check and tests green in the hooks' own runs |
 | Typed / preset lint plugins | boundaries                                            | own micro-cycle; the empirical lint diff is the proof                 |
 | Emission / output formatter | prettier (runtime formatter), codegen engines         | baseline-capture, then committed-fixture oracle byte-identical        |
 | Data-pipeline vendors       | parser/bundler trios feeding the IR or data model     | pipeline + fixture + drift-test surfaces green; coupled deps together |
 | Product runtime             | SDK/server deps, CLI parsing, TUI stacks              | that surface's own test suite, not another workspace's oracle         |
 | Held pins                   | Node-major-coupled types, vendored-compiler alignment, and every hold and exact version in `build-system.md` §Dependency updates, whatever its kind | documented hold with its reopen condition, or its raising proof (turbo: the task input sets, step 4) |
+
+Where a proof here is a suite that the hooks run, the hooks' run is the proof, at the
+commit or at the push that carries it, and the commit body names it as theirs; it is
+never run by hand beside them
+([the quality gates](../../start-right/references/quality-gates.md)).
 
 The tier sets the **proof**. A second classification, made in the same step,
 sets the **sign-off**: the four classes of
@@ -226,11 +231,12 @@ block. Every floor carries an annotation naming the advisory family, the
 path it arrives through, and its **removal condition** (the direct
 dependency's own range clearing the floor). Keep a forced transitive on its
 consumer's supported major (`^3.x` rather than `>=3.x`) when the latest
-major would jump past what consumers declare. Re-run the consumers of every
-forced transitive firsthand. Finish at `pnpm audit` reporting
+major would jump past what consumers declare. Prove the consumers of every
+forced transitive: by their suites in the hooks' run, and firsthand for a use
+that no suite covers. Finish at `pnpm audit` reporting
 zero, but for any residual the owner has accepted as step 0 of the skill body
 says; `docs/engineering/build-system.md` §Dependency updates records those that
-stand. A finding that has a cure is cured. One that has none, or whose cure
+stand. A finding that has a cure is cured, by the rules above. One that has none, or whose cure
 crosses a hold that stands, goes to the owner, and is not finished until the
 owner accepts it.
 

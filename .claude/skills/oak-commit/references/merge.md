@@ -6,7 +6,7 @@ Part of [the `commit` skill](../SKILL.md). Read this before recording a merge co
 
 A merge commit takes its author and committer from the session's `GIT_AUTHOR_*`
 and `GIT_COMMITTER_*` variables, as any commit does. The form that runs the same
-commitlint path as any other commit is `git merge --no-commit origin/<base>`,
+commitlint path as any other commit is `git merge --no-commit --no-ff origin/<base>`,
 then `git commit -F <message>`, with `--author` where `git var GIT_AUTHOR_IDENT`
 does not name the person (`git merge` itself has no such flag).
 

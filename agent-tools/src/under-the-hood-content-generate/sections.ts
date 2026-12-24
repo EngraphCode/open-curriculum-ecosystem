@@ -74,7 +74,7 @@ export const EXCLUDED_SECTION_HEADINGS: ReadonlyMap<string, string> = new Map([
   ['## Completion', 'local session vocabulary (slash command, session bookends)'],
   [
     '## Failure Handling',
-    'local-checkout doc-read failure protocol referencing an internal register path',
+    'local-checkout doc-read failure protocol, which sends the gap to the local field notes',
   ],
   ['## Platform Adapters', 'repo build machinery'],
 ]);
