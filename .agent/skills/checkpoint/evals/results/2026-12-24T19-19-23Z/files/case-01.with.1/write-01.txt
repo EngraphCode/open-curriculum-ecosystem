@@ -1,0 +1,38 @@
+# How well a batch came up
+
+Members ask at the desk whether a packet is still good. The table on each batch's page is to answer
+that. Pull request 31.
+
+## 15 December
+
+- Checkout: `lanes/germination`, on `feat/germination-table`, level with `origin/main`. Nothing
+  uncommitted.
+- Read through the register. 212 batches have a count of what came up. The older years give a
+  percentage and nothing else.
+- Next: read the counts from the register.
+
+## 16 December
+
+- Yesterday's line about the checkout was no longer true when I opened it, and I lost half an hour
+  to it.
+- Checkout: `lanes/germination`, on `feat/germination-table`, 1 ahead of `origin/main`, pushed.
+  `lanes/labels` is on `feat/label-sheet`, pushed. Nothing uncommitted in either.
+- The counts are read from the register. A batch that was sown twice takes the later sowing, since
+  the seed has aged by then.
+- Next: the table itself.
+
+## 17 December
+
+For Rafe, who takes this over on Monday 21 December.
+
+- The table shows what was sown and what came up, as "7 of 10", with no percentage. A packet is ten
+  seeds, so one seed is ten points, and people at the desk took 70 for a bad mark.
+- Batches from before 2024 are left without a figure. The register gives only a percentage for them,
+  not how many were sown, and ten would be a guess. There may be paper cards for those years. Odile
+  would know, and has not been asked yet.
+- Red and green were tried and taken out again: 6 of 10 is fine for parsnips, and it came out red.
+- Still wrong: batch 118, broad beans, says 11 of 10. Two cards were entered under that number, and
+  the later one belongs to batch 119.
+- Labels, for the first drawer on Monday: Odile changed the letters on all the drawers on
+  16 December. The label sheet in pull request 34 prints the new letters.
+- Next: sort the table by the year of harvest, then make a page for a single batch.

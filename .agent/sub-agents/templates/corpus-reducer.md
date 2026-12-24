@@ -34,18 +34,9 @@ prompt) into mechanism-grained and longitudinal candidate patterns. The
 schema-forced structured output carries the candidates; id uniqueness and
 counts are re-verified deterministically at the checkpoint boundary.
 
-## Reading Requirements (loader-capable platform variants)
-
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
-
-These fire where the platform variant loads this template (the Codex
-adapter). The Claude wrapper deliberately cannot load it: a
-zero-tools role cannot `Read`, and every dispatch inlines the complete
-leaf-signal inputs.
-
 ## Capability envelope (least privilege, probe-verified 2026-07-02)
 
+- **The tools that this agent holds today are not proved.** The probe of 2026-07-02, described below, found none, but Claude Code sessions in December 2026 list this agent with all tools. Probe again before the next run of any workflow that starts it.
 - `tools:` with a NULL value (the field present, the value empty) is the
   zero-tools shape — probed live: no visible tools, and the schema-forced
   structured output still arrives. Do not "tidy" the field: `tools: []` and

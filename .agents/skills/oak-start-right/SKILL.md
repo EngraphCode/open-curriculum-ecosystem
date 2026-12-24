@@ -81,7 +81,7 @@ Read the one for the point you are at, in full, before acting at that point.
 | [`references/choosing-the-mode.md`](../../../.agent/skills/start-right/references/choosing-the-mode.md) | At step 4 of the reading order, with the claims reference, before recording a claim: the solo test and its three reads, what a solo seat does and does not do, and the two team modes |
 | [`references/commitments.md`](../../../.agent/skills/start-right/references/commitments.md) | After the reading order, before the first edit: the landing target and finish condition, the `/rename` suggestion, the work shape, session priority and the guiding questions |
 | [`references/operator-profile.md`](../../../.agent/skills/start-right/references/operator-profile.md) | At step 3 of the reading order, after the knowledge-loop surfaces: pulling, checking and reading the operator profile, and what its absence means |
-| [`references/claims-and-identity.md`](../../../.agent/skills/start-right/references/claims-and-identity.md) | At step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state: reading the queue, registering active areas, deriving the identity and running the preflight |
+| [`references/claims-and-identity.md`](../../../.agent/skills/start-right/references/claims-and-identity.md) | At step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state: registering active areas, deriving the identity and running the preflight |
 | [`references/human-and-host.md`](../../../.agent/skills/start-right/references/human-and-host.md) | After step 6 of the reading order: resolving the collaborating human, and reading host health correctly for the platform |
 | [`references/checkouts.md`](../../../.agent/skills/start-right/references/checkouts.md) | In the primary checkout at session open and after each merge; on finding an uncommitted change there; in a fresh worktree or clone before any gate: install and build, the pinned shellcheck, the browser binaries, and seeding the collaboration state |
 | [`references/quality-gates.md`](../../../.agent/skills/start-right/references/quality-gates.md) | Before the first commit or push, and when a gate refuses: which hook runs which gate, the commands that cure a refusal, and the Practice health commands |
@@ -92,7 +92,7 @@ Read the one for the point you are at, in full, before acting at that point.
 | [`references/two-seat-mode.md`](../../../.agent/skills/start-right/references/two-seat-mode.md) | When the team has exactly two active participants: what drops, what is kept and the state line |
 | [`references/inherited-tree.md`](../../../.agent/skills/start-right/references/inherited-tree.md) | When any team-start report names a working tree that is not clean, or a solo seat inherits one: electing one gate-runner, running the gates, the gate-state report and acting on it |
 | [`references/team-responsibilities.md`](../../../.agent/skills/start-right/references/team-responsibilities.md) | When a team chooses or changes who does what: the pressure, the team route and the session-local responsibilities |
-| [`references/director-craft.md`](../../../.agent/skills/start-right/references/director-craft.md) | When you hold the Director role, before you route: its method |
+| [`references/director-craft.md`](../../../.agent/skills/start-right/references/director-craft.md) | When you are the Coordinator, before you route: the role's method |
 | [`references/team-cadence.md`](../../../.agent/skills/start-right/references/team-cadence.md) | Once a team session is active, and whenever the work or the team's size changes: the trace to leave, the 120-second sweep and progress report, and dissolving a role |
 | [`references/closeout.md`](../../../.agent/skills/start-right/references/closeout.md) | Before leaving a session, solo or in a team: who runs `checkpoint` and `graduate`, the final heartbeat, claim disposition and the team-member closeout |
 | [`references/handoffs.md`](../../../.agent/skills/start-right/references/handoffs.md) | When the owner calls a handoff of in-flight work, or a coordinator or other singleton role changes hands: the five steps, and the two moments |
@@ -157,8 +157,7 @@ Read in order; stop at whichever answers your next-step question:
 2. @.agent/memory/operational/threads/README.md — thread convention + identity discipline (PDR-027)
 3. `.agent/memory/operational/threads/<slug>.next-session.md` — the thread record for any thread the session will touch (carries identity, next-session landing, _and lane state_)
 4. `.agent/state/collaboration/active-claims.json` — active-claims
-   registry (the advisory commit queue is machine-local per-intent
-   state; read it with `pnpm agent-tools:commit-queue -- list`)
+   registry
 5. `.agent/state/collaboration/shared-comms-log.md` — generated recent
    free-form collaboration context
 6. `.agent/state/collaboration/conversations/*.json` — open decision

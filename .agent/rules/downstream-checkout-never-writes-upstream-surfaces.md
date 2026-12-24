@@ -50,9 +50,11 @@ repositories. Calls with no repository target (a `users/...` endpoint, a
   tracker or chat. For Oak the ban on repositories is in force: since
   2026-12-19, by the owner's word and until further notice, all work on OCE is
   carried out only on the Engraph fork and never on Oak's repositories. Oak's
-  other systems were opened on 2026-11-02, under Oak's bot identity, except
-  that the fork never uses Linear
-  ([`linear-mcp-team-and-project-hygiene`](linear-mcp-team-and-project-hygiene.md)).
+  other systems are closed by default, for reading as for writing (owner,
+  2026-12-24, verbatim: "no access to Oak's systems by default, read access to
+  Oak GitHub"; and, of Oak's own, "Notion and Linear are out of bounds").
+  Oak's public web pages are not part of this limit. On tickets, see
+  [`linear-mcp-team-and-project-hygiene`](linear-mcp-team-and-project-hygiene.md).
 - **Every repository-scoped call names its repository explicitly** —
   the checkout's own by default; the upstream's only under an
   owner-permitted read, and named explicitly then too. `gh` takes

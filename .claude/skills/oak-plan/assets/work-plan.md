@@ -8,8 +8,8 @@ type: WorkPlan
 # The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
 # A work plan has exactly one `title`, in words. Put one that is all digits in quotes.
 title:
-# The number by which other pages cite a work plan within the delivery plan that it serves or whose slot it takes. A work plan with neither has no number, and is known by its `id`. The number is a name, and says nothing of the order of work.
-# A work plan with `serves` or `takes_slot_of` has exactly one `number`, a whole number from 1 up, without quotes, and one with neither has none. Add it, mend it or take it out.
+# The number by which other pages cite a work plan within the delivery plan that it serves. A work plan that serves none has no number, and is known by its `id`. The number is a name, and says nothing of the order of work.
+# A work plan with `serves` has exactly one `number`, a whole number from 1 up, without quotes, and one without it has none. Add it, mend it or take it out.
 number:
 # The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
 # Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out.
@@ -18,17 +18,14 @@ themes:
 # The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request.
 # The `serves` of a work plan is the `id` of one delivery plan, and of nothing else. Look for a second one, for a plan of another tier, or for a file name in its place.
 serves:
-# What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed. A plan has either this or `serves`, and not both.
-# Only a work plan of `kind: bug fix` or `kind: critical advisory` has `restores`, and it restores one thing: a criterion of a strategic plan with `accepted: true`, as that plan's `id`, `#` and its own, or, for an advisory, a thing that we run, as a package URL (pkg:...) or a web address.
+# What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both.
+# Only a work plan of `kind: bug fix`, `kind: critical advisory` or `kind: maintenance` has `restores`, and it restores one thing: a criterion of a strategic plan with `accepted: true`, as that plan's `id`, `#` and its own, or the thing in use, as a package URL (pkg:...) or a web address.
 restores:
-# The delivery plan, live while the work is open, against whose limits a work plan that restores something is counted. It is not that work plan's parent. A work plan with `serves` has none. Where none is live, leave it out.
-# Such as `<the id of a live delivery plan>`.
-takes_slot_of:
 # Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
 # A work plan has one `kind`: new work, critical advisory, bug fix or maintenance. One with `restores` states its own, and one with `serves` may leave it to its delivery plan, if that gives one. Add it here, or mend it.
 # `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
-# `bug fix`: Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix.
+# `bug fix`: Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix.
 # `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
 # The fact that calls for this work, when it is a critical advisory or maintenance.
@@ -66,7 +63,7 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins.
+        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.
@@ -141,10 +138,16 @@ closed:
   # `closed` has exactly one `at`: the time at which the work plan ended, with its zone, such as 2026-12-23T12:32:15Z.
   at:
   # How the work plan ended.
-  # `closed` has exactly one `as`: done or abandoned.
+  # `closed` has exactly one `as`: done or stopped.
   # `done`: Ended with every one of its criteria met.
-  # `abandoned`: Ended by a decision, because what it was for is no longer wanted, and nothing that it made is in use. Work that is in use or still wanted, and misses a criterion, has not ended: it stays open.
+  # `stopped`: Ended by a decision before every one of its criteria was met.
   as:
+  # Why the work was stopped, and which of its criteria are not met.
+  # `closed` with `as: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. With `as: done` it has none. Add it, mend it or take it out.
+  why:
+  # What would change the decision to stop the work.
+  # `closed` with `as: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". With `as: done` it has none. Add it, mend it or take it out.
+  reconsider_when:
 ---
 
 #

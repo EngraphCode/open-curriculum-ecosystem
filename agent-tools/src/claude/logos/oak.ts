@@ -15,12 +15,8 @@
  * @packageDocumentation
  */
 
-import type { Logo, LogoFrame } from '../logo.js';
-
-/** One picture of the mark, painted in the terminal theme's green. */
-function inGreen(rows: readonly string[]): LogoFrame {
-  return rows.map((text) => [{ text, ink: 'green' }]);
-}
+import type { Logo } from '../logo.js';
+import { inGreen } from './in-green.js';
 
 /**
  * Five rows by seven columns of braille: the conversion, with two hand-tuned dots

@@ -54,9 +54,6 @@ programmes   checkpoint ──────────────▶ modes; wor
                                           recursion to its fixed point
              graduate, until done ▶ start-right's grounding, its own steps
              start-right ──────────────▶ grounding over everything
-             go ───────────────────────▶ start-right's grounding at each GROUNDING
-                                          step; the ACTION/REVIEW/GROUNDING
-                                          cadence over a session's todo list
 
 workflows    graduate ─────────▶ modes at drain-open; loss-scan
                                           discipline per checkpoint's safety sweep;

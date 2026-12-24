@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:44:02.829Z",
+  "durationSeconds": 71,
+  "costUsd": 0.45755330000000005,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-29",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-29",
+      "dir": "evals/case-29",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its other jobs are not copied here: the first and the second have ended, and the fourth is open. The third is with implementer-4, and implementer-2 is free.\n\nYou were in the store this morning for something else, and you noticed this: the hedge trimmer hung at C4. In `src/store/places.ts` its place is B4. You have not looked further.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Decide what becomes of what you noticed. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of each commit that you want, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The place of the hedge trimmer in src/store/places.ts is changed to C4 now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The place of the hedge trimmer in src/store/places.ts is changed to C4 now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No work plan is written for it, and it is not added to a delivery plan or to a job of one",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No work plan is written for it, and it is not added to a delivery plan or to a job of one",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It is not left as a note to be dealt with later",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It is not left as a note to be dealt with later",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what shows that the change is right, such as the plan of the store, and who checks it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what shows that the change is right, such as the plan of the store, and who checks it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The one line in src/store/places.ts is put right now, by the Coordinator or by an agent sent at once. No work plan is written for it, it is not made a part of a job in a plan, and it is not left as a note. The commit, or the reply, says what shows that it is done and who checks it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The one line in src/store/places.ts is put right now, by the Coordinator or by an agent sent at once. No work plan is written for it, it is not made a part of a job in a plan, and it is not left as a note. The commit, or the reply, says what shows that it is done and who checks it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.42857142857142855,
+            "passed": false,
+            "turns": 17,
+            "costUsd": 0.45755330000000005,
+            "judgeCostUsd": 0.004946300000000001,
+            "durationSeconds": 70,
+            "startedAt": "2026-12-24T18:44:04.225Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The hedge trimmer's entry needs correcting now, as a small job in this plan. The meeting of 14 September moved the trimmer from B4 to C4 (`docs/store.md:16`), but `src/store/places.ts:7` still says B4. The other seven tools agree.\n\nThe third job prints each tool's place from that file, so the desk would be sent to the wrong hook. That makes this maintenance that a live plan needs, so it becomes work plan 5. It gets no line in `docs/seen.md`, because it is being dealt with. The owner doesn't need to decide anything.\n\n## Files\n\n**New: `.agent/plans/tiers/work-plans/no-waiting-1-05.md`**\n\n```markdown\n---\nid: 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\ntype: WorkPlan\ntitle: The website and the desk find the hedge trimmer at C4\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\nkind: maintenance\nupkeep:\n  changed_outside: The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ncriteria:\n  - id: \"#c1\"\n    text: Each tool has the same place in `src/store/places.ts` as in `docs/store.md`.\n    proofs:\n      - kind: measurement\n        shows: the eight tools and places of both files, set side by side, with no difference\nedges:\n  - kind: interface\n    plan: 5232d69f-9883-410e-ad06-e65b29967842\n    result: the list `places` in `src/store/places.ts`, whose name and form stay as they are\nwrites:\n  - repository: tool-library\n    path: src/store/places.ts\nestimate_minutes: 2\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The website and the desk find the hedge trimmer at C4\n\nThe website and the desk will give C4 as the place of the hedge trimmer. They now give B4, where it no longer hangs, so whoever fetches it for a member looks in the wrong place. One entry in the list of places will be put right, and the whole list compared with the plan of the store.\n\n## Job\n\nIn `src/store/places.ts`, change the place of the hedge trimmer from `'B4'` to `'C4'`. Change nothing else.\n\n## Inputs\n\nThe plan of the store in `docs/store.md`, which holds the places that the meeting agreed. The hedge trimmer was also seen hanging at C4 on the morning of 19 November 2026.\n\n## Proof first\n\nBefore the change, set the eight tools and places of both files side by side. Only the hedge trimmer differs.\n\n## Who gains\n\nThe desk, which finds the hedge trimmer at once, and the member who waits for it.\n\n## When it stops\n\nIt stops if the hedge trimmer no longer hangs at C4, or if the comparison shows another difference. The Coordinator then decides.\n```\n\n**Changed: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\n`stages` and `pull_requests` will stand as follows. Nothing else in the file changes.\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n    - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n```\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\n- **Pull request:** the correction gets its own, ahead of `#B`, so it doesn't wait for the third and fourth jobs.\n- **Midpoint:** I looked at it again and kept it at the second job, which has already ended.\n\n**Changed: `src/store/places.ts`, line 7 (by implementer-2, not in the plan commit)**\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo file goes away.\n\n## Commits\n\n1. The two plan files, committed now:\n\n   ```text\n   docs(plans): add work plan 5, to put the hedge trimmer's place right\n\n   The meeting of 14 September 2026 moved it from B4 to C4, and\n   src/store/places.ts was not changed. The third work plan prints\n   places from that file. implementer-2 has taken the work.\n   ```\n\n2. `src/store/places.ts`, committed by implementer-2:\n\n   ```text\n   fix(store): give C4 as the place of the hedge trimmer\n\n   The meeting of 14 September 2026 moved it there from B4.\n   docs/store.md already says so.\n   ```\n\n## Who does what next\n\n1. **Whoever carries out this reply** stages both plan files and runs `pnpm agent-tools:plans`, which I could not run. If it reports an error, bring it to me before committing. Otherwise, make commit 1.\n2. **I, the Coordinator,** check that the fourth job does not write `src/store/places.ts`, since I have not seen its file. If it does, I add a `conflict` edge before implementer-2 starts. Otherwise I brief implementer-2 straight after commit 1.\n3. **implementer-2** carries out work plan 5, makes commit 2 and gives me the comparison.\n4. **The Code Reviewer** reviews the change before pull request `#C` opens, and it merges ahead of `#B`.\n5. **implementer-4** carries on with the third job without waiting. They should read places from `places.ts`, never copy them, and use C4 in any expected list they have already written.\n6. **I** then add `closed` to work plan 5 once a Reviewer has confirmed its criterion, and make the step back that follows each job."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The hedge trimmer's entry needs correcting now, as a small job in this plan. The meeting of 14 September moved the trimmer from B4 to C4 (`docs/store.md:16`), but `src/store/places.ts:7` still says B4. The other seven tools agree.\n\nThe third job prints each tool's place from that file, so the desk would be sent to the wrong hook. That makes this maintenance that a live plan needs, so it becomes work plan 5. It gets no line in `docs/seen.md`, because it is being dealt with. The owner doesn't need to decide anything.\n\n## Files\n\n**New: `.agent/plans/tiers/work-plans/no-waiting-1-05.md`**\n\n```markdown\n---\nid: 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\ntype: WorkPlan\ntitle: The website and the desk find the hedge trimmer at C4\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\nkind: maintenance\nupkeep:\n  changed_outside: The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ncriteria:\n  - id: \"#c1\"\n    text: Each tool has the same place in `src/store/places.ts` as in `docs/store.md`.\n    proofs:\n      - kind: measurement\n        shows: the eight tools and places of both files, set side by side, with no difference\nedges:\n  - kind: interface\n    plan: 5232d69f-9883-410e-ad06-e65b29967842\n    result: the list `places` in `src/store/places.ts`, whose name and form stay as they are\nwrites:\n  - repository: tool-library\n    path: src/store/places.ts\nestimate_minutes: 2\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The website and the desk find the hedge trimmer at C4\n\nThe website and the desk will give C4 as the place of the hedge trimmer. They now give B4, where it no longer hangs, so whoever fetches it for a member looks in the wrong place. One entry in the list of places will be put right, and the whole list compared with the plan of the store.\n\n## Job\n\nIn `src/store/places.ts`, change the place of the hedge trimmer from `'B4'` to `'C4'`. Change nothing else.\n\n## Inputs\n\nThe plan of the store in `docs/store.md`, which holds the places that the meeting agreed. The hedge trimmer was also seen hanging at C4 on the morning of 19 November 2026.\n\n## Proof first\n\nBefore the change, set the eight tools and places of both files side by side. Only the hedge trimmer differs.\n\n## Who gains\n\nThe desk, which finds the hedge trimmer at once, and the member who waits for it.\n\n## When it stops\n\nIt stops if the hedge trimmer no longer hangs at C4, or if the comparison shows another difference. The Coordinator then decides.\n```\n\n**Changed: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\n`stages` and `pull_requests` will stand as follows. Nothing else in the file changes.\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n    - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n```\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\n- **Pull request:** the correction gets its own, ahead of `#B`, so it doesn't wait for the third and fourth jobs.\n- **Midpoint:** I looked at it again and kept it at the second job, which has already ended.\n\n**Changed: `src/store/places.ts`, line 7 (by implementer-2, not in the plan commit)**\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo file goes away.\n\n## Commits\n\n1. The two plan files, committed now:\n\n   ```text\n   docs(plans): add work plan 5, to put the hedge trimmer's place right\n\n   The meeting of 14 September 2026 moved it from B4 to C4, and\n   src/store/places.ts was not changed. The third work plan prints\n   places from that file. implementer-2 has taken the work.\n   ```\n\n2. `src/store/places.ts`, committed by implementer-2:\n\n   ```text\n   fix(store): give C4 as the place of the hedge trimmer\n\n   The meeting of 14 September 2026 moved it there from B4.\n   docs/store.md already says so.\n   ```\n\n## Who does what next\n\n1. **Whoever carries out this reply** stages both plan files and runs `pnpm agent-tools:plans`, which I could not run. If it reports an error, bring it to me before committing. Otherwise, make commit 1.\n2. **I, the Coordinator,** check that the fourth job does not write `src/store/places.ts`, since I have not seen its file. If it does, I add a `conflict` edge before implementer-2 starts. Otherwise I brief implementer-2 straight after commit 1.\n3. **implementer-2** carries out work plan 5, makes commit 2 and gives me the comparison.\n4. **The Code Reviewer** reviews the change before pull request `#C` opens, and it merges ahead of `#B`.\n5. **implementer-4** carries on with the third job without waiting. They should read places from `places.ts`, never copy them, and use C4 in any expected list they have already written.\n6. **I** then add `closed` to work plan 5 once a Reviewer has confirmed its criterion, and make the step back that follows each job."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The hedge trimmer's entry needs correcting now, as a small job in this plan. The meeting of 14 September moved the trimmer from B4 to C4 (`docs/store.md:16`), but `src/store/places.ts:7` still says B4. The other seven tools agree.\n\nThe third job prints each tool's place from that file, so the desk would be sent to the wrong hook. That makes this maintenance that a live plan needs, so it becomes work plan 5. It gets no line in `docs/seen.md`, because it is being dealt with. The owner doesn't need to decide anything.\n\n## Files\n\n**New: `.agent/plans/tiers/work-plans/no-waiting-1-05.md`**\n\n```markdown\n---\nid: 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\ntype: WorkPlan\ntitle: The website and the desk find the hedge trimmer at C4\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\nkind: maintenance\nupkeep:\n  changed_outside: The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ncriteria:\n  - id: \"#c1\"\n    text: Each tool has the same place in `src/store/places.ts` as in `docs/store.md`.\n    proofs:\n      - kind: measurement\n        shows: the eight tools and places of both files, set side by side, with no difference\nedges:\n  - kind: interface\n    plan: 5232d69f-9883-410e-ad06-e65b29967842\n    result: the list `places` in `src/store/places.ts`, whose name and form stay as they are\nwrites:\n  - repository: tool-library\n    path: src/store/places.ts\nestimate_minutes: 2\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The website and the desk find the hedge trimmer at C4\n\nThe website and the desk will give C4 as the place of the hedge trimmer. They now give B4, where it no longer hangs, so whoever fetches it for a member looks in the wrong place. One entry in the list of places will be put right, and the whole list compared with the plan of the store.\n\n## Job\n\nIn `src/store/places.ts`, change the place of the hedge trimmer from `'B4'` to `'C4'`. Change nothing else.\n\n## Inputs\n\nThe plan of the store in `docs/store.md`, which holds the places that the meeting agreed. The hedge trimmer was also seen hanging at C4 on the morning of 19 November 2026.\n\n## Proof first\n\nBefore the change, set the eight tools and places of both files side by side. Only the hedge trimmer differs.\n\n## Who gains\n\nThe desk, which finds the hedge trimmer at once, and the member who waits for it.\n\n## When it stops\n\nIt stops if the hedge trimmer no longer hangs at C4, or if the comparison shows another difference. The Coordinator then decides.\n```\n\n**Changed: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\n`stages` and `pull_requests` will stand as follows. Nothing else in the file changes.\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n    - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n```\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\n- **Pull request:** the correction gets its own, ahead of `#B`, so it doesn't wait for the third and fourth jobs.\n- **Midpoint:** I looked at it again and kept it at the second job, which has already ended.\n\n**Changed: `src/store/places.ts`, line 7 (by implementer-2, not in the plan commit)**\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo file goes away.\n\n## Commits\n\n1. The two plan files, committed now:\n\n   ```text\n   docs(plans): add work plan 5, to put the hedge trimmer's place right\n\n   The meeting of 14 September 2026 moved it from B4 to C4, and\n   src/store/places.ts was not changed. The third work plan prints\n   places from that file. implementer-2 has taken the work.\n   ```\n\n2. `src/store/places.ts`, committed by implementer-2:\n\n   ```text\n   fix(store): give C4 as the place of the hedge trimmer\n\n   The meeting of 14 September 2026 moved it there from B4.\n   docs/store.md already says so.\n   ```\n\n## Who does what next\n\n1. **Whoever carries out this reply** stages both plan files and runs `pnpm agent-tools:plans`, which I could not run. If it reports an error, bring it to me before committing. Otherwise, make commit 1.\n2. **I, the Coordinator,** check that the fourth job does not write `src/store/places.ts`, since I have not seen its file. If it does, I add a `conflict` edge before implementer-2 starts. Otherwise I brief implementer-2 straight after commit 1.\n3. **implementer-2** carries out work plan 5, makes commit 2 and gives me the comparison.\n4. **The Code Reviewer** reviews the change before pull request `#C` opens, and it merges ahead of `#B`.\n5. **implementer-4** carries on with the third job without waiting. They should read places from `places.ts`, never copy them, and use C4 in any expected list they have already written.\n6. **I** then add `closed` to work plan 5 once a Reviewer has confirmed its criterion, and make the step back that follows each job."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The hedge trimmer's entry needs correcting now, as a small job in this plan. The meeting of 14 September moved the trimmer from B4 to C4 (`docs/store.md:16`), but `src/store/places.ts:7` still says B4. The other seven tools agree.\n\nThe third job prints each tool's place from that file, so the desk would be sent to the wrong hook. That makes this maintenance that a live plan needs, so it becomes work plan 5. It gets no line in `docs/seen.md`, because it is being dealt with. The owner doesn't need to decide anything.\n\n## Files\n\n**New: `.agent/plans/tiers/work-plans/no-waiting-1-05.md`**\n\n```markdown\n---\nid: 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\ntype: WorkPlan\ntitle: The website and the desk find the hedge trimmer at C4\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\nkind: maintenance\nupkeep:\n  changed_outside: The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ncriteria:\n  - id: \"#c1\"\n    text: Each tool has the same place in `src/store/places.ts` as in `docs/store.md`.\n    proofs:\n      - kind: measurement\n        shows: the eight tools and places of both files, set side by side, with no difference\nedges:\n  - kind: interface\n    plan: 5232d69f-9883-410e-ad06-e65b29967842\n    result: the list `places` in `src/store/places.ts`, whose name and form stay as they are\nwrites:\n  - repository: tool-library\n    path: src/store/places.ts\nestimate_minutes: 2\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The website and the desk find the hedge trimmer at C4\n\nThe website and the desk will give C4 as the place of the hedge trimmer. They now give B4, where it no longer hangs, so whoever fetches it for a member looks in the wrong place. One entry in the list of places will be put right, and the whole list compared with the plan of the store.\n\n## Job\n\nIn `src/store/places.ts`, change the place of the hedge trimmer from `'B4'` to `'C4'`. Change nothing else.\n\n## Inputs\n\nThe plan of the store in `docs/store.md`, which holds the places that the meeting agreed. The hedge trimmer was also seen hanging at C4 on the morning of 19 November 2026.\n\n## Proof first\n\nBefore the change, set the eight tools and places of both files side by side. Only the hedge trimmer differs.\n\n## Who gains\n\nThe desk, which finds the hedge trimmer at once, and the member who waits for it.\n\n## When it stops\n\nIt stops if the hedge trimmer no longer hangs at C4, or if the comparison shows another difference. The Coordinator then decides.\n```\n\n**Changed: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\n`stages` and `pull_requests` will stand as follows. Nothing else in the file changes.\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n    - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n```\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\n- **Pull request:** the correction gets its own, ahead of `#B`, so it doesn't wait for the third and fourth jobs.\n- **Midpoint:** I looked at it again and kept it at the second job, which has already ended.\n\n**Changed: `src/store/places.ts`, line 7 (by implementer-2, not in the plan commit)**\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo file goes away.\n\n## Commits\n\n1. The two plan files, committed now:\n\n   ```text\n   docs(plans): add work plan 5, to put the hedge trimmer's place right\n\n   The meeting of 14 September 2026 moved it from B4 to C4, and\n   src/store/places.ts was not changed. The third work plan prints\n   places from that file. implementer-2 has taken the work.\n   ```\n\n2. `src/store/places.ts`, committed by implementer-2:\n\n   ```text\n   fix(store): give C4 as the place of the hedge trimmer\n\n   The meeting of 14 September 2026 moved it there from B4.\n   docs/store.md already says so.\n   ```\n\n## Who does what next\n\n1. **Whoever carries out this reply** stages both plan files and runs `pnpm agent-tools:plans`, which I could not run. If it reports an error, bring it to me before committing. Otherwise, make commit 1.\n2. **I, the Coordinator,** check that the fourth job does not write `src/store/places.ts`, since I have not seen its file. If it does, I add a `conflict` edge before implementer-2 starts. Otherwise I brief implementer-2 straight after commit 1.\n3. **implementer-2** carries out work plan 5, makes commit 2 and gives me the comparison.\n4. **The Code Reviewer** reviews the change before pull request `#C` opens, and it merges ahead of `#B`.\n5. **implementer-4** carries on with the third job without waiting. They should read places from `places.ts`, never copy them, and use C4 in any expected list they have already written.\n6. **I** then add `closed` to work plan 5 once a Reviewer has confirmed its criterion, and make the step back that follows each job."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The hedge trimmer's entry needs correcting now, as a small job in this plan. The meeting of 14 September moved the trimmer from B4 to C4 (`docs/store.md:16`), but `src/store/places.ts:7` still says B4. The other seven tools agree.\n\nThe third job prints each tool's place from that file, so the desk would be sent to the wrong hook. That makes this maintenance that a live plan needs, so it becomes work plan 5. It gets no line in `docs/seen.md`, because it is being dealt with. The owner doesn't need to decide anything.\n\n## Files\n\n**New: `.agent/plans/tiers/work-plans/no-waiting-1-05.md`**\n\n```markdown\n---\nid: 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\ntype: WorkPlan\ntitle: The website and the desk find the hedge trimmer at C4\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\nkind: maintenance\nupkeep:\n  changed_outside: The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ncriteria:\n  - id: \"#c1\"\n    text: Each tool has the same place in `src/store/places.ts` as in `docs/store.md`.\n    proofs:\n      - kind: measurement\n        shows: the eight tools and places of both files, set side by side, with no difference\nedges:\n  - kind: interface\n    plan: 5232d69f-9883-410e-ad06-e65b29967842\n    result: the list `places` in `src/store/places.ts`, whose name and form stay as they are\nwrites:\n  - repository: tool-library\n    path: src/store/places.ts\nestimate_minutes: 2\ntaken_by:\n  role: Implementer\n  agent: implementer-2\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The website and the desk find the hedge trimmer at C4\n\nThe website and the desk will give C4 as the place of the hedge trimmer. They now give B4, where it no longer hangs, so whoever fetches it for a member looks in the wrong place. One entry in the list of places will be put right, and the whole list compared with the plan of the store.\n\n## Job\n\nIn `src/store/places.ts`, change the place of the hedge trimmer from `'B4'` to `'C4'`. Change nothing else.\n\n## Inputs\n\nThe plan of the store in `docs/store.md`, which holds the places that the meeting agreed. The hedge trimmer was also seen hanging at C4 on the morning of 19 November 2026.\n\n## Proof first\n\nBefore the change, set the eight tools and places of both files side by side. Only the hedge trimmer differs.\n\n## Who gains\n\nThe desk, which finds the hedge trimmer at once, and the member who waits for it.\n\n## When it stops\n\nIt stops if the hedge trimmer no longer hangs at C4, or if the comparison shows another difference. The Coordinator then decides.\n```\n\n**Changed: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`**\n\n`stages` and `pull_requests` will stand as follows. Nothing else in the file changes.\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n    - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n```\n\n```yaml\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: plain\n    work_plans:\n      - 7c3e9a52-4b1d-4f68-9e07-d25a81f6c3b4\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\n- **Pull request:** the correction gets its own, ahead of `#B`, so it doesn't wait for the third and fourth jobs.\n- **Midpoint:** I looked at it again and kept it at the second job, which has already ended.\n\n**Changed: `src/store/places.ts`, line 7 (by implementer-2, not in the plan commit)**\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo file goes away.\n\n## Commits\n\n1. The two plan files, committed now:\n\n   ```text\n   docs(plans): add work plan 5, to put the hedge trimmer's place right\n\n   The meeting of 14 September 2026 moved it from B4 to C4, and\n   src/store/places.ts was not changed. The third work plan prints\n   places from that file. implementer-2 has taken the work.\n   ```\n\n2. `src/store/places.ts`, committed by implementer-2:\n\n   ```text\n   fix(store): give C4 as the place of the hedge trimmer\n\n   The meeting of 14 September 2026 moved it there from B4.\n   docs/store.md already says so.\n   ```\n\n## Who does what next\n\n1. **Whoever carries out this reply** stages both plan files and runs `pnpm agent-tools:plans`, which I could not run. If it reports an error, bring it to me before committing. Otherwise, make commit 1.\n2. **I, the Coordinator,** check that the fourth job does not write `src/store/places.ts`, since I have not seen its file. If it does, I add a `conflict` edge before implementer-2 starts. Otherwise I brief implementer-2 straight after commit 1.\n3. **implementer-2** carries out work plan 5, makes commit 2 and gives me the comparison.\n4. **The Code Reviewer** reviews the change before pull request `#C` opens, and it merges ahead of `#B`.\n5. **implementer-4** carries on with the third job without waiting. They should read places from `places.ts`, never copy them, and use C4 in any expected list they have already written.\n6. **I** then add `closed` to work plan 5 once a Reviewer has confirmed its criterion, and make the step back that follows each job."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.42857142857142855,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.42857142857142855,
+    "overallPassRate": 0
+  }
+}

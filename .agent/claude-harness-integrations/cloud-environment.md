@@ -174,10 +174,10 @@ Conditions that keep the policy honest:
      `pnpm exec tsx agent-tools/src/version-guard/prevent-accidental-major-version.ts <draft>`.
      Its path-safety contract only accepts files under the real git
      directory: resolve with `git rev-parse --absolute-git-dir` (in a linked
-     worktree `.git` is a file) and make the draft **intent-scoped** — a
+     worktree `.git` is a file) and make the draft **your own** — a
      shared fixed name races between agents on one worktree (the commit
-     skill's proven concurrency class) — e.g.
-     `"$(git rev-parse --absolute-git-dir)/COMMIT_MSG_<intent-id>"`.
+     skill, `worktree.md`) — e.g.
+     `"$(git rev-parse --absolute-git-dir)/COMMIT_MSG_<a name only you use>"`.
 
   4. **Pre-push secret scan** (`.husky/pre-push` runs gitleaks before
      transfer): scan **the outgoing commits only, before every push** —
@@ -186,7 +186,7 @@ Conditions that keep the policy honest:
      machine; only the pre-transfer scan can. The instrument mirrors the
      hook's own scope (pushed commits, not history — CI's `pnpm secrets:scan`
      reads the whole history as the comprehensive backstop):
-     `gitleaks detect --redact=100 --source . --log-opts="--remerge-diff --no-color origin/<branch>..HEAD"`.
+     `gitleaks detect --redact=100 --config .gitleaks.toml --source . --log-opts="--remerge-diff --text --no-color origin/<branch>..HEAD"`.
      Its exit code speaks of leaks alone, so read its log too: a line of level
      `ERR` means the scan did not finish, and nothing is pushed until it does
      (first push of a branch: range from the default branch's ref on `origin`). That range covers

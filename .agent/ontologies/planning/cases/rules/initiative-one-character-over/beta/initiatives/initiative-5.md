@@ -4,7 +4,7 @@ type: Initiative
 title: Growers print a yearly almanac
 themes:
   - readings
-state: retired
+state: inactive
 priority: 5
 reviews:
   - perspective: is it still wanted

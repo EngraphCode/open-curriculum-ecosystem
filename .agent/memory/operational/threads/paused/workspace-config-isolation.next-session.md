@@ -114,6 +114,8 @@ rulings, the capability facts and the flagged bounds are kept below verbatim.
 
 ## Participating agent identities (PDR-027)
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | platform | model | agent_name | role | last_session |
 |---|---|---|---|---|
 | claude-code | claude-fable-5 | Wren calls Downdraft | implementer | 2026-08-12 |

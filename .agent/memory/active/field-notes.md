@@ -1849,8 +1849,8 @@ named; not checked on Fable.
   in every list at once: read too broadly, it deleted the exchange capability; read as
   substitution, it relabelled. A few sample items, finished whole and read against the owner's
   intent, show the reading before the fleet runs. One instance.
-- **A scripted cutter over-cuts by class.** In the first run (its commits are on the kept branch
-  `docs/remove-sibling-references`, commit `ac99e9648`), one agent cut history archives by script.
+- **A scripted cutter over-cuts by class.** In the first run (its commits are in pull request 466;
+  `ac99e9648` records the lessons), one agent cut history archives by script.
   A later agent found whole classes of false positives: "port line", "ported from",
   "merge-back", and a sentence span that ran past its end. It restored them from the base commit.
   A cutter's log is checked class by class before its output is trusted. One instance.
@@ -3138,3 +3138,33 @@ one instance each, but for the fourth, which is a measurement.
   `prevent-accidental-major-version`. The real analyser made no release from such a header, and the
   check's message and the documentation had to be written again. What it changes: before a check is
   changed for a reason, the reason is tried on the real tool, before anybody builds.
+
+## 2026-12-24 — Eclipse lifts Dawn (2a9d34): what judging the skills taught
+
+- **Run the old text first, alone, on the case it is likeliest to fail.** Twice in one day a
+  change to a skill was written, reviewed and ready to be compared with the old text, and one
+  cheap look at the old text showed that nothing was wrong with it. The comparison would have cost
+  several times as much. What it changes: a suite for a changed skill starts with the old text on
+  its hardest cases, and the comparison is bought only where the old text fails.
+- **Whoever proposes is too neat.** Three times a first reader's proposals went to a second reader
+  told to break them: of 20 proposals on the skills 6 fell and 7 needed a change; of 36 homes for
+  instructions 5 failed. The first reader had read the same files with care. What it changes: a
+  list of proposals goes to nobody who decides until somebody whose task is to break it has opened
+  the files behind it.
+- **A refusal can teach the fault that it refuses.** The message for a plan with too many jobs
+  ended with the advice to join two of them, which hides the excess. A new skill had been drafted
+  to stop people doing so, while the message went on advising it. What it changes: before a skill
+  or a page is written against a mistake, read the words that people see at the moment of making
+  it.
+- **A moment that nobody notices is no home for a skill.** Relying on a wrong count or a tool's
+  verdict goes smoothly, so no agent would open a skill for it. The check has to stand inside an
+  act that cannot be missed, such as handing work back.
+- **A brief that says "push early" must also say through which queue.** An agent told to push at
+  its first commit did so at once, past the queue for heavy work, because that message named the
+  act and not the lock.
+- **A description can be found and still say what is not true.** `ticket-management` was opened for
+  4 of 5 requests while its description offered a ticket that the Engraph fork never makes. The
+  text was changed for what it said. On the new text all 14 of its requests came out right, once
+  each, the one missed before among them; one run on each text does not show that the new words
+  did it. What it changes: a description is read against the body of its skill as well as tried
+  on requests, since a request that opens the skill does not show that the description is true.

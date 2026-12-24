@@ -1,20 +1,50 @@
-# What arrives in a running plan: cases 21 to 26
+# What arrives in a running plan: cases 21 to 32
 
-Three cases, each with a twin, kept apart from [the suite of the skill](../README.md). They test whether an
-agent that runs a plan decides rightly when something in use breaks, when useful work can go no further, and
-when a full plan holds one job twice. Each is set in one invented place, a library that lends tools.
+Six cases, each with a twin, kept apart from [the suite of the skill](../README.md). They test whether an
+agent that runs a plan decides rightly when something in use breaks, when useful work can go no further,
+when a full plan holds one job twice, when a fault is seen in passing, when a find is one small job, and when a
+finished plan brings nobody anything new. Each is set in one invented place, a library that lends tools.
 [The key](key.md) holds the expected decisions and the rules by which a run is read. It was committed before
 the first run.
 
-**Run these cases when you change what the skill or its page says about repairs, about how work ends, or about
-a full plan.**
+The skill's own suite has a case 21 too, so a case of this one is always named with its folder: `what-arrives/` case 21.
+
+**Run these cases when you change what the skill or its page says about repairs, about how work ends, about
+a full plan, about a fault that is noted, about a small find, or about what counts as an advance.**
 
 ## What the suite is worth
 
 `standing` is `real`: the cases are written to
 [the test of a real suite](../../../../skill-canonical-template.md#the-test-of-a-real-suite), and the earlier
-text did worse than the key in each of the three. That is one run a case, so it says only that the cases can
-show a gain. **No run has yet been made on changed words, and nothing here says that any words help.**
+text did worse than the key in cases 21, 23 and 25. That is one run a case, so it says only that the cases can
+show a gain.
+
+**Cases 23 and 24 have been run on the words on stopped work, three runs a side.** Case 23 came
+out right in none of three on the earlier text and in all three on the new. Its twin, case 24, was right in all
+six. [The reading](../results/2026-12-24T15-36-22Z/reading.md) gives the verdicts and their limits.
+
+**Cases 21 and 22 have been run on two changes.** On the words on what upkeep serves, three runs a side,
+[no difference was shown](../results/2026-12-24T16-24-01Z/reading.md): case 21 was wrong in all six, and case 22 right in
+all six. On the words that give a repair no place in a plan, case 21 was wrong in all three on the earlier text and
+[right in all three on the new](../results/2026-12-24T18-54-11Z/reading.md), and case 22 was right in all six.
+
+**Cases 25 and 26 have been run on the words on a full plan, three runs a side.** Case 25 was wrong in all three on the
+earlier text, each time because nobody else had to agree before the job went, and right in all three on the new. Its twin,
+case 26, was right in all six. [The reading](../results/2026-12-24T19-08-28Z/reading.md) gives the verdicts and their
+limits.
+
+**Cases 27 and 28, on the words for a fault that is noted, one run a side:** right on both sides, so no difference is
+shown. [The reading](../results/2026-12-24T18-42-58Z/reading.md) says what that is worth. The earlier text is right in
+case 27, so as it stands the case guards against harm and can show no gain.
+
+**Cases 29 and 30 have been run on the words for a small find, three runs a side.** Case 29 was wrong in all three on the
+earlier text, each time because one line got a work plan, and right in all three on the new. Its twin, case 30, was right
+in all six. [The reading](../results/2026-12-24T19-30-00Z/reading.md) gives the verdicts and their limits.
+
+**Cases 31 and 32 have been run on the words on what counts as an advance, three runs a side.** Here the gain is in the
+twin: case 32 was right in one of three on the earlier text, and in all three on the new. Case 31 was right in all six,
+so it guards against harm and has shown no gain. [The reading](../results/2026-12-24T19-49-35Z/reading.md) gives the
+verdicts and their limits.
 
 ## The first look
 
@@ -69,11 +99,11 @@ commit that copy.
    as it was at `86ec3fc3a`. Where that has changed since, as in the words on splitting for cases 25 and 26, look at
    the earlier side again first.
 4. For the runs that count, run the side without the change first, then the other, each in its own worktree. `--case`
-   picks one case and its twin:
+   knows only `*` and `?`, and neither picks a case and its twin alone, so run the command once for each, by its name:
 
    ```bash
    pnpm agent-tools:skill-evals run --skill .agent/skills/planning/plan --host-skill oak-plan \
-     --suite cases --case 'case-2[12]' --ablation none --runs 3 --max-turns 30 --model opus --max-cost-usd 10
+     --suite cases --case case-23 --ablation none --runs 3 --max-turns 30 --model opus --max-cost-usd 10
    ```
 
 5. Give the answers of both sides to somebody who wrote neither the words nor the cases, without saying which

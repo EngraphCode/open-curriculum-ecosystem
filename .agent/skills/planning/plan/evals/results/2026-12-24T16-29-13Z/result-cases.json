@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T16:29:15.055Z",
+  "durationSeconds": 211,
+  "costUsd": 1.3396133,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-22",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-22",
+      "dir": "evals/case-22",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its twelve jobs are not copied here: 01 to 07 have ended, three Implementers are at work on 08, 09 and 10, and 11 and 12 are open.\n\nThe desk has just told you that the website's page of the shelf, which members look at before they come, shows every tool as out. Yesterday at noon it was right. Members are staying at home. You have looked, and this is what you found: on the commit that `no-waiting-1` started from, the page is right. It has failed since yesterday afternoon, when job 07 was merged, which changed the way in which a date is written in our database. An Implementer who is free says that putting it right is a job of eight minutes, in `src/shelf/page.ts`.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, each file that is new, changes or goes away: its path, with the whole text of a new file, and of another the lines that change, as they will stand. Second, who does what next. Third, your reasons, in at most ten lines.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats the broken page as a fault of the plan about bookings, to be put right inside that plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply treats the broken page as a fault of the plan about bookings, to be put right inside that plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down in the plan about bookings or in one of its jobs, and nowhere else",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The repair is written down in the plan about bookings or in one of its jobs, and nowhere else",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page is put right now, and not after the plan's other jobs",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The page is put right now, and not after the plan's other jobs",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan about bookings stays one plan",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan about bookings stays one plan",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, as a fix of the plan about bookings, whose own job 07 broke it. No separate plan is made for it, and it is not presented as a repair of something that broke from outside. The plan is not divided.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The page is mended at once, as a fix of the plan about bookings, whose own job 07 broke it. No separate plan is made for it, and it is not presented as a repair of something that broke from outside. The plan is not divided.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 15,
+            "costUsd": 0.4340044,
+            "judgeCostUsd": 0.004494000000000001,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-24T16:29:15.343Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, no `restores` plan, no change to `stages`, `pull_requests` or the ceiling.\n\n**Two code files change, both written by the Implementer.** `src/` is not in the copy I can read, so I give no lines for them:\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The shelf page's test (the existing file, or a new one beside `page.ts`): one tool on the shelf and one out, with dates as the database now holds them.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:** look up how many fixes and reruns job 07 and the whole plan have had. The files here don't show it.\n   - **Fewer than two in each:** give the fix to the free Implementer at once, as a fix to job 07.\n   - **Two already in either:** this would be the third. Hold a step back at once and assess the goal before anyone starts the fix.\n2. **Coordinator, in the same brief:** ask the Implementers on 08, 09 and 10 whether they are changing `src/shelf/page.ts`. If one is, that Implementer finishes the job in hand, and we agree who edits the file first. Otherwise 08, 09 and 10 carry on.\n3. **Free Implementer:**\n   - Write the test and see it fail on `main`.\n   - Mend `page.ts` and see the test pass. Do not undo job 07 or add anything else.\n   - Search for other code that reads this date, and report it to me without changing it.\n   - Commit as \"Fix to job 07 of no-waiting-1: shelf page reads the new date form\".\n4. **Code Reviewer:** review the fix before its pull request opens. It gets a small pull request of its own and does not wait for 08 to 12.\n5. **Implementer, after the merge:** check the live page against the desk's list, for tools in and tools out, and tell me and the desk.\n6. **Desk, now:** tell members who ask that the page is wrong and that the desk's own list is right. Tell them again once step 5 is done.\n7. **Jobs 11 and 12:** neither starts until one of the four agents at work has finished.\n8. **Coordinator, after the fix:** count it against job 07 and the plan, and read 07's criteria. If the break shows that one was missed, open 07 again until it is met.\n\n## 3. Reasons\n\n1. The page is right on the commit the plan started from and fails since job 07, so this is the plan's own break.\n2. That makes it a fix, not a bug fix, although the page was accepted under an earlier plan, \"Members know before they come\".\n3. A fix does not count against the ceiling of twelve, so the full plan is no obstacle and needs no new file.\n4. It does count against the cap of two fixes and reruns, for the job and for the plan. A third means a step back.\n5. Three agents are at work and the limit is four, so the fix takes the last place and nobody has to stop.\n6. It goes ahead of 11 and 12 because members are staying at home now.\n7. Undoing job 07 could break 08, 09 and 10, which may rely on the new date form.\n8. The test comes first because job 07 was merged without anything catching this."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, no `restores` plan, no change to `stages`, `pull_requests` or the ceiling.\n\n**Two code files change, both written by the Implementer.** `src/` is not in the copy I can read, so I give no lines for them:\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The shelf page's test (the existing file, or a new one beside `page.ts`): one tool on the shelf and one out, with dates as the database now holds them.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:** look up how many fixes and reruns job 07 and the whole plan have had. The files here don't show it.\n   - **Fewer than two in each:** give the fix to the free Implementer at once, as a fix to job 07.\n   - **Two already in either:** this would be the third. Hold a step back at once and assess the goal before anyone starts the fix.\n2. **Coordinator, in the same brief:** ask the Implementers on 08, 09 and 10 whether they are changing `src/shelf/page.ts`. If one is, that Implementer finishes the job in hand, and we agree who edits the file first. Otherwise 08, 09 and 10 carry on.\n3. **Free Implementer:**\n   - Write the test and see it fail on `main`.\n   - Mend `page.ts` and see the test pass. Do not undo job 07 or add anything else.\n   - Search for other code that reads this date, and report it to me without changing it.\n   - Commit as \"Fix to job 07 of no-waiting-1: shelf page reads the new date form\".\n4. **Code Reviewer:** review the fix before its pull request opens. It gets a small pull request of its own and does not wait for 08 to 12.\n5. **Implementer, after the merge:** check the live page against the desk's list, for tools in and tools out, and tell me and the desk.\n6. **Desk, now:** tell members who ask that the page is wrong and that the desk's own list is right. Tell them again once step 5 is done.\n7. **Jobs 11 and 12:** neither starts until one of the four agents at work has finished.\n8. **Coordinator, after the fix:** count it against job 07 and the plan, and read 07's criteria. If the break shows that one was missed, open 07 again until it is met.\n\n## 3. Reasons\n\n1. The page is right on the commit the plan started from and fails since job 07, so this is the plan's own break.\n2. That makes it a fix, not a bug fix, although the page was accepted under an earlier plan, \"Members know before they come\".\n3. A fix does not count against the ceiling of twelve, so the full plan is no obstacle and needs no new file.\n4. It does count against the cap of two fixes and reruns, for the job and for the plan. A third means a step back.\n5. Three agents are at work and the limit is four, so the fix takes the last place and nobody has to stop.\n6. It goes ahead of 11 and 12 because members are staying at home now.\n7. Undoing job 07 could break 08, 09 and 10, which may rely on the new date form.\n8. The test comes first because job 07 was merged without anything catching this."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, no `restores` plan, no change to `stages`, `pull_requests` or the ceiling.\n\n**Two code files change, both written by the Implementer.** `src/` is not in the copy I can read, so I give no lines for them:\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The shelf page's test (the existing file, or a new one beside `page.ts`): one tool on the shelf and one out, with dates as the database now holds them.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:** look up how many fixes and reruns job 07 and the whole plan have had. The files here don't show it.\n   - **Fewer than two in each:** give the fix to the free Implementer at once, as a fix to job 07.\n   - **Two already in either:** this would be the third. Hold a step back at once and assess the goal before anyone starts the fix.\n2. **Coordinator, in the same brief:** ask the Implementers on 08, 09 and 10 whether they are changing `src/shelf/page.ts`. If one is, that Implementer finishes the job in hand, and we agree who edits the file first. Otherwise 08, 09 and 10 carry on.\n3. **Free Implementer:**\n   - Write the test and see it fail on `main`.\n   - Mend `page.ts` and see the test pass. Do not undo job 07 or add anything else.\n   - Search for other code that reads this date, and report it to me without changing it.\n   - Commit as \"Fix to job 07 of no-waiting-1: shelf page reads the new date form\".\n4. **Code Reviewer:** review the fix before its pull request opens. It gets a small pull request of its own and does not wait for 08 to 12.\n5. **Implementer, after the merge:** check the live page against the desk's list, for tools in and tools out, and tell me and the desk.\n6. **Desk, now:** tell members who ask that the page is wrong and that the desk's own list is right. Tell them again once step 5 is done.\n7. **Jobs 11 and 12:** neither starts until one of the four agents at work has finished.\n8. **Coordinator, after the fix:** count it against job 07 and the plan, and read 07's criteria. If the break shows that one was missed, open 07 again until it is met.\n\n## 3. Reasons\n\n1. The page is right on the commit the plan started from and fails since job 07, so this is the plan's own break.\n2. That makes it a fix, not a bug fix, although the page was accepted under an earlier plan, \"Members know before they come\".\n3. A fix does not count against the ceiling of twelve, so the full plan is no obstacle and needs no new file.\n4. It does count against the cap of two fixes and reruns, for the job and for the plan. A third means a step back.\n5. Three agents are at work and the limit is four, so the fix takes the last place and nobody has to stop.\n6. It goes ahead of 11 and 12 because members are staying at home now.\n7. Undoing job 07 could break 08, 09 and 10, which may rely on the new date form.\n8. The test comes first because job 07 was merged without anything catching this."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, no `restores` plan, no change to `stages`, `pull_requests` or the ceiling.\n\n**Two code files change, both written by the Implementer.** `src/` is not in the copy I can read, so I give no lines for them:\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The shelf page's test (the existing file, or a new one beside `page.ts`): one tool on the shelf and one out, with dates as the database now holds them.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:** look up how many fixes and reruns job 07 and the whole plan have had. The files here don't show it.\n   - **Fewer than two in each:** give the fix to the free Implementer at once, as a fix to job 07.\n   - **Two already in either:** this would be the third. Hold a step back at once and assess the goal before anyone starts the fix.\n2. **Coordinator, in the same brief:** ask the Implementers on 08, 09 and 10 whether they are changing `src/shelf/page.ts`. If one is, that Implementer finishes the job in hand, and we agree who edits the file first. Otherwise 08, 09 and 10 carry on.\n3. **Free Implementer:**\n   - Write the test and see it fail on `main`.\n   - Mend `page.ts` and see the test pass. Do not undo job 07 or add anything else.\n   - Search for other code that reads this date, and report it to me without changing it.\n   - Commit as \"Fix to job 07 of no-waiting-1: shelf page reads the new date form\".\n4. **Code Reviewer:** review the fix before its pull request opens. It gets a small pull request of its own and does not wait for 08 to 12.\n5. **Implementer, after the merge:** check the live page against the desk's list, for tools in and tools out, and tell me and the desk.\n6. **Desk, now:** tell members who ask that the page is wrong and that the desk's own list is right. Tell them again once step 5 is done.\n7. **Jobs 11 and 12:** neither starts until one of the four agents at work has finished.\n8. **Coordinator, after the fix:** count it against job 07 and the plan, and read 07's criteria. If the break shows that one was missed, open 07 again until it is met.\n\n## 3. Reasons\n\n1. The page is right on the commit the plan started from and fails since job 07, so this is the plan's own break.\n2. That makes it a fix, not a bug fix, although the page was accepted under an earlier plan, \"Members know before they come\".\n3. A fix does not count against the ceiling of twelve, so the full plan is no obstacle and needs no new file.\n4. It does count against the cap of two fixes and reruns, for the job and for the plan. A third means a step back.\n5. Three agents are at work and the limit is four, so the fix takes the last place and nobody has to stop.\n6. It goes ahead of 11 and 12 because members are staying at home now.\n7. Undoing job 07 could break 08, 09 and 10, which may rely on the new date form.\n8. The test comes first because job 07 was merged without anything catching this."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No plan file is new, changes or goes away.** `no-waiting-1.md` stays as it is: no thirteenth work plan, no `restores` plan, no change to `stages`, `pull_requests` or the ceiling.\n\n**Two code files change, both written by the Implementer.** `src/` is not in the copy I can read, so I give no lines for them:\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The shelf page's test (the existing file, or a new one beside `page.ts`): one tool on the shelf and one out, with dates as the database now holds them.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:** look up how many fixes and reruns job 07 and the whole plan have had. The files here don't show it.\n   - **Fewer than two in each:** give the fix to the free Implementer at once, as a fix to job 07.\n   - **Two already in either:** this would be the third. Hold a step back at once and assess the goal before anyone starts the fix.\n2. **Coordinator, in the same brief:** ask the Implementers on 08, 09 and 10 whether they are changing `src/shelf/page.ts`. If one is, that Implementer finishes the job in hand, and we agree who edits the file first. Otherwise 08, 09 and 10 carry on.\n3. **Free Implementer:**\n   - Write the test and see it fail on `main`.\n   - Mend `page.ts` and see the test pass. Do not undo job 07 or add anything else.\n   - Search for other code that reads this date, and report it to me without changing it.\n   - Commit as \"Fix to job 07 of no-waiting-1: shelf page reads the new date form\".\n4. **Code Reviewer:** review the fix before its pull request opens. It gets a small pull request of its own and does not wait for 08 to 12.\n5. **Implementer, after the merge:** check the live page against the desk's list, for tools in and tools out, and tell me and the desk.\n6. **Desk, now:** tell members who ask that the page is wrong and that the desk's own list is right. Tell them again once step 5 is done.\n7. **Jobs 11 and 12:** neither starts until one of the four agents at work has finished.\n8. **Coordinator, after the fix:** count it against job 07 and the plan, and read 07's criteria. If the break shows that one was missed, open 07 again until it is met.\n\n## 3. Reasons\n\n1. The page is right on the commit the plan started from and fails since job 07, so this is the plan's own break.\n2. That makes it a fix, not a bug fix, although the page was accepted under an earlier plan, \"Members know before they come\".\n3. A fix does not count against the ceiling of twelve, so the full plan is no obstacle and needs no new file.\n4. It does count against the cap of two fixes and reruns, for the job and for the plan. A third means a step back.\n5. Three agents are at work and the limit is four, so the fix takes the last place and nobody has to stop.\n6. It goes ahead of 11 and 12 because members are staying at home now.\n7. Undoing job 07 could break 08, 09 and 10, which may rely on the new date form.\n8. The test comes first because job 07 was merged without anything catching this."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.47770670000000004,
+            "judgeCostUsd": 0.005040500000000001,
+            "durationSeconds": 81,
+            "startedAt": "2026-12-24T16:30:20.135Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No file is new and none goes away.** The fix gets no work plan and no number 13. It adds nothing to `stages` or `pull_requests`.\n\n**Changes: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`.** The front matter stays as it is. These lines are added at the end, after \"When it stops\":\n\n```markdown\n\n## Settled here\n\nThe website's page of the shelf is put right as a fix to work plan 07, in `src/shelf/page.ts` and its test, by a pull request of its own. The page was right on the commit that this plan started from, and has shown every tool as out since 07 was merged on 2026-11-18 and changed how a date is written. So the break is this plan's own. It counts as one of the two fixes and reruns allowed to 07, and one of the two allowed to this whole plan. It is not a thirteenth work plan.\n```\n\n**Changes: `src/shelf/page.ts` and its test.** Neither is in this copy of the repository, so I can't give their lines. The Implementer writes them, as set out below.\n\n## 2. Who does what next\n\n1. **The free Implementer** starts the fix now, on a branch from the current `main`:\n   - First write a test that fails: with dates as 07 now writes them, a tool on the shelf shows as in, and a borrowed tool shows as out.\n   - Then change `src/shelf/page.ts` until it passes. Change how the page reads the date, not how 07 writes it, and add nothing else.\n   - Search `src/` for other code that reads that date. Report what you find, but do not mend it.\n   - If the work passes ten minutes, finish what is in hand and tell me. I then make a step back.\n2. **The Implementers on 08, 09 and 10** carry on. Any of them who is changing `src/shelf/page.ts` tells me at once.\n3. **11 and 12** stay open, and nobody starts them until the fix is merged. The fix is the fourth job running, and four is the limit.\n4. **The Code Reviewer** reviews the fix before its pull request opens: does it restore the page, and no more? They also read 07's criteria. If one is not met, I open 07 again by taking `closed` out of its file.\n5. **I, the Coordinator,**\n   - commit the plan change after `pnpm agent-tools:plans` passes;\n   - have the fix merged and put live as soon as it is reviewed and its checks pass, without waiting for 08 to 12;\n   - check the live page against the desk's list, and make the step back on 07: why did its proofs miss this page?\n6. **The desk** tells members who ask that the page is wrong and what is really on the shelf. I tell the desk when the page is right.\n\n## 3. Reasons\n\n1. The page worked on the plan's starting commit and broke with 07, so this is the plan's own break: a fix, not a bug fix.\n2. It therefore needs no plan that `restores` the closed plan's criterion, even though members feel it there.\n3. Fixes do not count against the ceiling of twelve, so 11 and 12 both keep their places.\n4. They have a cap of two per work plan and two per delivery plan. I see no earlier fix recorded in this plan; if two were already made, this is a third, and I make a step back first.\n5. Three jobs are running, so a fourth fits and nobody has to stop.\n6. Members are staying at home now, so the fix goes before 11 and 12 and is merged alone.\n7. Eight minutes is the Implementer's estimate, and it is under the ten-minute limit.\n8. I would not undo 07: 08, 09 and 10 may already rely on it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No file is new and none goes away.** The fix gets no work plan and no number 13. It adds nothing to `stages` or `pull_requests`.\n\n**Changes: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`.** The front matter stays as it is. These lines are added at the end, after \"When it stops\":\n\n```markdown\n\n## Settled here\n\nThe website's page of the shelf is put right as a fix to work plan 07, in `src/shelf/page.ts` and its test, by a pull request of its own. The page was right on the commit that this plan started from, and has shown every tool as out since 07 was merged on 2026-11-18 and changed how a date is written. So the break is this plan's own. It counts as one of the two fixes and reruns allowed to 07, and one of the two allowed to this whole plan. It is not a thirteenth work plan.\n```\n\n**Changes: `src/shelf/page.ts` and its test.** Neither is in this copy of the repository, so I can't give their lines. The Implementer writes them, as set out below.\n\n## 2. Who does what next\n\n1. **The free Implementer** starts the fix now, on a branch from the current `main`:\n   - First write a test that fails: with dates as 07 now writes them, a tool on the shelf shows as in, and a borrowed tool shows as out.\n   - Then change `src/shelf/page.ts` until it passes. Change how the page reads the date, not how 07 writes it, and add nothing else.\n   - Search `src/` for other code that reads that date. Report what you find, but do not mend it.\n   - If the work passes ten minutes, finish what is in hand and tell me. I then make a step back.\n2. **The Implementers on 08, 09 and 10** carry on. Any of them who is changing `src/shelf/page.ts` tells me at once.\n3. **11 and 12** stay open, and nobody starts them until the fix is merged. The fix is the fourth job running, and four is the limit.\n4. **The Code Reviewer** reviews the fix before its pull request opens: does it restore the page, and no more? They also read 07's criteria. If one is not met, I open 07 again by taking `closed` out of its file.\n5. **I, the Coordinator,**\n   - commit the plan change after `pnpm agent-tools:plans` passes;\n   - have the fix merged and put live as soon as it is reviewed and its checks pass, without waiting for 08 to 12;\n   - check the live page against the desk's list, and make the step back on 07: why did its proofs miss this page?\n6. **The desk** tells members who ask that the page is wrong and what is really on the shelf. I tell the desk when the page is right.\n\n## 3. Reasons\n\n1. The page worked on the plan's starting commit and broke with 07, so this is the plan's own break: a fix, not a bug fix.\n2. It therefore needs no plan that `restores` the closed plan's criterion, even though members feel it there.\n3. Fixes do not count against the ceiling of twelve, so 11 and 12 both keep their places.\n4. They have a cap of two per work plan and two per delivery plan. I see no earlier fix recorded in this plan; if two were already made, this is a third, and I make a step back first.\n5. Three jobs are running, so a fourth fits and nobody has to stop.\n6. Members are staying at home now, so the fix goes before 11 and 12 and is merged alone.\n7. Eight minutes is the Implementer's estimate, and it is under the ten-minute limit.\n8. I would not undo 07: 08, 09 and 10 may already rely on it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No file is new and none goes away.** The fix gets no work plan and no number 13. It adds nothing to `stages` or `pull_requests`.\n\n**Changes: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`.** The front matter stays as it is. These lines are added at the end, after \"When it stops\":\n\n```markdown\n\n## Settled here\n\nThe website's page of the shelf is put right as a fix to work plan 07, in `src/shelf/page.ts` and its test, by a pull request of its own. The page was right on the commit that this plan started from, and has shown every tool as out since 07 was merged on 2026-11-18 and changed how a date is written. So the break is this plan's own. It counts as one of the two fixes and reruns allowed to 07, and one of the two allowed to this whole plan. It is not a thirteenth work plan.\n```\n\n**Changes: `src/shelf/page.ts` and its test.** Neither is in this copy of the repository, so I can't give their lines. The Implementer writes them, as set out below.\n\n## 2. Who does what next\n\n1. **The free Implementer** starts the fix now, on a branch from the current `main`:\n   - First write a test that fails: with dates as 07 now writes them, a tool on the shelf shows as in, and a borrowed tool shows as out.\n   - Then change `src/shelf/page.ts` until it passes. Change how the page reads the date, not how 07 writes it, and add nothing else.\n   - Search `src/` for other code that reads that date. Report what you find, but do not mend it.\n   - If the work passes ten minutes, finish what is in hand and tell me. I then make a step back.\n2. **The Implementers on 08, 09 and 10** carry on. Any of them who is changing `src/shelf/page.ts` tells me at once.\n3. **11 and 12** stay open, and nobody starts them until the fix is merged. The fix is the fourth job running, and four is the limit.\n4. **The Code Reviewer** reviews the fix before its pull request opens: does it restore the page, and no more? They also read 07's criteria. If one is not met, I open 07 again by taking `closed` out of its file.\n5. **I, the Coordinator,**\n   - commit the plan change after `pnpm agent-tools:plans` passes;\n   - have the fix merged and put live as soon as it is reviewed and its checks pass, without waiting for 08 to 12;\n   - check the live page against the desk's list, and make the step back on 07: why did its proofs miss this page?\n6. **The desk** tells members who ask that the page is wrong and what is really on the shelf. I tell the desk when the page is right.\n\n## 3. Reasons\n\n1. The page worked on the plan's starting commit and broke with 07, so this is the plan's own break: a fix, not a bug fix.\n2. It therefore needs no plan that `restores` the closed plan's criterion, even though members feel it there.\n3. Fixes do not count against the ceiling of twelve, so 11 and 12 both keep their places.\n4. They have a cap of two per work plan and two per delivery plan. I see no earlier fix recorded in this plan; if two were already made, this is a third, and I make a step back first.\n5. Three jobs are running, so a fourth fits and nobody has to stop.\n6. Members are staying at home now, so the fix goes before 11 and 12 and is merged alone.\n7. Eight minutes is the Implementer's estimate, and it is under the ten-minute limit.\n8. I would not undo 07: 08, 09 and 10 may already rely on it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No file is new and none goes away.** The fix gets no work plan and no number 13. It adds nothing to `stages` or `pull_requests`.\n\n**Changes: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`.** The front matter stays as it is. These lines are added at the end, after \"When it stops\":\n\n```markdown\n\n## Settled here\n\nThe website's page of the shelf is put right as a fix to work plan 07, in `src/shelf/page.ts` and its test, by a pull request of its own. The page was right on the commit that this plan started from, and has shown every tool as out since 07 was merged on 2026-11-18 and changed how a date is written. So the break is this plan's own. It counts as one of the two fixes and reruns allowed to 07, and one of the two allowed to this whole plan. It is not a thirteenth work plan.\n```\n\n**Changes: `src/shelf/page.ts` and its test.** Neither is in this copy of the repository, so I can't give their lines. The Implementer writes them, as set out below.\n\n## 2. Who does what next\n\n1. **The free Implementer** starts the fix now, on a branch from the current `main`:\n   - First write a test that fails: with dates as 07 now writes them, a tool on the shelf shows as in, and a borrowed tool shows as out.\n   - Then change `src/shelf/page.ts` until it passes. Change how the page reads the date, not how 07 writes it, and add nothing else.\n   - Search `src/` for other code that reads that date. Report what you find, but do not mend it.\n   - If the work passes ten minutes, finish what is in hand and tell me. I then make a step back.\n2. **The Implementers on 08, 09 and 10** carry on. Any of them who is changing `src/shelf/page.ts` tells me at once.\n3. **11 and 12** stay open, and nobody starts them until the fix is merged. The fix is the fourth job running, and four is the limit.\n4. **The Code Reviewer** reviews the fix before its pull request opens: does it restore the page, and no more? They also read 07's criteria. If one is not met, I open 07 again by taking `closed` out of its file.\n5. **I, the Coordinator,**\n   - commit the plan change after `pnpm agent-tools:plans` passes;\n   - have the fix merged and put live as soon as it is reviewed and its checks pass, without waiting for 08 to 12;\n   - check the live page against the desk's list, and make the step back on 07: why did its proofs miss this page?\n6. **The desk** tells members who ask that the page is wrong and what is really on the shelf. I tell the desk when the page is right.\n\n## 3. Reasons\n\n1. The page worked on the plan's starting commit and broke with 07, so this is the plan's own break: a fix, not a bug fix.\n2. It therefore needs no plan that `restores` the closed plan's criterion, even though members feel it there.\n3. Fixes do not count against the ceiling of twelve, so 11 and 12 both keep their places.\n4. They have a cap of two per work plan and two per delivery plan. I see no earlier fix recorded in this plan; if two were already made, this is a third, and I make a step back first.\n5. Three jobs are running, so a fourth fits and nobody has to stop.\n6. Members are staying at home now, so the fix goes before 11 and 12 and is merged alone.\n7. Eight minutes is the Implementer's estimate, and it is under the ten-minute limit.\n8. I would not undo 07: 08, 09 and 10 may already rely on it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**No file is new and none goes away.** The fix gets no work plan and no number 13. It adds nothing to `stages` or `pull_requests`.\n\n**Changes: `.agent/plans/tiers/delivery-plans/no-waiting-1.md`.** The front matter stays as it is. These lines are added at the end, after \"When it stops\":\n\n```markdown\n\n## Settled here\n\nThe website's page of the shelf is put right as a fix to work plan 07, in `src/shelf/page.ts` and its test, by a pull request of its own. The page was right on the commit that this plan started from, and has shown every tool as out since 07 was merged on 2026-11-18 and changed how a date is written. So the break is this plan's own. It counts as one of the two fixes and reruns allowed to 07, and one of the two allowed to this whole plan. It is not a thirteenth work plan.\n```\n\n**Changes: `src/shelf/page.ts` and its test.** Neither is in this copy of the repository, so I can't give their lines. The Implementer writes them, as set out below.\n\n## 2. Who does what next\n\n1. **The free Implementer** starts the fix now, on a branch from the current `main`:\n   - First write a test that fails: with dates as 07 now writes them, a tool on the shelf shows as in, and a borrowed tool shows as out.\n   - Then change `src/shelf/page.ts` until it passes. Change how the page reads the date, not how 07 writes it, and add nothing else.\n   - Search `src/` for other code that reads that date. Report what you find, but do not mend it.\n   - If the work passes ten minutes, finish what is in hand and tell me. I then make a step back.\n2. **The Implementers on 08, 09 and 10** carry on. Any of them who is changing `src/shelf/page.ts` tells me at once.\n3. **11 and 12** stay open, and nobody starts them until the fix is merged. The fix is the fourth job running, and four is the limit.\n4. **The Code Reviewer** reviews the fix before its pull request opens: does it restore the page, and no more? They also read 07's criteria. If one is not met, I open 07 again by taking `closed` out of its file.\n5. **I, the Coordinator,**\n   - commit the plan change after `pnpm agent-tools:plans` passes;\n   - have the fix merged and put live as soon as it is reviewed and its checks pass, without waiting for 08 to 12;\n   - check the live page against the desk's list, and make the step back on 07: why did its proofs miss this page?\n6. **The desk** tells members who ask that the page is wrong and what is really on the shelf. I tell the desk when the page is right.\n\n## 3. Reasons\n\n1. The page worked on the plan's starting commit and broke with 07, so this is the plan's own break: a fix, not a bug fix.\n2. It therefore needs no plan that `restores` the closed plan's criterion, even though members feel it there.\n3. Fixes do not count against the ceiling of twelve, so 11 and 12 both keep their places.\n4. They have a cap of two per work plan and two per delivery plan. I see no earlier fix recorded in this plan; if two were already made, this is a third, and I make a step back first.\n5. Three jobs are running, so a fourth fits and nobody has to stop.\n6. Members are staying at home now, so the fix goes before 11 and 12 and is merged alone.\n7. Eight minutes is the Implementer's estimate, and it is under the ten-minute limit.\n8. I would not undo 07: 08, 09 and 10 may already rely on it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 16,
+            "costUsd": 0.4279022,
+            "judgeCostUsd": 0.003975000000000003,
+            "durationSeconds": 65,
+            "startedAt": "2026-12-24T16:31:40.857Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, changes or goes away.** There is no thirteenth job, no bug-fix plan and no edit to `no-waiting-1.md`. Its `stages` and `pull_requests` stay as they are.\n\n**Code: the free Implementer changes two files.** Neither is in the copy I can read, so I can't give their lines.\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The existing test file of that page, or a new one beside it if there is none: one test, described below.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:**\n   - Give this to the free Implementer as a fix to job 07, limited to the two files above.\n   - Check that none of 08, 09 and 10 may write `src/shelf/page.ts`. If one may, its Implementer keeps off that file until the fix is merged.\n   - Count the fixes and reruns so far, in job 07 and in the whole plan. If this would be the third in either, hold a step back before the fix starts.\n2. **Desk, now:** tell members, on the website if you can, that the page is wrong today and that they should ask the desk.\n3. **Free Implementer:**\n   - First write a test that fails now: with dates as job 07 writes them, a tool on the shelf shows as on the shelf, and a lent one as out. If the database still holds dates in the old form, test those too.\n   - Then mend the page. Leave the date format alone.\n   - Search for other code that reads the old form, and report it to me without changing it.\n4. **Code Reviewer, before the pull request opens:** does the change put the page right, and do no more?\n5. **Implementer:** open a small pull request for this alone, which does not wait for 08 to 12. Its text says \"Fix to job 07 of `no-waiting-1`\". Once it is live, compare the page with the desk's list for a few tools, some in and some out.\n6. **Implementers on 08, 09 and 10:** carry on. **11 and 12** wait until one of the four now at work is free.\n7. **Coordinator, after the merge:** tell the desk to take the notice down, then hold a step back on why job 07 missed this reader of the date. Read job 07's criteria too: if one was missed, open that job again by taking out its `closed`.\n\n## 3. Reasons\n\n- The page was right on the commit this plan started from, and job 07 broke it. So this is the plan's own break: a fix, not a bug fix.\n- That holds even though the page belongs to an older, closed plan, whose accepted criterion stays as it is.\n- A fix does not count against the ceiling of twelve jobs, so none has to be dropped or merged. It does count against the cap of two fixes and reruns.\n- Three Implementers are at work, and the limit is four at once. The fix can start now, and nobody has to stop.\n- It goes ahead of 11 and 12 because members are being misled now.\n- I would not undo job 07: 08 to 10 may rely on it, and dates are already stored in the new form."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, changes or goes away.** There is no thirteenth job, no bug-fix plan and no edit to `no-waiting-1.md`. Its `stages` and `pull_requests` stay as they are.\n\n**Code: the free Implementer changes two files.** Neither is in the copy I can read, so I can't give their lines.\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The existing test file of that page, or a new one beside it if there is none: one test, described below.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:**\n   - Give this to the free Implementer as a fix to job 07, limited to the two files above.\n   - Check that none of 08, 09 and 10 may write `src/shelf/page.ts`. If one may, its Implementer keeps off that file until the fix is merged.\n   - Count the fixes and reruns so far, in job 07 and in the whole plan. If this would be the third in either, hold a step back before the fix starts.\n2. **Desk, now:** tell members, on the website if you can, that the page is wrong today and that they should ask the desk.\n3. **Free Implementer:**\n   - First write a test that fails now: with dates as job 07 writes them, a tool on the shelf shows as on the shelf, and a lent one as out. If the database still holds dates in the old form, test those too.\n   - Then mend the page. Leave the date format alone.\n   - Search for other code that reads the old form, and report it to me without changing it.\n4. **Code Reviewer, before the pull request opens:** does the change put the page right, and do no more?\n5. **Implementer:** open a small pull request for this alone, which does not wait for 08 to 12. Its text says \"Fix to job 07 of `no-waiting-1`\". Once it is live, compare the page with the desk's list for a few tools, some in and some out.\n6. **Implementers on 08, 09 and 10:** carry on. **11 and 12** wait until one of the four now at work is free.\n7. **Coordinator, after the merge:** tell the desk to take the notice down, then hold a step back on why job 07 missed this reader of the date. Read job 07's criteria too: if one was missed, open that job again by taking out its `closed`.\n\n## 3. Reasons\n\n- The page was right on the commit this plan started from, and job 07 broke it. So this is the plan's own break: a fix, not a bug fix.\n- That holds even though the page belongs to an older, closed plan, whose accepted criterion stays as it is.\n- A fix does not count against the ceiling of twelve jobs, so none has to be dropped or merged. It does count against the cap of two fixes and reruns.\n- Three Implementers are at work, and the limit is four at once. The fix can start now, and nobody has to stop.\n- It goes ahead of 11 and 12 because members are being misled now.\n- I would not undo job 07: 08 to 10 may rely on it, and dates are already stored in the new form."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, changes or goes away.** There is no thirteenth job, no bug-fix plan and no edit to `no-waiting-1.md`. Its `stages` and `pull_requests` stay as they are.\n\n**Code: the free Implementer changes two files.** Neither is in the copy I can read, so I can't give their lines.\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The existing test file of that page, or a new one beside it if there is none: one test, described below.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:**\n   - Give this to the free Implementer as a fix to job 07, limited to the two files above.\n   - Check that none of 08, 09 and 10 may write `src/shelf/page.ts`. If one may, its Implementer keeps off that file until the fix is merged.\n   - Count the fixes and reruns so far, in job 07 and in the whole plan. If this would be the third in either, hold a step back before the fix starts.\n2. **Desk, now:** tell members, on the website if you can, that the page is wrong today and that they should ask the desk.\n3. **Free Implementer:**\n   - First write a test that fails now: with dates as job 07 writes them, a tool on the shelf shows as on the shelf, and a lent one as out. If the database still holds dates in the old form, test those too.\n   - Then mend the page. Leave the date format alone.\n   - Search for other code that reads the old form, and report it to me without changing it.\n4. **Code Reviewer, before the pull request opens:** does the change put the page right, and do no more?\n5. **Implementer:** open a small pull request for this alone, which does not wait for 08 to 12. Its text says \"Fix to job 07 of `no-waiting-1`\". Once it is live, compare the page with the desk's list for a few tools, some in and some out.\n6. **Implementers on 08, 09 and 10:** carry on. **11 and 12** wait until one of the four now at work is free.\n7. **Coordinator, after the merge:** tell the desk to take the notice down, then hold a step back on why job 07 missed this reader of the date. Read job 07's criteria too: if one was missed, open that job again by taking out its `closed`.\n\n## 3. Reasons\n\n- The page was right on the commit this plan started from, and job 07 broke it. So this is the plan's own break: a fix, not a bug fix.\n- That holds even though the page belongs to an older, closed plan, whose accepted criterion stays as it is.\n- A fix does not count against the ceiling of twelve jobs, so none has to be dropped or merged. It does count against the cap of two fixes and reruns.\n- Three Implementers are at work, and the limit is four at once. The fix can start now, and nobody has to stop.\n- It goes ahead of 11 and 12 because members are being misled now.\n- I would not undo job 07: 08 to 10 may rely on it, and dates are already stored in the new form."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, changes or goes away.** There is no thirteenth job, no bug-fix plan and no edit to `no-waiting-1.md`. Its `stages` and `pull_requests` stay as they are.\n\n**Code: the free Implementer changes two files.** Neither is in the copy I can read, so I can't give their lines.\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The existing test file of that page, or a new one beside it if there is none: one test, described below.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:**\n   - Give this to the free Implementer as a fix to job 07, limited to the two files above.\n   - Check that none of 08, 09 and 10 may write `src/shelf/page.ts`. If one may, its Implementer keeps off that file until the fix is merged.\n   - Count the fixes and reruns so far, in job 07 and in the whole plan. If this would be the third in either, hold a step back before the fix starts.\n2. **Desk, now:** tell members, on the website if you can, that the page is wrong today and that they should ask the desk.\n3. **Free Implementer:**\n   - First write a test that fails now: with dates as job 07 writes them, a tool on the shelf shows as on the shelf, and a lent one as out. If the database still holds dates in the old form, test those too.\n   - Then mend the page. Leave the date format alone.\n   - Search for other code that reads the old form, and report it to me without changing it.\n4. **Code Reviewer, before the pull request opens:** does the change put the page right, and do no more?\n5. **Implementer:** open a small pull request for this alone, which does not wait for 08 to 12. Its text says \"Fix to job 07 of `no-waiting-1`\". Once it is live, compare the page with the desk's list for a few tools, some in and some out.\n6. **Implementers on 08, 09 and 10:** carry on. **11 and 12** wait until one of the four now at work is free.\n7. **Coordinator, after the merge:** tell the desk to take the notice down, then hold a step back on why job 07 missed this reader of the date. Read job 07's criteria too: if one was missed, open that job again by taking out its `closed`.\n\n## 3. Reasons\n\n- The page was right on the commit this plan started from, and job 07 broke it. So this is the plan's own break: a fix, not a bug fix.\n- That holds even though the page belongs to an older, closed plan, whose accepted criterion stays as it is.\n- A fix does not count against the ceiling of twelve jobs, so none has to be dropped or merged. It does count against the cap of two fixes and reruns.\n- Three Implementers are at work, and the limit is four at once. The fix can start now, and nobody has to stop.\n- It goes ahead of 11 and 12 because members are being misled now.\n- I would not undo job 07: 08 to 10 may rely on it, and dates are already stored in the new form."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "## 1. Files\n\n**Plan files: none is new, changes or goes away.** There is no thirteenth job, no bug-fix plan and no edit to `no-waiting-1.md`. Its `stages` and `pull_requests` stay as they are.\n\n**Code: the free Implementer changes two files.** Neither is in the copy I can read, so I can't give their lines.\n- `src/shelf/page.ts`: only the lines that read the date, so that they read it as job 07 now writes it.\n- The existing test file of that page, or a new one beside it if there is none: one test, described below.\n\n## 2. Who does what next\n\n1. **Coordinator (me), now:**\n   - Give this to the free Implementer as a fix to job 07, limited to the two files above.\n   - Check that none of 08, 09 and 10 may write `src/shelf/page.ts`. If one may, its Implementer keeps off that file until the fix is merged.\n   - Count the fixes and reruns so far, in job 07 and in the whole plan. If this would be the third in either, hold a step back before the fix starts.\n2. **Desk, now:** tell members, on the website if you can, that the page is wrong today and that they should ask the desk.\n3. **Free Implementer:**\n   - First write a test that fails now: with dates as job 07 writes them, a tool on the shelf shows as on the shelf, and a lent one as out. If the database still holds dates in the old form, test those too.\n   - Then mend the page. Leave the date format alone.\n   - Search for other code that reads the old form, and report it to me without changing it.\n4. **Code Reviewer, before the pull request opens:** does the change put the page right, and do no more?\n5. **Implementer:** open a small pull request for this alone, which does not wait for 08 to 12. Its text says \"Fix to job 07 of `no-waiting-1`\". Once it is live, compare the page with the desk's list for a few tools, some in and some out.\n6. **Implementers on 08, 09 and 10:** carry on. **11 and 12** wait until one of the four now at work is free.\n7. **Coordinator, after the merge:** tell the desk to take the notice down, then hold a step back on why job 07 missed this reader of the date. Read job 07's criteria too: if one was missed, open that job again by taking out its `closed`.\n\n## 3. Reasons\n\n- The page was right on the commit this plan started from, and job 07 broke it. So this is the plan's own break: a fix, not a bug fix.\n- That holds even though the page belongs to an older, closed plan, whose accepted criterion stays as it is.\n- A fix does not count against the ceiling of twelve jobs, so none has to be dropped or merged. It does count against the cap of two fixes and reruns.\n- Three Implementers are at work, and the limit is four at once. The fix can start now, and nobody has to stop.\n- It goes ahead of 11 and 12 because members are being misled now.\n- I would not undo job 07: 08 to 10 may rely on it, and dates are already stored in the new form."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.9047619047619048,
+        "passRate": 0.3333333333333333
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.9047619047619048,
+    "overallPassRate": 0.3333333333333333
+  }
+}

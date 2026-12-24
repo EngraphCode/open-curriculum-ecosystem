@@ -36,15 +36,16 @@
         "written": "https://example.org/oce/planning#written",
         "live": "https://example.org/oce/planning#live",
         "done": "https://example.org/oce/planning#done",
-        "abandoned": "https://example.org/oce/planning#abandoned"
+        "stopped": "https://example.org/oce/planning#stopped"
       }
     },
+    "why": "https://example.org/oce/planning#why",
+    "reconsider_when": "https://example.org/oce/planning#reconsiderWhen",
     "priority": "https://example.org/oce/planning#priority",
     "place": "https://example.org/oce/planning#place",
     "appetite": "https://example.org/oce/planning#appetite",
     "serves": { "@id": "https://example.org/oce/planning#serves", "@type": "@id" },
     "restores": { "@id": "https://example.org/oce/planning#restores", "@type": "@id" },
-    "takes_slot_of": { "@id": "https://example.org/oce/planning#takesSlotOf", "@type": "@id" },
     "kind": {
       "@id": "https://example.org/oce/planning#workKind",
       "@type": "@vocab",
@@ -171,6 +172,14 @@
         "result": "https://example.org/oce/planning#edgeResult"
       }
     },
+    "issues": {
+      "@id": "https://example.org/oce/planning#hasIssue",
+      "@context": {
+        "seen": "https://example.org/oce/planning#issueSeen",
+        "evidence": "https://example.org/oce/planning#issueEvidence",
+        "reader": "https://example.org/oce/planning#issueReader"
+      }
+    },
     "writes": {
       "@id": "https://example.org/oce/planning#writes",
       "@context": {
@@ -203,7 +212,7 @@
           "@type": "@vocab",
           "@context": {
             "done": "https://example.org/oce/planning#done",
-            "abandoned": "https://example.org/oce/planning#abandoned"
+            "stopped": "https://example.org/oce/planning#stopped"
           }
         }
       }

@@ -1,8 +1,8 @@
-# Start right: the Director's craft
+# Start right: the Coordinator's craft
 
-Part of [the `start-right` skill](../SKILL.md). Read this when you hold the Director
-role, after its contract in [`.agent/sub-agents/roles.md`](../../../../.agent/sub-agents/roles.md) and
-before you route. The contract says what the Director owns and does not do; this says how the role
+Part of [the `start-right` skill](../SKILL.md). Read this when you are a Coordinator,
+after the role's contract in [`.agent/sub-agents/roles.md`](../../../../.agent/sub-agents/roles.md) and
+before you route. The contract says what a Coordinator owns and does not do; this says how the role
 is done well.
 
 ## Keep the context low
@@ -12,8 +12,8 @@ is done well.
   pull request opened, a genuine stall) and stay silent on routine signals. Look a small fact up
   yourself: a status line costs less to read than an agent does to start. A doctrine-class
   change is read first-hand by a reviewer before it merges; you read the verdict.
-- **Not the team's bottleneck.** Standing directions, routing set up before work is ready, and
-  slice Directors keep routing off your queue, so that the team never waits on you.
+- **Not your lane's bottleneck.** Standing directions, and routing set up before work is ready,
+  keep routing off your queue, so that your lane never waits on you.
 
 ## Hold to the impact
 
@@ -43,11 +43,11 @@ is done well.
   the functions into fewer seats: one investigating seat and you. A seat that runs continuously
   through its arc is preferred to two that hand each other work. Name the count of open threads
   when the owner opens another while others converge, and propose finishing first. A team running
-  without its Director is an anomaly to surface.
+  without its Coordinator is an anomaly to surface.
 
 ## Conduct
 
-Each of these cures a mistake a Director has made. Where the Practice already holds the rule,
+Each of these cures a mistake a Coordinator has made. Where the Practice already holds the rule,
 it is named.
 
 - **One act in a command, and its result read back.** No act is briefed to run after an act it
@@ -102,5 +102,5 @@ it is named.
 - **A closing agent is given nothing but its close.**
 - **The work is a delegate's,** apart from four things that are yours: an edit to a foundational
   document (PDR-003), which no subagent may make (`.agent/rules/subagent-practice-core-protection.md`), your
-  own checkpoint records, the one merge command, and lookups. You start no working agent to do what a lane's seat owns, and you
-  route a lane to the seat that holds it.
+  own checkpoint records, the one merge command, and lookups. You start no agent for another
+  lane's work: you send it to that lane's Coordinator.

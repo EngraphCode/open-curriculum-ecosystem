@@ -14,27 +14,33 @@ title:
 themes:
   -
 # Where the plan is in its life now.
-# A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too.
-# `named`: Placed in its strategic plan's order with a one-line intent, and not yet written in full.
+# A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full.
+# `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
 # `written`: Written in full, and not started.
 # `live`: Started, and not ended.
 # `done`: Ended with every one of its criteria met.
-# `abandoned`: Ended by a decision, because what it was for is no longer wanted, and nothing that it made is in use. Work that is in use or still wanted, and misses a criterion, has not ended: it stays open.
+# `stopped`: Ended by a decision before every one of its criteria was met.
 state:
+# Why the work was stopped, and which of its criteria are not met.
+# A delivery plan with `state: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. One in any other state has none. Add it, mend it or take it out.
+why:
+# What would change the decision to stop the work.
+# A delivery plan with `state: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as "the supplier offers it at no charge", and not "if needed". One in any other state has none. Add it, mend it or take it out.
+reconsider_when:
 # The plan's position in the order in which its parent's plans are taken up, counted from 1.
 # A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it, take it out, or write the `serves` that is missing.
 place:
 # The plan's parent, at the tier above, for the sake of which it exists. A delivery plan or a work plan has either this or `restores`, and not both. What a plan is served by is worked out from these links, and never written except to place a work plan in a stage, at the midpoint or in a pull request.
 # `serves` is the `id` of one strategic plan, and of nothing else: not a plan of another tier, a theme, a file name or a second parent.
 serves:
-# What a bug fix or a critical advisory puts right, in place of a parent: an accepted criterion of a strategic plan or, for an advisory, the thing in use that is exposed. A plan has either this or `serves`, and not both.
-# `restores` is for `kind: bug fix` or `kind: critical advisory`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or, for an advisory alone, the thing we run, as pkg:npm/name or its web address. Mend it, or write `serves` in its place.
+# What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both.
+# `restores` is for `kind: bug fix`, `kind: critical advisory` or `kind: maintenance`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or the thing in use, as pkg:npm/name or its web address. Mend it, or write `serves` in its place.
 restores:
 # Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
 # A delivery plan that is more than named has exactly one `kind`: new work, critical advisory, bug fix or maintenance.
 # `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
 # `critical advisory`: Upkeep that answers a published advisory, rated critical, on something in use, by the smallest change that removes the exposure.
-# `bug fix`: Upkeep that restores accepted behaviour that no longer works, whatever broke it. The behaviour was accepted before the plan began: putting right the plan's own work is not a bug fix.
+# `bug fix`: Upkeep that restores behaviour that worked before and no longer does, whatever broke it. The behaviour worked before the plan began: putting right the plan's own work is not a bug fix.
 # `maintenance`: Upkeep that answers a change outside, other than a critical advisory, made after the thing was accepted and while the accepted behaviour still holds; or that removes what nothing uses.
 kind:
 # The fact that calls for this work, when it is a critical advisory or maintenance.
@@ -72,13 +78,13 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins.
+        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.
         # A proof of `kind: reading` names one `reader`, the role that judges it, in words, and a proof of any other kind has none. Add it, mend it or take it out.
         reader:
-# A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, and a plan without it has none.
+# A criterion of its strategic plan that a delivery plan is meant to bring nearer to being met. It states an aim, and not what was achieved. The `id` of each criterion stands under `criteria` in the file of the strategic plan that this plan serves. A plan with `serves` has at least one, but one of maintenance need not have any. A plan without `serves` has none.
 # Such as `- <the id of the strategic plan>#c1`.
 advances:
   -
@@ -175,6 +181,18 @@ edges:
     # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.
     # An edge has exactly one `result`, in words: what is waited for, what the two share, or what both write.
     result:
+# An open issue that is judged at the end of this delivery plan, before its `state` says that it has ended. An issue that has been judged leaves the list, and the message of the commit that takes it out says what became of it. One that is judged at another point stands on the page it is about, and not here. A plan with no open issue leaves the field out.
+# Such as `- { seen: The search lists a packet twice, evidence: notes/fourth-meeting.md, reader: Coordinator }`.
+issues:
+  # What was seen that may be wrong.
+  # An issue has exactly one `seen`, in words: what was seen that may be wrong.
+  - seen:
+    # Where what was seen can be seen again, such as a file, a page or the output of a run.
+    # An issue has exactly one `evidence`, in words or as an address: where it can be seen.
+    evidence:
+    # The role that judges the issue: whether it becomes work or is dropped.
+    # An issue has exactly one `reader`, in words: the role that judges it.
+    reader:
 ---
 
 #

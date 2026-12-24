@@ -23,6 +23,7 @@ import {
   SCAFFOLD,
   standInBlobId,
   suiteText,
+  type Harness,
   type RecordedRun,
 } from './test-helpers/in-memory-seams.js';
 
@@ -68,6 +69,7 @@ const manifestSuitesSchema = z.array(
     command: z.array(z.string()),
     failures: z.array(z.unknown()),
     notes: z.array(z.unknown()),
+    written: z.array(z.unknown()),
   }),
 );
 
@@ -541,6 +543,75 @@ describe('runSkillEvals with workspace files', () => {
     unwrapOrThrow(runSkillEvals({ ...options, suite: 'cases', caseGlob: 'case-01' }, h.seams));
     expect(h.runs).toHaveLength(1);
     expect(h.runs[0]?.args).not.toContain('--scaffold');
+  });
+});
+
+describe('runSkillEvals with files the agent is to write', () => {
+  /** Where the files the agent wrote lie once the runner has sealed its folder. */
+  const SEALED_WORKSPACE = [SCAFFOLD, 'sealed', 'home', 'cwd'].join('/');
+  const GRANT = ['--allow-tools', 'Write(*)', 'Edit(*)'];
+  const quiet = { prompt: 'p', expected_output: 'e', assertions: ['a'] };
+  const writes = ['record.md', 'logs/merged.md'].map((path) => ({ path, assertions: ['a'] }));
+
+  /** A harness whose suite has a case that writes none, then a case that writes two files; the runner reports the first, and any in `alsoRan`. */
+  function writingHarness(alsoRan: readonly string[] = []): Harness {
+    const h = harness(0, [], null, alsoRan);
+    h.files.set(
+      `${REPO}/${options.skill}/evals/evals.json`,
+      JSON.stringify({
+        skill_name: 'user-value',
+        standing: 'placeholder',
+        evals: [
+          { id: 1, ...quiet },
+          { id: 2, ...quiet, writes },
+        ],
+      }),
+    );
+    return h;
+  }
+
+  it('grants Write and Edit to the run whose selected cases write, and to no other', () => {
+    const h = writingHarness();
+    unwrapOrThrow(runSkillEvals(options, h.seams));
+    const [cases, triggerRun] = h.runs;
+    const args = cases?.args ?? [];
+    const granted = args.indexOf('--allow-tools');
+    expect(args.slice(granted, granted + GRANT.length)).toEqual(GRANT);
+    expect(triggerRun?.args).not.toContain('--allow-tools');
+  });
+
+  it('grants nothing when only a case that writes nothing is selected', () => {
+    const h = writingHarness();
+    unwrapOrThrow(runSkillEvals({ ...options, suite: 'cases', caseGlob: 'case-01' }, h.seams));
+    expect(h.runs).toHaveLength(1);
+    expect(h.runs[0]?.args).not.toContain('--allow-tools');
+  });
+
+  it('keeps each declared file from the opened folder, scrubbed and named as its judges are, and records one the agent did not write', () => {
+    const h = writingHarness(['case-02']);
+    const seams: SkillEvalsSeams = {
+      ...h.seams,
+      openSealed: () => {
+        h.files.set(`${SEALED_WORKSPACE}/logs/merged.md`, `Merged from ${PLUGIN}/a.md\n`);
+        h.files.set(`${SEALED_WORKSPACE}/undeclared.md`, 'x');
+        return ok(undefined);
+      },
+    };
+    const summary = unwrapOrThrow(runSkillEvals({ ...options, suite: 'cases' }, seams));
+    const kept = 'files/case-02.with.1/write-02.txt';
+    expect(h.files.get(`${OUT}/${kept}`)).toBe('Merged from <plugin>/a.md\n');
+    const place = { caseName: 'case-02', arm: 'with', run: 1 };
+    const written = [
+      { ...place, path: 'record.md', kept: null },
+      { ...place, path: 'logs/merged.md', kept },
+    ];
+    expect(summary.suites.map((suite) => suite.written)).toEqual([written]);
+    const [suite] = manifestSuitesSchema.parse(getJsonValue(manifestOf(h.files), 'suites'));
+    expect(suite?.written).toEqual(written);
+    expect([...h.files.keys()].filter((path) => path.startsWith(`${OUT}/files/`))).toEqual([
+      `${OUT}/${kept}`,
+    ]);
+    expect(h.removed).toContain(SCAFFOLD);
   });
 });
 

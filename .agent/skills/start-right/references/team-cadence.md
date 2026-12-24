@@ -8,7 +8,7 @@ For every meaningful decision, verification, or coordination-visible action,
 leave a brief trace in the appropriate current surface:
 
 - comms for live peer coordination;
-- claim and commit-queue entries for current ownership and git order;
+- claims for current ownership;
 - decision threads or escalations for structured async decisions;
 - the future action-log surface once one exists.
 
@@ -45,14 +45,14 @@ coordination:
 - owner chat for current-turn direction;
 - directed inbox / directed comms addressed to the agent;
 - shared comms for team-wide updates;
-- active claims and active commit queue for ownership or git-order changes;
+- active claims for ownership changes;
 - relevant conversations, sidebars, joint decisions, and escalations when the
   current route depends on structured async coordination.
 
 An ArcAngel / rapid-comms channel tail does NOT satisfy this sweep for the
 canonical surfaces — it carries dialogue only. The move-1 all-channels
 canonical comms watcher covers shared comms and the directed inbox; it does
-not watch claims, the commit queue, conversations, or escalations. Keep those
+not watch claims, conversations, or escalations. Keep those
 surfaces on the manual/polled cadence unless a separate event-driven monitor
 has been proved for them. Keep the canonical watcher running alongside any
 ArcAngel tail, unless every other live seat can be messaged directly (`team-bootstrap.md` First Moves).

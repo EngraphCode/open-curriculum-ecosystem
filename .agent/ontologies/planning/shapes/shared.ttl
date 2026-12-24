@@ -44,10 +44,15 @@ rule:known-type a sh:PropertyShape ;
   sh:message "A plan has exactly one `type`, and it is one of the six tiers. Write Vision, Initiative, StrategicPlan, DeliveryPlan, WorkPlan or JobCard." .
 
 # That the page opens with the title compares two fields, so it is a query: ../queries/rules/page-title.rq.
-rule:page-summary a sh:PropertyShape ;
+# Only a plan that is still open is judged, as in ../queries/rules/over-size.rq.
+rule:page-summary a sh:NodeShape ;
   sh:targetSubjectsOf plan:heldIn ;
-  sh:path plan:pageHasSummary ;
-  sh:hasValue true ;
+  sh:or (
+    [ sh:path plan:pageHasSummary ; sh:hasValue true ]
+    [ sh:path plan:closing ; sh:minCount 1 ]
+    [ sh:not [ sh:path plan:state ;
+        sh:in ( plan:active plan:inactive plan:sketch plan:named plan:written plan:live ) ] ]
+  ) ;
   sh:message "The page has no summary above its first section. Under the title write one paragraph, about a sentence each: the change, why it matters, and how it will be done." .
 
 # The visions are counted by the repository that holds the file, and not by the field `repository`.
@@ -414,6 +419,45 @@ rule:edge-no-other a sh:PropertyShape ;
   sh:nodeKind sh:BlankNode ;
   sh:message "An edge holds a field that is not its own. It has `kind`, `plan` or `pull_request`, and `result`, and no `id`. Take out whatever else is there." .
 
+# ================================================================ issues
+
+# That no delivery plan ends with an issue left is a rule of that tier: issue-left, in tiers/delivery-plan.ttl.
+
+rule:issue a sh:NodeShape ;
+  sh:targetObjectsOf plan:hasIssue ;
+  sh:property
+    rule:issue-seen ,
+    rule:issue-evidence ,
+    rule:issue-reader .
+
+rule:issue-seen a sh:PropertyShape ;
+  sh:path plan:issueSeen ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "An issue has exactly one `seen`, in words: what was seen that may be wrong." .
+
+rule:issue-evidence a sh:PropertyShape ;
+  sh:path plan:issueEvidence ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "An issue has exactly one `evidence`, in words or as an address: where it can be seen." .
+
+rule:issue-reader a sh:PropertyShape ;
+  sh:path plan:issueReader ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "An issue has exactly one `reader`, in words: the role that judges it." .
+
+rule:issue-no-other a sh:NodeShape ;
+  sh:targetObjectsOf plan:hasIssue ;
+  sh:closed true ;
+  sh:ignoredProperties ( plan:issueSeen plan:issueEvidence plan:issueReader ) ;
+  sh:nodeKind sh:BlankNode ;
+  sh:message "An issue holds a field that is not its own. It has `seen`, `evidence` and `reader`, and no `id`. Take out whatever else is there." .
+
 # ================================================================ a work plan's reach and progress
 
 # ---------------------------------------------------------------- a place that the work writes
@@ -503,14 +547,44 @@ rule:closing-as a sh:PropertyShape ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:class plan:WorkPlanEnding ;
-  sh:message "`closed` has exactly one `as`: done or abandoned." .
+  sh:message "`closed` has exactly one `as`: done or stopped." .
+
+# Where `as` is missing, is not on the list, or there are two, closing-as says so and the next two say
+# nothing. An empty text is refused before any rule is asked.
+rule:closing-why a sh:NodeShape ;
+  sh:targetObjectsOf plan:closing ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ,
+        [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ]
+    [ sh:not [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ;
+      sh:property [ sh:path plan:why ; sh:maxCount 0 ] ]
+    [ sh:path plan:closedAs ;
+      sh:qualifiedValueShape [ sh:class plan:WorkPlanEnding ] ; sh:qualifiedMaxCount 0 ]
+    [ sh:path plan:closedAs ; sh:minCount 2 ]
+  ) ;
+  sh:message "`closed` with `as: stopped` has one `why`, in words: why the work was stopped and which criteria are not met. With `as: done` it has none. Add it, mend it or take it out." .
+
+rule:closing-reconsider-when a sh:NodeShape ;
+  sh:targetObjectsOf plan:closing ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ,
+        [ sh:path plan:reconsiderWhen ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ]
+    [ sh:not [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ;
+      sh:property [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ]
+    [ sh:path plan:closedAs ;
+      sh:qualifiedValueShape [ sh:class plan:WorkPlanEnding ] ; sh:qualifiedMaxCount 0 ]
+    [ sh:path plan:closedAs ; sh:minCount 2 ]
+  ) ;
+  sh:message "`closed` with `as: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as \"the supplier offers it at no charge\", and not \"if needed\". With `as: done` it has none. Add it, mend it or take it out." .
 
 rule:closing-no-other a sh:NodeShape ;
   sh:targetObjectsOf plan:closing ;
   sh:closed true ;
-  sh:ignoredProperties ( plan:closedAt plan:closedAs ) ;
+  sh:ignoredProperties ( plan:closedAt plan:closedAs plan:why plan:reconsiderWhen ) ;
   sh:nodeKind sh:BlankNode ;
-  sh:message "`closed` holds a field that is not its own. It has `at` and `as`, and no `id`. Take out whatever else is there." .
+  sh:message "`closed` holds a field that is not its own. It has `at`, `as` and, where the work was stopped, `why` and `reconsider_when`, and no `id`. Take out whatever else is there." .
 
 # ================================================================ the job card
 

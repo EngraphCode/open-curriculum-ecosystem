@@ -225,6 +225,8 @@ trust model before writing the executable `current/` plan.
 
 ## Participating agent identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | Zephyrous Buffeting Falcon | claude | Opus 4.8 | 2de7a7 | skills-lane-relocated-to-educator-end-users | 2026-06-08 | 2026-06-08 |

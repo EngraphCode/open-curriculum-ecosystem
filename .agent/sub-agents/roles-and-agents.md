@@ -17,7 +17,7 @@ In this host the terms of that answer name these things:
   declaration renders variants (the four architecture lenses, the cricket levels) is still one
   definition, with an adapter for each variant.
 - **The register**, [`README.md` §Roles](README.md#roles), says which role each template holds.
-  Names differ: the Director's definition is `coordinator`, and every domain specialist of the
+  Names can differ: every domain specialist of the
   roster (`code-expert`, `security-expert` and the rest) is a Reviewer definition, as `reviewer`
   is.
 - **The tier.** The coordination templates (`coordinator`, `planner`, `implementer`, `builder`,
@@ -26,7 +26,8 @@ In this host the terms of that answer name these things:
   a platform `model` or none, which inherits the starting session's or takes the model its
   dispatching workflow passes; [`README.md` §Declarations](README.md#declarations) allows either.
   The register names the definitions that run off their role's tier, and why.
-- **Components** in [`components/`](components/) are what a template reads and does not own: a
+- **Components** in [`components/`](components/) are what a template uses and does not own. Some are
+  copied into it: a text that binds several agents, by `pnpm portability:fix`. Others are read: a
   persona is bound when the definition is written, as one of its variants; a perspective is bound
   when a brief starts the `reviewer`.
 
@@ -50,11 +51,11 @@ Kept outside this folder, each because where it lives is what makes it work:
 | Claude and Codex adapters                     | `.claude/agents/`, `.codex/agents/`, `.codex/config.toml` | each platform loads agents from its own folder; generated, never edited |
 | The roster table and invocation triggers      | `.agent/rules/invoke-code-experts.md`                   | rules load from the rules folder on every platform |
 | The host's reviewer catalogue                 | `.agent/memory/executive/invoke-code-experts.md`        | executive memory, looked up when taking a governed action |
-| The Director's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
+| The Coordinator's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
 | The declaration schema and the generator      | `agent-tools/src/subagent-declarations/`                | code, run by `portability:fix` and checked by `portability:check` |
 | PDR-144, which put the roles in one file      | `.agent/practice-core/decision-records/`                | the Core's decision records stay together         |
-| The Director's handoff entry point            | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Director     |
-| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-director.md` | rules load from the rules folder on every platform |
+| The Coordinator's handoff entry point         | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Coordinator  |
+| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-coordinator.md` | rules load from the rules folder on every platform |
 | Which paths are Core, for the gates           | `agent-tools/src/core/practice-core-paths.ts`           | code, read by the portability gates               |
 | The write-time doctrine blocks                | `.agent/hooks/policy.json`                              | read by the write hook                            |
 
@@ -72,8 +73,8 @@ Practice change.
 
 1. Name the job, then the role whose **For** fits it in `roles.md`. Check that role's
    **Started by**, §Routing, and §Terms, Who starts an agent, allow you to start it. Under a
-   Director on your computer, ask it to start any check you want; a Cricket suite or a runner for a
-   job card you may start yourself.
+   Coordinator on your computer, ask it to start any check you want; a Cricket suite or a runner for
+   a job card you may start yourself.
 2. Find that role's definition in the register. For a judgement in one domain, choose the
    domain specialist the roster names for it; for a general review, the `reviewer` with a
    perspective. A role with no definition is started as a session or subagent with its brief
@@ -108,6 +109,9 @@ Practice change.
    `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets
    its catalogue line.
 3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
+4. Bind the definition in `agent-tools/src/validators/portability/component-bindings.ts`, which says
+   which definition carries which shared text. A text between marker lines is a copy: edit it in its
+   component, never in the template.
 
 ### Size a Review
 
@@ -134,5 +138,6 @@ Practice change.
 ### Retire a Definition
 
 1. Move the template to `archive/`, and remove its line from every place step 2 of "Add or Change
-   an Agent Definition" adds one, and every other reference to it in live guidance. `portability:check` reports its adapters as stale until
+   an Agent Definition" adds one, and every other reference to it in live guidance, its name in
+   `agent-tools/src/validators/portability/component-bindings.ts` among them. `portability:check` reports its adapters as stale until
    `portability:fix` is run.

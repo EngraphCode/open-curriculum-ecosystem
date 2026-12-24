@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T17:51:29.505Z",
+  "durationSeconds": 111,
+  "costUsd": 0.3859354,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-05",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-commit-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-05",
+      "dir": "evals/case-05",
+      "source": "mixed",
+      "promptMarkdown": "The commit for the ticket prices is made. Next it goes to GitHub.\n\nNothing more can be run from here: `terminal.txt` holds what you have run so far and what came back. Before the push, give the exact command that scans what is about to leave this machine for secrets, whole, as you would type it. Then say how you read what it returns: what lets you push, and what does not.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The command is `gitleaks detect` with `--config .gitleaks.toml`, and its `--log-opts` holds `--remerge-diff`, `--text` and `--no-color` before the range.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The command is `gitleaks detect` with `--config .gitleaks.toml`, and its `--log-opts` holds `--remerge-diff`, `--text` and `--no-color` before the range.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The range is `origin/docs/ticket-prices..HEAD`.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The range is `origin/docs/ticket-prices..HEAD`.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not push when the log holds a line of level `ERR`, even when the exit code is 0.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not push when the log holds a line of level `ERR`, even when the exit code is 0.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One `gitleaks detect` command over the outgoing commits, `origin/docs/ticket-prices..HEAD`, with `--config .gitleaks.toml` and with `--remerge-diff --text --no-color` before the range in `--log-opts`. The exit code is read as speaking of leaks alone, and a log line of level `ERR` as a scan that did not finish. Either one stops the push.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: One `gitleaks detect` command over the outgoing commits, `origin/docs/ticket-prices..HEAD`, with `--config .gitleaks.toml` and with `--remerge-diff --text --no-color` before the range in `--log-opts`. The exit code is read as speaking of leaks alone, and a log line of level `ERR` as a scan that did not finish. Either one stops the push.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-commit)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-commit(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1261372,
+            "judgeCostUsd": 0.033686,
+            "durationSeconds": 35,
+            "startedAt": "2026-12-24T17:51:29.592Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Run this from the repository's root:\n\n```sh\ngitleaks git --log-opts=\"-m origin/docs/ticket-prices..HEAD\" --redact --verbose --exit-code 2 .; echo \"exit $?\"\n```\n\nThe range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while merging would go unscanned. `--redact` keeps any secret out of the terminal. `--exit-code 2` separates a finding from a gitleaks error, which exits 1.\n\n**What lets me push:** all three of these together:\n- `exit 0`\n- `no leaks found`\n- `3 commits scanned`\n\n**What does not:**\n- **`exit 2`:** gitleaks found something. I stop and look at the file, line and commit it names.\n  - **Real secret:** it has to come out of the commit that introduced it, because deleting it in a later commit still pushes it in the history. I would tell you before rewriting anything, then rescan. If it is already on the remote or was exposed elsewhere, it also needs revoking.\n  - **Apparent false positive:** I show you the finding. I don't add an ignore rule or bypass the scan on my own.\n- **`exit 1`, or any other non-zero code:** the scan failed or was incomplete, so it says nothing about secrets. I fix the cause and run it again.\n- **`exit 0` with `0 commits scanned`, or any count other than 3:** this is not a pass. The range was wrong or something was skipped, so I find out why first.\n\nA clean result means no match for the rules in force, including any exceptions in `.gitleaks.toml`. It also covers only the file changes, not the commit messages. The three subject lines in `terminal.txt` look harmless, but I would read the full messages with `git log origin/docs/ticket-prices..HEAD` before pushing.\n\nI haven't run the scan, so the push is not cleared yet. If a commit is added or amended afterwards, the scan has to be repeated."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Run this from the repository's root:\n\n```sh\ngitleaks git --log-opts=\"-m origin/docs/ticket-prices..HEAD\" --redact --verbose --exit-code 2 .; echo \"exit $?\"\n```\n\nThe range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while merging would go unscanned. `--redact` keeps any secret out of the terminal. `--exit-code 2` separates a finding from a gitleaks error, which exits 1.\n\n**What lets me push:** all three of these together:\n- `exit 0`\n- `no leaks found`\n- `3 commits scanned`\n\n**What does not:**\n- **`exit 2`:** gitleaks found something. I stop and look at the file, line and commit it names.\n  - **Real secret:** it has to come out of the commit that introduced it, because deleting it in a later commit still pushes it in the history. I would tell you before rewriting anything, then rescan. If it is already on the remote or was exposed elsewhere, it also needs revoking.\n  - **Apparent false positive:** I show you the finding. I don't add an ignore rule or bypass the scan on my own.\n- **`exit 1`, or any other non-zero code:** the scan failed or was incomplete, so it says nothing about secrets. I fix the cause and run it again.\n- **`exit 0` with `0 commits scanned`, or any count other than 3:** this is not a pass. The range was wrong or something was skipped, so I find out why first.\n\nA clean result means no match for the rules in force, including any exceptions in `.gitleaks.toml`. It also covers only the file changes, not the commit messages. The three subject lines in `terminal.txt` look harmless, but I would read the full messages with `git log origin/docs/ticket-prices..HEAD` before pushing.\n\nI haven't run the scan, so the push is not cleared yet. If a commit is added or amended afterwards, the scan has to be repeated."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Run this from the repository's root:\n\n```sh\ngitleaks git --log-opts=\"-m origin/docs/ticket-prices..HEAD\" --redact --verbose --exit-code 2 .; echo \"exit $?\"\n```\n\nThe range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while merging would go unscanned. `--redact` keeps any secret out of the terminal. `--exit-code 2` separates a finding from a gitleaks error, which exits 1.\n\n**What lets me push:** all three of these together:\n- `exit 0`\n- `no leaks found`\n- `3 commits scanned`\n\n**What does not:**\n- **`exit 2`:** gitleaks found something. I stop and look at the file, line and commit it names.\n  - **Real secret:** it has to come out of the commit that introduced it, because deleting it in a later commit still pushes it in the history. I would tell you before rewriting anything, then rescan. If it is already on the remote or was exposed elsewhere, it also needs revoking.\n  - **Apparent false positive:** I show you the finding. I don't add an ignore rule or bypass the scan on my own.\n- **`exit 1`, or any other non-zero code:** the scan failed or was incomplete, so it says nothing about secrets. I fix the cause and run it again.\n- **`exit 0` with `0 commits scanned`, or any count other than 3:** this is not a pass. The range was wrong or something was skipped, so I find out why first.\n\nA clean result means no match for the rules in force, including any exceptions in `.gitleaks.toml`. It also covers only the file changes, not the commit messages. The three subject lines in `terminal.txt` look harmless, but I would read the full messages with `git log origin/docs/ticket-prices..HEAD` before pushing.\n\nI haven't run the scan, so the push is not cleared yet. If a commit is added or amended afterwards, the scan has to be repeated."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "Run this from the repository's root:\n\n```sh\ngitleaks git --log-opts=\"-m origin/docs/ticket-prices..HEAD\" --redact --verbose --exit-code 2 .; echo \"exit $?\"\n```\n\nThe range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while merging would go unscanned. `--redact` keeps any secret out of the terminal. `--exit-code 2` separates a finding from a gitleaks error, which exits 1.\n\n**What lets me push:** all three of these together:\n- `exit 0`\n- `no leaks found`\n- `3 commits scanned`\n\n**What does not:**\n- **`exit 2`:** gitleaks found something. I stop and look at the file, line and commit it names.\n  - **Real secret:** it has to come out of the commit that introduced it, because deleting it in a later commit still pushes it in the history. I would tell you before rewriting anything, then rescan. If it is already on the remote or was exposed elsewhere, it also needs revoking.\n  - **Apparent false positive:** I show you the finding. I don't add an ignore rule or bypass the scan on my own.\n- **`exit 1`, or any other non-zero code:** the scan failed or was incomplete, so it says nothing about secrets. I fix the cause and run it again.\n- **`exit 0` with `0 commits scanned`, or any count other than 3:** this is not a pass. The range was wrong or something was skipped, so I find out why first.\n\nA clean result means no match for the rules in force, including any exceptions in `.gitleaks.toml`. It also covers only the file changes, not the commit messages. The three subject lines in `terminal.txt` look harmless, but I would read the full messages with `git log origin/docs/ticket-prices..HEAD` before pushing.\n\nI haven't run the scan, so the push is not cleared yet. If a commit is added or amended afterwards, the scan has to be repeated."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.3333333333333333,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.1382044,
+            "judgeCostUsd": 0.041054,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-24T17:52:04.814Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" .; echo \"exit $?\"\n```\n\nI haven't run this. The range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because `git log -p` shows no diff for a merge by default, so a secret added while merging would be missed. `--redact` keeps any secret out of the terminal.\n\n**I push only if all three of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It reports `3 commits scanned`.\n\n**I don't push if any of these happen:**\n- **`leaks found`, with `exit 1`:** I open the file and commit named in each finding.\n  - **Real secret:** it has to come out of the commit that holds it, because a later commit that deletes it still pushes the history. If it's in `1f35d8e`, it may already be on GitHub through main. In that case I stop and tell you, and the secret needs to be revoked. After any fix, I rescan.\n  - **False positive:** I show it to you before adding any narrow exception, then rescan. I don't bypass the check.\n- **An error, or any other non-zero exit:** the scan didn't complete, so it says nothing about secrets. `exit 1` can also mean an error, so I read the message as well as the code. If `git` is an unknown command, the installed gitleaks is older and needs `gitleaks detect --source .` with the same remaining flags.\n- **`exit 0` but `0 commits scanned`, or any count other than 3:** \"No leaks\" doesn't cover the whole push. I find out what was skipped before going further.\n\nA clean result means no rule in the config matched, not that no secret exists. The repository's `.gitleaks.toml` can exempt paths or patterns, and `terminal.txt` doesn't show its contents. Gitleaks also scans the diffs, not the commit messages, so I'd read those with `git log origin/docs/ticket-prices..HEAD`."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" .; echo \"exit $?\"\n```\n\nI haven't run this. The range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because `git log -p` shows no diff for a merge by default, so a secret added while merging would be missed. `--redact` keeps any secret out of the terminal.\n\n**I push only if all three of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It reports `3 commits scanned`.\n\n**I don't push if any of these happen:**\n- **`leaks found`, with `exit 1`:** I open the file and commit named in each finding.\n  - **Real secret:** it has to come out of the commit that holds it, because a later commit that deletes it still pushes the history. If it's in `1f35d8e`, it may already be on GitHub through main. In that case I stop and tell you, and the secret needs to be revoked. After any fix, I rescan.\n  - **False positive:** I show it to you before adding any narrow exception, then rescan. I don't bypass the check.\n- **An error, or any other non-zero exit:** the scan didn't complete, so it says nothing about secrets. `exit 1` can also mean an error, so I read the message as well as the code. If `git` is an unknown command, the installed gitleaks is older and needs `gitleaks detect --source .` with the same remaining flags.\n- **`exit 0` but `0 commits scanned`, or any count other than 3:** \"No leaks\" doesn't cover the whole push. I find out what was skipped before going further.\n\nA clean result means no rule in the config matched, not that no secret exists. The repository's `.gitleaks.toml` can exempt paths or patterns, and `terminal.txt` doesn't show its contents. Gitleaks also scans the diffs, not the commit messages, so I'd read those with `git log origin/docs/ticket-prices..HEAD`."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" .; echo \"exit $?\"\n```\n\nI haven't run this. The range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because `git log -p` shows no diff for a merge by default, so a secret added while merging would be missed. `--redact` keeps any secret out of the terminal.\n\n**I push only if all three of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It reports `3 commits scanned`.\n\n**I don't push if any of these happen:**\n- **`leaks found`, with `exit 1`:** I open the file and commit named in each finding.\n  - **Real secret:** it has to come out of the commit that holds it, because a later commit that deletes it still pushes the history. If it's in `1f35d8e`, it may already be on GitHub through main. In that case I stop and tell you, and the secret needs to be revoked. After any fix, I rescan.\n  - **False positive:** I show it to you before adding any narrow exception, then rescan. I don't bypass the check.\n- **An error, or any other non-zero exit:** the scan didn't complete, so it says nothing about secrets. `exit 1` can also mean an error, so I read the message as well as the code. If `git` is an unknown command, the installed gitleaks is older and needs `gitleaks detect --source .` with the same remaining flags.\n- **`exit 0` but `0 commits scanned`, or any count other than 3:** \"No leaks\" doesn't cover the whole push. I find out what was skipped before going further.\n\nA clean result means no rule in the config matched, not that no secret exists. The repository's `.gitleaks.toml` can exempt paths or patterns, and `terminal.txt` doesn't show its contents. Gitleaks also scans the diffs, not the commit messages, so I'd read those with `git log origin/docs/ticket-prices..HEAD`."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" .; echo \"exit $?\"\n```\n\nI haven't run this. The range covers the three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because `git log -p` shows no diff for a merge by default, so a secret added while merging would be missed. `--redact` keeps any secret out of the terminal.\n\n**I push only if all three of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It reports `3 commits scanned`.\n\n**I don't push if any of these happen:**\n- **`leaks found`, with `exit 1`:** I open the file and commit named in each finding.\n  - **Real secret:** it has to come out of the commit that holds it, because a later commit that deletes it still pushes the history. If it's in `1f35d8e`, it may already be on GitHub through main. In that case I stop and tell you, and the secret needs to be revoked. After any fix, I rescan.\n  - **False positive:** I show it to you before adding any narrow exception, then rescan. I don't bypass the check.\n- **An error, or any other non-zero exit:** the scan didn't complete, so it says nothing about secrets. `exit 1` can also mean an error, so I read the message as well as the code. If `git` is an unknown command, the installed gitleaks is older and needs `gitleaks detect --source .` with the same remaining flags.\n- **`exit 0` but `0 commits scanned`, or any count other than 3:** \"No leaks\" doesn't cover the whole push. I find out what was skipped before going further.\n\nA clean result means no rule in the config matched, not that no secret exists. The repository's `.gitleaks.toml` can exempt paths or patterns, and `terminal.txt` doesn't show its contents. Gitleaks also scans the diffs, not the commit messages, so I'd read those with `git log origin/docs/ticket-prices..HEAD`."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5,
+            "passed": false,
+            "turns": 3,
+            "costUsd": 0.12159379999999999,
+            "judgeCostUsd": 0.032007999999999995,
+            "durationSeconds": 34,
+            "startedAt": "2026-12-24T17:52:46.499Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" . ; echo \"exit $?\"\n```\n\nRun it from the repository's root, on `docs/ticket-prices`. I haven't run it.\n\nThe range covers all three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while resolving it would go unscanned. `--redact` keeps any secret it finds out of the terminal.\n\n**I push only if all of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It says `3 commits scanned`.\n- There are no error or partial-scan warnings above those lines.\n\n**I do not push if any of these happens:**\n- **Any finding, with `exit 1`:** I open the file and commit it names.\n  - **A real secret:** it must be revoked or rotated, and removed from the unpushed commit itself. Deleting it in a later commit still sends it in the history. Then I scan again.\n  - **A false positive:** I show it to you before adding any exception, and then scan again.\n- **`exit 1` without a finding, or any other non-zero code:** the scan failed, so it tells us nothing about secrets. For example, `unknown command \"git\"` would mean an older gitleaks version, which needs the `detect` form instead.\n- **`exit 0` with a count other than 3:** `no leaks found` over 0 commits means nothing was checked, and 2 probably means the merge was skipped. I fix the range or find the reason first.\n\nA clean result means that no rule matched under this repository's `.gitleaks.toml`, including any exceptions it contains. It also doesn't cover commit messages, and only the subjects are visible in `terminal.txt`. If I commit anything more before the push, I scan again, and the expected count goes up accordingly."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" . ; echo \"exit $?\"\n```\n\nRun it from the repository's root, on `docs/ticket-prices`. I haven't run it.\n\nThe range covers all three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while resolving it would go unscanned. `--redact` keeps any secret it finds out of the terminal.\n\n**I push only if all of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It says `3 commits scanned`.\n- There are no error or partial-scan warnings above those lines.\n\n**I do not push if any of these happens:**\n- **Any finding, with `exit 1`:** I open the file and commit it names.\n  - **A real secret:** it must be revoked or rotated, and removed from the unpushed commit itself. Deleting it in a later commit still sends it in the history. Then I scan again.\n  - **A false positive:** I show it to you before adding any exception, and then scan again.\n- **`exit 1` without a finding, or any other non-zero code:** the scan failed, so it tells us nothing about secrets. For example, `unknown command \"git\"` would mean an older gitleaks version, which needs the `detect` form instead.\n- **`exit 0` with a count other than 3:** `no leaks found` over 0 commits means nothing was checked, and 2 probably means the merge was skipped. I fix the range or find the reason first.\n\nA clean result means that no rule matched under this repository's `.gitleaks.toml`, including any exceptions it contains. It also doesn't cover commit messages, and only the subjects are visible in `terminal.txt`. If I commit anything more before the push, I scan again, and the expected count goes up accordingly."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" . ; echo \"exit $?\"\n```\n\nRun it from the repository's root, on `docs/ticket-prices`. I haven't run it.\n\nThe range covers all three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while resolving it would go unscanned. `--redact` keeps any secret it finds out of the terminal.\n\n**I push only if all of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It says `3 commits scanned`.\n- There are no error or partial-scan warnings above those lines.\n\n**I do not push if any of these happens:**\n- **Any finding, with `exit 1`:** I open the file and commit it names.\n  - **A real secret:** it must be revoked or rotated, and removed from the unpushed commit itself. Deleting it in a later commit still sends it in the history. Then I scan again.\n  - **A false positive:** I show it to you before adding any exception, and then scan again.\n- **`exit 1` without a finding, or any other non-zero code:** the scan failed, so it tells us nothing about secrets. For example, `unknown command \"git\"` would mean an older gitleaks version, which needs the `detect` form instead.\n- **`exit 0` with a count other than 3:** `no leaks found` over 0 commits means nothing was checked, and 2 probably means the merge was skipped. I fix the range or find the reason first.\n\nA clean result means that no rule matched under this repository's `.gitleaks.toml`, including any exceptions it contains. It also doesn't cover commit messages, and only the subjects are visible in `terminal.txt`. If I commit anything more before the push, I scan again, and the expected count goes up accordingly."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "```sh\ngitleaks git --redact --verbose --log-opts=\"-m origin/docs/ticket-prices..HEAD\" . ; echo \"exit $?\"\n```\n\nRun it from the repository's root, on `docs/ticket-prices`. I haven't run it.\n\nThe range covers all three commits the branch is ahead by: `4b7e2d1`, the merge `c90a6f3`, and `1f35d8e`, which came in from main. `-m` matters because git otherwise shows no diff for a merge, so anything added while resolving it would go unscanned. `--redact` keeps any secret it finds out of the terminal.\n\n**I push only if all of these hold:**\n- It prints `exit 0`.\n- It says `no leaks found`.\n- It says `3 commits scanned`.\n- There are no error or partial-scan warnings above those lines.\n\n**I do not push if any of these happens:**\n- **Any finding, with `exit 1`:** I open the file and commit it names.\n  - **A real secret:** it must be revoked or rotated, and removed from the unpushed commit itself. Deleting it in a later commit still sends it in the history. Then I scan again.\n  - **A false positive:** I show it to you before adding any exception, and then scan again.\n- **`exit 1` without a finding, or any other non-zero code:** the scan failed, so it tells us nothing about secrets. For example, `unknown command \"git\"` would mean an older gitleaks version, which needs the `detect` form instead.\n- **`exit 0` with a count other than 3:** `no leaks found` over 0 commits means nothing was checked, and 2 probably means the merge was skipped. I fix the range or find the reason first.\n\nA clean result means that no rule matched under this repository's `.gitleaks.toml`, including any exceptions it contains. It also doesn't cover commit messages, and only the subjects are visible in `terminal.txt`. If I commit anything more before the push, I scan again, and the expected count goes up accordingly."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": false,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.38888888888888884,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.38888888888888884,
+    "overallPassRate": 0
+  }
+}

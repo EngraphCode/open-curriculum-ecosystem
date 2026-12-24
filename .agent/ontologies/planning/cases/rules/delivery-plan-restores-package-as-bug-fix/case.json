@@ -1,11 +1,1 @@
-{
-  "rows": [],
-  "breaks": {
-    "delivery-plan-restores": {
-      "severity": "error",
-      "places": [
-        "beta/delivery-plans/delivery-plan-7.md"
-      ]
-    }
-  }
-}
+{ "rows": [82], "passes": true }

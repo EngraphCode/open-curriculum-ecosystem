@@ -72,10 +72,10 @@ went on that reading.
 
 | Skill | Reached from |
 | --- | --- |
-| `commit` | directive `AGENT`, `cloud-environment-routing`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 4 more |
+| `commit` | directive `AGENT`; rule `capability-landing-decision-procedure`, `identify-as-agent-under-shared-credentials` and 4 more; reference `cloud-environment-routing` |
 | `comms-channels` | rule `channel-by-audience-lifetime-and-consumer`; workflow `graduate`, `start-right` |
 | `complex-merge` | rule `capability-landing-decision-procedure`, `pre-merge-divergence-analysis` |
-| `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-director` |
+| `concept-exploration` | directive `principles`; rule `route-blocks-and-questions-to-coordinator` |
 | `graduate` | directive `agent-collaboration`, `continuity-practice`, `operationalisation-contract`; rule `executive-memory-drift-capture`, `per-user-memory-is-a-buffer` and 2 more; workflow `start-right`, `checkpoint` |
 | `coordination-fold` | rule `coordination-branch-rotation`, `stage-by-explicit-pathspec` |
 | `cricket` | directive `AGENT`; rule `invoke-code-experts`; workflow `start-right` |
@@ -83,12 +83,12 @@ went on that reading.
 | `inter-practice-collaboration` | rule `cross-repo-sessions-run-the-join-ceremony` |
 | `metacognition` | a practice, not a procedure; directive `principles`; workflow `start-right`, `checkpoint` |
 | `field-notes` | rule `capability-landing-decision-procedure`, `capture-practice-tool-feedback` and 1 more |
-| `pr-lifecycle` | rule `worktree-hygiene`, `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right` |
+| `pr-lifecycle` | rule `worktree-hygiene`, `design-work-for-small-prs`, `one-pr-per-leaf-issue` and 4 more; workflow `start-right`, `checkpoint` |
 | `proportionality` | directive `principles`; rule `design-work-for-small-prs` |
 | `reason` | directive `principles`; skill `metacognition`; workflow `start-right`, `checkpoint` |
 | `retrospective` | workflow `checkpoint` |
 | `semantic-merge` | directive `continuity-practice`; rule `pre-merge-divergence-analysis`, `worktree-hygiene` |
-| `set-up-worktree-lane` | directive `cloud-environment-routing`; rule `worktree-hygiene`, `bot-identity-on-third-party-systems` |
+| `set-up-worktree-lane` | rule `worktree-hygiene`, `bot-identity-on-third-party-systems`; reference `cloud-environment-routing` |
 | `start-right` | directive `AGENT`; rule `comms-all-channels-watcher`, `handoff-messages-self-contained` and 5 more; workflow `checkpoint` |
 | `ticket-management` | the owner's ruling that it is operating procedure; rule `linear-mcp-team-and-project-hygiene` and `foreign-board-write-discipline` link it |
 | `under-the-hood` | directive `AGENT` |

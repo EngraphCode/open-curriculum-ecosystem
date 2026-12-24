@@ -21,7 +21,7 @@ where the one answer to how a role relates to an agent definition is, and the st
 - `components/personas/` - the four architecture lenses (Barney, Betty, Fred, Wilma), each a leaf component a reviewer binds.
 - `components/perspectives/` - the perspectives of a review, each a leaf component the `reviewer` reads when its brief names it; its README lists them.
 - `components/behaviours/` - shared execution and review behaviour guidance.
-  - includes `subagent-identity.md`, which templates must include so each sub-agent declares name, purpose, and a short purpose summary.
+  - a text that binds several agents is copied from its component into each template that it binds, between marker lines, by `pnpm portability:fix`; `agent-tools/src/validators/portability/component-bindings.ts` says which template carries which.
 
 ## Declarations
 
@@ -119,7 +119,7 @@ triggers and paths), carry the invocation policy:
   (the `cricket-judgement-low`, `-medium` and `-high` variants), `cricket-procedure`
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
-- The coordination roles, the same in every instance: `coordinator` (the Director of
+- The coordination roles, the same in every instance: `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
@@ -150,7 +150,7 @@ Each template is an agent definition, and instantiates exactly one role of
 [`roles.md`](roles.md) (§Roles and Agent Definitions says what a template adds). This list is
 this host's register of which role each instantiates:
 
-- **Director**: `coordinator`.
+- **Coordinator**, the Lead Coordinator included: `coordinator`.
 - **Planner**: `planner`.
 - **Implementer**: `implementer`, and `builder` as its builder variant.
 - **Reviewer**, one judgement on its caller's work, in review or before action: `reviewer`,
@@ -184,8 +184,8 @@ Six definitions run off their role's tier by design, and are named here so that 
   Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
   site, together with the calibration it answers to.
 
-No template here instantiates the delivery lead or intake: a seat in those roles is a session,
-or a subagent started with a brief.
+No template here instantiates intake: a seat in that role is a session, or a subagent started with
+a brief.
 
 ## Dependency Rules
 
@@ -196,7 +196,7 @@ or a subagent started with a brief.
 
 ## Design Principles
 
-- DRY: keep shared guidance in components/templates, not duplicated across agent prompts.
+- DRY: keep shared guidance in components/templates, not duplicated across agent prompts. One exception: `pnpm portability:fix` copies a text that binds several agents from its component into each template that it binds, because an agent often does not open a page its prompt names. Edit the component, never the copy.
 - YAGNI: only introduce abstractions/components that solve real, current duplication.
 
 ## Template Consistency Checklist
@@ -204,8 +204,8 @@ or a subagent started with a brief.
 Before finalising changes to templates or their declarations:
 
 - [ ] Mandatory reading requirements are explicit where needed for quality and consistency.
-- [ ] Templates include the shared identity declaration component (`.agent/sub-agents/components/behaviours/subagent-identity.md`).
-- [ ] Shared governance references are present and current (`.agent/directives/AGENT.md`, `.agent/directives/principles.md`).
+- [ ] Each definition carries the shared texts that `agent-tools/src/validators/portability/component-bindings.ts` gives it, copied between marker lines by `pnpm portability:fix`.
+- [ ] Only the definitions that `agent-tools/src/validators/portability/component-bindings.ts` gives `behaviours/read-first` order `.agent/directives/AGENT.md` and `.agent/directives/principles.md` to be read.
 - [ ] Domain-specific references are explicit and all paths resolve.
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.
