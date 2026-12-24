@@ -150,7 +150,7 @@ function localReviewObstacle(reading: PrStateReading): string | undefined {
   const ids = [...reviews, ...refused, ...dropped].map((r) => r.id);
   return ids.length === 0
     ? undefined
-    : `the pull request carries a local review (${printable(ids.join(', '))}); post one for the head with merge-bot pull-request local-review, and the pull request merges as reviewed`;
+    : `the pull request carries a local review (${printable(ids.join(', '))}); post one for the head with merge-bot pull-request local-review; a change request is ended only by its own reviewer's`;
 }
 
 /** The review checks by name: a reviewer's run reports on the tip under these. */

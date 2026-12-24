@@ -115,8 +115,13 @@ local reviews the bot posted among them:
     speaks for it, a change request winning a tie; a reviewer whose latest
     is `CHANGES REQUESTED` refuses the merge as `CHANGES-REQUESTED`. A
     block guards against accident, not against the poster: whoever holds
-    the bot's credentials can post a later review. A push unbinds a local
-    review, and one of a commit a rewritten history dropped binds nothing.
+    the bot's credentials can post a later review.
+  - A push does not end a change request. One on an earlier commit, or on a
+    commit a rewritten history dropped, refuses as `CHANGES-REQUESTED` until
+    a local review of the head is posted after it by the same reviewer
+    (`--reviewer`), whichever agent ran it; that review then speaks. The
+    refusal names the reviewer, the commit and what ends it. Any other local
+    review a push has unbound, or of a dropped commit, binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
     after it by the reviewer its head names, or, where its head names
@@ -140,7 +145,8 @@ local reviews the bot posted among them:
   requested or is under way, and a refusal with a reason given says which:
   a reviewer in the set (a review landed, or one requested of a bot or a
   person and unfinished); a local review, bound to the head or not (post
-  one for the head, and the pull request merges as reviewed); a review
+  one for the head with `merge-bot pull-request local-review`; a change
+  request is ended only by its own reviewer's); a review
   requested of a team and pending; a review-run listing not read in full;
   a review run live, a reviewer's review check pending (queued or running)
   on the tip, or a summary comment whose Code Review row reads running; a
@@ -804,8 +810,8 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   short (250 at most) and the commit is neither in it nor the head, it
   fails (exit 1).
   Neither posts anything. A review of an earlier commit is posted as that:
-  the done line names the head too, and the review counts for the head only
-  if the content is the same. Reading the report for anything else
+  the done line names the head too; an approval counts only if its content
+  is the same, and a change request blocks either way. Reading the report for anything else
   private before posting is the poster's duty: it goes on the pull request
   whole.
 - `dispatch-workflow` dispatches `.github/workflows/<file-name>` on the
