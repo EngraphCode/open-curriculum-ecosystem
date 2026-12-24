@@ -178,9 +178,10 @@ especially under coordination rush — never left to review time.
 
 ### Schedule It, Sequence It — No Imaginary Flows
 
-Plans commit to concrete scheduled sequence positions, never conditional
-triggers ("when X ships", "tripwire fires on Z"). Conditional-trigger
-soup creates the illusion of activation flow while quietly stalling;
+Plans commit to concrete sequence positions: a named gate, or a falsifiable
+tripwire that a later agent can observe ("when the schema migration lands"),
+never a vague conditional ("when we get to it", a bare "next phase"). Vague
+conditions create the illusion of activation flow while quietly stalling;
 work happens on definite ordering, not imagined event chains. Where
 genuine schedule uncertainty exists, name it as a real owner decision
 needing resolution now, and put it to the owner as a question. Automatic firing conditions for maintenance/meta items

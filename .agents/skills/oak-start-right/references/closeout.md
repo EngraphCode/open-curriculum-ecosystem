@@ -31,6 +31,9 @@ no checkpoint loses what only its context held.
 Director closeout the Director runs `checkpoint` with its full session handoff
 and `graduate`, and runs both before merging the final coordination-branch pull
 request, so their writes ride that pull request and do not force a further one.
+The Director makes `graduate`'s judgements and its edits to the foundational
+documents (PDR-003) and to the Director's own records; a delegate makes every
+other edit (`.agent/sub-agents/roles.md`, Director).
 The Director session is not closed until that pull request is merged. This
 adds an ordering and an unconditional `graduate` for the Director; it removes
 nothing from the seats in the table above.
@@ -45,7 +48,7 @@ work remains in their boundary, and state the claim disposition.
 A seat that armed no heartbeat owes no final one.
 When any other agent closes out cleanly, they MUST emit a final heartbeat event
 with body naming the session-end state and the disposition of their
-heartbeat cron (stopped explicitly, or letting it die with the session).
+heartbeat cron, which they stop before they emit this event.
 This prevents the 10-minute retirement rule from firing false-positive on
 an agent who closed cleanly but whose heartbeat cron stopped emitting.
 Symmetrically, an observer who reads a 10-minute silence MUST apply
@@ -110,8 +113,7 @@ canonical continuity surfaces.
 
 ## Closeout consolidation discipline for failure-mode events
 
-Per ADR-183 §"Skill amendments" closeout discipline, once the
-failure-mode capture substrate is live (both ADR-183 tranches landed),
+Per ADR-183 §"Skill amendments" closeout discipline,
 agents at session close read their OWN session's failure-mode
 comms-events from `.agent/state/collaboration/comms/` and consolidate
 them into field notes / `distilled.md` entries — rather than capturing

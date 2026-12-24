@@ -125,8 +125,9 @@ Two situations have their own file. When one applies, read its file in full befo
    — are hypotheses (PDR-125 clause 5): peers verify the successor's
    OWN registration at the successor's team-start and assume nothing
    carries over from a predecessor's handoff event.
-5. **Arm the home watcher WITH HOME TOOLING**, heartbeat-filtered by
-   default. A watcher is a writer: its heartbeat and seen files are
+5. **Arm the home watcher WITH HOME TOOLING**, over every event
+   (heartbeats are left out only as the home's watcher rule allows: in
+   this repo, beside the `comms peer-liveness` poll). A watcher is a writer: its heartbeat and seen files are
    writes into the home substrate, so the home's CLI — never your
    native repo's — runs it. Assert watcher liveness with the home's
    own assertion command before opening any claim.

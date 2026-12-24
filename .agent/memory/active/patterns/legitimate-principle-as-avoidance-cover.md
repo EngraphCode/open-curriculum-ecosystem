@@ -71,4 +71,4 @@ graduation-non-deferrable clauses in
 - [`fluency-is-a-failure-vector`](fluency-is-a-failure-vector.md) — the smooth-justification cousin; here the justification is *true*, not merely fluent.
 - [`passive-guidance-loses-to-artefact-gravity`](passive-guidance-loses-to-artefact-gravity.md) — why naming this needs an active firing gate, not vigilance.
 - PDR-089 (conservation-reflex-external-check) — the external check is the empirically-working cure.
-- The metacognition directive § "Fluency Is a Warning, Not a Confirmation" and § "Friction Is Rarely the Thing It First Looks Like" — the inward doctrine source.
+- The `metacognition` skill § "Fluency Is a Warning, Not a Confirmation" and § "Friction Is Rarely the Thing It First Looks Like" — the inward doctrine source.

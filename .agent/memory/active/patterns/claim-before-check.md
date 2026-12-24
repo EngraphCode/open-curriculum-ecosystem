@@ -70,7 +70,7 @@ moment of composition.
 ## Why it survives its own cure
 
 A coherent story is cheaper and faster than a check, and it arrives fluently
-(the metacognition directive's fluency-as-warning). The variable that decides
+(the `metacognition` skill's fluency-as-warning). The variable that decides
 whether the class fires is access and cost, not care: on a day when the
 authoritative surface was unreadable a wrong theory survived thirty minutes and
 cut a release; on the next day, with every check reachable, every wrong claim

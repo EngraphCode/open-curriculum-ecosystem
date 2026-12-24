@@ -173,4 +173,22 @@ describe('runMergeExecution, a merge on a local review', () => {
     });
     expect(writes(port.requests)).toStrictEqual([]);
   });
+
+  it('refuses, naming what ends the block, where the head has no later review by the reviewer that requested changes', async () => {
+    const port = github();
+    const request = localReview({ verdict: 'CHANGES REQUESTED', commitOid: 'f'.repeat(40) });
+
+    const outcome = await runMergeExecution(
+      makeInput(reviewedLocally([request]), port.fetchImpl, { noReviewReason: 'Records only.' }),
+    );
+
+    expect(outcome).toMatchObject({
+      ok: true,
+      value: { kind: 'refused', verdictState: 'CHANGES-REQUESTED' },
+    });
+    expect(JSON.stringify(outcome)).toContain(
+      `it blocks until a local review by code-expert of the present head (${SETTLED_HEAD_OID.slice(0, 12)}) is posted after it`,
+    );
+    expect(writes(port.requests)).toStrictEqual([]);
+  });
 });

@@ -116,10 +116,12 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at steps 7c and
       Confirm each escalation file parses as JSON and conforms to
       [`escalation.schema.json`](../../../../../agent-tools/src/collaboration-state/schemas/escalation.schema.json).
       Malformed JSON or schema violations surface as
-      `[<file>]: <validator output>` for owner review. There is no
-      automated validation tooling at this surface (per the source plan's
-      files-first non-goal); the audit relies on the consolidator running
-      `node -e 'JSON.parse(...)'` or a similar inline check.
+      `[<file>]: <validator output>` for owner review. One command makes
+      these checks:
+      `pnpm --filter @oaknational/agent-tools validate-collaboration-state`.
+      It parses each file, checks it against its schema, and exits 1 naming
+      each invalid file. It reads the claims files at the coordination home,
+      and the conversations and escalations in the checkout it is run in.
 
    Findings surface alongside the 7a–7c findings. New cross-thread coordination signals
    (e.g. an unclosed claim from an agent on another thread) flow up to

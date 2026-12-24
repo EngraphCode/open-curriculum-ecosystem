@@ -1,0 +1,13 @@
+{
+  "rows": [
+    129
+  ],
+  "breaks": {
+    "tier-with-no-size": {
+      "severity": "error",
+      "places": [
+        "all plans"
+      ]
+    }
+  }
+}

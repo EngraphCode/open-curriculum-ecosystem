@@ -114,6 +114,8 @@ repository's own plans in the new form, in `.agent/plans/tiers`. An error in one
 fails the check, and a tripwire does not. While that folder holds no plan, it
 says so and passes.
 
+`pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
+
 ## CLI Norms
 
 Every agent-tools CLI command — top-level `agent-tools`, every topic

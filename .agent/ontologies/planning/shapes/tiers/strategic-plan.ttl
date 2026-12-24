@@ -22,8 +22,7 @@ rule:strategic-plan a sh:NodeShape ;
     rule:strategic-plan-section-not-done ,
     rule:strategic-plan-section-who-gains ,
     rule:strategic-plan-section-when-it-stops ,
-    rule:strategic-plan-section-settled-here ,
-    rule:strategic-plan-section-generated .
+    rule:strategic-plan-section-settled-here .
 
 # ================================================================ the front matter
 
@@ -126,11 +125,6 @@ rule:strategic-plan-section-settled-here a sh:PropertyShape ;
   sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
   sh:message "Nothing stands under the heading `## Settled here`. Write there each decision that this plan makes, with its reason, or take the heading out." .
 
-rule:strategic-plan-section-generated a sh:PropertyShape ;
-  sh:path plan:generated ;
-  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
-  sh:message "Nothing stands under the heading `## Generated`. Write there the list that a program makes, between its markers, or take the heading out." .
-
 # ================================================================ nothing else
 
 # What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
@@ -141,6 +135,6 @@ rule:strategic-plan-no-other a sh:NodeShape ;
     rdf:type plan:heldIn plan:lineCount plan:characterCount
     plan:title plan:hasTheme plan:state plan:place plan:appetite plan:serves
     plan:hasCriterion plan:hasReview plan:agreed
-    plan:outcome plan:notDone plan:whoGains plan:whenItStops plan:settledHere plan:generated
+    plan:outcome plan:notDone plan:whoGains plan:whenItStops plan:settledHere
   ) ;
-  sh:message "A strategic plan holds a field or a heading of another tier. It has `title`, `themes`, `state`, `place`, `appetite`, `serves`, `criteria`, `reviews` and `agreed`, and the headings Outcome, Not done, Who gains, When it stops, Settled here and Generated. Take out whatever else is there." .
+  sh:message "A strategic plan holds a field or a heading of another tier. It has `title`, `themes`, `state`, `place`, `appetite`, `serves`, `criteria`, `reviews` and `agreed`, and the headings Outcome, Not done, Who gains, When it stops and Settled here. Take out whatever else is there." .

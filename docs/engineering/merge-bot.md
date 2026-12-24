@@ -118,9 +118,16 @@ local reviews the bot posted among them:
     the merge as `CHANGES-REQUESTED`, on any pull request, and any one
     reviewer blocking blocks it. A block guards against accident, not
     against the poster: whoever holds the bot's credentials can post a
-    later review. A push unbinds a local review, as it unbinds any review,
-    and a local review of a commit a rewritten history dropped binds
-    nothing and decides nothing.
+    later review.
+  - **After a push.** A push does not end a change request. One on an
+    earlier commit, or on a commit a rewritten history dropped, refuses as
+    `CHANGES-REQUESTED`, on any pull request, until a local review bound to
+    the head is posted after it by the same reviewer (the `--reviewer`
+    name), whichever agent ran it. That review then speaks: an approval
+    frees the merge, and a change request blocks by itself. The refusal
+    names the reviewer, the commit and what ends it. Any other local review
+    a push has unbound, or of a dropped commit, binds nothing and decides
+    nothing.
   - **Refusals.** One by the bot that is edited, minimised or misshapen
     refuses as `UNCLASSIFIED-EVIDENCE`, quoted, until a local review bound
     to the head is posted after it by the reviewer its head names (after
@@ -152,7 +159,8 @@ local reviews the bot posted among them:
   exists, is requested or is under way, and a refusal with a reason given
   says which: a reviewer in the set (a review landed, or one requested of a
   bot or a person and unfinished); a local review, bound to the head or not
-  (post one for the head and the pull request merges as reviewed); a review
+  (post one for the head with `merge-bot pull-request local-review`; a change
+  request is ended only by its own reviewer's); a review
   requested of a team and pending; a review-run listing that could not be
   read in full; a review run live, a reviewer's review check pending
   (queued or running) on the tip, or a summary comment whose Code Review
@@ -793,8 +801,9 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
     of a pull request: where its listing is cut short and the commit is
     neither in it nor the head, the verb fails (exit 1). Neither posts anything.
   - **An earlier commit.** A review of an earlier commit of the pull request
-    is posted as that. The done line names the head too, and the review
-    counts for the head only if the content is the same.
+    is posted as that. The done line names the head too. An approval
+    counts only if its content is the same; a change request blocks either
+    way.
   - **Privacy.** The report goes on the pull request whole. Reading it for
     anything private before posting is the poster's duty; the verb refuses
     the one class of it a program can see, a machine-local path.

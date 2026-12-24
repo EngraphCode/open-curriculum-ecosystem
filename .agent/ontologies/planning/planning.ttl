@@ -126,6 +126,10 @@ plan:Section a owl:Class ;
   rdfs:label "Section"@en ;
   skos:definition "The text of a plan's page under one of its fixed headings. The graph holds whether there is any and a digest of it, and never the text."@en .
 
+plan:PlanFile a owl:Class ;
+  rdfs:label "Plan file"@en ;
+  skos:definition "The file that a plan is kept in. What a program finds out about the file is said of it, and not of the plan."@en .
+
 plan:KindOfFact a owl:Class ;
   rdfs:label "Kind of fact"@en ;
   skos:definition "A sort of statement that has one home among the types of document, so that nothing is stated in two places."@en .
@@ -352,6 +356,22 @@ plan:DeliveryPlan plan:isHomeOf plan:divisionOfWork , plan:steeringOfWork .
 plan:WorkPlan plan:isHomeOf plan:jobToDo , plan:progressOfJob .
 plan:JobCard plan:isHomeOf plan:stepsOfRoutine .
 # The home of plan:useOfSession is stated in the usage events ontology, whose validator holds it to one home.
+
+# The folder of each tier, from the root of a repository's plans. A full stop is the root itself.
+plan:Vision plan:folder "." .
+plan:Initiative plan:folder "initiatives" .
+plan:StrategicPlan plan:folder "strategic-plans" .
+plan:DeliveryPlan plan:folder "delivery-plans" .
+plan:WorkPlan plan:folder "work-plans" .
+plan:JobCard plan:folder "job-cards" .
+
+# How long a plan of each tier may be, its front matter left out.
+plan:Vision plan:maxLines 30 ; plan:maxCharacters 1500 .
+plan:Initiative plan:maxLines 40 ; plan:maxCharacters 2000 .
+plan:StrategicPlan plan:maxLines 130 ; plan:maxCharacters 10000 .
+plan:DeliveryPlan plan:maxLines 120 ; plan:maxCharacters 15000 .
+plan:WorkPlan plan:maxLines 40 ; plan:maxCharacters 4500 .
+plan:JobCard plan:maxLines 60 ; plan:maxCharacters 4000 .
 
 # ================================================================ properties: the front matter
 
@@ -815,15 +835,10 @@ plan:settledHere a owl:ObjectProperty ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range plan:Section .
 
-plan:generated a owl:ObjectProperty ;
-  rdfs:label "Generated"@en ;
-  skos:definition "Lists that a program made from their home and put here for a reader. They are copies, never edited by hand."@en ;
-  rdfs:domain plan:Plan ; rdfs:range plan:Section .
-
 # ================================================================ properties: what a program adds
 
-# No author writes these in a plan. A program reads the first five from the files; the last is said
-# of a tier, in this file.
+# No author writes these in a plan. A program reads the first seven from the files; the last four
+# are said of a tier, in this file.
 
 plan:empty a owl:DatatypeProperty ;
   rdfs:label "empty"@en ;
@@ -837,18 +852,43 @@ plan:digest a owl:DatatypeProperty ;
 
 plan:lineCount a owl:DatatypeProperty ;
   rdfs:label "line count"@en ;
-  skos:definition "How many lines the plan's file has, its front matter and generated lists left out."@en ;
+  skos:definition "How many lines the plan's file has, its front matter left out."@en ;
   rdfs:domain plan:Plan ; rdfs:range xsd:integer .
 
 plan:characterCount a owl:DatatypeProperty ;
   rdfs:label "character count"@en ;
-  skos:definition "How many characters the plan's file has, its front matter and generated lists left out."@en ;
+  skos:definition "How many characters the plan's file has, its front matter left out."@en ;
   rdfs:domain plan:Plan ; rdfs:range xsd:integer .
 
 plan:heldIn a owl:ObjectProperty ;
   rdfs:label "held in"@en ;
   skos:definition "The repository in which the plan's file is kept, which need not be the one its work changes."@en ;
   rdfs:domain plan:Plan ; rdfs:range plan:Repository .
+
+plan:filePath a owl:DatatypeProperty ;
+  rdfs:label "path of the file"@en ;
+  skos:definition "Where the file is, from the root of its repository's plans, with a slash after each folder."@en ;
+  rdfs:domain plan:PlanFile ; rdfs:range xsd:string .
+
+plan:holds a owl:ObjectProperty ;
+  rdfs:label "holds"@en ;
+  skos:definition "The plan that the file holds."@en ;
+  rdfs:domain plan:PlanFile ; rdfs:range plan:Plan .
+
+plan:maxLines a owl:DatatypeProperty ;
+  rdfs:label "most lines"@en ;
+  skos:definition "How many lines a plan of this tier may have, its front matter left out."@en ;
+  rdfs:domain owl:Class ; rdfs:range xsd:integer .
+
+plan:maxCharacters a owl:DatatypeProperty ;
+  rdfs:label "most characters"@en ;
+  skos:definition "How many characters a plan of this tier may have, its front matter left out."@en ;
+  rdfs:domain owl:Class ; rdfs:range xsd:integer .
+
+plan:folder a owl:DatatypeProperty ;
+  rdfs:label "folder"@en ;
+  skos:definition "The one folder in which the plans of this tier are kept, from the root of a repository's plans. A full stop is the root itself."@en ;
+  rdfs:domain owl:Class ; rdfs:range xsd:string .
 
 plan:isHomeOf a owl:ObjectProperty ;
   rdfs:label "is home of"@en ;

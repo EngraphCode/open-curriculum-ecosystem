@@ -25,8 +25,9 @@ Do not create new drainable-buffer child files as a capture, overflow,
 decomposition, or fitness-management strategy. New pending-graduation capture
 belongs in the canonical register, and existing child files are legacy recovery
 debt to inventory and drain in place. If a source item is too large to process
-in one sitting, record item-level disposition progress in a ledger; do not make
-another buffer file to stand in for that work.
+in one sitting, keep item-level progress in the session's working table (the
+analysis table below), never in a ledger; do not make another buffer file to stand
+in for that work.
 
 Once extraction is finished ([`finish-extraction.md`](finish-extraction.md)), take each
 buffer item in turn: read the source, understand the substance, route it, and

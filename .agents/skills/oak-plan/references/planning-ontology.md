@@ -33,10 +33,11 @@ on these terms; where a plan meets one, say so, and never rename one thing as an
 | Job card       | A closed list of steps for the lightest tier: open recognition, never open choice.                                                                                                                         | Immutable, replaceable                                               | Split by disjoint write sets                                                                                                   |
 
 These limits are the Coordinator's to keep, and no program checks them: at most four at once, the ten
-minutes of a work plan, the length of an initiative, and the two caps on fixes and reruns (see "Size
-and splitting of a delivery plan"). The ten minutes are those of its one Implementer, from its start until its
-own proofs pass, less the wait for the premise check. An estimate over ten is split before the start.
-A run that passes ten finishes what is in hand and is then a step back, never a stop.
+minutes of a work plan, and the two caps on fixes and reruns (see "Size and splitting of a delivery
+plan"). A program holds every plan to the size and the folder that `planning.ttl` gives its tier. The
+ten minutes are those of its one Implementer, from its start until its own proofs pass, less the wait
+for the premise check. An estimate over ten is split before the start. A run that passes ten finishes
+what is in hand and is then a step back, never a stop.
 
 Every plan states its own reviews, except these three. A work plan that serves a delivery plan leaves
 them to that delivery plan, which states them. A delivery plan that is only named has none until it is

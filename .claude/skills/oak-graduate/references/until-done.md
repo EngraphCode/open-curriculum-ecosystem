@@ -29,8 +29,9 @@ restates them:
 
 - **Counts first.** Every report opens with the count of pending graduations
   and the count of entries left in each buffer in scope.
-- **Priority.** The pass takes priority over the daily fold of the
-  coordination branch.
+- **Priority.** The pass comes before the fold of the coordination branch,
+  unless the folding seat decides otherwise at the rotation trigger
+  (`coordination-branch-rotation`).
 
 This is a strict superset of the steps in the `graduate` skill body
 (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). It is the

@@ -92,7 +92,7 @@ Search for:
 - consensus created by shared framing or institutional incentives;
 - a decision preference leaking into the epistemic profile.
 
-Where stakes justify it, request a separate the `audit` stage; self-challenge is not independent assurance.
+Where stakes justify it, request a separate run of the `audit` stage; self-challenge is not independent assurance.
 
 ### 7. Validate
 

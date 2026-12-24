@@ -53,13 +53,3 @@ If borrowers do not know their own soil, even with the picture guide in hand.
 ## Settled here
 
 Light is recorded in three steps and not in hours, because nobody measures hours.
-
-## Generated
-
-<!-- generated:start -->
-
-- Search by soil and light: live
-- Pictures of each soil: written
-- Search by season: named
-
-<!-- generated:end -->

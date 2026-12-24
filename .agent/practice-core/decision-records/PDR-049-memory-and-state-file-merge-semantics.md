@@ -92,8 +92,8 @@ resolution behaviour. Both are required.
 
 ### Per-file-class merge semantics
 
-Memory and state files fall into four merge classes plus one
-no-merge case. Each class has a defined merge semantic that a
+Memory and state files fall into four merge classes plus two
+no-merge cases. Each class has a defined merge semantic that a
 reviewer applies when resolving a conflict, and a canonical
 `merge_class` token (see §File-Level Metadata Contract).
 
@@ -341,7 +341,7 @@ files. The default mechanism is **per-file `merge_class` metadata**
 file, and machine-readable.
 
 When per-file metadata is insufficient — for example, when a host
-introduces a file class outside the five-value vocabulary, or when a
+introduces a file class outside the six-value vocabulary, or when a
 host wants to record file-by-file merge nuances richer than a single
 token (priority resolution rules, per-section overrides, host-specific
 schema variants) — the host MAY add a dedicated host-local policy

@@ -43,7 +43,7 @@ Four situations have their own file. When one applies, read its file in full bef
 | --- | --- |
 | [`references/chatgpt-work.md`](../../../.agent/skills/set-up-worktree-lane/references/chatgpt-work.md) | When step 0 selects the ChatGPT Work profile, before step 1. Steps 4, 5 and 6 carry no marker for it: this file holds what replaces the entry at step 4, the narrower checks at step 5, and the `HUSKY=0`, draft-PR and CI route step 0 places in step 6 |
 | [`references/vocabulary-push.md`](../../../.agent/skills/set-up-worktree-lane/references/vocabulary-push.md) | Before any push, the first at step 6 included, that changes a vocabulary, an order or a bound: a renamed term, a re-sequenced step or a re-scoped rule |
-| [`references/buildable-lines.md`](../../../.agent/skills/set-up-worktree-lane/references/buildable-lines.md) | When a gate fails after step 3, or before changing how a step 3 line is run: why each of its four lines is scoped as it is, and what each writes |
+| [`references/buildable-lines.md`](../../../.agent/skills/set-up-worktree-lane/references/buildable-lines.md) | When a gate fails after step 3, or before changing how a step 3 line is run: why each of its three lines is scoped as it is, and what each writes |
 | [`references/failure-shapes.md`](../../../.agent/skills/set-up-worktree-lane/references/failure-shapes.md) | When a commit, push or pnpm command fails in the worktree and the change does not explain it, before changing an environment variable, purging `node_modules` or retrying under `CI=true`: the `PNPM_HOME` rule and the store-path check are here. Also when a worktree's commits show no matching GitHub user |
 
 ## The procedure
@@ -131,7 +131,6 @@ not trigger provisioning.
 pnpm --dir <path> install
 pnpm --dir <path> build
 pnpm --dir <path> --filter <app> exec playwright install chromium-headless-shell
-<path>/.agent/setup/install-shellcheck.sh
 ```
 
 After the install, confirm the hooks exist: `ls <path>/.husky/_` (this repository's
@@ -140,7 +139,9 @@ worktree whose install failed part-way has no hooks and commits and pushes ungat
 run `pnpm --dir <path> prepare` before the first commit if the directory is missing
 (2026-09-27).
 
-Run all four before any gate, work or entry. Why each line is scoped, and what each writes
+Run all three before any gate, work or entry. If the install says that its bootstrap was
+skipped, or that the pinned shellcheck was not installed or was left to another surface, run
+`<path>/.agent/setup/install-shellcheck.sh`. Why each line is scoped, and what each writes
 and a gate then reads: [`references/buildable-lines.md`](../../../.agent/skills/set-up-worktree-lane/references/buildable-lines.md). A fresh worktree has
 **no `.env.local`**, and the install, build, commit and push gates need none. When a job
 needs the Oak API or Elasticsearch, run `pnpm agent-tools:worktree-env` in the worktree; if

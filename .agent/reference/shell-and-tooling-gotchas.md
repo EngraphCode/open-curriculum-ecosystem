@@ -496,10 +496,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   tracked-but-missing** (2026-09-08, the fold; Git 2.43). The sequence that
   works: `git mv` has already staged the rename, so `git add -- <new>` alone,
   then name BOTH endpoints in the commit pathspec (`git commit -- <old> <new>`)
-  so the deletion is recorded. The commit skill's staging step still tells the
-  reader to `git add` both endpoints — a pointer for its next records pass; the
-  Director's fold script of that day worked around it by skipping absent paths
-  at its add step while keeping them in the queue intent.
+  so the deletion is recorded.
 - **markdownlint MD028 fires on consecutive blockquotes without a separator**
   (2026-09-08): blank line, `---`, blank line. **MD018 fires on a wrapped line
   that begins with a PR number** (`#674)`, `#96`; 2026-09-08 and 2026-09-09):
@@ -527,7 +524,8 @@ Director's landing record of 2026-09-06, event f05a54da).
   (2026-09-08 and 2026-09-09). The installation holds the permission (read as
   held on 2026-09-11; the merge-bot reference document cites two bot re-runs of
   2026-09-12 in OCE) and a `workflow-dispatch` mint succeeds (2026-09-25), so
-  mint that scope for a re-run; the empty-commit re-trigger is retired.
+  mint that scope for a re-run; where the grant is held, the empty-commit
+  re-trigger is retired.
 - **`apt` fetching Google's chrome-stable index returned "Hash Sum mismatch" at
   the Playwright install step** — three consecutive `browser-tests` reds in
   sixteen minutes (2026-09-09): an external-mirror class; re-run after it
@@ -725,8 +723,9 @@ Director's landing record of 2026-09-06, event f05a54da).
   inbox and reply commands do; the read-only `comms list` and `claims heartbeat` refuse
   them). The call binds the seat's registered platform and model, and a mismatch refusal
   reads like an identity collision (2026-07-29).
-- **`comms send` can exit 1 after a durable write, or print usage and write nothing**: read
-  `comms list --since` before any retry, never the exit code alone (2026-07-30).
+- **`comms send` can exit 1 after a durable write, or print usage and write nothing**: run
+  the `comms list` sweep of `comms-all-channels-watcher` before any retry, and never judge by the
+  exit code alone (2026-07-30).
 - **macOS's `patch` with no terminal reverses a hunk the target already holds**: its prompt
   "Assume -R? [y]" defaults to yes (patch 2.0-12u11-Apple; GNU patch defaults to no and skips
   the hunk). Pass `-N` on either: probed on 2026-10-02, bare and `-t` reversed the hunk, `-f`

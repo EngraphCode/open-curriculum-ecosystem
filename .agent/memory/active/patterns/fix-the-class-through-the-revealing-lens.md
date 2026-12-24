@@ -79,5 +79,5 @@ each member where the claim was that a set is identical.
 
 - [[verify-before-propagating]] — verify against the source before asserting; here, verify
   against the *revealing* environment before asserting the class is handled.
-- [[ground-convenient-claims]] — "fixed it" is a convenient completeness claim; the
-  cheapest falsifying probe is the fresh-checkout lens.
+- `ground-convenient-claims`, a discipline that PDR-113 names — "fixed it" is a convenient
+  completeness claim; the cheapest falsifying probe is the fresh-checkout lens.

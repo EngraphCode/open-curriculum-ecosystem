@@ -13,7 +13,7 @@ fitness_content_role: drainable-buffer
 Current-session observations. Archived rotations sit under `archive/`; those written before
 2026-12-02 are named `napkin-<date>.md`.
 
-Append below. Rotate when over ~400 lines (`graduate`
+Append below. Rotate when over ~500 lines (`graduate`
 step 6): extract every behaviour-changing entry, merge into `distilled.md` or graduate to a
 permanent home, verify the home, then archive and start fresh. Rotation is the preservation
 step AFTER processing — never a fitness-relief move or a queue (owner correction, 2026-07-06).
@@ -3100,3 +3100,41 @@ Written by an Implementer from the Coordinator's notes. One piece of work, this 
   conversion also asks what the conversion can turn into a right value, and makes a test of
   each by giving the wrong value to the first reader and not to the check. Seen in one program,
   in two kinds of value.
+
+## 2026-12-24 — Anvil tracks Brimstone (fcbd75), Coordinator: what a planning lane showed about plans
+
+Written by an Implementer from the Coordinator's notes. One lane, the night of 23 to 24 December;
+one instance each, but for the fourth, which is a measurement.
+
+- **A list of owed edits went stale within a day.** It was kept in a temporary folder. The edits
+  were made and the list was not kept up: of its first 77 points, two were still edits to make and
+  four were work still to be placed. What it changes: an owed edit goes, on the day it is found,
+  into the plan that will do it.
+- **A plan handed work to another plan that did not name it.** The first said that a set of duties
+  belonged to the second, and the second did not mention them. What it changes: whoever writes
+  that work belongs elsewhere opens the other plan and finds it there.
+- **A price made from an average for each agent was two to four times too low.** The average came
+  from eighteen early runs. What it changes: the measure is what a whole work plan cost, with its
+  reviews, its mends and its landing. The entry of 2026-12-23 on sorting the rules has an estimate
+  that fell short in the same way, with the checking left out.
+- **Past a certain size, a fresh agent is cheaper than waking the old one.** After a pause of more
+  than five minutes an agent's whole context is written again. Measured over 295 agents: above
+  about 250,000 tokens of context a fresh agent with a short brief is cheaper, and below about
+  200,000 the old one is. This puts figures to what the entries of 2026-12-22 and 2026-12-23 say
+  of an agent's context.
+- **A reader who held nothing else stopped at four places in a question that three had passed.**
+  The text was a card for the owner; its author and two readers had found it clear. What it
+  changes: the last reader of a question knows as little as the person who will be asked it.
+- **One question took out what two rounds of mending had left in.** A reader who had not written
+  the plan asked of each of its work plans: "What could nobody do the day after, if this were left
+  out?" Three of the twelve went, and one question to the owner went with them. The two mending
+  rounds before had taken out none. What it changes: a finished plan is asked this, one work plan
+  at a time, by somebody who did not write it.
+
+## 2026-12-24 — the reason for a check, tried on the real tool
+
+- **A check was about to be changed for a reason that was not true** (one instance). It was
+  believed that a header with `!` makes a major version, because the check's file is named
+  `prevent-accidental-major-version`. The real analyser made no release from such a header, and the
+  check's message and the documentation had to be written again. What it changes: before a check is
+  changed for a reason, the reason is tried on the real tool, before anybody builds.

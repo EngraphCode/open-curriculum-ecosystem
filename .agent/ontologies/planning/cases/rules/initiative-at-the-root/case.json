@@ -1,0 +1,16 @@
+{
+  "rows": [
+    202
+  ],
+  "without": [
+    "beta/initiatives/initiative-5.md"
+  ],
+  "breaks": {
+    "wrong-place": {
+      "severity": "error",
+      "places": [
+        "beta/initiative-5.md"
+      ]
+    }
+  }
+}

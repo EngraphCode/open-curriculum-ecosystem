@@ -1,0 +1,32 @@
+# Every tier has exactly one limit in lines and one in characters, each a whole number from 1. They are
+# written in planning.ttl. The tier is at fault there, and no plan is.
+#
+# Without this rule, over-size would pass every plan of a tier with no limit in silence. This is a query
+# because its message names the tier and the limit, which that of a shape cannot do.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?subject ?severity ?message
+WHERE {
+  {
+    # ?none is never bound, so a value that is no whole number from 1 is left out of the second count.
+    SELECT ?subject ?limit (COUNT(?value) AS ?all) (COUNT(?whole) AS ?good)
+    WHERE {
+      ?subject rdfs:subClassOf plan:Plan .
+      VALUES ?limit { plan:maxLines plan:maxCharacters }
+      OPTIONAL {
+        ?subject ?limit ?value .
+        BIND(IF(DATATYPE(?value) = xsd:integer && ?value > 0, ?value, ?none) AS ?whole)
+      }
+    }
+    GROUP BY ?subject ?limit
+  }
+  FILTER(?all != 1 || ?good != 1)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(
+    "The tier `", REPLACE(STR(?subject), "^.*#", ""), "` needs exactly one `plan:", REPLACE(STR(?limit), "^.*#", ""),
+    "`, a whole number from 1, in planning.ttl. Every tier has a limit in lines and one in characters."
+  ) AS ?message)
+}
