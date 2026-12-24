@@ -122,7 +122,7 @@ description = "Only when started with a brief. An Implementer (.agent/sub-agents
 config_file = "agents/implementer.toml"
 
 [agents."mcp-expert"]
-description = "MCP protocol specification and implementation expert for both read-only review and active-workflow planning."
+description = "MCP protocol specialist, for review of finished work or advice before it. Use for MCP tool, resource or prompt definitions, transport, protocol-level auth, MCP Apps widgets or MCP SDK upgrades. Not for Clerk's SDK, exploitability, or the inside of a widget's view, which go to clerk-expert, security-expert and the interface reviewers."
 config_file = "agents/mcp-expert.toml"
 
 [agents."onboarding-expert"]
