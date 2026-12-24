@@ -64,7 +64,7 @@ Run `graduate` when one or more of these is true:
 
 - a plan or milestone has closed
 - settled doctrine or design rationale exists only in ephemeral artefacts
-- practice-box incoming or outgoing needs processing
+- practice-box incoming needs processing
 - field notes, distilled, pattern, or fitness pressure now needs convergence work
 - repeated surprises or corrections suggest a new rule or ADR, a governance change, or
   a change to a skill, role template, check or code
@@ -166,8 +166,7 @@ session"*, *"ran out of time"* — are not acceptable; replace with
 the underlying constraint or trade-off and the falsifiability
 check. This applies in particular to step 5 (reusable lessons
 kept in Pending), step 7 (graduation outcomes deferred), step 9
-(fitness items deferred), and step 10 (incoming/outgoing items
-held over).
+(fitness items deferred), and step 10 (incoming items held over).
 
 ## Learning Preservation Overrides Fitness Pressure
 

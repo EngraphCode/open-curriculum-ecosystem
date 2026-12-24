@@ -1,0 +1,13 @@
+{
+  "rows": [
+    7,
+    128,
+    129,
+    202
+  ],
+  "rules": {
+    "over-size": "error",
+    "tier-with-no-size": "error",
+    "wrong-place": "error"
+  }
+}

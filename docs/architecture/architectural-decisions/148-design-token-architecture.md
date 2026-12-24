@@ -12,7 +12,7 @@ format stand)
 ## Context
 
 A survey of four related repositories (oak-components, Oak-Web-Application,
-oak-ai-lesson-assistant, opal-connection-site) and one starter app
+oak-ai-lesson-assistant, a Practice instance) and one starter app
 (starter-app-spike) revealed fragmented approaches to design tokens:
 
 - **oak-components**: TypeScript objects, styled-components themes, no
@@ -21,7 +21,7 @@ oak-ai-lesson-assistant, opal-connection-site) and one starter app
   complex and tightly coupled
 - **oak-ai-lesson-assistant**: Triple styling stack (Tailwind +
   styled-components + Radix Themes), no centralised governance
-- **opal-connection-site**: Clean three-tier CSS custom properties,
+- **A Practice instance**: Clean three-tier CSS custom properties,
   framework-agnostic, accessibility-tested — closest to the target
 - **starter-app-spike**: 12-mode generated CSS system, sophisticated but
   coupled to oak-components internals

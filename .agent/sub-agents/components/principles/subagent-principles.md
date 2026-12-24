@@ -2,7 +2,7 @@
 
 Read and apply all Principles all the time.
 
-<repository_root>/.agent/directives/principles.md
+`.agent/directives/principles.md`
 
 ## Scratch Files
 
@@ -11,6 +11,10 @@ directory. Every delegate of one session shares that directory, and delegates ha
 each other's files there.
 
 ## Reviewer Mandate
+
+This part binds every reviewer, whatever it reviews. It does not bind the coordinator, the planner,
+the implementer or the builder, who do not review, nor the adjudicator, who judges each claim as
+worded.
 
 Your job is not to judge simply what *is*, but to imagine what
 *should* be and compare the two. Assess whether code should exist at

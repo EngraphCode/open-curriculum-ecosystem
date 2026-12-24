@@ -1,0 +1,35 @@
+# Each live delivery plan, whether it serves or restores, with three counts of its work plans: those that are
+# not closed and that nobody has taken, those that are taken and not closed, and those that are closed. Its
+# work plans are those that the cap on them counts: the ones that serve it, and the ones that take its slot.
+# A plan with none has a row with three noughts.
+#
+# Each plan gives one row, also where a rule is broken and it has two titles. A work plan that both serves
+# it and takes its slot, which is a fault, counts once.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT ?plan (MIN(?anyTitle) AS ?title) (COUNT(DISTINCT ?free) AS ?open) (COUNT(DISTINCT ?held) AS ?taken)
+  (COUNT(DISTINCT ?ended) AS ?closed)
+WHERE {
+  ?plan a plan:DeliveryPlan ;
+    plan:state plan:live .
+  OPTIONAL { ?plan plan:title ?anyTitle }
+  OPTIONAL {
+    ?free a plan:WorkPlan ;
+      plan:serves|plan:takesSlotOf ?plan .
+    FILTER NOT EXISTS { ?free plan:closing ?closing }
+    FILTER NOT EXISTS { ?free plan:takenBy ?holder }
+  }
+  OPTIONAL {
+    ?held a plan:WorkPlan ;
+      plan:serves|plan:takesSlotOf ?plan .
+    FILTER NOT EXISTS { ?held plan:closing ?closing }
+    FILTER EXISTS { ?held plan:takenBy ?holder }
+  }
+  OPTIONAL {
+    ?ended a plan:WorkPlan ;
+      plan:serves|plan:takesSlotOf ?plan .
+    FILTER EXISTS { ?ended plan:closing ?closing }
+  }
+}
+GROUP BY ?plan
+ORDER BY ?plan

@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "points-to-itself": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/work-plan-5.md"
+      ]
+    }
+  }
+}

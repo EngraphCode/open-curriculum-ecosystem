@@ -89,7 +89,7 @@ practice.md:
   - id: 46153cd9-3f97-4620-b1bf-598dcace42c5
     repo: oak-open-curriculum-ecosystem
     date: 2026-04-02
-    purpose: 'Practice integration: adopted 9th quality gate (accessibility audit) from incoming opal-connection-site Core proposals'
+    purpose: 'Practice integration: adopted 9th quality gate (accessibility audit) from Core proposals incoming from a Practice instance'
   - id: b9ee20fe-eeb9-4b60-bf78-89276d81cb0f
     repo: oak-open-curriculum-ecosystem
     date: 2026-04-03

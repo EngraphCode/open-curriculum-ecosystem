@@ -7,7 +7,7 @@ or absolute paths. Do not invoke Claude's `EnterWorktree`; continue at step 5.
 
 In the ChatGPT Work cloud profile, verify only the branch, explicit base,
 story-only diff, exact changed-file set and static file/link invariants. The
-identity and attribution rows below belong to the standard profile, and no
+identity and attribution rows of step 5's table belong to the standard profile, and no
 local runtime or full-gate claim is made.
 
 In a detected ChatGPT Work cloud session, use `HUSKY=0` for any local git

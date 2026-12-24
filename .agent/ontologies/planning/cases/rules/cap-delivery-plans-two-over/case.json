@@ -1,0 +1,20 @@
+{
+  "rows": [
+    14,
+    133
+  ],
+  "breaks": {
+    "cap-delivery-plans": {
+      "severity": "warning",
+      "places": [
+        "alpha/strategic-plans/strategic-plan-1.md"
+      ]
+    },
+    "cap-delivery-plans-by-two": {
+      "severity": "error",
+      "places": [
+        "alpha/strategic-plans/strategic-plan-1.md"
+      ]
+    }
+  }
+}

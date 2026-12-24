@@ -2,7 +2,7 @@
 
 **Date**: November 18, 2024  
 **Scope**: Using `@modelcontextprotocol/sdk` types in `@oaknational/curriculum-sdk`  
-**Status**: Investigation Complete - Recommendations Provided
+**Status**: History. For the present design read the code, starting with the generator in `packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/`.
 
 ---
 

@@ -1,0 +1,14 @@
+# A stretch ends before it begins.
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject usage:stretches/rdf:rest*/rdf:first ?stretch .
+  ?stretch usage:from ?from ;
+    usage:to ?to .
+  FILTER(?from > ?to)
+  BIND("stretches" AS ?message)
+  BIND(sh:Violation AS ?severity)
+}

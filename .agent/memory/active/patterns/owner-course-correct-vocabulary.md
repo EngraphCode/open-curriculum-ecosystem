@@ -77,9 +77,10 @@ is forming. The named surface holds the canonical cure.
 | "Apply all of X" framing for a redundant surface     | Cycle-count inflation; thoroughness-theatre                              | This file's first-question audit pattern; `patterns/scope-as-goal.md`    |
 | Verbatim phrasing from `principles.md` in your draft | Innate-immunity hook trip-list violation under any citation form         | Paraphrase + cite by §heading; do not quote                              |
 
-## How this pairs with `metacognition.md`
+## How this pairs with `metacognition`
 
-The metacognition directive at `.agent/directives/metacognition.md`
+The `metacognition` skill at
+`.agent/skills/cognition/metacognition/SKILL-CANONICAL.md`
 is the canonical re-grounding workflow. This pattern names the
 specific phrases that should invoke that workflow rather than passing
 through unnoticed. The workflow itself is unchanged; the contribution
@@ -105,7 +106,7 @@ Workflow on agent-side self-trigger:
 
 ## Cross-references
 
-- `.agent/directives/metacognition.md` — the re-grounding workflow
+- `.agent/skills/cognition/metacognition/SKILL-CANONICAL.md` — the re-grounding workflow
   this pattern feeds.
 - `.agent/rules/no-hedging-vocabulary.md` — the canonical banned-set
   for hedging vocabulary, named in several self-trigger entries.

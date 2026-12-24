@@ -1,0 +1,55 @@
+# The tripwire on an active strategic plan: as many of its delivery plans have ended as its `appetite`, or
+# more, and one of its criteria is still not accepted. It is a warning alone, and closing the strategic plan
+# is the answer to it. This is a query because it compares a count with a field, which no shape here can do.
+#
+# An `appetite` that is no whole number from 1 is the fault of strategic-plan-appetite, and is not counted
+# against. Of two, the larger is read. A plan with a second `state` is the fault of strategic-plan-state.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (MAX(?stated) AS ?appetite)
+    WHERE {
+      ?subject a plan:StrategicPlan ;
+        plan:appetite ?stated .
+      FILTER(DATATYPE(?stated) = xsd:integer && ?stated >= 1)
+    }
+    GROUP BY ?subject
+  }
+  {
+    SELECT ?subject (COUNT(?plan) AS ?count) (GROUP_CONCAT(?name; separator="; ") AS ?names)
+    WHERE {
+      SELECT ?subject ?plan (MIN(?label) AS ?name)
+      WHERE {
+        ?plan a plan:DeliveryPlan ;
+          plan:serves ?subject ;
+          plan:state ?ended .
+        FILTER(?ended IN (plan:done, plan:abandoned))
+        OPTIONAL {
+          ?plan plan:title ?title .
+          FILTER(!isBlank(?title))
+        }
+        BIND(COALESCE(STR(?title), STR(?plan)) AS ?label)
+      }
+      GROUP BY ?subject ?plan
+      ORDER BY ?name ?plan
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?count >= ?appetite)
+  ?subject plan:state plan:active .
+  FILTER NOT EXISTS {
+    ?subject plan:state ?other .
+    FILTER(!sameTerm(?other, plan:active))
+  }
+  FILTER EXISTS { ?subject plan:hasCriterion/plan:accepted false }
+  BIND(sh:Warning AS ?severity)
+  BIND(CONCAT(
+    "The appetite of this strategic plan, ", STR(?appetite), ", is reached: ", STR(?count),
+    " of its delivery plans are done or abandoned (", ?names,
+    "), and at least one of its `criteria` still has `accepted: false`. Close the strategic plan with `state: closed`, and put what is still wanted in a new one."
+  ) AS ?message)
+}

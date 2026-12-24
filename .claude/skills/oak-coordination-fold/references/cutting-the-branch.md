@@ -55,10 +55,12 @@ own default would name the upstream mirror's tip and the cut would start
 from the wrong lineage (a fork-line seat paid for this on 2026-09-06; the
 cure was passing the fork's default branch explicitly). An unresolvable
 ref is a typed refusal. The branch is cut into a coordination worktree of its
-own, and the primary checkout stays on the default branch. The recipe runs
-from any checkout of the clone:
+own, and the primary checkout stays on the default branch. Put the recipe in
+a script file, since each line uses what an earlier one read, and run that
+file by one plain command from any checkout of the clone:
 
 ```bash
+set -euo pipefail
 # A single-branch clone has no remote-tracking ref for the default branch
 # yet: read the name from the remote and fetch it to an explicit tracking
 # ref first (the downstream-checkout rule's recipe), then set-head.
@@ -71,9 +73,12 @@ PRIMARY="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
 NEXT="$(pnpm --silent agent-tools coordination successor-name --base "$BASE")"
 NEXT_TREE="$PRIMARY/.claude/worktrees/$(printf '%s' "$NEXT" | tr / -)"
 git worktree add --no-track "$NEXT_TREE" -b "$NEXT" "$BASE"
-# Make the new worktree buildable (set-up-worktree-lane, step 3), then push from it.
-( cd "$NEXT_TREE" && pnpm agent-tools merge-bot push --branch "$NEXT" )
+echo "branch: $NEXT worktree: $NEXT_TREE cut: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 ```
+
+The script prints the branch, its worktree and the time of the cut. Make that worktree buildable
+(`set-up-worktree-lane`, step 3). Once that has succeeded, run
+`pnpm agent-tools merge-bot push --branch <branch>` in it, in a call of its own.
 
 The push is the bot's, never a plain `git push`; a checkout with no bot configured pushes on
 its operator's credential
@@ -87,9 +92,11 @@ branch from becoming the new branch's upstream.
 
 The draft pull request opens under the bot's identity straight after the first
 records commit is pushed, because GitHub refuses a pull request with no commits
-ahead of its base (2026-09-27). Then post the branch's name on the canonical
-comms stream, so that a second session with records uses this branch and cuts no
-other.
+ahead of its base (2026-09-27). That pull request's body gives the cut time that the
+script printed, and keeps it when the fold rewrites the body: where no broadcast was
+made, read the hour of the cut there. Then tell every other live seat the branch's
+name, by direct message or on the canonical comms stream, so that a second session
+with records uses this branch and cuts no other.
 
 ## When this fires
 

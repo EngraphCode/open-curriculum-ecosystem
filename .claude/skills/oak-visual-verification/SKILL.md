@@ -34,14 +34,17 @@ OCE: the design showcase hosts the probe (first host; the pattern ports per
 workspace):
 
 ```bash
+# from the repository root: build the artefact under proof, with the packages it uses
+pnpm exec turbo run build --filter=@oaknational/oak-design-showcase
+# print this worktree's <port>: run with no arguments, the probe gives its usage and exits 1
+pnpm --filter @oaknational/oak-design-showcase tool:visual-probe
 cd demos/oak-design-showcase
-pnpm build                    # build the artefact under proof
-pnpm exec next start -p 4600  # serve it — separate terminal, stays up
+pnpm exec next start -p <port>  # serve it — separate terminal, stays up
 ```
 
 ```bash
-# then, against that same origin:
-pnpm --filter @oaknational/oak-design-showcase tool:visual-probe --origin http://localhost:4600 \
+# then, against that same origin, the probe's default:
+pnpm --filter @oaknational/oak-design-showcase tool:visual-probe \
   --route /identity-switchboard --tabs 1
 ```
 
@@ -78,6 +81,7 @@ The F01/F02 keyboard blackout (PR #846, 2026-08-13). Every code gate was
 green; the first rendered artefact showed a beautiful page where 30 Tab
 presses focused nothing. Red: the trail-of-`outside` failure screenshot.
 Green: `--tabs 1` rendering the focus ring on `#picker-identity-select`,
-echo `select#picker-identity-select`. Layout confirmation: `--full-page`
+echo `select#picker-identity-select` (that select has since left the page,
+so the same command now echoes another element). Layout confirmation: `--full-page`
 after the `data-region` row pin. The cure's cells now guard the class in
 CI; the probe proved the specific claim at the moment of the verdict.

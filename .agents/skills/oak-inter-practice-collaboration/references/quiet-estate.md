@@ -32,8 +32,8 @@ activity newer than the retirement window (the fourth check, defined
 with the consumer-absent note below), AND no observable exemption
 window is open (a
 coordinator-handoff grace window, a contiguous-execution window, a
-verdict-synthesis window — the home's liveness contract names its
-exemption classes), the estate is QUIET; if any surface or work
+verdict-synthesis window, an owner-word stand-down — the home's liveness
+contract names its exemption classes), the estate is QUIET; if any surface or work
 trace is live, or an exemption window is open, it is not. An exemption window counts as
 open from its observable opening event until its named closing
 boundary (per PDR-078: a handoff grace window until the incoming
@@ -41,7 +41,9 @@ acknowledgement lands OR, under PDR-064's authorised
 forced-retirement path, the Step 5 retirement broadcast that returns
 authority to the owner; a contiguous-execution window until its
 cycle-boundary broadcast or abandonment; a verdict-synthesis window
-until the sub-agent returns or the dispatch abandons) — age alone
+until the sub-agent returns or the dispatch abandons; an owner-word
+stand-down, opened by the heartbeat-end event that names the owner's
+word, until the seat posts again at the owner's next word) — age alone
 does not expire a window whose boundary event has not yet appeared.
 Because an opening event may therefore be older than any bounded
 tail, the exemption check resolves opening/closing PAIRS from the
@@ -67,7 +69,7 @@ surfaces: git activity newer than the retirement window (commits on
 live branches, working-tree or index movement where observable)
 vetoes QUIET even when every coordination surface is silent. A truly
 empty estate (no claims, no in-window comms or watcher activity, no
-in-window git activity, no open bounded window) reads QUIET. Name
+in-window git activity, no open exemption window) reads QUIET. Name
 the residual honestly: a fully silent seat that is only reading or
 reasoning leaves no observable trace (git evidence is coarse and
 lagging), so QUIET is a best-effort read of observable surfaces,

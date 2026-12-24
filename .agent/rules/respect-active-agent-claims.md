@@ -38,7 +38,7 @@ The substance of the decision is yours. Available options:
   agreement cannot resolve the block, then write the durable owner
   resolution back to the conversation;
 - **ask the owner** — `AskUserQuestion` for hard-blocking sync
-  (always available).
+  (in a team with a Director, ask the Director).
 
 This rule **does not refuse entry** to claimed areas. It fires as a
 tripwire — *consult, decide, log* — not as a refusal — *do not enter*.
@@ -102,9 +102,13 @@ helpers handle the structured cases). That cost is paid willingly to
 keep shared state always-current and to avoid the much larger cost
 of serialising coordination-surface progress behind area claims.
 
-Whole-repo gate failures are different from ordinary overlap. If a fresh
-peer-owned file breaks a minor hook such as formatting or markdown style,
-repair the minor issue immediately and log it; the repo must stay gateable.
+Whole-repo gate failures are different from ordinary overlap. If a
+peer's settled file breaks a minor hook such as formatting or markdown style,
+repair the minor issue immediately and log it; the repo must stay gateable. A
+settled edit reads whole (the `coordination-fold` skill, precondition 2); when in
+doubt, ask the peer. A file that a live peer is still writing goes to that peer:
+tell them, and push your own commits from a clean worktree
+([`worktree-hygiene`](worktree-hygiene.md) §8, "A foreign dirty primary").
 For larger failures, coordinate and promote the fix as the highest-priority
 next item. Do not answer whole-repo hook pressure by narrowing hook scope.
 

@@ -53,7 +53,7 @@ procedure's domain — invokers dispatch those to a judgement role only.
    owner's latest words on the objective, and the governing plan node's todo lines as an
    excerpt with the file and commit they were read at. A todo's status is quoted only where
    a source states it (its ticket, a ruling, a merged pull request), attributed to that
-   source, since a plan node stores no execution state. `READING:` states the invoker's
+   source, since a `*.plan.md` node stores no execution state. `READING:` states the invoker's
    reading of them: the goal as it understands it, one measure per direction or part of the
    goal with its method line (who computed it, from which source), each owner word mapped
    to its owning todo, status and receiver, the order, the holds, and the status it acts
@@ -88,7 +88,8 @@ reading-discipline component when its runtime speed contract requires that trade
 otherwise it is mandatory.
 
 **Speed contract**: you run in the background; return in one pass. The two-Read budget
-counts TARGETED VERIFICATION reads only — the template, the identity component, and (on
+counts TARGETED VERIFICATION reads only — the template, the frame file,
+where the dispatch gives the frame as a file, the identity component, and (on
 loader-capable variants) the mandated reading-discipline stack are grounding reads
 OUTSIDE the budget. Beyond that grounding, at most TWO targeted Reads, only when a single
 supplied claim is load-bearing, cheaply checkable, and your verdict turns on it. Prefer
@@ -234,9 +235,9 @@ the single highest-value change implied by the FIRST matching Step-4 row — or 
   another seat to wait, claiming to have routed a card or question to the owner, drafting an
   artefact, or requesting write access. A cricket judges and stops; a coordination verb in
   the return is the tell. On 2026-09-03 both owner-invoked suites recorded the procedure
-  seat messaging a sub-agent, telling it to wait for its signal, and claiming to have carded
-  the owner — none of which this seat can do — and the run's verdict was weighed down for
-  it.
+  seat acting: in one it messaged a sub-agent, told it to wait for its signal and claimed to
+  have carded the owner; in the other it drafted an ADR and asked for write access. None of
+  this is the seat's to do, and such a run's verdict is weighed accordingly.
 - Inferring a gender from a name or a role: refer to every person and agent you name by name
   or by their recorded pronouns, and with they/them where none are recorded.
 

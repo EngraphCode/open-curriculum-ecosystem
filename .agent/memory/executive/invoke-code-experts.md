@@ -75,7 +75,7 @@ Always check these regardless of category:
 
 1. Module structure, import direction, workspace boundaries, dependency
    injection, or public APIs -> the architecture reviewers (the structural
-   reviewer and the persona for the lens or lane the change touches; the host
+   reviewer and the persona for the lens the change touches; the host
    section names how its personas are dispatched)
 2. Test additions, modifications, or TDD concerns -> `test-expert`
 3. Type complexity, generics, or schema flow -> `type-expert`
@@ -470,9 +470,9 @@ their roles:
 The host's own worked examples (its domain reviewers and voice reviewer in
 play) follow in §This host's reviewers and triggers.
 
-**Security-surface change** (headers, the content security policy, secrets, environment variables, auth, a proxy or middleware): Invoke `code-expert` + `security-expert` immediately. Add `config-expert` when the change rewires configuration. If the change is also structural (new middleware, a route reorganisation), add the architecture reviewer for the lens or lane it touches.
+**Security-surface change** (headers, the content security policy, secrets, environment variables, auth, a proxy or middleware): Invoke `code-expert` + `security-expert` immediately. Add `config-expert` when the change rewires configuration. If the change is also structural (new middleware, a route reorganisation), add the architecture reviewer for the lens it touches.
 
-**Architecture refactor**: Invoke `code-expert` + the architecture reviewers immediately (the structural reviewer and the persona for the lens or lane the refactor touches). Add `type-expert` if generics or schema flow are affected. Add `docs-adr-expert` if boundaries or ADRs change.
+**Architecture refactor**: Invoke `code-expert` + the architecture reviewers immediately (the structural reviewer and the persona for the lens the refactor touches). Add `type-expert` if generics or schema flow are affected. Add `docs-adr-expert` if boundaries or ADRs change.
 
 **Test-only change**: Invoke `code-expert` + `test-expert` immediately.
 
@@ -494,7 +494,7 @@ across permanent doctrine surfaces; any change to onboarding entry points
 
 **Release go/no-go**: Invoke `release-readiness-expert` (on-demand, situational trigger).
 
-**Reviewer estate change** (sub-agent templates, platform adapters, the reviewer-invocation rule, skills, platform entry points): Invoke `code-expert` + `subagent-architect` immediately, plus the architecture persona whose lens or lane covers Practice governance; a significant change also takes the `docs-adr-expert` and `onboarding-expert` pair above.
+**Reviewer estate change** (sub-agent templates, platform adapters, the reviewer-invocation rule, skills, platform entry points): Invoke `code-expert` + `subagent-architect` immediately, plus the architecture persona whose lens covers Practice governance; a significant change also takes the `docs-adr-expert` and `onboarding-expert` pair above.
 
 **UI/Frontend change**: Invoke `code-expert` + relevant UI/Frontend cluster specialist(s) immediately. Add an architecture reviewer when routes, navigation or layout composition change.
 

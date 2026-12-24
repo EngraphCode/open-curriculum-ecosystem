@@ -1,0 +1,13 @@
+{
+  "rows": [
+    78
+  ],
+  "breaks": {
+    "work-plan-kind": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/work-plan-5.md"
+      ]
+    }
+  }
+}

@@ -98,7 +98,10 @@ Read the one for the point you are at, in full, before acting at that point.
 
 ## Ground First (reading order)
 
-Read in the order below; each step leads to the surfaces the next step assumes.
+Read in the order below; each step leads to the surfaces the next step assumes. Where commands
+run and there is an `origin`, first run `git fetch origin`. If the checkout is behind the default
+branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked page that your
+own branch has not changed from there with `git show`, and the rest from disk.
 
 Ground with the proper instruments. Dumping a corpus into context (whole
 files, whole diffs) is unreadable at the altitude the work needs and forces
@@ -110,13 +113,10 @@ operation or one plain command per shell call, never a compound heredoc.
 
 ### 1. Durable directives
 
-Read and internalise. **This foundation-directive reading is the
-necessary precondition for Family-A Class A.1 (PDR-029 §Decision):
-background grounding, not an installed tripwire layer; the installed
-layer is the plan-body first-principles-check rule.**
+Read and internalise.
 
 1. @.agent/directives/AGENT.md — operational entry point and index
-2. @RULES_INDEX.md — canonical list of always-applied `.agent/rules/*.md`
+2. @RULES_INDEX.md — canonical list of the `.agent/rules/*.md`
    files
 3. @.agent/directives/principles.md — authoritative engineering principles
 4. @.agent/directives/tdd-as-design.md — foundational TDD definition: a test
@@ -200,17 +200,11 @@ Check `.agent/practice-core/incoming/` for practice-core files. If
 present, alert the user — incoming material may carry learnings from
 another repo. Full integration happens during the `graduate` skill.
 
-## Generated Files
-
-When analysing generated files, always analyse the generator code that
-produced them — the generator is the source of truth. Here that means the
-Open Curriculum OpenAPI schema and `pnpm sdk-codegen`, which derives every
-type and schema from it (the Cardinal Rule in `principles.md`).
-
 ## Failure Handling
 
 If a file this workflow names is missing, refused or unreadable, report its exact path, apply
-the rest and carry on.
+the rest and carry on. If you cannot run a procedure you were asked for by name, say so first,
+and never give a conclusion of your own as its result.
 
 In a team, if a member cannot complete this foundation, stop that
 agent's assignment and route the blocker through comms. If the controller and a

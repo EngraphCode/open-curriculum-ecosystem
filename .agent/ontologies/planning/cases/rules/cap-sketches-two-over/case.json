@@ -1,0 +1,20 @@
+{
+  "rows": [
+    52,
+    133
+  ],
+  "breaks": {
+    "cap-sketches": {
+      "severity": "warning",
+      "places": [
+        "beta/initiatives/initiative-3.md"
+      ]
+    },
+    "cap-sketches-by-two": {
+      "severity": "error",
+      "places": [
+        "beta/initiatives/initiative-3.md"
+      ]
+    }
+  }
+}

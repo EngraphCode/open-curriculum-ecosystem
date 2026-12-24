@@ -1,0 +1,284 @@
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The rules of a delivery plan: its fields, its links and its sections.
+#
+# A delivery plan with `state: named` holds its title, its parent, its place, the criteria that it
+# advances and an Intent. In every other state, also a wrong one or none, it is written in full. A rule
+# that asks for more once a plan is in full has the two as its alternatives, and the first of them reads:
+# the one state is `named`. That a named plan holds nothing more is the rule delivery-plan-named-only,
+# and the other rules judge the value of a field wherever the field stands.
+#
+# What is inside a part, such as a criterion or an edge, is held by ../shared.ttl. Three rules compare
+# two plans, or two fields of one, which no shape can do, and are queries in ../../queries/rules/:
+# delivery-plan-advances, delivery-plan-stages and delivery-plan-midpoint.
+
+# ================================================================ what it is
+
+rule:delivery-plan-title a sh:PropertyShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:title ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "A delivery plan has exactly one `title`, in words. Put one that is a number in quotes." .
+
+rule:delivery-plan-themes a sh:PropertyShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+  sh:nodeKind sh:IRI ;
+  sh:message "Each of the `themes` is a name from the repository's list of themes. Write the name alone, or take out the entry that is none." .
+
+rule:delivery-plan-state a sh:PropertyShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:state ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:class plan:DeliveryPlanState ;
+  sh:message "A delivery plan has exactly one `state`: named, written, live, done or abandoned. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too." .
+
+# ================================================================ its parent, and its place there
+
+# That a delivery plan has one of the two is held here alone.
+rule:delivery-plan-parent a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:xone (
+    [ sh:path plan:serves ; sh:minCount 1 ]
+    [ sh:path plan:restores ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan has either `serves`, the `id` of its strategic plan, or `restores`, what an advisory or a bug fix puts right, and not both. Add the one that is true, or take one out." .
+
+rule:delivery-plan-serves a sh:PropertyShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:serves ;
+  sh:maxCount 1 ;
+  sh:class plan:StrategicPlan ;
+  sh:message "`serves` is the `id` of one strategic plan, and of nothing else: not a plan of another tier, a theme, a file name or a second parent." .
+
+# A plan with no `kind`, such as one that is only named, is not judged by its kind: where one is
+# required, delivery-plan-kind asks for it.
+rule:delivery-plan-restores a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property [ sh:path plan:restores ; sh:maxCount 1 ] ] ;
+  sh:or (
+    [ sh:path plan:restores ; sh:maxCount 0 ]
+    [ sh:or (
+        [ sh:path plan:workKind ; sh:hasValue plan:bugFix ]
+        [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
+        [ sh:path plan:workKind ; sh:maxCount 0 ]
+      ) ;
+      sh:property [
+        sh:path plan:restores ;
+        sh:property
+          [ sh:path ( [ sh:inversePath plan:hasCriterion ] rdf:type ) ; sh:hasValue plan:StrategicPlan ] ,
+          [ sh:path plan:accepted ; sh:hasValue true ]
+      ] ]
+    [ sh:or (
+        [ sh:path plan:workKind ; sh:hasValue plan:criticalAdvisory ]
+        [ sh:path plan:workKind ; sh:maxCount 0 ]
+      ) ;
+      sh:property [
+        sh:path plan:restores ;
+        sh:nodeKind sh:IRI ;
+        sh:pattern "^(pkg:|http://|https://(?!example\\.org/oce/planning/))."
+      ] ]
+  ) ;
+  sh:message "`restores` is for `kind: bug fix` or `kind: critical advisory`, and is one thing: a criterion of a strategic plan with `accepted: true`, as the `id` of the plan and its own, such as <id>#c1, or, for an advisory alone, the thing we run, as pkg:npm/name or its web address. Mend it, or write `serves` in its place." .
+
+rule:delivery-plan-place a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property [ sh:path plan:place ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 1 ] ] ;
+  sh:or (
+    [ sh:property [ sh:path plan:serves ; sh:minCount 1 ] , [ sh:path plan:place ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path plan:serves ; sh:maxCount 0 ] , [ sh:path plan:place ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "A delivery plan with `serves` has one `place`: a whole number, counted from 1, for its turn among the delivery plans of its strategic plan. One without `serves` has none. Add it, mend it, take it out, or write the `serves` that is missing." .
+
+# ================================================================ the kind of work
+
+rule:delivery-plan-kind a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property [ sh:path plan:workKind ; sh:maxCount 1 ; sh:class plan:WorkKind ] ] ;
+  sh:or (
+    [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ]
+    [ sh:path plan:workKind ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan that is more than named has exactly one `kind`: new work, critical advisory, bug fix or maintenance." .
+
+# Whoever states the kind states the upkeep, so an `upkeep` with no `kind` is refused. Where the kind is
+# not on the list, or there are two, delivery-plan-kind says so and nothing is said here.
+rule:delivery-plan-upkeep a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property [ sh:path plan:upkeepReason ; sh:maxCount 1 ] ] ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:workKind ; sh:minCount 1 ; sh:in ( plan:criticalAdvisory plan:maintenance ) ] ,
+        [ sh:path plan:upkeepReason ; sh:minCount 1 ] ]
+    [ sh:property
+        [ sh:path plan:workKind ; sh:in ( plan:newWork plan:bugFix ) ] ,
+        [ sh:path plan:upkeepReason ; sh:maxCount 0 ] ]
+    [ sh:path plan:workKind ;
+      sh:qualifiedValueShape [ sh:not [ sh:class plan:WorkKind ] ] ; sh:qualifiedMinCount 1 ]
+    [ sh:path plan:workKind ; sh:minCount 2 ]
+  ) ;
+  sh:message "A delivery plan of `kind: critical advisory` or `kind: maintenance` has one `upkeep`, the reason for the work. One of new work or a bug fix, or with no `kind`, has none. Add it, take it out, or mend the `kind`." .
+
+# ================================================================ how the work is judged and steered
+
+rule:delivery-plan-criteria a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ]
+    [ sh:path plan:hasCriterion ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan that is more than named has `criteria`: at least one, each with its `id`, its `text` and its `proofs`." .
+
+rule:delivery-plan-reviews a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ]
+    [ sh:path plan:hasReview ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan that is more than named has `reviews`: at least one, each with its `perspective`, `reviewer` and `moment`." .
+
+rule:delivery-plan-agreed a sh:PropertyShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path plan:agreed ;
+  sh:maxCount 1 ;
+  sh:message "A delivery plan has at most one `agreed`, with its `at` and its `where`. Keep one." .
+
+rule:delivery-plan-work-plan-reviews a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ]
+    [ sh:path plan:hasWorkPlanReview ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan that is more than named has `work_plan_reviews`: at least one review that each of its work plans gets, with its `perspective`, `reviewer` and `moment`." .
+
+rule:delivery-plan-briefed-by a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property [ sh:path plan:briefedBy ; sh:maxCount 1 ; sh:datatype xsd:string ] ] ;
+  sh:or (
+    [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ]
+    [ sh:path plan:briefedBy ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan that is more than named has exactly one `briefed_by`, in words: the role that briefs the agents who work under it." .
+
+rule:delivery-plan-checkpoints a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:node [ sh:property [ sh:path plan:hasCheckpoint ; sh:class plan:Checkpoint ] ] ;
+  sh:or (
+    [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ]
+    [ sh:path plan:hasCheckpoint ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan that is more than named has `checkpoints`: at least one, and each of them first work plan, tripwire, midpoint or pull request." .
+
+# ================================================================ how the work is divided
+
+# An empty list is there and has no first member.
+rule:delivery-plan-pull-requests a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path ( plan:pullRequests rdf:first ) ; sh:minCount 1 ]
+    [ sh:property
+        [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ] ,
+        [ sh:path plan:pullRequests ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "A delivery plan that is more than named has `pull_requests`: a list of at least one, in the order of merging. An empty list is refused." .
+
+rule:delivery-plan-edges a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ]
+    [ sh:path plan:hasEdge ; sh:minCount 1 ]
+  ) ;
+  sh:message "A delivery plan that is more than named has `edges`: a list of what it waits for or shares with another plan. Write `edges: []` where it states none." .
+
+# ================================================================ only named
+
+rule:delivery-plan-named-only a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:not [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ] ]
+    [ sh:property
+        [ sh:path plan:workKind ; sh:maxCount 0 ] ,
+        [ sh:path plan:upkeepReason ; sh:maxCount 0 ] ,
+        [ sh:path plan:hasCriterion ; sh:maxCount 0 ] ,
+        [ sh:path plan:hasReview ; sh:maxCount 0 ] ,
+        [ sh:path plan:agreed ; sh:maxCount 0 ] ,
+        [ sh:path plan:hasWorkPlanReview ; sh:maxCount 0 ] ,
+        [ sh:path plan:briefedBy ; sh:maxCount 0 ] ,
+        [ sh:path plan:hasCheckpoint ; sh:maxCount 0 ] ,
+        [ sh:path plan:stages ; sh:maxCount 0 ] ,
+        [ sh:path plan:midpoint ; sh:maxCount 0 ] ,
+        [ sh:path plan:pullRequests ; sh:maxCount 0 ] ,
+        [ sh:path plan:hasEdge ; sh:maxCount 0 ] ,
+        [ sh:path plan:whoGains ; sh:maxCount 0 ] ,
+        [ sh:path plan:riskiestAssumption ; sh:maxCount 0 ] ,
+        [ sh:path plan:whenItStops ; sh:maxCount 0 ] ,
+        [ sh:path plan:settledHere ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "A delivery plan with `state: named` holds a field or a section that comes only once it is written in full. It has `id`, `type`, `title`, `themes`, `state`, `serves` or `restores`, `place` and `advances` where it serves, and the section Intent. Take out the rest, or write the whole plan and change its `state`." .
+
+# ================================================================ its sections
+
+rule:delivery-plan-section-intent a sh:PropertyShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path ( plan:intent plan:empty ) ;
+  sh:hasValue false ;
+  sh:message "A delivery plan has a section `## Intent` with text in it, also when it is only named. Add the heading, or write the text under it." .
+
+rule:delivery-plan-section-who-gains a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path ( plan:whoGains plan:empty ) ; sh:hasValue false ]
+    [ sh:property
+        [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ] ,
+        [ sh:path plan:whoGains ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "A delivery plan that is more than named has a section `## Who gains` with text in it: each user, and what they can then do. Add the heading, or write the text under it." .
+
+rule:delivery-plan-section-riskiest-assumption a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path ( plan:riskiestAssumption plan:empty ) ; sh:hasValue false ]
+    [ sh:property
+        [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ] ,
+        [ sh:path plan:riskiestAssumption ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "A delivery plan that is more than named has a section `## Riskiest assumption` with text in it: the assumption, and the work plan that tests it. Add the heading, or write the text under it." .
+
+rule:delivery-plan-section-when-it-stops a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:or (
+    [ sh:path ( plan:whenItStops plan:empty ) ; sh:hasValue false ]
+    [ sh:property
+        [ sh:path plan:state ; sh:maxCount 1 ; sh:hasValue plan:named ] ,
+        [ sh:path plan:whenItStops ; sh:maxCount 0 ] ]
+  ) ;
+  sh:message "A delivery plan that is more than named has a section `## When it stops` with text in it: what would end the work early. Add the heading, or write the text under it." .
+
+rule:delivery-plan-section-settled-here a sh:PropertyShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:path ( plan:settledHere plan:empty ) ;
+  sh:in ( false ) ;
+  sh:message "The section `## Settled here` is empty. Write what belongs under it, or take out the heading." .
+
+# ================================================================ nothing of another tier
+
+# Whether a field of this tier may stand in a plan as it now is, is held by the rules above.
+rule:delivery-plan-no-other a sh:NodeShape ;
+  sh:targetClass plan:DeliveryPlan ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:title plan:hasTheme plan:state plan:place plan:serves plan:restores plan:workKind
+    plan:upkeepReason plan:hasCriterion plan:advances plan:hasReview plan:agreed
+    plan:hasWorkPlanReview plan:briefedBy plan:hasCheckpoint plan:stages plan:midpoint
+    plan:pullRequests plan:hasEdge
+    plan:intent plan:whoGains plan:riskiestAssumption plan:whenItStops plan:settledHere
+  ) ;
+  sh:message "This delivery plan has a field or a heading of another tier. Its fields are `id`, `type`, `title`, `themes`, `state`, `place`, `serves` or `restores`, `kind`, `upkeep`, `criteria`, `advances`, `reviews`, `agreed`, `work_plan_reviews`, `briefed_by`, `checkpoints`, `stages`, `midpoint`, `pull_requests` and `edges`; its headings are Intent, Who gains, Riskiest assumption, When it stops and Settled here. Take out whatever else is there, or put it in the plan that it belongs to." .

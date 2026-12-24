@@ -1,0 +1,368 @@
+@prefix usage: <https://example.org/oce/usage-events#> .
+@prefix plan:  <https://example.org/oce/planning#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# The usage events ontology: what each word of a usage event means.
+#
+# - What a right event looks like is a rule. The rules are in shapes/event.ttl and queries/form/, and
+#   each has a case that breaks it under cases/form/. Two rules are held by the program that reads an
+#   event, on the JSON, because the graph cannot show what they ask: that no key is unknown, and that
+#   each field is there and is one value or a list as it has to be.
+# - context.jsonld, beside this file, maps each field and each word of an event to its term here. The
+#   label of such a term is its exact spelling in an event, and the validator holds the two to agree.
+# - `id` and `type` in an event are RDF's own: its address, and its class.
+# - A closed list is every value declared to be of the list's class. Each value is written once, and a
+#   rule reads the list by its class. The roles are in roles.ttl.
+# - The namespace is a placeholder until the ontology is published at an address of its own.
+
+<https://example.org/oce/usage-events>
+  a owl:Ontology ;
+  rdfs:label "Usage events ontology"@en ;
+  skos:definition "What one session or agent used, for which plan, and when it worked."@en ;
+  owl:versionInfo "0.1.0" .
+
+# ================================================================ the type
+
+usage:UsageEvent a owl:Class ;
+  rdfs:label "UsageEvent"@en ;
+  skos:definition "The record of one session, or of one agent that a session started: when it ran, for what kind of work, how long it worked, what it used, and which plan it served. It is there so that the next piece of work can be estimated from what the last one took."@en ;
+  skos:scopeNote
+    "What it may hold: identifiers, times, whole numbers, words of a closed list, the names of models, and the versions of the harness. The last two are the only open strings, and each is held to a narrow pattern."@en ,
+    "What it must not hold: free text of any kind, money, a commit, a pull request, a verdict, an estimate, a link or a title. What the tokens cost is worked out from them when it is asked for, and is not kept."@en ,
+    "Its life: it is complete once it is written, and is never changed after. It is written when the session or the agent has finished. Work that follows is in no event."@en ,
+    "Who writes it: a program, from the platform's own record of the session. Nobody writes one by hand."@en ,
+    "Who reads it: whoever estimates the next piece of work, whoever asks what a plan took, and the checks that judge the times of work on a plan."@en ,
+    "Its relations: it serves at most one plan, it was started by at most one other session, and it continues at most one other session. It holds its own use alone. What a session and all of its agents used is added up by who started whom, and is kept nowhere."@en ;
+  plan:isHomeOf plan:useOfSession .
+
+# ---------------------------------------------------------------- the parts of an event
+
+usage:Stretch a owl:Class ;
+  rdfs:label "Stretch"@en ;
+  skos:definition "One span of time in which an agent worked, from its start or from the first row after it had handed back, to the next time it handed back or to its end."@en .
+
+usage:TokenEntry a owl:Class ;
+  rdfs:label "Token entry"@en ;
+  skos:definition "The tokens that one model used at one effort, in five kinds."@en .
+
+# ---------------------------------------------------------------- the classes of the closed lists
+
+usage:RunKind a owl:Class ;
+  rdfs:label "Kind of run"@en ;
+  skos:definition "What a session or an agent was started for."@en .
+
+usage:Role a owl:Class ;
+  rdfs:label "Role"@en ;
+  skos:definition "The contract under which a session or an agent works."@en .
+
+usage:Host a owl:Class ;
+  rdfs:label "Host"@en ;
+  skos:definition "The kind of place in which a session ran."@en .
+
+usage:Harness a owl:Class ;
+  rdfs:label "Harness"@en ;
+  skos:definition "The program that ran the session and kept the record of it."@en .
+
+usage:Ending a owl:Class ;
+  rdfs:label "Ending"@en ;
+  skos:definition "How a session or an agent came to its end."@en .
+
+usage:Completeness a owl:Class ;
+  rdfs:label "Completeness"@en ;
+  skos:definition "Whether the program that counted saw a gap in the record."@en .
+
+usage:Effort a owl:Class ;
+  rdfs:label "Effort"@en ;
+  skos:definition "How much effort a model was asked to spend on a call."@en .
+
+usage:Absence a owl:Class ;
+  rdfs:label "Absence"@en ;
+  skos:definition "A word that stands where there is no value to give. A rule names the ones that a field may have."@en .
+
+# ================================================================ values of the closed lists
+
+# ---------------------------------------------------------------- no value to give
+
+usage:none a usage:Absence ;
+  rdfs:label "none"@en ;
+  skos:definition "There is no such thing: no plan was served, or no other session started or came before this one."@en .
+
+usage:notKnown a usage:Absence ;
+  rdfs:label "not known"@en ;
+  skos:definition "The record does not tell."@en .
+
+usage:notSaid a usage:Absence ;
+  rdfs:label "not said"@en ;
+  skos:definition "The brief does not say, and nothing else is read in its place."@en .
+
+# ---------------------------------------------------------------- kinds of run
+
+usage:implementation a usage:RunKind ;
+  rdfs:label "implementation"@en ;
+  skos:definition "Work that makes what a plan asks for."@en .
+
+usage:premiseCheck a usage:RunKind ;
+  rdfs:label "premise check"@en ;
+  skos:definition "A check of how a job was read, before anything is written."@en .
+
+usage:review a usage:RunKind ;
+  rdfs:label "review"@en ;
+  skos:definition "A judgement of work that has been done."@en .
+
+usage:other a usage:RunKind ;
+  rdfs:label "other"@en ;
+  skos:definition "Any other kind of work, as the brief itself says."@en .
+
+# ---------------------------------------------------------------- hosts and harnesses
+
+usage:computer a usage:Host ;
+  rdfs:label "computer"@en ;
+  skos:definition "A person's own computer."@en .
+
+usage:cloud a usage:Host ;
+  rdfs:label "cloud"@en ;
+  skos:definition "A machine that the platform provides for the session."@en .
+
+usage:claudeCode a usage:Harness ;
+  rdfs:label "claude-code"@en ;
+  skos:definition "Claude Code."@en .
+
+# ---------------------------------------------------------------- endings
+
+usage:finished a usage:Ending ;
+  rdfs:label "finished"@en ;
+  skos:definition "It came to its own end."@en .
+
+usage:stopped a usage:Ending ;
+  rdfs:label "stopped"@en ;
+  skos:definition "A person stopped it."@en .
+
+usage:cutOff a usage:Ending ;
+  rdfs:label "cut off"@en ;
+  skos:definition "It ended by an error, or with no mark of a close."@en .
+
+# ---------------------------------------------------------------- completeness
+
+usage:complete a usage:Completeness ;
+  rdfs:label "complete"@en ;
+  skos:definition "The program saw no gap in the record. It does not say that the platform recorded every call."@en .
+
+usage:incomplete a usage:Completeness ;
+  rdfs:label "incomplete"@en ;
+  skos:definition "The record has a call with no usage, a row that could not be read, or an agent with no record of its own, so the counts are too low."@en .
+
+# ---------------------------------------------------------------- efforts
+
+usage:low a usage:Effort ;
+  rdfs:label "low"@en ;
+  skos:definition "The platform's effort of that name, the least of five."@en .
+
+usage:medium a usage:Effort ;
+  rdfs:label "medium"@en ;
+  skos:definition "The platform's effort of that name, the second of five."@en .
+
+usage:high a usage:Effort ;
+  rdfs:label "high"@en ;
+  skos:definition "The platform's effort of that name, the third of five."@en .
+
+usage:xhigh a usage:Effort ;
+  rdfs:label "xhigh"@en ;
+  skos:definition "The platform's effort of that name, the fourth of five."@en .
+
+usage:max a usage:Effort ;
+  rdfs:label "max"@en ;
+  skos:definition "The platform's effort of that name, the most of five."@en .
+
+# ================================================================ properties of an event
+
+usage:form a owl:DatatypeProperty ;
+  rdfs:label "form"@en ;
+  skos:definition "The version of the form that the event follows."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:integer .
+
+# ---------------------------------------------------------------- what it was for, and whose
+
+usage:serves a owl:ObjectProperty ;
+  rdfs:label "serves"@en ;
+  skos:definition "The plan that the work was done for. An event writes the plan's `id`, and the address is that of the plan itself."@en ;
+  rdfs:domain usage:UsageEvent ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( plan:Plan usage:Absence ) ] .
+
+usage:run a owl:ObjectProperty ;
+  rdfs:label "run"@en ;
+  skos:definition "What the session or the agent was started for, as its brief says."@en ;
+  rdfs:domain usage:UsageEvent ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( usage:RunKind usage:Absence ) ] .
+
+usage:role a owl:ObjectProperty ;
+  rdfs:label "role"@en ;
+  skos:definition "The role in which the session or the agent worked."@en ;
+  rdfs:domain usage:UsageEvent ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( usage:Role usage:Absence ) ] .
+
+usage:startedBy a owl:ObjectProperty ;
+  rdfs:label "started_by"@en ;
+  skos:definition "The event of the session or the agent that started this one."@en ;
+  rdfs:domain usage:UsageEvent ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( usage:UsageEvent usage:Absence ) ] .
+
+usage:continues a owl:ObjectProperty ;
+  rdfs:label "continues"@en ;
+  skos:definition "The event of the session whose conversation this one carries on. An agent continues none, since it is started and not carried on."@en ;
+  rdfs:domain usage:UsageEvent ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( usage:UsageEvent usage:Absence ) ] .
+
+# ---------------------------------------------------------------- when it worked
+
+usage:startedAt a owl:DatatypeProperty ;
+  rdfs:label "started_at"@en ;
+  skos:definition "When the session or the agent was given its first message."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:dateTime .
+
+usage:endedAt a owl:DatatypeProperty ;
+  rdfs:label "ended_at"@en ;
+  skos:definition "When its last work ended: its last answer, or the last result of a tool, whichever is later."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:dateTime .
+
+usage:activeSeconds a owl:DatatypeProperty ;
+  rdfs:label "active_seconds"@en ;
+  skos:definition "How long an agent worked, in whole seconds: the sum of its stretches, to the nearest second, a half going up. A main session has none, because its record does not tell its work from its waits."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:integer .
+
+usage:stretches a owl:ObjectProperty ;
+  rdfs:label "stretches"@en ;
+  skos:definition "Each stretch of an agent's work, as a list in the order of time. The list of a main session is empty, and that is how the two are told apart."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range rdf:List .
+
+usage:from a owl:DatatypeProperty ;
+  rdfs:label "from"@en ;
+  skos:definition "When a stretch began."@en ;
+  rdfs:domain usage:Stretch ; rdfs:range xsd:dateTime .
+
+usage:to a owl:DatatypeProperty ;
+  rdfs:label "to"@en ;
+  skos:definition "When a stretch ended."@en ;
+  rdfs:domain usage:Stretch ; rdfs:range xsd:dateTime .
+
+usage:proofsPassedAt a owl:DatatypeProperty ;
+  rdfs:label "proofs_passed_at"@en ;
+  skos:definition "When every check that the brief names had passed, by the last run of each."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:dateTime .
+
+# ---------------------------------------------------------------- what it used
+
+usage:turns a owl:DatatypeProperty ;
+  rdfs:label "turns"@en ;
+  skos:definition "How many calls of a model it made itself, without those that cut its context or asked an advisor."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:integer .
+
+usage:compactions a owl:DatatypeProperty ;
+  rdfs:label "compactions"@en ;
+  skos:definition "How many times its context was cut to a summary. One that was broken off, and left the context whole, is not counted."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:integer .
+
+usage:briefCharacters a owl:DatatypeProperty ;
+  rdfs:label "brief_characters"@en ;
+  skos:definition "How many characters, as Unicode code points, the brief of an agent has. It is the size of the brief, and never its text. A main session has none, since a person's first message is no brief."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:integer .
+
+usage:tokens a owl:ObjectProperty ;
+  rdfs:label "tokens"@en ;
+  skos:definition "The tokens used, with one entry for each model and effort."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range usage:TokenEntry .
+
+usage:model a owl:DatatypeProperty ;
+  rdfs:label "model"@en ;
+  skos:definition "The platform's name for the model."@en ;
+  rdfs:domain usage:TokenEntry ; rdfs:range xsd:string .
+
+usage:effort a owl:ObjectProperty ;
+  rdfs:label "effort"@en ;
+  skos:definition "The effort that the model was asked for."@en ;
+  rdfs:domain usage:TokenEntry ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( usage:Effort usage:Absence ) ] .
+
+usage:input a owl:DatatypeProperty ;
+  rdfs:label "input"@en ;
+  skos:definition "Tokens read by the model that no cache held."@en ;
+  rdfs:domain usage:TokenEntry ; rdfs:range xsd:integer .
+
+usage:cacheWrite1h a owl:DatatypeProperty ;
+  rdfs:label "cache_write_1h"@en ;
+  skos:definition "Tokens written to the cache that is kept for an hour."@en ;
+  rdfs:domain usage:TokenEntry ; rdfs:range xsd:integer .
+
+usage:cacheWrite5m a owl:DatatypeProperty ;
+  rdfs:label "cache_write_5m"@en ;
+  skos:definition "Tokens written to the cache that is kept for five minutes."@en ;
+  rdfs:domain usage:TokenEntry ; rdfs:range xsd:integer .
+
+usage:cacheRead a owl:DatatypeProperty ;
+  rdfs:label "cache_read"@en ;
+  skos:definition "Tokens read from a cache."@en ;
+  rdfs:domain usage:TokenEntry ; rdfs:range xsd:integer .
+
+usage:output a owl:DatatypeProperty ;
+  rdfs:label "output"@en ;
+  skos:definition "Tokens that the model wrote."@en ;
+  rdfs:domain usage:TokenEntry ; rdfs:range xsd:integer .
+
+usage:webSearches a owl:DatatypeProperty ;
+  rdfs:label "web_searches"@en ;
+  skos:definition "How many searches of the web it made."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:integer .
+
+usage:webFetches a owl:DatatypeProperty ;
+  rdfs:label "web_fetches"@en ;
+  skos:definition "How many pages it fetched from the web."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:integer .
+
+# ---------------------------------------------------------------- where it ran, and what is known of it
+
+usage:host a owl:ObjectProperty ;
+  rdfs:label "host"@en ;
+  skos:definition "The kind of place in which it ran."@en ;
+  rdfs:domain usage:UsageEvent ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( usage:Host usage:Absence ) ] .
+
+usage:harness a owl:ObjectProperty ;
+  rdfs:label "harness"@en ;
+  skos:definition "The program that ran it. It is always known, since each harness has a reader of its own."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range usage:Harness .
+
+usage:harnessVersions a owl:ObjectProperty ;
+  rdfs:label "harness_versions"@en ;
+  skos:definition "Each version of the harness that it ran under, as a list in the order first seen. A long session can span an update."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range rdf:List .
+
+usage:ended a owl:ObjectProperty ;
+  rdfs:label "ended"@en ;
+  skos:definition "How it ended, by the platform's own mark."@en ;
+  rdfs:domain usage:UsageEvent ;
+  rdfs:range [ a owl:Class ; owl:unionOf ( usage:Ending usage:Absence ) ] .
+
+usage:counts a owl:ObjectProperty ;
+  rdfs:label "counts"@en ;
+  skos:definition "Whether the counts are complete, as far as the record shows."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range usage:Completeness .
+
+usage:fieldNotKnown a owl:ObjectProperty ;
+  rdfs:label "not_known"@en ;
+  skos:definition "A field that is left out because the record does not give it. A time or a number cannot be a word, so the field is named here in its place."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range rdf:Property .
+
+# ================================================================ what a program adds
+
+usage:heldIn a owl:DatatypeProperty ;
+  rdfs:label "held in"@en ;
+  skos:definition "The file in which the event is kept, from the folder of all events. The program that reads the file adds it, and the rules start from it, so that a file with a wrong type is judged too."@en ;
+  rdfs:domain usage:UsageEvent ; rdfs:range xsd:string .
+
+usage:platformName a owl:DatatypeProperty ;
+  rdfs:label "platform name"@en ;
+  skos:definition "A name by which a platform knows an agent or a session that works in this role."@en ;
+  rdfs:domain usage:Role ; rdfs:range xsd:string .

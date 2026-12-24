@@ -4,6 +4,8 @@ import { typeSafeHasOwn } from '@oaknational/type-helpers';
 import type { ReadPrStateOptions } from '../pr-watch/state-gh.js';
 import type { PrStateReading } from '../pr-watch/state-types.js';
 import { GENERAL_USAGE, type MergeBotAction } from './general-usage.js';
+import { runGhAction, type GhActionInput } from './gh-cli.js';
+import type { GhRunner } from './gh-run.js';
 import { runMergeAction, type MergeActionInput } from './merge-cli.js';
 import type { GithubApiFetch } from './mint-installation-token.js';
 import { mintForConfig, type MintSeams } from './mint-for-config.js';
@@ -50,9 +52,12 @@ import type { MergeBotResolveInput } from './resolve-identity.js';
  * `pull-request-conversation` for the conversation verbs, `workflow-dispatch`
  * for the dispatch), so no seat composes a `GH_TOKEN=$(…) gh …` shell line.
  *
+ * `merge-bot gh` runs one gh command from a closed list as the bot, for what
+ * no typed action does, or in a repository other than the clone's own.
+ *
  * `merge-bot mint-token` prints a short-lived GitHub App installation token
  * to stdout (and nothing else there), for the bot writes no typed command
- * carries yet (update-branch, a reviewer request); `mint-token-cli.ts`
+ * carries yet (update-branch); `mint-token-cli.ts`
  * carries the assign-then-use discipline.
  *
  * The bot is absent from the protections ruleset's bypass list — its one
@@ -92,9 +97,11 @@ export interface MergeBotCliInput {
   readonly gitPath?: string;
   readonly baseEnv?: Readonly<Record<string, string | undefined>>;
   readonly tokenFiles?: TokenFileStore;
+  /** Gh-action seam: what starts gh. Its private directory comes from `tokenFiles`, its environment from `baseEnv`. */
+  readonly ghRunner?: GhRunner;
   /** Push seam: git's answers about HEAD and origin. */
   readonly gitReads?: PushGitReads;
-  /** Push, retire and pull-request seam: the token mint. Unset, each mints with `mintForConfig` over `fetchImpl`, `readFileImpl` and `nowEpochSeconds`; set, the mint's seams never reach them, though `fetchImpl` still carries the action's own GitHub calls. `mint-token` and `merge` never read it. */
+  /** Push, retire, pull-request and gh seam: the token mint. Unset, each mints with `mintForConfig` over `fetchImpl`, `readFileImpl` and `nowEpochSeconds`; set, the mint's seams never reach them, though `fetchImpl` still carries the action's own GitHub calls. `mint-token` and `merge` never read it. */
   readonly mintImpl?: PushMint;
   /** Retire-action seam: git as the command asks of it. */
   readonly retireGitPort?: RetireGitPort;
@@ -194,6 +201,11 @@ function pullRequestActionInputFrom(input: MergeBotCliInput): PullRequestActionI
   };
 }
 
+/** Forward the CLI's injection seams to the gh action. */
+function ghActionInputFrom(input: MergeBotCliInput): GhActionInput {
+  return { ...input, identityInput: identityInputFrom(input), mint: mintFrom(input) };
+}
+
 /** One action: the argv after its name, and the CLI's seams. */
 type Action = (rest: readonly string[], input: MergeBotCliInput) => Promise<number>;
 
@@ -208,6 +220,7 @@ const ACTIONS = {
     }),
   merge: (rest, input) => runMergeAction(rest, mergeActionInputFrom(input)),
   push: (rest, input) => runPushAction(rest, pushActionInputFrom(input)),
+  gh: (rest, input) => runGhAction(rest, ghActionInputFrom(input)),
   retire: (rest, input) => runRetireAction(rest, retireActionInputFrom(input)),
   'pull-request': (rest, input) => runPullRequestAction(rest, pullRequestActionInputFrom(input)),
 } as const satisfies Readonly<Record<MergeBotAction, Action>>;

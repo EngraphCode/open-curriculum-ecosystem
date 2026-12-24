@@ -79,8 +79,8 @@ matching one nesting depth missed two deeper directories and changed twelve rows
 - `oak-ecosystem-progress-*` — the progress-report family: point-in-time
   syntheses of where the whole effort stands, for readers who ask "where is it
   now?". Resolve the newest by the date in the filename — and where several
-  share a date, the root `README.md`'s progress pointer names the canonical
-  one; never assume a remembered filename is the latest
+  share a date, the one that `docs/foundation/README.md` §Usage links is the
+  canonical one; never assume a remembered filename is the latest
 - [spotify-portal-ai-plugins-exploration-2026-09-12.md](./spotify-portal-ai-plugins-exploration-2026-09-12.md)
   — first-hand exploration of Spotify's `portal-ai-plugins` repository at `3c24ca3`: what it
   is (a portal plugin of six Markdown skills plus three host manifests over one external CLI,

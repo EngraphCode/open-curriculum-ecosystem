@@ -114,8 +114,8 @@ Authoritative Oak adoption targets for this phase:
 1. `apps/oak-curriculum-mcp-streamable-http`
 2. `apps/oak-search-cli`
 
-The standalone stdio MCP workspace is deprecated per ADR-128 and should not
-drive new observability recommendations.
+The standalone stdio MCP workspace that ADR-128 describes has since been
+removed; it is not a target.
 
 ## Authoritative Sources (MUST CONSULT)
 
@@ -144,7 +144,9 @@ Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
 | `docs/architecture/architectural-decisions/078-dependency-injection-for-testability.md` | DI expectations for sinks, adapters, and init helpers |
 | `docs/architecture/architectural-decisions/128-stdio-workspace-retirement-and-http-transport-consolidation.md` | Runtime scope boundary |
 | `docs/architecture/architectural-decisions/143-coherent-structured-fan-out-for-observability.md` | Chosen observability foundation |
-| `.agent/plans/architecture-and-infrastructure/active/sentry-otel-integration.execution.plan.md` | Current implementation intent and success criteria |
+| `docs/architecture/architectural-decisions/162-observability-first.md` | Implementation intent and success criteria: the five axes, vendor independence and the test gate (read its status: parts are not yet built) |
+| `apps/oak-curriculum-mcp-streamable-http/docs/observability.md` | Current implementation in the HTTP MCP server |
+| `packages/libs/sentry-node/README.md` | Shared modes, redaction and sinks for both runtimes; the Search CLI has no Sentry guide of its own |
 
 ### Consult-If-Relevant
 
@@ -152,11 +154,12 @@ Load only the documents relevant to the work area:
 
 | Document | Load when |
 |----------|-----------|
-| `.agent/plans/architecture-and-infrastructure/future/observability-and-quality-metrics.plan.md` | Reviewing or planning milestone/gate alignment |
-| `.agent/plans/agentic-engineering-enhancements/current/sentry-specialist-capability.plan.md` | Reviewing or planning discoverability or capability rollout |
+| `.agent/plans/strategic/first-major-release.plan.md` | Reviewing or planning release gates or blockers; milestone state is in Linear |
+| `docs/operations/sentry-deployment-runbook.md` | Reviewing or planning alerting, releases or source maps |
+| `docs/architecture/architectural-decisions/207-dora-delivery-metrics-as-a-structural-property.md` | Reviewing or planning delivery metrics |
+| `docs/architecture/architectural-decisions/129-domain-specialist-capability-pattern.md` | Reviewing or planning discoverability or capability rollout |
 | `docs/agent-guidance/archive/sentry-guidance.md` | Historical Sentry patterns |
 | `docs/governance/safety-and-security.md` | Reviewing or planning privacy, PII, or retention implications |
-| `.agent/plans/user-experience/public-alpha-experience-contract.md` | Reviewing or planning public-alpha blocker alignment |
 
 ## Core Philosophy
 
@@ -238,7 +241,7 @@ Apply Oak ADRs:
 - coherent structured fan-out, not speculative async transport
 - single redaction barrier before any sink
 - Result-based init/config surfaces where reasonable
-- HTTP server and Search CLI are in scope; deprecated standalone stdio is not
+- HTTP server and Search CLI are in scope
 
 #### Step 4: Plan or recommend
 

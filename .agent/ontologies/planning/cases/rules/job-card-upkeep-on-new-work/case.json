@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "job-card-upkeep": {
+      "severity": "error",
+      "places": [
+        "alpha/job-cards/job-card-1.md"
+      ]
+    }
+  }
+}

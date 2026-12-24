@@ -1,0 +1,17 @@
+# What is stated with nobody acting, as far as one plan shows it: an active strategic plan that no live
+# delivery plan serves. One that restores a criterion of it does not serve it.
+PREFIX plan: <https://example.org/oce/planning#>
+
+SELECT ?plan (MIN(?anyTitle) AS ?title)
+WHERE {
+  ?plan a plan:StrategicPlan ;
+    plan:state plan:active .
+  FILTER NOT EXISTS {
+    ?live a plan:DeliveryPlan ;
+      plan:state plan:live ;
+      plan:serves ?plan .
+  }
+  OPTIONAL { ?plan plan:title ?anyTitle }
+}
+GROUP BY ?plan
+ORDER BY ?plan

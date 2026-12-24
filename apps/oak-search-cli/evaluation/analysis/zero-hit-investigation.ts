@@ -2,7 +2,7 @@
  * Zero-hit query investigation script.
  *
  * Identifies queries with zero hits from ground truth and investigates
- * the causes using ES queries.
+ * the causes using ES queries. The report is written beside this script.
  *
  * Usage: pnpm tsx evaluation/analysis/zero-hit-investigation.ts
  */
@@ -161,7 +161,7 @@ async function investigate(): Promise<void> {
   console.log('\n' + '='.repeat(80));
   console.log(`\nFound ${results.length} zero-hit queries out of ${totalQueries} total\n`);
 
-  const reportPath = resolve(thisDir, '../../../../.agent/evaluations/zero-hit-investigation.md');
+  const reportPath = resolve(thisDir, 'zero-hit-investigation.md');
   writeFileSync(reportPath, generateSummary(results, totalQueries));
   console.log(`Report written to: ${reportPath}`);
 }

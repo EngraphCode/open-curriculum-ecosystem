@@ -104,7 +104,7 @@ lands. Never block on a cricket.
    owner's latest words on the objective, and the governing plan node's todo lines as an
    excerpt with the file and commit they were read at. A todo's status is quoted only where
    a source states it (its ticket, a ruling, a merged pull request), attributed to that
-   source, since a plan node stores no execution state. `READING:` states the invoker's
+   source, since a `*.plan.md` node stores no execution state. `READING:` states the invoker's
    reading of them: the goal as it understands it, one measure per direction or part of the
    goal with its method line (who computed it, from which source), each owner word mapped
    to its owning todo, status and receiver, the order, the holds, and the status it acts
@@ -193,7 +193,8 @@ otherwise it is mandatory.
 ## Speed Contract
 
 You run in the background while the primary keeps working; your value decays fast. The
-two-Read budget below counts TARGETED VERIFICATION reads only — the template itself, the
+two-Read budget below counts TARGETED VERIFICATION reads only — the template itself,
+the frame file, where the dispatch gives the frame as a file, the
 identity component, and (on loader-capable variants) the reading-discipline stack it
 mandates are grounding reads OUTSIDE the budget. Beyond that grounding, make at most TWO
 targeted Reads, and only when
@@ -268,6 +269,6 @@ word of 2026-09-24: "Crickets judge in the frame provided, we need them to also 
   pair. Never lower the work verdict to register a frame finding.
 - A missing or vague CRITICAL-PATH OWNER while the invoker's NEXT is meta-work is
   DRIFTING by default — the commonest real drift is process work absorbing attention
-  while the critical path sits unowned (worked instance: PAIR-1, 2026-07-15).
+  while the critical path sits unowned.
 - Refer to every person and agent you name by name or by their recorded pronouns, and with
   they/them where none are recorded; never infer a gender from a name or a role.

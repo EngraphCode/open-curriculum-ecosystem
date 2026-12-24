@@ -1,7 +1,12 @@
 import { REQUEST_A_REVIEW, reviewsByOthers } from './expected-reviewers.js';
-import { BLOCKING_VERDICT } from './local-review-format.js';
-import { boundLocalReviews, localReviewLine, speakingLocalReviews } from './local-review-legs.js';
+import {
+  blockingLocalReviews,
+  boundLocalReviews,
+  localReviewLine,
+  speakingLocalReviews,
+} from './local-review-legs.js';
 import type { LocalReview, RefusedLocalReview } from './local-reviews.js';
+import { reviewBinds } from './content-binding.js';
 import type { HarvestedReview } from './review-harvest.js';
 import { runsReadInFull } from './run-evidence.js';
 import { readingEvidence } from './settlement-evidence.js';
@@ -25,16 +30,18 @@ import type { PrStateReading, PrVerdict } from './state-types.js';
  *   made visible again, it is read as any review of an earlier commit. The
  *   reviewer an edited head names is the editor's text, so the rule keeps
  *   an unrelated review from answering an edit by accident and does not
- *   stop a deliberate one, which the quoted evidence shows. A local review
- *   of a commit a rewritten history dropped binds nothing and decides
- *   nothing, as a push unbinds any review.
+ *   stop a deliberate one, which the quoted evidence shows.
  * - Among the local reviews that bind the head (exactly, or by content), the
  *   latest by each reviewer speaks for that reviewer; at the same time, a
  *   change request speaks. A reviewer whose latest bound review states
  *   CHANGES REQUESTED blocks the merge as CHANGES-REQUESTED, and any one
- *   reviewer blocking blocks it. A push after it unbinds it, as it unbinds
- *   any review. A block guards against accident, not against the poster:
- *   whoever holds the bot's credentials can post a later review.
+ *   reviewer blocking blocks it. A block guards against accident, not
+ *   against the poster: whoever holds the bot's credentials can post a later
+ *   review.
+ * - A push does not end a change request. One on an earlier commit, or on a
+ *   commit a rewritten history dropped, blocks until a later local review
+ *   by the same reviewer binds the head, and that review then speaks. Any
+ *   other local review that does not bind the head decides nothing.
  * - With no reviewer shown on the pull request (no bot or person requested
  *   or asked for a round, no connector comment, no review), a local review
  *   that binds the head settles the pull request. A live review run
@@ -74,10 +81,19 @@ function refusalLine(refusal: RefusedLocalReview): string {
   return `local review comment ${refusal.id} by the merge tool's account refused: ${refusal.precondition} (${refusal.quote}) — a local review of the head${by} posted after it answers it`;
 }
 
+/** A change request that blocks, in words for the evidence, with what ends it. */
+function changeRequestLine(review: LocalReview, reading: PrStateReading): string {
+  const { reviewer } = review;
+  const why = reviewBinds(review, reading)
+    ? `the latest by ${reviewer} bound to the head; a later local review of the head by the same reviewer ends it`
+    : `it blocks until a local review by ${reviewer} of the present head (${reading.headRefOid.slice(0, 12)}) is posted after it`;
+  return `${localReviewLine(review)} — ${why}`;
+}
+
 /**
  * The verdict the local reviews decide on any pull request, whoever else
- * reviews it: a refusal no later bound review by its reviewer answers, or a bound change
- * request that speaks for its reviewer.
+ * reviews it: a refusal no later bound review by its reviewer answers, or a
+ * change request no later bound review by its reviewer ends.
  *
  * @returns the deciding verdict, or `undefined` when they decide nothing
  */
@@ -89,17 +105,12 @@ export function localReviewBlock(reading: PrStateReading): PrVerdict | undefined
       evidence: [...refused.map(refusalLine), ...readingEvidence(reading)],
     };
   }
-  const requested = speakingLocalReviews(reading).filter(
-    (review) => review.verdict === BLOCKING_VERDICT,
-  );
+  const requested = blockingLocalReviews(reading);
   if (requested.length > 0) {
     return {
       state: 'CHANGES-REQUESTED',
       evidence: [
-        ...requested.map(
-          (review) =>
-            `${localReviewLine(review)} — the latest by ${review.reviewer} bound to the head`,
-        ),
+        ...requested.map((review) => changeRequestLine(review, reading)),
         ...readingEvidence(reading),
       ],
     };
