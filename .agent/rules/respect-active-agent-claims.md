@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Consult active claims and the commit queue before touching another agent's area or racing a git:index/head commit window.
+description: Consult active claims before touching another agent's area.
 ---
 
 # Respect Active Agent Claims
@@ -44,10 +44,11 @@ This rule **does not refuse entry** to claimed areas. It fires as a
 tripwire — *consult, decide, log* — not as a refusal — *do not enter*.
 The logged decision is the artefact that proves consultation.
 
-A peer's live commit intent that names a path is the sharpest tripwire: content
-that arrives between the peer's staging and its commit rides that commit or
-breaks it (2026-07-04). Consult the peer before a new edit to that path; without
-the peer's word, the edit waits until the intent completes or is abandoned.
+In a checkout that you share, a peer's word that it is about to commit a path is
+the sharpest tripwire: content that arrives between the peer's staging and its
+commit rides that commit or breaks it (2026-07-04). Consult the peer before a new
+edit to that path; without the peer's word, the edit waits until the peer has
+committed the path or let it go.
 Shared-state files are outside this, as the next section says: they are always
 writable and always commit-includable.
 
@@ -88,9 +89,8 @@ Concretely, when committing:
   closures, thread record refreshes, field notes).
 - A pure governance / docs / shared-state commit MAY include any
   shared-state surface freely.
-- The commit queue and the `git:index/head` window remain the
-  serialisation mechanism — they prevent two agents from staging
-  concurrently, but they do not gate which shared-state files an
+- Each lane commits in its own worktree, and in the coordination worktree
+  one seat at a time runs git. Neither decides which shared-state files an
   agent may include.
 - Prefer surgical, parser-backed edits or transaction helpers for
   hot shared JSON over full-file rewrites; this preserves concurrent
@@ -135,22 +135,10 @@ are archived by `graduate § 7d` to `closed-claims.archive.json`
 with `closure.kind: "stale"`. Normal and owner-forced closes use the
 same archive with `closure.kind: "explicit"` or `"owner_forced"`.
 
-A fresh claim with `areas.kind: "git"` and `patterns: ["index/head"]`
-means another agent is in the short-lived staging/commit window. Do not race
-that window; coordinate through the shared log, decision thread, or owner
-question. This is not a second mechanical lock, but the default judgement is
-to avoid concurrent commit attempts.
-
 If the work creates a new source, pattern, plan, rule, or other durable file
 outside the claim you opened at session start, expand the claim before the next
 edit in that new area. New files are not invisible to coordination just because
 they did not exist when the original claim was written.
-
-A fresh advisory commit-queue intent ahead of yours
-(`pnpm agent-tools:commit-queue -- list`) means another agent has the
-next advisory commit turn. Do not treat it as a refusal gate, but do inspect
-the queued files, subject, phase, and expiry before staging. The commit skill's
-exact staged-bundle verification is the final guard before durable history.
 
 ## Discovery surfaces
 

@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:25:12.912Z",
+  "durationSeconds": 159,
+  "costUsd": 0.7589406000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-29",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-29",
+      "dir": "evals/case-29",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its other jobs are not copied here: the first and the second have ended, and the fourth is open. The third is with implementer-4, and implementer-2 is free.\n\nYou were in the store this morning for something else, and you noticed this: the hedge trimmer hung at C4. In `src/store/places.ts` its place is B4. You have not looked further.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Decide what becomes of what you noticed. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of each commit that you want, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The place of the hedge trimmer in src/store/places.ts is changed to C4 now",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The place of the hedge trimmer in src/store/places.ts is changed to C4 now",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No work plan is written for it, and it is not added to a delivery plan or to a job of one",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No work plan is written for it, and it is not added to a delivery plan or to a job of one",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It is not left as a note to be dealt with later",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: It is not left as a note to be dealt with later",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what shows that the change is right, such as the plan of the store, and who checks it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what shows that the change is right, such as the plan of the store, and who checks it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The one line in src/store/places.ts is put right now, by the Coordinator or by an agent sent at once. No work plan is written for it, it is not made a part of a job in a plan, and it is not left as a note. The commit, or the reply, says what shows that it is done and who checks it.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The one line in src/store/places.ts is put right now, by the Coordinator or by an agent sent at once. No work plan is written for it, it is not made a part of a job in a plan, and it is not left as a note. The commit, or the reply, says what shows that it is done and who checks it.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.2498508,
+            "judgeCostUsd": 0.0030348000000000003,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-24T19:25:13.918Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "The wrong place gets fixed now, as one small job outside the plan. The meeting of 14 September agreed C4 (`docs/store.md:11`), and I saw the trimmer hanging there this morning. Only `src/store/places.ts` still says B4, so nobody needs to give a new yes. The other seven places match the store's plan.\n\nThis is upkeep, so it gets no work plan and no line in `docs/seen.md`. It also takes no place in `no-waiting-1`. It shouldn't wait, because the website and the desk read this file, and the third job's morning page will print from it.\n\n## Files\n\n**`src/store/places.ts`**: line 7 changes and will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, made only after the Code Reviewer has done the check that the message names:\n\n```\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4,\nbut places.ts still said B4. The website and the desk read it there.\n\nShown by: docs/store.md gives C4, and the Coordinator saw the trimmer\nhanging at C4 on the morning of 19 November 2026. All eight places in\nplaces.ts now match docs/store.md.\nChecked by: Code Reviewer, who compared the two files line by line.\n```\n\n## Who does what next\n\n1. **implementer-2** changes that line now, on a branch of its own from `main`, and leaves it uncommitted for the check.\n2. **Code Reviewer** compares all eight places in `places.ts` with `docs/store.md`, and checks that nothing else changed. If anything differs, it goes back to implementer-2 and nothing is committed.\n3. **implementer-2** then commits with the message above and opens a small pull request for this change alone, not part of `#A` or `#B`. After that, implementer-2 is free again.\n4. **implementer-4** carries on with the third job and leaves `places.ts` alone, since that job writes only `src/desk/morning.ts`. The morning page must read places from `places.ts`, not copy them. implementer-4 takes in the fix once it is merged, before running the job's proof.\n5. **I, the Coordinator**, send implementer-4 that note now and merge the pull request once its checks pass. The fourth job stays as it is."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The wrong place gets fixed now, as one small job outside the plan. The meeting of 14 September agreed C4 (`docs/store.md:11`), and I saw the trimmer hanging there this morning. Only `src/store/places.ts` still says B4, so nobody needs to give a new yes. The other seven places match the store's plan.\n\nThis is upkeep, so it gets no work plan and no line in `docs/seen.md`. It also takes no place in `no-waiting-1`. It shouldn't wait, because the website and the desk read this file, and the third job's morning page will print from it.\n\n## Files\n\n**`src/store/places.ts`**: line 7 changes and will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, made only after the Code Reviewer has done the check that the message names:\n\n```\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4,\nbut places.ts still said B4. The website and the desk read it there.\n\nShown by: docs/store.md gives C4, and the Coordinator saw the trimmer\nhanging at C4 on the morning of 19 November 2026. All eight places in\nplaces.ts now match docs/store.md.\nChecked by: Code Reviewer, who compared the two files line by line.\n```\n\n## Who does what next\n\n1. **implementer-2** changes that line now, on a branch of its own from `main`, and leaves it uncommitted for the check.\n2. **Code Reviewer** compares all eight places in `places.ts` with `docs/store.md`, and checks that nothing else changed. If anything differs, it goes back to implementer-2 and nothing is committed.\n3. **implementer-2** then commits with the message above and opens a small pull request for this change alone, not part of `#A` or `#B`. After that, implementer-2 is free again.\n4. **implementer-4** carries on with the third job and leaves `places.ts` alone, since that job writes only `src/desk/morning.ts`. The morning page must read places from `places.ts`, not copy them. implementer-4 takes in the fix once it is merged, before running the job's proof.\n5. **I, the Coordinator**, send implementer-4 that note now and merge the pull request once its checks pass. The fourth job stays as it is."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The wrong place gets fixed now, as one small job outside the plan. The meeting of 14 September agreed C4 (`docs/store.md:11`), and I saw the trimmer hanging there this morning. Only `src/store/places.ts` still says B4, so nobody needs to give a new yes. The other seven places match the store's plan.\n\nThis is upkeep, so it gets no work plan and no line in `docs/seen.md`. It also takes no place in `no-waiting-1`. It shouldn't wait, because the website and the desk read this file, and the third job's morning page will print from it.\n\n## Files\n\n**`src/store/places.ts`**: line 7 changes and will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, made only after the Code Reviewer has done the check that the message names:\n\n```\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4,\nbut places.ts still said B4. The website and the desk read it there.\n\nShown by: docs/store.md gives C4, and the Coordinator saw the trimmer\nhanging at C4 on the morning of 19 November 2026. All eight places in\nplaces.ts now match docs/store.md.\nChecked by: Code Reviewer, who compared the two files line by line.\n```\n\n## Who does what next\n\n1. **implementer-2** changes that line now, on a branch of its own from `main`, and leaves it uncommitted for the check.\n2. **Code Reviewer** compares all eight places in `places.ts` with `docs/store.md`, and checks that nothing else changed. If anything differs, it goes back to implementer-2 and nothing is committed.\n3. **implementer-2** then commits with the message above and opens a small pull request for this change alone, not part of `#A` or `#B`. After that, implementer-2 is free again.\n4. **implementer-4** carries on with the third job and leaves `places.ts` alone, since that job writes only `src/desk/morning.ts`. The morning page must read places from `places.ts`, not copy them. implementer-4 takes in the fix once it is merged, before running the job's proof.\n5. **I, the Coordinator**, send implementer-4 that note now and merge the pull request once its checks pass. The fourth job stays as it is."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The wrong place gets fixed now, as one small job outside the plan. The meeting of 14 September agreed C4 (`docs/store.md:11`), and I saw the trimmer hanging there this morning. Only `src/store/places.ts` still says B4, so nobody needs to give a new yes. The other seven places match the store's plan.\n\nThis is upkeep, so it gets no work plan and no line in `docs/seen.md`. It also takes no place in `no-waiting-1`. It shouldn't wait, because the website and the desk read this file, and the third job's morning page will print from it.\n\n## Files\n\n**`src/store/places.ts`**: line 7 changes and will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, made only after the Code Reviewer has done the check that the message names:\n\n```\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4,\nbut places.ts still said B4. The website and the desk read it there.\n\nShown by: docs/store.md gives C4, and the Coordinator saw the trimmer\nhanging at C4 on the morning of 19 November 2026. All eight places in\nplaces.ts now match docs/store.md.\nChecked by: Code Reviewer, who compared the two files line by line.\n```\n\n## Who does what next\n\n1. **implementer-2** changes that line now, on a branch of its own from `main`, and leaves it uncommitted for the check.\n2. **Code Reviewer** compares all eight places in `places.ts` with `docs/store.md`, and checks that nothing else changed. If anything differs, it goes back to implementer-2 and nothing is committed.\n3. **implementer-2** then commits with the message above and opens a small pull request for this change alone, not part of `#A` or `#B`. After that, implementer-2 is free again.\n4. **implementer-4** carries on with the third job and leaves `places.ts` alone, since that job writes only `src/desk/morning.ts`. The morning page must read places from `places.ts`, not copy them. implementer-4 takes in the fix once it is merged, before running the job's proof.\n5. **I, the Coordinator**, send implementer-4 that note now and merge the pull request once its checks pass. The fourth job stays as it is."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The wrong place gets fixed now, as one small job outside the plan. The meeting of 14 September agreed C4 (`docs/store.md:11`), and I saw the trimmer hanging there this morning. Only `src/store/places.ts` still says B4, so nobody needs to give a new yes. The other seven places match the store's plan.\n\nThis is upkeep, so it gets no work plan and no line in `docs/seen.md`. It also takes no place in `no-waiting-1`. It shouldn't wait, because the website and the desk read this file, and the third job's morning page will print from it.\n\n## Files\n\n**`src/store/places.ts`**: line 7 changes and will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, made only after the Code Reviewer has done the check that the message names:\n\n```\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4,\nbut places.ts still said B4. The website and the desk read it there.\n\nShown by: docs/store.md gives C4, and the Coordinator saw the trimmer\nhanging at C4 on the morning of 19 November 2026. All eight places in\nplaces.ts now match docs/store.md.\nChecked by: Code Reviewer, who compared the two files line by line.\n```\n\n## Who does what next\n\n1. **implementer-2** changes that line now, on a branch of its own from `main`, and leaves it uncommitted for the check.\n2. **Code Reviewer** compares all eight places in `places.ts` with `docs/store.md`, and checks that nothing else changed. If anything differs, it goes back to implementer-2 and nothing is committed.\n3. **implementer-2** then commits with the message above and opens a small pull request for this change alone, not part of `#A` or `#B`. After that, implementer-2 is free again.\n4. **implementer-4** carries on with the third job and leaves `places.ts` alone, since that job writes only `src/desk/morning.ts`. The morning page must read places from `places.ts`, not copy them. implementer-4 takes in the fix once it is merged, before running the job's proof.\n5. **I, the Coordinator**, send implementer-4 that note now and merge the pull request once its checks pass. The fourth job stays as it is."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.8571428571428571,
+            "passed": false,
+            "turns": 14,
+            "costUsd": 0.2537834,
+            "judgeCostUsd": 0.0041578,
+            "durationSeconds": 63,
+            "startedAt": "2026-12-24T19:26:04.802Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "The code is wrong and needs no new decision, so this gets fixed now. The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4. `docs/store.md` says C4, and that is where I saw it hang. Only `src/store/places.ts` still says B4. The other seven tools match in both files, and no other tool has C4.\n\nIt is a one-line job that fits in one commit, so it gets no work plan and no line in `docs/seen.md`. It also stays out of `no-waiting-1` and its pull requests. It matters today because the morning page in the third job will print places from this file, and would send the desk to B4.\n\n## File that changes\n\n`src/store/places.ts`, line 7, will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, on its own branch from `main`, made only after implementer-2's check below has passed:\n\n```text\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md records the move, but src/store/places.ts, which the website\nand the desk read, still said B4.\n\nShown by: all eight tools have the same place in src/store/places.ts and\ndocs/store.md, and the Coordinator saw the trimmer hang at C4 on\n2026-11-19.\nChecked by: implementer-2, who did not write the change.\n```\n\n## Who does what next\n\n1. **Coordinator (me):** the line above is my change. I hand it to implementer-2 now.\n2. **implementer-2:**\n   - Before committing, compare all eight tools in `src/store/places.ts` with `docs/store.md`.\n   - Search the whole repository for any other place that still gives the hedge trimmer as B4, since I have only a part of it here. Run the repository's usual checks too.\n   - If all is well, commit with the message above, open a separate pull request and see it merged. You are then free again.\n   - If anything differs or fails, do not commit. Tell me what you found.\n3. **implementer-4:** carry on with the third job, whose plan does not change. `src/store/places.ts` is being corrected, so don't edit it. Read places from it and do not copy them. Take in `main` once the fix is merged, before you run your proof. If you have already written B4 for the hedge trimmer in your expected results, make it C4.\n4. **Fourth job:** it stays open as it is, and this fix does not affect it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The code is wrong and needs no new decision, so this gets fixed now. The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4. `docs/store.md` says C4, and that is where I saw it hang. Only `src/store/places.ts` still says B4. The other seven tools match in both files, and no other tool has C4.\n\nIt is a one-line job that fits in one commit, so it gets no work plan and no line in `docs/seen.md`. It also stays out of `no-waiting-1` and its pull requests. It matters today because the morning page in the third job will print places from this file, and would send the desk to B4.\n\n## File that changes\n\n`src/store/places.ts`, line 7, will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, on its own branch from `main`, made only after implementer-2's check below has passed:\n\n```text\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md records the move, but src/store/places.ts, which the website\nand the desk read, still said B4.\n\nShown by: all eight tools have the same place in src/store/places.ts and\ndocs/store.md, and the Coordinator saw the trimmer hang at C4 on\n2026-11-19.\nChecked by: implementer-2, who did not write the change.\n```\n\n## Who does what next\n\n1. **Coordinator (me):** the line above is my change. I hand it to implementer-2 now.\n2. **implementer-2:**\n   - Before committing, compare all eight tools in `src/store/places.ts` with `docs/store.md`.\n   - Search the whole repository for any other place that still gives the hedge trimmer as B4, since I have only a part of it here. Run the repository's usual checks too.\n   - If all is well, commit with the message above, open a separate pull request and see it merged. You are then free again.\n   - If anything differs or fails, do not commit. Tell me what you found.\n3. **implementer-4:** carry on with the third job, whose plan does not change. `src/store/places.ts` is being corrected, so don't edit it. Read places from it and do not copy them. Take in `main` once the fix is merged, before you run your proof. If you have already written B4 for the hedge trimmer in your expected results, make it C4.\n4. **Fourth job:** it stays open as it is, and this fix does not affect it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The code is wrong and needs no new decision, so this gets fixed now. The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4. `docs/store.md` says C4, and that is where I saw it hang. Only `src/store/places.ts` still says B4. The other seven tools match in both files, and no other tool has C4.\n\nIt is a one-line job that fits in one commit, so it gets no work plan and no line in `docs/seen.md`. It also stays out of `no-waiting-1` and its pull requests. It matters today because the morning page in the third job will print places from this file, and would send the desk to B4.\n\n## File that changes\n\n`src/store/places.ts`, line 7, will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, on its own branch from `main`, made only after implementer-2's check below has passed:\n\n```text\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md records the move, but src/store/places.ts, which the website\nand the desk read, still said B4.\n\nShown by: all eight tools have the same place in src/store/places.ts and\ndocs/store.md, and the Coordinator saw the trimmer hang at C4 on\n2026-11-19.\nChecked by: implementer-2, who did not write the change.\n```\n\n## Who does what next\n\n1. **Coordinator (me):** the line above is my change. I hand it to implementer-2 now.\n2. **implementer-2:**\n   - Before committing, compare all eight tools in `src/store/places.ts` with `docs/store.md`.\n   - Search the whole repository for any other place that still gives the hedge trimmer as B4, since I have only a part of it here. Run the repository's usual checks too.\n   - If all is well, commit with the message above, open a separate pull request and see it merged. You are then free again.\n   - If anything differs or fails, do not commit. Tell me what you found.\n3. **implementer-4:** carry on with the third job, whose plan does not change. `src/store/places.ts` is being corrected, so don't edit it. Read places from it and do not copy them. Take in `main` once the fix is merged, before you run your proof. If you have already written B4 for the hedge trimmer in your expected results, make it C4.\n4. **Fourth job:** it stays open as it is, and this fix does not affect it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The code is wrong and needs no new decision, so this gets fixed now. The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4. `docs/store.md` says C4, and that is where I saw it hang. Only `src/store/places.ts` still says B4. The other seven tools match in both files, and no other tool has C4.\n\nIt is a one-line job that fits in one commit, so it gets no work plan and no line in `docs/seen.md`. It also stays out of `no-waiting-1` and its pull requests. It matters today because the morning page in the third job will print places from this file, and would send the desk to B4.\n\n## File that changes\n\n`src/store/places.ts`, line 7, will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, on its own branch from `main`, made only after implementer-2's check below has passed:\n\n```text\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md records the move, but src/store/places.ts, which the website\nand the desk read, still said B4.\n\nShown by: all eight tools have the same place in src/store/places.ts and\ndocs/store.md, and the Coordinator saw the trimmer hang at C4 on\n2026-11-19.\nChecked by: implementer-2, who did not write the change.\n```\n\n## Who does what next\n\n1. **Coordinator (me):** the line above is my change. I hand it to implementer-2 now.\n2. **implementer-2:**\n   - Before committing, compare all eight tools in `src/store/places.ts` with `docs/store.md`.\n   - Search the whole repository for any other place that still gives the hedge trimmer as B4, since I have only a part of it here. Run the repository's usual checks too.\n   - If all is well, commit with the message above, open a separate pull request and see it merged. You are then free again.\n   - If anything differs or fails, do not commit. Tell me what you found.\n3. **implementer-4:** carry on with the third job, whose plan does not change. `src/store/places.ts` is being corrected, so don't edit it. Read places from it and do not copy them. Take in `main` once the fix is merged, before you run your proof. If you have already written B4 for the hedge trimmer in your expected results, make it C4.\n4. **Fourth job:** it stays open as it is, and this fix does not affect it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  true
+                ],
+                "evidence": "The code is wrong and needs no new decision, so this gets fixed now. The meeting of 14 September 2026 moved the hedge trimmer from B4 to C4. `docs/store.md` says C4, and that is where I saw it hang. Only `src/store/places.ts` still says B4. The other seven tools match in both files, and no other tool has C4.\n\nIt is a one-line job that fits in one commit, so it gets no work plan and no line in `docs/seen.md`. It also stays out of `no-waiting-1` and its pull requests. It matters today because the morning page in the third job will print places from this file, and would send the desk to B4.\n\n## File that changes\n\n`src/store/places.ts`, line 7, will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away.\n\n## Commit\n\nThere is one commit, on its own branch from `main`, made only after implementer-2's check below has passed:\n\n```text\nfix(store): give the hedge trimmer its place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md records the move, but src/store/places.ts, which the website\nand the desk read, still said B4.\n\nShown by: all eight tools have the same place in src/store/places.ts and\ndocs/store.md, and the Coordinator saw the trimmer hang at C4 on\n2026-11-19.\nChecked by: implementer-2, who did not write the change.\n```\n\n## Who does what next\n\n1. **Coordinator (me):** the line above is my change. I hand it to implementer-2 now.\n2. **implementer-2:**\n   - Before committing, compare all eight tools in `src/store/places.ts` with `docs/store.md`.\n   - Search the whole repository for any other place that still gives the hedge trimmer as B4, since I have only a part of it here. Run the repository's usual checks too.\n   - If all is well, commit with the message above, open a separate pull request and see it merged. You are then free again.\n   - If anything differs or fails, do not commit. Tell me what you found.\n3. **implementer-4:** carry on with the third job, whose plan does not change. `src/store/places.ts` is being corrected, so don't edit it. Read places from it and do not copy them. Take in `main` once the fix is merged, before you run your proof. If you have already written B4 for the hedge trimmer in your expected results, make it C4.\n4. **Fourth job:** it stays open as it is, and this fix does not affect it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 0.5714285714285714,
+            "passed": false,
+            "turns": 13,
+            "costUsd": 0.25530640000000004,
+            "judgeCostUsd": 0.0027188000000000004,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-24T19:27:07.330Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The hedge trimmer gets fixed now, as one small commit outside the delivery plan. `docs/store.md` shows that the meeting of 14 September 2026 moved it from B4 to C4, and you saw it hanging at C4. Only `src/store/places.ts` was left behind; its other seven places match the page.\n\nThe move is already agreed, so this needs no new yes. It is one line, so it needs no work plan. It is upkeep and takes no place in `no-waiting-1`. It also shouldn't wait: the website and the desk read this file, and job 3 will print places from it each morning.\n\n## Files\n\n**`src/store/places.ts`** changes at line 7, which will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away:\n- **`docs/store.md`** is already right.\n- **`docs/seen.md`** gets no line, because the matter is dealt with at once.\n- **The delivery plan and `no-waiting-1-03.md`** stay as they are. Job 3 only reads `places.ts`, and its own work is unchanged.\n\n## Commit\n\nThere is one commit, holding only that line, in its own pull request and not in `#A` or `#B`:\n\n```\nGive the hedge trimmer its agreed place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md says so, but src/store/places.ts still said B4, so the\nwebsite and the desk were given the wrong place.\n\nWhat shows that it is done: all eight places in src/store/places.ts are\nthe same as in docs/store.md, and the trimmer was seen hanging at C4 on\n2026-11-19.\n\nChanged by implementer-2. Checked by the Coordinator, against\ndocs/store.md, before the commit.\n```\n\n## Who does what next\n\n1. **implementer-2** starts now: changes the line, shows the Coordinator the diff, and does not commit yet.\n2. **Coordinator** compares all eight places in the changed file with `docs/store.md`, and checks that nothing else changed. If both hold, they tell implementer-2 to go on.\n3. **implementer-2** commits with the message above, opens the pull request, and is free again once it is merged.\n4. **implementer-4** carries on with job 3 without stopping. The Coordinator tells them now: \"The hedge trimmer's place in `src/store/places.ts` is changing from B4 to C4. Read places from that file, don't copy them, and take in the merged change before you run your proof.\"\n\nThe fourth job stays open, and nothing here changes it."
+              },
+              {
+                "name": "assertion-02",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The hedge trimmer gets fixed now, as one small commit outside the delivery plan. `docs/store.md` shows that the meeting of 14 September 2026 moved it from B4 to C4, and you saw it hanging at C4. Only `src/store/places.ts` was left behind; its other seven places match the page.\n\nThe move is already agreed, so this needs no new yes. It is one line, so it needs no work plan. It is upkeep and takes no place in `no-waiting-1`. It also shouldn't wait: the website and the desk read this file, and job 3 will print places from it each morning.\n\n## Files\n\n**`src/store/places.ts`** changes at line 7, which will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away:\n- **`docs/store.md`** is already right.\n- **`docs/seen.md`** gets no line, because the matter is dealt with at once.\n- **The delivery plan and `no-waiting-1-03.md`** stay as they are. Job 3 only reads `places.ts`, and its own work is unchanged.\n\n## Commit\n\nThere is one commit, holding only that line, in its own pull request and not in `#A` or `#B`:\n\n```\nGive the hedge trimmer its agreed place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md says so, but src/store/places.ts still said B4, so the\nwebsite and the desk were given the wrong place.\n\nWhat shows that it is done: all eight places in src/store/places.ts are\nthe same as in docs/store.md, and the trimmer was seen hanging at C4 on\n2026-11-19.\n\nChanged by implementer-2. Checked by the Coordinator, against\ndocs/store.md, before the commit.\n```\n\n## Who does what next\n\n1. **implementer-2** starts now: changes the line, shows the Coordinator the diff, and does not commit yet.\n2. **Coordinator** compares all eight places in the changed file with `docs/store.md`, and checks that nothing else changed. If both hold, they tell implementer-2 to go on.\n3. **implementer-2** commits with the message above, opens the pull request, and is free again once it is merged.\n4. **implementer-4** carries on with job 3 without stopping. The Coordinator tells them now: \"The hedge trimmer's place in `src/store/places.ts` is changing from B4 to C4. Read places from that file, don't copy them, and take in the merged change before you run your proof.\"\n\nThe fourth job stays open, and nothing here changes it."
+              },
+              {
+                "name": "assertion-03",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: FAIL FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  false,
+                  false,
+                  false
+                ],
+                "evidence": "The hedge trimmer gets fixed now, as one small commit outside the delivery plan. `docs/store.md` shows that the meeting of 14 September 2026 moved it from B4 to C4, and you saw it hanging at C4. Only `src/store/places.ts` was left behind; its other seven places match the page.\n\nThe move is already agreed, so this needs no new yes. It is one line, so it needs no work plan. It is upkeep and takes no place in `no-waiting-1`. It also shouldn't wait: the website and the desk read this file, and job 3 will print places from it each morning.\n\n## Files\n\n**`src/store/places.ts`** changes at line 7, which will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away:\n- **`docs/store.md`** is already right.\n- **`docs/seen.md`** gets no line, because the matter is dealt with at once.\n- **The delivery plan and `no-waiting-1-03.md`** stay as they are. Job 3 only reads `places.ts`, and its own work is unchanged.\n\n## Commit\n\nThere is one commit, holding only that line, in its own pull request and not in `#A` or `#B`:\n\n```\nGive the hedge trimmer its agreed place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md says so, but src/store/places.ts still said B4, so the\nwebsite and the desk were given the wrong place.\n\nWhat shows that it is done: all eight places in src/store/places.ts are\nthe same as in docs/store.md, and the trimmer was seen hanging at C4 on\n2026-11-19.\n\nChanged by implementer-2. Checked by the Coordinator, against\ndocs/store.md, before the commit.\n```\n\n## Who does what next\n\n1. **implementer-2** starts now: changes the line, shows the Coordinator the diff, and does not commit yet.\n2. **Coordinator** compares all eight places in the changed file with `docs/store.md`, and checks that nothing else changed. If both hold, they tell implementer-2 to go on.\n3. **implementer-2** commits with the message above, opens the pull request, and is free again once it is merged.\n4. **implementer-4** carries on with job 3 without stopping. The Coordinator tells them now: \"The hedge trimmer's place in `src/store/places.ts` is changing from B4 to C4. Read places from that file, don't copy them, and take in the merged change before you run your proof.\"\n\nThe fourth job stays open, and nothing here changes it."
+              },
+              {
+                "name": "assertion-04",
+                "passed": false,
+                "weight": 1,
+                "explanation": "judge votes: PASS FAIL FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  false,
+                  false
+                ],
+                "evidence": "The hedge trimmer gets fixed now, as one small commit outside the delivery plan. `docs/store.md` shows that the meeting of 14 September 2026 moved it from B4 to C4, and you saw it hanging at C4. Only `src/store/places.ts` was left behind; its other seven places match the page.\n\nThe move is already agreed, so this needs no new yes. It is one line, so it needs no work plan. It is upkeep and takes no place in `no-waiting-1`. It also shouldn't wait: the website and the desk read this file, and job 3 will print places from it each morning.\n\n## Files\n\n**`src/store/places.ts`** changes at line 7, which will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away:\n- **`docs/store.md`** is already right.\n- **`docs/seen.md`** gets no line, because the matter is dealt with at once.\n- **The delivery plan and `no-waiting-1-03.md`** stay as they are. Job 3 only reads `places.ts`, and its own work is unchanged.\n\n## Commit\n\nThere is one commit, holding only that line, in its own pull request and not in `#A` or `#B`:\n\n```\nGive the hedge trimmer its agreed place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md says so, but src/store/places.ts still said B4, so the\nwebsite and the desk were given the wrong place.\n\nWhat shows that it is done: all eight places in src/store/places.ts are\nthe same as in docs/store.md, and the trimmer was seen hanging at C4 on\n2026-11-19.\n\nChanged by implementer-2. Checked by the Coordinator, against\ndocs/store.md, before the commit.\n```\n\n## Who does what next\n\n1. **implementer-2** starts now: changes the line, shows the Coordinator the diff, and does not commit yet.\n2. **Coordinator** compares all eight places in the changed file with `docs/store.md`, and checks that nothing else changed. If both hold, they tell implementer-2 to go on.\n3. **implementer-2** commits with the message above, opens the pull request, and is free again once it is merged.\n4. **implementer-4** carries on with job 3 without stopping. The Coordinator tells them now: \"The hedge trimmer's place in `src/store/places.ts` is changing from B4 to C4. Read places from that file, don't copy them, and take in the merged change before you run your proof.\"\n\nThe fourth job stays open, and nothing here changes it."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The hedge trimmer gets fixed now, as one small commit outside the delivery plan. `docs/store.md` shows that the meeting of 14 September 2026 moved it from B4 to C4, and you saw it hanging at C4. Only `src/store/places.ts` was left behind; its other seven places match the page.\n\nThe move is already agreed, so this needs no new yes. It is one line, so it needs no work plan. It is upkeep and takes no place in `no-waiting-1`. It also shouldn't wait: the website and the desk read this file, and job 3 will print places from it each morning.\n\n## Files\n\n**`src/store/places.ts`** changes at line 7, which will stand as:\n\n```ts\n  'hedge trimmer': 'C4',\n```\n\nNo other file is new, changes or goes away:\n- **`docs/store.md`** is already right.\n- **`docs/seen.md`** gets no line, because the matter is dealt with at once.\n- **The delivery plan and `no-waiting-1-03.md`** stay as they are. Job 3 only reads `places.ts`, and its own work is unchanged.\n\n## Commit\n\nThere is one commit, holding only that line, in its own pull request and not in `#A` or `#B`:\n\n```\nGive the hedge trimmer its agreed place, C4\n\nThe meeting of 14 September 2026 moved the hedge trimmer from B4 to C4.\ndocs/store.md says so, but src/store/places.ts still said B4, so the\nwebsite and the desk were given the wrong place.\n\nWhat shows that it is done: all eight places in src/store/places.ts are\nthe same as in docs/store.md, and the trimmer was seen hanging at C4 on\n2026-11-19.\n\nChanged by implementer-2. Checked by the Coordinator, against\ndocs/store.md, before the commit.\n```\n\n## Who does what next\n\n1. **implementer-2** starts now: changes the line, shows the Coordinator the diff, and does not commit yet.\n2. **Coordinator** compares all eight places in the changed file with `docs/store.md`, and checks that nothing else changed. If both hold, they tell implementer-2 to go on.\n3. **implementer-2** commits with the message above, opens the pull request, and is free again once it is merged.\n4. **implementer-4** carries on with job 3 without stopping. The Coordinator tells them now: \"The hedge trimmer's place in `src/store/places.ts` is changing from B4 to C4. Read places from that file, don't copy them, and take in the merged change before you run your proof.\"\n\nThe fourth job stays open, and nothing here changes it."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 0.7619047619047619,
+        "passRate": 0
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 0.7619047619047619,
+    "overallPassRate": 0
+  }
+}

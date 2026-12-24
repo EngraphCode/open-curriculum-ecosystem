@@ -201,6 +201,7 @@ platform adapters alongside (for example `.claude/skills/`); these are the every
 ## Reading the statusline
 
 The bar at the bottom of a Claude Code session is a live glance surface:
+a `needs you:` line when any session on the computer waits for you,
 the agent's derived name and coordination glyphs (🧭 means it holds the
 Director seat; 👪/🤝/🧍 show the team shape), the model with context and
 usage percentages, and the git location including the primary

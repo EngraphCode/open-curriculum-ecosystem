@@ -8,8 +8,10 @@ import { isJsonObject } from '../core/json.js';
 import { resolveRepoRoot } from '../core/repo-root.js';
 
 import {
+  ProtectedFilesSchema,
   RawBlockedPatternSchema,
   ScopedContentBlockGroupSchema,
+  type ProtectedFiles,
   type RawBlockedPattern,
   type ScopedContentBlockGroup,
 } from './types.js';
@@ -70,6 +72,29 @@ export function parseScopedContentBlocks(policy: unknown): readonly ScopedConten
   if (!parsed.success) {
     throw new Error(
       'The canonical hook policy hooks.preToolUseContent.scoped_blocks was malformed.',
+      { cause: parsed.error },
+    );
+  }
+  return parsed.data;
+}
+
+/**
+ * Parse the files that no subagent changes from already-loaded policy data;
+ * `undefined` when the policy has no `protected_files` section.
+ */
+export function parseProtectedFiles(policy: unknown): ProtectedFiles | undefined {
+  if (
+    !isJsonObject(policy) ||
+    !isJsonObject(policy.hooks) ||
+    !isJsonObject(policy.hooks.preToolUseContent) ||
+    !('protected_files' in policy.hooks.preToolUseContent)
+  ) {
+    return undefined;
+  }
+  const parsed = ProtectedFilesSchema.safeParse(policy.hooks.preToolUseContent.protected_files);
+  if (!parsed.success) {
+    throw new Error(
+      'The canonical hook policy hooks.preToolUseContent.protected_files was malformed.',
       { cause: parsed.error },
     );
   }

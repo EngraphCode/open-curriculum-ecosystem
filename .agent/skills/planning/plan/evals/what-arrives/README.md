@@ -37,6 +37,10 @@ limits.
 shown. [The reading](../results/2026-12-24T18-42-58Z/reading.md) says what that is worth. The earlier text is right in
 case 27, so as it stands the case guards against harm and can show no gain.
 
+**Cases 29 and 30 have been run on the words for a small find, three runs a side.** Case 29 was wrong in all three on the
+earlier text, each time because one line got a work plan, and right in all three on the new. Its twin, case 30, was right
+in all six. [The reading](../results/2026-12-24T19-30-00Z/reading.md) gives the verdicts and their limits.
+
 ## The first look
 
 One run a case on the text at `86ec3fc3a`, before any of the new words, on `opus`, with `--max-turns 30`. It cost
