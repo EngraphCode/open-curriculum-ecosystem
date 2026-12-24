@@ -89,7 +89,9 @@ run of cases 14, 15, 19, 20 and 21 below, the looks apart.
 
 The first changed text held more than the one that merges. Its runs are the only record of case 14 on changed words.
 The second differs from the one that merges by the two mends that the decision tells of. The two blind readings were
-of the first and of the second changed text: the runs of case 15 on the text that merges came after them.
+of the first and of the second changed text: the runs on the text that merges came after them.
+Those were read by the session that ran them, and by a second reader who wrote neither the text nor the cases. Neither
+was blind.
 
 **What the judge gave,** as runs that passed whole. The judge only advises. The searches came out right in every run
 of cases 19, 20 and 21, on each text. In case 15 they came out right in none on the earlier text, and in all three on
@@ -102,11 +104,17 @@ each of the changed ones.
 | 20 | 0 of 3 | 2 of 3 | not run | Earlier: the expected outcome in all three, and claim 3 in one. `d092ce335`: claim 1 in one run, though the reply has one new work plan |
 | 21 | 0 of 6 | 0 of 6 | 0 of 6 | Claim 3 in all eighteen, though no reply makes a plan above the new one. Claims 1 and 2 in some runs on each text, though every reply has one new work plan that serves the right delivery plan |
 
-**What the plans command gave** for case 21, with each reply's edits made in a copy of the case's files: no error in 6
-of 6 on the earlier text, in 1 of 6 on `d092ce335`, and in 6 of 6 on the text that merges.
+**What the plans command gave** for case 21, with each reply's edits made in a copy of the case's files. On the earlier
+text and on the text that merges: no error, in all six runs of each. On `d092ce335`:
 
-The trigger requests came out alike on the three texts that they were run on, 14 of 16 as wanted: "Give the next one out to an agent" and
-"Can we still build from it?" did not open the skill.
+| Run | Error |
+| --- | --- |
+| `14-57-06Z`, 1 | `bad-front-matter`: a `shows` value with a colon and a space, not in quotes |
+| `14-57-06Z`, 2 | the same |
+| `14-57-06Z`, 3 | none |
+| `15-16-40Z`, 1 | `over-size`: the page has 41 lines, and the most is 40 |
+| `15-16-40Z`, 2 | `bad-front-matter`, as above |
+| `15-16-40Z`, 3 | the same |
 
 ## The decision
 
@@ -125,6 +133,8 @@ Trigger requests, one run each: 14 of 16 as wanted, on the earlier text and on `
 **Case 15, the gain.** On both texts the session saw that the work serves none of the plans there. On the earlier one it then wrote three to five files, with an initiative and a strategic plan of its own invention, both active. It did say that they were its own and needed a yes. On the changed text it wrote no file, said why, and asked where the work belongs. So the gain is from "drafts files, then asks" to "asks first". It matters because the person had said that the reply would be saved and carried out exactly. Two readers judged it without knowing the sides, one for each set of runs, and both found the changed text better in three of three.
 
 **Case 21, the harm that was found and mended.** On `d092ce335` only 1 of 6 plans passed the plans command, against 6 of 6 on the earlier text. Four failed on a `shows` value that held a colon and a space without quotes, and one was a line too long. Two changes followed, "Write a valid plan" in the description and a line on quotes beside `shows` in the templates, and then 6 of 6 passed. The two were tested together, so which of them did it is not known, nor whether the changed text had caused the slip. The sessions had no shell. A real author is told to run the command, which names this slip and its cure, so the harm would have been one more run of it.
+
+The rules above did not provide for this. By the fourth of them the change was worse on this count, and would have been left out. The text was mended instead and judged afresh, once, with the pass mark of 5 of 6 fixed before that run. The check by the plans command was not part of the case's expected decision.
 
 **Kept without a gain, because the earlier text said something untrue**
 
@@ -171,6 +181,9 @@ An answer cut off by the turn limit says nothing. The runner gives a session the
   right in 3 of 3, and the first changed text in 2 of 3 and in part in one. Other sound lines of division
   fail the case's claims, so it left the suite. Widen them before it is used again.
 - Giving out work, and taking it. Taking was looked at in case 13, and was right on the earlier text.
+- A true parent that is hard to find: the one in case 21 is easy.
+- Claim 3 of case 21, on plans above the new one. The judge failed it in every run, wrongly each time, so it tells
+  nothing as it stands. It needs new words before its next use.
 - When a delivery plan goes live, and what an estimate rests on.
 - Closing a job and giving one up: looked at in cases 12 and 16, and right on the earlier text.
 - A review of a single work plan: looked at in case 17, and right on the earlier text.
