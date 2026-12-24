@@ -549,12 +549,18 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, coordination glyphs, model,
 context/usage percentages, and git location. Environment controls:
 
-- `PRACTICE_STATUSLINE_LOGO` — logo style: `braille-sharp` (default),
-  `braille-sharp-compact`, `braille`, `quad`, `sextant`, or `none`
-  (hides the logo column; every present row still renders).
+- `PRACTICE_STATUSLINE_LOGO` — the logo's name: `oak` (default),
+  `christmas`, or `none` (hides the logo column; every present row still
+  renders). A name that matches no logo shows the default and a loud
+  statusline warning.
+- `PRACTICE_STATUSLINE_HOLIDAYS` — set to `off` (case-insensitive) to keep
+  your logo through holidays. Otherwise a holiday's logo takes its place,
+  unless it is `none`: `christmas`, from 1 December to 6 January by the
+  computer's local date.
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
-  `reduce` (case-insensitive) to disable the logo animation cycle;
-  other values leave motion on.
+  `reduce` (case-insensitive) to hold a logo on its first frame; other
+  values leave motion on. A logo moves one frame at each redraw, and only
+  then.
 - `PRACTICE_STATUSLINE_LOG_FILE` — diagnosis logging: set to a path ending
   `.log` and the adapter appends one timestamped line per invocation
   carrying the stdin payload as received — terminal line breaks
@@ -574,6 +580,10 @@ context/usage percentages, and git location. Environment controls:
   `".logs/statusline.log"` — the repo's gitignored log directory) and
   restart the session; usage-segment diagnosis walkthrough:
   [troubleshooting §Statusline segments missing](../docs/operations/troubleshooting.md#statusline-segments-missing-or-payload-diagnosis).
+
+Logos are data, in `src/claude/logos/`. To add one, or a holiday, write its
+data file there and list it in `src/claude/logos/index.ts`; `src/claude/logo.ts`
+says what a logo is.
 
 ## `claude-agent-ops` quick reference
 

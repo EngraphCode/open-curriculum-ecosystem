@@ -1,8 +1,8 @@
 import path from 'node:path';
 
 import {
+  configWarningLine,
   debugLogLine,
-  invalidConfigWarningLine,
   resolveDebugLogConfig,
 } from '../../src/claude/statusline-debug-log';
 
@@ -79,28 +79,18 @@ describe('resolveDebugLogConfig', () => {
   });
 });
 
-describe('invalidConfigWarningLine', () => {
+describe('configWarningLine', () => {
   const ansi = { red: '<R>', bold: '<B>', reset: '<X>' };
 
-  it('renders the loud one-line warning for an invalid config — it must precede ANY adapter outcome, including noop', () => {
-    // The operator who set PRACTICE_STATUSLINE_LOG_FILE must never read silence as
-    // "the harness sent nothing": the warning renders even when the payload
-    // itself plans to noop.
-    const config = resolveDebugLogConfig({ PRACTICE_STATUSLINE_LOG_FILE: '/tmp/notes.txt' });
-    const line = invalidConfigWarningLine(config, ansi);
-    expect(line).toContain('PRACTICE_STATUSLINE_LOG_FILE');
+  it('renders a warning as one loud line', () => {
+    const line = configWarningLine('SETTING is wrong', ansi);
+    expect(line).toContain('SETTING is wrong');
     expect(line.startsWith('<R><B>')).toBe(true);
     expect(line.endsWith('<X>\n')).toBe(true);
   });
 
-  it('renders empty for enabled and disabled configs', () => {
-    expect(
-      invalidConfigWarningLine(
-        resolveDebugLogConfig({ PRACTICE_STATUSLINE_LOG_FILE: '/tmp/a.log' }),
-        ansi,
-      ),
-    ).toBe('');
-    expect(invalidConfigWarningLine(resolveDebugLogConfig({}), ansi)).toBe('');
+  it('renders nothing when there is no warning', () => {
+    expect(configWarningLine(undefined, ansi)).toBe('');
   });
 });
 

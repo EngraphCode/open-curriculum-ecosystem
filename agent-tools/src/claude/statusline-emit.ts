@@ -1,20 +1,22 @@
 /**
  * Statusline emission composition: payload logging, misconfiguration
- * warning, planning, and rendering in their contract order.
+ * warnings, the choice of logo, planning, and rendering in their contract order.
  *
  * @remarks
  * Extracted from the bin so the composition contracts are testable through
  * injected deps (ADR-078): the raw payload is logged BEFORE planning
  * (malformed and noop payloads are exactly the invocations a diagnosis
- * needs), and the invalid-config warning precedes EVERY outcome — noop,
+ * needs), and a warning about a setting precedes EVERY outcome — noop,
  * render, and render-throw alike. The bin composes the real deps and
  * writes the returned string.
  *
  * @packageDocumentation
  */
 
+import { chooseLogo, type CalendarDay, type LogoCatalogue } from './logo-choice.js';
+import { type Logo } from './logo.js';
 import { BOLD, RED, RESET } from './statusline-ansi.js';
-import { invalidConfigWarningLine, resolveDebugLogConfig } from './statusline-debug-log.js';
+import { configWarningLine, resolveDebugLogConfig } from './statusline-debug-log.js';
 import { planStatuslineExecution, type StatuslinePlan } from './statusline-identity-input.js';
 
 /** The render-plan inputs the injected renderer receives. */
@@ -27,8 +29,12 @@ export type RenderInputs = Extract<StatuslinePlan, { kind: 'render' }>['inputs']
 export interface EmitDeps {
   readonly env: Readonly<Record<string, string | undefined>>;
   readonly nowIso: () => string;
+  /** The local calendar day, on which holiday logos depend. */
+  readonly today: () => CalendarDay;
+  readonly catalogue: LogoCatalogue;
   readonly appendEntry: (path: string, payload: string, nowIso: string) => void;
-  readonly render: (inputs: RenderInputs) => string;
+  /** Renders the statusline beside the chosen logo, or without a logo column. */
+  readonly render: (inputs: RenderInputs, logo: Logo | undefined) => string;
 }
 
 /**
@@ -37,8 +43,8 @@ export interface EmitDeps {
  * @param rawJson - The stdin payload exactly as received, pre-parse.
  * @param deps - The injected composition surface.
  * @returns Everything the adapter writes for this invocation: the
- * misconfiguration warning (when the log destination is set but invalid),
- * then the rendered statusline or — on a renderer fault — a loud fault
+ * warning for each setting that is set but invalid (the log destination, the
+ * logo), then the rendered statusline or — on a renderer fault — a loud fault
  * token; empty only for a clean noop.
  */
 export function emitStatusline(rawJson: string, deps: EmitDeps): string {
@@ -46,11 +52,14 @@ export function emitStatusline(rawJson: string, deps: EmitDeps): string {
   if (debugLog.kind === 'enabled') {
     deps.appendEntry(debugLog.path, rawJson, deps.nowIso());
   }
-  const warningPrefix = invalidConfigWarningLine(debugLog, {
-    red: RED,
-    bold: BOLD,
-    reset: RESET,
-  });
+  const { logo, warning: logoWarning } = chooseLogo(
+    { logo: deps.env.PRACTICE_STATUSLINE_LOGO, holidays: deps.env.PRACTICE_STATUSLINE_HOLIDAYS },
+    deps.today(),
+    deps.catalogue,
+  );
+  const warningPrefix = [debugLog.kind === 'invalid' ? debugLog.warning : undefined, logoWarning]
+    .map((warning) => configWarningLine(warning, { red: RED, bold: BOLD, reset: RESET }))
+    .join('');
   const plan = planStatuslineExecution(rawJson, {
     ...(deps.env.PRACTICE_AGENT_SESSION_ID_CLAUDE === undefined
       ? {}
@@ -63,7 +72,7 @@ export function emitStatusline(rawJson: string, deps: EmitDeps): string {
     return warningPrefix;
   }
   try {
-    return warningPrefix + deps.render(plan.inputs);
+    return warningPrefix + deps.render(plan.inputs, logo);
   } catch (error) {
     // Fail loud, never blank: the fault token joins the warning rather than
     // replacing it, so a misconfiguration stays visible through a renderer

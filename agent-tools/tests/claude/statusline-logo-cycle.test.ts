@@ -6,6 +6,7 @@ import {
   isMotionDisabled,
   parseFrameCounter,
   readAndAdvanceFrame,
+  redrawCount,
   type FrameCounterStore,
 } from '../../src/claude/statusline-logo-cycle';
 
@@ -107,5 +108,24 @@ describe('readAndAdvanceFrame', () => {
     store.write('session-c', 'garbage');
     expect(readAndAdvanceFrame(store, 'session-c')).toBe(0);
     expect(readAndAdvanceFrame(store, 'session-c')).toBe(1);
+  });
+});
+
+describe('redrawCount', () => {
+  it('advances at each redraw for a logo of several frames', () => {
+    const store = fakeStore();
+    const next = (): number => redrawCount(2, undefined, 'session-a', store);
+    expect([next(), next(), next()]).toEqual([0, 1, 2]);
+  });
+
+  it.each([
+    { reason: 'the logo has one frame', frames: 1, motion: undefined, session: 'session-a' },
+    { reason: 'motion is off', frames: 2, motion: 'off', session: 'session-a' },
+    { reason: 'there is no session id', frames: 2, motion: undefined, session: undefined },
+  ])('holds the first frame when $reason', ({ frames, motion, session }) => {
+    const store = fakeStore();
+    store.write('session-a', '5');
+    expect(redrawCount(frames, motion, session, store)).toBe(0);
+    expect(store.read('session-a')).toBe('5');
   });
 });
