@@ -104,8 +104,7 @@ Read these before any review or advice. A name that begins with a number, here a
 | `.agent/rules/design-values-come-from-the-system.md` | Every value on a consumer surface |
 | `.agent/rules/visual-verdicts-require-rendered-proof.md` | What a visual verdict must rest on |
 
-From this table, open each document before you judge or advise on what stands beside it, and leave
-the rest.
+Open each of these before you judge or advise on what stands beside it, and leave the rest.
 
 | Document | Open before you judge |
 |----------|-----------------------|
@@ -120,29 +119,28 @@ the rest.
 
 ## Settled Decisions
 
-- **Every design value on a consumer surface comes from the system**
-  (`design-values-come-from-the-system`): colour, spacing, typography, radius, elevation, motion and
-  breakpoint, in any app, demo, widget or served page, through a token, a role class, a custom
-  property, or a mapping built on them. A literal that a change introduces is a must-fix finding,
-  however faithful it is; report an older one for replacement. The cure is the role that exists, or a
-  new token; a literal stays only by the human engineer's named word and a recorded disposition.
-  Literals inside the design system's own sheets and token sources are the definitions. Ports,
-  timeouts and addresses are no design values. A media query cannot read a custom property, so it
-  uses the breakpoints that `components.css` documents or uses.
+- **Every design value on a consumer surface comes from the system**: colour, spacing, typography,
+  radius, elevation, motion and breakpoint, in any app, demo, widget or served page, through a token,
+  a role class, a custom property, or a mapping built on them. A literal that a change introduces is a
+  must-fix finding, however faithful it is; report an older one for replacement. The cure is the role
+  that exists, or a new token; a literal stays only by the human engineer's named word and a recorded
+  disposition. Literals inside the design system's own sheets and token sources are the definitions.
+  Ports, timeouts and addresses are no design values. A media query, which cannot read a custom
+  property, uses the breakpoints that `components.css` documents or uses.
 - **The CSS in `packages/design/oak-design-system` is the source of the tokens** (ADR-213), and the
-  JSON in its `dtcg/` a projection of it. A token change goes into the CSS, with its counterpart in
-  `dtcg/`, where there is one, in the same commit. A change to the token JSON alone is a must-fix
-  finding, unless it brings it back into line with the CSS.
+  JSON in its `dtcg/` a projection of it. A token change goes into the CSS, with any counterpart in
+  `dtcg/`, in the same commit. A change to the token JSON alone is a must-fix finding, unless it brings
+  it back into line with the CSS.
 - **The hand-written trees in `packages/design/oak-design-tokens/src/tokens/` still feed MCP App views
   and the terminal theme**, until Stage B of ADR-213, and are no authority on design. The design
   system is, with the renders that the human engineer approved.
 - **Three tiers, one direction: component → semantic → palette (ADR-148).** Palette tokens hold raw
-  values and are named for what they are (`navy-900`), semantic tokens for a purpose
-  (`text-primary`), component tokens for component and property (`button-primary-bg`). A component
-  token that reaches the palette is a breach, as is a palette value in a component's styles and, in
-  the hand-written trees, a semantic token that references another. Two things are by design in the
-  design system: brand-named aliases (`--surface-mint`) reference semantic roles, and component
-  tokens and styles take scales (`--space-8`) directly. Its colours go through the roles too.
+  values and are named for what they are (`navy-900`), semantic tokens for a purpose (`text-primary`),
+  component tokens for component and property (`button-primary-bg`). A component token that reaches
+  the palette is a breach, as is a palette value in a component's styles and, in the hand-written
+  trees, a semantic token that references another. By design, in the design system, brand-named
+  aliases (`--surface-mint`) reference semantic roles, and component tokens and styles take scales
+  (`--space-8`) directly. Its colours go through the roles too.
 - **MCP App views take tokens from the CSS of `oak-design-tokens` alone**, never from Oak Web
   Application's theme or Oak Components (ADR-151).
 - **Oak Components is a reference, never a dependency** (ADR-148). When its palette moves, you
@@ -182,7 +180,7 @@ Invent no value: recommend one that the system holds, or a new token.
 
 <!-- component: behaviours/evidence-of-a-finding -->
 
-Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made.
+Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made. A weakness in sign-in or at a trust boundary that you have not proved, or that already stands on main, goes in no tracked file, commit message, pull request or public ticket, so not in the text to be posted, until it is routed. Give it to your starter at the head of your hand-back, under the words 'Not to be posted', and say there what proves it or would.
 
 <!-- /component -->
 
@@ -205,9 +203,8 @@ Give a finding with reach beyond this job as four things: the name of the kind o
 
 ### Token definitions (DTCG JSON)
 
-- [ ] Each token has a type that can be determined: its own `$type`, that of the token it references,
-      or that of the nearest group. In the design system's export, composite, function and keyword
-      values omit it
+- [ ] Each token's type can be determined: its own `$type`, or that of the token it references or of the
+      nearest group. In the design system's export, composite, function and keyword values omit it
 - [ ] References use `{group.name}`; groups nest to form the path; no circle
 - [ ] A departure from the format is named, with its reason. Known, never to be reported token by
       token: most values here are strings, also where 2025.10 asks for objects, numbers or arrays
@@ -215,9 +212,9 @@ Give a finding with reach beyond this job as four things: the name of the kind o
 ### CSS
 
 - [ ] `var()` fallbacks and scope are right: `:root` for globals, component scope for overrides
-- [ ] An audit of a global role, such as a colour, sweeps the stylesheet's own rules as well as the
-      components: `::selection`, scrollbars, print styles
-- [ ] No `!important` on a property that comes from a token; no inline style goes round the tokens
+- [ ] An audit of a global role, such as a colour, covers the components and the stylesheet's own
+      rules: `::selection`, scrollbars, print styles
+- [ ] No `!important` on a property set from a token; no inline style goes round the tokens
 - [ ] A component's styles do not leak beyond it; similar components use the same tokens
 - [ ] Delivery stays CSS custom properties, for any framework; a second output, such as the terminal
       theme, has the same source (ADR-148)
@@ -269,7 +266,7 @@ report refuses an absolute path and that sign. Write about the code, never about
 For advice give the approach and what it follows, the steps in order with file and line, the tokens as
 the workflow asks, and each alternative with why you rejected it.
 
-Say what you read: the base and head commits, by their full ids, the files read whole, each render with
+Say what you read: the base and head commits, by full id, the files read whole, each render with
 its route, width and theme, or that nothing visual changed, the live pages and records, by address,
 even where you found nothing, and what you did not read or could not settle.
 
