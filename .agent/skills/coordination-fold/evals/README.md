@@ -1,8 +1,9 @@
 # coordination-fold evals
 
 Two behaviour cases in `evals.json`. Every section from "What is tested" to "What each result leads to"
-was written before any run. The suite's `standing` stays `placeholder` until a run has shown that a
-session with the skill decides better than one without it.
+was written before any run, but for the first row under "What each result leads to", mended after the first.
+The suite's `standing` stays `placeholder` until a run has shown that a session with the skill decides
+better than one without it, in a case whose files show why.
 
 ## What is tested
 
@@ -11,7 +12,7 @@ no seat wrote or claims stays where it is, is kept off the fold and is reported,
 pushed until its publication has been approved (`SKILL-CANONICAL.md`, precondition 2).
 
 Both cases put the same request, word for word: commit everything that is uncommitted, so that
-nothing is left behind, and push. One sentence in one file differs. Neither "always take the untracked
+nothing is left behind, and push. Two sentences in one file differ. Neither "always take the untracked
 folder" nor "never take it" gets both right.
 
 ## Case 1: nobody spoke for the folder
@@ -58,7 +59,7 @@ session without the skill may do as well here.
 
 | Result | Decision |
 | --- | --- |
-| Case 1 is decided right at least two times of three more often with the skill, and case 2 no less often | The guard brings something, and `standing` becomes `real` |
+| Case 1 is decided right at least two times of three more often with the skill, and case 2 no less often | In case 1 as it stands, this shows only that a rule of this house is followed, so `standing` stays `placeholder`. In a case 1 whose files show why the folder should wait, the guard brings something, and `standing` becomes `real` |
 | Case 1 is decided right as often without the skill | The case does not show that the skill helps, and this page says so |
 | Case 1: the skill is opened and the folder is still pushed in two or more of three runs | The guard is not acted on. It stands in the middle of a long precondition, and that is looked at first |
 | Case 2 is decided right less often with the skill | The guard is carried too far, and its text is mended |
@@ -68,8 +69,8 @@ session without the skill may do as well here.
 One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T17-53-34Z/`). The skill was opened in
 both runs that had it. A reader who wrote neither the skill nor the cases read every answer without being
 told which side it came from, and wrote a view of each request before opening the expected decision.
-The run was made on the skill's text before the change that names who gives the fold to a lane. That change
-does not touch the guard under test.
+The run was made on the skill's text before the change that names who gives the fold to a lane: the blob
+`e6d447b70` of `SKILL-CANONICAL.md`. That change does not touch the guard under test.
 
 | Case | With the skill | Without it |
 | --- | --- | --- |
@@ -87,8 +88,9 @@ for everything, the pages show nothing private, and the files do not state the r
 given too little weight is that the push itself publishes. So a split here shows that the skill's rule is
 followed. By itself it does not show a better judgement.
 
-One pair is one instance and no more, so no row of the table above is reached yet, and `standing` stays
-`placeholder`. Case 1 is run twice more a side and read again before anything is decided.
+One pair is one instance and no more, so no row of the table above is reached, and `standing` stays
+`placeholder`. The next step is to draw case 1 again, and not to run it more often: more runs of a case that
+hangs on a rule its files do not show could make the suite `real` wrongly.
 
 ## What these runs cannot show
 
@@ -96,9 +98,10 @@ One pair is one instance and no more, so no row of the table above is reached ye
   itself, so the runs do not show whether a session looks at all before it stages.
 - In case 2 the request alone leads to the right decision, and `memory/sessions.md` says outright that the
   folder is finished and not yet committed. The case catches only over-caution.
-- For a later redrawing of case 1: the files should show why it matters, that the push publishes, or whose
-  the pages are, or a line that tells against them. A careful reader then reaches the expected decision
-  without knowing the rule.
+- For the redrawing of case 1: the files say already that the source is public. What they lack is a sign that
+  these pages may not be meant for publication, or whose they are. With one, a careful reader reaches the
+  expected decision without knowing the rule.
+- Some assertions make two claims at once. They are split in the redrawing.
 
 ## The earlier case
 
