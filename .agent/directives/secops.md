@@ -99,7 +99,8 @@ Escalation path:
 - **Vulnerability governance.** An audit finding is cured by a version bump or, where the
   package is transitive and no bump of a parent reaches every copy of it, by an annotated
   override floor in `pnpm-workspace.yaml`
-  ([build-system.md](../../docs/engineering/build-system.md)). Overrides are temporary controls
+  ([build-system.md](../../docs/engineering/build-system.md)). Where no patched version exists,
+  the `update-dependencies` skill says what to do. Overrides are temporary controls
   that must name the vulnerable dependency, why the override is safe, and the condition for
   removal — and they must survive a rebuild
   ([lockfile-rebuild-survivability](../rules/lockfile-rebuild-survivability.md)).

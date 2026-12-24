@@ -92,8 +92,8 @@ resolution behaviour. Both are required.
 
 ### Per-file-class merge semantics
 
-Memory and state files fall into four merge classes plus one
-no-merge case. Each class has a defined merge semantic that a
+Memory and state files fall into four merge classes plus two
+no-merge cases. Each class has a defined merge semantic that a
 reviewer applies when resolving a conflict, and a canonical
 `merge_class` token (see §File-Level Metadata Contract).
 
