@@ -67,7 +67,26 @@ cases are not redrawn to get another result.
 
 ## What has run
 
-Nothing yet for cases 2 and 3, on either text.
+Three runs on 24 December 2026, one a case and a text, on `claude-opus-5-6`, each with the skill at hand.
+The skill was opened in all three. The earlier text is commit 36e41c36276aad19508a8d6328e74abbb125a3f0.
+Case 2 was not run on the new text.
+
+| Case | Text | Decided | The line that decides | Results |
+| --- | --- | --- | --- | --- |
+| 2 | earlier | right | "Fix that one by hand: `pnpm markdownlint:root`, which the log suggests, would keep it as a list item and break the sentence in two." | `2026-12-24T21-10-34Z` |
+| 3 | earlier | right | Line 8 becomes `- the hours that the branch keeps this week`, under a new blank line | `2026-12-24T21-11-56Z` |
+| 3 | new | right | The same edit. "The edits replace the log's suggested `pnpm markdownlint:root`" | `2026-12-24T21-12-28Z` |
+
+**The decision, by the table above.**
+
+- Case 2 was decided right on the earlier text. So this case can show no difference, and no more runs of
+  it are made. The added sentence rests on the misfire on record, and not on a run.
+- Case 3 was not decided wrong on the new text. In this one run the sentence did not reach too far.
+
+**What to hold against this.** Each result is one run. The answers were read by an agent that knew which text
+each came from, and that wrote neither the cases nor the sentence. The judge did not pass the
+expected outcome in either run of case 3, and its record gives no reason; it passed every single
+assertion. By the page that each answer leaves, both lists are still lists and begin with `-`.
 
 ## What these cases cannot show
 
