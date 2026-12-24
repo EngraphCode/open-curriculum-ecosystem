@@ -167,7 +167,7 @@ tension that is causing incomplete work to proliferate.
   fixes and reruns together, in each work plan, and at most two in the whole delivery plan. Where a
   third would happen at either level, that is a tripwire: a step back and an assessment of the goal.
 - **Width.** At most four agents run at once under any one calling agent, whether it is on the
-  strong tier or the frontier tier: work plans under a delivery lead, job cards under an Implementer.
+  strong tier or the frontier tier: work plans under a Coordinator, job cards under an Implementer.
   The Coordinator keeps this limit, and no program checks it.
 - **Waiting.** A work plan that waits for something outside its plan, such as a person's yes, takes an
   edge of `kind: ordering` to the pull request that will record it, with `result` saying what is

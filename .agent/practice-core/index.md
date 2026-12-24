@@ -25,7 +25,7 @@ The Practice Core is a **bounded package of files plus required directories** th
 | [practice-lineage.md](practice-lineage.md)           | Evolution record: provenance, exchange & merge mechanism, branching & transplanting (the **lineage**) |
 | [practice-bootstrap.md](practice-bootstrap.md)       | Blueprint: annotated templates for every artefact type (the **how**)     |
 | [practice-verification.md](practice-verification.md) | Verification: checklist, health check, operational estate                |
-| `.agent/sub-agents/roles.md`               | The roles: Director, Implementer and the rest, each defined once         |
+| `.agent/sub-agents/roles.md`               | The roles: Coordinator, Implementer and the rest, each defined once      |
 | [README.md](README.md)                               | Entry point for humans: context and hydration how-to                     |
 | [index.md](index.md)                                 | Entry point for agents: operational orientation (this file)              |
 | [CHANGELOG.md](CHANGELOG.md)                         | What changed: repo-tagged summaries for plasmid integration              |
