@@ -44,8 +44,8 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    printed order before committing. Continuity records are edited in the
    coordination worktree by every seat while the fold snapshots them: each later
    edit re-dirties it, so the closing seat commits the continuity records LAST, and
-   an edit made after the fold's merge goes on the branch of its writer's work, or on
-   the next coordination branch; a deletion that waited for the fold goes by its own
+   an edit made after the fold pull request has merged goes on the branch of its
+   writer's work, or on the next coordination branch; a deletion that waited for the fold goes by its own
    pull request, as the skill's core says. A settings file the harness rewrites is
    held out of the sweep until its contract is verified or the owner rules on it;
    each hold is its own — a later harness rewrite is a new hold, never a
@@ -159,12 +159,14 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    first, and the detach is made when none has said it is mid-commit there. It carries
    uncommitted files across, and refuses rather than overwrite one. Then run
    `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it proves
-   each name of the branch merged, deletes the remote branch as the bot and then
-   the local one, and reads the remote back
+   each name of the branch merged, deletes the remote branch as the bot, reads it
+   back absent, and then deletes the local one
    ([`deletions-never-ride-a-push`](../../../../.agent/rules/deletions-never-ride-a-push.md)).
    A tip that reads unmerged holds commits made after the merge, or the fold was
-   merged by a squash: surface it, never delete it. Commits made after the merge
-   go by a lane pull request, from a branch
+   merged by a squash: surface it, and never delete it on that reading. A
+   squash-merged fold is retired by `worktree-hygiene` §6, on a recorded comparison
+   of its content with the default branch, since `merge-bot retire` refuses it.
+   Commits made after the merge go by a lane pull request, from a branch
    cut at that tip, and the folded branch is deleted once that has merged and
    the proof holds (four record commits reached a folded branch after the owner merged its
    fold PR by hand, 2026-09-26; one instance). After the merge, nothing is

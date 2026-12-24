@@ -4,7 +4,8 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after a pul
 
 ## Phase 8 — After merge
 
-**Where another seat is live, every merge gets its own fleet broadcast, no exceptions** (obligation
+**Where another seat is live, every merge gets its own fleet broadcast, by direct message to each
+live seat or on the comms stream, no exceptions** (obligation
 recorded 2026-07-2x: a bot merge went unbroadcast for 40 minutes and left a
 peer seat disposition-blocked on state it could not see). In a cascade of
 merges, post-merge harvest custody is assigned PER PR — name who owns each
