@@ -4,7 +4,7 @@ pdr_kind: governance
 
 # PDR-082: n=2 Collaboration Mode (Lightweight Protocol for Two-Agent Teams)
 
-**Status**: Adopted (amended 2026-09-24, 2026-12-06 and 2026-12-22 — see Amendment Log)
+**Status**: Adopted (amended 2026-09-24, 2026-12-06, 2026-12-22 and 2026-12-24 — see Amendment Log)
 **Date**: 2026-05-25
 **Adopted**: 2026-06-15
 **Related**:

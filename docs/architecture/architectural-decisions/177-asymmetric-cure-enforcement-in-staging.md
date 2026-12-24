@@ -1,6 +1,6 @@
 # ADR-177: Asymmetric-Cure Enforcement for `git commit -- <pathspec>` (Staging Boundary)
 
-**Status**: Superseded in part (2026-12-24)
+**Status**: Accepted (Revised)
 **Date**: 2026-05-10
 **Updated**: 2026-05-11 — post-hook classification gate added as the
 trailing complement to the pre-hook `verify-staged` cure; cites
@@ -17,13 +17,6 @@ specific case of foreign-stage absorption at `git commit`;
 PDR-059 (Regenerator-Output Classification Discipline) — the post-
 hook-pre-commit classification gate; this ADR's 2026-05-11 amendment
 records the host-repo operational application of PDR-059.
-
-> **Note, 2026-12-24.** The check at `verify-staged` that this record chose (shape b) is withdrawn, with the commit queue that carried it.
-> It protected an index that several agents shared. Since 2026-12-11, by the human engineer's word, the primary checkout stays on
-> the default branch, and the hook refuses a commit there; each lane commits in its own worktree, with an index of its own. In the
-> coordination worktree, which is shared, one seat at a time runs git. The second gate, after the hooks (the amendment of
-> 2026-05-11), was never built, and the queue it was to compare with is gone. The rest is kept as the reasoning of its time. It
-> applies again only if agents share an index again.
 
 ## Context
 

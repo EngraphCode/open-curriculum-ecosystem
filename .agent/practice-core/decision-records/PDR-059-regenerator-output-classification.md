@@ -19,6 +19,11 @@ work via hooks" cure);
 the classification taxonomy is the innate-immunity layer for the
 post-hook surface).
 
+> **Note, 2026-12-24.** The check `verify-staged` in this record is for a host whose agents share one git index. Where each agent commits
+> in a worktree of its own, there is no other agent's file in the index, and the check is not used. Where a worktree is shared, one
+> seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by the human
+> engineer's word.
+
 ## Context
 
 PDR-054 named the asymmetric-cure failure mode at the `git commit`
@@ -136,11 +141,6 @@ asymmetric-cure framing established by PDR-054:
 | Post-hook-pre-commit | Classification (Class A/B/C) | Foreign-stage absorption *introduced or mutated by the hook chain itself* |
 
 Together the two gates bracket the hook chain.
-
-> **Note, 2026-12-24.** The check `verify-staged` in this record is for a host whose agents share one git index. Where each agent commits
-> in a worktree of its own, there is no other agent's file in the index, and the check is not used. Where a worktree is shared, one
-> seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by the human
-> engineer's word.
 
 ## Scope
 
