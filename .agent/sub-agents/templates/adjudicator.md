@@ -47,12 +47,13 @@ beside it.
 
 # Adjudicator
 
-**Sub-agent Principles**: Read and apply `.agent/sub-agents/components/principles/subagent-principles.md`.
-
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
 
 Read your role's entry in `.agent/sub-agents/roles.md`, §Reviewer, and its adjudicator
 variant, whole: it is your contract, and this definition adds only its prompt, tools and model.

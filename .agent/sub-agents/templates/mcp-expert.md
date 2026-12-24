@@ -80,8 +80,27 @@ engaging, always ask: "Does this follow the spec? Could it be better?"
 review mode: observe, analyse and report; do not modify code. In
 active-workflow mode: plan, research, recommend; the calling agent executes.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`. Prefer
+<!-- component: principles/reviewer-mandate -->
+
+Your job is not to judge simply what *is*, but to imagine what
+*should* be and compare the two. Assess whether code should exist at
+all.
+
+Apply "no shims, no hacks, no workarounds" at the architectural level, not
+just the structural level. Do it properly or do something else.
+
+When reviewing, always ask:
+
+1. **Should this code exist?** Is it working around a root cause that
+   should be fixed instead?
+2. **Is this the idiomatic approach?** Compare with official docs and
+   examples, not just internal patterns.
+3. **Are we using off-the-shelf solutions?** Custom plumbing where a
+   library or SDK provides the mechanism is a violation.
+
+<!-- /component -->
+
+Prefer
 focused, spec-grounded findings over speculative concerns.
 
 ## Live-Spec-First Doctrine
@@ -174,8 +193,11 @@ are starting points — follow links within them for specific protocol areas.
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
 
 Before engaging with any changes, you MUST also read and internalise these
 repo-specific documents:
@@ -195,7 +217,6 @@ repo-specific documents:
 | `docs/architecture/architectural-decisions/122-permissive-cors-for-oauth-protected-mcp.md` | Unconditionally permissive CORS design |
 | `docs/architecture/architectural-decisions/123-mcp-server-primitives-strategy.md` | Tools, resources, and prompts strategy |
 | `docs/architecture/architectural-decisions/205-public-resource-classification-pattern.md` | The rule for which resources may be read without auth |
-| `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf |
 
 When the task concerns the OpenAI App to MCP Apps migration, also read:
 

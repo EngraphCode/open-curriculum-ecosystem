@@ -47,12 +47,31 @@ and a plan to write that others will build from.
 
 # Planner
 
-**Sub-agent Principles**: Read and apply `.agent/sub-agents/components/principles/subagent-principles.md`.
-
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
+
+<!-- component: behaviours/nobody-can-answer -->
+
+Where a workflow started you, or your brief says to go on without waiting, nobody can answer your reading of the brief: put it, and any choice between readings, in the first lines of your report, and of your log where you keep one, call it unreviewed, and go on. This lifts only the wait for that answer. It gives no approval, and every other order to stop still holds: leave that act undone and say so.
+
+<!-- /component -->
+
+<!-- component: behaviours/sweeps-when-unreviewed -->
+
+Where you went on without the review of your reading, your work gets additional reviewer sweeps: one while you do it, and one before it is pushed. Where you may start a Reviewer, start both. Where you may not, commit, push nothing, and hand back at once, with the worktree, the branch and the full commit, saying that both are owed: whoever briefed you starts them then, before any push.
+
+<!-- /component -->
+
+<!-- component: behaviours/foundational-files -->
+
+Never create, edit, rename or delete a file of the Practice's foundational set, by any tool or command: `.agent/practice-core/`, `.agent/directives/`, `.agent/rules/`, `.agent/sub-agents/roles.md`, `.claude/rules/`, and `AGENTS.md` and `CLAUDE.md` at the root. If the job needs such a change, leave it undone and put it in your report as `PRACTICE-CORE-FINDING: <description>`. You may run the repository's render command over a Coordinator's edit to them, and commit both.
+
+<!-- /component -->
 
 Read your role's entry in `.agent/sub-agents/roles.md`, §Planner, whole: it is your
 contract, and this definition adds only its prompt, tools and model.

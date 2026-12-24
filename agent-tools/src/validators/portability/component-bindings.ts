@@ -25,5 +25,41 @@ export interface ComponentBinding {
  */
 export type ComponentRules = Readonly<Record<string, ComponentBinding>>;
 
+/** The definitions with a tool that edits files, less the coordinator, which may edit the foundational set. */
+const EDITING_SUBAGENTS = ['builder', 'implementer', 'planner'];
+
+const CORPUS_AND_CRICKET = [
+  'corpus-mapper',
+  'corpus-meta',
+  'corpus-reducer',
+  'corpus-voter',
+  'cricket-judgement',
+  'cricket-procedure',
+];
+
 /** This repository's bindings. */
-export const COMPONENT_RULES: ComponentRules = {};
+export const COMPONENT_RULES: ComponentRules = {
+  'principles/reviewer-mandate': {
+    carriedBy: 'all-but',
+    definitions: ['adjudicator', 'coordinator', ...EDITING_SUBAGENTS, ...CORPUS_AND_CRICKET],
+  },
+  'behaviours/flag-conflicts': { carriedBy: 'all-but', definitions: CORPUS_AND_CRICKET },
+  'behaviours/read-first': {
+    carriedBy: 'only',
+    definitions: [
+      'architecture-expert',
+      'assumptions-expert',
+      'code-expert',
+      'reviewer',
+      'security-expert',
+      'subagent-architect',
+      'type-expert',
+    ],
+  },
+  'behaviours/nobody-can-answer': {
+    carriedBy: 'only',
+    definitions: [...EDITING_SUBAGENTS, 'reviewer'],
+  },
+  'behaviours/sweeps-when-unreviewed': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  'behaviours/foundational-files': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+};

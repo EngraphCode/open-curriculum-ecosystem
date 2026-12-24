@@ -26,7 +26,8 @@ In this host the terms of that answer name these things:
   a platform `model` or none, which inherits the starting session's or takes the model its
   dispatching workflow passes; [`README.md` §Declarations](README.md#declarations) allows either.
   The register names the definitions that run off their role's tier, and why.
-- **Components** in [`components/`](components/) are what a template reads and does not own: a
+- **Components** in [`components/`](components/) are what a template uses and does not own. Some are
+  copied into it: a text that binds several agents, by `pnpm portability:fix`. Others are read: a
   persona is bound when the definition is written, as one of its variants; a perspective is bound
   when a brief starts the `reviewer`.
 
