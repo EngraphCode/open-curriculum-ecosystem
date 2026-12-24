@@ -5,16 +5,18 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this whole before choosi
 ## Status
 
 A draft: the owner agreed it as a first sketch, and it is incomplete. It is a framework that
-planning is held to. It is prose only until its planned step brings it to structured data, as
+planning is held to. Its structured form, which
 [PDR-145](../../../../practice-core/decision-records/PDR-145-schemas-and-ontologies-are-structured-data.md)
-requires. That form is to be OWL, SHACL and SPARQL in Turtle.
+requires, is in `.agent/ontologies/planning/`: its shapes and rule queries are the one source of the
+constraints on a plan under `.agent/plans/tiers/`.
 
-A plan file in `.agent/plans/` still has to pass the
-[plan-node schema](../../../../plans/plan-node-schema.md) until that is replaced. The two differ
-on these terms; where a plan meets one, say so, and never rename one thing as another:
+A `*.plan.md` node has to pass the
+[plan-node schema](../../../../plans/plan-node-schema.md) instead. The framework and that schema differ
+on these terms. A plan under `.agent/plans/tiers/` uses them as this page does; a `*.plan.md` node that
+meets one says so. Neither renames one thing as another:
 
 - A strategic plan is completable here; the schema, and the skill's own table of node types, call it
-  long-lived. That table calls a delivery plan one bounded lane; here it steers a set of work plans.
+  long-lived. That table calls a delivery plan one step of a lane; here it steers a set of work plans.
 - A strategic plan serves an initiative here; in the schema it serves a published strategic choice.
 - The schema has no type for an initiative, a theme or a work plan.
 - [PDR-121](../../../../practice-core/decision-records/PDR-121-planning-vocabulary.md) defines older
@@ -22,17 +24,27 @@ on these terms; where a plan meets one, say so, and never rename one thing as an
 
 ## Tiers
 
-| Tier           | What it is                                                                                                                                                                                                 | Life                                                                 | Its limits                                                                                                                     |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| Vision         | One per repository: inspiration and guidance, simple and bold. It holds no bets.                                                                                                                           | Standing; changed only by the owner                                  | One                                                                                                                            |
-| Initiative     | One impact intent: the change wanted, for named people, and how it would be seen to happen. It holds the order and appetite of its strategic plans, active and sketch; which plans those are is generated. | Long-lived; ends when the owner judges the impact met, or retires it | About half a page; at most three active and two not active; at most three active strategic plans across all active initiatives |
-| Strategic plan | A completable bet. It serves exactly one initiative.                                                                                                                                                       | Completable                                                          | At most four delivery plans; over it, split along conceptual lines                                                             |
-| Delivery plan  | Steering: intent, value, acceptance and stop criteria, step backs, and its work plans with their edges.                                                                                                    | Completable                                                          | At most 12 work plans; at most two stages; at most four at once                                                                |
-| Work plan      | Execution: decision complete, measurable criteria, proofs first, carried out by one Implementer.                                                                                                           | Completable                                                          | Ten minutes of implementation, a tripwire; over it, split along conceptual lines into at least two, iterating until each fits  |
-| Job card       | A closed list of steps for the lightest tier: open recognition, never open choice.                                                                                                                         | Immutable, replaceable                                               | Split by disjoint write sets                                                                                                   |
+| Tier           | What it is                                                                                                                                                                                                 | Life                                                                 | Its limits                                                                                                                     | Folder under `.agent/plans/tiers/`, and size without front matter |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --- |
+| Vision         | One per repository: inspiration and guidance, simple and bold. It holds no bets.                                                                                                                           | Standing; changed only by the owner                                  | One                                                                                                                            | None: it is `vision.md` itself; 30 lines, 1,500 characters |
+| Initiative     | One impact intent: the change wanted, for named people, and how it would be seen to happen. Each of its strategic plans states its own place in the order and its own appetite, which a sketch may leave out; which plans those are is generated. | Long-lived; ends when the owner judges the impact met, or retires it | About half a page; at most three active and two not active; at most three active strategic plans across all active initiatives | `initiatives/`; 40 lines, 2,000 characters |
+| Strategic plan | A completable bet. It serves exactly one initiative.                                                                                                                                                       | Completable                                                          | At most four delivery plans; over it, split along conceptual lines                                                             | `strategic-plans/`; 130 lines, 10,000 characters |
+| Delivery plan  | Steering: intent, value, acceptance and stop criteria, step backs, and its work plans with their edges.                                                                                                    | Completable                                                          | At most 12 work plans; at most two stages; at most four at once                                                                | `delivery-plans/`; 120 lines, 15,000 characters |
+| Work plan      | Execution: decision complete, measurable criteria, proofs first, carried out by one Implementer.                                                                                                           | Completable                                                          | Ten minutes of implementation, a tripwire; an estimate over it is split along conceptual lines into at least two, iterating until each fits  | `work-plans/`; 40 lines, 4,500 characters |
+| Job card       | A closed list of steps for the lightest tier: open recognition, never open choice.                                                                                                                         | Immutable, replaceable                                               | Split by disjoint write sets                                                                                                   | `job-cards/`; 60 lines, 4,000 characters |
 
-Every plan, at every tier, includes its own reviews. A job card carries none: its work is reviewed
-by the agent that called it, not by the agent that runs it.
+These limits are the Coordinator's to keep, and no program checks them: at most four at once, the ten
+minutes of a work plan, and the two caps on fixes and reruns (see "Size and splitting of a delivery
+plan"). A program holds every plan to the size and the folder that `planning.ttl` gives its tier.
+Where the table's last column differs from it, `planning.ttl` wins. The
+ten minutes are those of its one Implementer, from its start until its own proofs pass, less the wait
+for the premise check. An estimate over ten is split before the start. A run that passes ten finishes
+what is in hand and is then a step back, never a stop.
+
+Every plan states its own reviews, except these three. A work plan that serves a delivery plan leaves
+them to that delivery plan, which states them. A delivery plan that is only named has none until it is
+written in full. A job card carries none: its work is reviewed by the agent that called it, not by the
+agent that runs it.
 
 ## Themes
 
@@ -43,7 +55,10 @@ its own. OCE's impact areas (`.agent/plans/impact-areas.md`) are one such list.
 ## Links
 
 A strategic plan points upward only, to its initiative. The map of what serves what is generated from
-upward links, never kept by hand.
+upward links, never kept by hand. There is one exception: a delivery plan names its own work plans, by
+`id`, in the fields that step 1 of [the skill](../SKILL-CANONICAL.md#applicability) gives, and only
+those that have a file. One with no file yet is told in the delivery plan's own
+text, with what it waits for.
 
 ## A strategic plan and its delivery plans
 
@@ -84,17 +99,38 @@ tension that is causing incomplete work to proliferate.
 
 - **Ceiling.** At most 12 named work plans, lettered ones included. It is a ceiling, not a target,
   and strict: every committed version of a plan is checked against it, amendments during a run
-  included.
+  included. One over is a warning, which is a tripwire; two over is an error, which fails the check.
 - **Fixes and reruns** are not counted against the ceiling, and have caps of their own: at most two,
   fixes and reruns together, in each work plan, and at most two in the whole delivery plan. Where a
   third would happen at either level, that is a tripwire: a step back and an assessment of the goal.
 - **Width.** At most four agents run at once under any one calling agent, whether it is on the
   strong tier or the frontier tier: work plans under a delivery lead, job cards under an Implementer.
+  The Coordinator keeps this limit, and no program checks it.
+- **Waiting.** A work plan that waits for something outside its plan, such as a person's yes, takes an
+  edge of `kind: ordering` to the draft pull request that will record it, with `result` saying what is
+  waited for; `pnpm agent-tools:plans` then prints it as not ready until the edge is taken out. On a
+  delivery plan, such an edge holds back every work plan that serves it.
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
 - **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into
   at least two, iterating until each fits. Maintenance arriving in a live delivery plan follows
   "Where an item goes".
+
+## When a criterion is missed
+
+This is about work plans and delivery plans.
+
+- **The work stays open** until every criterion is met, unless it is abandoned. Work called done that
+  turns out to miss one is opened again, and a plan that has started is not put back to `written`. A
+  delivery plan does not end while a work plan that serves it is open.
+- **Before work is called done**, a Reviewer who did none of it reads each criterion, with its proof
+  run as it is written.
+- **A criterion or its proof is taken out or loosened**, by new wording too, only when a Reviewer who
+  neither planned nor built the work has assessed it critically and found that it was not appropriate.
+  A Coordinator who does not run the plan then agrees, and the owner is told; where the owner approved
+  the criterion, the owner decides.
+- **Work is abandoned only when** a Reviewer who did none of it finds that nothing it made is in use,
+  and that what it was for is no longer wanted. The commit that ends it says who decided, and why.
 
 ## Upkeep
 

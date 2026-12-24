@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "review-no-other": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-2.md [work_plan_reviews]"
+      ]
+    }
+  }
+}

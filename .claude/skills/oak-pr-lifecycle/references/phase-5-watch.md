@@ -58,7 +58,8 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when waiting on check
   gives it a tool form. For a single verdict,
   `pnpm agent-tools pr state <n>` computes the front door's reading once and
   never merges; it reads the reviewers from the pull request, as the merge
-  does. Do NOT use
+  does, but no local review: a pull request that rests on one alone reads
+  `SILENT-WAIT-NO-REVIEWER` here, and `merge-bot merge` judges it. Do NOT use
   `pnpm agent-tools:pr-watch <n> --watch --interval 60` as the watch: run
   through the unified entrypoint, that path buffers every line until exit, so
   a Monitor on it reads silence; it was silent across head and check

@@ -1,0 +1,16 @@
+{
+  "rows": [
+    1
+  ],
+  "repositories": [
+    "gamma"
+  ],
+  "breaks": {
+    "one-vision": {
+      "severity": "error",
+      "places": [
+        "gamma"
+      ]
+    }
+  }
+}

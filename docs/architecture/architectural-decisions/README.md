@@ -449,7 +449,9 @@ New to the repo? Read these five ADRs first for the architectural foundations:
   lifecycle lanes, promotion workflow, and component library; records the
   owner-ratified D23 estate structure whose validator and templates landed in
   PR #478; carries the dated ADR-200 relationship note — the living idea-graph
-  is deferred, not deleted; Proposed born-sketch 2026-07-23)
+  is deferred, not deleted; Proposed born-sketch 2026-07-23; it governs
+  `*.plan.md` nodes, and a plan under `.agent/plans/tiers/` is governed by the
+  shapes and rule queries in `.agent/ontologies/planning/`)
 - [ADR-217: Server-rendered HTML in the MCP app](217-server-rendered-html-in-the-mcp-app.md)
   (React rendered to static markup; the design system delivered as app-served
   static assets under a closure-tested manifest; served-surface claims derived
@@ -570,7 +572,7 @@ For understanding authentication, authorization, and observability:
 For understanding the agentic engineering practice:
 
 - **[ADR-114](114-layered-sub-agent-prompt-composition-architecture.md)** - Layered prompt composition architecture (components -> templates -> wrappers)
-- **[ADR-216](216-plan-node-estate.md)** - The plan-node estate: three node types, born-sketch ratification, Linear-projected delivery state (supersedes ADR-117)
+- **[ADR-216](216-plan-node-estate.md)** - The plan-node estate: three node types, born-sketch ratification, Linear-projected delivery state (supersedes ADR-117); it governs `*.plan.md` nodes, and a plan under `.agent/plans/tiers/` is governed by the shapes and rule queries in `.agent/ontologies/planning/`
 - **[ADR-119](119-agentic-engineering-practice.md)** - Practice naming, boundary, three-layer model, and self-teaching property
 - **[ADR-124](124-practice-propagation-model.md)** - Practice propagation: five-file package, self-containment, practice-index bridge
 - **[ADR-125](125-agent-artefact-portability.md)** - Agent artefact portability: canonical `.agent/` source plus thin platform adapters; commands retired into skills by PDR-051

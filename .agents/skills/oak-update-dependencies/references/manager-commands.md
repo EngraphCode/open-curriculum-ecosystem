@@ -10,7 +10,7 @@ Use this as a quick map when reporting or manually applying updates.
 
 ## Outdated Checks
 
-- npm: `npm outdated --json --depth=0`
+- npm: `npm outdated --json --depth=0 --loglevel=http --no-color`
 - pnpm: `pnpm outdated --json`
 - yarn: `yarn outdated --json` (expected when yarn is present)
 
@@ -28,5 +28,17 @@ Use this as a quick map when reporting or manually applying updates.
 
 ## Exit behavior
 
-- Script exits non-zero when outdated dependencies are detected in check mode.
-- Script returns zero if no outdated dependencies are found.
+In check mode:
+
+- 0: the package manager ran and named no outdated dependency. This does not cover:
+  - pnpm workspace members: at a workspace root only the root's own dependencies are checked, so
+    run the script on each member too;
+  - npm workspace members, and npm dependencies other than production ones, that are not
+    installed: run `npm install` first;
+  - an npm package with no published version in the wanted range, which npm leaves out silently.
+- 1: it named at least one. npm may still have left out a package that its registry refused.
+- 2: the check could not run or its output could not be read, so nothing is known. The
+  package manager's own words are on stderr.
+
+With `--apply`: 0 when there was nothing to apply or the update was applied, 2 when the check
+could not run or `npx` is missing, and otherwise the exit code of the update command that failed.

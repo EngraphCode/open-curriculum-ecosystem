@@ -1,7 +1,7 @@
 ---
 name: "Conditional-Trigger Framing Stalls Plans"
 polarity: anti-pattern
-use_this_when: "Authoring or reviewing plan todos, sequencing, or scope — and a step is framed as 'when X ships', 'depends on future Y', or an unscheduled 'next phase'."
+use_this_when: "Authoring or reviewing plan todos, sequencing, or scope — and a step is framed as 'when we get to it', 'depends on future Y', or a bare 'next phase', with no gate or tripwire a later agent could observe."
 category: planning
 layer: general
 related_pdr: PDR-058
@@ -14,19 +14,20 @@ barrier:
   stable: true
 ---
 
-> **POLARITY: ANTI-PATTERN.** "When X ships" is not a schedule. A plan
-> commits to concrete sequence positions or it stalls.
+> **POLARITY: ANTI-PATTERN.** "When we get to it" is not a schedule. A plan
+> commits to concrete sequence positions, a named gate or a falsifiable
+> tripwire, or it stalls.
 
 ## The failure mode
 
-A todo framed on a conditional trigger ("when X ships", "depends on future
+A todo framed on a vague conditional ("when we get to it", "depends on future
 Y", a bare "next phase") reads as planned while committing to nothing: the
-trigger has no falsifiable firing moment, so the item silently stalls and the
+condition has no falsifiable firing moment, so the item silently stalls and the
 owner has to correct it. The corpus found this owner-corrected repeatedly.
 
 ## The affirmative shape
 
-Commit to **concrete scheduled sequence positions**, with the full interface,
+Commit to **concrete sequence positions**, with the full interface,
 home, and envelope shipping from day one — only *implementations* are phased
 ("sequence, not scope-reduction"). Where a genuine dependency exists, name a
 **falsifiable tripwire** (an observable event a future reader can check),

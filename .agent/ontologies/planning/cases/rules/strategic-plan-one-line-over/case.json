@@ -1,0 +1,9 @@
+{
+  "rows": [129],
+  "breaks": {
+    "over-size": {
+      "severity": "error",
+      "places": ["beta/strategic-plans/strategic-plan-2.md"]
+    }
+  }
+}

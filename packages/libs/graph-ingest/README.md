@@ -7,10 +7,79 @@ workspace remains a reusable substrate library.
 ## Status
 
 Landed capability: `jsonld-compatible` ingestion, generic Turtle
-parsing, and source-path mapping. The remaining declared sub-paths
-(`strict-jsonld`, `plain-json-tree`, `records`, `node-edge-list`,
-`custom-mapping`) are pre-declared entrypoints whose implementations
-have not landed.
+parsing, `front-matter` ingestion, and source-path mapping. The remaining
+declared sub-paths (`strict-jsonld`, `plain-json-tree`, `records`,
+`node-edge-list`, `custom-mapping`) are pre-declared entrypoints whose
+implementations have not landed.
+
+## Front matter
+
+`loadFrontMatter` takes the text of Markdown files whose YAML front matter
+describes them, with a JSON-LD context, and returns one graph, or the faults,
+each with its file and its key. It reads no file and fetches nothing: a web
+address given as a context is refused.
+
+- **Stages.** The context, the base address and the repositories' names are
+  checked first, and a fault there is returned alone. Then each file is read in
+  stages: its YAML and its page, its ids, and last its fields against the context.
+  A file with a fault in one stage does not reach the next, so mending it can show
+  more. Links are looked up only once the ids of every file can be read.
+
+- **Ids.** A file's `id` is a random UUID in lower case. A part inside it has an
+  `id` such as `"#c1"`, in quotes. Another file reaches the first by its bare
+  `id`, and the part by `<id>#c1`.
+- **Links.** A link by `id` to a plan, or to a part of one, that no file gives is
+  refused as `links-nowhere`. That is all the loader looks up. Text that is no
+  such id, such as an id short of one character or a file's name, reaches the
+  graph as an address: whether a field points to a plan at all is for the rules
+  that judge the graph.
+- **Addresses.** A value that is to be an address and cannot be one is refused, as
+  `plan[1].md`, `50%` and `a#b#c` are. So is a host that is a number in square
+  brackets. White space that cannot be seen, such as `\ufeff` or a no-break space,
+  is accepted, as the query engine accepts it.
+- **One front matter.** A `---` that is the first line with anything on it after
+  the front matter is refused, as `second-front-matter`, since the fields after it
+  would be lost. So a page cannot begin with a line across it, written as `---`. A
+  second block that comes after some text is not looked for.
+- **Headings.** One form counts: a line that starts with `##`, as Markdown reads
+  one, outside a fenced block and an HTML comment. **Text underlined with `---` is
+  not seen as a heading**, and nor is a heading in `<h2>` tags, on the line of a list
+  item or in a quotation. So one of these that is on no list is not refused, and its
+  text is counted in the page's size. A fenced block or a comment that is never closed is
+  refused, as `unclosed-block`, since it would hide every heading after it.
+- **Text before the first heading** is in the page's size, and in no section and
+  no digest.
+- **A limit.** Under a numbered item, a fence that opens and closes at different
+  indents can be misread.
+- **Groups.** A field that the context gives fields of its own, by a scoped
+  `@context` and no `@type`, takes those fields. A text, a number, `true`,
+  `false` or an empty map in its place, or in a list of such groups, is refused.
+- **Types.** `type: Plna` is not refused: a word that the context lacks becomes an
+  address under the base. So a rule has to list the types that are allowed.
+- **A group where a text or a link belongs is not refused** when the context has
+  its fields: `title: {}`, `serves: {}` and `title: { title: x }` each leave a part
+  with no name in the graph. So a rule has to check the kind of value of each field.
+- **Values.** A value reaches the graph as it was typed, or the file is refused,
+  but for the comments below. These are refused: a value left empty; an empty list that would leave no statement; a number that
+  would not come back as it was typed (`007`, `4.0`, `1e-7`); an anchor, an alias
+  or a tag of YAML; and a date or a time that there is not, or a time without its
+  zone or with more than nine digits after the point, where the context gives the
+  field that type.
+- **Comments.** YAML ends an unquoted text at a space and `#`, so
+  `title: Mend issue #12` is refused: put the text in quotes. `#` with text hard
+  against it, as in `#12`, is refused wherever YAML would take it for a comment. A
+  comment has a space after its `#`, and stands on a line of its own, after a
+  value in quotes, or straight after `key:` or `|` when the value goes on below.
+  So two kinds of text are dropped without a word, unless they are in quotes:
+  - after `key:`, when the value goes on below: `title: # 12 is mended`, with
+    `and more` on the next line, is held as "and more";
+  - a later line that begins with `#` and a space: `title: Mended in`, with
+    `# 12` on the next line, is held as "Mended in".
+
+The names of the faults are in
+[`src/front-matter/types.ts`](src/front-matter/types.ts). A fault's `cause`, where
+it has one, is what a library reported underneath. It may hold text of the file,
+so print it only where the file itself may be shown.
 
 ## Architectural decisions
 
@@ -27,6 +96,9 @@ have not landed.
 - `@oaknational/graph-ingest/records`
 - `@oaknational/graph-ingest/node-edge-list`
 - `@oaknational/graph-ingest/custom-mapping`
+- `@oaknational/graph-ingest/turtle`
+- `@oaknational/graph-ingest/front-matter`
+- `@oaknational/graph-ingest/source-path`
 
 Each sub-path is pre-declared so later ingestion cycles can target stable
 entrypoints without package.json churn.
@@ -38,6 +110,7 @@ pnpm --filter @oaknational/graph-ingest type-check
 pnpm --filter @oaknational/graph-ingest lint
 pnpm --filter @oaknational/graph-ingest test
 pnpm --filter @oaknational/graph-ingest build
+pnpm --filter @oaknational/graph-ingest test:e2e
 ```
 
 ## License

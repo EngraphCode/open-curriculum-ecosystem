@@ -1,0 +1,14 @@
+{
+  "rows": [
+    7,
+    129
+  ],
+  "breaks": {
+    "over-size": {
+      "severity": "error",
+      "places": [
+        "beta/initiatives/initiative-5.md"
+      ]
+    }
+  }
+}

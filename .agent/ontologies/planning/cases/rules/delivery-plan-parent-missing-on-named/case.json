@@ -1,0 +1,25 @@
+{
+  "rows": [
+    35
+  ],
+  "breaks": {
+    "delivery-plan-parent": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-3.md"
+      ]
+    },
+    "delivery-plan-place": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-3.md"
+      ]
+    },
+    "delivery-plan-advances": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-3.md"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+Not ready (4)
+- The search itself (alpha/work-plans/work-plan-2.md)
+  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md), which was abandoned: the evenings that are cold
+- Labels that carry the soil (alpha/work-plans/work-plan-3.md)
+  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md), which was abandoned: the evenings that are cold
+- Follow the new size of the seed trays (alpha/work-plans/work-plan-5.md)
+  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md), which was abandoned: the evenings that are cold
+- Give back the soil of the older packets (alpha/work-plans/work-plan-6.md)
+  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md), which was abandoned: the evenings that are cold

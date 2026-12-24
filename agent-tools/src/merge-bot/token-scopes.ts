@@ -1,6 +1,7 @@
 import { typeSafeEntries, typeSafeHasOwn, typeSafeKeys } from '@oaknational/type-helpers';
 
 import { BRANCH_TOKEN_SCOPES } from './branch-token-scopes.js';
+import { REVIEW_READ_TOKEN_SCOPES } from './review-read-token-scopes.js';
 
 /**
  * The bot token's permission policy: which GitHub App permissions each kind of
@@ -66,20 +67,20 @@ export const TOKEN_SCOPES = {
    * `workflows` permission" whenever the merge it performs would touch
    * `.github/workflows/**` (observed 2026-07-26 against PR #565).
    *
-   * Merging a pull request does NOT need it — observed the same day: this bot
-   * merged PR #557, whose diff changed four workflow files, on a token
-   * carrying only `pull_requests` + `contents`. The head-branch/base-branch
-   * distinction is the likely mechanism; the two observations are the
-   * evidence, and only they are relied on here.
+   * Merging a pull request does not need it as a rule: the same day this bot
+   * merged PR #557, whose diff changed four workflow files, on `pull_requests`
+   * + `contents` alone. The one exception is on `pull-request-merge` below.
    *
    * WIDER THAN SOME OF ITS USES, knowingly. Per GitHub's endpoint→permission
    * metadata, PR create/edit and reviewer requests need `pull_requests: write`
-   * alone; only merge, push and update-branch need the other two. The
+   * alone. Merge, push and update-branch need `contents: write`, and so does a
+   * ready mark other than the one on `pull-request-conversation` below; push
+   * and update-branch need `workflows` where they change a workflow file. The
    * conversation writes — comments, review replies, thread resolution, the
-   * ready mark, the close — are `pull-request-conversation` below since
-   * 2026-10-29: the MCP-391 split, made at the review of the writes command
-   * and proved on that command's own pull request. This set stays the honest
-   * one for the span as named.
+   * close — are `pull-request-conversation` since 2026-10-29: the
+   * MCP-391 split, made at the review of the writes command and proved on that
+   * command's own pull request. This set stays the honest one for the span as
+   * named.
    */
   'pull-request-work': {
     pull_requests: 'write',
@@ -89,52 +90,39 @@ export const TOKEN_SCOPES = {
 
   /**
    * The bot's writes on a pull request's CONVERSATION — an issue comment, a
-   * review reply, a thread resolution, the ready mark, the close — each of
-   * which needs `pull_requests: write` alone: the REST calls by GitHub's
-   * endpoint→permission metadata, the two GraphQL mutations by the same
-   * permission on the pull request they mutate. What `merge-bot pull-request`
-   * mints for those verbs: a comment has no business holding contents and
-   * workflows write for its one call. `open` stays on `pull-request-work`,
-   * since its branch read needs `contents`.
+   * review reply, a thread resolution, the close — each of which needs
+   * `pull_requests: write` alone: the REST calls by GitHub's
+   * endpoint→permission metadata, the thread resolution, a GraphQL mutation,
+   * by the same permission on the pull request it mutates. What
+   * `merge-bot pull-request` mints for those verbs: a comment has no business
+   * holding contents and workflows write for its one call. `open` stays on
+   * `pull-request-work`, since its branch read needs `contents`.
+   *
+   * `merge-bot pull-request ready` mints it too, for the bot's own draft in a
+   * public repository, where it is enough. GitHub has been seen to refuse it
+   * for any other draft, so `merge-bot gh` mints `pull-request-merge` there.
    */
   'pull-request-conversation': {
     pull_requests: 'write',
   },
 
   /**
-   * The MERGE act alone: what the settlement-gated `merge-bot merge` command
-   * mints. A merge needs neither `workflows` — the pull-request-work note
-   * above carries the live provenance (PR #557, four workflow files in the
-   * diff, merged on `pull_requests` + `contents`) — nor anything wider, and
+   * The MERGE act: what the settlement-gated `merge-bot merge` command mints,
+   * and `merge-bot gh` for a merge, a create and a ready mark. As a rule a
+   * merge needs nothing wider, `workflows` included (PR #557, above), and
    * `workflows: write` is the repository's highest-value write: it must not
    * sit in process memory for a 50-minute poll budget that never uses it
    * (security D3, 2026-08-06). `pull-request-work` remains the scope for the
    * update-branch/push callers that genuinely need `workflows`.
+   *
+   * The exception, seen once (2026-12-23): where the branch and its base had
+   * both changed one workflow file, GitHub refused the merge with a 403 naming
+   * the `workflows` permission. The cure is to merge the base into the branch,
+   * after which this scope merged it, and not to widen the scope.
    */
   'pull-request-merge': {
     pull_requests: 'write',
     contents: 'write',
-  },
-
-  /**
-   * Reading code-scanning alerts, so an agent adjudicating review findings can
-   * see them first-hand instead of inferring their state.
-   *
-   * Named for the alert family, NOT for the underlying permission key.
-   * `security_events` governs code scanning; GitHub keeps
-   * `secret_scanning_alerts` and `vulnerability_alerts` (Dependabot) as
-   * separate permissions, so a scope named for "security alerts" would
-   * over-claim two families it does not grant — and an agent needing
-   * secret-scanning reads would mint this, get a 403, and have nothing
-   * pointing at the cause. That is the defect this ticket exists to remove,
-   * so the name must not reintroduce it.
-   *
-   * Read-only by design. Dismissing an alert is an owner-visible judgement
-   * that needs its own ruling, and an agent dismissing findings on its own
-   * pull request would be marking its own homework.
-   */
-  'code-scanning-alerts': {
-    security_events: 'read',
   },
 
   /**
@@ -211,6 +199,9 @@ export const TOKEN_SCOPES = {
     actions: 'write',
     contents: 'write',
   },
+
+  /** What a reviewer reads, and never writes: rows and provenance in `review-read-token-scopes.ts`. */
+  ...REVIEW_READ_TOKEN_SCOPES,
 
   /** The branch acts (`merge-bot retire`): their rows and provenance are `branch-token-scopes.ts`. */
   ...BRANCH_TOKEN_SCOPES,

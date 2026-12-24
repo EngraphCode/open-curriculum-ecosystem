@@ -6,6 +6,17 @@ Accepted and Implemented
 
 ## Amendment Log
 
+- **2025-10-28: one `invoke` and Zod schemas replace the two-executor pair**
+  (commit `32667f930`, by the repository owner; entry added 2026-12-24, when the
+  body was brought up to date). Each generated tool file had carried an
+  `executor`, a `getExecutorFromGenericRequestParams` wrapper and hand-rolled
+  type guards. The commit, whose stated purpose is to repair the schema-first
+  pipeline, removed all three. Each tool now has Zod schemas emitted from the
+  OpenAPI schema and one `invoke`, and a generated runtime validates the raw
+  arguments before it calls `invoke`. On 2025-11-19 (commit `a15eff5f7`) the
+  runtime moved to validating the flat arguments that MCP clients send, which it
+  then maps to the nested request. The decision stands: validation and execution
+  are generated per tool at compilation time.
 - **2026-05-30 amendment — generalisation to all compile-time-known
   constants** (Opalescent Transiting Prism / `claude-code`; eef thread).
   The original record framed compile-time embedding around the
@@ -72,45 +83,56 @@ We will generate complete, self-contained tool files that embed all validation l
 
 ### The Pattern
 
-Each generated tool file contains:
+Each generated tool file contains the following (abridged from
+`get-key-stages-subject-lessons.ts`):
 
 ```typescript
 // Tool metadata as const literals
-const operationId = 'getLessonTranscript' as const;
-const name = 'oak-get-lessons-transcript' as const;
-const path = '/lessons/{lesson}/transcript' as const;
+const operationId = 'getKeyStageSubjectLessons-getKeyStageSubjectLessons' as const;
+const name = 'get-key-stages-subject-lessons' as const;
+const path = '/key-stages/{keyStage}/subject/{subject}/lessons' as const;
 const method = 'GET' as const;
 
-// Type-safe client reference
-type Client = OakApiPathBasedClient['/lessons/{lesson}/transcript']['GET'];
+// The flat arguments an MCP client sends, with the allowed values embedded
+export const toolMcpFlatInputSchema = z.strictObject({
+  keyStage: z.enum(['ks1', 'ks2', 'ks3', 'ks4'] as const),
+  // ...
+});
 
-// Parameter type guards with compile-time embedded values
-const allowedKeyStageValues = ['ks1', 'ks2', 'ks3', 'ks4'] as const;
-type KeyStageValue = (typeof allowedKeyStageValues)[number];
-function isKeyStageValue(value: string): value is KeyStageValue {
-  return allowedKeyStageValues.some((keyStage) => keyStage === value);
+// The nested request the API client takes
+export const toolZodSchema = z.object({
+  params: z.object({
+    // path and query parameters
+  }),
+});
+
+// Typed mapping from the first shape to the second
+export function transformFlatToNestedArgs(
+  flatArgs: z.infer<typeof toolMcpFlatInputSchema>,
+): ToolArgs {
+  // ...
 }
 
-// Two-executor pattern
-const executor = (
-  client: OakApiPathBasedClient,
-  requestParams: ValidRequestParams,
-): ReturnType<Client> => {
-  // Type-safe execution with validated params
-};
-
-const getExecutorFromGenericRequestParams = (
-  client: OakApiPathBasedClient,
-  requestParams: unknown,
-) => {
-  // Validates unknown input and returns executor
-};
+// The descriptor, with the tool's one execution function
+export const getKeyStagesSubjectLessons = {
+  invoke: async (client: OakApiPathBasedClient, args: ToolArgs) => {
+    // Validates args with toolZodSchema, then calls this tool's own endpoint
+  },
+  validateOutput: (data: unknown) => {
+    // Checks the payload against the response schemas the API documents
+  },
+  // ... schemas, metadata and annotations; checked against the ToolDescriptor contract
+} as const;
 ```
 
-### Key Innovation: Two-Executor Pattern
+### Key Innovation: Validate, Then One `invoke`
 
-1. **Type-safe executor**: Takes validated `ValidRequestParams`, used when types are known
-2. **Generic wrapper**: Takes `unknown` params, validates, then delegates to type-safe executor
+The generated runtime (`runtime/execute.ts`) has one function per tool. Each one:
+
+1. **Validates** the `unknown` raw arguments with the tool's `toolMcpFlatInputSchema`
+2. **Maps** the validated flat arguments to the nested request
+3. **Calls** the descriptor's one `invoke`, which is bound to the tool's path and method
+4. **Throws** on an error status, and otherwise validates the payload with `validateOutput`
 
 This solves the dynamic dispatch problem by moving validation INTO each tool rather than trying to dispatch TO tools dynamically.
 
@@ -123,29 +145,33 @@ This solves the dynamic dispatch problem by moving validation INTO each tool rat
    - Enum values for constrained parameters
    - Parameter types (string, number, boolean, array)
 
-2. **Generate for each parameter**:
-   - Type guard functions with embedded allowed values
-   - Optional handling (`| undefined` for optional params)
-   - Human-readable error messages
+2. **Generate the input schemas for each tool**:
+   - Zod schemas with embedded allowed values, for the flat and the nested arguments
+   - The matching JSON Schema
+   - Optional handling for optional parameters
+   - `describeToolArgs`: the error message for arguments that fail validation
 
-3. **Generate validation functions**:
-   - `isValidRequestParams`: Complete request validation
-   - `getValidRequestParamsDescription`: Schema documentation
+3. **Generate the descriptor for each tool**:
+   - `invoke`, bound to the tool's path and method
+   - `validateOutput`, over the documented response statuses
 
-4. **Generate executors**:
-   - Type-safe executor with parameter extraction
-   - Generic wrapper with validation
+4. **Generate the runtime**:
+   - One function per tool that validates, maps, invokes and checks the output
+   - `callTool`, which selects that function by tool name
 
 ### File Structure
 
 ```text
 mcp-tools/
-├── index.ts        # MCP_TOOLS mapping
-├── types.ts        # Operation ID mapping and type guards
-├── lib.ts          # Helper functions
+├── index.ts        # Public exports
+├── definitions.ts  # Tool descriptors, names and name guards
+├── aliases/        # Per-tool argument, client and result types
+├── contract/       # The ToolDescriptor contract
+├── runtime/        # callTool and the per-tool functions
+├── stubs/          # Stub responses
 └── tools/
-    ├── oak-get-lessons-transcript.ts
-    ├── oak-get-sequences-units.ts
+    ├── get-lessons-transcript.ts
+    ├── get-sequences-units.ts
     └── ... (one file per tool)
 ```
 
@@ -154,10 +180,10 @@ mcp-tools/
 ### Positive
 
 1. **Zero Runtime Schema Dependencies**: All validation logic is embedded at compile time
-2. **No Type Assertions**: The two-executor pattern eliminates the need for assertions
+2. **No Type Assertions**: Validating with the tool's own schema types the arguments that `invoke` takes
 3. **Complete Type Safety**: Full TypeScript type flow from MCP call to SDK response
 4. **Self-Documenting**: Generated code shows exactly what values are allowed
-5. **Performance**: No runtime schema parsing or validation construction
+5. **Performance**: No tool call reads or parses the OpenAPI schema, or constructs a validator; both are ready once the modules have loaded
 6. **Debugging**: Can read generated file to understand exact validation logic
 7. **Extensibility**: Each tool is independent and can have custom logic if needed
 
@@ -188,9 +214,9 @@ const response = await client[dynamicPath][dynamicMethod](params);
 We never use dynamic dispatch. Instead:
 
 ```typescript
-const tool = MCP_TOOLS[toolName]; // Get tool with embedded executor
-const result = await tool.getExecutorFromGenericRequestParams(client, params);
-// Executor is already bound to specific path/method at generation time
+const result = await callTool(toolName, client, rawArgs);
+// A generated switch reaches the function written for that one tool, whose
+// descriptor's invoke was bound to its path and method at generation time
 ```
 
 ## Related Decisions
@@ -214,6 +240,6 @@ const result = await tool.getExecutorFromGenericRequestParams(client, params);
 
 ## References
 
-- Implementation: `/packages/sdks/oak-curriculum-sdk/code-generation/mcp-tools/mcp-tool-generator.ts`
-- Example output: `/packages/sdks/oak-curriculum-sdk/src/types/generated/api-schema/mcp-tools/tools/`
-- Plan: `/.agent/plans/compilation-time-revolution-plan.md`
+- Generator: `/packages/sdks/oak-sdk-codegen/code-generation/typegen/mcp-tools/mcp-tool-generator.ts`
+- Generated tools: `/packages/sdks/oak-sdk-codegen/src/types/generated/api-schema/mcp-tools/tools/`
+- Generated runtime: `/packages/sdks/oak-sdk-codegen/src/types/generated/api-schema/mcp-tools/runtime/execute.ts`

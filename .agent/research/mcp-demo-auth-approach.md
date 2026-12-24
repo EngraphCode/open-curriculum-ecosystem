@@ -1,5 +1,7 @@
 # MCP Demo Auth Plan — OAuth2.1-Compliant (Vercel + Express + TypeScript)
 
+**Status**: History. For the present design read ADR-053 with its amendments, ADR-115, ADR-122 and the code.
+
 **Context**: A **streamable HTTP remote MCP server** built with the TypeScript SDK, deployed on **Vercel**. You want a **demo‑ready**, standards‑compliant approach that **doesn’t require paid third‑party services** beyond what you already have. Your original idea was to verify **Google ID tokens** directly at the server.
 
 > **Bottom line**: Keep Google for user sign‑in, but issue and accept **your own short‑lived OAuth 2.1 access tokens** (JWT) that are **audience‑bound** to your MCP server. Expose **OAuth 2.0 Protected Resource Metadata** and return proper `WWW-Authenticate` hints. Do **not** accept raw Google **ID tokens** as your bearer credential to the MCP server.

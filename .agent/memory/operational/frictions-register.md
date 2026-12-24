@@ -904,8 +904,9 @@ records a cure, its Status line says so.
 - **Observed**: (a) sandboxed `cat`/`grep` on those paths return **0 lines with exit 0 — no error**;
   `ls` (metadata) and the Read tool are unaffected, so the failure looks like empty files.
   (b) The shell is **zsh**: unquoted `$var` does NOT word-split (`cat $files` passes one joined
-  string → "No such file"), and `local -n` namerefs are unsupported; cures are zsh arrays and
-  `${(P)name}`.
+  string → "No such file"), and `local -n` namerefs are unsupported; write the items out,
+  split with `${=var}`, or put a `while read` loop in a script file, if you have a tool that
+  writes files, and run that file by one plain command.
 - **Expected**: content reads either succeed or fail loudly; shell snippets behave per POSIX/bash
   assumptions or the dialect is surfaced.
 - **Workaround (verified)**: use the Read tool for those paths, or pass
@@ -1586,12 +1587,14 @@ commit SHA and the closing plan reference.
   supplies the scope) or from an explicit `--worktree` intent field; verify-staged and the
   inner commit then run against that tree.
 - **Target surface**: `agent-tools/src/commit-queue/commit-workflow.ts` (verify-staged + spawned git cwd).
-- **Status**: open. Same sanctioned workaround as F-132. **Recurrence 2026-07-08**
+- **Status**: superseded by scope (owner ruling 2026-09-07: a lane worktree commits by plain
+  pathspec and uses no queue); the mechanism was cured with F-138 (`SHA:8c6b1d157`).
+  **Recurrence 2026-07-08**
   (Salamander weaves Warmth, 4960fe, sack-plan-refinement worktree on feat/slack-apps):
   identical mechanism — enqueue/record-staged anchored to the primary registry correctly,
   verify-staged read the primary's empty index, intent `34b176e4` self-abandoned
   ("missing: all 9"); landed via the sanctioned plain pathspec commit (`4e684f193`, full
-  hooks green). Second independent seat hitting it strengthens the cure's priority.
+  hooks green).
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-134 — root `pnpm build` does not build `@oaknational/result` (turbo graph gap)
@@ -1670,9 +1673,11 @@ commit SHA and the closing plan reference.
   normalise `R` records to (old,new) pairs in both verify-staged and the spawned commit
   argv.
 - **Target surface**: `agent-tools/src/commit-queue/commit-workflow.ts`.
-- **Status**: open. Sanctioned workaround (per the F-132/F-133 precedent in the commit
-  skill): plain `git commit -F <msg> -- <paths incl. both rename sides>` with first-hand
-  staged-set verification, full hooks.
+- **Status**: cured 2026-07-16 (`SHA:5efa4debc`). The queue's staged reads take `--no-renames`
+  (`agent-tools/src/commit-queue/git.ts`), so a staged rename is its deletion and its addition,
+  and an intent that names both paths verifies and commits both.
+  `agent-tools/smoke-tests/commit-queue-worktree.smoke.ts` lands such a commit. The commit
+  skill's `primary-queue.md` says to name both.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-138 — commit-queue reuses the coordination-home root for worktree git operations
@@ -1885,9 +1890,9 @@ commit SHA and the closing plan reference.
   specifically), or — if the timing hypothesis is falsified — the shared-checkout concurrency
   model itself (multiple live sessions on one working tree with no file-level staging isolation
   outside the advisory `git:index/head` claim).
-- **Status**: open — mechanism unconfirmed, reproduction recipe recorded, workaround identified
-  (a plain `git commit` on a pre-verified staged tree is a legitimate fallback when the
-  commit-queue tool itself — not the underlying gates — is the thing failing repeatedly).
+- **Status**: open — mechanism unconfirmed, reproduction recipe recorded. When the queue itself
+  fails, stop and surface it: no other route lands that commit (owner directive 2026-07-03, the
+  commit skill's `launch-forms.md`).
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-144 — `commit-queue -- record-staged` dies with `spawnSync <system-git> ENOBUFS` on a large staged bundle
@@ -1899,7 +1904,7 @@ commit SHA and the closing plan reference.
   with that evidence; the commit then landed through the documented explicit-pathspec fallback
   (message prevalidated, hooks enabled).
 - **Expected**: the commit-queue tooling either streams (or raises `maxBuffer` on) git output it
-  consumes, or degrades gracefully with a clear too-large-bundle message naming the fallback.
+  consumes, or degrades gracefully with a clear too-large-bundle message.
 - **Candidate cure**: switch the affected `execFileSync` call (commit-queue `git.ts`
   `runGit`, which buffers `git diff --cached --full-index --binary` under a 32 MiB
   `maxBuffer` via `STAGED_PATCH_BUFFER_BYTES`) to a streaming spawn, or raise that explicit
@@ -1907,7 +1912,9 @@ commit SHA and the closing plan reference.
   text. (The observed error string can still name `spawnSync` — Node surfaces it from the
   underlying call — but the call site is `execFileSync`.)
 - **Target surface**: `agent-tools` commit-queue `record-staged` implementation.
-- **Status**: open — workaround proven (explicit-pathspec commit path).
+- **Status**: open. On the shared primary, stop and surface it: no other route lands that commit
+  (owner directive 2026-07-03, the commit skill's `launch-forms.md`). A lane worktree commits by
+  plain pathspec and uses no queue.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-145 — the PreToolUse blocked-patterns hook has no per-instance owner-authorisation valve
@@ -2025,7 +2032,7 @@ commit SHA and the closing plan reference.
   the cache by construction. Same question worth asking of `type-check` and
   `test`, which are equally blind to a toolchain-only change.
 
-### F-151 — the major-version guard blocks prose, and its own fix-instruction is unfollowable
+### F-151 — the major-version guard blocks prose
 
 - **Source**: Cygnus weaves Vastness (41a8c5), MCP-151 majors sweep 2026-07-25
   (`@semantic-release/*` commit, PR #551).
@@ -2033,9 +2040,8 @@ commit SHA and the closing plan reference.
   message and substring-matches `BREAKING CHANGES`, so an ordinary sentence
   describing an upstream dependency's release — "the stated breaking changes
   are the module format and the two floors" — is rejected as a release-major
-  footer. The guard's own error text then advises *"document breaking changes
-  in the commit body (without the BREAKING CHANGE footer)"*, which its matcher
-  makes impossible: any wording of that advice trips it.
+  footer. The guard's own error text advises describing the breaking change in
+  the body in words other than those.
 - **Expected**: the guard should catch the conventional-commits **footer**,
   which is what semantic-release's analyzer actually reads, and leave prose
   alone.
@@ -2044,10 +2050,10 @@ commit SHA and the closing plan reference.
   `--no-verify` — the guard is right about the risk, only wrong about the
   match.
 - **Candidate structural cure**: anchor the match the way the analyzer does —
-  a line beginning `BREAKING CHANGE:` / `BREAKING-CHANGE:` (optionally after
-  the blank line that starts the footer block) — rather than a bare substring
-  anywhere in the message. Then correct the advice line, which currently
-  describes behaviour the code does not permit.
+  a line beginning `BREAKING CHANGE`, in any letter case, then a colon or a
+  space — rather than a bare substring anywhere in the message. The analyzer
+  does not read `BREAKING-CHANGE` (`noteKeywords` in the parser options of
+  `conventional-changelog-angular` 8.3.1).
 
 ### F-152 — comms send/direct with a long inline --body exits 2 writing nothing; --body-file lands the identical body
 
@@ -4937,7 +4943,9 @@ has not read the code behind any of them.
 - **Candidate cure**: read the hook and the release configuration; if the marker can produce a
   major release, add the case with a test.
 - **Target surface**: agent-tools `version-guard`.
-- **Status**: open (unverified; one instance).
+- **Status**: closed 2026-12-24: a header with `!` makes no release by itself on any listed type,
+  and the check refuses it with and without a scope
+  (`agent-tools/src/version-guard/prevent-accidental-major-version.ts`).
 - **Owner direction status**: unsolicited (a seat's observation).
 
 ### F-305 — `merge-bot pull-request` cannot edit a pull request's description (2026-11-28)
@@ -4953,7 +4961,8 @@ has not read the code behind any of them.
 - **Candidate cure**: `edit --pr <n> --body-file <path>` (and `--title`), with the refusals
   `open` already has for an empty file.
 - **Target surface**: agent-tools `merge-bot`.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-24: `merge-bot gh -- pr edit` takes `--title` and `--body-file`
+  as the bot (`agent-tools/src/merge-bot/gh-commands.ts`).
 - **Owner direction status**: unsolicited (a seat's observation).
 
 ### F-306 — `claims heartbeat` required `--now`, and its failure is easy to miss (2026-11-28)
@@ -5128,7 +5137,7 @@ consolidating seat has not reproduced any of them.
 - **Target surface**: the hook policy's command matcher.
 - **Second instance**: 2026-12-10 (Lichen spins Canopy, `157846`): the same refusal of a
   `grep` for the eval tool's name; a pattern with one letter in brackets passed.
-- **Status**: open (one instance).
+- **Status**: open (two instances).
 - **Owner direction status**: unsolicited.
 
 ### F-316 — `validate-no-machine-local-paths` fails on a tracked file deleted from the tree but not from the index (2026-11-30)
@@ -5156,7 +5165,7 @@ consolidating seat has not reproduced any of them.
   place by the identity that opened it.
 - **Candidate cure**: not chosen.
 - **Target surface**: `merge-bot pull-request`.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-24 by `merge-bot gh -- pr edit --body-file`, as F-305.
 - **Owner direction status**: unsolicited.
 
 ### F-318 — `pr state` reads an outstanding review request on the head as unowed (2026-12-10)
@@ -5183,7 +5192,8 @@ consolidating seat has not reproduced any of them.
 - **Candidate cure**: skip the lane count when the head being opened is a `coordination/`
   branch.
 - **Target surface**: `merge-bot pull-request open`.
-- **Status**: open (one instance).
+- **Status**: closed 2026-12-24: since `4d36a1921` the open reports the lane count and refuses
+  no pull request on it (`agent-tools/src/merge-bot/pull-request-open.ts`).
 - **Owner direction status**: unsolicited.
 
 ### F-320 — `skill-use report --session` takes one id, so a forked session reports in parts (2026-12-12)

@@ -54,11 +54,14 @@ committed lockfile did not have. The fallback is not new: pnpm 10.28.2 and
 11.20.0 carry the same `files[0] ?? clone(currentLockfile)` choice of wanted
 lockfile.
 
-Run the block in one shell from the repository root, where the pathspecs name
-every workspace manifest, and stay in that shell for the assertions:
+Put the block in a script file and run that file from the repository root, where
+the pathspecs name every workspace manifest. It prints the directory it made:
+write that path out wherever `$scratch` stands in the assertions.
 
 ```bash
+set -euo pipefail
 scratch="$(mktemp -d)"   # empty: no install state to seed from
+echo "scratch: $scratch"
 git ls-files -z -- package.json '*/package.json' pnpm-workspace.yaml .npmrc \
   | xargs -0 tar -cf - | tar -xf - -C "$scratch"
 pnpm --dir "$scratch" install --lockfile-only --ignore-scripts   # resolve from declarations alone; no lifecycle scripts
@@ -76,7 +79,7 @@ lockfile to be committed, once the cold result is that lockfile:
 
 1. **Floors** — every advisory-carrying package resolves at or above its fixed
    version in `"$scratch/pnpm-lock.yaml"`.
-2. **Holds** — every documented major hold still holds there (this repo's
+2. **Holds** — every documented hold still holds there (this repo's
    holds, each with how it is enforced and its lift condition, are listed in
    [`docs/engineering/build-system.md`](../../docs/engineering/build-system.md)
    §Dependency updates).

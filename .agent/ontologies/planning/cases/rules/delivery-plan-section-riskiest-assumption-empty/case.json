@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "delivery-plan-section-riskiest-assumption": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-2.md"
+      ]
+    }
+  }
+}

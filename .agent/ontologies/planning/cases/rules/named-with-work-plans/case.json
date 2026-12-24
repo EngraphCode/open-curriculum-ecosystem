@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "named-with-work-plans": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plans/delivery-plan-3.md"
+      ]
+    }
+  }
+}

@@ -28,7 +28,7 @@ names; the rest remains background.
   or narrows that one at move 7; it never opens a second claim for the
   same work. A solo seat:
   - follows the core's reading order in full;
-  - records its claim and makes the rename suggestion;
+  - makes the rename suggestion, then records its claim;
   - arms no comms watcher and no heartbeat, posts no team-start report,
     waits for no peer, elects no gate-runner and makes no closing
     broadcast about a watcher or heartbeat it never armed

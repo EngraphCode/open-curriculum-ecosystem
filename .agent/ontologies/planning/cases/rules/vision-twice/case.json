@@ -1,0 +1,19 @@
+{
+  "rows": [
+    1
+  ],
+  "breaks": {
+    "one-vision": {
+      "severity": "error",
+      "places": [
+        "alpha"
+      ]
+    },
+    "wrong-place": {
+      "severity": "error",
+      "places": [
+        "alpha/vision-2.md"
+      ]
+    }
+  }
+}

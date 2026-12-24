@@ -13,6 +13,7 @@ Summary: <short description of the purpose>
 Requirements:
 
 - `Name` MUST match the wrapper frontmatter `name` field.
-- `Purpose` MUST be short (2-6 words) and specific.
-- `Summary` MUST be one sentence and aligned with the wrapper `description`.
+- Where your definition gives `Purpose` and `Summary` lines, give them as they stand there.
+- Where it gives none, `Purpose` MUST be short (2-6 words) and specific, and `Summary` MUST be one
+  sentence and aligned with the wrapper `description`.
 - Keep this declaration concise, then proceed with the normal workflow/output format.

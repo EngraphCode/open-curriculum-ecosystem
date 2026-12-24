@@ -47,11 +47,17 @@ testing and validation strategies, the collaboration and continuity
 directives, and the host's own. `rules/` atomises those directives into
 individual canonical rules. Platform adapters point back to `rules/`.
 
-### Plans: sketch → ratified → superseded / archived
+### Plans
 
-Plans are plan nodes under `plans/` — `strategic/`, `delivery/`, `runbooks/` —
-governed by [`plans/plan-node-schema.md`](plans/plan-node-schema.md). Every
-plan is born `status: sketch` and governs no work until it carries an owner
+The plans under `plans/tiers/` are governed by the shapes and rule queries in
+`ontologies/planning/`. `pnpm agent-tools:plans` checks them and prints what is
+ready; for another repository's plans, give it
+`--root <repository>=<whole path>`. Work under one starts only when the line
+upwards from it reaches something that has `agreed` or, through a critical
+advisory, ends at a thing we run. The `*.plan.md` nodes under `plans/` — `strategic/`, `delivery/`,
+`runbooks/` — are governed by
+[`plans/plan-node-schema.md`](plans/plan-node-schema.md). Every such node is
+born `status: sketch` and governs no work until it carries an owner
 ratification stamp. The pre-schema plans are conserved as records, each with
 its disposition, where §This host says.
 
@@ -85,7 +91,7 @@ are in §This host.
 
 | Directory  | Purpose                                                                                                                                         |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `plans/`   | Plan nodes (`strategic/`, `delivery/`, `runbooks/`, `templates/`, `plan-node-schema.md`, `impact-areas.md`)                                     |
+| `plans/`   | Plans under `tiers/`, and plan nodes (`strategic/`, `delivery/`, `runbooks/`, `templates/`, `plan-node-schema.md`, `impact-areas.md`)           |
 | `skills/`  | Canonical skills — the user-and-model-invokable workflow surface. Each skill lives at `skills/<name>/SKILL-CANONICAL.md`; adapters are generated |
 
 ### Knowledge and learning

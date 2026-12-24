@@ -4,15 +4,15 @@ Part of [the `under-the-hood` skill](../SKILL.md). Read this once the person has
 
 Inside a setup conversation, run cheap **read-only** probes rather than
 interrogating the person. Every probe here is read-only; nothing installs,
-enables, or writes. Anything state-changing (installs, `corepack enable`,
+enables, or writes. Anything state-changing (installs,
 `pnpm install`, copying env files) belongs exclusively in go-ahead-gated steps.
 
 | Probe | Answers |
 | --- | --- |
 | `node --version` vs `engines.node` in `package.json` | Node present and at a major the repository admits? (`.nvmrc` names the default) |
 | `pnpm --version` | pnpm available? |
-| `gitleaks version` | Pre-push secrets scanner installed? |
-| Optional tools named in the live prerequisites (`docs/engineering/setup.md`) | Present or absent, per tool |
+| `type -a gitleaks` | Pre-push secrets scanner installed, with a copy at a path the push scan accepts (`/opt/homebrew/bin`, `/usr/local/bin` or `/usr/bin`)? For a copy only elsewhere, the setup guide gives the symlink step |
+| Every other tool named in the live prerequisites (`docs/engineering/setup.md`), required or optional | Present or absent, per tool, looked for where the guide says it is installed; and, where the guide asks for a version, whether it is met |
 | `node_modules/` exists at repo root | Dependencies were installed at some point. The directory does not say whether the install is complete or current (a failed postinstall leaves it behind, and it can predate a lockfile change), so report the state as unknown and offer the Quick Start install step with go-ahead |
 | `git remote -v` | Clone wired to the expected origin? |
 | For each `**/.env.example`: does a `.env.local` sibling exist? | Workspace env set up (structural — never hardcode workspace names) |

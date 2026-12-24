@@ -9,6 +9,7 @@ import {
   signAppJwt,
   type GithubApiFetch,
 } from './mint-installation-token.js';
+import type { TokenAnswer } from './mint-token-answer.js';
 import type { BotIdentity } from './resolve-identity.js';
 import { TOKEN_SCOPES, type TokenScopeName } from './token-scopes.js';
 
@@ -33,9 +34,7 @@ export interface MintSeams {
 }
 
 /** A successfully minted installation token and its expiry. */
-export interface MintedToken {
-  readonly token: string;
-  readonly expiresAt: string;
+export interface MintedToken extends TokenAnswer {
   readonly installationId: number;
 }
 

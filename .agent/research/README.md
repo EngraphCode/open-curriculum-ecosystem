@@ -134,8 +134,8 @@ Research on AI integration, MCP tools, and agent patterns.
 | └─ [safety-patterns.md](aila-modular-extraction/safety-patterns.md) | Content safety | |
 | [mcp_agent_guidance_provision.md](mcp_agent_guidance_provision.md) | MCP agent guidance | Tool descriptions for AI agents |
 | [public-alpha-teacher-workflows-concept-exploration.md](public-alpha-teacher-workflows-concept-exploration.md) | Public-alpha teacher workflows through MCP | Natural-language entry, agent-facing workflow delivery, teacher authority, and a localisation gradient |
-| [mcp-sdk-type-reuse-investigation.md](mcp-sdk-type-reuse-investigation.md) | MCP SDK types | |
-| [mcp-tool-description-schema-flow-analysis.md](mcp-tool-description-schema-flow-analysis.md) | Tool schema flow | |
+| [mcp-sdk-type-reuse-investigation.md](mcp-sdk-type-reuse-investigation.md) | MCP SDK types (history) | |
+| [mcp-tool-description-schema-flow-analysis.md](mcp-tool-description-schema-flow-analysis.md) | Tool schema flow (history) | |
 | [openai_claude_gemini_apps_sdk_comparison.md](openai_claude_gemini_apps_sdk_comparison.md) | AI SDK comparison | OpenAI, Claude, Gemini patterns |
 | [openai-app-ui.research.md](openai-app-ui.research.md) | OpenAI app UI | |
 | [openai-apps-sdk-data-return-optimization.md](openai-apps-sdk-data-return-optimization.md) | Data return patterns | |
@@ -173,10 +173,10 @@ Research on auth patterns and security.
 |----------|---------|--------------|
 | **[auth/clerk-production-migration.md](auth/clerk-production-migration.md)** | **Clerk production migration** | **Shared vs independent instance decision, phased social provider rollout, access control strategy, operational security controls, go-live gates** |
 | [clerk-testing-patterns.md](clerk-testing-patterns.md) | Clerk testing | Test patterns for Clerk auth |
-| [clerk-unified-auth-mcp-nextjs.md](clerk-unified-auth-mcp-nextjs.md) | Unified auth architecture | MCP + Next.js + Clerk |
+| [clerk-unified-auth-mcp-nextjs.md](clerk-unified-auth-mcp-nextjs.md) | Unified auth architecture (history) | MCP + Next.js + Clerk |
 | [http-level-auth-architecture.md](http-level-auth-architecture.md) | HTTP auth patterns | |
-| [mcp-demo-auth-approach.md](mcp-demo-auth-approach.md) | MCP demo auth | |
-| [mcp-inspector-oauth-testing-findings.md](mcp-inspector-oauth-testing-findings.md) | OAuth testing | |
+| [mcp-demo-auth-approach.md](mcp-demo-auth-approach.md) | MCP demo auth (history) | |
+| [mcp-inspector-oauth-testing-findings.md](mcp-inspector-oauth-testing-findings.md) | OAuth testing (history) | |
 | [chatgpt-oauth-speculation-and-guessing.md](chatgpt-oauth-speculation-and-guessing.md) | ChatGPT OAuth | |
 
 ### 🛠️ Engineering Practices

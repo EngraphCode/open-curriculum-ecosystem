@@ -22,10 +22,10 @@ that commits by both paths writes a different line on each (2026-10-02). Two
 mechanics of
 the pathspec commit, measured 2026-09-07: the queue guard accepts only the bare
 `index/head` label (a scoped `index/head@<worktree>` is refused), and a pathspec
-commit records a deletion only for a path it names — after a `git mv`, list the
-old path as well as the new one or the move never lands, and chain the `git add`
-to the `git commit` with `&&`, never `;`, because a rename staged by `git mv`
-matches no old-path pathspec and the add fails silently (2026-09-26). A deletion pre-staged with
+commit records a deletion only for a path it names — after a `git mv`, `git add`
+the new path alone and name both paths in the `git commit`, or the move never
+lands; chain the two with `&&`, never `;`, because an add that names the old path
+fails (exit 128) and `;` runs the commit all the same (2026-09-26). A deletion pre-staged with
 `git rm` fails the same `git add`, and an untrack by `git rm --cached` is undone by it:
 [`primary-queue.md`](primary-queue.md), the staging step, has both and their cures. The separate host bound
 — two, at most three, simultaneous full local gates — is engineered as a

@@ -11,7 +11,7 @@ description: "Fold the coordination branch to main, or cut one by its minted nam
 
 ## Applicability
 
-Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, broadcast, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the rotation rule's 72-hour trigger is reached and folding now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
+Fold the live coordination branch to main — the full ceremony: ownership-aware dirty-file sweep, merge main in with a stale-capture probe, bot fold PR carrying the product-gravity line and the fold entry, full-condition merge, retirement of the folded branch, word to every other live seat, and a checkpoint-not-closeout loss scan. No successor is cut at the fold: the next branch is cut, in a worktree, when a session has records and no branch of work to put them on (the owner, 2026-12-23). Invoked when the rotation rule's 72-hour trigger is reached and folding now makes sense (the trigger sets no deadline: the owner's word of 2026-12-01), at owner word ("fold", "converge the coordination branch"), or before any boundary that needs the coordination record durable on main.
 
 Executes the fold whose doctrine lives in
 [`coordination-branch-rotation`](../../rules/coordination-branch-rotation.md)
@@ -61,17 +61,20 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    boundaries) and coordinate on their channel when in doubt. Never
    capture a half-state; never delete or revert anything found
    (`never-use-git-to-remove-work`). A directory no fleet seat wrote or
-   claims can be wanted work: it is kept off the fold and copied to its own
-   branch from the default branch in a worktree, with its own pull request
-   counted toward the WIP limit, and the Practice agents decide whether it
-   needs changes before it merges.
+   claims can be wanted work, or a person's own files: it is left where it is,
+   kept off the fold, and reported to the owner with its path, its size and
+   what it appears to be. Nothing in it is committed or pushed until the owner
+   says that it may be published (`precedence-is-not-approval`). Then it is
+   copied to its own branch from the default branch in a worktree, with its own
+   pull request counted toward the WIP limit, and the Practice agents decide
+   whether it needs changes before it merges.
    Immediately before each push from the coordination worktree (step 5, and each settlement push),
    check by name each tracked file dirty at that moment
    (`git diff --name-only --diff-filter=d HEAD`), with
    `pnpm exec prettier --check --ignore-unknown -- <files>` and
-   `pnpm exec markdownlint-cli2 --no-globs -- <the Markdown files>`: the
-   pre-push gate's tracked-files checks read the working tree, so an
-   uncommitted edit to a tracked file fails the push, whoever made it.
+   `pnpm exec markdownlint-cli2 --no-globs -- <the Markdown files>`: a
+   push that runs the hook checks the working tree, so a fault in an
+   uncommitted edit to a tracked file fails it, whoever made the edit.
    This checks named files, as the pre-commit hook
    does; it is not a gate run (`coordination-branch-rotation` clause 5
    at the fold). Link and machine-local-path validation has no by-name
@@ -87,8 +90,8 @@ contradiction and wording in one push (2026-10-02 and 2026-10-03).
    (a Director's ruling, 2026-09-25; one instance). Every finding of the 2026-09-28
    rollover fold's review was a records slip; before the fold PR is marked
    ready, a read-only reviewer checks every carried record against the day's
-   landings (shas, PR numbers, states), and on a repository whose Copilot
-   request is the operator's the timeline is read after the mark. The pass
+   landings (shas, PR numbers, states), and where Copilot reviews
+   by itself at the ready mark, the timeline is read after the mark. The pass
    runs BESIDE the opening push's gate, never after it (the gate was two to
    four minutes on a records push where the retrospective of 2026-10-10
    measured it, the pass about the same, and run in series the two spend

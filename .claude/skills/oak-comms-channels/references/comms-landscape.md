@@ -15,7 +15,7 @@ durable comparison; the skill body carries the operational rules.
 | --- | --- | --- | --- |
 | Latency | seconds (wakes the receiver) | seconds (~15s tail worst case, per the ARC protocol) | delivery on the watcher's next pass (the remainder of any pass in flight, one `--poll-ms` wait, 500 ms by default, and the next pass's run time; a backlog above the per-pass cap takes more passes) to watching seats; pickup waits on the receiving harness's wake |
 | Durability | none — receiver's transcript only | thread-durable until folded | event files, folded to durable homes |
-| Audience | one live Claude session — local by default, other machines when Remote Control connects them | named seats on a shared thread | whole estate, including absent and FUTURE agents (gap sweep) |
+| Audience | one live Claude session — local by default, other machines when Remote Control connects them | named seats on a shared thread | every seat that coordinates in this clone, including absent and FUTURE agents until the event rotates out (gap sweep); the event files are untracked |
 | Platform | Claude Code only | any agent that writes files | any agent (CLI) |
 | Identity | harness session name | self-declared PDR-027 name + session prefix in entries | registry-integrated (PDR-027 seed, claims, liveness) |
 | Observability | invisible to watchers and to everyone but the receiver | tailable, human-readable in place | the watched surface; tags and threading |
@@ -25,7 +25,7 @@ Verdict at analysis time, holding since: **every lane earns its
 place** — the latency × durability × audience split is not covered by
 any single channel, so retiring one would either slow unblocking
 (without s2s), flatten working narratives into event soup (without
-ARC), or lose the only surface future agents can read (without the
+ARC), or lose the lane an absent or later agent sweeps (without the
 stream).
 
 ## s2s contract facts (vendor's word, at adoption)

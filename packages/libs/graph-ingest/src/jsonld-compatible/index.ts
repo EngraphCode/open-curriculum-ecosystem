@@ -49,12 +49,16 @@
  * @packageDocumentation
  */
 
-import type { JsonLdDocument } from '@oaknational/graph-core/jsonld';
+import {
+  jsonLdFailureMessage,
+  noRemoteDocumentLoader,
+  type JsonLdDocument,
+} from '@oaknational/graph-core/jsonld';
 import { createDataset, type DatasetCore } from '@oaknational/graph-core/dataset';
 import { err, ok, type Result } from '@oaknational/result';
-import { toRDF } from 'jsonld';
 import { Parser as N3Parser, type Quad as N3ParserQuad } from 'n3';
 
+import { jsonLdRuntime } from '../json-ld-runtime.js';
 import { isNormalizeError, normalizeQuad, type NormalizeError } from '../normalize-rdfjs.js';
 import {
   quadKey,
@@ -62,6 +66,7 @@ import {
   type SourceLocation,
   type SourceMap,
 } from '../source-path/index.js';
+import { toError } from '../to-error.js';
 
 /**
  * Discriminated failure variants from {@link parseJsonLdCompatible}.
@@ -70,10 +75,12 @@ export type JsonLdParseError =
   | {
       readonly kind: 'jsonld-to-rdf-failed';
       readonly message: string;
+      readonly cause?: Error;
     }
   | {
       readonly kind: 'nquads-parse-failed';
       readonly message: string;
+      readonly cause?: Error;
     }
   | NormalizeError;
 
@@ -95,7 +102,10 @@ async function jsonldDocumentToNquads(
   document: JsonLdDocument,
 ): Promise<Result<string, JsonLdParseError>> {
   try {
-    const rdf = await toRDF(document, { format: 'application/n-quads' });
+    const rdf = await jsonLdRuntime.toRDF(document, {
+      format: 'application/n-quads',
+      documentLoader: noRemoteDocumentLoader,
+    });
     if (typeof rdf !== 'string') {
       return err({
         kind: 'jsonld-to-rdf-failed',
@@ -104,8 +114,8 @@ async function jsonldDocumentToNquads(
     }
     return ok(rdf);
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return err({ kind: 'jsonld-to-rdf-failed', message });
+    const message = jsonLdFailureMessage(error);
+    return err({ kind: 'jsonld-to-rdf-failed', message, cause: toError(error) });
   }
 }
 
@@ -113,8 +123,8 @@ function parseNquads(nquads: string): Result<readonly N3ParserQuad[], JsonLdPars
   try {
     return ok(new N3Parser({ format: 'N-Quads' }).parse(nquads, null));
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    return err({ kind: 'nquads-parse-failed', message });
+    const cause = toError(error);
+    return err({ kind: 'nquads-parse-failed', message: cause.message, cause });
   }
 }
 

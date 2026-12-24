@@ -1,0 +1,29 @@
+# A delivery plan that serves a strategic plan says which of its criteria it advances. One that serves
+# none has no such criteria. With two parents, a criterion of either will do: that there are two is the
+# fault of delivery-plan-serves. A parent that is no strategic plan has no criterion to advance.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  ?subject a plan:DeliveryPlan .
+  {
+    ?subject plan:serves ?parent .
+    FILTER NOT EXISTS { ?subject plan:advances ?criterion }
+    BIND("A delivery plan with `serves` has `advances`: at least one criterion of its strategic plan, as the `id` of that plan and its own, such as <id>#c1." AS ?message)
+  } UNION {
+    ?subject plan:advances ?criterion .
+    FILTER NOT EXISTS { ?subject plan:serves ?parent }
+    BIND("A delivery plan without `serves` has no strategic plan whose criteria it could advance. Take out `advances`, or write the `serves` that is missing." AS ?message)
+  } UNION {
+    ?subject plan:serves ?parent ;
+      plan:advances ?criterion .
+    FILTER NOT EXISTS {
+      ?subject plan:serves ?strategicPlan .
+      ?strategicPlan a plan:StrategicPlan ;
+        plan:hasCriterion ?criterion .
+    }
+    BIND("One of the criteria in `advances` is not a criterion of the strategic plan that this plan serves. Write each as the `id` of that plan and its own, such as <id>#c1." AS ?message)
+  }
+  BIND(sh:Violation AS ?severity)
+}

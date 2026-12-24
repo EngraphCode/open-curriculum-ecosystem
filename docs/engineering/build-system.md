@@ -126,7 +126,7 @@ One version is pinned exactly, and raised only with a proof:
   ([vercel/turborepo#15084](https://github.com/vercel/turborepo/issues/15084),
   closed in 2.11.14). An exact version cannot be moved by a lockfile rebuild.
   **To raise it:** capture each task's input set with
-  `turbo run build type-check lint test test:e2e sdk-codegen --dry=json` on
+  `pnpm exec turbo run build type-check lint test test:e2e sdk-codegen --dry=json` on
   the current version and on the new one, and take the new version only when
   the sets are the same.
 
@@ -184,6 +184,28 @@ One audit finding is accepted and not cured:
   to record no calendar date, where
   [ADR-174](../architecture/architectural-decisions/174-dependency-vulnerability-scanning-quality-gate.md)
   asks for an accepted finding to be time-bounded.
+
+Four more findings have no cure here yet (read on 2026-12-24 with `pnpm audit`,
+`pnpm why` and `pnpm view`). This is the finding of the agents who read them,
+and not the owner's acceptance. No app was found to run the faulty function. A
+dependency pass reads each condition again:
+
+- **`minimatch` 10.2.6** ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)
+  and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4),
+  both moderate): patched only on 11, from 11.0.1 and 11.0.8. Five installed
+  packages declare the 10 line: `typedoc`, `@stryker-mutator/core`, `glob` 13,
+  `eslint-plugin-sonarjs` 4.2.2 (held above) and the `typescript-estree` 8.56
+  that `eslint-plugin-tsdoc` brings. **Lift condition: none of them declares
+  the 10 line.**
+- **`glob` 13.0.7** ([GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c),
+  moderate): patched only on 14, and reached only through
+  `@sentry/bundler-plugins` 10, at build time. **Lift condition: the Sentry
+  major**, whose `@sentry/bundler-plugins` 11 declares `glob` 14.
+- **`katex` 0.16.47** ([GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7),
+  low): patched from 0.18.2, and reached only through `markdownlint`, by way of
+  `micromark-extension-math`, which declares `^0.16.0`. **Lift condition:
+  `micromark-extension-math` declares a patched `katex`, or `markdownlint`
+  leaves it.**
 
 **Project `.npmrc` is optional.** Use it for npm-compatible registry and auth
 only (`registry`, scoped registry maps, tokens). Avoid pnpm-only keys in
@@ -366,9 +388,13 @@ pnpm check:profile --dry-run
 ```
 
 This writes the Turbo dry graph for the `pnpm check` Turbo task set under
-`.turbo/profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
+`.logs/check-profiles/`. Run `pnpm check:profile` without `--dry-run` when you want
 the same graph snapshot plus wall-clock timing for the full `pnpm check`
 process.
+
+The command reads each leg of `check` as a `pnpm <script>` call. While a leg
+calls turbo directly, it refuses, with or without `--dry-run`, and writes
+nothing.
 
 #### Aggregate gate doctrine
 
@@ -484,15 +510,16 @@ task-level, `turbo.json`) and remove the clamp.
 
 ### Cached tasks (fast on repeat runs)
 
-| Task          | Cached | Notes                                           |
-| ------------- | ------ | ----------------------------------------------- |
-| `build`       | ✅     | Rebuilds only when inputs change                |
-| `sdk-codegen` | ✅     | Regenerates only when _committed_ inputs change |
-| `type-check`  | ✅     | Re-checks only when source changes              |
-| `lint`        | ✅     | Re-lints only when source changes               |
-| `test`        | ✅     | Re-runs only when source/tests change           |
-| `test:e2e`    | ✅     | Re-runs only when e2e tests change              |
-| `test:ui`     | ✅     | Re-runs only when UI tests change               |
+| Task                         | Cached | Notes                                                                                |
+| ---------------------------- | ------ | ------------------------------------------------------------------------------------ |
+| `build`                      | ✅     | Rebuilds only when inputs change                                                     |
+| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                                      |
+| `type-check`                 | ✅     | Re-checks only when source changes                                                   |
+| `lint`                       | ✅     | Re-lints only when source changes                                                    |
+| `test`                       | ✅     | Re-runs only when source/tests change                                                |
+| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                                   |
+| `test:ui`                    | ✅     | Re-runs only when UI tests change                                                    |
+| `validate-planning-ontology` | ✅     | Re-runs only when `agent-tools`, the planning ontology or the page of themes changes |
 
 ### A task's declared outputs must cover its full write-set
 

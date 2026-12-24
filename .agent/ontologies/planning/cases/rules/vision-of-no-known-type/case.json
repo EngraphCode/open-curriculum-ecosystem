@@ -1,0 +1,20 @@
+{
+  "rows": [
+    1,
+    106
+  ],
+  "breaks": {
+    "known-type": {
+      "severity": "error",
+      "places": [
+        "beta/vision.md"
+      ]
+    },
+    "one-vision": {
+      "severity": "error",
+      "places": [
+        "beta"
+      ]
+    }
+  }
+}

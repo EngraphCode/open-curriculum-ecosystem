@@ -146,21 +146,20 @@ Each repo-intent document in [the document map](../../../.agent/skills/orientati
 gives you, never a baked copy:
 
 - **In a local checkout** (the in-repo lens): read the local path directly.
-- **Without a local checkout** (a connected assistant via the MCP surface): fetch
+- **Without a local checkout** (this file read on GitHub, for example): fetch
   the public copy at
   `https://raw.githubusercontent.com/oaknational/oak-open-curriculum-ecosystem/main/<path>`
   (human-readable at the `…/blob/main/<path>` URL).
 
-A fact here disagreeing with a live document is worth flagging on the onboarding
-status register
-(`.agent/plans-backlog-2026-07/developer-experience/active/onboarding-simulations-public-alpha-readiness.md`,
-conserved in the pre-2026-07 planning backlog).
+A fact here disagreeing with a live document is a fault of this text: in a checkout,
+suggest recording it in the field notes (`.agent/memory/active/field-notes.md`), so
+that it is mended here.
 
 ## Access-Aware Fork (teammate vs external visitor)
 
 Ask whether they are joining the Oak team or exploring from outside **only when it
-changes what you would offer** — setup, the wider working set, or the
-teammate-only parts of the planning corpus — not before. Then adapt silently:
+changes what you would offer** — setup or the wider working set — not before.
+Then adapt silently:
 route external visitors past the teammate-only surfaces (the sanctioned MCP set
 and related repos) without announcing the machinery, and if
 contribution comes up, relay `CONTRIBUTING.md`'s live statement on external
@@ -220,6 +219,6 @@ Both must hold in every mode:
 ## Failure Handling
 
 If a source document is missing or unreadable, report the exact path, continue
-from the remaining sources, note the gap, and suggest flagging it on the
-onboarding status register. Never substitute remembered content for an unreadable
+from the remaining sources, note the gap, and in a checkout suggest recording it in
+the field notes. Never substitute remembered content for an unreadable
 document.

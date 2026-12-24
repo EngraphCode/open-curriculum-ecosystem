@@ -69,7 +69,7 @@ import { createNodeFileSink } from '@oaknational/logger/node';
 import type { LogSink } from '@oaknational/logger';
 
 const configuredFileOutput = createNodeFileSink({
-  path: '.logs/oak-curriculum-mcp/server.log',
+  path: '.logs/stdio-server.log',
   append: true,
 });
 
