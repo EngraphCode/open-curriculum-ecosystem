@@ -354,11 +354,12 @@ Bash, Edit and Write registrations carry `"onFailure": "block"`, which needs
 Claude Code 2.1.295 or later, and `validate-pretooluse-guard-routing` fails when
 one lacks it. The guard also refuses the agent's own commands, so a person makes
 the repair, in an ordinary terminal in the checkout whose guard failed. Where
-the list says to rebuild, run these two commands in order:
+the list says to rebuild, run these two commands in order; `--force=true`
+builds the guard anew, because the cache can restore the one that failed:
 
 ```bash
 pnpm install
-pnpm exec turbo run build --filter=@oaknational/agent-tools
+pnpm exec turbo run build --force=true --filter=@oaknational/agent-tools
 ```
 
 - **The message says `PreToolUse guard failed`** — do the repair it names.
