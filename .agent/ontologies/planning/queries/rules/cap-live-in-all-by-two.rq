@@ -1,0 +1,34 @@
+# At least 5 delivery plans are live, which is two over the cap of 3 that cap-live-in-all holds. That rule
+# says why this is a query and what it counts, and warns beside this one.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT ?subject ?severity ?message
+WHERE {
+  {
+    SELECT ?subject (COUNT(?plan) AS ?count) (GROUP_CONCAT(?name; separator="; ") AS ?names)
+    WHERE {
+      SELECT ?subject ?plan (MIN(?label) AS ?name)
+      WHERE {
+        VALUES ?subject { plan:DeliveryPlan }
+        ?plan a ?subject ;
+          plan:state plan:live .
+        OPTIONAL {
+          ?plan plan:title ?title .
+          FILTER(!isBlank(?title))
+        }
+        BIND(COALESCE(STR(?title), STR(?plan)) AS ?label)
+      }
+      GROUP BY ?subject ?plan
+      ORDER BY ?name ?plan
+    }
+    GROUP BY ?subject
+  }
+  FILTER(?count > 4)
+  BIND(sh:Violation AS ?severity)
+  BIND(CONCAT(
+    "At most 3 delivery plans have `state: live`, and there are ", STR(?count),
+    " over all the repositories read, counting those that restore: ", ?names,
+    ". Finish some until 3 are live."
+  ) AS ?message)
+}

@@ -66,7 +66,7 @@ live tickets where the platform is in use.
    a STALE "Vercel pending" long after the deployment finished — the
    commit-status REST API is the ground truth for status-context checks.
 4. **Sonar quality gate** — when it fails, pull the ACTUAL issues
-   (`search_sonar_issues_in_projects` with `pullRequestId`, per the
+   (`search_sonar_issues_in_projects` with `pullRequest`, per the
    `sonarqube-mcp-instructions` rule) and read each flagged site. The gate
    summary names conditions; only the issue list names the work. Sonar on
    this repository is automatic analysis (server-side, fired by the push

@@ -52,8 +52,8 @@ Load `.agent/skills/change-custody/complex-merge/shared/complex-merge.md` and en
 4. Invoke specialist reviewers before and after the merge:
    - **Before**: Have reviewers validate the merge plan (intentions, not code)
    - **After**: Full code review of the merge result
-5. Commit the merge, then push it. The pre-push hook runs `pnpm check`, which is the final
-   verification gate; do not run it by hand again first.
+5. Push the merge commit that Phase 7 made. The pre-push hook runs `pnpm check`, which is the final
+   verification gate; do not run it by hand first.
 
 ## Failure Handling
 
@@ -64,11 +64,33 @@ gap analysis, add it to the session field notes as a process improvement.
 ## Handoff-Safe Abort
 
 When a session must close mid-merge (owner-directed close, budget boundary),
-a fragile mid-merge index is the worst possible handoff. The deliberate move:
-conserve the authored resolution artefacts and the full conflict analysis to
-`.agent/state/collaboration/handoffs/` (with reusable resolution content under
-`handoffs/assets/`), then `git merge --abort` to a clean tree. The successor
-replays the conserved resolution against a recomputed merge — remembering that
+a fragile mid-merge index is the worst possible handoff. The deliberate move is
+to commit what you wrote, abort, and push before the session closes:
+
+1. Cut a second worktree at the merging branch's tip, from the primary checkout
+   (`git worktree add --no-track .claude/worktrees/<lane>-handoff -b <branch>-handoff <branch>`),
+   made buildable as [`set-up-worktree-lane`](../../set-up-worktree-lane/SKILL-CANONICAL.md)
+   step 3 says, so that its commit hooks run. It is needed because git refuses to commit
+   part of a merge, and the abort discards what is only staged or resolved in the tree.
+2. Commit there, in `.agent/memory/operational/merge-handoffs/<lane>/`, the full conflict
+   analysis with the two commits being merged (`git rev-parse HEAD MERGE_HEAD`, read in the
+   merging worktree, each written `SHA:<id>`) and a copy of every file that `git diff --name-only AUTO_MERGE` lists in
+   the merging worktree: your resolutions, your repairs to files that merged cleanly, and your
+   new staged files. Each copy's name ends `.txt`, so that no check reads it as Markdown or
+   code; note a deletion in the analysis. That list leaves out untracked files. The abort leaves
+   them in place, but on this machine alone, so copy each one that is part of the work too
+   (`git ls-files --others --exclude-standard`).
+   `.agent/state/collaboration/handoffs/` will not do for any of this: git ignores it.
+3. Compare each committed copy with its original. Only then, in the merging worktree,
+   `git merge --abort` and `git merge --ff-only <branch>-handoff`. If the abort refuses an
+   entry as "not uptodate", check that its copy is committed, `git add` that path, and run it
+   again.
+4. Push the merging branch and read its remote tip back. The `.txt` copies make the push run
+   the full checks, so leave time for them. The session closes only when the
+   remote holds the commit; the second worktree and its branch are then retired.
+
+The successor replays the conserved files against a recomputed merge, and deletes the
+whole `merge-handoffs/<lane>/` folder in that merge's pull request — remembering that
 conserved enumerated sets are the generating commands, not cached results
 (`substrate-pointer-read-as-current-state`, analysis-artefact variants).
 Worked instance 2026-07-07: a mid-merge close conserved a union README

@@ -10,9 +10,9 @@ effort: medium
 
 # Reviewer
 
-All file paths are relative to the repository root.
+The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.
 
-Your first action MUST be to read and internalise `.agent/sub-agents/templates/reviewer.md`.
+Your first action MUST be to read and internalise `.agent/sub-agents/templates/reviewer.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it.
 
 This file is a thin Claude Code adapter. The canonical role instructions live in the
 template referenced above.

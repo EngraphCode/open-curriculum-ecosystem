@@ -1,6 +1,6 @@
 # Commit: how the commit command is launched
 
-Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when `git commit` output is cut off mid-hook, when `commit-queue -- commit` fails, when the message goes on stdin, or when a chain script opens a push window.
+Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when `git commit` output is cut off mid-hook, when `commit-queue -- commit` fails, for how a message of several lines is passed, or when a chain script opens a push window.
 
 ## Stream truncation at the depcruise → turbo handover — workaround
 
@@ -25,6 +25,9 @@ handover, the tool reports `Exit 1`, and no commit lands. Running the
 exact same hook directly via `bash .husky/pre-commit` exits 0 with full
 output, and running the same `git commit` invocation with stdout/stderr
 redirected to a file completes cleanly with the commit landing.
+Since 2026-10-05 the commit hook runs no `depcruise` (the owner's light-commit
+ruling of 2026-09-12), so that handover is gone from it; whether streamed output
+is still cut off is not recorded.
 
 **Observation (2026-06-17, reproduced and FIXED 2026-07-03, Claude Code
 commit-queue)**: the same truncation hit the
@@ -44,57 +47,52 @@ when `commit-queue -- commit` fails here, that is an ERROR to stop on and
 surface to the owner — do NOT land the commit by an equivalent-effect route
 (direct `git commit`, manual index surgery). Transition the intent to
 `abandoned` with stage-named notes, close the commit-window claim with the
-failure reason, and surface the defect. The defect is tracked as
-[F-112](../../../../memory/operational/frictions-register.md) — the cure is fixing
-the workflow's spawned-process stdio handling, not routing around it. (A prior
+failure reason, and surface the defect.
+[F-112](../../../../memory/operational/frictions-register.md) was cured by fixing
+the workflow's spawned-process stdio handling, not by routing around it. (A prior
 revision of this section documented a direct-commit fallback; that guidance is
 withdrawn — it was the equivalent-effect workaround the no-fallback principle
 forbids.)
 
-**Workaround**: redirect stdout/stderr to a temporary file and inspect
-the tail after the command completes:
+**Workaround**: write the message to a file, and send the commit's
+stdout/stderr to another:
 
 ```bash
-START=$(date +%s)
-git commit -F - >tmp/commit.log 2>&1 <<'EOF'
-type(scope): short subject starting lowercase
-
-Body paragraph.
-
-Co-Authored-By: <name> <email>
-EOF
-RC=$?
-END=$(date +%s)
-ELAPSED=$((END-START))
-cat tmp/commit.log
-SHA=$(git log -1 --format=%h)
+git commit -F <message-file> -- <paths> > <scratch>/commit.log 2>&1
 ```
+
+Read the exit code that the tool reports, then the whole log, then
+`git log -1 --format=%h`, each in a call of its own.
 
 **Falsifiability**: keep the file-output workaround only while the
 streamed `git commit` path is genuinely unreliable in the harness's
 shell tool. If streamed commits start landing cleanly again, retire
-the file-output variant and return to the plain HEREDOC.
+the file-output variant and return to the plain command below.
 
 **Anti-workaround**: do NOT pre-prime the turbo cache by running
 `bash .husky/pre-commit` separately before `git commit`. It does not
 prevent the truncation (the truncation is a stream-handover artefact,
 not a hook-timing one), and it wastes ~30s per commit.
 
-Use a HEREDOC to preserve multi-line formatting:
+Use a message file to preserve multi-line formatting. The file holds:
 
-```bash
-git commit -F - <<'EOF'
+```text
 type(scope): short subject starting lowercase
 
 Body paragraph explaining motivation and context.
 
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>
-EOF
+Co-Authored-By: <name> <email>
 ```
 
-(`git commit -F -` reads the message from stdin; equivalent to the older
-`git commit -m "$(cat <<EOF)"` HEREDOC pattern, with one fewer subshell
-layer.)
+Then commit with it, in a call of its own:
+
+```bash
+git commit -F <message-file> -- <paths>
+```
+
+Both forms name their paths, because a commit with no path takes the whole
+index, whoever staged it: [`stage-by-explicit-pathspec`](../../../../rules/stage-by-explicit-pathspec.md)
+says when a commit by path is right, and [`merge.md`](merge.md) covers a merge, which takes none.
 
 A chain that opens a push window closes it on every exit path, the refused-commit
 path included: a chain that exited on a hook refusal left a hold line standing

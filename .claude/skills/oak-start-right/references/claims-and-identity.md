@@ -33,7 +33,11 @@ The solo test and what follows from it are stated once, in
 On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
-joint decision, open or close an escalation, or ask the owner. A seat whose live peers can all
+joint decision, open or close an escalation, or ask the owner (in a
+team with a Director, every other seat takes an escalation or a question for the
+owner to the Director, as
+[`route-blocks-and-questions-to-director`](../../../../.agent/rules/route-blocks-and-questions-to-director.md)
+says). A seat whose live peers can all
 be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
 ([`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md)).
 

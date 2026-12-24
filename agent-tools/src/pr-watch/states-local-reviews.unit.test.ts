@@ -160,7 +160,7 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
 
     expect(verdict.state).toBe('CHANGES-REQUESTED');
     expect(verdict.evidence[0]).toBe(
-      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_local) — the latest by code-expert bound to the head',
+      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_local) — the latest by code-expert bound to the head; a later local review of the head by the same reviewer ends it',
     );
   });
 
@@ -216,18 +216,8 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
 
     expect(verdict.state).toBe('CHANGES-REQUESTED');
     expect(verdict.evidence[0]).toBe(
-      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_1) — the latest by code-expert bound to the head',
+      'local review by code-expert: CHANGES REQUESTED on aaaaaaaaaaaa (comment IC_1) — the latest by code-expert bound to the head; a later local review of the head by the same reviewer ends it',
     );
-  });
-
-  it('does not block on a change request a push has unbound', () => {
-    const verdict = computePrVerdict(
-      settledReading({
-        localReviews: locals([localReview({ verdict: 'CHANGES REQUESTED', commitOid: OLD_TIP })]),
-      }),
-    );
-
-    expect(verdict.state).toBe('SETTLE-READY');
   });
 
   it("quotes a refused local review by the tool's account and decides on it", () => {
@@ -314,14 +304,137 @@ describe('computePrVerdict over local reviews that block or are refused', () => 
   });
 });
 
+/** A vendor's review of the commit before the head. */
+const EARLIER_GITHUB_REVIEW: PrStateReading['reviews'][number] = {
+  author: COPILOT,
+  authorKind: 'bot',
+  state: 'COMMENTED',
+  body: 'review round complete',
+  commitOid: OLD_TIP,
+  submittedAt: '2026-07-21T12:00:10Z',
+};
+
+describe('computePrVerdict over a local change request on an earlier commit', () => {
+  const REQUEST = localReview({
+    id: 'IC_request',
+    verdict: 'CHANGES REQUESTED',
+    commitOid: OLD_TIP,
+  });
+  const LATER = '2026-07-21T12:00:45Z';
+  const BLOCKS =
+    'local review by code-expert: CHANGES REQUESTED on bbbbbbbbbbbb (comment IC_request) — it blocks until a local review by code-expert of the present head (aaaaaaaaaaaa) is posted after it';
+
+  it.each<[string, PrStateReading]>([
+    ['no one on GitHub reviews', unreviewed()],
+    [
+      'a review on GitHub of the earlier commit',
+      settledReading({ expectedReviewers: [COPILOT], reviews: [EARLIER_GITHUB_REVIEW] }),
+    ],
+    ['a settled round on GitHub', settledReading()],
+  ])('blocks until its reviewer has reviewed the head, with %s', (_who, reading) => {
+    const verdict = computePrVerdict({ ...reading, localReviews: locals([REQUEST]) });
+
+    expect(verdict.state).toBe('CHANGES-REQUESTED');
+    expect(verdict.evidence[0]).toBe(BLOCKS);
+  });
+
+  it('blocks where a rewritten history dropped its commit', () => {
+    const verdict = computePrVerdict(settledReading({ localReviews: locals([], [], [REQUEST]) }));
+
+    expect(verdict.state).toBe('CHANGES-REQUESTED');
+    expect(verdict.evidence[0]).toBe(BLOCKS);
+  });
+
+  it.each<[string, PrStateReading, LocalReviewReading]>([
+    [
+      'no one on GitHub reviews',
+      unreviewed(),
+      locals([REQUEST, localReview({ reportedAt: LATER })]),
+    ],
+    [
+      'a review on GitHub of the earlier commit',
+      settledReading({ expectedReviewers: [COPILOT], reviews: [EARLIER_GITHUB_REVIEW] }),
+      locals([REQUEST, localReview({ reportedAt: LATER })]),
+    ],
+    [
+      'its commit dropped by a rewritten history',
+      unreviewed(),
+      locals([localReview({ reportedAt: LATER })], [], [REQUEST]),
+    ],
+  ])('settles once its reviewer approves the head, with %s', (_who, reading, localReviews) => {
+    const verdict = computePrVerdict({ ...reading, localReviews });
+
+    expect(verdict.state).toBe('SETTLE-READY');
+  });
+
+  it('settles once its reviewer approves a commit with the same content as the head', () => {
+    const reviewed = 'c'.repeat(40);
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([REQUEST, localReview({ commitOid: reviewed, reportedAt: LATER })]),
+        content: {
+          kind: 'read',
+          head: syntheticPatchId('1'),
+          reviewed: [
+            { oid: OLD_TIP, content: { kind: 'id', id: syntheticPatchId('2') } },
+            { oid: reviewed, content: { kind: 'id', id: syntheticPatchId('1') } },
+          ],
+        },
+      }),
+    );
+
+    expect(verdict.state).toBe('SETTLE-READY');
+  });
+
+  it.each<[string, LocalReview]>([
+    [
+      'another reviewer approves the head',
+      localReview({ reviewer: 'security-expert', reportedAt: LATER }),
+    ],
+    [
+      'its reviewer approved the head before the request',
+      localReview({ reportedAt: '2026-07-21T12:00:15Z' }),
+    ],
+    [
+      'its reviewer approves the head at the same time',
+      localReview({ reportedAt: REQUEST.reportedAt }),
+    ],
+    [
+      'its reviewer approves a commit that is not the head',
+      localReview({ commitOid: 'c'.repeat(40), reportedAt: LATER }),
+    ],
+  ])('goes on blocking when %s', (_case, other) => {
+    const verdict = computePrVerdict(unreviewed({ localReviews: locals([REQUEST, other]) }));
+
+    expect(verdict.state).toBe('CHANGES-REQUESTED');
+    expect(verdict.evidence[0]).toBe(BLOCKS);
+  });
+
+  it('blocks for the reviewer that has not come back when two asked for changes', () => {
+    const verdict = computePrVerdict(
+      unreviewed({
+        localReviews: locals([
+          REQUEST,
+          { ...REQUEST, id: 'IC_other', reviewer: 'security-expert' },
+          localReview({ id: 'IC_back', reviewer: 'security-expert', reportedAt: LATER }),
+        ]),
+      }),
+    );
+
+    expect(verdict.state).toBe('CHANGES-REQUESTED');
+    expect(verdict.evidence[0]).toBe(BLOCKS);
+    expect(verdict.evidence.join('\n')).not.toContain('security-expert');
+  });
+});
+
 describe('computePrVerdict over local reviews that do not settle', () => {
   it.each([
     ['no one on GitHub reviews', unreviewed, 'SILENT-WAIT-NO-REVIEWER'],
     ['a settled round on GitHub', settledReading, 'SETTLE-READY'],
   ])(
-    'reads a local review of a commit a rewritten history dropped as unbound, with %s',
+    'does not settle on an approval of a commit a rewritten history dropped, with %s',
     (_who, base, state) => {
-      const dropped = localReview({ verdict: 'CHANGES REQUESTED', commitOid: 'd'.repeat(40) });
+      const dropped = localReview({ commitOid: 'd'.repeat(40) });
       const verdict = computePrVerdict(base({ localReviews: locals([], [], [dropped]) }));
 
       expect(verdict.state).toBe(state);

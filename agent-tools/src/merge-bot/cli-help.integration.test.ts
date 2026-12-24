@@ -57,7 +57,7 @@ describe('merge-bot --help', () => {
     expect(help.out.trimEnd().split('\n').length).toBeLessThanOrEqual(40);
   });
 
-  it.each(['push', 'pull-request', 'merge', 'retire', 'mint-token'])(
+  it.each(['push', 'pull-request', 'merge', 'gh', 'retire', 'mint-token'])(
     'lists %s once, and that action answers its own, fuller help',
     async (action) => {
       const general = await run('--help');

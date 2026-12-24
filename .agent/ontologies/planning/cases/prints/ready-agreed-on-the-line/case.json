@@ -1,0 +1,14 @@
+{
+  "rows": [
+    201
+  ],
+  "now": "2026-12-23T12:48:40Z",
+  "breaks": {
+    "agreed-where": {
+      "severity": "error",
+      "places": [
+        "beta/strategic-plans/strategic-plan-2.md [agreed]"
+      ]
+    }
+  }
+}

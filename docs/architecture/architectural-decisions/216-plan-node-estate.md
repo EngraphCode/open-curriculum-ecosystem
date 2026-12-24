@@ -37,7 +37,11 @@ structure.
 
 ## Decision
 
-The planning estate under `.agent/plans/` is a flat corpus of **plan
+This decision governs `*.plan.md` nodes, and "plan" below means such a
+node. A plan under `.agent/plans/tiers/` is governed by the shapes and rule
+queries in `.agent/ontologies/planning/`.
+
+The `*.plan.md` nodes under `.agent/plans/` are a flat corpus of **plan
 nodes**, contract-enforced by the
 plan-node schema (`.agent/plans/plan-node-schema.md`) and its
 validator:
@@ -129,6 +133,15 @@ then declared a blocker". The plan-node contract has no gate field and no
 expiry clock, and the estate validator rejects both former fields as unknown
 keys. A decision a plan awaits from the owner is a sentence in the plan's
 body. The rest of this decision stands.
+
+## The scope of this decision (dated amendment, 2026-12-24)
+
+This decision now governs `*.plan.md` nodes alone. As accepted, it governed
+every plan under `.agent/plans/`. Plans under `.agent/plans/tiers/` are
+governed by the shapes and rule queries in `.agent/ontologies/planning/`,
+because they state their own state and are replaced, not superseded. What
+this record decided of `*.plan.md` nodes is unchanged. This entry records a
+fact, and claims no ruling of the owner.
 
 ## Consequences
 

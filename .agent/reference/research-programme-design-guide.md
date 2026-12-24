@@ -399,8 +399,8 @@ decisions only, always with a recommended option.
 ### Owner words are amendments
 
 Any mid-programme owner direction — emphasis, constraint, addition —
-is encoded into the plan as a DATED amendment in the same working
-window it was spoken, and honoured programme-wide (a standing
+is written into the plan in the same working window it was spoken (into
+a `*.plan.md` node as a DATED amendment), and honoured programme-wide (a standing
 constraint like "do not touch X" gets checked at every routing that
 could brush X, and outputs record "held pending release" rather than
 silently dropping the routing).
@@ -614,7 +614,8 @@ actuals.
       decision-complete; schemas shallow with coverage_notes.
 - [ ] Close: artefacts landed (committed+pushed+PR); boundary report
       (outward milestone first, verdict, spend vs baseline); cards for
-      real decisions only; owner words encoded as dated amendments.
+      real decisions only; owner words written into the plan (into a
+      `*.plan.md` node as dated amendments).
 
 ### Every brief
 

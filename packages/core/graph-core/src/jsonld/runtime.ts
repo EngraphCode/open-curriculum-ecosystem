@@ -1,4 +1,5 @@
-import { compact, expand, frame } from 'jsonld';
+// The default import is the one plain `node` can link: jsonld is CommonJS.
+import jsonld from 'jsonld';
 import type {
   ContextDefinition as NativeJsonLdContext,
   JsonLdDocument as NativeJsonLdDocument,
@@ -8,7 +9,7 @@ import type {
 
 export type JsonLdRuntimeDocument = NativeJsonLdDocument;
 export type JsonLdRuntimeContext = NativeJsonLdContext;
-export type JsonLdRuntimeFrame = Parameters<typeof frame>[1];
+export type JsonLdRuntimeFrame = Parameters<typeof jsonld.frame>[1];
 export type JsonLdRuntimeObject = NativeJsonLdObject;
 
 type JsonLdDocumentLoader = NonNullable<JsonLdOptions.Expand['documentLoader']>;
@@ -18,12 +19,12 @@ interface JsonLdRuntime {
   expand(
     document: JsonLdRuntimeDocument,
     options?: JsonLdOptions.Expand,
-  ): ReturnType<typeof expand>;
+  ): ReturnType<typeof jsonld.expand>;
   compact(
     document: JsonLdRuntimeDocument,
     context: JsonLdRuntimeContext,
     options?: JsonLdOptions.Compact,
-  ): ReturnType<typeof compact>;
+  ): ReturnType<typeof jsonld.compact>;
   frame(
     document: JsonLdRuntimeDocument,
     frame: JsonLdRuntimeFrame,
@@ -31,17 +32,8 @@ interface JsonLdRuntime {
   ): Promise<unknown>;
 }
 
-export const jsonLdRuntime: JsonLdRuntime = {
-  expand(document, options) {
-    return expand(document, options);
-  },
-  compact(document, context, options) {
-    return compact(document, context, options);
-  },
-  frame(document, nativeFrame, options) {
-    return frame(document, nativeFrame, options);
-  },
-};
+/** The library itself, seen only as the three functions that are used here. */
+export const jsonLdRuntime: JsonLdRuntime = jsonld;
 
 // jsonld's documentLoader contract refuses a URL by REJECTING the returned
 // promise — that is the third party's error protocol, which we honour rather
@@ -49,8 +41,11 @@ export const jsonLdRuntime: JsonLdRuntime = {
 // translated to a typed Result at our boundary (processor.ts `runProcessor`'s
 // try/catch -> err(processorFailure)). Expressed as `Promise.reject` rather
 // than a `throw` statement so the refusal is not an invisible throw.
-const noRemoteDocumentLoader: JsonLdDocumentLoader = (url: string): Promise<never> =>
-  Promise.reject(new Error(`Remote JSON-LD document loading is disabled for graph-core: ${url}`));
+//
+// Every call to jsonld in the graph packages passes this one loader, because
+// jsonld's default loader fetches any remote `@context` it meets.
+export const noRemoteDocumentLoader: JsonLdDocumentLoader = (url: string): Promise<never> =>
+  Promise.reject(new Error(`Refused to load ${url}: the graph packages load no remote document.`));
 
 export const noRemoteExpandOptions = {
   documentLoader: noRemoteDocumentLoader,

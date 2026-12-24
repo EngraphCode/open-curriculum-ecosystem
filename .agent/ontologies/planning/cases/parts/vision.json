@@ -1,0 +1,218 @@
+[
+  {
+    "file": "beta/vision.md",
+    "part": "id",
+    "change": "remove",
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "id",
+    "change": { "set": "e2bc3034-d550-4449-9880-e5b86db0eae" },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "id",
+    "change": { "set": ["e2bc3034-d550-4449-9880-e5b86db0eaef", "0b8f6c1e-5a1d-4c57-9d0e-3f1f5f0f7a21"] },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "type",
+    "change": "remove",
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["beta/vision.md"] },
+      "one-vision": { "severity": "error", "places": ["beta"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "type",
+    "change": { "set": "Plna" },
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["beta/vision.md"] },
+      "one-vision": { "severity": "error", "places": ["beta"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "type",
+    "change": { "set": ["Vision", "Initiative"] },
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["beta/vision.md"] },
+      "initiative-state": { "severity": "error", "places": ["beta/vision.md"] },
+      "initiative-priority": { "severity": "error", "places": ["beta/vision.md"] },
+      "initiative-section-the-change-wanted": { "severity": "error", "places": ["beta/vision.md"] },
+      "initiative-section-for-whom": { "severity": "error", "places": ["beta/vision.md"] },
+      "initiative-section-how-it-would-be-seen": { "severity": "error", "places": ["beta/vision.md"] },
+      "initiative-no-other": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "title",
+    "change": "remove",
+    "breaks": {
+      "vision-title": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "title",
+    "change": { "set": 7 },
+    "breaks": {
+      "vision-title": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "title",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "vision-title": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "themes",
+    "change": { "set": [7] },
+    "breaks": {
+      "vision-themes": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "repository",
+    "change": "remove",
+    "breaks": {
+      "vision-repository": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "repository",
+    "change": { "set": 7 },
+    "breaks": {
+      "vision-repository": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "repository",
+    "change": { "set": ["beta", "gamma"] },
+    "breaks": {
+      "vision-repository": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews",
+    "change": "remove",
+    "breaks": {
+      "vision-reviews": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.perspective",
+    "change": "remove",
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.perspective",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.perspective",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.reviewer",
+    "change": "remove",
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.reviewer",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.reviewer",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.moment",
+    "change": "remove",
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.moment",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.moment",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.pull_request",
+    "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
+    "breaks": {
+      "review-pull-request": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "reviews.0.pull_request",
+    "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
+    "breaks": {
+      "review-pull-request": { "severity": "error", "places": ["beta/vision.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/vision.md",
+    "part": "## The vision",
+    "change": "remove",
+    "breaks": {
+      "vision-section-the-vision": { "severity": "error", "places": ["beta/vision.md"] }
+    }
+  }
+]

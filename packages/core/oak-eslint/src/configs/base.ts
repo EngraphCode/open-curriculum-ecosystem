@@ -2,9 +2,9 @@
  * Shared ESLint base configuration factory for graph-* workspaces.
  *
  * @remarks
- * Consolidates the ~95% identical flat-config shape across the three
- * `graph-*` workspaces (`graph-core`, `graph-ingest`, `graph-project`)
- * into a single composable factory. The workspace-differentiating
+ * Consolidates the ~95% identical flat-config shape across the four
+ * `graph-*` workspaces (`graph-core`, `graph-ingest`, `graph-project`,
+ * `graph-validate`) into a single composable factory. The workspace-differentiating
  * concerns — anchor directory, tsconfig project paths, and boundary
  * rules — are injected by the caller; everything else (global ignores,
  * strict config spread, language options, import resolver settings,
@@ -17,16 +17,17 @@
  *   `oak-eslint/src/configs/` instead of the consumer workspace root.
  * - `wsTsProject` and `configFileTsconfig` are both required; no
  *   defaults — defaults would hide the graph-core vs graph-{ingest,
- *   project} divergence in how they tsconfig-anchor `*.config.ts`
+ *   project,validate} divergence in how they tsconfig-anchor `*.config.ts`
  *   files.
  * - Boundary rules are caller-supplied via the `boundaryRules` slot
  *   because graph-core consumes `coreBoundaryRules` (object) whereas
- *   graph-ingest and graph-project consume
+ *   graph-ingest, graph-project and graph-validate consume
  *   `createLibBoundaryRules(name)` (factory).
  *
  * @see packages/core/graph-core/eslint.config.ts
  * @see packages/libs/graph-ingest/eslint.config.ts
  * @see packages/libs/graph-project/eslint.config.ts
+ * @see packages/libs/graph-validate/eslint.config.ts
  */
 
 import globals from 'globals';
@@ -63,13 +64,14 @@ export interface CreateGraphBaseConfigOptions {
  *   block and the import resolver settings.
  * @param options.boundaryRules - The workspace-differentiating
  *   boundary rules — `coreBoundaryRules` for `graph-core`, the result
- *   of `createLibBoundaryRules(packageName)` for `graph-ingest` and
- *   `graph-project`. Scoped to `src/**\/*.ts` only; test and
+ *   of `createLibBoundaryRules(packageName)` for `graph-ingest`,
+ *   `graph-project` and `graph-validate`. Scoped to `src/**\/*.ts` only; test and
  *   config-file blocks do not inherit these.
  * @param options.configFileTsconfig - The tsconfig path for the
  *   `eslint.config.ts` / `vitest.config.ts` / `tsup.config.ts`
  *   self-override block. `'./tsconfig.json'` for `graph-core`;
- *   `wsTsProject` for `graph-ingest` and `graph-project`.
+ *   `wsTsProject` for `graph-ingest`, `graph-project` and
+ *   `graph-validate`.
  * @returns A `TSESLint.FlatConfig.ConfigArray` ready for use as the
  *   workspace `eslint.config.ts` default export.
  */

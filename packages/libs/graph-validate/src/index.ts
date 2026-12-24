@@ -1,0 +1,13 @@
+/**
+ * `@oaknational/graph-validate`: checks a graph against rules that the caller
+ * hands over as data.
+ *
+ * @packageDocumentation
+ */
+
+export { check, type CheckInput } from './check.js';
+export { openGraph, type OpenGraph } from './open-graph.js';
+export type { RuleQuery } from './rule-queries.js';
+export { select, type Row } from './select.js';
+export type { Finding, GraphError, GraphErrorName, Severity } from './types.js';
+export type { QueryValues } from './values.js';

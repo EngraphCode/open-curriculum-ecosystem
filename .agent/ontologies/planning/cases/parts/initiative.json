@@ -1,0 +1,306 @@
+[
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "id",
+    "change": "remove",
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "id",
+    "change": { "set": "d94cd443-09f0-4374-a3ae-b84f89ce93f" },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "id",
+    "change": { "set": ["d94cd443-09f0-4374-a3ae-b84f89ce93f8", "0b8f6c1e-5a1d-4c57-9d0e-3f1f5f0f7a21"] },
+    "breaks": {
+      "bad-id": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "type",
+    "change": "remove",
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "type",
+    "change": { "set": "Plna" },
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "type",
+    "change": { "set": ["Initiative", "Plna"] },
+    "breaks": {
+      "known-type": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "title",
+    "change": "remove",
+    "breaks": {
+      "initiative-title": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "title",
+    "change": { "set": 7 },
+    "breaks": {
+      "initiative-title": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "title",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "initiative-title": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "themes",
+    "change": { "set": [7] },
+    "breaks": {
+      "initiative-themes": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "state",
+    "change": "remove",
+    "breaks": {
+      "initiative-state": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "state",
+    "change": { "set": "live" },
+    "breaks": {
+      "initiative-state": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "state",
+    "change": { "set": ["retired", "met"] },
+    "breaks": {
+      "initiative-state": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "priority",
+    "change": "remove",
+    "breaks": {
+      "initiative-priority": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "priority",
+    "change": { "set": "first" },
+    "breaks": {
+      "initiative-priority": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "priority",
+    "change": { "set": [5, 6] },
+    "breaks": {
+      "initiative-priority": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews",
+    "change": "remove",
+    "breaks": {
+      "initiative-reviews": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.perspective",
+    "change": "remove",
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.perspective",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.perspective",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-perspective": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.reviewer",
+    "change": "remove",
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.reviewer",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.reviewer",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-reviewer": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.moment",
+    "change": "remove",
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.moment",
+    "change": { "set": 7 },
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.moment",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "review-moment": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.pull_request",
+    "change": { "set": "775b34a8-836c-4a8e-8536-da2eeefd235#A" },
+    "breaks": {
+      "review-pull-request": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "reviews.0.pull_request",
+    "change": { "set": ["https://example.org/gamma/pull/12", "https://example.org/gamma/pull/13"] },
+    "breaks": {
+      "review-pull-request": { "severity": "error", "places": ["beta/initiatives/initiative-5.md [reviews]"] }
+    }
+  },
+  {
+    "file": "alpha/initiatives/initiative-1.md",
+    "part": "agreed",
+    "change": { "set": [{ "at": "2026-12-20T13:21:47Z", "where": "notes/first-meeting.md" }, { "at": "2026-12-20T13:21:47Z", "where": "notes/second-meeting.md" }] },
+    "breaks": {
+      "initiative-agreed": { "severity": "error", "places": ["alpha/initiatives/initiative-1.md"] }
+    }
+  },
+  {
+    "file": "alpha/initiatives/initiative-1.md",
+    "part": "agreed.at",
+    "change": "remove",
+    "breaks": {
+      "agreed-at": { "severity": "error", "places": ["alpha/initiatives/initiative-1.md [agreed]"] }
+    }
+  },
+  {
+    "file": "alpha/initiatives/initiative-1.md",
+    "part": "agreed.at",
+    "change": { "set": "soon" },
+    "breaks": {
+      "bad-value": { "severity": "error", "places": ["alpha/initiatives/initiative-1.md"] }
+    }
+  },
+  {
+    "file": "alpha/initiatives/initiative-1.md",
+    "part": "agreed.at",
+    "change": { "set": ["2026-12-20T13:21:47Z", "2026-12-21T13:21:47Z"] },
+    "breaks": {
+      "agreed-at": { "severity": "error", "places": ["alpha/initiatives/initiative-1.md [agreed]"] }
+    }
+  },
+  {
+    "file": "alpha/initiatives/initiative-1.md",
+    "part": "agreed.where",
+    "change": "remove",
+    "breaks": {
+      "agreed-where": { "severity": "error", "places": ["alpha/initiatives/initiative-1.md [agreed]"] }
+    }
+  },
+  {
+    "file": "alpha/initiatives/initiative-1.md",
+    "part": "agreed.where",
+    "change": { "set": 7 },
+    "breaks": {
+      "agreed-where": { "severity": "error", "places": ["alpha/initiatives/initiative-1.md [agreed]"] }
+    }
+  },
+  {
+    "file": "alpha/initiatives/initiative-1.md",
+    "part": "agreed.where",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "agreed-where": { "severity": "error", "places": ["alpha/initiatives/initiative-1.md [agreed]"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "## The change wanted",
+    "change": "remove",
+    "breaks": {
+      "initiative-section-the-change-wanted": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "## For whom",
+    "change": "remove",
+    "breaks": {
+      "initiative-section-for-whom": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  },
+  {
+    "file": "beta/initiatives/initiative-5.md",
+    "part": "## How it would be seen",
+    "change": "remove",
+    "breaks": {
+      "initiative-section-how-it-would-be-seen": { "severity": "error", "places": ["beta/initiatives/initiative-5.md"] }
+    }
+  }
+]

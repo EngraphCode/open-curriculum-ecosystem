@@ -1,6 +1,5 @@
 import { map, ok, type Result } from '@oaknational/result';
 
-import { discoverAuthoredFiles } from '../../core/authored-surfaces.js';
 import { resolveRepoRoot } from '../../core/repo-root.js';
 import {
   describeGitReadFailure,
@@ -10,6 +9,7 @@ import {
 } from '../../core/repository-paths.js';
 import { writeErrorLine, writeLine } from '../../core/terminal-output.js';
 
+import { readDoctrineSurfaces } from './read-doctrine-surfaces.js';
 import {
   extractPathCitations,
   findMissingPathCitations,
@@ -30,11 +30,8 @@ import {
  * seat that followed it. `validate-markdown-links` cannot see the problem
  * (it skips code spans and fenced blocks by design).
  *
- * Scope is the doctrine a seat internalises — skills, rules, directives and
- * the entry points — not every authored surface: the plans, reports and
- * memory quote paths as history, and `.agent/practice-core/` cites the
- * lineage's layout by design (PDR-105). Widening the roots is a deliberate
- * step taken once the current findings are cured.
+ * Which surfaces are read, and why the others are not, is
+ * `read-doctrine-surfaces.ts`.
  *
  * A target resolves when the repository itself says it belongs: it is
  * tracked (a file, or a directory a tracked file implies), or git ignores it
@@ -49,42 +46,6 @@ import {
  */
 
 const repoRoot = resolveRepoRoot(import.meta.url);
-
-/** Doctrine surfaces walked recursively. */
-const SCANNED_ROOTS: readonly string[] = ['.agent/directives', '.agent/rules', '.agent/skills'];
-
-/** Entry points: the files a seat reads before anything else. */
-const SCANNED_ROOT_FILES: readonly string[] = [
-  'AGENTS.md',
-  'CLAUDE.md',
-  '.github/copilot-instructions.md',
-  'CONTRIBUTING.md',
-  'README.md',
-  'RULES_INDEX.md',
-  '.agent/README.md',
-  '.agent/HUMANS.md',
-  '.agent/practice-index.md',
-];
-
-const SCANNED_EXTENSIONS: ReadonlySet<string> = new Set(['.md']);
-
-/**
- * Scope exclusions: archives and the pre-transplant snapshot are history, not
- * live doctrine, and an eval run's captures are history, not doctrine.
- */
-const EXCLUDED_PATH_FRAGMENTS: readonly string[] = ['/archive/', '/evals/results/'];
-
-/**
- * The host's history roots, excluded by prefix: frozen backlogs, archived
- * records, the host's architectural decision records. Host data, so each
- * estate declares its own; the general fragments above are shared text.
- */
-const HOST_EXCLUDED_ROOTS: readonly string[] = [
-  '.agent/analysis/',
-  '.agent/plans-backlog-2026-07/',
-  '.agent/plans-v0-sketch-2026-07-21/',
-  'docs/architecture/architectural-decisions/',
-];
 
 /**
  * Whether the repository itself says the target belongs: tracked, or ignored
@@ -126,14 +87,7 @@ async function main(): Promise<void> {
     return;
   }
   const tracked = listing.value;
-  const files = await discoverAuthoredFiles(repoRoot, {
-    roots: SCANNED_ROOTS,
-    rootFiles: SCANNED_ROOT_FILES,
-    extensions: SCANNED_EXTENSIONS,
-    excludedPathFragments: EXCLUDED_PATH_FRAGMENTS,
-    excludedRoots: HOST_EXCLUDED_ROOTS,
-    universe: tracked,
-  });
+  const files = await readDoctrineSurfaces(repoRoot, tracked);
   const candidates = [
     ...new Set(files.flatMap((file) => extractPathCitations(file.content).map((c) => c.target))),
   ];

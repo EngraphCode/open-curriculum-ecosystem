@@ -1,0 +1,14 @@
+---
+id: 212bbcfb-0f5b-4a59-b5c6-cd5b50a85420
+type: DeliveryPlan
+title: Search by season
+themes:
+  - catalogue
+state: named
+place: 3
+serves: 64a5e430-2125-4d4c-84c5-9847f9ec7a36
+---
+
+## Intent
+
+A borrower sees only what can be sown now.

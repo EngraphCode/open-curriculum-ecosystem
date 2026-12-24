@@ -27,6 +27,7 @@ packages:
   - packages/libs/fidelity-review
   - packages/libs/graph-ingest
   - packages/libs/graph-project
+  - packages/libs/graph-validate
   - packages/libs/logger
   - packages/libs/posthog-node
   - packages/libs/sentry-node
@@ -118,11 +119,13 @@ overrides:
   # installed OpenTelemetry SDK packages admit 1.10
   # (docs/engineering/build-system.md §Dependency updates).
   '@opentelemetry/api': '>=1.9.1 <1.10.0'
-  # Security floor, raised 2026-11-02: advisories patched in 1.20.0. Production
-  # dependency scope per `pnpm audit --prod`; runtime reachability not
-  # established in this sweep. Bounded below 2 so a future major arrives
-  # reviewed. Remove when every dependent's declared floor is >=1.20.0.
-  axios: '>=1.20.0 <2'
+  # Security floor, raised 2026-11-02 for advisories patched in 1.20.0 and
+  # 2026-12-24 for GHSA-26pv-57r2-4g6r (moderate), patched in 1.22.0.
+  # Production dependency scope per `pnpm audit --prod`, but reached only
+  # through openapi-zod-client and @zodios/core, which generate the schemas;
+  # no app imports it. Bounded below 2 so a future major arrives reviewed.
+  # Remove when every dependent's declared floor is >=1.22.0.
+  axios: '>=1.22.0 <2'
   # Security floor, added 2026-11-02: body-parser 2.x advisory patched in 2.4.0
   # (express chains). Bounded below 3. Remove when express declares >=2.4.0.
   body-parser: '>=2.4.0 <3'
@@ -139,6 +142,12 @@ overrides:
   # Raised 2026-11-02 to 5.0.12 for two further advisories, same 5.x line.
   brace-expansion: '>=5.0.12 <6'
   csstype: '>=3.2.3'
+  # Security floor, added 2026-12-24: GHSA-mc5p-3gj7-h877 (high), patched in
+  # 1.53.1. The vulnerable copy came in through commitlint alone, which
+  # declares ^1.46.0; ink's copy was already patched. Development tooling
+  # only. Bounded below 2. Remove when commitlint and ink both declare
+  # >=1.53.1.
+  es-toolkit: '>=1.53.1 <2'
   # Floor kept aligned with the manifests' esbuild ranges (^0.28.2 as of
   # 2026-08-11, per lockfile-rebuild-survivability §override-alignment).
   # Bounded to the 0.28 line: esbuild is 0.x (minors are breaking lines)
@@ -150,8 +159,8 @@ overrides:
   # Security floor, added 2026-12-07: glob 13.x advisory patched in 13.0.7.
   # Reached only through @sentry/bundler-plugins, the build-time source-map
   # upload path; no production reachability established. Bounded below 14:
-  # the plugin declares the 13 line. Two further glob advisories are patched
-  # only on 14 and clear with the Sentry major. Remove when
+  # the plugin declares the 13 line. One further glob advisory is patched
+  # only on 14 and clears with the Sentry major. Remove when
   # @sentry/bundler-plugins declares >=13.0.7 or leaves the 13 line.
   glob: '>=13.0.7 <14'
   # Security floor: host confusion via a literal backslash in fast-uri's URI
@@ -165,9 +174,6 @@ overrides:
   # needs fast-uri 4. Remove when ajv's declared fast-uri floor is >=3.1.9.
   # Raised 2026-11-02 to 3.1.9 for four further advisories, same 3.x line.
   fast-uri: '>=3.1.9 <4'
-  # Security floor, raised 2026-11-02: advisories patched in 1.16.2 (axios's
-  # redirect chain). Bounded below 2. Remove when axios declares >=1.16.2.
-  follow-redirects: '>=1.16.2 <2'
   # Security floor, added 2026-11-02: critical prototype-pollution and RCE
   # advisories patched in 4.7.10. Tooling chains only. Bounded below 5.
   # Remove when every dependent declares >=4.7.10.

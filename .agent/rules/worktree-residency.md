@@ -32,9 +32,8 @@ re-arming background tasks from a lane session.
 use** (the `EnterWorktree` tool acts on explicit instruction from the
 user or from project instructions — this rule is that instruction): an
 agent taking up a worktree lane establishes residency before its first
-lane action by one of the two mechanisms below — or, when neither
-applies (the owner may be away and the session was not launched
-resident), operates the lane NON-RESIDENT from the principal within
+lane action by one of the two mechanisms below — or, for a worktree of
+another repository, operates it NON-RESIDENT from the principal within
 the bounds clause 1 sets — and never by shell `cd`.
 
 **The platform fact every clause below rests on** (the
@@ -68,9 +67,10 @@ owner is at the keyboard.
    principal.** The typical estate workflow (owner word, 2026-07-31)
    launches sessions in the principal checkout and routes the lane
    afterwards. The sequence: create the worktree per `worktree-hygiene`
-   conventions — `git fetch origin && git worktree add --no-track
-   .claude/worktrees/<lane> -b <branch> origin/<base>` — install and
-   build it, then issue `EnterWorktree` with `path`. No prompt
+   conventions — `git fetch origin`, then, once it has succeeded,
+   `git worktree add --no-track .claude/worktrees/<lane> -b <branch>
+   origin/<base>` — install and build it, then issue `EnterWorktree`
+   with `path`. No prompt
    follows (the path is under `.claude/worktrees/`), so no announcement
    precedes the call and no owner presence is needed. Non-resident
    operation from the principal (`-C <worktree>` on every git command,
@@ -89,8 +89,9 @@ owner is at the keyboard.
    branch's commits under the story (PR #673 lost a
    close-and-succeed cycle to exactly this; #674 is its clean
    successor; 2026-07-31, twice at one seat). Create with the explicit
-   start point — `git fetch origin && git worktree add --no-track <path> -b
-   <branch> origin/<base>` — regardless of any setting. A lane found
+   start point — `git fetch origin`, then, once it has succeeded,
+   `git worktree add --no-track <path> -b <branch> origin/<base>` —
+   regardless of any setting. A lane found
    mis-cut (three instances in one day, 2026-08-17, all from
    coordination-lineage tips) is fixed forward: rename the mis-based
    branch `scrap/<name>-mis-based`, `git switch --no-track -c <ticket-branch>
@@ -153,7 +154,7 @@ owner is at the keyboard.
    writing files. After ANY residency switch, verify each monitor
    first-hand (heartbeat mtime, pid, the exit notification) and re-arm
    what died from where you now reside; never exit and re-enter to
-   re-arm, since the re-entry prompts (clause 1).
+   re-arm.
 
    **Platform-isolation refinement (owner-worded fleet cure,
    2026-08-06):** Claude Code v2.1.223 landed worktree isolation
@@ -183,7 +184,8 @@ owner is at the keyboard.
    entry prompt waited, so the switch met a dead watcher. After ANY
    residency switch, verify each monitor first-hand and re-arm inside
    the worktree by the resident arm above; an n=1 seat covers the gap
-   with `comms list --since <boundary>` sweeps at boundaries. A session
+   at each boundary with the `comms list` sweep of
+   [`comms-all-channels-watcher`](comms-all-channels-watcher.md). A session
    RESTORE is the harsher sibling: it resets cwd to the primary and
    removes every background task (watcher, pr-watch alike), so re-arm
    before reading the stream (2026-09-02).
@@ -341,11 +343,5 @@ session's residency live (owner-observed 2026-07-31: during the
 residency probe it displayed both the entered worktree and the
 principal's branch — where a session lives is glanceable,
 per `agent-state-observable`). Lane team-start broadcasts name the
-residency (worktree path) alongside the claim. A mid-session entry is
-announced on the stream before it is issued (Action clause 1), so a
-held prompt is visible to the Director within one check rather than
-inferred hours later from a fresh heartbeat; the Director's declared
-deadline and default on a progress-dark lane
-(`ping-before-escalate`) is the backstop that landed the 2026-09-08
-instance. A future hardening candidate, pointer-grade: a non-blocking
+residency (worktree path) alongside the claim. A future hardening candidate, pointer-grade: a non-blocking
 PostToolUse alert on the reset line, in the drift-alert taste.

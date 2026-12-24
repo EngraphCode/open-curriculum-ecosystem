@@ -2,15 +2,18 @@
 
 The repository's home for **intent and mechanism**: why each piece of
 work exists, how it is done, what proves it done, and who ratified it.
-Everything that moves with the schedule lives in Linear and is pointed
-at, never mirrored; the state of any instance of the code — a deployment,
-a dashboard, a console — is that system's own record, never this corpus's,
+For a `*.plan.md` node, everything that moves with the schedule lives in
+Linear and is pointed at, never mirrored; the state of any instance of the
+code — a deployment, a dashboard, a console — is that system's own record, never this corpus's,
 which records the desired outcome and its owner-held proof (the
 repository attests completion only up to its own boundary) — the full
-contract is the [plan-node schema](plan-node-schema.md).
+contract of such a node is the [plan-node schema](plan-node-schema.md).
+A plan under `.agent/plans/tiers/` is governed by the shapes and rule
+queries in `.agent/ontologies/planning/`; `pnpm agent-tools:plans` checks it
+and prints what is ready.
 
-Three plan types: **strategic** (the outcome and the bet — long-lived,
-few), **delivery** (one step of a lane — short-lived, archived at
+A `*.plan.md` node is of one of three types: **strategic** (the outcome and
+the bet — long-lived, few), **delivery** (one step of a lane — short-lived, archived at
 completion), **runbook** (a repeatable procedure). Milestones are not a
 plan type: they live in Linear as named observable states of the
 product, and the strategic layer points at them. Nor is the **lane** a
@@ -18,7 +21,10 @@ plan type: it is the unit of work one seat holds (`.agent/sub-agents/roles.md`
 §Lanes), and it spans one or more delivery plans and
 tickets — its steps.
 
-**Every plan is born `sketch`** and governs no work until it carries a
+Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
+from it reaches something that has `agreed` or, through a critical advisory,
+ends at a thing we run. **Every `*.plan.md` node is born `sketch`** and
+governs no work until it carries a
 complete owner-ratification stamp (`ratified_by` + `ratified_date` +
 `ratified_where`). Executed is not ratified; the stamp is the
 difference, and the estate validator enforces it.
@@ -41,13 +47,14 @@ new detailed OCE nodes remain sketches until properly ratified._
 
 | Path | Holds |
 | --- | --- |
-| [`plan-node-schema.md`](plan-node-schema.md) | The contract every plan conforms to |
+| [`plan-node-schema.md`](plan-node-schema.md) | The contract every `*.plan.md` node conforms to |
 | [`impact-areas.md`](impact-areas.md) | The closed, additive registry behind `impact_areas` |
 | `strategic/` | Strategic nodes |
 | `delivery/` | Delivery plans (steps of the live lanes) |
 | `runbooks/` | Operational procedures |
+| [`tiers/`](tiers/README.md) | Plans governed by the shapes and rule queries in `.agent/ontologies/planning/` |
 | [`templates/`](templates/README.md) | The three authoring templates, each opening with its ratification block |
-| `archive/` | Terminal plans (completed or abandoned, each with its disposition); a superseded node keeps its place and names its successor (the schema's status axis) |
+| `archive/` | Terminal plans (completed or abandoned, each with its disposition); a superseded `*.plan.md` node keeps its place and names its successor (the schema's status axis) |
 
 Plans are public-repository artefacts: **mechanism only**; anything
 internal rides the linked Linear ticket (sensitivity by construction).

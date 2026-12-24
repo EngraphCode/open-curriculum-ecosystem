@@ -46,8 +46,8 @@ import {
 
 const MILLIS_PER_SECOND = 1000;
 
-// A statement of fact, not an imperative: topic-layer stderr is buffered, so
-// this line can land AFTER the merge — the actionable "run it before merging"
+// A statement of fact, not an imperative: a caller that passes no live stderr
+// reads this line only AFTER the merge — the actionable "run it before merging"
 // instruction lives in MERGE_USAGE, which the operator reads pre-flight.
 const SWEEP_NOTE =
   'note: the pr-lifecycle merge-base deletion sweep is NOT discharged by this command.\n';
@@ -143,8 +143,9 @@ interface MintedRun {
 
 /**
  * Mint ONCE — every poll runs under this token — and bound the loop by the
- * token's own stated expiry. Scope is the merge-only set: a merge never needs
- * `workflows: write` (security D3; provenance on the scope table).
+ * token's own stated expiry. Scope is the merge-only set: as a rule a merge does
+ * not need `workflows: write` (security D3; provenance, and the one exception, on
+ * the scope table).
  */
 async function mintWithDeadline(
   identity: BotIdentity,

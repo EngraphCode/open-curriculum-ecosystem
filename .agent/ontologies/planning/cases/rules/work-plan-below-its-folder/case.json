@@ -1,0 +1,16 @@
+{
+  "rows": [
+    202
+  ],
+  "without": [
+    "alpha/work-plans/work-plan-5.md"
+  ],
+  "breaks": {
+    "wrong-place": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plans/old/work-plan-5.md"
+      ]
+    }
+  }
+}

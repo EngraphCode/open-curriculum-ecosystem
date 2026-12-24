@@ -42,8 +42,9 @@ makes any pickup-class home a real verifier.
 
 ## Action
 
-Before step 1, apply `pr-lifecycle` §Phase 4's scope-first test to the
-finding's remedy; the observation still passes step 1.
+Before step 1, apply the scope-first test of `pr-lifecycle`'s triage phase
+([`phase-4-triage.md`](../skills/change-custody/pr-lifecycle/references/phase-4-triage.md))
+to the finding's remedy; the observation still passes step 1.
 
 1. **Verify first-hand**, per `pr-comments-resolve-and-recheck` — a
    concrete failure scenario or its verified absence, never

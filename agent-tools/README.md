@@ -94,6 +94,41 @@ pnpm agent-tools context-cost --glob '.agent/rules/*.md'
 pnpm agent-tools --log-json agent-identity --seed example-session-id-001
 ```
 
+`pnpm agent-tools:plans` checks plan files against the rules of the planning
+ontology. It prints which folder each repository's plans are read from, and what
+is wrong. Then it prints what is in progress, and who has taken it; what was taken
+long ago, more than 24 hours or at a time still to come, so that somebody asks;
+which work plans are ready, in the order in which to take them up; what blocks each of the
+others; and what is stated with nobody acting on it. `--map` adds what serves
+what. By itself it reads this repository's own plans. For another repository's,
+give `--root <repository>=<whole path>`, with the folder that holds them. Work
+is taken when the Coordinator who runs its delivery plan writes `taken_by` and
+`taken_at` in its file; until then it is ready to everybody who looks. It is a
+command of its own, and no topic of the unified entrypoint, which would
+otherwise load the graph engines for every topic. It reads the rules from
+`.agent/ontologies/planning` in the checkout that it is run in, and it needs
+`pnpm agent-tools:build` first. `--help` has the rest.
+
+`pnpm repo-validators:check` runs the same command from source over this
+repository's own plans in the new form, in `.agent/plans/tiers`. An error in one
+fails the check, and a tripwire does not. While that folder holds no plan, it
+says so and passes.
+
+The template of each tier of plan, in `.agent/skills/planning/plan/assets`, is
+made from the planning ontology and is not edited by hand: to change its words,
+change `.agent/ontologies/planning`.
+`pnpm --filter @oaknational/agent-tools validate-planning-reference` compares
+the files with what the ontology gives, and names the first line that differs.
+`pnpm repo-validators:check` runs that comparison too.
+`validate-planning-reference:fix` writes the files; run `pnpm skills:generate` after
+it, which copies them beside the adapters of the skill. Both first put each text
+that they made through the loader of plans, and refuse to go on if it finds
+anything but values left empty. The loader stops at those values, so a field
+that is misspelt is not seen here. Both also refuse the words of a heading that
+would end the comment they stand in.
+
+`pnpm agent-tools:session-cost <session id> --project <folder>` prints what a Claude Code session has cost so far, at list price: the main session, each agent below it, and the sum. It writes no file and prints no text of a transcript. It needs `pnpm agent-tools:build` first. `--help` has the rest.
+
 ## CLI Norms
 
 Every agent-tools CLI command — top-level `agent-tools`, every topic

@@ -118,9 +118,16 @@ local reviews the bot posted among them:
     the merge as `CHANGES-REQUESTED`, on any pull request, and any one
     reviewer blocking blocks it. A block guards against accident, not
     against the poster: whoever holds the bot's credentials can post a
-    later review. A push unbinds a local review, as it unbinds any review,
-    and a local review of a commit a rewritten history dropped binds
-    nothing and decides nothing.
+    later review.
+  - **After a push.** A push does not end a change request. One on an
+    earlier commit, or on a commit a rewritten history dropped, refuses as
+    `CHANGES-REQUESTED`, on any pull request, until a local review bound to
+    the head is posted after it by the same reviewer (the `--reviewer`
+    name), whichever agent ran it. That review then speaks: an approval
+    frees the merge, and a change request blocks by itself. The refusal
+    names the reviewer, the commit and what ends it. Any other local review
+    a push has unbound, or of a dropped commit, binds nothing and decides
+    nothing.
   - **Refusals.** One by the bot that is edited, minimised or misshapen
     refuses as `UNCLASSIFIED-EVIDENCE`, quoted, until a local review bound
     to the head is posted after it by the reviewer its head names (after
@@ -152,7 +159,8 @@ local reviews the bot posted among them:
   exists, is requested or is under way, and a refusal with a reason given
   says which: a reviewer in the set (a review landed, or one requested of a
   bot or a person and unfinished); a local review, bound to the head or not
-  (post one for the head and the pull request merges as reviewed); a review
+  (post one for the head with `merge-bot pull-request local-review`; a change
+  request is ended only by its own reviewer's); a review
   requested of a team and pending; a review-run listing that could not be
   read in full; a review run live, a reviewer's review check pending
   (queued or running) on the tip, or a summary comment whose Code Review
@@ -210,8 +218,11 @@ The bot's writes on a pull request's conversation — opening a draft,
 commenting, replying on a review thread, resolving a thread, marking a draft
 ready, closing with a reason — are the typed command `merge-bot pull-request`
 (§Writing on a pull request's conversation below), and pushes are
-`merge-bot push`. For the bot writes no typed command carries yet (editing a
-title or body, update-branch, a request to a human reviewer), mint a token and use it:
+`merge-bot push`. Editing a title, a body or labels, requesting a person's
+review, and a write in another repository the bot is installed on are
+`merge-bot gh` (§Running a gh command as the bot below). For the bot writes no
+command carries yet (update-branch, a standalone inline review comment), mint a
+token and use it:
 
 ```bash
 token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
@@ -239,14 +250,16 @@ scope the silent one — which is how a read-only need came to be served by a
 three-write token (MCP-385). The scopes, and the evidence for each member,
 are defined in `agent-tools/src/merge-bot/token-scopes.ts`:
 
-| scope                      | permissions                                                   | for                                                                                                                                                                   |
-| -------------------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pull-request-work`        | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create/edit, comment, review reply, thread resolution                                                                                         |
-| `pull-request-merge`       | `pull_requests: write`, `contents: write`                     | the merge act alone (what `merge-bot merge` mints itself)                                                                                                             |
-| `code-scanning-alerts`     | `security_events: read`                                       | reading code-scanning alerts                                                                                                                                          |
-| `workflow-dispatch`        | `actions: write`                                              | dispatching the upstream carrier workflow; re-running a failed job                                                                                                    |
-| `upstream-mirror-dispatch` | `actions: write`, `contents: write`                           | dispatching the upstream mirror workflow: a dispatched run's own token is capped at the dispatching token's permissions, and the mirror run moves a reference with it |
-| `branch-retire`            | `contents: write`                                             | deleting one merged branch ref (what `merge-bot retire` mints itself, and only when its proof has planned a remote delete)                                            |
+| scope                       | permissions                                                   | for                                                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pull-request-work`         | `pull_requests: write`, `contents: write`, `workflows: write` | update-branch, push, PR create (what `merge-bot pull-request open` mints)                                                                                                                    |
+| `pull-request-conversation` | `pull_requests: write`                                        | comment, review reply, thread resolution, the ready mark, the close, a local review (what `merge-bot pull-request` mints for those verbs); a pull request's edit (`merge-bot gh -- pr edit`) |
+| `pull-request-read`         | `pull_requests: read`                                         | reading a pull request and its conversation (what `merge-bot gh -- pr view` mints)                                                                                                           |
+| `pull-request-merge`        | `pull_requests: write`, `contents: write`                     | the merge act (what `merge-bot merge` mints itself); in another repository, `merge-bot gh -- pr merge`, `merge-bot gh -- pr create` and `merge-bot gh -- pr ready`                           |
+| `code-scanning-alerts`      | `security_events: read`                                       | reading code-scanning alerts                                                                                                                                                                 |
+| `workflow-dispatch`         | `actions: write`                                              | dispatching the upstream carrier workflow; re-running a failed job                                                                                                                           |
+| `upstream-mirror-dispatch`  | `actions: write`, `contents: write`                           | dispatching the upstream mirror workflow: a dispatched run's own token is capped at the dispatching token's permissions, and the mirror run moves a reference with it                        |
+| `branch-retire`             | `contents: write`                                             | deleting one merged branch ref (what `merge-bot retire` mints itself, and only when its proof has planned a remote delete)                                                                   |
 
 That table is a **mirror**, kept inline because a reader choosing a scope
 needs the read/write levels in front of them. `token-scopes.ts` is
@@ -294,12 +307,14 @@ permissions investigation.
   lane routes the mechanical key-turn to the Director as proxy — judgment
   stays with the lane seat.
 
-`pull-request-work` is wider than several of its listed uses need: the
-conversation half (comments, review replies, PR edits) requires
-`pull_requests: write` alone, while only merge, push and update-branch need
-`contents`/`workflows`. Splitting it is MCP-391, gated on establishing what
-the GraphQL thread-resolution mutation requires. Read the set as honest for
-the span as named, not as minimal for each member.
+`pull-request-work` is wider than several of its uses need. Merge, push and
+update-branch need `contents: write`, and so does a ready mark, except on the
+bot's own draft in a public repository. Push and update-branch need
+`workflows: write` where they change a workflow file. The conversation
+writes (comments, review replies, thread resolution, the close, a local review,
+a pull request's edit) are `pull-request-conversation`, `pull_requests: write`
+alone. Read `pull-request-work` as honest for the span as named, not as
+minimal for each member.
 
 **A `403` reading `Resource not accessible by integration` is a
 wrong-`--scope` symptom, not a broken bot** (observed 2026-07-29 from a
@@ -315,8 +330,17 @@ merge touches `.github/workflows/**` without it. The upstream mirror workflow
 needs it too: it mints an App token with it in the run, for a fast-forward
 whose range changes a workflow file. Together these are why the setup steps
 below treat Workflows as non-optional. Merging a pull request does not
-need it; the observations behind that, and behind every other scope member,
-live in `token-scopes.ts` beside the decisions they justify.
+need it as a rule; the observations behind that, and behind every other scope
+member, live in `token-scopes.ts` beside the decisions they justify.
+
+One merge has been refused for want of it (seen once, 2026-12-23): the branch
+and `main` had both changed the same workflow file, and GitHub answered `403`,
+"refusing to allow a GitHub App to create or update workflow … without
+`workflows` permission". What worked: fetch, merge `origin/main` into the branch
+(never rebase), so that the merged file equals the branch's own, push, let the
+checks run, have the new head reviewed (a local review is posted with
+`--commit <new head>`), then run the same merge command again. Nobody widens the
+token for it or merges under a person's name.
 
 `.github/merge-bot.json` is the **single authority** for which app is this
 clone's bot (`appSlug`, `appId`, `repo`). It is **per-checkout and never
@@ -513,10 +537,8 @@ agent's: opening PRs, editing titles/descriptions, commenting, replying to
 review threads, resolving threads, requesting reviewers, arming, merging.
 
 ```bash
-token=$(pnpm --silent agent-tools merge-bot mint-token --scope pull-request-work) || exit 1
-[ ${#token} -ge 20 ] || exit 1
-GH_TOKEN="$token" gh pr edit <n> --body-file …
-GH_TOKEN="$token" gh api …/comments/<id>/replies -f body=…
+pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
+pnpm agent-tools merge-bot pull-request reply --pr <n> --comment <id> --body-file <path>
 ```
 
 Reads may use any credential — attribution matters for writes. Agents keep
@@ -653,6 +675,58 @@ pnpm agent-tools merge-bot retire --branch <name>
   delete as the bot, `git branch -d`); this command is that recipe with its
   proofs made structural.
 
+## Running a gh command as the bot
+
+`merge-bot gh` runs one `gh` command as the bot, in one plain line with no
+command substitution:
+
+```bash
+pnpm agent-tools merge-bot gh -- pr edit <n> --body-file <path>
+pnpm agent-tools merge-bot gh --repo <owner>/<name> -- pr comment <n> --body-file <path>
+```
+
+It mints the token itself, for the one repository, and gives it to `gh` alone.
+Without `--repo` the repository is the clone's own. Once `gh` has run, its
+output and its exit code are the command's. If `gh` was not run, a line that
+begins `merge-bot gh:` says why, and the exit code is 1 when something failed,
+2 when the command was typed wrongly and 3 when it is refused here.
+
+- **A closed list.** It runs `pr view`, `pr create`, `pr edit`, `pr comment`,
+  `pr ready` and `pr merge`, each with its own list of options, written in
+  full. `merge-bot gh --help` prints both, from the list the parser reads. The
+  options are listed because an allowed command has options that do something
+  else: `--jq` can read `gh`'s environment, which holds the token. `gh api` is
+  not on the list for the same reason, and because it can make any write.
+- **The scope is fixed by the command.** There is no `--scope`; the help shows
+  the scope of each command. `pr ready` holds `contents: write` beside
+  `pull_requests: write`: GitHub has been seen to refuse the second alone,
+  except for the bot's own draft in a public repository.
+- **A view of a private repository names its fields**, as in
+  `pr view <n> --json title,body,files`. The view's token reads pull requests
+  alone, and there GitHub refuses it the commits and the state of the checks,
+  which the plain view asks for.
+- **The text that was checked is the text sent.** The body file is read once,
+  and `gh` gets a copy of that text in a private directory. The caller's path
+  never reaches `gh`.
+- **Never the signed-in person.** A value without a token's shape stops before
+  `gh` starts, and `gh` gets a fresh configuration directory of its own, where
+  it finds no login. Of the caller's environment it gets the paths, the locale
+  and the network settings, and no other token, host or debug switch.
+- **The other actions come first.** In the clone's own repository `pr create`,
+  `pr comment`, `pr ready`, `pr merge` and a review request to Copilot are
+  refused, each with the name of the `merge-bot` action that does it. That
+  action makes checks that `gh` does not make. An earlier name of the
+  repository is recognised where the clone's file states the present one:
+  GitHub's answer to the mint gives the present name, and an answer that names
+  no repository stops the command.
+- **A merge elsewhere** needs `--merge` and `--match-head-commit` with the full
+  id of the commit that was judged, so a later push is not merged with it. The
+  rulesets of that repository bind the bot as they do for any merge. The merge
+  is made by the `gh` client, so its known limit on a blocked pull request
+  holds here: see "Why the REST endpoint, not the `gh pr merge` client" above.
+- **One pull request, by its number.** An address or a branch could name
+  another repository.
+
 ## Writing on a pull request's conversation
 
 `merge-bot pull-request <verb>` makes the bot's writes on a pull request's
@@ -691,6 +765,9 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   and refuse as a typed value before writing: a thread on another pull
   request or already resolved; a pull request that is not an open draft; a
   pull request that is not open.
+- `ready` holds `pull_requests: write` alone, which is enough for the bot's own
+  draft in a public repository. GitHub has been seen to refuse it in a private
+  repository, and on a draft that somebody else opened.
 - `local-review` posts a reviewer's report as one comment under the fixed
   head the merge command reads as a local review: a first line
   `**Local review (agent comment)**`, the reviewer, a line
@@ -724,8 +801,9 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
     of a pull request: where its listing is cut short and the commit is
     neither in it nor the head, the verb fails (exit 1). Neither posts anything.
   - **An earlier commit.** A review of an earlier commit of the pull request
-    is posted as that. The done line names the head too, and the review
-    counts for the head only if the content is the same.
+    is posted as that. The done line names the head too. An approval
+    counts only if its content is the same; a change request blocks either
+    way.
   - **Privacy.** The report goes on the pull request whole. Reading it for
     anything private before posting is the poster's duty; the verb refuses
     the one class of it a program can see, a machine-local path.

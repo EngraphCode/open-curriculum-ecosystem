@@ -1,0 +1,14 @@
+{
+  "rows": [
+    43,
+    133
+  ],
+  "breaks": {
+    "cap-live-in-all": {
+      "severity": "warning",
+      "places": [
+        "all plans"
+      ]
+    }
+  }
+}

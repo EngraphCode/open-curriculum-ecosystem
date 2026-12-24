@@ -18,8 +18,13 @@ When a conversation reaches its end, close with one message suited to the mode:
 
 ## Platform Adapters
 
-Generated thin pointers (do not hand-edit; regenerate via the skills adapter
-generator and verify with `pnpm skills:check`):
+Generated copies of this skill, each with its `references/` folder (do not
+hand-edit; regenerate with `pnpm skills:generate`, which `pnpm skills:check`
+verifies):
 
 - `.claude/skills/oak-under-the-hood/SKILL.md` — Claude Code adapter
 - `.agents/skills/oak-under-the-hood/SKILL.md` — cross-tool adapter
+
+The digest the MCP server serves is generated from the same files: after an edit
+to this skill or a reference, also run `pnpm under-the-hood-content:generate`.
+`pnpm check` verifies it.

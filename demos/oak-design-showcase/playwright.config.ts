@@ -28,8 +28,10 @@ export default defineConfig({
   webServer: {
     // The production server, not `pnpm dev`: the turbo test:ui / test:a11y
     // tasks depend on `build`, so the suites prove the BUILT artefact — a
-    // dev-only pipeline pass cannot green them. Direct runners build first
-    // (`pnpm build && pnpm test:ui`); an absent .next fails loudly here.
+    // dev-only pipeline pass cannot green them. Direct runners build first, from
+    // the repository root, with the packages the showcase uses
+    // (`pnpm exec turbo run build --filter=@oaknational/oak-design-showcase`),
+    // then run `pnpm test:ui` here; an absent .next fails loudly here.
     // Invoked directly (not via the `start` script) so the suite's instance
     // rides the probed port while the script's fixed 3020 stays for humans.
     command: `pnpm exec next start -p ${port}`,

@@ -24,8 +24,8 @@ last_reviewed: 2026-08-30
   evidence surfaces), the agentic-engineering Practice, and the
   [Oak Innovation Kit](strategy/stream-innovation-kit.md), which is intended to turn shared
   capability into excellent working experiences and trustworthy evidence. Then read the
-  latest snapshot in the [reports surface](../.agent/reports/) and the live
-  [high-level plan](../.agent/plans-backlog-2026-07/high-level-plan.md)
+  latest snapshot in the [reports surface](../.agent/reports/) and the
+  [plans](../.agent/plans/README.md)
 - **Not a developer?** → [Curriculum Guide](domain/curriculum-guide.md) — Oak's curriculum structure in plain language
 - **New to the repo?** → [Root README Quick Start](../README.md#quick-start) for setup, then [CONTRIBUTING.md](../CONTRIBUTING.md) for the development process
 - **A developer working with agents?** → [Working with this Repo for Devs](engineering/working-with-this-repo-for-devs.md) — the practical guide: how you direct the work, what the agents do around you, and what keeps the quality honest

@@ -139,6 +139,9 @@ const config: KnipConfig = {
         'src/validators/skill-form/validate-skill-form.ts',
         'src/validators/check-ci-parity/validate-check-ci-parity.ts',
         'src/validators/plan-schema/validate-plan-corpus.ts',
+        'src/validators/planning-ontology/validate-planning-ontology.ts',
+        'src/validators/planning-reference/validate-planning-reference.ts',
+        'src/validators/usage-events/validate-usage-events.ts',
         'src/validators/workspace-config-isolation/validate-workspace-config-isolation.ts',
         'src/validators/notion-fence/validate-notion-fence.ts',
         'src/validators/reference-direction/validate-reference-direction.ts',
@@ -290,7 +293,7 @@ const config: KnipConfig = {
       project: ['src/**/*.{ts,css}'],
     },
     'packages/core/graph-core': {
-      project: ['src/**/*.{ts,css}'],
+      project: ['src/**/*.{ts,css}', 'smoke-tests/**/*.ts'],
     },
     'packages/core/result': {
       project: ['src/**/*.{ts,css}'],
@@ -332,14 +335,13 @@ const config: KnipConfig = {
       project: ['src/**/*.{ts,css}'],
     },
     'packages/libs/graph-ingest': {
-      // Source entries behind the dist-pointing exports map (see oak-eslint
-      // note on the removed `development` condition). Only the subpaths not
-      // already reachable from knip's default entries need declaring.
-      entry: ['src/turtle/index.ts', 'src/source-path/index.ts'],
-      project: ['src/**/*.{ts,css}'],
+      project: ['src/**/*.{ts,css}', 'smoke-tests/**/*.ts'],
     },
     'packages/libs/graph-project': {
       project: ['src/**/*.{ts,css}'],
+    },
+    'packages/libs/graph-validate': {
+      project: ['src/**/*.{ts,css}', 'smoke-tests/**/*.ts'],
     },
     'packages/libs/logger': {
       project: ['src/**/*.{ts,css}'],

@@ -1,0 +1,49 @@
+# What is in progress: each work plan that is taken and not closed, with who holds it and since when.
+#
+# ?under is the live delivery plan that it is counted in: one that it serves, or whose slot it takes. It has
+# no value where there is none.
+#
+# ?longAgo is true for a work plan that somebody has to ask about: one taken for more than 24 hours, and at
+# once one whose `taken_at` lies ahead of the present, since that time is wrong. At 24 hours to the second it
+# is not yet long ago, and without a time nothing says for how long. The 24 hours are a start value, to be
+# changed from what `taken_at` against `closed` shows.
+#
+# ?detail is always a whole text, also where a rule is broken and the agent, the role or the time is
+# missing. Of two times the later counts. A plan gives one row, or one for each holder and
+# each live delivery plan where a rule is broken and it has two of either.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?plan ?title ?detail ?longAgo ?under
+WHERE {
+  ?plan a plan:WorkPlan ;
+    plan:takenBy ?holder .
+  FILTER NOT EXISTS { ?plan plan:closing ?closing }
+  OPTIONAL { ?holder plan:agent ?agent }
+  OPTIONAL { ?holder plan:role ?role }
+  OPTIONAL {
+    SELECT ?plan (MAX(?time) AS ?takenAt)
+    WHERE { ?plan plan:takenAt ?time }
+    GROUP BY ?plan
+  }
+  OPTIONAL {
+    SELECT ?plan (MIN(?anyTitle) AS ?title)
+    WHERE { ?plan plan:title ?anyTitle }
+    GROUP BY ?plan
+  }
+  OPTIONAL {
+    ?plan plan:serves|plan:takesSlotOf ?under .
+    ?under a plan:DeliveryPlan ;
+      plan:state plan:live .
+  }
+  BIND(CONCAT(
+    COALESCE(STR(?agent), "an agent with no name"),
+    " (", COALESCE(STR(?role), "no role given"), ")",
+    " since ", COALESCE(STR(?takenAt), "no time given")
+  ) AS ?detail)
+  BIND(COALESCE(
+    <urn:value:now> - ?takenAt > "PT24H"^^xsd:dayTimeDuration || ?takenAt > <urn:value:now>,
+    false
+  ) AS ?longAgo)
+}
+ORDER BY ?plan ?under ?detail

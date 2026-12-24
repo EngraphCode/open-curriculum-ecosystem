@@ -1,0 +1,63 @@
+@prefix plan:  <https://example.org/oce/planning#> .
+@prefix theme: <https://example.org/oce/theme/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+# The themes of this repository, which are its impact areas. They are read from
+# .agent/plans/impact-areas.md, which is their home: change them there first, and then here, word for
+# word. Another repository that uses the planning ontology has a list of its own, and not this one.
+
+<https://example.org/oce/themes/open-curriculum-ecosystem> a skos:ConceptScheme ;
+  rdfs:label "Impact areas"@en ;
+  skos:definition "The parts of the product that a plan can change."@en ;
+  plan:themesOf <https://example.org/oce/repository/open-curriculum-ecosystem> .
+
+theme:served-surface a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "served-surface"@en ;
+  skos:definition "The tools, resources, and allowlist the app serves over MCP"@en .
+
+theme:guidance-content a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "guidance-content"@en ;
+  skos:definition "The served getting-started guidance for AI assistants, and its authoring/ingest pipeline"@en .
+
+theme:auth-and-access a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "auth-and-access"@en ;
+  skos:definition "Authentication, sign-in configuration, and access gating"@en .
+
+theme:analytics-and-observability a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "analytics-and-observability"@en ;
+  skos:definition "Usage analytics, error monitoring, and telemetry, under the ratified privacy posture"@en .
+
+theme:conformance-and-standards a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "conformance-and-standards"@en ;
+  skos:definition "Protocol-conformance suites, spec-version compliance, and their CI guards"@en .
+
+theme:packaging-and-distribution a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "packaging-and-distribution"@en ;
+  skos:definition "Store listings, submission packages, screenshots, and channel delivery"@en .
+
+theme:content-workspace a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "content-workspace"@en ;
+  skos:definition "The model-behaviour content workspace and its reviewer-facing views"@en .
+
+theme:practice-and-estate a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "practice-and-estate"@en ;
+  skos:definition "The engineering practice, agent estate, and planning estate itself"@en .
+
+theme:design-system a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "design-system"@en ;
+  skos:definition "The Oak Open Curriculum Design System — tokens, themes, identities, class library, the component tier, and its studio sync"@en .
+
+theme:innovation-kit a skos:Concept ;
+  skos:inScheme <https://example.org/oce/themes/open-curriculum-ecosystem> ;
+  rdfs:label "innovation-kit"@en ;
+  skos:definition "The cross-demo composition, assurance, evidence, and reuse substrate that turns Oak capabilities into independent working experiences"@en .

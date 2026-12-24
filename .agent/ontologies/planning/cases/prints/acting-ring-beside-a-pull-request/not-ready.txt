@@ -1,0 +1,13 @@
+Not ready (6)
+- The search itself (alpha/work-plans/work-plan-2.md)
+  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md): the evenings that are cold
+- Labels that carry the soil (alpha/work-plans/work-plan-3.md)
+  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md): the evenings that are cold
+- Labels that carry the light (alpha/work-plans/work-plan-4.md)
+  - waits for The search itself (alpha/work-plans/work-plan-2.md): the three steps as the search uses them
+- Give back the soil of the older packets (alpha/work-plans/work-plan-6.md)
+  - waits for pull request https://example.org/gamma/pull/14: a screen for the desk
+- Find the cold evenings (beta/work-plans/work-plan-10.md)
+  - waits for Labels that carry the soil (alpha/work-plans/work-plan-3.md): the size of a label
+- Send one message (beta/work-plans/work-plan-11.md)
+  - waits for Find the cold evenings (beta/work-plans/work-plan-10.md): the evenings that are cold

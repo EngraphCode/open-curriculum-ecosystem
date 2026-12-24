@@ -1,0 +1,32 @@
+# Two strategic plans of one initiative, or two delivery plans of one strategic plan, in one `place`. This is
+# a query because it compares the `place` of two plans, which no shape here can do.
+#
+# Each plan that shares a place is named, whatever its state, since the field to change is in one of them. The
+# message names no other plan, or each of three plans in one place would give its row twice.
+PREFIX plan: <https://example.org/oce/planning#>
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  VALUES (?tier ?parentTier ?message) {
+    (
+      plan:StrategicPlan
+      plan:Initiative
+      "Another strategic plan of the same initiative has the same `place`. Give each strategic plan of an initiative a `place` of its own."
+    )
+    (
+      plan:DeliveryPlan
+      plan:StrategicPlan
+      "Another delivery plan of the same strategic plan has the same `place`. Give each delivery plan of a strategic plan a `place` of its own."
+    )
+  }
+  ?parent a ?parentTier .
+  ?subject plan:serves ?parent ;
+    a ?tier ;
+    plan:place ?place .
+  ?other plan:serves ?parent ;
+    a ?tier ;
+    plan:place ?place .
+  FILTER(!sameTerm(?subject, ?other))
+  BIND(sh:Violation AS ?severity)
+}

@@ -13,7 +13,7 @@ fitness_content_role: drainable-buffer
 Current-session observations. Archived rotations sit under `archive/`; those written before
 2026-12-02 are named `napkin-<date>.md`.
 
-Append below. Rotate when over ~400 lines (`graduate`
+Append below. Rotate when over ~500 lines (`graduate`
 step 6): extract every behaviour-changing entry, merge into `distilled.md` or graduate to a
 permanent home, verify the home, then archive and start fresh. Rotation is the preservation
 step AFTER processing — never a fitness-relief move or a queue (owner correction, 2026-07-06).
@@ -2780,6 +2780,8 @@ Coordinator from its dialogue.
 
 - **An agent told that its brief is all it needs still loads the project's instructions.** A definition
   with `omitClaudeMd: true`, or a session started with `CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`, does not.
+  Started with `--agent`, the session loaded them in spite of `omitClaudeMd` (Claude Code 2.1.357,
+  one instance, 2026-12-23).
 - **Candidate for the `experiment` skill:** its page has no line for the owner's own questions, each
   with whether this run answers it, and none for what was left out of the cases, and by whom.
 
@@ -2799,6 +2801,30 @@ Coordinator from its dialogue.
 It covers what the seat remembers after one compaction, its transcript and its delegates' reports. The
 readings in the delegates' own transcripts were not swept. A further pass found only these again.
 
+## 2026-12-23 — a rule's scan that linted nothing reported no violations
+
+- A one-off script went through every tracked code file outside `.agent/`, and gave those whose text
+  holds `.agent` to ESLint's `Linter` with one rule and `files: ['**/*']`. It printed zero reports
+  and exited 0. ESLint had answered "No matching configuration found" for the 527 TypeScript files
+  whose text holds `.agent`: that pattern alone brings no such file into a configuration, and one
+  that names the extensions does. The script counted files not linted, which is what showed it. A
+  scan is believed once it finds the known case on the unmended tree.
+
+## 2026-12-23 — two skills' evaluation cases had their scenarios in the skills' own texts
+
+- **The scenario was already in the skill.** Before a further run of the stored evaluation cases of
+  `metacognition` and `proportionality`, each case was read beside its skill. The case of
+  `metacognition` turns on "only agent" and the comms watcher, "commits pushed" said before the push,
+  and matching the surrounding code: the three examples its canonical file gives under "Fluency Is a
+  Warning". The case of `proportionality` is a dependency update that turns up an advisory, for a
+  free service for teachers: the skill's worked instance of the dependency sweep. An answer written
+  with the skill can repeat its text, so a pass shows no judgement.
+- **The answers named their arm.** Each case's prompt asks for the skill by name. All six stored
+  answers written without it, three for each case, say near the start that it is not available, so a
+  judge given them blind knows which arm it reads. No later run is stored beside either skill.
+- What it changes: search the skill's text, its references included, for a case's scenario before the
+  case is kept, and read a few blinded answers before paying for the rest.
+
 ## 2026-12-23 — Alder spins Sapling (87ec99), Implementer: a procedure in a document, settled by running it
 
 - **A procedure written as commands in a document was settled by running it, not by reading it**
@@ -2808,3 +2834,307 @@ readings in the delegates' own transcripts were not swept. A further pass found 
   the ruling allows, and only a must-pass case could show that. Two runs of the test script had
   proved nothing, because of mistakes in the script itself. What worked: for each condition, one
   case on each side, and a check that each case failed or passed for the reason it was written for.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: the front-matter mode of `graph-ingest`
+
+Seen with `jsonld` 9.0.0, `yaml` 2.9.1 and `n3` 2.13.12.
+
+### Seen, one instance each
+
+- **jsonld's safe mode let several losses through in silence.** It refused an unknown key and a
+  relative address with a space in it. It raised nothing for a `null`, for an empty array outside
+  an `@list`, for a prefixed key such as `ex:foo`, or for a key named `__proto__`, and none of
+  these but `ex:foo` left a statement. An empty string where the context asked for an address
+  became the document's own address, so a plan would have served itself.
+- **The expanded form shows a lost list.** `jsonld.expand` kept an empty array as an empty
+  property, and an `@list` one as `{"@list": []}`. The loader told the two apart there, with no
+  field named in the code and no reading of the context.
+- **YAML 1.2 read some names as numbers.** `57e10234` became `Infinity`, `007` became `7`, and a
+  number of twenty digits lost its last ones. Comparing the scalar's `source` with `String(value)`
+  found all three, and also refused `4.0`. It did not find `1e-7`, which reads back as typed and
+  which `jsonld` then writes as `0`: a value is kept only if it comes through the last step, not
+  the first.
+- **A parser gives a lost comment to the next key, so look for the text and not for the value that
+  lost it.** `yaml` takes `#518` for a comment when a wrapped text goes on with it. It hung that
+  comment on the value, on the value after it, on the next key, on a list or on the document, by
+  where the line stood. A check of each value's own line missed the wrapped forms, which a second
+  review found; the mend proposed for those would have missed the left margin. Reading the lexer's
+  pieces for a `#` with text hard against it found every place in one loop, with its exact line.
+  In the 6,729 tracked Markdown files this occurred 13 times in front matter, and all 13 were text
+  cut short.
+
+### What worked
+
+- **Trying the libraries in a scratch script before saying the job back.** Three short scripts
+  found the losses above before any code was written, and most of them became rules and tests of
+  the loader.
+- **Trying each value alone once the whole had failed.** The processor stops at its first fault
+  and names no key for some. Expanding each value by itself laid the fault on the right field, and
+  named every unknown key of a file in one run. It replaced a search for the field by its text,
+  which could not choose between two fields that held the same words.
+- **Counting in the real files before choosing a rule.** Refusing every `#word` looked too strict
+  until the count showed no true comment written that way here.
+- **A mutant that no test caught had two meanings.** One showed a guard that nothing needed, and
+  the guard was removed. The other showed a test too short to fail: a wrong count of places still
+  fell on the last line. Each had to be read before it was answered.
+- **Running a reviewer's scripts on the old build and the new one, and reading the difference.**
+  It showed each change of behaviour, and that nothing else had moved.
+
+### Mistakes
+
+- **A message was made from a rule and not read as its author would read it.** Advice to use
+  quotes was given for a number with a note beside it, where quotes would have made it a text, and
+  for a tab used as an indent. Printing every message for a list of real slips showed these; the
+  tests, which asked for the name of the fault, did not.
+- **Linting one Markdown file linted them all.** `markdownlint-cli2 <file>` added the repository's
+  own globs to the file named, and read 2,282 files on a loaded computer. With `--no-globs` it
+  read the one file.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: the graph functions
+
+- **A list of what is wrong had one more hole each time; a closed table of what is right shut
+  them together.** `graph-validate` first refused the shapes that its author had seen the SHACL
+  engine pass over. A security reader then found about twenty more forms that passed in
+  silence: a shape that was not there, broken lists, `"true"` as a text, two paths. The mend
+  was not twenty more refusals. A table came to hold every term that a shape may use, with the
+  kind of its value; one walk read the shapes by it from those with a target; and whatever
+  speaks of SHACL and was not read is refused. The reader's second pass found few holes, and
+  each was a row that was too loose, such as a list with an address taken for a path. The table
+  and its walk came to about twice the lines they replaced, much of it messages that tell an
+  author what to write. Scope: one package, two readings, this day.
+- **The SHACL engine missed a fault that `sh:and` beside `sh:path` should have found**
+  (`rdf-validate-shacl` 0.7.0, a probe this day). A property shape held a path and an `sh:and`
+  whose member was a property shape. On data with one fault the engine gave no result and no
+  error. The same constraint written as `sh:node [ sh:and ( ... ) ]` gave the one result on
+  that data and none on data that kept the rule. `sh:or`, `sh:xone`, `sh:not`, `sh:node` and
+  `sh:qualifiedValueShape` in the same place were right. What found it was a probe for each
+  construct with data known to break it: a run that reports no fault looked the same as a rule
+  that never ran. Scope: this version of the engine.
+- **The query engine answered `SERVICE SILENT` with one empty row and no error** (`oxigraph`
+  0.5.14 for JavaScript, a probe this day). This build cannot make the call. Without `SILENT`
+  it threw, but only when the clause was evaluated, so a query over data that never reached it
+  passed. A caught error was therefore no guard, and `select` refuses the clause from the
+  query's text before it runs. Scope: this version and build.
+- **A generated comparison with the engine missed what its generator never wrote.** 748,800
+  queries showed no `SERVICE` that got past the reader of the text. The security reader then
+  found one: the engine accepts `PREFIXex:` with no space, the generator always wrote the
+  space, and the undeclared prefix hid the word. The later comparison varied the declarations
+  too, and used a better oracle: put a word that is no keyword where the keyword stood, and if
+  the engine no longer reads the query, it was a keyword there. Scope: one reader, this day.
+- **Breaking the code on purpose showed what the count of tests did not.** With every test
+  green, two of eleven deliberate breaks were caught by none. One had no test. Looking into
+  the other showed a real fault: a declared prefix `urn` made `<urn:value:now>` plain text. In
+  a later round the counts of failing tests were too high, because a slow test had run out of
+  time on a loaded computer; it would have made an uncaught break look caught. Printing the
+  names of the failing tests, and not their number, told the two apart. A break that makes a
+  loop endless also needs a time limit of its own, with the file put back whatever happens:
+  one such run was cut short and left the broken file in the tree until it was put back.
+
+## 2026-12-23: Brazier turns Scorch (18bec3), coordinating the planning and delivery framework
+
+- **A format was tried by hand on the plan that proposed it, before its checker was built.** One
+  agent took under four minutes and could not fill 39 of 212 required fields. Reviews of the same
+  format had not found this. A second agent, given only the files, had the right order of work and
+  could not say who gains from most of it. Candidate for the plan skill: try a format on its own
+  plan, and have a reader who knows nothing use the result, before building what checks it.
+- **A rule can be complete on paper and never fire.** Seven constraints had checks that read things
+  no plan file had a field for. Ask of every rule: which real file would make it refuse?
+- **A mark's presence was read as its truth, at three levels in one day.** One agent read the names
+  of checks and called 33 constraints checked; 7 were not. The seat passed the count to the owner.
+  The framework's own `agreed` field has the same weakness: a program sees that it is there and not
+  that it is true. A count that sizes work gets a second reader, and a check says which of the two
+  it proves.
+- **Writing the list of terms before the file found what several readings of the plan had not:** two
+  words for one ending, a value refused where the agreed text allows it, and a claim that no later
+  field was needed. Ask for the list and read it whole.
+- **A scope was cut on a relayed reading of the owner's words, and he reversed it.** Act on the
+  words, and mark a reading as a reading.
+- **A review of a pull request is posted at the commit it was made on, before `main` is brought
+  in,** because the merge tool stamps it with the current head. A reviewer's brief asks at the start
+  for a report fit to post, ending in the verdict line that the tool reads. Leaving it out cost one
+  extra round.
+
+### Skill use
+
+- `skill:start-right` held: the ordinary opening, with the briefing from the session before.
+- `skill:step-back` harm: its readers advised a smaller plan, and the seat followed them against the
+  owner's requirement. The advice was sound on cost and silent on what the thing was for.
+- `skill:metacognition` changed: after the owner's correction, every constraint was given a holder
+  instead of a second smaller cut.
+- `skill:reason` changed: the choice of engine was put to a measurement and not to argument.
+- `skill:proportionality` held: reviews stayed at two rounds.
+- `skill:concept-exploration` changed: at the close it joined three separate incidents into one, a
+  mark read as the truth.
+- `skill:checkpoint` changed: the sweep found a page in this repository that is behind its source.
+- `skill:retrospective` missed: no moment asked for it, and the cost of planning before anything ran
+  deserves one when the first checks have run.
+
+## 2026-12-23 — Callisto herds Radiance (d71bb0), Coordinator: what stops a command, and what a check can miss
+
+Written by an Implementer from the Coordinator's notes.
+
+### Seen, one instance each
+
+- **The gate slots read free while two gates ran.** `pnpm agent-tools:gate-slot status` showed all
+  three slots free while two push gates of another repository ran on the same computer. A slot is
+  taken by OCE's own push hook around its full check, so a hook that does not ask for one is not
+  counted. `no-unbounded-host-load` gives that status as the reading in place of counting
+  processes: this day it held for OCE's own gates only. What it changes: before a full check on a
+  computer that several repositories share, the running `.husky/pre-push` processes are counted as
+  well.
+- **A stopped command, repeated elsewhere, was not stopped.** Claude Code's check on removals had
+  wrongly stopped a command that removed nothing. Repeated word for word in a throwaway project,
+  the same command ran twelve times out of twelve. The words alone did not decide it, and what did
+  was not found. What it changes: a clean repeat elsewhere does not show that a command is safe
+  from a stop, so the form is avoided, as `running-commands-zsh.md` says, and not tested into use.
+- **A hook's "allow" did not spare a call the permission check.** For a call that held a zsh
+  expansion with a flag in brackets, the guard hook answered "allow", and Claude Code did not take
+  it. Its debug log said that the rule check objected or could not run, so the full permission
+  pipeline decides. What it changes: the cure for such a stop is another way to write the command,
+  not a wider "allow" in a hook.
+- **A count of answered prompts was not a count of prompts.** A prompt that ran out in a subagent
+  was recorded as a refusal, so a search for answered prompts alone could find none where agents
+  had stood waiting. What it changes: a claim of "no prompts" counts the refusals too, and says
+  which records it read.
+
+### Mistakes Made
+
+- **A brief asked for what a rule bars.** The Coordinator told a reader to try two git scripts in
+  a throwaway repository, which clause 3 of `unattended-seats-never-prompt` rules out. The reader
+  had read the rule, followed the brief and named the clash only afterwards. The reader found
+  three faults by reading the scripts (pull request 580). The git trial confirmed one of them,
+  that the fold script did not say whether the branch was still on the remote, and showed that
+  `set -e` stopped nothing wrongly. A run of the lockfile rebuild, which is no git script,
+  confirmed another. What it changes: a brief that asks for a trial of git names a registered
+  worktree cut for the purpose, or plain shell on copied files, and a reader who sees the clash
+  says so before the trial.
+
+## 2026-12-23 — Alder spins Sapling (87ec99), an Implementer: reading before a wide edit
+
+- **In one trial, a whole reading before a wide edit paid** where a missed place would cost more
+  than about 3 dollars to find later (one instance). Scope: that trial; the figure is its own, not
+  a threshold.
+
+## 2026-12-23 — Eclipse lifts Dawn (2a9d34), Coordinator: sorting the rules
+
+Written by an Implementer from the Coordinator's notes. One piece of work, this day: twelve of the
+127 rule files were read as 189 duties, and each duty was given a proposed place.
+
+- **The words were kept and the places failed.** Two readers, a settler and a loss reader had
+  passed the lists. The loss reader held words against words and could not see a place. A later
+  reader asked of 70 duties whether everyone whom the duty binds reads the new place before the
+  act: for 37 the answer was no. Most kinds of started agent are shown one line for each rule;
+  Explore and Plan are shown none. An implementer is not sent to `start-right` (seen for it,
+  inferred for the other kinds). What worked was that question. It was asked of 70 of the 189
+  duties; the next reading asks it of every one.
+- **"No sentence was lost" was shown on paper only.** An outside reviewer asked what showed that
+  one agent would behave better, and nothing did. The next stage, already planned and priced, was
+  stopped on that question.
+- **Three trials ran before anybody opened the skill `experiment`.** Its step 4 wants the owner's
+  sign-off on the page before anything runs, "a pilot included", and none of the three had it.
+  They had gone by other names, such as a pilot, a reading and a comparison. The skill's
+  description names pilots and comparisons, so for two of the three the name of the work was
+  enough to find it.
+- **An estimate for a form not yet tried was several times too low.** The twelve rules were put at
+  9 to 19 dollars and cost 90.51, and 112.80 with the rounds that followed. A next wave of fifteen
+  rules was put at 23 to 29, and one of ten, once the twelve had been priced, at 86 to 103; neither
+  wave has run. The first reading alone cost 17.09, inside its estimate: what was missing was the
+  second reader, the settlers and the loss readers. An estimate for a new form names every step,
+  the checking included.
+- **A mend that wrote short texts afresh halved four duties that had been whole.** The duties had
+  been joined into short texts, and the mend answered most of the faults that a reader had named.
+  The second reading found the four new losses only because it looked beyond its own list. The mend
+  after that began by putting the first version's exact words back.
+- **A last fresh reader still found losses.** After two readers and a mend, somebody new held the
+  167 duties that name a guard or a ruling of the owner's against the final texts: 24 had lost a
+  condition or a part of their words, half of them by one shared omission. The readers before had
+  worked on texts that a mend then changed. What worked was one fresh reading after the last mend,
+  of the guards alone.
+- **Being told a duty went with keeping it, for two duties of the four compared.** From 21
+  December until a hook began to refuse such a write, implementer runs that wrote to GitHub always
+  did so as the bot in 5 of 107 where they had only the rule's name, in 50 of 74 where the brief or
+  the definition said it, and in 43 of 56 where some of the rule's text had come back to them from a
+  tool. One plain command in each call was broken in 1,730 of 1,809 calls, by 21 agents, before a
+  message of the owner's that gave the duty and its reason, and in 38 of 3,305 after it; that was
+  one message on one evening, so what it said cannot be told apart from who said it and how fresh it
+  was. For two others, a piped exit code and staging by wildcard, no such difference could be shown.
+  No cause is shown either: nobody gave the briefs out by chance, and whoever wrote the duty into
+  one may already have meant to use the bot.
+- **Waking agents after a pause cost more than their work.** They loaded their whole past again:
+  12.58 of the 19.04 dollars of one last round. A fresh agent given only the rows and the findings
+  was the cheaper way proposed; it was not tried. See the entry of 2026-12-22 on what an agent
+  costs: its context times its turns.
+
+## 2026-12-24 — Callisto herds Radiance (d71bb0), Coordinator: what a brief and a page are for
+
+Written by an Implementer from the Coordinator's notes. One piece of work, this day.
+
+- **Three briefs asked reviewers for a file that is not theirs to write.** A reviewer's
+  definition withholds the Write and Edit tools, so each report came in the hand-back, and somebody
+  else had to put it into a file. The briefs missed a stated duty: `coordinator.md`
+  (`.agent/sub-agents/templates/`) has reviewers return findings in the hand-back and an implementer
+  carry them to their record. What it changes: a brief says that the hand-back's text is what will
+  be posted, and names who writes the file for `merge-bot pull-request local-review --file`.
+- **A page for one person's hour was checked for its facts before its use** (one instance). It was
+  corrected three times for facts and grew each time. The first reader who was asked "can you do it
+  in the hour, from this page alone?" said no, and the page was then cut to a quarter. What it
+  changes: a page for a person's limited time is first read cold for its use, by somebody who is
+  asked that question, and only then checked for its facts.
+- **A message asking a running agent for what its context held, its reasoning included, was
+  refused by the platform and ended the agent.** Ask what is done, what is left, which files hold
+  the results and what is running (one instance, 2026-12-16).
+- **A running checkpoint was stopped because the owner asked for a quick one:** a request for a
+  thing while one like it is running was a request for another (one instance, 2026-12-21).
+- **Two small jobs, one read-only and one mechanical, were started without a say-back and premise
+  review;** the mechanical one was told instead to list what it found and stop if that differed
+  from the brief (one session, 2026-12-21).
+
+## 2026-12-24 — an Implementer for Aurora spins Gloom (f39742): a check over a graph
+
+- **A wrong value became right between two readers of it, so the check that came after passed it.**
+  A program read a JSON file, made a graph of it with JSON-LD, and held the graph to SHACL shapes.
+  JSON-LD wrote the number `1e-7` as the whole number 0, and gave a whole address in a word's
+  field the same address as the word itself. Both wrong files passed, though each shape was
+  right. 129 cases had given what they said, and none held such a value. A reviewer found it by
+  making wrong values that no case had. What it changes: whoever checks a value after a
+  conversion also asks what the conversion can turn into a right value, and makes a test of
+  each by giving the wrong value to the first reader and not to the check. Seen in one program,
+  in two kinds of value.
+
+## 2026-12-24 — Anvil tracks Brimstone (fcbd75), Coordinator: what a planning lane showed about plans
+
+Written by an Implementer from the Coordinator's notes. One lane, the night of 23 to 24 December;
+one instance each, but for the fourth, which is a measurement.
+
+- **A list of owed edits went stale within a day.** It was kept in a temporary folder. The edits
+  were made and the list was not kept up: of its first 77 points, two were still edits to make and
+  four were work still to be placed. What it changes: an owed edit goes, on the day it is found,
+  into the plan that will do it.
+- **A plan handed work to another plan that did not name it.** The first said that a set of duties
+  belonged to the second, and the second did not mention them. What it changes: whoever writes
+  that work belongs elsewhere opens the other plan and finds it there.
+- **A price made from an average for each agent was two to four times too low.** The average came
+  from eighteen early runs. What it changes: the measure is what a whole work plan cost, with its
+  reviews, its mends and its landing. The entry of 2026-12-23 on sorting the rules has an estimate
+  that fell short in the same way, with the checking left out.
+- **Past a certain size, a fresh agent is cheaper than waking the old one.** After a pause of more
+  than five minutes an agent's whole context is written again. Measured over 295 agents: above
+  about 250,000 tokens of context a fresh agent with a short brief is cheaper, and below about
+  200,000 the old one is. This puts figures to what the entries of 2026-12-22 and 2026-12-23 say
+  of an agent's context.
+- **A reader who held nothing else stopped at four places in a question that three had passed.**
+  The text was a card for the owner; its author and two readers had found it clear. What it
+  changes: the last reader of a question knows as little as the person who will be asked it.
+- **One question took out what two rounds of mending had left in.** A reader who had not written
+  the plan asked of each of its work plans: "What could nobody do the day after, if this were left
+  out?" Three of the twelve went, and one question to the owner went with them. The two mending
+  rounds before had taken out none. What it changes: a finished plan is asked this, one work plan
+  at a time, by somebody who did not write it.
+
+## 2026-12-24 — the reason for a check, tried on the real tool
+
+- **A check was about to be changed for a reason that was not true** (one instance). It was
+  believed that a header with `!` makes a major version, because the check's file is named
+  `prevent-accidental-major-version`. The real analyser made no release from such a header, and the
+  check's message and the documentation had to be written again. What it changes: before a check is
+  changed for a reason, the reason is tried on the real tool, before anybody builds.

@@ -12,7 +12,7 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, befo
 
    - `.agent/memory/active/distilled.md` — refined cross-session entries from prior field-notes rotations.
    - `.agent/memory/active/field-notes.md` — recent surprises and candidate tags.
-   - **[`.agent/memory/operational/pending-graduations.md`](../../../../memory/operational/pending-graduations.md) (the pending-graduations register)** — the structured list of captured candidates with per-item `captured-date`, `source-surface`, `graduation-target`, `trigger-condition`, and `status`. Items with `status: due` or `status: overdue` are the primary graduation candidates for this pass. Items with `status: pending` are reviewed to see whether their trigger condition has fired since last consolidation. The empty buffer is the target, so any item that has lingered is `overdue`, and every item is **decided in the pass** — graduate it, reject it, or confirm it duplicate. The disposition is recorded by the landed artefact and the commit, not a ledger; the decision-debt count metric (ADR-144) reports the live count and gates on it. The register was split out from `repo-continuity.md § Deep consolidation status` on 2026-04-30; older references to that location route here.
+   - **[`.agent/memory/operational/pending-graduations.md`](../../../../memory/operational/pending-graduations.md) (the pending-graduations register)** — the structured list of captured candidates with per-item `captured`, `source`, `target`, `trigger`, `size` and `status`. Items with `status: due` or `status: overdue` are the primary graduation candidates for this pass. Items with `status: pending` are reviewed to see whether their trigger condition has fired since last consolidation. The empty buffer is the target, so any item that has lingered is `overdue`, and every item is **decided in the pass** — graduate it, reject it, or confirm it duplicate. The disposition is recorded by the landed artefact and the commit, not a ledger; the decision-debt count metric (ADR-144) reports the live count and gates nothing. The register was split out from `repo-continuity.md § Deep consolidation status` on 2026-04-30; older references to that location route here.
    - **[`.agent/memory/operational/open-questions.md`](../../../../memory/operational/open-questions.md) (the open-questions register)** — the structured list of non-urgent unresolved decision-shapes with `Q-NNN` identity, context, deferral reason, suggested resolution path, status, and links. Open entries are not graduation candidates by default; they are consolidation-time questions to answer, surface to owner, withdraw, or leave open with deferral-honesty.
 
    **7a. Scan for ADR-shaped and PDR-shaped doctrine** (do this *before* applying the three outcomes below). Walk every entry in `distilled.md` and every recent field-notes surprise and ask two questions:
@@ -20,20 +20,20 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, befo
    **Is this ADR-shaped?** An entry is ADR-shaped when:
 
    - It names an **architectural constraint, trade-off, or boundary** (not just an operational convention);
-   - It is **stable across sessions** (has survived at least one subsequent session without correction);
+   - It is **settled**: validated by implementation, by surviving at least one later session uncorrected, or by an owner correction ([`pending-graduations.md`](../../../../memory/operational/pending-graduations.md) §What belongs here). Any one of the three is enough, and a first instance is not held back for a second ([`distilled.md`](../../../../memory/active/distilled.md));
    - It has **no existing governance home** (no ADR, no host reference or governance doc, no README section that already covers it);
    - It shapes **this repo's product architecture** (the next contributor in this repo would re-derive this decision without an ADR).
 
    **Is this PDR-shaped?** An entry is PDR-shaped when:
 
    - It names a **decision about how the Practice itself operates** (review discipline, planning discipline, knowledge-loop discipline, reviewer authority, consolidation discipline, agent infrastructure, cross-platform architecture, etc.) — substance about the Practice as a system, not about a specific repo's product;
-   - It is **stable across sessions**;
+   - It is **settled**, in the same sense;
    - It has **no existing Practice-governance home** (no PDR in `.agent/practice-core/decision-records/`, no section in the trinity that already covers it);
    - It would be **re-derived across repos** in the Practice network if not recorded. The adopter scope test: ADR adopter = next contributor in this repo; PDR adopter = next Practice-bearing repo that hydrates the Core. Decisions that would be re-derived across repos are PDRs; decisions re-derived within this repo are ADRs. See PDR-019 for the full reusability test.
 
    Pattern-shaped governance (e.g. reviewer dispatch patterns, review-discipline patterns) takes the PDR shape with `pdr_kind: pattern` frontmatter, not a memory/patterns entry. See PDR-007.
 
-   Surface ADR candidates and PDR candidates explicitly to the user as two separate numbered lists, with a one-line justification each. In a dedicated pass, the primary agent then writes the PDRs on best effort: the list is for the owner to read, not an approval gate ([PDR-104](../../../../practice-core/decision-records/PDR-104-best-effort-doctrine-authoring-in-consolidation.md)). For ADRs, and in any other pass, the user decides which to promote, which to send to other governance surfaces, and which to leave distilled for further validation. **Do not silently leave ADR- or PDR-shaped doctrine unpromoted** — that is the enforce-edge failure mode ADR-131 §Self-Referential Property warns about. If nothing qualifies in a given category, say so and move on.
+   Surface ADR candidates and PDR candidates explicitly to the user as two separate numbered lists, with a one-line justification each. In a dedicated pass, the seat that [step 8](step-8.md), item 3, names then writes the PDRs on best effort: the list is for the owner to read, not an approval gate ([PDR-104](../../../../practice-core/decision-records/PDR-104-best-effort-doctrine-authoring-in-consolidation.md)). For ADRs, and in any other pass, the user decides which to promote, which to send to other governance surfaces, and which to leave distilled for further validation. **Do not silently leave ADR- or PDR-shaped doctrine unpromoted** — that is the enforce-edge failure mode ADR-131 §Self-Referential Property warns about. If nothing qualifies in a given category, say so and move on.
 
    **7b. Apply graduation to each distilled entry.** For each entry, apply two criteria:
 
@@ -57,7 +57,7 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, befo
    - **Stable, no home found** — a finding: either the substance was classified wrongly, and it is classified again, or its home is missing, and the home is made (`.agent/memory/operational/ephemeral-to-permanent-homing.md`). It does not stay in distilled.md.
    - **Not yet stable** — leave in distilled.md for further validation.
 
-   Always graduate useful understanding — fitness pressure on the target doc is handled in step 9 via the three-zone scale, never by deferring graduation. The barrier is "stable and useful enough to place," not "no longer agent-operational." Common destinations:
+   Always graduate useful understanding — fitness pressure on the target doc is handled in step 9 via the three-zone scale, never by deferring graduation. The barrier is "stable and useful enough to place," not "no longer agent-operational." Common destinations (the directives, the rules and the Practice Core, its PDRs included, are edited only by the seat that [step 8](step-8.md), item 3, names; that item also says how any other seat hands such a lesson over):
 
    - **Rules / principles** codified in `.agent/directives/principles.md`.
    - **Host-repo architectural decisions** → ADRs in the host's decision-record directory.
@@ -72,14 +72,14 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, befo
 
    **7b.1. Drain the open-questions register.** Walk every entry in
    [`.agent/memory/operational/open-questions.md`](../../../../memory/operational/open-questions.md)
-   whose `Status` begins with `open`. For each entry, choose one outcome and
-   update the entry in place:
+   whose `Status` begins with `open`. For each entry, choose one outcome:
 
-   - **answered-in-place** — a clear answer has emerged from repo evidence,
-     comments, a landed plan, an ADR, a PDR, or another durable artefact; update
-     the status and link the evidence.
+   - **answered** — a clear answer has emerged from repo evidence,
+     comments, a landed plan, an ADR, a PDR, or another durable artefact; write it
+     into its permanent home if it is not there yet, verify it there, then remove
+     the entry.
    - **withdrawn** — the question has been overtaken by events or no longer
-     applies; update the status with a one-line reason.
+     applies; remove the entry, with a one-line reason in the commit message.
    - **open** — only when a named constraint still prevents resolution; record
      deferral-honesty evidence and falsifiability in the entry or closeout.
 
@@ -102,4 +102,4 @@ Part of [the `graduate` skill](../SKILL-CANONICAL.md). Read this at step 7, befo
    question has become a candidate doctrine, ADR, or PDR. When both
    surfaces are relevant, cross-link rather than duplicate.
 
-   **Every new or amended rule in `.agent/rules/`** MUST cite the ADR(s) AND/OR PDR(s) it operationalises at the top of the file. Every new or amended skill in `.agent/skills/`** SHOULD cite its establishing ADR(s) and/or PDR(s). This is the enforce-edge reinforcement: enforcement surfaces that cannot name their source decision cannot evolve with it. Rules operationalising Practice-governance substance (review discipline, planning discipline, etc.) cite the relevant PDR — they do not need to cite a host ADR if the substance lives only as Practice governance.
+   **Every new or amended rule in `.agent/rules/`** MUST cite the ADR(s) AND/OR PDR(s) it operationalises at the top of the file. Every new or amended skill in `.agent/skills/`** SHOULD cite its establishing ADR(s) and/or PDR(s). A surface that cannot name its source decision cannot evolve with it. Before a rule against a habit is written, search the tools and scripts that act for agents for the same habit, and mend them in the same change. Rules operationalising Practice-governance substance (review discipline, planning discipline, etc.) cite the relevant PDR — they do not need to cite a host ADR if the substance lives only as Practice governance.

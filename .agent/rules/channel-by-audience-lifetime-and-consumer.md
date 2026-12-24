@@ -38,7 +38,10 @@ is already open:
   carries **state and record**: liveness, claims and commit intents, team-start and
   retirement, Director verdicts and rulings, blockers and their cure, and anything with a
   third-party or owner audience or a life beyond the moment. The watcher, the TUI, the
-  detectors and a successor seat can only see what lands here.
+  detectors and a successor seat can only see what lands here. Where every live seat can be
+  messaged directly, `start-right` sends the team-start report, and both moments of a
+  coordinator handoff to a live successor, as direct messages to every live seat, and they
+  count the same.
 - **An ARC channel** carries dialogue where native messaging cannot: a cross-platform pair, or
   a dialogue whose transcript is itself the record. Where both seats can use native messaging,
   ARC adds ceremony and nothing else.

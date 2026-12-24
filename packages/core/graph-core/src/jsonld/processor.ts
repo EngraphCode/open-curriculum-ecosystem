@@ -2,6 +2,7 @@
  * Versioned JSON-LD 1.1 processor adapter backed by `jsonld.js`.
  */
 
+import { jsonLdFailureMessage } from './failure-message.js';
 import { findRemoteContextReference, remoteContextDisallowed } from './remote-context.js';
 import {
   jsonLdRuntime,
@@ -82,7 +83,7 @@ function processorFailure(
   return {
     kind: 'processor_failed',
     operation,
-    message: error.message,
+    message: jsonLdFailureMessage(error),
     cause: error,
   };
 }

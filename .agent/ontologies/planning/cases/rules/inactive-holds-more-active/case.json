@@ -1,0 +1,13 @@
+{
+  "rows": [
+    54
+  ],
+  "breaks": {
+    "inactive-holds-more": {
+      "severity": "error",
+      "places": [
+        "beta/initiatives/initiative-3.md"
+      ]
+    }
+  }
+}
