@@ -186,6 +186,25 @@ tension that is causing incomplete work to proliferate.
   at least two, iterating until each fits. Maintenance arriving in a live delivery plan follows
   "Where an item goes".
 
+## Giving out work
+
+- **Who does what.** The Coordinator who runs the delivery plan gives the work out. The agent that
+  takes it writes `taken_by` and `taken_at` in the work plan, in its first commit, before any of the
+  work. Until then the command prints the work as ready to everybody who looks.
+- **When a delivery plan goes live.** The Coordinator who runs it sets `state: live`, in a commit of
+  its own, when all of this is true:
+  - it is written in full, with every work plan that can have its file, and the command finds no
+    error in it;
+  - the strategic plan that it serves, if it serves one, is `active` and has no other live delivery
+    plan;
+  - at most three delivery plans are live in all, this one included;
+  - whatever the whole plan waits for outside itself is done;
+  - somebody who wrote none of it has read it with its work plans, and nothing decisive that they
+    found is left open.
+
+  Until it is live, the command lists none of the work that serves it, as ready or as not ready. A
+  work plan that `restores` something needs no live delivery plan to be listed.
+
 ## When a criterion is missed
 
 This is about work plans and delivery plans.
