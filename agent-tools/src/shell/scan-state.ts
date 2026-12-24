@@ -1,4 +1,4 @@
-import { continuesRedirection, type Heredoc } from './redirections.js';
+import { continuesRedirection, isRedirectionPrefix, type Heredoc } from './redirections.js';
 
 /**
  * The scanner's state while it reads one command line: the segments closed
@@ -19,6 +19,8 @@ export interface ShellWord {
   readonly literalFrom?: number;
   /** Set on the last word of a command whose output a pipe carries to the next one. */
   readonly piped?: true;
+  /** Written against the redirection after it, whose descriptor it names (`{fd}>x`, `2<<E`). */
+  readonly prefixesRedirection?: true;
 }
 
 /** The scanner's mutable state over one command line; the segments closed so far are its result. */
@@ -111,12 +113,22 @@ export function lastCharacter(state: ScanState): string {
   return state.literal ? '' : currentWord(state).slice(-1);
 }
 
+/** End the word that a redirection is written against, marked where it names that redirection's descriptor. */
+export function endWordAtRedirection(state: ScanState): void {
+  const isPrefix = state.literalFrom === null && isRedirectionPrefix(currentWord(state));
+  endWord(state);
+  const word = state.words.at(-1);
+  if (isPrefix && word !== undefined) {
+    state.words.splice(-1, 1, { ...word, prefixesRedirection: true });
+  }
+}
+
 /** Before a redirection character an ordinary word ends; an IO number, a lone `&` or an operator so far continues, unless quoted or escaped text wrote it. */
 export function endWordBeforeRedirection(char: string, state: ScanState): void {
   if (!REDIRECTION_CHARACTERS.has(char)) {
     return;
   }
   if (state.literal || !continuesRedirection(currentWord(state))) {
-    endWord(state);
+    endWordAtRedirection(state);
   }
 }
