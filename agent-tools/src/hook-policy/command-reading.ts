@@ -41,7 +41,7 @@ export function commandOf(words: readonly ShellWord[]): CommandWord {
  * Intentionally conservative: the blocked patterns in `policy.json` are plain
  * token sequences, so a lightweight tokenizer is sufficient.
  */
-export function tokenizeCommand(command: string): string[] {
+function tokenizeCommand(command: string): string[] {
   return command.trim().split(/\s+/u).filter(Boolean);
 }
 
