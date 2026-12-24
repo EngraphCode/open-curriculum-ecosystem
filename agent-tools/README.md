@@ -104,7 +104,8 @@ what. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them. The
 Coordinator who runs a delivery plan gives its work out. Work is taken when the
 agent that takes it writes `taken_by` and `taken_at` in its file, in its first
-commit; until then it is ready to everybody who looks. It is a
+commit. Until that commit reaches a checkout, the command there still counts the
+work as not taken. It is a
 command of its own, and no topic of the unified entrypoint, which would
 otherwise load the graph engines for every topic. It reads the rules from
 `.agent/ontologies/planning` in the checkout that it is run in, and it needs

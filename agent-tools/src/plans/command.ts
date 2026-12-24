@@ -47,8 +47,8 @@ what was taken long ago, more than 24 hours or at a time still to come, so that 
 work plans are ready, in the order in which to take them up; what blocks each of the others; and
 what is stated with nobody acting on it. It changes no plan.
 The Coordinator who runs a delivery plan gives its work out. Work is taken when the agent that takes
-it writes \`taken_by\` and \`taken_at\` in its file, in its first commit. Until then it is ready to
-everybody who looks.
+it writes \`taken_by\` and \`taken_at\` in its file, in its first commit. Until that commit reaches a
+checkout, the command there still counts the work as not taken.
 While a file cannot be read, no rule is run and no answer is given.
 A root is a folder of plans. A plan is a file in it, at any depth, whose name ends in .md. A
 README.md and a .DS_Store are passed over. Any other file in a root is refused, and so is a
