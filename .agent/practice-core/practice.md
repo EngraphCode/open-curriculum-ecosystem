@@ -388,23 +388,12 @@ graph LR
   any active claim — deliberate anti-log-jam tradeoff. The commit queue /
   `git:index/head` window is the serialisation mechanism, not the claim.
   (See PDR-026 amendment 2026-04-29.)
-- **Plans** (`.agent/plans/`) — executable work plans forming a nested hierarchy from
-  strategic overview down to hands-on implementation tasks:
-  1. **Strategic index** — cross-collection overview
-  2. **Collection roadmaps** — milestone sequence
-  3. **Active execution plans** — YAML frontmatter, phased execution, and deterministic
-     validation. Mature repos keep one primary active plan; completed plans usually stage before
-     archive
-  4. **Paused or parked workstreams** — incomplete but non-primary work expected to resume.
-     Parked-in-place context must be labelled explicitly rather than implied
-  5. **Platform-specific plans** — session-scoped implementation tasks and review checkpoints
-     that are too ephemeral for the active plan itself
-  6. **Value traceability** — every non-trivial plan states the outcome sought, the impact it
-     should create, and the mechanism by which that impact creates value; otherwise the work is
-     still under-framed
-  7. **Documentation propagation** — before phase closure, propagate
-     settled outcomes from plans into decision records, governance docs,
-     READMEs, and affected Practice surfaces. Apply the consolidation workflow
+- **Plans** (`.agent/plans/`) — what is intended, and how it will be done. The host's
+  planning skill says which kinds of plan there are, and when work under one may start.
+  Every non-trivial plan states the outcome sought, the impact it should create, and the
+  mechanism by which that impact creates value; otherwise the work is still under-framed.
+  Before a plan closes, its settled outcomes go into decision records, governance docs,
+  READMEs and affected Practice surfaces, by the consolidation workflow
 - **Quality gates** — a multi-layered verification taxonomy covering
   formatting, type-checking, linting, static analysis, testing, mutation
   testing, build, and accessibility. No single layer is sufficient; the
