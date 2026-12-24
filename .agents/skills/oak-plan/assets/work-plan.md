@@ -79,8 +79,8 @@ reviews:
     # The point in the work at which the review is made.
     # A review has exactly one `moment`, in words: the point in the work at which it is made.
     moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as "<id>#A".
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, its `id` in quotes, such as "#A", with the `id` of its delivery plan in front where that is another file. Leave it out of a review that is not of one alone.
+    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
+    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
 # The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An edge that every work plan has is stated on the delivery plan, and on none of them. An empty list says that this plan states none, which is not the same as saying nothing.
 # A work plan has no `edges`. List what it waits for or shares with other work, or write `edges: []` where there is nothing.
@@ -94,7 +94,7 @@ edges:
     # The delivery plan or work plan to which the edge runs.
     # An edge has either a `plan`, the `id` of one delivery plan or work plan, or a `pull_request`, and not both. Look for the edge with neither, with both, or with a `plan` of another tier.
     plan:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as "<id>#A".
+    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
     # The `pull_request` of an edge is one pull request: its web address or, before it is open, the `id` of its delivery plan with its own after it, such as <id>#A.
     pull_request:
     # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.

@@ -574,7 +574,7 @@ plan:moment a owl:DatatypeProperty ;
 
 plan:pullRequest a owl:ObjectProperty ;
   rdfs:label "pull request"@en ;
-  skos:definition "The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as \"<id>#A\"."@en ;
+  skos:definition "The pull request concerned: the only one that a review is of, or the one at the far end of an edge."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:Review plan:Edge ) ] ;
   rdfs:range plan:PullRequest .
 

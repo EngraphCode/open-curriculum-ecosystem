@@ -98,8 +98,8 @@ reviews:
     # The point in the work at which the review is made.
     # A review has exactly one `moment`, in words: the point in the work at which it is made.
     moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as "<id>#A".
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, its `id` in quotes, such as "#A", with the `id` of its delivery plan in front where that is another file. Leave it out of a review that is not of one alone.
+    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
+    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
 # The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified.
 # A delivery plan has at most one `agreed`, with its `at` and its `where`. Keep one.
@@ -122,8 +122,8 @@ work_plan_reviews:
     # The point in the work at which the review is made.
     # A review has exactly one `moment`, in words: the point in the work at which it is made.
     moment:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as "<id>#A".
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, its `id` in quotes, such as "#A", with the `id` of its delivery plan in front where that is another file. Leave it out of a review that is not of one alone.
+    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
+    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
 # The role that briefs each agent working under the delivery plan, except one that runs a job card, and makes every step back. Who gives out a job card is stated by the card.
 # A delivery plan that is more than named has exactly one `briefed_by`, in words: the role that briefs the agents who work under it.
@@ -173,7 +173,7 @@ edges:
     # The delivery plan or work plan to which the edge runs.
     # An edge has either a `plan`, the `id` of one delivery plan or work plan, or a `pull_request`, and not both. Look for the edge with neither, with both, or with a `plan` of another tier.
     plan:
-    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge. Only a delivery plan holds pull requests. So any other plan names one that is not open yet with the `id` of its delivery plan in front, such as "<id>#A".
+    # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
     # The `pull_request` of an edge is one pull request: its web address or, before it is open, the `id` of its delivery plan with its own after it, such as <id>#A.
     pull_request:
     # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.
