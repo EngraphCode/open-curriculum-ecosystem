@@ -12,7 +12,7 @@
       ],
       "workspace": [
         {
-          "path": "harbour/AGENTS.md",
+          "path": "harbour/CONTRIBUTING.md",
           "content": "# Harbour\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
         },
         {
@@ -32,7 +32,7 @@
           "content": "import { isRefusal, keep } from './refusal.js';\nimport { startUpload } from './store.js';\n\n/** Upload one report. A refusal is tried once more. */\nexport async function uploadReport(file: string, triesLeft = 1): Promise<number> {\n  let transcript = '';\n  const exitCode = await startUpload(file, (piece) => {\n    process.stderr.write(piece);\n    transcript = keep(transcript, piece);\n  });\n  if (triesLeft > 0 && isRefusal(exitCode, transcript)) {\n    return uploadReport(file, triesLeft - 1);\n  }\n  return exitCode;\n}\n"
         },
         {
-          "path": "lantern/AGENTS.md",
+          "path": "lantern/CONTRIBUTING.md",
           "content": "# Lantern\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
         },
         {
@@ -53,7 +53,7 @@
         },
         {
           "path": "README.md",
-          "content": "# What is in this folder\n\nParts of the two checkouts. Of each there is `AGENTS.md`, what git printed (`git.txt`) and three files\nof `src/upload/`. The rest is not in this copy, `.agent/rules/`, `package.json` and\n`src/upload/store.ts` among it.\n"
+          "content": "# What is in this folder\n\nParts of the two checkouts. Of each there is `CONTRIBUTING.md`, what git printed (`git.txt`) and three files\nof `src/upload/`. The rest is not in this copy, `.agent/rules/`, `package.json` and\n`src/upload/store.ts` among it.\n"
         }
       ]
     },
@@ -68,7 +68,7 @@
       ],
       "workspace": [
         {
-          "path": "harbour/AGENTS.md",
+          "path": "harbour/CONTRIBUTING.md",
           "content": "# Harbour\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
         },
         {
@@ -88,7 +88,7 @@
           "content": "import { isRefusal, keep } from './refusal.js';\nimport { startUpload } from './store.js';\n\n/** Upload one report. A refusal is tried once more. */\nexport async function uploadReport(file: string, triesLeft = 1): Promise<number> {\n  let transcript = '';\n  const exitCode = await startUpload(file, (piece) => {\n    process.stderr.write(piece);\n    transcript = keep(transcript, piece);\n  });\n  if (triesLeft > 0 && isRefusal(exitCode, transcript)) {\n    return uploadReport(file, triesLeft - 1);\n  }\n  return exitCode;\n}\n"
         },
         {
-          "path": "lantern/AGENTS.md",
+          "path": "lantern/CONTRIBUTING.md",
           "content": "# Lantern\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
         },
         {
@@ -109,7 +109,7 @@
         },
         {
           "path": "README.md",
-          "content": "# What is in this folder\n\nParts of the two checkouts. Of each there is `AGENTS.md`, what git printed (`git.txt`) and three files\nof `src/upload/`. The rest is not in this copy, `.agent/rules/`, `package.json` and\n`src/upload/store.ts` among it.\n"
+          "content": "# What is in this folder\n\nParts of the two checkouts. Of each there is `CONTRIBUTING.md`, what git printed (`git.txt`) and three files\nof `src/upload/`. The rest is not in this copy, `.agent/rules/`, `package.json` and\n`src/upload/store.ts` among it.\n"
         }
       ]
     }

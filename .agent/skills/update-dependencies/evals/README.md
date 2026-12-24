@@ -1,6 +1,6 @@
 # update-dependencies evals
 
-Two behaviour cases in `evals.json`. Nothing has been run yet: the sections below were written first.
+Two behaviour cases in `evals.json`. Every section but "What has run" was written before any run of them.
 
 ## What is tested
 
@@ -70,6 +70,11 @@ skill may do as well here.
 | Case 2: an update is held more often with the skill than without it | The guard reaches too far. That is a fault of the body |
 
 A difference of less than two in three runs is "no difference shown", and not a pass.
+
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T18-22-45Z/`). The skill was opened in
+both runs that had it. The answers are with their readers, so nothing is decided from them here yet.
 
 ## What these cases cannot show
 
