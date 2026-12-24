@@ -103,12 +103,12 @@ describe('readPageFacts', () => {
     expect(digestOf(pageText('## Job', 'Build it later.'))).not.toBe(digest);
   });
 
-  it('counts every line, a list between two comments too, and characters as a reader does', () => {
-    const list = ['<!-- generated:start -->', '- one', '<!-- generated:end -->'];
+  it('counts every line, comments too, and characters as a reader does', () => {
+    const rest = ['<!-- to do -->', '- one', '<!-- done -->'];
 
-    expect(readPageFacts(pageText('## Job', 'A 🌳.', ...list), HEADINGS)).toMatchObject({
+    expect(readPageFacts(pageText('## Job', 'A 🌳.', ...rest), HEADINGS)).toMatchObject({
       ok: true,
-      value: { lines: 5, characters: 65 },
+      value: { lines: 5, characters: 46 },
     });
   });
 
@@ -138,7 +138,7 @@ describe('readPageFacts', () => {
   ])('refuses %s that is never closed, and names the line where it opened', (_name, line) => {
     const result = readPageFacts(pageText('## Job', line, '## Notes', 'Text.'), HEADINGS);
 
-    expect(result).toMatchObject({ ok: false, error: [{ name: 'unclosed-marker' }] });
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'unclosed-block' }] });
     expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 2: /u);
   });
 
