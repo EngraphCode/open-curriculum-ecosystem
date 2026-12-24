@@ -149,8 +149,8 @@ lived in an audit until it was moved. Permanent documentation uses canonical
 names and never depends on an ephemeral plan file. When the architecture moves on, the
 ADR is corrected in place: its body states the decision as it stands now, and
 each change adds a dated entry that says what changed, why, and on whose word.
-A sentence that decides something new is put to the human engineer first, also
-when it is written under the name of a fix, because one ambiguous or
+In an ADR, a sentence that decides something new is put to the human engineer
+first, also when it is written under the name of a fix, because one ambiguous or
 contradictory statement in a record can lead to building the wrong thing. An ADR
 that is wholly replaced stays, marked with its successor. And when a
 source-of-truth boundary lands (a field renamed, a

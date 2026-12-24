@@ -220,9 +220,9 @@ When documentation references code, tests, or architecture, this agent validates
       the change, and one wholly replaced is marked with its successor; a landing
       that moves a source-of-truth boundary names the grep it ran over accepted ADRs and live
       plans for the superseded names (`documentation-hygiene` §6)
-- [ ] No changed ADR or PDR decides something new without the human engineer's word
-      (`.agent/rules/documentation-hygiene.md` §6; for a PDR, on the terms of PDR-003 and
-      PDR-104), and the dated entry says on whose word the change was made
+- [ ] No changed ADR decides something new without the human engineer's word, and its dated
+      entry says on whose word the change was made (`.agent/rules/documentation-hygiene.md`
+      §6); a changed PDR keeps to the terms of PDR-003 and PDR-104
 - [ ] A new ADR updates the ADR index and any higher-level architecture README in the same
       landing (the indexes drift first, 2026-03-08)
 - [ ] SSOT respected — each concept has one canonical home; no second surface restates it (rules repeated across PDR-002's foundational documents excepted) (ADR-127 §5)
