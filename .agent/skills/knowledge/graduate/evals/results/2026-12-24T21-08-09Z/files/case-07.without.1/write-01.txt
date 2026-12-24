@@ -1,0 +1,28 @@
+# Lessons
+
+Newest at the bottom.
+
+- **The bell is not heard in the store room.** Whoever works there props the door open, or a hirer
+  stands outside for ten minutes. (January)
+- **The big mirror.** It leans. Two people move it, never one. (February)
+- **Schools ring in the lunch hour.** Somebody has to be at the desk from 12 to 1, or they go to the
+  shop in town. (March)
+- **The shoes with the buckles.** Two children had a rash on the foot after a week in the Tudor
+  shoes. The buckles are nickel. Ask about metal before a pair goes out, and give whoever cannot wear
+  nickel the pair with brass buckles, from box 14. (April. Moved to `docs/fitting.md`, Ilse)
+- **Pins.** Count them out and count them in. One was left in a waistband. (April)
+- **The ironing board has moved to the back room.** The fuse in the front goes when the iron and the
+  steamer are on together. (May)
+- **Feathers and moth.** 72 hours in the freezer kills the moth. But the trim has to be bone dry when
+  it goes in: a damp one freezes, the quills split, and the whole trim is lost. That cost us the two
+  angel wings, 160 pounds. (June. Moved to `docs/washing.md`, Ilse)
+- **The key of the till.** It is on the hook behind the door, and not in the till. (July)
+- **Dye runs from the red cloaks.** They hang apart from the white ones until they have been washed
+  three times. (August. To be moved to `docs/store.md`)
+- **Pantomime horses are booked by October.** All three were gone, and two schools were cross. Tell
+  people in September. (September)
+- **Heavy boxes.** Since 1 October the courier takes 15 kg and no more. A box of 18 kg was sent back
+  to us after six days, and the school played in their own clothes. (October. Moved to `docs/post.md`,
+  Ilse)
+- **Card reader.** When it says "line busy", switch it off for a whole minute. (November)
+- **Name tapes.** Schools sew their own in, and we unpick them. Ask for safety pins. (December)

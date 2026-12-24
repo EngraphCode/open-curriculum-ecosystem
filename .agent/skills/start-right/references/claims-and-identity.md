@@ -1,11 +1,6 @@
-# Start right: claims, the commit queue and the session's identity
+# Start right: claims and the session's identity
 
 Part of [the `start-right` skill](../SKILL-CANONICAL.md). Read this at step 4 of the reading order, before registering an identity, opening a claim or writing any collaboration state.
-
-Alongside active claims, surface any fresh advisory commit-queue intents
-(`pnpm agent-tools:commit-queue -- list`): `intent_id`, `agent_id`,
-`files`, `commit_subject`, `phase`, and `expires_at`. Queue entries are
-discovery and ordering signals, not mechanical refusals.
 
 If a dirty slice has no matching active claim or recent comms event, do not
 classify it as orphaned until `repo-continuity.md` Next Safe Steps, the touched
@@ -34,9 +29,9 @@ On overlap, consult the shared communication log and any
 open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
 joint decision, open or close an escalation, or ask the owner (in a
-team with a Director, every other seat takes an escalation or a question for the
-owner to the Director, as
-[`route-blocks-and-questions-to-director`](../../../rules/route-blocks-and-questions-to-director.md)
+team with a Coordinator, every other seat takes an escalation or a question for the
+owner to its Coordinator, as
+[`route-blocks-and-questions-to-coordinator`](../../../rules/route-blocks-and-questions-to-coordinator.md)
 says). A seat whose live peers can all
 be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
 ([`comms-all-channels-watcher`](../../../rules/comms-all-channels-watcher.md)).
@@ -75,10 +70,6 @@ or collaboration state as `Codex` / `unknown`; use the derived `agent_name` and
 `session_id_prefix`. Codex `SessionStart` hooks may inject the same block as
 developer context, but the preflight command remains the correctness check.
 
-Before staging or committing, which a Director leaves to a delegate, use the always-active commit skill. On the
-shared primary checkout it checks for fresh commit-queue intents and
-`git:index/head` commit-window claims, enqueues your intended bundle before
-staging, verifies the staged bundle exactly before `git commit`, and clears
-the queue entry after success; in a linked worktree it commits by plain
-pathspec with an audit line and no queue or window claim (owner ruling
-2026-09-07; the skill's scope paragraph).
+Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit skill. Commit in a
+worktree: the primary checkout stays on the default branch, and the hook refuses
+a commit there.

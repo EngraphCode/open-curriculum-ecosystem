@@ -1,11 +1,12 @@
 ---
 # Fill in every value left empty, or take out the field, the entry or the heading where its words let you.
 # Then take out these comments and those of the page.
+# Put a value that holds a colon and a space in quotes.
 # Of a field or a heading, the first line says what it is. The next is what the check answers where it is missing or wrong, or shows a value after `Such as`. Where only some values are allowed, a line for each says what it means.
 # A random UUID in lower case, written once, such as `uuidgen` gives.
 id:
 type: StrategicPlan
-# The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
+# The name by which people know the plan. To a reader who knows nothing else of the plan, it says what the plan does or, on a vision, what the repository is for. It is also the heading at the top of the page, letter for letter.
 # A strategic plan has exactly one `title`, in words. Put one that is all digits in quotes.
 title:
 # The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
@@ -47,7 +48,7 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
+        # What will be seen if the criterion is met, said before the work begins.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.
@@ -66,7 +67,7 @@ reviews:
     # A review has exactly one `moment`, in words: the point in the work at which it is made.
     moment:
     # The pull request concerned: the only one that a review is of, or the one at the far end of an edge.
-    # The `pull_request` of a review is one pull request: its web address or, before it is open, its `id` in quotes, such as "#A", with the `id` of its delivery plan in front where that is another file. Leave it out of a review that is not of one alone.
+    # The `pull_request` of a review is one pull request: its web address or, before it is open, the `id` of the delivery plan that holds it with its own after it, in quotes, such as "<id>#A". Only in that delivery plan itself is its own `id` enough, such as "#A". Leave it out of a review that is not of one alone.
     pull_request:
 # The owner's agreement to this plan. Work whose links upwards reach an agreed plan serves something the owner has ratified.
 # A strategic plan has at most one `agreed`. Keep the one that holds now.
@@ -118,6 +119,6 @@ The heading `## When it stops` is missing, or nothing stands under it. Write the
 ## Settled here
 
 <!--
-Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both.
+Decisions that this plan makes and that no other section or field of it holds, each with its reason. On a work plan, a decision stands here or in Inputs, and never in both. Also an open question that belongs under no other heading, a work plan that waits without a file, and what a strategic plan waits for.
 Nothing stands under the heading `## Settled here`. Write there each decision that this plan makes, with its reason, or take the heading out.
 -->

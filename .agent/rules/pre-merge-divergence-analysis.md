@@ -40,8 +40,11 @@ Standard text-level conflict resolution misses:
   branch state as a premise; their text merges untouched and their meaning
   is now false
 
-Always run `pnpm type-check` immediately after resolving text conflicts —
-this catches the silent breaks that Git cannot detect. Type-check proves
+Type-check settles the silent breaks that Git cannot detect. The push hook's
+`pnpm check` and CI run it on the merged tree; do not run it by hand first.
+Nothing merges until it has passed there. The commit hook does not run it: push before
+you build on the merge. Where no push is coming yet and a decision or further work
+rests on it, run it by hand. Type-check proves
 code; the generators' own checks prove generated surfaces; nothing proves
 prose. Documents and plans are kept true by semantic analysis at every
 integration, and this obligation does NOT wait for the thresholds above:

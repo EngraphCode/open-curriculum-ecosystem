@@ -45,7 +45,7 @@ Introduce secrets scanning as a mandatory quality gate across local workflow and
 - Add a pre-push Husky check that scans the pushed commits and blocks the push on
   a detected secret-like value or a scan error. A push with no new commit passes.
 - Keep allowlisting strict:
-  - Scoped path allowlist for `.agent/reference/**`.
+  - Path-level allowlists only where `.gitleaks.toml` declares them.
   - No broad allowlists.
   - Line-level allowlisting only where required and reviewed.
 

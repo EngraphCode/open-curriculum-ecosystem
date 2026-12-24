@@ -5,7 +5,8 @@ pdr_kind: governance
 # PDR-026: Per-Session Landing Commitment
 
 **Status**: Accepted (amended 2026-04-21, amended 2026-04-21
-Session 5, amended 2026-04-22 Session 6)
+Session 5, amended 2026-04-22 Session 6, and as the Amendment Log
+says, last on 2026-12-24)
 **Date**: 2026-04-20 (amended 2026-04-21 — landing commitment
 clarified as **per-thread-per-session**: a session commits to
 landing one thread's target; cross-thread spread within a single
@@ -39,6 +40,18 @@ amendment clarifies landing commitment against the thread
 continuity unit).
 
 ## Amendment Log
+
+> **Note, 2026-12-24.** The commit queue and the commit window in this record are for a host whose agents share one git index. Where each
+> agent commits in a worktree of its own, there is nothing for them to put in order, and they are not used. Where a worktree is
+> shared, one seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by
+> the human engineer's word.
+
+- **2026-12-24 amendment — merged, not pushed.** §Landing target definition
+  counted "a commit made" as a landing. The owner ruled that a pushed branch
+  is no complete piece of work, so a landing is counted at the merge. His
+  words, and what a session with an open pull request reports, stand in that
+  section. §Bounded exceptions says merged as well. The rest of the decision
+  is unchanged.
 
 - **2026-05-09 amendment — Sequenced-Deferral Discipline (three
   modes) graduated from distilled.md (Woodland Sheltering Glade /
@@ -132,8 +145,8 @@ continuity unit).
   - **Shared-state coordination surfaces are always writable and
     always commit-includable** regardless of any active claim
     (deliberate anti-log-jam tradeoff). Active claims on shared
-    state are coordination signals, never no-write locks. The commit
-    queue / `git:index/head` window is the serialisation mechanism.
+    state are coordination signals, never no-write locks. Each lane
+    commits in its own worktree.
 
   Surfaces operationalising this (host-local; bridged via the
   practice-index Memory and Patterns, Rules, and Commands and skills
@@ -325,17 +338,28 @@ names its thread even when no code landing is targeted.
 ### Landing target definition
 
 A **landing** is a specific invariant achieved in code or in the
-running system:
+running system. Each change to the repository is counted once its pull
+request is merged:
 
 - A rule enabled in configuration.
 - A test added and passing.
-- A file authored and committed.
-- A commit made.
+- A file authored.
 - A deployment registered.
 - A doctrine change propagated across the named surfaces.
 
+**Merged, not pushed (2026-12-24 amendment).** Owner, verbatim: "We don't
+save work to GitHub, we open PRs, and we merge them. Pushing a branch to
+GitHub is in no way a complete piece of work". What follows from this, in our
+reading: a commit, a pushed branch and an open pull request are steps towards
+a landing. A session that ends with its pull request open reports it as
+unlanded, in the form of §Structure at session close; it never merges
+something that is not ready so as to count it. A session's own continuity
+records are not its landing target: they are committed and pushed as PDR-011
+says, and merge with the branch that carries them.
+
 A landing is **not**:
 
+- A commit, a pushed branch or an open pull request.
 - A plan edit.
 - A lane "opened" without code change.
 - A review loop started.
@@ -395,13 +419,14 @@ Or, if unlanded:
 Three session shapes legitimately have no code-landing target:
 
 - **Deep-consolidation sessions** — graduation of ephemeral learning
-  to durable surfaces; closes with a consolidation commit and
+  to durable surfaces; closes with the consolidation merged and
   evidence.
 - **Core-trinity refinement sessions** — Practice Core doctrine
-  work; closes with a trinity-file diff or a PDR.
+  work; closes with a trinity-file change or a PDR merged.
 - **Root-cause investigation sessions** — diagnostic work that
   legitimately produces a report rather than a fix; closes with the
-  investigation report artefact.
+  investigation report delivered, and merged where it is a file in the
+  repository.
 
 An exception must be **named at session open**, not claimed at
 close. A session that closes with no landing and no declared

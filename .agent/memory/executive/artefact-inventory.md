@@ -20,7 +20,7 @@ and the [cross-platform matrix](./cross-platform-agent-surface-matrix.md).
 | `.agent/directives/*.md`                  | Policy documents (AGENT.md, principles.md, etc.)                  |
 | `.agent/sub-agents/templates/*.md` | Canonical sub-agent prompts (PDR-009), each carrying its declaration in frontmatter: the one source of the adapter surfaces, which are generated outputs and never hand-authored |
 | `.agent/memory/active/patterns/`          | Reusable solutions ([README](../active/patterns/README.md))       |
-| `.agent/plans/`                           | Plan nodes: strategic, delivery and runbook (`plan-node-schema.md`) |
+| `.agent/plans/`                           | Plans, under `tiers/` (the skill `plan`), and the older plan nodes (`plan-node-schema.md`) |
 
 ## Host-Local, Non-Practice Surfaces
 

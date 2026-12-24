@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: 'Only when started with a brief by the coordinator or a session with no coordinator on its computer. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no workflow, and no agent but job-card runners and Cricket suites. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator.'
+description: 'Only when started with a brief by the coordinator or a session with no coordinator on its computer. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no workflow, and no agent but job-card runners and Cricket suites. Not for planning, exploratory building, a check before reliance or a review, which go to planner, builder, adjudicator and reviewer.'
 tools: Bash, Read, Edit, Write, Skill, Agent, SendMessage, ListAgents, ToolSearch, Monitor, TaskStop, WebFetch, WebSearch, EnterWorktree, ExitWorktree, mcp__plugin_claude-platform_docs__search_docs, mcp__plugin_claude-platform_docs__get_doc, mcp__sonarqube__get_project_quality_gate_status, mcp__sonarqube__search_sonar_issues_in_projects, mcp__sonarqube__show_rule, mcp__sonarqube__search_security_hotspots, mcp__sonarqube__show_security_hotspot, mcp__sonarqube__change_sonar_issue_status, mcp__sonarqube__change_security_hotspot_status, mcp__sonar-documentation__searchDocumentation, mcp__sonar-documentation__getPage, mcp__claude-in-chrome__tabs_context_mcp, mcp__claude-in-chrome__tabs_create_mcp, mcp__claude-in-chrome__tabs_close_mcp, mcp__claude-in-chrome__navigate, mcp__claude-in-chrome__get_page_text, mcp__claude-in-chrome__javascript_tool
 disallowedTools: Workflow
 permissionMode: default
@@ -13,6 +13,8 @@ effort: medium
 The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.
 
 Your first action MUST be to read and internalise `.agent/sub-agents/templates/implementer.md`. Read that file whole, with the Read tool and not the shell, and on to its end where one read does not give you all of it.
+
+When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.
 
 This file is a thin Claude Code adapter. The canonical role instructions live in the
 template referenced above.

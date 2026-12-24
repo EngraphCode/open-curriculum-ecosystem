@@ -11,9 +11,8 @@
 # live.
 #
 # Four rules, and the `-by-two` of each cap among them, are queries in ../../queries/rules/. cap-appetite and
-# appetite-reached compare a count with a field, and cap-work-plans counts over two fields at once, which no
-# shape here can do. cap-live-in-all names the plans that it counted, which the fixed message of a shape
-# cannot.
+# appetite-reached compare a count with a field, which no shape here can do. cap-work-plans and
+# cap-live-in-all name the plans that they counted, which the fixed message of a shape cannot.
 
 # ================================================================ in one strategic plan
 
@@ -88,7 +87,6 @@ rule:sketch-with-delivery-plans a sh:NodeShape ;
   ) ;
   sh:message "A strategic plan with `state: sketch` has no delivery plans yet, and at least one serves this one. Take that delivery plan out, or make the strategic plan `active` once it is agreed." .
 
-# A work plan that takes a slot of a named plan is the fault of work-plan-takes-slot-of.
 rule:named-with-work-plans a sh:NodeShape ;
   sh:targetClass plan:DeliveryPlan ;
   sh:or (

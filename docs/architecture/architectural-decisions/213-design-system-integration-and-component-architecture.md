@@ -9,6 +9,10 @@
   colour-value grammar, evidence-driven; §2 amended 2026-07-20 — dual-gate window,
   comparand filter, fixpoint resolution, ratified gate levels (PR3 cycle 3); §3 amended
   2026-07-23 — the owned React component tier (owner substance at the sitting); AIP-137; §3 amended 2026-09-05 — the region contract's first shipped binding named. Owner gate 3 amended 2026-11-12 — screen-reader checks are an ambition, not a requirement.
+  §3 and one rejected alternative amended 2026-12-24, as the human engineer approved on that date — an
+  app-composed widget may move to the shared home at any time, and a second app that needs it makes the
+  move due. Two more sentences of §3 reworded to match, 2026-12-24, on our own reading, with no
+  change of decision.
 - **Supersedes in part:** [ADR-148](148-design-token-architecture.md) §Source Format (the
   source-of-truth direction only; the three-tier model, contrast gate, and delivery format
   stand)
@@ -305,14 +309,16 @@ Standing rules:
 
 - **Re-wrapping the class library in a framework component layer remains rejected** (it would
   fork the tier-3 contract). This question is settled here and is not re-litigated per widget.
-- **No shared React component workspace yet.** Apps compose widgets per-app. The consolidation
-  trigger is a second **app** consumer needing the same **composed widget** (not merely a
-  second app existing); at that moment the widget, its tests, and its checklist record move
+- **No shared React component workspace yet.** Apps compose widgets per-app. A composed widget
+  may move to the shared home at any time, on its design merits. A second **app** that needs
+  the same **composed widget** makes the move due (a second app existing does not); the
+  widget, its tests, and its checklist record then move
   together (consolidate-at-second-consumer), with honest **1+N audit accounting** (one
   behavioural audit amortises; each consuming surface retains its own visual pass — focus
   appearance, forced-colors, contrast in its real CSS context). **Grandfather patch**: a
   second app needing a widget _class_ that already exists hand-rolled in another app counts
-  as a material touch on the grandfathered copy — the trigger fires on class convergence, so
+  as a material touch on the grandfathered copy — the move falls due when two apps need the
+  same widget class, so
   hand-rolled and library constructions of the same class never coexist indefinitely. To keep
   the move a file-move: composed hard widgets live in a dedicated `components/widgets/`
   directory, import no app-specific modules, and style only via `.oak-*`/token classes (the
@@ -322,8 +328,8 @@ Standing rules:
 - **The design system's four compiled React components stay off the workspace's export
   surface**: excluded from the package `exports`/`files`, React a devDependency only. Apps
   cannot import them; they remain part of the design system (reference implementations proving
-  the tier-3 contract) and seed the future component workspace at the consolidation trigger
-  (a pointer, not a spec). Their no-drift claim becomes **checked, not constructional**:
+  the tier-3 contract) and are the seed of the shared component home,
+  `packages/design/oak-design-react` (a pointer, not a spec). Their no-drift claim becomes **checked, not constructional**:
   fixtures-as-parity lands against them inside the design-system workspace, where reference
   markup and CSS update atomically.
 - **Existing hand-rolled APG widgets are grandfathered** (the hub's tabs, accordion, quiz
@@ -370,8 +376,9 @@ need — the shape is decided here, packages only ever at need.
   compiled React components stay off the workspace's export surface" — they stay off
   THAT workspace's surface permanently, and become the seed of the downstream tier
   package; (b) "no shared React component workspace yet" as a standing state — the
-  tier package is the shared home. The consolidate-at-second-consumer trigger
-  continues to govern when app-composed widgets graduate into it; adoption from
+  tier package is the shared home. App-composed widgets may graduate into it on
+  their design merits, and a second app that needs one makes that due
+  (consolidate-at-second-consumer); adoption from
   `studio-source/` is curation on owner substance, not a second-consumer event.
 - **Stands unchanged:** ADR-148's separate-package invariant (relied on, not
   superseded); the tier-3 token contract (owned components consume tier-3 tokens
@@ -508,8 +515,10 @@ kill).
   shared prop APIs ahead of a second data point is speculative structure
   (consolidate-at-second-consumer). (Superseded in part 2026-07-23 by the §3 owned-component-tier
   amendment: the shared home is a separate downstream React binding package seeded by curation
-  from `studio-source/`; the second-consumer trigger still governs app-widget graduation into
-  it, and ADR-148's separate-package invariant is why the home is downstream, not in-package.)
+  from `studio-source/`; app widgets may graduate into it on their design merits, and a second
+  app that needs one makes that due; the reason above rests on a reading of the second-consumer
+  rule that was corrected on 2026-12-24, and ADR-148's separate-package invariant is why the
+  home is downstream, not in-package.)
 - **Adopt `@oaknational/oak-components` (production package)** — rejected for this ecosystem:
   React + styled-components + Cloudinary coupling; this design system exists precisely as the
   framework-agnostic mirror of that vocabulary, and MCP views and terminal tools are

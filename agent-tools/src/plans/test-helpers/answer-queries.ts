@@ -23,7 +23,7 @@ WHERE { ?plan plan:takenAt ?at ; plan:title ?title ; plan:serves ?under }`,
   'acting.rq': `${PREFIX}
 SELECT ?plan ?title WHERE { ?plan a plan:StrategicPlan ; plan:title ?title }`,
   'serves.rq': `${PREFIX}
-SELECT ?plan ?title ?top ?parent ?order ?slot WHERE {
+SELECT ?plan ?title ?top ?parent ?order WHERE {
   ?plan plan:title ?title . OPTIONAL { ?plan plan:serves ?parent }
   OPTIONAL { ?plan a plan:DeliveryPlan . BIND("restores" AS ?top) } }`,
 };

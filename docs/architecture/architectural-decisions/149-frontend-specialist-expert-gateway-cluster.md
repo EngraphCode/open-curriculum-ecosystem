@@ -1,7 +1,8 @@
 # ADR-149: Frontend Specialist Expert Gateway Cluster
 
 **Status**: Accepted. Amended 2026-05-10 to align the cluster with the
-`*-expert` naming model.
+`*-expert` naming model. Amended 2026-12-24, as the human engineer approved
+on that date: the rationale no longer names the retired triplet of ADR-129.
 **Date**: 2026-04-02
 **Related**: [ADR-114 (Layered Sub-agent Prompt Composition)](114-layered-sub-agent-prompt-composition-architecture.md), [ADR-119 (Agentic Engineering Practice)](119-agentic-engineering-practice.md), [ADR-125 (Agent Artefact Portability)](125-agent-artefact-portability.md), [ADR-129 (Domain Specialist Capability Pattern)](129-domain-specialist-capability-pattern.md), [ADR-135 (Agent Classification Taxonomy)](135-agent-classification-taxonomy.md), [ADR-147 (Browser Accessibility)](147-browser-accessibility-as-blocking-quality-gate.md), [ADR-148 (Design Token Architecture)](148-design-token-architecture.md)
 
@@ -94,7 +95,7 @@ The three specialists form a natural cohort — they share vocabulary
 (browser proof surfaces), context (MCP App views), and routing triggers
 (UI file changes). A cluster groups them for triage, documents overlap
 boundaries, and establishes inter-agent routing conventions. ADR-129
-defines the triplet shape; this ADR documents the cluster concept as
+defines the shape of each specialist; this ADR documents the cluster concept as
 an architectural pattern.
 
 ### Why three agents, not one
@@ -109,7 +110,7 @@ prompts, targeted reading requirements, and independent evolution.
 WS3 Phase 4 introduces React views. All three disciplines are relevant
 from the first view. Creating them together ensures consistent patterns,
 shared vocabulary, and correct overlap boundaries. The cost of an
-ADR-129 triplet is low; the cost of inconsistent patterns between agents
+ADR-129 specialist is low; the cost of inconsistent patterns between agents
 created at different times is higher.
 
 ## Risks

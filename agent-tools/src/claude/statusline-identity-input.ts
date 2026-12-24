@@ -22,6 +22,8 @@ import { isPlainObject, nonBlankString } from '../core/json-narrowing.js';
 export interface StatuslineInputs {
   /** `session_id` — seed for the deterministic agent-identity name. */
   readonly seed: string | undefined;
+  /** `session_id` as the payload gives it, which is what Claude Code's own session files hold. */
+  readonly sessionId: string | undefined;
   /** `workspace.current_dir` (or top-level `cwd`) — base for git queries. */
   readonly cwd: string | undefined;
   /** `model.display_name`. */
@@ -130,6 +132,7 @@ export function planStatuslineExecution(
         nonBlankString(environment.PRACTICE_AGENT_SESSION_ID_CLAUDE) ??
         stripSessionIdTagIfPresent(environment.CLAUDE_CODE_REMOTE_SESSION_ID) ??
         nonBlankString(payload.session_id),
+      sessionId: nonBlankString(payload.session_id),
       cwd: workspaceDir(payload.workspace) ?? nonBlankString(payload.cwd),
       model: modelName(payload.model),
       usedPercentage: contextUsage(payload.context_window),
