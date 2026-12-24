@@ -1,6 +1,6 @@
 # ADR-150: Continuity Surfaces, Session Handoff, and Surprise Pipeline
 
-**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02, 2026-12-06)
+**Status**: Accepted (amended 2026-04-20, 2026-04-21, 2026-05-29, 2026-06-07, 2026-06-08, 2026-06-12, 2026-06-19, 2026-07-28, 2026-09-17, 2026-12-02, 2026-12-06, 2026-12-24)
 **Date**: 2026-04-02 (amended 2026-04-20 — §3 abstracted from
 prompt-host to canonical repo-local surface; §4 generalised; Rationale
 and Consequences language aligned to the amendment per OAC Phase 4.3;
@@ -17,6 +17,17 @@ doctrine carried forward in the parallel PDR-011 amendment)
 
 ## Amendment Log
 
+- **2026-12-24 — the continuity component commits and pushes the session's own records.** At
+  the owner's yes of this date, and corrected in place in §1, which said that the component must
+  not trigger a commit or a push. His words behind it: "uncommitted work is not safe"
+  (2026-12-07), and "All work is only considered safely recorded once it is pushed and in a PR"
+  (2026-10-19). The records go in a commit of their own, on the branch of the work they belong to
+  or on the coordination branch. No handover pull request is made: his word of 2026-07-15 stands,
+  "handover commits are not necessary, and handover PRs are banned as a memetic pathogen".
+  Mirrors the portable PDR-011 amendment
+  ([PDR-011 §Amendment Log 2026-12-24](../../../.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md#amendment-log)).
+  Realised in the rule `continuity-surface-commits-as-orphans`, `continuity-practice.md` and the
+  `session-handoff` reference of `checkpoint`.
 - **2026-12-06 — §4 names the `start-right` skill.** The grounding §4 named
   became the core of the one `start-right` skill,
   `.agent/skills/start-right/SKILL-CANONICAL.md`, and the file the entry below
@@ -233,9 +244,9 @@ remains deliberately narrow:
 - run a consolidation gate that either stops cleanly or escalates into
   `graduate` when the deeper work is clearly warranted and bounded
 
-The component must not itself trigger full review or commit/push, and deep
-convergence remains gated, never the default — the split-loop model survives
-inside the programme.
+The component must not itself trigger full review. It commits and pushes only
+what makes the session's own work and records safe, and deep convergence remains
+gated, never the default — the split-loop model survives inside the programme.
 
 ### 2. Deep convergence stays in `graduate`
 

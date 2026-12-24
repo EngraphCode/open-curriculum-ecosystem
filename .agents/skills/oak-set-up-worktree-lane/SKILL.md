@@ -187,9 +187,12 @@ a single wrong id came to sit in nine places at once.
 
 Every pushed branch carries at least a draft PR from its first push that carries a
 commit (`worktree-hygiene` §1). Push from the worktree, not the principal — the principal's
-hooks gate the whole tree, so one seat's dirty file blocks every seat — and give the
-push a **600s timeout**, because the 120s default kills the hook suite mid-run and
-leaves an ambiguous write.
+hooks gate the whole tree, so one seat's dirty file blocks every seat. The push has **no
+time limit**: it runs where no tool timeout can end it, with its output and exit code in a
+log, because a timeout kills the hook suite mid-run and leaves an ambiguous write. The seat
+waits for the exit line with a Monitor re-armed at each expiry (a Monitor lasts at most 30
+minutes, so the push does not run inside one), and at each expiry looks whether the push
+still runs, so that a stuck one is seen.
 
 ## Related surfaces
 
