@@ -1,6 +1,6 @@
 # Commit: kinds of change, and why this skill is built as it is
 
-Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when the change edits a canonical skill file, touches version-bearing files or is a generalisation move.
+Part of [the `commit` skill](../SKILL-CANONICAL.md). Read this when the change edits a canonical skill file, has a message with `!:` or a breaking-change word, or is a generalisation move.
 
 ## Platform Adapters
 
@@ -28,9 +28,9 @@ description, the path and the body: run `pnpm skills:generate` then
 5. **Surface any repo-specific extra hooks** flagged by `.husky/commit-msg`. In
    this repo at the time of writing, `pnpm agent-tools:prevent-accidental-major-version`
    (`agent-tools/src/version-guard/prevent-accidental-major-version.ts`) runs
-   **before** commitlint and blocks accidental major-version bumps in commit
-   headers — factor that into the message draft if the change touches
-   version-bearing files.
+   **before** commitlint and refuses a message that holds `BREAKING CHANGE` or
+   `BREAKING-CHANGE` anywhere, in any letter case, or a line that starts with a
+   type and `!:` (`feat!:`), whatever files the change touches.
 
 When the change is a generalisation move
 ([`record-generalisation-moves`](../../../../rules/record-generalisation-moves.md)),
@@ -41,8 +41,8 @@ commitlint from a post-hoc rejection surface (the `commit-msg` hook fires
 *after* a full message has been drafted) into an **active, pre-draft tripwire**:
 the constraints are enumerated inline before drafting, the message is
 validated by `pnpm agent-tools:check-commit-message` before `git commit` is invoked,
-and the shared git index/head window is claimed briefly before staging or
-committing.
+and, in the shared primary checkout only, the shared git index/head window is
+claimed briefly before staging or committing.
 
 **Always-on** — every commit, every session, no trigger required.
 
@@ -80,9 +80,7 @@ at draft time rather than commit-invocation time.
 - PDR: [`.agent/practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md`](../../../../practice-core/decision-records/PDR-011-continuity-surfaces-and-surprise-pipeline.md)
   — `capture → distil → graduate → enforce`. The diagnostic log is a
   **diagnostic substrate** the pipeline reasons over; pending PDR-011
-  amendment to name diagnostic substrates as a distinct surface class
-  (see `repo-continuity.md § Pending-graduations register additions
-  (2026-04-23 handoff)`).
+  amendment to name diagnostic substrates as a distinct surface class.
 - Diagnostics: `.agent/memory/operational/diagnostics/README.md`
   — convention for diagnostic logs when the owner explicitly enables them.
 - Principles: [`.agent/directives/principles.md`](../../../../directives/principles.md)

@@ -1671,9 +1671,8 @@ commit SHA and the closing plan reference.
   normalise `R` records to (old,new) pairs in both verify-staged and the spawned commit
   argv.
 - **Target surface**: `agent-tools/src/commit-queue/commit-workflow.ts`.
-- **Status**: open. Sanctioned workaround (per the F-132/F-133 precedent in the commit
-  skill): plain `git commit -F <msg> -- <paths incl. both rename sides>` with first-hand
-  staged-set verification, full hooks.
+- **Status**: open. When the queue's commit fails, stop and surface it: no other route lands
+  that commit (owner directive 2026-07-03, the commit skill's `launch-forms.md`).
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-138 — commit-queue reuses the coordination-home root for worktree git operations

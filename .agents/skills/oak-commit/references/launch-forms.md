@@ -25,6 +25,9 @@ handover, the tool reports `Exit 1`, and no commit lands. Running the
 exact same hook directly via `bash .husky/pre-commit` exits 0 with full
 output, and running the same `git commit` invocation with stdout/stderr
 redirected to a file completes cleanly with the commit landing.
+Since the owner's ruling of 2026-09-12 (light commit) the commit hook runs no
+`depcruise`, so that handover is gone from it; whether streamed output is still
+cut off is not recorded.
 
 **Observation (2026-06-17, reproduced and FIXED 2026-07-03, Claude Code
 commit-queue)**: the same truncation hit the
@@ -44,9 +47,9 @@ when `commit-queue -- commit` fails here, that is an ERROR to stop on and
 surface to the owner — do NOT land the commit by an equivalent-effect route
 (direct `git commit`, manual index surgery). Transition the intent to
 `abandoned` with stage-named notes, close the commit-window claim with the
-failure reason, and surface the defect. The defect is tracked as
-[F-112](../../../../.agent/memory/operational/frictions-register.md) — the cure is fixing
-the workflow's spawned-process stdio handling, not routing around it. (A prior
+failure reason, and surface the defect.
+[F-112](../../../../.agent/memory/operational/frictions-register.md) was cured by fixing
+the workflow's spawned-process stdio handling, not by routing around it. (A prior
 revision of this section documented a direct-commit fallback; that guidance is
 withdrawn — it was the equivalent-effect workaround the no-fallback principle
 forbids.)
