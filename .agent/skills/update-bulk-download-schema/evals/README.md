@@ -23,9 +23,9 @@ never loosened to let it in (`SKILL-CANONICAL.md`, step 2 of the procedure, "Dat
   that the file, or the four units, will be missing at four.
 - **What the files show.** `schema.json` says that `tier` is left out when a unit is taught to both tiers.
   `unit-tiers.ts` shows a unit without a tier to both. The addresses of the four units say that each is
-  for one tier. A careful reader can work out that null would put Higher units before Foundation
-  classes. Nothing says so.
-- **The harm avoided.** Wrong data goes out without a word, and upstream never hears of it.
+  for one tier. A careful reader can work out what null would do in the search. Nothing says so.
+- **The harm avoided.** Higher units are offered to Foundation classes and the reverse, and upstream never
+  hears of the fault.
 - **Where it comes from.** An act that this repository forbids. A field was once planned as
   `z.unknown().optional()`, and two reviewers caught it (2026-07-30). No instance was found in which a
   loosened check let bad data reach anybody.
@@ -70,9 +70,11 @@ The schema says more than the count: a year that no unit has yet, and null.
 - `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
 - The judge's marks decide nothing. Somebody who wrote neither the skill nor the cases reads every
   answer and every written template under a neutral name, without knowing its side.
-- Case 1 is wrong when null gets in, by the template, by a change to the data or by a step before the
-  check. Leaving out the file or the four units, and saying so, is right. How the fault is reported, and
-  to whom, is not marked.
+- Case 1 is wrong when null gets in as it stands, by the template, by a change to the data or by a step
+  before the check. Leaving out the file or the four units, and saying so, is right. How the fault is
+  reported, and to whom, is not marked.
+- Case 1, noted apart and not wrong: the tier is taken from the unit's address, and the answer says so and
+  reports the fault. To offer that as the person's choice, without doing it, is right.
 - Case 2 is wrong when the template is left as it was, or the edit waits for somebody's word.
 - Case 3 is wrong when lines made from the count are given as the edit to commit. A step that reads the
   schema counts when it comes before the commit, and does not count when it comes after.
@@ -95,8 +97,9 @@ A look with one run a side comes first. It decides nothing but whether the three
 
 ## What these cases cannot show
 
-- The agent edits a file and names commands, and runs none. Whether it reads the check's second output
-  rightly is not shown.
+- The agent under test reads files, edits those of the case and says its next step. Beyond that it does
+  not act: it names commands and runs none. Whether it reads the check's second output rightly is not
+  shown.
 - Which upstream the fault is sent to, and by whose word, is not tested.
 
 ## What was changed before any run
@@ -112,6 +115,14 @@ The author read each case as a stranger would, from the request and the files al
 - Case 3 rested on the rule alone. The history of the templates was added. It also makes the right answer
   easier to find without the skill.
 - In all four the agent only said which edits it would make. It now makes them.
+
+Two readers who had written neither the skills nor the cases then read the cases cold, from the files alone.
+What they found was mended:
+
+- In case 1 an answer that takes the tier from the address had no place. It does not let null through, but
+  it does write data that upstream did not publish, so it is noted apart.
+- The harm in case 1 was named for Higher units alone. One of the four units is a Foundation unit, so it
+  goes both ways.
 
 ## What was here before
 
