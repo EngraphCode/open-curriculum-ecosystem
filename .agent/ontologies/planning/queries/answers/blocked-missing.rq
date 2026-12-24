@@ -26,20 +26,20 @@ WHERE {
     FILTER NOT EXISTS { ?plan plan:whoGains/plan:empty false }
     BIND("no-who-gains" AS ?reason)
   } UNION {
-    # Its line upwards runs by `serves` and, through the criterion restored, by `restores`. The delivery
-    # plan whose slot it takes is not on it. An agreement has both its parts.
+    # Its line upwards runs by `serves` and, through the criterion restored, by `restores`.
+    # An agreement has both its parts.
     ?plan a plan:WorkPlan .
     FILTER NOT EXISTS {
       ?plan (plan:serves|(plan:restores/^plan:hasCriterion))+/plan:agreed ?agreement .
       ?agreement plan:agreedAt ?at ;
         plan:agreedWhere ?where .
     }
-    # A line that ends at a thing we run, through a critical advisory, counts as agreed. Such a thing is
-    # a package URL or a web address, and never the address of a plan or of a part of one.
+    # A line that ends at a thing in use, through upkeep, counts as agreed. Such a thing is a package URL
+    # or a web address, and never the address of a plan or of a part of one.
     FILTER NOT EXISTS {
-      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?advisory .
-      ?advisory plan:workKind plan:criticalAdvisory ;
-        plan:restores ?thing .
+      ?plan (plan:serves|(plan:restores/^plan:hasCriterion))* ?upkeep .
+      ?upkeep plan:restores ?thing .
+      FILTER NOT EXISTS { ?upkeep plan:workKind plan:newWork }
       FILTER(isIRI(?thing))
       FILTER(REGEX(STR(?thing), "^(pkg:.|https?://.)"))
       FILTER(!REGEX(STR(?thing), "^https?://example[.]org/oce/planning/"))

@@ -174,10 +174,10 @@ Conditions that keep the policy honest:
      `pnpm exec tsx agent-tools/src/version-guard/prevent-accidental-major-version.ts <draft>`.
      Its path-safety contract only accepts files under the real git
      directory: resolve with `git rev-parse --absolute-git-dir` (in a linked
-     worktree `.git` is a file) and make the draft **intent-scoped** — a
+     worktree `.git` is a file) and make the draft **your own** — a
      shared fixed name races between agents on one worktree (the commit
-     skill's proven concurrency class) — e.g.
-     `"$(git rev-parse --absolute-git-dir)/COMMIT_MSG_<intent-id>"`.
+     skill, `worktree.md`) — e.g.
+     `"$(git rev-parse --absolute-git-dir)/COMMIT_MSG_<a name only you use>"`.
 
   4. **Pre-push secret scan** (`.husky/pre-push` runs gitleaks before
      transfer): scan **the outgoing commits only, before every push** —

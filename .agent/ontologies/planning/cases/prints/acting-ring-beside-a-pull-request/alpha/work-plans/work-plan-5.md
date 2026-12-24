@@ -15,14 +15,14 @@ criteria:
     proofs:
       - kind: test
         shows: Each sample tray gives its drawer
-edges: []
+edges:
+  - kind: ordering
+    pull_request: https://example.org/gamma/pull/14
+    result: a screen for the desk
 writes:
   - repository: alpha
     path: drawers/tray-sizes.txt
 estimate_minutes: 10
-closed:
-  at: 2026-12-23T12:10:15Z
-  as: done
 ---
 
 # Follow the new size of the seed trays

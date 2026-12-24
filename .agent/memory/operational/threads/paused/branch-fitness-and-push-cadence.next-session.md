@@ -187,6 +187,8 @@ Additional marshal-monitoring questions:
 
 ## Participating Agent Identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | Agent Name | Platform | Model | session_id_prefix | first_session | last_session | role |
 |---|---|---|---|---|---|---|
 | Mistbound Hiding Threshold | claude | claude-opus-4-7 | 0e27cc | 2026-05-24 | 2026-05-25 | plan-author-and-commit-marshal (retired 2026-05-25T05:47Z) |

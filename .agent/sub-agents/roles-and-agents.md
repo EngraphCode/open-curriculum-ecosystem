@@ -50,11 +50,11 @@ Kept outside this folder, each because where it lives is what makes it work:
 | Claude and Codex adapters                     | `.claude/agents/`, `.codex/agents/`, `.codex/config.toml` | each platform loads agents from its own folder; generated, never edited |
 | The roster table and invocation triggers      | `.agent/rules/invoke-code-experts.md`                   | rules load from the rules folder on every platform |
 | The host's reviewer catalogue                 | `.agent/memory/executive/invoke-code-experts.md`        | executive memory, looked up when taking a governed action |
-| The Director's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
+| The Coordinator's craft; handoffs; team responsibilities | `.agent/skills/start-right/references/`         | references load with the skill that uses them     |
 | The declaration schema and the generator      | `agent-tools/src/subagent-declarations/`                | code, run by `portability:fix` and checked by `portability:check` |
 | PDR-144, which put the roles in one file      | `.agent/practice-core/decision-records/`                | the Core's decision records stay together         |
-| The Director's handoff entry point            | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Director     |
-| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-director.md` | rules load from the rules folder on every platform |
+| The Coordinator's handoff entry point         | `.agent/memory/operational/director-handoff.md`         | operational memory, read by the next Coordinator  |
+| The routing of blocks and questions           | `.agent/rules/route-blocks-and-questions-to-coordinator.md` | rules load from the rules folder on every platform |
 | Which paths are Core, for the gates           | `agent-tools/src/core/practice-core-paths.ts`           | code, read by the portability gates               |
 | The write-time doctrine blocks                | `.agent/hooks/policy.json`                              | read by the write hook                            |
 
@@ -72,8 +72,8 @@ Practice change.
 
 1. Name the job, then the role whose **For** fits it in `roles.md`. Check that role's
    **Started by**, §Routing, and §Terms, Who starts an agent, allow you to start it. Under a
-   Director on your computer, ask it to start any check you want; a Cricket suite or a runner for a
-   job card you may start yourself.
+   Coordinator on your computer, ask it to start any check you want; a Cricket suite or a runner for
+   a job card you may start yourself.
 2. Find that role's definition in the register. For a judgement in one domain, choose the
    domain specialist the roster names for it; for a general review, the `reviewer` with a
    perspective. A role with no definition is started as a session or subagent with its brief

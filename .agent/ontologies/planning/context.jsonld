@@ -46,7 +46,6 @@
     "appetite": "https://example.org/oce/planning#appetite",
     "serves": { "@id": "https://example.org/oce/planning#serves", "@type": "@id" },
     "restores": { "@id": "https://example.org/oce/planning#restores", "@type": "@id" },
-    "takes_slot_of": { "@id": "https://example.org/oce/planning#takesSlotOf", "@type": "@id" },
     "kind": {
       "@id": "https://example.org/oce/planning#workKind",
       "@type": "@vocab",
@@ -171,6 +170,14 @@
         "plan": { "@id": "https://example.org/oce/planning#edgePlan", "@type": "@id" },
         "pull_request": { "@id": "https://example.org/oce/planning#pullRequest", "@type": "@id" },
         "result": "https://example.org/oce/planning#edgeResult"
+      }
+    },
+    "issues": {
+      "@id": "https://example.org/oce/planning#hasIssue",
+      "@context": {
+        "seen": "https://example.org/oce/planning#issueSeen",
+        "evidence": "https://example.org/oce/planning#issueEvidence",
+        "reader": "https://example.org/oce/planning#issueReader"
       }
     },
     "writes": {

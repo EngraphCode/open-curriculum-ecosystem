@@ -49,8 +49,7 @@ write nothing there. To write or change a plan under `tiers/`:
    lists more than one work plan, and no other, also has `midpoint`: the `id` of
    the listed work plan whose end is the middle of the work. Choose it again when
    you add one. Where the delivery plan already has twelve work plans, counting
-   those closed and those that take its slot, add none: stop, and tell the
-   Coordinator who runs it.
+   those closed, add none: stop, and tell the Coordinator who runs it.
 2. Before each commit that changes a plan, stage every change under that
    repository's `.agent/plans/tiers/`. Then run `pnpm agent-tools:plans` in this
    checkout: it checks this repository's plans and prints what is ready. To check
@@ -173,8 +172,8 @@ fill it, delete the guidance text.
 ## Born-Sketch Ratification
 
 Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
-from it reaches something that has `agreed` or, through a critical advisory,
-ends at a thing we run. The rest of this section is for a `*.plan.md` node only.
+from it reaches something that has `agreed` or, through upkeep, ends at a thing
+in use. The rest of this section is for a `*.plan.md` node only.
 
 Every `*.plan.md` node is born `status: sketch` — however green its checks — and
 **governs no work** until it carries a complete owner ratification stamp

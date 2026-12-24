@@ -55,14 +55,14 @@ export const SESSION_METADATA_HELP_TEXT = [
   '',
   'Options:',
   '  --vendor <vendor>    Agent vendor. Supported: claude. Required.',
-  '  --model <model>      Full model id incl. variant, e.g. claude-opus-4-8[1m]. Required.',
+  '  --model <model>      Full model id incl. variant, e.g. claude-opus-4-6[1m]. Required.',
   '  --session-id <id>    Session id. Required.',
   '  --json               Emit machine-readable JSON instead of text.',
   '  -h, --help           Show this help.',
   '',
   'Examples:',
-  "  agent-tools session-metadata --vendor claude --model 'claude-opus-4-8[1m]' --session-id abc-123",
-  '  agent-tools session-metadata --vendor claude --model claude-opus-4-8 --session-id abc-123 --json',
+  "  agent-tools session-metadata --vendor claude --model 'claude-opus-4-6[1m]' --session-id abc-123",
+  '  agent-tools session-metadata --vendor claude --model claude-opus-5-6 --session-id abc-123 --json',
 ].join('\n');
 
 /**

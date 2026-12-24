@@ -7,7 +7,7 @@ Part of [the `start-right` skill](../SKILL.md). Read this when the environment c
 Before choosing the mode (`choosing-the-mode.md`) or any team command, use the tri-state classification in
 `.agent/skills/references/cloud-environment-routing.md`. When it selects ChatGPT Work,
 the team route's visibility preconditions cannot be met from that host: the
-canonical watcher, the heartbeat, the claims registry and the commit queue are
+canonical watcher, the heartbeat and the claims registry are
 the estate's own built tooling, there is no way to run them without the package
 manager, and platform-native messages reach the active turn only — they never
 consume the canonical comms stream. A detected Work seat therefore runs no

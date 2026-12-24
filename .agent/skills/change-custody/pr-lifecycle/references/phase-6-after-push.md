@@ -25,7 +25,7 @@ Part of [the `pr-lifecycle` skill](../SKILL-CANONICAL.md). Read this after every
   clicked to clear `mergeStateStatus`.
 - **On an OWNER-AUTHORED branch, the author is the most likely concurrent
   writer** (two collisions in one lane, 2026-07-24, #515): re-fetch the
-  branch tip immediately before opening the commit window, not just at
+  branch tip immediately before you commit, not just at
   grounding. On any non-fast-forward rejection, STOP external writes and
   read the incoming commits' AUTHORSHIP first — owner commits mean a carded
   owner-version-wins reconciliation (semantic union, named surviving

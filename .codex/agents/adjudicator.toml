@@ -6,7 +6,11 @@ sandbox_mode = "read-only"
 approval_policy = "never"
 
 developer_instructions = """
+The file paths here and in your template start at the root of the checkout you were started in, not of another one that your brief names; the files you work on or review are where your brief says.
+
 Read and follow `.agent/sub-agents/templates/adjudicator.md`. Read that file whole, and read on to its end where one call does not give you all of it.
+
+When a summary stands in place of your earlier work (a compaction), first read your template again, whole, then load again each skill you need whose text is missing or cut.
 
 This file is a thin Codex adapter. The canonical role instructions live in
 the template referenced above.

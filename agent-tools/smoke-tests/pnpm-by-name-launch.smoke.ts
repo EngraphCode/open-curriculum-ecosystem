@@ -10,10 +10,11 @@
  * only a real launch proves the launchers; `windows-basic` runs this smoke so
  * the Windows case is gated in CI.
  *
- * Each proof runs `pnpm --version`, which needs no workspace state. The
- * control, a plain shell-less `spawnSync('pnpm')`, is reported and not
- * asserted: where it fails and the launchers pass, the run shows the proofs
- * discriminate.
+ * The first three proofs run `pnpm --version`, which needs no workspace state.
+ * The fourth runs commitlint through `check-commit-message`, on one message it
+ * must accept and one it must refuse. The control, a plain shell-less
+ * `spawnSync('pnpm')`, is reported and not asserted: where it fails and the
+ * launchers pass, the run shows the proofs discriminate.
  */
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
@@ -52,21 +53,20 @@ const child = await runFileBackedChild({
 assert.equal(child.exitCode, 0, `file-backed child (the commit workflow's runner):\n${captured}`);
 assert.match(captured, VERSION_LINE, 'file-backed child replays the pnpm version');
 
-const commitlint = spawnSync(
-  process.execPath,
-  [
-    '--import',
-    'tsx',
-    CHECK_COMMIT_MESSAGE,
-    '-m',
-    'test(agent-tools): launch commitlint through pnpm by name',
-  ],
-  { cwd: PACKAGE_ROOT, encoding: 'utf8' },
-);
-assert.equal(
-  commitlint.status,
-  0,
-  `check-commit-message:\nstdout:\n${commitlint.stdout}\nstderr:\n${commitlint.stderr}`,
-);
+const accepted = checkCommitMessage('test(agent-tools): launch commitlint through pnpm by name');
+assert.equal(accepted.status, 0, `check-commit-message accepts:\n${accepted.output}`);
+
+// A program that starts and does nothing also exits 0, so commitlint must refuse a message too.
+const refused = checkCommitMessage('a subject with no type');
+assert.equal(refused.status, 1, `check-commit-message refuses:\n${refused.output}`);
 
 process.stdout.write('pnpm-by-name smoke: 4/4 launchers launched pnpm\n');
+
+function checkCommitMessage(message: string): { status: number | null; output: string } {
+  const run = spawnSync(
+    process.execPath,
+    ['--import', 'tsx', CHECK_COMMIT_MESSAGE, '-m', message],
+    { cwd: PACKAGE_ROOT, encoding: 'utf8' },
+  );
+  return { status: run.status, output: `stdout:\n${run.stdout}\nstderr:\n${run.stderr}` };
+}

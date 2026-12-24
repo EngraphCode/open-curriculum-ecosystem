@@ -28,7 +28,7 @@ domain-specific flows:
 
 - `agent-identity`: derive deterministic agent display names from explicit stable seeds.
 - `collaboration-state`: safely mutate shared collaboration state with identity preflight, immutable comms events, transaction-guarded JSON writes, and TTL cleanup.
-- `commit-queue`: coordinate short-lived git index/head commit windows and verify staged bundles before commit.
+- `commit-queue`: coordinate short-lived git index/head commit windows and verify staged bundles before commit. No commit needs it: each is made by path, in a worktree. It is to be removed.
 - `branch-touched-files`: report the files touched by a branch against a base ref.
 - `compare-env-examples`: show a person or an agent how the real `.env` and `.env.local` files differ from the committed `.env.example` beside each: names a real file lacks, holds in another order or section, or has that the example does not name (`pnpm agent-tools:compare-env-examples`). It shows no value and no comment of a real file, and shows a name only when an example, or the code or docs, holds it as a variable at `HEAD`; any other is given by its line number. Exit 0: every file was read whole, whether or not they differ. Exit 1: a file was not read, or was read only in part, and the report says which; or git could not read the committed files, and there is no report, only a line on stderr. A quote left open that a later line closes reads as one value; names inside it are not seen.
 - `context-cost`: estimate chars/4 token cost for an arbitrary fileset from repeatable glob inputs.
@@ -102,7 +102,8 @@ which work plans are ready, in the order in which to take them up; what blocks e
 others; and what is stated with nobody acting on it. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
 give `--root <repository>=<whole path>`, with the folder that holds them. The
-Coordinator who runs a delivery plan gives its work out. Work is taken when the
+Coordinator who runs a delivery plan, or a repair that is in none, gives its work
+out. Work is taken when the
 agent that takes it writes `taken_by` and `taken_at` in its file, in its first
 commit. Until that commit reaches a checkout, the command there still counts the
 work as not taken. It is a
@@ -501,6 +502,8 @@ pnpm agent-tools commit-queue status
   into the ledger row's Notes.
 
 ## `commit-queue` quick reference
+
+No commit needs this command: each is made by path, in a worktree. It is to be removed.
 
 - `enqueue` — register a commit intent against an active claim and print the
   generated or supplied `intent_id`.

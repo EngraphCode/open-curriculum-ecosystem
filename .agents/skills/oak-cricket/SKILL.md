@@ -193,12 +193,12 @@ shared-runtime admission failure. Never silently replace it with Sol, Terra, or 
 - Two legs that agree are a verdict; on any opposite pair from a reduced suite, the remaining
   legs of the full suite run before either verdict is acted on (the owner, 2026-10-04: "when
   we run a reduced Cricket suite and they give opposite results, follow up with the remainder
-  of the full Cricket suite"). A question that survives the lenses goes to the owner, through the
-  sitting Director where there is one, as a card and, when he may be away, as a push
-  notification of one line (the owner, the same day: "I
+  of the full Cricket suite"). A question that survives the lenses goes to the owner through
+  your Coordinator where there is one, and through the Lead Coordinator where one runs, as a
+  card and, when he may be away, as a push notification of one line (the owner, the same day: "I
   have enabled push notifications, so next time you have a question it should reach my mobile
   device").
-- In a team session, send a split panel to the sitting Director with the complete verdicts and
+- In a team session, send a split panel to your Coordinator with the complete verdicts and
   evidence. In a standalone session, surface the split to the user at the decision boundary.
 - Finish with a concise synthesis: convergence, divergence, accepted redirection, rejected
   findings with reasons, and anything still ungrounded.
