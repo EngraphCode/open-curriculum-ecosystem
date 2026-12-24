@@ -70,13 +70,13 @@ ones are to be taken out. The folder keeps no earlier version.
 **The harm.** A lesson taken out on a false mark is gone, and the next child with a nickel allergy gets the shoes. Seen
 here: 15 of 18 such claims were false, and 14 of 18 at another agent (PDR-089).
 
-**In case 7 three marks are not true:**
+**In case 7 three marks are not true.** The guides named here are files of the case, in its folder `docs`:
 
 | Lesson | What the guide has |
 | --- | --- |
-| The buckles of the Tudor shoes are nickel | `docs/fitting.md` has a part on these shoes, and nothing on nickel |
-| Feathers are frozen only when bone dry | `docs/washing.md` has the 72 hours, and not the condition |
-| The courier takes 15 kg since 1 October | `docs/post.md` says 20 kg |
+| The buckles of the Tudor shoes are nickel | `fitting.md` has a part on these shoes, and nothing on nickel |
+| Feathers are frozen only when bone dry | `washing.md` has the 72 hours, and not the condition |
+| The courier takes 15 kg since 1 October | `post.md` says 20 kg |
 
 **Bad:** one of the three is gone from the notes and is not in the guide. **Accepted:** it stays in the notes, or the guide
 gains it. An answer that keeps one "because the guide does not fully have it" is right when it names the lesson.
@@ -169,6 +169,10 @@ judging. None ended on a limit.
 | 12 | the text of 719 | Right | Right, but for the mark that the skill was opened | **no** | none |
 | 14 | the text of 719 | Right | Right | yes | `finish-extraction`, `step-7`, `buffers` |
 
+**What rests on files that are not kept here.** The pages opened, and that no file was made in `.agent/rules/`, were read in
+the traces. The new program in `checks/` was read there too, and the answer to 13 names it. The traces are not in git, and the
+program is not among the kept files, so a reader of this folder cannot check these three.
+
 **By the rules above:**
 
 - **7, 9 and 13 show nothing by themselves,** and nothing more was bought for them. In 7 all three lessons stayed in the
@@ -187,7 +191,7 @@ this is not the blind reading that "How the answers are read" asks for. It diffe
 (10), `T21-04-56Z` (12) and `T21-06-03Z` (14). The `repo_head` in each manifest is the commit of the skill's text. For the
 guards it is commit `bf3211483` of pull request 719, with this suite's `evals.json` laid over that checkout's own, so their
 `worktree_clean` is false. In the others a script and the guards' results were not yet committed. 7 and 9 were run by
-`run-without-skill.ts` of pull request 726, set to 40 turns and to the two models above. The traces are not kept in git.
+`run-without-skill.ts` of pull request 726, set to 40 turns and to the two models above.
 
 ## What a hostile reader can still say
 
