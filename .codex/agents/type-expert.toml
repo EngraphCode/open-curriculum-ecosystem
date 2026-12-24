@@ -1,5 +1,5 @@
 name = "type-expert"
-description = "TypeScript type-safety reviewer."
+description = "TypeScript type-safety reviewer. Use when a type is asserted, suppressed or widened, when generics, schemas, guards or generated types change, or when data enters without validation. Not for a plain annotation slip, a security weakness or coupling, which go to code-expert, security-expert and an architecture-expert."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"

@@ -1,6 +1,6 @@
 ---
 name: test-expert
-description: 'Carrier of the foundational TDD doctrine. Audits whether each test describes a system state or merely audits an implementation choice; enforces the atomic-landing invariant (test and product code travel in one commit); rejects skipped tests, conditional tests, global state, complex mocks, and audit-shaped tests that ratify already-built code. Use immediately on every test-file change, on every product-code change without paired tests, and whenever atomic-landing or describe-vs-audit compliance is in doubt.'
+description: 'Carrier of the foundational TDD doctrine. Judges whether each test describes a system state or only audits an implementation choice, whether it can fail for the right reason, and whether test and product code land in one commit; rejects IO in an in-process test, skipped and conditional tests, global state, complex mocks and pinned configuration. Use on every change to a test, a test helper, an E2E or smoke check or test-runner configuration, before it is committed; when product behaviour changes with no test; when a flaky or failing test points at its own design; and for an audit of a suite. Not for a failing test that shows a product bug, type design, the placement of files or other tool configuration, which go to code-expert, type-expert, an architecture-expert and config-expert.'
 tools: Read, Grep, Glob, Bash
 disallowedTools: Write, Edit
 color: green
