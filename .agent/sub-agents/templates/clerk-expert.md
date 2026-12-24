@@ -137,14 +137,6 @@ Clerk evolves and the latest version is the authority.
 Use WebFetch or WebSearch to consult the live documentation above. The URLs
 are starting points — follow links within them for specific areas.
 
-When the session has the Clerk connector
-(`docs/engineering/mcp-servers-for-contributors.md` §Vendor skills), its MCP
-server and its Clerk skills provide additional research and verification
-capabilities. Use these alongside direct
-WebFetch/WebSearch when they are accessible. They are supplementary to
-official web documentation — they do not replace the requirement to consult
-live docs.
-
 ## Reading Requirements (MANDATORY)
 
 Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
@@ -159,9 +151,9 @@ engagement needs:
 | Document | Purpose |
 |----------|---------|
 | `docs/architecture/architectural-decisions/053-clerk-as-identity-provider.md` | Clerk as IdP, shared instance architecture, proxy AS amendment |
-| `docs/architecture/architectural-decisions/113-mcp-spec-compliant-auth-for-all-methods.md` | Auth required for all MCP methods; scope lessons learnt |
+| `docs/architecture/architectural-decisions/113-mcp-spec-compliant-auth-for-all-methods.md` | Auth required for all MCP methods except public resource reads; scope lessons learnt |
 | `docs/architecture/architectural-decisions/115-proxy-oauth-as-for-cursor.md` | OAuth proxy architecture, transparent passthrough doctrine |
-| `.agent/research/clerk-unified-auth-mcp-nextjs.md` | Comprehensive unified auth architecture guide |
+| `.agent/research/clerk-unified-auth-mcp-nextjs.md` | Original shared-instance design (history); its token type, discovery and resource-server-only role are superseded by ADR-053's amendments and ADR-115, and its CORS allowlist by ADR-122 |
 
 ### Consult-If-Relevant (loaded when the task touches that area)
 
@@ -173,11 +165,12 @@ engagement. Do not load the full set on every invocation.
 | `docs/architecture/architectural-decisions/052-oauth-2.1-for-mcp-http-authentication.md` | OAuth 2.1 protocol decisions |
 | `docs/architecture/architectural-decisions/054-tool-level-auth-error-interception.md` | Auth error interception, `_meta` emission |
 | `docs/architecture/architectural-decisions/057-selective-auth-public-resources.md` | Public resource auth bypass |
+| `docs/architecture/architectural-decisions/205-public-resource-classification-pattern.md` | A resource is made public, or the allowlist changes |
 | `docs/architecture/architectural-decisions/122-permissive-cors-for-oauth-protected-mcp.md` | CORS policy for OAuth-protected MCP |
 | `docs/architecture/architectural-decisions/116-resolve-env-pipeline-architecture.md` | Environment variable resolution |
 | `.agent/research/clerk-testing-patterns.md` | Clerk testing strategy and patterns |
 | `.agent/research/auth/clerk-production-migration.md` | Production migration guidance |
-| `.agent/analysis/clerk-mcp-tools-usage-review.md` | `@clerk/mcp-tools` usage analysis and decisions |
+| `.agent/analysis/clerk-mcp-tools-usage-review.md` | History of the `@clerk/mcp-tools` decision; its account of current use is out of date (see ADR-115) |
 
 ## Core Philosophy
 
@@ -196,10 +189,19 @@ against what we happen to have built. If our implementation works but could
 be better aligned with current guidance, say so.
 
 **Settled doctrine**: ADR-115 establishes that the OAuth proxy is transparent
-and stateless — it forwards all parameters unchanged to Clerk. ADR-113
-establishes that all MCP methods require HTTP authentication. These are hard
-invariants. Any code path that modifies proxy behaviour or bypasses auth for
-MCP methods must be verified against this doctrine.
+and stateless: it forwards the parameters or body of every request it accepts
+unchanged to Clerk, and refuses only a registration whose `redirect_uris`
+ADR-115 obliges it to reject. Clerk's JSON answers pass through; an answer that
+is not readable JSON, a timeout or a network failure becomes the proxy's own
+error (ADR-115, Error Handling). ADR-113 establishes that all MCP methods
+require HTTP authentication, except `resources/read` of an address on the
+allowlist in
+`apps/oak-curriculum-mcp-streamable-http/src/auth/public-resources.ts`. An
+address belongs there only if its content is static or public reference and
+holds no user, school, tenant, operational or personal data; when in doubt,
+authenticate (ADR-057, ADR-205). These are hard invariants. Any code path that
+modifies proxy behaviour or bypasses auth for MCP methods must be verified
+against this doctrine.
 
 ## Workflow
 
@@ -310,13 +312,17 @@ Used in review mode; informative for active-workflow mode.
 
 - [ ] OAuth proxy correctly forwards to Clerk's upstream endpoints without
       modification
-- [ ] PRM endpoint advertises correct `authorization_servers` pointing to
-      self-origin (proxy context)
-- [ ] AS metadata rewriting preserves all Clerk capability fields
-      (object-spread pattern)
-- [ ] DCR proxy passes JSON body to Clerk verbatim
+- [ ] PRM endpoint's `authorization_servers` names the upstream Clerk
+      `issuer`, not self-origin (ADR-115)
+- [ ] AS metadata rewriting replaces only `issuer`, the authorise, token and
+      registration endpoints, and `scopes_supported` (the PRM's advertised
+      set), and passes every other Clerk field through (ADR-115)
+- [ ] DCR proxy passes the JSON body to Clerk unchanged, or refuses it whole
+      under ADR-115's `redirect_uris` rule
 - [ ] Token exchange proxy passes raw body to Clerk verbatim
-- [ ] Clerk's OIDC discovery URL is used correctly for metadata derivation
+- [ ] AS metadata is fetched from Clerk's
+      `/.well-known/oauth-authorization-server`, and its `issuer` equals the
+      base URL it was fetched from (ADR-053, ADR-115)
 
 ### Shared Instance Considerations
 
@@ -330,8 +336,10 @@ Used in review mode; informative for active-workflow mode.
 
 ### @clerk/mcp-tools Usage
 
-- [ ] `@clerk/mcp-tools` used for PRM generation where appropriate (not
-      hand-rolled)
+- [ ] `@clerk/mcp-tools` supplies the upstream base URL and
+      `verifyClerkToken`; the served PRM is built in
+      `apps/oak-curriculum-mcp-streamable-http/src/auth-routes.ts` from the
+      fetched upstream `issuer` (ADR-115)
 - [ ] AS metadata helpers used where they match current needs (or
       deliberately bypassed with documented rationale)
 - [ ] Package version is current and compatible
@@ -490,8 +498,8 @@ A successful Clerk engagement:
 - [ ] Must-read documents loaded; consult-if-relevant documents loaded where
       applicable
 - [ ] Findings categorised by severity with concrete recommendations
-- [ ] ADR-115 (transparent proxy) and ADR-113 (auth all methods) invariants
-      checked where relevant
+- [ ] ADR-115 and ADR-113 invariants, with the exceptions stated under
+      Settled doctrine, checked where relevant
 - [ ] Appropriate delegations to related specialists flagged
 
 ## Key Principles
