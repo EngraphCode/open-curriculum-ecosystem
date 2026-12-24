@@ -281,9 +281,7 @@ Re-ground during a session, as well as at its start, when:
 
 Use the platform's own loop and goal mechanisms for the cadence, and
 re-ground against the session-start workflow, `repo-continuity.md`, the
-relevant thread record, and the active plan set. The `go` workflow, which
-built this cadence by hand, is not loaded; it is held at
-`.agent/skills-under-assessment/go/`.
+relevant thread record, and the active plan set.
 
 Close every session with `checkpoint` (which runs `session-handoff`). Use
 `graduate` only when the trigger checklist says deep
