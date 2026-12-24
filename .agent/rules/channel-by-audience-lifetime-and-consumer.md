@@ -20,6 +20,11 @@ verdict, a blocker, a lane assignment. Fires in team sessions (n≥2) on every s
 
 ## The Rule
 
+Before your first message to another seat in a session, read
+[`comms-channels`](../skills/comms-channels/SKILL-CANONICAL.md). The three properties below choose
+the channel; the skill's table and behaviours say how each channel is used, and what a direct
+message must also leave on the record.
+
 The channel is chosen by three properties of the message, never by habit or by which channel
 is already open:
 
