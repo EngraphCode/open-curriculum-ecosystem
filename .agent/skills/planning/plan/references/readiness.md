@@ -66,10 +66,8 @@ telling me that we need all of today and ten straight hours tomorrow. And I am
 telling you, that means we are doing it wrong ... question your framing and
 assumptions." The pull requests a plan implies are its cost, counted before
 work starts. An estimate is summed from the artefact's own closures (files,
-hunks, gate runs), never from feel. Base it on the recorded working time
-of like work, waits left out. Where none is recorded, say so. A change is sized
-after its consumers are counted: the files that declare, import or cite the
-thing changed are part of
+hunks, gate runs), never from feel. A change is sized after its consumers are
+counted: the files that declare, import or cite the thing changed are part of
 the change. An estimate of reading work is made after a search for the known
 kinds of thing to find, never before. When two outputs must be the same bytes,
 one producer and `cmp`, never two authors; a report is sunk at authoring and
