@@ -91,7 +91,7 @@ For each modified file, assess:
 6. **Maintainability** - Will this be easy to change later?
 7. **Test coverage** - Are changes tested appropriately?
 
-Where the diff changes a skill's text and carries no eval run, compare the old and the new text yourself: if what an agent does, or when the skill is used, has changed, the missing real evals are a Critical finding.
+Where the diff changes a skill's text and carries no run of a suite whose `standing` is `real`, compare the old and the new text yourself: if what an agent does, or when the skill is used, has changed, the missing real evals are a Critical finding. If nothing has, check that the pull request says so.
 
 ### TDD Enforcement and Analysis
 

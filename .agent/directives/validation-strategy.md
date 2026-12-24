@@ -42,8 +42,7 @@ suites in this repository produce real experience to write from.
 - **Evaluate** — _probabilistic_. Measures the value and reliability of a
   judgement-laden capability across realistic inputs, graded relative to a
   baseline. Unit of truth is a graded outcome over a corpus plus a with/without
-  delta. Write the expected decision first, tune the wording after a look, and
-  freeze it before the run that counts.
+  delta. Assertions are authored _after_ the first run (this inverts test-first).
   For a Practice skill the delta is read from the evidence its eval runner
   retains under the skill's `evals/results/` (the result per arm, every trace
   and answer, a manifest of the evaluated versions); OCE's instrument is
@@ -448,12 +447,13 @@ The values the shared text above names by parameter, for this host (OCE).
   (tests, conformance, behavioural evals). Light — formatting, scaffolding,
   internal tooling.
 - **Evals for Practice skills**: every Practice skill is to have evals, in
-  its own `evals/evals.json`, whatever its tier. This is the owner's
-  direction of 2026-08-17 ("all Practice skills have evals"), and it sits
+  its own `evals/evals.json`, whatever its tier. The owner's
+  direction of 2026-08-17 ("all Practice skills have evals") sits
   above the Light tier's floor of "evals optional". §What is not eval-shaped
   speaks of capability that is not a skill. A change to what a skill has an
-  agent do, or to when it is used, includes real evals, their run and the
-  decision on what it showed (owner, 2026-12-10:
+  agent do, or to when it is used, includes real evals, as the skill
+  template defines them, their run and the decision on what it showed
+  (owner, 2026-12-24, and 2026-12-10:
   "when changing a skill, the eval work is part of the acceptance criteria,
   the work is not finished until the evals are run, and a decision made on
   what to do about the results"). Correcting only a typing slip or a broken

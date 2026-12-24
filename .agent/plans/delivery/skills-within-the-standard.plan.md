@@ -2,7 +2,7 @@
 id: skills-within-the-standard
 node_type: delivery
 name: "Every skill inside the standard's limits, on the template, with evals"
-overview: "Each Practice skill over the size limits is brought inside them by moving its text, unreworded, into its own references folder; every skill has at least one eval case with a retained run; build checks hold both. Improving what any skill says is later work."
+overview: "Each Practice skill over the size limits is brought inside them by moving its text, unreworded, into its own references folder; every skill has a suite with a retained run; build checks hold both. Improving what any skill says is later work."
 status: ratified
 ratified_by: "Jim Cresswell"
 ratified_date: 2026-12-04
