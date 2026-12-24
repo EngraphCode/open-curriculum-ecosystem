@@ -149,11 +149,12 @@ is done, the command prints the work as ready while what it needs is not there.
 - A sketch may leave out `appetite`, and nothing else that an active strategic plan must have. So from
   the start it has its criteria with their proofs, at least one review, and text under Outcome, Not
   done, Who gains and When it stops.
-- An active initiative may hold sketch strategic plans, its next bets in order, at most two.
+- An active initiative may hold sketch strategic plans, its next bets in order.
 - At most two initiatives are not active. An initiative that is not active holds only sketch
   strategic plans, at most two.
 
-So no initiative can carry speculative work or become a list of later.
+When an initiative is next planned, each sketch that nobody now means to carry out is taken out, and
+the owner is told.
 
 ## When the plans cannot fit
 
