@@ -503,14 +503,44 @@ rule:closing-as a sh:PropertyShape ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:class plan:WorkPlanEnding ;
-  sh:message "`closed` has exactly one `as`: done or abandoned." .
+  sh:message "`closed` has exactly one `as`: done or stopped." .
+
+# Where `as` is missing, is not on the list, or there are two, closing-as says so and the next two say
+# nothing. An empty text is refused before any rule is asked.
+rule:closing-why a sh:NodeShape ;
+  sh:targetObjectsOf plan:closing ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ,
+        [ sh:path plan:why ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ]
+    [ sh:not [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ;
+      sh:property [ sh:path plan:why ; sh:maxCount 0 ] ]
+    [ sh:path plan:closedAs ;
+      sh:qualifiedValueShape [ sh:class plan:WorkPlanEnding ] ; sh:qualifiedMaxCount 0 ]
+    [ sh:path plan:closedAs ; sh:minCount 2 ]
+  ) ;
+  sh:message "`closed` with `as: stopped` has one `why`, in words: why the work was stopped. With `as: done` it has none. Add it, mend it or take it out." .
+
+rule:closing-reconsider-when a sh:NodeShape ;
+  sh:targetObjectsOf plan:closing ;
+  sh:or (
+    [ sh:property
+        [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ,
+        [ sh:path plan:reconsiderWhen ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ]
+    [ sh:not [ sh:path plan:closedAs ; sh:hasValue plan:stopped ] ;
+      sh:property [ sh:path plan:reconsiderWhen ; sh:maxCount 0 ] ]
+    [ sh:path plan:closedAs ;
+      sh:qualifiedValueShape [ sh:class plan:WorkPlanEnding ] ; sh:qualifiedMaxCount 0 ]
+    [ sh:path plan:closedAs ; sh:minCount 2 ]
+  ) ;
+  sh:message "`closed` with `as: stopped` has one `reconsider_when`, in words: what would change the decision to stop. Name something that a reader could notice has happened, such as \"the supplier offers it at no charge\", and not \"if needed\". With `as: done` it has none. Add it, mend it or take it out." .
 
 rule:closing-no-other a sh:NodeShape ;
   sh:targetObjectsOf plan:closing ;
   sh:closed true ;
-  sh:ignoredProperties ( plan:closedAt plan:closedAs ) ;
+  sh:ignoredProperties ( plan:closedAt plan:closedAs plan:why plan:reconsiderWhen ) ;
   sh:nodeKind sh:BlankNode ;
-  sh:message "`closed` holds a field that is not its own. It has `at` and `as`, and no `id`. Take out whatever else is there." .
+  sh:message "`closed` holds a field that is not its own. It has `at`, `as` and, where the work was stopped, `why` and `reconsider_when`, and no `id`. Take out whatever else is there." .
 
 # ================================================================ the job card
 

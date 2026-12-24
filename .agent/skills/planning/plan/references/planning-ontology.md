@@ -119,7 +119,7 @@ is done, the command prints the work as ready while what it needs is not there.
   criteria it advances; a delivery plan for a critical advisory or bug fix serves what it restores
   instead (see Upkeep). At its step back it records what checkable evidence about them changed.
 - **Appetite.** At most four delivery plans, fixed when the strategic plan is written. It may be set
-  lower and is never raised. Delivery plans started count, abandoned ones included.
+  lower and is never raised. Delivery plans started count, stopped ones included.
 - **One at a time.** One delivery plan per strategic plan is live, and at most three are live across
   all strategic plans; only the next is written in full. Work plans within a live delivery plan run
   in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
@@ -190,7 +190,7 @@ tension that is causing incomplete work to proliferate.
 
 This is about work plans and delivery plans.
 
-- **The work stays open** until every criterion is met, unless it is abandoned. Work called done that
+- **The work stays open** until every criterion is met, unless it is stopped. Work called done that
   turns out to miss one is opened again, and a plan that has started is not put back to `written`. A
   delivery plan does not end while a work plan that serves it is open.
 - **Before work is called done**, a Reviewer who did none of it reads each criterion, with its proof
@@ -199,8 +199,12 @@ This is about work plans and delivery plans.
   neither planned nor built the work has assessed it critically and found that it was not appropriate.
   A Coordinator who does not run the plan then agrees, and the owner is told; where the owner approved
   the criterion, the owner decides.
-- **Work is abandoned only when** a Reviewer who did none of it finds that nothing it made is in use,
-  and that what it was for is no longer wanted. The commit that ends it says who decided, and why.
+- **Work is stopped** by a decision at a step back, before every criterion is met. It says why it was
+  stopped, and what would change that decision. The unmet criteria stay in the file as they are
+  written. The commit that ends it names them, what stays in use, who decided, and why. A Reviewer who
+  did none of the work first confirms that list, that what stays in use is fit to stay, and that
+  stopping is right. Where the owner approved an unmet criterion, the owner decides. Stopped work never
+  meets an edge, and what is taken up again is a new plan, which counts as one.
 
 ## Upkeep
 

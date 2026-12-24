@@ -1018,15 +1018,7 @@
     "part": "why",
     "change": { "set": "" },
     "breaks": {
-      "delivery-plan-why": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
-    }
-  },
-  {
-    "file": "beta/delivery-plans/delivery-plan-5.md",
-    "part": "why",
-    "change": { "set": "  " },
-    "breaks": {
-      "delivery-plan-why": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+      "bad-value": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
     }
   },
   {
@@ -1066,15 +1058,7 @@
     "part": "reconsider_when",
     "change": { "set": "" },
     "breaks": {
-      "delivery-plan-reconsider-when": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
-    }
-  },
-  {
-    "file": "beta/delivery-plans/delivery-plan-5.md",
-    "part": "reconsider_when",
-    "change": { "set": "  " },
-    "breaks": {
-      "delivery-plan-reconsider-when": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
+      "bad-value": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
     }
   },
   {
@@ -1099,6 +1083,14 @@
     "change": { "set": "A text" },
     "breaks": {
       "delivery-plan-reconsider-when": { "severity": "error", "places": ["alpha/delivery-plans/delivery-plan-1.md"] }
+    }
+  },
+  {
+    "file": "beta/delivery-plans/delivery-plan-5.md",
+    "part": "state",
+    "change": { "set": "active" },
+    "breaks": {
+      "delivery-plan-state": { "severity": "error", "places": ["beta/delivery-plans/delivery-plan-5.md"] }
     }
   }
 ]
