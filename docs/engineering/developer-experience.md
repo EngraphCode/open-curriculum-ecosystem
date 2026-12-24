@@ -66,12 +66,14 @@ state support, and deliberately drops what is absent.
 #### What the rows show
 
 - **The `needs you:` line** — above everything else, in yellow, and only when
-  it has something to say. It names every Claude Code session on the computer,
-  in any repository, that waits for a person: a question, a permission, a
-  sandbox request or a worker's request. The longest wait comes first. A name ends at its first bracket, and a session with
-  no name shows the first six characters of its id. A menu left open in a
-  window is not named. `needs you: ?` means that it cannot be told whether
-  anybody waits, and a `?` after names means that there may be more: see
+  it has something to say. It names the Claude Code sessions of this user on
+  this computer, in any repository, that wait for a person: with a question, a
+  permission prompt, a sandbox request or a worker's request. The longest wait
+  comes first. A name ends at its first bracket, and a session with no name shows
+  the first six characters of its id. A menu left open in a window is not named.
+  Names that do not fit in the window are counted: `needs you: Kestrel +3`.
+  `needs you: ?` means that it cannot be told whether anybody waits, and
+  `needs you: ? · Kestrel` that others may wait too: see
   [Where the `needs you:` line comes from](#where-the-needs-you-line-comes-from).
 - **Identity row** — the session's derived agent name and join-key
   prefix, e.g. `Panther rides Midnight (7efb00)`, with coordination
@@ -124,10 +126,11 @@ The line shows `?` when:
 
 - the folder cannot be read, as on a computer where Claude Code has never
   written such files;
-- the file of the session whose statusline it is, is not there, or has no
-  status;
-- the file of a running process does not parse, lacks a field that is used, or
-  holds a status or a reason to wait that the code does not know;
+- the file of the session whose statusline it is, is not there;
+- the file of a running process does not parse, does not say which process and
+  session wrote it, or holds a status or a reason to wait that the code does not
+  know;
+- a session still has no status in its file a minute after it started;
 - it cannot be looked up when a process started.
 
 **The files are Claude Code's own.** Its documentation says that they exist,

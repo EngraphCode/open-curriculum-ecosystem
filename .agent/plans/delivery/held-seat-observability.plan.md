@@ -82,7 +82,7 @@ Claude Code keeps one small file for each running session, `<pid>.json` in its
 `sessions` folder. Each reader opens those files itself, about ten of them. No
 program is started while nobody waits, no window asks for the others, and
 nothing is shared or locked. The fields used are `pid`, `procStart`, `sessionId`, `name`,
-`status`, `statusUpdatedAt`, `waitingFor` and `promptedAt`.
+`status`, `statusUpdatedAt`, `waitingFor`, `startedAt` and `promptedAt`.
 
 **What was observed on 2026-12-24.** For ten sessions read at one moment, the
 files and `claude agents --json` gave the same status and the same reason, one
@@ -106,30 +106,32 @@ facts, at about 0.14 s a call, with one window asking for the rest.
 **A process number can be used again.** A window that dies while it waits may
 leave its file, and another program may get its number. So a file counts only if
 the process with that number is the one that wrote it: its start, as
-`ps -o lstart=` prints it, is the file's `procStart`. The two were the same, to
-the letter, for the five sessions compared. They were compared when local time
-was UTC, so which of the two the file uses is not known, and a match in either
-counts. This is looked up only for a session about to be named, or counted by
+`ps -o lstart=` prints it in UTC, is the file's `procStart`. The two were the
+same, to the letter, for the eight sessions compared, and a session started with
+another time zone wrote UTC too. This is looked up only for a session about to be named, or counted by
 rule 4. It took about 0.01 s, and costs nothing while nobody waits.
 
 **When it cannot be told.** A file whose process has ended is ignored. The
 answer is "cannot tell" if the folder cannot be read; if the reading session's
 own file is not in it; if a start has to be looked up and cannot be; or if the
 file of a running process cannot be parsed, or holds a status or a reason that
-the code does not know. A file that fails to parse is read once more first,
-since it may be half written. "Cannot tell" is always shown, and never shown as
+the code does not know. A session that has just started has no status in its
+file yet: that is no fault for a minute, and "cannot tell" after it. A file that
+fails to parse is read once more first, since it may be half written. "Cannot tell" is always shown, and never shown as
 nobody waiting.
 
 ### Step 1a: which sessions need them
 
-`needs you:` and the names of the sessions that are `waiting` for
-`input needed` or `permission prompt`, on a line of its own above the rest, in
-every window. `dialog open` is not named, since it may be a menu that they
+`needs you:` and the names of the sessions that are `waiting` for a person, with
+the reason `input needed`, `permission prompt`, `sandbox request` or
+`worker request`, on a line of its own above the rest, in every window. `dialog open` is not named, since it may be a menu that they
 opened themselves. A name ends at its first bracket; a session with no name
 shows the first six characters of its id; control characters are removed,
 since names reach the terminal. All sessions on the computer count, not only
 this repository's. With nobody waiting there is no line. When it cannot be told,
-the line says `needs you: ?`.
+the line says `needs you: ?`, with the names that are known after it. Claude Code
+cuts a line that is too long for the window, so names that do not fit are
+counted: `needs you: Kestrel +3`.
 
 ### Step 1b: whether the human engineer is here
 
@@ -156,7 +158,7 @@ does. The idle time and the lock are read with `ioreg`, which needs no special
 right; one reading of each took about 0.02 s.
 
 **Rule 4** uses step 1a's reader. It takes the session that has been `waiting`
-longest for `input needed` or `permission prompt`. It matches when that wait
+longest for a person, by the four reasons that step 1a names. It matches when that wait
 began more than ten minutes ago and no session has a `promptedAt` later than
 its beginning. So it stops matching when that question is answered, when its
 window closes, or when they type to any session. No hook writes or clears
@@ -234,8 +236,8 @@ After, by the holder of the roles: `start-right`'s `claims-and-identity.md` and
 Step 1a:
 
 1. **A session that waits is named.** `repo-safe`: of sessions that are `busy`,
-   `idle`, `waiting` for each of the two reasons and `waiting` for `dialog
-   open`, the line names two. A session whose process has ended is not named,
+   `idle`, `waiting` for each of the four reasons and `waiting` for `dialog
+   open`, the line names four. A session whose process has ended is not named,
    nor is one whose number now belongs to a process with another start. A name
    with an escape character renders without it. With nobody waiting, no start is
    looked up.

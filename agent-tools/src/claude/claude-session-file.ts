@@ -5,9 +5,11 @@
  * Claude Code keeps a `<pid>.json` for each running session in the `sessions`
  * folder of its configuration directory. Its documentation says that the files
  * exist and when they are removed, and does not describe what is in them, so a
- * version may change them. This module therefore takes nothing on trust: a file
- * that lacks a field used here, or holds a status or a reason not known here, is
- * a fault, and never a guess. The documented way to the same facts is
+ * version may change them. So a file is a fault, and never a guess, when the
+ * fields that say who wrote it and what it is doing are missing or in a form not
+ * known here. Two cases are no fault of the file: a session that has just started
+ * has no status yet, and a bad `promptedAt` spoils that field alone, which says
+ * nothing of what the session is doing. The documented way to the same facts is
  * `claude agents --json`, which is the way back if the files change.
  *
  * @packageDocumentation
@@ -30,7 +32,7 @@ export interface Waiting {
 
 /**
  * What a session is doing. A session that is `starting` has written its file and
- * not yet a status, which was seen to follow within a second.
+ * not yet a status.
  */
 export type SessionActivity =
   | { readonly status: 'starting' }
@@ -40,13 +42,16 @@ export type SessionActivity =
 /** The facts of one session file that this repository uses. */
 export interface ClaudeSession {
   readonly pid: number;
-  /** When the process started, as `ps` prints it (`Thu Dec 24 09:05:07 2026`). */
+  /** When the process started, in UTC, as `ps` prints it (`Thu Dec 24 09:05:07 2026`). */
   readonly procStart: string;
   readonly sessionId: string;
   readonly name: string | undefined;
   readonly activity: SessionActivity;
-  /** When a person last wrote to the session, in Unix milliseconds; absent until one has. */
-  readonly promptedAt: number | undefined;
+  /**
+   * When a person last wrote to the session, in Unix milliseconds; absent until
+   * one has, and `cannot tell` when the file holds something that is no time.
+   */
+  readonly promptedAt: number | 'cannot tell' | undefined;
 }
 
 /** A file that could not be told, with what is still known of the process that wrote it. */
@@ -66,7 +71,11 @@ interface SessionFields {
   readonly statusUpdatedAt?: unknown;
   readonly waitingFor?: unknown;
   readonly promptedAt?: unknown;
+  readonly startedAt?: unknown;
 }
+
+/** How long a session may take to its first status. The one that was watched took 19 ms. */
+const STARTING_MS = 60_000;
 
 const SESSION_FILE_NAME = /^([1-9]\d*)\.json$/;
 
@@ -84,30 +93,34 @@ export function sessionFilePid(fileName: string): number | undefined {
  *
  * @param pid - The process id in the file's name, which the file must repeat.
  * @param text - The file's content.
+ * @param now - The time of the reading, in Unix milliseconds.
  * @returns The session, or a fault when any field used here is not as expected.
  */
 export function parseSessionFile(
   pid: number,
   text: string,
+  now: number,
 ): Result<ClaudeSession, SessionFileFault> {
   const fields = parseFields(text);
-  const session = fields === undefined ? undefined : toSession(pid, fields);
+  const session = fields === undefined ? undefined : toSession(pid, fields, now);
   return session === undefined
     ? err({ pid, procStart: nonBlankString(fields?.procStart) })
     : ok(session);
 }
 
-function toSession(pid: number, fields: SessionFields): ClaudeSession | undefined {
+function toSession(pid: number, fields: SessionFields, now: number): ClaudeSession | undefined {
   const procStart = nonBlankString(fields.procStart);
   const sessionId = nonBlankString(fields.sessionId);
-  const activity = parseActivity(fields);
-  const { promptedAt } = fields;
-  if (procStart === undefined || sessionId === undefined || activity === undefined) {
+  const activity = parseActivity(fields, now);
+  if (
+    fields.pid !== pid ||
+    procStart === undefined ||
+    sessionId === undefined ||
+    activity === undefined
+  ) {
     return undefined;
   }
-  if (fields.pid !== pid || !isAbsentOrInstant(promptedAt)) {
-    return undefined;
-  }
+  const promptedAt = parsePromptedAt(fields.promptedAt);
   return { pid, procStart, sessionId, name: nonBlankString(fields.name), activity, promptedAt };
 }
 
@@ -120,11 +133,19 @@ function parseFields(text: string): SessionFields | undefined {
   }
 }
 
-function parseActivity(fields: SessionFields): SessionActivity | undefined {
-  const { status, waitingFor, statusUpdatedAt: since } = fields;
-  if (status === undefined && since === undefined) {
-    return { status: 'starting' };
+function parsePromptedAt(value: unknown): ClaudeSession['promptedAt'] {
+  return value === undefined || isInstant(value) ? value : 'cannot tell';
+}
+
+function parseActivity(fields: SessionFields, now: number): SessionActivity | undefined {
+  if (fields.status === undefined && fields.statusUpdatedAt === undefined) {
+    return hasJustStarted(fields.startedAt, now) ? { status: 'starting' } : undefined;
   }
+  return parseStatus(fields);
+}
+
+function parseStatus(fields: SessionFields): SessionActivity | undefined {
+  const { status, waitingFor, statusUpdatedAt: since } = fields;
   if (!isInstant(since)) {
     return undefined;
   }
@@ -134,6 +155,10 @@ function parseActivity(fields: SessionFields): SessionActivity | undefined {
   return status === 'waiting' && isWaitReason(waitingFor)
     ? { status, waitingFor, since }
     : undefined;
+}
+
+function hasJustStarted(startedAt: unknown, now: number): boolean {
+  return isInstant(startedAt) && now - startedAt < STARTING_MS;
 }
 
 function isWaitReason(value: unknown): value is WaitReason {
@@ -155,8 +180,4 @@ function isSessionFields(value: unknown): value is SessionFields {
 
 function isInstant(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
-}
-
-function isAbsentOrInstant(value: unknown): value is number | undefined {
-  return value === undefined || isInstant(value);
 }

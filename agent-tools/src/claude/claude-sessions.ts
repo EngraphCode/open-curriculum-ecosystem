@@ -39,13 +39,11 @@ export interface ProcessTable {
   /** Whether any process has this number now. Starts no program. */
   readonly isRunning: (pid: number) => boolean;
   /**
-   * When each process started, as `ps` prints it in English: in local time and in
-   * UTC, since it is not known which of the two Claude Code writes. A process
+   * When each process started, in UTC, as `ps` prints it in English: the form in
+   * which Claude Code writes it, whatever the time zone of the session. A process
    * that has ended is not in the map. Starts a program.
    */
-  readonly startsOf: (
-    pids: readonly number[],
-  ) => Result<ReadonlyMap<number, readonly string[]>, Error>;
+  readonly startsOf: (pids: readonly number[]) => Result<ReadonlyMap<number, string>, Error>;
 }
 
 /** A session that waits for a person. */
@@ -76,21 +74,22 @@ const START_TIME = /^[A-Z][a-z]{2} [A-Z][a-z]{2} \d{1,2} \d{2}:\d{2}:\d{2} \d{4}
  * @param folder - The folder of session files.
  * @param processes - The processes of this computer.
  * @param ownSessionId - The session that asks. Its own file must be among those
- *   read, with a status: if it is not, this is not the folder that the sessions
- *   write to, or no longer the form in which they write.
+ *   read: if it is not, this is not the folder that the sessions write to.
+ * @param now - The time of the reading, in Unix milliseconds.
  * @returns The sessions, those that wait for a person, and whether that is certain.
  */
 export function readClaudeSessions(
   folder: SessionFolder,
   processes: ProcessTable,
   ownSessionId: string | undefined,
+  now: number,
 ): SessionsReading {
   const listing = folder.list();
   if (!listing.ok) {
     return { sessions: [], waitingForPerson: [], certain: false };
   }
   const files = listing.value
-    .map((fileName) => readSessionFile(folder, fileName))
+    .map((fileName) => readSessionFile(folder, fileName, now))
     .filter((file) => file !== undefined);
   const sessions = files.flatMap((file) => (file.ok ? [file.value] : []));
   const faults = files.flatMap((file) => (file.ok ? [] : [file.error]));
@@ -102,7 +101,7 @@ export function readClaudeSessions(
       .filter((session) => standingOf(session) === 'same process')
       .toSorted((a, b) => a.activity.since - b.activity.since),
     certain:
-      sessions.some((session) => session.sessionId === ownSessionId && hasStarted(session)) &&
+      sessions.some((session) => session.sessionId === ownSessionId) &&
       candidates.every((session) => standingOf(session) !== 'cannot tell') &&
       faults.every((fault) => standingOf(fault) === 'ended'),
   };
@@ -114,17 +113,14 @@ function waitsForPerson(session: ClaudeSession): session is WaitingSession {
   return activity.status === 'waiting' && activity.waitingFor !== 'dialog open';
 }
 
-function hasStarted({ activity }: ClaudeSession): boolean {
-  return activity.status !== 'starting';
-}
-
 /**
- * Read one file, and once more if it cannot be told, since it may have been half
- * written. `undefined` when it is no session's file, or its session has exited.
+ * Read one file, and once more if it cannot be told: Claude Code writes a file in
+ * its place, so it may have been half written. `undefined` when it is no session's file, or its session has exited.
  */
 function readSessionFile(
   folder: SessionFolder,
   fileName: string,
+  now: number,
 ): Result<ClaudeSession, SessionFileFault> | undefined {
   const pid = sessionFilePid(fileName);
   if (pid === undefined) {
@@ -135,7 +131,7 @@ function readSessionFile(
     if (!text.ok) {
       return err({ pid, procStart: undefined });
     }
-    return text.value === undefined ? undefined : parseSessionFile(pid, text.value);
+    return text.value === undefined ? undefined : parseSessionFile(pid, text.value, now);
   };
   const first = attempt();
   return first?.ok === false ? attempt() : first;
@@ -157,8 +153,8 @@ function lookUpStandings(
     if (starts?.ok !== true || !hasStartTime(file)) {
       return 'cannot tell';
     }
-    const actual = starts.value.get(file.pid) ?? [];
-    return actual.some((start) => singleSpaced(start) === singleSpaced(file.procStart))
+    const start = starts.value.get(file.pid);
+    return start !== undefined && singleSpaced(start) === singleSpaced(file.procStart)
       ? 'same process'
       : 'ended';
   };
