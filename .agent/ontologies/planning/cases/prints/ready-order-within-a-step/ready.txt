@@ -1,7 +1,5 @@
-Ready (7)
-- Give back the soil of the torn packets (beta/work-plans/work-plan-16.md)
+Ready (5)
 - Give back the soil of the older packets (alpha/work-plans/work-plan-6.md)
-- Give back the light of the older packets (beta/work-plans/work-plan-15.md)
 - Follow the new size of the seed trays (alpha/work-plans/work-plan-5.md)
 - Labels that carry the soil (alpha/work-plans/work-plan-3.md)
 - A frame for the labels (beta/work-plans/work-plan-13.md)

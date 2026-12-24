@@ -30,8 +30,8 @@ open decision-thread and escalation files before deciding whether to
 proceed, ping, append a decision thread, request a sidebar, record a
 joint decision, open or close an escalation, or ask the owner (in a
 team with a Coordinator, every other seat takes an escalation or a question for the
-owner to the Coordinator, as
-[`route-blocks-and-questions-to-director`](../../../../.agent/rules/route-blocks-and-questions-to-director.md)
+owner to its Coordinator, as
+[`route-blocks-and-questions-to-coordinator`](../../../../.agent/rules/route-blocks-and-questions-to-coordinator.md)
 says). A seat whose live peers can all
 be messaged directly opens its claim with `--direct-messaging`, in place of a live watcher
 ([`comms-all-channels-watcher`](../../../../.agent/rules/comms-all-channels-watcher.md)).
@@ -70,6 +70,6 @@ or collaboration state as `Codex` / `unknown`; use the derived `agent_name` and
 `session_id_prefix`. Codex `SessionStart` hooks may inject the same block as
 developer context, but the preflight command remains the correctness check.
 
-Before staging or committing, which the Coordinator leaves to a delegate, use the always-active commit skill. Commit in a
+Before staging or committing, which a Coordinator leaves to a delegate, use the always-active commit skill. Commit in a
 worktree: the primary checkout stays on the default branch, and the hook refuses
 a commit there.
