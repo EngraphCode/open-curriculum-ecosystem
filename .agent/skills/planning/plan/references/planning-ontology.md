@@ -60,18 +60,21 @@ upward links, never kept by hand. There is one exception: a delivery plan names 
 those that have a file.
 
 **A work plan gets its file only when each thing that it waits for can be named by an edge.** Until
-then it is a line on its delivery plan's page, under "Settled here", which says what it waits for. The
+then it is a line on its delivery plan's page, which says what it waits for. The line stands under
+Intent on a delivery plan that is only named, and under "Settled here" on one written in full. The
 command prints only plans that have a file, so it cannot show this one as ready. This holds whether or
 not the delivery plan is live, and also where what it waits for belongs to another delivery plan. An
 edge can name a work plan or a delivery plan that has a file, or a pull request, as "Waiting" says
-[below](#size-and-splitting-of-a-delivery-plan). An edge to something else, such as an earlier work
-plan that does have a file, does not name it: when that one is done, the command prints the work as
-ready while what it needs is not there.
+[below](#size-and-splitting-of-a-delivery-plan). An edge to a whole delivery plan is right when all of
+it is needed; where only a part is, the work plan has no file until an edge can name that part. An edge
+to something else, such as an earlier work plan that does have a file, does not name it: when that one
+is done, the command prints the work as ready while what it needs is not there.
 
 ## Writing a plan's file
 
 - **Its name** is in small letters with hyphens, and ends in plain `.md`. Of a name, a program checks
-  only that the vision's is `vision.md`.
+  only that it ends in `.md`, in small letters or capitals, and that the vision's is `vision.md`. It
+  passes over a file named `README.md`, so no plan has that name.
   - An initiative, a strategic plan, a job card, and a plan that `restores` something: a few words that
     say what it is about, such as `library-hours.md`.
   - A delivery plan that serves a strategic plan: that plan's file name and a number, such as
@@ -104,9 +107,10 @@ ready while what it needs is not there.
   in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
 - **A later delivery plan is only named.** Its file has `state: named`, with `id`, `type`, `title`,
   `serves`, `place` and `advances`, and `themes` if it carries any. Its one heading is Intent, with one
-  sentence that says what the plan is for, and any question still open on it. The check refuses every
-  other field and heading until the plan is written in full. A plan written in full lists at least one
-  pull request, with a work plan that has a file: while no work plan can have one, it stays `named`.
+  sentence that says what the plan is for, then any question still open on it, and a line for each work
+  plan that waits without a file. The check refuses every other field and heading until the plan is
+  written in full. A plan written in full lists at least one pull request, with a work plan that has a
+  file: while no work plan can have one, it stays `named`.
 - **What a delivery plan delivers.** A result its users can use, or evidence that changes the
   continue, reshape or stop decision.
 - **Tripwires.** Reaching the appetite without the outcome met, or two delivery plans in a row with
@@ -153,10 +157,11 @@ tension that is causing incomplete work to proliferate.
   - Once it is open, as a draft too: by its web address.
   - Before that: by the `id` of a delivery plan and its own, in quotes, such as
     `"<id of the delivery plan>#answer"`. That delivery plan, which is written in full, lists it in
-    `pull_requests` with that `id`, its `repository` and its `risk`; its `work_plans` holds the work plan
-    that waits for it, which is listed also under the pull request that carries its changes.
-  - Where neither can be done, nothing names it, and the work plan gets no file yet (see
-    [Links](#links)).
+    `pull_requests` with that `id`, its `repository` and `risk: plain`, before the pull request that
+    carries the work that waits. Its `work_plans` names the work plan that waits for it, though this
+    pull request carries no work; in every other entry, `work_plans` names only work that the pull
+    request carries. The work plan that waits is listed also under the one that carries its changes.
+  - Where neither can be done, nothing names it yet (see [Links](#links)).
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
 - **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into

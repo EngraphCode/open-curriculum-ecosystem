@@ -30,14 +30,13 @@ write nothing there. To write or change a plan under `tiers/`:
 
 1. For a new plan, copy its tier's template from `assets/`, the folder beside this
    file, into the tier's folder, and fill it in. The
-   [planning ontology](../../../.agent/skills/planning/plan/references/planning-ontology.md#writing-a-plans-file) gives
-   the folder, the size and the file's name. In the front matter, links go by `id`,
-   never by file name; in the text, by an ordinary link. A plan that has closed
-   stays where it is.
+   [table of tiers](../../../.agent/skills/planning/plan/references/planning-ontology.md#tiers) gives the folder and the
+   size, and [Writing a plan's file](../../../.agent/skills/planning/plan/references/planning-ontology.md#writing-a-plans-file)
+   the name. In the front matter, links go by `id`, never by file name; in the text, by an
+   ordinary link. A closed plan stays where it is.
 
    **A work plan gets its file only when each thing that it waits for can be named
-   by an edge.** Until then it is a line on its delivery plan's page, which says
-   what it waits for.
+   by an edge**, as [Links](../../../.agent/skills/planning/plan/references/planning-ontology.md#links) says.
 
    A new work plan that `serves` a delivery plan takes that plan's file name and
    the next free `number` in it, such as `library-hours-2-03.md`. Add its `id`
