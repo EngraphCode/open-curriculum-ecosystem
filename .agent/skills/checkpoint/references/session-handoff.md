@@ -364,7 +364,7 @@ shared worktree changes hands,
    that would change next-session behaviour into `field-notes.md` using the
    structured surprise format (it then rides the PDR-014 capture → distil
    → graduate pipeline). Do not rewrite or delete the event files here —
-   archive-move rotation is the curator pass's job (ADR-199), not the
+   rotation is the curator pass's job (ADR-199), not the
    session-close edge; this step is a read-source for extraction.
    Owner-stated standing 2026-05-05; elevated to a standing obligation by
    the WS7 untrack 2026-06-14.
@@ -598,22 +598,27 @@ shared worktree changes hands,
    `git status --branch` are divergence from the default branch again and say
    nothing of what is unpushed (a handoff of 2026-08-02).
 
-   For both, and for the proof in `checkpoint` step 2, read
+   For these two kinds of branch, and for the proof in `checkpoint` step 2, read
    `git ls-remote origin refs/heads/<branch>` beside `git rev-parse <branch>`, the
    name copied from `git worktree list`. A command that fails has given no answer:
    cure it and read again.
 
    - The same id: the commits are pushed. Name the pull request that carries them.
    - Another id: run `git fetch origin`, then `git log --oneline <remote id>..<branch>`.
-     A commit it lists is unpushed and at risk. If
+     A commit it lists is not on that remote branch, and is at risk unless one of
+     the two proofs in the next item holds. If
      `git log --oneline <branch>..<remote id>` also lists one, another seat has moved
      the branch: merge its commits in first.
    - No output: the branch is not on the remote. Its commits are at risk unless, after
      `git fetch origin` and `git remote set-head origin --auto`,
      `git merge-base --is-ancestor <branch> origin/HEAD` exits 0, or its pull request
-     was merged or closed out at this same commit (its `headRefOid`).
+     was merged or closed out at this same commit (its `headRefOid`), or at a later
+     one that holds it (after `git fetch origin refs/pull/<number>/head`,
+     `git merge-base --is-ancestor <branch> <headRefOid>` exits 0).
    - A detached head: unless that ancestor test exits 0 for `HEAD`, or
-     `git ls-remote origin` lists its id, give it a branch in that worktree first
+     `git ls-remote origin` lists its id, or, after `git fetch origin`,
+     `git branch -r --contains HEAD` names an `origin/` branch that
+     `git ls-remote origin` still lists, give it a branch in that worktree first
      (`git switch -c <branch>`).
 
    An uncommitted change is in none of these ids: commit it first. Work at risk on
