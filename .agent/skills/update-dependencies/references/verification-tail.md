@@ -31,7 +31,9 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   (1) every floor re-resolves at or above its value, (2) every documented
   hold still binds, (3) the audit outcome is unchanged, (4) in the
   checkout, `CI=true pnpm install --frozen-lockfile` succeeds — the check
-  that exposes override/manifest desync before CI does. The regenerated
+  that shows a lockfile left stale by a changed override before CI does.
+  An override and the manifests it binds move in the same change (the
+  rule's override-alignment corollary). The regenerated
   lockfile is EVIDENCE, never committed.
 - **The sign-off class is stated in the PR body**, per
   [`production-change-sign-off`](../../../rules/production-change-sign-off.md):
@@ -72,14 +74,14 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
 ## Related
 
 - [`docs/engineering/build-system.md` §Dependency updates](../../../../docs/engineering/build-system.md)
-  — the knowledge home: sweeps-not-Dependabot, held majors, lift
+  — the knowledge home: sweeps-not-Dependabot, the holds, lift
   conditions.
 - [`lockfile-rebuild-survivability`](../../../rules/lockfile-rebuild-survivability.md)
   — the rebuild invariant the verification tail proves.
 - [`never-disable-checks`](../../../rules/never-disable-checks.md) — why a
   failing gate is never the thing to loosen.
 - [`references/whole-estate-pass.md`](../references/whole-estate-pass.md) —
-  the pass over the whole estate to audit zero.
+  the pass over the whole estate.
 - `pnpm-workspace.yaml` — the override comment discipline, modelled in
   place.
 - Future-work pointers (deliberately NOT built here): a
