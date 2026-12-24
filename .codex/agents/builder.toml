@@ -6,7 +6,7 @@ sandbox_mode = "read-only"
 approval_policy = "never"
 
 developer_instructions = """
-Read and follow `.agent/sub-agents/templates/builder.md`.
+Read and follow `.agent/sub-agents/templates/builder.md`. Read that file whole, and read on to its end where one call does not give you all of it.
 
 This file is a thin Codex adapter. The canonical role instructions live in
 the template referenced above.

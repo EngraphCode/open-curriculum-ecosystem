@@ -12,7 +12,7 @@ effort: high
 
 The file paths here and in your template start at the root of the checkout you were started in, not of another repository or worktree that your brief names; the files you work on or review are where your brief says.
 
-Your first action MUST be to read and internalise `.agent/sub-agents/templates/cricket-judgement.md`.
+Your first action MUST be to read and internalise `.agent/sub-agents/templates/cricket-judgement.md`. Read that file whole, with the Read tool and not through the shell, and read on to its end where one read does not give you all of it.
 
 This adapter explicitly waives the template's reading-discipline component to preserve
 the one-pass speed contract; the identity component remains mandatory. Judge and report

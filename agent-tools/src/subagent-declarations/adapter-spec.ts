@@ -12,7 +12,12 @@
 import type { Capability } from './capabilities.js';
 import type { ClaudeFields } from './claude-fields.js';
 import { CLAUDE_DEFAULTS } from './adapter-defaults.js';
-import { canonicalAdapterTitle, SHELL_LINES, STANDARD_CLOSINGS } from './standard-adapter-body.js';
+import {
+  canonicalAdapterTitle,
+  READ_WHOLE,
+  SHELL_LINES,
+  STANDARD_CLOSINGS,
+} from './standard-adapter-body.js';
 import { SUBAGENT_PLATFORMS, type SubagentPlatform } from './declaration-scalars.js';
 import type { CodexFields, SubagentDeclaration, SubagentVariant } from './subagent-declaration.js';
 
@@ -130,13 +135,13 @@ export function codexDescription(spec: AdapterSpec): string {
   return spec.codex?.description ?? spec.description;
 }
 
-/** The pointer sentence with its declared tail, or the plain stop. */
+/** The pointer sentence with its declared tail, or the plain stop, then how to read the template. */
 export function pointerLine(
   platform: SubagentPlatform,
   spec: AdapterSpec,
   tail: string | undefined,
 ): string {
-  const templatePath = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'}`;
+  const templatePath = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'} ${READ_WHOLE[platform]}`;
   return platform === 'codex'
     ? `Read and follow ${templatePath}`
     : `Your first action MUST be to read and internalise ${templatePath}`;

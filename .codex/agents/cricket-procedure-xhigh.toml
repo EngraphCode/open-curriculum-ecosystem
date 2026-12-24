@@ -6,7 +6,7 @@ sandbox_mode = "read-only"
 approval_policy = "never"
 
 developer_instructions = """
-Read and follow `.agent/sub-agents/templates/cricket-procedure.md`.
+Read and follow `.agent/sub-agents/templates/cricket-procedure.md`. Read that file whole, and read on to its end where one call does not give you all of it.
 
 This file is a thin Codex adapter. The canonical role definition lives in the
 template referenced above; each dispatch supplies the objective frame,
