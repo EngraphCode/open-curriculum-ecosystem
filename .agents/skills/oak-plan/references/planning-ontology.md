@@ -185,11 +185,12 @@ tension that is causing incomplete work to proliferate.
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
 - **Splitting.** When a delivery plan is full and more work is wanted, the Coordinator who runs it
-  looks at all of its work plans. Do not join, drop or move any yet. First say what the whole plan is
-  for, and what each work plan makes possible. If they belong to more than one result, give each
-  result a plan of its own, and write the old plan's result again. A delivery plan written over the
-  ceiling is split in the same way, along conceptual boundaries, into at least two, iterating until
-  each fits. Maintenance arriving in a live delivery plan follows "Where an item goes".
+  looks at all of its work plans. First say what the whole plan is for, and what each work plan makes
+  possible. Then split it into at least two delivery plans, each with a result that somebody can use,
+  or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old
+  result. The split follows conceptual boundaries, and is made again until each plan fits. A delivery
+  plan written over the ceiling is split in the same way. Maintenance arriving in a live delivery
+  plan follows "Where an item goes".
 
 ## Giving out work
 
