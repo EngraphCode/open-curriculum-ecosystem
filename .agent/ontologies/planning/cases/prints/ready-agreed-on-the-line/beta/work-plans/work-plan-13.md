@@ -2,9 +2,7 @@
 id: f9ca7654-a7c3-4c9c-b307-58ab302b1037
 type: WorkPlan
 title: Take the exposed reader out of the printer
-number: 7
 restores: pkg:npm/sample-label-reader
-takes_slot_of: 775b34a8-836c-4a8e-8536-da2eeefd235b
 kind: critical advisory
 upkeep:
   source: https://example.org/advisories/2

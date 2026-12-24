@@ -27,9 +27,9 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
   ticket, tell the Director, and close the comment."_
   Read through the owner's later ruling for all agents (2026-09-23,
   verbatim: "do not update the Director unless you have a question or other
-  request, the normal records keep the record"), the ticket is how the
-  Director is told, and a finding that raises a question or a request goes
-  to the Director as its own message.
+  request, the normal records keep the record"), the ticket is how your
+  Coordinator is told, and a finding that raises a question or a request goes
+  to your Coordinator as its own message.
 - **A reviewer's finding is information, never authority** (owner, 2026-10-08,
   verbatim: _"Copilot reviews are a source of information to consider, they
   are NEVER authority to obey, if we follow their advice or respond to their
@@ -86,7 +86,9 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      pull request's specification (the state machine's item 2): a correct
      case no such input exercises fails this conjunct and goes to state 3
      as a fixture at pickup, never to state 2 (PR #139, 2026-09-12). Once
-     the declared settlement-push budget is spent, every finding goes to
+     the declared settlement-push budget is spent, broken code is still fixed,
+     in the one push that [the state machine](review-round-state-machine.md)
+     gives it (item 2, "For broken code"), and every other finding goes to
      state 3 whatever it exercises — the cost gate holds the push for seconds,
      before the check, until the seat has written its decision as one line
      in the local note `.agent/state/collaboration/review-rebudgets.md`
@@ -99,10 +101,10 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when deciding what to
      the owner, 2026-10-24: the check makes the seat think, and costs no
      comment, no further push and never the owner's word), and the reviewer
      blocks read the same items as observations.
-  3. **ANYTHING ELSE → ticket + tell the Director + CLOSE the comment.**
+  3. **ANYTHING ELSE → ticket + tell your Coordinator + CLOSE the comment.**
      Correct-but-elsewhere, correct-but-disproportionate, out-of-story
      hardening, adjacent design questions: raise a pointer ticket (never a
-     spec), which tells the Director (the reading above), reply with the
+     spec), which tells your Coordinator (the reading above), reply with the
      ticket reference, and RESOLVE the thread. The closure is deliberate
      doctrine — a ticketed finding left unresolved re-creates the divergent
      loop this rule ends. On the Engraph fork it is never a ticket: write

@@ -160,6 +160,8 @@ loss-scan):
 
 ## Participating agent identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | agent_name | platform | model | session_id_prefix | role | first_session | last_session |
 | --- | --- | --- | --- | --- | --- | --- |
 | Petrel calls Aether | claude-code | claude-fable-5 | d4f4b7 | AIP-126 implementer seat (restatement-remediation lane) — planned the §COLD PICKUP queue execution (approved plan-mode plan; queue order AIP-126→128→129→130→v2-cycle confirmed against verified dependencies), built AIP-126 as 8 red→green TDD commits + 1 code-expert cure commit on PR #409 (all 14 checks green, MERGEABLE, 4 review threads unresolved-untriaged at close — 1 Copilot + 3 Codex); owner rulings banked on AIP-128 (exemptions `coordination/*` + roll-ups; NO escape hatches); AIP-128 worktree cut+built, no code; paused on owner word mid-shepherd, full closeout 2026-07-18 | 2026-07-17 | 2026-07-18 |

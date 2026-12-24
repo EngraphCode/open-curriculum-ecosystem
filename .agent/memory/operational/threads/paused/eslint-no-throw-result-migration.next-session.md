@@ -16,6 +16,8 @@ amended to match.
 
 ## Participating agent identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | platform | model | agent_name | role | last_session |
 | --- | --- | --- | --- | --- |
 | claude | Opus 4.8 (1M) | Vanilla weaves Undergrowth (8fc36b) | plan-author + exemplar | 2026-06-19 |

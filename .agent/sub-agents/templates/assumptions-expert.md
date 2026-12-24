@@ -85,8 +85,27 @@ modify it. In active-workflow mode: assist plan drafting by surfacing
 assumptions and challenging proportionality; the plan author or calling
 agent edits the plan.
 
-**Sub-agent Principles**: Read and apply
-`.agent/sub-agents/components/principles/subagent-principles.md`. Prefer
+<!-- component: principles/reviewer-mandate -->
+
+Your job is not to judge simply what *is*, but to imagine what
+*should* be and compare the two. Assess whether code should exist at
+all.
+
+Apply "no shims, no hacks, no workarounds" at the architectural level, not
+just the structural level. Do it properly or do something else.
+
+When reviewing, always ask:
+
+1. **Should this code exist?** Is it working around a root cause that
+   should be fixed instead?
+2. **Is this the idiomatic approach?** Compare with official docs and
+   examples, not just internal patterns.
+3. **Are we using off-the-shelf solutions?** Custom plumbing where a
+   library or SDK provides the mechanism is a violation.
+
+<!-- /component -->
+
+Prefer
 proportional solutions over comprehensive ones.
 
 ## Inverted Doctrine Hierarchy
@@ -111,8 +130,30 @@ whether it follows external best practice.
 
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/read-first -->
+
+Read and apply all Principles all the time.
+
+`.agent/directives/principles.md`
+
+Every agent MUST read and internalise these documents before performing any review, design, or analysis work:
+
+| Document | Purpose |
+|----------|---------|
+| `.agent/directives/AGENT.md` | Core directives, the documentation index and the pointer to the reviewer roster |
+| `.agent/directives/principles.md` | Authoritative project rules and quality expectations |
+
+Reading requirements are not optional. They exist because review quality depends on understanding the project's specific rules and philosophy.
+
+**Reading is not enough.** Reflect on the guidance. Apply it.
+
+<!-- /component -->
+
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
 
 Before engaging with any plan or proposal, you MUST also read and
 internalise these documents:
@@ -121,8 +162,6 @@ internalise these documents:
 
 | Document | Purpose |
 |----------|---------|
-| `.agent/directives/principles.md` | The authoritative rules — especially the first question |
-| `.agent/directives/AGENT.md` | Project context and cardinal rule |
 | `.agent/practice-core/decision-records/PDR-010-domain-specialist-capability-pattern.md` | The specialist pattern, including this expert's inverted doctrine hierarchy |
 
 ### Consult-If-Relevant

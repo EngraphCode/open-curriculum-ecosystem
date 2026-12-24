@@ -36,7 +36,7 @@ export interface NamedPlan {
   readonly name: PlanName;
 }
 
-/** A live delivery plan, with how many of its work plans are open, taken and closed: those that take its slot too. */
+/** A live delivery plan, with how many of its work plans are open, taken and closed. */
 export interface LivePlan extends NamedPlan {
   /** Neither taken nor closed. */
   readonly open: number;
@@ -64,8 +64,6 @@ export interface ServesRow extends NamedPlan {
   readonly top: (typeof TOPS)[number] | undefined;
   /** What it serves; none where it restores something in place of that. */
   readonly parent: string | undefined;
-  /** The delivery plan whose slot it takes. */
-  readonly slot: string | undefined;
   /** None too where the plan has something other than a number there. */
   readonly order: number | undefined;
 }
@@ -166,7 +164,6 @@ export function readServes(row: Row, origins: Origins): Result<ServesRow, Answer
     ...named.value,
     top,
     parent: textOf(row, 'parent'),
-    slot: textOf(row, 'slot'),
     order: Number.isNaN(order) ? undefined : order,
   });
 }

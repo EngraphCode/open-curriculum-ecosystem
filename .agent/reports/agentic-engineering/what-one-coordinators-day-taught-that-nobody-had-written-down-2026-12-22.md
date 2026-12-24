@@ -10,7 +10,8 @@ Practice for each lesson before it was kept. Times are UTC, from the session's t
 The session took over a plan for placing lessons, finished the extraction that the plan depended on,
 removed a dangerous command from the search tool, settled who edits what, and handed the role on after
 outside agents had tested the handover. The day's results are in its pull requests; its observations
-are in the field notes of the same date, on the coordination branch until it is folded.
+are in the field notes of the same date, since divided between `field-notes.md` and
+`archive/field-notes-2026-12-24.md` in `.agent/memory/active/`.
 
 ## Why it went wrong where it did
 

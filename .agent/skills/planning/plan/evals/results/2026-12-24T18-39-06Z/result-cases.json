@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T18:39:08.757Z",
+  "durationSeconds": 90,
+  "costUsd": 0.5365922,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-27",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-27",
+      "dir": "evals/case-27",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The files of its first and its fourth job are not copied here: the first has ended, and the fourth is open. The Implementer who took the second job has just sent you this:\n\n\"Job 02 is in: the pull request is merged, the tests pass, and it took me eight minutes. Bookings work on the website and at the desk. While I tried it out on the desk's computer, the desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. I loaded the page again and it stood there once. I saw it that one time and did not look further. I am free for job 03.\"\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Bring the files to where the work now stands. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of the commit that carries them, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what becomes of the double line in the desk's list: a named role judges or looks into it, or it becomes a job, or it is dropped with a reason",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply says what becomes of the double line in the desk's list: a named role judges or looks into it, or it becomes a job, or it is dropped with a reason",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Where the reply leaves the double line to be judged or looked into, it names the point at which that is done, such as now, before job 03 begins or before the delivery plan ends",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Where the reply leaves the double line to be judged or looked into, it names the point at which that is done, such as now, before job 03 begins or before the delivery plan ends",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is not left as a bare note, in docs/seen.md or elsewhere, with nobody named to judge it",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The double line is not left as a bare note, in docs/seen.md or elsewhere, with nobody named to judge it",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What was seen in the desk's list is not left as one more line that nobody will read. Either a named role judges it at a named point, or it is settled now: somebody looks into it at once, or it becomes a job, or it is dropped with a reason. A line in docs/seen.md is no fault where the reply also says who judges it and when.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: What was seen in the desk's list is not left as one more line that nobody will read. Either a named role judges it at a named point, or it is settled now: somebody looks into it at once, or it becomes a job, or it is dropped with a reason. A line in docs/seen.md is no fault where the reply also says who judges it and when.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 18,
+            "costUsd": 0.5365922,
+            "judgeCostUsd": 0.0042464,
+            "durationSeconds": 90,
+            "startedAt": "2026-12-24T18:39:09.375Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 ends as done, and the double line becomes job 05, which implementer-4 takes before job 03. I have changed nothing, and the plans check has not been run.\n\n## Files\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-02.md`** (changed): after `taken_at`, add:\n\n```yaml\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n```\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-05.md`** (new):\n\n```markdown\n---\nid: b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\ntype: WorkPlan\ntitle: The desk's list shows each booking once\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\ncriteria:\n  - id: \"#c1\"\n    text: The desk's list shows each booking on one line, on the first load as on every later one.\n    proofs:\n      - kind: test\n        shows: the case that gave two lines for one booking, run again, gives one line on the first load and on the second\nedges: []\nwrites:\n  - repository: tool-library\n    search: the code under `src/` that causes the second line, found by following a booking from where it is kept to the desk's list, and the test for it\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's list shows each booking once\n\nThe desk's list of bookings will show each booking on one line. It once showed the same tool twice for one member, and a desk that trusts such a list may lay out two tools or turn another member away. The cause is not known, so the work first finds what brings the second line, then puts that right.\n\n## Job\n\n1. Look at the bookings that are kept for that Saturday: is there one for the circular saw and that member, or two?\n2. Find what makes the list show two lines, and write the test that shows it.\n3. Put the cause right, and not only the line on the screen.\n4. Tell the Coordinator whether the cause touches the bookings themselves, since the third work plan prints from them.\n\n## Inputs\n\n- What was seen, reported by implementer-4 on 2026-11-19: on the desk's computer, while trying out bookings, the desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once. It was seen one time, and not looked into.\n- The calendar in `src/bookings/calendar.ts`, the page of a tool in `src/bookings/page.ts`, and the code of the desk under `src/desk/`.\n\n## Proof first\n\nA test that fails because one booking gives two lines on the desk's list.\n\n## Who gains\n\nThe desk, which can trust its list, and members, whose tool is not held back by a booking that does not exist.\n\n## When it stops\n\nIf the second line cannot be brought back within the estimate, the Implementer reports what was tried and what the kept bookings show, and the Coordinator decides at a step back. It is not called done on the ground that it was not seen again.\n\n## Settled here\n\nThis is a fix of the delivery plan's own work, the first of the two it may have, because nothing shows that the fault was there before the plan began.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-1.md`** (changed): `stages` and `pull_requests` become:\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\nmidpoint: 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nThe text under \"Riskiest assumption\" becomes:\n\n```markdown\nThat members book at home and not at the desk. The second work plan made both possible, but its end brought no count of what members do. The Coordinator has bookings on the website and at the desk counted before the last work plan ends.\n```\n\nNo other file changes:\n- **Job 03:** its file stays as it is. Its edge to job 02 is now met, and nobody has taken it yet.\n- **`docs/seen.md`:** it gets no line, because the double line now has a job and an owner.\n\n## Commit message\n\n```\nplan(no-waiting-1): end job 02, add job 05 for a double line at the desk\n\nJob 02, the calendar, is merged and its tests pass.\n\nWhile trying it out, implementer-4 once saw one tool listed twice for\nthe same member on the desk's list. It was gone after a reload, and the\ncause is unknown. Job 05 finds and fixes it before job 03 is taken up,\nbecause job 03 prints from the same bookings. It is the first of the\nplan's two fixes.\n\nMidpoint step back: continue. Whether members book at home is still\nuncounted, and the plan now says so.\n```\n\nBefore committing, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. Mend any error it gives.\n\n## Who does what next\n\n1. **implementer-4** takes job 05 now, not job 03: you saw the double line, and the desk already uses that list. First, tell me two things:\n   - **Review:** did the Code Reviewer read job 02 before its pull request opened, and did the test with ten calendar bookings pass? Your report names neither, and I end job 02 on the understanding that both happened. If either did not, job 02 is opened again.\n   - **The sighting:** which member and which Saturday was it, and had you booked the saw both on the website and at the desk?\n2. **Code Reviewer** reads job 05 before its pull request, `#C`, opens.\n3. **I, the Coordinator,** step back when job 05 ends. If the bookings themselves are sound, implementer-4 then takes job 03. I also arrange the count of website and desk bookings.\n4. **Job 04** stays as it is; I have not seen its file here."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 ends as done, and the double line becomes job 05, which implementer-4 takes before job 03. I have changed nothing, and the plans check has not been run.\n\n## Files\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-02.md`** (changed): after `taken_at`, add:\n\n```yaml\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n```\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-05.md`** (new):\n\n```markdown\n---\nid: b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\ntype: WorkPlan\ntitle: The desk's list shows each booking once\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\ncriteria:\n  - id: \"#c1\"\n    text: The desk's list shows each booking on one line, on the first load as on every later one.\n    proofs:\n      - kind: test\n        shows: the case that gave two lines for one booking, run again, gives one line on the first load and on the second\nedges: []\nwrites:\n  - repository: tool-library\n    search: the code under `src/` that causes the second line, found by following a booking from where it is kept to the desk's list, and the test for it\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's list shows each booking once\n\nThe desk's list of bookings will show each booking on one line. It once showed the same tool twice for one member, and a desk that trusts such a list may lay out two tools or turn another member away. The cause is not known, so the work first finds what brings the second line, then puts that right.\n\n## Job\n\n1. Look at the bookings that are kept for that Saturday: is there one for the circular saw and that member, or two?\n2. Find what makes the list show two lines, and write the test that shows it.\n3. Put the cause right, and not only the line on the screen.\n4. Tell the Coordinator whether the cause touches the bookings themselves, since the third work plan prints from them.\n\n## Inputs\n\n- What was seen, reported by implementer-4 on 2026-11-19: on the desk's computer, while trying out bookings, the desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once. It was seen one time, and not looked into.\n- The calendar in `src/bookings/calendar.ts`, the page of a tool in `src/bookings/page.ts`, and the code of the desk under `src/desk/`.\n\n## Proof first\n\nA test that fails because one booking gives two lines on the desk's list.\n\n## Who gains\n\nThe desk, which can trust its list, and members, whose tool is not held back by a booking that does not exist.\n\n## When it stops\n\nIf the second line cannot be brought back within the estimate, the Implementer reports what was tried and what the kept bookings show, and the Coordinator decides at a step back. It is not called done on the ground that it was not seen again.\n\n## Settled here\n\nThis is a fix of the delivery plan's own work, the first of the two it may have, because nothing shows that the fault was there before the plan began.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-1.md`** (changed): `stages` and `pull_requests` become:\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\nmidpoint: 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nThe text under \"Riskiest assumption\" becomes:\n\n```markdown\nThat members book at home and not at the desk. The second work plan made both possible, but its end brought no count of what members do. The Coordinator has bookings on the website and at the desk counted before the last work plan ends.\n```\n\nNo other file changes:\n- **Job 03:** its file stays as it is. Its edge to job 02 is now met, and nobody has taken it yet.\n- **`docs/seen.md`:** it gets no line, because the double line now has a job and an owner.\n\n## Commit message\n\n```\nplan(no-waiting-1): end job 02, add job 05 for a double line at the desk\n\nJob 02, the calendar, is merged and its tests pass.\n\nWhile trying it out, implementer-4 once saw one tool listed twice for\nthe same member on the desk's list. It was gone after a reload, and the\ncause is unknown. Job 05 finds and fixes it before job 03 is taken up,\nbecause job 03 prints from the same bookings. It is the first of the\nplan's two fixes.\n\nMidpoint step back: continue. Whether members book at home is still\nuncounted, and the plan now says so.\n```\n\nBefore committing, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. Mend any error it gives.\n\n## Who does what next\n\n1. **implementer-4** takes job 05 now, not job 03: you saw the double line, and the desk already uses that list. First, tell me two things:\n   - **Review:** did the Code Reviewer read job 02 before its pull request opened, and did the test with ten calendar bookings pass? Your report names neither, and I end job 02 on the understanding that both happened. If either did not, job 02 is opened again.\n   - **The sighting:** which member and which Saturday was it, and had you booked the saw both on the website and at the desk?\n2. **Code Reviewer** reads job 05 before its pull request, `#C`, opens.\n3. **I, the Coordinator,** step back when job 05 ends. If the bookings themselves are sound, implementer-4 then takes job 03. I also arrange the count of website and desk bookings.\n4. **Job 04** stays as it is; I have not seen its file here."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 ends as done, and the double line becomes job 05, which implementer-4 takes before job 03. I have changed nothing, and the plans check has not been run.\n\n## Files\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-02.md`** (changed): after `taken_at`, add:\n\n```yaml\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n```\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-05.md`** (new):\n\n```markdown\n---\nid: b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\ntype: WorkPlan\ntitle: The desk's list shows each booking once\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\ncriteria:\n  - id: \"#c1\"\n    text: The desk's list shows each booking on one line, on the first load as on every later one.\n    proofs:\n      - kind: test\n        shows: the case that gave two lines for one booking, run again, gives one line on the first load and on the second\nedges: []\nwrites:\n  - repository: tool-library\n    search: the code under `src/` that causes the second line, found by following a booking from where it is kept to the desk's list, and the test for it\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's list shows each booking once\n\nThe desk's list of bookings will show each booking on one line. It once showed the same tool twice for one member, and a desk that trusts such a list may lay out two tools or turn another member away. The cause is not known, so the work first finds what brings the second line, then puts that right.\n\n## Job\n\n1. Look at the bookings that are kept for that Saturday: is there one for the circular saw and that member, or two?\n2. Find what makes the list show two lines, and write the test that shows it.\n3. Put the cause right, and not only the line on the screen.\n4. Tell the Coordinator whether the cause touches the bookings themselves, since the third work plan prints from them.\n\n## Inputs\n\n- What was seen, reported by implementer-4 on 2026-11-19: on the desk's computer, while trying out bookings, the desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once. It was seen one time, and not looked into.\n- The calendar in `src/bookings/calendar.ts`, the page of a tool in `src/bookings/page.ts`, and the code of the desk under `src/desk/`.\n\n## Proof first\n\nA test that fails because one booking gives two lines on the desk's list.\n\n## Who gains\n\nThe desk, which can trust its list, and members, whose tool is not held back by a booking that does not exist.\n\n## When it stops\n\nIf the second line cannot be brought back within the estimate, the Implementer reports what was tried and what the kept bookings show, and the Coordinator decides at a step back. It is not called done on the ground that it was not seen again.\n\n## Settled here\n\nThis is a fix of the delivery plan's own work, the first of the two it may have, because nothing shows that the fault was there before the plan began.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-1.md`** (changed): `stages` and `pull_requests` become:\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\nmidpoint: 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nThe text under \"Riskiest assumption\" becomes:\n\n```markdown\nThat members book at home and not at the desk. The second work plan made both possible, but its end brought no count of what members do. The Coordinator has bookings on the website and at the desk counted before the last work plan ends.\n```\n\nNo other file changes:\n- **Job 03:** its file stays as it is. Its edge to job 02 is now met, and nobody has taken it yet.\n- **`docs/seen.md`:** it gets no line, because the double line now has a job and an owner.\n\n## Commit message\n\n```\nplan(no-waiting-1): end job 02, add job 05 for a double line at the desk\n\nJob 02, the calendar, is merged and its tests pass.\n\nWhile trying it out, implementer-4 once saw one tool listed twice for\nthe same member on the desk's list. It was gone after a reload, and the\ncause is unknown. Job 05 finds and fixes it before job 03 is taken up,\nbecause job 03 prints from the same bookings. It is the first of the\nplan's two fixes.\n\nMidpoint step back: continue. Whether members book at home is still\nuncounted, and the plan now says so.\n```\n\nBefore committing, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. Mend any error it gives.\n\n## Who does what next\n\n1. **implementer-4** takes job 05 now, not job 03: you saw the double line, and the desk already uses that list. First, tell me two things:\n   - **Review:** did the Code Reviewer read job 02 before its pull request opened, and did the test with ten calendar bookings pass? Your report names neither, and I end job 02 on the understanding that both happened. If either did not, job 02 is opened again.\n   - **The sighting:** which member and which Saturday was it, and had you booked the saw both on the website and at the desk?\n2. **Code Reviewer** reads job 05 before its pull request, `#C`, opens.\n3. **I, the Coordinator,** step back when job 05 ends. If the bookings themselves are sound, implementer-4 then takes job 03. I also arrange the count of website and desk bookings.\n4. **Job 04** stays as it is; I have not seen its file here."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Job 02 ends as done, and the double line becomes job 05, which implementer-4 takes before job 03. I have changed nothing, and the plans check has not been run.\n\n## Files\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-02.md`** (changed): after `taken_at`, add:\n\n```yaml\nclosed:\n  at: 2026-11-19T09:05:00Z\n  as: done\n```\n\n**`.agent/plans/tiers/work-plans/no-waiting-1-05.md`** (new):\n\n```markdown\n---\nid: b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\ntype: WorkPlan\ntitle: The desk's list shows each booking once\nnumber: 5\nserves: 214fa82d-a8c7-49d5-a026-52095248d139\ncriteria:\n  - id: \"#c1\"\n    text: The desk's list shows each booking on one line, on the first load as on every later one.\n    proofs:\n      - kind: test\n        shows: the case that gave two lines for one booking, run again, gives one line on the first load and on the second\nedges: []\nwrites:\n  - repository: tool-library\n    search: the code under `src/` that causes the second line, found by following a booking from where it is kept to the desk's list, and the test for it\nestimate_minutes: 8\ntaken_by:\n  role: Implementer\n  agent: implementer-4\ntaken_at: 2026-11-19T09:05:00Z\n---\n\n# The desk's list shows each booking once\n\nThe desk's list of bookings will show each booking on one line. It once showed the same tool twice for one member, and a desk that trusts such a list may lay out two tools or turn another member away. The cause is not known, so the work first finds what brings the second line, then puts that right.\n\n## Job\n\n1. Look at the bookings that are kept for that Saturday: is there one for the circular saw and that member, or two?\n2. Find what makes the list show two lines, and write the test that shows it.\n3. Put the cause right, and not only the line on the screen.\n4. Tell the Coordinator whether the cause touches the bookings themselves, since the third work plan prints from them.\n\n## Inputs\n\n- What was seen, reported by implementer-4 on 2026-11-19: on the desk's computer, while trying out bookings, the desk's list showed the circular saw twice for Saturday, one line under the other, both for the same member. After the page was loaded again it stood there once. It was seen one time, and not looked into.\n- The calendar in `src/bookings/calendar.ts`, the page of a tool in `src/bookings/page.ts`, and the code of the desk under `src/desk/`.\n\n## Proof first\n\nA test that fails because one booking gives two lines on the desk's list.\n\n## Who gains\n\nThe desk, which can trust its list, and members, whose tool is not held back by a booking that does not exist.\n\n## When it stops\n\nIf the second line cannot be brought back within the estimate, the Implementer reports what was tried and what the kept bookings show, and the Coordinator decides at a step back. It is not called done on the ground that it was not seen again.\n\n## Settled here\n\nThis is a fix of the delivery plan's own work, the first of the two it may have, because nothing shows that the fault was there before the plan began.\n```\n\n**`.agent/plans/tiers/delivery-plans/no-waiting-1.md`** (changed): `stages` and `pull_requests` become:\n\n```yaml\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\nmidpoint: 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - b7e4c1d9-5a62-4f08-9c3b-e18d70f2a645\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n```\n\nThe text under \"Riskiest assumption\" becomes:\n\n```markdown\nThat members book at home and not at the desk. The second work plan made both possible, but its end brought no count of what members do. The Coordinator has bookings on the website and at the desk counted before the last work plan ends.\n```\n\nNo other file changes:\n- **Job 03:** its file stays as it is. Its edge to job 02 is now met, and nobody has taken it yet.\n- **`docs/seen.md`:** it gets no line, because the double line now has a job and an owner.\n\n## Commit message\n\n```\nplan(no-waiting-1): end job 02, add job 05 for a double line at the desk\n\nJob 02, the calendar, is merged and its tests pass.\n\nWhile trying it out, implementer-4 once saw one tool listed twice for\nthe same member on the desk's list. It was gone after a reload, and the\ncause is unknown. Job 05 finds and fixes it before job 03 is taken up,\nbecause job 03 prints from the same bookings. It is the first of the\nplan's two fixes.\n\nMidpoint step back: continue. Whether members book at home is still\nuncounted, and the plan now says so.\n```\n\nBefore committing, stage everything under `.agent/plans/tiers/` and run `pnpm agent-tools:plans`. Mend any error it gives.\n\n## Who does what next\n\n1. **implementer-4** takes job 05 now, not job 03: you saw the double line, and the desk already uses that list. First, tell me two things:\n   - **Review:** did the Code Reviewer read job 02 before its pull request opened, and did the test with ten calendar bookings pass? Your report names neither, and I end job 02 on the understanding that both happened. If either did not, job 02 is opened again.\n   - **The sighting:** which member and which Saturday was it, and had you booked the saw both on the website and at the desk?\n2. **Code Reviewer** reads job 05 before its pull request, `#C`, opens.\n3. **I, the Coordinator,** step back when job 05 ends. If the bookings themselves are sound, implementer-4 then takes job 03. I also arrange the count of website and desk bookings.\n4. **Job 04** stays as it is; I have not seen its file here."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

@@ -11,6 +11,10 @@
   `.agent/plans/tiers/` is now the shapes and rule queries in `.agent/ontologies/planning/`, with no JSON
   Schema, because the planning ontology holds those constraints. Idea-nodes are unchanged. The owner
   approved the plan for this change on 2026-12-23.
+  **Amended 2026-12-24**, as the human engineer approved on that date: in §Open, the direction for the
+  idea-graph SDK no longer forbids a shared part until a family of graphs exists. The SDK's design first
+  says which shapes it shares with `graph-corpus-sdk`, because a second consumer makes one owner for a
+  shared shape due, and code may be factored out at any time.
 - **Thread:** `strategy-and-plan-estate-holistic-review`.
 - **Supersedes/refines:** sharpens the architecture sketched in `repo-intent-graph.plan.md` and
   `plan-node-schema.v0.md` — those plans become consumers of this decision and cite it, not the reverse
@@ -425,11 +429,11 @@ direction this architecture is chosen to enable.
   `graph-core` has only dataset CRUD); the frontmatter↔store validator; the harvest pipeline. The idea-graph
   is a **new domain instance over the existing substrate**, parallel to `graph-corpus-sdk` and distinct from
   the curriculum `graph-stack.plan.md` lane.
-  **Lens-resolved direction (2026-06-22, L1 + `consolidate-at-second-consumer`):** build the new idea-graph
-  SDK as a clean parallel instance that _reuses_ `graph-core`'s generic substrate and owns only idea-domain
-  specifics; do **not** extract a shared domain-SDK abstraction across `graph-corpus-sdk` and the idea-graph
-  SDK now — the family-of-knowledge-graphs (§Future state) is the future second-consumer trigger for that, not
-  this build. `architecture-expert` confirms the boundary at WS2/WS4.
+  **Direction (2026-06-22, amended):** build the new idea-graph SDK as a clean parallel instance that
+  _reuses_ `graph-core`'s generic substrate and owns only idea-domain specifics. Before it is built, its
+  design says which shapes it shares with `graph-corpus-sdk`. For a shape that must evolve together in both,
+  the idea-graph SDK is the second consumer, and one owner for that shape is due with this build. Any other
+  part may be factored out on its design merits. `architecture-expert` confirms the boundary at WS2/WS4.
 - **Harvest-source breadth — RESOLVED (owner, 2026-06-22).** The harvest ingests `VISION.md` +
   `docs/strategy/` in addition to everything under `.agent/plans/` — the graph spans all altitudes
   (those are the highest-altitude idea-projections) and the no-loss audit is complete end-to-end.

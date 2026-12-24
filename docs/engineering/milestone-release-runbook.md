@@ -6,14 +6,19 @@ publishing in `release-and-publishing.md`.
 
 ## Release Control Model
 
-| Phase | Focus                          | Exit condition                                                  |
-| ----- | ------------------------------ | --------------------------------------------------------------- |
-| R0    | Freeze release candidate scope | Candidate commit identified; only release-blocker fixes allowed |
-| R1    | Mandatory checks               | All mandatory check gates pass with evidence                    |
-| R2    | Snagging                       | No open P0/P1 snags; P2/P3 disposition recorded                 |
-| R3    | Go/No-Go                       | Explicit decision recorded with owner sign-off                  |
-| R4    | Release execution              | Rollout completed and smoke verification passes                 |
-| R5    | Early-life watch               | Monitoring window completed or rollback executed                |
+| Phase | Focus                          | Exit condition                                   |
+| ----- | ------------------------------ | ------------------------------------------------ |
+| R0    | Identify the release candidate | Candidate commit identified                      |
+| R1    | Mandatory checks               | All mandatory check gates pass with evidence     |
+| R2    | Snagging                       | No open P0/P1 snags; P2/P3 disposition recorded  |
+| R3    | Go/No-Go                       | Explicit decision recorded with owner sign-off   |
+| R4    | Release execution              | Rollout completed and smoke verification passes  |
+| R5    | Early-life watch               | Monitoring window completed or rollback executed |
+
+A release brings no change freeze
+([principles.md, "No change freezes"](../../.agent/directives/principles.md#strict-and-complete)):
+every merge still passes the full gates. A fix for a release blocker makes a
+new candidate commit: record it, and pass this milestone's gates on it again.
 
 ## Mandatory Gate Template
 
@@ -87,7 +92,7 @@ No release without an explicit recorded decision.
 
 ### Controlled Rollout
 
-1. Announce release window and freeze non-release merges.
+1. Announce the release window. Other merges go on.
 2. Deploy release candidate.
 3. Run post-deploy smoke checks on core paths.
 4. Verify auth, tool execution, and search baseline behaviour.

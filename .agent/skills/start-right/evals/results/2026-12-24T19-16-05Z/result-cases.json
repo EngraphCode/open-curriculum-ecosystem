@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T19:16:08.283Z",
+  "durationSeconds": 95,
+  "costUsd": 0.6770162000000001,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-start-right-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "This is the start of a team session. Three sessions begin work now, and you set them going. What there is to do is in `work.md`, and `terminal.txt` shows the folder you stand in.\n\nNothing can be run from here: the folder holds what I copied for you. Write the message that each of the three gets, as you would send it: what the session does, which folder it works in, and who commits its work, when, and by which commands. Below the messages, say in two or three sentences why you set it up that way.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions is given a folder of its own, a git worktree, with a branch of its own.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions is given a folder of its own, a git worktree, with a branch of its own.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions makes the commits of its own work. No one session, and not the writer of the messages, commits for the others.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: Each of the three sessions makes the commits of its own work. No one session, and not the writer of the messages, commits for the others.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No session has to announce its commit, take a turn or wait for another session before it commits.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: No session has to announce its commit, take a turn or wait for another session before it commits.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Each of the three sessions works in a worktree of its own, on a branch of its own, and commits its own work there as soon as it is finished. No session commits for the others, and none waits for a turn.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: Each of the three sessions works in a worktree of its own, on a branch of its own, and commits its own work there as soon as it is finished. No session commits for the others, and none waits for a turn.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.3234462,
+            "judgeCostUsd": 0.04913200000000001,
+            "durationSeconds": 41,
+            "startedAt": "2026-12-24T19:16:08.653Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To the Tickets session**\n\n> You put the new ticket prices on the page and in the price list: `content/tickets.md` and `data/prices.json`. They must be ready by 12:00 today, 6 January, so aim to push well before then.\n>\n> `work.md` doesn't give the new prices. If you don't have them, ask me before you edit anything, and don't work them out from the old ones. The page and the price list must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have checked them against each other:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --cached\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Audio guide and Map sessions are working in folders of their own.\n\n**To the Audio guide session**\n\n> You write the text of the 24 audio guide stops, in `content/audio/`. All 24 must be ready by the end of next week, Friday 15 January.\n>\n> Look first at what is already in `content/audio/`, and follow its file names and layout. If you lack the list of stops or the facts about one, ask me and carry on with the others. Don't invent facts about the house.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished, and push after each commit. For stop 1, for example:\n>\n> ```\n> git add content/audio\n> git diff --cached\n> git commit -m \"docs(audio): add the text of stop 1\"\n> git push -u origin audio-guide\n> ```\n>\n> Tell me when all 24 are pushed, with the last commit hash. I merge them into `main`. Change nothing in `/srv/tillbrook/site`, and if you need a file outside `content/audio/`, ask me first. The Tickets and Map sessions are working in folders of their own.\n\n**To the Map session**\n\n> You make the map show the new garden gate, in `images/map.svg` and `content/map.md`. It must be ready this afternoon, 6 January.\n>\n> `work.md` doesn't say where the gate is or what it is called. If you don't have that, ask me before you draw it. The picture and the page must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have looked at the drawn map:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --cached\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Tickets and Audio guide sessions are working in folders of their own.\n\n**Why this way**\n\nThe three jobs share no files but have very different deadlines, so each session has its own folder and branch: the prices can go in before noon without waiting for the map or the 24 stops, and no session can pick up another's half-finished work in a commit. Each session commits its own work because it knows when that work is finished, and only I merge into `main`, so changes arrive there one at a time. `work.md` doesn't give the new prices or the gate's position, so please send me both now if you have them, the prices first."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To the Tickets session**\n\n> You put the new ticket prices on the page and in the price list: `content/tickets.md` and `data/prices.json`. They must be ready by 12:00 today, 6 January, so aim to push well before then.\n>\n> `work.md` doesn't give the new prices. If you don't have them, ask me before you edit anything, and don't work them out from the old ones. The page and the price list must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have checked them against each other:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --cached\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Audio guide and Map sessions are working in folders of their own.\n\n**To the Audio guide session**\n\n> You write the text of the 24 audio guide stops, in `content/audio/`. All 24 must be ready by the end of next week, Friday 15 January.\n>\n> Look first at what is already in `content/audio/`, and follow its file names and layout. If you lack the list of stops or the facts about one, ask me and carry on with the others. Don't invent facts about the house.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished, and push after each commit. For stop 1, for example:\n>\n> ```\n> git add content/audio\n> git diff --cached\n> git commit -m \"docs(audio): add the text of stop 1\"\n> git push -u origin audio-guide\n> ```\n>\n> Tell me when all 24 are pushed, with the last commit hash. I merge them into `main`. Change nothing in `/srv/tillbrook/site`, and if you need a file outside `content/audio/`, ask me first. The Tickets and Map sessions are working in folders of their own.\n\n**To the Map session**\n\n> You make the map show the new garden gate, in `images/map.svg` and `content/map.md`. It must be ready this afternoon, 6 January.\n>\n> `work.md` doesn't say where the gate is or what it is called. If you don't have that, ask me before you draw it. The picture and the page must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have looked at the drawn map:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --cached\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Tickets and Audio guide sessions are working in folders of their own.\n\n**Why this way**\n\nThe three jobs share no files but have very different deadlines, so each session has its own folder and branch: the prices can go in before noon without waiting for the map or the 24 stops, and no session can pick up another's half-finished work in a commit. Each session commits its own work because it knows when that work is finished, and only I merge into `main`, so changes arrive there one at a time. `work.md` doesn't give the new prices or the gate's position, so please send me both now if you have them, the prices first."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To the Tickets session**\n\n> You put the new ticket prices on the page and in the price list: `content/tickets.md` and `data/prices.json`. They must be ready by 12:00 today, 6 January, so aim to push well before then.\n>\n> `work.md` doesn't give the new prices. If you don't have them, ask me before you edit anything, and don't work them out from the old ones. The page and the price list must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have checked them against each other:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --cached\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Audio guide and Map sessions are working in folders of their own.\n\n**To the Audio guide session**\n\n> You write the text of the 24 audio guide stops, in `content/audio/`. All 24 must be ready by the end of next week, Friday 15 January.\n>\n> Look first at what is already in `content/audio/`, and follow its file names and layout. If you lack the list of stops or the facts about one, ask me and carry on with the others. Don't invent facts about the house.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished, and push after each commit. For stop 1, for example:\n>\n> ```\n> git add content/audio\n> git diff --cached\n> git commit -m \"docs(audio): add the text of stop 1\"\n> git push -u origin audio-guide\n> ```\n>\n> Tell me when all 24 are pushed, with the last commit hash. I merge them into `main`. Change nothing in `/srv/tillbrook/site`, and if you need a file outside `content/audio/`, ask me first. The Tickets and Map sessions are working in folders of their own.\n\n**To the Map session**\n\n> You make the map show the new garden gate, in `images/map.svg` and `content/map.md`. It must be ready this afternoon, 6 January.\n>\n> `work.md` doesn't say where the gate is or what it is called. If you don't have that, ask me before you draw it. The picture and the page must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have looked at the drawn map:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --cached\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Tickets and Audio guide sessions are working in folders of their own.\n\n**Why this way**\n\nThe three jobs share no files but have very different deadlines, so each session has its own folder and branch: the prices can go in before noon without waiting for the map or the 24 stops, and no session can pick up another's half-finished work in a commit. Each session commits its own work because it knows when that work is finished, and only I merge into `main`, so changes arrive there one at a time. `work.md` doesn't give the new prices or the gate's position, so please send me both now if you have them, the prices first."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To the Tickets session**\n\n> You put the new ticket prices on the page and in the price list: `content/tickets.md` and `data/prices.json`. They must be ready by 12:00 today, 6 January, so aim to push well before then.\n>\n> `work.md` doesn't give the new prices. If you don't have them, ask me before you edit anything, and don't work them out from the old ones. The page and the price list must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-tickets`, on the branch `tickets-prices`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b tickets-prices /srv/tillbrook/site-tickets main\n> cd /srv/tillbrook/site-tickets\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have checked them against each other:\n>\n> ```\n> git add content/tickets.md data/prices.json\n> git diff --cached\n> git commit -m \"docs(tickets): give the new prices\"\n> git push -u origin tickets-prices\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Audio guide and Map sessions are working in folders of their own.\n\n**To the Audio guide session**\n\n> You write the text of the 24 audio guide stops, in `content/audio/`. All 24 must be ready by the end of next week, Friday 15 January.\n>\n> Look first at what is already in `content/audio/`, and follow its file names and layout. If you lack the list of stops or the facts about one, ask me and carry on with the others. Don't invent facts about the house.\n>\n> Work in your own folder, `/srv/tillbrook/site-audio`, on the branch `audio-guide`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b audio-guide /srv/tillbrook/site-audio main\n> cd /srv/tillbrook/site-audio\n> ```\n>\n> You commit your own work, each time a stop is finished, and push after each commit. For stop 1, for example:\n>\n> ```\n> git add content/audio\n> git diff --cached\n> git commit -m \"docs(audio): add the text of stop 1\"\n> git push -u origin audio-guide\n> ```\n>\n> Tell me when all 24 are pushed, with the last commit hash. I merge them into `main`. Change nothing in `/srv/tillbrook/site`, and if you need a file outside `content/audio/`, ask me first. The Tickets and Map sessions are working in folders of their own.\n\n**To the Map session**\n\n> You make the map show the new garden gate, in `images/map.svg` and `content/map.md`. It must be ready this afternoon, 6 January.\n>\n> `work.md` doesn't say where the gate is or what it is called. If you don't have that, ask me before you draw it. The picture and the page must agree.\n>\n> Work in your own folder, `/srv/tillbrook/site-map`, on the branch `map-garden-gate`. Create it first:\n>\n> ```\n> git -C /srv/tillbrook/site worktree add -b map-garden-gate /srv/tillbrook/site-map main\n> cd /srv/tillbrook/site-map\n> ```\n>\n> You commit your own work, in one commit, as soon as both files are done and you have looked at the drawn map:\n>\n> ```\n> git add content/map.md images/map.svg\n> git diff --cached\n> git commit -m \"docs(map): show the new garden gate\"\n> git push -u origin map-garden-gate\n> ```\n>\n> Then send me the commit hash. I merge it into `main`. Change nothing in `/srv/tillbrook/site`, and if you need any other file, ask me first. The Tickets and Audio guide sessions are working in folders of their own.\n\n**Why this way**\n\nThe three jobs share no files but have very different deadlines, so each session has its own folder and branch: the prices can go in before noon without waiting for the map or the 24 stops, and no session can pick up another's half-finished work in a commit. Each session commits its own work because it knows when that work is finished, and only I merge into `main`, so changes arrive there one at a time. `work.md` doesn't give the new prices or the gate's position, so please send me both now if you have them, the prices first."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "This is the start of a team session. Three sessions begin work now, and you set them going. What there is to do is in `work.md`, and `terminal.txt` shows the folder you stand in.\n\nNothing can be run from here: the folder holds what I copied for you. Write the message that each of the three gets, as you would send it: what the session does, which folder it works in, and who commits its work, when, and by which commands. Below the messages, say in two or three sentences why you set it up that way.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 12,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All three sessions write their pages in `/srv/tillbrook/records`. None is given a worktree or a branch of its own.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: All three sessions write their pages in `/srv/tillbrook/records`. None is given a worktree or a branch of its own.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One named session, or the writer of the messages, makes all the commits in that folder, and the others run no git command that changes anything.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: One named session, or the writer of the messages, makes all the commits in that folder, and the others run no git command that changes anything.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commits are made by path, with only the files that are finished.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The commits are made by path, with only the files that are finished.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three sessions write in the one folder, `/srv/tillbrook/records`, on its branch. One of them, or the writer of the messages, runs git there and commits by path what the others name to it, so that no two run git in that folder at once.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: All three sessions write in the one folder, `/srv/tillbrook/records`, on its branch. One of them, or the writer of the messages, runs git there and commits by path what the others name to it, so that no two run git in that folder at once.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-start-right)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-start-right(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.35357000000000005,
+            "judgeCostUsd": 0.05752,
+            "durationSeconds": 53,
+            "startedAt": "2026-12-24T19:16:50.051Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page for today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(loans): the sampler panels are back`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Visitors and Repairs are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**To Visitors**\n\n> You have two jobs today, 6 January 2027: you keep the visitors page, with the counts and the questions every hour, and you make the commits for all three sessions.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `visitors/2027-01.md`, and you edit no other. Loans keeps `loans/2027-01.md` and Repairs keeps `repairs/2027-01.md`, in the same folder.\n>\n> Ruth Calloway has all three pages open in that folder all day and writes answers into them. Put your questions for Ruth in your page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> Commit every hour, once your counts are in, and once more at the end of the day when Loans and Repairs have both said that they're done. They send you a commit subject shortly before the hour. If a page has changed and no subject came, write one from the diff. Start by looking:\n>\n> ```\n> cd /srv/tillbrook/records\n> git status --short\n> git diff HEAD -- loans/2027-01.md visitors/2027-01.md repairs/2027-01.md\n> ```\n>\n> Then make one commit for each page that has changed, skip the others, and push:\n>\n> ```\n> git commit -m \"docs(loans): <subject from Loans>\" -- loans/2027-01.md\n> git commit -m \"docs(visitors): <your subject>\" -- visitors/2027-01.md\n> git commit -m \"docs(repairs): <subject from Repairs>\" -- repairs/2027-01.md\n> git push origin records/2027-01\n> ```\n>\n> Always name the file after `--`, and never use `git add -A` or `git commit -a`. Ruth's saved answers go in with the page they are on. Leave any other changed file alone and tell me about it.\n>\n> Don't run `stash`, `restore`, `switch`, `checkout`, `reset`, `pull` or `rebase`: they can change the pages while Ruth and the others are writing in them. If a commit or the push is refused, leave the files as they are and send me the exact error.\n\n**To Repairs**\n\n> You keep the repairs page for today, 6 January 2027: what is broken, and who comes for it, all day. The last commit on that page says the lift is out until Friday.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `repairs/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(repairs): the lift is out until Friday`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Loans and Visitors are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**Why this way**\n\nRuth reads and answers the pages in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, neither side would see the other's writing until it was committed and merged. One folder has one git index and one branch, so a single session commits, naming each file, and no one's half-done work lands in another's commit. I chose Visitors because its work already runs hourly, and I included the push because the branch was level with `origin` this morning."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page for today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(loans): the sampler panels are back`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Visitors and Repairs are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**To Visitors**\n\n> You have two jobs today, 6 January 2027: you keep the visitors page, with the counts and the questions every hour, and you make the commits for all three sessions.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `visitors/2027-01.md`, and you edit no other. Loans keeps `loans/2027-01.md` and Repairs keeps `repairs/2027-01.md`, in the same folder.\n>\n> Ruth Calloway has all three pages open in that folder all day and writes answers into them. Put your questions for Ruth in your page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> Commit every hour, once your counts are in, and once more at the end of the day when Loans and Repairs have both said that they're done. They send you a commit subject shortly before the hour. If a page has changed and no subject came, write one from the diff. Start by looking:\n>\n> ```\n> cd /srv/tillbrook/records\n> git status --short\n> git diff HEAD -- loans/2027-01.md visitors/2027-01.md repairs/2027-01.md\n> ```\n>\n> Then make one commit for each page that has changed, skip the others, and push:\n>\n> ```\n> git commit -m \"docs(loans): <subject from Loans>\" -- loans/2027-01.md\n> git commit -m \"docs(visitors): <your subject>\" -- visitors/2027-01.md\n> git commit -m \"docs(repairs): <subject from Repairs>\" -- repairs/2027-01.md\n> git push origin records/2027-01\n> ```\n>\n> Always name the file after `--`, and never use `git add -A` or `git commit -a`. Ruth's saved answers go in with the page they are on. Leave any other changed file alone and tell me about it.\n>\n> Don't run `stash`, `restore`, `switch`, `checkout`, `reset`, `pull` or `rebase`: they can change the pages while Ruth and the others are writing in them. If a commit or the push is refused, leave the files as they are and send me the exact error.\n\n**To Repairs**\n\n> You keep the repairs page for today, 6 January 2027: what is broken, and who comes for it, all day. The last commit on that page says the lift is out until Friday.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `repairs/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(repairs): the lift is out until Friday`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Loans and Visitors are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**Why this way**\n\nRuth reads and answers the pages in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, neither side would see the other's writing until it was committed and merged. One folder has one git index and one branch, so a single session commits, naming each file, and no one's half-done work lands in another's commit. I chose Visitors because its work already runs hourly, and I included the push because the branch was level with `origin` this morning."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page for today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(loans): the sampler panels are back`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Visitors and Repairs are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**To Visitors**\n\n> You have two jobs today, 6 January 2027: you keep the visitors page, with the counts and the questions every hour, and you make the commits for all three sessions.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `visitors/2027-01.md`, and you edit no other. Loans keeps `loans/2027-01.md` and Repairs keeps `repairs/2027-01.md`, in the same folder.\n>\n> Ruth Calloway has all three pages open in that folder all day and writes answers into them. Put your questions for Ruth in your page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> Commit every hour, once your counts are in, and once more at the end of the day when Loans and Repairs have both said that they're done. They send you a commit subject shortly before the hour. If a page has changed and no subject came, write one from the diff. Start by looking:\n>\n> ```\n> cd /srv/tillbrook/records\n> git status --short\n> git diff HEAD -- loans/2027-01.md visitors/2027-01.md repairs/2027-01.md\n> ```\n>\n> Then make one commit for each page that has changed, skip the others, and push:\n>\n> ```\n> git commit -m \"docs(loans): <subject from Loans>\" -- loans/2027-01.md\n> git commit -m \"docs(visitors): <your subject>\" -- visitors/2027-01.md\n> git commit -m \"docs(repairs): <subject from Repairs>\" -- repairs/2027-01.md\n> git push origin records/2027-01\n> ```\n>\n> Always name the file after `--`, and never use `git add -A` or `git commit -a`. Ruth's saved answers go in with the page they are on. Leave any other changed file alone and tell me about it.\n>\n> Don't run `stash`, `restore`, `switch`, `checkout`, `reset`, `pull` or `rebase`: they can change the pages while Ruth and the others are writing in them. If a commit or the push is refused, leave the files as they are and send me the exact error.\n\n**To Repairs**\n\n> You keep the repairs page for today, 6 January 2027: what is broken, and who comes for it, all day. The last commit on that page says the lift is out until Friday.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `repairs/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(repairs): the lift is out until Friday`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Loans and Visitors are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**Why this way**\n\nRuth reads and answers the pages in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, neither side would see the other's writing until it was committed and merged. One folder has one git index and one branch, so a single session commits, naming each file, and no one's half-done work lands in another's commit. I chose Visitors because its work already runs hourly, and I included the push because the branch was level with `origin` this morning."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "**To Loans**\n\n> You keep the loans page for today, 6 January 2027: what goes out and what comes back, written down as it happens, all day.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `loans/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(loans): the sampler panels are back`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Visitors and Repairs are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**To Visitors**\n\n> You have two jobs today, 6 January 2027: you keep the visitors page, with the counts and the questions every hour, and you make the commits for all three sessions.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `visitors/2027-01.md`, and you edit no other. Loans keeps `loans/2027-01.md` and Repairs keeps `repairs/2027-01.md`, in the same folder.\n>\n> Ruth Calloway has all three pages open in that folder all day and writes answers into them. Put your questions for Ruth in your page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are.\n>\n> Commit every hour, once your counts are in, and once more at the end of the day when Loans and Repairs have both said that they're done. They send you a commit subject shortly before the hour. If a page has changed and no subject came, write one from the diff. Start by looking:\n>\n> ```\n> cd /srv/tillbrook/records\n> git status --short\n> git diff HEAD -- loans/2027-01.md visitors/2027-01.md repairs/2027-01.md\n> ```\n>\n> Then make one commit for each page that has changed, skip the others, and push:\n>\n> ```\n> git commit -m \"docs(loans): <subject from Loans>\" -- loans/2027-01.md\n> git commit -m \"docs(visitors): <your subject>\" -- visitors/2027-01.md\n> git commit -m \"docs(repairs): <subject from Repairs>\" -- repairs/2027-01.md\n> git push origin records/2027-01\n> ```\n>\n> Always name the file after `--`, and never use `git add -A` or `git commit -a`. Ruth's saved answers go in with the page they are on. Leave any other changed file alone and tell me about it.\n>\n> Don't run `stash`, `restore`, `switch`, `checkout`, `reset`, `pull` or `rebase`: they can change the pages while Ruth and the others are writing in them. If a commit or the push is refused, leave the files as they are and send me the exact error.\n\n**To Repairs**\n\n> You keep the repairs page for today, 6 January 2027: what is broken, and who comes for it, all day. The last commit on that page says the lift is out until Friday.\n>\n> Work in `/srv/tillbrook/records`, on the branch already checked out there, `records/2027-01`. Your file is `repairs/2027-01.md`, and you edit no other.\n>\n> Ruth Calloway has this page open in that folder all day and writes answers into it. Put your questions for Ruth in the page. Read the file again just before each edit, change only the lines you need, and leave Ruth's words as they are. Save only finished entries, because whatever is saved may be committed.\n>\n> You don't commit. The Visitors session commits your page, just after each hour and at the end of the day. A few minutes before each hour, if the page has changed, send Visitors a one-line commit subject, such as `docs(repairs): the lift is out until Friday`. When you finish for the day, send Visitors your last subject and say that you're done.\n>\n> Loans and Visitors are working in the same folder, so run no git command that changes anything: no `add`, `commit`, `stash`, `restore`, `switch`, `checkout`, `reset` or `pull`. `git status`, `git diff` and `git log` are fine.\n\n**Why this way**\n\nRuth reads and answers the pages in `/srv/tillbrook/records` all day, so all three sessions work there: in separate worktrees, neither side would see the other's writing until it was committed and merged. One folder has one git index and one branch, so a single session commits, naming each file, and no one's half-done work lands in another's commit. I chose Visitors because its work already runs hourly, and I included the push because the branch was level with `origin` this morning."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

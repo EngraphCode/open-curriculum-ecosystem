@@ -106,6 +106,6 @@ If answers 1 and 3 differ, name by answer 1 and document answer 3 as packaging.
 - [PDR-051](../../practice-core/decision-records/PDR-051-vendor-agnostic-skills-standardisation.md)
   owns platform skill standardisation and adapter mechanics.
 - [PDR-010](../../practice-core/decision-records/PDR-010-domain-specialist-capability-pattern.md)
-  owns specialist capability triplets and agent classification.
+  owns specialist capabilities and agent classification.
 - PDR-009 (canonical-first cross-platform architecture)
   owns the canonical content / platform adapter model.
