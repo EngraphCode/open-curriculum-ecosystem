@@ -382,7 +382,8 @@ records and its steps' plans.
   role's deliverable, then whether it is allowed and safe. "This needs doing" is a routing fact,
   not an assignment; the assignment is the owner's or its Coordinator's word naming the executor.
   Operations on shared git state (folds, merge-backs, commits on a shared checkout) go to the seat
-  that holds the index (the marshal, PDR-077), or to a delegate of the Lead or lane's Coordinator.
+  that holds the index (the marshal, PDR-077), or to a delegate of a lane's Coordinator. The Lead
+  gives a fold to a lane.
 - **Gates and evidence.** A seat runs its own gates green with no bypass. It assesses claims
   first-hand, its Coordinator's included, and checks empirically what reading leaves open: the run
   is the arbiter, and it reads the body, not the status.

@@ -8,7 +8,8 @@ Practice Core package.
 
 - **The change.** `roles.md` defines a Coordinator, one for each lane, in place of the Director, and
   a Lead Coordinator as its variant where several run. The delivery lead goes: its plan, its checks
-  and its pull requests are the Coordinator's. §Routing says how questions reach the owner through
+  and its pull requests are the Coordinator's. The slice Director goes too, and PDR-064 marks its
+  slice-scoped transfer as not in use. §Routing says how questions reach the owner through
   the Lead, and what keeps two Coordinators from editing one foundational file at once. PDR-144
   clauses 1 and 6 follow, and so do the texts that named the delivery lead or a single interface to
   the owner. PDR-064 names the Coordinator as the seat handed over, and says when a Coordinator's

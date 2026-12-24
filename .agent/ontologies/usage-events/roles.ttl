@@ -9,6 +9,7 @@
 #   the owner runs no session.
 # - The names are the agent definitions that .agent/sub-agents/README.md, under its heading Roles, lists
 #   for each role, with every variant that a platform has a definition of. No definition is intake.
+#   "director" is an earlier name of the coordinator.
 
 usage:coordinator a usage:Role ;
   rdfs:label "coordinator"@en ;

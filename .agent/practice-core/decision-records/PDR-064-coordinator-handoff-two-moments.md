@@ -25,7 +25,8 @@ amended 2026-12-24 — the seat handed over is the Coordinator of
 Coordinators now work side by side, one for each lane (the owner
 approved on 2026-12-23 that no Director role is defined; the wording
 is agents'), and a Coordinator may close its own lane, with the Lead
-Coordinator's sign-off where there is one (owner-directed, 2026-12-24))
+Coordinator's sign-off where there is one (owner-directed, 2026-12-24);
+and the slice-scoped transfer is no longer in use)
 **Related**:
 `.agent/sub-agents/roles.md`
 (the roles; the coordinator handed over here is the Coordinator defined there);
@@ -304,7 +305,8 @@ Coordinator, the Lead has reviewed the closeout critically and signed it
 off. The Lead reviews the page a successor would start from, the open
 work with its holder, the promises made to the owner, and the claims of
 fact that favour the lane. A Lead's session is not closed until its own
-last records are merged.
+last records are merged. Closing a finished lane hands nothing over, so
+neither moment applies to it.
 
 What a succession record transmits is where Director tenures fail. Five
 Directors in about fifty hours left five error signatures, each a failure
@@ -322,6 +324,11 @@ the cure belongs in structure (an answer-first tripwire), not in more
 prose.
 
 ### Partial / Slice-Scoped Coordinator Transfer
+
+**Not in use (2026-12-24 amendment).** `.agent/sub-agents/roles.md`
+defines no slice-scoped coordinator: a lane has one Coordinator, which
+holds it whole, and work that is too much for one is divided into lanes.
+The text below is kept as the record of the earlier shape.
 
 The full-session coordinator role is one shape of coordinator
 authority. A second shape co-exists: **slice-scoped coordinator
