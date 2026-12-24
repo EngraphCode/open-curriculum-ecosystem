@@ -4,6 +4,18 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-24 — which spending is the owner's to decide
+
+- **The change.** `roles.md` §Owner: the spending that is the owner's to decide is what reaches the
+  project's own limit for asking, and no longer every spend. The skill `experiment` says who signs a
+  trial below that limit.
+- **Why.** The owner, 2026-12-23, would rather useful work continued than got stuck on small
+  questions.
+- **What a receiving repo does.** Adopt the line, and write down where its own project keeps the
+  limit for asking. Until one is written down, every spend stays the owner's to decide. Its rule on
+  the design review of expensive fleets follows: below the limit, whoever signs for the work prices
+  the fleet.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — a specialist's companion skill is optional
 
 - **The change.** PDR-010: a domain specialist needs a reviewer and a situational rule. A companion

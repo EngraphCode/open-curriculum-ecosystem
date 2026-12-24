@@ -83,8 +83,9 @@ Every role is written with the fields below, in this order, so that roles compar
 
 - **For**: the human the work is for.
 - **Owns**: intent and outcomes; ratification of plans and doctrine; the decisions that are
-  constitutively the owner's (product and feature scope, risk acceptance, spend, policy,
-  destructive operations, held items).
+  constitutively the owner's (product and feature scope, risk acceptance, spend that reaches the
+  project's own limit for asking, or any spend where no limit is written, policy, destructive
+  operations, held items).
 - **Does not**: carry out work.
 - **Starts**: each Coordinator, or any seat directly.
 - **Checks**: a method review in the challenge stance after each arc, with the learning loop.

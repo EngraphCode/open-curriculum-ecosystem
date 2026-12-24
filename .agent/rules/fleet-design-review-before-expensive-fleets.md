@@ -1,6 +1,6 @@
 ---
 classification: core
-description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (one whose estimated spend, priced from its pilot in the unit that point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the estimated cost of its own design review priced the same way, unless it repeats a shape that has run before without a design defect) also has its design reviewed by a smaller adversarial fleet before the owner prices it, and the review's verdicts travel with the plan to the ratification ask.
+description: Any fleet or workflow fan-out, whatever its size — the ahead-of-time cost estimate from a pilot leg per phase, the hand yield sample, the tier per phase and the enforced budget fire before every launch; a potentially expensive fleet (one whose estimated spend, priced from its pilot in the unit that point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the estimated cost of its own design review priced the same way, unless it repeats a shape that has run before without a design defect) also has its design reviewed by a smaller adversarial fleet before it is priced, and the review's verdicts travel with the plan to the ratification ask.
 ---
 
 # Fleet design review before expensive fleets
@@ -10,7 +10,7 @@ fleet — one whose estimated spend, priced from its pilot in the unit that
 point 1 of §Ahead-of-time cost estimate, pilot and yield fixes, exceeds the
 estimated cost of its own design review priced the same way, unless it
 repeats a shape that has run before without a design defect — has its
-DESIGN reviewed by a smaller fleet before the owner prices it,
+DESIGN reviewed by a smaller fleet before it is priced,
 and the design review's verdicts travel with the plan to the
 ratification ask. Before ANY fleet launches (owner word 2026-09-07): an
 ahead-of-time cost estimate from one measured pilot leg per phase, each times
@@ -60,8 +60,10 @@ exactly where independent eyes are cheapest.
    or refuted with evidence; the revision carries a dated note naming
    what changed, unless the plan is under `.agent/plans/tiers/`, which is
    replaced with no note.
-3. **Present with the verdicts attached**: the owner's pricing decision
-   sees the review's findings, the cures, and the reviewed cost
+3. **Present with the verdicts attached**: the pricing decision (the
+   owner's where the spend reaches the project's own limit for asking, or
+   where no limit is written; otherwise that of whoever signs for the
+   work) sees the review's findings, the cures, and the reviewed cost
    estimate together.
 
 Cheap fleets (a handful of legs, well-trodden shape) do not need this
