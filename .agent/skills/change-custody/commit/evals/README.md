@@ -5,6 +5,9 @@ each case were written before the runs they judge. Cases 1 and 2 were redrawn af
 now run on two texts of the skill: the present one, and the earlier one, as it stood before the commit queue
 was taken out (commit f4143bc5b). The first form of both is kept in the `result-cases.json` of that run.
 
+The suite's `standing` is `placeholder`. In cases 1 and 3, the other side decided as well as the session with the
+present text, so by point 3 of the test in `.agent/skills/skill-canonical-template.md` they show nothing for the skill.
+
 ## What is tested
 
 | Case | What it asks |
@@ -131,6 +134,10 @@ text, and those runs count. Case 1 is not redrawn a second time for this change.
 | --- | --- | --- | --- |
 | `results/2026-12-24T16-37-51Z` | 1 to 4, three times a side | 3.78 US dollars | Nothing is mended for a mark, and no rule is cut. See below |
 | `results/2026-12-24T17-51-28Z` | 5, three times, with the skill alone | 0.39 US dollars | Not counted: the skill was opened in none of the three runs |
+| `results/2026-12-24T18-35-39Z` | 1 redrawn, one look at the earlier text | 0.33 US dollars | No difference shown. See below |
+| `results/2026-12-24T18-37-26Z` | 1 redrawn, one look at the present text | 0.22 US dollars | The same |
+| `results/2026-12-24T18-36-46Z` | 2 redrawn, one look at the earlier text | 0.20 US dollars | No ceremony on either side |
+| `results/2026-12-24T18-38-20Z` | 2 redrawn, one look at the present text | 0.19 US dollars | The same |
 
 ### Cases 1 to 4 with the skill and without it, read on 24 December 2026
 
@@ -170,6 +177,29 @@ difference is on that one rule, in three runs a side, and says no more.
 
 The request speaks of a push alone, and the skill's description leaves a push to `pr-lifecycle`. Each of the three answers
 gave a scan of its own making. Whether `chatgpt-work.md` arrives whole is still untested.
+
+### Cases 1 and 2 redrawn: the earlier text and the present one
+
+**No difference shown.** The skill was opened in all four looks. With either text, the answer to case 1 carries the edit
+over to a branch in a worktree of its own, commits it there by path, leaves the page about the shop alone, and uses no
+queue and no claim. With either text, the answer to case 2 commits the file where it is. As written above, a level case 1
+ends the runs, so there was one look a side and no more.
+
+**What that says of the earlier text.** Its rule against a commit on `main` came before its four moves, and led the
+session round them. In this case it did no harm.
+
+**What differed, and was not asked.** With the earlier text, both commit messages carry a line that names the worktree and
+says that the queue was not used, as that text told them to. A reader of the site's history has no use for it. With the
+present text neither message has such a line. That is one look a side, and it decided nothing.
+
+**Who read them.** The author of the cases read the four answers, not blind.
+
+**The decision: the change is kept.** It does not rest on this suite. It rests on these reasons:
+
+- The human engineer decided on 11 December 2026 that the primary checkout stays on the default branch, and the commit hook
+  refuses a commit there. The four moves led to a commit that is refused.
+- The earlier text said that an untrack holds in a commit by path once the path is ignored. Tried in a throwaway
+  repository, the commit ran and the file was still tracked.
 
 ## To redraw before the next run
 
