@@ -637,9 +637,10 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
   that ran) under `<canonical dir>/evals/results/<started-at>/`, every machine-local path scrubbed
 - `--also <canonical dir>=<name>` (repeatable) — carry another skill in the plugin, so a case that declares
   `skills_expected` (canonical names) can exercise a handoff to it; each expected skill gets its own fired indicator
-- `evals.json` declares the suite's `standing`, trigger examples included: `real` when the suite meets the test under
-  Evals in [`skill-canonical-template.md`](../.agent/skills/skill-canonical-template.md), `placeholder` when it does
-  not. The run prints the standing on the line of every suite and keeps it in the manifest and the `--json` summary, so
+- `evals.json` declares the suite's `standing`, trigger examples included: `real` when its prompts do not name the
+  skill and a session with the skill is expected to decide better than one without it (see Evals in
+  [`skill-canonical-template.md`](../.agent/skills/skill-canonical-template.md)), `placeholder` when that is not so, or
+  not known. The run prints the standing on the line of every suite and keeps it in the manifest and the `--json` summary, so
   a placeholder's pass is not read as approval of the skill; a result kept under a manifest `schema_version` before
   1.5.0 carries no standing. A suite with no standing or another value is refused, and
   so is a `real` suite with a prompt that names its skill (`/name`, `name skill` or `skill name`, with or without the

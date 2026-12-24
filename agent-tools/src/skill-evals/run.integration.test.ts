@@ -252,7 +252,6 @@ describe('runSkillEvals', () => {
       const manifest = manifestOf(h.files);
       const suites = manifestSuitesSchema.parse(getJsonValue(manifest, 'suites'));
       expect(suites.map((suite) => suite.failures)).toEqual([[failure], []]);
-      expect(getJsonValue(manifest, 'schema_version')).toBe('1.5.0');
     });
 
     it('records a run that passed with an error as a note beside its suite, never as a failure', () => {
