@@ -20,7 +20,7 @@ export interface Window {
 export type Calls = readonly (Used | undefined)[];
 
 /** What one session or agent used. */
-export interface Counted {
+interface Counted {
   readonly turns: number;
   /** How many times its context was cut. */
   readonly cuts: number;

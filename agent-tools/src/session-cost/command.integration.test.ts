@@ -188,12 +188,17 @@ describe('session-cost', () => {
   describe('of a session that goes on from another', () => {
     const copied = [user('e', '00', 'x'), four('e1', '01'), cut('e', '02')];
     const own = call('m1', '03', usage([0, 0, 0, 0, M]));
+    const continued = { type: 'continued-in', continuedInSessionId: SESSION };
 
     it.each(['fork', 'branch', 'resume'])('leaves out what was copied: %s', async (via) => {
       const main = lines([...copied, derived([EARLIER, via]), own]);
       const files = { [`${SESSION}.jsonl`]: main };
 
-      const { output } = await run({ ...files, [`${EARLIER}.jsonl`]: lines(copied) });
+      const { output } = await run({
+        ...files,
+        [`${EARLIER}.jsonl`]: lines([...copied, continued]),
+      });
+      expect(output).toContain('Sum: $20.00');
       expect(output).toContain('Main session: 1 turn, context cut 0 times, $20.00');
       expect(output).toContain(
         `- It comes from session ${EARLIER} (${via}), whose own calls are counted apart.`,
@@ -226,10 +231,7 @@ describe('session-cost', () => {
     ])('says so where only the other session names it, and it $name', async ({ rows }) => {
       const { output } = await run({
         [`${SESSION}.jsonl`]: lines([...copied, ...rows, own]),
-        [`${EARLIER}.jsonl`]: lines([
-          ...copied,
-          { type: 'continued-in', continuedInSessionId: SESSION },
-        ]),
+        [`${EARLIER}.jsonl`]: lines([...copied, continued]),
       });
 
       expect(output).toContain(
