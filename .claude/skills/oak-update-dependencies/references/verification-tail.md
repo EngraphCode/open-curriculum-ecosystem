@@ -9,12 +9,16 @@ Part of [the `update-dependencies` skill](../SKILL.md). Read this before the pul
   the floor bound it: a change that adds or raises a floor also records the
   binding proof of [`override-floors.md`](override-floors.md) or, where the
   floor rides along another curing step, classifies it as PREVENTATIVE.
+  Prove the consumers of every forced transitive: by their suites in the
+  hooks' run, and firsthand for a use that no suite in that run covers.
 - **Audit recomputed**: `pnpm audit` both scopes; name any deliberate
   residue in the PR body.
 - **Lockfile diff read**: distinguish renormalisation noise from real
   resolution changes (a first dep-touching PR after a pnpm minor can
   carry a large no-new-versions rewrite — check for new
   `resolution: {integrity` lines; one body sentence explains the noise).
+  A comparison of the set of versions before and after misses a consumer that
+  moves between two versions both already present.
 - **Rebuild survivability**
   ([`lockfile-rebuild-survivability`](../../../../.agent/rules/lockfile-rebuild-survivability.md)
   rule — run ALL FOUR of its assertions, by result): run the rule's own
@@ -37,13 +41,19 @@ Part of [the `update-dependencies` skill](../SKILL.md). Read this before the pul
   node, as [`ticket-management`](../../../../.agent/skills/planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
   says). A security cure does not
   lower the class: a patch to a dependency on the request path is still
-  class C, and the cure waits for the go-ahead.
+  class C, and the cure waits for the go-ahead. A privacy or redaction claim
+  about a change to what a production SDK collects or sends is tested on the
+  emitted payload with a real value in it; resolved options do not show what
+  is sent.
 - **PR opens as draft with the labels this checkout's merge-bot
   configuration states** (`pullRequestLabels`; where a bot is configured,
   `merge-bot pull-request open` adds them at creation) and **gates green**; reachability reasoning for
   production-chain advisories recorded in the PR body (cure regardless
   — reachability prices urgency, never skips the cure). Before you state it, read
-  [`uncured-and-reachability.md`](uncured-and-reachability.md).
+  [`uncured-and-reachability.md`](uncured-and-reachability.md). When a bump
+  forces a config migration (renamed options), migrate to the new vocabulary
+  until the run is warning-free, then **prove the gate still fires**: plant a
+  violation the gate must catch, watch it go red, restore byte-exact.
 - **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
   ("where appropriate"). A later Director's ruling,
   [`worktree-hygiene`](../../../../.agent/rules/worktree-hygiene.md) §1, bases every

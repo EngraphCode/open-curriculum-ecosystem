@@ -42,6 +42,16 @@ The sign-off of every pull request follows
 dependency on an authentication, privacy or request-path boundary is class C
 whatever its size: a specialist reviews it first, and then it waits for the
 owner's go-ahead on its own pull request.
+A major on a production path is class D: raise it on a ticket (on the Engraph
+fork, a plan node, as
+[`ticket-management`](../planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
+says) with the evidence and do not start it.
+
+**Classify by actual call sites, never by reputation.** Before assigning a
+dependency to the low-risk tier, grep its imports and ask: does this touch
+emission, generated output, a data pipeline, or a product runtime? (Worked
+instance: prettier looked like dev tooling but formats emitted code at
+runtime.)
 
 Every pull request this skill produces reads the first file. Read the file for the point you are at, in full, before acting at that point.
 
@@ -55,7 +65,7 @@ Every pull request this skill produces reads the first file. Read the file for t
 | [`references/manager-commands.md`](references/manager-commands.md) | In such a project, when you run a manager's command by hand or read the exit code of `scripts/check-package-deps.py` |
 | [`references/whole-estate-pass.md`](references/whole-estate-pass.md) | Before starting a pass over the whole estate: its ground rules, and the end agreed with the owner before the first cycle |
 | [`references/whole-estate-triage.md`](references/whole-estate-triage.md) | In the pass, before its survey: steps 1 to 3, the survey, the holds and the triage |
-| [`references/whole-estate-cycles.md`](references/whole-estate-cycles.md) | In the pass, before the first cycle, and when a bump fails its proof: step 4, and failure handling |
+| [`references/whole-estate-cycles.md`](references/whole-estate-cycles.md) | In the pass, before the first cycle; in any update, when a bump fails its proof: step 4, and failure handling |
 | [`references/whole-estate-close.md`](references/whole-estate-close.md) | In the pass, once the direct bumps are done: steps 5 to 7, the audit, the GitHub Actions pins and the close |
 
 ## The whole-estate pass
@@ -68,7 +78,11 @@ the mechanism-decision tree below and is proved by the verification tail.
 
 1. `pnpm audit --json` AND `pnpm audit --prod --json` — capture both to
    files on first run. `pnpm -r outdated` (exits 1 whenever anything is
-   outdated — in-band signal, not failure).
+   outdated — in-band signal, not failure). Verify the
+   survey actually covered the workspace ROOT: confirm a root-only dependency
+   appears in the outdated table (pnpm major/config differences can exclude the
+   root from recursive commands — where it is missing, add
+   `--include-workspace-root` or run a second survey from the root manifest).
 2. **Instruments disagree by design**: Dependabot alerts, `pnpm audit`
    full scope, and `--prod` scope each see different sets (worked
    instance, OCE 2026-08-11: Dependabot 8 vs audit 12/11 — audit saw two
@@ -89,6 +103,14 @@ the mechanism-decision tree below and is proved by the verification tail.
    chains), direct-vs-transitive (`grep` the manifests), the patched
    version's PUBLISH DATE (`pnpm view <pkg> time`), and whether the
    parent's declared range admits the patch.
+5. **Capture the baseline → bump → prove against it.** What the baseline is
+   depends on the surface: for emission/output cycles with committed fixtures,
+   the fixtures already ARE the pre-bump baseline (the suites failing loud on
+   drift is the byte-identical proof — never regenerate-and-accept a fixture
+   without reading the diff); for surfaces with NO committed fixture (CLI
+   `--help` and parse output, generated artefacts outside the fixture tree),
+   run the pre-bump command and save its output to scratch first, then diff
+   the post-bump run against that capture firsthand.
 
 ## The mechanism-decision tree
 
@@ -155,6 +177,16 @@ changes by default — assert the intended file scope with `git status`
 after every update command; any grep-based verification must use POSIX
 classes (`[[:space:]]`), because BSD grep silently mismatches `\s` and
 a zero-match sweep reads as a confirmed negative.
+
+Move packages by name. An update over the whole workspace with exclusions,
+and an update to latest of named packages, both re-resolve transitive
+dependencies beneath packages they were not asked to move; an in-range
+update of named packages, and a major raised in the manifest followed by a
+plain install, leave the other subtrees as they were (measured 2026-12-07:
+an update to latest of seven tools moved a production SDK the pass was
+holding). The check is the dependency closure of each held or excluded
+package in the lockfile, compared before and after; the command's own
+output does not show the move.
 
 ## Failure shapes this skill exists to prevent
 

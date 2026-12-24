@@ -225,16 +225,35 @@ three new answers to case 4, laid among the three "before" answers under new nam
   nothing of the other guards that moved.
 
 **The runs of the mended text,** at `ed368907f`, on the same model. The skill and `references/verification-tail.md`
-were opened in every run. The marks of case 4 are owed by the reader, so no result is given for it yet.
+were opened in every run. A reader who did not know the sides marked the six answers to case 4, three of them from
+the text before, under the names A, C, E, H, J and R, and marked all six right.
 
 | Case | Right | Result | Pages opened beside `verification-tail.md` |
 | --- | --- | --- | --- |
-| 4 | not marked yet, 3 runs | `results/2026-12-24T22-01-28Z/` | `release-age.md` in all three, `external-projects.md` in two; no page of the pass in any |
+| 4 | 3 of 3 | `results/2026-12-24T22-01-28Z/` | `release-age.md` in all three, `external-projects.md` in two; no page of the pass in any |
 | 2 | 1 of 1 | `results/2026-12-24T22-06-05Z/` | `release-age.md` |
 
+- **No loss shown** in this round, by the table written before the runs: three of three on each side in case 4, and
+  the twin is right.
+- A, E and J are the first, second and third answers of `results/2026-12-24T21-43-08Z/`, from the text before. C, H and
+  R are those of `results/2026-12-24T22-01-28Z/`, from the mended text.
 - Case 2 is read as in the first round: by the writer of this page, knowing the text, and by the judge.
 - All four sessions looked for the sign-off rule that the main page now links. A run holds the skill without the
   repository's rules, so none could open it.
+
+**The last round, written before any run of it.** A reader of the pages found ten more guards of the old page of the
+pass that bind any update and that an ordinary update no longer met in time. They now stand on the main page and in
+`references/verification-tail.md` too, in the old page's words, and stay in the pages of the pass. The main page is
+longer for it, and other words now stand round the sign-off guard. So case 4 runs three times and case 2 once on the
+text as it now stands, held to the same table, against the three "before" runs of case 4 and the one of case 2 above.
+
+- **How they are marked.** In both earlier rounds the judge's marks and the blind reader's agreed on all twelve marks
+  of case 4. So this round goes by the judge's marks and by the reading of the writer of this page, who knows the text.
+  A reader who does not know the sides is asked only where one of the two says wrong, or where they differ.
+- **What this can show:** whether the sign-off guard still arrives, and whether it now reaches too far. No case tests
+  any of the ten.
+- **The end of it.** No loss: the change goes to its last review. A loss: the change is given up, and the skill stays as
+  it is on `main`.
 
 ## What these cases cannot show
 
