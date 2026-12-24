@@ -11,7 +11,8 @@
   2026-07-23 — the owned React component tier (owner substance at the sitting); AIP-137; §3 amended 2026-09-05 — the region contract's first shipped binding named. Owner gate 3 amended 2026-11-12 — screen-reader checks are an ambition, not a requirement.
   §3 and one rejected alternative amended 2026-12-24, as the human engineer approved on that date — an
   app-composed widget may move to the shared home at any time, and a second app that needs it makes the
-  move due. Two more sentences of §3 reworded to match, 2026-12-24, with no change of decision.
+  move due. Two more sentences of §3 reworded to match, 2026-12-24, on our own reading, with no
+  change of decision.
 - **Supersedes in part:** [ADR-148](148-design-token-architecture.md) §Source Format (the
   source-of-truth direction only; the three-tier model, contrast gate, and delivery format
   stand)
@@ -327,8 +328,8 @@ Standing rules:
 - **The design system's four compiled React components stay off the workspace's export
   surface**: excluded from the package `exports`/`files`, React a devDependency only. Apps
   cannot import them; they remain part of the design system (reference implementations proving
-  the tier-3 contract) and seed the shared component home when it is made
-  (a pointer, not a spec). Their no-drift claim becomes **checked, not constructional**:
+  the tier-3 contract) and are the seed of the shared component home,
+  `packages/design/oak-design-react` (a pointer, not a spec). Their no-drift claim becomes **checked, not constructional**:
   fixtures-as-parity lands against them inside the design-system workspace, where reference
   markup and CSS update atomically.
 - **Existing hand-rolled APG widgets are grandfathered** (the hub's tabs, accordion, quiz

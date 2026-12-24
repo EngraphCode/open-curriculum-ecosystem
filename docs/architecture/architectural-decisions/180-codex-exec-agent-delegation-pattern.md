@@ -34,7 +34,7 @@ before that date. The `codex exec` delegation pattern this record decides is unc
 of a second consumer as a reason for deferring the richer surface, because code may be factored out
 at any time and a second consumer makes that due. The size is the reason that stays, and the
 deferral stands. A later sentence that still gave the number of consumers as a reason was reworded
-to match, 2026-12-24.
+to match, 2026-12-24, on our own reading.
 
 ## Context
 

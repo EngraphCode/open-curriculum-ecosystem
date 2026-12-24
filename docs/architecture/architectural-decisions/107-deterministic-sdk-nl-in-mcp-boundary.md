@@ -5,7 +5,7 @@
 Accepted (2026-02-10). Amended 2026-12-24, as the human engineer approved on that date: the reason
 for deferring a shared NL layer no longer says that sharing must wait for a second consumer, because
 code may be factored out at any time and a second consumer makes that due. The decision is unchanged.
-The first negative consequence was reworded to match, 2026-12-24.
+The first negative consequence was reworded to match, 2026-12-24, on our own reading.
 
 ## Context
 
