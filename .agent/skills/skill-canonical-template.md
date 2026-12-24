@@ -199,22 +199,59 @@ short, and the detail sits in a file named at the step that needs it.
 
 Every skill has evals. That means:
 
-- **A behaviour suite** in `evals/evals.json`, with at least one case in
-  which a session with the skill does better than a session without it.
+- **A suite** in `evals/evals.json`. Its `standing` is `real` when it meets
+  the test below and `placeholder` when it does not. A placeholder's pass
+  shows nothing about the skill. A new skill's suite is real.
 - **A retained result** of that suite under `evals/results/`: the run's
   manifest, its answers and its grades. A run's traces are not committed.
-- **A trigger suite** where the skill is reached by its description. A
-  skill reached by a directive, a rule or a workflow has one only for an
-  owner's words that ask for it without naming it
+- **A trigger suite** where the skill is reached by its description: requests
+  in real words that do not name it, near misses that should leave it silent,
+  and every miss read. A skill reached by a directive, a rule or a workflow
+  has one only for an owner's words that ask for it without naming it
   (`.agent/skills/references/skill-use-evidence.md`).
 
-A result of the present text is required before and after a restructure,
-and the pass in `graduate` reruns the evals of a skill it changes. A
-wording fix does not wait on a run.
+### The test of a real suite
+
+1. **The case comes from a real failure:** one seen in a session, one seen on
+   the skill's earlier text, or a tempting act this repository forbids.
+2. **The prompt is the situation as an agent meets it.** It does not name the
+   skill or hand over the answer.
+3. **The session without the skill tried, and decided worse.** Where a change
+   is tested, that is the session with the earlier text. If it did as well, or
+   only said that the skill was missing, redraw the case.
+4. **A person who never read the skill would call that answer worse,** for the
+   reason the assertion gives. An assertion makes one claim and uses no number
+   or term found only in the skill. A plain fact is checked by a text search of
+   the kept answers. A house command may be asserted, labelled a guard: it is
+   not proof that the skill helps.
+5. **A twin case shows where the skill should hold back.**
+6. **The expected decision, and what each result will lead to, are written
+   first.** The wording may be tuned after a first look and is frozen before
+   the run that counts. Then somebody reads the answers of both sides and
+   writes keep, change or restore.
+
+"No difference shown" is recorded as that, never as a pass. A run in which the
+skill did not load says nothing about whether it helps.
+
+### When a skill changes
+
+A change to what the skill has an agent do, or to when it is used, carries a
+real suite, its run and the written decision in the same pull request. A
+placeholder that is edited, or rerun to support a change, is replaced and not
+patched.
+
+Correcting only a typing slip or a broken link, where nothing the skill tells
+an agent to do changes, needs no run and no new evals (the owner, 24 December
+2026). A renamed file or a wrong fact about a tool counts as such a fix only
+where no act changes; that part is our reading of his answer. The pull request
+says that nothing an agent does has changed, and the reviewer checks it by
+comparing the two texts, since the risk is a real change called a small one.
+
+A restructure needs a result of the present text before it and after it.
 
 The build holds what a check can decide. `validate-skill-form`, in
 `pnpm repo-validators:check`, refuses a canonical file over either limit, a
-skill without `evals/evals.json`, and a skill with no run folder under
-`evals/results/` that holds a `result-cases.json`. Which references every
-use reads, and whether a case separates the two sessions, are held by
-review.
+skill without `evals/evals.json`, a skill with no run folder under
+`evals/results/` that holds a `result-cases.json`, a suite with no standing,
+and a real suite whose prompt names the skill. Which references every use
+reads, and the rest of the test, are held by review.

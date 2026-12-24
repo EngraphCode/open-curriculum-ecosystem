@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 tickets: []
 depends_on: []
-last_updated: 2026-12-10
+last_updated: 2026-12-24
 ---
 
 # Skill review
@@ -91,7 +91,9 @@ pass across every skill with new lines; this runbook is for one skill read whole
    `pnpm skills:generate`, then the form check. Where the core is over its bound, move a
    whole passage to a reference the core names, and trim nothing. One commit per kind of
    change, each message naming the observation behind it.
-9. `agent` — **Add eval cases** for observations that end as one. Before writing a
+9. `agent` — **Add eval cases** for observations that end as one. A suite whose `standing`
+   is `placeholder` is replaced, not added to
+   ([the template](../../skills/skill-canonical-template.md), Evals). Before writing a
    behaviour case, say what a session without the skill would answer: a case whose prompt
    hands both arms the answer measures nothing. Each case stands alone and carries no
    private detail. A case written for a change to the text is run on the earlier text
@@ -100,21 +102,21 @@ pass across every skill with new lines; this runbook is for one skill read whole
    Before any run, write down what each outcome will decide (the earlier text fails and
    the changed text passes; both fail; the earlier text passes) and how many redraws of
    the case are allowed.
-10. `agent` — **Where the skill's text or its eval cases changed, run the evals on the
-    changed text**, after the last commit that touches the skill, so the manifest's blob of
-    `SKILL-CANONICAL.md` equals the tip's. A review that changed neither runs none. The
-    command is `pnpm --silent agent-tools:skill-evals run --skill <folder> --host-skill
-    oak-<id>`, with `--case`, `--runs`, `--ablation` and `--max-cost-usd`
-    (`skill-evals --help`). The run is paid and goes under
-    `.agent/rules/fleet-design-review-before-expensive-fleets.md`: write in the closeout
-    what is measured, why and what the answer is worth; estimate from `costUsd` in a
-    retained manifest; set the cap. Carry with `--also <folder>=oak-<id>` every skill named
-    in any case's `skills_expected` in `evals.json`, whichever cases run. Pass `--model`
-    and `--judge-model` by name, the same for every run that is compared. Read the answers
-    of both arms: the judge's count comes second. Then write the decision on the results
-    in the closeout: the change is kept, changed again or restored, and what the decision
-    rests on. Where the run shows nothing either way, say so, and say what the change
-    rests on instead. The review is not finished before the run and the decision exist
+10. `agent` — **Where what the skill has an agent do, when it is used, or its eval cases
+    changed, run the evals on the changed text**, after the last commit that touches the
+    skill, so the manifest's blob of `SKILL-CANONICAL.md` equals the tip's. A review that
+    changed none of these runs none. The command is `pnpm --silent agent-tools:skill-evals run
+    --skill <folder> --host-skill oak-<id>`, with `--case`, `--runs`, `--ablation` and
+    `--max-cost-usd` (`skill-evals --help`). The run is paid and goes under
+    `.agent/rules/fleet-design-review-before-expensive-fleets.md`: write in the closeout what
+    is measured, why and what the answer is worth; estimate from `costUsd` in a retained
+    manifest; set the cap. Carry with `--also <folder>=oak-<id>` every skill named in any
+    case's `skills_expected` in `evals.json`, whichever cases run. Pass `--model` and
+    `--judge-model` by name, the same for every run that is compared. Read the answers of both
+    arms: the judge's count comes second. Then write the decision on the results in the
+    closeout: the change is kept, changed again or restored, and what the decision rests on.
+    Where the run shows nothing either way, say so, and say what the change rests on instead.
+    The review is not finished before the run and the decision exist
     (`validation-strategy.md`, "Evals for Practice skills").
 11. `agent` — **Write the records**: the session's field notes entry with its `### Skill
     use` lines, any relayed judgement marked as relayed and from whom; and the closeout in
