@@ -4,7 +4,7 @@ Part of [the `plan` skill](../SKILL-CANONICAL.md). Read this before you place wo
 
 ## Where to begin
 
-1. **Is anybody being harmed now?** Then end that first, in the quickest safe way, such as going back to the version that worked. It waits for no plan. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
+1. **Is anybody being harmed now?** People misled by a page count. Then end that first, in the quickest safe way, such as going back to the version that worked. It waits for no plan. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
 2. **Has the owner paused the thing?** Then the work waits, and gets no plan. Leave its signal where it is.
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 2 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.
@@ -70,7 +70,7 @@ Two things are not yet work:
 - **An issue** is something that may be wrong and that nobody has judged. Note what was seen, the evidence, and the role that will judge it. If that is done at the end of a delivery plan, it stands in that plan's `issues`, once the plan is written in full; if at another point, on the page that it is about. When it is judged, it becomes work or is dropped.
 - **An idea** is a line on the page of its subject that begins `Idea for` and names an initiative. It is looked at when that initiative is next planned, and lapses if nobody takes it up then.
 
-**The same thing repaired a third time is a step back.** The repair itself goes ahead now. Removing the cause is a bet, and is put to the owner.
+**The same thing repaired a third time is a step back.** The repair itself goes ahead now. This is for upkeep. A third fix inside a running plan goes by [that plan's limits](planning-ontology.md#limits-that-no-program-checks). Removing the cause is a bet, and is put to the owner.
 
 ## Judgement, not machinery
 

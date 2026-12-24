@@ -118,7 +118,9 @@ its **user groups and value** — who experiences or consumes the outcome
 and what each group gets, in experience terms. Offered or hypothesised
 value with an honest claim boundary satisfies it — advance need-proof is
 not required. Where nobody experiences the outcome directly, one line
-says so and names where the value routes. The three authoring templates each carry
+says so and names where the value routes. Where such sections fill with
+interchangeable boilerplate, the requirement is reshaped, and never
+silently deleted. The three authoring templates each carry
 the matching section. The requirement binds plans authored or
 materially amended from the ruling date onward; the pre-existing estate
 is not retroactively invalidated — each earlier `*.plan.md` node gains the
