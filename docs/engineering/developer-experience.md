@@ -128,8 +128,8 @@ The line shows `?` when:
   written such files;
 - the file of the session whose statusline it is, is not there;
 - the file of a running process does not parse, does not say which process and
-  session wrote it, or holds a status or a reason to wait that the code does not
-  know;
+  session wrote it, holds a status with no time to it, or holds a status or a
+  reason to wait that the code does not know;
 - a session still has no status in its file a minute after it started;
 - it cannot be looked up when a process started.
 

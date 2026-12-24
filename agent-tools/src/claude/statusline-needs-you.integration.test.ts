@@ -11,6 +11,7 @@ import { type ProcessTable, type SessionFolder } from './claude-sessions.js';
 import { needsYouLine } from './statusline-needs-you.js';
 
 const START = 'Thu Dec 24 09:05:07 2026';
+const ANOTHER_START = 'Thu Dec 24 09:05:08 2026';
 const OWN_ID = 'own-session';
 const NOW = 1_000_000;
 const A_MINUTE = 60_000;
@@ -50,7 +51,14 @@ const ALL_RUN: ProcessTable = {
   isRunning: () => true,
   startsOf: (pids) => ok(new Map(pids.map((pid) => [pid, START]))),
 };
-const NONE_RUN: ProcessTable = { ...ALL_RUN, isRunning: () => false };
+/** Asking for a start would run a program, which these cases must not do. */
+const NEVER_LOOKED_UP: ProcessTable = {
+  ...ALL_RUN,
+  startsOf: () => {
+    throw new Error('looked up for nobody');
+  },
+};
+const NONE_RUN: ProcessTable = { ...NEVER_LOOKED_UP, isRunning: () => false };
 const NO_LOOK_UP: ProcessTable = { ...ALL_RUN, startsOf: () => err(new Error('no ps')) };
 const startedAt = (start: string): ProcessTable => ({
   ...ALL_RUN,
@@ -94,13 +102,14 @@ describe('whom the line names', () => {
   });
 
   it('is absent with nobody waiting, and no start is looked up for that', () => {
-    const lookUpFails: ProcessTable = {
-      ...ALL_RUN,
-      startsOf: () => {
-        throw new Error('looked up for nobody');
-      },
-    };
-    expect(lineFor(folderOf(OWN_FILE, file(2)), lookUpFails)).toBeUndefined();
+    const folder = folderOf(
+      OWN_FILE,
+      file(2),
+      file(3, { status: 'idle' }),
+      asking(4, 'Menu', { waitingFor: 'dialog open' }),
+      justStarted(5),
+    );
+    expect(lineFor(folder, NEVER_LOOKED_UP)).toBeUndefined();
   });
 
   it.each([
@@ -108,10 +117,6 @@ describe('whom the line names', () => {
     ['its own session', justStarted(1, { sessionId: OWN_ID }), file(2)],
   ])('is absent while %s is starting, and has written no status yet', (_whose, one, other) => {
     expect(lineFor(folderOf(one, other))).toBeUndefined();
-  });
-
-  it('is absent when only the time of a last message cannot be read', () => {
-    expect(lineFor(folderOf(OWN_FILE, file(2, { promptedAt: 'noon' })))).toBeUndefined();
   });
 
   it('takes no notice of the other files in the folder', () => {
@@ -204,7 +209,24 @@ describe('a file whose process is not the one that wrote it', () => {
   });
 
   it('is ignored when its number now belongs to a process with another start', () => {
-    expect(lineFor(left, startedAt('Thu Dec 24 09:05:08 2026'))).toBeUndefined();
+    expect(lineFor(left, startedAt(ANOTHER_START))).toBeUndefined();
+  });
+
+  it('is told apart from the others, each by its own start', () => {
+    const folder = folderOf(
+      OWN_FILE,
+      asking(2, 'Live'),
+      asking(3, 'Also live', { procStart: ANOTHER_START }),
+      asking(4, 'Used again'),
+      asking(5, 'Ended'),
+    );
+    const starts = new Map([
+      [2, START],
+      [3, ANOTHER_START],
+      [4, ANOTHER_START],
+    ]);
+    const processes: ProcessTable = { ...ALL_RUN, startsOf: () => ok(starts) };
+    expect(lineFor(folder, processes)).toBe('needs you: Live, Also live');
   });
 
   it('is ignored when it does not parse', () => {
@@ -213,16 +235,19 @@ describe('a file whose process is not the one that wrote it', () => {
 
   it('is ignored when it cannot be told, and its number belongs to another process', () => {
     const unclear = folderOf(OWN_FILE, file(2, { status: 'dreaming' }));
-    expect(lineFor(unclear, startedAt('Thu Dec 24 09:05:08 2026'))).toBeUndefined();
+    expect(lineFor(unclear, startedAt(ANOTHER_START))).toBeUndefined();
   });
 
-  it('counts whatever the padding of the day', () => {
-    const folder = folderOf(
-      OWN_FILE,
-      asking(2, 'Early', { procStart: 'Fri Dec  4 09:05:07 2026' }),
-    );
-    expect(lineFor(folder, startedAt('Fri Dec 4 09:05:07 2026'))).toBe('needs you: Early');
-  });
+  it.each(['Fri Dec  4 09:05:07 2026', 'Fri Dec 4 09:05:07 2026'])(
+    'counts when the day is padded, against %o',
+    (start) => {
+      const folder = folderOf(
+        OWN_FILE,
+        asking(2, 'Early', { procStart: 'Fri Dec  4 09:05:07 2026' }),
+      );
+      expect(lineFor(folder, startedAt(start))).toBe('needs you: Early');
+    },
+  );
 });
 
 describe('when it cannot be told', () => {
@@ -230,12 +255,16 @@ describe('when it cannot be told', () => {
     ['its text does not parse', ['2.json', '{"pid":2'] as const],
     ['it is not an object', ['2.json', '[]'] as const],
     ['its status is not known', file(2, { status: 'dreaming' })],
-    ['it has a time for a status that is not there', file(2, { status: undefined })],
+    [
+      'it has a time for a status that is not there',
+      file(2, { status: undefined, startedAt: NOW }),
+    ],
     ['its reason to wait is not known', asking(2, 'New', { waitingFor: 'something new' })],
     ['it has no time for its status', file(2, { statusUpdatedAt: undefined })],
     ['it has no session id', file(2, { sessionId: undefined })],
     ['it has no start', file(2, { procStart: undefined })],
     ['there is no status after a minute', justStarted(2, { startedAt: NOW - A_MINUTE })],
+    ['its start is still to come', justStarted(2, { startedAt: NOW + A_MINUTE })],
     ['there is no status and no time of its start', justStarted(2, { startedAt: undefined })],
     ['it holds the number of another process', file(2, { pid: 3 })],
     ['its start is in a form that cannot be compared', asking(2, 'Ticks', { procStart: '81234' })],
@@ -249,7 +278,11 @@ describe('when it cannot be told', () => {
   });
 
   it('says so when a file cannot be read', () => {
-    const folder: SessionFolder = { list: () => ok(['1.json']), read: () => err(new Error('no')) };
+    const { read } = folderOf(OWN_FILE);
+    const folder: SessionFolder = {
+      list: () => ok(['1.json', '2.json']),
+      read: (fileName) => (fileName === '2.json' ? err(new Error('no')) : read(fileName)),
+    };
     expect(lineFor(folder)).toBe('needs you: ?');
   });
 

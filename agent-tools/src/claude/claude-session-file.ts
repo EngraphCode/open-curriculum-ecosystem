@@ -158,7 +158,7 @@ function parseStatus(fields: SessionFields): SessionActivity | undefined {
 }
 
 function hasJustStarted(startedAt: unknown, now: number): boolean {
-  return isInstant(startedAt) && now - startedAt < STARTING_MS;
+  return isInstant(startedAt) && Math.abs(now - startedAt) < STARTING_MS;
 }
 
 function isWaitReason(value: unknown): value is WaitReason {

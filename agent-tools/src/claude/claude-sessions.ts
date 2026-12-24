@@ -115,7 +115,8 @@ function waitsForPerson(session: ClaudeSession): session is WaitingSession {
 
 /**
  * Read one file, and once more if it cannot be told: Claude Code writes a file in
- * its place, so it may have been half written. `undefined` when it is no session's file, or its session has exited.
+ * its place, so it may have been half written. `undefined` when it is no
+ * session's file, or its session has exited.
  */
 function readSessionFile(
   folder: SessionFolder,
