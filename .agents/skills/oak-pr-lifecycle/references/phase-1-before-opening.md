@@ -25,14 +25,15 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this before a pull request
    resolving it solo is how approved versions get silently reverted.
 2. **Tree and gates**: working tree clean. A push whose pre-push hook ran has
    already run the full gate suite, so a clean push IS the local-green proof —
-   do not re-run gates just to re-confirm it. A push made with `HUSKY=0` runs
-   no local gate and proves nothing local: the ChatGPT Work cloud profile
+   do not re-run gates just to re-confirm it. A push made with `HUSKY=0` skips
+   the hook's gates and is no local-green proof: the ChatGPT Work cloud profile
    pushes that way (its routing directive names the static checks it reports
    instead), and so does a Claude cloud push made under the fallback the
    owner's 2026-08-31 ruling now is
    (`.agent/claude-harness-integrations/cloud-environment.md`, which scopes it,
    relies on CI as the gate and names the in-session validation it keeps), and so
-   does a push of Markdown alone, by [its own route](#a-markdown-only-push). The identity route for a push is
+   does a push of Markdown alone, by [its own route](#a-markdown-only-push), which
+   runs only the secret scan and the review cost gate. The identity route for a push is
    `bot-identity-on-third-party-systems`, which evaluates the ChatGPT Work
    cloud profile first: a detected Work cloud session pushes as
    [`cloud-environment-routing.md`](../../../../.agent/skills/references/cloud-environment-routing.md#chatgpt-work-cloud-profile)

@@ -171,8 +171,11 @@ posted, then fired within the minute — fully auditable). Then:
   (bot-exempt by owner ruling 2026-07-21)") exempted bot-authored PRs from the
   code-owner review requirement when read on 2026-09-02, and where it does a
   bot-authored PR waits on no owner approval click — the review legs that bind it are the settlement machine's
-  own (a requested reviewer must bind the tip; merge-bot's
-  `SILENT-WAIT-NO-REVIEWER` is that leg, not a missing approval). A PR
+  own (a review asked for must land: merge-bot reads `WAITING-REVIEW-REQUESTED`
+  until its request ends and `SETTLED-NO-REVIEW` if it ended with none;
+  `SILENT-WAIT-NO-REVIEWER` means that nobody is asked and no review
+  counts for the head, a local review of earlier content included; it is not a
+  missing approval). A PR
   authored under the owner's own auth shows `CLEAN` and merges directly —
   GitHub auto-satisfies the code-owner requirement when the author IS the
   sole code owner, and forbids self-approval. Read the live ruleset before
@@ -231,7 +234,7 @@ posted, then fired within the minute — fully auditable). Then:
   on 2026-09-15 a Director's branch delete ran the whole gate inside a
   lane's slot.)
 - **A deferred or denied merge does not end shepherding.** "Truly green" has
-  a shelf life: bots re-review every push asynchronously, so comment-clean
+  a shelf life: a bot can review any push asynchronously, so comment-clean
   verified at one instant expires at the next event. When the merge is handed
   to the owner (authorisation gate, harness denial, or explicit ask), the PR
   is still live surface — keep the harvest loop running and re-disposition
@@ -261,7 +264,7 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   2026-09-08).
   When the default branch's ruleset requires branches to be up to date, every
   merge knocks every other open PR to BEHIND; each knocked PR must sync and
-  push again, and every push except a pure sync opens a fresh review round (a
+  push again, and a push can open a round where repository rules make it (a
   pure sync opens none, state machine items 3–4; ADR-204 makes the re-sync one
   push). PDR-131 retires serial slots as DEFAULT mechanics —
   merge concurrency between settled-READY PRs is free where the ruleset does
