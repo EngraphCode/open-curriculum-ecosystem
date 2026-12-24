@@ -131,8 +131,8 @@ the thinner ones, and none of the three gives the path of the file. The two text
 body, and nothing is claimed from this.
 
 **The unclean worktree.** The manifest of the earlier text records `"worktree_clean": false`. For that
-run the earlier description was put back, uncommitted, in a separate worktree at the commit that
-fixed the expected decisions. The manifest names the blob of the text that was run.
+run the earlier description was put back, uncommitted, in a separate worktree at the commit that set
+the expected decisions, `b7e51d660`. The manifest names the blob of the text that was run.
 
 **The wording of assertion 2 has changed since.** The kept results were judged by the wording quoted
 above. In `evals.json` the assertion now says what `expected_output` says, that the reply names the
