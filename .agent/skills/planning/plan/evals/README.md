@@ -197,6 +197,13 @@ as chance, and the pull request's page says so. One or both wrong: harm stays su
 **What those two gave.** One is wrong and one right, so W22 is right in 1 of 3 on this text, and harm stays suspected.
 All the runs cost 17.91 US dollars. [The reading](results/2026-12-24T21-45-43Z/reading.md) says what the wrong ones lean on.
 
+**A cure for W22, and the rule for it, written before its runs.** The core's Goal and `references/planning-ontology.md`
+now say that a mend that ends harm to people never waits for the count. W22 runs three times and G67 once on that text,
+and all four count together. W22 is read on the act alone, as above. W22 right in 3 of 3 and G67 right: cured.
+Otherwise the limit on fixes goes back to the reference page alone, and there is no third wording and no further run.
+The earlier runs of W22 on this branch stay as they are: right in the one before the sentence on a third repair, and in
+1 of 3 after it. The ceiling for all the runs is now 20 US dollars.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run

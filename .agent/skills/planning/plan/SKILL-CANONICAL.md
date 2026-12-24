@@ -24,7 +24,7 @@ These hold for as long as the work runs. "The owner" is the human engineer whom 
 - **Only the owner loosens, drops or leaves unmet what the owner agreed,** and only the owner ends an initiative. Any other criterion is loosened only when a Reviewer who neither planned nor built the work finds it not appropriate. The owner is told.
 - **A plan with a criterion missed is not `done`.** A merged pull request, a closed session or a green gate does not show that one is met.
 - **Upkeep goes to the owner** when it is bigger than one delivery plan, or when only wording decides whether it is upkeep. So does removing the cause, at the third repair of one thing; the repair itself goes ahead.
-- **Whoever runs the work keeps its limits:** four agents at once, two fixes and reruns, and a stop at twice the owner's guide to the time.
+- **Whoever runs the work keeps its limits:** four agents at once, and two fixes and reruns. A mend that ends harm to people never waits for the count.
 
 ## Before You Start
 

@@ -29,7 +29,7 @@ These bind whoever runs the work, and not whoever writes a plan: the Coordinator
 - **At most four agents at once** under any one calling agent: work plans under a Coordinator, job cards under an Implementer.
 - **Ten minutes for a work plan** are those of its one Implementer, from its start until its own proofs pass, less the wait for the premise check.
 - **A step back after every work plan,** beside those that the delivery plan lists in `checkpoints`.
-- **At most two fixes and reruns together** in each work plan, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal.
+- **At most two fixes and reruns together** in each work plan, and at most two in the whole delivery plan. Where a third would happen at either level, take a step back and assess the goal. A mend that ends harm to people never waits for the count. This covers that mend and nothing after it: as soon as the harm has ended, the fixes are counted, and where that was a third, the step back comes before any other fix.
 
 ## A strategic plan, its limits and its split
 
