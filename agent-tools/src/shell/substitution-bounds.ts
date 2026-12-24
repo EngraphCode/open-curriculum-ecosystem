@@ -103,19 +103,37 @@ const CLOSED_QUOTE = /(?<!\$)(?:'[^'\n]*'|"[^"\n\\`$]*")/gu;
 /** What may leave something open once the closed quotes are out: a quote, an escape, a here-document, an expansion. */
 const MAY_STAY_OPEN = /['"\\`]|<<|\$[({]/u;
 
+/** What the scanner knows where a comment may open. */
+interface CommentScan {
+  readonly inWord: boolean;
+  /** The end of the last line found to close every quote it opens after a glob flag. */
+  quotesCloseUntil: number;
+}
+
 /**
  * The index of the newline that ends the comment opened at `index`, or the end of the line's text;
  * `null` when none opens there: a comment is a `#` at a word start that is not a glob flag's hash.
+ * The rest of a line is read once: where it closes its quotes after one flag, it does after each
+ * later one; where it does not, it is all comment.
  */
-export function findCommentEnd(command: string, index: number, inWord: boolean): number | null {
-  if (command[index] !== '#' || inWord) {
+export function findCommentEnd(command: string, index: number, scan: CommentScan): number | null {
+  if (command[index] !== '#' || scan.inWord) {
     return null;
   }
+  GLOB_FLAG.lastIndex = Math.max(0, index - 1);
+  const isFlagShaped = GLOB_FLAG.test(command);
+  if (isFlagShaped && index < scan.quotesCloseUntil) {
+    return null;
+  }
+  const afterFlag = GLOB_FLAG.lastIndex;
   const newline = command.indexOf('\n', index);
   const end = newline === -1 ? command.length : newline;
-  GLOB_FLAG.lastIndex = Math.max(0, index - 1);
-  const isGlobFlag =
-    GLOB_FLAG.test(command) &&
-    !MAY_STAY_OPEN.test(command.slice(GLOB_FLAG.lastIndex, end).replaceAll(CLOSED_QUOTE, 'x'));
-  return isGlobFlag ? null : end;
+  if (
+    !isFlagShaped ||
+    MAY_STAY_OPEN.test(command.slice(afterFlag, end).replaceAll(CLOSED_QUOTE, 'x'))
+  ) {
+    return end;
+  }
+  scan.quotesCloseUntil = end;
+  return null;
 }

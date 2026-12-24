@@ -114,12 +114,12 @@ Failure semantics:
   `-f` read as forced whatever interactive option follows, options in any
   position, nothing after `--`. A pattern may also name an operand the
   invocation must carry (`git add .`); one that ends in `*` is a prefix, so
-  `git push :*` is a push with a refspec that deletes a remote branch. One
-  `argv` entry therefore names a destructive MODE rather than
-  one spelling of it; the option tables live beside the matcher in
+  `git push :*` is a push with a refspec that deletes a remote branch. A
+  subcommand whose option table is empty is matched whole, by its name alone
+  (`git restore`). One `argv` entry therefore names a destructive MODE rather
+  than one spelling of it; the option tables live beside the matcher in
   `agent-tools/src/hook-policy/`, and a pattern the tables cannot parse fails
-  the canonical-policy test at the push gate rather than matching nothing in
-  production.
+  the canonical-policy test at the push gate.
 
   What `argv` sees: the words as the command receives them (quotes removed,
   so `rm '-rf'` is a forced removal and `"rm -rf"` is one word that invokes
@@ -151,9 +151,9 @@ Failure semantics:
   functions, git aliases set in a configuration file, git configuration given
   by environment variable, nesting past two
   levels, and any other command with the same effect (`find -delete`, a
-  scripting language, `rimraf`). A stale built guard degrades an `argv`
-  entry to its literal spelling under the default mode until the rebuild,
-  the same window every match kind has. The guard's promise is PDR-044's
+  scripting language, `rimraf`). A built guard that does not know an entry's
+  kind, or lacks its option table, reads its literal spelling under the default
+  mode until the rebuild. The guard's promise is PDR-044's
   innate immunity — fast, broad accident prevention that "never silently
   misses a known pathogen" — not resistance to a bypass sought on purpose; a
   seat that wants a destructive effect and hides it behind an expansion has
@@ -167,10 +167,11 @@ Failure semantics:
   build reads as the default mode.
 - `env-file-print` — a command that would print the contents of an env file
   (`.env`, `.env.local`, …): one that prints the files it is given, or one
-  that reads the file as its input. `.env.example`, `.env.sample` and
-  `.env.template` are allowed, and so are
-  loading, copying and listing an env file and counting its lines
-  (`grep -c`, `wc -l`). The pattern is the plain spelling, for an older build.
+  that reads the file as its input. A template is allowed (a name that ends in
+  `.example`, `.sample` or `.template`), and so are a git exclusion pathspec
+  (`:!*/.env*`), which names no file to read, and loading, copying and listing
+  an env file and counting its lines (`grep -c`, `wc -l`). The pattern is the
+  plain spelling, for an older build.
 - `gh-owner-write` — a `gh` command that could write to GitHub with no token of
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty
@@ -192,11 +193,12 @@ Failure semantics:
   build finds in no command.
 
 **Text a shell may run.** Where a command in the line runs text it is given
-(a shell, `eval`, `ssh`, `su`, `source`, `trap`), the `argv`, `invocation`,
-`env-file-print` and `gh-owner-write` entries also read all of the line's text as commands: quoted
-strings, here-strings and here-document bodies. So a script on a shell's
-standard input is refused as the same command typed plainly is, and so is a
-script written to a file and run by a shell in the same line.
+(a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
+(`chmod`), the `argv`, `invocation`, `env-file-print` and `gh-owner-write`
+entries also read all of the line's text as commands: quoted strings,
+here-strings and here-document bodies. So a script on a shell's standard input
+is refused as the same command typed plainly is, and so is a script written to
+a file and, in the same line, run by a shell or made executable.
 
 The three string kinds stay beside `argv`; which entries move onto it is a
 policy decision taken entry by entry.
@@ -310,9 +312,10 @@ observer's source (`agent-tools/src/claude/pre-compact-observe/` or
 (`pnpm agent-tools:build` or any `turbo build`) before
 relying on the hook in the active session — until then the running hook
 executes the previously-compiled artefact. A stale guard still reads the current
-`policy.json`, so a pattern added there is enforced at once if it uses a match
-kind the guard already knows. A new match kind is read as the default kind, and
-a change to the guard's own code has no effect, until the next build.
+`policy.json`, so a pattern added there is enforced at once if the build knows
+its match kind and holds its option table. Until the next build, a guard that
+lacks either matches the pattern's words, and a change to the guard's own code
+has no effect.
 
 A guard answers in one of two ways when it runs cleanly, both with exit 0. A
 refusal is one JSON line on stdout with `permissionDecision: "deny"` and its

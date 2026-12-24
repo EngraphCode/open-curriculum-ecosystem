@@ -144,7 +144,7 @@ function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boole
 }
 
 function carriesCommand(reading: CommandReading, test: SegmentTest): boolean {
-  return reading.commands().some((segments) => someCommand(segments, test));
+  return reading.commands().some(({ segments }) => someCommand(segments, test));
 }
 
 /** Token-subsequence match: pattern tokens appear in order among command tokens. */
