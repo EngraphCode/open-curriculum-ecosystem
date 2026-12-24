@@ -102,7 +102,8 @@ Practice change.
    to what PDR-144 decides, that the roles are defined in one file, is made by amending PDR-144.
 3. Update the register, then every template that instantiates the role, so none contradicts it.
    A new role needs a template only where seats in it are started as agents; otherwise its brief
-   is enough.
+   is enough. Make the same change in `.agent/ontologies/usage-events/roles.ttl`; `pnpm subagents:check`
+   refuses a role that stands in one list alone.
 
 ### Add or Change an Agent Definition
 
