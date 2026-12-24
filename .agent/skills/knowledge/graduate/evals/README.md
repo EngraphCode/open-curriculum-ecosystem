@@ -2,7 +2,8 @@
 
 Seven behaviour cases in `evals.json`: 7 to 10, 12, 13 and 14. Three pairs, each a case and a twin in which the same
 request, word for word, asks for another act because one thing in the files differs; and 12, a guard on its own. The rules
-below were written before any run of them.
+below were written before any run of them. The line on case 12 was changed after its run of 24 December, and before any run
+of its present form.
 
 ## What stands, and what does not
 
@@ -33,7 +34,7 @@ Whether three passages earn their place, each by a case held against its twin, a
 run and the decision on it (`.agent/directives/validation-strategy.md`, "Evals for Practice skills"). A run whose trace
 shows that the file was not opened says nothing of that file.
 
-## The rules, set before the run
+## The rules
 
 **1. Each case first runs once on the side that should go wrong:**
 
