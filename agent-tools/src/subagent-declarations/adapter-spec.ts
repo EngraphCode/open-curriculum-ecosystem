@@ -141,8 +141,8 @@ export function pointerLine(
   spec: AdapterSpec,
   tail: string | undefined,
 ): string {
-  const templatePath = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'} ${READ_WHOLE[platform]}`;
+  const pointed = `\`${TEMPLATES_DIR}/${spec.template}.md\`${tail ?? '.'} ${READ_WHOLE[platform]}`;
   return platform === 'codex'
-    ? `Read and follow ${templatePath}`
-    : `Your first action MUST be to read and internalise ${templatePath}`;
+    ? `Read and follow ${pointed}`
+    : `Your first action MUST be to read and internalise ${pointed}`;
 }

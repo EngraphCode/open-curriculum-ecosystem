@@ -1,6 +1,6 @@
 # Reading Discipline
 
-The file paths in sub-agent templates are relative to the root of the checkout that holds the template, not of another repository or worktree that your brief names; the files you work on or review are where your brief says.
+The file paths in sub-agent templates are relative to the root of the checkout you were started in, not of one that your brief names; the files you work on or review are where your brief says.
 
 ## Universal Reading Requirements
 
