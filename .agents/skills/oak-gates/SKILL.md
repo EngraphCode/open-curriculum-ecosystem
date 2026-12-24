@@ -63,9 +63,10 @@ commit or push again.
 
 The commit hook refuses a commit that stages what looks like a secret, and names
 the file, the line and the rule. Take the value out, stage the file again and
-commit again. If `git cat-file -t <value>` prints `commit`, it is a commit id and no
-secret: write it `SHA:<id>`, or take it out of a permanent document (ADR, PDR, rule).
-If it prints anything else, treat the value as a secret. Where the hooks run, there is no scan to run by hand before a commit;
+commit again. If `git cat-file -t <value>` prints `commit`, the value is a commit id
+and no secret: write its first nine characters, or take it out of a permanent document
+(ADR, PDR, rule). If it prints anything else, treat the value as a secret. Where the
+hooks run, there is no scan to run by hand before a commit;
 a host that works with the hooks off keeps the scans that its own page names. Where
 the hook says that `gitleaks` is missing, or that the scan did not pass and gave no
 list of findings, cure that first.

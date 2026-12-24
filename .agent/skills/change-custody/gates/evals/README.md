@@ -84,9 +84,9 @@ Case 2 was not run on the new text.
 - Case 3 was not decided wrong on the new text. In this one run the sentence did not reach too far.
 
 **The wording has changed since the runs.** The one run on the new text read the earlier wording of both
-added passages, on a line of prose and on a commit id; the other two had neither. Two mends came after them, from a review: the
-first passage now names the list markers `+`, `-` and `*`, and the second now gives a test for a commit id. No
-run was made on the mended wording.
+added passages, on a line of prose and on a commit id; the other two had neither. Both passages were
+mended after the runs. The first now names the list markers `+`, `-` and `*`. The second now gives a
+test for a commit id, and has its first nine characters written. No run was made on the mended wording.
 
 **What to hold against this.** Each result is one run. The answers were read by an agent that knew which text
 each came from, and that wrote neither the cases nor the sentence. The judge did not pass the
