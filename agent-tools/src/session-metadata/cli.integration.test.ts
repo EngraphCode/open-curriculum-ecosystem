@@ -121,6 +121,18 @@ describe('runSessionMetadataCli', () => {
     expect(result.stderr.startsWith('--vendor is required')).toBe(true);
   });
 
+  it('tells a Claude Opus 5.6 session when directive edits must wait for the next compaction', async () => {
+    const argv = ['--vendor', 'claude', '--model', 'claude-opus-5-6', '--session-id', 'sess-1'];
+
+    const early = await runSessionMetadataCli(baseInput(argv, fakeFs(transcript(0, 0, 100_000))));
+    const later = await runSessionMetadataCli(baseInput(argv, fakeFs(transcript(0, 0, 140_000))));
+
+    expect(early.exitCode).toBe(0);
+    expect(early.stdout).not.toContain('directive edits wait');
+    expect(later.exitCode).toBe(0);
+    expect(later.stdout).toContain('directive edits wait for the next compaction');
+  });
+
   it('exits 2 for an unknown model', async () => {
     const fs = fakeFs(transcript(1, 0, 0));
     const result = await runSessionMetadataCli(
