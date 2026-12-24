@@ -5,10 +5,14 @@
 **Deprecated** — The `oak-notion-mcp` workspace has been removed.
 The Notion MCP server originally existed to force generalisation
 of the codebase for multiple MCP servers. That architectural
-forcing function is now obsolete: the ecosystem supports multiple
-MCP servers natively (`oak-curriculum-mcp-stdio`,
+forcing function is now obsolete: the ecosystem then supported
+multiple MCP servers natively (`oak-curriculum-mcp-stdio`,
 `oak-curriculum-mcp-streamable-http`). See Item #4 in the
 high-level plan.
+
+**Amended 2026-12-24**: the sentence on multiple servers is now in
+the past, because the stdio server was removed on 2026-04-12
+([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
 
 ## Historical Context
 
