@@ -4,7 +4,9 @@ type: DeliveryPlan
 title: Search by height
 themes:
   - catalogue
-state: abandoned
+state: stopped
+why: Few borrowers choose by height
+reconsider_when: Five borrowers in one month ask at the desk for a height
 place: 4
 serves: 64a5e430-2125-4d4c-84c5-9847f9ec7a36
 kind: new work

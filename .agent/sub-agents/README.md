@@ -119,7 +119,7 @@ triggers and paths), carry the invocation policy:
   (the `cricket-judgement-low`, `-medium` and `-high` variants), `cricket-procedure`
   (`cricket-procedure-xhigh`), and the corpus-analysis stages `corpus-mapper`,
   `corpus-reducer`, `corpus-voter` and `corpus-meta`.
-- The coordination roles, the same in every instance: `coordinator` (the Director of
+- The coordination roles, the same in every instance: `coordinator` (the Coordinator of
   `.agent/sub-agents/roles.md`, run as the main session with `claude --agent coordinator`, its Edit and
   Write tools for Practice Core files and its own checkpoint records only, and Bash only for lookups, the agent-tools CLI and the clock, limits held in prose), and the delegates it starts, each only with a brief, for one
   job, and none able to start a workflow, or any agent but a job-card runner or a Cricket suite: `implementer` (volume work, commits, pushes and pull
@@ -150,7 +150,7 @@ Each template is an agent definition, and instantiates exactly one role of
 [`roles.md`](roles.md) (§Roles and Agent Definitions says what a template adds). This list is
 this host's register of which role each instantiates:
 
-- **Director**: `coordinator`.
+- **Coordinator**, the Lead Coordinator included: `coordinator`.
 - **Planner**: `planner`.
 - **Implementer**: `implementer`, and `builder` as its builder variant.
 - **Reviewer**, one judgement on its caller's work, in review or before action: `reviewer`,
@@ -184,8 +184,8 @@ Six definitions run off their role's tier by design, and are named here so that 
   Reviewers are on `strong` only where the regime says so. The regime changes at the dispatch
   site, together with the calibration it answers to.
 
-No template here instantiates the delivery lead or intake: a seat in those roles is a session,
-or a subagent started with a brief.
+No template here instantiates intake: a seat in that role is a session, or a subagent started with
+a brief.
 
 ## Dependency Rules
 

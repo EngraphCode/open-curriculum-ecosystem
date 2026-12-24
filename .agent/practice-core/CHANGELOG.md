@@ -4,6 +4,25 @@ Changes to the Practice Core files, newest first. Each entry records the repo
 that made the change and what was changed. This file travels with the
 Practice Core package.
 
+## [open-curriculum-ecosystem] 2026-12-24 — the Coordinator's entry replaces the Director's
+
+- **The change.** `roles.md` defines a Coordinator, one for each lane, in place of the Director, and
+  a Lead Coordinator as its variant where several run. The delivery lead goes: its plan, its checks
+  and its pull requests are the Coordinator's. The slice Director goes too, and PDR-064 marks its
+  slice-scoped transfer as not in use. §Routing says how questions reach the owner through
+  the Lead, and what keeps two Coordinators from editing one foundational file at once. PDR-144
+  clauses 1 and 6 follow, and so do the texts that named the delivery lead or a single interface to
+  the owner. PDR-064 names the Coordinator as the seat handed over, and says when a Coordinator's
+  session may close: when its own lane's records are merged and, where there is a Lead Coordinator,
+  the Lead has reviewed the closeout critically and signed it off. How to read "the Director" in a
+  text not yet changed is at the end of §Coordinator.
+- **Why.** Several Coordinators now work side by side, which a contract for one Director did not
+  allow for. The owner, 2026-12-23, approved dropping the delivery lead and defining no Director,
+  and on 2026-12-24 ruled that a Coordinator can close its own lane, with the Lead's sign-off where
+  there is one.
+- **What a receiving repo does.** Adopt `roles.md`, PDR-064 and PDR-144, and mend its own texts that
+  name a delivery lead or a single owner-interface.
+
 ## [open-curriculum-ecosystem] 2026-12-24 — a second consumer makes a refactor due, and is not required
 
 - **The change.** PDR-135 §Admission and placement test: a second independent production consumer

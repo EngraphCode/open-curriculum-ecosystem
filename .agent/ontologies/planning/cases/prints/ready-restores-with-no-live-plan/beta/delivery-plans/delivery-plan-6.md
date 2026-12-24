@@ -5,7 +5,9 @@ title: Warnings by message
 themes:
   - alerts
   - readings
-state: abandoned
+state: stopped
+why: The telephone company stopped taking messages from a program
+reconsider_when: The company takes messages from a program again
 place: 2
 serves: bd3d7502-1909-4a6b-91c8-0f25d7d1c580
 kind: new work

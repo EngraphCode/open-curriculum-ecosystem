@@ -4,7 +4,9 @@ type: DeliveryPlan
 title: Seeds asked for by letter
 themes:
   - lending
-state: abandoned
+state: stopped
+why: No letter has asked for seeds since the spring
+reconsider_when: A letter that asks for seeds arrives
 place: 3
 serves: 3b0f5592-6614-4a1f-93d7-4a8a19f5bc55
 kind: new work

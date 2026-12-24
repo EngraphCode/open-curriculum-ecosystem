@@ -21,3 +21,9 @@ preceded the import. Conservation is governed throughout by this estate's
 own doctrine: `knowledge-preservation-over-fitness-warnings`,
 `never-use-git-to-remove-work`, and PDR-046 (preserve first, restructure
 second).
+
+**Why a seat never infers the session's end.** Two Codex seats wrapped early and rearmed on
+correction: "Owner clarified this is ongoing ideation, not session end" and "The 10:17Z
+heartbeat-end and closeout were premature and are superseded" (the owner's corrections relayed by
+Badger seeks Hush, event e40ae685 of 2026-09-23, and Forge herds Vapor, event 5c30f92a of
+2026-09-24).

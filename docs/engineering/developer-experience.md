@@ -106,9 +106,10 @@ state support, and deliberately drops what is absent.
   present; rendered only when the count is non-zero (silence is the
   honest default), and linked only when the register carries a
   `link:` header.
-- **The logo column** — absent unless you ask for it in your own settings: the
-  Oak National Academy logo, and a Christmas tree from 1 December to 6 January
-  (see the controls below). Each moves one frame at each redraw.
+- **The logo column** — absent unless you ask for it in your own settings: one
+  organisation's logo, and a Christmas tree from 1 December to 6 January (see
+  the controls below). A logo with several frames moves one frame at each
+  redraw.
 
 #### Where the `needs you:` line comes from
 
@@ -166,7 +167,8 @@ the Oak National Academy logo, and holiday logos in their season:
 }
 ```
 
-- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`.
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`
+  (Oak National Academy), `jcdotnet`, `engraph` or `practice` (the Practice).
   Unset or blank, there is no logo. A name that matches none shows no logo
   and a loud statusline warning that lists the names.
 - `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` (case-insensitive) shows a

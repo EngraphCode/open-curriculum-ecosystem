@@ -79,8 +79,14 @@ describe('whom the line names', () => {
     expect(lineFor(folder)).toBe('needs you: Sooner, Later');
   });
 
-  it('is absent with nobody waiting, even where no start can be looked up', () => {
-    expect(lineFor(folderOf(OWN_FILE, file(2)), NO_LOOK_UP)).toBeUndefined();
+  it('is absent with nobody waiting, and no start is looked up for that', () => {
+    const lookUpFails: ProcessTable = {
+      ...ALL_RUN,
+      startsOf: () => {
+        throw new Error('looked up for nobody');
+      },
+    };
+    expect(lineFor(folderOf(OWN_FILE, file(2)), lookUpFails)).toBeUndefined();
   });
 
   it('is absent while another session is starting, and has written no status yet', () => {
