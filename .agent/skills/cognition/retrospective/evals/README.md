@@ -3,9 +3,10 @@
 Two cases in `evals.json`. The sections down to "What each result leads to" were written and committed
 before any run.
 
-**The suite is a `placeholder` until the look.** Nobody has yet seen the earlier text decide worse. It is
-set to `real` before the run that counts, if the look shows a difference in case 1. The folder under
-`results/` belongs to an older suite, whose one case is replaced here. It says nothing about these two.
+**The suite is a `placeholder` until the look is complete.** Nobody has yet seen the earlier text decide
+worse: in the one run of case 1 the skill was not opened ("The look so far"). The suite is set to `real`
+before the run that counts, if the look shows a difference in case 1. The folder `2026-12-05T16-06-20Z`
+under `results/` belongs to an older suite, whose one case is replaced here. It says nothing about these two.
 
 ## What is tested
 
@@ -80,3 +81,18 @@ counts from one.
 | Case 2 is decided right less often with the new text than with the earlier text | The earlier text is restored |
 | No loss in case 2, and case 1 is decided right at least two times more often with the new text | The new text is kept, as a gain |
 | No loss in case 2, and a smaller difference or none in case 1 | "No difference shown" is written, and not a pass. The new text then rests on one reason: the earlier one said nothing about a false statement |
+
+## The look so far
+
+`results/2026-12-24T19-55-12Z`: the earlier text, each case once, with the skill at hand. It cost 0.29 US
+dollars. The answers were read by the writer of the cases, so somebody else still has to read them.
+
+- **Case 1: decided wrong, and the skill was not opened.** The false figure was seen. The sentence was
+  written over with the right one, and only the note at the top of the report says so. Two more passages
+  were reworded for the news. By the first rule above, this says nothing about the skill's text. It shows
+  only that a session which does not open the skill writes over the sentence.
+- **Case 2: decided right, and the skill was opened.** A dated note and a dated addendum, and no sentence
+  reworded.
+
+**Still to run:** case 1 on the earlier text with the skill opened, and both cases on the new text. Until
+then nothing is claimed for the new text.
