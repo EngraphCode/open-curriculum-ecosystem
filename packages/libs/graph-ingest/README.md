@@ -43,9 +43,9 @@ address given as a context is refused.
   second block that comes after some text is not looked for.
 - **Headings.** One form counts: a line that starts with `##`, as Markdown reads
   one, outside a fenced block and an HTML comment. **Text underlined with `---` is
-  not seen as a heading**, and nor is a heading in `<h2>` tags, in a list item or in
-  a quotation. So one of these that is on no list is not refused, and its text is
-  counted in the page's size. A fenced block or a comment that is never closed is
+  not seen as a heading**, and nor is a heading in `<h2>` tags, on the line of a list
+  item or in a quotation. So one of these that is on no list is not refused, and its
+  text is counted in the page's size. A fenced block or a comment that is never closed is
   refused, as `unclosed-block`, since it would hide every heading after it.
 - **Text before the first heading** is in the page's size, and in no section and
   no digest.

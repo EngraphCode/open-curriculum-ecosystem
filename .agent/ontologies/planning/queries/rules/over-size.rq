@@ -4,8 +4,8 @@
 #
 # This is a query because it compares a number on the plan with a number on the plan's tier. The counts are
 # the loader's. A plan that is over in both gives two findings. A tier with no limit passes every plan here,
-# and breaks tier-with-no-size. The message names the tier by its IRI, which is what an author writes in
-# `type`, so a tier with no label is held to its limits too.
+# and breaks tier-with-no-size. The message names the tier by the last part of its IRI, which is what an
+# author writes in `type`. No label is read, so a tier with none is held to its limits too.
 PREFIX plan: <https://example.org/oce/planning#>
 PREFIX sh: <http://www.w3.org/ns/shacl#>
 
