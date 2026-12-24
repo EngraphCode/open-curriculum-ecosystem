@@ -78,7 +78,14 @@ export const COMPONENT_RULES: ComponentRules = {
     carriedBy: 'only',
     definitions: ['builder', 'implementer'],
   },
-  'behaviours/finding-with-reach': { carriedBy: 'only', definitions: ['reviewer'] },
+  'behaviours/evidence-of-a-finding': {
+    carriedBy: 'only',
+    definitions: ['code-expert', 'docs-adr-expert'],
+  },
+  'behaviours/finding-with-reach': {
+    carriedBy: 'only',
+    definitions: ['code-expert', 'docs-adr-expert', 'reviewer'],
+  },
   'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
   // The text follows .agent/rules/subagent-practice-core-protection.md: change it when that rule
   // changes. The coordinator goes without, since it may edit the foundational set.
