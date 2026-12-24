@@ -46,7 +46,6 @@
     "appetite": "https://example.org/oce/planning#appetite",
     "serves": { "@id": "https://example.org/oce/planning#serves", "@type": "@id" },
     "restores": { "@id": "https://example.org/oce/planning#restores", "@type": "@id" },
-    "takes_slot_of": { "@id": "https://example.org/oce/planning#takesSlotOf", "@type": "@id" },
     "kind": {
       "@id": "https://example.org/oce/planning#workKind",
       "@type": "@vocab",

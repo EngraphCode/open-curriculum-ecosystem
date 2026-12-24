@@ -388,7 +388,7 @@ plan:title a owl:DatatypeProperty ;
 
 plan:number a owl:DatatypeProperty ;
   rdfs:label "number"@en ;
-  skos:definition "The number by which other pages cite a work plan within the delivery plan that it serves or whose slot it takes. A work plan with neither has no number, and is known by its `id`. The number is a name, and says nothing of the order of work."@en ;
+  skos:definition "The number by which other pages cite a work plan within the delivery plan that it serves. A work plan that serves none has no number, and is known by its `id`. The number is a name, and says nothing of the order of work."@en ;
   rdfs:domain plan:WorkPlan ; rdfs:range xsd:integer .
 
 plan:hasTheme a owl:ObjectProperty ;
@@ -455,12 +455,6 @@ plan:restores a owl:ObjectProperty ;
   skos:definition "What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both."@en ;
   rdfs:domain [ a owl:Class ; owl:unionOf ( plan:DeliveryPlan plan:WorkPlan ) ] ;
   rdfs:range [ a owl:Class ; owl:unionOf ( plan:Criterion plan:RunThing ) ] .
-
-plan:takesSlotOf a owl:ObjectProperty ;
-  rdfs:label "takes slot of"@en ;
-  skos:definition "The delivery plan, live while the work is open, against whose limits a work plan that restores something is counted. It is not that work plan's parent. A work plan with `serves` has none. Where none is live, leave it out."@en ;
-  skos:example "<the id of a live delivery plan>"@en ;
-  rdfs:domain plan:WorkPlan ; rdfs:range plan:DeliveryPlan .
 
 # ---------------------------------------------------------------- the kind of work
 

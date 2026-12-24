@@ -24,14 +24,13 @@ interface PlansAndWaits {
   readonly ready: ReadonlySet<string>;
 }
 
-/** The live delivery plan of each work plan that is in one: the one whose slot it takes, or else the one that it serves. */
+/** The live delivery plan that each work plan serves, for those that serve one. A repair serves none. */
 function homesOf({ livePlans, serves }: PlansAndWaits): ReadonlyMap<string, string> {
   const live = new Set(livePlans.map(({ address }) => address));
   const homes = new Map<string, string>();
-  for (const { address, slot, parent } of serves) {
-    const home = slot ?? parent;
-    if (home !== undefined && live.has(home)) {
-      homes.set(address, home);
+  for (const { address, parent } of serves) {
+    if (parent !== undefined && live.has(parent)) {
+      homes.set(address, parent);
     }
   }
   return homes;
@@ -47,6 +46,9 @@ function homesOf({ livePlans, serves }: PlansAndWaits): ReadonlyMap<string, stri
  *
  * It begins from what is ready or taken, and adds until nothing is added. So
  * plans that wait only on each other are never among them.
+ *
+ * A repair is in no delivery plan, and is among these all the same, so a plan
+ * that waits only for one waits with good reason.
  */
 function movingOf(
   { taken, blocked, ready }: PlansAndWaits,
@@ -54,9 +56,10 @@ function movingOf(
 ): ReadonlySet<string> {
   const moving = new Set<string>();
   const add = (plan: string): void => {
+    moving.add(plan);
     const home = homes.get(plan);
     if (home !== undefined) {
-      moving.add(plan).add(home);
+      moving.add(home);
     }
   };
   /** An edge to its own delivery plan cannot end, since that one is done after its work. */
