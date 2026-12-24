@@ -614,7 +614,7 @@ plan:risk a owl:ObjectProperty ;
 
 plan:containsWorkPlan a owl:ObjectProperty ;
   rdfs:label "contains work plan"@en ;
-  skos:definition "A work plan whose changes the pull request carries."@en ;
+  skos:definition "A work plan whose changes the pull request carries. Only a work plan that has a file is listed. Each pull request has at least one, so leave a pull request out until one of its work plans has a file."@en ;
   rdfs:domain plan:PullRequest ; rdfs:range plan:WorkPlan .
 
 plan:hasEdge a owl:ObjectProperty ;
