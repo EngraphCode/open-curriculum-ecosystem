@@ -173,6 +173,23 @@ Failure semantics:
   (`:!*/.env*`), which names no file to read, and loading, copying and listing
   an env file and counting its lines (`grep -c`, `wc -l`). The pattern is the
   plain spelling, for an older build.
+- `environment-print` — a command that would print the whole environment, values
+  included: `env`, `printenv`, `set`, `export`, `declare` or `typeset` with
+  nothing named, on its own, into a file or into a pipe that keeps the values
+  (`env | sort`), and a whole `process.env` or `os.environ` printed by code on
+  the command line. A command that names its variable is allowed, and so is a
+  pipe that searches (`grep`), counts (`wc`) or keeps the names alone
+  (`cut -d= -f1`). A search that prints the lines it does not match (`-v`), or
+  whose pattern is empty or `.`, keeps the values. The pattern is a label, which
+  an older build finds in no command.
+- `hooks-path-change` — a command that would change `core.hooksPath`, the
+  setting that says where git finds its hooks: `git -c` or `--config-env` with
+  that name, `git config` that sets or unsets it in any file or removes or
+  renames the section `core`, and a `GIT_CONFIG_KEY_<n>` or
+  `GIT_CONFIG_PARAMETERS` variable that names it. The name is read in any case,
+  as git reads it. Reading the setting (`git config core.hooksPath`, `--get`,
+  `git config get`) is allowed, and so is an install, whose own process sets it.
+  The pattern is a label, which an older build finds in no command.
 - `gh-owner-write` — a `gh` command that could write to GitHub with no token of
   its own, so that the write would appear under the name of the person signed in
   to `gh`. The default is closed: a `gh` command is refused unless a non-empty
@@ -195,8 +212,8 @@ Failure semantics:
 
 **Text a shell may run.** Where a command in the line runs text it is given
 (a shell, `eval`, `ssh`, `su`, `source`, `trap`), or makes a file executable
-(`chmod`), the `argv`, `invocation`, `env-file-print` and `gh-owner-write`
-entries also read all of the line's text as commands: quoted strings,
+(`chmod`), the `argv`, `invocation`, `env-file-print`, `hooks-path-change` and
+`gh-owner-write` entries also read all of the line's text as commands: quoted strings,
 here-strings and here-document bodies. So a script on a shell's standard input
 is refused as the same command typed plainly is, and so is a script written to
 a file and, in the same line, run by a shell or made executable.

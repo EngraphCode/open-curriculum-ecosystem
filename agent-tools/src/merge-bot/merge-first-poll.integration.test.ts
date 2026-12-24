@@ -9,6 +9,7 @@ import { runMergeBotCli, type MergeBotCliInput } from './cli.js';
 import { translatedReading } from './merge-reading.js';
 import { scriptedGithub, writes, type GithubScript } from './test-helpers/github-fetch-double.js';
 import { settledReading } from './test-helpers/pr-state-reading.js';
+import { SIGN_OFF_URL, signOffAnswer } from './test-helpers/sign-off-answer.js';
 
 /**
  * What `merge-bot merge` does when its FIRST look at the pull request fails.
@@ -29,6 +30,9 @@ const MERGE_CALL = `PUT ${REPO}/pulls/42/merge`;
 
 /** GitHub minting a token, allowing merge commits and accepting the merge. */
 const GITHUB: GithubScript = ({ method, url }) => {
+  if (url === SIGN_OFF_URL) {
+    return { status: 200, body: signOffAnswer() };
+  }
   if (url.endsWith('/installation')) {
     return { status: 200, body: { id: 55 } };
   }

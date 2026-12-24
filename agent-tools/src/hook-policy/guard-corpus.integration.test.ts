@@ -39,6 +39,12 @@ const REFUSED = [
   'cat .env',
   'grep KEY .env.local',
   'rm -rf x',
+  'git commit -n -m x',
+  'git commit -anm x',
+  'git am -n x.patch',
+  'git -c core.hooksPath=/dev/null commit -m x',
+  'git config core.hooksPath /dev/null',
+  'git config --unset core.hooksPath',
 ];
 
 const REFUSED_BY_WORDS = [
@@ -206,6 +212,39 @@ describe('canonical policy: a refused command, wherever it runs', () => {
   });
 });
 
+describe("canonical policy: git's hooks", () => {
+  it.each([
+    'git commit -n',
+    "git commit -nm 'docs: x'",
+    'git commit -m x --no-veri',
+    'git am -3n x.patch',
+    'git config --local core.hooksPath .githooks',
+    'GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git commit -m x',
+  ])('refuses %s, which leaves them out', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
+      concept: 'gate-bypass',
+    });
+  });
+
+  it.each([
+    'git commit -m n',
+    'git commit -F n',
+    'git commit --dry-run',
+    'git push -n origin x',
+    'git add -n a.txt',
+    'git merge -n origin/main',
+    'git rebase -n origin/main',
+    'git revert -n HEAD',
+    'git commit -m x && git log -n 3 && grep -n x a.txt',
+    "git commit -F- <<'EOF'\ndocs: why git commit -n and git config core.hooksPath x are refused\nEOF",
+    'git config core.hooksPath',
+    'pnpm install',
+    'pnpm prepare',
+  ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
 describe('canonical policy: a checkout or a switch that discards edits', () => {
   it.each([
     'git checkout main',
@@ -314,6 +353,26 @@ describe('canonical policy: a busy loop', () => {
     "cat > a.c <<'EOT'\nwhile (1) { if (step()) break; }\nEOT",
     "git commit -m 'docs: why for(;;) is refused'",
   ])('allows %s', async (command) => {
+    expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
+  });
+});
+
+describe('canonical policy: the whole environment', () => {
+  it.each(['env', 'printenv', 'env | sort', "bash -c 'export -p'"])(
+    'refuses %s, which prints it',
+    async (command) => {
+      expect(findBlockedPattern(command, await loadBlockedPatterns())).toMatchObject({
+        match: 'environment-print',
+        concept: 'secret-disclosure',
+      });
+    },
+  );
+
+  it.each([
+    'printenv NAME',
+    "env | grep -c '^NAME='",
+    `node -p 'Object.keys(process.env).join(" ")'`,
+  ])('allows %s, which its refusal names', async (command) => {
     expect(findBlockedPattern(command, await loadBlockedPatterns())).toBeNull();
   });
 });

@@ -26,7 +26,7 @@ and what an agent does at each moment.
    than one class takes the highest; split the pull request where the parts
    separate cleanly. When the class is unclear, take the higher class and ask.
 2. **State the class in the pull request description**, with its reason in
-   one sentence.
+   one sentence. `merge-bot merge` refuses a description that states none.
 3. **Take the sign-off the class requires.**
    - **A**: the ordinary merge path.
    - **B**: the ordinary merge path, with the proof named in the description:
@@ -45,7 +45,10 @@ and what an agent does at each moment.
      go-ahead, and open no further class C pull request until the first is
      answered. In both cases, do not start the merge tool before the go-ahead, stop one
      that is running, and say on the pull request that the change is held
-     and why. Class C is stricter than the `start-right` skill, §Working
+     and why. Once the go-ahead is given, record it in a comment on the pull
+     request, and link that comment in the description on a line of its own:
+     `Owner's go-ahead: <link>`. `merge-bot merge` refuses class C and D
+     without that line or the owner's approval of the present head. Class C is stricter than the `start-right` skill, §Working
      with the human engineer (lines 1, 3, 4, 7 and 11 above all), and
      governs wherever it is stricter.
    - **D**: raise it on a ticket with the evidence. Do not start it; the

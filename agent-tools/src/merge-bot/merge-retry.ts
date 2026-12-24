@@ -1,7 +1,7 @@
 import type { Result } from '@oaknational/result';
 
 import { MergeabilityPendingError, ReadingUnavailableError } from './merge-reading.js';
-import type { MergeOutcome } from './merge.js';
+import type { MergeOutcome } from './merge-outcome.js';
 
 /**
  * Whether a look's outcome is worth another look, and the progress label if so.
@@ -21,7 +21,7 @@ export function retryLabel(
 ): string | undefined {
   if (outcome.ok) {
     return outcome.value.kind === 'refused' && outcome.value.awaitsSettlement
-      ? outcome.value.verdictState
+      ? (outcome.value.verdictState ?? undefined)
       : undefined;
   }
   // A label of its own: the reading's message tells its reader to run again.

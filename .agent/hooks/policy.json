@@ -67,6 +67,27 @@
           "reappraisal": "Hooks are safety guardrails, not friction \u2014 never bypass them; understand and fix what they flag, and treat --no-verify as needing fresh per-commit owner authorisation."
         },
         {
+          "pattern": "git commit --no-verify",
+          "match": "invocation",
+          "concept": "gate-bypass",
+          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
+          "reappraisal": "This commits without the pre-commit and commit-msg hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
+        },
+        {
+          "pattern": "git am --no-verify",
+          "match": "invocation",
+          "concept": "gate-bypass",
+          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
+          "reappraisal": "This applies patches without the applypatch-msg and pre-applypatch hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and run `git am --continue` (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
+        },
+        {
+          "pattern": "<change core.hooksPath>",
+          "match": "hooks-path-change",
+          "concept": "gate-bypass",
+          "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
+          "reappraisal": "This changes where git finds its hooks, so that the hooks of this repository do not run. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`. Read the setting with `git config core.hooksPath`. The install sets it: where the hooks are missing, run `pnpm prepare`. A repository just made in a scratch folder has no hooks of its own, so leave the setting alone there too. Write a text that only names such a command with the file tool."
+        },
+        {
           "pattern": "git --no-gpg-sign",
           "concept": "gate-bypass",
           "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
@@ -281,6 +302,13 @@
           "reappraisal": "This would print an env file, and the keys in it, into the transcript. Read `.env.example` for the names, count matches with `grep -c`, or load the file without printing it with `set -a; . ./.env; set +a`."
         },
         {
+          "pattern": "<print the whole environment>",
+          "match": "environment-print",
+          "concept": "secret-disclosure",
+          "citation": "docs/governance/safety-and-security.md",
+          "reappraisal": "This would print every variable of the environment, and the keys and tokens among them, into the transcript or a file. Read one variable that holds no secret by its name, `printenv NAME`; see whether one is set with `env | grep -c '^NAME='`; or list the names alone with `node -p 'Object.keys(process.env).join(\" \")'`."
+        },
+        {
           "pattern": "(?:for\\s*\\(\\s*;\\s*;\\s*\\)|while\\s*\\(\\s*1\\s*\\))\\s*(?:;|\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\})|\\bdo\\s*\\{(?:(?!\\b(?:break|return)\\b)[^{}]|\\{(?:(?!\\b(?:break|return)\\b)[^{}])*\\})*\\}\\s*while\\s*\\(\\s*1\\s*\\)\\s*(?:[\"'`}]|$)",
           "concept": "host-dos-unbounded-load",
           "citation": ".agent/rules/no-unbounded-host-load.md",
@@ -309,7 +337,7 @@
           "match": "regex"
         }
       ],
-      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify`, `git --no-gpg-sign`); `worktree-destruction` (`git reset --hard`, `git clean -fd`, a forced recursive `git rm`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `owner-credential-write` (a `gh` command that could write to GitHub and carries no token, so the write would appear under the signed-in person's name); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/rules/unattended-seats-never-prompt.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at push and in CI, through `pnpm check`. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
+      "description": "Block shell commands that destroy history, bypass safety gates, overwrite live working-tree edits, discard stashed work, or stage by wildcard. Each entry carries a `concept` (the pattern family it is a fingerprint of), a `citation` (the doctrinal anchor), and a `reappraisal` (the positive direction the firing signals) so the deny message TEACHES: it names a concept to reappraise and steers the agent away from reaching for a sibling destructive command, rather than only refusing (PDR-044 \u00a7Innate immunity, as amended; the doctrine that an enforcement surface must carry the advisory-response content, not only a refusal). The concepts: `history-destruction` (`git push --force` / `-f`, `git rebase -i`); `gate-bypass` (`git --no-verify` and its short form on `git commit` and `git am`, a change of `core.hooksPath`, `git --no-gpg-sign`); `worktree-destruction` (`git reset --hard`, `git clean -fd`, a forced recursive `git rm`, checkout/restore variants \u2014 these silently throw away in-flight edits, including peer-agent edits in parallel sessions, and `git fsck --lost-found` cannot recover them); `stash-discard` (`git stash drop` / `clear`); `wildcard-staging` (`git add -A` / `--all` / `.`, blocked under the explicit-pathspec discipline so a commit cannot accidentally bundle parallel-thread or unrelated work); `host-dos-unbounded-load` / `host-dos-forkbomb` (inline busy-loops, fork bombs, load tools \u2014 the host is a shared substrate and unbounded load is a denial of service against the owner and every session; see `.agent/rules/no-unbounded-host-load.md`); `silent-output-mangling` (ripgrep's short replace flag \u2014 a clustered flag string starting with r parses as replace-with-remainder and silently rewrites match output; spell flags separately, or use the explicit long form when replacement is genuinely intended); `owner-credential-write` (a `gh` command that could write to GitHub and carries no token, so the write would appear under the signed-in person's name); `filesystem-destruction` (`rm -rf` / `rm -fr`, with the forced worktree removal under `worktree-destruction` — nothing in the estate is removed by force, and a forced removal that seems necessary is a routed request to the Director, never a prompt for an absent owner; see `.agent/rules/unattended-seats-never-prompt.md`). We never use git to remove work; forward-going filesystem changes only. Entries may be bare strings (legacy) or objects; `concept` and `reappraisal` are optional at load time so a missing value never fails the guard closed (which would brick the worktree on a stale-dist/new-policy mismatch \u2014 a stale Bash guard blocks every command including the rebuild), and the `validate-policy-reappraisal` repo validator enforces their presence on object entries at push and in CI, through `pnpm check`. See `.agent/rules/never-use-git-to-remove-work.md`, `.agent/rules/no-verify-requires-fresh-authorisation.md`, and `.agent/rules/stage-by-explicit-pathspec.md`."
     },
     "preToolUseContent": {
       "blocked_patterns": ["-- jc:", "-- JC:"],

@@ -82,6 +82,13 @@ An agent working a class C pull request does not start the merge tool on it,
 and stops one that is already running, until the go-ahead is on record. It
 says on the pull request that the change is held and why.
 
+The go-ahead is on record when a comment or review on the pull request holds
+it and the description links that on a line of its own, `Owner's go-ahead:
+<link>`, or when the owner has approved the present head. `merge-bot merge`
+refuses a class C or D pull request with neither. A linked go-ahead stays when
+commits are added after it, so where a later commit changes what was agreed,
+ask again.
+
 The agent asks for the go-ahead as soon as the pull request is ready for it:
 the review done and the claim stated. A line in a status report does not
 ask. While the owner is present to answer, the agent asks a direct question
@@ -120,7 +127,9 @@ class D ticket records work that can be done and has not been planned.
   held with the higher.
 - When the class is unclear, treat the change as the higher class and ask.
 - State the class in the pull request description, with the reason in one
-  sentence.
+  sentence, such as "Sign-off class A: no production effect, since no app runs
+  these files." `merge-bot merge` refuses a description that states none, or
+  an unclear one.
 
 ## What this page does not decide
 

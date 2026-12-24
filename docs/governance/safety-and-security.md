@@ -33,7 +33,8 @@ configs, MCP server settings, service-account files), agents default to the
 `Read` tool rather than Bash `grep`/`cat`/`head`. The repo's secrets-scan
 `PreToolUse` hook covers `Read` only; the Bash hook is a command-pattern
 blocker, not a content scanner. It refuses a command that would print an env
-file (`.env.example`, `.env.sample` and `.env.template` excepted); it does not scan what any command prints
+file (`.env.example`, `.env.sample` and `.env.template` excepted) and one that
+would print the whole environment; it does not scan what any command prints
 (worked instance 2026-04-24: a `grep -i sonar
 ~/.claude.json | head` surfaced a real-looking token into the transcript).
 When Bash is genuinely required (line counts, directory walks), structure the

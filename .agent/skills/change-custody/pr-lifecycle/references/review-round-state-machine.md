@@ -729,12 +729,13 @@ create` on such a branch exits non-zero with "a pull request for branch …
    (MCP-508): it recomputes the LEG-DRIVEN settlement verdict itself,
    merges on SETTLE-READY (or, for a pull request nobody has reviewed, on
    the seat's stated reason) with the verdicted tip's sha pinned, and
-   refuses by verdict name. The tool reads checks, threads and reviewer
-   legs. The zero-undispositioned and cure-worthy-zero legs above are the
-   MERGING SEAT'S own recomputation at the boundary: the seat reads each
-   review body's findings, suppressed ones among them, each rejection's
-   rationale, the cure SHA's presence on the branch, any thread resolved
-   without a disposition, and prose findings a summary carries. SETTLED-NO-REVIEW, the unanswered round
+   refuses by verdict name. The tool reads the sign-off class the description
+   states, checks, threads and reviewer legs. The zero-undispositioned and
+   cure-worthy-zero legs above are the MERGING SEAT'S own recomputation at the
+   boundary: the seat reads each review body's findings, suppressed ones among
+   them, each rejection's rationale, the cure SHA's presence on the branch,
+   any thread resolved without a disposition, and prose findings a summary
+   carries. SETTLED-NO-REVIEW, the unanswered round
    item 3 describes, is watch-endable but NEVER
    merge-eligible, on any pull request. The Copilot leg, when a review of the tip is wanted for a
    stated reason (Phase 2's review request policy; never by default), is
