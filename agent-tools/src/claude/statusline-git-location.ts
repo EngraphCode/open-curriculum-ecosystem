@@ -224,23 +224,3 @@ export function coordinationToParts(coordination: CoordinationBranch): Coordinat
   }
   return { coordinationBranch: undefined, coordinationPlace: undefined, error: undefined };
 }
-
-/**
- * Resolve the PRIMARY checkout root from `git worktree list --porcelain` output:
- * the first `worktree <path>` line. Git documents list order as the main working
- * tree first; the statusline relies on that contract so a worktree seat reads the
- * primary checkout's live coordination registry rather than its own stale copy.
- * Returns `undefined` on unrecognised output (the caller soft-fails the
- * coordination reads for the tick).
- *
- * @param porcelainOutput - Raw `git worktree list --porcelain` stdout.
- * @returns The primary checkout's absolute path, or `undefined`.
- */
-export function parsePrimaryWorktreeRoot(porcelainOutput: string): string | undefined {
-  const firstLine = porcelainOutput.split('\n', 1)[0] ?? '';
-  if (!firstLine.startsWith('worktree ')) {
-    return undefined;
-  }
-  const path = firstLine.slice('worktree '.length).trim();
-  return path.length === 0 ? undefined : path;
-}

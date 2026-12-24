@@ -16,9 +16,9 @@
  * never decides it. No mark goes out with time: the time in the file is for
  * its reader, and nothing here compares it with a clock.
  *
- * A line that is not exactly of one of these two forms shows nothing, and
- * neither does a `lead:` line when there is more than one, since only one
- * session is the Lead. This module reads nothing itself: see
+ * A line that is not exactly of one of these two forms, apart from spaces at
+ * either end, shows nothing. With two correct `lead:` lines, neither session is
+ * marked, since only one session is the Lead. This module reads nothing itself: see
  * `statusline-session-marks-io.ts`.
  *
  * @packageDocumentation

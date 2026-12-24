@@ -25,7 +25,6 @@ import {
   classifyGitOutcome,
   coordinationToParts,
   countWorktrees,
-  parsePrimaryWorktreeRoot,
   selectCoordinationBranch,
   toGitExit,
   type GitExit,
@@ -64,8 +63,12 @@ export interface GitFacts {
 export function gatherGitFacts(cwd: string): GitFacts {
   const working = gatherGitState(cwd);
   const listing = classifyGitOutcome(spawnGit(cwd, ['worktree', 'list', '--porcelain']));
-  const primaryRoot =
-    listing.kind === 'value' ? parsePrimaryWorktreeRoot(listing.value) : undefined;
+  // Git lists the primary checkout first.
+  const checkouts =
+    listing.kind === 'value'
+      ? parseGitWorktreeList(listing.value).map((worktree) => worktree.path)
+      : [];
+  const primaryRoot = checkouts[0];
   const coordination = resolveCoordination(listing, primaryRoot, working.branch, working.worktree);
   return {
     branch: working.branch,
@@ -75,10 +78,7 @@ export function gatherGitFacts(cwd: string): GitFacts {
     coordinationPlace: coordination.coordinationPlace,
     error: combineErrors(working.error, coordination.error),
     primaryRoot,
-    checkouts:
-      listing.kind === 'value'
-        ? parseGitWorktreeList(listing.value).map((worktree) => worktree.path)
-        : [],
+    checkouts,
   };
 }
 

@@ -10,12 +10,14 @@
  * The statusline is drawn often, and asking git for a repository's checkouts
  * is slow where there are many. So the list that the statusline has already
  * read, of the repository that the session works in now, is used where it holds
- * the starting folder, and git is asked only where it does not.
+ * the starting folder. Where it does not, a starting folder that holds the
+ * `.git` folder is itself the primary checkout, and git is asked only for a
+ * session started in a linked worktree that works in another repository.
  *
  * @packageDocumentation
  */
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { checkoutsFromGit } from '../skill-use/primary-checkout.js';
@@ -23,11 +25,13 @@ import { parseSessionMarks, type SessionMarks } from './statusline-session-marks
 
 /** What is read from the computer; each gives undefined for what is not there. */
 export interface SessionMarksReadings {
+  readonly isFolder: (path: string) => boolean;
   readonly primaryCheckoutOf: (folder: string) => string | undefined;
   readonly readText: (path: string) => string | undefined;
 }
 
 const COMPUTER: SessionMarksReadings = {
+  isFolder: (path) => orUndefined(() => statSync(path).isDirectory()) ?? false,
   primaryCheckoutOf: (folder) => orUndefined(() => checkoutsFromGit(folder)[0]),
   readText: (path) => orUndefined(() => readFileSync(path, 'utf8')),
 };
@@ -49,14 +53,26 @@ export function gatherSessionMarks(
   if (projectDir === undefined || ownPrefix === undefined) {
     return undefined;
   }
-  const primary = checkouts.includes(projectDir)
-    ? checkouts[0]
-    : readings.primaryCheckoutOf(projectDir);
+  const primary = findPrimaryCheckout(projectDir, checkouts, readings);
   if (primary === undefined) {
     return undefined;
   }
   const content = readings.readText(join(primary, '.agent/state/collaboration/lead.txt'));
   return content === undefined ? undefined : parseSessionMarks(content, ownPrefix);
+}
+
+/** The primary checkout of the starting folder's repository, by the cheapest reading that tells. */
+function findPrimaryCheckout(
+  projectDir: string,
+  checkouts: readonly string[],
+  readings: SessionMarksReadings,
+): string | undefined {
+  if (checkouts.includes(projectDir)) {
+    return checkouts[0];
+  }
+  return readings.isFolder(join(projectDir, '.git'))
+    ? projectDir
+    : readings.primaryCheckoutOf(projectDir);
 }
 
 function orUndefined<T>(read: () => T): T | undefined {

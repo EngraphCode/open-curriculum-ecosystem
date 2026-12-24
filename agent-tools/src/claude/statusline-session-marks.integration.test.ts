@@ -39,6 +39,7 @@ const COLOUR = new RegExp(String.raw`${String.fromCodePoint(27)}\[[0-9;]*m`, 'g'
 
 /** A computer whose one `lead.txt` is in the primary checkout that the project's worktree belongs to. */
 const computerWith = (leadFile: string): SessionMarksReadings => ({
+  isFolder: () => false,
   primaryCheckoutOf: () => '/srv/primary',
   readText: (path) =>
     new Map([[join('/srv/primary', '.agent/state/collaboration/lead.txt'), leadFile]]).get(path),
@@ -131,8 +132,25 @@ describe('the marks for the Lead and for a finished job', () => {
     expect(statuslineOf('a1b2c3', gitGivesNothing, checkouts)).toContain('· Lead');
   });
 
+  it('finds the file in the starting folder where that is the primary checkout itself', () => {
+    const startedInPrimary: SessionMarksReadings = {
+      ...computerWith(LEAD_FILE),
+      isFolder: (path) => path === join('/srv/primary', '.git'),
+      primaryCheckoutOf: () => undefined,
+    };
+    const sessionMarks = gatherSessionMarks(
+      '/srv/primary',
+      'a1b2c3',
+      ['/srv/elsewhere'],
+      startedInPrimary,
+    );
+    expect(
+      renderStatusline({ ...PARTS, identityPrefix: 'a1b2c3', sessionMarks }).replaceAll(COLOUR, ''),
+    ).toContain('· Lead');
+  });
+
   it('shows no mark when there is no file', () => {
-    const noFile = { primaryCheckoutOf: () => '/srv/primary', readText: () => undefined };
+    const noFile = { ...computerWith(LEAD_FILE), readText: () => undefined };
     expect(statuslineOf('a1b2c3', noFile)).toBe(unmarked('a1b2c3'));
   });
 

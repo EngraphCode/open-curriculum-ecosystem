@@ -11,7 +11,6 @@ import {
   classifyGitOutcome,
   coordinationToParts,
   countWorktrees,
-  parsePrimaryWorktreeRoot,
   selectCoordinationBranch,
   toGitExit,
 } from '../../src/claude/statusline-git-location';
@@ -265,28 +264,5 @@ describe('coordinationToParts', () => {
       coordinationPlace: undefined,
       error: undefined,
     });
-  });
-});
-
-describe('parsePrimaryWorktreeRoot', () => {
-  it('returns the first worktree path from porcelain output', () => {
-    const porcelain = [
-      'worktree /pretend-absolute/path',
-      'HEAD 5bbda2fa900000000000000000000000000000000',
-      'branch refs/heads/main',
-      '',
-      'worktree /pretend/absolute/pathoak-sonar-p1',
-      'HEAD ac2901fe100000000000000000000000000000000',
-      'branch refs/heads/fix/sonar-s8707-cli-path-injection',
-      '',
-    ].join('\n');
-
-    expect(parsePrimaryWorktreeRoot(porcelain)).toBe('/pretend-absolute/path');
-  });
-
-  it('returns undefined for unrecognised output', () => {
-    expect(parsePrimaryWorktreeRoot('')).toBeUndefined();
-    expect(parsePrimaryWorktreeRoot('fatal: not a git repository')).toBeUndefined();
-    expect(parsePrimaryWorktreeRoot('worktree ')).toBeUndefined();
   });
 });

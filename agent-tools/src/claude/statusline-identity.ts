@@ -17,7 +17,9 @@
  * agent-identity name (PDR-027) comes from the built `agent-identity` CLI. Git
  * facts come from {@link gatherGitFacts} against the working directory in the
  * payload; the session-shape glyphs from two cheap reads of the primary
- * checkout's coordination state.
+ * checkout's coordination state. The marks `Lead` and `finished:` come from
+ * `lead.txt`, in the primary checkout of the folder the session was started in
+ * (see `statusline-session-marks-io.ts`).
  *
  * Failure handling is split by segment. The **location facts** (working branch,
  * coordination branch) fail LOUD — an unexpected git error renders a visible
