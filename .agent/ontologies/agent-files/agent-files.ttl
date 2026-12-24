@@ -35,14 +35,14 @@ agent:Template a owl:Class ;
 
 agent:Component a owl:Class ;
   rdfs:label "component"@en ;
-  skos:definition "A text with a file of its own that is copied into a template, or read at its order."@en ;
+  skos:definition "A text with a file of its own that is copied into a template, or that a template orders its agent to read."@en ;
   agent:foundIn ".agent/sub-agents/components/" ;
   skos:example ".agent/sub-agents/components/personas/barney.md" .
 
 agent:Perspective a owl:Class ;
   rdfs:subClassOf agent:Component ;
   rdfs:label "perspective"@en ;
-  skos:definition "What one reader of a review looks at."@en ;
+  skos:definition "A component that tells one reader of a review what to look at."@en ;
   agent:foundIn ".agent/sub-agents/components/perspectives/" ;
   skos:example ".agent/sub-agents/components/perspectives/goal.md" .
 

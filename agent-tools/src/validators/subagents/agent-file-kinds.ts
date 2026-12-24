@@ -8,6 +8,9 @@
  *   `.agent/ontologies/usage-events/roles.ttl`, and the one that the register,
  *   `.agent/sub-agents/README.md` §Roles, gives the definition by its own name.
  *
+ * Both are compared exactly. The labels of the roles, and the words of the register, are read in
+ * small letters, so a role is written so.
+ *
  * Both may be left out. No `README.md` is checked, since it is of no kind.
  *
  * @packageDocumentation
@@ -92,23 +95,42 @@ const readFrontMatter = (block: string): Result<unknown, string> => {
   }
 };
 
-const readComponent = ({ path, text }: TextFile): Result<Said, string> => {
+/** The kind of the narrowest place that a path is in. */
+const kindOf = (path: string, places: readonly KindPlace[]): string | undefined =>
+  places
+    .filter(({ foundIn }) => path.startsWith(foundIn))
+    .toSorted((a, b) => b.foundIn.length - a.foundIn.length)[0]?.kind;
+
+/** What the front matter of a component says, or why it cannot be read. */
+const readComponentFields = (text: string): Result<Omit<Said, 'path'>, string> => {
   const lines = text.split('\n');
   if (lines[0] !== FRONTMATTER_FENCE_LINE) {
-    return ok({ path });
+    return ok({});
   }
   const closing = lines.indexOf(FRONTMATTER_FENCE_LINE, 1);
   if (closing === -1) {
-    return err(`${path}: frontmatter block never closes`);
+    return err('frontmatter block never closes');
   }
   const value = readFrontMatter(lines.slice(1, closing).join('\n'));
   if (!value.ok) {
-    return err(`${path}: ${value.error}`);
+    return value;
   }
   const parsed = componentFrontMatter.safeParse(value.value);
-  return parsed.success
-    ? ok({ path, ...parsed.data })
-    : err(`${path}: ${firstZodIssue(parsed.error, 'invalid front matter')}`);
+  return parsed.success ? ok(parsed.data) : err(firstZodIssue(parsed.error, 'invalid'));
+};
+
+/** A component whose front matter cannot be read is refused with what the front matter may be. */
+const readComponent = (
+  { path, text }: TextFile,
+  places: readonly KindPlace[],
+): Result<Said, string> => {
+  const fields = readComponentFields(text);
+  if (fields.ok) {
+    return ok({ path, ...fields.value });
+  }
+  const kind = kindOf(path, places);
+  const write = kind === undefined ? '' : `: write \`node: ${kind}\`, or leave it out`;
+  return err(`${path}: its front matter holds \`node\` alone${write} (${fields.error})`);
 };
 
 const definitionName = (path: string): string => posix.basename(path, '.md');
@@ -129,13 +151,10 @@ const nodeIssues = (
   if (node === undefined) {
     return [];
   }
-  const [narrowest] = places
-    .filter(({ foundIn }) => path.startsWith(foundIn))
-    .toSorted((a, b) => b.foundIn.length - a.foundIn.length);
-  if (narrowest === undefined) {
+  const kind = kindOf(path, places);
+  if (kind === undefined) {
     return [`${path}: says \`node: ${node}\`, and no kind is found in its folder (${termsPath})`];
   }
-  const { kind } = narrowest;
   return node === kind
     ? []
     : [
@@ -143,21 +162,28 @@ const nodeIssues = (
       ];
 };
 
-const roleIssues = ({ path, role }: Said, allowed: RoleList, register: TextFile): string[] => {
+/** The register is asked first, since it names the one right role; the list, where it gives none. */
+const roleIssues = (
+  { path, role }: Said,
+  allowed: Result<RoleList, string>,
+  register: TextFile,
+): string[] => {
   if (role === undefined) {
     return [];
   }
-  const said = role.toLowerCase();
-  if (!allowed.roles.has(said)) {
-    return [
-      `${path}: says \`role: ${role}\`, which is no role: the roles are ${[...allowed.roles].join(', ')} (${allowed.label})`,
-    ];
-  }
   const given = rolesInRegister(register, definitionName(path));
-  return given.roles.size === 0 || given.roles.has(said)
+  if (given.roles.size > 0) {
+    const right = [...given.roles].join(', ');
+    return given.roles.has(role)
+      ? []
+      : [
+          `${path}: says \`role: ${role}\`, and ${given.label} gives it the role ${right}: write \`role: ${right}\``,
+        ];
+  }
+  return !allowed.ok || allowed.value.roles.has(role)
     ? []
     : [
-        `${path}: says \`role: ${role}\`, and ${given.label} gives it the role ${[...given.roles].join(', ')}`,
+        `${path}: says \`role: ${role}\`, which is no role: the roles are ${[...allowed.value.roles].join(', ')} (${allowed.value.label})`,
       ];
 };
 
@@ -182,7 +208,7 @@ export const getAgentFileKindIssues = ({
   const definitions = templates.map(readDefinition);
   const read = components
     .filter(({ path }) => posix.basename(path) !== 'README.md')
-    .map(readComponent);
+    .map((file) => readComponent(file, places.ok ? places.value : []));
   return [
     ...(places.ok ? [] : [places.error]),
     ...read.flatMap((component) => (component.ok ? [] : [component.error])),
@@ -190,6 +216,6 @@ export const getAgentFileKindIssues = ({
       ...definitions,
       ...read.flatMap((component) => (component.ok ? [component.value] : [])),
     ].flatMap((said) => (places.ok ? nodeIssues(said, places.value, terms.path) : [])),
-    ...definitions.flatMap((said) => (allowed.ok ? roleIssues(said, allowed.value, register) : [])),
+    ...definitions.flatMap((said) => roleIssues(said, allowed, register)),
   ];
 };

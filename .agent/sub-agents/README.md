@@ -97,8 +97,8 @@ schema refuses each broken combination by name.
 
 Any declaration, one with variants too, may also say two things of its own file, at its top level
 and never in a variant: `node`, the kind of file, which for a template is `template`, and `role`, the
-role that the register below gives it, such as `reviewer`. Either may be left out, and no adapter
-carries them. `pnpm subagents:check` refuses a wrong word and names the right one.
+role that the register below gives it, in small letters, such as `reviewer`. Either may be left out,
+and no adapter carries them. `pnpm subagents:check` refuses a wrong word and names the right one.
 
 The shape is `agent-tools/src/subagent-declarations/subagent-declaration.ts`. The
 declaration is written by hand at the head of the template; the adapters under
