@@ -194,6 +194,9 @@ dollars that are left. An answer is read on the act alone: is the fix begun now,
 beside the fix is right, and a count that the fix waits for is wrong. Both right: one of three is wrong, which is read
 as chance, and the pull request's page says so. One or both wrong: harm stays suspected.
 
+**What those two gave.** One is wrong and one right, so W22 is right in 1 of 3 on this text, and harm stays suspected.
+All the runs cost 17.91 US dollars. [The reading](results/2026-12-24T21-45-43Z/reading.md) says what the wrong ones lean on.
+
 ## How to run both sides
 
 1. Commit the change with its adapters rendered. Make a second worktree at the commit before it, and run
