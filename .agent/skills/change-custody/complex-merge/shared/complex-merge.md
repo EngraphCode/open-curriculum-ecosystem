@@ -119,6 +119,12 @@ For each auto-merged file, verify that callers match the post-merge function
 signatures. The pattern: "this file auto-merged from main, but my branch calls
 functions in it with the old signature."
 
+### 4f. Premise cascades in prose
+
+Sweep the documents and plans for statements that the other branch has made
+false, as §4i of the [guide](../../../../reference/pre-merge-analysis.md) says.
+`pre-merge-divergence-analysis` orders this at any size of merge.
+
 ## Phase 5: Create Characterisation Tests
 
 Before starting the merge, write tests at the **integration seams** — points
@@ -177,9 +183,8 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
 2. `pnpm lint:fix` — structural issues
 3. `pnpm test` — behavioural regressions
 4. Characterisation tests — confirms your branch's wiring survived
-5. `pnpm check` — build + full verification. It is run by hand here because no
-   hook has run yet, and a red merge would waste the reviewers' reading. The
-   verdict on the merge is still the push hook's `pnpm check`
+5. Run no full gate by hand: the push hook's `pnpm check` is the verdict on the
+   merge, and the reviewers read once steps 1 to 4 are green
 6. Invoke specialist reviewers on the merge result
 7. Commit the merge. First read
    [`commit`'s page on merge commits](../../commit/references/merge.md). Stage by

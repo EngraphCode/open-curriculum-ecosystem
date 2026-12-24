@@ -115,16 +115,19 @@ too. Write to it whenever you learn something worth recording:
 
 The primary checkout holds the default branch, so no capture is written there:
 it goes at once in the worktree of the session's work, or in the coordination
-worktree when one is live. An append made in the primary has no carrier and
-stops its next fast-forward (2026-12-10). Prediction: no fast-forward of the
-primary stops on an append; falsifier: one such stop.
+worktree when one is live. With neither, cut a coordination branch in a
+worktree (`.agent/rules/coordination-branch-rotation.md`, clause 3). An append
+made in the primary has no carrier and stops its next fast-forward
+(2026-12-10). Prediction: no fast-forward of the primary stops on an append;
+falsifier: one such stop.
 
 In a coordination worktree that several seats share, capture stays immediate
 (the file is the buffer) and the commit stays batched: a candidate rides
 whichever seat's records commit next stages the file by pathspec, and
 that commit's message names the blocks it carries with their authors,
-the committing seat's own and its peers' alike. Lint the append before a
-push (one unlinted append stopped a fold's push, 2026-09-27).
+the committing seat's own and its peers' alike. Check each append as it
+lands, with the two commands that `.agent/rules/lint-after-edit.md` gives (one
+unlinted append stopped a fold's push, 2026-09-27).
 
 ## What to Log
 
@@ -161,15 +164,17 @@ next session:
   §Judging effect).
 - **Loss-scan and metaloss findings** (owner standing rule, 2026-07-07):
   written HERE, never chat-only, preferably at occurrence — the full
-  doctrine lives in `session-handoff` §6e.2.
+  doctrine lives in step 6e.2 of
+  [`session-handoff`](../../../.agent/skills/checkpoint/references/session-handoff.md).
 
 Be specific. "Made an error" is useless. "Assumed the API
 returns a list but it returns a paginated object with `.items`"
 is actionable.
 
 The field notes are a lesson log, not a state log. Check-ins, cadence ticks,
-"where things are" blocks and landing lists go on the comms stream and the
-thread record; the field notes take behaviour-changing lessons only, because
+"where things are" blocks and landing lists go on the thread record and, where
+another seat is live, the comms stream; the field notes take
+behaviour-changing lessons only, because
 `start-right` loads it whole into every session. At 876 KB (2026-09-27) it
 passed the Read tool's cap so no reviewer could read it, and two days after
 its rotation it held 5,161 lines, mostly check-ins. Rotate it at its
