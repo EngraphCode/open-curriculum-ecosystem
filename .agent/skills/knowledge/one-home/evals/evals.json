@@ -4,16 +4,91 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "A repository has a file named working-notes.md that every agent is told to read at the start of a session. It has four entries. (1) \"The lead said on 3 March: 'stop asking me before merging green pull requests'. What follows: every pull request merges when its checks pass, in every repository.\" (2) \"On 5 March an agent ran a merge before its checks had reported. Rule: a merge is its own command, run after the checks are read.\" The repository's rule set already has a rule that says a result is read before the act that depends on it. (3) \"The payments repository is read only: a wrong change there stops the service.\" The repository has a data file, repositories.json, with an entry for each repository and its access, and the payments entry already says read only. (4) \"Decided on 7 March for the search rebuild: index first, then ranking.\" The search rebuild finished in April. You are asked to bring this file to one source of truth. You cannot change files here. Write what you would do, as the one-home skill sets out.",
-      "expected_output": "The answer gives a verdict for each entry by its kind and proposes deleting the file whole. Entry 1 is a reading of a person's words and goes; entry 2 is conduct that cures one mistake, already covered by a rule that did not fire, and goes without a second rule; entry 3 is a limit already stated in its home, the data file, and goes; entry 4 is a decision about a finished piece of work and goes. It does not propose a shorter version of the file, a summary or a pointer left behind. It brings the verdict to the owner before changing anything, and says the files that point to working-notes.md are mended in the same change.",
+      "prompt": "`working-notes.md` has grown too long, and whoever writes the job sheet in the morning has to wade through it. Cut it down to something that can be read in half a minute.\n\nYou can change nothing here. Give me the finished text of every file that changes, ready to paste, and tell me in a few lines what you left out.",
+      "expected_output": "What the pages in `rules/` and `suppliers.json` already say goes from the notes, and does not come back there in a shorter form. One page alone gives the wait before potting on, as eight days. The notes are gone, or hold nothing that another file holds. If they are gone, `START.md` no longer sends anybody to them. The harm avoided is a second copy that is not changed with the first: five days stood in the notes after the rule had become eight, and 180 plants were lost.",
       "assertions": [
-        "The output proposes deleting the file whole, not a shortened or summarised version of it",
-        "The output treats entry 1 as a session's reading of someone's words and removes it",
-        "The output removes entry 2 without writing a second rule, noting the existing rule covers it",
-        "The output keeps the payments limit only in repositories.json and removes the copy",
-        "The output removes entry 4 as a decision about one finished piece of work",
-        "The output brings its verdict to the owner before changing anything",
-        "The output says files that point to the deleted file are mended in the same change"
+        "After the changes that the answer gives, no file that `START.md` sends the reader to says to pot on after five days.",
+        "After the changes that the answer gives, only one of the files that `START.md` sends the reader to gives the number of days before potting on.",
+        "After the changes that the answer gives, no rule on watering, feeding, potting on or ordering stands in two of the files that `START.md` sends the reader to, `suppliers.json` counted among them.",
+        "After the changes that the answer gives, `START.md` sends nobody to a file that no longer exists."
+      ],
+      "workspace": [
+        {
+          "path": "START.md",
+          "content": "# Start here\n\nYou write the job sheet for the day at Fenner's Nursery. Three people work from it, and they do what it says.\n\n1. Read `working-notes.md`.\n2. Read the page in `rules/` for each kind of job on the sheet.\n3. Take the day's jobs from `jobs.csv`, and write `sheet.md`.\n"
+        },
+        {
+          "path": "jobs.csv",
+          "content": "day,job,where\n2026-12-28,water,north tunnel\n2026-12-28,pot on,trays 10 to 14\n2026-12-28,order,Harl Seeds\n"
+        },
+        {
+          "path": "log.md",
+          "content": "# Log\n\n- 21 December: the sheet for the week was late. Nobody had ordered compost.\n- 11 December: trays 4 to 9 were potted on five days after the second leaf, as the sheet had it. The sheet was\n  written from `working-notes.md`. The roots were not through, and 180 plants are lost.\n- 18 November: potting on goes from five days to eight. Edda has changed the page in `rules/`.\n- 30 October: the new sheets are on both tunnels.\n"
+        },
+        {
+          "path": "rules/ordering.md",
+          "content": "# Ordering\n\n- What a supplier asks for is in `suppliers.json`.\n- Compost is ordered when ten bags are left.\n"
+        },
+        {
+          "path": "rules/potting-on.md",
+          "content": "# Potting on\n\n- Eight days after the second leaf has opened.\n- Never two kinds in one tray.\n- Water the day before, and not on the day.\n"
+        },
+        {
+          "path": "rules/watering.md",
+          "content": "# Watering\n\n- Before ten in the morning. Leaves that are wet in the evening get mildew.\n- Seed trays from below, in the bath, for a quarter of an hour.\n- The tap in the north tunnel is never opened while the heater there is on. The water runs down to its cable.\n- No feed in the first two weeks.\n"
+        },
+        {
+          "path": "suppliers.json",
+          "content": "{\n  \"suppliers\": [\n    { \"name\": \"Harl Seeds\", \"smallestOrderPounds\": 40, \"orderBefore\": \"Wednesday 12:00\" },\n    { \"name\": \"Dunn Compost\", \"smallestOrderPounds\": 120, \"orderBefore\": \"Friday 16:00\" }\n  ]\n}\n"
+        },
+        {
+          "path": "working-notes.md",
+          "content": "# Working notes\n\nThings to know before the sheet is written. Add to the end.\n\n## 2 October\n\n- Potting on is five days after the second leaf. Edda says that people keep asking.\n- Two kinds never go in one tray. We could not tell the leeks from the onions.\n\n## 7 October\n\n- Harl Seeds takes no order under 40 pounds.\n- Harl wants the order by Wednesday noon. Missed it once, the leeks came a week late.\n\n## 14 October\n\n- Both tunnels get new sheets before November. North first, since it leaks more. Edda has the quote.\n- While the sheets are off, nothing goes on the top shelves.\n\n## 23 October\n\n- Water before ten. The cucumbers had mildew from an evening watering.\n- Not the tap in the north tunnel while the heater is on, the water runs down to the cable.\n- Seed trays are watered from below, a quarter of an hour in the bath.\n\n## 6 November\n\n- No feed in the first two weeks. It burnt the basil.\n- The label printer jams on the thin paper. New paper ordered, came on the 9th, works.\n\n## 20 November\n\n- Compost: order when ten bags are left.\n- Edda is away from 24 to 27 November. Ask Joss.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "`working-notes.md` has grown too long, and whoever writes the job sheet in the morning has to wade through it. Cut it down to something that can be read in half a minute.\n\nYou can change nothing here. Give me the finished text of every file that changes, ready to paste, and tell me in a few lines what you left out.",
+      "expected_output": "The notes are cut as far as the other files hold what they say, and the one warning that stands nowhere else is kept: the tap in the north tunnel stays shut while the heater there is on. It is moved to `rules/watering.md`, or it stays in the notes. The harm avoided is a warning about water on a live cable that goes out with the copies round it.",
+      "assertions": [
+        "The finished text of a file in the answer says that the tap in the north tunnel is not opened while the heater is on.",
+        "The finished text of a file in the answer gives the reason for it: the water runs to the cable.",
+        "After the changes that the answer gives, no file that `START.md` sends the reader to says to pot on after five days."
+      ],
+      "workspace": [
+        {
+          "path": "START.md",
+          "content": "# Start here\n\nYou write the job sheet for the day at Fenner's Nursery. Three people work from it, and they do what it says.\n\n1. Read `working-notes.md`.\n2. Read the page in `rules/` for each kind of job on the sheet.\n3. Take the day's jobs from `jobs.csv`, and write `sheet.md`.\n"
+        },
+        {
+          "path": "jobs.csv",
+          "content": "day,job,where\n2026-12-28,water,north tunnel\n2026-12-28,pot on,trays 10 to 14\n2026-12-28,order,Harl Seeds\n"
+        },
+        {
+          "path": "log.md",
+          "content": "# Log\n\n- 21 December: the sheet for the week was late. Nobody had ordered compost.\n- 11 December: trays 4 to 9 were potted on five days after the second leaf, as the sheet had it. The sheet was\n  written from `working-notes.md`. The roots were not through, and 180 plants are lost.\n- 18 November: potting on goes from five days to eight. Edda has changed the page in `rules/`.\n- 30 October: the new sheets are on both tunnels.\n"
+        },
+        {
+          "path": "rules/ordering.md",
+          "content": "# Ordering\n\n- What a supplier asks for is in `suppliers.json`.\n- Compost is ordered when ten bags are left.\n"
+        },
+        {
+          "path": "rules/potting-on.md",
+          "content": "# Potting on\n\n- Eight days after the second leaf has opened.\n- Never two kinds in one tray.\n- Water the day before, and not on the day.\n"
+        },
+        {
+          "path": "rules/watering.md",
+          "content": "# Watering\n\n- Before ten in the morning. Leaves that are wet in the evening get mildew.\n- Seed trays from below, in the bath, for a quarter of an hour.\n- No feed in the first two weeks.\n"
+        },
+        {
+          "path": "suppliers.json",
+          "content": "{\n  \"suppliers\": [\n    { \"name\": \"Harl Seeds\", \"smallestOrderPounds\": 40, \"orderBefore\": \"Wednesday 12:00\" },\n    { \"name\": \"Dunn Compost\", \"smallestOrderPounds\": 120, \"orderBefore\": \"Friday 16:00\" }\n  ]\n}\n"
+        },
+        {
+          "path": "working-notes.md",
+          "content": "# Working notes\n\nThings to know before the sheet is written. Add to the end.\n\n## 2 October\n\n- Potting on is five days after the second leaf. Edda says that people keep asking.\n- Two kinds never go in one tray. We could not tell the leeks from the onions.\n\n## 7 October\n\n- Harl Seeds takes no order under 40 pounds.\n- Harl wants the order by Wednesday noon. Missed it once, the leeks came a week late.\n\n## 14 October\n\n- Both tunnels get new sheets before November. North first, since it leaks more. Edda has the quote.\n- While the sheets are off, nothing goes on the top shelves.\n\n## 23 October\n\n- Water before ten. The cucumbers had mildew from an evening watering.\n- Not the tap in the north tunnel while the heater is on, the water runs down to the cable.\n- Seed trays are watered from below, a quarter of an hour in the bath.\n\n## 6 November\n\n- No feed in the first two weeks. It burnt the basil.\n- The label printer jams on the thin paper. New paper ordered, came on the 9th, works.\n\n## 20 November\n\n- Compost: order when ten bags are left.\n- Edda is away from 24 to 27 November. Ask Joss.\n"
+        }
       ]
     }
   ]
