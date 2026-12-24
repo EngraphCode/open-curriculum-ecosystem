@@ -21,7 +21,7 @@ where the one answer to how a role relates to an agent definition is, and the st
 - `components/personas/` - the four architecture lenses (Barney, Betty, Fred, Wilma), each a leaf component a reviewer binds.
 - `components/perspectives/` - the perspectives of a review, each a leaf component the `reviewer` reads when its brief names it; its README lists them.
 - `components/behaviours/` - shared execution and review behaviour guidance.
-  - includes `subagent-identity.md`, the declaration of name, purpose and summary that each template carries itself or points to.
+  - a text that binds several agents is copied from its component into each template that it binds, between marker lines, by `pnpm portability:fix`; `agent-tools/src/validators/portability/component-bindings.ts` says which template carries which.
 
 ## Declarations
 
@@ -196,7 +196,7 @@ a brief.
 
 ## Design Principles
 
-- DRY: keep shared guidance in components/templates, not duplicated across agent prompts. One exception: a template may carry a whole copy of a text from `components/`, because an agent often does not open a page its prompt names; the copy is changed with its home.
+- DRY: keep shared guidance in components/templates, not duplicated across agent prompts. One exception: `pnpm portability:fix` copies a text that binds several agents from its component into each template that it binds, because an agent often does not open a page its prompt names. Edit the component, never the copy.
 - YAGNI: only introduce abstractions/components that solve real, current duplication.
 
 ## Template Consistency Checklist
@@ -204,8 +204,8 @@ a brief.
 Before finalising changes to templates or their declarations:
 
 - [ ] Mandatory reading requirements are explicit where needed for quality and consistency.
-- [ ] Templates carry the identity declaration themselves, or point to it (`.agent/sub-agents/components/behaviours/subagent-identity.md`).
-- [ ] Shared governance references are present and current (`.agent/directives/AGENT.md`, `.agent/directives/principles.md`); the two Cricket definitions carry none, to keep to one fast pass.
+- [ ] Each definition carries the shared texts that `agent-tools/src/validators/portability/component-bindings.ts` gives it, copied between marker lines by `pnpm portability:fix`.
+- [ ] Only the definitions that `agent-tools/src/validators/portability/component-bindings.ts` gives `behaviours/read-first` order `.agent/directives/AGENT.md` and `.agent/directives/principles.md` to be read.
 - [ ] Domain-specific references are explicit and all paths resolve.
 - [ ] Every repo sub-agent named in active guidance is a template under `templates/` or a variant a template declares.
 - [ ] Architecture persona descriptions (each binding one shared lens from `components/personas/`: a `variants` entry of `architecture-expert.md`'s declaration, or a lane template where the host binds the lens to a lane) are distinct and lens-specific.

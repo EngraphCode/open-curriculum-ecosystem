@@ -26,7 +26,8 @@ In this host the terms of that answer name these things:
   a platform `model` or none, which inherits the starting session's or takes the model its
   dispatching workflow passes; [`README.md` §Declarations](README.md#declarations) allows either.
   The register names the definitions that run off their role's tier, and why.
-- **Components** in [`components/`](components/) are what a template reads and does not own: a
+- **Components** in [`components/`](components/) are what a template uses and does not own. Some are
+  copied into it: a text that binds several agents, by `pnpm portability:fix`. Others are read: a
   persona is bound when the definition is written, as one of its variants; a perspective is bound
   when a brief starts the `reviewer`.
 
@@ -108,6 +109,9 @@ Practice change.
    `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets
    its catalogue line.
 3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
+4. Bind the definition in `agent-tools/src/validators/portability/component-bindings.ts`, which says
+   which definition carries which shared text. A text between marker lines is a copy: edit it in its
+   component, never in the template.
 
 ### Size a Review
 
@@ -134,5 +138,6 @@ Practice change.
 ### Retire a Definition
 
 1. Move the template to `archive/`, and remove its line from every place step 2 of "Add or Change
-   an Agent Definition" adds one, and every other reference to it in live guidance. `portability:check` reports its adapters as stale until
+   an Agent Definition" adds one, and every other reference to it in live guidance, its name in
+   `agent-tools/src/validators/portability/component-bindings.ts` among them. `portability:check` reports its adapters as stale until
    `portability:fix` is run.
