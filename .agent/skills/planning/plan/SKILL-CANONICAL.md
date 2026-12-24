@@ -181,8 +181,8 @@ fill it, delete the guidance text.
 ## Born-Sketch Ratification
 
 Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
-from it reaches something that has `agreed` or, through a critical advisory,
-ends at a thing we run. The rest of this section is for a `*.plan.md` node only.
+from it reaches something that has `agreed` or, through upkeep, ends at a thing
+in use. The rest of this section is for a `*.plan.md` node only.
 
 Every `*.plan.md` node is born `status: sketch` — however green its checks — and
 **governs no work** until it carries a complete owner ratification stamp
