@@ -186,9 +186,9 @@ One audit finding is accepted and not cured:
   asks for an accepted finding to be time-bounded.
 
 Four more findings have no cure here yet (read on 2026-12-24 with `pnpm audit`,
-`pnpm why` and `pnpm view`). This is the maintainers' finding and not the
-owner's acceptance. No app was found to run the faulty function. A dependency
-pass reads each condition again:
+`pnpm why` and `pnpm view`). This is the finding of the agents who read them,
+and not the owner's acceptance. No app was found to run the faulty function. A
+dependency pass reads each condition again:
 
 - **`minimatch` 10.2.6** ([GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249)
   and [GHSA-c859-jr93-m5j4](https://github.com/advisories/GHSA-c859-jr93-m5j4),

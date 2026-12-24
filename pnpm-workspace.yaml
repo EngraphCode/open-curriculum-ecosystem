@@ -145,7 +145,8 @@ overrides:
   # Security floor, added 2026-12-24: GHSA-mc5p-3gj7-h877 (high), patched in
   # 1.53.1. The vulnerable copy came in through commitlint alone, which
   # declares ^1.46.0; ink's copy was already patched. Development tooling
-  # only. Bounded below 2. Remove when commitlint declares >=1.53.1.
+  # only. Bounded below 2. Remove when commitlint and ink both declare
+  # >=1.53.1.
   es-toolkit: '>=1.53.1 <2'
   # Floor kept aligned with the manifests' esbuild ranges (^0.28.2 as of
   # 2026-08-11, per lockfile-rebuild-survivability §override-alignment).
@@ -158,8 +159,8 @@ overrides:
   # Security floor, added 2026-12-07: glob 13.x advisory patched in 13.0.7.
   # Reached only through @sentry/bundler-plugins, the build-time source-map
   # upload path; no production reachability established. Bounded below 14:
-  # the plugin declares the 13 line. Two further glob advisories are patched
-  # only on 14 and clear with the Sentry major. Remove when
+  # the plugin declares the 13 line. One further glob advisory is patched
+  # only on 14 and clears with the Sentry major. Remove when
   # @sentry/bundler-plugins declares >=13.0.7 or leaves the 13 line.
   glob: '>=13.0.7 <14'
   # Security floor: host confusion via a literal backslash in fast-uri's URI
