@@ -152,6 +152,10 @@ guides: [writing the command](running-commands-writing-the-command.md),
   `git merge --ff-only <parent>` to follow the parent afterwards; prove the
   preconditions first (`git rev-list --count <base>..HEAD` is 0 and
   `git status --porcelain` is empty), in the same command as the move.
+- An audit of what one computer alone holds finds every clone itself, lists every ref in each
+  with `git for-each-ref` and no pattern, and calls nothing local-only until every remote that
+  may hold it has been searched. It also reads what no ref list shows in full: `git stash list`,
+  each worktree's `HEAD`, and its uncommitted and untracked files.
 
 A fast-forward of the primary succeeds over staged ride-along files whose content equals the
 incoming tip: "the identical files were staged before the fast-forward, which git's two-way merge

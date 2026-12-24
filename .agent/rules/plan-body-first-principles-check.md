@@ -58,8 +58,7 @@ catch it.
    *don't-shoehorn-a-value-claim* case); and **sequencing optionality** —
    sequence the work to a named gate or a falsifiable tripwire ("when the
    schema migration lands"), or admit not-doing, never a bare `deferred`
-   status ("when we get to it"). Ask of each acceptance criterion what
-   result would fail it; if none would, it is a record, not a criterion.
+   status ("when we get to it").
 5. **Record-consumer clause.** Does the plan add an accounting surface — a
    ledger, manifest, register, log, or per-item disposition record? Then it
    MUST name the surface's READER and the decision that reading it changes.
