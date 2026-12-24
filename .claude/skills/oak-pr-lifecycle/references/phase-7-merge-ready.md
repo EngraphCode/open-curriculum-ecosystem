@@ -214,8 +214,8 @@ posted, then fired within the minute — fully auditable). Then:
   rule reserves the surface to the owner. When two clauses of one doctrine
   file disagree, the later, owner-verbatim one governs and the file is cured
   at the site; the disagreement is never routed to the owner as a question.
-- An owner grant of merge authority to a team seat (for example a Coordinator,
-  owner word 2026-06-29) is a routing grant inside a coordinated drive —
+- An owner grant of merge authority to a team seat (for example the Director
+  of that time, owner word 2026-06-29) is a routing grant inside a coordinated drive —
   per-session, never standing — not a precondition for merging green work;
   absent one, the truly-green gate above governs unchanged and the merge
   waits only on a leg that is genuinely unsatisfied.
@@ -287,9 +287,10 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
   sweeps, the merge message. Slot order is the call of the Lead Coordinator or, where
   there is none, the one Coordinator that the others have agreed on
   ("the Lead" below) — among ready PRs the default is changed-file count,
-  smallest first (the Director's ruling of 2026-09-26, the order the owner landed by hand), each count read from the pull
-  request at the ordering moment, since a count read before a sync goes stale,
-  and the slot goes to a ready PR rather than being held empty. The slot
+  smallest first (the Director's ruling of 2026-09-26, the order the owner
+  landed by hand), each count read from the pull request at the ordering moment,
+  since a count read before a sync goes stale, and the slot goes to a ready PR
+  rather than being held empty. The slot
   follows readiness, never a list
   order written earlier: a draft is not on the ready list until its legs
   can bind, and a slot needs a named keeper, not just a next PR (two
@@ -395,9 +396,10 @@ allow_squash_merge, allow_rebase_merge}'`; `allow_merge_commit` has
     outside review. A wanted branch found with no PR is an arrival of the
     external-PR class: its draft PR opens at once at the assessment, it
     counts toward the limit as an external PR does, and the Lead routes
-    it into the slot order to a named seat ahead of any new work; the
-    opening is posted on the stream.
-  - The Lead routes each external PR into the slot order to a named seat.
+    it into the slot order, ahead of any new work, to a lane's Coordinator,
+    who names the seat; the opening is posted on the stream.
+  - The Lead routes each external PR into the slot order to a lane's
+    Coordinator, who names the seat.
     A green dependency bump lands at its size turn; a red one is assessed,
     then cured, or closed with a card to the owner.
   - A PR from a non-executing host is gated locally on its head; its own

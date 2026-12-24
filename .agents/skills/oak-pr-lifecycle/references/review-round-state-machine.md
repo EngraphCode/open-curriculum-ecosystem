@@ -768,7 +768,7 @@ create` on such a branch exits non-zero with "a pull request for branch …
    `gh pr merge --merge` command, run by a person whose credential cannot
    bypass the ruleset, or ARMING auto-merge — permitted
    exactly and only **at settled-READY under your Coordinator's grant**
-   (PDR-131, 2026-07-20; arming before settlement remains forbidden —
+   (PDR-131; arming before settlement remains forbidden —
    the old flat prohibition was born when arming happened at PR-open,
    pre-settlement). The arm moment carries this same recomputed gate;
    an armed intent is a standing merge command, so it inherits every

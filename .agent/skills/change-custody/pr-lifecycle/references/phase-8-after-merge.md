@@ -51,7 +51,7 @@ at that home rather than carrying the pointer alone. Comms events are
 untracked by design and rotate (ADR-199, PDR-094); fourteen pointers from
 three lanes (2026-09-04/05) lived only on lane-closed events until the
 consolidation of 2026-09-06 recovered them. The Coordinator applies this to its
-own closes from 2026-09-06.
+own closes too.
 
 **A superseded pull request closes only when every surviving delta has a successor.** Each
 change it carried is either in a merged successor or has an evidenced supersession. Matching
