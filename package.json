@@ -40,7 +40,6 @@
     "agent-tools:agent-identity": "pnpm -C agent-tools run agent-identity",
     "agent-tools:collaboration-state": "pnpm -C agent-tools run collaboration-state",
     "agent-tools:claude-agent-ops": "pnpm -C agent-tools run claude-agent-ops",
-    "agent-tools:commit-queue": "pnpm -C agent-tools run commit-queue",
     "agent-tools:codex-reviewer-resolve": "pnpm -C agent-tools run codex-reviewer-resolve",
     "codex-team-alert-bootstrap:generate": "pnpm -C agent-tools run codex-team-alert-bootstrap-generate",
     "agent-tools:branch-touched-files": "pnpm -C agent-tools run branch-touched-files",

@@ -13,7 +13,7 @@ import {
   readClosedClaimsFile,
 } from '../src/collaboration-state/state-file-readers';
 import { EMPTY_CLOSED_CLAIMS_ARCHIVE_JSON } from '../src/collaboration-state/state-file-seeds';
-import { LEGACY_CLAIM, claimsFileText } from './commit-queue-registry-fixture';
+import { LEGACY_CLAIM, claimsFileText } from './claims-file-fixture';
 
 /**
  * Smoke for `claims heartbeat` and `claims close` with no `--now`: the built

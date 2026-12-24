@@ -35,7 +35,7 @@ const namingSchemaVersionSchema = z.enum(NAMING_SCHEMA_VERSION_VALUES);
 /**
  * Name-provenance value carried by the identity tuple.
  */
-export type NamingSchemaVersion = z.infer<typeof namingSchemaVersionSchema>;
+type NamingSchemaVersion = z.infer<typeof namingSchemaVersionSchema>;
 
 /**
  * Canonical read-side Zod schema for an agent identity tuple
