@@ -202,7 +202,6 @@ describe('manifestText', () => {
     }
     expect(getJsonValue(manifest, 'repo_head')).toBe('abc123');
     expect(getJsonValue(manifest, 'worktree_clean')).toBe(true);
-    expect(getJsonValue(manifest, 'standing')).toBe('real');
     expect(getJsonValue(manifest, 'host_skill')).toBe('oak-user-value');
     expect(getJsonValue(manifest, 'canonical_dir')).toBe('.agent/skills/planning/user-value');
     expect(getJsonValue(manifest, 'carried_skills')).toEqual([

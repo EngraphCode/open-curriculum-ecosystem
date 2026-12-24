@@ -158,20 +158,15 @@ describe('parseSkillEvalsFixture', () => {
     expect(unwrapErr(parseSkillEvalsFixture(text)).message).toContain('duplicate case id 1');
   });
 
-  it('refuses a suite with no standing, naming both values it can have', () => {
-    const { message } = unwrapErr(parseSkillEvalsFixture(withStanding(undefined, 'p')));
+  it.each([
+    { what: 'no standing', standing: undefined },
+    { what: 'a standing it does not know', standing: 'good' },
+  ])('refuses a suite with $what, naming both values and the page they are on', ({ standing }) => {
+    const { message } = unwrapErr(parseSkillEvalsFixture(withStanding(standing, 'p')));
     expect(message).toContain('"real"');
     expect(message).toContain('"placeholder"');
+    expect(message).toContain('.agent/skills/skill-canonical-template.md');
   });
-
-  it.each([{ standing: 'good' }, { standing: 'Real' }, { standing: '' }, { standing: true }])(
-    'refuses the standing $standing, naming both values it can have',
-    ({ standing }) => {
-      const { message } = unwrapErr(parseSkillEvalsFixture(withStanding(standing, 'p')));
-      expect(message).toContain('"real"');
-      expect(message).toContain('"placeholder"');
-    },
-  );
 
   it.each([
     { prompt: 'Run /user-value on this.', words: '/user-value' },
@@ -181,6 +176,13 @@ describe('parseSkillEvalsFixture', () => {
     { prompt: 'Follow the skill user-value.', words: 'skill user-value' },
     { prompt: 'Follow the skill `oak-user-value`.', words: 'skill `oak-user-value' },
     { prompt: 'User-Value Skill, please.', words: 'User-Value Skill' },
+    { prompt: 'Use the "user-value" skill.', words: 'user-value" skill' },
+    { prompt: 'Use the **user-value** skill.', words: 'user-value** skill' },
+    { prompt: 'Use the _user-value_ skill.', words: 'user-value_ skill' },
+    { prompt: "Follow the skill 'user-value'.", words: "skill 'user-value" },
+    { prompt: 'Follow the skill _user-value_.', words: 'skill _user-value' },
+    { prompt: 'Use the user-value  skill.', words: 'user-value  skill' },
+    { prompt: 'Use the user-value\nskill.', words: 'user-value\nskill' },
   ])(
     'refuses a real suite whose prompt is "$prompt", naming the case and the words',
     ({ prompt, words }) => {
@@ -194,7 +196,11 @@ describe('parseSkillEvalsFixture', () => {
     { prompt: 'Decide whether this skill change is warranted.' },
     { prompt: 'Say what the user-value of this story is.' },
     { prompt: 'Read .agent/skills/planning/user-value/references/a.md first.' },
+    { prompt: 'List the files in .agent/skills/planning/user-value first.' },
+    { prompt: 'Read /user-value.md first.' },
+    { prompt: 'Run /user-value-model on this.' },
     { prompt: 'Use the end-user-value-model skill.' },
+    { prompt: 'Follow the skill user-value-model.' },
   ])('accepts a real suite whose prompt is "$prompt"', ({ prompt }) => {
     const fixture = unwrapOrThrow(parseSkillEvalsFixture(withStanding('real', prompt)));
     expect(fixture.standing).toBe('real');

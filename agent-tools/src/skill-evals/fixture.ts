@@ -111,7 +111,7 @@ const fixtureSchema = z
       if (named !== undefined) {
         context.addIssue({
           code: 'custom',
-          message: `case ${evalCase.id} names the skill ("${named}"), so a session without it can only say that it is missing; write the situation as an agent meets it and leave the skill out`,
+          message: `case ${evalCase.id} has words that name the skill ("${named}"), so a session without it can only say that it is missing; write the situation as an agent meets it and leave the skill out`,
         });
       }
       const paths = (evalCase.workspace ?? []).map((workspaceFile) => workspaceFile.path);

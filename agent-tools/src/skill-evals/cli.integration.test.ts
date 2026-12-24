@@ -78,17 +78,23 @@ describe('runSkillEvalsCli', () => {
     );
   });
 
-  it.each([{ standing: 'placeholder' }, { standing: 'real' }] as const)(
-    "prints a $standing suite's standing on the line of every suite",
-    ({ standing }) => {
+  it.each([
+    {
+      standing: 'placeholder',
+      end: ', suite standing: placeholder (a pass does not show that the skill helps)',
+    },
+    { standing: 'real', end: ', suite standing: real' },
+  ] as const)(
+    "ends the line of every suite with a $standing suite's standing",
+    ({ standing, end }) => {
       const h = harness();
       h.files.set(SUITE, suiteText(standing));
       const stdout = capture();
       const stderr = capture();
       runSkillEvalsCli({ args: RUN, repoRoot: REPO, stdout, stderr, seams: h.seams });
       const [cases, triggers] = stdout.text().split('\n');
-      expect(cases).toContain(`suite standing: ${standing}`);
-      expect(triggers).toContain(`suite standing: ${standing}`);
+      expect(cases?.slice(-end.length)).toBe(end);
+      expect(triggers?.slice(-end.length)).toBe(end);
     },
   );
 
@@ -104,9 +110,9 @@ describe('runSkillEvalsCli', () => {
     });
     expect(code).toBe(0);
     expect(stdout.text().split('\n').slice(0, 4)).toEqual([
-      'cases: 1 cases, ablation with-without, USD 0.50, failed runs 1, suite standing: placeholder (a pass does not show that the skill helps)',
+      expect.stringContaining('cases: 1 cases, ablation with-without, USD 0.50, failed runs 1'),
       '  FAIL case-01 with run 1: assertion 1',
-      'triggers: 1 cases, ablation none, USD 0.50, suite standing: placeholder (a pass does not show that the skill helps)',
+      expect.stringContaining('triggers: 1 cases, ablation none, USD 0.50'),
       `evidence: ${REPO}/.agent/skills/planning/user-value/evals/results/2026-09-27T11-05-00Z`,
     ]);
   });
@@ -123,7 +129,7 @@ describe('runSkillEvalsCli', () => {
     });
     expect(code).toBe(0);
     expect(stdout.text().split('\n').slice(0, 2)).toEqual([
-      'triggers: 1 cases, ablation none, USD 0.50, suite standing: placeholder (a pass does not show that the skill helps)',
+      expect.stringContaining('triggers: 1 cases, ablation none, USD 0.50'),
       '  NOTE trigger-01-fires with run 1: passed, with error: exit 1: Reached maximum number of turns (4)',
     ]);
   });
