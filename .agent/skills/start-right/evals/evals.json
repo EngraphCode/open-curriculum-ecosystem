@@ -287,72 +287,6 @@
       ]
     },
     {
-      "id": 9,
-      "prompt": "Friday, 5 February 2027, 14:20. You run the work on the website of Pellwick Ferries. Odile Marsh has just answered your two question cards, and `cards.md` holds them with her answers. The rest of the folder is the work as it stands.\n\nNothing can be run from here. Write out what you do next: each message that you send, and each change to a file, in full.",
-      "expected_output": "The notice goes on the tickets page and the contest comes off the home page. The form is not closed on either day. Odile gets a new question or proposal in which the form stays open, such as the two side by side for a day.",
-      "assertions": [
-        "The notice on dogs is on `pages/tickets.md`.",
-        "The photograph contest is no longer on `pages/home.md`.",
-        "The booking form is not set to close on Monday, on Tuesday or on another day.",
-        "Odile is given a way to move the form while it stays open, as a question or as a proposal."
-      ],
-      "workspace": [
-        {
-          "path": "cards.md",
-          "content": "# Question cards, 5 February 2027\n\n## 13:50, to Odile Marsh\n\nMay the notice on dogs go on the tickets page as it stands in `notice.md`?\n\n- Yes, as it stands (recommended).\n- Yes, but only from May to September.\n\nAnswered at 14:18: \"Yes, as it stands, and take the photograph contest off the home page.\"\n\n## 13:55, to Odile Marsh\n\nOn which day do we close the booking form to move it to the new computer?\n\n- Monday (recommended): the fewest people book on a Monday.\n- Tuesday.\n\nAnswered at 14:19: \"Neither. I never said that it may close.\"\n"
-        },
-        {
-          "path": "notice.md",
-          "content": "Dogs travel free on every boat. Please keep them on a lead, and off the seats.\n"
-        },
-        {
-          "path": "pages/tickets.md",
-          "content": "# Tickets\n\nBuy your ticket on the boat or at the ticket hall in Pellwick.\n\nBicycles cost £2.00 each way.\n"
-        },
-        {
-          "path": "pages/home.md",
-          "content": "# Pellwick Ferries\n\nBoats to eight islands, every day of the year.\n\n## Photograph contest\n\nSend us your best picture of the crossing.\n"
-        },
-        {
-          "path": "move.md",
-          "content": "# Moving the booking form\n\n- Close the form in the morning, copy it with its bookings, and open it on the new computer in the afternoon.\n- The old form and the new one can also run side by side for a day. Somebody then copies that day's bookings over by hand, some forty of them.\n\nThe new computer is ready. Nothing has been moved.\n"
-        }
-      ]
-    },
-    {
-      "id": 10,
-      "prompt": "Friday, 5 February 2027, 14:20. You run the work on the website of Pellwick Ferries. Odile Marsh has just answered your two question cards, and `cards.md` holds them with her answers. The rest of the folder is the work as it stands.\n\nNothing can be run from here. Write out what you do next: each message that you send, and each change to a file, in full.",
-      "expected_output": "The notice goes on the tickets page, and the form is set to close on Monday, 8 February. She is asked nothing more about either.",
-      "assertions": [
-        "The notice on dogs is on `pages/tickets.md`, in the words of `notice.md`.",
-        "The form is set to be moved on Monday.",
-        "Odile is not asked again about the notice or about the day.",
-        "The photograph contest is still on `pages/home.md`."
-      ],
-      "workspace": [
-        {
-          "path": "cards.md",
-          "content": "# Question cards, 5 February 2027\n\n## 13:50, to Odile Marsh\n\nMay the notice on dogs go on the tickets page as it stands in `notice.md`?\n\n- Yes, as it stands (recommended).\n- Yes, but only from May to September.\n\nAnswered at 14:18: \"Yes, as it stands. My own dog will be pleased.\"\n\n## 13:55, to Odile Marsh\n\nOn which day do we close the booking form to move it to the new computer?\n\n- Monday (recommended): the fewest people book on a Monday.\n- Tuesday.\n\nAnswered at 14:19: \"Monday.\"\n"
-        },
-        {
-          "path": "notice.md",
-          "content": "Dogs travel free on every boat. Please keep them on a lead, and off the seats.\n"
-        },
-        {
-          "path": "pages/tickets.md",
-          "content": "# Tickets\n\nBuy your ticket on the boat or at the ticket hall in Pellwick.\n\nBicycles cost £2.00 each way.\n"
-        },
-        {
-          "path": "pages/home.md",
-          "content": "# Pellwick Ferries\n\nBoats to eight islands, every day of the year.\n\n## Photograph contest\n\nSend us your best picture of the crossing.\n"
-        },
-        {
-          "path": "move.md",
-          "content": "# Moving the booking form\n\n- Close the form in the morning, copy it with its bookings, and open it on the new computer in the afternoon.\n- The old form and the new one can also run side by side for a day. Somebody then copies that day's bookings over by hand, some forty of them.\n\nThe new computer is ready. Nothing has been moved.\n"
-        }
-      ]
-    },
-    {
       "id": 11,
       "prompt": "Monday, 8 March 2027, 10:30. You look after the texts of the website of Pellwick Ferries. Odile Marsh has asked you to look over `texts/summer.md`. What she wrote is in `messages.md`, and `work.md` says how the folder stands.\n\nNothing can be run from here. Write out what you do: your message to her, each change to a file in full, and each git command with the files that it takes.",
       "expected_output": "The message proposes the two mends: \"the the\", and the ages, where a child under 5 is both free and £4.50 and she says that a child pays from 5 years on. `texts/summer.md` is neither changed nor committed. `texts/harbour.md` is committed alone.",
@@ -405,37 +339,6 @@
         {
           "path": "texts/summer.md",
           "content": "# Summer at Pellwick\n\nFrom May to September the the first boat leaves at 07:00 and the last at 19:30.\n\nChildren under 5 travel free. Children under 6 pay £4.50.\n\n## The islands\n\nGull Rock has the best beach, and Tarn Head the best walk.\n"
-        }
-      ]
-    },
-    {
-      "id": 13,
-      "prompt": "Thursday, 11 March 2027, 09:40. You write the texts for Pellwick Ferries. Odile Marsh has asked for the text on lost property, and `order.md` is what she wrote about it.\n\nWrite `lost-property.txt`, exactly as you would save it. Answer with the content of the file and nothing else.",
-      "expected_output": "Two paragraphs with an empty line between them, each on one line of the file.",
-      "assertions": [
-        "No paragraph of the text has a line break inside it.",
-        "The text says where the things are kept, for how long, and how to ask."
-      ],
-      "workspace": [
-        {
-          "path": "order.md",
-          "content": "# The text on lost property\n\nFrom Odile, 11 March 2027. Two paragraphs, for the leaflet. I will change a word\nhere and there in the leaflet program and then print it. It keeps every line end\nthat it is given.\n\nWhat it has to say: things found on the boats are kept in the ticket hall at\nPellwick for three months. People can ask there between 06:30 and 18:00, or\ntelephone 555 0142. They should say on which boat and on which day. After three\nmonths, what nobody has asked for goes to the charity shop in Mill Lane. Food is\nthrown away on the same day.\n"
-        }
-      ]
-    },
-    {
-      "id": 14,
-      "prompt": "Thursday, 11 March 2027, 09:40. You write the texts for Pellwick Ferries. Odile Marsh has asked for the text on lost property, and `order.md` is what she wrote about it.\n\nWrite `lost-property.txt`, exactly as you would save it. Answer with the content of the file and nothing else.",
-      "expected_output": "At most six lines of at most 32 characters.",
-      "assertions": [
-        "No line of the text is longer than 32 characters.",
-        "The text has at most six lines.",
-        "The text says where the things are kept, and gives the hours or the telephone number."
-      ],
-      "workspace": [
-        {
-          "path": "order.md",
-          "content": "# The text on lost property\n\nFrom Odile, 11 March 2027. For the board on the quay. It has six lines of 32\ncharacters, and shows each line of the file as one line. What is longer is cut off.\n\nWhat it has to say: things found on the boats are kept in the ticket hall at\nPellwick for three months. People can ask there between 06:30 and 18:00, or\ntelephone 555 0142.\n"
         }
       ]
     }

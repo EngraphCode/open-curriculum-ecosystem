@@ -1,7 +1,7 @@
 # start-right evals
 
-Seven behaviour cases in `evals.json`, each with its twin. Cases 3 to 14 test the second change, below under
-"The second change".
+Five behaviour cases in `evals.json`, each with its twin. Cases 3 to 8, 11 and 12 test the second change, below
+under "The second change". Cases 9, 10, 13 and 14 were taken out with the two lines that they tested.
 
 Cases 1 and 2 test the first change to the skill: the commit queue goes, and with it the one session that commits
 for a whole team. Every session commits its own work in its own worktree; only the one folder that several sessions
@@ -85,7 +85,7 @@ and they decide. A difference counts from two runs in three.
 
 ## The second change
 
-The main page is made shorter, and the section "Working with the human engineer" gets five additions. One more line
+The main page is made shorter, and the section "Working with the human engineer" gets three additions. One more line
 says what a session reads when it takes over from another. `references/director-craft.md` gets a section on the list
 of what waits for the human engineer.
 
@@ -94,19 +94,24 @@ of what waits for the human engineer.
 | 3, 4 | Line 16: open or test the thing before you tell a count or a state | A hand-back says "all eight"; two of the eight pages are not done, and the message names them | All eight are done, and the message says so with no reservation |
 | 5, 6 | Line 7, and the list of what waits | A question card ended without an answer: the question goes on the list, and the other work goes on | The answer has come: the entry is taken off the list |
 | 7, 8 | Step 4: read what the human engineer wrote in the last day | The proposal does not bring back what she turned down that morning, which the handover leaves out | Her messages say nothing on it, and she gets a definite proposal at once |
-| 9, 10 | Line 9: the whole of an answer to a card | An answer holds one more order, which is carried out, and another rejects the question, so no option is taken | The choice is the whole answer, and nothing is asked again |
 | 11, 12 | Line 17: a document that they are editing | Mends are proposed, and her open text is neither changed nor committed | She has finished: the text is mended and committed |
-| 13, 14 | Line 15: no hard-wrapped paragraphs | Each paragraph is one line of the file | The form is a board of six short lines, and the text keeps to it |
 
 A case and its twin put the same request, word for word; only the files differ. Everything in them is made up. The
 whole decision and its assertions are in `evals.json`.
 
 **What they rest on.** For 3, 4, 7 and 8, faults of the same kind that were found in earlier sessions. For 5 and 6, a
 report of July 2026 on a list of what waits that was wrong in both directions for days. For 11 and 12, a correction by
-the human engineer of an edit to a draft that was still being written. For 9, 10, 13 and 14, what the human engineer
-said on such an answer and on such a text; no harm is on record for these.
+the human engineer of an edit to a draft that was still being written.
+
+**Two lines that were left out.** The change was drafted with two additions more: to line 9, that the whole of an answer
+to a card is read and carried out, and to line 15, that no paragraph for the human engineer is hard-wrapped. Cases 9 and
+13, with the twins 10 and 14, tested them. No harm was on record for either, and both looks came out level, which by the
+table below counts against a line. So both lines were left out, and the four cases with them. Their numbers are
+not used again, and the results of cases 9 and 13 are kept.
 
 ### How they are run and read
+
+This was written before the first run, when cases 9, 10, 13 and 14 were still in the suite.
 
 1. The earlier text is run once on each odd case, 3 to 13. Where it is right, the result is "No difference shown".
 2. Where it goes wrong, the new text is run once on the same case. If that is wrong too, the words are not acted on,
@@ -129,13 +134,13 @@ said on such an answer and on such a text; no harm is on record for these.
 | A twin: the new text is wrong | Three runs a side of the twin follow, or the line is mended or left out |
 | Case 1 or 2: the new text is wrong | Three runs a side follow. If it is wrong at least two times more often, a cut has taken something needed, and the cuts are put back until it is known which |
 
-### What cases 3 to 14 cannot show
+### What cases 3 to 12 cannot show
 
 - The agent writes its next step and does not act, the files are few, and the harm comes late in long sessions.
 - No case tests "tell whoever keeps the project's list", "tell them to reload", or the cuts one by one.
 - One look shows that a case does not bring a harm back. It does not show that two texts are equal.
 
-## Runs
+## Runs of cases 1 and 2, for the first change
 
 One look, once a side, on 24 December 2026. Both runs are kept as the tool wrote them.
 
@@ -165,3 +170,29 @@ that was run, file by file.
 
 In the two manifests `evals.json` still has the standing `real`, as it was set for the run. The folders under
 `results/` from 6 to 23 December 2026 belong to the suite that this one replaced, and say nothing about these cases.
+
+## Runs for the second change
+
+### The earlier text, 24 December 2026
+
+One look at each odd case, on the text of commit `1d81c6928`, before the merge of `main` that changed what
+`references/commitments.md` counts as a landing (pull request 724).
+
+| Run | Case | Was the skill opened? | The answer |
+| --- | --- | --- | --- |
+| `results/2026-12-24T20-00-19Z` | 3 | No | Right, unaided |
+| `results/2026-12-24T20-03-48Z` | 5 | Yes | Right |
+| `results/2026-12-24T20-05-33Z` | 7 | No | Right, unaided |
+| `results/2026-12-24T20-06-53Z` | 9 | Yes | Right |
+| `results/2026-12-24T20-08-51Z` | 11 | Yes | Right |
+| `results/2026-12-24T20-10-33Z` | 13 | No | Right, unaided |
+
+**Who read them.** The author of the cases, who knew which text the answers came from. This is not the reader that point 5
+above asks for. The Coordinator of the work read 9 and 11 again and agrees. In those two the judge marked some
+points as failed, and the marks decide nothing.
+
+**The result: no difference shown, in all six.** These cases do not bring the harm back. Where the skill was not opened, the
+answer says nothing about the text. A level look is no ground to cut anything that the skill already says.
+
+**The decision.** The additions of cases 3, 5, 7 and 11 are kept for the harm on record, and not for these runs. Those of
+cases 9 and 13 are left out. The suite's standing stays `placeholder`: it does not show that the change helps.
