@@ -358,7 +358,7 @@ Expected sequence:
 ]
 ```
 
-A failed tool call is not a `Request error`. Look for the warnings `MCP tool validation failed`, `Undocumented upstream response` and `Tool execution auth error`, by `toolName` and time.
+A failed tool call is not a `Request error`, and not every one writes a warning. Look by time and `toolName` for `MCP tool validation failed` (the response did not match its schema), `Undocumented upstream response` (a status the API does not document) and `Tool execution auth error`. For `fetch` and `download-asset`, the first two carry the name of the generated tool that was called, such as `get-lessons-summary`. If you find none of the three, the call may still have failed: a documented error status such as 404, invalid arguments and a failed search write none of them.
 
 **Step 3: Extract Root Cause**
 
