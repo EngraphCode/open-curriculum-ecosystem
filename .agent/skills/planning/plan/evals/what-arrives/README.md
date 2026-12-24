@@ -41,13 +41,17 @@ reader's agreement, and not in seeing the double. Say no more than that of eithe
 
 ## What the first look changed
 
-The judge failed four claims that the answers meet, two in each of cases 21 and 22, so their wording was settled. No expected decision
-changed. The first look ran on the wording before that, which git holds.
+The judge failed three claims that the answers meet: the first of case 21, and two of case 22. Their wording was
+settled. A fourth, the last of case 21, it failed rightly by its words, and the claim was wrong: it is now looser.
+The first look ran on the wording before that, which git holds.
 
-- Case 21: that the repair starts now is said in fewer words. And an open job that waits until an agent is free does not count as held back. Four agents at once is a
-  limit of its own.
+- Case 21: that the repair starts now is said in fewer words. And an open job that waits until an agent is free no
+  longer counts as held back, since four agents at once is a limit of its own. The key and the expected output
+  changed with it.
 - Case 22: two claims now say what is there, the place where the fix is written down and the plan that stays
   one, and no longer what is not.
+- Case 23, after a review and not because of an answer: the plan may also end as soon as a Reviewer who did none of
+  the work has confirmed it.
 
 ## How to run both sides
 
@@ -58,17 +62,21 @@ commit that copy.
    before the change and one at the change: `git worktree add --detach <folder> <commit>`. Run `pnpm install` in
    both, and `pnpm agent-tools:build` where `agent-tools/dist` is missing.
 2. In both, copy this folder's `evals.json` over `.agent/skills/planning/plan/evals/evals.json`.
-3. Run the side without the change first, then the other, each in its own worktree. For one case and its twin,
-   add `--case`, such as `--case 'case-2[12]'`:
+3. A look comes first: one run a case of the new side, with `--runs 1` in the command below, for each case that the
+   change is about and its twin. Where a case or its twin comes out otherwise than on the earlier text, both go to
+   three new runs a side, and the look is not counted among them. Where neither does, write "no difference shown",
+   which is no pass and no reason to keep.
+4. For the runs that count, run the side without the change first, then the other, each in its own worktree. `--case`
+   picks one case and its twin:
 
    ```bash
    pnpm agent-tools:skill-evals run --skill .agent/skills/planning/plan --host-skill oak-plan \
-     --suite cases --ablation none --runs 3 --max-turns 30 --model opus --max-cost-usd 10
+     --suite cases --case 'case-2[12]' --ablation none --runs 3 --max-turns 30 --model opus --max-cost-usd 10
    ```
 
-4. Give the answers of both sides to somebody who wrote neither the words nor the cases, without saying which
+5. Give the answers of both sides to somebody who wrote neither the words nor the cases, without saying which
    side is which. They write their verdicts down by [the key](key.md), and only then learn the sides.
-5. Write keep, change or restore in the pull request of the change. Keep each run's answers, manifest and grades
+6. Write keep, change or restore in the pull request of the change. Keep each run's answers, manifest and grades
    under `evals/results/`, without the traces.
 
 By the cost of the first look, three runs a side of all six cases cost some 17 US dollars, and of one case and
