@@ -1,6 +1,5 @@
 import { Readable } from 'node:stream';
 
-import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
 import { ARC_METRICS_HELP_TEXT } from '../src/arc-metrics/cli-options';
@@ -34,43 +33,15 @@ describe('agent-tools unified CLI', () => {
     expect(result.stdout).toContain('identity preflight --platform <platform> --model <model>');
   });
 
-  it('dispatches commit-queue output into the unified result buffer', async () => {
+  it("passes a topic's refusal through with the topic's own exit code and message", async () => {
     const result = await runAgentToolsCli({
-      argv: ['commit-queue', 'status', '--now', '2026-05-12T07:52:59Z'],
+      argv: ['coordination', 'unknown-action'],
       env: {},
       cwd: '/repo',
-      repoRoot: '/repo',
-      readCommitQueueRegistry: async () =>
-        ok({
-          schema_version: '1.4.0',
-          claims: [],
-          commit_queue: [],
-        }),
     });
 
-    expect(result).toMatchObject({ exitCode: 0, stderr: '' });
-    expect(JSON.parse(result.stdout)).toMatchObject({ total: 0, active: 0 });
-  });
-
-  it('surfaces a registry read Err through the CLI boundary as exit 2 with the message verbatim', async () => {
-    // The CLI read seam unwraps with the identity-preserving unwrapOrThrow;
-    // an exact-equality pin on stderr catches a prefixing `unwrap` slip.
-    const result = await runAgentToolsCli({
-      argv: ['commit-queue', 'status', '--now', '2026-05-12T07:52:59Z'],
-      env: {},
-      cwd: '/repo',
-      repoRoot: '/repo',
-      readCommitQueueRegistry: async () =>
-        err(
-          new Error('active-claims.json must use schema_version 1.3.0 before commit queue writes'),
-        ),
-    });
-
-    expect(result).toEqual({
-      exitCode: 2,
-      stdout: '',
-      stderr: 'active-claims.json must use schema_version 1.3.0 before commit queue writes\n',
-    });
+    expect(result).toMatchObject({ exitCode: 2, stdout: '' });
+    expect(result.stderr).toMatch(/^coordination: unknown action: unknown-action\n/u);
   });
 
   it('dispatches codex-exec last-message with injected stdin', async () => {
@@ -87,18 +58,6 @@ describe('agent-tools unified CLI', () => {
 
     expect(result).toMatchObject({ exitCode: 0, stderr: '' });
     expect(result.stdout).toBe('Integration ok\n');
-  });
-
-  it('passes commit-queue help through without requiring option values', async () => {
-    const result = await runAgentToolsCli({
-      argv: ['commit-queue', 'enqueue', '--help'],
-      env: {},
-      cwd: '/repo',
-      repoRoot: '/repo',
-    });
-
-    expect(result).toMatchObject({ exitCode: 0, stderr: '' });
-    expect(result.stdout).toContain('enqueue --claim-id <uuid>');
   });
 
   it('dispatches coordination help through the single entrypoint', async () => {
@@ -159,7 +118,6 @@ describe('agent-tools unified CLI', () => {
         '  agent-identity',
         '  arc-metrics',
         '  collaboration-state',
-        '  commit-queue',
         '  branch-touched-files',
         '  context-cost',
         '  coordination',
@@ -199,7 +157,6 @@ describe('agent-tools unified CLI', () => {
           '  agent-identity',
           '  arc-metrics',
           '  collaboration-state',
-          '  commit-queue',
           '  branch-touched-files',
           '  context-cost',
           '  coordination',

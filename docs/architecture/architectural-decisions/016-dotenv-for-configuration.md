@@ -62,9 +62,8 @@ Real credentials are expected only in untracked local environment files:
 - Workspace `.env.local` files
 
 Tracked files, including `.env.example`, must contain placeholders only.
-Path-level allowlists for secret-like examples exist only where
-`.gitleaks.toml` declares them, with line-specific allowlisting used elsewhere
-only when strictly necessary.
+Every exception for a secret-like example is in `.gitleaks.toml` or, for one
+finding in history, in `.gitleaksignore`; no comment in a file makes one.
 
 Current enforcement:
 

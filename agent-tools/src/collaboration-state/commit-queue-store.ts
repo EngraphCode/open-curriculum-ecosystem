@@ -33,11 +33,7 @@ import { type CollaborationCommitQueueEntry } from './types.js';
 
 // The TTL arithmetic lives in commit-queue-expiry.ts; re-exported here so
 // the store stays the one import for its callers.
-export {
-  COMMIT_QUEUE_TTL_SECONDS,
-  commitQueueEntryExpiresAt,
-  isCommitQueueEntryLive,
-} from './commit-queue-expiry.js';
+export { COMMIT_QUEUE_TTL_SECONDS, isCommitQueueEntryLive } from './commit-queue-expiry.js';
 
 const COMMIT_QUEUE_DIRNAME = 'commit-queue';
 
@@ -83,7 +79,7 @@ export async function readCommitQueueEntry(input: {
  * (the lazy sweep every write operation owes). Callers MUST hold the claims
  * file's transaction lock: the locked claim-open gate's composite read is
  * correct by construction only while every store writer contends on that
- * one lock (today: updateRegistry and the legacy migration — keep it so). `expires_at` is recomputed
+ * one lock (today: the legacy migration alone). `expires_at` is recomputed
  * from the entry's `updated_at` so the stored derivative can never disagree
  * with the TTL clock.
  *
@@ -128,7 +124,7 @@ export async function deleteCommitQueueEntry(input: {
  * rather than being swept: only a file that provably carries a TTL-expired
  * entry is ephemera by the owner's definition.
  */
-export async function sweepExpiredCommitQueueEntries(input: {
+async function sweepExpiredCommitQueueEntries(input: {
   readonly queueDir: string;
   readonly nowIso: string;
 }): Promise<void> {
