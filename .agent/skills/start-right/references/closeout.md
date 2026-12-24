@@ -31,6 +31,9 @@ no checkpoint loses what only its context held.
 Director closeout the Director runs `checkpoint` with its full session handoff
 and `graduate`, and runs both before merging the final coordination-branch pull
 request, so their writes ride that pull request and do not force a further one.
+The Director makes `graduate`'s judgements and its edits to Practice Core files
+and to the Director's own records; a delegate makes every other edit
+(`.agent/sub-agents/roles.md`, Director).
 The Director session is not closed until that pull request is merged. This
 adds an ordering and an unconditional `graduate` for the Director; it removes
 nothing from the seats in the table above.
