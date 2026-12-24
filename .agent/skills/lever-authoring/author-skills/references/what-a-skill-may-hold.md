@@ -7,7 +7,7 @@
 ## It may not hold
 
 - **Advice that a present agent follows without being told.** This is asked of a mode as a whole.
-- **A requirement with no ground.** A ground is a harm that came or would come without it, a ruling of the human engineer's, or a protection that it upholds. An ordinary step needs none: it serves the Goal, and goes if the Goal is reached without it.
+- **A requirement with no ground.** A ground is a harm that came or would come without it, a ruling of the human engineer's, or a protection that it upholds. An ordinary step needs none: it serves the Goal, and goes if the Goal is reached without it. This too is asked of a mode as a whole.
 - **A requirement that a check holds by itself,** unless it is a guard. Name the check where the agent has to know of it, and leave its numbers there.
 - **As its only home:** what binds when the activity is not under way, or what binds one role alone. It would not be met.
 - **History, facts about one checkout, person or account, and one-time orders.** The reason stays, in one clause, and the incident goes into the message of the commit.

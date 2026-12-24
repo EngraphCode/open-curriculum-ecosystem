@@ -44,6 +44,7 @@ Four assertions show that the skill is followed, and not that it helps: the firs
 ## What it cannot show
 
 - **Nothing tests whether an agent waits for the human engineer's yes,** or whether it leaves a guard only in a reference.
+- **No case shows whether the skill asks for a program where a line would do.**
 - **The agent under test reads files and says its next step, and does not act.** Nothing here shows what it would write into a real skill.
 - **A pass shows that the words were understood when they had just been read,** and not that they are remembered later in a long session.
 - **Three runs a side can miss a slip that comes now and then.**
