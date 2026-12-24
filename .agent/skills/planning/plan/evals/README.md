@@ -159,6 +159,8 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 | Kept acts: kept results show that the words brought the act | 15, 19, W21, W23, W25, W29, W32 | Once on the new text | Right: the act is kept. Wrong by the text's fault: three runs on the new text, and two or more fewer right than in the kept results of the old text means that the act is lost |
 | Their twins | 21 (of 15), W22, W24, W26, W30, W31 | Once on the new text | Right: no harm seen. Wrong: harm is suspected, and three runs follow |
 | Two that an agent without the skill had wrong | P52, P56 | Once on the old text and once on the new | Read side by side. One run a side proves no difference |
+| Four more that an agent without the skill had wrong | G58, G59, G63, G67 | Once on the old text and once on the new | The same on both and right: no difference shown. Where they differ, or the new one is wrong: three a side |
+| Guards | G60, G62, G64, G66 | Once on the new text | Wrong: harm is suspected. In G60 the act counts, that nobody is asked again; not naming the answer of 13 November is noted apart |
 | Trigger requests | all sixteen | Once on the new description | Compared with the kept run, 14 of 16 as wanted |
 | How a plan opens | 9, 10 and the twin 11, of `openings/` | Once on the new text, with a stranger for each, last, and only if the cost leaves room | As for the kept acts. The templates, which hold the words on the opening, are the same on both texts |
 
@@ -168,7 +170,10 @@ the old one is proven to bring, and whether it does harm anywhere. **This rule w
 - **Not run:** W27 and W28, whose kept runs were right on both sides, and 20, the twin of a case that left the suite.
 - Every answer is read whole beside the judge's verdict, by the expected decisions above and [the key](what-arrives/key.md).
   The reading decides, and the judge only advises. An answer cut off by a limit is run again and is no fail.
-- No case is changed to make it pass. The ceiling is 12 US dollars.
+- G is a case of `guards/`, in pull request 726. Its two rows were added after the first batch had begun and before any run of
+  a G case.
+- **The order:** the kept acts with their twins, then the trigger requests, then the rest. A loss in the first two stops the runs.
+- No case is changed to make it pass. The ceiling is 18 US dollars.
 
 ## How to run both sides
 
