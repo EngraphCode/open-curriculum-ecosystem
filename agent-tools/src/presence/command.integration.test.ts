@@ -18,7 +18,7 @@ function computer({ isMac = true, diskFull = false, playSound = silent } = {}): 
     saidAway: () => ok(saidAway),
     screenLocked: () => ok(false),
     idleTime: () => ok(0),
-    attention: () => ({ legible: true, waitingForPerson: [], sessions: [] }),
+    sessions: () => ({ legible: true, waitingForPerson: [], sessions: [] }),
   };
   const recordSaidAway = (said: boolean): Result<void, Error> => {
     if (diskFull) {

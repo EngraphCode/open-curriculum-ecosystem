@@ -15,15 +15,7 @@
 
 import { type Result } from '@oaknational/result';
 
-/** What the open sessions show of questions asked and answered. */
-export interface AttentionReading {
-  /** False when a running session's state could not be told. */
-  readonly legible: boolean;
-  /** The sessions that wait for a person; `statusUpdatedAt` is when each wait began. */
-  readonly waitingForPerson: readonly { readonly statusUpdatedAt: number }[];
-  /** Every session; `promptedAt` is when a person last wrote to it. */
-  readonly sessions: readonly { readonly promptedAt: number | undefined }[];
-}
+import { type SessionsReading } from '../claude/claude-sessions.js';
 
 /** The readings that the rules use. Every instant and length of time is in milliseconds. */
 export interface PresenceReadings {
@@ -34,7 +26,8 @@ export interface PresenceReadings {
   readonly screenLocked: () => Result<boolean, Error>;
   /** The time since a key or the mouse was last used here. */
   readonly idleTime: () => Result<number, Error>;
-  readonly attention: () => AttentionReading;
+  /** `certain` is left out: it is false for a call from a plain terminal, which has no session. */
+  readonly sessions: () => Omit<SessionsReading, 'certain'>;
 }
 
 /** `unknown` means only that this kind of computer cannot be read. */
@@ -74,7 +67,7 @@ function measure(readings: PresenceReadings): Presence {
   if (locked.value) {
     return away('the screen is locked');
   }
-  const unanswered = unansweredFor(readings.attention(), readings.now());
+  const unanswered = unansweredFor(readings.sessions(), readings.now());
   if (unanswered !== undefined && unanswered > UNANSWERED_LIMIT) {
     return away('a session asked for them over ten minutes ago, and nothing was answered');
   }
@@ -89,17 +82,21 @@ function measure(readings: PresenceReadings): Presence {
 
 /**
  * How long the oldest question has stood, or `undefined` when none stands, when they have written to
- * any session since it was asked, or when the sessions cannot be told.
+ * any session since it was asked, or when one of these cannot be told.
  */
-function unansweredFor(attention: AttentionReading, now: number): number | undefined {
-  if (!attention.legible || attention.waitingForPerson.length === 0) {
+function unansweredFor(
+  { legible, waitingForPerson, sessions }: ReturnType<PresenceReadings['sessions']>,
+  now: number,
+): number | undefined {
+  const asked = waitingForPerson[0]?.activity.since;
+  if (!legible || asked === undefined) {
     return undefined;
   }
-  const asked = Math.min(...attention.waitingForPerson.map((session) => session.statusUpdatedAt));
-  const responded = attention.sessions.some(
-    ({ promptedAt }) => promptedAt !== undefined && promptedAt > asked,
+  const mayHaveResponded = sessions.some(
+    ({ promptedAt }) =>
+      promptedAt === 'cannot tell' || (promptedAt !== undefined && promptedAt > asked),
   );
-  return responded ? undefined : now - asked;
+  return mayHaveResponded ? undefined : now - asked;
 }
 
 function away(reason: string): Presence {

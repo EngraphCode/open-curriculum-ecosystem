@@ -1,7 +1,9 @@
 import { err, ok } from '@oaknational/result';
 import { describe, expect, it } from 'vitest';
 
-import { decidePresence, type AttentionReading, type PresenceReadings } from './decide-presence.js';
+import { type ClaudeSession } from '../claude/claude-session-file.js';
+import { type WaitingSession } from '../claude/claude-sessions.js';
+import { decidePresence, type PresenceReadings } from './decide-presence.js';
 
 const MINUTE = 60_000;
 const NOW = 1_800_000_000_000;
@@ -14,25 +16,49 @@ const inUse: PresenceReadings = {
   saidAway: () => ok(false),
   screenLocked: () => ok(false),
   idleTime: () => ok(0),
-  attention: () => ({ legible: true, waitingForPerson: [], sessions: [] }),
+  sessions: () => ({ legible: true, waitingForPerson: [], sessions: [] }),
 };
 
+/** A session that a person last wrote to at `promptedAt`. */
+const session = (promptedAt: ClaudeSession['promptedAt']): ClaudeSession => ({
+  pid: 7,
+  procStart: 'Thu Dec 24 09:05:07 2026',
+  sessionId: 'a-session',
+  name: undefined,
+  activity: { status: 'busy', since: 0 },
+  promptedAt,
+});
+
+/** A session that has waited for a person for `age` minutes. */
+const waiting = (age: number): WaitingSession => ({
+  ...session(undefined),
+  activity: { status: 'waiting', waitingFor: 'input needed', since: NOW - age * MINUTE },
+});
+
 /** A question asked `age` minutes ago, with the last message written `writtenAgo` minutes ago. */
-function question(age: number, writtenAgo?: number): () => AttentionReading {
+function question(age: number, writtenAgo?: number): PresenceReadings['sessions'] {
   const promptedAt = writtenAgo === undefined ? undefined : NOW - writtenAgo * MINUTE;
   return () => ({
     legible: true,
-    waitingForPerson: [{ statusUpdatedAt: NOW - age * MINUTE }],
-    sessions: [{ promptedAt: undefined }, { promptedAt }],
+    waitingForPerson: [waiting(age)],
+    sessions: [waiting(age), session(promptedAt)],
   });
 }
 
-const illegibleQuestion = (): AttentionReading => ({ ...question(11)(), legible: false });
+const illegibleQuestion: PresenceReadings['sessions'] = () => ({
+  ...question(11)(),
+  legible: false,
+});
 
-const newAndOldQuestion = (): AttentionReading => ({
+const oldAndNewQuestion: PresenceReadings['sessions'] = () => ({
   legible: true,
-  waitingForPerson: [...question(1)().waitingForPerson, ...question(11)().waitingForPerson],
-  sessions: [],
+  waitingForPerson: [waiting(11), waiting(1)],
+  sessions: [waiting(11), waiting(1)],
+});
+
+const questionWithAnUnclearMessage: PresenceReadings['sessions'] = () => ({
+  ...question(11)(),
+  sessions: [waiting(11), session('cannot tell')],
 });
 
 function answerTo(changes: Partial<PresenceReadings>): string {
@@ -62,24 +88,26 @@ describe('decidePresence', () => {
   });
 
   it('is away when a question has stood for over ten minutes, though a key was just used', () => {
-    expect(answerTo({ attention: question(11) })).toBe('away');
-    expect(answerTo({ attention: question(10) })).toBe('here');
+    expect(answerTo({ sessions: question(11) })).toBe('away');
+    expect(answerTo({ sessions: question(10) })).toBe('here');
   });
 
   it('counts the question that has stood longest', () => {
-    expect(answerTo({ attention: newAndOldQuestion })).toBe('away');
+    expect(answerTo({ sessions: oldAndNewQuestion })).toBe('away');
   });
 
   it('is here again when they write to any session after the question was asked', () => {
-    expect(answerTo({ attention: question(11, 10) })).toBe('here');
-    expect(answerTo({ attention: question(11, 12) })).toBe('away');
+    expect(answerTo({ sessions: question(11, 10) })).toBe('here');
+    expect(answerTo({ sessions: question(11, 12) })).toBe('away');
+  });
+
+  it('passes over the questions when it cannot be told whether they wrote since', () => {
+    expect(answerTo({ sessions: questionWithAnUnclearMessage })).toBe('here');
   });
 
   it('passes over the questions when the sessions cannot be told', () => {
-    expect(answerTo({ attention: illegibleQuestion })).toBe('here');
-    expect(answerTo({ attention: illegibleQuestion, idleTime: () => ok(16 * MINUTE) })).toBe(
-      'away',
-    );
+    expect(answerTo({ sessions: illegibleQuestion })).toBe('here');
+    expect(answerTo({ sessions: illegibleQuestion, idleTime: () => ok(16 * MINUTE) })).toBe('away');
   });
 
   it('is away when a reading fails', () => {
@@ -93,7 +121,7 @@ describe('decidePresence', () => {
     expect(reasonFor({ idleTime: () => ok(16 * MINUTE) })).toBe(
       reasonFor({ idleTime: () => ok(99 * MINUTE) }),
     );
-    expect(reasonFor({ attention: question(11) })).toBe(reasonFor({ attention: question(99) }));
+    expect(reasonFor({ sessions: question(11) })).toBe(reasonFor({ sessions: question(99) }));
   });
 
   it('is unknown on another kind of computer, unless they said that they are away', () => {

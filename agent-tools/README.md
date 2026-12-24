@@ -140,13 +140,13 @@ matches decides:
 
 1. They said "I'm away", and have not said "I'm back" since: `away`.
 2. The screen is locked: `away`.
-3. A session asked them something more than ten minutes ago, and they have written to no session
-   since: `away`. **Not yet in force:** the command does not read the sessions yet.
+3. A session has waited for them for more than ten minutes, and they have written to no session
+   since it began to wait: `away`.
 4. A key or the mouse was used here in the last 15 minutes: `here`.
 5. Otherwise: `away`.
 
 If what they said, the lock or the idle time cannot be read, the answer is `away`. If the sessions
-cannot be told, rule 3 is passed over.
+cannot be told, or whether they wrote to one, rule 3 is passed over.
 
 It is a best guess, and only a Mac can be read: on another computer the answer is `unknown`, unless
 they said that they are away. Whether the idle time is right after the computer slept without a lock
@@ -160,15 +160,16 @@ whole computer. `away` outranks what is measured, and `back` goes back to measur
 is no answer. pnpm reports 10 and 11 as a failed command, which they are not.
 
 **From another program**, run the built file with Node, from any folder:
-`node <checkout>/agent-tools/dist/src/bin/presence.js`. It starts at most two programs, one after
-another, and kills each after one second, so it cannot hang on them.
+`node <checkout>/agent-tools/dist/src/bin/presence.js`. It starts at most three programs, one
+after another, and stops each after one second.
 
 ### Put lines into this computer's Claude Code settings
 
 `pnpm agent-tools:local-settings add <lines file>` puts the lines of a small JSON file into
 `.claude/settings.local.json` of the checkout it is run in, and `remove` takes the same lines out
 again. That file must exist; one that holds `{}` is enough. The human engineer runs the command, in
-their own terminal: it refuses to run anywhere else. A lines file holds `env`, `hooks` or both, and
+their own terminal. It needs a terminal, which stops an accidental run and not a determined program.
+A lines file holds `env`, `hooks` or both, and
 nothing else. The command:
 
 - shows the settings file's name and the exact lines, and writes only when they type `yes`; any

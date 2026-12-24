@@ -168,7 +168,9 @@ when its window closes, or when they type to any session. No hook writes or
 clears anything. One limit is accepted, since the answer is a best guess: if
 they answer a newer card and leave the old one standing, the files do not show
 it, and the answer is `away` until they type or deal with the old one. If the
-files cannot be told, rule 3 is passed over.
+files cannot be told, or a `promptedAt` cannot, rule 3 is passed over. A call
+from a plain terminal has no session file of its own: for this rule, that is no
+fault.
 
 **A message by Remote Control has no rule.** In the session logs of two weeks,
 no field was found that tells such a message from one typed here. When they
@@ -290,11 +292,11 @@ Step 1c:
 
 Each is one pull request, with a budget of two review rounds.
 
-| Step | What the human engineer then sees | It waits for |
-| --- | --- | --- |
-| 1a. The "needs you" line | The names of the sessions that need them, in every window | Nothing |
+| Step                                        | What the human engineer then sees                                                  | It waits for                            |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------- |
+| 1a. The "needs you" line                    | The names of the sessions that need them, in every window                          | Nothing                                 |
 | 1b. The command, and the sound that asks it | The sound plays only when they are here, and no card is raised while they are away | 1a, for its reader of the session files |
-| 1c. The icon, and the five icons gone | `💻` or `🚶` in every window | 1b |
+| 1c. The icon, and the five icons gone       | `💻` or `🚶` in every window                                                       | 1b                                      |
 
 **Observed for 1b on 2026-12-24.** `waiting` ended within a second of a prompt's
 approval, while the approved command ran for a minute more, and within two
