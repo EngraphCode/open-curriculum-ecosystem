@@ -35,7 +35,8 @@ meets one says so. Neither renames one thing as another:
 
 These limits are the Coordinator's to keep, and no program checks them: at most four at once, the ten
 minutes of a work plan, and the two caps on fixes and reruns (see "Size and splitting of a delivery
-plan"). A program holds every plan to the size and the folder that `planning.ttl` gives its tier.
+plan"). A program holds every plan to the folder that `planning.ttl` gives its tier, and each that has
+not ended to the size.
 Where the table's last column differs from it, `planning.ttl` wins. The
 ten minutes are those of its one Implementer, from its start until its own proofs pass, less the wait
 for the premise check. An estimate over ten is split before the start. A run that passes ten finishes
