@@ -47,6 +47,8 @@
     "agent-tools:codex-exec": "pnpm -C agent-tools run codex-exec",
     "agent-tools:plans": "pnpm -C agent-tools run plans",
     "agent-tools:session-cost": "pnpm -C agent-tools run session-cost",
+    "agent-tools:presence": "pnpm -C agent-tools run presence",
+    "agent-tools:local-settings": "pnpm -C agent-tools run local-settings",
     "agent-tools:pr-watch": "pnpm -C agent-tools run pr-watch",
     "agent-tools:repo-check": "pnpm --fail-if-no-match --filter @oaknational/agent-tools repo-check",
     "agent-tools:gate-slot": "pnpm --fail-if-no-match --filter @oaknational/agent-tools gate-slot",
