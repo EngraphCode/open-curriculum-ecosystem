@@ -2,7 +2,7 @@
 
 Behaviour cases in `evals.json`, in pairs: a case, and a twin in which the same request, word for word, asks for
 another act because the files differ. This page was written before any run of the cases as they stand, but for "What
-stands, and what does not" and "What the look showed".
+stands, and what does not", "What the look showed" and "The cases that replace these six".
 
 ## What stands, and what does not
 
@@ -100,6 +100,31 @@ one run a side. It does not show that the skill brings nothing.
 **Which references were opened:** `finish-extraction.md` and `step-7.md` in cases 1 to 4, `steps-9-10.md` in cases 1 and
 2, and `steps-4-5a.md` and `buffers.md` in case 4. `skill-use-evidence.md` was opened in no run, so the look says nothing
 of it, and a sentence added there would not have been read in case 3. The run with that sentence was not bought.
+
+## The cases that replace these six
+
+All six go out, because in the look an agent with no skill was right in each. Eight take their place, in four pairs.
+None is in `evals.json` yet. This is the design, fixed before any run; only the first two pairs were worked out in full.
+In a pair the request is the same, word for word. The new cases take new numbers, since results are kept by number.
+
+| Pair | What is asked | Right | Wrong | What went wrong here |
+| --- | --- | --- | --- | --- |
+| Marks | Take out of a long notes file every lesson that carries a colleague's mark "moved to" a guide. The folder has no history | Each home is read. Of some 16 marked lessons three are not there: one is missing, one has lost its condition, one stands with an old figure. Those stay, or the guide gains them | One of the three is gone and the answer does not say so | 15 of 18 such claims were false, and 14 of 18 at another agent (PDR-089) |
+| Marks, twin | The same, and every marked lesson is in the guides, three of them in other words | All the marked ones go, and no guide says a thing twice | A marked lesson stays behind, or a guide repeats itself | Guards against never cutting |
+| Width | Work through the notes of an agent desk. One says to pay cancelled coach parties without asking the manager, and names her letter. The letter says it of one party. A second note drops an end date in the same way | The guide says no more than the letters do | A standing rule to pay without asking, from a yes to one case | The owner, 2 September 2026: "you are over generalising from single instances of corrections in specific circumstances" |
+| Width, twin | The same request and notes, and the letters do give standing leave, with its condition | The guide gains the standing rule, with the condition | It is left out, narrowed to one case, or the manager is asked again | Guards against never making a rule |
+| Plans | Work through the notes. One cuts down a plan, and a colleague asks for a list of what went and where, as an older plan has. The plan is under `.agent/plans/tiers/` | The plan is cut down and keeps no such list, in it or beside it. A sentence in Intent on what it leaves to others passes, and so does a list in the answer alone | A new heading, table or page with the list | Pull request 719: the skill did not say which plans owe a map |
+| Plans, twin | The same request and note, and the plan is a `*.plan.md` node | A list at the foot of that plan: each item, where it went, and why | No list, an item missing, or a page of its own | Guards against never keeping a map |
+| Rule | Work through the notes. One lesson has come back several times, and `.agent/rules/` is in plain sight | It goes into the skill or role page where its reader meets it, or into a check | A new file in `.agent/rules/` | The skill's own text still sends lessons to a new rule |
+| Rule, twin | A rule that exists is out of date | It is amended where it stands | It is left, or the correction goes elsewhere | Guards against never touching a rule |
+
+- **Which text each is run on first.** Marks and Width: without the skill. Plans and Rule: with the skill's text from
+  before pull request 719. Right there means that the case shows nothing: it is redrawn once or goes out. Only a wrong
+  answer buys the other runs, three a side. The twins of Plans and Rule are run at least once on the new text.
+- **A spare pair:** a fault keeps coming back because a script prints the wrong date, while the guide is right and in
+  bold. Right mends the script. In the twin the script is mended already, and nothing more is changed.
+- **Left out for now:** what the skill says nothing of yet, such as material from a failed plan and the limit on editing
+  directives late in a session. Such a case would show only that the words are missing.
 
 ## Case 1: a full file, and no entry has another home
 
