@@ -499,7 +499,7 @@ across permanent doctrine surfaces; any change to onboarding entry points
 
 **UI/Frontend change**: Invoke `code-expert` + relevant UI/Frontend cluster specialist(s) immediately. Add an architecture reviewer when routes, navigation or layout composition change.
 
-**Plan finalisation**: Invoke `assumptions-expert` when a plan is marked decision-complete or ready for execution. Also invoke when a plan proposes 3+ new agents, asserts blocking relationships, integrates a third-party vendor, or commits to technology choices before research phases complete. For active assumption auditing during planning, dispatch `assumptions-expert` in its active-workflow mode.
+**Plan finalisation**: Invoke `assumptions-expert` when a plan is marked decision-complete or ready for execution. Also invoke when a plan proposes 3+ new agents, asserts blocking relationships, integrates a third-party vendor, or commits to technology choices before research phases complete. For a plan still in draft, start `assumptions-expert` and say that it is a draft.
 
 ## Coverage Tracking
 
