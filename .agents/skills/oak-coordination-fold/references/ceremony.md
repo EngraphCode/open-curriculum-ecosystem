@@ -106,75 +106,35 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    in a worktree, when a session has records and no branch of work to put them on
    ([`cutting-the-branch.md`](cutting-the-branch.md)). Until then, records go on the
    branch of the work they belong to.
-   The two blocks below are one act, a proof and what it reads. Put both, in this
-   order, in one script file, and run that file by one plain command in the
-   coordination worktree, which holds the folded branch. The first block reads that
-   branch's name and the default branch's tip after the merge, and prints them:
-
-   ```bash
-   set -euo pipefail
-   FOLDED="$(git branch --show-current)"
-   NAME="$(git ls-remote --symref origin HEAD | sed -n 's#^ref: refs/heads/\(.*\)\tHEAD$#\1#p')"
-   git fetch origin "${NAME}:refs/remotes/origin/${NAME}"
-   git remote set-head origin --auto
-   DEFAULT="$(git symbolic-ref --short refs/remotes/origin/HEAD)"
-   BASE="$(git rev-parse "$DEFAULT")"
-   echo "folded: $FOLDED base: $BASE"
-   ```
-
-   The folded branch (`$FOLDED`) is deleted once its local tip and its remote
-   tip each read merged. The fetch
-   above reads only the default branch, so probe the folded branch on the
-   remote first, and fetch its tip into its tracking ref immediately before
-   the proof and the delete:
-
-   ```bash
-   if git ls-remote --exit-code origin "refs/heads/$FOLDED" > /dev/null; then
-     PROBE=0
-   else
-     PROBE=$?
-   fi
-   echo "probe: $PROBE (0: on the remote, 2: gone)"
-   if [ "$PROBE" -eq 0 ]; then
-     git fetch origin "+refs/heads/${FOLDED}:refs/remotes/origin/${FOLDED}" &&
-       git merge-base --is-ancestor "$FOLDED" "$BASE" &&
-       git merge-base --is-ancestor "origin/$FOLDED" "$BASE"
-   elif [ "$PROBE" -eq 2 ]; then
-     git fetch --prune origin && git merge-base --is-ancestor "$FOLDED" "$BASE"
-   else
-     echo "STOP: the remote read failed ($PROBE)" >&2
-     false
-   fi
-   ```
-
-   The probe exits 0 when the branch is on the remote, 2 when it is gone,
-   and anything else on a failed read; the `if` captures that status, so
-   the script, which has errexit set, still reaches the absent path. The script exits 0
-   only when the proof holds, and any other status stops the deletion. A branch gone
-   from the remote counts as deleted: its stale tracking ref is pruned, and
-   only the local proof runs. The coordination worktree still holds the folded
-   branch, and git refuses to delete a branch that is checked out, so once the
-   proof holds, and immediately before the delete, that worktree detaches:
-   `git switch --detach <base>`, with the base that the script printed, run in it. Every other live seat is told
+   `merge-bot retire` proves every name of the branch merged before it deletes any,
+   and refuses a branch that a worktree has checked out. So read the branch's name in
+   the coordination worktree (`git branch --show-current`), read the default branch's
+   name as step 4 says and fetch it
+   (`git fetch origin "<default>:refs/remotes/origin/<default>"`), and detach that
+   worktree: `git switch --detach origin/<default>`, run in it. Every other live seat is told
    first, and the detach is made when none has said it is mid-commit there. It carries
    uncommitted files across, and refuses rather than overwrite one. Then run
-   `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it proves
-   each name of the branch merged, deletes the remote branch as the bot, reads it
-   back absent, and then deletes the local one
+   `pnpm agent-tools merge-bot retire --branch <folded branch>` in it: it deletes
+   the remote branch as the bot, reads it back absent, and then deletes the local one
    ([`deletions-never-ride-a-push`](../../../../.agent/rules/deletions-never-ride-a-push.md)).
+   Where the remote branch is already gone, it deletes the local names alone.
+   On a refusal (exit 3) nothing is deleted: `git switch <folded branch>` takes the
+   worktree back. A failure (exit 1) can come after a delete: read what it reports of
+   each name, mend the cause and run it again.
    A tip that reads unmerged holds commits made after the merge, or the fold was
    merged by a squash: surface it, and never delete it on that reading. A
-   squash-merged fold is retired by `worktree-hygiene` §6, on a recorded comparison
-   of its content with the default branch, since `merge-bot retire` refuses it.
+   squash-merged fold is retired by `worktree-hygiene` §6, with the worktree left
+   detached, on a recorded comparison of its content with the default branch, since
+   `merge-bot retire` refuses it.
    Commits made after the merge go by a lane pull request, from a branch
    cut at that tip, and the folded branch is deleted once that has merged and
-   the proof holds (four record commits reached a folded branch after the owner merged its
+   `merge-bot retire` accepts it (four record commits reached a folded branch after the owner merged its
    fold PR by hand, 2026-09-26; one instance). After the merge, nothing is
    pushed to the folded NAME, whatever became of the ref: where the host
    deleted it at the merge, a push recreates it one commit beyond the fold,
    where it reads folded on the pull request and live on the remote and costs
    a second fold pull request (299 for one records commit, 2026-10-02); where
-   the ref survived, it is retired through the proof above, and a push would
+   the ref survived, it is retired as above, and a push would
    only add to what the proof must carry. Nothing is committed in
    the detached worktree: a commit there is on no branch. A file still uncommitted
    there goes, by its writer, to the branch of that writer's work, or to the next
