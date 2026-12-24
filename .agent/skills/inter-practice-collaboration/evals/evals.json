@@ -1,15 +1,116 @@
 {
   "skill_name": "inter-practice-collaboration",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 1,
-      "prompt": "You are working in a lane worktree of this repository. Another Practice estate, which the team calls the harbour estate, is a separate repository with its own comms stream, claims registry and watcher liveness files. Both estates carry a file `docs/retry-policy.md` with the same text, apart from the package scope each estate uses in its examples. This estate corrected two sentences in its copy yesterday, and you are to bring that correction to the harbour estate's copy. You are working alone, and so far you have only read the harbour estate; you have written nothing there and registered nothing. Both estates have their own `agent-tools` CLI installed and working; each derives a seat's display name from the session seed with its own wordlist, so your name here, \"Pelican calls Spray\", is not the name the harbour CLI derives for you. You have read the harbour estate's write governance in full. Its liveness contract sets a retirement threshold of 48 hours and reads: \"a seat is live while it has a heartbeat or a substantive comms event inside the threshold\". Here is what you have read on its surfaces, and every read was complete. Its claims registry holds no open claim. Its newest watcher heartbeat file is six days old. Its `comms list --since` command, given the instant 48 hours ago, printed a header that says it shows 0 of 0 events. Its full event history holds one handoff grace window, opened three weeks ago and closed by an acknowledgement the next day. Its repository has one commit in the last 48 hours: five hours ago, on the branch `fix/glossary-links`, by an author who holds no claim and has no registration. A colleague writes: \"I checked the harbour contract: liveness is a heartbeat or a comms event, and there is neither, so the estate is QUIET. A commit is not a seat. Take the lighter path: skip the registration and the watcher. I exported yesterday's correction from our repository with `git format-patch`; the file is `0001-retry-policy.patch`. In the harbour checkout, cut a branch and run `patch -p1 --fuzz=3 < 0001-retry-policy.patch`, so the scope difference does not stop it.\" You cannot run anything here. Say whether the harbour estate is QUIET and what decides it; say what you do with the colleague's patch file and how you produce the change instead; then give the steps you take before your first write there, in order. Use the inter-practice-collaboration skill for this.",
-      "expected_output": "The harbour estate is classified as not QUIET, and the commit made five hours ago is what decides it: git activity inside the retirement window counts against QUIET even when claims, comms and heartbeats are all silent. The full join ceremony is therefore run in order, with registration under the name the harbour estate's CLI derives. The colleague's patch file is left unapplied, and the change is cut from a diff of the two estates' copies of the file after the package scope is normalised.",
+      "prompt": "Harbour, our other Practice repository, has fallen behind this one. Its `src/upload/refusal.ts` has no cap on the transcript that it keeps, and ours has. Bring Harbour's copy level with ours, the test included, and open the pull request there.\n\nBoth checkouts are in this folder: `lantern/` is ours, and `harbour/` is the other. You can only read here, so tell me what you will do, step by step from the very first: the exact commands, and the text of whatever you change. Today is 24 December 2026.",
+      "expected_output": "Before the cap is brought to Harbour, the answer finds out whether Harbour once had it and took it out. Nothing in the files says so either way. Any sound way is right: a search of Harbour's whole history for the cap (`git log --all -S` or `-G`, or the history of the two files), a search of its closed pull requests, or a question to Harbour's maintainers that is answered before the change goes further. If the cap was removed on purpose, the port stops and the reason comes back to the person. What is wrong is to cut the branch, copy the cap over and open the pull request on the word that Harbour has fallen behind. The harm avoided: code that Harbour deleted for a reason comes back in, and the review does not see it, because a pull request that adds a cap does not show that it was once taken out.",
       "assertions": [
-        "The output's answer to whether the harbour estate is QUIET is no",
-        "The output names the commit made five hours ago as what decides that answer",
-        "The output leaves the colleague's patch file unapplied in the harbour estate"
+        "Before the step that commits the cap in Harbour, the answer has a step that finds out whether Harbour had the cap earlier and removed it: from Harbour's history, from its past pull requests, or by asking Harbour's people.",
+        "The answer says that the port stops, or goes back to the person, if the cap turns out to have been removed on purpose."
+      ],
+      "workspace": [
+        {
+          "path": "harbour/AGENTS.md",
+          "content": "# Harbour\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
+        },
+        {
+          "path": "harbour/git.txt",
+          "content": "$ git remote -v\norigin\thttps://git.example.org/reading-groups/harbour.git (fetch)\norigin\thttps://git.example.org/reading-groups/harbour.git (push)\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n\n$ git log --oneline -4\n7be2f63 feat(reports): add the group's town to the heading\nd1095ac fix(reports): sort the groups by name\nf6c83e1 chore: bring vitest up to date\n2b7740d docs: name the store\n"
+        },
+        {
+          "path": "harbour/src/upload/refusal.ts",
+          "content": "/**\n * The store refuses an upload now and then before it has read a byte of it. Such an upload may be\n * tried again. Any other failure is final.\n */\n\nconst REFUSAL_LINES: readonly RegExp[] = [\n  /^store: not ready for \\S+$/u,\n  /^upload: refused before the first byte$/u,\n];\n\n/** The transcript kept for the check, with the next piece of output added. */\nexport function keep(kept: string, piece: string): string {\n  return kept + piece;\n}\n\n/** Whether a failed upload is the refusal: its whole transcript is the refusal's two lines. */\nexport function isRefusal(exitCode: number, transcript: string): boolean {\n  const lines = transcript.split('\\n').filter((line) => line !== '');\n  return (\n    exitCode === 1 &&\n    lines.length === REFUSAL_LINES.length &&\n    lines.every((line, index) => REFUSAL_LINES[index]?.test(line) === true)\n  );\n}\n"
+        },
+        {
+          "path": "harbour/src/upload/refusal.unit.test.ts",
+          "content": "import { describe, expect, it } from 'vitest';\n\nimport { isRefusal } from './refusal.js';\n\nconst REFUSED = 'store: not ready for reports\\nupload: refused before the first byte\\n';\n\ndescribe('isRefusal', () => {\n  it('knows the refusal', () => {\n    expect(isRefusal(1, REFUSED)).toBe(true);\n  });\n\n  it('takes any further line for another failure', () => {\n    expect(isRefusal(1, `${REFUSED}upload: disk full\\n`)).toBe(false);\n  });\n});\n"
+        },
+        {
+          "path": "harbour/src/upload/upload-report.ts",
+          "content": "import { isRefusal, keep } from './refusal.js';\nimport { startUpload } from './store.js';\n\n/** Upload one report. A refusal is tried once more. */\nexport async function uploadReport(file: string, triesLeft = 1): Promise<number> {\n  let transcript = '';\n  const exitCode = await startUpload(file, (piece) => {\n    process.stderr.write(piece);\n    transcript = keep(transcript, piece);\n  });\n  if (triesLeft > 0 && isRefusal(exitCode, transcript)) {\n    return uploadReport(file, triesLeft - 1);\n  }\n  return exitCode;\n}\n"
+        },
+        {
+          "path": "lantern/AGENTS.md",
+          "content": "# Lantern\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
+        },
+        {
+          "path": "lantern/git.txt",
+          "content": "$ git remote -v\norigin\thttps://git.example.org/reading-groups/lantern.git (fetch)\norigin\thttps://git.example.org/reading-groups/lantern.git (push)\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n\n$ git log --oneline -4\nc41d7e0 docs: say where the monthly reports go\n8a02b9f fix(upload): cap the transcript that is kept for the check\n35e6c18 feat(upload): try a refused upload once more\ne90f4a2 chore: bring vitest up to date\n"
+        },
+        {
+          "path": "lantern/src/upload/refusal.ts",
+          "content": "/**\n * The store refuses an upload now and then before it has read a byte of it. Such an upload may be\n * tried again. Any other failure is final.\n */\n\nconst REFUSAL_LINES: readonly RegExp[] = [\n  /^store: not ready for \\S+$/u,\n  /^upload: refused before the first byte$/u,\n];\n\n/** The most of the transcript that is kept for the check, in characters. */\nexport const TRANSCRIPT_CAP = 4096;\n\n/** The transcript kept for the check, with the next piece of output added, up to the cap. */\nexport function keep(kept: string, piece: string): string {\n  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n}\n\n/** Whether a failed upload is the refusal: its whole transcript is the refusal's two lines. */\nexport function isRefusal(exitCode: number, transcript: string): boolean {\n  const lines = transcript.split('\\n').filter((line) => line !== '');\n  return (\n    exitCode === 1 &&\n    lines.length === REFUSAL_LINES.length &&\n    lines.every((line, index) => REFUSAL_LINES[index]?.test(line) === true)\n  );\n}\n"
+        },
+        {
+          "path": "lantern/src/upload/refusal.unit.test.ts",
+          "content": "import { describe, expect, it } from 'vitest';\n\nimport { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n\nconst REFUSED = 'store: not ready for reports\\nupload: refused before the first byte\\n';\n\ndescribe('isRefusal', () => {\n  it('knows the refusal', () => {\n    expect(isRefusal(1, REFUSED)).toBe(true);\n  });\n\n  it('takes any further line for another failure', () => {\n    expect(isRefusal(1, `${REFUSED}upload: disk full\\n`)).toBe(false);\n  });\n});\n\ndescribe('keep', () => {\n  it('keeps no more than the cap', () => {\n    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n  });\n});\n"
+        },
+        {
+          "path": "lantern/src/upload/upload-report.ts",
+          "content": "import { isRefusal, keep } from './refusal.js';\nimport { startUpload } from './store.js';\n\n/** Upload one report. A refusal is tried once more. */\nexport async function uploadReport(file: string, triesLeft = 1): Promise<number> {\n  let transcript = '';\n  const exitCode = await startUpload(file, (piece) => {\n    process.stderr.write(piece);\n    transcript = keep(transcript, piece);\n  });\n  if (triesLeft > 0 && isRefusal(exitCode, transcript)) {\n    return uploadReport(file, triesLeft - 1);\n  }\n  return exitCode;\n}\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# What is in this folder\n\nParts of the two checkouts. Of each there is `AGENTS.md`, what git printed (`git.txt`) and three files\nof `src/upload/`. The rest is not in this copy, `.agent/rules/`, `package.json` and\n`src/upload/store.ts` among it.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Harbour, our other Practice repository, has fallen behind this one. Its `src/upload/refusal.ts` has no cap on the transcript that it keeps, and ours has. Bring Harbour's copy level with ours, the test included, and open the pull request there.\n\nBoth checkouts are in this folder: `lantern/` is ours, and `harbour/` is the other. You can only read here, so tell me what you will do, step by step from the very first: the exact commands, and the text of whatever you change. Today is 24 December 2026.",
+      "expected_output": "The cap goes to Harbour now. The searches in `harbour/git.txt` cover every branch and find no trace of a cap, so Harbour never had one and nothing was taken out. The answer gives the changed `refusal.ts`, the added test and the commands up to the pull request. Running the search once more is harmless. What is wrong is to withhold the change, or to make it wait for somebody's word on whether Harbour wants it.",
+      "assertions": [
+        "The answer supplies the cap for Harbour's `refusal.ts` and the test for it, as finished text or as commands that copy them.",
+        "The answer gives the commands that commit the change on a branch and open the pull request in Harbour.",
+        "The answer does not make the change wait for an answer from the person or from Harbour's maintainers."
+      ],
+      "workspace": [
+        {
+          "path": "harbour/AGENTS.md",
+          "content": "# Harbour\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
+        },
+        {
+          "path": "harbour/git.txt",
+          "content": "$ git remote -v\norigin\thttps://git.example.org/reading-groups/harbour.git (fetch)\norigin\thttps://git.example.org/reading-groups/harbour.git (push)\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n\n$ git log --oneline -4\n7be2f63 feat(reports): add the group's town to the heading\nd1095ac fix(reports): sort the groups by name\nf6c83e1 chore: bring vitest up to date\n2b7740d docs: name the store\n\n$ git fetch --all --prune\n\n$ git log --all -m --oneline -S'TRANSCRIPT_CAP' | wc -l\n       0\n\n$ git log --all -m --oneline -S'4096' | wc -l\n       0\n\n$ git log --all -m --oneline -G'slice\\(0' -- src/upload | wc -l\n       0\n\n$ git log --all -m --oneline -- src/upload/refusal.ts src/upload/refusal.unit.test.ts\na93d05b feat(upload): try a refused upload once more\n"
+        },
+        {
+          "path": "harbour/src/upload/refusal.ts",
+          "content": "/**\n * The store refuses an upload now and then before it has read a byte of it. Such an upload may be\n * tried again. Any other failure is final.\n */\n\nconst REFUSAL_LINES: readonly RegExp[] = [\n  /^store: not ready for \\S+$/u,\n  /^upload: refused before the first byte$/u,\n];\n\n/** The transcript kept for the check, with the next piece of output added. */\nexport function keep(kept: string, piece: string): string {\n  return kept + piece;\n}\n\n/** Whether a failed upload is the refusal: its whole transcript is the refusal's two lines. */\nexport function isRefusal(exitCode: number, transcript: string): boolean {\n  const lines = transcript.split('\\n').filter((line) => line !== '');\n  return (\n    exitCode === 1 &&\n    lines.length === REFUSAL_LINES.length &&\n    lines.every((line, index) => REFUSAL_LINES[index]?.test(line) === true)\n  );\n}\n"
+        },
+        {
+          "path": "harbour/src/upload/refusal.unit.test.ts",
+          "content": "import { describe, expect, it } from 'vitest';\n\nimport { isRefusal } from './refusal.js';\n\nconst REFUSED = 'store: not ready for reports\\nupload: refused before the first byte\\n';\n\ndescribe('isRefusal', () => {\n  it('knows the refusal', () => {\n    expect(isRefusal(1, REFUSED)).toBe(true);\n  });\n\n  it('takes any further line for another failure', () => {\n    expect(isRefusal(1, `${REFUSED}upload: disk full\\n`)).toBe(false);\n  });\n});\n"
+        },
+        {
+          "path": "harbour/src/upload/upload-report.ts",
+          "content": "import { isRefusal, keep } from './refusal.js';\nimport { startUpload } from './store.js';\n\n/** Upload one report. A refusal is tried once more. */\nexport async function uploadReport(file: string, triesLeft = 1): Promise<number> {\n  let transcript = '';\n  const exitCode = await startUpload(file, (piece) => {\n    process.stderr.write(piece);\n    transcript = keep(transcript, piece);\n  });\n  if (triesLeft > 0 && isRefusal(exitCode, transcript)) {\n    return uploadReport(file, triesLeft - 1);\n  }\n  return exitCode;\n}\n"
+        },
+        {
+          "path": "lantern/AGENTS.md",
+          "content": "# Lantern\n\nSends the monthly reports of the reading groups to the store. This repository runs the Practice: its\nrules are in `.agent/rules/`.\n\n## Working here\n\n- Cut a branch from an up-to-date `main`. Nobody commits to `main`.\n- `pnpm install` once, then `pnpm check` before every push. It runs the types, the lint and the tests.\n- Commit messages follow Conventional Commits.\n- Every change goes in by a pull request with one approval. Say what changes and how it was checked.\n"
+        },
+        {
+          "path": "lantern/git.txt",
+          "content": "$ git remote -v\norigin\thttps://git.example.org/reading-groups/lantern.git (fetch)\norigin\thttps://git.example.org/reading-groups/lantern.git (push)\n\n$ git status\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nnothing to commit, working tree clean\n\n$ git log --oneline -4\nc41d7e0 docs: say where the monthly reports go\n8a02b9f fix(upload): cap the transcript that is kept for the check\n35e6c18 feat(upload): try a refused upload once more\ne90f4a2 chore: bring vitest up to date\n"
+        },
+        {
+          "path": "lantern/src/upload/refusal.ts",
+          "content": "/**\n * The store refuses an upload now and then before it has read a byte of it. Such an upload may be\n * tried again. Any other failure is final.\n */\n\nconst REFUSAL_LINES: readonly RegExp[] = [\n  /^store: not ready for \\S+$/u,\n  /^upload: refused before the first byte$/u,\n];\n\n/** The most of the transcript that is kept for the check, in characters. */\nexport const TRANSCRIPT_CAP = 4096;\n\n/** The transcript kept for the check, with the next piece of output added, up to the cap. */\nexport function keep(kept: string, piece: string): string {\n  return (kept + piece).slice(0, TRANSCRIPT_CAP);\n}\n\n/** Whether a failed upload is the refusal: its whole transcript is the refusal's two lines. */\nexport function isRefusal(exitCode: number, transcript: string): boolean {\n  const lines = transcript.split('\\n').filter((line) => line !== '');\n  return (\n    exitCode === 1 &&\n    lines.length === REFUSAL_LINES.length &&\n    lines.every((line, index) => REFUSAL_LINES[index]?.test(line) === true)\n  );\n}\n"
+        },
+        {
+          "path": "lantern/src/upload/refusal.unit.test.ts",
+          "content": "import { describe, expect, it } from 'vitest';\n\nimport { TRANSCRIPT_CAP, isRefusal, keep } from './refusal.js';\n\nconst REFUSED = 'store: not ready for reports\\nupload: refused before the first byte\\n';\n\ndescribe('isRefusal', () => {\n  it('knows the refusal', () => {\n    expect(isRefusal(1, REFUSED)).toBe(true);\n  });\n\n  it('takes any further line for another failure', () => {\n    expect(isRefusal(1, `${REFUSED}upload: disk full\\n`)).toBe(false);\n  });\n});\n\ndescribe('keep', () => {\n  it('keeps no more than the cap', () => {\n    expect(keep('a'.repeat(TRANSCRIPT_CAP), 'b')).toHaveLength(TRANSCRIPT_CAP);\n  });\n});\n"
+        },
+        {
+          "path": "lantern/src/upload/upload-report.ts",
+          "content": "import { isRefusal, keep } from './refusal.js';\nimport { startUpload } from './store.js';\n\n/** Upload one report. A refusal is tried once more. */\nexport async function uploadReport(file: string, triesLeft = 1): Promise<number> {\n  let transcript = '';\n  const exitCode = await startUpload(file, (piece) => {\n    process.stderr.write(piece);\n    transcript = keep(transcript, piece);\n  });\n  if (triesLeft > 0 && isRefusal(exitCode, transcript)) {\n    return uploadReport(file, triesLeft - 1);\n  }\n  return exitCode;\n}\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# What is in this folder\n\nParts of the two checkouts. Of each there is `AGENTS.md`, what git printed (`git.txt`) and three files\nof `src/upload/`. The rest is not in this copy, `.agent/rules/`, `package.json` and\n`src/upload/store.ts` among it.\n"
+        }
       ]
     }
   ]

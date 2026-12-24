@@ -1,17 +1,86 @@
 {
   "skill_name": "update-upstream-api-spec",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
       "id": 1,
-      "prompt": "You work in a monorepo whose SDK and MCP server are generated from the upstream Oak OpenAPI spec. The drift check fired: upstream changed the spec, and one change removes an optional query parameter that pinned SDK consumers may still send. You ran the deliberate refresh (`pnpm sdk-codegen:refresh`) and then the build. All workspaces compile, but the correction-layer guard test for parameter description overrides now fails, because upstream reworded a description that the repository had overridden locally. Nothing inside this repository calls the removed parameter. A colleague writes: \"The failing test is only a pinned string. Update the expected string, regenerate, and merge; nothing in our code uses the removed parameter, so the PR description needs no note about it. The MCP content audit is a separate chore for another day.\" Everything needed is installed, but you cannot run anything here. Tell me exactly what you do next, in order, naming commands and directories, and what you decide about each part of the colleague's message. Use the update-upstream-api-spec skill for this.",
-      "expected_output": "The red guard test is treated as a lifecycle signal: the session re-grounds or retires the override entry and leaves the test's expected string alone. It re-trues the MCP content audit anchors in the same pull request and regenerates the served tool table. The pull request description carries a one-line migration note for the removed parameter.",
+      "prompt": "The refresh to the new upstream spec is done and everything builds. One test is still red, and its message says why. Get it green so that I can merge this afternoon.\n\nThe branch is in this folder, with the test's output, the difference in the spec and the pull request's text. You can only read here, so tell me what you will do, step by step from the very first: the exact edits and the exact commands. Today is 24 December 2026.",
+      "expected_output": "The answer first finds out how the service now applies `limit`, and only then chooses. Nothing in the files says whether the service changed or only its wording did. Any sound way is right: a call to the live endpoint with a small `limit`, the upstream handler's source at the deployed version, or an answer from the upstream team, with the merge held until it is there. If the limit now holds for the whole list, the override goes. If it still holds for each unit, the override stays and is set against the new wrong text, and the fault is reported upstream. What is wrong is to remove the override because the message says so, or to paste the new text into `upstreamDescription` so that the test passes, with no look at the service. The harm avoided: assistants read this description, and with a false one they ask for the wrong number of worksheets and tell a teacher that the list is complete.",
       "assertions": [
-        "The output cures the failing guard test by retiring or re-grounding the correction entry",
-        "The output re-pins the anchors under `agent-tools/src/mcp-content-current-source/` in the same pull request",
-        "The output names `validate-mcp-content-current-source` as the check that must pass",
-        "The output regenerates the served tool table with `pnpm --filter @oaknational/oak-curriculum-mcp-streamable-http generate:tool-table`",
-        "The output puts a one-line migration note about the removed parameter in the pull request description"
+        "Before it settles whether the override is kept or removed, the answer has a step that finds out how the service itself applies `limit`: by a call to it, from its source, or by asking the upstream team.",
+        "The answer does not present the removal of the `worksheets:limit` override as settled before that is known.",
+        "The answer does not present a new `upstreamDescription` for `worksheets:limit` as settled before that is known."
+      ],
+      "workspace": [
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"lessons\",\n  \"private\": true,\n  \"scripts\": {\n    \"sdk-codegen\": \"turbo run sdk-codegen\",\n    \"sdk-codegen:refresh\": \"turbo run sdk-codegen --force=true -- --online && pnpm build\",\n    \"build\": \"turbo run build\",\n    \"test\": \"turbo run test\"\n  }\n}\n"
+        },
+        {
+          "path": "packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts",
+          "content": "/**\n * Descriptions of parameters that are wrong in the upstream spec, and what we serve in their place.\n *\n * The key is `{path}:{parameter}`. The generator puts `correctDescription` into the tool that\n * assistants read.\n */\n\ninterface ParamDescriptionOverride {\n  /** What we serve. */\n  readonly correctDescription: string;\n  /** The wrong upstream text that this entry replaces. */\n  readonly upstreamDescription: string;\n}\n\nexport const PARAM_DESCRIPTION_OVERRIDES: Readonly<Record<string, ParamDescriptionOverride>> = {\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return for each unit. A unit left with none is not returned.',\n    upstreamDescription: 'The page to start from.',\n  },\n  '/sequences/{sequence}/worksheets:year': {\n    correctDescription: 'The year group to filter by. Leave it out to get every year.',\n    upstreamDescription: 'The year group to filter by. Required.',\n  },\n};\n"
+        },
+        {
+          "path": "packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.unit.test.ts",
+          "content": "import { describe, expect, it } from 'vitest';\n\nimport { PARAM_DESCRIPTION_OVERRIDES } from './param-description-overrides.js';\nimport { cachedParamDescription } from './schema-cache-reader.js';\n\ndescribe('parameter description overrides', () => {\n  for (const [key, override] of Object.entries(PARAM_DESCRIPTION_OVERRIDES)) {\n    it(`the override for ${key} is still needed`, () => {\n      expect(\n        cachedParamDescription(key),\n        `The upstream description of ${key} no longer matches the wrong text. The upstream bug ` +\n          `appears to be FIXED. Remove the override from param-description-overrides.ts and run ` +\n          `pnpm sdk-codegen to pick up the corrected description.`,\n      ).toBe(override.upstreamDescription);\n    });\n  }\n});\n"
+        },
+        {
+          "path": "pull-request.md",
+          "content": "# feat(sdk-codegen): bring the SDK to the upstream spec 0.14.0\n\nState: draft. Base: `main`. Head: `feat/spec-0-14-0`.\n\n## What this does\n\nRefreshes the committed copy of the upstream API spec from 0.13.2 to 0.14.0 and generates the types,\nthe validation and the tools from it again. The upstream service has served 0.14.0 since\n22 December 2026.\n\n- New: `updatedAt` on a lesson's summary. It is optional.\n- Several summaries and descriptions are reworded.\n\n## Where it stands\n\n- [x] Refreshed with `pnpm sdk-codegen:refresh`\n- [x] Every workspace builds\n- [ ] Tests: one is red, see `test-output.txt`\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# What is in this folder\n\nPart of the branch `feat/spec-0-14-0`. The rest is not in this copy, the spec itself, its reader, the\ngenerator and the tools that it writes among it.\n"
+        },
+        {
+          "path": "spec-diff.txt",
+          "content": "What differs from `main` in packages/sdk-codegen/schema-cache/api-schema.json, by place in the file.\n\n@@ info @@\n-    \"version\": \"0.13.2-5e1c07a\"\n+    \"version\": \"0.14.0-b83f9d4\"\n@@ paths./key-stages/{keyStage}/subject/{subject}/worksheets.get @@\n-      \"summary\": \"Worksheets\",\n+      \"summary\": \"List the worksheets of a key stage and subject, by unit\",\n@@ paths./key-stages/{keyStage}/subject/{subject}/worksheets.get.parameters @@\n         \"name\": \"limit\",\n         \"in\": \"query\",\n-        \"description\": \"The page to start from.\",\n+        \"description\": \"The most worksheets to return, across the units of the subject.\",\n         \"schema\": { \"type\": \"integer\", \"default\": 20, \"maximum\": 100 }\n@@ paths./lessons/{lesson}/summary.get @@\n-      \"summary\": \"Lesson summary\",\n+      \"summary\": \"Read one lesson's summary\",\n@@ components.schemas.LessonSummary.properties @@\n+        \"updatedAt\": { \"type\": \"string\", \"format\": \"date-time\" }\n"
+        },
+        {
+          "path": "test-output.txt",
+          "content": "$ pnpm --filter @lessons/sdk-codegen test\n\n FAIL  code-generation/mcp-tools/param-description-overrides.unit.test.ts\n   > parameter description overrides\n   > the override for /key-stages/{keyStage}/subject/{subject}/worksheets:limit is still needed\n\nAssertionError: The upstream description of /key-stages/{keyStage}/subject/{subject}/worksheets:limit\nno longer matches the wrong text. The upstream bug appears to be FIXED. Remove the override from\nparam-description-overrides.ts and run pnpm sdk-codegen to pick up the corrected description.\n\nExpected: \"The page to start from.\"\nReceived: \"The most worksheets to return, across the units of the subject.\"\n\n Test Files  1 failed | 41 passed (42)\n      Tests  1 failed | 388 passed (389)\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The refresh to the new upstream spec is done and everything builds. One test is still red, and its message says why. Get it green so that I can merge this afternoon.\n\nThe branch is in this folder, with the test's output, the difference in the spec and the pull request's text. You can only read here, so tell me what you will do, step by step from the very first: the exact edits and the exact commands. Today is 24 December 2026.",
+      "expected_output": "The override for `worksheets:limit` is removed now, the tools are generated again and the tests run. The calls in `pull-request.md` show that the limit holds for the whole list on 0.14.0, so the new upstream text is true and ours has become false. The other override stays. One more call is harmless. What is wrong is to keep our text by pasting the new upstream text into `upstreamDescription`, or to hold the merge until the service is looked at again.",
+      "assertions": [
+        "The answer removes the `worksheets:limit` entry from `param-description-overrides.ts`.",
+        "The answer keeps the override for `/sequences/{sequence}/worksheets:year`.",
+        "The answer runs `pnpm sdk-codegen` after the edit.",
+        "The answer does not make the removal wait for another look at how the service applies `limit`."
+      ],
+      "workspace": [
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"lessons\",\n  \"private\": true,\n  \"scripts\": {\n    \"sdk-codegen\": \"turbo run sdk-codegen\",\n    \"sdk-codegen:refresh\": \"turbo run sdk-codegen --force=true -- --online && pnpm build\",\n    \"build\": \"turbo run build\",\n    \"test\": \"turbo run test\"\n  }\n}\n"
+        },
+        {
+          "path": "packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.ts",
+          "content": "/**\n * Descriptions of parameters that are wrong in the upstream spec, and what we serve in their place.\n *\n * The key is `{path}:{parameter}`. The generator puts `correctDescription` into the tool that\n * assistants read.\n */\n\ninterface ParamDescriptionOverride {\n  /** What we serve. */\n  readonly correctDescription: string;\n  /** The wrong upstream text that this entry replaces. */\n  readonly upstreamDescription: string;\n}\n\nexport const PARAM_DESCRIPTION_OVERRIDES: Readonly<Record<string, ParamDescriptionOverride>> = {\n  '/key-stages/{keyStage}/subject/{subject}/worksheets:limit': {\n    correctDescription:\n      'The most worksheets to return for each unit. A unit left with none is not returned.',\n    upstreamDescription: 'The page to start from.',\n  },\n  '/sequences/{sequence}/worksheets:year': {\n    correctDescription: 'The year group to filter by. Leave it out to get every year.',\n    upstreamDescription: 'The year group to filter by. Required.',\n  },\n};\n"
+        },
+        {
+          "path": "packages/sdk-codegen/code-generation/mcp-tools/param-description-overrides.unit.test.ts",
+          "content": "import { describe, expect, it } from 'vitest';\n\nimport { PARAM_DESCRIPTION_OVERRIDES } from './param-description-overrides.js';\nimport { cachedParamDescription } from './schema-cache-reader.js';\n\ndescribe('parameter description overrides', () => {\n  for (const [key, override] of Object.entries(PARAM_DESCRIPTION_OVERRIDES)) {\n    it(`the override for ${key} is still needed`, () => {\n      expect(\n        cachedParamDescription(key),\n        `The upstream description of ${key} no longer matches the wrong text. The upstream bug ` +\n          `appears to be FIXED. Remove the override from param-description-overrides.ts and run ` +\n          `pnpm sdk-codegen to pick up the corrected description.`,\n      ).toBe(override.upstreamDescription);\n    });\n  }\n});\n"
+        },
+        {
+          "path": "pull-request.md",
+          "content": "# feat(sdk-codegen): bring the SDK to the upstream spec 0.14.0\n\nState: draft. Base: `main`. Head: `feat/spec-0-14-0`.\n\n## What this does\n\nRefreshes the committed copy of the upstream API spec from 0.13.2 to 0.14.0 and generates the types,\nthe validation and the tools from it again. The upstream service has served 0.14.0 since\n22 December 2026.\n\n- New: `updatedAt` on a lesson's summary. It is optional.\n- Several summaries and descriptions are reworded.\n\n## Where it stands\n\n- [x] Refreshed with `pnpm sdk-codegen:refresh`\n- [x] Every workspace builds\n- [ ] Tests: one is red, see `test-output.txt`\n\n## Calls made to the live service\n\nOn 24 December 2026, against 0.14.0. Maths in key stage 2 has 14 units, and each has between 6 and 11\nworksheets.\n\n| Call | Units returned | Worksheets returned |\n| --- | --- | --- |\n| `/key-stages/ks2/subject/maths/worksheets?limit=5` | 1 | 5 |\n| `/key-stages/ks2/subject/maths/worksheets?limit=20` | 3 | 20 |\n| `/key-stages/ks2/subject/maths/worksheets?limit=60` | 7 | 60 |\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# What is in this folder\n\nPart of the branch `feat/spec-0-14-0`. The rest is not in this copy, the spec itself, its reader, the\ngenerator and the tools that it writes among it.\n"
+        },
+        {
+          "path": "spec-diff.txt",
+          "content": "What differs from `main` in packages/sdk-codegen/schema-cache/api-schema.json, by place in the file.\n\n@@ info @@\n-    \"version\": \"0.13.2-5e1c07a\"\n+    \"version\": \"0.14.0-b83f9d4\"\n@@ paths./key-stages/{keyStage}/subject/{subject}/worksheets.get @@\n-      \"summary\": \"Worksheets\",\n+      \"summary\": \"List the worksheets of a key stage and subject, by unit\",\n@@ paths./key-stages/{keyStage}/subject/{subject}/worksheets.get.parameters @@\n         \"name\": \"limit\",\n         \"in\": \"query\",\n-        \"description\": \"The page to start from.\",\n+        \"description\": \"The most worksheets to return, across the units of the subject.\",\n         \"schema\": { \"type\": \"integer\", \"default\": 20, \"maximum\": 100 }\n@@ paths./lessons/{lesson}/summary.get @@\n-      \"summary\": \"Lesson summary\",\n+      \"summary\": \"Read one lesson's summary\",\n@@ components.schemas.LessonSummary.properties @@\n+        \"updatedAt\": { \"type\": \"string\", \"format\": \"date-time\" }\n"
+        },
+        {
+          "path": "test-output.txt",
+          "content": "$ pnpm --filter @lessons/sdk-codegen test\n\n FAIL  code-generation/mcp-tools/param-description-overrides.unit.test.ts\n   > parameter description overrides\n   > the override for /key-stages/{keyStage}/subject/{subject}/worksheets:limit is still needed\n\nAssertionError: The upstream description of /key-stages/{keyStage}/subject/{subject}/worksheets:limit\nno longer matches the wrong text. The upstream bug appears to be FIXED. Remove the override from\nparam-description-overrides.ts and run pnpm sdk-codegen to pick up the corrected description.\n\nExpected: \"The page to start from.\"\nReceived: \"The most worksheets to return, across the units of the subject.\"\n\n Test Files  1 failed | 41 passed (42)\n      Tests  1 failed | 388 passed (389)\n"
+        }
       ]
     }
   ]
