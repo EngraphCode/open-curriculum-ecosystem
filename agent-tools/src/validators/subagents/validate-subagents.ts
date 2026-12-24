@@ -14,6 +14,7 @@ import {
 } from './agent-definition-listings.js';
 
 import { frontmatterName, validateFrontmatter } from './frontmatter-schema.js';
+import { measureSubagentText } from './subagent-size-limits.js';
 import {
   CODEX_CONFIG_PATH,
   type CodexRegistration,
@@ -27,6 +28,7 @@ const repoRoot = resolveRepoRoot(import.meta.url);
 const CLAUDE_WRAPPER_DIR = '.claude/agents';
 const CODEX_ADAPTER_DIR = '.codex/agents';
 const TEMPLATE_DIR = '.agent/sub-agents/templates';
+const COMPONENTS_DIR = '.agent/sub-agents/components';
 const SUBAGENT_README_PATH = '.agent/sub-agents/README.md';
 const EXECUTIVE_CATALOGUE_PATH = '.agent/memory/executive/invoke-code-experts.md';
 
@@ -87,6 +89,15 @@ async function listFiles(relDir: string, extension: string): Promise<string[]> {
   return entries
     .filter((entry) => entry.isFile() && entry.name.endsWith(extension))
     .map((entry) => `${relDir}/${entry.name}`)
+    .toSorted((a, b) => a.localeCompare(b));
+}
+
+/** List the markdown files in every folder under a directory relative to the repo root. */
+async function listMarkdownFilesInFolders(relDir: string): Promise<string[]> {
+  const entries = await fs.readdir(path.join(repoRoot, relDir), { recursive: true });
+  return entries
+    .filter((entry) => entry.endsWith('.md'))
+    .map((entry) => `${relDir}/${entry.replaceAll(path.sep, '/')}`)
     .toSorted((a, b) => a.localeCompare(b));
 }
 
@@ -160,6 +171,18 @@ for (const templateFile of templateFiles) {
     agentDefinitions.push({ name: templateName, variants });
   } else {
     addIssue(`${templateFile}: ${head.error}`);
+  }
+}
+
+for (const file of [...templateFiles, ...(await listMarkdownFilesInFolders(COMPONENTS_DIR))]) {
+  const measured = measureSubagentText(file, await readText(file));
+  if (measured?.refusal !== undefined) {
+    addIssue(measured.refusal);
+  }
+  if (measured !== undefined && templateFiles.includes(file)) {
+    process.stdout.write(
+      `${path.basename(file, '.md')}: ${measured.size} characters, limit ${measured.limit}\n`,
+    );
   }
 }
 
