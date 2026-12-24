@@ -64,7 +64,7 @@ describe('runPreventAccidentalMajorVersion', () => {
     expect(result).toEqual({ exitCode: 1 });
   });
 
-  it.each(['feat(x)!: a breaking thing', 'fix()!: a breaking thing'])(
+  it.each(['feat(agent-tools)!: a breaking thing', 'fix()!: a breaking thing'])(
     'blocks a `!` after a scope: %s',
     (message) => {
       const result = runPreventAccidentalMajorVersion({
@@ -79,19 +79,81 @@ describe('runPreventAccidentalMajorVersion', () => {
     },
   );
 
-  it.each([
-    'feat(x): a thing',
-    'fix(x): stop! read (this)!: then go\n\nIt works now! See feat(x)!: in the guide.',
-  ])('allows a scoped commit with no `!` before its first colon: %s', (message) => {
+  it('allows a scoped commit with no `!`', () => {
     const result = runPreventAccidentalMajorVersion({
       commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
       gitDir: GIT_DIR,
       realpath,
-      readFile: () => message,
+      readFile: () => 'feat(x): a thing',
       writeError: vi.fn(),
     });
 
     expect(result).toEqual({ exitCode: 0 });
+  });
+
+  it('allows a `!` inside the subject of a scoped commit', () => {
+    const result = runPreventAccidentalMajorVersion({
+      commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
+      gitDir: GIT_DIR,
+      realpath,
+      readFile: () => 'fix(x): stop! then go',
+      writeError: vi.fn(),
+    });
+
+    expect(result).toEqual({ exitCode: 0 });
+  });
+
+  it('allows a bracketed word followed by `!:` inside the subject of a scoped commit', () => {
+    const result = runPreventAccidentalMajorVersion({
+      commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
+      gitDir: GIT_DIR,
+      realpath,
+      readFile: () => 'fix(x): read (this)!: then go',
+      writeError: vi.fn(),
+    });
+
+    expect(result).toEqual({ exitCode: 0 });
+  });
+
+  it('allows a `!` header quoted inside a body sentence', () => {
+    const result = runPreventAccidentalMajorVersion({
+      commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
+      gitDir: GIT_DIR,
+      realpath,
+      readFile: () => 'fix(x): a thing\n\nSee feat(x)!: in the guide.',
+      writeError: vi.fn(),
+    });
+
+    expect(result).toEqual({ exitCode: 0 });
+  });
+
+  it.each([
+    {
+      cause: 'a `!` before the colon',
+      message: 'feat(agent-tools)!: a breaking thing',
+      reasons: { makesNoRelease: true, makesMajorVersion: false },
+    },
+    {
+      cause: 'a BREAKING CHANGE footer',
+      message: 'feat: a thing\n\nBREAKING CHANGE: drops the old API',
+      reasons: { makesNoRelease: false, makesMajorVersion: true },
+    },
+  ])('gives only the reason that fits the cause: $cause', ({ message, reasons }) => {
+    const writeError = vi.fn<(line: string) => void>();
+
+    runPreventAccidentalMajorVersion({
+      commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
+      gitDir: GIT_DIR,
+      realpath,
+      readFile: () => message,
+      writeError,
+    });
+
+    const printed = writeError.mock.calls.flat().join('\n');
+    expect({
+      makesNoRelease: /makes no release/u.test(printed),
+      makesMajorVersion: /makes a major version/u.test(printed),
+    }).toEqual(reasons);
   });
 
   it('allows an empty (not-yet-written) commit message', () => {
