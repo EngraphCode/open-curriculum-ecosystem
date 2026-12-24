@@ -206,11 +206,9 @@ The harness keys usage by the invoked name, so the estate's earlier prefixes rem
 The harness record is per machine, not per repository, so the earlier eras are not all this
 repository's history. An `engraph-` prefixed estate ran on this machine through July; its 18
 skills are the same core that dominates the `oak-` era. The `jc-` invocations after the
-2026-05-22 migration, including the six keys last used on 2026-08-08 and 09, come from a
-personal repository on the same machine that runs its own `jc-` prefixed copy of the Practice
-(verified: the only in-window transcript holding a `jc-` invocation sits under that
-repository's project directory, and none under this repository's five), so this cohort is
-complete and held `oak-` keys only. The table's "harness uses" column is the `oak-` era by
+2026-05-22 migration, including the six keys last used on 2026-08-08 and 09, were made
+outside this repository (verified: no in-window transcript under this repository's five project
+directories holds a `jc-` invocation), so this cohort is complete and held `oak-` keys only. The table's "harness uses" column is the `oak-` era by
 construction, and every never-invoked reading in this report is scoped to it: mapping the
 earlier prefixes to canonical ids adds their 1,269 uses onto the same core, and touches the
 never-invoked set in exactly three places, each a single invocation — `jc-gates` (2026-03-08),

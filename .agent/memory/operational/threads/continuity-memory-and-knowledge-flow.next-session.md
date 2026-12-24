@@ -143,12 +143,6 @@ The pieces, each with the route by which it lands:
      2026-12-03, "If you don't ask them as user questions then I do not get a notification to
      tell me you have questions".
    From the field notes of 2026-12-11 (piece 1):
-   - `coordination-branch-rotation.md` Action 5 still says the coordination branch is the
-     primary checkout's own branch, always (the owner, 2026-08-06), and the repo-continuity
-     block of 2026-12-01 repeats it. The owner superseded both on 2026-12-11 at 21:47 UK, read
-     from that session's queue line: "The primary checkout stays on main and is kept up to
-     date, the coordination branch can sit in a coordination worktree". A superseded
-     statement, corrected first;
    - `skill-naming-and-description-quality.md`: the owner, 2026-12-11, 22:33 to 22:35 UK, "Be
      careful with shortening skill descriptions, ask what the function of a skill description
      is, what is the value, for whom, when. What is the skill description audience and when do
@@ -170,9 +164,9 @@ The pieces, each with the route by which it lands:
    - `design-from-impact-not-the-cowpath.md`, with the 18:43:35 words above: the owner,
      2026-12-12, sent 14:23:36 UK, "It doesn't matter what the estate does, we are designing
      a change and an improvement and innovation".
-   From the per-user memory (piece 3), the owner's words verbatim from those entries:
-   - `user-collaboration.md`: 2026-12-08, "Can I request that if you ever feel my criticism is
-     innapropriate, misguided, or just grumpy, that you pull me up on it? I want to improve too";
+   From the per-user memory (piece 3), from those entries, the owner's words verbatim where quoted:
+   - `user-collaboration.md`: 2026-12-08, the owner asks to be told when his criticism looks
+     misguided;
    - `design-work-for-small-prs.md` or `one-pr-per-leaf-issue.md`: 2026-12-04, "pull requests take
      a long time in this repo, so please strike a balance between smallness or PR (smaller is
      good) and number of PRs (fewer is good)";
@@ -307,11 +301,10 @@ The pieces, each with the route by which it lands:
    pattern or executive memory carries its prediction and falsifier. The tooling facts in the
    gotchas, the frictions register's rows and the engineering docs carry none: PDR-130 binds
    graduations of behaviour, and a fact about a tool is checked by the next use of the tool,
-   not by a prediction. Open still: the independent reviewer and the derived body, with the table of each rule
-   or skill change and the source it rests on that the Coordinator asked for, so that its
-   Fable review can read each changed line against its source. The owner's word (sent
+   not by a prediction. The owner's word (sent
    2026-12-13 at 10:04:43 UK, relayed by the Coordinator): pull requests that are green and
-   clean merge; so that review follows the merge of each slice. Its depth, as the Coordinator
+   clean merge; so the Coordinator's Fable review, which reads each changed line against its
+   source, follows the merge of each slice. Its depth, as the Coordinator
    set it: every changed line of a rule, directive, skill or PDR read in full
    against the field note or owner word it rests on; the dispositions of field notes by a
    sample; the archive moves and the digest entries by a spot check. Done on 2026-12-13: an
@@ -332,17 +325,12 @@ The pieces, each with the route by which it lands:
    `946e13acc`.
 11. **The owner's answers, relayed by the Coordinator (sent 2026-12-13 at 09:43:21 UK):** the
    evals run (piece 8); `7e5fad14a`, a wording correction to one frictions-register entry,
-   stands. The pass is merged in slices: #1236 merges once green and clean, and the rest of
-   the pass (pieces 5, 6, 8, the rest of 9, and 10 for the next slice) goes in a pull request
-   of its own. Work owed from before this pass is not started (the owner, the same message:
+   stands. The pass is merged in slices: #1236 is merged, and the rest of the pass (pieces 5,
+   6, 8, the rest of 9, and 10 for the next slice) goes in a pull request of its own, cut from
+   `main` in a lane of its own. Work owed from before this pass is not started (the owner, the same message:
    "Do not start old owed work. Note it for later review, not now"). The owner, sent
    2026-12-13 at 10:20:44 UK, relayed by the Coordinator: "Supernova can end their session once
    all context is safe, and you will then start an Opus Implemented subagent to carry it on".
-   The successor takes this worktree and branch for #1236, and claim `e7cbf77e`, retained
-   because #1236 is open (`start-right` closeout: an open pull request's claim stays active,
-   named with its next step and the seat that takes it); at pickup it says on its channel
-   whether it continues, closes or replaces that claim. After #1236 merges, the next slice is
-   cut from `main` in a lane of its own.
    Pickup, 2026-12-13 at 10:39:02Z: an Opus implementer subagent of the Coordinator took this
    worktree and branch. Its shell carries the Coordinator's session id, so OCE's identity tool
    derives Hedgehog seeks Catacomb (28a23a) for it, and PDR-027's subagent clause makes its
