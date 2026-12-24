@@ -137,6 +137,11 @@ asymmetric-cure framing established by PDR-054:
 
 Together the two gates bracket the hook chain.
 
+> **Note, 2026-12-24.** The check `verify-staged` in this record is for a host whose agents share one git index. Where each agent commits
+> in a worktree of its own, there is no other agent's file in the index, and the check is not used. Where a worktree is shared, one
+> seat at a time runs git in it. The host in which this record was written has worked in this way since 2026-12-11, by the human
+> engineer's word.
+
 ## Scope
 
 **Adopter scope**: every Practice-bearing repo with a pre-commit hook
