@@ -46,7 +46,7 @@ const baseInput = (
 });
 
 describe('runSessionMetadataCli', () => {
-  it('measures a session against the size it compacts at, reading the derived transcript path', async () => {
+  it('measures a session against the default auto-compact window of its model, reading the derived transcript path', async () => {
     const fs = fakeFs(transcript(2, 9_998, 110_000));
     const result = await runSessionMetadataCli(
       baseInput(['--vendor', 'claude', '--model', 'claude-opus-5-6', '--session-id', 'sess-1'], fs),

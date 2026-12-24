@@ -2,9 +2,11 @@
  * Model to window-size registry for the session-metadata topic.
  *
  * @remarks
- * The number is the size at which a session's room runs out in practice: the
- * auto-compact window that Claude Code gives the model by default, which can be
- * smaller than the model's own context window.
+ * The number is the auto-compact window that Claude Code gives the model by
+ * default, which can be smaller than the model's own context window. Compaction
+ * runs a little before that window is full ("On `auto` at 400K, compaction runs
+ * at about 367K tokens"), so near the end the share used reads slightly low
+ * against the point where the session compacts.
  *
  * Source, read 2026-12-24: Claude Code's model configuration page,
  * https://code.claude.com/docs/en/model-config. The size is keyed on the FULL
@@ -31,13 +33,14 @@ const WINDOW_REGISTRY = new Map<string, number>([
   ['claude-fable-5-2', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-fable-5-1', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-fable-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
-  ['claude-opus-5-6', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-sonnet-5-6', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-sonnet-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-sonnet-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-haiku-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
   // The `[1m]` marker has "no effect" on Opus 4.7 or later, so both ids of a
   // pair have one size.
+  ['claude-opus-5-6', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-opus-5-6[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-opus-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-opus-5-5[1m]', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-opus-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
@@ -58,7 +61,7 @@ const WINDOW_REGISTRY = new Map<string, number>([
 ]);
 
 /**
- * Resolve the size at which a session's room runs out, for a full model id.
+ * Resolve the default auto-compact window for a full model id.
  *
  * @param model - Full model id including any variant marker (e.g. `[1m]`).
  * @returns The size in tokens, or `undefined` for an unknown model.

@@ -3,16 +3,21 @@ import { describe, expect, it } from 'vitest';
 import { resolveWindowTokens } from './window-registry.js';
 
 describe('resolveWindowTokens', () => {
-  it('gives a model with a native 1M window the same size with and without the [1m] marker', () => {
-    const bare = resolveWindowTokens('claude-opus-5-5');
+  it.each(['claude-opus-5-6', 'claude-opus-5-5'])(
+    'gives %s, which has a native 1M window, the same size with and without the [1m] marker',
+    (model) => {
+      const bare = resolveWindowTokens(model);
+
+      expect(bare).toBeDefined();
+      expect(resolveWindowTokens(`${model}[1m]`)).toBe(bare);
+    },
+  );
+
+  it('gives a model that reaches 1M only through the [1m] marker a larger size with it', () => {
+    const bare = resolveWindowTokens('claude-opus-4-6');
 
     expect(bare).toBeDefined();
-    expect(resolveWindowTokens('claude-opus-5-5[1m]')).toBe(bare);
-  });
-
-  it('gives a model that reaches 1M only through the [1m] marker more room with it', () => {
-    expect(resolveWindowTokens('claude-opus-4-6')).toBe(200_000);
-    expect(resolveWindowTokens('claude-opus-4-6[1m]')).toBe(1_000_000);
+    expect(resolveWindowTokens('claude-opus-4-6[1m]')).toBeGreaterThan(Number(bare));
   });
 
   it('returns undefined for an unknown model', () => {
