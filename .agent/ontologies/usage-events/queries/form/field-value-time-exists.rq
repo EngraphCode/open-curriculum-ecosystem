@@ -1,0 +1,19 @@
+# A time names a day that there is not, such as 30 February. SHACL looks only at how a time is written.
+# A time that is not a real one has no year.
+PREFIX sh: <http://www.w3.org/ns/shacl#>
+PREFIX usage: <https://example.org/oce/usage-events#>
+
+SELECT DISTINCT ?subject ?severity ?message
+WHERE {
+  VALUES (?property ?message) {
+    (usage:startedAt "started_at")
+    (usage:endedAt "ended_at")
+    (usage:proofsPassedAt "proofs_passed_at")
+    (usage:from "from")
+    (usage:to "to")
+  }
+  ?subject ?property ?time .
+  BIND(YEAR(?time) AS ?year)
+  FILTER(!BOUND(?year))
+  BIND(sh:Violation AS ?severity)
+}
