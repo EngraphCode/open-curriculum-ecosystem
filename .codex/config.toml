@@ -58,7 +58,7 @@ description = "Only when started with a brief. A builder, the Implementer varian
 config_file = "agents/builder.toml"
 
 [agents."clerk-expert"]
-description = "Clerk specialist for both read-only review and active-workflow planning around middleware, token verification, OAuth proxy, PRM, @clerk/mcp-tools, and Clerk SDK usage."
+description = "Clerk specialist for review, and for advice before the work, on middleware, token verification, OAuth proxy, PRM and AS metadata, @clerk/mcp-tools, environment variables, social connections, auth error handling and Clerk SDK usage. Not for exploitability, MCP specification compliance or Elasticsearch, which go to security-expert, mcp-expert and elasticsearch-expert."
 config_file = "agents/clerk-expert.toml"
 
 [agents."code-expert"]
@@ -110,7 +110,7 @@ description = "Documentation and ADR quality reviewer."
 config_file = "agents/docs-adr-expert.toml"
 
 [agents."elasticsearch-expert"]
-description = "Elasticsearch specialist for both read-only review and active-workflow planning around mappings, queries, ELSER, RRF, ingest, and Elastic Serverless capabilities."
+description = "Elasticsearch specialist for review, and for advice before the work, on mappings, analysers, synonyms, queries, ELSER, RRF, ingest, index lifecycle, evaluation and Elastic Serverless capabilities. Not for authentication security or MCP protocol compliance, which go to security-expert and mcp-expert."
 config_file = "agents/elasticsearch-expert.toml"
 
 [agents."ground-truth-designer"]
@@ -162,9 +162,9 @@ description = "Sub-agent creation, review, and optimisation specialist."
 config_file = "agents/subagent-architect.toml"
 
 [agents."test-expert"]
-description = "Carrier of the foundational TDD doctrine: describes-vs-audits screen, atomic-landing invariant, and structural compliance."
+description = "Test and TDD reviewer: describe or audit, the immediate-fail screen, test and code in one commit. Use on every change to a test, a test helper, a check, a validator script or test-runner configuration, before its commit, and when behaviour changes with no test. Not for product bugs, type design, file placement or other configuration, which go to code-expert, type-expert, an architecture-expert and config-expert."
 config_file = "agents/test-expert.toml"
 
 [agents."type-expert"]
-description = "TypeScript type-safety reviewer."
+description = "TypeScript type-safety reviewer. Use when a type is asserted, suppressed or widened, when generics, schemas, guards or generated types change, or when data enters without validation. Not for a plain annotation slip, a security weakness or coupling, which go to code-expert, security-expert and an architecture-expert."
 config_file = "agents/type-expert.toml"
