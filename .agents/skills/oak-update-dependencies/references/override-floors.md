@@ -1,6 +1,6 @@
 # Update Dependencies: override floors
 
-Part of [the `update-dependencies` skill](../SKILL.md). Read this before you add, raise or retire an override floor: when steps 1 and 2 of the mechanism-decision tree do not cure the package, and when the package already has a floor.
+Part of [the `update-dependencies` skill](../SKILL.md). Read this before you add, raise, cap or retire an override floor: when steps 1 and 2 of the mechanism-decision tree do not cure the package, and when the package already has a floor.
 
 ## Adding, raising and bounding a floor
 

@@ -31,7 +31,7 @@ behaviour regression is the constraint. The method was proven on the
   owner.** Once the triage is done, say which tiers and sign-off classes this
   pass takes and what state ends it: for example, every in-range update
   taken, every audit finding cured or accepted by the owner, and each major
-  raised on the pass's ticket. (On the Engraph fork, read "ticket" on this page as the record that
+  raised on the pass's ticket. (On the Engraph fork, read "ticket" on every page of the pass as the record that
   [`ticket-management`](../../planning/ticket-management/SKILL-CANONICAL.md#no-tickets-on-the-engraph-fork)
   names.) Work
   found on the way that is not a dependency update, or that lies past that

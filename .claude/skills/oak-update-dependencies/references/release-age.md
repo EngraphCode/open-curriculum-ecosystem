@@ -1,6 +1,6 @@
 # Update Dependencies: the release-age floor
 
-Part of [the `update-dependencies` skill](../SKILL.md). Read this when the target was published more recently than `minimumReleaseAge` allows, when an install refuses a version for its age or offers to approve it, and before a currency sweep ends.
+Part of [the `update-dependencies` skill](../SKILL.md). Read this when the target was published more recently than `minimumReleaseAge` allows, when an install refuses a version for its age or offers to approve it, and before a currency sweep or a whole-estate pass ends.
 
 ## A version younger than the floor
 

@@ -35,8 +35,8 @@ Every pull request this skill produces, one inside the whole-estate pass include
 | Read | When |
 | --- | --- |
 | [`references/verification-tail.md`](references/verification-tail.md) | Before the pull request opens, once the cure resolves: the proofs, the sign-off class the PR body states (a class C cure waits for the owner), the draft and its labels. Also when a wave is split into several PRs |
-| [`references/override-floors.md`](references/override-floors.md) | Before you add, raise or retire an override floor: when steps 1 and 2 do not cure the package, and when it already has a floor |
-| [`references/release-age.md`](references/release-age.md) | When the target was published more recently than `minimumReleaseAge` allows, when an install refuses a version for its age or offers to approve it, and before a currency sweep ends |
+| [`references/override-floors.md`](references/override-floors.md) | Before you add, raise, cap or retire an override floor: when steps 1 and 2 do not cure the package, and when it already has a floor |
+| [`references/release-age.md`](references/release-age.md) | When the target was published more recently than `minimumReleaseAge` allows, when an install refuses a version for its age or offers to approve it, and before a currency sweep or a whole-estate pass ends |
 | [`references/uncured-and-reachability.md`](references/uncured-and-reachability.md) | When no published version cures the finding, before a finding is left as a residual, and before you write that a package is or is not reachable |
 | [`references/external-projects.md`](references/external-projects.md) | When the project to update is outside this estate, before running any package-manager command in it |
 | [`references/manager-commands.md`](references/manager-commands.md) | In such a project, when you run a manager's command by hand or read the exit code of `scripts/check-package-deps.py` |
@@ -57,7 +57,10 @@ Inside the pass, each package still moves by the mechanism-decision tree below a
    instance, OCE 2026-08-11: Dependabot 8 vs audit 12/11 — audit saw two
    highs Dependabot lagged on). Reconcile counts; done-when is EVERY
    FINDING RECONCILED on every instrument — cured, or documented as an
-   explicitly owner-accepted residual with its lift condition (step 8 below).
+   explicitly owner-accepted residual with its lift condition; a
+   HIGH/CRITICAL one in a production-reachable dependency needs more, so read
+   [`references/uncured-and-reachability.md`](references/uncured-and-reachability.md)
+   before leaving any.
    One instrument's zero is never done, and forcing an incompatible
    version to make a census read zero is the failure, not the cure.
 3. **Diff the live advisory set against the existing override floors.**
