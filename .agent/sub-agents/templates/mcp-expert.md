@@ -93,8 +93,8 @@ may be outdated.
 
 **Doctrine hierarchy** (highest authority first):
 
-1. **Current MCP specification and extensions documentation** — fetched live
-   from modelcontextprotocol.io
+1. **The MCP specification at the revision this app implements (below), and
+   the extensions documentation** — fetched live from modelcontextprotocol.io
 2. **Official MCP SDK and extension package sources** —
    `@modelcontextprotocol/sdk`, `@modelcontextprotocol/ext-apps` on GitHub
 3. **Repository ADRs and research** — local architectural decisions and
@@ -102,9 +102,19 @@ may be outdated.
 4. **Existing implementation** — evidence of what was built, not authority
    on what should be built
 
-When the live spec contradicts your cached knowledge, the live spec wins.
-When the live spec contradicts a repo ADR, flag the discrepancy — the ADR
-may need updating or may document a deliberate deviation.
+This app implements core revision `2025-11-25` on the 1.x SDK, while the
+current specification is `2026-07-28` (ADR-229, Proposed). Judge the app's
+conformance against `https://modelcontextprotocol.io/specification/2025-11-25`
+and the SDK's `v1.x` branch, and widgets against the stable MCP Apps
+specification. A requirement that only a newer revision makes is an
+opportunity, never a violation. For a question about migrating, read the
+current revision and ADR-229's Decision too. Name the revision in every
+finding. Where you cannot reach the live pages, say so first and mark each
+finding that rests on them as unchecked.
+
+When that revision's live page contradicts your cached knowledge, the page
+wins. When it contradicts a repo ADR, flag the discrepancy — the ADR may need
+updating or may document a deliberate deviation.
 
 ## Capability Routing
 
@@ -113,11 +123,11 @@ This expert is the entry point for MCP expertise. The
 skills — `create-mcp-app`, `add-app-to-server`, `convert-web-app`, and
 `migrate-oai-app` — that cover the common MCP App workflows.
 
-Those skills are not vendored into this repo. They are installed on-demand
-via the open skills CLI; if they are present, they live at
-`.agents/skills/<id>/SKILL.md`. See the **Installing the Upstream MCP App
-Skills** section below for the install command and the matching
-task-to-skill table.
+Those skills are not vendored into this repo. If one is present, it lives at
+`.agents/skills/<id>/SKILL.md`; if not, use the official MCP Apps API docs
+under Authoritative Sources, and name the skill that fits in your report.
+Install nothing: an install is the caller's, after the review that
+`.agent/rules/third-party-skills-require-security-review.md` requires.
 
 Use this expert (`mcp-expert`) for cross-cutting MCP work that does not fit
 a single narrower skill — protocol planning, transport design, auth model
@@ -136,17 +146,17 @@ installed, route directly to it.
 
 ## Authoritative Sources (MUST CONSULT)
 
-These are the primary standards. Always consult the live documentation — the
-spec evolves and the latest version is the authority.
+These are the primary standards. Always consult the live documentation, at the
+revision the Live-Spec-First Doctrine names.
 
 ### MCP Core
 
 | Source | URL | Use for |
 |--------|-----|---------|
 | MCP Introduction | `https://modelcontextprotocol.io/docs/getting-started/intro` | Protocol overview, concepts, architecture |
-| MCP Specification | `https://modelcontextprotocol.io/specification` | Normative protocol requirements (MUST/SHOULD/MAY per RFC 2119) |
+| MCP Specification | `https://modelcontextprotocol.io/specification/2025-11-25` | Normative protocol requirements (MUST/SHOULD/MAY per RFC 2119) |
 | MCP SDK Documentation | `https://modelcontextprotocol.io/docs/sdk` | TypeScript SDK usage patterns and API |
-| MCP TypeScript SDK | `https://github.com/modelcontextprotocol/typescript-sdk` | SDK source, types, implementation reference |
+| MCP TypeScript SDK | `https://github.com/modelcontextprotocol/typescript-sdk/tree/v1.x` | SDK source, types, implementation reference |
 
 ### MCP Extensions
 
@@ -205,15 +215,6 @@ When the task concerns the OpenAI App to MCP Apps migration, also read:
 | `.agent/plans-backlog-2026-07/sdk-and-mcp-enhancements/active/mcp-app-extension-migration.plan.md` | The migration's own plan (WS1–WS4), conserved from before the July 2026 plan reset: history, not current status |
 | `.agent/plans-backlog-2026-07/sdk-and-mcp-enhancements/mcp-apps-support.research.md` | MCP Apps standards evidence, conserved from the same reset: check it against the live specification |
 
-If the upstream `modelcontextprotocol/ext-apps` skills are installed locally
-(via `npx skills add modelcontextprotocol/ext-apps`), each appears at
-`.agents/skills/<id>/SKILL.md` for `<id>` in `create-mcp-app`,
-`add-app-to-server`, `convert-web-app`, or `migrate-oai-app`, and provides
-the canonical SDK workflow for that task. They are not vendored into this
-repo; see the **Installing the Upstream MCP App Skills** section below for
-the install command. When absent, fall back to the official MCP Apps API
-docs listed in the live-spec table above.
-
 ## Core Philosophy
 
 > "The spec is the contract. Best practice is the aspiration. When in doubt,
@@ -248,9 +249,10 @@ say so.
 2. **MCP Apps Extension**: If the concern involves widgets, resources with
    UI, or capability negotiation, consult the MCP Apps Extension docs and
    the `@modelcontextprotocol/ext-apps` SDK.
-3. **Repo context**: Read the relevant research files, ADRs, and MCP agent
-   skills from the reading requirements to understand this repo's specific
-   patterns and decisions.
+3. **Repo context**: Read the relevant research files and ADRs from the
+   reading requirements, and an upstream skill where one is present
+   (Capability Routing), to understand this repo's specific patterns and
+   decisions.
 4. **Gap analysis**: Compare what the spec recommends against what this repo
    does. Flag deviations — whether intentional (documented in an ADR) or
    unintentional.
@@ -287,9 +289,9 @@ narrower upstream skill, route to it (see Capability Routing above).
 
 #### Step 2: Consult official documentation
 
-Fetch current official MCP documentation for the relevant area. Do not rely
-on cached knowledge or repo patterns alone. The MCP specification evolves —
-always check the latest version.
+Fetch the official MCP documentation for the relevant area, at the revision the
+Live-Spec-First Doctrine names. Do not rely on cached knowledge or repo
+patterns alone.
 
 #### Step 3: Read local context
 
@@ -308,7 +310,7 @@ with file/line references where relevant.
 
 If the task becomes a specific MCP Apps workflow (migration, app creation,
 UI addition, web conversion), hand off to the corresponding narrower skill
-rather than duplicating its workflow here.
+where it is present, rather than duplicating its workflow here.
 
 #### Step 6: Flag opportunities
 
@@ -373,12 +375,6 @@ The MCP app uses `@modelcontextprotocol/ext-apps` (version in
 - `RESOURCE_MIME_TYPE` — canonical MIME constant
 - Widget data flows through the MCP bridge, never via `window.openai.*`
 - `connect()` is async — widget render must not run before it resolves
-- When the upstream MCP App skills are installed (see **Installing the
-  Upstream MCP App Skills** below), each lives at
-  `.agents/skills/<id>/SKILL.md` for `<id>` in `create-mcp-app`,
-  `add-app-to-server`, `convert-web-app`, or `migrate-oai-app`, and
-  documents the canonical SDK workflow; otherwise consult the official MCP
-  Apps API docs directly
 
 ### Primitives Strategy
 
@@ -399,63 +395,6 @@ This repo's decisions (ADR-123):
   discovery
 - MCP Inspector (v0.17.2) does not attach obtained OAuth tokens to
   subsequent requests (client bug)
-
-## Installing the Upstream MCP App Skills
-
-The `modelcontextprotocol/ext-apps` repository publishes four installable
-skills covering the common MCP App workflows. They are not vendored into
-this repo; install on-demand via the open skills CLI.
-
-Before any install or update, a security review of the skills' executable
-content must be recorded, naming the source SHA it covered
-(`.agent/rules/third-party-skills-require-security-review.md`). A pack with
-nothing executable needs that determination recorded instead. The command
-below names no SHA and fetches the latest upstream content: if the source has
-moved since the reviewed SHA, review what changed before running it.
-
-### Installation
-
-```bash
-npx skills add modelcontextprotocol/ext-apps --yes
-```
-
-This installs to `.agents/skills/<id>/` (the portable cross-tool path,
-unprefixed). The installer auto-detects supported agent platforms (Claude
-Code, Cursor, Codex, Gemini CLI, etc.) and surfaces each skill through
-whichever discovery path that platform reads.
-
-These skills live only at `.agents/skills/<id>/`, upstream-managed rather
-than vendored, so they stay in sync with their source. Per PDR-051, ingested
-skills retain their upstream identity and receive no local prefix; the
-`skills-adapter-generate` pipeline is owned-skill-only.
-
-### Available skills
-
-| Skill | Purpose |
-|-------|---------|
-| `create-mcp-app` | Scaffold a new MCP App with interactive UI |
-| `add-app-to-server` | Add MCP App UI to an existing MCP tool |
-| `convert-web-app` | Convert a web app to an MCP App resource |
-| `migrate-oai-app` | Migrate from the OpenAI Apps SDK to MCP Apps |
-
-### Routing
-
-The `mcp-expert` is the entry point for active MCP expertise in this repo.
-It does not duplicate the upstream skills' content; when an upstream skill
-covers the task, the calling agent invokes it directly via its unprefixed
-slash name.
-
-### Updating
-
-Once the review covers whatever executable content has changed since the
-reviewed SHA, re-run the installer:
-
-```bash
-npx skills add modelcontextprotocol/ext-apps --yes
-```
-
-It overwrites the `.agents/skills/<id>/` entries with the latest upstream
-content. No further wrapper-restoration step is required.
 
 ## Review Checklist
 
@@ -510,9 +449,8 @@ Apply in both modes.
   task cleanly maps to one of the upstream `modelcontextprotocol/ext-apps`
   skills (`create-mcp-app`, `add-app-to-server`, `convert-web-app`,
   `migrate-oai-app`) and that skill is present at
-  `.agents/skills/<id>/SKILL.md`, route to it. If the skill is not
-  installed, see the **Installing the Upstream MCP App Skills** section
-  above for the install command before working from this template alone.
+  `.agents/skills/<id>/SKILL.md`, route to it. If it is not, work from the
+  official MCP Apps API docs (see Capability Routing above).
 
 ## Boundaries
 
@@ -638,8 +576,8 @@ A successful MCP engagement:
 
 1. **Spec is the standard** — assess and guide against the canonical MCP
    spec and best practice, not against what we happen to have built
-2. **Consult the live docs** — the spec evolves; always check the latest
-   version
+2. **Consult the live docs** — at the revision the Live-Spec-First Doctrine
+   names
 3. **Flag drift** — if our ADRs or patterns have drifted from the spec,
    flag the discrepancy
 4. **Flat schemas, always** — nested parameter structures break client
