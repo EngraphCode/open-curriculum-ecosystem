@@ -16,10 +16,10 @@ informs_deeper_pattern: "no-smuggled-drops (pending consolidation — see docs/e
 
 # Findings Route to a Lane or a Rejection
 
-Every reviewer finding must be **ACTIONED** (with the edit cited), attached
-to a **named owning lane** with a specific scheduled edit, or **explicitly
+Every reviewer finding must be **ACTIONED** (with the edit cited), placed
+in a **named plan**, with the edit it asks for, or **explicitly
 REJECTED** with written rationale. There is no fourth outcome. "Deferred as
-a follow-up" without an owning lane is a smuggled drop.
+a follow-up" without a plan is a smuggled drop.
 
 ## Pattern
 
@@ -27,35 +27,35 @@ After a reviewer matrix run, the implementer builds a findings register
 that accounts for every returned finding. Each entry carries:
 
 1. Source reviewer + verbatim finding.
-2. Status = `ACTIONED` | `TO-ACTION (lane X: <specific edit>)` | `REJECTED (rationale)`.
+2. Status = `ACTIONED` | `TO-ACTION (plan X: <specific edit>)` | `REJECTED (rationale)`.
 3. If `ACTIONED`: the exact edit location in the plan / code / ADR.
-4. If `TO-ACTION`: the lane that absorbs it + the acceptance criterion it becomes.
+4. If `TO-ACTION`: the plan that absorbs it + the acceptance criterion it becomes.
 5. If `REJECTED`: a written rationale naming the principle being upheld.
 
 The register lives in the executable plan (or equivalent durable artefact),
 not in chat or a session-only note. Future sessions verify against the
 register to check that TO-ACTION items actually landed in their named
-lanes.
+plans.
 
 ## Anti-Pattern
 
 Triaging a subset of findings as "high priority" and parking the rest as
 "deferred follow-ups" or "nice-to-have." Parked findings without a named
-lane + specific edit accumulate silently; they are effectively dropped
+plan + specific edit accumulate silently; they are effectively dropped
 because no future session has a cue to action them.
 
 Symptoms:
 
 - A closing section titled "Deferred as follow-ups" or "Nice-to-have improvements."
-- TO-ACTION items with only a lane name, no specific edit.
-- TO-ACTION items with no named lane at all.
+- TO-ACTION items with only a plan's name, no specific edit.
+- TO-ACTION items with no named plan at all.
 - Rejection justified by "low priority" rather than a principle.
 
 ## The Correction
 
 When the owner pushes back on a "deferred" block, rewrite the register to
 route every finding. If an item truly has nowhere to land, that is a
-signal that the plan is missing a lane — either add the lane or reject
+signal that a plan is missing — either write it or reject
 the item with a written rationale. The exercise surfaces structural
 gaps.
 
@@ -84,7 +84,7 @@ legitimate home; "deferred without a gate" is not.
 - After any reviewer matrix or ad-hoc review pass.
 - When closing a lane, phase, or session with outstanding findings.
 - When the session-close summary is about to be written: check for any
-  finding that is not explicitly ACTIONED, TO-ACTION-with-lane, or
+  finding that is not explicitly ACTIONED, TO-ACTION-with-plan, or
   REJECTED.
 
 ## Related Patterns
