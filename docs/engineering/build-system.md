@@ -510,16 +510,28 @@ task-level, `turbo.json`) and remove the clamp.
 
 ### Cached tasks (fast on repeat runs)
 
-| Task                         | Cached | Notes                                                                                |
-| ---------------------------- | ------ | ------------------------------------------------------------------------------------ |
-| `build`                      | ✅     | Rebuilds only when inputs change                                                     |
-| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                                      |
-| `type-check`                 | ✅     | Re-checks only when source changes                                                   |
-| `lint`                       | ✅     | Re-lints only when source changes                                                    |
-| `test`                       | ✅     | Re-runs only when source/tests change                                                |
-| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                                   |
-| `test:ui`                    | ✅     | Re-runs only when UI tests change                                                    |
-| `validate-planning-ontology` | ✅     | Re-runs only when `agent-tools`, the planning ontology or the page of themes changes |
+| Task                         | Cached | Notes                                                                    |
+| ---------------------------- | ------ | ------------------------------------------------------------------------ |
+| `build`                      | ✅     | Rebuilds only when inputs change                                         |
+| `sdk-codegen`                | ✅     | Regenerates only when _committed_ inputs change                          |
+| `type-check`                 | ✅     | Re-checks only when source changes                                       |
+| `lint`                       | ✅     | Re-lints only when source changes                                        |
+| `test`                       | ✅     | Re-runs only when source/tests change                                    |
+| `test:e2e`                   | ✅     | Re-runs only when e2e tests change                                       |
+| `test:ui`                    | ✅     | Re-runs only when UI tests change                                        |
+| `validate-planning-ontology` | ✅     | Re-runs only when a file that the planning cases read changes: see below |
+
+### The inputs of `validate-planning-ontology` name what its run reads
+
+The planning cases take minutes, so the task does not hash the whole of
+`agent-tools`: its `inputs` in `turbo.json` name the source files that the run
+imports, its configuration, the planning ontology and the page of themes. The
+workspace packages that it imports are in its hash through `^build`.
+`validate-workspace-config-isolation`, a leg of `repo-validators:check`, holds the
+list complete: it follows the imports of the run and records the files that it
+opens, and fails with the name of each one that the inputs leave out. No turbo task
+runs that validator, so no cache replays its verdict. In CI the job
+`planning-ontology` uses no shared cache, so there the cases run every time.
 
 ### A task's declared outputs must cover its full write-set
 

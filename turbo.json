@@ -613,9 +613,25 @@
       "dependsOn": ["^build"],
       "cache": true,
       "outputs": [],
+      // Every file that the run reads, and not the whole package: an edit to one must run it again, and
+      // an edit to anything else must not, since the run takes minutes. The built packages that it imports
+      // are in the hash through ^build. validate-workspace-config-isolation, which no cache replays,
+      // refuses a list that leaves out a file that the run imports or opens.
       "inputs": [
-        "$TURBO_DEFAULT$",
-        // Every file outside this package that the run reads: an edit to one must run it again.
+        "package.json",
+        "src/validators/planning-ontology/validate-planning-ontology.ts",
+        "src/plans/**/*.ts",
+        "!src/plans/**/*.test.ts",
+        "!src/plans/test-helpers/**",
+        "!src/plans/reference/**",
+        "src/core/error-code.ts",
+        "src/core/json.ts",
+        "src/core/parse-flags.ts",
+        "src/core/schema-parse.ts",
+        "src/core/terminal-output.ts",
+        // tsx takes its configuration from the folder it is started in, which is the repository's root.
+        "$TURBO_ROOT$/tsconfig.json",
+        "$TURBO_ROOT$/tsconfig.base.json",
         "$TURBO_ROOT$/.agent/ontologies/planning/**",
         "$TURBO_ROOT$/.agent/plans/impact-areas.md"
       ]
