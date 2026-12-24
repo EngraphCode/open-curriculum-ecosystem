@@ -2,6 +2,7 @@
 related_pdr: PDR-012
 name: "Nothing Unplanned Without a Promotion Trigger"
 polarity: pattern
+use_this_when: "Never: it is retired. The skill `plan` says what is done with work that is found."
 category: process
 layer: general
 status: proven
@@ -16,6 +17,9 @@ informs_deeper_pattern: "no-smuggled-drops (pending consolidation — see docs/e
 > See [`patterns/README.md` § Polarity](README.md#polarity-required-every-pattern) for the polarity discipline.
 
 # Nothing Unplanned Without a Promotion Trigger
+
+**Retired.** It asks for a `future/` plan with a promotion trigger. The skill `plan` says what is done with
+work that is found.
 
 Every unplanned work item identified in scope-spanning analysis must be
 absorbed into a plan with lifecycle placement. `current/` (MVP) plans
