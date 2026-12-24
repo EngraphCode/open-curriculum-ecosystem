@@ -286,3 +286,24 @@ describe('readFrontMatter', () => {
     });
   });
 });
+
+describe('readFrontMatter, on a `---` after the front matter', () => {
+  it.each([
+    ['with other fields', '---\ntitle: One\n---\n---\nclosed: true\n---\n', 4],
+    ['after empty lines', '---\ntitle: One\n---\n\n  \n---\nclosed: true\n---\n', 6],
+    ['that is the first pasted again', '---\ntitle: One\n---\n---\ntitle: One\n---\n', 4],
+  ])('refuses a second front matter %s, and says where and what to do', (_name, start, line) => {
+    const result = readFrontMatter(`${start}\n## Job\n\nText.\n`, HEADINGS);
+
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'second-front-matter' }] });
+    const message = result.ok ? '' : result.error[0]?.message;
+    expect(message).toContain(`Line ${line}: `);
+    expect(message).toContain('into the one front matter at the top');
+  });
+
+  it('accepts a line across the page further down', () => {
+    const text = ['---', 'title: One', '---', '## Job', 'Text.', '', '---', 'More.'].join('\n');
+
+    expect(readFrontMatter(text, HEADINGS)).toMatchObject({ ok: true });
+  });
+});

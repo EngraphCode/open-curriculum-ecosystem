@@ -1,0 +1,13 @@
+{
+  "rows": [
+    1
+  ],
+  "breaks": {
+    "vision-repository": {
+      "severity": "error",
+      "places": [
+        "beta/vision.md"
+      ]
+    }
+  }
+}

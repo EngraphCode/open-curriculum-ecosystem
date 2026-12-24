@@ -1,0 +1,13 @@
+{
+  "rows": [
+    35
+  ],
+  "breaks": {
+    "delivery-plan-parent": {
+      "severity": "error",
+      "places": [
+        "beta/delivery-plan-7.md"
+      ]
+    }
+  }
+}

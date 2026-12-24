@@ -297,6 +297,15 @@ importers:
 
   agent-tools:
     dependencies:
+      '@oaknational/graph-core':
+        specifier: workspace:*
+        version: link:../packages/core/graph-core
+      '@oaknational/graph-ingest':
+        specifier: workspace:*
+        version: link:../packages/libs/graph-ingest
+      '@oaknational/graph-validate':
+        specifier: workspace:*
+        version: link:../packages/libs/graph-validate
       '@oaknational/result':
         specifier: workspace:*
         version: link:../packages/core/result

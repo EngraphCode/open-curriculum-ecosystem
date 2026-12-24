@@ -1,0 +1,64 @@
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# The rules of the vision: its fields, its sections, and nothing of another tier. What is inside a part,
+# such as a review, is in ../shared.ttl.
+# The rule vision-repository is a query: ../../queries/rules/vision-repository.rq.
+
+rule:vision a sh:NodeShape ;
+  sh:targetClass plan:Vision ;
+  sh:property
+    rule:vision-title ,
+    rule:vision-themes ,
+    rule:vision-reviews ,
+    rule:vision-section-the-vision ,
+    rule:vision-section-generated .
+
+# ================================================================ the front matter
+
+rule:vision-title a sh:PropertyShape ;
+  sh:path plan:title ;
+  sh:minCount 1 ;
+  sh:maxCount 1 ;
+  sh:datatype xsd:string ;
+  sh:message "A vision has exactly one `title`, in words. Put one that is all digits in quotes." .
+
+# Whether a name is on the list is the rule theme-not-listed.
+rule:vision-themes a sh:PropertyShape ;
+  sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+  sh:nodeKind sh:IRI ;
+  sh:message "One of the `themes` is not a name. Write each as a name from the repository's list of themes, or take it out." .
+
+rule:vision-reviews a sh:PropertyShape ;
+  sh:path plan:hasReview ;
+  sh:minCount 1 ;
+  sh:message "A vision has no `reviews`. Give it at least one, with its `perspective`, `reviewer` and `moment`." .
+
+# ================================================================ the sections of the page
+
+rule:vision-section-the-vision a sh:PropertyShape ;
+  sh:path plan:theVision ;
+  sh:minCount 1 ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "The heading `## The vision` is missing, or nothing stands under it. Write there what the repository is for." .
+
+rule:vision-section-generated a sh:PropertyShape ;
+  sh:path plan:generated ;
+  sh:node [ sh:property [ sh:path plan:empty ; sh:hasValue false ] ] ;
+  sh:message "Nothing stands under the heading `## Generated`. Write there the list that a program makes, between its markers, or take the heading out." .
+
+# ================================================================ nothing else
+
+# What a program adds to every plan is allowed: rdf:type, plan:heldIn, plan:lineCount, plan:characterCount.
+rule:vision-no-other a sh:NodeShape ;
+  sh:targetClass plan:Vision ;
+  sh:closed true ;
+  sh:ignoredProperties (
+    rdf:type plan:heldIn plan:lineCount plan:characterCount
+    plan:title plan:hasTheme plan:repository plan:hasReview
+    plan:theVision plan:generated
+  ) ;
+  sh:message "A vision holds a field or a heading of another tier. It has `title`, `themes`, `repository` and `reviews`, and the headings The vision and Generated. Take out whatever else is there." .

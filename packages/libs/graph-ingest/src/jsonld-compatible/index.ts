@@ -56,12 +56,9 @@ import {
 } from '@oaknational/graph-core/jsonld';
 import { createDataset, type DatasetCore } from '@oaknational/graph-core/dataset';
 import { err, ok, type Result } from '@oaknational/result';
-// The default import is the one plain `node` can link: jsonld is CommonJS. It is
-// spelled in braces because `import jsonld from 'jsonld'` makes
-// `import-x/no-named-as-default-member` warn at each use of a `jsonld` member.
-import { default as jsonld } from 'jsonld';
 import { Parser as N3Parser, type Quad as N3ParserQuad } from 'n3';
 
+import { jsonLdRuntime } from '../json-ld-runtime.js';
 import { isNormalizeError, normalizeQuad, type NormalizeError } from '../normalize-rdfjs.js';
 import {
   quadKey,
@@ -105,7 +102,7 @@ async function jsonldDocumentToNquads(
   document: JsonLdDocument,
 ): Promise<Result<string, JsonLdParseError>> {
   try {
-    const rdf = await jsonld.toRDF(document, {
+    const rdf = await jsonLdRuntime.toRDF(document, {
       format: 'application/n-quads',
       documentLoader: noRemoteDocumentLoader,
     });

@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "criterion-accepted": {
+      "severity": "error",
+      "places": [
+        "beta/strategic-plan-4.md"
+      ]
+    }
+  }
+}

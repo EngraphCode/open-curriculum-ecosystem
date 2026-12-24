@@ -1,0 +1,17 @@
+{
+  "rows": [],
+  "breaks": {
+    "delivery-plan-kind": {
+      "severity": "error",
+      "places": [
+        "alpha/delivery-plan-2.md"
+      ]
+    },
+    "work-plan-kind": {
+      "severity": "error",
+      "places": [
+        "alpha/work-plan-7.md"
+      ]
+    }
+  }
+}

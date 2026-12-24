@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "step-no-other": {
+      "severity": "error",
+      "places": [
+        "alpha/job-card-2.md [steps]"
+      ]
+    }
+  }
+}

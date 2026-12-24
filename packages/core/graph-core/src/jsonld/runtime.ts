@@ -1,7 +1,5 @@
-// The default import is the one plain `node` can link: jsonld is CommonJS. It is
-// spelled in braces because `import jsonld from 'jsonld'` makes
-// `import-x/no-named-as-default-member` warn at each use of a `jsonld` member.
-import { default as jsonld } from 'jsonld';
+// The default import is the one plain `node` can link: jsonld is CommonJS.
+import jsonld from 'jsonld';
 import type {
   ContextDefinition as NativeJsonLdContext,
   JsonLdDocument as NativeJsonLdDocument,
@@ -34,17 +32,8 @@ interface JsonLdRuntime {
   ): Promise<unknown>;
 }
 
-export const jsonLdRuntime: JsonLdRuntime = {
-  expand(document, options) {
-    return jsonld.expand(document, options);
-  },
-  compact(document, context, options) {
-    return jsonld.compact(document, context, options);
-  },
-  frame(document, nativeFrame, options) {
-    return jsonld.frame(document, nativeFrame, options);
-  },
-};
+/** The library itself, seen only as the three functions that are used here. */
+export const jsonLdRuntime: JsonLdRuntime = jsonld;
 
 // jsonld's documentLoader contract refuses a URL by REJECTING the returned
 // promise — that is the third party's error protocol, which we honour rather

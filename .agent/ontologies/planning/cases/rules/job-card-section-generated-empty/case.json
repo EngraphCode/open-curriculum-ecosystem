@@ -1,0 +1,11 @@
+{
+  "rows": [],
+  "breaks": {
+    "job-card-section-generated": {
+      "severity": "error",
+      "places": [
+        "alpha/job-card-1.md"
+      ]
+    }
+  }
+}
