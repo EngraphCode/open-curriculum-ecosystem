@@ -160,6 +160,8 @@ surface was Copilot + Bugbot + Sonar only.
 
 ## Participating agent identities
 
+Add a row, or update your own: never overwrite, rename or collapse the row of another session.
+
 | platform / model | agent_name (prefix) | role | last_session |
 | --- | --- | --- | --- |
 | claude-code / claude-fable-5 | Gale guards Eyrie (`33f49e`) | design-verify + plan-author + 3 review rounds + coherence | 2026-07-08 |

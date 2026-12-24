@@ -9,18 +9,15 @@
 # ?order is the number that the plan has in its parent: the `priority` of an initiative, the `place` of a
 # strategic plan or a delivery plan, the `number` of a work plan. A job card has none.
 #
-# ?slot is the delivery plan whose slot a work plan takes, and is left out where it takes none.
-#
-# Each plan gives one row, or one for each parent and slot where a rule is broken and it has two of either.
+# Each plan gives one row, or one for each parent where a rule is broken and it has two.
 PREFIX plan: <https://example.org/oce/planning#>
 
-SELECT ?plan (MIN(?anyTitle) AS ?title) ?top ?parent (MIN(?anyOrder) AS ?order) ?slot
+SELECT ?plan (MIN(?anyTitle) AS ?title) ?top ?parent (MIN(?anyOrder) AS ?order)
 WHERE {
   VALUES ?type { plan:Initiative plan:StrategicPlan plan:DeliveryPlan plan:WorkPlan plan:JobCard }
   ?plan a ?type .
   OPTIONAL { ?plan plan:title ?anyTitle }
   OPTIONAL { ?plan plan:serves ?parent }
-  OPTIONAL { ?plan plan:takesSlotOf ?slot }
   OPTIONAL {
     {
       ?plan a plan:Initiative .
@@ -40,5 +37,5 @@ WHERE {
     ?plan ?field ?anyOrder .
   }
 }
-GROUP BY ?plan ?type ?top ?parent ?slot
-ORDER BY ?type ?order ?plan ?top ?parent ?slot
+GROUP BY ?plan ?type ?top ?parent
+ORDER BY ?type ?order ?plan ?top ?parent

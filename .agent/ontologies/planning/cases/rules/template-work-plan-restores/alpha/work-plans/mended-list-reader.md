@@ -2,11 +2,9 @@
 id: ed5dc363-9f3b-47f3-8a3f-c0f24668ba53
 type: WorkPlan
 title: Read the packet lists with the mended package
-number: 8
 themes:
   - catalogue
 restores: pkg:npm/sample-list-reader
-takes_slot_of: 775b34a8-836c-4a8e-8536-da2eeefd235b
 kind: critical advisory
 upkeep:
   source: https://example.org/advisories/2
