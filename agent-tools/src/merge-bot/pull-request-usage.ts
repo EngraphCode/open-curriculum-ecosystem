@@ -84,21 +84,23 @@ export const PULL_REQUEST_USAGE = `merge-bot pull-request <verb> [flags] [--json
     --reviewer is a lowercase slug: the kind of agent that wrote the report
     (the type it was started as, such as code-expert or implementer), never
     another's. Two of one kind side by side add a number (code-expert-2),
-    since the later review under a name speaks for that name. Refuses
-    (exit 3), posting nothing, naming what it found: an empty report; the
-    home directory, the checkout's absolute root or a machine-local path
-    (named by kind); an @ (write a scoped package or a doc tag without the
-    sign); a carriage return, a Unicode line or paragraph separator, a
-    zero-width character or an HTML comment opener; no verdict line last,
-    or a value outside the set; another line with the word "verdict" and a
-    member of the set; a comment that would not read back as a review of
-    that commit; a pull request that is not open, or does not hold the
-    commit. Where GitHub's listing of the commits is cut short (it gives
-    250 at most) and the commit is neither in it nor the head, exit is 1
-    and nothing is posted. What it shows is that a report for the
-    commit exists unaltered, posted by the bot, not that the reviewer ran
-    or read that commit. Before posting, read the report for anything else
-    private: it is posted whole.
+    since the later review under a name speaks for that name. A second
+    reading by the same reviewer keeps its first name, number included:
+    only that name ends its own change request.
+    Refuses (exit 3), posting nothing, naming what it found: an empty
+    report; the home directory, the checkout's absolute root or a
+    machine-local path (named by kind); an @ (write a scoped package or a
+    doc tag without the sign); a carriage return, a Unicode line or
+    paragraph separator, a zero-width character or an HTML comment opener;
+    no verdict line last, or a value outside the set; another line with
+    the word "verdict" and a member of the set; a comment that would
+    not read back as a review of that commit; a pull request that
+    is not open, or does not hold the commit. Where GitHub's listing of
+    the commits is cut short (it gives 250 at most) and the commit is
+    neither in it nor the head, exit is 1 and nothing is posted. What it
+    shows is that a report for the commit exists unaltered, posted by
+    the bot, not that the reviewer ran or read that commit. Before
+    posting, read the report for anything else private: it is posted whole.
   dispatch-workflow --workflow <file-name>
     Dispatches the workflow at .github/workflows/<file-name> on the
     repository's default branch, under a token minted at the

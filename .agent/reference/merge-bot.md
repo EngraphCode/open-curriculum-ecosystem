@@ -118,10 +118,11 @@ local reviews the bot posted among them:
     the bot's credentials can post a later review.
   - A push does not end a change request. One on an earlier commit, or on a
     commit a rewritten history dropped, refuses as `CHANGES-REQUESTED` until
-    a local review of the head is posted after it by the same reviewer
-    (`--reviewer`), whichever agent ran it; that review then speaks. The
-    refusal names the reviewer, the commit and what ends it. Any other local
-    review a push has unbound, or of a dropped commit, binds nothing.
+    a local review of the head is posted after it under the same
+    `--reviewer` name; that review then speaks. The command compares the
+    name alone, so a fresh agent of the same kind that makes the re-reading
+    posts under that name too. The refusal names the reviewer, the commit
+    and what ends it. Any other local review a push has unbound, or of a dropped commit, binds nothing.
   - One by the bot that is edited, minimised or misshapen refuses as
     `UNCLASSIFIED-EVIDENCE` until a local review of the head is posted
     after it by the reviewer its head names, or, where its head names
@@ -799,9 +800,11 @@ pnpm agent-tools merge-bot pull-request dispatch-workflow --workflow <file-name>
   and never take it from HEAD when posting, since a mend committed after the
   reading was not read. Commit what the reviewer is to read before the
   review starts: no commit id is true of uncommitted work. `--reviewer` is
-  a lowercase slug. Each run posts one
-  comment, and the latest by each reviewer speaks. The report ends with
-  its one verdict line from the set, from column zero; a reviewer whose
+  a lowercase slug: the kind of agent that wrote the report (`code-expert`),
+  never another's. A second of its kind side by side adds a number
+  (`code-expert-2`), and a re-reading keeps the first reading's name, number
+  included. Each run posts one comment, and the latest by each reviewer
+  speaks. The report ends with its one verdict line from the set, from column zero; a reviewer whose
   template ends with a `**Status**:` line is briefed to end with the
   verdict line instead. Before the mint it refuses (exit 3), naming what it
   found, a report that is empty; that holds the home directory, the
