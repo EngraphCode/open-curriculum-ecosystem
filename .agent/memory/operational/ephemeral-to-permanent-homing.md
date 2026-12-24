@@ -17,8 +17,7 @@ discipline stays single-sourced.
 Three classes of surface accumulate content that does not belong there:
 
 1. **Plans** — execution instructions. Nothing that must be known stands
-   only in a plan: extract it before marking the plan complete. A plan that
-   has ended keeps its file, as the record of what was done.
+   only in a plan: extract it before marking the plan complete.
 2. **Memory surfaces** (`field-notes.md`, `distilled.md`, platform-specific
    memory) — staging surfaces for capture and refinement. Settled content
    belongs in permanent docs (ADRs, governance, READMEs, TSDoc) or in

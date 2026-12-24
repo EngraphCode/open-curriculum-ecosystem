@@ -30,7 +30,7 @@ const regexGroup: ScopedContentBlockGroup = {
   include_paths: ['.agent/plans/'],
   exclude_paths: [],
   citation: 'no-hedging-vocabulary.md §Indefinite-deferral vocabulary',
-  reappraisal: 'Work is done now, placed in a plan, or not done, with the reason. Say which.',
+  reappraisal: 'Name the gate and the decision, or delete the item.',
 };
 
 describe('findScopedBlockInText', () => {

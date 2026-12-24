@@ -207,7 +207,7 @@ multi-lane threads use `## Lanes`. (Owner-confirmed general principle 2026-06-14
 continuity-surface authority is PDR-011. Existing records reconcile to this shape as they
 are next touched — not a mass rewrite.)
 
-Work that a plan holds is not listed here again: the lane names the plan.
+Work that a plan holds is not listed here again.
 
 ### Read, in order
 

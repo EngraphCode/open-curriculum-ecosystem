@@ -1270,8 +1270,6 @@ plan if the pattern continues:
 
 ## Routing Notes
 
-Where an item goes is said at the head of this register.
-
 - PDR/ADR amendments → not handled here; the PDR/ADR sits in
   `.agent/practice-core/decision-records/` or
   `docs/architecture/architectural-decisions/`. This register tracks the
