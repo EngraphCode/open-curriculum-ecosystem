@@ -254,8 +254,9 @@ Work in dependency order:
 1. Run characterisation tests, by their own files — confirms your branch's wiring survived
 2. Run no gate by hand, type-check, lint and the whole test run included: the push hook's
    `pnpm check` and CI are the verdict on the merge, and nothing merges until they are
-   green. The reviewers read once step 1 is green. Where no commit or push is coming and a
-   decision rests on a check, such as a choice between two ways to resolve, run by hand
+   green. The reviewers read once step 1 is green. The commit hook runs no type-check and
+   no tests, so until the push nothing has checked the merge: push before you build on it.
+   Where no push is coming yet and a decision or further work rests on a check, run by hand
    the checks that decide it, and no others
 3. Invoke specialist reviewers on the merge result
 4. Commit the merge, then verify its two parents, as steps 4 and 5 of
