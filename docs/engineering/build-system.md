@@ -512,10 +512,12 @@ The planning cases take minutes, so the task does not hash the whole of
 `agent-tools`: its `inputs` in `turbo.json` name the source files that the run
 imports, its configuration, the planning ontology and the page of themes. The
 workspace packages that it imports are in its hash through `^build`.
-`validate-workspace-config-isolation`, a leg of `repo-validators:check`, holds the
-list complete: it follows the imports of the run and records the files that it
-opens, and fails with the name of each one that the inputs leave out. No turbo task
-runs that validator, so no cache replays its verdict. In CI the job
+`validate-workspace-config-isolation`, a leg of `repo-validators:check`, compares
+the list with the run: it follows the run's imports and records the files that the
+run opens through its file system, and fails with the name of each one that the
+inputs leave out. It cannot see what an external import opens, so it refuses a new
+one until somebody has added it to the list in `planning-run-reads.ts`. No turbo
+task runs that validator, so no cache replays its verdict. In CI the job
 `planning-ontology` uses no shared cache, so there the cases run every time.
 
 ### A task's declared outputs must cover its full write-set

@@ -11,8 +11,8 @@
  * `case.json` as empty and no list of parts, so each case ends where it starts.
  *
  * The second answer is whole only while the run opens files through
- * `src/plans/file-system.ts` alone, so a module of the run that imports `node:fs`
- * by itself is refused.
+ * `src/plans/file-system.ts` alone. So each import that esbuild does not follow
+ * has to be on a list, and any other is refused until somebody has added it.
  *
  * @packageDocumentation
  */
@@ -23,6 +23,7 @@ import { err, map, ok, type Result } from '@oaknational/result';
 import { typeSafeEntries, typeSafeKeys } from '@oaknational/type-helpers';
 import { build } from 'esbuild';
 
+import type { CommandResult } from '../../plans/command-result.js';
 import { nodeFileSystem, type PlanFileSystem } from '../../plans/file-system.js';
 import { EXPECTATION } from '../../plans/read-case.js';
 import { ALL_CASES_FOLDER, CASE_FOLDERS } from '../../plans/read-cases.js';
@@ -39,7 +40,51 @@ const PARTS_FOLDER = `${ALL_CASES_FOLDER}/${CASE_FOLDERS.parts}`;
  */
 const LAUNCH_FILES = ['agent-tools/package.json', 'tsconfig.json', 'tsconfig.base.json'] as const;
 
-const OPENS_FILES = /^(?:node:)?fs(?:\/promises)?$/u;
+/**
+ * The imports that are not followed. Before one is added, it must be known that it opens no file,
+ * starts no process and loads no module that it is not handed, since this check would not see it.
+ */
+const NOT_FOLLOWED: ReadonlySet<string> = new Set([
+  '@oaknational/graph-core/data-factory',
+  '@oaknational/graph-core/term',
+  '@oaknational/graph-ingest/front-matter',
+  '@oaknational/graph-ingest/turtle',
+  '@oaknational/graph-validate',
+  '@oaknational/result',
+  '@oaknational/type-helpers',
+  'jsonc-parser',
+  'node:path',
+  'node:util',
+  'yaml',
+  'zod',
+]);
+
+/** The one import that opens files, for the one module that hands them to the run. */
+const DISK = 'node:fs/promises';
+
+/** The part of esbuild's account of a build that is read here: each module, with what it imports. */
+type Modules = Readonly<
+  Record<
+    string,
+    { readonly imports: readonly { readonly path: string; readonly external?: boolean }[] }
+  >
+>;
+
+/** The modules of the run, or each import among them that is on no list. */
+export function modulesOf(modules: Modules): Result<readonly string[], string> {
+  const refused = typeSafeEntries(modules).flatMap(([file, { imports }]) =>
+    imports
+      .filter(({ external }) => external === true)
+      .filter(({ path: name }) => !NOT_FOLLOWED.has(name))
+      .filter(({ path: name }) => file !== FILE_SYSTEM || name !== DISK)
+      .map(({ path: name }) => `${file} imports ${name}`),
+  );
+  return refused.length === 0
+    ? ok(typeSafeKeys(modules))
+    : err(
+        `${refused.join('; ')}: this check cannot see what such an import opens. Read files through ${FILE_SYSTEM}. If the import opens no file and starts no process, add it to NOT_FOLLOWED in planning-run-reads.ts.`,
+      );
+}
 
 /** Every source file that the entry imports, directly or through others, and itself. */
 async function findImported(repoRoot: string): Promise<Result<readonly string[], string>> {
@@ -55,15 +100,7 @@ async function findImported(repoRoot: string): Promise<Result<readonly string[],
       format: 'esm',
       logLevel: 'silent',
     });
-    const opener = typeSafeEntries(metafile.inputs).find(
-      ([file, { imports }]) =>
-        file !== FILE_SYSTEM && imports.some((imported) => OPENS_FILES.test(imported.path)),
-    );
-    return opener === undefined
-      ? ok(typeSafeKeys(metafile.inputs))
-      : err(
-          `${opener[0]} imports node:fs, so the run may open a file that this check cannot see. Read through ${FILE_SYSTEM}.`,
-        );
+    return modulesOf(metafile.inputs);
   } catch (error) {
     return err(
       `the imports of ${ENTRY} cannot be followed: ${error instanceof Error ? error.message : String(error)}`,
@@ -71,8 +108,12 @@ async function findImported(repoRoot: string): Promise<Result<readonly string[],
   }
 }
 
-/** The disk, with each path that is asked for written down, and no case left to judge. */
-function writingDown(repoRoot: string, asked: Set<string>): PlanFileSystem {
+/** The file system, with each path that is asked for written down, and no case left to judge. */
+function writingDown(
+  repoRoot: string,
+  fileSystem: PlanFileSystem,
+  asked: Set<string>,
+): PlanFileSystem {
   const note = (place: string): string => {
     const fromRoot = path.relative(repoRoot, place).split(path.sep).join('/');
     asked.add(fromRoot);
@@ -81,29 +122,45 @@ function writingDown(repoRoot: string, asked: Set<string>): PlanFileSystem {
   return {
     readdir: async (folder) => {
       const isParts = note(folder) === PARTS_FOLDER;
-      const entries = await nodeFileSystem.readdir(folder);
+      const entries = await fileSystem.readdir(folder);
       return isParts ? [] : entries;
     },
     readFile: async (file) => {
       note(file);
-      return path.basename(file) === EXPECTATION ? '' : nodeFileSystem.readFile(file);
+      return path.basename(file) === EXPECTATION ? '' : fileSystem.readFile(file);
     },
   };
 }
 
-/** Every file that the command opens, and every folder that it lists. */
-async function findOpened(repoRoot: string): Promise<Result<readonly string[], string>> {
-  const asked = new Set<string>();
-  const { exitCode, errors } = await runValidateCommand({
-    argv: [],
-    cwd: repoRoot,
-    fileSystem: writingDown(repoRoot, asked),
-  });
+/** The places that a run asked for, or why they are not all that it reads. */
+export function placesOf(
+  { exitCode, errors }: CommandResult,
+  asked: ReadonlySet<string>,
+): Result<readonly string[], string> {
   // 1 is what an unjudged case gives. With 2 the run stopped before it had read everything, and
   // the last error says why: those before it are of the unjudged cases.
-  return exitCode === 2
-    ? err(`the planning cases could not be read: ${errors.at(-1) ?? 'no reason given'}`)
+  if (exitCode === 2) {
+    return err(`the planning cases could not be read: ${errors.at(-1) ?? 'no reason given'}`);
+  }
+  return asked.size === 0
+    ? err(
+        'the run of the planning cases asked its file system for no file, so what it reads is unknown',
+      )
     : ok([...asked]);
+}
+
+/** Every file that the command opens through its file system, and every folder that it lists. */
+export async function findOpened(
+  repoRoot: string,
+  fileSystem: PlanFileSystem,
+): Promise<Result<readonly string[], string>> {
+  const asked = new Set<string>();
+  const result = await runValidateCommand({
+    argv: [],
+    cwd: repoRoot,
+    fileSystem: writingDown(repoRoot, fileSystem, asked),
+  });
+  return placesOf(result, asked);
 }
 
 /** What the run of the planning cases reads, as paths from the repository's root. */
@@ -114,6 +171,6 @@ export async function findPlanningRunReads(
   if (!imported.ok) {
     return imported;
   }
-  const opened = await findOpened(repoRoot);
+  const opened = await findOpened(repoRoot, nodeFileSystem);
   return map(opened, (places) => [...LAUNCH_FILES, ...imported.value, ...places]);
 }
