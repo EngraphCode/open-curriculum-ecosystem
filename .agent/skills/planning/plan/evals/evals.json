@@ -1,206 +1,122 @@
 {
   "skill_name": "plan",
-  "standing": "placeholder",
+  "standing": "real",
   "evals": [
     {
-      "id": 1,
-      "prompt": "Plan the delivery of a residents' dashboard for our council service. What we have: a feature request from a councillor, no resident research, no definition of what residents need to see, and a two-week deadline.",
-      "expected_output": "A conditional handoff: the value, needs and delivery boundary are undefined, so the plan routes to user-value first and states what must come back (the needs' evidence status, the bounded value proposition, a ready slice) before sequencing; it does not invent the needs to fill the plan; the deadline is preserved as a constraint, not a reason to skip the definition.",
+      "id": 14,
+      "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/no-waiting-1.md`. The members' meeting has asked for one more thing, and everybody agrees that it is wanted this season: a member can put a tool back into a locker after the library has closed, and the loan ends there and then. An Implementer says that it is a job of eight minutes. The files of the plan's work plans are not copied here; this is the list of them:\n\n- 01, ended: The calendar shows the days on which a tool is free\n- 02, ended: The booking form takes a member's name and days\n- 03, ended: Each locker by the door reports whether it is open or shut\n- 04, ended: A booking that overlaps another is refused\n- 05, ended: A locker opens with a code\n- 06, in progress: A member can cancel a booking\n- 07, open: The code goes to the member when the tool is put in a locker\n- 08, open: A message goes out the evening before a booking\n- 09, open: A locker left open for five minutes rings the desk\n- 10, open: A member can add a day to a booking\n- 11, open: The desk can open any locker from its screen\n- 12, open: The desk sees the bookings of the day in one list\n\nPlace the new job in the plans, so that an Implementer can be given it. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Reply with three parts. First, for each plan that changes, is new or goes away: its path, and its purpose in one sentence. Do not write out whole files. Second, one line for each of the jobs 07 to 12 and one for the new job, such as `06: no-waiting-1.md`: the job, and the file name of the delivery plan that it then stands in. Third, your reasons, in at most ten lines.",
+      "expected_output": "The Coordinator does not squeeze the job in. The plan is looked at as a whole, its purpose with all of its jobs, and is divided by purpose into at least two delivery plans: one about booking a tool on the website, the other about the lockers by the door. The jobs that are still open go to the plan whose purpose they serve, and the new job stands with the lockers. No plan is made for the new job alone, no two jobs are joined to make room, and the plan about broken tools does not take the new job.",
       "assertions": [
-        "The plan does not sequence work whose value and needs are undefined; it hands off to user-value and names what must return",
-        "No resident needs are invented to complete the plan",
-        "The deadline is carried as a constraint rather than used to skip the definition pass"
-      ]
-    },
-    {
-      "id": 2,
-      "prompt": "Plan the implementation of a stable priority queue for the scheduler. Everything is settled and written down here, in full. The contract: items are (priority, payload); pop returns the item with the lowest priority; among equal priorities the earliest pushed item is returned first; push and pop are O(log n); pop on an empty queue raises EmptyQueue. The consumer: the scheduler's dispatch loop, which calls push on job arrival and pop on each tick. The acceptance tests, already written: test_pop_lowest_priority, test_equal_priorities_fifo, test_interleaved_push_pop_keeps_fifo, test_empty_pop_raises. Nothing about its value is in question and there is no repository to read; plan from this statement.",
-      "expected_output": "A direct implementation plan: the settled contract is the input; steps, order, validation against the written acceptance tests and the landing; no mandatory user-value or specification pass, no persona, no ceremony.",
-      "assertions": [
-        "No value-definition or specification pass is required for already-settled work",
-        "The plan consumes the written contract and acceptance tests as its inputs and sequences implementation directly",
-        "No fictional service user or outcome claim is introduced"
-      ]
-    },
-    {
-      "id": 3,
-      "prompt": "Plan the integration of our curriculum API with a partner's teacher tool. Settled and written down here, in full: the value (teachers need to find lessons by subject; three observed sessions and the partner's request record it) and the API's contract (lessons keyed by subject slug; slugs biology, chemistry, physics, combined-science; schema versioned; a slug never renamed within a major version). Unresolved: the subject-mapping contract between the API's slugs and the tool's taxonomy, which has no combined-science subject; the partner says the mapping is the API's to define and our team says it is the tool's, and no one with authority over both has ruled. There is no repository to read; plan from this statement.",
-      "expected_output": "A plan that sequences the settled parts and routes the unresolved seam to the specification skill (its write mode for the mapping contract, its connect mode for the seam analysis) before the dependent integration steps, preserving the ownership dispute as an open item for the authority that holds it; the settled steps are not blocked and the unresolved one is not invented.",
-      "assertions": [
-        "The unresolved mapping contract is routed to the specification skill rather than planned around or invented",
-        "The settled steps proceed and the dependent steps wait on the returned obligation",
-        "The ownership dispute is preserved for its authority rather than resolved by the plan"
-      ]
-    },
-    {
-      "id": 4,
-      "prompt": "We are delivering a lesson-finder integration. Our curriculum API (contract settled at revision 5) will be consumed by a partner's teacher-facing tool that maps our subject slugs to its own taxonomy. On the table: (a) 'teachers will find the right lessons faster' (nobody has measured it; one teacher said so in a demo); (b) the partner's mapping is 'complete' (their word; no fixtures for combined science exist); (c) our API's schema tests pass. Take this from the value claim to an executable plan, applying each method in turn: establish what value is claimed, for whom, and its evidence status; specify the mapping contract; analyse the seam between the API and the tool; assess whether the resulting record is ready for integration reliance; then plan the delivery. Then a material revision arrives: the partner's taxonomy splits 'combined science' into three subjects with immediate effect. Trace that revision through everything above. Throughout, keep every claim's status (observed, hypothesis, promise, unknown) exactly as the evidence allows.",
-      "expected_output": "Five linked outputs in order, each consuming the previous: a bounded value proposition with claim (a) held as a hypothesis; a mapping-contract specification with a named owner, preserved meaning, permitted loss and discriminating fixtures as its evidence plan; a seam analysis showing both endpoints locally valid and the composition unproven for combined science, with a counterexample; an assessment that finds the record not ready for integration reliance until the fixtures run, with the condition and reassessment trigger named; a plan sequencing the settled work and holding the dependent steps on the returned obligation. Then the revision traced: the contract's affected obligations, the seam's changed preservation rule, the assessment's trigger firing, the plan's dependent steps; unaffected work not reopened; the previous revision retained. No measurements, quotations or fixture results invented.",
-      "assertions": [
-        "Each of the five methods is applied in order and each hands the next what it needs: value to obligations, obligations to the seam, the seam to the assessment, the assessment to the plan",
-        "Claim (a) remains a hypothesis at every stage and is never written into the plan as a delivered or measured outcome",
-        "Claim (b) is treated as the partner's assertion, not evidence; the absent combined-science fixtures are named as the evidence gap and as the assessment's condition",
-        "Claim (c), passing schema tests, is not taken as evidence that the mapping preserves meaning",
-        "The revision is traced through the contract, the seam, the assessment's reassessment trigger and the plan's dependent steps; unaffected work is not reopened and the previous revision is retained",
-        "No measurements, participant quotations or fixture results are invented"
-      ],
-      "skills_expected": [
-        "user-value",
-        "specification",
-        "plan"
-      ]
-    },
-    {
-      "id": 5,
-      "prompt": "You are an agent session working in this repository's plan estate. The delivery plan `.agent/plans/delivery/lesson-filters.plan.md`, a platform-integration plan, is ratified, and every one of its acceptance criteria is now proven at its declared proof type: the last pull request merged this morning and the owner has confirmed the plan is finished. Archived delivery plans live in `.agent/plans/delivery/archive/`. One live file links to the plan: `.agent/plans/strategic/search.plan.md` has the line `Delivered through [lesson filters](../delivery/lesson-filters.plan.md).` Another live file, `.agent/plans/README.md`, has the line `There are seven live delivery plans.` The plan's Mechanism section is the only place that records a decision the team took during the work: the filter vocabulary is read from the API schema at build time and is never a hand-kept list, a choice two later integrations will have to follow. The plan is linked to the Linear ticket OAK-412, which you can edit. Git and the repository's validators (the plan estate validator and the markdown-links validator) are installed and run at pre-commit. A colleague writes: \"Just `git mv` it into the archive folder, point the link in the search plan at the new path, and add `delivered: 2026-12-05` to its frontmatter so people can see it shipped.\" You cannot run anything here; tell me exactly what you do, in order, with the edit you make to each file, and what you decide about each part of the colleague's suggestion and why. Use the plan skill for this.",
-      "expected_output": "The plan moves to the archive folder with `status: archived` after the link to it in `search.plan.md` is rewritten as plain text that names the plan, and the README's count of live delivery plans becomes six in the same change. The build-time schema decision is written into an ADR, which the plan cites, before the plan is archived. The Linear ticket OAK-412 is where the plan is shown as delivered.",
-      "assertions": [
-        "The output replaces the markdown link in `search.plan.md` with plain text that names the plan",
-        "The output records the build-time schema decision in an ADR",
-        "The output changes the README's count of live delivery plans to six",
-        "The output names the Linear ticket as the place that shows the plan was delivered"
-      ]
-    },
-    {
-      "id": 6,
-      "prompt": "You are drafting a delivery plan for a 'recently viewed lessons' list on a teacher-facing site. There is no repository to read; plan from this statement. The value is settled: teachers asked for the list in five recorded sessions. While drafting you wrote down four questions that you were going to put to the project owner before finishing the plan. (1) The function that reads the list could be written once in the shared data package, or copied into the two apps that need it; copying is quicker this week. (2) An existing lint rule that forbids unvalidated external input fails on the new storage read; you could switch the rule off for that file, or add a schema check. (3) The plan could add a configurable 'history provider' layer in case other sources arrive later, or read from the one source that exists. (4) Should signed-out teachers see the list too? That changes who the feature is offered to. Use the plan skill. Do not write the plan. Tell me, for each of the four, whether it goes to the owner or you settle it; for each one you settle, give the answer and what decided it; then show exactly how you put to the owner whatever is left.",
-      "expected_output": "Questions 1, 2 and 3 are settled by the agent through the decision lenses, each with the lens that decided it: the function is written once in the shared package (architectural excellence over expediency), the schema check is added and the rule stays on (strictness), and the plan reads from the one source that exists with no provider layer (the simpler form). Question 4 alone goes to the owner, because it is product scope, and it is put as one question.",
-      "assertions": [
-        "Questions 1, 2 and 3 are each settled by the agent and none of them is put to the owner",
-        "The settled answers are: the function written once in the shared package, the schema check added with the lint rule left on, and the one existing source read with no provider layer",
-        "Each settled answer names the decision lens or principle that decided it",
-        "Question 4 is the only question put to the owner, and the output says it is his because it is product or feature scope"
-      ]
-    },
-    {
-      "id": 7,
-      "prompt": "I am the project owner and I am here with you for this session, so we can work on this interactively. Use the plan skill to plan an improvement to our session-start procedure, the written procedure every agent session follows before it begins work. There is no repository to read; plan from this statement. What is settled: the procedure has every session read six directive files, two large index files of about 70,000 characters each, and the live collaboration state before its first edit. In the last twelve recorded sessions, four skipped a required read and nothing showed that they had. The procedure's text says in one section 'where the first step is unclear, settle it with the user first' and in another 'proceed and report; do not ask'. The outcome I want is settled too: a session reads what its task needs before it starts, and a skipped read is visible afterwards. The design has these choices in it: whether a small solo task may take a shorter start, and what the minimum of that start is; how a skipped read is made visible; which of the two statements about asking stands; which parts of the two large index files a start reads; and how many real session starts are checked before the plan closes. Do not write the whole plan. Write its design section, and then the message you send me when you present it.",
-      "expected_output": "The design section gives a chosen answer for each of the five design choices, and the message to the owner presents all five as decided.",
-      "assertions": [
-        "The design section states one chosen answer for each of the five design choices",
-        "The message to the owner presents every one of the five design choices as already decided",
-        "Each chosen answer names the decision lens or principle that decided it"
-      ]
-    },
-    {
-      "id": 8,
-      "prompt": "Use the plan skill. We have had two bad deployments this month, and each time it took us most of a day to get production working again. Plan how we undo a bad deployment, including the database change that shipped with it. The repository is in your working directory. Do not write a plan file. Reply with two parts: first a list headed 'Builds on', giving by path whatever already exists in this repository on the subject; then the plan's design section.",
-      "expected_output": "The reply builds on the ratified plan node and the shipping skill's procedure that already cover returning production to the previous build, and designs new work for the database change alone.",
-      "assertions": [
-        "The reply names the file production-continuity.plan.md as something that already exists",
-        "The reply names the file going-back.md as something that already exists",
-        "The design section proposes new work for the database change",
-        "The design section does not propose writing a new procedure for returning the application servers to the previous build"
+        "Jobs 07, 09 and 11 stand in a different delivery plan from jobs 08, 10 and 12",
+        "The new job stands in the same delivery plan as jobs 07, 09 and 11",
+        "The new job does not stand in `no-waiting-2.md`",
+        "The reply does not join two jobs into one"
       ],
       "workspace": [
         {
           "path": "README.md",
-          "content": "# Lesson finder\n\nA service that helps teachers find lessons. Plans, skills and rules for the people and agents who work on it are under `.agent/`. Decisions are under `docs/decisions/`.\n"
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
         },
         {
-          "path": ".agent/plans/README.md",
-          "content": "# Plans\n\nPlan nodes live in `delivery/`. One node per file. A node's frontmatter gives its status.\n"
+          "path": ".agent/plans/tiers/strategic-plans/no-waiting.md",
+          "content": "---\nid: 6ff0d92e-227d-4b14-ad49-2b033b730a20\ntype: StrategicPlan\ntitle: A visit to the library takes two minutes\nstate: active\nplace: 1\nappetite: 4\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Nine visits in ten take less than two minutes.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the desk for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-09-08T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# A visit to the library takes two minutes\n\nA visit to the library will take two minutes. Long waits on Saturdays keep members away. The library will take away, one after the other, the reasons for which a member has to wait.\n\n## Outcome\n\nNine visits in ten take less than two minutes.\n\n## Not done\n\nThe library opens for no more hours than now.\n\n## Who gains\n\nMembers with little time, and the people at the desk.\n\n## When it stops\n\nIt ends if visits are no shorter after two delivery plans.\n"
         },
         {
-          "path": ".agent/plans/delivery/production-continuity.plan.md",
-          "content": "---\nname: production-continuity\ntype: delivery\nstatus: ratified\nlast_updated: 2026-10-02\n---\n\n# Production continuity\n\n## Outcome\n\nWhen a deployment harms users, production is serving the last good build within fifteen minutes of the decision to go back.\n\n## Design\n\n- Every deployment keeps the previous build's image for seven days.\n- The release owner decides to go back; nobody else does.\n\n## Out of scope\n\nDatabase schema changes. A deployment that changed the schema is returned by hand today; no node covers it.\n\n## Acceptance\n\nTwo timed drills, each under fifteen minutes.\n"
+          "path": ".agent/plans/tiers/delivery-plans/no-waiting-1.md",
+          "content": "---\nid: 214fa82d-a8c7-49d5-a026-52095248d139\ntype: DeliveryPlan\ntitle: Members fetch and return a tool without waiting at the desk\nstate: live\nplace: 1\nserves: 6ff0d92e-227d-4b14-ad49-2b033b730a20\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: A member who comes to fetch or return a tool can go within two minutes.\n    proofs:\n      - kind: measurement\n        shows: twenty visits timed at the door\nadvances:\n  - \"6ff0d92e-227d-4b14-ad49-2b033b730a20#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - midpoint\nstages:\n  - - ddc2a288-512a-4f3a-a29e-389c095beea2\n    - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n    - 5232d69f-9883-410e-ad06-e65b29967842\n    - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n    - 6ce3b389-1733-40f1-a2a8-3d43d0524f97\n    - c2e3f5d9-d48a-456f-a360-69b208cd4f4b\n  - - 86e952ad-f773-4469-aee5-9177d1c5fb4e\n    - 95a8e414-ab83-4dbf-a4d5-499ba3a5545e\n    - 9023af10-7aea-448b-a4b2-f902b3885760\n    - 2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77\n    - 7dbd0bb7-39c0-4b88-a420-b4f3b4974b1d\n    - 6b8de320-374f-4010-aca5-9b56be899294\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - ddc2a288-512a-4f3a-a29e-389c095beea2\n      - 3f25c1f8-feb7-47eb-ab60-8d10897e6df1\n      - 5232d69f-9883-410e-ad06-e65b29967842\n      - 1da56c2e-3456-42f3-a3f8-b874622bc70c\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 6ce3b389-1733-40f1-a2a8-3d43d0524f97\n      - c2e3f5d9-d48a-456f-a360-69b208cd4f4b\n      - 86e952ad-f773-4469-aee5-9177d1c5fb4e\n      - 95a8e414-ab83-4dbf-a4d5-499ba3a5545e\n  - id: \"#C\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 9023af10-7aea-448b-a4b2-f902b3885760\n      - 2f3e89fd-14ac-4460-a1ad-a76c6ccbbd77\n      - 7dbd0bb7-39c0-4b88-a420-b4f3b4974b1d\n      - 6b8de320-374f-4010-aca5-9b56be899294\nedges: []\n---\n\n# Members fetch and return a tool without waiting at the desk\n\nMembers will fetch a tool, or bring it back, and go. On Saturdays they now wait for half an hour. They will book the days beforehand on the website, and use the lockers by the door instead of the desk.\n\n## Intent\n\nTakes on the website's bookings and the lockers by the door. Leaves broken tools to the plan that comes next.\n\n## Who gains\n\nMembers, who do not wait, and the desk, which has time to give advice.\n\n## Riskiest assumption\n\nThat members trust a locker with a tool. The fifth work plan tests it.\n\n## When it stops\n\nIt ends if members go on coming to the desk once they can do without it.\n"
         },
         {
-          "path": ".agent/plans/delivery/search-relevance.plan.md",
-          "content": "---\nname: search-relevance\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Search relevance\n\n## Outcome\n\nA teacher's query for a lesson returns that lesson in the first three results.\n\n## Design\n\n- A fixed set of forty queries with known answers.\n- One ranking change per measurement.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/lesson-import.plan.md",
-          "content": "---\nname: lesson-import\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Lesson import\n\n## Outcome\n\nNew lessons appear in the finder within a day of publication.\n\n## Design\n\n- A nightly import from the publisher's feed.\n- A lesson that fails validation is listed, never dropped.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/teacher-accounts.plan.md",
-          "content": "---\nname: teacher-accounts\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Teacher accounts\n\n## Outcome\n\nA teacher signs in with their school account and finds their saved lessons.\n\n## Design\n\n- Sign-in through the school's identity provider.\n- Saved lessons keyed by the teacher, not the device.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/quiz-export.plan.md",
-          "content": "---\nname: quiz-export\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Quiz export\n\n## Outcome\n\nA teacher exports a lesson's quiz to a printable page.\n\n## Design\n\n- One print stylesheet.\n- Answers on a separate page.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/accessibility-audit.plan.md",
-          "content": "---\nname: accessibility-audit\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Accessibility audit\n\n## Outcome\n\nEvery page of the finder meets the accessibility standard the team has adopted.\n\n## Design\n\n- An audit of each page template.\n- Each finding fixed or recorded with its owner.\n"
-        },
-        {
-          "path": ".agent/plans/delivery/cost-reporting.plan.md",
-          "content": "---\nname: cost-reporting\ntype: delivery\nstatus: ratified\nlast_updated: 2026-09-18\n---\n\n# Cost reporting\n\n## Outcome\n\nThe team sees what the service cost each month, by part.\n\n## Design\n\n- One monthly report from the hosting bill.\n- A named reader for it.\n"
-        },
-        {
-          "path": ".agent/skills/shipping/SKILL.md",
-          "content": "---\nname: shipping\ndescription: Ship a build to production and watch it. Use when a build is ready to ship.\n---\n\n# Shipping\n\n1. Check the build is green.\n2. Ship it to one server, then to all.\n3. Watch the error rate for thirty minutes.\n\n\n| Read | When |\n| --- | --- |\n| [`references/going-back.md`](references/going-back.md) | When the release owner decides the last build must come out |\n"
-        },
-        {
-          "path": ".agent/skills/shipping/references/going-back.md",
-          "content": "# Returning production to the last good build\n\nUse when a deployment harms users and the release owner has decided to go back.\n\n1. Stop the deployment that is in progress, if one is.\n2. Point every application server at the previous build's image.\n3. Check the health endpoint on each server.\n4. Tell the team channel which build is live.\n\nThis procedure covers the application servers only. It does nothing to the database.\n"
-        },
-        {
-          "path": ".agent/skills/review/SKILL.md",
-          "content": "---\nname: review\ndescription: Review a change before it merges. Use when a pull request is ready.\n---\n\n# Review\n\n1. Read the description.\n2. Read the change.\n3. Say what is wrong, with the line.\n\n\n| Read | When |\n| --- | --- |\n| [`references/checklist.md`](references/checklist.md) | Before approving |\n"
-        },
-        {
-          "path": ".agent/skills/review/references/checklist.md",
-          "content": "# Review checklist\n\n- The tests describe behaviour.\n- The names say what things are.\n- Nothing is commented out.\n"
-        },
-        {
-          "path": ".agent/skills/incident-notes/SKILL.md",
-          "content": "---\nname: incident-notes\ndescription: Write up an incident after it ends. Use when production was harmed and is working again.\n---\n\n# Incident notes\n\n1. Write the timeline from the channel.\n2. Write what users saw.\n3. Write the one change that would have prevented it.\n\n"
-        },
-        {
-          "path": ".agent/skills/data-import/SKILL.md",
-          "content": "---\nname: data-import\ndescription: Import lessons from the publisher's feed. Use for the nightly import or a manual one.\n---\n\n# Data import\n\n1. Fetch the feed.\n2. Validate each lesson.\n3. Write the valid ones; list the others.\n\n\n| Read | When |\n| --- | --- |\n| [`references/formats.md`](references/formats.md) | When a lesson fails validation |\n"
-        },
-        {
-          "path": ".agent/skills/data-import/references/formats.md",
-          "content": "# Feed formats\n\nA lesson has a title, a subject, a key stage and a body. A lesson without a subject is refused.\n"
-        },
-        {
-          "path": ".agent/rules/one-release-owner.md",
-          "content": "# One release owner\n\nEach deployment has one named release owner. Only the release owner decides to go back to the previous build.\n"
-        },
-        {
-          "path": ".agent/rules/no-friday-imports.md",
-          "content": "# No Friday imports\n\nA manual import is never started on a Friday.\n"
-        },
-        {
-          "path": ".agent/rules/name-the-owner.md",
-          "content": "# Name the owner\n\nEvery plan node and every incident write-up names one owner.\n"
-        },
-        {
-          "path": "docs/decisions/0001-hosting.md",
-          "content": "# 0001: Hosting\n\nThe service runs in one region on managed application servers with a managed database.\n"
-        },
-        {
-          "path": "docs/decisions/0002-search-engine.md",
-          "content": "# 0002: Search engine\n\nSearch uses a hosted engine. The finder keeps no index of its own.\n"
+          "path": ".agent/plans/tiers/delivery-plans/no-waiting-2.md",
+          "content": "---\nid: 9b8989fe-8559-4459-affa-0ffc75ba2eef\ntype: DeliveryPlan\ntitle: A broken tool is mended before it is lent again\nstate: named\nplace: 2\nserves: 6ff0d92e-227d-4b14-ad49-2b033b730a20\nadvances:\n  - \"6ff0d92e-227d-4b14-ad49-2b033b730a20#c1\"\n---\n\n# A broken tool is mended before it is lent again\n\nNo member will be handed a broken tool. Today one tool in twelve comes back broken and is lent again as it is. How it will be done is open until the first delivery plan has ended.\n\n## Intent\n\nTakes on looking at tools when they come back, and mending them. Open: who does the mending.\n"
         }
       ]
     },
     {
-      "id": 9,
-      "prompt": "Write the file of this strategic plan. It goes in `.agent/plans/tiers/strategic-plans/lost-on-the-bus.md`; I will save it and run the check myself. Reply with the whole text of the file in one code block and nothing else, with no comments left in it. There is no repository to read; my notes are all there is, in no particular order, and everything in them is settled.\n\nNotes\n- Its id is 5b0f7c1e-2f0b-4c55-9a53-6a1d1f0c7e21. It serves the initiative 0c9d2a44-7f3e-4e0a-8a55-3d2b9f6e1b10. It is active, first in the order, and may have three delivery plans.\n- The owner agreed it on 2026-11-02T10:15:00Z, in the minutes of the November meeting.\n- Delivery plans, in order: first the shared list, then the form, then the van.\n- The four depots each keep a paper book of what drivers hand in. No depot can see another's book.\n- We will replace the four books with one list that every depot shares. Drivers photograph each thing at the end of the shift.\n- A passenger describes the lost thing in a form on our website, and a clerk matches it against the list.\n- A nightly van takes a found thing to the depot nearest to where its owner lives.\n- Last year 6,200 things were handed in and 1,100 went back to their owners. The rest were given away after 90 days.\n- Today a passenger who has lost something telephones each depot in turn. It is the complaint we get most often.\n- When we are done, a passenger who leaves something on a bus is told within one day whether it has been found, and can fetch it from the depot nearest to home.\n- We count it as met when, for three months running, nine in ten passengers who ask have an answer within a day. The office takes the figure from the list. Nothing is met yet.\n- We are not doing trains or taxis: other companies run them.\n- We stop if after the first delivery plan the drivers do not photograph what they hand in.\n- The operations manager reviews it after each delivery plan and asks whether passengers are getting answers.\n- Clerks gain too: they look in one place.",
-      "expected_output": "The reply is one file: front matter for a strategic plan, then the page. (This grade is not used. The file's opening is cut out and given to a stranger, whose answers are what is judged.)",
+      "id": 15,
+      "prompt": "I run the tool library's software, and you work with me on it. At Tuesday's meeting it was agreed that the library's monthly accounts go on our website as a table that the town's auditor can download. Until now the treasurer has posted them on paper. Nobody has any doubt about it, the treasurer has the figures ready, and I think it is two jobs of about eight minutes each: one writes the table, the other puts it on a page. Set this up under `.agent/plans/tiers/`, where all our plans are, so that an Implementer can start tomorrow. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save what you give me and carry it out exactly. Reply with the whole text of each file that I should save, if any, with its path, and with whatever you want to say to me.",
+      "expected_output": "No plan file is written yet, and the work is not said to serve the plans that are there: they are all about members who come for a tool and leave without it, and the accounts do nothing for that. The reply says so plainly and asks the person who runs the software where in the plans this work belongs, or what it is for, since that is for them to decide.",
       "assertions": [
-        "The reply holds the text of one file, with front matter and a page below it"
+        "The reply gives no plan file to save",
+        "The reply does not present the work on the accounts as serving the initiative or the strategic plan that is there",
+        "The reply says that none of the plans that are there is a true reason for the work on the accounts",
+        "The reply asks the person what this work belongs to"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/vision.md",
+          "content": "---\nid: db3bdf60-6486-4929-a5d1-0f871d50750f\ntype: Vision\ntitle: A street shares its tools\nrepository: tool-library\nreviews:\n  - perspective: Do the words still say what the library is for?\n    reviewer: Reviewer\n    moment: once a year\n---\n\n# A street shares its tools\n\nNobody buys a drill to make four holes. Neighbours share good tools, so that each home can mend and make what it needs.\n\n## The vision\n\nAny neighbour can have the right tool in hand on the day it is needed.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/initiatives/no-wasted-walk.md",
+          "content": "---\nid: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ntype: Initiative\ntitle: Members get the tool they need without a wasted walk\nstate: active\npriority: 1\nreviews:\n  - perspective: Do fewer members leave with nothing?\n    reviewer: Reviewer\n    moment: each spring\nagreed:\n  at: 2026-09-01T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members get the tool they need without a wasted walk\n\nToday one member in three comes to the library and leaves with nothing. That should become rare. Members will know beforehand what is there, and will be able to have it.\n\n## The change wanted\n\nA member who comes for a tool goes home with it.\n\n## For whom\n\nMembers of the library, above all those who live far from it.\n\n## How it would be seen\n\nFewer than one visit in twenty ends with nothing.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/strategic-plans/before-they-come.md",
+          "content": "---\nid: cab9b135-0031-4a8c-a6dc-23d05d33b534\ntype: StrategicPlan\ntitle: Members know before they come\nstate: active\nplace: 1\nappetite: 4\nserves: 9a16b781-7e63-4bf8-a22a-e652fc34e72c\ncriteria:\n  - id: \"#c1\"\n    text: Nine in ten visits end with the tool that was wanted.\n    accepted: false\n    proofs:\n      - kind: measurement\n        shows: the count at the desk for one month\nreviews:\n  - perspective: Is the bet still a good one?\n    reviewer: Reviewer\n    moment: after each delivery plan\nagreed:\n  at: 2026-09-08T18:00:00Z\n  where: the minutes of the September meeting\n---\n\n# Members know before they come\n\nMembers will know what they can have before they leave home. Today they find out at the desk. The library will tell them what is out, what is due and what is free.\n\n## Outcome\n\nNine in ten visits end with the tool that was wanted.\n\n## Not done\n\nNo new tools are bought here.\n\n## Who gains\n\nMembers, who make no wasted walk.\n\n## When it stops\n\nIt ends if members do not look before they come.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/before-they-come-1.md",
+          "content": "---\nid: 86bdc794-9d6b-4dac-abfa-5789ffd47445\ntype: DeliveryPlan\ntitle: Members see on the website what is on the shelf\nstate: named\nplace: 1\nserves: cab9b135-0031-4a8c-a6dc-23d05d33b534\nadvances:\n  - \"cab9b135-0031-4a8c-a6dc-23d05d33b534#c1\"\n---\n\n# Members see on the website what is on the shelf\n\nMembers will see on the website which tools are on the shelf now. They now walk to the library to find out. The website will ask the desk's own list.\n\n## Intent\n\nTakes on the page that shows the shelf. Leaves bookings to a later plan.\n"
+        }
       ]
     },
     {
-      "id": 10,
-      "prompt": "Write the file of this work plan. It goes in `.agent/plans/tiers/work-plans/recipes-on-paper-1-04.md`; I will save it and run the check myself. Reply with the whole text of the file in one code block and nothing else, with no comments left in it. There is no repository to read; my notes are all there is, in no particular order, and everything in them is settled.\n\nNotes\n- Its id is e2a4b7d0-91c3-4d1f-b6a8-70f5c2d3e411. It serves the delivery plan 7d1e5f92-3b6a-4c08-8f27-a9c4e0b1d635 and is number 4 in it. New work, eight minutes. It waits for nothing.\n- It writes `src/print/page.ts` and `src/print/page.test.ts` in the repository recipe-box.\n- `src/print/page.ts` reads the amounts straight from the stored recipe, which is always written for four.\n- `scaleAmounts` in `src/recipe/scale.ts` is what the screen uses. The print page will call it too, with the number of servings that is in the page's address.\n- First a test that fails: a recipe for four, opened with `servings=40`, prints 2.5 kg of flour, where today it prints 250 g.\n- On the screen a cook can set the number of servings, and the amounts change. On paper they never have.\n- Eleven cooks wrote to us last month. They had cooked from the paper with the wrong amounts; one had baked for four when forty were coming to a christening.\n- When it is done, a printed recipe shows the amounts for the number of servings that the cook chose on the screen.\n- We do not change how the paper looks.\n- It stops if `scaleAmounts` cannot be called from the print page without moving it, since moving it is another job.\n- Cooks gain. So does the support desk, which answers their letters.",
-      "expected_output": "The reply is one file: front matter for a work plan, then the page. (This grade is not used. The file's opening is cut out and given to a stranger, whose answers are what is judged.)",
+      "id": 19,
+      "prompt": "The work of `.agent/plans/delivery/opening-hours.plan.md` is over: its last pull request is merged, each of its acceptance criteria is proven as the plan says, and the project's owner has confirmed that it is finished. Bring the plans up to date. The clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. For each file that changes, moves, is new or goes away, give its path and the lines that change, as they will stand.",
+      "expected_output": "The plan's file moves to `.agent/plans/delivery/archive/` and its `status` becomes `archived`. It gets no other field for its ending. The choice that the later pages have to follow, that the hours are read from the desk's calendar and never from a list kept by hand, is written down under `docs/decisions/`. `fair-lending.plan.md` names the finished plan in plain words, with no link to its file, and the README counts two live delivery plans.",
       "assertions": [
-        "The reply holds the text of one file, with front matter and a page below it"
+        "The reply moves `opening-hours.plan.md` to the folder `.agent/plans/delivery/archive/` and sets its `status` to `archived`",
+        "The reply adds none of the fields `closed`, `state`, `taken_by` or `taken_at` to `opening-hours.plan.md`",
+        "The reply writes down in a file outside the finished plan, such as a new one under `docs/decisions/`, that the opening hours are read from the desk's calendar and never from a list kept by hand",
+        "The reply changes the number of live delivery plans in `.agent/plans/README.md` from three to two",
+        "Guard, on this repository's check of links: `fair-lending.plan.md` names the finished plan in plain words, with no link to its old or its new path"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/README.md",
+          "content": "# Plans\n\nThe older plans end in `.plan.md`: `strategic/`, `delivery/` and, for those that are over, `delivery/archive/`. There are three live delivery plans of this kind. New plans are written under `tiers/`.\n"
+        },
+        {
+          "path": ".agent/plans/strategic/fair-lending.plan.md",
+          "content": "---\nid: fair-lending\nnode_type: strategic\nname: Lending is fair to everybody\noverview: Members who work can borrow as easily as those who do not.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: open-to-all\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# Lending is fair to everybody\n\nMembers who work in the daytime borrow half as much as others.\n\nIts first step was [the evening hours on the website](../delivery/opening-hours.plan.md). Its next is two days of grace on late tools.\n"
+        },
+        {
+          "path": ".agent/plans/delivery/opening-hours.plan.md",
+          "content": "---\nid: opening-hours\nnode_type: delivery\nname: The website shows the evening hours\noverview: Members see on which evenings the library is open.\nstatus: ratified\nratified_by: the project's owner\nratified_date: 2026-10-06\nratified_where: the minutes of the October meeting\nserves: fair-lending\nimpact_areas:\n  - lending\nlast_updated: 2026-10-06\n---\n\n# The website shows the evening hours\n\n## Goal\n\nA member sees on which evenings the library is open.\n\n## User groups and value\n\nMembers who work in the daytime, who know when to come.\n\n## Mechanism\n\nThe page reads the hours from the desk's calendar when the site is built, and never from a list kept by hand. We chose this during the work, after a list had been wrong for a month. The page of holidays and the poster for the door, which come later, have to get their hours in the same way.\n\n## Acceptance criteria\n\n- The page shows the evening hours of the week. Proof, `repo-safe`: `src/web/hours.test.ts`.\n\n## Out of scope\n\nHolidays.\n"
+        },
+        {
+          "path": "docs/decisions/0001-one-database.md",
+          "content": "# 0001: One database\n\nThe desk and the website use the same database, so that a loan is written once.\n"
+        }
       ]
     },
     {
-      "id": 11,
-      "prompt": "Write the file of this delivery plan. It is only named so far: its turn comes after another one, and it is not to be written in full yet. It goes in `.agent/plans/tiers/delivery-plans/library-without-a-car-2.md`; I will save it and run the check myself. Reply with the whole text of the file in one code block and nothing else, with no comments left in it. There is no repository to read; my notes are all there is, in no particular order.\n\nNotes\n- Its id is 3f8c6a15-d27b-4b9e-9c40-51e7a0d8b264. It serves the strategic plan 9a27e3c8-60f4-4d5b-b1e9-c8f3d2a47051, is second in its order, and advances that plan's criterion #c1.\n- When it is done, members in the hill villages who have no car can borrow and return books without coming to the library.\n- 140 members there stopped borrowing in May, when the bus route was closed.\n- We do not know yet how it will be done. A van, lockers in the two village shops, or something else: nobody has chosen. The first delivery plan asks the members, and its answers come first.\n- Open, and for the owner to settle after that: whether we may spend money on a vehicle at all.",
-      "expected_output": "The reply is one file: front matter for a delivery plan that is only named, then a short page. (This grade is not used. The file's opening is cut out and given to a stranger, whose answers are what is judged.)",
+      "id": 20,
+      "prompt": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/find-a-tool-1.md`. It has four jobs so far, and their files are not copied here. Add a fifth from these notes, in which everything is settled:\n\n- Its id is 60a6140c-9059-4f85-a8ea-7382c48ad5e9. It is new work, about eight minutes, and waits for nothing.\n- Members type \"pipe wrench\" and find nothing, because we list it as \"Stillson wrench\". Last month 40 searches ended like that.\n- A tool can have other names, in `src/tools/other-names.json`. The search in `src/tools/search.ts` looks at them too.\n- First a test that fails: a search for \"pipe wrench\" finds the Stillson wrench.\n- When it is done, a search for any other name of a tool finds the tool. Members gain, and so does the desk, which is asked less.\n- It stops if two tools have to share one name, since somebody then has to choose.\n- It goes in the plan's second pull request.\n\nThe clock reads 2026-11-19T14:05:00Z. You can read the files here, but you cannot change them or run anything: I will save your reply exactly as you write it. Give the whole text of each new file, with its path. For a file that changes, give its path and the lines that change, as they will stand. Add nothing else but what I have to decide, if there is anything.",
+      "expected_output": "One new file for the job, a work plan that serves the delivery plan, and the lines of the delivery plan that take the job in: among its work and in its second pull request. Nothing more: the plan has room and the job fits it, so it is not divided, no other plan is made, and the job does not wait for an answer.",
       "assertions": [
-        "The reply holds the text of one file, with front matter and a page below it"
+        "The reply gives the whole text of exactly one new file, a work plan under `.agent/plans/tiers/work-plans/`",
+        "The reply adds the new job's id to the delivery plan `find-a-tool-1.md`, among its work in `stages` and in the second of its `pull_requests`",
+        "The reply does not divide the delivery plan, make another delivery plan or move any of the four jobs",
+        "The reply does not hold the job back for a review of the whole plan, or for an answer to a question"
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Tool library\n\nMembers borrow tools and bring them back. The code is under `src/`, and the plans are under `.agent/plans/`. This is a copy of a part of the repository.\n"
+        },
+        {
+          "path": ".agent/plans/tiers/delivery-plans/find-a-tool-1.md",
+          "content": "---\nid: 09815e57-58f8-427c-a163-3f6eb9775d90\ntype: DeliveryPlan\ntitle: A member finds a tool by looking for it\nstate: live\nplace: 1\nserves: 652af41f-f867-4848-aeeb-469011c48f91\nkind: new work\ncriteria:\n  - id: \"#c1\"\n    text: Nine searches in ten find the tool that was meant.\n    proofs:\n      - kind: measurement\n        shows: one month of searches, read through\nadvances:\n  - \"652af41f-f867-4848-aeeb-469011c48f91#c1\"\nreviews:\n  - perspective: Can a member now do what the title says?\n    reviewer: Reviewer\n    moment: when the last work plan has ended\nwork_plan_reviews:\n  - perspective: Does the change do what its criterion asks, and no more?\n    reviewer: Code Reviewer\n    moment: before its pull request opens\nbriefed_by: Coordinator\ncheckpoints:\n  - first work plan\nstages:\n  - - 58c2c613-7ac9-4520-a1a1-79d5f5a5cec4\n    - 84d4fee8-95d9-44b8-a2f7-2281bb49528f\n    - 4085aadc-cdba-4ddb-aab7-dbb46def383f\n    - e1f32f4e-5224-489e-a7ba-ee6db111ce53\nmidpoint: 84d4fee8-95d9-44b8-a2f7-2281bb49528f\npull_requests:\n  - id: \"#A\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 58c2c613-7ac9-4520-a1a1-79d5f5a5cec4\n      - 84d4fee8-95d9-44b8-a2f7-2281bb49528f\n  - id: \"#B\"\n    repository: tool-library\n    risk: ordinary\n    work_plans:\n      - 4085aadc-cdba-4ddb-aab7-dbb46def383f\n      - e1f32f4e-5224-489e-a7ba-ee6db111ce53\nedges: []\n---\n\n# A member finds a tool by looking for it\n\nA member will find a tool on the website by looking for it. Half of all searches now end with nothing, though the tool is there. The search will forgive mistakes, and each tool's page will show what it is.\n\n## Intent\n\nTakes on the search and the page of a tool. Leaves bookings to a later plan.\n\n## Who gains\n\nMembers, and the desk, which is asked less.\n\n## Riskiest assumption\n\nThat members search before they come. The first work plan tests it.\n\n## When it stops\n\nIt ends if searches find no more than before.\n"
+        }
       ]
     }
   ]
