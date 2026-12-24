@@ -179,7 +179,8 @@ no code" or gives an analogous boundary, respect it precisely.
 Agents must:
 
 - change only the requested scope unless the owner expands it
-- surface adjacent work as follow-on work instead of silently doing it
+- name adjacent work, and place it in a plan or say why not, instead of silently
+  doing it
 - avoid "helpful" additions that make the change harder to review
 - name any plan conflict before acting on newer owner direction
 - keep implementation, documentation, and validation claims aligned with the
@@ -193,8 +194,8 @@ Agents must:
   response.")
 
 When a plan is blocking a merge, simplify ruthlessly to the minimum correct
-change that unblocks the merge, and route the rest to a named future or current
-lane with a real trigger.
+change that unblocks the merge, and place the rest in a plan, or say
+that it is not done, with the reason.
 
 **Match the instrument to the goal; keep simple requests simple.** A one-line
 goal takes a one-line-sized tool: a rename touches the rule file, adapters,

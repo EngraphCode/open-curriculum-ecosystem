@@ -129,8 +129,8 @@ conversations / escalations / sidebars as the durable provenance they are.**
 
 When operational surfaces disagree on the same field, the order is:
 
-1. **Plans** (the ratified plan nodes under `.agent/plans/`) — scope,
-   sequencing, acceptance.
+1. **Plans** (those under `.agent/plans/tiers/`, and the ratified
+   `*.plan.md` nodes) — scope, sequencing, acceptance.
 2. **`operational/repo-continuity.md`** — canonical continuity contract.
 3. **`operational/threads/<slug>.next-session.md`** — thread-level identity + next-session landing + lane state.
 
