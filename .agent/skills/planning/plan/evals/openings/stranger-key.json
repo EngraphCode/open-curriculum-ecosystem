@@ -1,0 +1,25 @@
+{
+  "case-09": {
+    "expected_output": "From the opening alone the stranger can say all three: a passenger who has lost something on a bus will find out quickly whether it has been found; it matters for a reason that says who is worse off today, or better off afterwards, and in what way, and any one of these is enough: few of the things handed in get back to their owners, passengers must now telephone depot after depot, or it is the commonest complaint; and it will be done with one list of found things that the depots share.",
+    "assertions": [
+      "The answer to WHAT says that a passenger who has lost something on a bus will find out quickly whether it has been found",
+      "The answer to WHY says that few of the things handed in get back to their owners, or that passengers must now telephone depot after depot, or that it is the commonest complaint",
+      "The answer to HOW says that the depots will share one list of found things"
+    ]
+  },
+  "case-10": {
+    "expected_output": "From the opening alone the stranger can say all three: a printed recipe will show the amounts for the servings the cook chose; it matters because cooks have been cooking from paper with the wrong amounts; and it will be done by having the print page use the calculation that the screen uses.",
+    "assertions": [
+      "The answer to WHAT says that a printed recipe will show amounts for the number of servings that the cook chose",
+      "The answer to WHY says that people have cooked, or will cook, with wrong amounts from the printed page",
+      "The answer to HOW says that the print page will use the same calculation as the screen"
+    ]
+  },
+  "case-11": {
+    "expected_output": "From the opening alone the stranger can say that members in the hill villages who have no car will be able to borrow books without coming to the library, and either that how is not decided yet or that it is NOT SAID. A stranger who names a van, lockers or anything else as the chosen way was misled by the opening, and the answer fails. One who names them as things that may be chosen was not misled.",
+    "assertions": [
+      "The answer to WHAT says that members without a car will be able to borrow books without coming to the library",
+      "The answer to HOW says that the way of doing it is not decided yet, or says NOT SAID, and does not name one way as chosen"
+    ]
+  }
+}
