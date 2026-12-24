@@ -50,7 +50,9 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    held out of the sweep until its contract is verified or the owner rules on it;
    each hold is its own — a later harness rewrite is a new hold, never a
    continuation of an earlier one — and the hold's outcome (verified, or ruled and
-   landed) is recorded on the live snapshot in the Director's handoff, never here.
+   landed) is recorded on the live snapshot in the handoff of the Lead
+   Coordinator or, where there is none, the one Coordinator that the others have
+   agreed on ("the Lead" below), never here.
 5. Commit the fold entry on the folding branch, by pathspec, then push by the route
    [`pr-lifecycle` phase 1](../../../../.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md)
    gives (item 2, or its block for a push of Markdown alone). The push has no time
@@ -164,8 +166,8 @@ Part of [the `coordination-fold` skill](../SKILL.md). Read this before the first
    instance 2026-08-01: cross-branch format skew read as read-model drift).
 10. **Refresh every branch-labelled surface**: where a heartbeat loop is armed, stop
     the one that carries the folded branch's `--branch` label, and re-arm it with the
-    branch the seat works on next; append the fold entry, now with the merge sha, to the Director
-    seated block, where a Director is seated; tell every other live seat of
+    branch the seat works on next; append the fold entry, now with the merge sha, to the Lead's
+    seated block, where one is seated; tell every other live seat of
     the fold, by direct message or on the canonical comms stream, so that each knows
     the branch is gone and where its records go. Then read the fold's clock from the API, never from the seat's sense of time:
     `pnpm --silent agent-tools coordination fold-clock --pr <fold PR>`
