@@ -21,15 +21,21 @@ repository's plans, give it `--root <repository>=<whole path>`: the repository's
 bare name, with no owner, and the path of its `.agent/plans/tiers` folder, not of
 its root, such as `--root seed-library=/work/seed-library/.agent/plans/tiers`.
 
-To write or change a plan there:
+To write or change a plan under `tiers/`, here or in another repository, take the
+two steps below. Before you write in another repository, read its own rules, in
+its `AGENTS.md` or `CLAUDE.md`: they decide whether you may, and how. Where they
+do not let you, write nothing there.
 
-1. For a new plan, copy its tier's template, such as `assets/work-plan.md`, into
-   the tier's folder, which the [planning ontology](references/planning-ontology.md)
-   gives with its size, and fill it in. Name the file in small letters with hyphens,
-   ending in plain `.md`; a work plan takes its delivery plan's file name and its own
+1. For a new plan, copy its tier's template, such as `work-plan.md`, from `assets/`,
+   the folder beside this file, into the tier's folder, which the
+   [planning ontology](references/planning-ontology.md) gives with its size,
+   and fill it in. Name the file in small letters with hyphens, ending in plain `.md`; a work plan takes its delivery plan's file name and its own
    number, such as `planning-ontology-4-02.md`. Links go by `id`, never by file name.
    A new work plan is also added to its delivery plan: its `id` in `stages`, and in
-   one of `pull_requests`. A plan that has closed stays where it is.
+   one of `pull_requests`. A delivery plan of one stage that lists more than one work
+   plan, and no other, also has `midpoint`: the `id` of the listed work plan whose end
+   is the middle of the work. Choose it again when you add one.
+   A plan that has closed stays where it is.
 2. Before each commit that changes a plan, stage every change under that
    repository's `.agent/plans/tiers/`. Then run `pnpm agent-tools:plans` in this
    checkout, with `--root` as above for another repository's plans: without it,
@@ -40,9 +46,8 @@ To write or change a plan there:
 [planning ontology](references/planning-ontology.md) whole.** It is
 a framework (tiers, limits, flow, reviews, upkeep, priority), agreed as a first
 sketch, still a draft, and says what a theme, initiative, strategic plan,
-delivery plan, work plan and job card are. A `*.plan.md` node must pass the
-plan-node schema, and not the shapes; where the framework and the schema
-conflict, say so and never rename one thing as another.
+delivery plan, work plan and job card are, and where its words differ from the
+plan-node schema's.
 
 ## Where the rest is
 
@@ -51,8 +56,8 @@ Read the file for the point you are at, in full, before acting.
 | Read | When |
 | --- | --- |
 | [`references/design-gate.md`](references/design-gate.md) | Before putting a question or options to the owner (Before Writing, steps 1 and 5), and when "plan X" spans altitudes. Also before rewriting a plan stack that has drifted from the implementation |
-| [`references/frontmatter.md`](references/frontmatter.md) | When filling the node's frontmatter, or listing a node's delivery plans. Also when the plan awaits a decision from the owner |
-| [`references/node-body.md`](references/node-body.md) | Before writing or revising a plan's body. Also when slicing a plan's work at pickup, and when a fresh session is to implement the plan |
+| [`references/frontmatter.md`](references/frontmatter.md) | For a `*.plan.md` node only: when filling its frontmatter, or listing its delivery plans. Also when it awaits a decision from the owner |
+| [`references/node-body.md`](references/node-body.md) | For a `*.plan.md` node only: before writing or revising its body. Also when slicing its work at pickup, and when a fresh session is to implement it |
 | [`references/data-pages-rulings.md`](references/data-pages-rulings.md) | When the deliverable is data; when the plan amends a permanent page or a criterion names one; when an owner ruling or a boundary move lands on a node already authored |
 | [`references/vendor-shape.md`](references/vendor-shape.md) | Before committing a plan that integrates with a vendor. Also when an ADR names commands or argv shapes, and when a third signal fires against the solution's shape |
 | [`references/ledger-runbook.md`](references/ledger-runbook.md) | When the plan's input is "apply all of X". Also when a runbook step changes a live setting, when a procedure touches shared state, and when executing a plan written earlier |
@@ -83,6 +88,11 @@ preserved for the authority that holds it, never decided by the plan.
 Settled work takes no compulsory value or specification pass; reopen a
 definition only at a consequential gap.
 
+The five steps below bind the author of a `*.plan.md` node. Under
+`.agent/plans/tiers/` they bind the author of a vision, an initiative or a
+strategic plan; the author of a delivery plan takes steps 4 and 5; the author of
+a work plan reads what its delivery plan links to, and no more.
+
 1. **Design gate**: Has the design intent been explored and confirmed
    with the project owner? If the scope is ambiguous or the approach
    has multiple valid paths, run `metacognition` first to explore
@@ -106,18 +116,18 @@ definition only at a consequential gap.
    - `.agent/directives/testing-strategy.md`
    - `.agent/directives/validation-strategy.md`
 
-3. Read the estate contract and templates:
-   - `.agent/plans/plan-node-schema.md` (the contract of a `*.plan.md` node)
-   - `.agent/plans/templates/README.md` (one template per node type), or `assets/`
-     for a plan under `tiers/`
+3. For a plan under `tiers/`, read its tier's template in `assets/`. For a
+   `*.plan.md` node, read the estate contract and templates:
+   - `.agent/plans/plan-node-schema.md` (the contract)
+   - `.agent/plans/templates/README.md` (one template per node type)
    - `.agent/plans/impact-areas.md` (the closed registry)
 
 4. Search by the object before the design starts. List the plan directory
    and read the names, then search the plans, the decision records, the
-   skills with their references and the rules for the node's central noun,
-   not for the words the author would have used for the idea. A ratified
-   node, an accepted record or a procedure a skill holds on the same subject
-   is read first; the node cites it and adds only what it lacks.
+   skills with their references and the rules for the plan's central noun,
+   not for the words the author would have used for the idea. A ratified or
+   agreed plan, an accepted record or a procedure a skill holds on the same
+   subject is read first; the new plan cites it and adds only what it lacks.
 
 5. Resolve discoverable unknowns before asking the owner. Search the
    repo, vendor docs or CLIs, and existing code first. Take each question
@@ -127,7 +137,10 @@ definition only at a consequential gap.
 
 ## Choose the Node Type First
 
-Three node types, typed by directory — a plan's type never changes and
+This section is for a `*.plan.md` node only; the planning ontology gives the
+tiers of a plan under `tiers/`.
+
+Three node types, typed by directory — a node's type never changes and
 its file never moves while live:
 
 | Node type | Purpose | Lives in |
@@ -137,17 +150,16 @@ its file never moves while live:
 | `runbook` | A repeatable operational procedure | `.agent/plans/runbooks/` |
 
 Milestones are **not** a plan type: they are named observable states of
-the product, held in Linear with tickets mapped. For a `*.plan.md` node,
-delivery state is a Linear projection, never a repo field, and the state
-of any instance of
-the code is the external system's own record (plan-node schema,
+the product, held in Linear with tickets mapped. Delivery state is a Linear
+projection, never a repo field, and the state of any instance of the code is
+the external system's own record (plan-node schema,
 amendment 2026-09-08, and its sorting test).
 
 A delivery node is one step of a lane, never the lane: a node reframed as
 "the lane's design step" authors the per-step nodes rather than absorbing
 them (2026-09-02).
 
-For a `*.plan.md` node, copy the skeleton from the matching template in
+Copy the skeleton from the matching template in
 [`.agent/plans/templates/README.md`](../../../plans/templates/README.md),
 fill it, delete the guidance text.
 
@@ -155,8 +167,9 @@ fill it, delete the guidance text.
 
 Work under a plan in `.agent/plans/tiers/` starts only when the line upwards
 from it reaches something that has `agreed` or, through a critical advisory,
-ends at a thing we run. Every `*.plan.md` node is born `status: sketch` —
-however green its checks — and
+ends at a thing we run. The rest of this section is for a `*.plan.md` node only.
+
+Every `*.plan.md` node is born `status: sketch` — however green its checks — and
 **governs no work** until it carries a complete owner ratification stamp
 (`ratified_by` + `ratified_date` + `ratified_where`, the last a
 traceable pointer to where the owner's word lives). Its `status` enum
@@ -174,10 +187,12 @@ stamp rebuilds a gate on the owner that the ruling forbids (2026-10-02 and
 
 What every non-trivial `*.plan.md` node must define, what never goes in its body, and what a
 plan for a fresh session holds are in [`references/node-body.md`](references/node-body.md): read
-it before writing or revising a plan's body, and when slicing its work at pickup.
+it before writing or revising a node's body, and when slicing its work at pickup. A plan under
+`tiers/` has the headings of its template and no others. Nothing internal goes into any plan in a
+public repository.
 
-Ask of each acceptance criterion what result would fail it; if none would, it is a record, not a
-criterion.
+In every plan, ask of each acceptance criterion what result would fail it; if none would, it is a
+record, not a criterion.
 
 ## Authoring Disciplines
 
@@ -206,7 +221,10 @@ whose timing no owner should own, and `depends_on` ordering (which IS
 the definite-sequence shape), remain legitimate. A step that needs an
 obligation not yet returned from a specification handoff is sequenced
 after the return; when that handoff's work is carried by a plan node of
-its own, the dependency is a `blocking` `depends_on` edge on it.
+its own, the dependency is a `blocking` `depends_on` edge on it. A plan under
+`tiers/` has `edges` in place of `depends_on`, and a wait for somebody's answer is
+one of them, as "Waiting" in the
+[planning ontology](references/planning-ontology.md#size-and-splitting-of-a-delivery-plan) says.
 
 ## First Question
 
