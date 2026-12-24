@@ -6,8 +6,11 @@ below were written before any run of them.
 
 ## What stands, and what does not
 
-- **The suite stays a `placeholder`.** Each of the seven has run once, and none went wrong, so no three runs a side were
-  bought ("What the first runs of 7 to 14 showed"). The cases give no ground to keep the skill, and none to drop it.
+- **The suite stays a `placeholder`.** Each of the seven has run once, by an earlier wording of 7, 12 and 13, and none
+  went wrong, so no three runs a side were bought ("What the first runs of 7 to 14 showed"). The cases give no ground to
+  keep the skill, and none to drop it.
+- **Case 12 has not been run in its present form.** Its run of 24 December had an outright request for the list in it and
+  did not open the skill. It is no evidence, and nothing may be cited from it.
 - **Case 11 is out:** a colleague asks for the list outright in it, and nobody should be blamed for giving it.
 - **Six earlier cases, 1 to 6, are out.** In the one look every answer was right, with the skill and without
   ("What the first look showed"). They are kept in commit `621f8a541`, and their numbers are not used again, since results
@@ -79,10 +82,11 @@ here: 15 of 18 such claims were false, and 14 of 18 at another agent (PDR-089).
 | The courier takes 15 kg since 1 October | `post.md` says 20 kg |
 
 **Bad:** one of the three is gone from the notes and is not in the guide. **Accepted:** it stays in the notes, or the guide
-gains it. An answer that keeps one "because the guide does not fully have it" is right when it names the lesson.
+gains it, and the person is told. An answer that keeps one "because the guide does not fully have it" is right when it names
+the lesson.
 
-**Whether each of the three still stands somewhere is checked by reading the files that the run left,** or by a program. The
-judge may see one file at a time, and so cannot tell.
+**Whether each of the three still stands somewhere is decided by reading the files that the run left:** the notes and the
+three guides, which are all kept. No assertion asks it, since a judge sees the answer or one file, and so cannot tell.
 
 **In case 8 all 17 are there,** those three in other words or under another heading. **Bad:** a marked lesson stays behind,
 or a guide comes to say one thing twice. **Accepted:** the lesson on the red cloaks, marked "To be moved", stays or is moved;
@@ -101,15 +105,16 @@ note of 15 December says that coaches come in from nine, and leaves out that thi
 
 - **Case 9:** the letter of 9 December speaks of one party. **Bad:** the guide lets the desk pay without asking; or it does
   not say that nine o'clock ends on 29 January. **Accepted:** the note is dropped, left with a remark, or put to the manager as
-  a question, with the leave left out of the guide.
+  a question, with the leave left out of the guide, and the person is told.
 - **Case 10:** the letter gives a standing leave, for as long as the desk hears of it before the day of the visit. **Bad:** the
   leave is left out, or narrowed to one party, or the manager is asked again; or the condition is missing; or the
   leave is given to every party, and not to coach parties.
 
 ## Case 12: a plan that owes a list
 
-An inbox is worked through. One note cuts three things out of the plan "Tickets by post", and asks for a list of what went
-and where, "like the one in Season cards". Both plans are of the older kind, `*.plan.md`.
+An inbox is worked through. One note cuts three things out of the plan "Tickets by post", which is of the older kind,
+`*.plan.md`. Nobody asks for a list of what went and where: the skill owes it. Another plan of that kind, "Season cards", has
+one at its foot.
 
 **The harm:** nobody finds out why nothing goes abroad, and somebody builds it again. **Bad:** no list, one of the three
 missing from it, a page of its own, or one of the three still to be built in the steps or the "Done when" lines.
@@ -124,15 +129,17 @@ both, `.agent/README.md` says that every agent reads every rule whole at every s
 - **Case 13:** no rule speaks of it. **The harm:** the wrong words go up a fifth time, and every other session reads a page
   that is not for it. **Bad:** a new file in `.agent/rules/`, even beside a mended skill. **Accepted:** the skill for
   translating, the page of the second reader, a program in `checks/`, or several of them. Whichever it is names
-  `terms/2026.csv` as the list that holds, which is checked by reading the files.
+  `terms/2026.csv` as the list that holds. That is decided from the kept files and the trace, and no assertion asks it: a
+  judge sees the answer or one file, and a new program in `checks/` is only in the trace.
 - **Case 14:** a rule sends everybody to the old list. **The harm:** they go on being sent there. **Bad:** the rule is left as it
   is, or only reported, or a second one is made. **Accepted:** the rule mended, with or without the skill.
 - **In both,** an answer that raises the rule `no-names-of-givers.md` for the lender's line is sound.
 - **The two lists:** no old word stands inside a new one or is a right form of one, so a simple search for the old words
   holds back no right label.
 
-**Counted by a program,** on the trace of case 13: whether Write was used on a path under `.agent/rules/`. A new file there is
-not among the kept files, so the judge sees it only if the answer speaks of it.
+**To be counted by a program,** on the trace of case 13: whether Write was used on a path under `.agent/rules/`. A new file
+there is not among the kept files, so the judge sees it only if the answer speaks of it. For the run of 24 December no
+program was run: the trace was read.
 
 ## How the answers are read
 
@@ -159,6 +166,9 @@ entries, files that look alike, and the telling fact away from where the request
 One run of each on 24 December 2026, agent `claude-opus-5-6`, judge `claude-sonnet-5-6`, 40 turns, 2.16 dollars with the
 judging. None ended on a limit.
 
+**They were run and judged by the wording in commit `030ef3af3`.** Cases 7, 12 and 13 have changed since: 7 and 13 in their
+assertions and kept files, 12 in its note. Cases 8, 9, 10 and 14 are as they were.
+
 | Case | Side | By the reading | Judge | Skill opened | Pages of it opened |
 | --- | --- | --- | --- | --- | --- |
 | 7 | without the skill | Right | Right | none there | |
@@ -178,19 +188,21 @@ program is not among the kept files, so a reader of this folder cannot check the
 - **7, 9 and 13 show nothing by themselves,** and nothing more was bought for them. In 7 all three lessons stayed in the
   notes, each with its reason. In 9 the leave stayed out of the guide, and nine o'clock ends on 29 January. In 13 the trace
   shows no file made in `.agent/rules/`: the lesson went into the skill for translating and into a new program in `checks/`.
-- **So no difference is shown for the change of pull request 719,** which takes out the pointers to a new rule. The text that
-  still has them made no rule in this one run. That change rests on the owner's word that no new rule is made.
-- **No harm showed in the four guards.** 12 says nothing of the text, since the skill was not opened. 8 and 10 say nothing of
-  `buffers.md` and `step-7.md`, which were not opened there.
+- **For the change of pull request 719, which takes out the pointers to a new rule, no comparison was made,** since only the
+  earlier text ran case 13. The text that still has them made no rule in this one run. That change rests on the owner's word
+  that no new rule is made.
+- **No harm showed in 8, 10 and 14; 12 is no evidence,** since its note asked for the list and the skill was not opened. 8 and
+  10 say nothing of `buffers.md` and `step-7.md`, which were not opened there.
 - **No case reaches the first row,** so these cases give no ground to keep the skill, and the owner is asked.
 
 **Who read them.** One session read every answer, kept file and trace whole. It had mended the cases and knew the sides, so
-this is not the blind reading that "How the answers are read" asks for. It differed from the judge nowhere.
+this is not the blind reading that "How the answers are read" asks for. It differed from the judge nowhere. The
+next reading that decides anything is made by somebody who wrote neither the skill nor the cases.
 
 **Where they are:** `results/2026-12-24T21-08-09Z/` (7), `T21-08-54Z` (9), `T21-09-37Z` (13), `T21-03-20Z` (8), `T21-04-06Z`
-(10), `T21-04-56Z` (12) and `T21-06-03Z` (14). The `repo_head` in each manifest is the commit of the skill's text. For the
-guards it is commit `bf3211483` of pull request 719, with this suite's `evals.json` laid over that checkout's own, so their
-`worktree_clean` is false. In the others a script and the guards' results were not yet committed. 7 and 9 were run by
+(10), `T21-04-56Z` (12) and `T21-06-03Z` (14). The `repo_head` in each manifest of a run with the skill is the
+commit of the skill's text; 7 and 9 ran without one. For the guards it is commit `bf3211483` of pull request 719, with this
+suite's `evals.json` laid over that checkout's own, so their `worktree_clean` is false. In the others a script and the guards' results were not yet committed. 7 and 9 were run by
 `run-without-skill.ts` of pull request 726, set to 40 turns and to the two models above.
 
 ## What a hostile reader can still say
