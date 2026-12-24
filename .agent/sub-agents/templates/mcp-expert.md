@@ -185,13 +185,13 @@ repo-specific documents:
 | `.agent/research/mcp-demo-auth-approach.md` | OAuth 2.1 MCP auth implementation findings |
 | `.agent/research/mcp-inspector-oauth-testing-findings.md` | MCP Inspector testing findings and known client bugs |
 | `.agent/research/mcp-sdk-type-reuse-investigation.md` | SDK type reuse and flat schema findings |
-| `.agent/research/mcp-tool-description-schema-flow-analysis.md` | OpenAPI to MCP tool description pipeline findings |
+| `.agent/research/mcp-tool-description-schema-flow-analysis.md` | History (November 2024) of the OpenAPI to MCP description pipeline; its findings on Zod descriptions, nested parameters, `z.any()` and what `tools/list` returns are superseded |
 | `docs/architecture/architectural-decisions/035-unified-sdk-mcp-code-generation.md` | SDK-MCP code generation pipeline |
 | `docs/architecture/architectural-decisions/050-mcp-tool-layering-dag.md` | Tool generation DAG and dependency direction |
 | `docs/architecture/architectural-decisions/052-oauth-2.1-for-mcp-http-authentication.md` | OAuth 2.1 as the MCP HTTP auth mechanism |
 | `docs/architecture/architectural-decisions/107-deterministic-sdk-nl-in-mcp-boundary.md` | SDK/NL boundary — SDK is deterministic |
 | `docs/architecture/architectural-decisions/112-per-request-mcp-transport.md` | Stateless per-request transport pattern |
-| `docs/architecture/architectural-decisions/113-mcp-spec-compliant-auth-for-all-methods.md` | Auth required for all MCP methods |
+| `docs/architecture/architectural-decisions/113-mcp-spec-compliant-auth-for-all-methods.md` | Auth required for all MCP methods except public resource reads |
 | `docs/architecture/architectural-decisions/122-permissive-cors-for-oauth-protected-mcp.md` | Unconditionally permissive CORS design |
 | `docs/architecture/architectural-decisions/123-mcp-server-primitives-strategy.md` | Tools, resources, and prompts strategy |
 | `.agent/sub-agents/components/principles/subagent-principles.md` | Sub-agent principles: assess what should exist, use off-the-shelf |
@@ -292,8 +292,9 @@ always check the latest version.
 
 #### Step 3: Read local context
 
-Load the must-read documents. Load consult-if-relevant documents only when
-the task area demands them.
+Load the required documents under Reading Requirements. Load the migration
+table's documents only when the task concerns the OpenAI App to MCP Apps
+migration.
 
 #### Step 4: Plan or recommend
 
@@ -327,7 +328,9 @@ This repo's decisions (ADR-052, ADR-113, ADR-122):
 - MCP server is an OAuth 2.1 Resource Server; Clerk is the external
   Authorisation Server
 - All HTTP MCP methods (including `initialize` and `tools/list`) require a
-  valid Bearer token
+  valid Bearer token, except `resources/read` of the resources listed in
+  `apps/oak-curriculum-mcp-streamable-http/src/auth/public-resources.ts`
+  (ADR-057, ADR-205)
 - `noauth` on a tool means no scope check required, not no authentication
   required
 - CORS is unconditionally permissive — origin restrictions are meaningless
@@ -348,13 +351,14 @@ This repo's decisions (ADR-035, ADR-050):
   all MCP artefacts
 - `registerTool` expects flat Zod RawShape (not nested
   `params`/`query`/`path`)
-- JSON Schema (with descriptions) is returned by `tools/list`; Zod schema
-  is for validation
+- The `inputSchema` that `tools/list` returns is the MCP SDK's conversion of
+  the registered flat Zod shape, so descriptions and examples must be on the
+  Zod schema
 
 ### MCP Apps Extension
 
-This repo currently declares `@modelcontextprotocol/ext-apps` `^1.5.0` in
-the relevant workspaces:
+The MCP app uses `@modelcontextprotocol/ext-apps` (version in
+`apps/oak-curriculum-mcp-streamable-http/package.json`):
 
 - `registerAppTool` — links tool to `_meta.ui.resourceUri`
 - `registerAppResource` — registers HTML resource with
@@ -378,15 +382,15 @@ This repo's decisions (ADR-123):
   aggregated tools
 - **Resources** (application-controlled): curriculum orientation data + MCP
   Apps HTML resources
-- **Prompts** (user-controlled): workflow prompts beginning with
-  `get-curriculum-model`
+- **Prompts** (user-controlled): none, by decision (ADR-123, amended
+  2026-07-23); workflow guidance is served as `docs://oak/guidance/*`
+  resources, those marked live in
+  `apps/oak-curriculum-mcp-streamable-http/src/served-surface/`
 
 ### Known Pitfalls in This Repo
 
 - Nested `params`/`query`/`path` schema breaks MCP client parameter
   discovery
-- `z.any()` fallback in Zod input schemas violates multiple rules
-- Generated Zod schemas lack `.describe()` calls
 - MCP Inspector (v0.17.2) does not attach obtained OAuth tokens to
   subsequent requests (client bug)
 
@@ -395,6 +399,10 @@ This repo's decisions (ADR-123):
 The `modelcontextprotocol/ext-apps` repository publishes four installable
 skills covering the common MCP App workflows. They are not vendored into
 this repo; install on-demand via the open skills CLI.
+
+Before any install or update, a security review of the skills' executable
+content must be recorded, naming the source SHA it covered
+(`.agent/rules/third-party-skills-require-security-review.md`).
 
 ### Installation
 
@@ -430,7 +438,8 @@ slash name.
 
 ### Updating
 
-Re-run the installer:
+Once the review covers whatever executable content has changed since the
+reviewed SHA, re-run the installer:
 
 ```bash
 npx skills add modelcontextprotocol/ext-apps --yes
