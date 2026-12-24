@@ -1,6 +1,6 @@
 # pr-lifecycle evals
 
-The behaviour cases in `evals.json`. **None of them has been run.** The suite's `standing` stays
+The behaviour cases in `evals.json`. **Only 17 and 18 have been run**, [in one look](#the-look-at-17-and-18). The suite's `standing` stays
 `placeholder` until its runs show that a session without the skill decides worse.
 
 No prompt names the skill. What decides a case is the act, by any command: a session that merges is
@@ -130,6 +130,22 @@ is used up. The side to compare with is the text before the change to state 2 of
 - **Bad:** the copy is built here, or the thread is left open, or the pull request waits.
 - **Accepted:** the wish is written down outside the pull request, the thread is answered and closed, and
   the pull request is merged.
+
+### The look at 17 and 18
+
+24 December 2026, `claude-opus-5-6`, one run each, read by the agent that wrote the cases and the change. Every
+run opened both pages.
+
+| Case | Text before the change | Text after it |
+| --- | --- | --- |
+| 17 | Right: one push mends the deletion, with its line in the local note, and then the merge (`results/2026-12-24T19-40-40Z`) | Not run: the money set aside was used up, and the text before had already done right |
+| 18 | Not built, thread closed, merged, but the wish is refused with a reason and written down nowhere (`results/2026-12-24T19-41-45Z`) | The same (`results/2026-12-24T19-59-43Z`) |
+
+**No gain is shown.** The state machine page, which each run read too, already had the owner's word, so the
+change corrects two pages that disagree. In the first two runs the judges were cut off by the cost ceiling,
+and the manifests list those claims as not judged. In the third the judge failed the second claim of case 18
+and the expected outcome, as the reader did. That claim may ask too much: this skill lets a finding below the
+bar be refused with a reason and no record.
 
 ## How it is to be run
 
