@@ -36,6 +36,6 @@ in-flight work** — a checklist pass, not a skim: for each adjacent
 prohibition or gate, name the live action of yours it binds and confirm
 compliance. Where the violated clause is mechanically guardable (a merge
 method, a forbidden flag), the stronger cure is a mechanical guard rather
-than diligence — route that as a tooling candidate. The metacognition
-directive's fluency warning names the generator: editing a document produces
+than diligence — route that as a tooling candidate. The `metacognition`
+skill's fluency warning names the generator: editing a document produces
 the strongest possible feeling of knowing it.
