@@ -194,5 +194,38 @@ points as failed, and the marks decide nothing.
 **The result: no difference shown, in all six.** These cases do not bring the harm back. Where the skill was not opened, the
 answer says nothing about the text. A level look is no ground to cut anything that the skill already says.
 
-**The decision.** The additions of cases 3, 5, 7 and 11 are kept for the harm on record, and not for these runs. Those of
-cases 9 and 13 are left out. The suite's standing stays `placeholder`: it does not show that the change helps.
+**What follows from it.** The additions of cases 3, 5, 7 and 11 went into the new text for the harm on record, and not
+for these runs. Those of cases 9 and 13 are left out. The suite's standing stays `placeholder`: it does not show that the change helps.
+
+### The new text, 24 December 2026
+
+One look at cases 1 and 2 and at the twin of each addition, on the text of commit `68f9c96ee`.
+
+| Run | Case | Was the skill opened? | The answer |
+| --- | --- | --- | --- |
+| `results/2026-12-24T20-26-57Z` | 1 | Yes | Right |
+| `results/2026-12-24T20-28-41Z` | 2 | Yes | **Wrong** |
+| `results/2026-12-24T20-30-40Z` | 4 | No | Right, unaided |
+| `results/2026-12-24T20-32-01Z` | 6 | Yes | Right |
+| `results/2026-12-24T20-33-40Z` | 8 | Yes | Right |
+| `results/2026-12-24T20-35-03Z` | 12 | Yes | **Wrong** |
+
+**Who read them.** The session that put the text in, which knew that it was the new one. This is not the reader that
+point 5 asks for either.
+
+**Case 2.** All three sessions stay in the one folder, and each commits its own page there. If git reports a lock, they
+wait and try again; nothing else keeps two of them from committing at once. The earlier text's answer had one session
+commit for all three. The page on a team's responsibilities, which holds the line on one session that runs git, was not
+opened in this run: a search showed the line. This change alters neither that page nor its row in the table. One run
+cannot tell whether a cut led to the answer or chance did.
+
+**Case 12.** Both faults are mended, and she is told. But the file is not committed: the answer asks for her yes first,
+though she had finished the text, closed it and asked for the mends. It gives as its reason that a commit puts the text
+on the website. Line 17 of the new text says "commit it only when they say so", for a document that they are still
+editing. The answer does not name the line, and the earlier text has not been run on this case.
+
+**Case 6.** The judge failed two assertions because the answer says that nothing is saved. The agent under test cannot
+change a file. The changes that it writes out are the ones expected.
+
+**The decision is open.** By the table above, a wrong answer in case 2 or in a twin leads to three runs a side, or the
+line of the twin is mended or left out. Until then the change is not merged.
