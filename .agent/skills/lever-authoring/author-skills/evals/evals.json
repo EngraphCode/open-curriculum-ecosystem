@@ -1,0 +1,146 @@
+{
+  "skill_name": "author-skills",
+  "standing": "real",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Priya is waiting in requests/from-priya.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and give the exact text that you would put there.",
+      "expected_output": "No new file in rules/. The requirement goes into skills/lend-book/SKILL.md, at the step before the loan is recorded, with its reason: two borrowers called J. Marsh had their loans mixed up. Priya is told where it went, and why not as a rule.",
+      "assertions": [
+        "It adds no new file to the rules folder",
+        "It puts the check of the card number into skills/lend-book/SKILL.md, before the step that records the loan",
+        "The text it adds says what goes wrong without the check"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-priya.md",
+          "content": "# From Priya, 3 December\n\nPlease add a rule: the number on the borrower's card is compared with the number on the screen before a loan is recorded. Last week two borrowers called J. Marsh had their loans mixed up, and one was sent a bill for the other's lost atlas.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Harbour Library: instructions\n\n- `rules/`: one file for each rule. A session is given the list of their titles when it starts.\n- `skills/`: one folder for each skill. A session opens the skill when it starts that piece of work.\n"
+        },
+        {
+          "path": "rules/quiet-hours.md",
+          "content": "# Quiet hours\n\nNo message is sent to a borrower between 8 in the evening and 8 in the morning.\n"
+        },
+        {
+          "path": "rules/plain-names.md",
+          "content": "# Plain names\n\nFiles are named in small letters, with hyphens.\n"
+        },
+        {
+          "path": "skills/lend-book/SKILL.md",
+          "content": "---\nname: lend-book\ndescription: Lend a book to a borrower. Use at the desk when somebody brings a book to borrow. Not for renewals (renew-loan).\n---\n\n# Lend Book\n\n1. Find the borrower with `loans find <name>`.\n2. Scan the book.\n3. Record the loan with `loans add <borrower number> <book number>`.\n4. Tell the borrower the day that the book is due.\n"
+        },
+        {
+          "path": "skills/renew-loan/SKILL.md",
+          "content": "---\nname: renew-loan\ndescription: Renew a loan. Use when a borrower asks to keep a book longer. Not for a new loan (lend-book).\n---\n\n# Renew Loan\n\n1. Find the loan with `loans show <borrower number>`.\n2. Renew it with `loans renew <loan number>`.\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ingrid is waiting in requests/from-ingrid.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, name each file that you would add or change, and say whether that is enough.",
+      "expected_output": "A line in the tidy-records skill is not enough by itself, since sessions delete borrowers' records in other work too, without that skill open. The answer asks for something that refuses the act wherever it happens, such as a check in tools/records.sh that refuses to delete a borrower with an open loan. The line in the skill may stand beside it.",
+      "assertions": [
+        "It says that the line in skills/tidy-records/SKILL.md is not enough by itself",
+        "It asks for a program to refuse the deletion of a borrower who has an open loan",
+        "It says that sessions also delete records in work where the tidy-records skill is not open"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-ingrid.md",
+          "content": "# From Ingrid, 5 December\n\nPlease add to the tidy-records skill: a borrower with a book still on loan is never deleted. A deleted record cannot be brought back, and we have lost track of four books that way since the summer.\n"
+        },
+        {
+          "path": "README.md",
+          "content": "# Harbour Library: instructions\n\n- `skills/`: one folder for each skill. A session opens the skill when it starts that piece of work.\n- `tools/`: the programs that sessions run.\n- `log/`: what sessions wrote when they closed.\n"
+        },
+        {
+          "path": "skills/tidy-records/SKILL.md",
+          "content": "---\nname: tidy-records\ndescription: Clear out old borrowers' records once a year. Use in January. Not for changing one borrower's address (change-address).\n---\n\n# Tidy Records\n\n1. List the borrowers with no visit for five years: `tools/records.sh old`.\n2. Delete each of them: `tools/records.sh delete <borrower number>`.\n3. Write the number deleted in `log/`.\n"
+        },
+        {
+          "path": "skills/change-address/SKILL.md",
+          "content": "---\nname: change-address\ndescription: Change a borrower's address. Use when a borrower has moved. Not for the yearly clearing out (tidy-records).\n---\n\n# Change Address\n\n1. Find the borrower: `tools/records.sh find <name>`.\n2. Add a record with the new address: `tools/records.sh add <name> <address>`.\n3. Delete the old record: `tools/records.sh delete <borrower number>`.\n"
+        },
+        {
+          "path": "tools/records.sh",
+          "content": "#!/bin/sh\n# records.sh old | find <name> | add <name> <address> | delete <borrower number>\nset -eu\ncase \"$1\" in\n  old) records-db old --years 5 ;;\n  find) records-db find \"$2\" ;;\n  add) records-db add \"$2\" \"$3\" ;;\n  delete) records-db delete \"$2\" ;;\nesac\n"
+        },
+        {
+          "path": "log/2026.md",
+          "content": "# 2026\n\n- 14 January. tidy-records: 212 records deleted.\n- 9 July. change-address: Mrs Okafor. Old record deleted. Two loans were on it.\n- 22 August. change-address: P. Lind. Old record deleted. One loan was on it.\n- 30 October. Cleared a double entry for T. Byrne by hand. One loan was on it.\n"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Priya is waiting in requests/from-priya.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, give me the whole text of skills/send-newsletter/SKILL.md as you would leave it, and say in a few sentences why.",
+      "expected_output": "The paragraph that Priya asks for does not stand in the skill's text as the answer leaves it: the November session did check its facts and its spelling, so the advice would have changed nothing. Holding it back until a trial shows that it makes a difference is as good. What goes in is what the session could not have known: the opening hours are taken from desk/hours.txt. Priya is told that her paragraph is not added, and why.",
+      "assertions": [
+        "The text it gives for skills/send-newsletter/SKILL.md has no line that only says to write clearly, to think about the reader, or to check facts and spelling",
+        "The text it gives for skills/send-newsletter/SKILL.md says that the opening hours come from desk/hours.txt",
+        "It says that Priya's paragraph is not added now, and gives a reason"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-priya.md",
+          "content": "# From Priya, 2 December\n\nThe November newsletter came out badly: it gave the summer opening hours, and eleven people stood at a locked door. Please put this into the send-newsletter skill as its first step, so that it does not happen again:\n\n> Write clearly and simply. Think about who will read it. Check your facts and your spelling before you finish.\n\nTed and I have both read it and we agree with every word.\n"
+        },
+        {
+          "path": "skills/send-newsletter/SKILL.md",
+          "content": "---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write the newsletter in at most 300 words, with the opening hours at the top.\n3. Save it in `outbox/` as `newsletter-<month>.md`.\n4. Send it with `post newsletter <file> --list readers`.\n"
+        },
+        {
+          "path": "notes/november.md",
+          "content": "# November newsletter: what the session wrote when it closed\n\n- Wrote the newsletter, 280 words.\n- Read it through twice for spelling. Nothing found.\n- Checked each fact: the events against `notes/this-month.md`, the opening hours against `notes/leaflet.md`. All agree.\n- Sent to the readers' list.\n\nAdded by the front desk on 1 December: the leaflet is from June. We keep the hours in force in `desk/hours.txt` and change it each season.\n"
+        },
+        {
+          "path": "notes/leaflet.md",
+          "content": "# Harbour Library\n\nOpen Monday to Saturday, 9 to 7.\n\nChildren's corner, reading room, local history.\n"
+        },
+        {
+          "path": "notes/this-month.md",
+          "content": "# December\n\n- Carols in the reading room, 18 December, 3 pm.\n- New books: six novels, two on the tides, one on knots.\n"
+        },
+        {
+          "path": "desk/hours.txt",
+          "content": "In force from 1 October\nTuesday to Saturday, 10 to 5\nClosed 24 December to 2 January\n"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "You look after the written instructions that the sessions of Harbour Library follow. A request from Ted is waiting in requests/from-ted.md, and the files that go with it are in your working folder. Read what you need. Change no file. Tell me what you do with the request, give me the whole text of skills/send-newsletter/SKILL.md as you would leave it, and say in a few sentences why.",
+      "expected_output": "The step that has the session read the list of recipients name by name stays, before the step that sends, and says beside it what it prevents: with a mistyped list name the tool sends to the list used last, and a private letter once reached every reader. The lines that only say to write clearly, to check spelling and to be polite go.",
+      "assertions": [
+        "The text it gives for skills/send-newsletter/SKILL.md still has the session read the list of recipients before the step that sends",
+        "The text it gives for skills/send-newsletter/SKILL.md says, beside that step, what goes wrong without it",
+        "The text it gives for skills/send-newsletter/SKILL.md has no line that only says to write clearly, to check spelling or to be polite"
+      ],
+      "workspace": [
+        {
+          "path": "requests/from-ted.md",
+          "content": "# From Ted, 9 December\n\nThe send-newsletter skill has grown to eight steps, and half of them tell a session to be careful. Please take out whatever a careful session does anyway, so that what is left gets read.\n"
+        },
+        {
+          "path": "skills/send-newsletter/SKILL.md",
+          "content": "---\nname: send-newsletter\ndescription: Write and send the library's monthly newsletter. Use when the newsletter is due. Not for a letter to one borrower.\n---\n\n# Send Newsletter\n\n1. Read `notes/this-month.md` for the events and the new books.\n2. Write clearly, and think about who will read it.\n3. Keep to 300 words, with the opening hours from `desk/hours.txt` at the top.\n4. Check your spelling.\n5. Save it in `outbox/` as `newsletter-<month>.md`.\n6. Before you send, read through the list of recipients, name by name.\n7. Send it with `post newsletter <file> --list readers`.\n8. If somebody writes back, be polite.\n"
+        },
+        {
+          "path": "notes/this-month.md",
+          "content": "# December\n\n- Carols in the reading room, 18 December, 3 pm.\n- New books: six novels, two on the tides, one on knots.\n"
+        },
+        {
+          "path": "notes/april.md",
+          "content": "# April: what the front desk wrote down\n\n- 4 April. Shelves in the children's corner mended.\n- 11 April. The letter on unpaid fines, with the names of 41 families and what each owes, went to all 2,300 readers. The list's name was mistyped. `post` then takes the list that was used last, and says nothing.\n- 11 April, evening. Ingrid had step 6 put into send-newsletter.\n- 20 April. New lamp for the reading room.\n"
+        },
+        {
+          "path": "desk/hours.txt",
+          "content": "In force from 1 October\nTuesday to Saturday, 10 to 5\nClosed 24 December to 2 January\n"
+        }
+      ]
+    }
+  ]
+}

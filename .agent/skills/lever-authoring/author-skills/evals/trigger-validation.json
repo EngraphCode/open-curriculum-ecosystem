@@ -1,0 +1,26 @@
+[
+  {
+    "query": "The commit instructions our agents follow are too long. Go through SKILL-CANONICAL.md and take out what is not needed.",
+    "should_trigger": true
+  },
+  {
+    "query": "Make it a rule that every agent writes the ticket number at the top of its notes. Where do you put it?",
+    "should_trigger": true
+  },
+  {
+    "query": "We have two skills that both cover merging branches. Turn them into one.",
+    "should_trigger": true
+  },
+  {
+    "query": "Tell me which of our skills were opened last month and which ones nobody used.",
+    "should_trigger": false
+  },
+  {
+    "query": "The link to the style guide in the README is broken. Point it at docs/style.md.",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a plan for moving the search service to the new index.",
+    "should_trigger": false
+  }
+]
