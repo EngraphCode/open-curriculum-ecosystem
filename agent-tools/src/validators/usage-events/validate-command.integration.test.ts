@@ -1,5 +1,6 @@
 /** Proves, over a small ontology and its cases in memory, what the validator lets through and what it reports. */
 
+import { typeSafeEntries } from '@oaknational/type-helpers';
 import { describe, expect, it } from 'vitest';
 
 import { treeOf } from '../../plans/test-helpers/tree.js';
@@ -24,9 +25,33 @@ const caseOf = (name: string, says: object, change: object) => ({
 
 const breaks = (rule: string) => ({ breaks: [rule] });
 
+const PLANNING_FOLDER = '/repo/.agent/ontologies/planning';
+
+/** The terms of planning, in which the kinds of fact are declared, and the homes that they state. */
+const planningTerms = (homes = ''): string => `
+@prefix plan: <https://example.org/oce/planning#> .
+plan:useOfSession a plan:KindOfFact . ${homes}`;
+
+const HOMES = `
+@prefix plan: <https://example.org/oce/planning#> .
+@prefix rule: <https://example.org/oce/planning-shapes#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+rule:kind-two-homes a sh:PropertyShape ; sh:targetClass plan:KindOfFact ;
+  sh:path [ sh:inversePath plan:isHomeOf ] ; sh:maxCount 1 ; sh:message "One home alone." .
+`;
+
+/** The terms of the usage events, in which their type is the home of a kind of fact. */
+const homeOf = (kind: string): string => `${ONTOLOGY_FILES[inOntology('usage-events.ttl')] ?? ''}
+usage:UsageEvent <https://example.org/oce/planning#isHomeOf> <https://example.org/oce/planning#${kind}> .`;
+
 /** One case that passes, and one for each rule. */
 const FILES: Readonly<Record<string, string>> = {
   ...ONTOLOGY_FILES,
+  [inOntology('usage-events.ttl')]: homeOf('useOfSession'),
+  [`${PLANNING_FOLDER}/context.jsonld`]: '{ "@context": {} }',
+  [`${PLANNING_FOLDER}/planning.ttl`]: planningTerms(),
+  [`${PLANNING_FOLDER}/themes.ttl`]: '',
+  [`${PLANNING_FOLDER}/shapes/homes.ttl`]: HOMES,
   [inOntology('queries/form/not-itself.rq')]: queryText(
     '?subject usage:serves usage:none',
     '"serves"',
@@ -124,6 +149,20 @@ describe('a fault', () => {
       },
       '- https://example.org/oce/usage-events#reviewer is "reviewer" in the context, and has another label or none',
     ],
+    [
+      'a kind of fact that planning gives a second home',
+      {
+        [`${PLANNING_FOLDER}/planning.ttl`]: planningTerms(
+          'plan:Vision plan:isHomeOf plan:useOfSession .',
+        ),
+      },
+      '- https://example.org/oce/planning#useOfSession: One home alone.',
+    ],
+    [
+      'a home of a kind of fact that planning does not declare',
+      { [inOntology('usage-events.ttl')]: homeOf('useOfSesion') },
+      '- https://example.org/oce/planning#useOfSesion has a home, and is declared as no kind of fact',
+    ],
   ])('is %s', async (_, change, line) => {
     const result = await validate(change);
 
@@ -140,6 +179,25 @@ describe('a fault', () => {
 });
 
 describe('what could not be checked', () => {
+  it.each([
+    ['shapes', 'shapes/event.ttl'],
+    ['queries/form', 'queries/form/'],
+  ])('is an ontology with no rule in %s', async (folder, rules) => {
+    const others = typeSafeEntries(FILES).filter(([file]) => !file.startsWith(inOntology(rules)));
+
+    const result = await runValidateUsageEvents({
+      argv: [],
+      cwd: '/repo',
+      fileSystem: treeOf({
+        ...Object.fromEntries(others),
+        [inOntology(`${folder}/.DS_Store`)]: '',
+      }),
+    });
+
+    expect(result.exitCode).toBe(2);
+    expect(result.errors.join('\n')).toContain('no-rule');
+  });
+
   it.each([
     ['a shape that cannot be read', { [inOntology('shapes/event.ttl')]: 'rule:' }, 'bad-turtle'],
     ['a context that is none', { [inOntology('context.jsonld')]: '[]' }, 'bad-context'],

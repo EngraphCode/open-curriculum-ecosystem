@@ -156,7 +156,8 @@ export function readEvent(text: string): Result<EventFields, EventRefusal> {
     return err({ rule: 'unknown-key', field: unknown });
   }
   // The first value of a key that stands twice is lost before it is looked through. An unknown key in
-  // it is refused all the same, by the key that stands twice.
+  // it is refused all the same, by the key that stands twice. That key is judged by its name alone,
+  // wherever it stands: one that the form knows at another level is `field-there`.
   const twice = keyHeldTwice(text);
   return twice === undefined
     ? readFields(json.value)

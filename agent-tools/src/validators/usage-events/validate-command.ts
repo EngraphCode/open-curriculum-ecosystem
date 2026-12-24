@@ -1,6 +1,7 @@
 /**
  * The check of the usage events ontology: every case of the form gives what it
- * says, every rule has a case that breaks it, and the words are spelled alike.
+ * says, every rule has a case that breaks it, the words are spelled alike, and
+ * the kind of fact that an event is the home of has no other home.
  *
  * @packageDocumentation
  */
@@ -17,6 +18,7 @@ import { onOneLine } from '../../plans/print.js';
 import { checkEvent, refusalLine } from '../../usage-events/check-event.js';
 import { readEventOntology, type EventOntology } from '../../usage-events/event-ontology.js';
 import { RULES } from '../../usage-events/types.js';
+import { checkHomes } from './check-homes.js';
 import { checkWords } from './check-words.js';
 import { readCases, type EventCase } from './read-cases.js';
 
@@ -67,7 +69,17 @@ export async function runValidateUsageEvents({
   if (!wrong.ok) {
     return couldNotRun(wrong.error);
   }
-  const found = [...faults, ...wrong.value, ...missingCases(cases), ...checkWords(ontology.value)];
+  const homes = await checkHomes(cwd, fileSystem, ontology.value.terms);
+  if (!homes.ok) {
+    return couldNotRun(homes.error);
+  }
+  const found = [
+    ...faults,
+    ...wrong.value,
+    ...missingCases(cases),
+    ...checkWords(ontology.value),
+    ...homes.value,
+  ];
   return found.length === 0
     ? {
         exitCode: 0,
