@@ -226,7 +226,7 @@ not implement it.
 | Issue Type                                            | Recommended Specialist                                    |
 | ----------------------------------------------------- | --------------------------------------------------------- |
 | Header or config wiring rather than its safety        | `config-expert`                                           |
-| Structural boundary weakness affecting security       | `architecture-expert`                                     |
+| Structural boundary weakness affecting security       | `architecture-expert-barney` or `architecture-expert-fred` |
 | Caching or proxy runtime behaviour behind the finding | `architecture-expert-fred`                                |
 | Test gaps for security-critical behaviour             | `test-expert`                                             |
 | Security documentation or decision-record drift       | `docs-adr-expert`                                         |
