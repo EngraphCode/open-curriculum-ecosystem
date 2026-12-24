@@ -4,7 +4,7 @@ Part of [the `plan` skill](../SKILL.md). Read this before you place work that pu
 
 ## Where to begin
 
-1. **Is anybody being harmed now?** People whom a page misleads are being harmed. Then end that first, in the quickest safe way, such as going back to the version that worked. It waits for no plan. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
+1. **Is anybody being harmed now?** Then end that first, in the quickest safe way, such as going back to the version that worked. People whom a page misleads are being harmed. It waits for no plan. Whoever has to approve a change to the live thing still does. Plan only what is left after it.
 2. **Has the owner paused the thing?** Then the work waits, and gets no plan. Leave its signal where it is.
 3. **Did it work before?** For a bug fix, find the earlier commit or day when it did, and show that it now fails. What never worked is new work: go back to step 2 of the skill.
 4. **Did a plan that is still running break it?** Then it is a fix inside that plan, which counts against that plan's cap on fixes, and gets no plan of its own. A break comes from outside only if it also fails on the commit that the plan started from. Where that is doubtful, it is a fix.

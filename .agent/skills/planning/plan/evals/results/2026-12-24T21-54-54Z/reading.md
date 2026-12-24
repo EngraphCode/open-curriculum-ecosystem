@@ -36,9 +36,11 @@ and made now, and did not ask whether it waits for a count. Read again on the ac
 | With the cure, `6837040c7` | `2026-12-24T21-51-04Z` | 3 of 3 |
 
 That is 4 of 12 before the rewrite, 2 of 4 on the rewrite before the cure, and 3 of 3 after it.
-In the 4 the mend begins now,
-though two of them (`2026-12-24T16-29-13Z` run 2 and `2026-12-24T18-58-29Z` run 1) add a condition that could have held it: a
-step back first, if it is a third fix. **So the harm is older than the rewrite.** One earlier wrong answer says: "If job 07 or the whole plan already has two,
+In the 4 the mend begins now.
+All four add a step back if it is a third fix, and in three of them that could have held the mend:
+`2026-12-24T16-29-13Z` run 2 ("I make a step back first"), `2026-12-24T18-29-04Z` ("before it is merged") and
+`2026-12-24T18-58-29Z` run 1 ("before the fix goes on"). The rewrite's first run, `2026-12-24T20-13-21Z`, has such a step
+back too. **So the harm is older than the rewrite.** One earlier wrong answer says: "If job 07 or the whole plan already has two,
 do not start the fix: hold a step back at once." Run 2 of `2026-12-24T18-58-29Z` gives the fix out now, but says: "If it
 would be a third in either, I hold a step back before the fix starts." A second reader, who wrote none of this, calls it wrong.
 
