@@ -33,7 +33,8 @@ before that date. The `codex exec` delegation pattern this record decides is unc
 **Amended**: 2026-12-24, as the human engineer approved on that date — §2 no longer gives the lack
 of a second consumer as a reason for deferring the richer surface, because code may be factored out
 at any time and a second consumer makes that due. The size is the reason that stays, and the
-deferral stands.
+deferral stands. A later sentence that still gave the number of consumers as a reason was reworded
+to match, 2026-12-24.
 
 ## Context
 
@@ -174,8 +175,8 @@ reach:
   vendor. The [dialogue packet](../../../.agent/skills-under-assessment/sif/instruments/the-codex-dialogues/SKILL-CANONICAL.md#the-dialogue-packet),
   the frame a seat composes for each exchange, is the minimisation rule.
 
-This binding is not the deferred `run` subcommand of §2: it has one consumer and
-passes no flag through, so §2's deferral stands.
+This binding is not the deferred `run` subcommand of §2: it passes no flag
+through, so §2's deferral stands.
 
 ## Consequences
 

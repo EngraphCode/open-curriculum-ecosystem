@@ -5,6 +5,7 @@
 Accepted (2026-02-10). Amended 2026-12-24, as the human engineer approved on that date: the reason
 for deferring a shared NL layer no longer says that sharing must wait for a second consumer, because
 code may be factored out at any time and a second consumer makes that due. The decision is unchanged.
+The first negative consequence was reworded to match, 2026-12-24.
 
 ## Context
 
@@ -92,7 +93,7 @@ The SDK's query processing (noise phrase removal, curriculum phrase detection) o
 
 ### Negative
 
-1. **Duplicated NL mapping** — If multiple consumers need NL, each must implement its own mapping
+1. **Duplicated NL mapping** — If multiple consumers need NL, one shared `search-nl` package is due; until it exists, each implements its own mapping
 2. **MCP complexity** — The MCP server carries more responsibility (tool descriptions must be comprehensive)
 3. **No shared NL improvements** — SDK improvements help all consumers; NL improvements help only one
 
