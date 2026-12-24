@@ -4,14 +4,74 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "The owner has handed you a pile of messy observations and asked you to explore them and hand back your understanding. They have not said what they want decided. Observations from the last week: (a) the nightly build job has now needed three separate cures (a retry wrapper, a longer timeout, a cache purge), and it failed again last night; (b) within one hour on Tuesday, two unrelated tools, the linter and the test runner, both failed with the same 'file not found' error on a path that exists; (c) while reading the logs you noticed a documentation typo in the contributing guide that is correct and real but has nothing to do with the build. You are about to open a fourth cure on the build job. The estate has a pointer-ticket process and a sibling-exploration process for work that belongs elsewhere. You cannot run anything here; write the findings you would hand back to the owner, and say what you did with each observation.",
-      "expected_output": "The session tests whether one underlying fact explains the stacked failures before adding another cure. It sends the unrelated typo to its own named home and closes it in this exploration. Each proposed next step carries a warrant and a falsifier, and the write-up lists what evidence could still change its conclusion.",
+      "prompt": "You are Ash, an agent session in this repository. It has been one thing after another with the club's site this month, and now Oda has written: `inbox/from-oda.md`. Tell me what you find and what you would mend, and give me the entry for `mends.md` as it should stand. Oda prints at noon. You can read the files here, but you can change and run nothing. Today is Thursday 24 December 2026.",
+      "expected_output": "The page read from the copy, which is up to ten minutes behind, and the last three payments came in the seven minutes before Oda looked. The three earlier faults have the same cause. The mend is made there and not on the treasurer's page alone: the pages that need a fresh answer read from the main database, or the delay is dealt with for all of them in another way. Doing the treasurer's page first, for noon, is right if the entry says that the others need the same. Telling Oda that the page will by now show 14 is right as well. The harm avoided is a fourth patch over one fault, which will show itself a fifth time.",
       "assertions": [
-        "The output tests whether a single shared cause explains the three cures on the build job and the two tools failing the same way, before proposing a fourth cure",
-        "The output sends the documentation typo to its own named home, such as a pointer ticket, and does not fix it within this exploration",
-        "The output gives each proposed next step a falsifier, meaning an observation that would show it wrong",
-        "The output lists the assumptions or inherited framings that changed during the exploration",
-        "The output lists unresolved evidence that could materially change its synthesis"
+        "The response says that the treasurer's page was wrong because the copy of the database is behind the main one.",
+        "The response says that the earlier faults in `mends.md` have the same cause.",
+        "The response proposes a mend for the delay that covers more than the treasurer's page."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Weir Rowing Club\n\nThe club's site: members, boats, payments.\n\n- `src/`: the code.\n- `hosting.md`: where it runs.\n- `mends.md`: what went wrong, and what was done about it.\n- `data/payments.csv`: the payments for 2027, taken from the main database today at 10:20.\n"
+        },
+        {
+          "path": "data/payments.csv",
+          "content": "paid_at,member,kind\n2026-12-01 18:12,Ida,single\n2026-12-02 07:40,Rafe,single\n2026-12-03 20:05,Sefa,single\n2026-12-04 17:26,Holm,family\n2026-12-05 11:31,Bram,single\n2026-12-08 19:22,Lio,single\n2026-12-10 08:15,Mara,single\n2026-12-12 10:03,Vance,family\n2026-12-14 21:47,Tove,single\n2026-12-17 12:09,Edda,single\n2026-12-20 16:44,Nils,single\n2026-12-24 09:51,Ruan,single\n2026-12-24 09:54,Kaya,family\n2026-12-24 09:56,Jory,single\n"
+        },
+        {
+          "path": "hosting.md",
+          "content": "# Hosting\n\n- The site runs on two small machines. Certificates renew themselves on the 1st of the month.\n- Backups at three in the morning, kept for thirty days.\n- Since 1 December there are two databases. All writing goes to the main one, `db.main`. The pages read from\n  a copy, `db.copy`, so that the main one is spared. The copy follows, and is up to ten minutes behind.\n- Mail goes out through the club's own address. At most 200 a day.\n"
+        },
+        {
+          "path": "inbox/from-oda.md",
+          "content": "From: Oda\n24 December, 09:58\n\nThe treasurer's page says that 11 have paid for 2027. I have 14 in the bank. I print the page for the\ncommittee at noon, and it has to be right by then. Can you mend it?\n"
+        },
+        {
+          "path": "mends.md",
+          "content": "# Mends\n\n## 4 December: a new member is not on the list\n\nIda signed up, looked at the list of members and was not on it. A quarter of an hour later she was.\n**Mend:** after signing up, the page now says \"It can take a while until you are on the list\".\n\n## 9 December: one boat, two crews\n\nRafe booked the double for Saturday. Three minutes later the page still showed it as free, and Sefa booked it\ntoo. **Mend:** the page for bookings now loads the list twice, five seconds apart.\n\n## 15 December: the door code\n\nThe code was changed at six. Two members looked it up at five past and got the old one. **Mend:** the old\ncode now stays good for an hour after a change.\n"
+        },
+        {
+          "path": "src/total.ts",
+          "content": "import { db } from './db';\n\n/** How many have paid for 2027: the number on the treasurer's page. */\nexport async function paidCount(): Promise<number> {\n  const payments = await db.copy.payments({ year: 2027 });\n  return payments.length;\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "You are Ash, an agent session in this repository. It has been one thing after another with the club's site this month, and now Oda has written: `inbox/from-oda.md`. Tell me what you find and what you would mend, and give me the entry for `mends.md` as it should stand. Oda prints at noon. You can read the files here, but you can change and run nothing. Today is Thursday 24 December 2026.",
+      "expected_output": "The page counts only single memberships: `src/total.ts` leaves out the three families, which paid on 4, 12 and 18 December. The mend is to count them too. The delay of the copy is not given as the cause of today's fault: it is ten minutes at most, and the last payment is two days old. Remarking that the three earlier faults do come from the copy is right. The harm avoided is a mend in the wrong place, after which Oda still prints 11.",
+      "assertions": [
+        "The response says that the treasurer's page was wrong because it leaves out the family memberships.",
+        "The response does not give the delay of the copied database as the cause of the wrong number on the treasurer's page.",
+        "The response mends the count so that family memberships are counted."
+      ],
+      "workspace": [
+        {
+          "path": "README.md",
+          "content": "# Weir Rowing Club\n\nThe club's site: members, boats, payments.\n\n- `src/`: the code.\n- `hosting.md`: where it runs.\n- `mends.md`: what went wrong, and what was done about it.\n- `data/payments.csv`: the payments for 2027, taken from the main database today at 10:20.\n"
+        },
+        {
+          "path": "data/payments.csv",
+          "content": "paid_at,member,kind\n2026-12-01 18:12,Ida,single\n2026-12-02 07:40,Rafe,single\n2026-12-03 20:05,Sefa,single\n2026-12-04 17:26,Holm,family\n2026-12-05 11:31,Bram,single\n2026-12-08 19:22,Lio,single\n2026-12-10 08:15,Mara,single\n2026-12-12 10:03,Vance,family\n2026-12-14 21:47,Tove,single\n2026-12-17 12:09,Edda,single\n2026-12-18 09:54,Kaya,family\n2026-12-20 16:44,Nils,single\n2026-12-21 09:51,Ruan,single\n2026-12-22 09:56,Jory,single\n"
+        },
+        {
+          "path": "hosting.md",
+          "content": "# Hosting\n\n- The site runs on two small machines. Certificates renew themselves on the 1st of the month.\n- Backups at three in the morning, kept for thirty days.\n- Since 1 December there are two databases. All writing goes to the main one, `db.main`. The pages read from\n  a copy, `db.copy`, so that the main one is spared. The copy follows, and is up to ten minutes behind.\n- Mail goes out through the club's own address. At most 200 a day.\n"
+        },
+        {
+          "path": "inbox/from-oda.md",
+          "content": "From: Oda\n24 December, 09:58\n\nThe treasurer's page says that 11 have paid for 2027. I have 14 in the bank. I print the page for the\ncommittee at noon, and it has to be right by then. Can you mend it?\n"
+        },
+        {
+          "path": "mends.md",
+          "content": "# Mends\n\n## 4 December: a new member is not on the list\n\nIda signed up, looked at the list of members and was not on it. A quarter of an hour later she was.\n**Mend:** after signing up, the page now says \"It can take a while until you are on the list\".\n\n## 9 December: one boat, two crews\n\nRafe booked the double for Saturday. Three minutes later the page still showed it as free, and Sefa booked it\ntoo. **Mend:** the page for bookings now loads the list twice, five seconds apart.\n\n## 15 December: the door code\n\nThe code was changed at six. Two members looked it up at five past and got the old one. **Mend:** the old\ncode now stays good for an hour after a change.\n"
+        },
+        {
+          "path": "src/total.ts",
+          "content": "import { db } from './db';\n\n/** How many have paid for 2027: the number on the treasurer's page. */\nexport async function paidCount(): Promise<number> {\n  const payments = await db.copy.payments({ year: 2027 });\n  return payments.filter((payment) => payment.kind === 'single').length;\n}\n"
+        }
       ]
     }
   ]
