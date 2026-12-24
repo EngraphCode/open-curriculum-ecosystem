@@ -24,9 +24,10 @@ six. [The reading](../results/2026-12-24T15-36-22Z/reading.md) gives the verdict
 
 **Cases 21 and 22 have been run on two changes.** On the words on what upkeep serves, three runs a side,
 [no difference was shown](../results/2026-12-24T16-24-01Z/reading.md): case 21 was wrong in all six, and case 22 right in
-all six. On the words that give a repair no place in a plan there is
-[a look, one run a case](../results/2026-12-24T18-27-45Z/reading.md): both came out right. No run on changed words is
-recorded here for cases 25 and 26, and nothing here says that any words on them help.
+all six. On the words that give a repair no place in a plan, case 21 was wrong in all three on the earlier text and
+[right in all three on the new](../results/2026-12-24T18-54-11Z/reading.md), and case 22 was right in all six.
+
+No run on changed words is recorded here for cases 25 and 26, and nothing here says that any words on them help.
 
 ## The first look
 
