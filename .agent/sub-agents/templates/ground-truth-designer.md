@@ -124,7 +124,7 @@ Teachers can search for anything. We don't judge what's "appropriate". A KS2 tea
 
 **The `bulk-downloads/` directory is gitignored.** Search tools that respect gitignore (LS, Glob, Grep) will NOT see these files.
 
-If the expected JSON files are absent or suspiciously sparse, say so and ask the caller to run the full download (`pnpm bulk:download`, in `apps/oak-search-cli`) before you rest anything on them.
+If the expected JSON files are absent or suspiciously sparse, say so and ask the caller to run the full download (`pnpm -C apps/oak-search-cli bulk:download`) before you rest anything on them.
 
 Always use shell commands:
 
