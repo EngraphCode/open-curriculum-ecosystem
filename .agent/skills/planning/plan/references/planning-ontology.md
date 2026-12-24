@@ -196,8 +196,8 @@ tension that is causing incomplete work to proliferate.
 ## Giving out work
 
 - **Who does what.** The Coordinator who runs the delivery plan gives the work out. The agent that
-  takes it writes `taken_by` and `taken_at` in the work plan, in its first commit, before any of the
-  work. Until then the command prints the work as ready to everybody who looks.
+  takes it writes `taken_by`, which names the role and the agent, and `taken_at`, read from a clock,
+  in the work plan, in its first commit, before any of the work. Until then the command prints the work as ready to everybody who looks.
 - **When a delivery plan goes live.** The Coordinator who runs it sets `state: live`, in a commit of
   its own, when all of this is true:
   - it is written in full, with every work plan that can have its file, and the command finds no
