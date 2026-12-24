@@ -1,5 +1,5 @@
 name = "config-expert"
-description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prettier, Turbo, knip, dependency-cruiser, Husky). Not for code logic, boundaries, type design or failing test logic, which go to code-expert, an architecture-expert, type-expert and test-expert."
+description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prettier, Turbo, knip, dependency-cruiser, Husky). Use when a config file, a dependency or a gate changes. Not for code logic, boundaries, type design or failing test logic, which go to code-expert, an architecture-expert, type-expert and test-expert."
 model_reasoning_effort = "high"
 sandbox_mode = "read-only"
 approval_policy = "never"
