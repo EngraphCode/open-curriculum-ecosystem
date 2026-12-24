@@ -163,6 +163,33 @@ describe('readPageFacts', () => {
     });
   });
 
+  it('says how to write a title when the page opens with an unknown level-two heading', () => {
+    const page = pageText('', '<!-- a note -->', '## The terms', 'What they are.', '## Notes');
+
+    expect(readPageFacts(page, HEADINGS)).toMatchObject({
+      ok: false,
+      error: [
+        {
+          key: 'The terms',
+          message:
+            'No plan has the heading "The terms". If it is the title of the plan, write it with one `#`.',
+        },
+        { key: 'Notes', message: 'No plan has the heading "Notes".' },
+      ],
+    });
+  });
+
+  it.each([
+    ['a title', ['# The terms', '## Notes']],
+    ['a known heading', ['## Job', '## Notes']],
+    ['other text', ['What they are.', '## Notes']],
+  ])('says nothing of the title when %s opens the page', (_name, lines) => {
+    expect(readPageFacts(pageText(...lines), HEADINGS)).toMatchObject({
+      ok: false,
+      error: [{ key: 'Notes', message: 'No plan has the heading "Notes".' }],
+    });
+  });
+
   it.each([
     ['a fence', '```'],
     ['a fence on the line of a list item', '- ```'],

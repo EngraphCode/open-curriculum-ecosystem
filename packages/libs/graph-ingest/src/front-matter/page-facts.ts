@@ -36,7 +36,7 @@ export interface PageFacts {
 
 /** As Markdown has it: up to three spaces before, and a space, a tab or nothing after. */
 const TITLE_HEADING = /^ {0,3}#(?=[ \t]|$)/u;
-const HEADING = /^ {0,3}##(?=[ \t]|$)/u;
+const SECTION_HEADING = /^ {0,3}##(?=[ \t]|$)/u;
 /** Hashes may close a heading too, after a space: `## Job ##` is "Job". */
 const CLOSING_HASHES = /(?:^|\s)#+$/u;
 const LOWER_HEADING = /^ {0,3}#{3,6}(?=[ \t]|$)/u;
@@ -56,14 +56,16 @@ export function readPageFacts(
   const read = readPageLines(page, firstLine);
   const sections = splitSections(read.lines);
   const names = sections.map(({ heading }) => heading);
-  const faults = [...nameFaults(names, new Set(headings)), ...read.faults];
+  const opening = openingOf(read.lines);
+  const mayBeTitle = isEmpty(opening) ? names[0] : undefined;
+  const faults = [...nameFaults(names, new Set(headings), mayBeTitle), ...read.faults];
   if (faults.length > 0) {
     return err(faults);
   }
   return ok({
     lines: read.lines.length,
     characters: Array.from(textOf(read.lines)).length,
-    ...readOpening(read.lines),
+    ...readOpening(opening),
     sections: sections.map(({ heading, lines }) => ({
       heading,
       empty: isEmpty(lines),
@@ -72,10 +74,13 @@ export function readPageFacts(
   });
 }
 
-/** Read what stands above the first section. */
-function readOpening(lines: readonly PageLine[]): Pick<PageFacts, 'heading' | 'summary'> {
-  const end = lines.findIndex((line) => isHeading(line, HEADING));
-  const opening = end === -1 ? lines : lines.slice(0, end);
+/** What stands above the first section. */
+function openingOf(lines: readonly PageLine[]): readonly PageLine[] {
+  const end = lines.findIndex((line) => isHeading(line, SECTION_HEADING));
+  return end === -1 ? lines : lines.slice(0, end);
+}
+
+function readOpening(opening: readonly PageLine[]): Pick<PageFacts, 'heading' | 'summary'> {
   return {
     heading: titleOf(opening),
     summary: !isEmpty(opening.filter((line) => !isHeading(line, TITLE_HEADING))),
@@ -108,8 +113,8 @@ interface Section {
 function splitSections(lines: readonly PageLine[]): readonly Section[] {
   const sections: Section[] = [];
   for (const line of lines) {
-    if (isHeading(line, HEADING)) {
-      sections.push({ heading: wordsOf(line, HEADING), lines: [] });
+    if (isHeading(line, SECTION_HEADING)) {
+      sections.push({ heading: wordsOf(line, SECTION_HEADING), lines: [] });
     } else {
       sections.at(-1)?.lines.push(line);
     }
@@ -117,10 +122,19 @@ function splitSections(lines: readonly PageLine[]): readonly Section[] {
   return sections;
 }
 
-function nameFaults(names: readonly string[], known: ReadonlySet<string>): readonly PlanFault[] {
+/** @param mayBeTitle - the heading with nothing above it, perhaps the title with a `#` too many */
+function nameFaults(
+  names: readonly string[],
+  known: ReadonlySet<string>,
+  mayBeTitle: string | undefined,
+): readonly PlanFault[] {
   return [...new Set(names)].flatMap((key): readonly PlanFault[] => {
     if (!known.has(key)) {
-      return [{ name: 'unknown-heading', key, message: `No plan has the heading "${key}".` }];
+      const cure =
+        key === mayBeTitle ? ' If it is the title of the plan, write it with one `#`.' : '';
+      return [
+        { name: 'unknown-heading', key, message: `No plan has the heading "${key}".${cure}` },
+      ];
     }
     if (names.indexOf(key) !== names.lastIndexOf(key)) {
       return [{ name: 'repeated-heading', key, message: `The heading "${key}" is repeated.` }];

@@ -1,6 +1,6 @@
 # The page of a plan does not open with the plan's title as its level-one heading, letter for letter. A page
 # with no such heading breaks this too. A plan that has not exactly one `title`, in words, is not judged here:
-# that breaks the `title` rule of its tier.
+# that breaks the `title` rule of its tier. Where the page has a heading, the message shows both texts.
 #
 # This is a query because it compares two fields of one plan. The heading is the loader's.
 PREFIX plan: <https://example.org/oce/planning#>
@@ -18,5 +18,11 @@ WHERE {
   }
   FILTER NOT EXISTS { ?subject plan:pageHeading ?title }
   BIND(sh:Violation AS ?severity)
-  BIND("The page does not open with its title. After the front matter, the first text is `# ` and the `title`, the same in every letter, space and mark. If they differ, write the better in both places." AS ?message)
+  OPTIONAL { ?subject plan:pageHeading ?heading }
+  BIND(CONCAT(
+    "After the front matter, write `# ` and the `title`, letter for letter, as the first text.",
+    IF(BOUND(?heading),
+      CONCAT(" The heading is now \"", ?heading, "\", and the `title` is \"", ?title, "\"."),
+      "")
+  ) AS ?message)
 }
