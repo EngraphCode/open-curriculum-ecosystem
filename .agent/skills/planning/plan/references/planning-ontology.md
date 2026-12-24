@@ -38,13 +38,14 @@ minutes of a work plan, and the two caps on fixes and reruns (see "Size and spli
 plan"). A program holds every plan to the size and the folder that `planning.ttl` gives its tier.
 Where the table's last column differs from it, `planning.ttl` wins. The
 ten minutes are those of its one Implementer, from its start until its own proofs pass, less the wait
-for the premise check. An estimate over ten is split before the start. A run that passes ten finishes
-what is in hand and is then a step back, never a stop.
+for the premise check. What an estimate rests on is in
+[Readiness and Review](readiness.md#readiness-and-review). An estimate over ten is split before the
+start. A run that passes ten finishes what is in hand and is then a step back, never a stop.
 
 Every plan states its own reviews, except these three. A work plan that serves a delivery plan leaves
-them to that delivery plan, which states them. A delivery plan that is only named has none until it is
-written in full. A job card carries none: its work is reviewed by the agent that called it, not by the
-agent that runs it.
+to it the reviews that every work plan has, and states only a review that is for itself alone. A
+delivery plan that is only named has none until it is written in full. A job card carries none: its
+work is reviewed by the agent that called it, not by the agent that runs it.
 
 ## Themes
 
@@ -121,11 +122,13 @@ is done, the command prints the work as ready while what it needs is not there.
 - **Appetite.** At most four delivery plans, fixed when the strategic plan is written. It may be set
   lower and is never raised. Delivery plans started count, abandoned ones included.
 - **One at a time.** One delivery plan per strategic plan is live, and at most three are live across
-  all strategic plans; only the next is written in full. Work plans within a live delivery plan run
+  all strategic plans; only the next is written in full. A plan that can start while the one before
+  it waits for something outside it is the next. Work plans within a live delivery plan run
   in parallel, within its width. Each ends with the strategic plan's step back: continue, reshape or stop.
 - **A later delivery plan is only named.** Its file has `state: named`, with `id`, `type`, `title`,
-  `serves`, `place` and `advances`, and `themes` if it carries any. Its page has its opening, which says
-  what the plan is for, and one section, Intent: what it takes on and leaves to others, any question
+  either `serves` with `place` and `advances`, or `restores` alone, and `themes` if it carries any.
+  Its page has its opening, which says what the plan is for, and one section, Intent: what it takes
+  on and leaves to others, any question
   still open on it, and a line for each work plan that waits without a file. The check refuses every
   other field and heading until the plan is written in full. A plan written in full lists at least one
   pull request, with a work plan that has a file: while no work plan can have one, it stays `named`.
