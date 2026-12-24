@@ -88,6 +88,32 @@ describe('the graph', () => {
     ]);
   });
 
+  it('gives each of two plans at one path in two repositories a file, with its path', async () => {
+    const path = 'work-plans/one.md';
+    const [deliveryPlan, workPlanWithCriterion] = plansOf();
+    const plans = [
+      { repository: 'alpha', path, text: deliveryPlan?.text ?? '' },
+      { repository: 'beta', path, text: workPlanWithCriterion?.text ?? '' },
+    ];
+    const ontology = unwrap(readOntology(ontologyFiles));
+    const { quads } = unwrap(
+      await buildGraph({ repositories: ['alpha', 'beta'], plans }, ontology),
+    );
+
+    const inAlpha = `${PLAN_BASE}11111111-1111-4111-8111-111111111111`;
+    const inBeta = `${PLAN_BASE}22222222-2222-4222-8222-222222222222`;
+    expect(
+      quads
+        .filter(({ predicate }) => [`${PLAN}holds`, `${PLAN}filePath`].includes(predicate.value))
+        .map(({ subject, predicate, object }) => [subject.value, predicate.value, object.value]),
+    ).toStrictEqual([
+      [`${inAlpha}/file`, `${PLAN}holds`, inAlpha],
+      [`${inAlpha}/file`, `${PLAN}filePath`, path],
+      [`${inBeta}/file`, `${PLAN}holds`, inBeta],
+      [`${inBeta}/file`, `${PLAN}filePath`, path],
+    ]);
+  });
+
   it('holds each repository that was read once, one with no plan among them', async () => {
     const repositories = (await graphWith()).filter((statement) =>
       statement.endsWith(` ${RDF_TYPE} ${PLAN}Repository`),
