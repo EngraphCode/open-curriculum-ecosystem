@@ -202,13 +202,13 @@ export async function runMergeBotTopic(
   input: AgentToolsCliInput,
   args: readonly string[],
 ): Promise<AgentToolsCliResult> {
-  // A caller-supplied live stdout streams mid-run (the merge poll emits
-  // progress lines); the buffer serves callers without one. Text travels
-  // through exactly ONE of the two — the bin edge prints result.stdout after
-  // the run, so returning buffered text AND writing live would double-print.
-  const buffer = new OutputBuffer();
-  const stdout = input.stdout ?? buffer;
-  const stderr = new OutputBuffer();
+  // A caller-supplied live stdout or stderr streams mid-run (the merge poll
+  // emits progress lines, on stderr under --json); the buffers serve callers
+  // without one. Text travels through exactly ONE of the two — the bin edge
+  // prints the result's text after the run, so returning buffered text AND
+  // writing live would double-print.
+  const stdoutBuffer = new OutputBuffer();
+  const stderrBuffer = new OutputBuffer();
   // The INVOKING repo's root is the cwd every git call runs in, and the
   // start point from which the per-checkout authority file is resolved to
   // the clone's primary checkout (resolve-identity.ts) — a subdirectory
@@ -226,10 +226,10 @@ export async function runMergeBotTopic(
     env: input.env,
     repoRoot: root,
     runGitImpl: defaultRunGit,
-    stdout,
-    stderr,
+    stdout: input.stdout ?? stdoutBuffer,
+    stderr: input.stderr ?? stderrBuffer,
   });
-  return { exitCode, stdout: buffer.text(), stderr: stderr.text() };
+  return { exitCode, stdout: stdoutBuffer.text(), stderr: stderrBuffer.text() };
 }
 
 export function runSpawnTopic(
