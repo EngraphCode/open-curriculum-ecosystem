@@ -61,7 +61,7 @@ export interface TierEntries {
 }
 
 /** Something that a template needs and the ontology does not say. */
-export interface TemplateGap {
+interface TemplateGap {
   readonly name: 'template-gap';
   /** The term that lacks it, such as `plan:title`. */
   readonly term: string;

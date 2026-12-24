@@ -84,7 +84,7 @@ export interface TierFacts {
 }
 
 /** What the ontology says of a term. */
-export interface TermFacts {
+interface TermFacts {
   readonly definition: string | undefined;
   readonly example: string | undefined;
   readonly isList: boolean;
@@ -113,14 +113,14 @@ export interface OntologyFacts {
 }
 
 /** The text of the context is no JSON object with an `@context`. */
-export interface ContextError {
+interface ContextError {
   readonly name: 'bad-context';
   readonly message: string;
   readonly cause?: Error;
 }
 
 /** A term or a rule says something twice, and the order of the triples would choose the words. */
-export interface DoubledError {
+interface DoubledError {
   readonly name: 'doubled-answer';
   /** The term or the rule, such as `plan:title` or `work-plan-title`. */
   readonly term: string;
