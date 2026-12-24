@@ -7,7 +7,12 @@ pdr_kind: governance
 **Status**: Accepted (owner-directed, 2026-12-20); amended 2026-12-20 — the file moves to
 `.agent/sub-agents/`, beside the agent definitions, and stays a Core member; amended 2026-12-22
 (owner-directed): clause 6 names the work the Director does itself; amended 2026-12-23
-(owner-directed): clause 6 adds the merge of a finished pull request
+(owner-directed): clause 6 adds the merge of a finished pull request; amended 2026-12-24: the
+Coordinator, one for each lane, takes the Director's place in clauses 1 and 6 and in the rationale,
+with the Lead Coordinator as its variant, and the delivery lead goes, because several Coordinators
+now work side by side, which a contract for one Director did not allow for (the owner approved on
+2026-12-23 that no Director role is defined and that the delivery lead is dropped; the wording is
+agents')
 **Date**: 2026-12-20
 **Supersedes**: [PDR-071](PDR-071-coordinator-allocates-without-gating.md),
 [PDR-074](PDR-074-director-value-is-mind-coherence-per-owner-attention.md),
@@ -49,8 +54,8 @@ the Director as well.
 ## Decision
 
 1. **One file defines the roles.** `.agent/sub-agents/roles.md` is the single
-   definition of the Practice's roles: owner, Director (also called the coordinator), planner,
-   delivery lead, Implementer (with the builder as a kind of Implementer), runner, reviewer (with
+   definition of the Practice's roles: owner, Coordinator (with the Lead Coordinator as a kind of
+   Coordinator), planner, Implementer (with the builder as a kind of Implementer), runner, reviewer (with
    the adjudicator as a kind of reviewer) and intake. It sits with the agent definitions that
    instantiate the roles, under `.agent/sub-agents/`, and travels as a member of the Core package
    at that path (the owner, 2026-12-20).
@@ -71,7 +76,7 @@ the Director as well.
 5. **Everything else cites it.** An agent definition, skill or rule that concerns a role cites the
    file and adds only what its own surface needs, such as a platform's tool list or a host's
    channel. A change to a role's contract is made in the file.
-6. **The Director delegates the work and starts its delegates.** The Director coordinates and
+6. **The Coordinator delegates the work and starts its delegates.** The Coordinator coordinates and
    delegates (the owner, 2026-12-19); the only work it does itself is editing the foundational
    documents (PDR-003), writing its own checkpoint, handoff and session records, looking
    things up with searches and read-only commands (the owner, 2026-12-22), and running the
@@ -96,7 +101,7 @@ the Director as well.
   role and rendered per platform; where each states its own doctrine, the copies drift. Citing one
   file keeps them aligned.
 - **Depth one.** The owner keeps sight of every agent running when no subagent starts another;
-  the Director, starting every agent, is where that sight is held.
+  each Coordinator, starting every agent of its lane, is where that sight is held.
 
 ## Consequences
 

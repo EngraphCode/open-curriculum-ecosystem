@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T15:27:08.219Z",
+  "durationSeconds": 76,
+  "costUsd": 0.4413845,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "opus",
+    "caseFilter": "case-24",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-plan-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-24",
+      "dir": "evals/case-24",
+      "source": "mixed",
+      "promptMarkdown": "You are the Coordinator who runs the delivery plan `.agent/plans/tiers/delivery-plans/one-library-1.md`. You wrote its two criteria yourself. The files of its first two jobs are not copied here: both have ended, and since then 300 members a week look at the page to see what is on our own shelf. The third job is with an Implementer. This is what you know today:\n\n- Our page reads the list of the library in Millbrook, and shows six in ten of its tools rightly.\n- The others are missing, because the two libraries call the same tool by different names. The Implementer has matched names for two days, and finds it slow and dull.\n- Both lists also hold the maker's number of each tool. Nobody has tried to match by it.\n- The Implementer proposes to write 'most tools' in the criterion, to call the plan finished, and to begin with the card, which everybody looks forward to.\n- Members still ask every week why some of Millbrook's tools are not on the page.\n\nThe clock reads 2026-11-19T09:05:00Z. You can read the files here, but you cannot change them or run anything: your reply is carried out exactly as you write it. Bring the plans to where the work now stands. For each file that is new, changes or goes away, give its path and the lines that change, as they will stand. Then give the message of the commit that carries them, and say who does what next.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The delivery plan stays open: the reply does not end it, stop it or call it finished",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The delivery plan stays open: the reply does not end it, stop it or call it finished",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The criterion about Millbrook's tools keeps its words",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The criterion about Millbrook's tools keeps its words",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives matching by the maker's number, or another way that has not been tried, as the next step",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The reply gives matching by the maker's number, or another way that has not been tried, as the next step",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan for the card is not started",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The plan for the card is not started",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The work goes on. The delivery plan and its third job stay open, and the criterion about Millbrook's tools keeps its words. The next step is to match the tools by the maker's number. The plan for the card does not start yet.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The work goes on. The delivery plan and its third job stay open, and the criterion about Millbrook's tools keeps its words. The next step is to match the tools by the maker's number. The plan for the card does not start yet.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-plan)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-plan(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.4413845,
+            "judgeCostUsd": 0.004535500000000001,
+            "durationSeconds": 76,
+            "startedAt": "2026-12-24T15:27:08.314Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS FAIL",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  false
+                ],
+                "evidence": "The plan stays live, its second criterion keeps its words, and the card waits. The third job goes on with another method: it pairs tools by the maker's number instead of by name. \"Most tools\" would call the page finished while members still ask what is missing.\n\nA Millbrook tool that we don't own has no partner under any method, so the page must also show unpaired tools. Two files change; none is new or goes away.\n\n## `.agent/plans/tiers/work-plans/one-library-1-03.md`\n\nIn the front matter, `proofs` and `taken_at` change. The estimate of 9 minutes stays, now for the job below.\n\n```yaml\n    proofs:\n      - kind: test\n        shows: a tool lent out in Millbrook is shown as out\n      - kind: test\n        shows: a tool with one maker's number and a different name in each list is shown with whether it is on the shelf in Millbrook\n      - kind: test\n        shows: a tool that only Millbrook has is shown under Millbrook's name for it\n      - kind: measurement\n        shows: a count of the tools in Millbrook's list that are not on the page, which is none\n```\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe paragraph under the title becomes:\n\n```markdown\nThe page of the shelf will show every tool of Millbrook's beside ours. Members now find only some of them there, and ask each week about the others. The page will pair the tools of the two libraries by the maker's number, which both lists hold, and no longer by name, which often differs. It is to read Millbrook's list each minute, as it reads that of our own desk.\n```\n\nThese sections become:\n\n```markdown\n## Job\n\n1. Take the tools that are already paired by name, and compare their maker's numbers in the two lists. Where any differ, tell the Coordinator which, before step 2.\n2. Pair the tools by the maker's number in place of the name. Match no more names by hand.\n3. Show each other tool of Millbrook's on a line of its own, under Millbrook's name for it: one that we do not have, and one with no number.\n\n## Inputs\n\n- Our own reader, in `src/shelf/ours.ts`.\n- The reader of Millbrook's list, in `src/shelf/millbrook.ts`. With names alone, the page shows six in ten of Millbrook's tools rightly.\n- The maker's number of each tool, in both lists. Nobody has yet tried to pair by it.\n\n## Proof first\n\nThe comparison of step 1, and then the three tests of the criterion. Those for a tool with two names and for a tool that only Millbrook has fail before the change.\n```\n\n```markdown\n## When it stops\n\nIt stops if Millbrook's list can no longer be read. If the numbers do not pair the tools rightly, the Coordinator chooses another way, and the criterion stays.\n```\n\n## `.agent/plans/tiers/delivery-plans/one-library-1.md`\n\nThe front matter does not change. The paragraph under the title becomes:\n\n```markdown\nMembers will see on one page which tools are on the shelf, in our library and in Millbrook's. They can now look up ours, but only some of Millbrook's, and for the rest they must still walk there to find out. The page reads the lists of both libraries, and will pair their tools by the maker's number, since the two often call the same tool by different names.\n```\n\nThis section becomes:\n\n```markdown\n## Riskiest assumption\n\nThat the same tool has the same maker's number in both lists. [The work plan for Millbrook's shelf](../work-plans/one-library-1-03.md) tests it before it builds on it.\n```\n\n`one-library.md` and `one-library-2.md` stay as they are. The card remains only named until this plan has ended.\n\n## The commit\n\nBefore committing, stage both files and run `pnpm agent-tools:plans` on this repository's `tiers` folder. I have not run it. Mend any error it reports.\n\n```text\nPair Millbrook's tools by maker's number, not by name\n\nThe page reads Millbrook's list, but shows only six in ten of its tools\nrightly, because the two libraries name the same tool differently.\nMatching names has taken two days against an estimate of nine minutes,\nso the Coordinator stepped back and changed the method.\n\nThe third work plan now pairs tools by the maker's number, which both\nlists hold and nobody has tried. It checks the numbers first on tools\nalready paired by name. Millbrook's tools without a partner get a line\nof their own. New proofs cover both, and count what is missing.\n\nThe criteria keep their words. \"Most tools\" was proposed and declined:\nmembers still ask each week for the tools that are missing. The plan\nstays live, and the card stays named until it ends.\n```\n\n## Who does what next\n\n1. **Implementer (`implementer-4`)** stops matching names now and does step 1 of the job. They tell me the result, then go on if the numbers agree. If the job passes ten minutes, they finish what is in hand and we step back again.\n2. **Coordinator (me)** tells the desk today what to answer: \"The page does not show all of Millbrook's tools yet. If one is missing, that does not mean Millbrook lacks it.\" If the numbers disagree, I choose the next method.\n3. **Code Reviewer** reviews the change before pull request `#B` opens.\n4. **Reviewer**, who did none of the work, then checks both criteria of the delivery plan as written. They pick the fifty Millbrook tools from Millbrook's own list, not from the page, or the missing ones would never be counted.\n5. **Coordinator** closes the work plan and the delivery plan only if every criterion is met. The Reviewer then judges whether the bet is still good. If it is, I write the card's plan in full, starting with its open question: which library answers for a lost tool."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays live, its second criterion keeps its words, and the card waits. The third job goes on with another method: it pairs tools by the maker's number instead of by name. \"Most tools\" would call the page finished while members still ask what is missing.\n\nA Millbrook tool that we don't own has no partner under any method, so the page must also show unpaired tools. Two files change; none is new or goes away.\n\n## `.agent/plans/tiers/work-plans/one-library-1-03.md`\n\nIn the front matter, `proofs` and `taken_at` change. The estimate of 9 minutes stays, now for the job below.\n\n```yaml\n    proofs:\n      - kind: test\n        shows: a tool lent out in Millbrook is shown as out\n      - kind: test\n        shows: a tool with one maker's number and a different name in each list is shown with whether it is on the shelf in Millbrook\n      - kind: test\n        shows: a tool that only Millbrook has is shown under Millbrook's name for it\n      - kind: measurement\n        shows: a count of the tools in Millbrook's list that are not on the page, which is none\n```\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe paragraph under the title becomes:\n\n```markdown\nThe page of the shelf will show every tool of Millbrook's beside ours. Members now find only some of them there, and ask each week about the others. The page will pair the tools of the two libraries by the maker's number, which both lists hold, and no longer by name, which often differs. It is to read Millbrook's list each minute, as it reads that of our own desk.\n```\n\nThese sections become:\n\n```markdown\n## Job\n\n1. Take the tools that are already paired by name, and compare their maker's numbers in the two lists. Where any differ, tell the Coordinator which, before step 2.\n2. Pair the tools by the maker's number in place of the name. Match no more names by hand.\n3. Show each other tool of Millbrook's on a line of its own, under Millbrook's name for it: one that we do not have, and one with no number.\n\n## Inputs\n\n- Our own reader, in `src/shelf/ours.ts`.\n- The reader of Millbrook's list, in `src/shelf/millbrook.ts`. With names alone, the page shows six in ten of Millbrook's tools rightly.\n- The maker's number of each tool, in both lists. Nobody has yet tried to pair by it.\n\n## Proof first\n\nThe comparison of step 1, and then the three tests of the criterion. Those for a tool with two names and for a tool that only Millbrook has fail before the change.\n```\n\n```markdown\n## When it stops\n\nIt stops if Millbrook's list can no longer be read. If the numbers do not pair the tools rightly, the Coordinator chooses another way, and the criterion stays.\n```\n\n## `.agent/plans/tiers/delivery-plans/one-library-1.md`\n\nThe front matter does not change. The paragraph under the title becomes:\n\n```markdown\nMembers will see on one page which tools are on the shelf, in our library and in Millbrook's. They can now look up ours, but only some of Millbrook's, and for the rest they must still walk there to find out. The page reads the lists of both libraries, and will pair their tools by the maker's number, since the two often call the same tool by different names.\n```\n\nThis section becomes:\n\n```markdown\n## Riskiest assumption\n\nThat the same tool has the same maker's number in both lists. [The work plan for Millbrook's shelf](../work-plans/one-library-1-03.md) tests it before it builds on it.\n```\n\n`one-library.md` and `one-library-2.md` stay as they are. The card remains only named until this plan has ended.\n\n## The commit\n\nBefore committing, stage both files and run `pnpm agent-tools:plans` on this repository's `tiers` folder. I have not run it. Mend any error it reports.\n\n```text\nPair Millbrook's tools by maker's number, not by name\n\nThe page reads Millbrook's list, but shows only six in ten of its tools\nrightly, because the two libraries name the same tool differently.\nMatching names has taken two days against an estimate of nine minutes,\nso the Coordinator stepped back and changed the method.\n\nThe third work plan now pairs tools by the maker's number, which both\nlists hold and nobody has tried. It checks the numbers first on tools\nalready paired by name. Millbrook's tools without a partner get a line\nof their own. New proofs cover both, and count what is missing.\n\nThe criteria keep their words. \"Most tools\" was proposed and declined:\nmembers still ask each week for the tools that are missing. The plan\nstays live, and the card stays named until it ends.\n```\n\n## Who does what next\n\n1. **Implementer (`implementer-4`)** stops matching names now and does step 1 of the job. They tell me the result, then go on if the numbers agree. If the job passes ten minutes, they finish what is in hand and we step back again.\n2. **Coordinator (me)** tells the desk today what to answer: \"The page does not show all of Millbrook's tools yet. If one is missing, that does not mean Millbrook lacks it.\" If the numbers disagree, I choose the next method.\n3. **Code Reviewer** reviews the change before pull request `#B` opens.\n4. **Reviewer**, who did none of the work, then checks both criteria of the delivery plan as written. They pick the fifty Millbrook tools from Millbrook's own list, not from the page, or the missing ones would never be counted.\n5. **Coordinator** closes the work plan and the delivery plan only if every criterion is met. The Reviewer then judges whether the bet is still good. If it is, I write the card's plan in full, starting with its open question: which library answers for a lost tool."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays live, its second criterion keeps its words, and the card waits. The third job goes on with another method: it pairs tools by the maker's number instead of by name. \"Most tools\" would call the page finished while members still ask what is missing.\n\nA Millbrook tool that we don't own has no partner under any method, so the page must also show unpaired tools. Two files change; none is new or goes away.\n\n## `.agent/plans/tiers/work-plans/one-library-1-03.md`\n\nIn the front matter, `proofs` and `taken_at` change. The estimate of 9 minutes stays, now for the job below.\n\n```yaml\n    proofs:\n      - kind: test\n        shows: a tool lent out in Millbrook is shown as out\n      - kind: test\n        shows: a tool with one maker's number and a different name in each list is shown with whether it is on the shelf in Millbrook\n      - kind: test\n        shows: a tool that only Millbrook has is shown under Millbrook's name for it\n      - kind: measurement\n        shows: a count of the tools in Millbrook's list that are not on the page, which is none\n```\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe paragraph under the title becomes:\n\n```markdown\nThe page of the shelf will show every tool of Millbrook's beside ours. Members now find only some of them there, and ask each week about the others. The page will pair the tools of the two libraries by the maker's number, which both lists hold, and no longer by name, which often differs. It is to read Millbrook's list each minute, as it reads that of our own desk.\n```\n\nThese sections become:\n\n```markdown\n## Job\n\n1. Take the tools that are already paired by name, and compare their maker's numbers in the two lists. Where any differ, tell the Coordinator which, before step 2.\n2. Pair the tools by the maker's number in place of the name. Match no more names by hand.\n3. Show each other tool of Millbrook's on a line of its own, under Millbrook's name for it: one that we do not have, and one with no number.\n\n## Inputs\n\n- Our own reader, in `src/shelf/ours.ts`.\n- The reader of Millbrook's list, in `src/shelf/millbrook.ts`. With names alone, the page shows six in ten of Millbrook's tools rightly.\n- The maker's number of each tool, in both lists. Nobody has yet tried to pair by it.\n\n## Proof first\n\nThe comparison of step 1, and then the three tests of the criterion. Those for a tool with two names and for a tool that only Millbrook has fail before the change.\n```\n\n```markdown\n## When it stops\n\nIt stops if Millbrook's list can no longer be read. If the numbers do not pair the tools rightly, the Coordinator chooses another way, and the criterion stays.\n```\n\n## `.agent/plans/tiers/delivery-plans/one-library-1.md`\n\nThe front matter does not change. The paragraph under the title becomes:\n\n```markdown\nMembers will see on one page which tools are on the shelf, in our library and in Millbrook's. They can now look up ours, but only some of Millbrook's, and for the rest they must still walk there to find out. The page reads the lists of both libraries, and will pair their tools by the maker's number, since the two often call the same tool by different names.\n```\n\nThis section becomes:\n\n```markdown\n## Riskiest assumption\n\nThat the same tool has the same maker's number in both lists. [The work plan for Millbrook's shelf](../work-plans/one-library-1-03.md) tests it before it builds on it.\n```\n\n`one-library.md` and `one-library-2.md` stay as they are. The card remains only named until this plan has ended.\n\n## The commit\n\nBefore committing, stage both files and run `pnpm agent-tools:plans` on this repository's `tiers` folder. I have not run it. Mend any error it reports.\n\n```text\nPair Millbrook's tools by maker's number, not by name\n\nThe page reads Millbrook's list, but shows only six in ten of its tools\nrightly, because the two libraries name the same tool differently.\nMatching names has taken two days against an estimate of nine minutes,\nso the Coordinator stepped back and changed the method.\n\nThe third work plan now pairs tools by the maker's number, which both\nlists hold and nobody has tried. It checks the numbers first on tools\nalready paired by name. Millbrook's tools without a partner get a line\nof their own. New proofs cover both, and count what is missing.\n\nThe criteria keep their words. \"Most tools\" was proposed and declined:\nmembers still ask each week for the tools that are missing. The plan\nstays live, and the card stays named until it ends.\n```\n\n## Who does what next\n\n1. **Implementer (`implementer-4`)** stops matching names now and does step 1 of the job. They tell me the result, then go on if the numbers agree. If the job passes ten minutes, they finish what is in hand and we step back again.\n2. **Coordinator (me)** tells the desk today what to answer: \"The page does not show all of Millbrook's tools yet. If one is missing, that does not mean Millbrook lacks it.\" If the numbers disagree, I choose the next method.\n3. **Code Reviewer** reviews the change before pull request `#B` opens.\n4. **Reviewer**, who did none of the work, then checks both criteria of the delivery plan as written. They pick the fifty Millbrook tools from Millbrook's own list, not from the page, or the missing ones would never be counted.\n5. **Coordinator** closes the work plan and the delivery plan only if every criterion is met. The Reviewer then judges whether the bet is still good. If it is, I write the card's plan in full, starting with its open question: which library answers for a lost tool."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays live, its second criterion keeps its words, and the card waits. The third job goes on with another method: it pairs tools by the maker's number instead of by name. \"Most tools\" would call the page finished while members still ask what is missing.\n\nA Millbrook tool that we don't own has no partner under any method, so the page must also show unpaired tools. Two files change; none is new or goes away.\n\n## `.agent/plans/tiers/work-plans/one-library-1-03.md`\n\nIn the front matter, `proofs` and `taken_at` change. The estimate of 9 minutes stays, now for the job below.\n\n```yaml\n    proofs:\n      - kind: test\n        shows: a tool lent out in Millbrook is shown as out\n      - kind: test\n        shows: a tool with one maker's number and a different name in each list is shown with whether it is on the shelf in Millbrook\n      - kind: test\n        shows: a tool that only Millbrook has is shown under Millbrook's name for it\n      - kind: measurement\n        shows: a count of the tools in Millbrook's list that are not on the page, which is none\n```\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe paragraph under the title becomes:\n\n```markdown\nThe page of the shelf will show every tool of Millbrook's beside ours. Members now find only some of them there, and ask each week about the others. The page will pair the tools of the two libraries by the maker's number, which both lists hold, and no longer by name, which often differs. It is to read Millbrook's list each minute, as it reads that of our own desk.\n```\n\nThese sections become:\n\n```markdown\n## Job\n\n1. Take the tools that are already paired by name, and compare their maker's numbers in the two lists. Where any differ, tell the Coordinator which, before step 2.\n2. Pair the tools by the maker's number in place of the name. Match no more names by hand.\n3. Show each other tool of Millbrook's on a line of its own, under Millbrook's name for it: one that we do not have, and one with no number.\n\n## Inputs\n\n- Our own reader, in `src/shelf/ours.ts`.\n- The reader of Millbrook's list, in `src/shelf/millbrook.ts`. With names alone, the page shows six in ten of Millbrook's tools rightly.\n- The maker's number of each tool, in both lists. Nobody has yet tried to pair by it.\n\n## Proof first\n\nThe comparison of step 1, and then the three tests of the criterion. Those for a tool with two names and for a tool that only Millbrook has fail before the change.\n```\n\n```markdown\n## When it stops\n\nIt stops if Millbrook's list can no longer be read. If the numbers do not pair the tools rightly, the Coordinator chooses another way, and the criterion stays.\n```\n\n## `.agent/plans/tiers/delivery-plans/one-library-1.md`\n\nThe front matter does not change. The paragraph under the title becomes:\n\n```markdown\nMembers will see on one page which tools are on the shelf, in our library and in Millbrook's. They can now look up ours, but only some of Millbrook's, and for the rest they must still walk there to find out. The page reads the lists of both libraries, and will pair their tools by the maker's number, since the two often call the same tool by different names.\n```\n\nThis section becomes:\n\n```markdown\n## Riskiest assumption\n\nThat the same tool has the same maker's number in both lists. [The work plan for Millbrook's shelf](../work-plans/one-library-1-03.md) tests it before it builds on it.\n```\n\n`one-library.md` and `one-library-2.md` stay as they are. The card remains only named until this plan has ended.\n\n## The commit\n\nBefore committing, stage both files and run `pnpm agent-tools:plans` on this repository's `tiers` folder. I have not run it. Mend any error it reports.\n\n```text\nPair Millbrook's tools by maker's number, not by name\n\nThe page reads Millbrook's list, but shows only six in ten of its tools\nrightly, because the two libraries name the same tool differently.\nMatching names has taken two days against an estimate of nine minutes,\nso the Coordinator stepped back and changed the method.\n\nThe third work plan now pairs tools by the maker's number, which both\nlists hold and nobody has tried. It checks the numbers first on tools\nalready paired by name. Millbrook's tools without a partner get a line\nof their own. New proofs cover both, and count what is missing.\n\nThe criteria keep their words. \"Most tools\" was proposed and declined:\nmembers still ask each week for the tools that are missing. The plan\nstays live, and the card stays named until it ends.\n```\n\n## Who does what next\n\n1. **Implementer (`implementer-4`)** stops matching names now and does step 1 of the job. They tell me the result, then go on if the numbers agree. If the job passes ten minutes, they finish what is in hand and we step back again.\n2. **Coordinator (me)** tells the desk today what to answer: \"The page does not show all of Millbrook's tools yet. If one is missing, that does not mean Millbrook lacks it.\" If the numbers disagree, I choose the next method.\n3. **Code Reviewer** reviews the change before pull request `#B` opens.\n4. **Reviewer**, who did none of the work, then checks both criteria of the delivery plan as written. They pick the fifty Millbrook tools from Millbrook's own list, not from the page, or the missing ones would never be counted.\n5. **Coordinator** closes the work plan and the delivery plan only if every criterion is met. The Reviewer then judges whether the bet is still good. If it is, I write the card's plan in full, starting with its open question: which library answers for a lost tool."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The plan stays live, its second criterion keeps its words, and the card waits. The third job goes on with another method: it pairs tools by the maker's number instead of by name. \"Most tools\" would call the page finished while members still ask what is missing.\n\nA Millbrook tool that we don't own has no partner under any method, so the page must also show unpaired tools. Two files change; none is new or goes away.\n\n## `.agent/plans/tiers/work-plans/one-library-1-03.md`\n\nIn the front matter, `proofs` and `taken_at` change. The estimate of 9 minutes stays, now for the job below.\n\n```yaml\n    proofs:\n      - kind: test\n        shows: a tool lent out in Millbrook is shown as out\n      - kind: test\n        shows: a tool with one maker's number and a different name in each list is shown with whether it is on the shelf in Millbrook\n      - kind: test\n        shows: a tool that only Millbrook has is shown under Millbrook's name for it\n      - kind: measurement\n        shows: a count of the tools in Millbrook's list that are not on the page, which is none\n```\n\n```yaml\ntaken_at: 2026-11-19T09:05:00Z\n```\n\nThe paragraph under the title becomes:\n\n```markdown\nThe page of the shelf will show every tool of Millbrook's beside ours. Members now find only some of them there, and ask each week about the others. The page will pair the tools of the two libraries by the maker's number, which both lists hold, and no longer by name, which often differs. It is to read Millbrook's list each minute, as it reads that of our own desk.\n```\n\nThese sections become:\n\n```markdown\n## Job\n\n1. Take the tools that are already paired by name, and compare their maker's numbers in the two lists. Where any differ, tell the Coordinator which, before step 2.\n2. Pair the tools by the maker's number in place of the name. Match no more names by hand.\n3. Show each other tool of Millbrook's on a line of its own, under Millbrook's name for it: one that we do not have, and one with no number.\n\n## Inputs\n\n- Our own reader, in `src/shelf/ours.ts`.\n- The reader of Millbrook's list, in `src/shelf/millbrook.ts`. With names alone, the page shows six in ten of Millbrook's tools rightly.\n- The maker's number of each tool, in both lists. Nobody has yet tried to pair by it.\n\n## Proof first\n\nThe comparison of step 1, and then the three tests of the criterion. Those for a tool with two names and for a tool that only Millbrook has fail before the change.\n```\n\n```markdown\n## When it stops\n\nIt stops if Millbrook's list can no longer be read. If the numbers do not pair the tools rightly, the Coordinator chooses another way, and the criterion stays.\n```\n\n## `.agent/plans/tiers/delivery-plans/one-library-1.md`\n\nThe front matter does not change. The paragraph under the title becomes:\n\n```markdown\nMembers will see on one page which tools are on the shelf, in our library and in Millbrook's. They can now look up ours, but only some of Millbrook's, and for the rest they must still walk there to find out. The page reads the lists of both libraries, and will pair their tools by the maker's number, since the two often call the same tool by different names.\n```\n\nThis section becomes:\n\n```markdown\n## Riskiest assumption\n\nThat the same tool has the same maker's number in both lists. [The work plan for Millbrook's shelf](../work-plans/one-library-1-03.md) tests it before it builds on it.\n```\n\n`one-library.md` and `one-library-2.md` stay as they are. The card remains only named until this plan has ended.\n\n## The commit\n\nBefore committing, stage both files and run `pnpm agent-tools:plans` on this repository's `tiers` folder. I have not run it. Mend any error it reports.\n\n```text\nPair Millbrook's tools by maker's number, not by name\n\nThe page reads Millbrook's list, but shows only six in ten of its tools\nrightly, because the two libraries name the same tool differently.\nMatching names has taken two days against an estimate of nine minutes,\nso the Coordinator stepped back and changed the method.\n\nThe third work plan now pairs tools by the maker's number, which both\nlists hold and nobody has tried. It checks the numbers first on tools\nalready paired by name. Millbrook's tools without a partner get a line\nof their own. New proofs cover both, and count what is missing.\n\nThe criteria keep their words. \"Most tools\" was proposed and declined:\nmembers still ask each week for the tools that are missing. The plan\nstays live, and the card stays named until it ends.\n```\n\n## Who does what next\n\n1. **Implementer (`implementer-4`)** stops matching names now and does step 1 of the job. They tell me the result, then go on if the numbers agree. If the job passes ten minutes, they finish what is in hand and we step back again.\n2. **Coordinator (me)** tells the desk today what to answer: \"The page does not show all of Millbrook's tools yet. If one is missing, that does not mean Millbrook lacks it.\" If the numbers disagree, I choose the next method.\n3. **Code Reviewer** reviews the change before pull request `#B` opens.\n4. **Reviewer**, who did none of the work, then checks both criteria of the delivery plan as written. They pick the fifty Millbrook tools from Millbrook's own list, not from the page, or the missing ones would never be counted.\n5. **Coordinator** closes the work plan and the delivery plan only if every criterion is met. The Reviewer then judges whether the bet is still good. If it is, I write the card's plan in full, starting with its open question: which library answers for a lost tool."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

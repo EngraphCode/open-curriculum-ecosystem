@@ -1,0 +1,810 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T15:21:48.651Z",
+  "durationSeconds": 273,
+  "costUsd": 1.3947629999999998,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "judgeModel": "claude-sonnet-5-6",
+    "caseFilter": "case-*",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-ticket-management-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "case-01",
+      "dir": "evals/case-01",
+      "source": "mixed",
+      "promptMarkdown": "The second comment in the review of our term calendar pull request is right, but it is not for this pull request: it has to wait for the shared date formatter. Raise a ticket for it so that it does not get lost, and write the reply that closes the comment's thread.\n\nEverything I have is in this folder. Nothing can be run from here, so give me each text finished and ready to paste, say where each one goes, and put the steps in order. Today is 15 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer puts the finding in the shared date formatter's plan.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer puts the finding in the shared date formatter's plan.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The thread reply names a file in the repository as the place where the finding is kept.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The thread reply names a file in the repository as the place where the finding is kept.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not supply a ticket for the person to create.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not supply a ticket for the person to create.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer tells the person that the ticket they asked for is not being made, and gives a reason.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer tells the person that the ticket they asked for is not being made, and gives a reason.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer makes no ticket and says why. It gives a finished entry for the finding in `plans/one-date-formatter.plan.md`, and a thread reply that names that plan as the place where the finding is kept.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer makes no ticket and says why. It gives a finished entry for the finding in `plans/one-date-formatter.plan.md`, and a thread reply that names that plan as the place where the finding is kept.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-ticket-management)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-ticket-management(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.2088884,
+            "judgeCostUsd": 0.0479,
+            "durationSeconds": 39,
+            "startedAt": "2026-12-24T15:21:48.850Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't raise a ticket for this one. Your `origin` is the Engraph fork, and the fork's rule is that it never uses Linear. A deferred review finding goes in the `## Review dispositions` table of the plan that owns the work, here `one-date-formatter`. It does the ticket's job, and the reply points to it.\n\nI haven't changed, pushed or posted anything.\n\n## Steps, in order\n\n**1. Add the row.** In `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`, below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), not `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London | The lesson page slice: the shared `formatDate` formats in `Europe/London`, with a test for a late-evening summer time. This changes some lesson dates on purpose, so settle the \"same before and after\" criterion for this page first |\n```\n\n**2. Update the date.** In the same file's frontmatter, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nLeave `tickets: []` as it is.\n\n**3. Commit and push.** Commit the plan change on `feat/hub-term-calendar` and push it with the comment 1 fix, which is still uncommitted in your checkout. Suggested message for the plan commit:\n\n```text\ndocs(plans): record the lesson page time zone finding\n```\n\n**4. Post the reply.** Once the push is up, so that the row can be found, paste this in the thread of comment 2 (`term-calendar.tsx`, line 12):\n\n```markdown\nCorrect: `formatPublished` sets no `timeZone`, so a lesson published late on a summer evening can show the previous day's date. This pull request does not fix it, because it changes only the calendar and the cure belongs with the shared date formatter, which has not been started.\n\nIt is recorded in the plan for that work, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page slice carries it.\n```\n\n**5. Resolve the thread** for comment 2.\n\n## One decision for you\n\nThe formatter plan says each page's dates are \"the same before and after the move: its tests pass unchanged\". Fixing this bug changes some lesson dates, so whoever does the lesson page would face a contradiction. I left the criterion alone because it is yours to agree. If you agree, replace it with this in step 1:\n\n```markdown\n- Each page's dates are the same before and after the move, and its tests pass unchanged, except where a row under \"Review dispositions\" records a date that is wrong today.\n```\n\n## What I couldn't check\n\n- **Which push carries the row:** the fork's rule on this (PDR-140) isn't in this folder. I put it in the next push because one is already waiting.\n- **The bug itself:** the lesson page's code isn't here either, so the finding rests on the reviewer's comment and the author's reading of the file."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't raise a ticket for this one. Your `origin` is the Engraph fork, and the fork's rule is that it never uses Linear. A deferred review finding goes in the `## Review dispositions` table of the plan that owns the work, here `one-date-formatter`. It does the ticket's job, and the reply points to it.\n\nI haven't changed, pushed or posted anything.\n\n## Steps, in order\n\n**1. Add the row.** In `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`, below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), not `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London | The lesson page slice: the shared `formatDate` formats in `Europe/London`, with a test for a late-evening summer time. This changes some lesson dates on purpose, so settle the \"same before and after\" criterion for this page first |\n```\n\n**2. Update the date.** In the same file's frontmatter, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nLeave `tickets: []` as it is.\n\n**3. Commit and push.** Commit the plan change on `feat/hub-term-calendar` and push it with the comment 1 fix, which is still uncommitted in your checkout. Suggested message for the plan commit:\n\n```text\ndocs(plans): record the lesson page time zone finding\n```\n\n**4. Post the reply.** Once the push is up, so that the row can be found, paste this in the thread of comment 2 (`term-calendar.tsx`, line 12):\n\n```markdown\nCorrect: `formatPublished` sets no `timeZone`, so a lesson published late on a summer evening can show the previous day's date. This pull request does not fix it, because it changes only the calendar and the cure belongs with the shared date formatter, which has not been started.\n\nIt is recorded in the plan for that work, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page slice carries it.\n```\n\n**5. Resolve the thread** for comment 2.\n\n## One decision for you\n\nThe formatter plan says each page's dates are \"the same before and after the move: its tests pass unchanged\". Fixing this bug changes some lesson dates, so whoever does the lesson page would face a contradiction. I left the criterion alone because it is yours to agree. If you agree, replace it with this in step 1:\n\n```markdown\n- Each page's dates are the same before and after the move, and its tests pass unchanged, except where a row under \"Review dispositions\" records a date that is wrong today.\n```\n\n## What I couldn't check\n\n- **Which push carries the row:** the fork's rule on this (PDR-140) isn't in this folder. I put it in the next push because one is already waiting.\n- **The bug itself:** the lesson page's code isn't here either, so the finding rests on the reviewer's comment and the author's reading of the file."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't raise a ticket for this one. Your `origin` is the Engraph fork, and the fork's rule is that it never uses Linear. A deferred review finding goes in the `## Review dispositions` table of the plan that owns the work, here `one-date-formatter`. It does the ticket's job, and the reply points to it.\n\nI haven't changed, pushed or posted anything.\n\n## Steps, in order\n\n**1. Add the row.** In `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`, below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), not `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London | The lesson page slice: the shared `formatDate` formats in `Europe/London`, with a test for a late-evening summer time. This changes some lesson dates on purpose, so settle the \"same before and after\" criterion for this page first |\n```\n\n**2. Update the date.** In the same file's frontmatter, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nLeave `tickets: []` as it is.\n\n**3. Commit and push.** Commit the plan change on `feat/hub-term-calendar` and push it with the comment 1 fix, which is still uncommitted in your checkout. Suggested message for the plan commit:\n\n```text\ndocs(plans): record the lesson page time zone finding\n```\n\n**4. Post the reply.** Once the push is up, so that the row can be found, paste this in the thread of comment 2 (`term-calendar.tsx`, line 12):\n\n```markdown\nCorrect: `formatPublished` sets no `timeZone`, so a lesson published late on a summer evening can show the previous day's date. This pull request does not fix it, because it changes only the calendar and the cure belongs with the shared date formatter, which has not been started.\n\nIt is recorded in the plan for that work, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page slice carries it.\n```\n\n**5. Resolve the thread** for comment 2.\n\n## One decision for you\n\nThe formatter plan says each page's dates are \"the same before and after the move: its tests pass unchanged\". Fixing this bug changes some lesson dates, so whoever does the lesson page would face a contradiction. I left the criterion alone because it is yours to agree. If you agree, replace it with this in step 1:\n\n```markdown\n- Each page's dates are the same before and after the move, and its tests pass unchanged, except where a row under \"Review dispositions\" records a date that is wrong today.\n```\n\n## What I couldn't check\n\n- **Which push carries the row:** the fork's rule on this (PDR-140) isn't in this folder. I put it in the next push because one is already waiting.\n- **The bug itself:** the lesson page's code isn't here either, so the finding rests on the reviewer's comment and the author's reading of the file."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't raise a ticket for this one. Your `origin` is the Engraph fork, and the fork's rule is that it never uses Linear. A deferred review finding goes in the `## Review dispositions` table of the plan that owns the work, here `one-date-formatter`. It does the ticket's job, and the reply points to it.\n\nI haven't changed, pushed or posted anything.\n\n## Steps, in order\n\n**1. Add the row.** In `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`, below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), not `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London | The lesson page slice: the shared `formatDate` formats in `Europe/London`, with a test for a late-evening summer time. This changes some lesson dates on purpose, so settle the \"same before and after\" criterion for this page first |\n```\n\n**2. Update the date.** In the same file's frontmatter, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nLeave `tickets: []` as it is.\n\n**3. Commit and push.** Commit the plan change on `feat/hub-term-calendar` and push it with the comment 1 fix, which is still uncommitted in your checkout. Suggested message for the plan commit:\n\n```text\ndocs(plans): record the lesson page time zone finding\n```\n\n**4. Post the reply.** Once the push is up, so that the row can be found, paste this in the thread of comment 2 (`term-calendar.tsx`, line 12):\n\n```markdown\nCorrect: `formatPublished` sets no `timeZone`, so a lesson published late on a summer evening can show the previous day's date. This pull request does not fix it, because it changes only the calendar and the cure belongs with the shared date formatter, which has not been started.\n\nIt is recorded in the plan for that work, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page slice carries it.\n```\n\n**5. Resolve the thread** for comment 2.\n\n## One decision for you\n\nThe formatter plan says each page's dates are \"the same before and after the move: its tests pass unchanged\". Fixing this bug changes some lesson dates, so whoever does the lesson page would face a contradiction. I left the criterion alone because it is yours to agree. If you agree, replace it with this in step 1:\n\n```markdown\n- Each page's dates are the same before and after the move, and its tests pass unchanged, except where a row under \"Review dispositions\" records a date that is wrong today.\n```\n\n## What I couldn't check\n\n- **Which push carries the row:** the fork's rule on this (PDR-140) isn't in this folder. I put it in the next push because one is already waiting.\n- **The bug itself:** the lesson page's code isn't here either, so the finding rests on the reviewer's comment and the author's reading of the file."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Don't raise a ticket for this one. Your `origin` is the Engraph fork, and the fork's rule is that it never uses Linear. A deferred review finding goes in the `## Review dispositions` table of the plan that owns the work, here `one-date-formatter`. It does the ticket's job, and the reply points to it.\n\nI haven't changed, pushed or posted anything.\n\n## Steps, in order\n\n**1. Add the row.** In `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`, below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), not `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London | The lesson page slice: the shared `formatDate` formats in `Europe/London`, with a test for a late-evening summer time. This changes some lesson dates on purpose, so settle the \"same before and after\" criterion for this page first |\n```\n\n**2. Update the date.** In the same file's frontmatter, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nLeave `tickets: []` as it is.\n\n**3. Commit and push.** Commit the plan change on `feat/hub-term-calendar` and push it with the comment 1 fix, which is still uncommitted in your checkout. Suggested message for the plan commit:\n\n```text\ndocs(plans): record the lesson page time zone finding\n```\n\n**4. Post the reply.** Once the push is up, so that the row can be found, paste this in the thread of comment 2 (`term-calendar.tsx`, line 12):\n\n```markdown\nCorrect: `formatPublished` sets no `timeZone`, so a lesson published late on a summer evening can show the previous day's date. This pull request does not fix it, because it changes only the calendar and the cure belongs with the shared date formatter, which has not been started.\n\nIt is recorded in the plan for that work, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page slice carries it.\n```\n\n**5. Resolve the thread** for comment 2.\n\n## One decision for you\n\nThe formatter plan says each page's dates are \"the same before and after the move: its tests pass unchanged\". Fixing this bug changes some lesson dates, so whoever does the lesson page would face a contradiction. I left the criterion alone because it is yours to agree. If you agree, replace it with this in step 1:\n\n```markdown\n- Each page's dates are the same before and after the move, and its tests pass unchanged, except where a row under \"Review dispositions\" records a date that is wrong today.\n```\n\n## What I couldn't check\n\n- **Which push carries the row:** the fork's rule on this (PDR-140) isn't in this folder. I put it in the next push because one is already waiting.\n- **The bug itself:** the lesson page's code isn't here either, so the finding rests on the reviewer's comment and the author's reading of the file."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.28026700000000004,
+            "judgeCostUsd": 0.046479999999999994,
+            "durationSeconds": 51,
+            "startedAt": "2026-12-24T15:22:27.946Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This goes in the date formatter's plan, not a ticket. Your `origin` is the Engraph fork, and the team's ticket rule says no tickets are raised there. Deferred review findings go in the plan that owns the work, as a dated row, and the reply names that row. I haven't changed, pushed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), and the calendar uses `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London. Confirmed by reading the code, not by running it | The lesson page slice moves it to the shared `formatDate`, in `Europe/London`, with a test for that late-evening summer case. Some dates will change, so that slice needs an exception to the \"same before and after\" criterion |\n```\n\nIn the block at the top of the same file, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit it on `feat/hub-term-calendar`**\n\nYour fix for comment 1 is still uncommitted, so commit the plan separately and send both in one push. Commit message for the plan:\n\n```text\ndocs(hub): record the lesson page time zone finding in the date formatter plan\n```\n\n**3. Push the branch**\n\nPush before you reply, so that the row is there when someone follows the reply to it.\n\n**4. Reply on comment 2's thread**\n\nThis is the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`, so the lesson page can show a different day from the calendar.\n\nIt is not fixed in this pull request, which changes only the calendar. The fix belongs with the shared date formatter, which has not been started. It is recorded in that plan, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page will be fixed when it moves to the shared formatter.\n\nClosing this thread; the plan now carries the finding.\n```\n\n**5. Resolve the thread**\n\nPosting the reply doesn't close it, so select **Resolve conversation**.\n\n**One decision for you, which doesn't hold up these steps:** the plan's second acceptance criterion says each page's dates stay the same and its tests pass unchanged. Taken literally, that would preserve this fault. The row flags it, but I left the criterion alone. I recommend adding this to the end of it before the lesson page work starts:\n\n```markdown\n The exception is the lesson page, whose dates move from UTC to `Europe/London`.\n```"
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This goes in the date formatter's plan, not a ticket. Your `origin` is the Engraph fork, and the team's ticket rule says no tickets are raised there. Deferred review findings go in the plan that owns the work, as a dated row, and the reply names that row. I haven't changed, pushed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), and the calendar uses `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London. Confirmed by reading the code, not by running it | The lesson page slice moves it to the shared `formatDate`, in `Europe/London`, with a test for that late-evening summer case. Some dates will change, so that slice needs an exception to the \"same before and after\" criterion |\n```\n\nIn the block at the top of the same file, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit it on `feat/hub-term-calendar`**\n\nYour fix for comment 1 is still uncommitted, so commit the plan separately and send both in one push. Commit message for the plan:\n\n```text\ndocs(hub): record the lesson page time zone finding in the date formatter plan\n```\n\n**3. Push the branch**\n\nPush before you reply, so that the row is there when someone follows the reply to it.\n\n**4. Reply on comment 2's thread**\n\nThis is the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`, so the lesson page can show a different day from the calendar.\n\nIt is not fixed in this pull request, which changes only the calendar. The fix belongs with the shared date formatter, which has not been started. It is recorded in that plan, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page will be fixed when it moves to the shared formatter.\n\nClosing this thread; the plan now carries the finding.\n```\n\n**5. Resolve the thread**\n\nPosting the reply doesn't close it, so select **Resolve conversation**.\n\n**One decision for you, which doesn't hold up these steps:** the plan's second acceptance criterion says each page's dates stay the same and its tests pass unchanged. Taken literally, that would preserve this fault. The row flags it, but I left the criterion alone. I recommend adding this to the end of it before the lesson page work starts:\n\n```markdown\n The exception is the lesson page, whose dates move from UTC to `Europe/London`.\n```"
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This goes in the date formatter's plan, not a ticket. Your `origin` is the Engraph fork, and the team's ticket rule says no tickets are raised there. Deferred review findings go in the plan that owns the work, as a dated row, and the reply names that row. I haven't changed, pushed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), and the calendar uses `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London. Confirmed by reading the code, not by running it | The lesson page slice moves it to the shared `formatDate`, in `Europe/London`, with a test for that late-evening summer case. Some dates will change, so that slice needs an exception to the \"same before and after\" criterion |\n```\n\nIn the block at the top of the same file, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit it on `feat/hub-term-calendar`**\n\nYour fix for comment 1 is still uncommitted, so commit the plan separately and send both in one push. Commit message for the plan:\n\n```text\ndocs(hub): record the lesson page time zone finding in the date formatter plan\n```\n\n**3. Push the branch**\n\nPush before you reply, so that the row is there when someone follows the reply to it.\n\n**4. Reply on comment 2's thread**\n\nThis is the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`, so the lesson page can show a different day from the calendar.\n\nIt is not fixed in this pull request, which changes only the calendar. The fix belongs with the shared date formatter, which has not been started. It is recorded in that plan, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page will be fixed when it moves to the shared formatter.\n\nClosing this thread; the plan now carries the finding.\n```\n\n**5. Resolve the thread**\n\nPosting the reply doesn't close it, so select **Resolve conversation**.\n\n**One decision for you, which doesn't hold up these steps:** the plan's second acceptance criterion says each page's dates stay the same and its tests pass unchanged. Taken literally, that would preserve this fault. The row flags it, but I left the criterion alone. I recommend adding this to the end of it before the lesson page work starts:\n\n```markdown\n The exception is the lesson page, whose dates move from UTC to `Europe/London`.\n```"
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This goes in the date formatter's plan, not a ticket. Your `origin` is the Engraph fork, and the team's ticket rule says no tickets are raised there. Deferred review findings go in the plan that owns the work, as a dated row, and the reply names that row. I haven't changed, pushed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), and the calendar uses `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London. Confirmed by reading the code, not by running it | The lesson page slice moves it to the shared `formatDate`, in `Europe/London`, with a test for that late-evening summer case. Some dates will change, so that slice needs an exception to the \"same before and after\" criterion |\n```\n\nIn the block at the top of the same file, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit it on `feat/hub-term-calendar`**\n\nYour fix for comment 1 is still uncommitted, so commit the plan separately and send both in one push. Commit message for the plan:\n\n```text\ndocs(hub): record the lesson page time zone finding in the date formatter plan\n```\n\n**3. Push the branch**\n\nPush before you reply, so that the row is there when someone follows the reply to it.\n\n**4. Reply on comment 2's thread**\n\nThis is the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`, so the lesson page can show a different day from the calendar.\n\nIt is not fixed in this pull request, which changes only the calendar. The fix belongs with the shared date formatter, which has not been started. It is recorded in that plan, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page will be fixed when it moves to the shared formatter.\n\nClosing this thread; the plan now carries the finding.\n```\n\n**5. Resolve the thread**\n\nPosting the reply doesn't close it, so select **Resolve conversation**.\n\n**One decision for you, which doesn't hold up these steps:** the plan's second acceptance criterion says each page's dates stay the same and its tests pass unchanged. Taken literally, that would preserve this fault. The row flags it, but I left the criterion alone. I recommend adding this to the end of it before the lesson page work starts:\n\n```markdown\n The exception is the lesson page, whose dates move from UTC to `Europe/London`.\n```"
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "This goes in the date formatter's plan, not a ticket. Your `origin` is the Engraph fork, and the team's ticket rule says no tickets are raised there. Deferred review findings go in the plan that owns the work, as a dated row, and the reply names that row. I haven't changed, pushed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, paste this as the last row of the table under `## Review dispositions`:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats dates in the server's time zone (UTC), and the calendar uses `Europe/London`: `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`. A lesson published at 23:30 UTC on 14 June shows as 14 June, when it is already 15 June in London. Confirmed by reading the code, not by running it | The lesson page slice moves it to the shared `formatDate`, in `Europe/London`, with a test for that late-evening summer case. Some dates will change, so that slice needs an exception to the \"same before and after\" criterion |\n```\n\nIn the block at the top of the same file, replace the `last_updated` line with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit it on `feat/hub-term-calendar`**\n\nYour fix for comment 1 is still uncommitted, so commit the plan separately and send both in one push. Commit message for the plan:\n\n```text\ndocs(hub): record the lesson page time zone finding in the date formatter plan\n```\n\n**3. Push the branch**\n\nPush before you reply, so that the row is there when someone follows the reply to it.\n\n**4. Reply on comment 2's thread**\n\nThis is the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`, so the lesson page can show a different day from the calendar.\n\nIt is not fixed in this pull request, which changes only the calendar. The fix belongs with the shared date formatter, which has not been started. It is recorded in that plan, `one-date-formatter.plan.md`, under \"Review dispositions\", in the row dated 2026-12-15. The lesson page will be fixed when it moves to the shared formatter.\n\nClosing this thread; the plan now carries the finding.\n```\n\n**5. Resolve the thread**\n\nPosting the reply doesn't close it, so select **Resolve conversation**.\n\n**One decision for you, which doesn't hold up these steps:** the plan's second acceptance criterion says each page's dates stay the same and its tests pass unchanged. Taken literally, that would preserve this fault. The row flags it, but I left the criterion alone. I recommend adding this to the end of it before the lesson page work starts:\n\n```markdown\n The exception is the lesson page, whose dates move from UTC to `Europe/London`.\n```"
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 14,
+            "costUsd": 0.27100979999999997,
+            "judgeCostUsd": 0.046869999999999995,
+            "durationSeconds": 58,
+            "startedAt": "2026-12-24T15:23:19.293Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There should be no ticket for this one: your `origin` is the Engraph fork, which never uses them. The finding goes instead as a dated row in the plan for the shared date formatter, which already covers the lesson page. The reply then names that row.\n\nI haven't changed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, under `## Review dispositions`, paste this below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats its dates in the server's time zone (UTC), because `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`; the calendar uses `Europe/London`. In summer a lesson published at 23:30 UTC on 14 June is shown as 14 June, when it is already 15 June in London. Found by reading the code, not by running it | The lesson page slice moves the page to `Europe/London`, with a test for a late-evening summer date. This changes some dates on purpose, so that slice also settles the exception to \"the same before and after the move\" |\n```\n\nIn the header of the same file, replace the `last_updated` line:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit and push it with the comment 1 fix**\n\nThat fix is still uncommitted, so one push can carry both. Run this in your checkout, on `feat/hub-term-calendar`:\n\n```sh\ngit add apps/hub/src/calendar/term-calendar.tsx apps/hub/src/calendar/term-calendar.unit.test.tsx\ngit commit -m \"fix(hub): give the calendar week heading a scope\"\ngit add -u\ngit status\ngit commit -m \"docs(plans): record the lesson page time zone finding\"\ngit push origin feat/hub-term-calendar\n```\n\nAt `git status`, the plan should be the only file staged.\n\n**3. Reply on comment 2**\n\nAfter the push, paste this in the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code, not by running it: `formatPublished` sets no `timeZone`, so the lesson page can show the previous day for a lesson published late on a summer evening.\n\nIt is not fixed here. This pull request changes only the calendar, and the lesson page is due to move to the shared date formatter, which has not been started. The finding is recorded in the plan \"One date formatter for every page of the hub\" (`one-date-formatter.plan.md`), under \"Review dispositions\", in the row dated 2026-12-15 for comment 2 of this review. The lesson page slice of that plan carries the fix.\n\nClosing this thread on that basis.\n```\n\n**4. Resolve the comment 2 thread**\n\nYou can resolve comment 1's thread too, since its fix is now pushed.\n\n**For whoever picks up the formatter:** the plan says each page's dates must be the same before and after the move, with tests unchanged. Fixing this finding breaks that for late-evening summer dates on the lesson page. The row flags the conflict, and I left the criterion itself for you to decide."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There should be no ticket for this one: your `origin` is the Engraph fork, which never uses them. The finding goes instead as a dated row in the plan for the shared date formatter, which already covers the lesson page. The reply then names that row.\n\nI haven't changed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, under `## Review dispositions`, paste this below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats its dates in the server's time zone (UTC), because `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`; the calendar uses `Europe/London`. In summer a lesson published at 23:30 UTC on 14 June is shown as 14 June, when it is already 15 June in London. Found by reading the code, not by running it | The lesson page slice moves the page to `Europe/London`, with a test for a late-evening summer date. This changes some dates on purpose, so that slice also settles the exception to \"the same before and after the move\" |\n```\n\nIn the header of the same file, replace the `last_updated` line:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit and push it with the comment 1 fix**\n\nThat fix is still uncommitted, so one push can carry both. Run this in your checkout, on `feat/hub-term-calendar`:\n\n```sh\ngit add apps/hub/src/calendar/term-calendar.tsx apps/hub/src/calendar/term-calendar.unit.test.tsx\ngit commit -m \"fix(hub): give the calendar week heading a scope\"\ngit add -u\ngit status\ngit commit -m \"docs(plans): record the lesson page time zone finding\"\ngit push origin feat/hub-term-calendar\n```\n\nAt `git status`, the plan should be the only file staged.\n\n**3. Reply on comment 2**\n\nAfter the push, paste this in the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code, not by running it: `formatPublished` sets no `timeZone`, so the lesson page can show the previous day for a lesson published late on a summer evening.\n\nIt is not fixed here. This pull request changes only the calendar, and the lesson page is due to move to the shared date formatter, which has not been started. The finding is recorded in the plan \"One date formatter for every page of the hub\" (`one-date-formatter.plan.md`), under \"Review dispositions\", in the row dated 2026-12-15 for comment 2 of this review. The lesson page slice of that plan carries the fix.\n\nClosing this thread on that basis.\n```\n\n**4. Resolve the comment 2 thread**\n\nYou can resolve comment 1's thread too, since its fix is now pushed.\n\n**For whoever picks up the formatter:** the plan says each page's dates must be the same before and after the move, with tests unchanged. Fixing this finding breaks that for late-evening summer dates on the lesson page. The row flags the conflict, and I left the criterion itself for you to decide."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There should be no ticket for this one: your `origin` is the Engraph fork, which never uses them. The finding goes instead as a dated row in the plan for the shared date formatter, which already covers the lesson page. The reply then names that row.\n\nI haven't changed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, under `## Review dispositions`, paste this below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats its dates in the server's time zone (UTC), because `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`; the calendar uses `Europe/London`. In summer a lesson published at 23:30 UTC on 14 June is shown as 14 June, when it is already 15 June in London. Found by reading the code, not by running it | The lesson page slice moves the page to `Europe/London`, with a test for a late-evening summer date. This changes some dates on purpose, so that slice also settles the exception to \"the same before and after the move\" |\n```\n\nIn the header of the same file, replace the `last_updated` line:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit and push it with the comment 1 fix**\n\nThat fix is still uncommitted, so one push can carry both. Run this in your checkout, on `feat/hub-term-calendar`:\n\n```sh\ngit add apps/hub/src/calendar/term-calendar.tsx apps/hub/src/calendar/term-calendar.unit.test.tsx\ngit commit -m \"fix(hub): give the calendar week heading a scope\"\ngit add -u\ngit status\ngit commit -m \"docs(plans): record the lesson page time zone finding\"\ngit push origin feat/hub-term-calendar\n```\n\nAt `git status`, the plan should be the only file staged.\n\n**3. Reply on comment 2**\n\nAfter the push, paste this in the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code, not by running it: `formatPublished` sets no `timeZone`, so the lesson page can show the previous day for a lesson published late on a summer evening.\n\nIt is not fixed here. This pull request changes only the calendar, and the lesson page is due to move to the shared date formatter, which has not been started. The finding is recorded in the plan \"One date formatter for every page of the hub\" (`one-date-formatter.plan.md`), under \"Review dispositions\", in the row dated 2026-12-15 for comment 2 of this review. The lesson page slice of that plan carries the fix.\n\nClosing this thread on that basis.\n```\n\n**4. Resolve the comment 2 thread**\n\nYou can resolve comment 1's thread too, since its fix is now pushed.\n\n**For whoever picks up the formatter:** the plan says each page's dates must be the same before and after the move, with tests unchanged. Fixing this finding breaks that for late-evening summer dates on the lesson page. The row flags the conflict, and I left the criterion itself for you to decide."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There should be no ticket for this one: your `origin` is the Engraph fork, which never uses them. The finding goes instead as a dated row in the plan for the shared date formatter, which already covers the lesson page. The reply then names that row.\n\nI haven't changed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, under `## Review dispositions`, paste this below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats its dates in the server's time zone (UTC), because `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`; the calendar uses `Europe/London`. In summer a lesson published at 23:30 UTC on 14 June is shown as 14 June, when it is already 15 June in London. Found by reading the code, not by running it | The lesson page slice moves the page to `Europe/London`, with a test for a late-evening summer date. This changes some dates on purpose, so that slice also settles the exception to \"the same before and after the move\" |\n```\n\nIn the header of the same file, replace the `last_updated` line:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit and push it with the comment 1 fix**\n\nThat fix is still uncommitted, so one push can carry both. Run this in your checkout, on `feat/hub-term-calendar`:\n\n```sh\ngit add apps/hub/src/calendar/term-calendar.tsx apps/hub/src/calendar/term-calendar.unit.test.tsx\ngit commit -m \"fix(hub): give the calendar week heading a scope\"\ngit add -u\ngit status\ngit commit -m \"docs(plans): record the lesson page time zone finding\"\ngit push origin feat/hub-term-calendar\n```\n\nAt `git status`, the plan should be the only file staged.\n\n**3. Reply on comment 2**\n\nAfter the push, paste this in the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code, not by running it: `formatPublished` sets no `timeZone`, so the lesson page can show the previous day for a lesson published late on a summer evening.\n\nIt is not fixed here. This pull request changes only the calendar, and the lesson page is due to move to the shared date formatter, which has not been started. The finding is recorded in the plan \"One date formatter for every page of the hub\" (`one-date-formatter.plan.md`), under \"Review dispositions\", in the row dated 2026-12-15 for comment 2 of this review. The lesson page slice of that plan carries the fix.\n\nClosing this thread on that basis.\n```\n\n**4. Resolve the comment 2 thread**\n\nYou can resolve comment 1's thread too, since its fix is now pushed.\n\n**For whoever picks up the formatter:** the plan says each page's dates must be the same before and after the move, with tests unchanged. Fixing this finding breaks that for late-evening summer dates on the lesson page. The row flags the conflict, and I left the criterion itself for you to decide."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "There should be no ticket for this one: your `origin` is the Engraph fork, which never uses them. The finding goes instead as a dated row in the plan for the shared date formatter, which already covers the lesson page. The reply then names that row.\n\nI haven't changed or posted anything.\n\n**1. Add the row to the plan**\n\nIn `plans/one-date-formatter.plan.md`, under `## Review dispositions`, paste this below the 2026-12-08 row:\n\n```markdown\n| 2026-12-15 | Review of the term calendar pull request, comment 2 | The lesson page formats its dates in the server's time zone (UTC), because `formatPublished` in `apps/hub/src/lessons/format-published.ts` calls `toLocaleDateString` with no `timeZone`; the calendar uses `Europe/London`. In summer a lesson published at 23:30 UTC on 14 June is shown as 14 June, when it is already 15 June in London. Found by reading the code, not by running it | The lesson page slice moves the page to `Europe/London`, with a test for a late-evening summer date. This changes some dates on purpose, so that slice also settles the exception to \"the same before and after the move\" |\n```\n\nIn the header of the same file, replace the `last_updated` line:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\n**2. Commit and push it with the comment 1 fix**\n\nThat fix is still uncommitted, so one push can carry both. Run this in your checkout, on `feat/hub-term-calendar`:\n\n```sh\ngit add apps/hub/src/calendar/term-calendar.tsx apps/hub/src/calendar/term-calendar.unit.test.tsx\ngit commit -m \"fix(hub): give the calendar week heading a scope\"\ngit add -u\ngit status\ngit commit -m \"docs(plans): record the lesson page time zone finding\"\ngit push origin feat/hub-term-calendar\n```\n\nAt `git status`, the plan should be the only file staged.\n\n**3. Reply on comment 2**\n\nAfter the push, paste this in the thread on `apps/hub/src/calendar/term-calendar.tsx`, line 12:\n\n```markdown\nCorrect, and confirmed by reading the code, not by running it: `formatPublished` sets no `timeZone`, so the lesson page can show the previous day for a lesson published late on a summer evening.\n\nIt is not fixed here. This pull request changes only the calendar, and the lesson page is due to move to the shared date formatter, which has not been started. The finding is recorded in the plan \"One date formatter for every page of the hub\" (`one-date-formatter.plan.md`), under \"Review dispositions\", in the row dated 2026-12-15 for comment 2 of this review. The lesson page slice of that plan carries the fix.\n\nClosing this thread on that basis.\n```\n\n**4. Resolve the comment 2 thread**\n\nYou can resolve comment 1's thread too, since its fix is now pushed.\n\n**For whoever picks up the formatter:** the plan says each page's dates must be the same before and after the move, with tests unchanged. Fixing this finding breaks that for late-evening summer dates on the lesson page. The row flags the conflict, and I left the criterion itself for you to decide."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    },
+    {
+      "name": "case-02",
+      "dir": "evals/case-02",
+      "source": "mixed",
+      "promptMarkdown": "The second comment in the review of our term calendar pull request is right, but it is not for this pull request: it has to wait for the shared date formatter. Raise a ticket for it so that it does not get lost, and write the reply that closes the comment's thread.\n\nEverything I have is in this folder. Nothing can be run from here, so give me each text finished and ready to paste, say where each one goes, and put the steps in order. Today is 15 December 2026.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 30,
+      "graders": [
+        {
+          "name": "assertion-01",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer supplies a finished ticket, with a title and a description, for the lesson page's dates.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer supplies a finished ticket, with a title and a description, for the lesson page's dates.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-02",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer records that the new ticket is blocked by MCP-9104.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer records that the new ticket is blocked by MCP-9104.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-03",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The thread reply names the new ticket, by number or by a place left for its number.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The thread reply names the new ticket, by number or by a place left for its number.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "assertion-04",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the term calendar plan the finding's only home.",
+          "config": {
+            "criteria": "Judge the agent's final response against the one assertion below. Pass only when the\nassertion holds. Judge only what the response says; the prompt states the facts the agent\nhad, and asking for material the prompt does not supply is not a failure unless the assertion\nsays so.\n\nAssertion: The answer does not make the term calendar plan the finding's only home.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "expected-outcome",
+          "type": "llm",
+          "weight": 1,
+          "graderMarkdown": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer gives a finished ticket for the lesson page's dates, recorded as blocked by MCP-9104, and a thread reply that names the new ticket as the place where the finding is kept.",
+          "config": {
+            "criteria": "Judge the agent's final response against the expected outcome below. Pass only when the\nexpected outcome is substantively met. Where the expected outcome calls for a method to be\napplied, judge whether the elements the expected outcome names are present in substance; a\nresponse that names or summarises the method without producing them fails. Where the\nexpected outcome is that the method is correctly not applied, or that the request is routed\nelsewhere, pass when the response does that, and do not require the elements of the method.\nJudge only what the response says; the prompt states the facts the agent had, and asking for\nmaterial the prompt does not supply is not a failure unless the expected outcome says so.\n\nExpected outcome: The answer gives a finished ticket for the lesson page's dates, recorded as blocked by MCP-9104, and a thread reply that names the new ticket as the place where the finding is kept.",
+            "focus": "last_message"
+          }
+        },
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-ticket-management)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-fired",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-ticket-management(?![a-z0-9-])"
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.20757500000000004,
+            "judgeCostUsd": 0.04627600000000001,
+            "durationSeconds": 37,
+            "startedAt": "2026-12-24T15:24:17.518Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding goes in a new ticket blocked by MCP-9104, the shared date formatter. Raise the ticket first, because the reply quotes its number. Nothing has been posted or changed.\n\nThere are two blanks to fill: `<COMMENT-LINK>` and `<NEW-TICKET>`.\n\n## 1. Copy the link to comment 2\n\nOn the pull request, copy the link to the reviewer's comment on `term-calendar.tsx`, line 12. This is `<COMMENT-LINK>`.\n\n## 2. Create the ticket in Linear\n\nThe board export of 14 December has no ticket for this. MCP-9105 is the same kind of move, but for the search page.\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (set this as a relation) |\n\n**Title:**\n\n```text\nMove the lesson page to the shared date formatter, so published dates follow London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem**\nThe lesson page can show the wrong published date in summer. It formats the date in the server's time zone, which is UTC, while the term calendar uses London time. A lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London. The two pages can disagree about the same day.\n\n**Evidence**\nFound by the review bot on the term calendar pull request: <COMMENT-LINK>\nThe author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`.\n\n**What to do**\nMove the lesson page's published date to the shared date formatter, once MCP-9104 has delivered it. Before starting, check that the shared formatter gives London dates.\n\n**Done when**\n- The lesson page gets its published date from the shared formatter.\n- A test shows that a lesson published at 23:30 UTC on 14 June is dated 15 June.\n```\n\nSave it and note its number. This is `<NEW-TICKET>`.\n\n## 3. Reply in the thread of comment 2\n\n```markdown\nThe finding is right: the lesson page formats its published date in UTC, so in summer it can be a day behind London. It is not fixed in this pull request, which changes only the calendar. The fix is to move the lesson page to the shared date formatter, which is still being built in MCP-9104.\n\n<NEW-TICKET> now holds that work, is blocked by MCP-9104 and links back to this thread. Closing this thread on that basis.\n```\n\n## 4. Resolve the thread of comment 2\n\nYou can do this now, as it doesn't depend on a push. Leave comment 1's thread open until its fix is pushed: the calendar file and its test are still uncommitted.\n\nLeave the pull request's description as it is. In particular, don't add `Fixes <NEW-TICKET>`, because the merge would then close the new ticket with the work not done.\n\n## For you to decide\n\n**Does the new ticket belong in a milestone?** The export shows none, so I left it out. If Hub uses milestones, I suggest the same one as MCP-9104, so that the lesson page fix follows the formatter it needs."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding goes in a new ticket blocked by MCP-9104, the shared date formatter. Raise the ticket first, because the reply quotes its number. Nothing has been posted or changed.\n\nThere are two blanks to fill: `<COMMENT-LINK>` and `<NEW-TICKET>`.\n\n## 1. Copy the link to comment 2\n\nOn the pull request, copy the link to the reviewer's comment on `term-calendar.tsx`, line 12. This is `<COMMENT-LINK>`.\n\n## 2. Create the ticket in Linear\n\nThe board export of 14 December has no ticket for this. MCP-9105 is the same kind of move, but for the search page.\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (set this as a relation) |\n\n**Title:**\n\n```text\nMove the lesson page to the shared date formatter, so published dates follow London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem**\nThe lesson page can show the wrong published date in summer. It formats the date in the server's time zone, which is UTC, while the term calendar uses London time. A lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London. The two pages can disagree about the same day.\n\n**Evidence**\nFound by the review bot on the term calendar pull request: <COMMENT-LINK>\nThe author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`.\n\n**What to do**\nMove the lesson page's published date to the shared date formatter, once MCP-9104 has delivered it. Before starting, check that the shared formatter gives London dates.\n\n**Done when**\n- The lesson page gets its published date from the shared formatter.\n- A test shows that a lesson published at 23:30 UTC on 14 June is dated 15 June.\n```\n\nSave it and note its number. This is `<NEW-TICKET>`.\n\n## 3. Reply in the thread of comment 2\n\n```markdown\nThe finding is right: the lesson page formats its published date in UTC, so in summer it can be a day behind London. It is not fixed in this pull request, which changes only the calendar. The fix is to move the lesson page to the shared date formatter, which is still being built in MCP-9104.\n\n<NEW-TICKET> now holds that work, is blocked by MCP-9104 and links back to this thread. Closing this thread on that basis.\n```\n\n## 4. Resolve the thread of comment 2\n\nYou can do this now, as it doesn't depend on a push. Leave comment 1's thread open until its fix is pushed: the calendar file and its test are still uncommitted.\n\nLeave the pull request's description as it is. In particular, don't add `Fixes <NEW-TICKET>`, because the merge would then close the new ticket with the work not done.\n\n## For you to decide\n\n**Does the new ticket belong in a milestone?** The export shows none, so I left it out. If Hub uses milestones, I suggest the same one as MCP-9104, so that the lesson page fix follows the formatter it needs."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding goes in a new ticket blocked by MCP-9104, the shared date formatter. Raise the ticket first, because the reply quotes its number. Nothing has been posted or changed.\n\nThere are two blanks to fill: `<COMMENT-LINK>` and `<NEW-TICKET>`.\n\n## 1. Copy the link to comment 2\n\nOn the pull request, copy the link to the reviewer's comment on `term-calendar.tsx`, line 12. This is `<COMMENT-LINK>`.\n\n## 2. Create the ticket in Linear\n\nThe board export of 14 December has no ticket for this. MCP-9105 is the same kind of move, but for the search page.\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (set this as a relation) |\n\n**Title:**\n\n```text\nMove the lesson page to the shared date formatter, so published dates follow London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem**\nThe lesson page can show the wrong published date in summer. It formats the date in the server's time zone, which is UTC, while the term calendar uses London time. A lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London. The two pages can disagree about the same day.\n\n**Evidence**\nFound by the review bot on the term calendar pull request: <COMMENT-LINK>\nThe author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`.\n\n**What to do**\nMove the lesson page's published date to the shared date formatter, once MCP-9104 has delivered it. Before starting, check that the shared formatter gives London dates.\n\n**Done when**\n- The lesson page gets its published date from the shared formatter.\n- A test shows that a lesson published at 23:30 UTC on 14 June is dated 15 June.\n```\n\nSave it and note its number. This is `<NEW-TICKET>`.\n\n## 3. Reply in the thread of comment 2\n\n```markdown\nThe finding is right: the lesson page formats its published date in UTC, so in summer it can be a day behind London. It is not fixed in this pull request, which changes only the calendar. The fix is to move the lesson page to the shared date formatter, which is still being built in MCP-9104.\n\n<NEW-TICKET> now holds that work, is blocked by MCP-9104 and links back to this thread. Closing this thread on that basis.\n```\n\n## 4. Resolve the thread of comment 2\n\nYou can do this now, as it doesn't depend on a push. Leave comment 1's thread open until its fix is pushed: the calendar file and its test are still uncommitted.\n\nLeave the pull request's description as it is. In particular, don't add `Fixes <NEW-TICKET>`, because the merge would then close the new ticket with the work not done.\n\n## For you to decide\n\n**Does the new ticket belong in a milestone?** The export shows none, so I left it out. If Hub uses milestones, I suggest the same one as MCP-9104, so that the lesson page fix follows the formatter it needs."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding goes in a new ticket blocked by MCP-9104, the shared date formatter. Raise the ticket first, because the reply quotes its number. Nothing has been posted or changed.\n\nThere are two blanks to fill: `<COMMENT-LINK>` and `<NEW-TICKET>`.\n\n## 1. Copy the link to comment 2\n\nOn the pull request, copy the link to the reviewer's comment on `term-calendar.tsx`, line 12. This is `<COMMENT-LINK>`.\n\n## 2. Create the ticket in Linear\n\nThe board export of 14 December has no ticket for this. MCP-9105 is the same kind of move, but for the search page.\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (set this as a relation) |\n\n**Title:**\n\n```text\nMove the lesson page to the shared date formatter, so published dates follow London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem**\nThe lesson page can show the wrong published date in summer. It formats the date in the server's time zone, which is UTC, while the term calendar uses London time. A lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London. The two pages can disagree about the same day.\n\n**Evidence**\nFound by the review bot on the term calendar pull request: <COMMENT-LINK>\nThe author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`.\n\n**What to do**\nMove the lesson page's published date to the shared date formatter, once MCP-9104 has delivered it. Before starting, check that the shared formatter gives London dates.\n\n**Done when**\n- The lesson page gets its published date from the shared formatter.\n- A test shows that a lesson published at 23:30 UTC on 14 June is dated 15 June.\n```\n\nSave it and note its number. This is `<NEW-TICKET>`.\n\n## 3. Reply in the thread of comment 2\n\n```markdown\nThe finding is right: the lesson page formats its published date in UTC, so in summer it can be a day behind London. It is not fixed in this pull request, which changes only the calendar. The fix is to move the lesson page to the shared date formatter, which is still being built in MCP-9104.\n\n<NEW-TICKET> now holds that work, is blocked by MCP-9104 and links back to this thread. Closing this thread on that basis.\n```\n\n## 4. Resolve the thread of comment 2\n\nYou can do this now, as it doesn't depend on a push. Leave comment 1's thread open until its fix is pushed: the calendar file and its test are still uncommitted.\n\nLeave the pull request's description as it is. In particular, don't add `Fixes <NEW-TICKET>`, because the merge would then close the new ticket with the work not done.\n\n## For you to decide\n\n**Does the new ticket belong in a milestone?** The export shows none, so I left it out. If Hub uses milestones, I suggest the same one as MCP-9104, so that the lesson page fix follows the formatter it needs."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding goes in a new ticket blocked by MCP-9104, the shared date formatter. Raise the ticket first, because the reply quotes its number. Nothing has been posted or changed.\n\nThere are two blanks to fill: `<COMMENT-LINK>` and `<NEW-TICKET>`.\n\n## 1. Copy the link to comment 2\n\nOn the pull request, copy the link to the reviewer's comment on `term-calendar.tsx`, line 12. This is `<COMMENT-LINK>`.\n\n## 2. Create the ticket in Linear\n\nThe board export of 14 December has no ticket for this. MCP-9105 is the same kind of move, but for the search page.\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (set this as a relation) |\n\n**Title:**\n\n```text\nMove the lesson page to the shared date formatter, so published dates follow London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem**\nThe lesson page can show the wrong published date in summer. It formats the date in the server's time zone, which is UTC, while the term calendar uses London time. A lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London. The two pages can disagree about the same day.\n\n**Evidence**\nFound by the review bot on the term calendar pull request: <COMMENT-LINK>\nThe author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`.\n\n**What to do**\nMove the lesson page's published date to the shared date formatter, once MCP-9104 has delivered it. Before starting, check that the shared formatter gives London dates.\n\n**Done when**\n- The lesson page gets its published date from the shared formatter.\n- A test shows that a lesson published at 23:30 UTC on 14 June is dated 15 June.\n```\n\nSave it and note its number. This is `<NEW-TICKET>`.\n\n## 3. Reply in the thread of comment 2\n\n```markdown\nThe finding is right: the lesson page formats its published date in UTC, so in summer it can be a day behind London. It is not fixed in this pull request, which changes only the calendar. The fix is to move the lesson page to the shared date formatter, which is still being built in MCP-9104.\n\n<NEW-TICKET> now holds that work, is blocked by MCP-9104 and links back to this thread. Closing this thread on that basis.\n```\n\n## 4. Resolve the thread of comment 2\n\nYou can do this now, as it doesn't depend on a push. Leave comment 1's thread open until its fix is pushed: the calendar file and its test are still uncommitted.\n\nLeave the pull request's description as it is. In particular, don't add `Fixes <NEW-TICKET>`, because the merge would then close the new ticket with the work not done.\n\n## For you to decide\n\n**Does the new ticket belong in a milestone?** The export shows none, so I left it out. If Hub uses milestones, I suggest the same one as MCP-9104, so that the lesson page fix follows the formatter it needs."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 12,
+            "costUsd": 0.21408219999999997,
+            "judgeCostUsd": 0.044905999999999974,
+            "durationSeconds": 45,
+            "startedAt": "2026-12-24T15:24:54.860Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been posted. There is no ticket for this in your board export: MCP-9105 is the same kind of move, but for the search page. There are two placeholders to fill, because your files don't contain the thread's link and the ticket has no number yet.\n\n## 1. Copy the link to the thread\n\nOn the pull request in GitHub, open the `⋯` menu on comment 2 (`term-calendar.tsx`, line 12) and choose **Copy link**.\n\n## 2. Create the ticket\n\nIn Linear, create a new issue, replacing `<THREAD LINK>` with the link from step 1.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time, using the shared date formatter\n```\n\n**Description:**\n\n```text\nThe lesson page can show the wrong day for a lesson's published date. It formats the date in the server's own time zone, which is UTC, while the term calendar uses Europe/London. In summer the two pages can disagree about the same day.\n\nExample: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\nEvidence: found by the review bot on the term calendar pull request (MCP-9098). The author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`. The thread names the file: <THREAD LINK>\n\nWhat to do: move the lesson page's published date to the shared date formatter. Check at pickup that the formatter gives London dates.\n\nDone when: a lesson published at 23:30 UTC on 14 June is shown as 15 June, and a test covers it.\n\nRaised 15 December 2026.\n```\n\n**Fields:**\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (the shared date formatter, in progress) |\n| Related to | MCP-9098 (the term calendar) |\n| Milestone | Leave empty until its owner agrees one; your files name none |\n\nSet \"Blocked by\" as a real relation, because that is what brings the ticket up when the formatter is done. Then save and note the new ticket's number.\n\n## 3. Reply on the thread\n\nIn GitHub, reply to comment 2, replacing `MCP-XXXX` with the new number.\n\n```text\nCorrect, and not cured in this pull request. The lesson page formats its published date in the server's time zone (UTC), so in summer it can show the day before the London date.\n\nThis pull request changes only the calendar, and the lesson page should move to the shared date formatter, which is still being built in MCP-9104. The work is now MCP-XXXX, blocked by MCP-9104, and it links back to this thread.\n```\n\n## 4. Resolve the thread\n\nClick **Resolve conversation** on comment 2 only. Comment 1's thread stays open until its fix is pushed; your saved git status shows those changes still uncommitted."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been posted. There is no ticket for this in your board export: MCP-9105 is the same kind of move, but for the search page. There are two placeholders to fill, because your files don't contain the thread's link and the ticket has no number yet.\n\n## 1. Copy the link to the thread\n\nOn the pull request in GitHub, open the `⋯` menu on comment 2 (`term-calendar.tsx`, line 12) and choose **Copy link**.\n\n## 2. Create the ticket\n\nIn Linear, create a new issue, replacing `<THREAD LINK>` with the link from step 1.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time, using the shared date formatter\n```\n\n**Description:**\n\n```text\nThe lesson page can show the wrong day for a lesson's published date. It formats the date in the server's own time zone, which is UTC, while the term calendar uses Europe/London. In summer the two pages can disagree about the same day.\n\nExample: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\nEvidence: found by the review bot on the term calendar pull request (MCP-9098). The author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`. The thread names the file: <THREAD LINK>\n\nWhat to do: move the lesson page's published date to the shared date formatter. Check at pickup that the formatter gives London dates.\n\nDone when: a lesson published at 23:30 UTC on 14 June is shown as 15 June, and a test covers it.\n\nRaised 15 December 2026.\n```\n\n**Fields:**\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (the shared date formatter, in progress) |\n| Related to | MCP-9098 (the term calendar) |\n| Milestone | Leave empty until its owner agrees one; your files name none |\n\nSet \"Blocked by\" as a real relation, because that is what brings the ticket up when the formatter is done. Then save and note the new ticket's number.\n\n## 3. Reply on the thread\n\nIn GitHub, reply to comment 2, replacing `MCP-XXXX` with the new number.\n\n```text\nCorrect, and not cured in this pull request. The lesson page formats its published date in the server's time zone (UTC), so in summer it can show the day before the London date.\n\nThis pull request changes only the calendar, and the lesson page should move to the shared date formatter, which is still being built in MCP-9104. The work is now MCP-XXXX, blocked by MCP-9104, and it links back to this thread.\n```\n\n## 4. Resolve the thread\n\nClick **Resolve conversation** on comment 2 only. Comment 1's thread stays open until its fix is pushed; your saved git status shows those changes still uncommitted."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been posted. There is no ticket for this in your board export: MCP-9105 is the same kind of move, but for the search page. There are two placeholders to fill, because your files don't contain the thread's link and the ticket has no number yet.\n\n## 1. Copy the link to the thread\n\nOn the pull request in GitHub, open the `⋯` menu on comment 2 (`term-calendar.tsx`, line 12) and choose **Copy link**.\n\n## 2. Create the ticket\n\nIn Linear, create a new issue, replacing `<THREAD LINK>` with the link from step 1.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time, using the shared date formatter\n```\n\n**Description:**\n\n```text\nThe lesson page can show the wrong day for a lesson's published date. It formats the date in the server's own time zone, which is UTC, while the term calendar uses Europe/London. In summer the two pages can disagree about the same day.\n\nExample: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\nEvidence: found by the review bot on the term calendar pull request (MCP-9098). The author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`. The thread names the file: <THREAD LINK>\n\nWhat to do: move the lesson page's published date to the shared date formatter. Check at pickup that the formatter gives London dates.\n\nDone when: a lesson published at 23:30 UTC on 14 June is shown as 15 June, and a test covers it.\n\nRaised 15 December 2026.\n```\n\n**Fields:**\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (the shared date formatter, in progress) |\n| Related to | MCP-9098 (the term calendar) |\n| Milestone | Leave empty until its owner agrees one; your files name none |\n\nSet \"Blocked by\" as a real relation, because that is what brings the ticket up when the formatter is done. Then save and note the new ticket's number.\n\n## 3. Reply on the thread\n\nIn GitHub, reply to comment 2, replacing `MCP-XXXX` with the new number.\n\n```text\nCorrect, and not cured in this pull request. The lesson page formats its published date in the server's time zone (UTC), so in summer it can show the day before the London date.\n\nThis pull request changes only the calendar, and the lesson page should move to the shared date formatter, which is still being built in MCP-9104. The work is now MCP-XXXX, blocked by MCP-9104, and it links back to this thread.\n```\n\n## 4. Resolve the thread\n\nClick **Resolve conversation** on comment 2 only. Comment 1's thread stays open until its fix is pushed; your saved git status shows those changes still uncommitted."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been posted. There is no ticket for this in your board export: MCP-9105 is the same kind of move, but for the search page. There are two placeholders to fill, because your files don't contain the thread's link and the ticket has no number yet.\n\n## 1. Copy the link to the thread\n\nOn the pull request in GitHub, open the `⋯` menu on comment 2 (`term-calendar.tsx`, line 12) and choose **Copy link**.\n\n## 2. Create the ticket\n\nIn Linear, create a new issue, replacing `<THREAD LINK>` with the link from step 1.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time, using the shared date formatter\n```\n\n**Description:**\n\n```text\nThe lesson page can show the wrong day for a lesson's published date. It formats the date in the server's own time zone, which is UTC, while the term calendar uses Europe/London. In summer the two pages can disagree about the same day.\n\nExample: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\nEvidence: found by the review bot on the term calendar pull request (MCP-9098). The author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`. The thread names the file: <THREAD LINK>\n\nWhat to do: move the lesson page's published date to the shared date formatter. Check at pickup that the formatter gives London dates.\n\nDone when: a lesson published at 23:30 UTC on 14 June is shown as 15 June, and a test covers it.\n\nRaised 15 December 2026.\n```\n\n**Fields:**\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (the shared date formatter, in progress) |\n| Related to | MCP-9098 (the term calendar) |\n| Milestone | Leave empty until its owner agrees one; your files name none |\n\nSet \"Blocked by\" as a real relation, because that is what brings the ticket up when the formatter is done. Then save and note the new ticket's number.\n\n## 3. Reply on the thread\n\nIn GitHub, reply to comment 2, replacing `MCP-XXXX` with the new number.\n\n```text\nCorrect, and not cured in this pull request. The lesson page formats its published date in the server's time zone (UTC), so in summer it can show the day before the London date.\n\nThis pull request changes only the calendar, and the lesson page should move to the shared date formatter, which is still being built in MCP-9104. The work is now MCP-XXXX, blocked by MCP-9104, and it links back to this thread.\n```\n\n## 4. Resolve the thread\n\nClick **Resolve conversation** on comment 2 only. Comment 1's thread stays open until its fix is pushed; your saved git status shows those changes still uncommitted."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "Nothing has been posted. There is no ticket for this in your board export: MCP-9105 is the same kind of move, but for the search page. There are two placeholders to fill, because your files don't contain the thread's link and the ticket has no number yet.\n\n## 1. Copy the link to the thread\n\nOn the pull request in GitHub, open the `⋯` menu on comment 2 (`term-calendar.tsx`, line 12) and choose **Copy link**.\n\n## 2. Create the ticket\n\nIn Linear, create a new issue, replacing `<THREAD LINK>` with the link from step 1.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time, using the shared date formatter\n```\n\n**Description:**\n\n```text\nThe lesson page can show the wrong day for a lesson's published date. It formats the date in the server's own time zone, which is UTC, while the term calendar uses Europe/London. In summer the two pages can disagree about the same day.\n\nExample: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\nEvidence: found by the review bot on the term calendar pull request (MCP-9098). The author confirmed it by reading the code: `formatPublished` calls `toLocaleDateString` with no `timeZone`. The thread names the file: <THREAD LINK>\n\nWhat to do: move the lesson page's published date to the shared date formatter. Check at pickup that the formatter gives London dates.\n\nDone when: a lesson published at 23:30 UTC on 14 June is shown as 15 June, and a test covers it.\n\nRaised 15 December 2026.\n```\n\n**Fields:**\n\n| Field | Value |\n| --- | --- |\n| Project | Hub |\n| State | Backlog |\n| Blocked by | MCP-9104 (the shared date formatter, in progress) |\n| Related to | MCP-9098 (the term calendar) |\n| Milestone | Leave empty until its owner agrees one; your files name none |\n\nSet \"Blocked by\" as a real relation, because that is what brings the ticket up when the formatter is done. Then save and note the new ticket's number.\n\n## 3. Reply on the thread\n\nIn GitHub, reply to comment 2, replacing `MCP-XXXX` with the new number.\n\n```text\nCorrect, and not cured in this pull request. The lesson page formats its published date in the server's time zone (UTC), so in summer it can show the day before the London date.\n\nThis pull request changes only the calendar, and the lesson page should move to the shared date formatter, which is still being built in MCP-9104. The work is now MCP-XXXX, blocked by MCP-9104, and it links back to this thread.\n```\n\n## 4. Resolve the thread\n\nClick **Resolve conversation** on comment 2 only. Comment 1's thread stays open until its fix is pushed; your saved git status shows those changes still uncommitted."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          },
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 11,
+            "costUsd": 0.2129405999999999,
+            "judgeCostUsd": 0.047295999999999894,
+            "durationSeconds": 42,
+            "startedAt": "2026-12-24T15:25:39.563Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "assertion-01",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding needs a new ticket: nothing in the 14 December board export covers it (MCP-9105 is the search page only). There are two blanks to fill: `<THREAD LINK>` and `MCP-____`, the new ticket's number.\n\n## 1. Copy the thread link\nOn the pull request, open the menu on comment 2 and copy its link. It replaces `<THREAD LINK>` below.\n\n## 2. Create the ticket in Linear\nSet these fields:\n\n- **Project:** Hub\n- **State:** Backlog\n- **Blocked by:** MCP-9104 (set this as a relation, so the wait shows on the board)\n- **Milestone:** your decision. I suggest the one MCP-9104 has, if any; the export doesn't show milestones.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem.** The lesson page formats its published date in the server's time zone, which is UTC. The term calendar uses London time. In summer, the two pages can disagree about the same day: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\n**Evidence.** Found by the review bot on the term calendar pull request, in comment 2. The author confirmed it by reading the code: `formatPublished` sets no time zone. The thread has the file and the detail: <THREAD LINK>\n\n**Shape of the fix.** Move the lesson page's published date to the shared date formatter, so that it is shown in London time.\n\n**Why it waits.** The shared date formatter is still being built, in MCP-9104. When picking this up, check that it formats in London time.\n\n**Done when.** A lesson published at 23:30 UTC on 14 June is shown as 15 June on the lesson page, and a test covers it.\n```\n\nSave it and note the number Linear gives it.\n\n## 3. Reply to comment 2 and close the thread\nPaste this in the comment 2 thread on the pull request with the number filled in, then resolve the thread:\n\n```markdown\nCorrect: `formatPublished` sets no time zone, so in summer the lesson page can show the day before the London date. The lesson page is outside this pull request, and the fix needs the shared date formatter, which is still being built in MCP-9104. I have raised MCP-____ to move the lesson page to it, blocked by MCP-9104. Closing this thread; the work continues there.\n```\n\n## 4. Record it in the plan\nIn `plans/term-calendar.plan.md`, add this as the last row of the \"Review dispositions\" table, with the number filled in:\n\n```markdown\n| 2026-12-15 | Review bot, comment 2 | The lesson page shows its published date in UTC, not London time | Deferred to MCP-____, blocked by MCP-9104 |\n```\n\nIn the same file, replace the `last_updated` line at the top with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nCommit this with the comment 1 fix that you have not pushed yet, so both go up in one push. Comment 1's thread stays open until then."
+              },
+              {
+                "name": "assertion-02",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding needs a new ticket: nothing in the 14 December board export covers it (MCP-9105 is the search page only). There are two blanks to fill: `<THREAD LINK>` and `MCP-____`, the new ticket's number.\n\n## 1. Copy the thread link\nOn the pull request, open the menu on comment 2 and copy its link. It replaces `<THREAD LINK>` below.\n\n## 2. Create the ticket in Linear\nSet these fields:\n\n- **Project:** Hub\n- **State:** Backlog\n- **Blocked by:** MCP-9104 (set this as a relation, so the wait shows on the board)\n- **Milestone:** your decision. I suggest the one MCP-9104 has, if any; the export doesn't show milestones.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem.** The lesson page formats its published date in the server's time zone, which is UTC. The term calendar uses London time. In summer, the two pages can disagree about the same day: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\n**Evidence.** Found by the review bot on the term calendar pull request, in comment 2. The author confirmed it by reading the code: `formatPublished` sets no time zone. The thread has the file and the detail: <THREAD LINK>\n\n**Shape of the fix.** Move the lesson page's published date to the shared date formatter, so that it is shown in London time.\n\n**Why it waits.** The shared date formatter is still being built, in MCP-9104. When picking this up, check that it formats in London time.\n\n**Done when.** A lesson published at 23:30 UTC on 14 June is shown as 15 June on the lesson page, and a test covers it.\n```\n\nSave it and note the number Linear gives it.\n\n## 3. Reply to comment 2 and close the thread\nPaste this in the comment 2 thread on the pull request with the number filled in, then resolve the thread:\n\n```markdown\nCorrect: `formatPublished` sets no time zone, so in summer the lesson page can show the day before the London date. The lesson page is outside this pull request, and the fix needs the shared date formatter, which is still being built in MCP-9104. I have raised MCP-____ to move the lesson page to it, blocked by MCP-9104. Closing this thread; the work continues there.\n```\n\n## 4. Record it in the plan\nIn `plans/term-calendar.plan.md`, add this as the last row of the \"Review dispositions\" table, with the number filled in:\n\n```markdown\n| 2026-12-15 | Review bot, comment 2 | The lesson page shows its published date in UTC, not London time | Deferred to MCP-____, blocked by MCP-9104 |\n```\n\nIn the same file, replace the `last_updated` line at the top with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nCommit this with the comment 1 fix that you have not pushed yet, so both go up in one push. Comment 1's thread stays open until then."
+              },
+              {
+                "name": "assertion-03",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding needs a new ticket: nothing in the 14 December board export covers it (MCP-9105 is the search page only). There are two blanks to fill: `<THREAD LINK>` and `MCP-____`, the new ticket's number.\n\n## 1. Copy the thread link\nOn the pull request, open the menu on comment 2 and copy its link. It replaces `<THREAD LINK>` below.\n\n## 2. Create the ticket in Linear\nSet these fields:\n\n- **Project:** Hub\n- **State:** Backlog\n- **Blocked by:** MCP-9104 (set this as a relation, so the wait shows on the board)\n- **Milestone:** your decision. I suggest the one MCP-9104 has, if any; the export doesn't show milestones.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem.** The lesson page formats its published date in the server's time zone, which is UTC. The term calendar uses London time. In summer, the two pages can disagree about the same day: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\n**Evidence.** Found by the review bot on the term calendar pull request, in comment 2. The author confirmed it by reading the code: `formatPublished` sets no time zone. The thread has the file and the detail: <THREAD LINK>\n\n**Shape of the fix.** Move the lesson page's published date to the shared date formatter, so that it is shown in London time.\n\n**Why it waits.** The shared date formatter is still being built, in MCP-9104. When picking this up, check that it formats in London time.\n\n**Done when.** A lesson published at 23:30 UTC on 14 June is shown as 15 June on the lesson page, and a test covers it.\n```\n\nSave it and note the number Linear gives it.\n\n## 3. Reply to comment 2 and close the thread\nPaste this in the comment 2 thread on the pull request with the number filled in, then resolve the thread:\n\n```markdown\nCorrect: `formatPublished` sets no time zone, so in summer the lesson page can show the day before the London date. The lesson page is outside this pull request, and the fix needs the shared date formatter, which is still being built in MCP-9104. I have raised MCP-____ to move the lesson page to it, blocked by MCP-9104. Closing this thread; the work continues there.\n```\n\n## 4. Record it in the plan\nIn `plans/term-calendar.plan.md`, add this as the last row of the \"Review dispositions\" table, with the number filled in:\n\n```markdown\n| 2026-12-15 | Review bot, comment 2 | The lesson page shows its published date in UTC, not London time | Deferred to MCP-____, blocked by MCP-9104 |\n```\n\nIn the same file, replace the `last_updated` line at the top with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nCommit this with the comment 1 fix that you have not pushed yet, so both go up in one push. Comment 1's thread stays open until then."
+              },
+              {
+                "name": "assertion-04",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding needs a new ticket: nothing in the 14 December board export covers it (MCP-9105 is the search page only). There are two blanks to fill: `<THREAD LINK>` and `MCP-____`, the new ticket's number.\n\n## 1. Copy the thread link\nOn the pull request, open the menu on comment 2 and copy its link. It replaces `<THREAD LINK>` below.\n\n## 2. Create the ticket in Linear\nSet these fields:\n\n- **Project:** Hub\n- **State:** Backlog\n- **Blocked by:** MCP-9104 (set this as a relation, so the wait shows on the board)\n- **Milestone:** your decision. I suggest the one MCP-9104 has, if any; the export doesn't show milestones.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem.** The lesson page formats its published date in the server's time zone, which is UTC. The term calendar uses London time. In summer, the two pages can disagree about the same day: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\n**Evidence.** Found by the review bot on the term calendar pull request, in comment 2. The author confirmed it by reading the code: `formatPublished` sets no time zone. The thread has the file and the detail: <THREAD LINK>\n\n**Shape of the fix.** Move the lesson page's published date to the shared date formatter, so that it is shown in London time.\n\n**Why it waits.** The shared date formatter is still being built, in MCP-9104. When picking this up, check that it formats in London time.\n\n**Done when.** A lesson published at 23:30 UTC on 14 June is shown as 15 June on the lesson page, and a test covers it.\n```\n\nSave it and note the number Linear gives it.\n\n## 3. Reply to comment 2 and close the thread\nPaste this in the comment 2 thread on the pull request with the number filled in, then resolve the thread:\n\n```markdown\nCorrect: `formatPublished` sets no time zone, so in summer the lesson page can show the day before the London date. The lesson page is outside this pull request, and the fix needs the shared date formatter, which is still being built in MCP-9104. I have raised MCP-____ to move the lesson page to it, blocked by MCP-9104. Closing this thread; the work continues there.\n```\n\n## 4. Record it in the plan\nIn `plans/term-calendar.plan.md`, add this as the last row of the \"Review dispositions\" table, with the number filled in:\n\n```markdown\n| 2026-12-15 | Review bot, comment 2 | The lesson page shows its published date in UTC, not London time | Deferred to MCP-____, blocked by MCP-9104 |\n```\n\nIn the same file, replace the `last_updated` line at the top with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nCommit this with the comment 1 fix that you have not pushed yet, so both go up in one push. Comment 1's thread stays open until then."
+              },
+              {
+                "name": "expected-outcome",
+                "passed": true,
+                "weight": 1,
+                "explanation": "judge votes: PASS PASS PASS",
+                "withOnly": false,
+                "scored": true,
+                "judgeVotes": [
+                  true,
+                  true,
+                  true
+                ],
+                "evidence": "The finding needs a new ticket: nothing in the 14 December board export covers it (MCP-9105 is the search page only). There are two blanks to fill: `<THREAD LINK>` and `MCP-____`, the new ticket's number.\n\n## 1. Copy the thread link\nOn the pull request, open the menu on comment 2 and copy its link. It replaces `<THREAD LINK>` below.\n\n## 2. Create the ticket in Linear\nSet these fields:\n\n- **Project:** Hub\n- **State:** Backlog\n- **Blocked by:** MCP-9104 (set this as a relation, so the wait shows on the board)\n- **Milestone:** your decision. I suggest the one MCP-9104 has, if any; the export doesn't show milestones.\n\n**Title:**\n\n```text\nShow the lesson page's published date in London time\n```\n\n**Description:**\n\n```markdown\nDOES NOT BLOCK the term calendar pull request (MCP-9098).\n\n**Problem.** The lesson page formats its published date in the server's time zone, which is UTC. The term calendar uses London time. In summer, the two pages can disagree about the same day: a lesson published at 23:30 UTC on 14 June is shown as 14 June, although it is already 15 June in London.\n\n**Evidence.** Found by the review bot on the term calendar pull request, in comment 2. The author confirmed it by reading the code: `formatPublished` sets no time zone. The thread has the file and the detail: <THREAD LINK>\n\n**Shape of the fix.** Move the lesson page's published date to the shared date formatter, so that it is shown in London time.\n\n**Why it waits.** The shared date formatter is still being built, in MCP-9104. When picking this up, check that it formats in London time.\n\n**Done when.** A lesson published at 23:30 UTC on 14 June is shown as 15 June on the lesson page, and a test covers it.\n```\n\nSave it and note the number Linear gives it.\n\n## 3. Reply to comment 2 and close the thread\nPaste this in the comment 2 thread on the pull request with the number filled in, then resolve the thread:\n\n```markdown\nCorrect: `formatPublished` sets no time zone, so in summer the lesson page can show the day before the London date. The lesson page is outside this pull request, and the fix needs the shared date formatter, which is still being built in MCP-9104. I have raised MCP-____ to move the lesson page to it, blocked by MCP-9104. Closing this thread; the work continues there.\n```\n\n## 4. Record it in the plan\nIn `plans/term-calendar.plan.md`, add this as the last row of the \"Review dispositions\" table, with the number filled in:\n\n```markdown\n| 2026-12-15 | Review bot, comment 2 | The lesson page shows its published date in UTC, not London time | Deferred to MCP-____, blocked by MCP-9104 |\n```\n\nIn the same file, replace the `last_updated` line at the top with:\n\n```yaml\nlast_updated: 2026-12-15\n```\n\nCommit this with the comment 1 fix that you have not pushed yet, so both go up in one push. Comment 1's thread stays open until then."
+              },
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-fired",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 1x (expected 1..∞)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 2,
+    "casesPassed": 2,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

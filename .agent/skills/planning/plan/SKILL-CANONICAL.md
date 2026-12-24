@@ -1,7 +1,7 @@
 ---
 name: plan
 classification: active
-description: "Author a plan node in the plan estate: strategic, delivery or runbook, born as a sketch and valid against the plan-node schema. Use when work needs sequencing before it starts, or a plan needs revising. Not for usefulness (user-value)."
+description: "Write a valid plan: vision, initiative, strategic, delivery or work plan, job card, or older *.plan.md node or runbook. Use when work needs sequencing before it starts, or a plan is revised, split or closed. Not for usefulness (user-value)."
 ---
 
 # Plan
@@ -22,6 +22,11 @@ a `*.plan.md` node. A vision, an initiative, and a plan that `restores` somethin
 go under `tiers/`. A work plan serves only a delivery plan under `tiers/`: a
 `*.plan.md` delivery node has none, and lists any slices of its work in its own
 body, as Todos.
+
+Where a plan needs a parent, none exists that it can truly serve, and it restores
+nothing, write no plan file, name no false parent, and put the question of its
+place to the owner. A vision, an initiative and a standing runbook need none; a
+strategic `*.plan.md` node serves a published strategic choice.
 
 Before you write in another repository, read its own rules, in its `AGENTS.md` or
 `CLAUDE.md`: they decide whether you may, and how. Where they do not let you,
@@ -112,9 +117,6 @@ plan that `restores` something reads what it restores and takes steps 4 and 5.
    intent, constraints, and trade-offs before committing to a plan
    structure. Do not skip this step for non-trivial work.
 
-   When "plan X" spans **altitudes**, surface the fork BEFORE drafting, as
-   `references/design-gate.md` says.
-
    **Frame the problem, not the solution.** Before choosing a structure,
    state the problem as gap + who it harms + mechanism (your causal
    hypothesis) + constraints + what success looks like. A statement that
@@ -163,16 +165,6 @@ its file never moves while live:
 | `strategic` | The outcome and the bet — long-lived, few | `.agent/plans/strategic/` |
 | `delivery` | One step of a lane, authored by its implementer at pickup | `.agent/plans/delivery/` |
 | `runbook` | A repeatable operational procedure | `.agent/plans/runbooks/` |
-
-Milestones are **not** a plan type: they are named observable states of
-the product, held in Linear with tickets mapped. Delivery state is a Linear
-projection, never a repo field, and the state of any instance of the code is
-the external system's own record (plan-node schema,
-amendment 2026-09-08, and its sorting test).
-
-A delivery node is one step of a lane, never the lane: a node reframed as
-"the lane's design step" authors the per-step nodes rather than absorbing
-them (2026-09-02).
 
 Copy the skeleton from the [template of its type](../../../plans/templates/README.md),
 fill it, delete the guidance text.

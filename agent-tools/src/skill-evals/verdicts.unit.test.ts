@@ -207,6 +207,13 @@ describe('runFailures', () => {
     ]);
   });
 
+  it('calls the judge of a file skipped at the cost ceiling not judged', () => {
+    const graders = [pass('assertion-01'), fail('write-01-assertion-02'), pass('expected-outcome')];
+    expect(told(run(graders, { skippedPaidGraders: true }))).toEqual([
+      'case-01 with run 1: not judged (cost ceiling): write-01-assertion-02',
+    ]);
+  });
+
   it('decides a run with no judge from its scored graders, whatever the cost ceiling skipped', () => {
     const ceiling = { skippedPaidGraders: true };
     const fired = [pass('skill-files-readable'), pass('skill-fired')];

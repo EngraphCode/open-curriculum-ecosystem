@@ -15,7 +15,7 @@ themes:
   -
 # Where the plan is in its life now.
 # A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full.
-# `named`: Placed in its strategic plan's order with a one-line intent, and not yet written in full.
+# `named`: Placed in its strategic plan's order with its intent, and not yet written in full.
 # `written`: Written in full, and not started.
 # `live`: Started, and not ended.
 # `done`: Ended with every one of its criteria met.
@@ -78,7 +78,7 @@ criteria:
       # `reading`: A named reader, who is not the owner, judges against criteria written beforehand.
       # `owner`: Only the owner can decide it.
       - kind:
-        # What will be seen if the criterion is met, said before the work begins.
+        # What will be seen if the criterion is met, said before the work begins. Put a value that holds a colon and a space in quotes.
         # A proof has exactly one `shows`, in words: what will be seen if the criterion is met.
         shows:
         # The role whose judgement decides a proof that is a reading.
@@ -181,6 +181,18 @@ edges:
     # What passes between the two: the result waited for in an ordering, the contract shared across an interface, or the place both change in a conflict.
     # An edge has exactly one `result`, in words: what is waited for, what the two share, or what both write.
     result:
+# An open issue that is judged at the end of this delivery plan, before its `state` says that it has ended. An issue that has been judged leaves the list, and the message of the commit that takes it out says what became of it. One that is judged at another point stands on the page it is about, and not here. A plan with no open issue leaves the field out.
+# Such as `- { seen: The search lists a packet twice, evidence: notes/fourth-meeting.md, reader: Coordinator }`.
+issues:
+  # What was seen that may be wrong.
+  # An issue has exactly one `seen`, in words: what was seen that may be wrong.
+  - seen:
+    # Where what was seen can be seen again, such as a file, a page or the output of a run.
+    # An issue has exactly one `evidence`, in words or as an address: where it can be seen.
+    evidence:
+    # The role that judges the issue: whether it becomes work or is dropped.
+    # An issue has exactly one `reader`, in words: the role that judges it.
+    reader:
 ---
 
 #
