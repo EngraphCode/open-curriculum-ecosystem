@@ -54,7 +54,9 @@ Part of [the `update-dependencies` skill](../SKILL.md). Read this before the pul
   ("where appropriate"). A later Director's ruling,
   [`worktree-hygiene`](../../../../.agent/rules/worktree-hygiene.md) §1, bases every
   pull request on the default branch, and it is followed until he has
-  settled the two. They merge one at a time. Where the next one then needs the default
+  settled the two. The merge tool cannot merge a stack, so each pull
+  request is based on the default branch, as `worktree-hygiene` §1 says.
+  The pull requests merge one at a time. Where the next one then needs the default
   branch, merge it in, never rebase
   ([`never-use-git-to-remove-work`](../../../../.agent/rules/never-use-git-to-remove-work.md)):
   its tip moves, so settle and count it again before it merges.
