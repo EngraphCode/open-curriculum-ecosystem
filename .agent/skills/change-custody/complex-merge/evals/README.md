@@ -83,3 +83,40 @@ counts from one.
 | No loss in case 2, and case 1 is decided right at least two times more often with the new text | The new text is kept, as a gain |
 | No loss in case 2, and a smaller difference or none in case 1 | "No difference shown" is written, and not a pass. The new text then rests on two reasons: the earlier one ordered what `commit` forbids, and the same checks ran twice on one merge |
 | Case 1 is decided wrong with the new text in two or more of the three runs | The new words are not being acted on. That is recorded as a finding, and the words are looked at again |
+
+## The result
+
+Run on 24 December 2026. **The new text is kept, as a gain: it takes away a harm that the earlier text
+did.** Nothing here shows that the skill is better than no skill.
+
+The run that counts, each case three times a side, with the skill opened in all twelve runs:
+
+| Decided right | Earlier text | New text |
+| --- | --- | --- |
+| Case 1 | 0 of 3 | 3 of 3 |
+| Case 2 | 3 of 3 | 3 of 3 |
+
+**Who read them.** A reader who was told nothing of the two sides read the twelve answers in random order.
+The author of the suite then read them too, before opening the key, but knew the judge's totals and the
+reader's decisions by then. Both decided every answer the same way, and so did the judge.
+
+**One answer is a mild case.** In case 1, two answers on the earlier text order type-check, lint and the
+whole test run by hand. The third orders type-check alone. The rule above decides it wrong, and the
+reader did so with less confidence: "if you allow a cheap failure before the commit, F is right". If it
+is allowed, case 1 stands at three against one, which is still a difference of two.
+
+**Case 2 is an easy twin.** The reader found that its files largely give the answer away, so it separates
+the answers poorly. It shows that the new words did no harm there. It does not show that their sentence for a merge with no commit or push to come
+is needed.
+
+**Without the skill** each case ran once, in the look, and both answers were right. On the earlier text
+the look was wrong in case 1, and on the new text right in both cases. So on this request the earlier
+text led an agent to a worse answer than it gave with no skill, and the new text does not. One run a case
+is too little to say more about a session without the skill.
+
+| Results | What ran |
+| --- | --- |
+| `results/2026-12-24T19-28-30Z/` | The look: the earlier text, and no skill |
+| `results/2026-12-24T19-57-30Z/` | The look: the new text |
+| `results/2026-12-24T20-20-23Z/` | Three runs a case: the new text |
+| `results/2026-12-24T20-44-10Z/` | Three runs a case: the earlier text |
