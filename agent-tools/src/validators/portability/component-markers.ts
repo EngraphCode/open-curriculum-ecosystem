@@ -87,7 +87,7 @@ function markerFault(
       : undefined;
   }
   if (fenced) {
-    return `${line}: a marker line sits in a code fence inside the copy of ${open.component} opened at line ${open.opening + 1}; close the fence, or take the line out`;
+    return `${line}: a marker line sits in a code fence inside the copy of ${open.component} opened at line ${open.opening + 1}; close the fence, or write ${CLOSING_MARKER} where that copy ends, or take the line out`;
   }
   return component === undefined
     ? undefined

@@ -435,8 +435,7 @@ describe('validateSubagentProjections, over copied components', () => {
     {
       fault: 'a marker line in a code fence that a copy leaves open',
       text: `${OPEN}\n\n~~~\nTake care.\n\n${CLOSE}\n\nText of its own.\n\n~~~\n${CLOSE}\n~~~`,
-      issue:
-        'line 14: a marker line sits in a code fence inside the copy of rules/care opened at line 9; close the fence, or take the line out',
+      issue: `line 14: a marker line sits in a code fence inside the copy of rules/care opened at line 9; close the fence, or write ${CLOSE} where that copy ends, or take the line out`,
     },
     {
       fault: 'one component twice in a definition',

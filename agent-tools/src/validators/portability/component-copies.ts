@@ -40,7 +40,7 @@ const COMPONENTS_DIR = '.agent/sub-agents/components';
 const BINDINGS = 'agent-tools/src/validators/portability/component-bindings.ts';
 
 /** A copy that is not its component's text. */
-export interface DifferingCopy {
+interface DifferingCopy {
   /** The definition's repo-relative path. */
   readonly path: string;
   readonly component: string;
