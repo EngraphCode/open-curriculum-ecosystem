@@ -196,7 +196,7 @@ Each phase and the review-round state machine is a reference file. Read the one 
   the required SonarCloud context was absent from every commit including
   main's) — cured by the Phase 7 never-fires recognition: check main for
   the context, then surface the governance gap to the owner. (Arming was
-  struck in that era and later RE-PERMITTED at settled-READY under a
-  Director grant — PDR-131, 2026-07-20 — so this mode can recur; the
+  struck in that era and later RE-PERMITTED at settled-READY under your
+  Coordinator's grant — PDR-131 — so this mode can recur; the
   never-fires recognition applies to any armed intent, alongside the
   item-5 arm-staleness disarm duty.)

@@ -45,6 +45,6 @@ if [ -n "$guard_current_folded" ] && [ "$guard_current_folded" = "$guard_default
 fi
 if [ -n "$guard_refused" ]; then
   echo "❌ Refusing to commit on '$guard_current_branch' — a default branch advances only via pull requests."
-  echo "💡 ${GUARD_HINT:-In a checkout that only you use: git switch -c <branch>. In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)}"
+  echo "💡 ${GUARD_HINT:-In a linked worktree that only you use: git switch -c <branch>. In the primary, or any shared checkout, never switch: cut a worktree (.agent/rules/never-commit-to-main.md)}"
   exit 1
 fi

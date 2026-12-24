@@ -154,7 +154,7 @@ another agent that a file got bigger? … tools like git don't need 'telling'",
 then "it is also reasonable to send information to a fellow agent, sometimes
 that is important and is neither a question not a request, but it should be
 useful information". Git and the file already record edits to a shared file.
-A Director that has posted nothing on the canonical stream and holds no claim shows
+A Coordinator that has posted nothing on the canonical stream and holds no claim shows
 no id to route by, so `comms direct` cannot reach it: the question goes as a narrative event (the
 record) plus a native message (the delivery) (2026-09-24).
 

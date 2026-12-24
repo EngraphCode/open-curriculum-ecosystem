@@ -57,7 +57,7 @@ session close, inside `checkpoint`, and captures the session's landed outcome,
 live state, and surprises. When a session produces a behaviour-changing lesson that is already
 cross-session guidance, handoff may conserve it directly in `distilled.md`
 using step 6a.1. Consolidation runs only when its trigger checklist fires, or at a
-Director's closeout, and decides what graduates out of temporary or refinement
+Coordinator's closeout, and decides what graduates out of temporary or refinement
 surfaces. Do not inline the consolidation inventory here; use this file for the session-close edge and
 defer cross-session inventories to `graduate`.
 
@@ -151,7 +151,7 @@ owner gives a further assignment.
 
 ### Team Member, No Live Closeout Owner
 
-If the session has several seats and no Director, no named closeout owner, or
+If the session has several seats and no Coordinator, no named closeout owner, or
 an owner who is no longer live, nobody will read a boundary note. Close your
 own boundary as a sole contributor does: run the normal steps below for the
 work you did, reach the consolidation gate, and run `graduate` if it fires.
@@ -828,7 +828,7 @@ shared worktree changes hands,
    broken code that then needed a forward revert.
 
 9. **Run the consolidation gate.** Check the trigger checklist in
-   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). At a Director's closeout
+   `graduate` (`.agent/skills/knowledge/graduate/SKILL-CANONICAL.md`). At a Coordinator's closeout
    `graduate` runs whatever this step and step 10 find (`start-right` §Closeout
    Contract (`references/closeout.md`)).
 
