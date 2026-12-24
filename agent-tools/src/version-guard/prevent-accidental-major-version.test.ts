@@ -64,6 +64,36 @@ describe('runPreventAccidentalMajorVersion', () => {
     expect(result).toEqual({ exitCode: 1 });
   });
 
+  it.each(['feat(x)!: a breaking thing', 'fix()!: a breaking thing'])(
+    'blocks a `!` after a scope: %s',
+    (message) => {
+      const result = runPreventAccidentalMajorVersion({
+        commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
+        gitDir: GIT_DIR,
+        realpath,
+        readFile: () => message,
+        writeError: vi.fn(),
+      });
+
+      expect(result).toEqual({ exitCode: 1 });
+    },
+  );
+
+  it.each([
+    'feat(x): a thing',
+    'fix(x): stop! read (this)!: then go\n\nIt works now! See feat(x)!: in the guide.',
+  ])('allows a scoped commit with no `!` before its first colon: %s', (message) => {
+    const result = runPreventAccidentalMajorVersion({
+      commitMsgFile: '/repo/.git/COMMIT_EDITMSG',
+      gitDir: GIT_DIR,
+      realpath,
+      readFile: () => message,
+      writeError: vi.fn(),
+    });
+
+    expect(result).toEqual({ exitCode: 0 });
+  });
+
   it('allows an empty (not-yet-written) commit message', () => {
     const result = runPreventAccidentalMajorVersion({
       commitMsgFile: '/repo/.git/COMMIT_EDITMSG',

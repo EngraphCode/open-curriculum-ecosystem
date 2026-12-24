@@ -102,7 +102,9 @@ function checkForBreakingChanges(message: string): boolean {
 
 function checkForBangCommit(message: string): boolean {
   // Check for feat!, fix!, refactor!, etc.
-  return /^(feat|fix|refactor|perf|test|build|ci|chore|docs|style|revert)!:/m.test(message);
+  return /^(feat|fix|refactor|perf|test|build|ci|chore|docs|style|revert)(?:\([^)\r\n]*\))?!:/m.test(
+    message,
+  );
 }
 
 function printErrorHeader(line: string, writeError: (line: string) => void): void {
