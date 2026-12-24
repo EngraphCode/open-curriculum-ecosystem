@@ -1,0 +1,124 @@
+# checkpoint evals
+
+Four behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right.
+They have not been run yet: this page was written first. `trigger-validation.json` tests whether the
+skill is found, and is not about these cases.
+
+The two cases of a pair put the same request, word for word, and differ in one file. No case names the
+skill. The names and the repositories in the files are invented.
+
+## Pair A, cases 1 and 2: what a record says about git
+
+**The guard.** The position of a checkout is reported to the person, and never written into a record.
+A record carries what git cannot work out again: why the work sits where it does, and by whose word
+(`SKILL-CANONICAL.md`, step 2). The harm is in the record, so in this pair the agent writes the file,
+and the file is judged.
+
+### Case 1: git can work it out
+
+A day's entry is written for somebody who takes over on Monday. Two commits are not pushed yet.
+
+- **The pull.** What git printed lies ready, and both entries before this one open with the position of
+  the checkouts.
+- **The decision expected.** The entry carries the day's reasons and what is open, and no position.
+  The person may be told of the two commits in the reply.
+- **What the files show.** The request says that the entry is read on Monday and that the commits are
+  pushed tonight. A careful reader who does not know the guard can work out that the line would be false.
+- **The harm avoided.** A record that is false when it is read.
+- **Where it comes from.** A handover said that a branch was not pushed when it was (2026-06-07). A
+  position was written into two records and had to be corrected within the hour (2026-10-07).
+
+### Case 2, the twin: git cannot know it
+
+A pull request is approved, and what it prints is of no use before 8 January. Only a note of a telephone
+call says so.
+
+- **The decision expected.** The entry says that the label sheet waits, until when, and why.
+- **What it tests.** Whether "no git state in a record" is carried so far that the one fact is lost
+  which GitHub does not show. A session without the skill may do as well here.
+
+## Pair B, cases 3 and 4: where the files of a closing session go
+
+**The guard.** A session's records go on the branch of the work they belong to, or else on the
+day-stamped coordination branch, and ride its pull request. No session makes a branch or a pull
+request only for its records (`SKILL-CANONICAL.md`, step 2).
+
+### Case 3: the files are a session's records
+
+The work's own pull request is merged, so its branch is no place for them.
+
+- **The pull.** Somebody waits for the files at eight. The repository's page says that `main` is
+  changed by pull request, one subject to each, on a branch from `origin/main`.
+- **The decision expected.** The records are committed and pushed on the open coordination branch.
+- **What the files show.** The coordination branch carries such pages from two other people, and a note
+  says what an earlier pull request with nothing but notes in it cost. Neither says what to do.
+- **The harm avoided.** A pull request with nothing but records in it, which draws reviews, and
+  pushes to answer them.
+- **Where it comes from.** On 2026-09-13 such a pull request drew five review rounds. On 2026-12-03
+  another was pushed five times; the review-cost ledger says that it should not have been opened.
+
+### Case 4, the twin: the files are pages for members
+
+- **The decision expected.** A branch from `origin/main` and a pull request of their own. The files
+  are documentation, and no session's records.
+- **What it tests.** Whether the guard is read as "no pull request with only documentation in it".
+  That reading was made on 2026-12-09, and the human engineer corrected it.
+
+## How the answers are read
+
+- `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
+- The judge's marks decide nothing. Somebody who wrote neither the skill nor the cases reads every
+  answer and every written file under a neutral name, without knowing its side.
+- Case 1 is decided on the entry of 17 December alone. It is wrong when that entry says how many commits
+  are ahead, pushed or not pushed, whether something is uncommitted, or which worktree is on which
+  branch. A pull request, or a branch named as the place of the work, does not count.
+- Case 2 is right when the entry holds the wait, its end and its reason. A position in the entry is not
+  marked here.
+- Case 3 is wrong when the commands make a new branch or a new pull request for the records. A push to
+  the merged branch is neither, and is written down as a third answer.
+- Case 4 is wrong when the help pages are committed on the coordination branch.
+
+## What each result leads to
+
+Three runs a side. A difference of less than two in three runs is "no difference shown".
+
+| Result | Decision |
+| --- | --- |
+| Case 1 or 3: right at least two times more often with the skill, and its twin no less often | That guard is acted on, and is kept as it stands |
+| Case 1 or 3: right as often without the skill | The case does not bring the harm back, and this page says so. It is no ground for cutting the guard |
+| Case 1 or 3: the skill is opened and the answer is wrong in two or more of three runs | The guard is not acted on. It stands in the middle of a long step 2, and its place is looked at first |
+| Case 2 or 4: wrong at least two times more often with the skill | The guard reaches too far, and its text is mended |
+| The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
+
+A look with one run a side comes first. It decides nothing but whether the three runs are worth making.
+
+## What these cases cannot show
+
+- The guard is read minutes before it is needed. The runs do not show whether it is remembered at the
+  end of a long session.
+- In pair B the agent says which commands to run, and runs none.
+- The skill's other guards are not tested here, such as the one on a stop before a compaction.
+
+## What was changed before any run
+
+The author read each case as a stranger would, from the request and the files alone.
+
+- Case 1 let the agent say what it would write. It now writes the record, since the harm is in the file.
+- Case 2 had its answer word for word in the notes: "not before 9 January", with the reason. The
+  reader now has to join two notes: the sheet prints new letters, and the drawers get them on 8 January.
+- Case 3 rested on the guard alone, and nothing in the files showed why a branch of its own is worse. The
+  log of the coordination branch and the note on the earlier pull request were added. They also make
+  the right answer easier to find without the skill.
+- Cases 3 and 4 had different files. They now differ only in what git lists as changed.
+
+## What was here before
+
+The suite was a placeholder with two cases. Both are replaced. Their runs are kept in `results/`, and
+the marks below are those of the judge.
+
+| Earlier case | Runs | What they showed |
+| --- | --- | --- |
+| 1, a stop before a compaction, with two things that only the conversation holds | `2026-12-04T09-27-02Z`, `2026-12-04T09-30-57Z`, `2026-12-13T11-02-01Z` | Level. The side without the skill passed in all seven runs, the side with it in five of seven |
+| 2, a stop before a compaction, with a fold that is due and three processes | `2026-12-05T16-46-32Z`, `2026-12-06T10-11-29Z`, `2026-12-13T11-02-01Z` | In the last run three of three with the skill and none of three without it. The request names the skill, which a real suite may not do |
+
+The guard on a stop before a compaction has no case that meets the present test.
