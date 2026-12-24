@@ -12,7 +12,7 @@ impact_areas:
   - practice-and-estate
 depends_on: []
 tickets: []
-last_updated: 2026-11-01
+last_updated: 2026-12-24
 ---
 
 # Planning and intent estate — one governed knowledge graph
@@ -131,3 +131,7 @@ owner's word "Archive"); any such review begins as a new sketch under
 this node, authored at that word and ratified separately by the owner
 after reading it — the authorising word starts the authoring, never
 the governing.
+
+## Dated notes
+
+- 2026-12-24 — two first steps taken out; the schema no longer makes either claim.

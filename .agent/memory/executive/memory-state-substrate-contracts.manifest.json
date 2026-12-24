@@ -1127,13 +1127,13 @@
       "id": "memory-operational-deferred-controls-register",
       "path": ".agent/memory/operational/deferred-controls-register.md",
       "plane": "memory",
-      "purpose": "Closed register of security and operational controls put off in February 2026, kept as dated history. A control that is wanted now goes in a plan, or is not done, with the reason.",
+      "purpose": "Register of lower-priority security or operational controls a plan has excluded from its executable sequence, each with its research anchor, current state and the trigger that promotes it.",
       "authority": [
         "PDR-050-state-memory-substrate-contracts",
         "PDR-049-memory-and-state-file-merge-semantics"
       ],
-      "lifecycle": "closed: no row is added; the existing rows are kept as history",
-      "writer_or_write_api": "none: the register is closed",
+      "lifecycle": "runtime-created: absent until the first control is deferred by a plan in this estate; the file appears in that plan's commit",
+      "writer_or_write_api": "the plan that defers a control appends its row",
       "entry_identity": "control family (table row)",
       "merge_class": "mostly-append-register",
       "schema_or_parser": "markdown table: control family, research anchor, current state, trigger to promote",
@@ -1141,13 +1141,25 @@
       "validator": "future practice:substrate:check",
       "severity": [
         {
+          "invariant": "a deferred control with no trigger to promote",
+          "severity": "review-required"
+        },
+        {
           "invariant": "conflict markers",
           "severity": "blocking"
         }
       ],
       "repair_path": [
         {
-          "action": "add, rewrite or delete a row",
+          "action": "add the missing trigger from the deferring plan",
+          "repair_class": "deterministic"
+        },
+        {
+          "action": "re-evaluate a stale row at the next phase boundary",
+          "repair_class": "manual-with-provenance"
+        },
+        {
+          "action": "delete a deferred row without a promote or reject decision",
           "repair_class": "forbidden"
         }
       ],

@@ -4,8 +4,9 @@ Milestones are strategic delivery gates.
 Each milestone has a summary explaining why it matters, who it is for,
 and what must be true to exit.
 
-Execution detail belongs in plan documents under `.agent/plans/`.
-Strategic context: [high-level-plan.md](../plans-backlog-2026-07/high-level-plan.md).
+Execution detail belongs in the plans, which
+[`.agent/plans/README.md`](../plans/README.md) introduces. The
+[high-level plan](../plans-backlog-2026-07/high-level-plan.md) of July 2026 is history.
 
 ---
 
@@ -37,9 +38,10 @@ owner, grounded in the target React MCP App experience.
 being re-assessed from first principles. The
 [readiness assessment](../reports/mcp-app-live-product-readiness-assessment-2026-06-15.md)
 finds the prior definitions do not stand and proposes an impact-first ladder;
-treat the M2/M3 definitions below as provisional until the
+treat the M2/M3 definitions below as provisional until a plan, written with
+the skill [`plan`](../skills/planning/plan/SKILL-CANONICAL.md), redefines them. The
 [redraft](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/future/launch-readiness-and-milestone-redefinition.plan.md)
-is promoted.
+in the July 2026 backlog is history.
 
 ---
 

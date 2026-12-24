@@ -1,9 +1,12 @@
 # Deferred Controls Register
 
-**Status**: closed. The rows are kept as they stood on 2026-02-24: add none.
+**Status**: 📋 Planned
+**Last Updated**: 2026-02-24
 
-A control that is wanted goes in a plan, by the skill
-[`plan`](../../skills/planning/plan/SKILL-CANONICAL.md), or is not done, with the reason.
+## Purpose
+
+Track lower-priority controls that are intentionally excluded from the current
+executable phase sequence.
 
 ## Deferred Controls
 
@@ -13,3 +16,9 @@ A control that is wanted goes in a plan, by the skill
 | Prompt-injection red-team automation | 6.5 | Deferred | Baseline protocol/auth/tool governance tranche complete |
 | Observability/response expansion | 6.6 | Deferred | Baseline controls operational with measurable signals |
 | Supply-chain/CI hardening expansion | 6.7 | Deferred | Publishing timeline or risk profile requires promotion |
+
+## Review Cadence
+
+- Re-evaluate deferred controls at each roadmap phase boundary.
+- Record promote/defer decisions in the active phase notes and documentation
+  sync log.
