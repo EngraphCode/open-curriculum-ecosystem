@@ -1,7 +1,7 @@
 # Programmatic Tool Generation Architecture
 
 **Status**: Accepted
-**Last Updated**: 2026-02-25
+**Last Updated**: 2026-12-24
 **Context**: MCP Tool Generation from SDK
 
 ## Overview

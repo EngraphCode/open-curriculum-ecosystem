@@ -175,8 +175,8 @@ Research on auth patterns and security.
 | [clerk-testing-patterns.md](clerk-testing-patterns.md) | Clerk testing | Test patterns for Clerk auth |
 | [clerk-unified-auth-mcp-nextjs.md](clerk-unified-auth-mcp-nextjs.md) | Unified auth architecture (history) | MCP + Next.js + Clerk |
 | [http-level-auth-architecture.md](http-level-auth-architecture.md) | HTTP auth patterns | |
-| [mcp-demo-auth-approach.md](mcp-demo-auth-approach.md) | MCP demo auth | |
-| [mcp-inspector-oauth-testing-findings.md](mcp-inspector-oauth-testing-findings.md) | OAuth testing | |
+| [mcp-demo-auth-approach.md](mcp-demo-auth-approach.md) | MCP demo auth (history) | |
+| [mcp-inspector-oauth-testing-findings.md](mcp-inspector-oauth-testing-findings.md) | OAuth testing (history) | |
 | [chatgpt-oauth-speculation-and-guessing.md](chatgpt-oauth-speculation-and-guessing.md) | ChatGPT OAuth | |
 
 ### 🛠️ Engineering Practices

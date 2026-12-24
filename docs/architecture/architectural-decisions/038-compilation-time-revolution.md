@@ -183,7 +183,7 @@ mcp-tools/
 2. **No Type Assertions**: Validating with the tool's own schema types the arguments that `invoke` takes
 3. **Complete Type Safety**: Full TypeScript type flow from MCP call to SDK response
 4. **Self-Documenting**: Generated code shows exactly what values are allowed
-5. **Performance**: The OpenAPI schema is never read or parsed at runtime
+5. **Performance**: No tool call reads or parses the OpenAPI schema, or constructs a validator; both are ready once the modules have loaded
 6. **Debugging**: Can read generated file to understand exact validation logic
 7. **Extensibility**: Each tool is independent and can have custom logic if needed
 

@@ -2,12 +2,16 @@
 
 ## Status
 
-Accepted (Revised 2026-02-26; Amended 2026-04-12 and 2026-05-10)
+Accepted (Revised 2026-02-26; Amended 2026-05-10 and 2026-12-24)
 
 **Supersedes**: [ADR-016 (dotenv for configuration)](016-dotenv-for-configuration.md)
 
 **Related**: [ADR-052 (OAuth 2.1)](052-oauth-2.1-for-mcp-http-authentication.md), [ADR-053 (Clerk)](053-clerk-as-identity-provider.md), [ADR-171 (Observability Configuration — Orthogonal Sinks and Fixtures Axes)](171-observability-configuration-orthogonal-axes.md)
 
+> **Amendment note (2026-12-24)**: The standalone stdio workspace, one
+> consumer of this pipeline, was removed on 2026-04-12
+> ([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
+>
 > **Amendment note (2026-05-10)**: Adopt
 > [ADR-171](171-observability-configuration-orthogonal-axes.md)'s
 > orthogonal-axes shape for observability configuration in the resolved
@@ -17,10 +21,6 @@ Accepted (Revised 2026-02-26; Amended 2026-04-12 and 2026-05-10)
 > bridge for unmigrated consumers, removed once every consumer migrates.
 > Warnings-channel handling rides on the typed sink list rather than a
 > separate mode value.
->
-> **Amendment note (2026-04-12)**: The standalone stdio workspace, one
-> consumer of this pipeline, was removed
-> ([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
 >
 > **Revision note (2026-02-26)**: Expanded to five-source hierarchy with
 > app-root discovery via `findAppRoot` (nearest `package.json`). This

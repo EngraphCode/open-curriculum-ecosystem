@@ -7,7 +7,8 @@ Superseded by ADR-038 - Compilation-Time Revolution
 ## Amendment Log
 
 - **2025-10-28**: one `invoke` and Zod schemas replaced the two-executor pattern
-  that Resolution named ([ADR-038](038-compilation-time-revolution.md), Amendment Log).
+  that Resolution named ([ADR-038](038-compilation-time-revolution.md), Amendment Log;
+  entry added 2026-12-24).
 
 ## Context
 

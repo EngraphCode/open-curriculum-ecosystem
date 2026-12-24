@@ -7,9 +7,11 @@ Accepted - Enhanced by ADR-038 (Compilation-Time Revolution)
 ## Amendment Log
 
 - **2025-10-28**: one `invoke` and Zod schemas replaced the two-executor pattern
-  ([ADR-038](038-compilation-time-revolution.md), Amendment Log).
+  ([ADR-038](038-compilation-time-revolution.md), Amendment Log; entry added
+  2026-12-24).
 - **2026-04-12**: the stdio workspace that References pointed to was removed
-  ([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md)).
+  ([ADR-128](128-stdio-workspace-retirement-and-http-transport-consolidation.md);
+  entry added 2026-12-24).
 
 ## Context
 

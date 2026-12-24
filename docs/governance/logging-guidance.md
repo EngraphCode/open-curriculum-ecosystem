@@ -2,7 +2,7 @@
 
 This guide helps AI agents working on this codebase understand when and how to add, modify, and test logging functionality.
 
-**Last Updated**: 2026-05-10
+**Last Updated**: 2026-12-24
 **Phase**: Observability foundation active; HTTP MCP still uses
 `SENTRY_MODE` while the orthogonal sink/fixture axis migration remains
 implementation follow-through.
@@ -254,7 +254,7 @@ logger.debug('Input validation completed', {
 - Browser contexts (Next.js client/server components)
 - Vercel Edge Functions
 - Any code that might run in a browser environment
-- HTTP MCP server (browser-compatible, stdout logging)
+- HTTP MCP server, for the logger; its stdout sink comes from `@oaknational/logger/node`
 
 **Example:**
 
@@ -314,7 +314,7 @@ import { createNodeFileSink } from '@oaknational/logger/node';
 
 const level = parseLogLevel(process.env.LOG_LEVEL, 'DEBUG');
 const configuredFileOutput = createNodeFileSink({
-  path: '.logs/oak-curriculum-mcp/server.log',
+  path: '.logs/stdio-server.log',
   append: true,
 });
 if (!configuredFileOutput) {
@@ -850,7 +850,7 @@ import {
   type Timer,
 } from '@oaknational/logger';
 
-// Node.js sinks (CLI tools)
+// Node.js sinks (HTTP MCP server, CLI tools)
 import { createNodeStdoutSink, createNodeFileSink } from '@oaknational/logger/node';
 ```
 
