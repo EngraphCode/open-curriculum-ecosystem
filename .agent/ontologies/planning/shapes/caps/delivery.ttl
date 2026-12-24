@@ -23,7 +23,7 @@ rule:cap-delivery-plans a sh:PropertyShape ;
   sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
   sh:qualifiedMaxCount 4 ;
   sh:severity sh:Warning ;
-  sh:message "More than 4 delivery plans serve this strategic plan, whatever their `state`. Do not join, drop or move any yet. First say what the whole plan is for, and what each delivery plan makes possible. If they belong to more than one result, give each result a plan of its own, and write the old plan's result again." .
+  sh:message "More than 4 delivery plans serve this strategic plan, whatever their `state`. First say what the whole plan is for, and what each delivery plan makes possible. Then split it into at least two strategic plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old result." .
 
 rule:cap-delivery-plans-by-two a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
@@ -31,7 +31,7 @@ rule:cap-delivery-plans-by-two a sh:PropertyShape ;
   sh:qualifiedValueShape [ sh:class plan:DeliveryPlan ] ;
   sh:qualifiedMaxCount 5 ;
   sh:severity sh:Violation ;
-  sh:message "At least 6 delivery plans serve this strategic plan, whatever their `state`, and the cap is 4. Do not join, drop or move any yet. First say what the whole plan is for, and what each delivery plan makes possible. If they belong to more than one result, give each result a plan of its own, and write the old plan's result again." .
+  sh:message "At least 6 delivery plans serve this strategic plan, whatever their `state`, and the cap is 4. First say what the whole plan is for, and what each delivery plan makes possible. Then split it into at least two strategic plans, each with a result that somebody can use, or that shows whether to go on, before the next is done. Lose no criterion, and rewrite the old result." .
 
 rule:cap-written-ahead a sh:PropertyShape ;
   sh:targetClass plan:StrategicPlan ;
