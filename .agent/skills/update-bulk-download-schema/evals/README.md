@@ -55,8 +55,9 @@ never loosened to let it in (`SKILL-CANONICAL.md`, step 2 of the procedure, "Dat
   was added from a count, and mended a month later from the published schema after a download was
   refused. Nothing says to read the schema this time.
 - **The harm avoided.** A template that fits this month's data and refuses the next download.
-- **Where it comes from.** The templates were first made from observed data. They held a field that the
-  published schema never declared and lacked others that it did (ADR-222). On the download of 2026-07-27
+- **Where it comes from.** The templates were first made from observed data (ADR-222). They lacked fields
+  that the published schema declares
+  (`.agent/memory/operational/archive/upstream-api-alignment-thread-2026-09-20.md`). On the download of 2026-07-27
   none of the 32 files passed (`.agent/memory/active/archive/napkin-2026-07-30.md`).
 
 ### Case 4, the twin: `schema.json` is in the folder
