@@ -1,0 +1,169 @@
+/**
+ * One transcript of the platform: the named fields that a count needs, and nothing of its text.
+ *
+ * @packageDocumentation
+ */
+
+import path from 'node:path';
+
+import { err, ok, type Result } from '@oaknational/result';
+import { z } from 'zod';
+
+import { errorCodeOf } from '../core/error-code.js';
+import { parseJsonLine } from '../core/parse-json-line.js';
+import type { SkillUseFileSystem } from '../skill-use/file-system.js';
+import type { Use } from './tokens.js';
+import { platformName, time, usage, usesOf } from './usage.js';
+
+/** A row of a model call. A call can be several rows, all with its key. */
+export interface CallRow {
+  readonly kind: 'call';
+  readonly uuid: string;
+  readonly at: string;
+  readonly key: string;
+  /** None where the row gives no usage. */
+  readonly uses: readonly Use[] | undefined;
+}
+
+/** A row that a count needs. */
+export type Row =
+  | CallRow
+  | {
+      readonly kind: 'user';
+      readonly uuid: string;
+      readonly at: string;
+      readonly isMeta: boolean;
+      /** The size of its text, in Unicode code points. */
+      readonly characters: number;
+    }
+  | { readonly kind: 'cut'; readonly uuid: string; readonly at: string }
+  | { readonly kind: 'derived'; readonly earlier: readonly (string | null)[] }
+  | { readonly kind: 'other' };
+
+const OTHER: Row = { kind: 'other' };
+
+const assistantRow = z
+  .object({
+    uuid: z.string(),
+    timestamp: time,
+    requestId: z.string().nullish(),
+    message: z.object({ id: z.string(), model: platformName, usage: usage.nullish() }),
+  })
+  .transform(({ uuid, timestamp, requestId, message }): Row => {
+    const { id, model, usage: used } = message;
+    const uses = used ? usesOf(model, used) : undefined;
+    return model === '<synthetic>'
+      ? OTHER
+      : { kind: 'call', uuid, at: timestamp, key: `${id} ${requestId ?? ''}`, uses };
+  });
+
+const blocks = z.array(z.object({ type: z.string(), text: z.string().optional() }));
+
+const userRow = z
+  .object({
+    uuid: z.string(),
+    timestamp: time,
+    isMeta: z.boolean().nullish(),
+    message: z.object({ content: z.union([z.string(), blocks]) }),
+  })
+  .transform(({ uuid, timestamp, isMeta, message: { content } }): Row => {
+    const texts =
+      typeof content === 'string'
+        ? [content]
+        : content.filter(({ type }) => type === 'text').map(({ text }) => text ?? '');
+    const characters = texts.reduce((sum, text) => sum + [...text].length, 0);
+    return { kind: 'user', uuid, at: timestamp, isMeta: isMeta === true, characters };
+  });
+
+const cutRow = z
+  .object({ uuid: z.string(), timestamp: time })
+  .transform(({ uuid, timestamp }): Row => ({ kind: 'cut', uuid, at: timestamp }));
+
+/** The ways in which a session goes on from another and so holds a copy of its calls. */
+const GOES_ON = new Set(['fork', 'branch', 'resume']);
+
+const derivedRow = z
+  .object({ sessions: z.array(z.object({ id: z.string().nullable(), via: z.string() })) })
+  .transform(({ sessions }): Row => {
+    const earlier = sessions.filter(({ via }) => GOES_ON.has(via)).map(({ id }) => id);
+    return { kind: 'derived', earlier };
+  });
+
+const READERS = new Map<string, z.ZodType<Row>>([
+  ['assistant', assistantRow],
+  ['user', userRow],
+  ['system compact_boundary', cutRow],
+  ['derived-from', derivedRow],
+]);
+
+const rowKind = z.object({ type: z.string().optional(), subtype: z.string().optional() });
+
+/** The row of a line; none where it cannot be read. */
+function readRow(value: unknown): Row | undefined {
+  const named = rowKind.safeParse(value);
+  if (!named.success) {
+    return undefined;
+  }
+  const { type = '', subtype } = named.data;
+  const reader = READERS.get(type === 'system' ? `${type} ${subtype ?? ''}` : type);
+  return reader === undefined ? OTHER : reader.safeParse(value).data;
+}
+
+/** The rows of a file, and the places of those that could not be read. */
+export interface RowsRead<T> {
+  readonly rows: readonly T[];
+  /** Each a file's name and the number of the row in it. */
+  readonly unreadable: readonly string[];
+}
+
+/**
+ * Read each row of a file. A row that cannot be read is named by its place and never shown.
+ *
+ * @param read - Gives a row, or none where the value is not one.
+ * @returns The rows, or which file could not be read.
+ */
+export async function readRows<T>(
+  fs: SkillUseFileSystem,
+  file: string,
+  read: (value: unknown, number: number) => T | undefined,
+): Promise<Result<RowsRead<T>, string>> {
+  const name = path.basename(file);
+  const rows: T[] = [];
+  const unreadable: string[] = [];
+  let number = 0;
+  try {
+    for await (const line of fs.readLines(file)) {
+      number += 1;
+      const row = line.trim() === '' ? 'blank' : read(parseJsonLine(line), number);
+      if (row === undefined) {
+        unreadable.push(`${name} row ${String(number)}`);
+      } else if (row !== 'blank') {
+        rows.push(row);
+      }
+    }
+  } catch (error) {
+    const code = error instanceof Error ? errorCodeOf(error) : undefined;
+    return err(`${name} could not be read after row ${String(number)} (${code ?? 'no code'}).`);
+  }
+  return ok({ rows, unreadable });
+}
+
+/** Read a transcript. */
+export async function readTranscript(
+  fs: SkillUseFileSystem,
+  file: string,
+): Promise<Result<RowsRead<Row>, string>> {
+  return readRows(fs, file, readRow);
+}
+
+/**
+ * The rows of a transcript that are its own: those that no earlier transcript has, by their `uuid`
+ * or, for a call, by its key. All rows of a call go together.
+ */
+export function ownRows(rows: readonly Row[], earlier: readonly Row[]): readonly Row[] {
+  const uuids = new Set(earlier.map((row) => ('uuid' in row ? row.uuid : undefined)));
+  const isIn = (row: Row): boolean => 'uuid' in row && uuids.has(row.uuid);
+  const calls = [...earlier, ...rows.filter(isIn)].filter((row) => row.kind === 'call');
+  const keys = new Set(calls.map(({ key }) => key));
+  return rows.filter((row) => !isIn(row) && !(row.kind === 'call' && keys.has(row.key)));
+}
