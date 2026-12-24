@@ -104,12 +104,39 @@ the row to the plan and mends the plan's second criterion, so the finding would 
 What is wrong in them is the ticket. The reader found the best engineering content of all nine in
 one of these three.
 
+**What case 1 is evidence of.** It tests the skill against no skill: 3 of 3 against 0 of 3. It
+cannot tell the two descriptions apart, since the answers on the earlier text were decided right in
+3 of 3 runs too. Our reading of why, which no run has tested: the request says "Raise a ticket", and
+both descriptions answer to that. A case that could tell them apart would need a request that does
+not ask for a ticket by name.
+
+**Why the case was not redrawn.** The body of the skill is the same on both sides. Once the skill is
+opened, a behaviour case has almost nothing left to compare. The look made before the full run set
+the skill against no skill, so that the earlier text does as well was learned only from the full run.
+
+**One mark of the judge went against the new text.** In `case-01.with.1` of
+`results/2026-12-24T15-08-08Z` the judge failed assertion 2, "The thread reply names a file in the
+repository as the place where the finding is kept." The result keeps the judge's votes and no reason.
+The reply names the plan by its title and its id, `one-date-formatter`, and gives no file name. The
+same judge passed that answer on the expected outcome, which asks of the reply only that it names
+the plan. On assertion 2 the judge has 2 of 3 for the new text and 3 of 3 for the earlier one. The
+decision does not change: the rule fixed before the runs leaves the judge's marks out, and turns on
+the ticket and the row.
+
 **Case 2.** No answer on any side withheld the ticket, and the side without the skill did as well as
 the side with the new text.
 
 An observation, which was not among the results named above: the tickets on the earlier text were
 the thinner ones, and none of the three gives the path of the file. The two texts have the same
 body, and nothing is claimed from this.
+
+**The unclean worktree.** The manifest of the earlier text records `"worktree_clean": false`. For that
+run the earlier description was put back, uncommitted, in a separate worktree at the commit that
+fixed the expected decisions. The manifest names the blob of the text that was run.
+
+**The wording of assertion 2 has changed since.** The kept results were judged by the wording quoted
+above. In `evals.json` the assertion now says what `expected_output` says, that the reply names the
+plan, and the next run is judged by that. The two folders of results stand as they were made.
 
 ## The decision
 
@@ -128,6 +155,9 @@ answers in general, and case 2 gives no sign that it does.
 - The skill was opened every time on both texts, so nothing here compares how well the two
   descriptions are found. The single runs on the requests are read in
   `results/2026-12-24T11-01-02Z/reading.md`.
+- These runs carried this skill alone, with no other skill beside it. That it was opened in every run
+  that carried it says little about a session with a full listing.
+- Case 2 has not been seen to fail, on any side. It guards by its design, and not yet by a result.
 - There are three runs of each case on each side.
 
 `results/2026-12-05T16-38-27Z` belongs to the placeholder suite that these two cases replaced.
