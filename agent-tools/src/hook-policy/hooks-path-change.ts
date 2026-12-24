@@ -75,7 +75,7 @@ function changesByConfig({ present, operands }: InvocationArguments): boolean {
   return changesBySubcommand(first, second) || changesByOption(present, first, operands.length > 1);
 }
 
-/** How many words naming git are read in one command, so that the cost stays linear. */
+/** Bounds the work for one command, so that the cost stays linear. */
 const MAX_COMMAND_WORDS = 8;
 
 function changesFrom(words: readonly ShellWord[], gitAt: number): boolean {

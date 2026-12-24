@@ -71,21 +71,21 @@
           "match": "invocation",
           "concept": "gate-bypass",
           "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
-          "reappraisal": "This commits with no commit hook run; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
+          "reappraisal": "This commits without the pre-commit and commit-msg hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
         },
         {
           "pattern": "git am --no-verify",
           "match": "invocation",
           "concept": "gate-bypass",
           "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
-          "reappraisal": "This applies patches with no hook run on them; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
+          "reappraisal": "This applies patches without the applypatch-msg and pre-applypatch hooks; `-n` is the short form of `--no-verify`. Hooks are safety guardrails, not friction: read what the hook names, fix that, and run `git am --continue` (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`."
         },
         {
           "pattern": "<change core.hooksPath>",
           "match": "hooks-path-change",
           "concept": "gate-bypass",
           "citation": ".agent/rules/no-verify-requires-fresh-authorisation.md",
-          "reappraisal": "This changes where git finds its hooks, so that the hooks of this repository do not run. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`. Read the setting with `git config core.hooksPath`. The install sets it: where the hooks are missing, run `pnpm prepare`. A repository just made in a scratch folder has no hooks of its own, so leave the setting alone there too."
+          "reappraisal": "This changes where git finds its hooks, so that the hooks of this repository do not run. Hooks are safety guardrails, not friction: read what the hook names, fix that, and commit again (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`). A push of Markdown alone has its own command, in `.agent/skills/change-custody/pr-lifecycle/references/phase-1-before-opening.md`. Read the setting with `git config core.hooksPath`. The install sets it: where the hooks are missing, run `pnpm prepare`. A repository just made in a scratch folder has no hooks of its own, so leave the setting alone there too. Write a text that only names such a command with the file tool."
         },
         {
           "pattern": "git --no-gpg-sign",
