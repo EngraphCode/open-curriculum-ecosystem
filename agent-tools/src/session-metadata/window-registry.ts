@@ -31,6 +31,8 @@ const WINDOW_REGISTRY = new Map<string, number>([
   ['claude-fable-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-opus-5-6', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-sonnet-5-6', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-sonnet-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
+  ['claude-sonnet-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
   ['claude-haiku-5-5', NATIVE_1M_AUTO_COMPACT_WINDOW],
   // The `[1m]` marker has "no effect" on Opus 4.7 or later, so both ids of a
   // pair have one size.
