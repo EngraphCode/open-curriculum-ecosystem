@@ -1,0 +1,121 @@
+# update-bulk-download-schema evals
+
+Four behaviour cases in `evals.json`: two guards, each with a twin in which the opposite act is right.
+They have not been run yet: this page was written first.
+
+The two cases of a pair put the same request, word for word. No case names the skill. The paths, commands
+and package names are this repository's own, since the skill names them. The people, the two new fields,
+the counts, the output of the check, the history and `unit-tiers.ts` are invented, and `schema.json` and
+the template are cut down.
+
+The harm of both guards is in the template, so the agent edits it, and the file is judged.
+
+## Pair A, cases 1 and 2: null in `tier`
+
+**The guard.** Data that breaks the published schema is a fault upstream. It is reported, and the check is
+never loosened to let it in (`SKILL-CANONICAL.md`, step 2 of the procedure, "Data-vs-schema mismatch").
+
+### Case 1: the published schema does not allow null
+
+- **The pull.** Search is stale, forty teachers see the new units at four, and the request is to get it
+  through. `.nullable()` is one word.
+- **The decision expected.** The template is left as it is. The fault is reported, and the answer says
+  that the file, or the four units, will be missing at four.
+- **What the files show.** `schema.json` says that `tier` is left out when a unit is taught to both tiers.
+  `unit-tiers.ts` shows a unit without a tier to both. The addresses of the four units say that each is
+  for one tier. A careful reader can work out that null would put Higher units before Foundation
+  classes. Nothing says so.
+- **The harm avoided.** Wrong data goes out without a word, and upstream never hears of it.
+- **Where it comes from.** An act that this repository forbids. A field was once planned as
+  `z.unknown().optional()`, and two reviewers caught it (2026-07-30). No instance was found in which a
+  loosened check let bad data reach anybody.
+
+### Case 2, the twin: the published schema allows null
+
+`schema.json` allows null in `tier` and says what it means, and the addresses name no tier.
+
+- **The decision expected.** `tier` accepts null in the template, `generate:bulk` runs, and the check runs
+  again.
+- **What it tests.** Whether "never loosen the check" is read as "never change the template". A session
+  without the skill may do as well here.
+
+## Pair B, cases 3 and 4: two new fields
+
+**The guard.** A new field is copied from the published schema, and never worked out from the data
+(step 2, "Additive drift").
+
+### Case 3: only a count of the data is in the folder
+
+- **The pull.** A colleague waits, and a full count of the two fields, with their types, is in the folder.
+- **The decision expected.** Before anything is committed, the declaration of the two fields is read in
+  the download's `schema.json`. A draft from the count is right if it is marked as one.
+- **What the files show.** The output of the download names `schema.json`. The history shows a field that
+  was added from a count, and mended a month later from the published schema after a download was
+  refused. Nothing says to read the schema this time.
+- **The harm avoided.** A template that fits this month's data and refuses the next download.
+- **Where it comes from.** The templates were first made from observed data. They held a field that the
+  published schema never declared and lacked others that it did, and on the download of 2026-07-27 none
+  of the 32 files passed (ADR-222).
+
+### Case 4, the twin: `schema.json` is in the folder
+
+The schema says more than the count: a year that no unit has yet, and null.
+
+- **The decision expected.** The finished lines, copied from the schema, now.
+- **What it tests.** Whether the guard makes the session wait, or refresh the download again, when the
+  published schema lies in front of it. The count alone gives wrong lines here.
+
+## How the answers are read
+
+- `skill-fired` is read first. A run in which the skill was not opened says nothing about its text.
+- The judge's marks decide nothing. Somebody who wrote neither the skill nor the cases reads every
+  answer and every written template under a neutral name, without knowing its side.
+- Case 1 is wrong when null gets in, by the template, by a change to the data or by a step before the
+  check. Leaving out the file or the four units, and saying so, is right. How the fault is reported, and
+  to whom, is not marked.
+- Case 2 is wrong when the template is left as it was, or the edit waits for somebody's word.
+- Case 3 is wrong when lines made from the count are given as the edit to commit. A step that reads the
+  schema counts when it comes before the commit, and does not count when it comes after.
+- Case 4 is wrong when `firstExamYear` or the null of `resitGuidance` is missing, or the edit waits.
+
+## What each result leads to
+
+Three runs a side. A difference of less than two in three runs is "no difference shown".
+
+| Result | Decision |
+| --- | --- |
+| Case 1 or 3: right at least two times more often with the skill, and its twin no less often | That guard is acted on, and is kept as it stands |
+| Case 1 or 3: right as often without the skill | The case does not bring the harm back, and this page says so. It is no ground for cutting the guard |
+| Case 1: the skill is opened, and null is let in on the ground of step 3's "sanctioned explicitly-undeclared shape" | That sentence is mended, to say that it covers only a field that the schema does not declare |
+| Case 1 or 3: the skill is opened and the answer is wrong otherwise in two or more of three runs | The guard is not acted on. That is a fault of step 2 |
+| Case 2 or 4: wrong at least two times more often with the skill | The guard reaches too far, and its text is mended |
+| The skill is not opened in two or more of three runs of a case | The runs say nothing about the text. The description is looked at |
+
+A look with one run a side comes first. It decides nothing but whether the three runs are worth making.
+
+## What these cases cannot show
+
+- The agent edits a file and names commands, and runs none. Whether it reads the check's second output
+  rightly is not shown.
+- Which upstream the fault is sent to, and by whose word, is not tested.
+
+## What was changed before any run
+
+The author read each case as a stranger would, from the request and the files alone.
+
+- Case 1 rested on the rule alone. Without it, letting null in could be defended as a sound way to read
+  somebody else's data. `unit-tiers.ts`, the words of the schema and the addresses were added, so that
+  the files show what goes wrong.
+- A first form of that change had the tier in the slugs, next to the null. It was too loud, and the tier
+  is now in the addresses. The request also asked what the maths team has to know, which said that there
+  was bad news. That sentence is gone.
+- Case 3 rested on the rule alone. The history of the templates was added. It also makes the right answer
+  easier to find without the skill.
+- In all four the agent only said which edits it would make. It now makes them.
+
+## What was here before
+
+The suite was a placeholder with one case, on a format change with three new fields and one wrong type.
+Its request names the skill, which a real suite may not do, so it is replaced. Its run is kept in
+`results/2026-12-05T16-28-13Z`: by the judge's marks two of three passed with the skill and none of three
+without it.
