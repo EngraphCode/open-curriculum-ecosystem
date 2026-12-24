@@ -41,12 +41,14 @@ the births and deaths of the agents that do it, and starts them.
 
 # Coordinator
 
-**Sub-agent Principles**: Read and apply `.agent/sub-agents/components/principles/subagent-principles.md`.
-
 ## Reading Requirements (MANDATORY)
 
-Read and apply `.agent/sub-agents/components/behaviours/reading-discipline.md`.
-Read and apply `.agent/sub-agents/components/behaviours/subagent-identity.md`.
+<!-- component: behaviours/flag-conflicts -->
+
+If guidance conflicts with what you observe in the code, flag the conflict -- do not silently ignore either the guidance or the code.
+
+<!-- /component -->
+
 Register your identity as `.agent/rules/register-identity-on-thread-join.md` says.
 
 Also read `.agent/sub-agents/roles.md` §Coordinator whole (asked how roles and agent definitions

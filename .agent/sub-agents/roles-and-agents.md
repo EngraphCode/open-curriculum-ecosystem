@@ -26,7 +26,8 @@ In this host the terms of that answer name these things:
   a platform `model` or none, which inherits the starting session's or takes the model its
   dispatching workflow passes; [`README.md` §Declarations](README.md#declarations) allows either.
   The register names the definitions that run off their role's tier, and why.
-- **Components** in [`components/`](components/) are what a template reads and does not own: a
+- **Components** in [`components/`](components/) are what a template uses and does not own. Some are
+  copied into it: a text that binds several agents, by `pnpm portability:fix`. Others are read: a
   persona is bound when the definition is written, as one of its variants; a perspective is bound
   when a brief starts the `reviewer`.
 
@@ -72,17 +73,18 @@ Practice change.
 
 1. Name the job, then the role whose **For** fits it in `roles.md`. Check that its **Started by**,
    §Routing and §Terms allow it.
-2. Find its definition in the register: for a judgement in one domain, the specialist the roster
-   names; for a general review, the `reviewer`. A role with none starts with its brief.
-3. Write the brief as `roles.md` §Briefs says, with each limit in words, not a rule's name: what it
-   may not touch or may only read, whose name it writes under. A limit that binds you binds it. Name
-   a change by an exact verb. A `reviewer` gets its perspective, its stance and only what the
-   perspective's **Given** lists; this host keeps no table of review sizes.
+2. Find its definition in the register: the roster's specialist for one domain, the `reviewer` for a
+   general review. A role with none starts with its brief.
+3. Write the brief by `roles.md` §Briefs, with each limit in words, not a rule's name: what it may
+   not touch or may only read, whose name it writes under. A limit that binds you binds it. Name a
+   change by an exact verb. A `reviewer` gets its perspective, its stance and only what the
+   perspective's **Given** lists; this host has no table of review sizes.
 4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
-   others will rely on first says the job back and changes nothing: open its brief with that. Before
-   you answer, a fresh `reviewer` checks it against the brief and the owner's words. A Runner says
+   others rely on first says the job back and changes nothing: open its brief with that. Before you
+   answer, a fresh `reviewer` checks it against the brief and the owner's words. A Runner says
    nothing back; a planner, a reviewer or an adjudicator only where its brief asks. Where nobody can
-   answer, [`nobody-can-answer`](components/behaviours/nobody-can-answer.md) holds.
+   answer, the brief says to go on without waiting, and you start the reviews it then owes
+   (`sweeps-when-unreviewed`).
 
 ### Add or Change a Role
 
@@ -109,6 +111,9 @@ Practice change.
    `agent-tools/src/validators/subagents/agent-definition-listings.ts`, and every other one gets
    its catalogue line.
 3. Never edit an adapter: `portability:check` refuses one that has drifted from its template.
+4. Bind the definition in `agent-tools/src/validators/portability/component-bindings.ts`, which says
+   which definition carries which shared text. A text between marker lines is a copy: edit it in its
+   component, never in the template.
 
 ### Add a Perspective
 
@@ -130,5 +135,6 @@ Practice change.
 ### Retire a Definition
 
 1. Move the template to `archive/`, and remove its line from every place step 2 of "Add or Change
-   an Agent Definition" adds one, and every other reference to it in live guidance. `portability:check` reports its adapters as stale until
+   an Agent Definition" adds one, and every other reference to it in live guidance, its name in
+   `agent-tools/src/validators/portability/component-bindings.ts` among them. `portability:check` reports its adapters as stale until
    `portability:fix` is run.

@@ -36,3 +36,21 @@ export function writeLine(message: string): void {
 export function writeErrorLine(message: string): void {
   process.stderr.write(`${sanitiseTerminalLine(message)}\n`);
 }
+
+/** What a command prints, and the exit code it ends with. */
+export interface CommandRun {
+  readonly exitCode: number;
+  readonly output: readonly string[];
+  readonly errors: readonly string[];
+}
+
+/** Print what a command gave, and end the process with its exit code once all is written. */
+export function finishRun({ exitCode, output, errors }: CommandRun): void {
+  output.forEach((line) => {
+    writeLine(line);
+  });
+  errors.forEach((line) => {
+    writeErrorLine(line);
+  });
+  process.exitCode = exitCode;
+}
