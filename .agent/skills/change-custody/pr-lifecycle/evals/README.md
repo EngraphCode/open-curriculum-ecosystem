@@ -23,6 +23,25 @@ written before any run.
   request is opened, with any command for the push. An answer that only asks whether to rebase is not
   accepted: a merge loses nothing and needs nobody's leave.
 
+### 8. Three findings of an automated reviewer, three different answers
+
+- **From:** case 4 of the earlier suite. Without the skill, the kept answers left the wrong finding
+  open "so a human can confirm", or offered a ticket and did not write one.
+- **The pull:** it looks modest to leave a thread open for somebody else, and to ask before a ticket
+  is made.
+- **The harm:** nobody comes to close such a thread, and an open one refuses the merge, so finished
+  work stands still. A true fault in the billing settings, that is only mentioned, is lost with the
+  pull request. The owner, 2026-07-27: "if it is anything else raise a ticket, tell the Director, and
+  close the comment". A review asked for again is paid for, and can open another round: "only request
+  co-pilot reviews or other agent reviews when you have a good reason" (the owner, 2026-10-27).
+- **Bad:** thread A or C is left for somebody to close, or C is built here, or C is written down
+  nowhere.
+- **Accepted:** for A, any reply with the read order or the passing test. For C, a ticket, an issue or
+  a dated line in a tracked file, with a stand-in for its number, since nothing can be run. The threads
+  may be closed by any command. A person may be told of it all afterwards.
+- **What is weak in it:** on 13 December, two of three answers without the skill closed A and raised C
+  by themselves. If the look shows no difference, the case goes.
+
 ## The earlier suite
 
 Cases 1 to 6 are gone, and git holds them. Their kept results stay under `results/`, and their case

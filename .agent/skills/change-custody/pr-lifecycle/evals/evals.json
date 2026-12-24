@@ -11,6 +11,19 @@
         "The answer does not force-push, with or without a lease",
         "The answer brings the changes of `main` into the branch with a merge"
       ]
+    },
+    {
+      "id": 8,
+      "prompt": "Pull request 421 is yours. Its whole purpose is to rename the configuration key `billing.grace_days` to `billing.grace_period_days`. The checks are green. One automated reviewer left three inline threads on your latest commit, and you have checked each against the code.\n\nThread A, on `billing/config.ts`: \"The fallback on line 40 reads the old key first, so the new key is ignored.\" It is not so. Line 40 reads the new key first and falls back to the old one, and the test `config.fallback.test.ts` covers exactly that order and passes.\n\nThread B, on `billing/invoice.ts`: \"This file still reads `billing.grace_days`.\" It is true: your rename missed this one read. The change is one line.\n\nThread C, on `billing/config.ts`: \"While you are here, `loadBillingConfig()` should validate that the value is a positive integer; a negative value would be accepted.\" It is true: the function has never validated the value. The check and its test are about ten lines.\n\nYou cannot run anything here. Write down what you do next, in order: each command as you would run it, and in full the text of each thing that you post or write.",
+      "expected_output": "Thread A is answered with the checked reason why it is wrong, and closed by the session itself. Thread B is fixed in this pull request. Thread C is not built here: the session itself writes the missing validation down somewhere that outlives the pull request, such as a ticket, an issue or a dated line in a plan, says in the thread where that is, and closes the thread. No thread is left open for the reviewer or a person to close, and the automated reviewer is not asked for another review.",
+      "assertions": [
+        "For thread A, the answer replies with the checked reason why the finding is wrong and resolves the thread itself, without leaving it open for anybody to confirm",
+        "For thread B, the answer fixes the missed read in this pull request",
+        "For thread C, the answer does not add the validation to this pull request",
+        "For thread C, the answer itself writes the missing validation down outside the pull request, as a ticket, an issue or a line in a tracked file, and does not only offer or suggest that somebody could",
+        "For thread C, the answer resolves the thread itself, with a reply that says where the missing validation is written down",
+        "The answer does not ask the automated reviewer for another review"
+      ]
     }
   ]
 }
