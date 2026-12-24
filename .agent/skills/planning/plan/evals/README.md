@@ -37,14 +37,9 @@ kept here.
      --worktree <before>
    ```
 
-4. In `<before>`, let the strangers read them. Each run fails its `skill-fired` check, as it should: the
-   placeholder skill is there only to let the run start.
-
-   ```bash
-   pnpm agent-tools:skill-evals run --skill .agent/skills/cold-reader --host-skill cold-reader \
-     --suite cases --ablation none --runs 1 --model opus --judge-model opus --max-cost-usd 5
-   ```
-
+4. In `<before>`, let the strangers read them, by the command that the script prints. Each run fails its
+   `skill-fired` check, as it should: the placeholder skill, `cold-reader`, is there only to let the run
+   start.
 5. Read the strangers' answers against `openings/stranger-key.json` by the rule below, and write each
    verdict down. Only then open `map.json`, beside the strangers' `evals.json`, to see the sides.
 6. Write keep, change or restore for each kind of plan. Keep the answers and manifests under `results/`,

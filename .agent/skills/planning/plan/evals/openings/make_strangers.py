@@ -8,7 +8,8 @@ Run, from the worktree that holds the text under test:
 The answers folders are those that `skill-evals run` keeps. Only the cases that
 `stranger-key.json` names are read. The worktree is one to throw away: the script writes in it a
 placeholder skill, `cold-reader`, since the runner starts only from a skill, with the strangers'
-cases as its evals. Beside them it writes `map.json`, which says which side each stranger read.
+cases as its evals. Beside them it writes `map.json`, which says which side each stranger read, and
+it prints the command that runs them.
 
 Exit 0 when every opening became a case, 1 when an answer holds no plan, 2 for a mistake in the call.
 """
@@ -26,6 +27,11 @@ from typing import Dict, List, NamedTuple, Optional, Tuple
 
 KEY_PATH = Path(__file__).resolve().parent / "stranger-key.json"
 WORD_LIMIT = 100
+SKILL_FOLDER = ".agent/skills/cold-reader"
+STRANGERS_COMMAND = (
+    f"pnpm agent-tools:skill-evals run --skill {SKILL_FOLDER} --host-skill cold-reader"
+    " --suite cases --ablation none --runs 1 --model opus --judge-model opus --max-cost-usd 5"
+)
 PLACEHOLDER = """---
 name: cold-reader
 classification: active
@@ -178,13 +184,15 @@ def main(argv: List[str]) -> int:
     if not cases:
         parser.error("no answer in those folders holds a plan of a case that the key names")
 
-    skill = options.worktree / ".agent" / "skills" / "cold-reader"
+    skill = options.worktree / SKILL_FOLDER
     write_text(skill / "SKILL-CANONICAL.md", PLACEHOLDER)
     write_text(options.worktree / ".claude" / "skills" / "cold-reader" / "SKILL.md", PLACEHOLDER)
     suite = {"skill_name": "cold-reader", "standing": "placeholder", "evals": cases}
     write_text(skill / "evals" / "evals.json", as_json(suite))
     write_text(skill / "evals" / "map.json", as_json(who_read_what))
-    print(f"{len(cases)} openings written. Read every answer before you open map.json.")
+    print(f"{len(cases)} openings written. In that worktree, let the strangers read them:")
+    print(f"  {STRANGERS_COMMAND}")
+    print("Read every answer before you open map.json.")
     return 1 if without_plan else 0
 
 
