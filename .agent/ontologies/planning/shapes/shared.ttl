@@ -562,7 +562,7 @@ rule:closing-judgement a sh:PropertyShape ;
   sh:path plan:judgement ;
   sh:maxCount 1 ;
   sh:datatype xsd:string ;
-  sh:message "`closed` has at most one `judgement`, in words, written when the work plan ends: what the judge found, in one sentence, with the address of their own words." .
+  sh:message "`closed` has at most one `judgement`, in words, written when the work plan ends: what the judge found, in one sentence, with the address of their own words, from `https://` on." .
 
 # Where `as` is missing, is not on the list, or there are two, closing-as says so and the next two say
 # nothing. An empty text is refused before any rule is asked.
