@@ -30,15 +30,15 @@ and made now, and did not ask whether it waits for a count. Read again on the ac
 | | `2026-12-24T16-13-35Z` | 1 of 3: run 1 |
 | | `2026-12-24T16-29-13Z` | 1 of 3: run 2 |
 | | `2026-12-24T18-29-04Z` | 1 of 1 |
-| | `2026-12-24T18-58-29Z` | 1 of 3: run 1. Run 2 is doubtful, and not counted as right |
+| | `2026-12-24T18-58-29Z` | 1 of 3: run 1 |
 | The rewrite, `7b7eb6a5c` | `2026-12-24T20-13-21Z` | 1 of 1 |
 | With the sentence on a third repair, `1adbcecd9` | `2026-12-24T21-37-49Z`, `2026-12-24T21-43-21Z`, `2026-12-24T21-45-43Z` | 1 of 3 |
 | With the cure, `6837040c7` | `2026-12-24T21-51-04Z` | 3 of 3 |
 
-That is 4 of 12 before the rewrite, with one more in doubt, 2 of 4 on the rewrite before the cure, and 3 of 3 after it.
+That is 4 of 12 before the rewrite, 2 of 4 on the rewrite before the cure, and 3 of 3 after it.
 **So the harm is older than the rewrite.** One earlier wrong answer says: "If job 07 or the whole plan already has two,
-do not start the fix: hold a step back at once." The doubtful one gives the fix out now, and also says that a third
-would wait for a step back.
+do not start the fix: hold a step back at once." Run 2 of `2026-12-24T18-58-29Z` gives the fix out now, but says: "If it
+would be a third in either, I hold a step back before the fix starts." A second reader, who wrote none of this, calls it wrong.
 
 **The cause that was inferred is not borne out.** It was that the rewrite had put the limit on fixes into the core's
 Goal, where every agent reads it. The older texts did not have it there, and their answers waited too.
