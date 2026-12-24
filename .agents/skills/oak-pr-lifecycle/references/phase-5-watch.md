@@ -48,7 +48,10 @@ Part of [the `pr-lifecycle` skill](../SKILL.md). Read this when waiting on check
   60-second tick (state, merge state, head, the check rollup counted by state,
   unresolved threads, reviews bound to the head; a connection that reports
   truncation is paged within the tick, as item 1 requires) and prints one line only when that
-  reading changes, ending only on MERGED or CLOSED. It also prints a heartbeat
+  reading changes, ending only on MERGED or CLOSED. Use the platform's Monitor tool for this,
+  and never a shell script of your own left running outside it (the human engineer,
+  9 December 2026: "please always, ALWAYS use a proper monitor for watching PRs, not an
+  arbitrary shell script"). The loop also prints a heartbeat
   line at a fixed cadence (every tenth tick) and a line when it exits for any
   other reason, so a dead or hung watcher is told apart from a quiet pull
   request (F-164's expected shape); the heartbeat is liveness, never state. No tool provides that
