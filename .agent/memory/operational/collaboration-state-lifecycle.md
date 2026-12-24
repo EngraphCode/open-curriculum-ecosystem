@@ -45,48 +45,6 @@ pnpm agent-tools:collaboration-state -- identity preflight --platform codex --mo
 3. Use the default `freshness_seconds` (14400 = 4 hours) for most
    slices. Long sessions either set a larger value at open time or
    refresh `heartbeat_at`.
-4. Before staging or committing, open a short-lived `git:index/head`
-   claim with `freshness_seconds: 900`, append a shared-log note when
-   useful, post a commit-queue intent for the intended bundle
-   (`pnpm agent-tools commit-queue enqueue`), and close it
-   immediately after success, failure, or abort.
-
-## Commit Queue
-
-Since registry schema 1.4.0 the queue is a per-intent, machine-local store
-beside `active-claims.json` (`commit-queue/`, one file per intent with a
-one-hour TTL from its last write; `commit-queue list` is the view; owner
-ruling QUEUE-LOCAL, 2026-08-17 — the queue is never in version control). The
-queue is FIFO by `queued_seq` and advisory: agents use it to decide whose
-commit turn is next, but it does not mechanically refuse work. PDR-029 defines the queue as the
-observable artefact for the shared git transaction / authorial-bundle
-tripwire; this file records the operational recipe.
-
-Use `pnpm agent-tools:commit-queue --` through the commit skill:
-
-1. `enqueue` before staging with the active claim id, exact repo-relative
-   files, and draft commit subject.
-2. `phase --phase staging`, then stage explicit files only.
-3. `record-staged` after staging. This records `git diff --cached
-   --name-status` and a SHA-256 fingerprint over name-status plus
-   `git diff --cached --full-index --binary`.
-4. `verify-staged` immediately before commit. It requires: no fresh FIFO entry
-   ahead, staged file set equals queued files exactly, subject equals queued
-   subject, and fingerprint has not changed.
-5. `complete` after a successful commit. This removes the queue entry and
-   clears the claim pointer. A successful git commit is the durable record.
-6. `phase --phase abandoned` if the attempt stops before success.
-
-`expires_at` is the derived wall-clock expiry, `updated_at` plus the
-one-hour TTL (the **expired** term of the four-term vocabulary in
-conventions.md). Since 1.4.0 an expired intent is read as absent and swept
-by the next queue write — ephemera by the QUEUE-LOCAL owner ruling, not
-inspectable after expiry — and expiry never blocks another agent by itself.
-`session_counter` is intentionally absent from the intent schema.
-
-Commit-queue mutations reuse the same JSON transaction helper as active
-claims so parallel enqueue/phase/complete operations re-read current state
-inside the transaction window.
 
 ### Refresh During Work
 
@@ -121,7 +79,7 @@ Post-session janitors must not mark work as successful. If a known-ended
 session leaves a claim open past the session-close grace TTL, archive it as
 orphaned (with `closure.kind: "stale"`) and attach evidence of the missed
 close. Keep the per-type freshness
-window separate from this grace TTL: `git:index/head` and attention pings can
+window separate from this grace TTL: attention pings can
 expire in minutes, while normal active-work claims use the longer heartbeat
 window unless a session-end signal proves the owner session is gone.
 
@@ -233,7 +191,7 @@ Open or close escalation files through the same transaction helper using
 
 ## Protocol Observability
 
-`graduate § 7d` reports active/stale claims, commit queue entries,
+`graduate § 7d` reports active/stale claims,
 recent closures, open/stale decision threads, unresolved decision requests,
 open/stale sidebars, unacknowledged or evidence-missing joint decisions,
 active escalations, and malformed state.

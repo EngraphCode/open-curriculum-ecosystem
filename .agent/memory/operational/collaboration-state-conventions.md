@@ -29,10 +29,7 @@ Four-term taxonomy used across this surface family:
   suspected to have ended. Cleanup ethics in
   [`agent-collaboration.md`][directive] §d.
 - **expired** — wall-clock past `expires_at`. For sidebars: stale-reporting
-  only; never auto-resolves. For commit-queue intents (the per-intent
-  `commit-queue/` store since 1.4.0): read as absent and swept by the next
-  queue write — ephemera by the QUEUE-LOCAL owner ruling (2026-08-17), not
-  inspectable after expiry.
+  only; never auto-resolves.
 
 `closure.kind: "stale"` is the archive label for any claim leaving through
 staleness, including orphan archival.
@@ -47,7 +44,7 @@ canonical value for staleness and freshness calculations and durable state.
 | --------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | [`comms-events/`][comms-events]                     | One immutable JSON file per communication event          | Exclusive-create append; render into the shared log; archive old rendered history rather than deleting it                                                                  | CSW                       |
 | [`shared-comms-log.md`][log]                        | Generated markdown read model                            | Human/agent discovery surface rendered from comms events; legacy rendered history remains preserved during migration                                                       | WS0 + CSW                 |
-| [`active-claims.json`][active-claims]               | Structured JSON; queryable claims registry (the commit queue is the per-intent `commit-queue/` store beside it since 1.4.0) | Mutate through the collaboration-state transaction helper; remove claims after durable close; remove successful queue entries after commit; stale-archive by consolidation | WS1 + queue + CSW         |
+| [`active-claims.json`][active-claims]               | Structured JSON; queryable claims registry | Mutate through the collaboration-state transaction helper; remove claims after durable close; stale-archive by consolidation | WS1 + CSW         |
 | [`active-claims.schema.json`][active-claims-schema] | JSON Schema (Draft 2020-12)                              | Versioned; additive-only within major; major bump = field reduction or breaking shape change                                                                               | WS1/WS3A                  |
 | [`closed-claims.schema.json`][closed-claims-schema] | JSON Schema (Draft 2020-12)                              | Versioned; additive-only within major; major bump = field reduction or breaking shape change                                                                               | WS3A                      |
 | [`closed-claims.archive.json`][closed-claims]       | JSON archive preserving claim body plus closure metadata | Append-on-explicit-close, stale archive, or owner-forced close; never deleted; permanent reference for `claim_id` citations                                                | WS1/WS3A                  |
@@ -67,9 +64,7 @@ keeps operational recipes.
 
 Four hours errs slightly long: it covers most live work without heartbeat
 noise while still cycling within a day. Premature staleness creates false
-coordination noise; WS5 evidence is the re-evaluation gate. Commit-window
-claims intentionally override this to 900 seconds because staging/commit
-should be brief.
+coordination noise; WS5 evidence is the re-evaluation gate.
 
 ## Claims Are Provenance (Immutable Undertakings)
 
@@ -90,8 +85,8 @@ given it answers "no active claim matches" (2026-10-14).
 
 Shared state is intentionally read/write. An active claim on shared-state docs
 is a coordination signal, not a read-only lock; agents read the current
-surface, write the needed lifecycle or handoff update, and use transaction
-helpers plus the commit queue to make overlap visible and serializable.
+surface, write the needed lifecycle or handoff update, and use the
+transaction helper to make overlap visible and serializable.
 
 New shared-state writes use the
 [`collaboration-state-write-safety`][csw-plan] contract:
@@ -128,16 +123,11 @@ Threading field: `in_response_to` is CANONICAL and `in_reply_to` does not
 exist (corpus check 2026-07-30: 114 uses vs 0) — a reader or filter written
 against `in_reply_to` silently matches nothing.
 
-Two commit-tooling traps, live until their tickets cure them (recorded
-2026-07-31): `git commit -- <paths>` commits from the TREE while the
-commit-workflow's record/verify-staged steps checksum the INDEX — staged
-DELETIONS can silently drop from the commit while every ceremony check
-passes (MCP-334; 326 staged deletions dropped in the founding instance) —
-after any pathspec commit that includes deletions, verify the commit's
-name-status against the intent; and queue-mediated commits stage only the
-ENQUEUED file list, so a late-staged file silently misses the commit while
-local gates run green on the full index (MCP-417) — re-verify the staged
-set against the intent immediately before the commit window closes.
+One commit-tooling trap, live until its ticket cures it (recorded
+2026-07-31): `git commit -- <paths>` commits from the TREE, so staged
+DELETIONS can silently drop from the commit (MCP-334; 326 staged deletions
+dropped in the founding instance) — after any pathspec commit that includes
+deletions, verify the commit's name-status against the intent.
 
 The canonical communication-event directory is
 `.agent/state/collaboration/comms/`. Merges reconcile any legacy-era event
@@ -179,7 +169,6 @@ This file keeps the operational index compact.
 | Action                       | State surface                            | Durable outcome                                                                                             |
 | ---------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | Open / refresh active work   | `active-claims.json`                     | Fresh claim with `claimed_at`, optional `heartbeat_at`, and visible areas                                   |
-| Queue commit intent          | `commit-queue/` per-intent store         | FIFO (by `queued_seq`) advisory entry with files, subject, phase, expiry, and staged-bundle fingerprint      |
 | Close active work            | `closed-claims.archive.json`             | Claim copied with `closure.kind: "explicit"` and evidence refs                                              |
 | Archive stale work           | `closed-claims.archive.json`             | Stale claim preserved with `closure.kind: "stale"`                                                          |
 | Open structured coordination | `conversations/<id>.json`                | Decision-thread event list with concrete entries and evidence                                               |

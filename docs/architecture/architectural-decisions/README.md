@@ -230,7 +230,7 @@ New to the repo? Read these five ADRs first for the architectural foundations:
 - [ADR-177: Asymmetric-Cure Enforcement for Staging](177-asymmetric-cure-enforcement-in-staging.md)
   (`git commit -- <pathspec>` may cure unstaged noise outside the intended
   bundle, but must not hide defects inside the staged boundary; Accepted
-  2026-05-11)
+  2026-05-11; superseded in part 2026-12-24, its check withdrawn with the commit queue)
 - [ADR-178: Agent-Tools Build Isolation](178-agent-tools-build-isolation.md)
   (`agent-tools` is consumed as built `dist/`, not via hidden source-on-each-
   invocation runtime compilation; Accepted 2026-05-11)

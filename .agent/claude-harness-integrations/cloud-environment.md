@@ -360,7 +360,7 @@ under the fallback ruling above.
   hosts probed with `curl`, 20 returned a proxy 403; `github.com` and
   `raw.githubusercontent.com` answered. The fetch tool and `curl` disagree about the network,
   so probe hosts with `curl` in one command before concluding one is closed.
-- **A fresh cloud checkout has no claims registry (2026-11-07).** `commit-queue list` refuses
+- **A fresh cloud checkout has no claims registry (2026-11-07).** `claims status` refuses
   until `.agent/state/collaboration/active-claims.json` is seeded with the tool's own seed
   line. `claims open --area-kind` takes `files`, not `path`.
 - **The cloud stop hook asks for a push whenever commits are unpushed (2026-11-12)**, while the
