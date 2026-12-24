@@ -76,15 +76,20 @@ Practice change.
 2. Find its definition in the register: the roster's specialist for one domain, the `reviewer` for a
    general review. A role with none starts with its brief.
 3. Write the brief by `roles.md` §Briefs, with each limit in words, not a rule's name: what it may
-   not touch or may only read, whose name it writes under. A limit that binds you binds it. Name a
-   change by an exact verb. A `reviewer` gets its perspective, its stance and only what the
-   perspective's **Given** lists; this host has no table of review sizes.
+   not touch or may only read, whose name it writes under. A limit set by the owner, the repository
+   or a refusal binds it too; the limits of your own role do not. Name a change by an exact verb. A
+   `reviewer` gets its perspective, its stance and only what the perspective's **Given** lists; this
+   host has no table of review sizes.
 4. An Implementer, a builder and any other agent that will write or act outwardly or whose report
    others rely on first says the job back and changes nothing: open its brief with that. Before you
-   answer, a fresh `reviewer` checks it against the brief and the owner's words. A Runner says
-   nothing back; a planner, a reviewer or an adjudicator only where its brief asks. Where nobody can
-   answer, the brief says to go on without waiting, and you start the reviews it then owes
-   (`sweeps-when-unreviewed`).
+   answer, a fresh `reviewer` from the `goal` perspective checks it against the brief and the owner's
+   words. A Runner says nothing back; a planner, a reviewer or an adjudicator only where its brief
+   asks. Where nobody can answer, the brief says to go on without waiting for that answer, that this
+   approves nothing and that every other order to stop still holds, and you start the reviews it
+   then owes (`nobody-can-answer` and `sweeps-when-unreviewed`, in `components/behaviours/`).
+5. For the model to pass, what the brief says if it proves wrong, reading what comes back, and
+   removing anything on an agent's word, follow "How a Job Is Delegated" in
+   `templates/coordinator.md`, with yourself as the starter.
 
 ### Add or Change a Role
 

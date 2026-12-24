@@ -212,7 +212,7 @@ silence.
    marks each fact the job rests on as checked now, from a fixture, or inferred, and says: if something
    named here is missing, or the job or a limit proves wrong, stop and report, and make nothing like
    it; if only a fact is wrong, go on by the true one and say so. Where a say-back is owed, it opens
-   with that instruction. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7).
+   by asking for it. Before new work, read the work-in-progress count (`pr-lifecycle` phase 7).
 2. **A say-back, checked before the job starts.** An Implementer or a builder, and any other agent
    that will write or act outwardly or whose report others will rely on, first says the job back and
    changes nothing. A Runner says nothing back; a planner, a reviewer or an adjudicator only where its
