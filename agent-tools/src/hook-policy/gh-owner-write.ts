@@ -1,4 +1,5 @@
 import { MAX_NESTED_SCAN_DEPTH } from './argv-nested.js';
+import type { ReadCommands } from './command-reading.js';
 import { isApiReadOrReview } from './gh-api-request.js';
 import {
   exportedAfter,
@@ -101,18 +102,19 @@ function levelWrites(segments: Segments, outer: Level): boolean {
 }
 
 /**
- * Whether a line runs such a write. Its first reading is the line as the shell
- * reads it; a second, where there is one, is its text with the quoting blanked,
- * in which a substitution's body stands beside the commands.
+ * Whether a line runs such a write in any of its readings. Each is judged from
+ * the start with no token, so a token counts only in the reading that gives it.
+ * In a reading of the line's text, whose quoting is blanked, a substitution's
+ * body stands beside the commands.
  */
-export function writesAsOwner(readings: readonly Segments[]): boolean {
-  return readings.some((segments, index) =>
+export function writesAsOwner(readings: readonly ReadCommands[]): boolean {
+  return readings.some(({ segments, reading }) =>
     levelWrites(segments, {
       depth: 0,
       exported: false,
       captured: false,
       names: namesWithin(null),
-      reading: index > 0 ? 'text' : 'line',
+      reading,
     }),
   );
 }

@@ -27,6 +27,10 @@ describe('a command that would print the whole environment', () => {
     expect(findBlockedPattern(command, [PRINTS_ENVIRONMENT])).toBe(PRINTS_ENVIRONMENT);
   });
 
+  it('is found in any one way of reading a hash after a parenthesis', () => {
+    expect(findBlockedPattern("ls (#a)'x\n'; env", [PRINTS_ENVIRONMENT])).toBe(PRINTS_ENVIRONMENT);
+  });
+
   it.each([
     'env | sort',
     'env 2>&1 | sort | head -50',

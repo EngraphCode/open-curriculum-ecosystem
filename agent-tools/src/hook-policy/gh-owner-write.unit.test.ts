@@ -216,6 +216,16 @@ describe('gh-owner-write — gh that is not the command word is no invocation', 
   });
 });
 
+describe('gh-owner-write — each reading of a hash after a parenthesis is judged alone', () => {
+  it('refuses a write in a reading that exports no token', () => {
+    expect(isRefused("(#a) don't\nexport GH_TOKEN=x #'; gh pr comment 1")).toBe(true);
+  });
+
+  it('passes a write in a line that exports a token in every reading', () => {
+    expect(isRefused('export GH_TOKEN=x; ls (#i)a*; gh pr comment 1')).toBe(false);
+  });
+});
+
 describe('gh-owner-write — the refusal', () => {
   it('gives the route to take instead, and does not warn the agent off it', () => {
     const { permissionDecisionReason } = buildPreToolUseDenyResponse({

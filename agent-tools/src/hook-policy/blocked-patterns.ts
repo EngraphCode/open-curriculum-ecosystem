@@ -117,7 +117,10 @@ function entryMatchesCommand(entry: BlockedPatternEntry, reading: CommandReading
     case 'env-file-print':
       return carriesCommand(reading, printsEnvFile);
     case 'environment-print':
-      return printsEnvironment(reading.commands()[0] ?? []);
+      // Not the line's text as commands: there a word such as `set` in prose is one.
+      return reading
+        .commands()
+        .some((read) => read.reading === 'line' && printsEnvironment(read.segments));
     case 'gh-owner-write':
       return writesAsOwner(reading.commands());
     default:
@@ -148,7 +151,7 @@ function matchesText(entry: BlockedPatternEntry, reading: CommandReading): boole
 }
 
 function carriesCommand(reading: CommandReading, test: SegmentTest): boolean {
-  return reading.commands().some((segments) => someCommand(segments, test));
+  return reading.commands().some(({ segments }) => someCommand(segments, test));
 }
 
 /** Token-subsequence match: pattern tokens appear in order among command tokens. */

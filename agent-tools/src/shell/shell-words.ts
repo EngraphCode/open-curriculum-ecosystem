@@ -217,7 +217,7 @@ function scanAt(command: string, index: number, state: ScanState): number {
     scanHeredoc(command, index, state) ??
     scanOperator(command, index, state) ??
     scanQuoting(command, index, state) ??
-    findCommentEnd(command, index, state.inWord);
+    findCommentEnd(command, index, state);
   if (consumed !== null) {
     return consumed;
   }
