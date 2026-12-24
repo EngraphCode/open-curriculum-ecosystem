@@ -196,7 +196,8 @@ retired:
 
 An audit of what one computer alone holds finds every clone itself, lists every ref in each
 with `git for-each-ref` and no pattern, and calls nothing local-only until every remote that
-may hold it has been searched.
+may hold it has been searched. It also reads what no ref list shows in full: `git stash list`,
+each worktree's `HEAD`, and its uncommitted and untracked files.
 
 A follow-up pointer named at lane close is a record-binding question of the same kind:
 it is mirrored into a TRACKED home — the owning plan node's dispositions table, or the

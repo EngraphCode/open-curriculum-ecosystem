@@ -788,7 +788,7 @@ Director's landing record of 2026-09-06, event f05a54da).
   and empties, before it evaluates the argument, so a raise in `compute()` leaves an empty
   file. Compute first, then open (2026-10-01: a decision record was emptied and restored).
   After a script writes a page, read the diff's size before the commit: an addition that
-  deletes lines is wrong.
+  deletes lines you did not mean to change is wrong.
 - **A computed listing printed into a seat's context gets a bound**: a line count or a heading
   list first, then the range that is needed. One unbounded read of a ledger of long rows cost
   about 28,000 tokens (2026-10-02).

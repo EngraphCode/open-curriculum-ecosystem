@@ -98,10 +98,10 @@ Read the one for the point you are at, in full, before acting at that point.
 
 ## Ground First (reading order)
 
-Read in the order below; each step leads to the surfaces the next step assumes. Where this
-environment runs commands, first run `git fetch origin` and count what the checkout lacks
-(`git rev-list --count HEAD..origin/<default branch>`): if it is behind, read these pages from
-the remote branch with `git show`.
+Read in the order below; each step leads to the surfaces the next step assumes. Where commands
+run and there is an `origin`, first run `git fetch origin`. If the checkout is behind the default
+branch (`git rev-list --count HEAD..origin/<default branch>`), read each tracked page that your
+own branch has not changed from there with `git show`, and the rest from disk.
 
 Ground with the proper instruments. Dumping a corpus into context (whole
 files, whole diffs) is unreadable at the altitude the work needs and forces
