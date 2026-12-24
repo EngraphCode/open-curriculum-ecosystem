@@ -70,6 +70,7 @@ function executeSuites(
       suite: plan.suite,
       cases: plan.cases,
       scaffold: plan.scaffold,
+      writes: plan.writes,
       replacements,
     };
     const record = executeSuite(suiteRun);

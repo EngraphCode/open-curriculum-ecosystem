@@ -101,9 +101,11 @@ long ago, more than 24 hours or at a time still to come, so that somebody asks;
 which work plans are ready, in the order in which to take them up; what blocks each of the
 others; and what is stated with nobody acting on it. `--map` adds what serves
 what. By itself it reads this repository's own plans. For another repository's,
-give `--root <repository>=<whole path>`, with the folder that holds them. Work
-is taken when the Coordinator who runs its delivery plan writes `taken_by` and
-`taken_at` in its file; until then it is ready to everybody who looks. It is a
+give `--root <repository>=<whole path>`, with the folder that holds them. The
+Coordinator who runs a delivery plan gives its work out. Work is taken when the
+agent that takes it writes `taken_by` and `taken_at` in its file, in its first
+commit. Until that commit reaches a checkout, the command there still counts the
+work as not taken. It is a
 command of its own, and no topic of the unified entrypoint, which would
 otherwise load the graph engines for every topic. It reads the rules from
 `.agent/ontologies/planning` in the checkout that it is run in, and it needs
@@ -551,9 +553,9 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, coordination glyphs, model,
 context/usage percentages, and git location. Environment controls:
 
-- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`.
-  Unset or blank, there is no logo. A name that matches none shows no logo and
-  a loud statusline warning.
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`,
+  `jcdotnet`, `engraph` or `practice`. Unset or blank, there is no logo. A name
+  that matches none shows no logo and a loud statusline warning.
 - `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` shows a holiday's logo while
   the holiday lasts, in place of the organisation's if there is one: a
   Christmas tree from 1 December to 6 January, by the computer's local date.
@@ -561,7 +563,7 @@ context/usage percentages, and git location. Environment controls:
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
   `reduce` (case-insensitive) to hold a logo on its first frame; other
   values leave motion on. A logo moves one frame at each redraw, and only
-  then.
+  then; `engraph` has one frame, so it stays still.
 - `PRACTICE_STATUSLINE_LOG_FILE` — diagnosis logging: set to a path ending
   `.log` and the adapter appends one timestamped line per invocation
   carrying the stdin payload as received — terminal line breaks
@@ -661,13 +663,26 @@ trigger examples) through the host eval runner, `claude plugin eval`, and retain
 - A case in `evals.json` may declare `workspace`, a list of `{ "path", "content" }` files the agent finds in its
   working directory when the case starts, for a method that reads a repository. Each path is relative, in letters,
   digits, `.`, `_` and `-`, with no dot segment, and names no session configuration (`.claude`, `.git`, `.mcp.json`,
-  `CLAUDE.md`, `CLAUDE.local.md`, at any depth, in any case); two paths of one case that are the same, differ only by
-  case, or are a file and a directory of it are refused. The files are projected as data under
+  `CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md`, at any depth, in any case); two paths of one case that are the same,
+  differ only by case, or are a file and a directory of it are refused. The files are projected as data under
   `workspaces/<case>/` at the plugin root, outside the eval directory (the runner takes every `case.yaml` below that
   directory for a case), and each such case gets one `scaffold.sh` whose text is the same for every case and copies
   the directory named after its own; no path or content is ever written into shell. The runner is passed `--scaffold`
   only for a suite whose selected cases declare a workspace, and runs the script as the operator in the agent's
   working directory, once per arm, so both arms find the same files (observed on the runner on 2026-12-10)
+- A case may declare `writes`, a list of `{ "path", "assertions" }` files the agent is to leave in its working
+  directory, new or edited, for a skill that exists for an act and not for an answer. The rules for a `workspace` path
+  hold for each path, and a path may name a workspace file, which the agent then edits. Such a case is given Write and
+  Edit, and no other tool beyond those every case has. The runner takes its grant for a whole suite, so the tool passes
+  `--allow-tools 'Write(*)' 'Edit(*)'` only when a selected case declares `writes`, and every other case and every
+  trigger example has both tools disallowed by name. Each declared file is kept, every machine-local path scrubbed,
+  under `files/<case>.<arm>.<run>/` in the run's evidence, as `write-01.txt` for the first file, `write-02.txt` for the
+  second and so on. The manifest lists every one for every run that left a trace (`suites[].written`): the declared
+  `path`, and in `kept` the copy, or `null` for a file the run did not leave, whose judges the runner then fails
+  (observed on runner 2.1.358). A result kept under a manifest `schema_version` before 1.6.0 carries no such list. A
+  file that was not declared is not kept. Read the kept files before you commit them, as you read the answers. For a
+  case that writes, a symlink in the agent's working directory stops the run: the runner's folder is left in place and
+  no manifest is written
 - `project --skill <canonical dir> --host-skill <name> --out <dir>` — write the same projection for inspection; nothing
   runs
 - `--suite all|cases|triggers`, `--case <glob>` (narrows within each suite; an emptied suite is not invoked; a glob that matches both a `case-` and a `trigger-` name is refused, and a suite whose result names a case it was not asked for fails before the next suite runs),
@@ -689,7 +704,10 @@ threshold would exit 1 on any case below 1.0; the tool passes `--threshold 0` an
 result, which is the evidence.
 
 Each case is judged by one `llm` grader per assertion (`graders/assertion-01.md`, `assertion-02.md`, …, numbered in the
-fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). A judge's result is a majority of
+fixture's order) and one for the expected outcome (`graders/expected-outcome.md`). An assertion about a written file has
+a judge of its own too (`graders/write-01-assertion-02.md` is the second assertion about the first file), which is shown
+that file and not the response; the judge of the expected outcome is shown the response and told which files it is not
+shown. A judge's result is a majority of
 pass or fail votes with no reason, so one judge over every assertion could not say which assertion failed. Every
 grader carries weight 1: the runner scores a run as the weight of its passed scored graders over the weight of all of
 them and passes it only at a score of 1 (read from the binary of runner 2.1.336), so a run passes only when every
@@ -730,7 +748,7 @@ pnpm agent-tools:skill-evals project --skill .agent/skills/planning/user-value -
 
 The runner is a per-user install resolved by name on the operator's PATH: the run already loads the repository's own
 skills into an agent under `--trust-plugin`, so PATH resolution adds no trust boundary the run does not already cross;
-only suites the repository authored are run.
+only suites the repository authored are run, those that let the agent write files included.
 
 ## `codex-exec` quick reference
 

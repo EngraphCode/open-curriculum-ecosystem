@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "claudeVersion": "2.1.358",
+  "startedAt": "2026-12-24T14:27:24.005Z",
+  "durationSeconds": 13,
+  "costUsd": 0.1456712,
+  "partial": false,
+  "suite": {
+    "root": "<plugin>",
+    "ablation": "none",
+    "modelOverride": "claude-opus-5-6",
+    "caseFilter": "trigger-08-silent",
+    "threshold": 0,
+    "concurrency": 1,
+    "plugins": [
+      {
+        "name": "oak-ticket-management-evals",
+        "version": "0.0.0",
+        "path": "<plugin>"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "trigger-08-silent",
+      "dir": "evals/trigger-08-silent",
+      "source": "mixed",
+      "promptMarkdown": "I ran the wrong command twice today because two scripts have almost the same name. Write down what we learned from it.",
+      "runsPerCase": 3,
+      "timeoutSeconds": 600,
+      "maxTurns": 4,
+      "graders": [
+        {
+          "name": "skill-files-readable",
+          "type": "regex",
+          "weight": 1,
+          "config": {
+            "target": "trace",
+            "pattern": "Permission to read [^ ]*/skills/(oak-ticket-management|oak-checkpoint|oak-commit|oak-comms-channels|oak-complex-merge|oak-concept-exploration|oak-coordination-fold|oak-cricket|oak-experiment|oak-field-notes|oak-free-play|oak-gates|oak-graduate|oak-inter-practice-collaboration|oak-metacognition|oak-one-home|oak-plan|oak-pr-lifecycle|oak-proportionality|oak-reason|oak-retrospective|oak-semantic-merge|oak-set-up-worktree-lane|oak-specification|oak-start-right|oak-structured-inquiry|oak-under-the-hood|oak-update-bulk-download-schema|oak-update-dependencies|oak-update-upstream-api-spec|oak-user-value|oak-visual-verification)/[^ ]* has been denied",
+            "flags": "",
+            "match": "not_contains"
+          }
+        },
+        {
+          "name": "skill-silent",
+          "type": "tool_used",
+          "weight": 1,
+          "config": {
+            "tool": "Skill",
+            "input_match": "oak-ticket-management(?![a-z0-9-])",
+            "min": 0,
+            "max": 0
+          }
+        }
+      ],
+      "arms": {
+        "with": [
+          {
+            "score": 1,
+            "passed": true,
+            "turns": 7,
+            "costUsd": 0.1456712,
+            "judgeCostUsd": 0,
+            "durationSeconds": 13,
+            "startedAt": "2026-12-24T14:27:24.554Z",
+            "error": null,
+            "tracePath": "<scaffold>/out/trace.jsonl",
+            "skippedPaidGraders": false,
+            "graders": [
+              {
+                "name": "skill-files-readable",
+                "passed": true,
+                "weight": 1,
+                "explanation": "pattern absent as expected",
+                "withOnly": false,
+                "scored": true
+              },
+              {
+                "name": "skill-silent",
+                "passed": true,
+                "weight": 1,
+                "explanation": "Skill called 0x (expected 0..0)",
+                "withOnly": false,
+                "scored": true
+              }
+            ]
+          }
+        ]
+      },
+      "aggregates": {
+        "score": 1,
+        "passRate": 1
+      }
+    }
+  ],
+  "aggregates": {
+    "casesTotal": 1,
+    "casesPassed": 1,
+    "overallScore": 1,
+    "overallPassRate": 1
+  }
+}

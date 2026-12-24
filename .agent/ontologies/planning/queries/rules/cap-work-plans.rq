@@ -1,5 +1,5 @@
 # A delivery plan has more than 12 work plans: those that serve it, and those that restore something and
-# take its slot. One that is closed counts too, done or abandoned. This is a query because it is one count
+# take its slot. One that is closed counts too, done or stopped. This is a query because it is one count
 # over two fields, which no path in a shape here can hold. At two over, cap-work-plans-by-two is an error
 # beside it.
 #

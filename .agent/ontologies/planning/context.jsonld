@@ -36,9 +36,11 @@
         "written": "https://example.org/oce/planning#written",
         "live": "https://example.org/oce/planning#live",
         "done": "https://example.org/oce/planning#done",
-        "abandoned": "https://example.org/oce/planning#abandoned"
+        "stopped": "https://example.org/oce/planning#stopped"
       }
     },
+    "why": "https://example.org/oce/planning#why",
+    "reconsider_when": "https://example.org/oce/planning#reconsiderWhen",
     "priority": "https://example.org/oce/planning#priority",
     "place": "https://example.org/oce/planning#place",
     "appetite": "https://example.org/oce/planning#appetite",
@@ -203,7 +205,7 @@
           "@type": "@vocab",
           "@context": {
             "done": "https://example.org/oce/planning#done",
-            "abandoned": "https://example.org/oce/planning#abandoned"
+            "stopped": "https://example.org/oce/planning#stopped"
           }
         }
       }

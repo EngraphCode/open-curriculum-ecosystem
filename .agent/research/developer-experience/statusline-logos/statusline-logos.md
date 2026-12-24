@@ -2,9 +2,10 @@
 
 This document records text-glyph renderings of the Oak National Academy acorn
 logo for use in terminals, markdown, READMEs, code comments, status lines, and
-other text-only contexts. How the statusline's Christmas logo was made is in
-[its own section](#the-christmas-logo); the rest of the page is about the
-Oak National Academy logo.
+other text-only contexts. How the statusline's other logos were made is in
+two sections at the end, [the Christmas logo](#the-christmas-logo) and
+[the jcdotnet, Engraph and Practice logos](#the-jcdotnet-engraph-and-practice-logos);
+the rest of the page is about the Oak National Academy logo.
 
 The **SVG is the source of truth**. Every rendering below is produced by
 rasterising that SVG and converting the pixels to glyphs — not by drawing the
@@ -563,3 +564,73 @@ Every frame was rendered by the real statusline renderer, its colour codes
 turned into HTML on a fixed grid of cells, and photographed in a browser on a
 dark and on a light background: that is the picture above. A terminal draws the
 same cells with its own font, so the thin gaps between rows may differ.
+
+---
+
+## The jcdotnet, Engraph and Practice logos
+
+Each is one data file in `agent-tools/src/claude/logos/`, named as its setting is:
+`jcdotnet`, `engraph` and `practice`.
+
+![The frames of the jcdotnet, Engraph and Practice logos beside sample statusline text, on a dark and on a light background](organisation-logos.png)
+
+- **jcdotnet.** Five rows by fourteen columns, made as the Oak National
+  Academy logo was: its vector drawing sampled by coverage. The first frame is the mark,
+  and the other three sample it a fraction of a dot to one side. It is in the terminal
+  theme's green.
+- **Practice.** Five rows by thirteen columns, 26 by 20 dots: a loop with a stroke of two
+  dots, open on the left, whose right end is a half circle, sampled by coverage. The two
+  lines inside were placed by hand, on the 7th and 14th rows of dots, each 16 dots long.
+  The first frame is the whole mark. In the other three a short light goes in along the
+  top, round the turn and back out along the bottom.
+- **Engraph.** Six rows by twelve columns, and still. The next section has its dots.
+
+### Drawing the Engraph logo again
+
+The vector drawing it comes from calls itself temporary, so it may have to be drawn again.
+It is a red hub with eight nodes round it, each joined to the hub by a spoke. As shares of
+its height, the drawing measures:
+
+| Part | Measure |
+| --- | --- |
+| Hub, with the red ring round it | radius 0.16 |
+| Node | radius 0.08 |
+| Centre of the four straight nodes | 0.42 from the hub's centre |
+| Centre of the four diagonal nodes | 0.31 across and 0.31 up or down |
+| Spoke | 0.07 wide, starting 0.20 from the hub's centre |
+
+Sampling those measures by coverage gives the first dots, and they were then finished by
+hand. This is the upper left quarter of the 24 by 24 dots. Mirror it to the right, then
+mirror the whole downwards, and pack each two by four dots into one braille cell:
+
+```text
+...........o
+..........oo
+...oo.....oo
+..oooo.....o
+..oooo.....o
+...ooo.....o
+......o....o
+.......o....
+..........rr
+.........rrr
+..oo....rrrr
+.oooooo.rrrr
+```
+
+The hub (`r`) fills whole cells and shares none with a spoke (`o`), because a cell has one
+colour. That is why the logo takes six rows: in five, the hub's edge and the spokes met in
+the same cells, so the hub looked square and the spokes broken.
+
+### Their colours
+
+The nodes and spokes of Engraph, and the light on Practice, are in the terminal's own text
+colour, which can be read on any background. The rest are fixed colours that keep the
+3:1 rule above on black and on white. On #1e1e1e, a common dark grey, the red is the
+closest to the limit.
+
+| Colour | Palette index | Against black | Against white | Against #1e1e1e |
+| --- | --- | --- | --- | --- |
+| Red (Engraph's hub) | 160 | 3.9:1 | 5.4:1 | 3.09:1 |
+| Rust (Practice's loop) | 166 | 5.5:1 | 3.8:1 | 4.4:1 |
+| Grey (Practice's inner lines) | 244 | 5.3:1 | 3.9:1 | 4.2:1 |

@@ -26,7 +26,7 @@ For each thread, open its next-session record at
 The row goes on the branch of the session's work, with its first records commit there. A session
 whose work has no thread writes no row: its claim carries its identity (owner, 2026-12-23).
 
-A Director's row is one of its own session records (`.agent/sub-agents/roles.md` §Director): it
+A Coordinator's row is one of its own session records (`.agent/sub-agents/roles.md` §Coordinator): it
 writes the row itself, in the worktree a delegate cut for its records.
 
 ## Derived identity default

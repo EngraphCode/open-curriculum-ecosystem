@@ -20,13 +20,13 @@ import {
 /** What a work plan can lack. */
 const MISSING = ['no-criteria', 'no-estimate', 'no-who-gains', 'not-agreed'] as const;
 /** What a work plan can wait for or conflict with. */
-const EDGES = ['ordering', 'abandoned', 'pull-request', 'conflict'] as const;
+const EDGES = ['ordering', 'stopped', 'pull-request', 'conflict'] as const;
 
 /** Why a work plan is not ready. */
 export type Blocker =
   | { readonly reason: (typeof MISSING)[number] }
   | {
-      readonly reason: 'ordering' | 'abandoned' | 'conflict';
+      readonly reason: 'ordering' | 'stopped' | 'conflict';
       readonly other: PlanName;
       readonly result: string | undefined;
     }
