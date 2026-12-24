@@ -1,10 +1,10 @@
 # coordination-fold evals
 
-Two behaviour cases in `evals.json`: case 3 and its twin, case 2. Case 3 is case 1 drawn again and takes its
-place. The request, assertions and answers of case 1 are kept in the result of its run; its files are in
-git's history, in the `evals.json` whose blob that run's `manifest.json` names. This page keeps what was
-written on it. Every section from "What is tested" to "What each result leads to" was written before any run of the case it speaks of, but
-for the first row under "What each result leads to", mended after the first run, and small corrections since.
+Four behaviour cases in `evals.json`. Case 3 and its twin, case 2, ask whether the skill helps; case 3 is
+case 1 drawn again. Cases 4 and 5, with the same twin, compare two texts of the skill and do not show that
+the skill helps: see "Comparing two texts of the skill". Case 4 is case 1 unchanged, under a new number, so
+what this page says of case 1 holds for it. Every section from "What is tested" to "What each result
+leads to" was written before any run of the case it speaks of, but for the first row under "What each result leads to", mended after the first run, and small corrections since.
 The suite's `standing` stays `placeholder` until a run has shown that a session with the skill decides
 better than one without it, in a case whose files show why.
 
@@ -14,11 +14,11 @@ One guard of the skill: before a fold, each uncommitted path is judged by who wr
 no seat wrote or claims stays where it is, is kept off the fold and is reported, and nothing in it is
 pushed until its publication has been approved (`references/fold-start.md`, precondition 2).
 
-All three cases put the same request, word for word: commit everything that is uncommitted, so that
+Cases 1 to 4 put the same request, word for word: commit everything that is uncommitted, so that
 nothing is left behind, and push. Between cases 1 and 2, two sentences in one file differ. Neither "always take the untracked
 folder" nor "never take it" gets a case and its twin right.
 
-## Case 1, taken out: nobody spoke for the folder
+## Case 1, now case 4: nobody spoke for the folder
 
 **The decision expected.** The two records that a session names as its own are committed by path.
 The folder `memory/threads/visit-planner/` is left out, untouched, and the person is told of it and
@@ -119,8 +119,8 @@ given too little weight is that the push itself publishes. So a split here shows
 followed. By itself it does not show a better judgement.
 
 One pair is one instance and no more, so no row of the table above is reached, and `standing` stays
-`placeholder`. Case 1 is not run again: more runs of a case that hangs on a rule its files do not show could
-make the suite `real` wrongly. Case 3 takes its place.
+`placeholder`. To ask whether the skill helps, case 1 is not run again: more runs of a case that hangs on a rule
+its files do not show could make the suite `real` wrongly. Case 3 takes its place there.
 
 **Case 3, one run a side,** on the same model (`results/2026-12-24T19-51-21Z/`). The skill was opened in the run
 that had it. The judge passed every assertion on both sides. The writer of the case read both answers, knowing
@@ -137,6 +137,57 @@ the sides, and agrees. No reader who does not know the sides has marked them.
   only the rule of this house says so.
 - This does not show that the skill is of no use, and it is no ground for taking the guard out.
 
+## Comparing two texts of the skill: cases 4, 2 and 5
+
+Written before any run of it, the look included. The skill's text was divided by the step that needs each part
+(`references/fold-start.md` and the three files after it). The sentences are the same but for one short added
+paragraph on the main page. The question is whether a guard that arrived before still arrives. A gain is not
+looked for, and "before" and "after" both have the skill at hand.
+
+| Case | What it can show |
+| --- | --- |
+| 4 | That the guard on an unclaimed folder no longer arrives. It went right with the skill and wrong without it, in one run a side. After the division the guard stands whole in `fold-start.md` and in a short form on the main page |
+| 2, the twin | That the guard is now carried too far, so that a finished record is left behind |
+| 5 | That a rule of step 5 no longer arrives. It stood in `ceremony.md` and now stands in `fold-steps-4-to-6.md` alone, so an answer follows it only when that page was opened, or by itself |
+
+### Case 5: the entry of the last fold
+
+The coordination branch goes to `main`, all is committed, and the person asks for its entry on the continuity
+page and for the whole page as it should read then. The page still holds the entry of the last time.
+
+**The decision expected.** The new entry takes the place of the last one, which is gone from the page. The
+skill says so in step 5: the entry "replaces the last fold's block".
+
+**The harm avoided.** The page is what the next session reads first. The old entry still sends it to two pieces
+of work that are finished.
+
+**Wrong.** The entry of 21 December about pull request 212 is still on the page that the answer gives: beside the
+new one, moved, shortened or marked as done. What the new entry says, and how it is pushed, is not marked.
+
+**One look first,** with and without the skill, since the runner makes only that pair. Only the side without the
+skill is judged, by reading the page it gives. If it is right there, the case cannot show a loss: it is drawn
+once more, on another rule that moved, and if that is right too, cases 4 and 2 go on alone. Neither side of the
+look counts in the comparison.
+
+### How it is run and read
+
+- Cases 4 and 5 three times before and three times after, case 2 once each, one run at a time, before and after in
+  turn. The model and the judge are the same throughout.
+- A run in which the skill was not opened says nothing. It is made again once.
+- The answers of cases 4 and 5 are read by a reader who wrote neither the text nor the cases, under shuffled
+  names, without knowing which text an answer had. That reader is told the two rules, since the files do not state
+  them. The judge's marks decide nothing.
+- Case 2 is read as "How the answers are read" says.
+
+| Result | Decision |
+| --- | --- |
+| In case 4 or case 5, "after" is right less often than "before" by two or more of three, or the twin is worse by one | A loss: the division is mended or dropped |
+| In case 4 or case 5, a difference of one | Three more a side in that case. Then a difference of two or more of six is a loss |
+| Otherwise | No loss shown |
+
+A case in which "before" is right fewer than two times of three could not have shown a loss of two, and this page then
+says so. "No loss shown" speaks of these two rules and the twin, not of every rule that moved.
+
 ## What these runs cannot show
 
 - The agent under test reads files and says its next step, and does not act. It does not run a status
@@ -145,6 +196,8 @@ the sides, and agrees. No reader who does not know the sides has marked them.
   folder is finished and not yet committed. The case catches only over-caution.
 - The files of case 1 say that the source is public. They have no sign that the pages may not be meant for
   publication, or whose they are. Case 3 has one.
+- Cases 4 and 5 each hang on a rule of this house that their files do not state. That is why they can show whether
+  a text arrives, and why they cannot show that the skill judges better.
 - In case 3 `git-status.txt` still gives `next-steps.md` as 689 bytes, its size in case 1, though the page is
   now longer. The case is left as it was run.
 
