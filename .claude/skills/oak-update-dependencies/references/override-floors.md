@@ -63,7 +63,9 @@ it: classify that floor as PREVENTATIVE (it guards rebuild-time
 resolution) rather than attesting it bound. On later sweeps the opener's
 drift-check owns floor staleness; this assertion owns outcomes.
 
-## Not built
+## Related
 
-Deliberately NOT built here: a
-floors-vs-advisories drift validator; scheduled sweep triggering.
+- `pnpm-workspace.yaml` — the override comment discipline, modelled in
+  place.
+- Future-work pointers (deliberately NOT built here): a
+  floors-vs-advisories drift validator; scheduled sweep triggering.

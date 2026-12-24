@@ -89,4 +89,4 @@ with the evidence and do not start it. Split a sweep so that no class A bump
 waits behind a class C one.
 
 The triage ends with the end of the pass stated and agreed with the owner
-(the pass's ground rules), before the first cycle starts.
+(see Ground rules), before the first cycle starts.

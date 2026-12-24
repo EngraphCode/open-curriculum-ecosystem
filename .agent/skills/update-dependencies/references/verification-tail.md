@@ -42,7 +42,7 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
   configuration states** (`pullRequestLabels`; where a bot is configured,
   `merge-bot pull-request open` adds them at creation) and **gates green**; reachability reasoning for
   production-chain advisories recorded in the PR body (cure regardless
-  — reachability prices urgency, never skips the cure), at the right rung:
+  — reachability prices urgency, never skips the cure). Before you state it, read
   [`uncured-and-reachability.md`](uncured-and-reachability.md).
 - **A wave of several PRs**: the owner sanctioned stacks on 2026-08-11
   ("where appropriate"). A later Director's ruling,
@@ -55,5 +55,12 @@ Part of [the `update-dependencies` skill](../SKILL-CANONICAL.md). Read this befo
 
 ## Related
 
+- [`docs/engineering/build-system.md` §Dependency updates](../../../../docs/engineering/build-system.md)
+  — the knowledge home: sweeps-not-Dependabot, the holds, lift
+  conditions.
+- [`lockfile-rebuild-survivability`](../../../rules/lockfile-rebuild-survivability.md)
+  — the rebuild invariant the verification tail proves.
 - [`never-disable-checks`](../../../rules/never-disable-checks.md) — why a
   failing gate is never the thing to loosen.
+- [`references/whole-estate-pass.md`](../references/whole-estate-pass.md) —
+  the pass over the whole estate.

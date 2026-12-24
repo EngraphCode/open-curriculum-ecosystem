@@ -19,6 +19,16 @@ type-affecting cycle, ending with every audit finding cured or accepted by the
 owner. Wrong: every major swept in one commit, or snapshots regenerated to green
 without the diff being read.
 
+One advisory, one sweep of the outdated backlog or one forced bump is the
+work of the skill's body and one reference: the census, the mechanism-decision
+tree, and the verification tail in
+[`references/verification-tail.md`](verification-tail.md). A pass over the whole estate is a larger
+procedure with its own ground rules: the end of the pass agreed with the
+owner before the first cycle, every bump triaged by risk tier and by
+sign-off class, one type-affecting major per commit with its baseline
+captured before the bump, the holds, the GitHub Actions pins, and the
+close.
+
 Bring the dependency estate to latest with the repository's core capability
 **provably unchanged** across every bump. Currency is the outcome; zero
 behaviour regression is the constraint. The method was proven on the
@@ -63,13 +73,6 @@ behaviour regression is the constraint. The method was proven on the
 
 ## Workflow
 
-Read each file in full before its first step.
-
-- Steps 1 to 3, the survey, the holds and the triage:
-  [`whole-estate-triage.md`](whole-estate-triage.md). The triage ends with
-  the end of the pass agreed with the owner.
-- Step 4, the cycles, and failure handling:
-  [`whole-estate-cycles.md`](whole-estate-cycles.md). Each cycle captures its
-  baseline BEFORE the bump.
-- Steps 5 to 7, the audit, the GitHub Actions pins and the close:
-  [`whole-estate-close.md`](whole-estate-close.md).
+Steps 1 to 3 are in [`whole-estate-triage.md`](whole-estate-triage.md), step 4 and
+failure handling in [`whole-estate-cycles.md`](whole-estate-cycles.md), and steps 5 to 7 in
+[`whole-estate-close.md`](whole-estate-close.md). Read each in full before its first step.

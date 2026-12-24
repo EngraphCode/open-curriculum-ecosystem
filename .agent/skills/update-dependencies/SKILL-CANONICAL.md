@@ -8,33 +8,40 @@ description: "Update npm dependencies by the least mechanism that binds, or run 
 
 ## Applicability
 
-- **Use when** a security advisory fires (Dependabot alert, `pnpm audit` finding, a
-  disclosure wave) touching any resolved package, or a security floor or `pnpm`
-  override is to be raised.
-- **Use when** a routine currency sweep is due (`pnpm -r outdated` backlog).
-- **Use when** a consumer forces a bump (peer conflict, needed feature, upstream
-  requirement).
-- **Use when** the owner asks to bring the whole estate to latest, to clear the audit
-  or the Dependabot findings across it, or to reopen a dependency-currency
-  lane: that is the whole-estate pass.
-- **Not for** a routine GitHub Actions bump (`.github/dependabot.yml` owns
-  those; the whole-estate pass alone verifies and refreshes the SHA pins), or
-  the held majors' lift decisions (those are owner/ADR moments — this
-  skill STOPS at them and surfaces).
+Update npm dependencies deliberately — summon on "dependabot alert", "pnpm audit findings", "raise a security floor", "dep sweep", "bump a dependency", "pnpm override", or any advisory/currency/forced-bump trigger. Core is the mechanism-decision tree (in-range lockfile refresh → package.json bump → override floor, in that order; existing floors are RAISED, never twinned) plus a verification tail proving floors bind and the fix survives a lockfile rebuild. Do NOT use for github-actions version bumps (Dependabot owns those), and never accept a Dependabot npm PR (npm updates land by agent-run sweeps). Failure shapes it prevents: an open floor silently adopting an unreviewed major; loosening or removing a floor to make install pass; crossing a hold that still stands (live list in build-system.md); hand-editing pnpm-lock.yaml; trusting one advisory instrument's count as the whole picture.
 
-The knowledge home is
-[`docs/engineering/build-system.md` §Dependency updates](../../../docs/engineering/build-system.md):
-agent-run sweeps not Dependabot-npm, the holds and their
-lift conditions, the `minimumReleaseAge` mechanism. Sibling maintenance skills,
-where the host carries them: `update-upstream-api-spec`, `update-bulk-download-schema`.
+**Governance**: the knowledge home is
+[`docs/engineering/build-system.md` §Dependency updates](../../../docs/engineering/build-system.md)
+— agent-run sweeps not Dependabot-npm, the holds and their
+lift conditions, the `minimumReleaseAge` mechanism. This skill is the
+summonable routing: the decision tree, the verification tail, and the
+failure shapes, applied at the moment a trigger fires. Sibling maintenance skills,
+where the host carries them (OCE: `update-upstream-api-spec`,
+`update-bulk-download-schema`).
+
+## Use When
+
+- A security advisory fires (Dependabot alert, `pnpm audit` finding, a
+  disclosure wave) touching any resolved package.
+- A routine currency sweep is due (`pnpm -r outdated` backlog).
+- A consumer forces a bump (peer conflict, needed feature, upstream
+  requirement).
+- The owner asks to bring the whole estate to latest, to clear the audit
+  or the Dependabot findings across it, or to reopen a dependency-currency
+  lane: that is the whole-estate pass, below.
+
+Not for: a routine GitHub Actions bump (`.github/dependabot.yml` owns
+those; the whole-estate pass alone verifies and refreshes the SHA pins);
+the held majors' lift decisions (those are owner/ADR moments — this
+skill STOPS at them and surfaces).
 
 ## Where the rest is
 
-Every pull request this skill produces, one inside the whole-estate pass included, reads the first file. Read the file for the point you are at, in full, before acting at that point.
+Every pull request this skill produces reads the first file. Read the file for the point you are at, in full, before acting at that point.
 
 | Read | When |
 | --- | --- |
-| [`references/verification-tail.md`](references/verification-tail.md) | Before the pull request opens, once the cure resolves: the proofs, the sign-off class the PR body states (a class C cure waits for the owner), the draft and its labels. Also when a wave is split into several PRs |
+| [`references/verification-tail.md`](references/verification-tail.md) | Before the pull request opens, once the cure resolves: this is "the verification tail" the core names, required for every pull request. It holds the cure-outcome proof, the audit recount, the lockfile diff, rebuild survivability, the sign-off class the PR body states (a class C cure waits for the owner), and the draft and its labels. Also when a wave is split into several PRs, and for this skill's related records |
 | [`references/override-floors.md`](references/override-floors.md) | Before you add, raise, cap or retire an override floor: when steps 1 and 2 do not cure the package, and when it already has a floor |
 | [`references/release-age.md`](references/release-age.md) | When the target was published more recently than `minimumReleaseAge` allows, when an install refuses a version for its age or offers to approve it, and before a currency sweep or a whole-estate pass ends |
 | [`references/uncured-and-reachability.md`](references/uncured-and-reachability.md) | When no published version cures the finding, before a finding is left as a residual, and before you write that a package is or is not reachable |
@@ -45,7 +52,11 @@ Every pull request this skill produces, one inside the whole-estate pass include
 | [`references/whole-estate-cycles.md`](references/whole-estate-cycles.md) | In the pass, before the first cycle, and when a bump fails its proof: step 4, and failure handling |
 | [`references/whole-estate-close.md`](references/whole-estate-close.md) | In the pass, once the direct bumps are done: steps 5 to 7, the audit, the GitHub Actions pins and the close |
 
-Inside the pass, each package still moves by the mechanism-decision tree below and is proved by the verification tail.
+## The whole-estate pass
+
+Read [`references/whole-estate-pass.md`](references/whole-estate-pass.md)
+in full before starting one. Inside the pass, each package still moves by
+the mechanism-decision tree below and is proved by the verification tail.
 
 ## Step 0 — The census (always, before any edit)
 
