@@ -15,6 +15,10 @@ agreed:
   where: notes/first-meeting.md
 ---
 
+# Schools lend seeds among themselves
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 A school with seeds to spare passes them to one that has none.

@@ -11,6 +11,10 @@ advances:
   - bd3d7502-1909-4a6b-91c8-0f25d7d1c580#c1
 ---
 
+# Warnings in a second language
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A grower reads the warning in the language of the house.

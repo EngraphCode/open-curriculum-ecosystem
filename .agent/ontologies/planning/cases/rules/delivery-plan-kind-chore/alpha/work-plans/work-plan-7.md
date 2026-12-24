@@ -26,6 +26,10 @@ writes:
 estimate_minutes: 40
 ---
 
+# One picture for each soil
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Add a picture for each soil on the list of words.

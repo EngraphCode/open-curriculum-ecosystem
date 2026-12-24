@@ -20,6 +20,10 @@ reviews:
     moment: before anything is written
 ---
 
+# A diary of what grew
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 A borrower writes down what grew, and the next one reads it.

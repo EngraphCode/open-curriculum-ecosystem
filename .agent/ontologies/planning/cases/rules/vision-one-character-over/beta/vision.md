@@ -11,11 +11,13 @@ reviews:
     moment: when its words change
 ---
 
+# Weather that growers can use
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The vision
 
-Every grower knows what the sky did in their own street, and what to do about it, before it is too late to do it.
-
-The street is the measure, and not the county, since a hollow can freeze while a hill does not.
+Every grower knows what the sky did in their own street, and what to do about it, before it is too late to do it. The street is the measure, and not the county, since a hollow can freeze while a hill does not.
 
 A reading that nobody can use is not worth taking, however exact the instrument that took it.
 
@@ -24,8 +26,6 @@ A reading belongs to the grower who took it, and is shared because sharing helps
 Nobody needs a machine of their own to be told, nor a telephone that is newer than their neighbour's.
 
 Nobody needs to know a number to understand the answer, though the number is there for those who ask.
-
-What was wrong is said to be wrong, and is put right in the same place where people first read it.
 
 What is not known is said to be not known, and no guess is ever dressed up to look like a reading.
 

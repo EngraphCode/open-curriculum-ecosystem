@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# Make labels without the package
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Make a label with what the printer already has.

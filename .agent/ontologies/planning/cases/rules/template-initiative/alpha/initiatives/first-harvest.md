@@ -15,6 +15,10 @@ agreed:
   where: the notes of the volunteers' December meeting
 ---
 
+# New growers bring in a first harvest
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The change wanted
 
 Somebody who has never grown anything borrows a packet, and eats or picks what came of it in the same year. Today most

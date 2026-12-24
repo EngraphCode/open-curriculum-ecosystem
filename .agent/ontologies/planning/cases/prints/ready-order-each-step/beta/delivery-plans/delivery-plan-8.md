@@ -47,6 +47,10 @@ pull_requests:
 edges: []
 ---
 
+# One page for each garden
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A grower reads one short message on the evening before a frost.

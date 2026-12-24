@@ -20,6 +20,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# Follow the new size of the page
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Make the change that the title names.

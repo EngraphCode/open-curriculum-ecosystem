@@ -42,6 +42,10 @@ pull_requests:
 edges: []
 ---
 
+# Seeds asked for by letter
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A school with no computer asks for seeds by letter.

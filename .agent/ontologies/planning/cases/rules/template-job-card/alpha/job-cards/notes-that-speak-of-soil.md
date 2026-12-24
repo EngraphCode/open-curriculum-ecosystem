@@ -24,6 +24,10 @@ scripted_part:
   place: the file of the note and the number of its line
 ---
 
+# Find the packet notes that speak of soil in other words
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Why it is not a script
 
 A note may say "never let it dry out" or "it did well in the bed by the river", and mean a soil without naming one. Which

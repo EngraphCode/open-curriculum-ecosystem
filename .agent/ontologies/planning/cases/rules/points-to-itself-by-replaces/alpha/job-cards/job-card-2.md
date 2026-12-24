@@ -29,6 +29,10 @@ scripted_part:
 replaces: a7791e52-961a-430f-8a6f-95cf71e0fc9a
 ---
 
+# Count the packets in a drawer
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Why it is not a script
 
 Whether a line describes one packet or a pair has to be read from its words.

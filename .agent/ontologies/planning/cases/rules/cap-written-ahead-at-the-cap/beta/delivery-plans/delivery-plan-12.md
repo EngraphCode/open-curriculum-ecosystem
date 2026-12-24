@@ -42,6 +42,10 @@ pull_requests:
 edges: []
 ---
 
+# Warnings on a lamp
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A grower sees a lamp change its colour before a frost.

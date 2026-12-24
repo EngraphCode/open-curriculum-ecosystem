@@ -21,6 +21,10 @@ closed:
   as: done
 ---
 
+# The nearest station
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Find the station that is nearest to each school.

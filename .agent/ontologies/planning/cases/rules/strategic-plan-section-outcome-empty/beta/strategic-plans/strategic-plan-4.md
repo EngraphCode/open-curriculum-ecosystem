@@ -20,6 +20,10 @@ reviews:
     moment: before anything is written
 ---
 
+# Two streets side by side
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Outcome
 
 ## Not done

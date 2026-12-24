@@ -23,6 +23,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# Show the second school its offers again
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Make the change that the title names.

@@ -23,6 +23,10 @@ taken_by:
 taken_at: 2026-12-23T14:28:40+02:00
 ---
 
+# The search itself
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Write the search over the list of packets.

@@ -12,6 +12,10 @@ reviews:
 priority: 2
 ---
 
+# Weather that growers can use
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## The vision
 
 Every grower knows what the sky did in their own street, and what to do about it.

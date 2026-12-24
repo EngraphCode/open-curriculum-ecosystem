@@ -64,6 +64,10 @@ edges:
     result: the form of a town name, which both use
 ---
 
+# Search by soil and light
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A borrower types a soil and a light, and sees the packets that suit both.

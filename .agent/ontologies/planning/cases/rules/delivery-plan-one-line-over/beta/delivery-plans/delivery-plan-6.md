@@ -47,6 +47,10 @@ pull_requests:
 edges: []
 ---
 
+# Warnings by message
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Intent
 
 A grower reads one short message on the evening before a frost.
@@ -78,8 +82,6 @@ A grower who is at work, who can ask somebody at home to do it.
 A grower who shares a plot, who need not be the one who remembers.
 
 A new grower, who is told in words and not in figures alone.
-
-A grower who hears badly, for whom a call was no use.
 
 A grower with an old telephone, since the message needs no other.
 
@@ -140,8 +142,6 @@ If a sample message is read wrongly by two growers out of five.
 If the rule needs a figure that no station measures.
 
 If the work of the first plan shows that a call would do better.
-
-If somebody else in the town has begun to send the same warning.
 
 If the station by the school cannot be read from outside the school.
 

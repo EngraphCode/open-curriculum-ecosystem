@@ -18,6 +18,10 @@ writes:
 estimate_minutes: 20
 ---
 
+# Open pictures without the package
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Open a picture with what the computer already has.

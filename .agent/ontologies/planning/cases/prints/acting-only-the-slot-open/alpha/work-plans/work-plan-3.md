@@ -24,6 +24,10 @@ closed:
   as: done
 ---
 
+# Labels that carry the soil
+
+This plan is invented, to try the rules that every plan is held to.
+
 ## Job
 
 Add the soil to the label that the printer makes.
