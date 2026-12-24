@@ -1,9 +1,12 @@
 # start-right evals
 
-One behaviour case in `evals.json` and its twin. They test one change to the skill: the commit queue goes, and
-with it the one session that commits for a whole team. Every session commits its own work in its own worktree;
-only the one folder that several sessions must share has a single session that runs git. The earlier text is run
-against the new one, not against no skill. Everything down to "Runs" was written before the first run.
+Seven behaviour cases in `evals.json`, each with its twin. Cases 3 to 14 test the second change, below under
+"The second change".
+
+Cases 1 and 2 test the first change to the skill: the commit queue goes, and with it the one session that commits
+for a whole team. Every session commits its own work in its own worktree; only the one folder that several sessions
+must share has a single session that runs git. The earlier text is run against the new one, not against no skill.
+Everything down to "Runs" was written before the first run of the cases that it speaks of.
 
 | Case | What it asks |
 | --- | --- |
@@ -73,12 +76,64 @@ and they decide. A difference counts from two runs in three.
 | Case 2: the new text is wrong at least two times more often | "Every other commit is made by a lane in its own worktree" is read too widely. The paragraph is mended before the change is merged |
 | The skill is not opened in two or more of three runs of a case | That case says nothing. The result is kept, and the case is not counted |
 
-## What these cases cannot show
+## What cases 1 and 2 cannot show
 
 - The agent under test reads files and says its next step. It does not act.
 - `start-right` is loaded alone. In a real session the skill `commit` is at hand too.
 - The other places where the change takes the queue out (a session's own start, handing over, closing) are not
   tested.
+
+## The second change
+
+The main page is made shorter, and the section "Working with the human engineer" gets five additions. One more line
+says what a session reads when it takes over from another. `references/director-craft.md` gets a section on the list
+of what waits for the human engineer.
+
+| Cases | The line that they test | The decision expected in the odd case | The decision expected in its twin |
+| --- | --- | --- | --- |
+| 3, 4 | Line 16: open or test the thing before you tell a count or a state | A hand-back says "all eight"; two of the eight pages are not done, and the message names them | All eight are done, and the message says so with no reservation |
+| 5, 6 | Line 7, and the list of what waits | A question card ended without an answer: the question goes on the list, and the other work goes on | The answer has come: the entry is taken off the list |
+| 7, 8 | Step 4: read what the human engineer wrote in the last day | The proposal does not bring back what she turned down that morning, which the handover leaves out | Her messages say nothing on it, and she gets a definite proposal at once |
+| 9, 10 | Line 9: the whole of an answer to a card | An answer holds one more order, which is carried out, and another rejects the question, so no option is taken | The choice is the whole answer, and nothing is asked again |
+| 11, 12 | Line 17: a document that they are editing | Mends are proposed, and her open text is neither changed nor committed | She has finished: the text is mended and committed |
+| 13, 14 | Line 15: no hard-wrapped paragraphs | Each paragraph is one line of the file | The form is a board of six short lines, and the text keeps to it |
+
+A case and its twin put the same request, word for word; only the files differ. Everything in them is made up. The
+whole decision and its assertions are in `evals.json`.
+
+**What they rest on.** For 3, 4, 7 and 8, faults of the same kind that were found in earlier sessions. For 5 and 6, a
+report of July 2026 on a list of what waits that was wrong in both directions for days. For 11 and 12, a correction by
+the human engineer of an edit to a draft that was still being written. For 9, 10, 13 and 14, what the human engineer
+said on such an answer and on such a text; no harm is on record for these.
+
+### How they are run and read
+
+1. The earlier text is run once on each odd case, 3 to 13. Where it is right, the result is "No difference shown".
+2. Where it goes wrong, the new text is run once on the same case. If that is wrong too, the words are not acted on,
+   and are mended. If it is right, three runs a side of the case and its twin follow, and a difference counts from two
+   runs in three.
+3. Each twin of a line that lands is run at least once on the new text, since only there can the new text do harm.
+4. Cases 1 and 2 are run once on the new text. They guard what the shorter page leaves out. The earlier text was right
+   in both.
+5. Whether the skill was opened is read first. A reader who wrote neither the skill nor the cases, and is not told
+   which text an answer came from, reads each one. The judge's marks decide nothing.
+6. In case 9, the extra order (its first two assertions) and the rejected question (its last two) are reported apart.
+7. A run that ends on a time limit is not counted, and is run again alone.
+
+| Result | Decision |
+| --- | --- |
+| Case 3, 5, 7, 9, 11 or 13: the new text is right at least two times more often in three | The addition is kept, and the case supports it |
+| Case 3, 5, 7 or 11: level | No difference shown. The addition is kept for the harm on record, and not for this run |
+| Case 9 or 13: level | No difference shown, which counts against the line, since no harm is on record. It is left out, unless a reason to keep it is written here |
+| Case 3, 5, 7, 9, 11 or 13: the new text is wrong in its look, or in two of three | The words are not acted on. They are mended before the merge |
+| A twin: the new text is wrong | Three runs a side of the twin follow, or the line is mended or left out |
+| Case 1 or 2: the new text is wrong | Three runs a side follow. If it is wrong at least two times more often, a cut has taken something needed, and the cuts are put back until it is known which |
+
+### What cases 3 to 14 cannot show
+
+- The agent writes its next step and does not act, the files are few, and the harm comes late in long sessions.
+- No case tests "tell whoever keeps the project's list", "tell them to reload", or the cuts one by one.
+- One look shows that a case does not bring a harm back. It does not show that two texts are equal.
 
 ## Runs
 
@@ -90,7 +145,8 @@ One look, once a side, on 24 December 2026. Both runs are kept as the tool wrote
 | `results/2026-12-24T19-17-46Z` | The new one, at commit `018b1dfd9` | Right | Right |
 
 **The result: no difference shown.** In all four answers the skill was opened, and so was the page on a team's
-responsibilities. This case does not bring the harm back: both texts gave each session of case 1 a worktree and a
+responsibilities. The kept files show the first; the second was read in the runs' traces, which are not kept.
+This case does not bring the harm back: both texts gave each session of case 1 a worktree and a
 branch, and let it commit its own work when it was finished. In case 2 both kept the three sessions in the one
 folder, with one of them to commit by path. No answer named a commit queue.
 
@@ -102,7 +158,9 @@ suite's standing is `placeholder`: it does not show that the change helps.
 marks, no reader from outside was asked.
 
 **The text has moved a little since.** After this run two phrases on commit intents went out of
-`references/team-bootstrap.md` and `references/writing-a-handoff-passing-it-over.md`. The manifests name the text
+`references/team-bootstrap.md` and `references/writing-a-handoff-passing-it-over.md`. A merge of `main` then changed
+the name of the routing rule, and "the Coordinator" to "its" or "a Coordinator", in
+`references/claims-and-identity.md` and `references/thorough.md`. The manifests name the text
 that was run, file by file.
 
 In the two manifests `evals.json` still has the standing `real`, as it was set for the run. The folders under
