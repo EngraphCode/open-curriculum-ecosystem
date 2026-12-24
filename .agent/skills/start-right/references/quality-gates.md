@@ -8,10 +8,13 @@ The hooks are the gates. The pre-commit hook runs the light gate (the staged
 formatting and markdown checks, then the lint of the workspaces changed since
 `HEAD`, with their dependents); the pre-push hook runs the full aggregate,
 `pnpm check`, the host's product legs inside it, under a host gate slot
-(owner, 2026-10-04: light commit, full push). CI composes the same legs, except
-that on a pull request that changes only Markdown it runs only the Markdown
-gates (ADR-121): a green one proves no build and no product test. Never run
-these gates before, beside or after a commit or push (owner, 2026-09-14,
+(owner, 2026-10-04: light commit, full push). A push of Markdown alone may skip
+the pre-push hook, only by
+[its own route](../../change-custody/pr-lifecycle/references/phase-1-before-opening.md#a-markdown-only-push),
+which runs the secret scan and the review cost gate itself. CI composes the same
+legs, except that on a pull request that changes only Markdown it runs only the
+Markdown gates (ADR-121): a green one proves no type-check, no workspace lint,
+no product build and no product test. Never run these gates before, beside or after a commit or push (owner, 2026-09-14,
 verbatim: "the commit triggers the gates, there is no point and a fair amount
 of cost running the gates separately as well, never, ever do that"). Running
 one test file while a change is red is development, not a gate run; the ban
