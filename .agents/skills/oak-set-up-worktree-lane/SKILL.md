@@ -160,7 +160,7 @@ file-editing tool on absolute paths for edits, one plain command per call — no
 residency, and named as such in the lane broadcast), or have a session launched inside
 it (`cd <path> && claude`,
 [`worktree-residency`](../../../.agent/rules/worktree-residency.md) clause 2). A bare `cd` is not
-residency and does not survive; a `Shell cwd was reset` line means it did not take. Arm
+residency, and whether it survives is not assumed; a `Shell cwd was reset` line means it did not take. Arm
 monitors where you reside: at the principal before an entry, or inside the worktree once
 resident — the resident arm roots its `cd` at the worktree and passes the supervisor pid
 as a literal, because the isolation guard refuses runtime-computed values such as

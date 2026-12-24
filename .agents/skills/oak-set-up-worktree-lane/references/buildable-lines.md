@@ -17,7 +17,9 @@ whose gate drives a browser (`<app>`). `pnpm install` fetches no Playwright brow
 binaries sit in one per-user cache outside the tree, keyed by the revision the lockfile's
 Playwright selects, and an install in any checkout on the host can remove a revision another
 needs. So every lane runs the line, and a gate that fails with `Executable doesn't exist` is
-step 3 missed, not a flake. The fourth line installs the pinned shellcheck into the
-worktree's ignored `.tools/bin`, where the shell lint gate looks before `PATH`; without it the
-gate falls back to the shellcheck on `PATH`, which passes only while that one is the pinned
-version.
+step 3 missed, not a flake. The fourth line puts the pinned shellcheck into the
+worktree's ignored `.tools/bin`, where the shell lint gate looks before `PATH`. The install's
+bootstrap runs the same installer, and the line does nothing where the pinned binary is already
+there; it is for an install whose shellcheck step failed, which only warns, or was skipped.
+Without the pinned binary the gate falls back to the shellcheck on `PATH`, which passes only
+while that one is the pinned version.
