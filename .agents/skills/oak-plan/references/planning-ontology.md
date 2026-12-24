@@ -26,14 +26,22 @@ on these terms; where a plan meets one, say so, and never rename one thing as an
 | Tier           | What it is                                                                                                                                                                                                 | Life                                                                 | Its limits                                                                                                                     |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Vision         | One per repository: inspiration and guidance, simple and bold. It holds no bets.                                                                                                                           | Standing; changed only by the owner                                  | One                                                                                                                            |
-| Initiative     | One impact intent: the change wanted, for named people, and how it would be seen to happen. It holds the order and appetite of its strategic plans, active and sketch; which plans those are is generated. | Long-lived; ends when the owner judges the impact met, or retires it | About half a page; at most three active and two not active; at most three active strategic plans across all active initiatives |
+| Initiative     | One impact intent: the change wanted, for named people, and how it would be seen to happen. Each of its strategic plans states its own place in the order and its own appetite, which a sketch may leave out; which plans those are is generated. | Long-lived; ends when the owner judges the impact met, or retires it | About half a page; at most three active and two not active; at most three active strategic plans across all active initiatives |
 | Strategic plan | A completable bet. It serves exactly one initiative.                                                                                                                                                       | Completable                                                          | At most four delivery plans; over it, split along conceptual lines                                                             |
 | Delivery plan  | Steering: intent, value, acceptance and stop criteria, step backs, and its work plans with their edges.                                                                                                    | Completable                                                          | At most 12 work plans; at most two stages; at most four at once                                                                |
-| Work plan      | Execution: decision complete, measurable criteria, proofs first, carried out by one Implementer.                                                                                                           | Completable                                                          | Ten minutes of implementation, a tripwire; over it, split along conceptual lines into at least two, iterating until each fits  |
+| Work plan      | Execution: decision complete, measurable criteria, proofs first, carried out by one Implementer.                                                                                                           | Completable                                                          | Ten minutes of implementation, a tripwire; an estimate over it is split along conceptual lines into at least two, iterating until each fits  |
 | Job card       | A closed list of steps for the lightest tier: open recognition, never open choice.                                                                                                                         | Immutable, replaceable                                               | Split by disjoint write sets                                                                                                   |
 
-Every plan, at every tier, includes its own reviews. A job card carries none: its work is reviewed
-by the agent that called it, not by the agent that runs it.
+These limits are the Coordinator's to keep, and no program checks them: at most four at once, the ten
+minutes of a work plan, the length of an initiative, and the two caps on fixes and reruns (see "Size
+and splitting of a delivery plan"). The ten minutes are those of its one Implementer, from its start until its
+own proofs pass, less the wait for the premise check. An estimate over ten is split before the start.
+A run that passes ten finishes what is in hand and is then a step back, never a stop.
+
+Every plan states its own reviews, except these three. A work plan that serves a delivery plan leaves
+them to that delivery plan, which states them. A delivery plan that is only named has none until it is
+written in full. A job card carries none: its work is reviewed by the agent that called it, not by the
+agent that runs it.
 
 ## Themes
 
@@ -85,12 +93,17 @@ tension that is causing incomplete work to proliferate.
 
 - **Ceiling.** At most 12 named work plans, lettered ones included. It is a ceiling, not a target,
   and strict: every committed version of a plan is checked against it, amendments during a run
-  included.
+  included. One over is a warning, which is a tripwire; two over is an error, which fails the check.
 - **Fixes and reruns** are not counted against the ceiling, and have caps of their own: at most two,
   fixes and reruns together, in each work plan, and at most two in the whole delivery plan. Where a
   third would happen at either level, that is a tripwire: a step back and an assessment of the goal.
 - **Width.** At most four agents run at once under any one calling agent, whether it is on the
   strong tier or the frontier tier: work plans under a delivery lead, job cards under an Implementer.
+  The Coordinator keeps this limit, and no program checks it.
+- **Waiting.** A work plan that waits for something outside its plan, such as a person's yes, takes an
+  edge of `kind: ordering` to the draft pull request that will record it, with `result` saying what is
+  waited for; `pnpm agent-tools:plans` then prints it as not ready until the edge is taken out. On a
+  delivery plan, such an edge holds back every work plan that serves it.
 - **Stages.** At most two, their boundary the midpoint step back. Where more would be needed, the plan
   is split and the split is reviewed.
 - **Splitting.** A delivery plan written over the ceiling is split along conceptual boundaries into

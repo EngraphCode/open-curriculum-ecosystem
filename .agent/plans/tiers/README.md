@@ -9,5 +9,5 @@ says what each kind of plan is for, and the shapes and rule queries in
 hold. `pnpm agent-tools:plans` checks them and prints what is in progress, what
 is ready and what blocks the rest.
 
-Every other Markdown file in this folder, at any depth, is read as a plan, so
-notes go elsewhere.
+Every Markdown file in this folder, at any depth, is read as a plan, except one
+named `README.md`, so notes go elsewhere.
