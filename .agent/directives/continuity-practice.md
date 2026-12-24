@@ -45,9 +45,9 @@ checkout right now it is local state. This is the existing boundary — ADR-203
 keeps the live coordination tier of `.agent/state/collaboration/` (comms,
 handoffs, the claims registry, the rendered log) untracked-by-design while its
 decision-provenance surfaces (`conversations/`, `escalations/`, `sidebars/`)
-stay tracked, and PDR-094 (v4, 2026-07-26) governs the extraction-gated
-archive disposition — full extraction first, then the raw source archives
-as obligation-free mining substrate, never as a hedge. Full
+stay tracked, and PDR-094 governs how a local state event leaves the active
+stream — deleted once its knowledge is extracted, archived within a bound
+where nothing was extracted from it, the archive never a hedge. Full
 table: `.agent/memory/README.md` §Tracking Tiers.
 
 ## Disposition of Continuity Surfaces

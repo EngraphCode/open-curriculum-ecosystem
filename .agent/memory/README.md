@@ -100,7 +100,8 @@ the state tier's own contract (`.agent/state/README.md`; in OCE also ADR-203,
 the state-tier process-and-archive-move record)
 establishes `.agent/state/collaboration/` as untracked-by-design, and
 [PDR-094](../practice-core/decision-records/PDR-094-coordination-event-rotation-is-class-tiered-archive-not-delete.md)
-governs its archive-not-delete disposition. The continuity surfaces under
+governs how its events leave it: deleted once their knowledge is extracted,
+archived within a bound where nothing was extracted. The continuity surfaces under
 `operational/` are repo state — correctly tracked as-is; no migration.
 
 Precisely: `.agent/state/` **straddles tiers** — the git-ignore boundary is

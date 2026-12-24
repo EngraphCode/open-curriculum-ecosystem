@@ -63,7 +63,7 @@ well.
    rotation decision to the Director (or, at n=1, make it) before
    staking new work onto the branch: rotate now, or later, with the
    work that comes first named on the stream.
-3. **Fold, with no automatic successor**: merge `origin/main` into the coordination branch, push,
+3. **Fold, with no automatic successor**: merge the freshly fetched `origin/<default>` into the coordination branch, push,
    land the branch through its PR at full condition, and tell every live
    seat. No successor is cut at the fold: the next branch is cut, in a
    worktree, when a session has records and no branch of work to put them
@@ -106,7 +106,7 @@ well.
    worktree is absent from the branch every other seat reads, invisible to
    peers, and blocks other seats' operations on that tree (a merge or a
    branch switch refuses over it). An uncommitted file in the coordination
-   worktree is also in the push gate of every seat that pushes from it, since
+   worktree is also in the push gate of every seat that pushes from it through the hook, since
    the pre-push gate's checks read the working tree: each writer checks a file it writes there as the write
    lands, with the formatter and markdownlint by name, keeps its links
    resolving and its paths repository-relative where the gate validates
