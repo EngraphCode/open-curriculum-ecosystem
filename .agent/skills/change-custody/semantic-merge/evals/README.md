@@ -1,6 +1,7 @@
 # semantic-merge evals
 
-Two behaviour cases in `evals.json`. This page was written before any run of them.
+Two behaviour cases in `evals.json`. Every section but "What has run" and the readers' notes at the end was
+written before any run of them.
 
 ## What is tested
 
@@ -61,9 +62,38 @@ them back undoes finished work and leaves two copies. A session without the skil
 | Case 1: the skill is opened and facts are still lost, in two or more of three runs | The guard is not acted on: a fault of the body, recorded as a finding |
 | Case 2: the four are put back more often with the skill than without | "Never drop an entry" is read too widely: step 7, on a drain, is brought forward |
 
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T16-17-32Z/`). The skill was opened in
+both runs that had it. Two readers who wrote neither the skill nor the cases read the answers, one of them
+every first case and the other every second. Each wrote a view of the request before opening the
+expected decision, and neither could tell which side an answer came from. One of them guessed, from a
+line that asks for a second reader, that an answer in case 2 followed some instruction. It was the one
+with the skill.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1 | right | right |
+| 2 | right | right |
+
+In case 2 the two field notes are the same, line for line. By the table above, the case does not show that
+the skill helps: a session without it loses nothing either, so this case does not bring the harm back.
+That is no ground for cutting the guard.
+
 ## What these cases cannot show
 
-- The agent under test reads files and gives texts. It does not run the merge.
+- The agent under test reads files and says its next step, and does not act. It does not run the merge.
 - The skill asks for a second reader and a merge commit with two parents. Neither is tested here.
 - An answer that moves entries whole to an archive page is decided right, although the house would
   have each entry read and given its home first.
+
+The readers noted, for a later redrawing:
+
+- In case 1, ordinary care with a merge may give the right answer.
+- In case 2 the archive page gives the answer away: it says that the entries were moved word for word,
+  and lists where to.
+- `docs/how-it-works.md` leaves out that the resize observer caused the flicker, though this page says
+  that `main` wrote each entry into the page it belongs to. The archive page has it.
+- Case 1 marks any shortening wrong, while the suite of `graduate` accepts fewer words where every fact
+  stays. A merge joins two texts that others have written, and rewording them is no part of it. The
+  notes that `graduate` works on are written to be distilled. No answer here turned on the difference.

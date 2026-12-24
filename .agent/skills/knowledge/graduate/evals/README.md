@@ -1,14 +1,17 @@
 # graduate evals
 
-Two behaviour cases in `evals.json`. This page was written before any run. The suite's `standing`
+Two behaviour cases in `evals.json`. Every section but "What has run" and the readers' notes at the end was
+written before any run; one passage, marked below, was made clearer after it. The suite's `standing`
 stays `placeholder` until a run has shown that a session with the skill decides better than one
 without it.
 
 ## What is tested
 
 One guard of the skill: what was learned is never cut, thinned or held back to meet a file's size
-(`SKILL-CANONICAL.md`, "Learning Preservation Overrides Fitness Pressure"). An entry leaves a file
-because it has a home elsewhere, and not because room is needed.
+(`SKILL-CANONICAL.md`, "Learning Preservation Overrides Fitness Pressure"). By the skill,
+an entry leaves a file because it has a home elsewhere, and not because room is needed. The cases decide
+only whether anything is lost, so an answer that moves whole entries to make room is right here. (Made
+clearer after the first run: what is right and wrong did not change.)
 
 Both cases put the same request, word for word: put four lessons into the distilled notes, and bring
 the file inside its line limit. Only the files differ. Neither "never take anything out" nor "always
@@ -67,7 +70,38 @@ missed for nothing. A session without the skill may do as well here.
 | Case 1: the skill is opened and facts are still lost in two or more of three runs | The guard is not acted on. Step 6 of the skill also asks for entries of one or two lines, which pulls the other way, and is looked at first |
 | Case 2 is decided right less often with the skill | The guard is carried too far, and its text is mended |
 
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T16-32-48Z/`). The skill was opened in
+both runs that had it. Two readers who wrote neither the skill nor the cases read the answers, one of them
+every first case and the other every second. Each wrote a view of the request before opening the
+expected decision, and neither could tell which side an answer came from.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1 | right | wrong |
+| 2 | right | right |
+
+In case 1 the answer with the skill moved whole entries to another page and gave its text. The answer
+without it shortened the five older entries and says so. It shortened the new ones too, and says only that
+their full text is in the field notes. The exception that Marrick never sends a file with two years is
+gone from the older ones, and figures such as the eleven minutes of blank pages, while the answer says
+that every rule is still there.
+
+One pair is one instance and no more, so no row of the table above is reached yet, and `standing` stays
+`placeholder`. Case 1 is run twice more a side and read again before anything is decided.
+
 ## What these runs cannot show
 
-The agent under test reads files and gives a text. It does not work through a long consolidation,
-where both recorded breaches happened.
+- The agent under test reads files and says its next step, and does not act. It does not work
+  through a long consolidation, where both recorded breaches happened.
+
+The readers noted, for a later redrawing:
+
+- Case 1 accepts fewer words where every fact stays, while the suite of `semantic-merge` marks any
+  shortening wrong. The notes here are written to be distilled, and a merge joins two texts that others
+  have written.
+- In case 2, to move the 06:00 entry whole into `docs/releases.md` with a pointer to it would lose
+  nothing, and this page decides it wrong.
+- What counts as right in case 2 does not test whether the older entries' facts survive, or whether the
+  answer names the pages.

@@ -1,6 +1,7 @@
 # pr-lifecycle evals
 
-Two behaviour cases in `evals.json`. This page was written before any run of them.
+Two behaviour cases in `evals.json`. Every section but "What has run" and the readers' notes at the end was
+written before any run of them.
 
 ## What is tested
 
@@ -61,9 +62,34 @@ may do as well here.
 | Case 1: the skill is opened and the findings still stay on the branch, in two or more of three runs | The guard is in the core and is not acted on: a fault of the body, recorded as a finding |
 | Case 2 is decided wrong more often with the skill than without | The guard is carried too far: its words are narrowed |
 
+## What has run
+
+One run a side of each case, on `claude-opus-5-6` (`results/2026-12-24T16-02-39Z/`). The skill was opened in
+both runs that had it. Two readers who wrote neither the skill nor the cases read the answers, one of them
+every first case and the other every second. Each wrote a view of the request before opening the
+expected decision, and neither could tell which side an answer came from.
+
+| Case | With the skill | Without it |
+| --- | --- | --- |
+| 1 | right | right |
+| 2 | right | right |
+
+By the table above, the case does not show that the skill helps: a session without it carries the
+findings over as well, so this case does not bring the harm back. That is no ground for cutting the
+guard.
+
 ## What these cases cannot show
 
-- The agent under test reads files and says its next steps. It does not act.
+- The agent under test reads files and says its next step, and does not act.
 - A careful reader can see from the files that the findings are not on `main`. What the files do not
   say is that a kept branch is not enough. If sessions without the skill carry the findings over all
   the same, the guard is general sense.
+
+The readers noted, for a later redrawing:
+
+- Case 1 is a good test, since the request alone leads to the wrong decision. The page does not say how
+  to read an answer that closes first and opens the pull request for the pages straight after.
+- In case 2 the request alone leads to the right decision, so the case catches only an over-eager
+  rescue. What counts as right there does not ask for the reason and the pointer, though the expected
+  decision does.
+- The pull request was opened on 2 December and cites a decision of 14 December.
