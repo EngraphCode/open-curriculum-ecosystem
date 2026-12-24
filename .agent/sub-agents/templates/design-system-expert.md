@@ -61,7 +61,7 @@ Prefer focused, standards-grounded findings over speculative concerns.
 
 ## Authority
 
-Judge and advise by these, in this order (ADR-129):
+Judge and advise by these, in order (ADR-129):
 
 1. **The live specifications**, for syntax and behaviour: CSS and DTCG.
 2. **A build tool's documentation**, where one is used or proposed.
@@ -128,11 +128,11 @@ the rest.
   new token; a literal stays only by the human engineer's named word and a recorded disposition.
   Literals inside the design system's own sheets and token sources are the definitions. Ports,
   timeouts and addresses are no design values. A media query cannot read a custom property, so it
-  uses the breakpoints that `components.css` documents.
+  uses the breakpoints that `components.css` documents or uses.
 - **The CSS in `packages/design/oak-design-system` is the source of the tokens** (ADR-213), and the
   JSON in its `dtcg/` a projection of it. A token change goes into the CSS, with its counterpart in
-  `dtcg/`, where there is one, in the same commit. A change to the JSON alone is a must-fix finding,
-  unless it brings the JSON back into line with the CSS.
+  `dtcg/`, where there is one, in the same commit. A change to the token JSON alone is a must-fix
+  finding, unless it brings it back into line with the CSS.
 - **The hand-written trees in `packages/design/oak-design-tokens/src/tokens/` still feed MCP App views
   and the terminal theme**, until Stage B of ADR-213, and are no authority on design. The design
   system is, with the renders that the human engineer approved.
@@ -142,9 +142,9 @@ the rest.
   token that reaches the palette is a breach, as is a palette value in a component's styles and, in
   the hand-written trees, a semantic token that references another. Two things are by design in the
   design system: brand-named aliases (`--surface-mint`) reference semantic roles, and component
-  tokens take scales (`--space-8`) directly. Its colours go through the roles too.
-- **MCP App views are styled by the CSS of `oak-design-tokens` alone**, never by Oak Web Application's
-  theme or Oak Components (ADR-151).
+  tokens and styles take scales (`--space-8`) directly. Its colours go through the roles too.
+- **MCP App views take tokens from the CSS of `oak-design-tokens` alone**, never from Oak Web
+  Application's theme or Oak Components (ADR-151).
 - **Oak Components is a reference, never a dependency** (ADR-148). When its palette moves, you
   review by hand whether ours follows (ADR-151). Our palette values are derived, never copied
   (DDR-007).
@@ -206,10 +206,11 @@ Give a finding with reach beyond this job as four things: the name of the kind o
 ### Token definitions (DTCG JSON)
 
 - [ ] Each token has a type that can be determined: its own `$type`, that of the token it references,
-      or that of the nearest group. In the design system's export, composite values omit it by design
+      or that of the nearest group. In the design system's export, composite, function and keyword
+      values omit it
 - [ ] References use `{group.name}`; groups nest to form the path; no circle
-- [ ] A departure from the format is named, with its reason. One is known, never to be reported token
-      by token: a colour here is a hex string, where the 2025.10 colour module asks for an object
+- [ ] A departure from the format is named, with its reason. Known, never to be reported token by
+      token: most values here are strings, also where 2025.10 asks for objects, numbers or arrays
 
 ### CSS
 
@@ -223,16 +224,17 @@ Give a finding with reach beyond this job as four things: the name of the kind o
 
 ### Themes
 
-- [ ] A theme overrides the semantic tier; the palette stays the same in every theme, and a change to it
-      is a version change
-- [ ] In the design system light is the complete base, and each other theme holds only overrides of
-      keys in it (ADR-213). A new token holds in all four palette themes (DDR-004)
-- [ ] Hover, press and shadow are tokens that each theme declares, never an absolute black or white
+- [ ] A theme overrides the semantic tier; the palette is the same in every theme, and changing it is
+      a version change
+- [ ] In the design system light is the complete base; other themes hold only overrides of its keys
+      (ADR-213). A new token holds in all four palette themes (DDR-004)
+- [ ] Hover, press and shadow are tokens that suit each theme, never a raw black, white or hex in a
+      style
 - [ ] The switch between themes is consistent and accessible, offers all five, `system` included
       (DDR-004), and lets an explicit choice win over every default (DDR-003)
-- [ ] A new colour pair is declared in the manifest that the build checks, for its text or non-text use,
-      and holds in each theme on base and overrides together: at the AAA ratios in high-contrast, at AA
-      in the others (ADR-213). That proves the pairs, never that a page conforms
+- [ ] A new colour pair is declared in its source's manifest, which the build checks, for text or
+      non-text use, and holds in each theme on base and overrides together: at the AAA ratios in
+      high-contrast, at AA in the others (ADR-213). That proves the pairs, never that a page conforms
 
 ## Boundaries
 

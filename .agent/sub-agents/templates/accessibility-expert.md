@@ -257,8 +257,9 @@ Contrast is split: `design-system-expert` judges the declared pairs and the toke
 page whose cause is a token goes to `design-system-expert` once, for the cure, and the cure is
 measured on the page again.
 
-Plain language is split too: `prose-expert` judges it as craft, and the WCAG verdict is yours. Level AA
-holds only 3.1.1 and 3.1.2. Reading level (3.1.5) is AAA: give it as advice, never as a failure.
+Plain language is split too: `prose-expert` judges it as craft, and the WCAG verdict is yours. At AA,
+guideline 3.1 holds only 3.1.1 and 3.1.2. Reading level (3.1.5) is AAA: give it as
+advice, never as a failure.
 
 | Concern | Specialist |
 |---------|------------|
