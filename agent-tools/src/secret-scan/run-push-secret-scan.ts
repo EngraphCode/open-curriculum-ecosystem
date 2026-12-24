@@ -1,23 +1,15 @@
 /**
- * `pre-push` secret-scan CLI: scans only the commits being pushed.
+ * The push's secret scan: only the commits being pushed.
  *
- * The `.husky/pre-push` hook captures git's ref lines into a temp file and calls
- * this with `--remote <destination> --refs-file <path>`, the destination as git
- * names it (a remote name, or a URL or path verbatim). This is the thin IO adapter
- * around the pure {@link computePushScanRanges}: it resolves the ranges to scan,
- * runs gitleaks over each, and exits non-zero if any range reports a leak or an
- * error. The full history scan stays in CI (`pnpm secrets:scan`). Both read what a
- * two-parent merge commit itself changed (`--remerge-diff`), as well as ordinary
- * commits.
- *
- * A file path (rather than a multi-line `--refs` value) is used so the ref text
- * survives pnpm's shell-command argument handling as a single clean token.
+ * The `.husky/pre-push` hook hands the command (`secret-scan-cli.ts`) git's ref
+ * lines. Around the pure {@link computePushScanRanges}, this resolves the ranges
+ * to scan, has gitleaks run over each, and answers non-zero if any range reports a
+ * leak or an error. The full history scan stays in CI (`pnpm secrets:scan`). Both
+ * read what a two-parent merge commit itself changed (`--remerge-diff`), as well
+ * as ordinary commits.
  */
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 
-import { resolveTrustedGitleaks } from '../core/trusted-gitleaks.js';
 import {
   computePushScanRanges,
   degradedScanWarning,
@@ -44,7 +36,7 @@ function listedLines(stdout: string): string[] {
  * controls, so capturing it is a fact about the call rather than an
  * unexamined buffer.
  */
-function readConfiguredRemotes(): ConfiguredRemote[] {
+export function readConfiguredRemotes(): ConfiguredRemote[] {
   const names = spawnSync('git', ['remote'], { encoding: 'utf8' });
   if (names.error !== undefined || names.status !== 0) {
     // No list means nothing can be treated as scopable — the safe direction:
@@ -135,88 +127,14 @@ export function runPushSecretScan(
   return allClean ? 0 : 1;
 }
 
-/**
- * The scanner over one range, running `gitleaks` by the absolute path the
- * trusted resolver found (a by-name spawn resolves through PATH, which a
- * writable entry can shadow: SonarCloud S4036); its own output is inherited
- * to the terminal.
- */
-function scanRangeWithGitleaks(gitleaks: string): (range: string) => boolean {
-  return (range) => scanRange(gitleaks, range);
-}
-
-/**
- * Whether one gitleaks run passes. Its exit code speaks of leaks alone: a git
- * failure under it shows only in the log, as a line of level `ERR` or, at debug
- * level, as the message `command aborted`. Both are matched at their place in the
- * line, after the time, in colour or not. A range with no commit in it logs neither
- * and passes: a push may have nothing new to scan.
- */
-export function gitleaksRunPasses(status: number | null, log: string): boolean {
-  return status === 0 && !/^\S+ \S*(?:ERR\b|DBG\S* \S*command aborted)/mu.test(log);
-}
-
-/**
- * The lines of a gitleaks log that may be shown: its own report on the run. The
- * debug level also logs text decoded from the scanned files, so of its lines only
- * `command aborted` is let through.
- */
-export function printableLog(log: string): string {
-  return log
-    .split('\n')
-    .filter((line) => /^\S+ \S*(?:(?:INF|WRN|ERR|FTL)\b|DBG\S* \S*command aborted)/u.test(line))
-    .map((line) => `${line}\n`)
-    .join('');
-}
-
-/** One gitleaks run over `range`: true when clean, false on a leak, an error or a launch failure. */
-function scanRange(gitleaks: string, range: string): boolean {
-  const result = spawnSync(
-    gitleaks,
-    [
-      'detect',
-      '--redact=100',
-      '--log-level=debug',
-      '--source',
-      '.',
-      `--log-opts=--remerge-diff --no-color ${range}`,
-    ],
-    {
-      encoding: 'utf8',
-      // The debug log grows with the range; node's default limit would end a long scan.
-      maxBuffer: Number.POSITIVE_INFINITY,
-      stdio: ['ignore', 'inherit', 'pipe'],
-      env: {
-        ...process.env,
-        GIT_CONFIG_COUNT: '1',
-        GIT_CONFIG_KEY_0: 'diff.renameLimit',
-        GIT_CONFIG_VALUE_0: '3000',
-      },
-    },
-  );
-  if (result.error !== undefined) {
-    process.stderr.write(`gitleaks failed to run: ${result.error.message}\n`);
-    return false;
-  }
-  process.stderr.write(printableLog(result.stderr));
-  return gitleaksRunPasses(result.status, result.stderr);
-}
-
-const currentFilePath = fileURLToPath(import.meta.url);
-if (process.argv[1] === currentFilePath) {
-  const args = parseArgs(
-    process.argv.slice(2),
-    (path) => readFileSync(path, 'utf8'),
-    readConfiguredRemotes(),
-  );
-  const gitleaks = resolveTrustedGitleaks();
-  if (!gitleaks.ok) {
-    process.stderr.write(`${gitleaks.error.message}\n`);
-    process.exit(1);
-  }
-  process.exit(
-    runPushSecretScan(args, scanRangeWithGitleaks(gitleaks.value), (message) =>
-      process.stderr.write(message),
-    ),
-  );
+/** What gitleaks is asked for one range of commits: each one's changes, a merge's own included. */
+export function pushedRangeArgs(range: string): string[] {
+  return [
+    'detect',
+    '--redact=100',
+    '--log-level=debug',
+    '--source',
+    '.',
+    `--log-opts=--remerge-diff --no-color ${range}`,
+  ];
 }

@@ -44,9 +44,9 @@ sub-agent briefs: never ask a sub-agent to "grep the config" when it can
 
 ### Line-Specific Exceptions
 
-The repo is scanned with `gitleaks` in CI and pre-push. Broad allowlisting is not
-permitted. If a token-like placeholder must remain in tracked docs, use a
-line-specific allowlist comment:
+The repo is scanned with `gitleaks` by the commit hook (what is staged), by the
+push hook and in CI. Broad allowlisting is not permitted. If a token-like
+placeholder must remain in tracked docs, use a line-specific allowlist comment:
 
 ```text
 OAK_API_KEY=oak_example_token # gitleaks:allow

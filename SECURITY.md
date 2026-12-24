@@ -18,6 +18,7 @@ If you find a security issue:
 
 - `pnpm check` runs `pnpm secrets:scan` before quality checks. It reads every commit reachable from `HEAD`, a branch or a tag, and what each two-parent merge commit itself changed.
 - CI runs the same scan on each push to `main` and each pull request, and fails when it meets an error or reads no commit.
+- Pre-commit hook scans what is staged and refuses the commit when a leak is detected or the scan meets an error.
 - Pre-push hook scans the pushed commits and blocks the push when a leak is detected or the scan meets an error.
 - `pnpm secrets:scan:all` reads the same commits as `pnpm secrets:scan`, with `--full-history`, for bootstrap and audit work.
 - Full-history scan across all refs is available via `pnpm secrets:scan:all-refs` when auditing history.

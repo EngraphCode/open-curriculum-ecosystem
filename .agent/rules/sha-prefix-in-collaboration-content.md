@@ -1,6 +1,6 @@
 ---
 classification: situational
-description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim/commit-queue notes, field notes, thread records, repo-continuity, plan bodies: prefix it exactly SHA: (optional space), e.g. Landed PDR-073: SHA:6ebaae58, so the .gitleaks.toml allowlist reads it as an audit reference; a bare word-colon-hex citation trips the gitleaks generic-api-key rule and blocks pre-push. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, prefixed or not, per no-moving-targets-in-permanent-docs."
+description: "Writing a git commit SHA into any collaboration surface — comms events, shared-comms-log, conversations, escalations, handoffs, claim/commit-queue notes, field notes, thread records, repo-continuity, plan bodies: prefix it exactly SHA: (optional space), e.g. Landed PDR-073: SHA:6ebaae58, so the .gitleaks.toml allowlist reads it as an audit reference; a bare word-colon-hex citation trips the gitleaks generic-api-key rule and blocks the commit. Not for permanent docs (ADRs, PDRs, rules) — SHAs never belong there, prefixed or not, per no-moving-targets-in-permanent-docs."
 trigger: surface:collaboration-state
 globs:
   - .agent/state/collaboration/**
@@ -13,10 +13,10 @@ When writing a git commit SHA into ANY collaboration surface authored
 during a session, the SHA MUST be prefixed exactly with `SHA:`
 (optional single space after the colon).
 
-The gitleaks pre-push allowlist at `.gitleaks.toml` honours
+The gitleaks allowlist at `.gitleaks.toml` honours
 `SHA: <hash>` as an audit reference and ignores the regex match.
 Bare SHAs in `<word>: <40-hex>` patterns will continue to trip the
-`generic-api-key` rule and block push.
+`generic-api-key` rule and block the commit.
 
 ## In-Scope Surfaces
 
@@ -44,7 +44,7 @@ rule — prefix or not, SHAs do not belong in those surfaces.
 `gitleaks` `generic-api-key` matches `<word>: <40-hex>` patterns and
 reads the trailing hex as a credential. Bare-SHA citations in
 collaboration prose (`Landed PDR-073: 6ebaae58…`) trip the rule and
-block pre-push, even though the matched value is a public git commit
+block the commit, even though the matched value is a public git commit
 SHA already visible in `git log`.
 
 The `SHA:` prefix is the agent's discipline marker declaring "this is
@@ -83,14 +83,14 @@ The discipline is operationalised at gitleaks config:
   rule should keep the canonical regex in sync with the toml entry.
 
 There is no write-time hook for this rule — failure surfaces at
-`pnpm secrets:scan` and `.husky/pre-push`. Push is the enforcement
-point. Agents who skip the prefix discover the requirement when their
-push blocks.
+`.husky/pre-commit`, then at `.husky/pre-push` and `pnpm secrets:scan`.
+Agents who skip the prefix discover the requirement when their commit
+is refused.
 
 ## Related Surfaces
 
 - [`.agent/rules/no-moving-targets-in-permanent-docs.md`](./no-moving-targets-in-permanent-docs.md)
   — the broader principle for permanent-doc surfaces.
 - [`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`](../skills/change-custody/commit/SKILL-CANONICAL.md)
-  — commit workflow that fires the pre-push hook.
+  — commit workflow, whose hook scans what is staged.
 - `.gitleaks.toml` — the runtime allowlist that honours this rule.

@@ -1,5 +1,6 @@
 /**
- * The `gitleaks` binary the push secret scan runs, resolved by ABSOLUTE path.
+ * The `gitleaks` binary the commit's and the push's secret scans run, resolved by ABSOLUTE path.
+ * The refusal's remedy is the one home of the words that say how to install it.
  *
  * @remarks
  * Spawning `gitleaks` by name lets the OS search `PATH` (SonarCloud S4036);
@@ -10,7 +11,7 @@
  * workflow unpacks the checksum-pinned release), and the distribution's
  * `/usr/bin`. Windows has no administrator-protected install location for
  * gitleaks (the release is a bare archive, and the package managers place
- * it in user-writable space), so the win32 family is empty and the scan is
+ * it in user-writable space), so the win32 family is empty and each scan is
  * refused there loudly, never served from user-writable space.
  *
  * @packageDocumentation
@@ -31,9 +32,14 @@ const TRUSTED_GITLEAKS: TrustedBinarySpec = {
   },
   remedyFor: (platform) =>
     platform === 'win32'
-      ? 'gitleaks has no administrator-protected install location on Windows, so the push ' +
-        'secret scan runs only on a POSIX host or in CI.'
-      : 'Install it with brew install gitleaks, or symlink an installed gitleaks at one of those paths.',
+      ? 'gitleaks has no administrator-protected install location on Windows, so the secret scans ' +
+        'of a commit and a push run only on a POSIX host: on Windows, work in WSL ' +
+        '(docs/engineering/setup.md, Windows via WSL).'
+      : 'Install it, then try again:\n' +
+        '  - macOS: brew install gitleaks\n' +
+        '  - Debian, Ubuntu and WSL: the pinned release, docs/engineering/setup.md (Windows via WSL, step 3)\n' +
+        '  - other Linux: unpack the gitleaks binary from its GitHub release into /usr/local/bin\n' +
+        "Or link an install from anywhere else into one of the folders searched, such as go install's ~/go/bin.",
 };
 
 /**

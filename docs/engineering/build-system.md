@@ -433,14 +433,15 @@ pnpm test:field-integrity
 
 The pre-push hook runs the whole of `pnpm check` inside a host gate slot
 (`no-unbounded-host-load` item 6). A commit takes no slot: its hook runs only the
-staged-file checks and the lint of changed workspaces. At most two full gates
-hold a slot on the host at once, counted across every estate that uses the
-slot's ports, and one at a time in a working tree. A blocked push waits and names
-the gates it waits for, and `pnpm agent-tools:gate-slot status` lists the
-holders. A wait gives up after an hour, and a gate that holds a slot past thirty
-minutes is stopped and fails. The secret scan of the pushed commits and the
-review cost gate run before the slot is taken. The slot needs POSIX process
-groups, so a gate on a native Windows host is refused; push from WSL.
+secret scan and the other checks of what is staged, and the lint of changed
+workspaces. At most two full gates hold a slot on the host at once, counted
+across every estate that uses the slot's ports, and one at a time in a working
+tree. A blocked push waits and names the gates it waits for, and
+`pnpm agent-tools:gate-slot status` lists the holders. A wait gives up after an
+hour, and a gate that holds a slot past thirty minutes is stopped and fails. The
+secret scan of the pushed commits and the review cost gate run before the slot
+is taken. The slot needs POSIX process groups, so a gate on a native Windows
+host is refused; push from WSL.
 
 ### Practice health commands
 

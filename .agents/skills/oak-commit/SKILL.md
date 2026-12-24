@@ -144,10 +144,10 @@ Before opening the four-move protocol (`primary-queue.md`):
    the chained second commit SWEEPS it (2026-07-22: a
    commitlint subject-case failure left cycle 1 staged; the chained
    cycle-2 commit swept both bundles into one). Layered gates also mask
-   serially (prettier, markdownlint, lint of the changed workspaces, then
-   commit-msg, each only after the previous is cured) — the pre-draft message
-   check in step 4 collapses the commit-msg layer out of that ladder
-   for ~1s of cost.
+   serially (the secret scan, prettier, markdownlint, lint of the changed
+   workspaces, then commit-msg, each only after the previous is cured) — the
+   pre-draft message check in step 4 collapses the commit-msg layer out of that
+   ladder for ~1s of cost.
 
 ## Commit Message Template
 
