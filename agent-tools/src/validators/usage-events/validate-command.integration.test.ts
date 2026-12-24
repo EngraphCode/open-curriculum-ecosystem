@@ -163,6 +163,13 @@ describe('a fault', () => {
       { [inOntology('usage-events.ttl')]: homeOf('useOfSesion') },
       '- https://example.org/oce/planning#useOfSesion has a home, and is declared as no kind of fact',
     ],
+    [
+      'an ontology that is the home of nothing',
+      {
+        [inOntology('usage-events.ttl')]: ONTOLOGY_FILES[inOntology('usage-events.ttl')] ?? '',
+      },
+      '- The usage events ontology is the home of no kind of fact. Say with plan:isHomeOf which kind its events are the home of.',
+    ],
   ])('is %s', async (_, change, line) => {
     const result = await validate(change);
 
@@ -205,6 +212,11 @@ describe('what could not be checked', () => {
       'a query that cannot be read, said before any event is',
       { [inOntology('queries/form/not-itself.rq')]: 'SELECT' },
       'not-itself',
+    ],
+    [
+      'a file of homes that holds no rule',
+      { [`${PLANNING_FOLDER}/shapes/homes.ttl`]: '' },
+      'no-rule: There is no rule in .agent/ontologies/planning/shapes/homes.ttl',
     ],
     [
       'a file that is no rule',
