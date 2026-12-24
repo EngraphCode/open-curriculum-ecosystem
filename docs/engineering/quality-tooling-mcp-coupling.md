@@ -2,8 +2,9 @@
 
 **Audience**: working agents (Claude Code, Codex) and human reviewers driving quality remediation across this monorepo.
 
-**Status**: living knowledge document. Last updated 2026-07-30 by Glowworm
-spins Pewter during the MCP-411 rate-limiter removal.
+**Status**: living knowledge document. Last updated 2026-12-24: the Sonar
+example calls were checked against the tools' schemas, except `analyze_code_snippet`,
+which the server did not list that day.
 
 This document captures the operational knowledge for driving repo quality up using three coupled tools — SonarCloud (with the Sonar MCP), CodeQL (via GitHub), and Sentry (with the Sentry MCP) — and the discipline that turns each tool's signal into a fix at source — since the owner's 2026-09-08 ruling the one outcome for every finding, with the two exceptions (the MCP server's rate-limiting alerts, and S4036 at a binary invoked by name) stated in the disposition policy.
 

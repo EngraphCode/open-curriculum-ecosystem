@@ -15,8 +15,9 @@ Read a quality-gate refusal and fix every issue it names.
 
 The hooks run the quality gates: the pre-commit hook the light gate, the
 pre-push hook the full aggregate `pnpm check`, the host's product legs inside
-it, under a host gate slot, CI the same legs (owner, 2026-10-04: light commit,
-full push). An agent never runs the gates by hand beside the
+it, under a host gate slot (owner, 2026-10-04: light commit, full push), and CI
+the same legs, or only the Markdown gates on a pull request that changes only
+Markdown (ADR-121). An agent never runs the gates by hand beside the
 hooks (owner, 2026-09-14: "the commit triggers the gates, there is no point
 and a fair amount of cost running the gates separately as well, never, ever
 do that"). This skill is for reading a refusal and curing it: fix any and all
@@ -42,7 +43,7 @@ aggregate local proof gate — unrolled one leg per line, followed by the host's
 gates outside it. The Practice-operation legs (format, markdown, shell lint,
 lint, type-check, test, the validators) are the family's and read the same in
 every estate; the product legs are the host's, and each estate's block below
-names its own. CI runs the same legs. Re-read `package.json` before editing this list;
+names its own. Re-read `package.json` before editing this list;
 the root script is the source of truth when the gate graph changes, and the
 cited-scripts validator refuses a `pnpm <script>` citation that `package.json`
 does not define (its sibling, the cited-paths validator, refuses a
@@ -77,8 +78,8 @@ pnpm docs-validators:check
 ```
 
 The host's gates outside `check` (OCE: the pull request's checks also run CodeQL,
-Sonar and the Windows job; the rest run when the work touches their
-surface):
+Sonar and, unless it changes only Markdown, the Windows job; ADR-121, design
+principle 1, names every check that runs only on GitHub):
 
 ```bash
 pnpm check:profile --dry-run    # the gate profile a push would run, without running it

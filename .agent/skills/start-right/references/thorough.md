@@ -83,7 +83,9 @@ On overlap, consult the generated log and decision
 threads before deciding how to coordinate (proceed with caution, ping,
 append/open a decision thread, request a sidebar, record a joint
 decision, open or close an escalation, or ask the owner; in a team with a
-Director, every other seat asks the Director). Then register
+Director, every other seat takes an escalation or a question for the owner to the
+Director, as [`route-blocks-and-questions-to-director`](../../../rules/route-blocks-and-questions-to-director.md)
+says). Then register
 your own claim covering the areas you intend to touch, using the
 collaboration-state helper when available.
 
@@ -204,8 +206,9 @@ Invoke sub-agent reviewers per the `invoke-code-experts` rule after making chang
 ## Quality Gates
 
 The hooks run the gates: the commit hook the light gate, the push hook the
-full aggregate `pnpm check`, the host's product legs inside it, CI the same
-legs (owner, 2026-10-04: light commit, full push). Never run
+full aggregate `pnpm check`, the host's product legs inside it (owner,
+2026-10-04: light commit, full push), and CI the same legs, or only the Markdown
+gates on a pull request that changes only Markdown (ADR-121). Never run
 them by hand beside the hooks (owner, 2026-09-14, verbatim: "the commit
 triggers the gates, there is no point and a fair amount of cost running the
 gates separately as well, never, ever do that"). The sequence is the
