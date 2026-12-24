@@ -38,7 +38,7 @@ rule:job-card-title a sh:PropertyShape ;
 rule:job-card-themes a sh:PropertyShape ;
   sh:path ( plan:hasTheme [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
   sh:nodeKind sh:IRI ;
-  sh:message "One of the `themes` is no name of a theme. Write each as a word from the list of themes of this repository, or take it out." .
+  sh:message "Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out." .
 
 rule:job-card-serves a sh:PropertyShape ;
   sh:path plan:serves ;
