@@ -161,7 +161,7 @@ pull_requests:
     # Each of the `pull_requests` has `work_plans`: the `id` of one work plan or more, and of nothing else.
     work_plans:
       -
-# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An edge that every work plan has is stated on the delivery plan, and on none of them. An empty list says that this plan states none, which is not the same as saying nothing.
+# The edges that this plan states, as a list of edges. An edge of a delivery plan holds for each work plan that serves it, other than one that the edge points to. An empty list says that this plan states none, which is not the same as saying nothing.
 # A delivery plan that is more than named has `edges`: a list of what it waits for or shares with another plan. Write `edges: []` where it states none.
 edges:
   # Which of the relations the edge states.

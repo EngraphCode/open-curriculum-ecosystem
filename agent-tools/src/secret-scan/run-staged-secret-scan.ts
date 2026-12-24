@@ -74,6 +74,7 @@ export function runStagedSecretScan({ indexFile, exists, run, say }: StagedSecre
           'The lines above say why.\n'
       : `What looks like a secret is staged:\n${lines.join('')}` +
           'Nothing is committed. Take the value out, stage the file again, then commit again.\n' +
+          'If the value is a git commit id, it is no secret: write it `SHA:<id>`.\n' +
           'Use a placeholder in an example, and keep real credentials only in .env files.\n',
   );
   return 1;

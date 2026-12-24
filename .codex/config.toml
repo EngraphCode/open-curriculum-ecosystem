@@ -58,7 +58,7 @@ description = "Only when started with a brief. A builder, the Implementer varian
 config_file = "agents/builder.toml"
 
 [agents."clerk-expert"]
-description = "Clerk specialist for both read-only review and active-workflow planning around middleware, token verification, OAuth proxy, PRM, @clerk/mcp-tools, and Clerk SDK usage."
+description = "Clerk specialist for review, and for advice before the work, on middleware, token verification, OAuth proxy, PRM and AS metadata, @clerk/mcp-tools, environment variables, social connections, auth error handling and Clerk SDK usage. Not for exploitability, MCP specification compliance or Elasticsearch, which go to security-expert, mcp-expert and elasticsearch-expert."
 config_file = "agents/clerk-expert.toml"
 
 [agents."code-expert"]
@@ -110,7 +110,7 @@ description = "Documentation and ADR quality reviewer."
 config_file = "agents/docs-adr-expert.toml"
 
 [agents."elasticsearch-expert"]
-description = "Elasticsearch specialist for both read-only review and active-workflow planning around mappings, queries, ELSER, RRF, ingest, and Elastic Serverless capabilities."
+description = "Elasticsearch specialist for review, and for advice before the work, on mappings, analysers, synonyms, queries, ELSER, RRF, ingest, index lifecycle, evaluation and Elastic Serverless capabilities. Not for authentication security or MCP protocol compliance, which go to security-expert and mcp-expert."
 config_file = "agents/elasticsearch-expert.toml"
 
 [agents."ground-truth-designer"]
