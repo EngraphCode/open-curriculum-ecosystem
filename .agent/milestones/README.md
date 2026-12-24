@@ -23,15 +23,11 @@ Current state: **invite-only alpha** (M1 complete 2026-03-03 — repo
 public, server live at `curriculum-mcp-alpha.oaknational.dev`, v1.0.0
 released, access via Oak emails + explicit Clerk invitations).
 
-Cross-collection coordination for the Curriculum MCP release arc
-(M1 → M2 → M3 → GA) is indexed by the
-[Curriculum MCP Path-to-GA Programme](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/roadmap.md).
+The [Curriculum MCP Path-to-GA Programme](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/roadmap.md)
+of July 2026 is history.
 
 The [Launch-Readiness Framework](../plans-backlog-2026-07/curriculum-mcp-path-to-ga/launch-readiness-framework.md)
-is the scaffold for the **M4 / GA** gates: it maps each launch-readiness
-dimension (purpose, audience, safety/safeguarding, trust, compliance, the
-graphical experience, quality, operations, governance) to a candidate gate and
-owner, grounded in the target React MCP App experience.
+of July 2026 is history.
 
 **Ladder under re-assessment (2026-06-15).** With the keystone decisions taken
 (audience, definition of "live", whole-estate scope), the M0 → M3 → GA ladder is
