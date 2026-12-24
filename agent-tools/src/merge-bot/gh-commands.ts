@@ -12,7 +12,7 @@ import type { TokenScopeName } from './token-scopes.js';
  */
 
 /**
- * What an option's value may be: any text; a branch; the path of a file sent
+ * What an option's value may be: a text; a branch; the path of a file sent
  * whole; labels or logins with commas between them; a list of field names; a
  * full commit id; or no value at all.
  */
@@ -42,7 +42,7 @@ export const COPILOT_REVIEW_COMMAND = `${PULL_REQUEST} request-review`;
 
 export const GH_COMMANDS = {
   'pr view': {
-    scope: 'pull-request-conversation',
+    scope: 'pull-request-read',
     numbered: true,
     options: { '--json': 'fields', '--comments': 'switch' },
     required: [],
@@ -91,8 +91,14 @@ export const GH_COMMANDS = {
     required: ['--body-file'],
     ownCommand: `${PULL_REQUEST} comment`,
   },
+  /**
+   * GitHub documents no permission for `markPullRequestReadyForReview`. It
+   * refused `pull_requests: write` alone on the bot's own draft in a private
+   * repository (2026-12-23), and it is reported to refuse `contents: read`
+   * beside it and to accept `contents: write` (cli/cli#8910).
+   */
   'pr ready': {
-    scope: 'pull-request-conversation',
+    scope: 'pull-request-merge',
     numbered: true,
     options: {},
     required: [],

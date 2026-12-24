@@ -51,6 +51,19 @@ export interface GhRun {
   readonly removed: readonly string[];
 }
 
+/** A mint that gives `token`, for the repository `repository` or, unnamed, the one asked for. */
+export function mintOf(token: string, repository?: string): PushMint {
+  return ({ owner, repoName }) =>
+    Promise.resolve(
+      ok({
+        token,
+        expiresAt: EXPIRES_AT,
+        installationId: 5,
+        repository: repository ?? `${owner}/${repoName}`,
+      }),
+    );
+}
+
 /** A mint for the tests of a refusal: one that is reached fails, with exit code 1. */
 export const NO_MINT: PushMint = () =>
   Promise.resolve(err(new Error('a refused command reached the mint')));
@@ -68,9 +81,7 @@ export async function runGh(args: readonly string[], options: GhRunOptions = {})
   const removed: string[] = [];
   const modes: number[] = [];
   const files = new Map<string, string>();
-  const mint: PushMint =
-    options.mint ??
-    (() => Promise.resolve(ok({ token: TOKEN, expiresAt: EXPIRES_AT, installationId: 5 })));
+  const mint = options.mint ?? mintOf(TOKEN);
   const exit = await runMergeBotCli({
     args: ['gh', ...args],
     env: { HOME: '/test-home' },

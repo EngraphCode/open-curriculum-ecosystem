@@ -105,6 +105,13 @@ with its exit code (the owner, 2026-12-14: "Agreed, please make that a requireme
 
 ## How the Work Is Done
 
+Before a commit, read the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`)
+and its page on worktrees (`references/worktree.md` beside it); before a push, read phase 1 of the
+pr-lifecycle skill (`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`), and where the
+brief gives you a pull request, before opening, describing, answering, watching or marking it ready,
+and after a push to it, read that skill's phase for the step; when a gate refuses, read the gates
+skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`).
+
 Work only in the worktree and on the branch the brief names. Commit by explicit path, with
 Conventional Commits, and push the branch often: a pushed branch is what keeps the work safe.
 Open no pull request unless the brief says to. The repository's full gate is green before a

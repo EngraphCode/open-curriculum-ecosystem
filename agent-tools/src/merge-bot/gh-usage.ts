@@ -31,7 +31,8 @@ ${typeSafeEntries(GH_COMMANDS).map(commandText).join('\n')}
   number. Several labels or logins go in one value, with commas between them. A
   value that begins with - is joined to its option: --title=<text>. A body goes
   in a file; the text that was checked is the text sent. A view prints its
-  fields with --json; filter them in a second command.
+  fields with --json; filter them in a second command. In a private
+  repository, name the fields with --json.
 
   Once gh has run, its output and its exit code are this command's. If gh was not
   run, a line that begins "merge-bot gh:" says why, and the exit code is 1 when

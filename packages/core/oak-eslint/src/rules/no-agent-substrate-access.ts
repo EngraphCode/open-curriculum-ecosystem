@@ -18,30 +18,31 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
  * `readFileSync` and silently broke when a plan-estate relocation moved the
  * file).
  *
- * This is an architectural boundary that happens to apply to tests, not a
- * test-hygiene rule — it fires on product and test code alike. The sole
- * sanctioned substrate operator is `agent-tools/` (the tooling whose job IS
- * to manage `.agent/`); files under `agent-tools/` are exempt. There is no
- * per-path allowlist: the prohibition is absolute (owner doctrine
- * 2026-06-22).
+ * The doctrine, made checkable: an app does not depend on that folder. The sole
+ * sanctioned substrate operator is `agent-tools/` (the tooling whose job IS to
+ * manage `.agent/`); files under `agent-tools/` are exempt. There is no
+ * per-path allowlist. The ban on reading the substrate is owner doctrine of
+ * 2026-06-22, and absolute. That this rule covers a path held in product code,
+ * one that is written to included, is the rule's own step from it.
  *
- * Detection is deliberately narrow to avoid false positives on the many
- * legitimate non-read mentions of `.agent/` (citation assertions, arg-parser
- * inputs, doc strings). A string or template literal whose value contains a
- * `.agent/` path segment is reported only when it is:
+ * Two checks carry it:
  *
- * - an argument to `new URL(...)` (the global URL constructor); or
- * - an argument to a **filesystem read call bound to a `node:fs` import** —
- *   either a named import called bare (`readFileSync('.agent/…')` where
- *   `readFileSync` was imported from `node:fs`/`node:fs/promises`) or a
- *   member call on an fs namespace/default binding (`fs.readFileSync('.agent/…')`,
- *   `fsp.readFile('.agent/…')`).
- *
- * The fs-import binding requirement is load-bearing: it is what distinguishes
- * `fs.open('.agent/…')` (a real substrate read — reported) from
- * `window.open('.agent/…')` / `db.open('.agent/…')` (an unrelated method that
- * merely shares a generic name — NOT reported). Matching on the callee name
- * alone would false-positive on those.
+ * 1. **A path into the substrate stands in product code.** A string or template
+ *    literal whose whole value is a path to `.agent/` or into it is reported
+ *    wherever it stands: a constant, a default, an argument to `join` or
+ *    `resolve`. The path is the dependency, whatever is done with it, so a path
+ *    that is written to counts as well as one that is read. Test files
+ *    (`*.test.*`, `*.spec.*`) and tool configuration (`*.config.*`,
+ *    `*.config.base.*`) are outside this check: they hold such paths as sample
+ *    values and ignore patterns. Set-up and support files count as product code.
+ *    Prose that mentions `.agent/` is no path, nor is a web address written
+ *    whole, from `http:` or `https:`.
+ * 2. **A direct access**, in every file, tests and configuration included: a
+ *    literal that contains a `.agent/` segment, given to `new URL(...)` or to a
+ *    filesystem read bound to a `node:fs` import, by a named import
+ *    (`readFileSync('.agent/…')`) or a member call on an fs binding
+ *    (`fs.readFileSync('.agent/…')`). The import binding is what tells
+ *    `fs.open(…)` from `window.open(…)`.
  *
  * @example
  * // Invalid — reading the substrate from application code.
@@ -51,18 +52,24 @@ import { createMessage, type RuleWithReappraisingMessages } from '../reappraisin
  * // Invalid — constructing a substrate URL to read.
  * const u = new URL('.agent/state/active-claims.json', import.meta.url);
  *
- * // Valid — a `.agent/` string asserted as data, not read.
+ * // Invalid — holding the path in product code, however it is used later.
+ * const DEFAULT_LEDGER = '.agent/plans/x/field-gap-ledger.json';
+ * const report = resolve(here, '../../.agent/reports/summary.md');
+ *
+ * // Valid — a `.agent/` string asserted as data in a test, not read.
  * expect(citation).toBe('.agent/rules/never-disable-checks.md');
  *
- * // Valid — a generic `.open()` on a non-fs receiver.
- * window.open('.agent/rules/index.md');
+ * // Valid — prose that mentions the substrate.
+ * const hint = 'See .agent/rules/index.md.';
  *
  * // Valid — agent-tools (the substrate operator) is exempt.
  */
 
-type MessageId = 'agentSubstrateRead' | 'agentSubstrateUrl';
+type MessageId = 'agentSubstratePath' | 'agentSubstrateRead' | 'agentSubstrateUrl';
 
 const AGENT_SUBSTRATE_SEGMENT = /(?:^|\/)\.agent\//u;
+
+const TEST_OR_TOOL_CONFIG_FILE = /\.(?:test|spec|config(?:\.base)?)\.[cm]?[jt]sx?$/u;
 
 // Module specifiers whose imports bind the Node filesystem API.
 const FS_MODULE_SOURCES = new Set<string>(['fs', 'node:fs', 'fs/promises', 'node:fs/promises']);
@@ -70,8 +77,7 @@ const FS_MODULE_SOURCES = new Set<string>(['fs', 'node:fs', 'fs/promises', 'node
 /*
  * Filesystem read entry points. A read is reported only when the call binds to
  * one of these names AND the binding traces to a `node:fs` import (see the
- * fs-import tracking in `create`). Write entry points are intentionally out of
- * scope — the doctrine governs reading the substrate.
+ * fs-import tracking in `create`).
  */
 const FS_READ_FUNCTIONS = new Set<string>([
   'readFileSync',
@@ -108,21 +114,31 @@ function isExemptOperatorPath(posixPath: string): boolean {
   return posixPath.includes('/agent-tools/');
 }
 
-function literalReferencesSubstrate(node: TSESTree.Node): boolean {
+/** The text of a string or template literal, each interpolation read as a `/`. */
+function literalText(node: TSESTree.Node): string | undefined {
   if (node.type === 'Literal') {
-    return typeof node.value === 'string' && AGENT_SUBSTRATE_SEGMENT.test(node.value);
+    return typeof node.value === 'string' ? node.value : undefined;
   }
   if (node.type === 'TemplateLiteral') {
-    return node.quasis.some(
-      (quasi) =>
-        typeof quasi.value.cooked === 'string' && AGENT_SUBSTRATE_SEGMENT.test(quasi.value.cooked),
-    );
+    return node.quasis.map((quasi) => quasi.value.cooked).join('/');
   }
-  return false;
+  return undefined;
 }
 
-function anyArgReferencesSubstrate(args: readonly TSESTree.CallExpressionArgument[]): boolean {
-  return args.some((arg) => literalReferencesSubstrate(arg));
+/** Whether the whole value is a path to the substrate or into it, and no web address. */
+function isSubstratePath(text: string): boolean {
+  if (/\s/u.test(text) || text.startsWith('http:') || text.startsWith('https:')) return false;
+  return text.split('/').includes('.agent');
+}
+
+function findSubstrateArg(
+  args: readonly TSESTree.CallExpressionArgument[],
+): { readonly arg: TSESTree.Node; readonly path: string } | undefined {
+  for (const arg of args) {
+    const text = literalText(arg);
+    if (text !== undefined && AGENT_SUBSTRATE_SEGMENT.test(text)) return { arg, path: text };
+  }
+  return undefined;
 }
 
 const noAgentSubstrateAccessRule: RuleWithReappraisingMessages<MessageId> = {
@@ -130,10 +146,16 @@ const noAgentSubstrateAccessRule: RuleWithReappraisingMessages<MessageId> = {
     type: 'problem',
     docs: {
       description:
-        'Forbid application code from reading the `.agent/` knowledge substrate. `.agent/` is the agent operating substrate, outside the application dependency boundary; only agent-tools/ may operate on it. Absolute, no allowlist.',
+        'Forbid application code from depending on the `.agent/` knowledge substrate, by a path held in product code or by a direct access. `.agent/` is the agent operating substrate, outside the application dependency boundary; only agent-tools/ may operate on it. Absolute, no allowlist.',
     },
     schema: [],
     messages: {
+      agentSubstratePath: createMessage({
+        prohibition:
+          'Product code must not hold a path into the `.agent/` knowledge substrate ("{{path}}").',
+        reappraisal:
+          'That folder is agent knowledge: it moves, and the app sits outside it, so an app does not depend on it, to read or to write. Keep the data with the app, or take the path as an argument.',
+      }),
       agentSubstrateRead: createMessage({
         prohibition:
           'Application code must not read the `.agent/` knowledge substrate (path literal "{{path}}").',
@@ -158,6 +180,16 @@ const noAgentSubstrateAccessRule: RuleWithReappraisingMessages<MessageId> = {
     // callee binds to one of these — never on a callee-name match alone.
     const fsNamespaceBindings = new Set<string>(); // `import fs`/`import * as fs` from node:fs
     const fsReadBindings = new Set<string>(); // `import { readFileSync } from node:fs`
+
+    // Arguments a direct-access report already covers.
+    const reportedArgs = new Set<TSESTree.Node>();
+
+    function reportHeldPath(node: TSESTree.Literal | TSESTree.TemplateLiteral): void {
+      if (TEST_OR_TOOL_CONFIG_FILE.test(posixPath) || reportedArgs.has(node)) return;
+      const text = literalText(node);
+      if (text === undefined || !isSubstratePath(text)) return;
+      context.report({ node, messageId: 'agentSubstratePath', data: { path: text } });
+    }
 
     function isFsRead(callee: TSESTree.Node): boolean {
       if (callee.type === 'Identifier') {
@@ -190,16 +222,23 @@ const noAgentSubstrateAccessRule: RuleWithReappraisingMessages<MessageId> = {
         }
       },
 
+      Literal: reportHeldPath,
+      TemplateLiteral: reportHeldPath,
+
       NewExpression(node) {
         if (node.callee.type !== 'Identifier' || node.callee.name !== 'URL') return;
-        if (!anyArgReferencesSubstrate(node.arguments)) return;
-        context.report({ node, messageId: 'agentSubstrateUrl', data: { path: '.agent/…' } });
+        const found = findSubstrateArg(node.arguments);
+        if (found === undefined) return;
+        reportedArgs.add(found.arg);
+        context.report({ node, messageId: 'agentSubstrateUrl', data: { path: found.path } });
       },
 
       CallExpression(node) {
         if (!isFsRead(node.callee)) return;
-        if (!anyArgReferencesSubstrate(node.arguments)) return;
-        context.report({ node, messageId: 'agentSubstrateRead', data: { path: '.agent/…' } });
+        const found = findSubstrateArg(node.arguments);
+        if (found === undefined) return;
+        reportedArgs.add(found.arg);
+        context.report({ node, messageId: 'agentSubstrateRead', data: { path: found.path } });
       },
     };
   },

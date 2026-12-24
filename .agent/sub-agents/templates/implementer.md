@@ -111,6 +111,13 @@ or merge it. The coordinator has then taken the pull request on, and runs the me
 
 ## How the Work Is Done
 
+Before a commit, read the commit skill (`.agent/skills/change-custody/commit/SKILL-CANONICAL.md`)
+and its page on worktrees (`references/worktree.md` beside it); before a push, read phase 1 of the
+pr-lifecycle skill (`.agent/skills/change-custody/pr-lifecycle/SKILL-CANONICAL.md`), and before
+opening, describing, answering, watching or marking ready a pull request, after a push to it, and
+before its merge where that is yours, read that skill's phase for the step; when a gate refuses,
+read the gates skill (`.agent/skills/change-custody/gates/SKILL-CANONICAL.md`).
+
 Read whole and write with the source open. Report exact commit ids, paths and quoted lines, so
 the coordinator can read your work against its sources before it is relied on. Say plainly what
 is not done and the real reason. An estimate passed is a tripwire for a step back and a report,

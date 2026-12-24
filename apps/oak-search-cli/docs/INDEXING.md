@@ -95,7 +95,7 @@ These commands answer different questions. Do not treat green alias health as pr
 
 ```bash
 pnpm tsx apps/oak-search-cli/operations/ingestion/field-readback-audit.ts \
-  --ledger .agent/plans-old-archive/semantic-search/archive/completed/field-gap-ledger.json \
+  --ledger apps/oak-search-cli/operations/ingestion/field-gap-ledger.json \
   --target-version <version> \
   --attempts 6 --interval-ms 5000 \
   --emit-json

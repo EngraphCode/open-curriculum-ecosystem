@@ -53,8 +53,8 @@ describe('field readback audit CLI parsing', () => {
   });
 
   it('resolves a relative ledger path from the repo root', () => {
-    expect(resolveLedgerPath('.agent/field-gap-ledger.json', '/repo/root')).toBe(
-      hostForm('/repo/root/.agent/field-gap-ledger.json'),
+    expect(resolveLedgerPath('ledgers/field-gap-ledger.json', '/repo/root')).toBe(
+      hostForm('/repo/root/ledgers/field-gap-ledger.json'),
     );
   });
 
@@ -65,7 +65,7 @@ describe('field readback audit CLI parsing', () => {
   });
 
   it('fails fast when a relative ledger path cannot be anchored to the repo root', () => {
-    expect(() => resolveLedgerPath('.agent/field-gap-ledger.json', undefined)).toThrow(
+    expect(() => resolveLedgerPath('ledgers/field-gap-ledger.json', undefined)).toThrow(
       'Cannot resolve relative ledger path without a repo root',
     );
   });
