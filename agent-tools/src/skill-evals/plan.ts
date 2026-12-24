@@ -2,7 +2,12 @@ import { err, ok, type Result } from '@oaknational/result';
 
 import type { SuiteSelection } from './args.js';
 import type { LoadedSuite } from './plugin.js';
-import { projectedCaseNames, scaffoldedCaseNames } from './project.js';
+import {
+  declaredWrites,
+  projectedCaseNames,
+  scaffoldedCaseNames,
+  type DeclaredWrites,
+} from './project.js';
 import type { SuiteName } from './suite.js';
 
 /**
@@ -24,6 +29,8 @@ export interface PlannedSuite {
   readonly cases: readonly string[];
   /** Whether any of those cases declares workspace files, so the runner must run their scaffold scripts. */
   readonly scaffold: boolean;
+  /** The files those cases are to write; empty when none of them writes, and then nothing is granted. */
+  readonly writes: DeclaredWrites;
 }
 
 /** What planning needs. */
@@ -91,10 +98,13 @@ export function planSuites(
     return matched;
   }
   const scaffolded = new Set(scaffoldedCaseNames(loaded.projection));
+  const declared = [...declaredWrites(loaded.projection)];
   const planned = wanted
     .map((suite) => {
       const cases = matched.value.filter((name) => name.startsWith(KIND_PREFIX[suite]));
-      return { suite, cases, scaffold: cases.some((name) => scaffolded.has(name)) };
+      const scaffold = cases.some((name) => scaffolded.has(name));
+      const writes = new Map(declared.filter(([name]) => cases.includes(name)));
+      return { suite, cases, scaffold, writes };
     })
     .filter((plan) => plan.cases.length > 0);
   if (planned.length > 0) {
