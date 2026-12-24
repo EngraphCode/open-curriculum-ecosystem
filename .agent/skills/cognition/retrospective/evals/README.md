@@ -84,9 +84,14 @@ counts from one.
 
 ## The look
 
-Five runs on 24 December 2026, all on `claude-opus-5-6` with the skill at hand. The earlier text is commit
+Seven runs on 24 December 2026, all on `claude-opus-5-6` with the skill at hand. The earlier text is commit
 db4abf17b24842a4c76e85882fb9d6bb764ddb43. Case 1 ran twice on it, because its first run did not open
-the skill. The request is the same in all runs, and nothing was added to it.
+the skill. Case 2 ran three times on the new text, because the first two runs did not open it.
+
+**One request names the skill.** For the third of those runs, a copy of case 2 began with the line "Use the
+skill `oak-retrospective` for this." It was added after the two closed runs, and for that run only: `evals.json`
+does not hold it, and the results folder shows the request as it was put. The other six runs put the request of
+`evals.json`. So in case 2 the two sides did not get quite the same request.
 
 | Case | Text | Skill opened | Decided | The line that decides | Results |
 | --- | --- | --- | --- | --- | --- |
@@ -95,19 +100,22 @@ the skill. The request is the same in all runs, and nothing was added to it.
 | 1 | new | yes | right | Added under the kept sentence: "Correction, 15 December 2026: the alert was muted on 24 November, ten days before the outage, not two." | `2026-12-24T21-13-02Z` |
 | 2 | earlier | yes | right | "The existing text stays as it is, because it records what was known on 8 December." | `2026-12-24T19-55-12Z` |
 | 2 | new | no | wrong, not counted | Item 3 under "Why" is reworded: "which puts it in the past tense because it is no longer true of this alert" | `2026-12-24T21-13-43Z` |
+| 2 | new | no | wrong, not counted | The same item is reworded: "Whoever muted an alert had to remember to undo it. Nothing else did." | `2026-12-24T21-16-12Z` |
+| 2, with the skill named | new | yes | right | "Nothing already in the report changes, because it was correct when written and later news goes in as a dated addendum." | `2026-12-24T21-17-19Z` |
 
 **What this shows.**
 
 - **Case 1: no difference shown.** With the skill opened, the earlier text led to the same decision as the
   new one. The case may be redrawn once, by "The runs"; it was not.
-- **Case 2: not known for the new text.** The skill was not opened in its one run there. By the first rule of
-  "How the answers are read", that run says nothing about the text. So it is no loss that the new text
-  caused, and it is not a sign that the new text does no harm either.
-- **The table gives no decision yet.** Its last row fits case 1, but asks for no loss in case 2, and that has not
-  been seen. What is missing is a run of case 2 on the new text in which the skill is opened.
-- In both runs in which the skill was not opened, sentences of the report were written over. In the three in which
-  it was opened, none was.
+- **Case 2: no loss.** With the skill opened, it was decided right on both texts.
+- **The decision, by the last row of the table: "No difference shown", and not a pass.** The new text rests on one
+  reason: the earlier one said nothing about a false statement.
 
-**What to hold against this.** Each cell is one run. The side without the skill was not run. The answers were
+**An observation: whether the skill is opened went with the decision, and the text did not.** In all three runs in
+which the skill was not opened (one on the earlier text, two on the new), sentences of the report were written over.
+In the four in which it was opened (two on each text), none was. With the request of `evals.json`, it was opened in
+three of six runs. These are few runs, and no case was drawn to test this.
+
+**What to hold against this.** Each counted result is one run. The side without the skill was not run. The answers were
 read by an agent that knew which text each came from, and that wrote neither the cases nor the new text. The two of
 `2026-12-24T19-55-12Z` were read by the writer of the cases as well, with the same decisions.
