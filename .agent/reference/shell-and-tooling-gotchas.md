@@ -152,6 +152,10 @@ guides: [writing the command](running-commands-writing-the-command.md),
   `git merge --ff-only <parent>` to follow the parent afterwards; prove the
   preconditions first (`git rev-list --count <base>..HEAD` is 0 and
   `git status --porcelain` is empty), in the same command as the move.
+- An audit of what one computer alone holds finds every clone itself, lists every ref in each
+  with `git for-each-ref` and no pattern, and calls nothing local-only until every remote that
+  may hold it has been searched. It also reads what no ref list shows in full: `git stash list`,
+  each worktree's `HEAD`, and its uncommitted and untracked files.
 
 A fast-forward of the primary succeeds over staged ride-along files whose content equals the
 incoming tip: "the identical files were staged before the fast-forward, which git's two-way merge
@@ -787,6 +791,8 @@ Director's landing record of 2026-09-06, event f05a54da).
 - **`open(p, 'w').write(compute())` truncates the file before `compute()` runs**: Python opens,
   and empties, before it evaluates the argument, so a raise in `compute()` leaves an empty
   file. Compute first, then open (2026-10-01: a decision record was emptied and restored).
+  After a script writes a page, read the diff's size before the commit: an addition that
+  deletes lines you did not mean to change is wrong.
 - **A computed listing printed into a seat's context gets a bound**: a line count or a heading
   list first, then the range that is needed. One unbounded read of a ledger of long rows cost
   about 28,000 tokens (2026-10-02).
