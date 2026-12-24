@@ -10,7 +10,7 @@ merge_class: index-narrative-tables
 # Thread: open-pull-requests-to-zero
 
 **Oak's repositories are closed to work since 19 December 2026**, by the owner's word and until further
-notice: all work on OCE is on the Engraph fork (`../repo-continuity.md` §Current State). Every step
+notice: all work on OCE is on the Engraph fork (`../../repo-continuity.md` §Current State). Every step
 below that pushes, opens, comments or merges on Oak's repository, as Oak's bot or otherwise, waits for
 his word. What it says of a checkout's remotes and bot was true on the date it gives.
 
@@ -1022,7 +1022,7 @@ The affected files' dependencies are missing from the architecture graph. No rul
   "Our interest is consistency rather than correctness, however any issues on the prod server
   must be noted."
 - The comparison of production against the branch preview is in
-  [the consistency report](../../../reports/reunification-production-preview-consistency-2026-11-16.md):
+  [the consistency report](../../../../reports/reunification-production-preview-consistency-2026-11-16.md):
   no unexplained difference; five production notes. The pull request's description summarises it.
 - A project `.mcp.json` entry at the plugin's address suppresses the plugin's own server: Claude
   Code matches duplicate servers by endpoint.
@@ -1051,13 +1051,13 @@ The affected files' dependencies are missing from the architecture graph. No rul
 - The owner confirmed that Oak's Cloudflare rewrites response headers for production, and
   accepted that the branch's sign-in code has not run against the production identity provider.
 - The five faults seen on production are kept in
-  [the production snagging list](../../../../docs/operations/mcp-server-production-snagging.md).
+  [the production snagging list](../../../../../docs/operations/mcp-server-production-snagging.md).
 
 ## Lane state (2026-11-19, #1023 merged, the checkout an Oak checkout; Sandpiper guards Wind, 690653)
 
 This state supersedes the 2026-11-16 state where they differ. Its timeline was rebuilt on
 2026-11-19 from GitHub and the session transcript; the full causal account is in
-[the retrospective](../../../reports/agentic-engineering/why-the-reunification-took-fifteen-days-and-repeated-two-written-lessons-2026-11-19.md).
+[the retrospective](../../../../reports/agentic-engineering/why-the-reunification-took-fifteen-days-and-repeated-two-written-lessons-2026-11-19.md).
 
 ### What landed
 

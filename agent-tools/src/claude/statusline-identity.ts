@@ -14,10 +14,11 @@
  * decides, and the logos are data in `logos/`.
  * Setting `PRACTICE_STATUSLINE_LOG_FILE` to a `*.log` path appends each invocation's
  * raw stdin payload there for diagnosis (see `statusline-debug-log.ts`). The
- * agent-identity name (PDR-027) comes from the built `agent-identity` CLI. Git
- * facts come from {@link gatherGitFacts} against the working directory in the
- * payload; the session-shape glyphs from two cheap reads of the primary
- * checkout's coordination state.
+ * agent-identity name (PDR-027) comes from the function behind the
+ * `agent-identity` CLI, called in this process: a start of that program costs
+ * more than all the rest of a redraw. Git facts come from {@link gatherGitFacts}
+ * against the working directory in the payload; the session-shape glyphs from two
+ * cheap reads of the primary checkout's coordination state.
  *
  * Failure handling is split by segment. The **location facts** (working branch,
  * coordination branch) fail LOUD — an unexpected git error renders a visible
@@ -31,12 +32,12 @@
  * @packageDocumentation
  */
 
-import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { basename, dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { basename, join, relative } from 'node:path';
 
+import { agentIdentityCliEnvironmentFromProcessEnv } from '../bin/agent-identity-cli-environment.js';
+import { runAgentIdentityCli } from '../bin/agent-identity-cli.js';
 import { sessionIdPrefix } from '../collaboration-state/identity.js';
 import { parseCollaborationRegistry } from '../collaboration-state/state-parsers.js';
 import { type CollaborationRegistry } from '../collaboration-state/types.js';
@@ -61,8 +62,6 @@ import {
   type ExperimentsEntry,
   type SessionShape,
 } from './statusline-session-shape.js';
-
-const builtIdentityCliPath = resolveBuiltIdentityCliPath();
 
 let stdinBuffer = '';
 process.stdin.setEncoding('utf8');
@@ -145,24 +144,16 @@ function secondsUntil(resetsAtEpochSeconds: number | undefined): number | undefi
 }
 
 function deriveIdentity(seed: string | undefined): string | undefined {
-  if (seed === undefined || !existsSync(builtIdentityCliPath)) {
+  if (seed === undefined) {
     return undefined;
   }
-  const result = spawnSync(
-    process.execPath,
-    [builtIdentityCliPath, '--seed', seed, '--format', 'display'],
-    { encoding: 'utf8' },
-  );
-  if (result.status !== 0) {
-    return undefined;
-  }
-  const name = result.stdout.trim();
+  // A refused seed or override prints nothing, which is no name.
+  const { stdout } = runAgentIdentityCli({
+    argv: ['--seed', seed, '--format', 'display'],
+    env: agentIdentityCliEnvironmentFromProcessEnv(process.env),
+  });
+  const name = stdout.trim();
   return name.length === 0 ? undefined : name;
-}
-
-function resolveBuiltIdentityCliPath(): string {
-  const moduleDir = dirname(fileURLToPath(import.meta.url));
-  return resolve(moduleDir, '..', 'bin', 'agent-identity.js');
 }
 
 /**

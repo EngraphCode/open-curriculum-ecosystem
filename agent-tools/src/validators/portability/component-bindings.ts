@@ -17,6 +17,11 @@ export interface ComponentBinding {
   readonly carriedBy: 'all-but' | 'only';
   /** Definition names, without `.md` (`planner`). */
   readonly definitions: readonly string[];
+  /**
+   * Where it is given, every definition whose declared tools let it edit files must be bound,
+   * save those named here (`editor-bindings.ts`).
+   */
+  readonly everyEditorBut?: readonly string[];
 }
 
 /**
@@ -25,5 +30,74 @@ export interface ComponentBinding {
  */
 export type ComponentRules = Readonly<Record<string, ComponentBinding>>;
 
+/**
+ * The subagents given a tool that edits files: a list kept by hand, which the check holds against
+ * the tools that each definition declares, through `everyEditorBut` below.
+ */
+const EDITING_SUBAGENTS = ['builder', 'implementer', 'planner'];
+
+const CORPUS_AND_CRICKET = [
+  'corpus-mapper',
+  'corpus-meta',
+  'corpus-reducer',
+  'corpus-voter',
+  'cricket-judgement',
+  'cricket-procedure',
+];
+
 /** This repository's bindings. */
-export const COMPONENT_RULES: ComponentRules = {};
+export const COMPONENT_RULES: ComponentRules = {
+  'principles/reviewer-mandate': {
+    carriedBy: 'all-but',
+    definitions: ['adjudicator', 'coordinator', ...EDITING_SUBAGENTS, ...CORPUS_AND_CRICKET],
+  },
+  'behaviours/flag-conflicts': { carriedBy: 'all-but', definitions: CORPUS_AND_CRICKET },
+  'behaviours/read-first': {
+    carriedBy: 'only',
+    definitions: [
+      'architecture-expert',
+      'assumptions-expert',
+      'code-expert',
+      'reviewer',
+      'security-expert',
+      'subagent-architect',
+      'type-expert',
+    ],
+  },
+  'behaviours/nobody-can-answer': {
+    carriedBy: 'only',
+    definitions: [...EDITING_SUBAGENTS, 'reviewer'],
+  },
+  'behaviours/sweeps-when-unreviewed': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  'behaviours/facts-and-messages': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  'behaviours/starting-a-runner': {
+    carriedBy: 'only',
+    definitions: [...EDITING_SUBAGENTS, 'adjudicator', 'reviewer'],
+  },
+  'behaviours/own-worktree-and-proof': {
+    carriedBy: 'only',
+    definitions: ['builder', 'implementer'],
+  },
+  'behaviours/evidence-of-a-finding': {
+    carriedBy: 'only',
+    definitions: ['assumptions-expert', 'code-expert', 'config-expert', 'docs-adr-expert'],
+  },
+  'behaviours/finding-with-reach': {
+    carriedBy: 'only',
+    definitions: [
+      'assumptions-expert',
+      'code-expert',
+      'config-expert',
+      'docs-adr-expert',
+      'reviewer',
+    ],
+  },
+  'behaviours/unfinished-work': { carriedBy: 'only', definitions: EDITING_SUBAGENTS },
+  // The text follows .agent/rules/subagent-practice-core-protection.md: change it when that rule
+  // changes. The coordinator goes without, since it may edit the foundational set.
+  'behaviours/foundational-files': {
+    carriedBy: 'only',
+    definitions: EDITING_SUBAGENTS,
+    everyEditorBut: ['coordinator'],
+  },
+};

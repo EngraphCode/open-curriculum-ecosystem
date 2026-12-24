@@ -30,7 +30,7 @@ description = "Accessibility specialist for both read-only review and active-wor
 config_file = "agents/accessibility-expert.toml"
 
 [agents."adjudicator"]
-description = "Only when started with a brief by the coordinator or a session with no coordinator on its computer. The adjudicator of a check before reliance, on the frontier tier, for one check at the end of a piece of work, judging claim-and-passage pairs from a batch file. Read-only; it returns its verdicts in its hand-back, one line a pair. Never for reading a whole work."
+description = "Only when started with a brief by the coordinator or a session with no coordinator on its computer. The adjudicator of a check before reliance, on the frontier tier, for one check at the end of a piece of work, judging claim-and-passage pairs from a batch file. Read-only; it returns its verdicts in its hand-back, one line a pair. Never for reading a whole work, which goes to reviewer."
 config_file = "agents/adjudicator.toml"
 
 [agents."architecture-expert-barney"]
@@ -50,11 +50,11 @@ description = "Adversarial architecture reviewer — resilience, failure modes, 
 config_file = "agents/architecture-expert-wilma.toml"
 
 [agents."assumptions-expert"]
-description = "Meta-level plan specialist for both read-only review and active-workflow planning support, focused on proportionality, assumption validity, and blocking legitimacy."
+description = "Meta-level plan specialist, read-only, focused on proportionality, assumption validity, and blocking legitimacy. Use when a plan is drafted or marked ready. Not for code, tests, boundaries or documentation, which go to code-expert, test-expert, an architecture-expert and docs-adr-expert."
 config_file = "agents/assumptions-expert.toml"
 
 [agents."builder"]
-description = "Only when started with a brief. A builder, the Implementer variant of .agent/sub-agents/roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It starts no agent but job-card runners and Cricket suites. Not for planning or a check before reliance, which go to planner and adjudicator, and not for volume work, which goes to implementer."
+description = "Only when started with a brief. A builder, the Implementer variant of .agent/sub-agents/roles.md, on the strong tier that builds exploratory code, for one tightly briefed building job where the work is exploratory and has no framework to follow yet. It starts no agent but job-card runners and Cricket suites. Not for planning, a check before reliance, a review or volume work, which go to planner, adjudicator, reviewer and implementer."
 config_file = "agents/builder.toml"
 
 [agents."clerk-expert"]
@@ -66,7 +66,7 @@ description = "Gateway reviewer for non-trivial changes."
 config_file = "agents/code-expert.toml"
 
 [agents."config-expert"]
-description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prettier, Turbo, knip, dependency-cruiser, Husky)."
+description = "Tooling configuration reviewer (TypeScript, ESLint, Vitest, Prettier, Turbo, knip, dependency-cruiser, Husky). Use when a config file, a dependency or a gate changes. Not for code logic, boundaries, type design or failing test logic, which go to code-expert, an architecture-expert, type-expert and test-expert."
 config_file = "agents/config-expert.toml"
 
 [agents."coordinator"]
@@ -118,7 +118,7 @@ description = "Ground truth query designer for semantic search evaluation."
 config_file = "agents/ground-truth-designer.toml"
 
 [agents."implementer"]
-description = "Only when started with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no agent but job-card runners and Cricket suites. Not for planning, exploratory building or a check before reliance, which go to planner, builder and adjudicator."
+description = "Only when started with a brief. An Implementer (.agent/sub-agents/roles.md) on the strong tier, for one tightly briefed job, the volume work such as reading whole, mending files, commits and pull requests. It starts no agent but job-card runners and Cricket suites. Not for planning, exploratory building, a check before reliance or a review, which go to planner, builder, adjudicator and reviewer."
 config_file = "agents/implementer.toml"
 
 [agents."mcp-expert"]
@@ -130,7 +130,7 @@ description = "Onboarding documentation quality reviewer."
 config_file = "agents/onboarding-expert.toml"
 
 [agents."planner"]
-description = "Only when started with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent but job-card runners and Cricket suites. Not for volume reading, records work, pushes or pull requests, which go to implementer."
+description = "Only when started with a brief. A planner (.agent/sub-agents/roles.md) on the strong tier for one key planning job. It writes its plan and any design pages as files in the worktree its brief names, commits them on the branch the brief names and does not push; an implementer pushes and opens the pull request. It starts no agent but job-card runners and Cricket suites. Not for volume reading, records work, pushes or pull requests, which go to implementer, nor for exploratory building, a check before reliance or a review, which go to builder, adjudicator and reviewer."
 config_file = "agents/planner.toml"
 
 [agents."prose-expert"]

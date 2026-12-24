@@ -9,7 +9,7 @@ last_updated: 2026-03-31
 # Complex Merge Workflow
 
 Structured process for merging significantly diverged branches. This workflow
-wraps the [Pre-Merge Divergence Analysis](../../../../reference/pre-merge-analysis.md)
+wraps the [Pre-Merge Divergence Analysis](../../../../.agent/reference/pre-merge-analysis.md)
 guide into an agent-executable process, enhanced with operational patterns
 learned from the WS3 merge (2026-03-30).
 
@@ -122,7 +122,7 @@ functions in it with the old signature."
 ### 4f. Premise cascades in prose
 
 Sweep the documents and plans for statements that the other branch has made
-false, as §4i of the [guide](../../../../reference/pre-merge-analysis.md) says.
+false, as §4i of the [guide](../../../../.agent/reference/pre-merge-analysis.md) says.
 `pre-merge-divergence-analysis` orders this at any size of merge.
 
 ## Phase 5: Create Characterisation Tests
@@ -158,7 +158,7 @@ Resolve conflicts inside that in-progress merge. Do not reproduce the content
 by copying files, cherry-picking the other branch, or committing a hand-built
 single-parent snapshot. The merge commit itself is part of the artefact because
 Git's parent links, merge-base calculations, and future conflict resolution
-depend on it. The merge stays open, with nothing committed, until Phase 7 step 7.
+depend on it. The merge stays open, with nothing committed, until Phase 7 step 4.
 
 ### Resolution order
 
@@ -169,7 +169,6 @@ depend on it. The merge stays open, with nothing committed, until Phase 7 step 7
 5. Non-conflicting adaptations — auto-merged files needing new parameters
 6. Stale file cleanup — delete files, fix imports, renumber collisions
 7. Regenerate lockfile — `pnpm install`
-8. Type-check immediately — `pnpm type-check` catches most merge errors
 
 ### Concrete wrapping pattern
 
@@ -179,15 +178,16 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
 
 ## Phase 7: Verify and Review
 
-1. `pnpm type-check` — catches silent breaks from gap analysis
-2. `pnpm lint:fix` — structural issues
-3. `pnpm test` — behavioural regressions
-4. Characterisation tests — confirms your branch's wiring survived
-5. Run no full gate by hand: the push hook's `pnpm check` is the verdict on the
-   merge, and the reviewers read once steps 1 to 4 are green
-6. Invoke specialist reviewers on the merge result
-7. Commit the merge. First read
-   [`commit`'s page on merge commits](../../commit/references/merge.md). Stage by
+1. Characterisation tests, by their own files — confirms your branch's wiring survived
+2. Run no gate by hand, type-check, lint and the whole test run included: the push hook's
+   `pnpm check` and CI are the verdict on the merge, and nothing merges until they are
+   green. The reviewers read once step 1 is green. The commit hook runs no type-check and
+   no tests, so until the push nothing has checked the merge: push before you build on it.
+   Where no push is coming yet and a decision or further work rests on a check, run by hand
+   the checks that decide it, and no others
+3. Invoke specialist reviewers on the merge result
+4. Commit the merge. First read
+   [`commit`'s page on merge commits](../../../../.agent/skills/change-custody/commit/references/merge.md). Stage by
    path every fix made since the conflicts were resolved, then read:
 
    ```bash
@@ -202,7 +202,7 @@ handlers. Read the other branch's wrapped handlers for the canonical pattern.
    it. If `MERGE_HEAD` does not resolve, stop: the merge is no longer open, and a
    commit now would have one parent. Otherwise run `git commit -F <message-file>`
    with no path, since git refuses to commit part of a merge
-8. Verify merge topology: `git log -1 --format=%P` prints the same two ids, in
+5. Verify merge topology: `git log -1 --format=%P` prints the same two ids, in
    that order, and `git merge-base --is-ancestor <the MERGE_HEAD id> HEAD` exits 0
 
 ## Post-Merge

@@ -65,16 +65,20 @@ If these show no work for you, ask the owner. Nothing below names a next job.
   incredible churn, so that needs to wait until the Engraph fork is merged back into the upstream."
   That merge landed on 2026-11-18, and the migration is a lane of its own that has not started
   ([plan](../../plans-backlog-2026-07/architecture-and-infrastructure/current/no-throw-remediation.plan.md)).
-- **The rules and skills design** has nothing next until the owner says so. One question is open in
-  its `open-items.md`: whether the nine vendor skills are needed.
+- **The rules and skills design** is being carried out. Skills get evaluation suites, come under
+  their size limits and lose their contradictions; a rule leaves only after the human engineer's yes
+  to its list, once what it asks stands where it is needed. New guidance goes into a skill, never
+  into a new rule. One question is open in its `open-items.md`: whether the nine vendor skills are
+  needed.
 - **No pedagogy skill is built here.** This repository holds only the EEF corpus as markdown (delivery node
   `eef-corpus-markdown-projection`).
 - **The primary checkout stays on `main`**, and the coordination branch sits in a worktree (the
   owner, 2026-12-11: "The primary checkout stays on main and is kept up to date, the coordination
   branch can sit in a coordination worktree").
 
-**Deep consolidation status**: due. The field notes ran to 2,412 lines on 2026-12-22 (`wc -l`), against
-their limit of 300; `graduate` is the pass.
+**Deep consolidation status**: the field notes were rotated on 2026-12-24
+([the record](../active/field-notes.md)). What still waits for a home stays in them, over their limit of
+300 lines, and leaves as each home lands.
 
 ## Active Threads
 
@@ -83,9 +87,8 @@ the index. The date is when a thread was last worked, and an old one is no sign 
 
 | Thread | Purpose | Record | Latest identity |
 | --- | --- | --- | --- |
-| `open-pull-requests-to-zero` | Land or close every open pull request, then the analyser plan's units. The drain is complete; the steps its record still sends to Oak's repository wait for the owner's word. | [record](threads/open-pull-requests-to-zero.next-session.md) | claude-code / claude-fable-5-2 / Wyvern tracks Draught (fefee9) / the solo seat / 2026-11-28 |
 | `continuity-memory-and-knowledge-flow` | The memory and context substrate and how knowledge reaches its home (PDR-124, PDR-141). | [record](threads/continuity-memory-and-knowledge-flow.next-session.md) | claude-code / claude-opus-5-5 / Supernova wakes Dusk (835e41) / implementer / 2026-12-13 |
-| `skills-estate-organisation` | The standing lane for skills and their mechanisms. Its next session opens by discussing the handoff of 2026-12-11 with the owner. | [record](threads/skills-estate-organisation.next-session.md) | claude-code / claude-fable-5-2 / Lichen spins Canopy (157846) / skills-lane implementer / 2026-12-11 |
+| `skills-estate-organisation` | The skills overhaul: suites, size, contradictions, a new `author-skills`, and the decision records that hang on them. In progress, by pull requests. | [record](threads/skills-estate-organisation.next-session.md) | claude-code / claude-opus-5-6 / Eclipse lifts Dawn (2a9d34) / Coordinator / 2026-12-24 |
 
 ## Paused Threads
 
@@ -94,6 +97,7 @@ were paused because their work is on Oak's surfaces.
 
 | Thread | What it holds |
 | --- | --- |
+| [`open-pull-requests-to-zero`](threads/paused/open-pull-requests-to-zero.next-session.md) | Landing or closing every open pull request, and the analyser plan's units. The drain is complete; the steps its record still sends to Oak's repository wait for the owner's word |
 | [`attendant-workflow`](threads/paused/attendant-workflow.next-session.md) | A reusable idea-to-merge process, with the owner's judgement at the few points only he can supply |
 | [`oce-rearchitecting-programme`](threads/paused/oce-rearchitecting-programme.next-session.md) | The rearchitecting programme (ADR-233), and the owner's rulings and resume order for it |
 | [`estate-coordination`](threads/paused/estate-coordination.next-session.md) | The Director lane's journal, board and seat chain |
@@ -134,13 +138,8 @@ were paused because their work is on Oak's surfaces.
 
 ## Next Safe Steps
 
-Fold entries of the coordination branch are written here, dated; the newest stands and the older ones go.
-
-**The coordination branch, 2026-12-23.** `coordination/2026-12-22-44ae60` folded by pull request 507. No
-successor is cut: the next branch is cut when a session has records and no branch of work to put them on.
-Moved for teachers: nothing directly. Moved for the Practice: the closing records of four Coordinator
-sessions and of one that never took the role, as field notes and letters, and the review costs of the pull
-requests they landed.
+Fold entries of the coordination branch are written here, dated; the newest stands while a branch is
+live, and the older ones go.
 
 **Work with a home and no seat.** None of it starts without the owner's word or a ratified plan. Each
 plan was written months ago: read it against the code first.
@@ -152,8 +151,7 @@ plan was written months ago: read it against the code first.
 - The MCP server: [the test harness](../../plans-backlog-2026-07/sdk-and-mcp-enhancements/current/unified-mcp-server-test-harness.plan.md),
   [observability sinks](../../plans-backlog-2026-07/observability/current/observability-sinks-decoupling.plan.md).
 - Architecture: [source-integration workspaces](../../plans-backlog-2026-07/architecture-and-infrastructure/current/oak-source-integration-workspaces.plan.md).
-- The Practice: [skill evals](../../plans-backlog-2026-07/agentic-engineering-enhancements/current/skill-evals-pilot-start-right-quick.plan.md),
-  [the fitness system](../../plans-backlog-2026-07/agentic-engineering-enhancements/current/fitness-system-closure-and-role-routing.findings.md),
+- The Practice: [the fitness system](../../plans-backlog-2026-07/agentic-engineering-enhancements/current/fitness-system-closure-and-role-routing.findings.md),
   [the discovery hub](../../plans-backlog-2026-07/discovery/current/agent-readiness-discovery-hub.plan.md).
 - For the owner to decide: the sketch `statusline-saves-account-allowance`; the reports on
   [architectural fitness](../../reports/architectural-fitness-functions-concept-exploration-2026-07-15.md) and

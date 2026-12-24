@@ -81,6 +81,8 @@ const ADDED_BY_PROGRAM: ReadonlySet<string> = new Set([
 
 /** Where a term stands. */
 interface Place {
+  /** The address of the tier whose template is made. */
+  readonly tier: string;
   /** The tier or the part, by the name that its rules open with. */
   readonly within: string;
   /** The words of the context that hold there. */
@@ -157,16 +159,17 @@ function readField(term: string, place: Place): Read<FieldEntry> {
 }
 
 /**
- * Read what stands inside a field.
+ * Read what stands inside a field, without what a rule refuses there in a plan of this tier.
  *
  * A part that contained itself would be read without end, and the stack would overflow: the
  * ontology has none.
  */
 function readPart(term: string, shape: string, outside: Place): Read<PartEntry> {
-  const { facts } = outside;
+  const { facts, tier } = outside;
   const within = closedBy(shape);
-  const place = { within, words: wordsInside(term, outside.words), facts };
-  const terms = facts.members.get(shape) ?? [];
+  const place = { tier, within, words: wordsInside(term, outside.words), facts };
+  const isAllowed = (inner: string): boolean => facts.tierBound.get(inner)?.includes(tier) ?? true;
+  const terms = (facts.members.get(shape) ?? []).filter(isAllowed);
   const fields = together(terms.map((inner) => readField(inner, place)));
   const idRule = facts.rules.get(`${within}-id`);
   const isSilent = idRule !== undefined && idRule.message === undefined;
@@ -185,7 +188,7 @@ function readTier({ tier, note, shape }: TierFacts, facts: OntologyFacts): Read<
       ...gapWhere(shape === undefined, tier, 'the tiers', 'a closed shape'),
     ]);
   }
-  const place = { within: closedBy(shape), words, facts };
+  const place = { tier, within: closedBy(shape), words, facts };
   const terms = (facts.members.get(shape) ?? []).filter((term) => !ADDED_BY_PROGRAM.has(term));
   const isHeading = (term: string): boolean => facts.terms.get(term)?.isSection === true;
   const inFront = terms.filter((term) => !isHeading(term));

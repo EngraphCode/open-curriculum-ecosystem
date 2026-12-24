@@ -1,0 +1,1 @@
+Before you report a breach that a check polices, read that check, or mark the finding unchecked. A text match shows that a name is present, not that it is used: read what runs, and what uses it. Say which checks ran, which you judged by reading, and which were not made.
