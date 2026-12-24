@@ -3,6 +3,10 @@
 One reading of four result folders, one run a case on each side. **No difference shown.** Cases 27 and 28 came out
 right on both sides. So the new words made neither case worse in these runs, and the runs are no proof that they help.
 
+**The decision, by the Coordinator who runs this work: the words go in,** since they make nothing worse in these runs,
+though it is not shown that they help, and the duty is held by the plans command, which refuses a plan that ends with
+an unjudged fault, while the template only says where to write one; the case is not redrawn.
+
 ## What was run
 
 - **Old side:** `3ec5ed7a3`. **New side:** `c74e1f60c`. In the skill they differ only in the template of a delivery
