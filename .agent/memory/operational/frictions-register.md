@@ -1587,12 +1587,14 @@ commit SHA and the closing plan reference.
   supplies the scope) or from an explicit `--worktree` intent field; verify-staged and the
   inner commit then run against that tree.
 - **Target surface**: `agent-tools/src/commit-queue/commit-workflow.ts` (verify-staged + spawned git cwd).
-- **Status**: open. Same sanctioned workaround as F-132. **Recurrence 2026-07-08**
+- **Status**: superseded by scope (owner ruling 2026-09-07: a lane worktree commits by plain
+  pathspec and uses no queue); the mechanism was cured with F-138 (`SHA:8c6b1d157`).
+  **Recurrence 2026-07-08**
   (Salamander weaves Warmth, 4960fe, sack-plan-refinement worktree on feat/slack-apps):
   identical mechanism — enqueue/record-staged anchored to the primary registry correctly,
   verify-staged read the primary's empty index, intent `34b176e4` self-abandoned
   ("missing: all 9"); landed via the sanctioned plain pathspec commit (`4e684f193`, full
-  hooks green). Second independent seat hitting it strengthens the cure's priority.
+  hooks green).
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-134 — root `pnpm build` does not build `@oaknational/result` (turbo graph gap)
@@ -1671,9 +1673,11 @@ commit SHA and the closing plan reference.
   normalise `R` records to (old,new) pairs in both verify-staged and the spawned commit
   argv.
 - **Target surface**: `agent-tools/src/commit-queue/commit-workflow.ts`.
-- **Status**: open. Sanctioned workaround (per the F-132/F-133 precedent in the commit
-  skill): plain `git commit -F <msg> -- <paths incl. both rename sides>` with first-hand
-  staged-set verification, full hooks.
+- **Status**: cured 2026-07-16 (`SHA:5efa4debc`). The queue's staged reads take `--no-renames`
+  (`agent-tools/src/commit-queue/git.ts`), so a staged rename is its deletion and its addition,
+  and an intent that names both paths verifies and commits both.
+  `agent-tools/smoke-tests/commit-queue-worktree.smoke.ts` lands such a commit. The commit
+  skill's `primary-queue.md` says to name both.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-138 — commit-queue reuses the coordination-home root for worktree git operations
@@ -1886,9 +1890,9 @@ commit SHA and the closing plan reference.
   specifically), or — if the timing hypothesis is falsified — the shared-checkout concurrency
   model itself (multiple live sessions on one working tree with no file-level staging isolation
   outside the advisory `git:index/head` claim).
-- **Status**: open — mechanism unconfirmed, reproduction recipe recorded, workaround identified
-  (a plain `git commit` on a pre-verified staged tree is a legitimate fallback when the
-  commit-queue tool itself — not the underlying gates — is the thing failing repeatedly).
+- **Status**: open — mechanism unconfirmed, reproduction recipe recorded. When the queue itself
+  fails, stop and surface it: no other route lands that commit (owner directive 2026-07-03, the
+  commit skill's `launch-forms.md`).
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-144 — `commit-queue -- record-staged` dies with `spawnSync <system-git> ENOBUFS` on a large staged bundle
@@ -1900,7 +1904,7 @@ commit SHA and the closing plan reference.
   with that evidence; the commit then landed through the documented explicit-pathspec fallback
   (message prevalidated, hooks enabled).
 - **Expected**: the commit-queue tooling either streams (or raises `maxBuffer` on) git output it
-  consumes, or degrades gracefully with a clear too-large-bundle message naming the fallback.
+  consumes, or degrades gracefully with a clear too-large-bundle message.
 - **Candidate cure**: switch the affected `execFileSync` call (commit-queue `git.ts`
   `runGit`, which buffers `git diff --cached --full-index --binary` under a 32 MiB
   `maxBuffer` via `STAGED_PATCH_BUFFER_BYTES`) to a streaming spawn, or raise that explicit
@@ -1908,7 +1912,9 @@ commit SHA and the closing plan reference.
   text. (The observed error string can still name `spawnSync` — Node surfaces it from the
   underlying call — but the call site is `execFileSync`.)
 - **Target surface**: `agent-tools` commit-queue `record-staged` implementation.
-- **Status**: open — workaround proven (explicit-pathspec commit path).
+- **Status**: open. On the shared primary, stop and surface it: no other route lands that commit
+  (owner directive 2026-07-03, the commit skill's `launch-forms.md`). A lane worktree commits by
+  plain pathspec and uses no queue.
 - **Owner direction status**: standing (record-all-frictions).
 
 ### F-145 — the PreToolUse blocked-patterns hook has no per-instance owner-authorisation valve
