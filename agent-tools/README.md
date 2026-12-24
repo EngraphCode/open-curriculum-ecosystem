@@ -549,9 +549,9 @@ The Claude Code statusline is rendered by the built adapter
 Code passes on stdin and renders identity, coordination glyphs, model,
 context/usage percentages, and git location. Environment controls:
 
-- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`.
-  Unset or blank, there is no logo. A name that matches none shows no logo and
-  a loud statusline warning.
+- `PRACTICE_STATUSLINE_ORG` — the organisation whose logo to show: `oak`,
+  `jcdotnet`, `engraph` or `practice`. Unset or blank, there is no logo. A name
+  that matches none shows no logo and a loud statusline warning.
 - `PRACTICE_STATUSLINE_ENABLE_HOLIDAYS` — `true` shows a holiday's logo while
   the holiday lasts, in place of the organisation's if there is one: a
   Christmas tree from 1 December to 6 January, by the computer's local date.
@@ -559,7 +559,7 @@ context/usage percentages, and git location. Environment controls:
 - `PRACTICE_STATUSLINE_MOTION` — set to `off`, `static`, `none`, or
   `reduce` (case-insensitive) to hold a logo on its first frame; other
   values leave motion on. A logo moves one frame at each redraw, and only
-  then.
+  then; `engraph` has one frame, so it stays still.
 - `PRACTICE_STATUSLINE_LOG_FILE` — diagnosis logging: set to a path ending
   `.log` and the adapter appends one timestamped line per invocation
   carrying the stdin payload as received — terminal line breaks
