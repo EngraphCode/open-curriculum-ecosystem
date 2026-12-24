@@ -8,15 +8,17 @@
  * and without regard to letter case. A file in another repository, or in none,
  * is not on the list. Where the checkout cannot be told (a relative path with no
  * folder to place it, a `.git` entry that cannot be read), a path is held when
- * any part of it reads as an entry of the list: fail closed for those paths only.
+ * any part of it reads as an entry of the list; a path whose real place cannot be
+ * told is held, whatever its name.
  * The disk is read through the {@link RepositoryProbe} seam, and no process is
  * started.
  *
  * @packageDocumentation
  */
 
-import { dirname, isAbsolute, join, normalize, relative, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, normalize, relative } from 'node:path';
 
+import { withSlashes } from './path-scope.js';
 import { climb, repositoryIdentity } from './repository-identity.js';
 import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js';
 
@@ -28,32 +30,34 @@ import { diskRepositoryProbe, type RepositoryProbe } from './repository-probe.js
  */
 export type ProtectedNameOf = (filePath: string, paths: readonly string[]) => string | undefined;
 
-function withSlashes(path: string): string {
-  return path.split(sep).join('/');
-}
-
-/** Whether a name is an entry of the list or lies in one; `anywhere` lets the entry start at any part of the name. */
-function isListed(name: string, paths: readonly string[], anywhere: boolean): boolean {
-  const parts = `/${name.toLowerCase()}/`;
-  return paths.some((path) => {
-    const entry = `/${path.toLowerCase().replace(/\/$/u, '')}/`;
-    return anywhere ? parts.includes(entry) : parts.startsWith(entry);
-  });
-}
-
-/** The path's own name, where any part of it reads as an entry of the list. */
-function nameAnywhere(path: string, paths: readonly string[]): string | undefined {
+/**
+ * A path's name from the entry of the list that it is, or lies in; `undefined` when there is
+ * none. `anywhere` lets the entry start at any part of the path, and not at its first alone.
+ */
+function listedName(path: string, paths: readonly string[], anywhere: boolean): string | undefined {
   const name = withSlashes(path);
-  return isListed(name, paths, true) ? name : undefined;
+  const parts = `/${name.toLowerCase()}/`;
+  const start = paths
+    .map((entry) => parts.indexOf(`/${entry.toLowerCase().replace(/\/$/u, '')}/`))
+    .find((at) => (anywhere ? at >= 0 : at === 0));
+  // Counted in whole parts: a letter's lower case can be longer than the letter.
+  return start === undefined
+    ? undefined
+    : name
+        .split('/')
+        .slice(parts.slice(0, start).split('/').length - 1)
+        .join('/');
 }
 
-/** The path as it is written, and where it really lies when that is somewhere else. */
-function readingsOf(filePath: string, probe: RepositoryProbe): readonly string[] {
-  const real = climb(filePath, (at) => {
+/** Where a path really lies; `undefined` when an entry on the way has no place that can be told. */
+function realPathOf(filePath: string, probe: RepositoryProbe): string | undefined {
+  return climb(filePath, (at) => {
     const place = probe.realPath(at);
-    return place === null ? undefined : join(place, relative(at, filePath));
-  });
-  return real === undefined || real === filePath ? [filePath] : [filePath, real];
+    if (place !== null) {
+      return { real: join(place, relative(at, filePath)) };
+    }
+    return probe.entryExists(at) ? { real: undefined } : undefined;
+  })?.real;
 }
 
 /** The nearest directory above a path with a `.git` entry; `null` where there is none up to the root. */
@@ -83,18 +87,18 @@ export function protectedNameIn(
     const own = repositoryAt(repoRoot);
     const holder = repositoryAt(top);
     if (top === undefined || holder === undefined || own === undefined) {
-      return nameAnywhere(path, paths);
+      return listedName(path, paths, true);
     }
-    const name = withSlashes(relative(top, path));
-    return holder === own && isListed(name, paths, false) ? name : undefined;
+    return holder === own ? listedName(relative(top, path), paths, false) : undefined;
   };
 
   return (filePath, paths) => {
     if (!isAbsolute(filePath)) {
-      return nameAnywhere(normalize(filePath), paths);
+      return listedName(normalize(filePath), paths, true);
     }
-    return readingsOf(filePath, probe)
-      .map((path) => nameOf(path, paths))
-      .find((name) => name !== undefined);
+    const real = realPathOf(filePath, probe);
+    return (
+      nameOf(filePath, paths) ?? (real === undefined ? basename(filePath) : nameOf(real, paths))
+    );
   };
 }

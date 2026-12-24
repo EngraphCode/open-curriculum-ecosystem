@@ -391,6 +391,8 @@ describe('copilot-compat string route evaluation', () => {
       /^(?:[A-Za-z]:)?\/repo\/src\/x\.md$/u,
     );
     expect(placePath(undefined, '/repo')).toBeUndefined();
+    expect(posixPath(placePath(' /repo/x.md\n', '/repo') ?? '')).toBe('/repo/x.md');
+    expect(placePath('~/docs/x.md', '/repo')).toBe('~/docs/x.md');
   });
 
   it('rejects a malformed apply_patch program so the dispatcher fails closed', async () => {

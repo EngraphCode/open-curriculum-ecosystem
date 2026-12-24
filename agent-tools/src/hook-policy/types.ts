@@ -77,15 +77,21 @@ export const ScopedContentBlockGroupSchema = z
  */
 export type ScopedContentBlockGroup = z.infer<typeof ScopedContentBlockGroupSchema>;
 
+/** What no plain path from the top of a checkout holds: a wildcard, a backslash, or an empty, `.` or `..` part. */
+const NOT_A_PLAIN_PATH = /[*\\]|^\/|\/\/|(?:^|\/)\.{1,2}(?:\/|$)|^$/u;
+
 /**
  * Zod schema for the files that no subagent changes. `paths` are files and folders
- * (a folder covers all it holds), each from the top of a checkout. The refusal
- * names the file, then gives `message` and the `citation`.
+ * (a folder covers all it holds), each from the top of a checkout; an entry that
+ * could name nothing is malformed. The refusal names the file, then gives
+ * `message` and the `citation`.
  */
 export const ProtectedFilesSchema = z
   .object({
-    // min(1): an empty path would name the whole checkout.
-    paths: z.array(z.string().min(1)).min(1).readonly(),
+    paths: z
+      .array(z.string().refine((path) => path === path.trim() && !NOT_A_PLAIN_PATH.test(path)))
+      .min(1)
+      .readonly(),
     message: z.string().min(1),
     citation: z.string().min(1),
   })

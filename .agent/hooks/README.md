@@ -334,7 +334,11 @@ deletes or moves one, before any content is checked.
   followed, without regard to letter case. A file in another repository or in
   none is let through.
 - **Where the checkout cannot be told**, a path is refused when any part of it
-  reads as an entry of the list, and let through otherwise.
+  reads as an entry of the list, and let through otherwise. A path whose real
+  place cannot be told is refused.
+- **An entry** is a plain path, such as `AGENTS.md` or `.agent/rules/`. One that
+  could name nothing (a leading `/` or `./`, a `..`, a `*`, a backslash, space
+  at either end) makes the list malformed.
 - **A malformed list** stops a subagent's edits, with a message that names
   `policy.json`. A main session's edits and every Bash command still work, so
   that the list can be mended.

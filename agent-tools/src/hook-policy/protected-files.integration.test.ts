@@ -13,7 +13,7 @@ import { PreToolUseDenyResponseSchema } from './types.js';
  * The canonical policy against edits of the files that no subagent changes, over
  * a literal layout: the primary checkout, a worktree inside it, one beside it,
  * another repository, a folder in no repository, a checkout whose `.git` cannot
- * be read, and a link into a protected folder. No tool is run.
+ * be read, and links into a protected folder and out of it. No tool is run.
  */
 
 const REPO = '/srv/repo';
@@ -42,22 +42,27 @@ const TEXTS: ReadonlyMap<string, string> = new Map([
   ['/srv/repo/.git/worktrees/inside/commondir', '../..\n'],
   ['/srv/repo/.git/worktrees/beside/commondir', '../..\n'],
 ]);
-const LINK = '/srv/scratch/link';
-/** The paths that are there; all but the link are where they are written. */
+const LINK_IN = '/srv/scratch/link';
+const LINK_OUT = '/srv/repo/.agent/rules/linked.md';
+const UNPLACED = '/srv/scratch/unplaced.md';
+const LINKS: ReadonlyMap<string, string | null> = new Map([
+  [LINK_IN, '/srv/repo/.agent/rules'],
+  [LINK_OUT, '/srv/repo/docs/x.md'],
+  [UNPLACED, null],
+]);
+/** The paths that are there; all but the links are where they are written. */
 const PRESENT: ReadonlySet<string> = new Set([
   ...[...GIT_ENTRIES.keys()].flatMap((top) => [top, `${top}/.git`]),
   '/srv/repo/.agent/rules',
   SCRATCH,
-  LINK,
+  ...LINKS.keys(),
 ]);
 
-/** Where a path really is, or `null` when nothing is there. */
+/** Where a path really is, or `null` when that cannot be told. */
 function placeOf(path: string): string | null {
   const at = posixPath(path);
-  if (!PRESENT.has(at)) {
-    return null;
-  }
-  return at === LINK ? '/srv/repo/.agent/rules' : at;
+  const target = LINKS.get(at);
+  return target === undefined && PRESENT.has(at) ? at : (target ?? null);
 }
 
 const probe: RepositoryProbe = {
@@ -67,7 +72,7 @@ const probe: RepositoryProbe = {
     return text === undefined ? { kind: 'absent' } : { kind: 'text', text };
   },
   realPath: placeOf,
-  entryExists: (filePath) => placeOf(filePath) !== null,
+  entryExists: (filePath) => PRESENT.has(posixPath(filePath)),
   sharedFile: () => false,
   identity: placeOf,
   searchableDirectory: () => true,
@@ -173,11 +178,19 @@ const REFUSED: readonly (readonly [string, object, string])[] = [
   ],
   ['a path that climbs in', edit(`${REPO}/.agent/skills/../rules/x.md`), '.agent/rules/x.md'],
   ['other letter case', edit(`${REPO}/.Agent/RULES/x.md`), '.Agent/RULES/x.md'],
-  ['a link that leads in', edit(`${LINK}/x.md`), '.agent/rules/x.md'],
+  ['a link that leads in', edit(`${LINK_IN}/x.md`), '.agent/rules/x.md'],
+  ['a link at a protected name', edit(LINK_OUT), '.agent/rules/linked.md'],
+  ['a path that cannot be placed with certainty', edit(UNPLACED), 'unplaced.md'],
+  ['a checkout that cannot be read', edit(`${UNREADABLE}/.agent/rules/x.md`), '.agent/rules/x.md'],
   [
-    'a checkout that cannot be read',
-    edit(`${UNREADABLE}/.agent/rules/x.md`),
-    `${UNREADABLE}/.agent/rules/x.md`,
+    'a path that cannot be placed with certainty',
+    edit('~/clone/.agent/rules/x.md'),
+    '.agent/rules/x.md',
+  ],
+  [
+    'a path that cannot be placed with certainty',
+    edit(` ${REPO}/.agent/rules/x.md `),
+    '.agent/rules/x.md',
   ],
 ];
 
@@ -187,8 +200,7 @@ describe('canonical policy: the files that no subagent changes', () => {
 
     expect(exitCode).toBe(0);
     expect(reasons).toHaveLength(1);
-    expect(reasons[0]).toMatch(/^Blocked by repo hook policy: a subagent does not change `/u);
-    expect(reasons[0]).toContain(`${name}\`. `);
+    expect(reasons[0]).toContain(`a subagent does not change \`${name}\`. `);
   });
 
   it.each(REFUSED)('lets a main session through: %s', async (_case, payload) => {
@@ -251,7 +263,22 @@ describe('canonical policy: the files that no subagent changes', () => {
     expect(reasons[0]).toContain('PRACTICE-CORE-FINDING:');
   });
 
-  it.each([{ paths: 'AGENTS.md' }, { paths: [''], message: 'm', citation: 'c' }, 'none'])(
+  it.each([
+    'none',
+    { paths: 'AGENTS.md', message: 'm', citation: 'c' },
+    ...[
+      '',
+      '/',
+      '/AGENTS.md',
+      './AGENTS.md',
+      '.agent/../AGENTS.md',
+      '.agent//rules/',
+      '.agent/rules/*',
+      '.agent\\rules',
+      ' AGENTS.md',
+      'AGENTS.md ',
+    ].map((path) => ({ paths: ['CLAUDE.md', path], message: 'm', citation: 'c' })),
+  ])(
     'with the list malformed as %j, stops the edits of a subagent alone, and no command',
     async (section) => {
       const text = JSON.stringify({
