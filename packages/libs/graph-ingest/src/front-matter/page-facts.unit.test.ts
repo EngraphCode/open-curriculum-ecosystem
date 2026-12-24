@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { readPageFacts } from './page-facts.js';
 
-const HEADINGS = ['Job', 'Who gains', 'Generated'];
+const HEADINGS = ['Job', 'Who gains'];
 
 function pageText(...lines: readonly string[]): string {
   return `${lines.join('\n')}\n`;
@@ -34,7 +34,6 @@ describe('readPageFacts', () => {
     ['lower headings', ['### A part', '', '#### Smaller']],
     ['a comment', ['<!-- to do -->']],
     ['a comment over several lines', ['<!--', 'to do', '-->', '']],
-    ['a generated list with nothing in it', ['<!-- generated:start -->', '<!-- generated:end -->']],
   ])('calls a section empty that holds only %s', (_name, lines) => {
     expect(readPageFacts(pageText('## Job', ...lines), HEADINGS)).toMatchObject({
       ok: true,
@@ -45,7 +44,6 @@ describe('readPageFacts', () => {
   it.each([
     ['text beside a comment', ['<!-- to do --> Build it.']],
     ['a fenced block alone', ['```', '### not a heading', '```']],
-    ['a generated list', ['<!-- generated:start -->', '- one', '<!-- generated:end -->']],
   ])('calls a section filled that holds %s', (_name, lines) => {
     expect(readPageFacts(pageText('## Job', ...lines), HEADINGS)).toMatchObject({
       ok: true,
@@ -105,12 +103,13 @@ describe('readPageFacts', () => {
     expect(digestOf(pageText('## Job', 'Build it later.'))).not.toBe(digest);
   });
 
-  it('counts lines, and characters as a reader does, without a generated list', () => {
-    const list = ['<!-- generated:start -->', '- one', '<!--Generated:END by plans-->'];
-    const counted = readPageFacts(pageText('## Job', 'A 🌳.'), HEADINGS);
+  it('counts every line, comments too, and characters as a reader does', () => {
+    const rest = ['<!-- to do -->', '- one', '<!-- done -->'];
 
-    expect(counted).toMatchObject({ ok: true, value: { lines: 2, characters: 11 } });
-    expect(readPageFacts(pageText('## Job', 'A 🌳.', ...list), HEADINGS)).toStrictEqual(counted);
+    expect(readPageFacts(pageText('## Job', 'A 🌳.', ...rest), HEADINGS)).toMatchObject({
+      ok: true,
+      value: { lines: 5, characters: 46 },
+    });
   });
 
   it('counts nothing in a file that ends with its front matter', () => {
@@ -139,7 +138,7 @@ describe('readPageFacts', () => {
   ])('refuses %s that is never closed, and names the line where it opened', (_name, line) => {
     const result = readPageFacts(pageText('## Job', line, '## Notes', 'Text.'), HEADINGS);
 
-    expect(result).toMatchObject({ ok: false, error: [{ name: 'unclosed-marker' }] });
+    expect(result).toMatchObject({ ok: false, error: [{ name: 'unclosed-block' }] });
     expect(result.ok ? '' : result.error[0]?.message).toMatch(/^Line 2: /u);
   });
 
@@ -147,28 +146,5 @@ describe('readPageFacts', () => {
     const result = readPageFacts(pageText('## Job', '- ```', '  x', '```'), HEADINGS);
 
     expect(result.ok ? '' : result.error[0]?.message).toContain('at the indent of its item');
-  });
-
-  it('refuses a heading in a generated list, though a page may have it', () => {
-    const list = ['<!-- generated:start -->', '## Who gains', '- one', '<!-- generated:end -->'];
-    const result = readPageFacts(pageText('## Job', ...list), HEADINGS);
-
-    expect(result).toMatchObject({
-      ok: false,
-      error: [{ name: 'unknown-heading', key: 'Who gains' }],
-    });
-    expect(result.ok ? '' : result.error[0]?.message).toContain('start marker');
-  });
-
-  it.each([
-    ['that is never ended', ['<!-- generated:start -->', '- one']],
-    ['that is never started', ['- one', '<!-- generated:end -->']],
-    ['inside another', ['<!-- generated:start -->', '<!-- generated:start -->']],
-    ['that is never ended, above a heading', ['<!-- generated:start -->', '## Job']],
-  ])('refuses a generated list %s', (_name, lines) => {
-    expect(readPageFacts(pageText('## Generated', ...lines), HEADINGS)).toMatchObject({
-      ok: false,
-      error: [{ name: 'unclosed-marker' }],
-    });
   });
 });

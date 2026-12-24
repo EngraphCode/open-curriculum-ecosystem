@@ -48,12 +48,3 @@ If the packets do not say enough to choose by.
 ## Settled here
 
 A packet that suits both comes before one that suits either, because borrowers read the top of a list.
-
-## Generated
-
-<!-- generated:start -->
-
-- Count the packets in a drawer, by hand
-- Count the packets in a drawer
-
-<!-- generated:end -->

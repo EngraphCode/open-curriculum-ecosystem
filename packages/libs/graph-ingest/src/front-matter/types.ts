@@ -81,8 +81,7 @@ interface Caused {
  * `links-nowhere` is a link by id to a plan, or to a part of one, that no file
  * gives. Text that is no such id is not taken for a broken link.
  *
- * `unclosed-marker` is a generated list, a fenced block or a comment without
- * its end.
+ * `unclosed-block` is a fenced block or a comment without its end.
  */
 export type PlanFileErrorName =
   | 'no-front-matter'
@@ -97,7 +96,7 @@ export type PlanFileErrorName =
   | 'links-nowhere'
   | 'unknown-heading'
   | 'repeated-heading'
-  | 'unclosed-marker';
+  | 'unclosed-block';
 
 /** A fault in one file, before the file is named beside it. */
 export interface PlanFault extends Caused {
