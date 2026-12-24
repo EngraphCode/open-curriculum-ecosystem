@@ -29,11 +29,3 @@ replaces: 638a2c7d-6a00-4152-8a88-3e13e867cc93
 ## Why it is not a script
 
 Whether a line describes one packet or a pair has to be read from its words.
-
-## Generated
-
-<!-- generated:start -->
-
-- It replaces the card for counting by hand
-
-<!-- generated:end -->

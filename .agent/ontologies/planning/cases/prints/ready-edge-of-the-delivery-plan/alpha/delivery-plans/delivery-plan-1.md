@@ -86,14 +86,3 @@ If the search gives the same list whatever is typed.
 ## Settled here
 
 The search runs on the desk computer first, because every borrower passes it.
-
-## Generated
-
-<!-- generated:start -->
-
-- The words for soil and light
-- The search itself
-- Labels that carry the soil
-- Labels that carry the light
-
-<!-- generated:end -->
