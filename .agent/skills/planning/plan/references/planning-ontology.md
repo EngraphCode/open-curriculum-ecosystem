@@ -231,20 +231,23 @@ This is about work plans and delivery plans.
   strategic plan that delivered the thing, open or closed, or the thing in use. Except for the batch
   below, it counts against no initiative's caps and no strategic plan's appetite. A bug fix first shows
   that the behaviour worked at an earlier commit or on an earlier day, and now fails.
-- **All work takes slots.** Every upkeep item counts against the caps of its tier, like any other
-  work: a critical advisory or bug fix takes one of the three live delivery plans, the width of four,
-  the ceiling of 12 and the cap of fixes and reruns. Where the slots are full, the lowest-priority
-  live work yields at the end of the work plan or job card in hand.
+- **What upkeep takes.** An item the size of a delivery plan takes one of the three live places. One
+  the size of a work plan, unless it is maintenance that a live plan needs, takes no place in any
+  delivery plan: it takes one of the four agents of the Coordinator who runs it, and has its own two
+  fixes and reruns. That Coordinator says whether an item is a repair, upkeep or new work, and not
+  the agent that does it. Where no live place or no agent is free, the lowest-priority live work
+  yields at the end of the work plan or job card in hand.
 
 ### Order of priority
 
 1. **Harm**, damage to people happening now, sits outside the planning structure, and removing it
    is always first, wherever the thing belongs.
-2. **The planning framework initiative.** Within it, a critical fix comes before its features,
-   except where a feature would remove the subject of the fix.
-3. **Critical advisories and bug fixes** belong to user impact, not to an initiative. They count
-   against no initiative's caps, and outrank every initiative but the planning framework.
-4. **Maintenance, then features**, inside initiatives. Inward-facing work counts as features.
+2. **Critical advisories, then bug fixes.** They belong to user impact, not to an initiative, and come
+   before every initiative.
+3. **The initiatives, in the order of their `priority`.** The planning framework's is first. In each,
+   maintenance, then features. Inward-facing work counts as features.
+
+A repair of the planning framework waits where a feature would remove what it repairs.
 
 The order guides judgement. Work in hand finishes the work plan or job card it is on, then yields.
 
@@ -268,4 +271,4 @@ bet put to the owner.
 Upkeep is never split, merged, relabelled or reclassified to fit a tier, a cap or the order. The
 reviewer of upkeep asks: what behaviour that worked before does it restore, or what outside change
 does it answer (a bug fix adds its proof first); can any user now do something they could not
-before; was anything moved to fit a slot, a cap or the order; did it stop at "restored"?
+before; was anything moved to fit a cap or the order; did it stop at "restored"?

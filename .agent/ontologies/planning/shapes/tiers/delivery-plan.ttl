@@ -38,7 +38,7 @@ rule:delivery-plan-state a sh:PropertyShape ;
   sh:minCount 1 ;
   sh:maxCount 1 ;
   sh:class plan:DeliveryPlanState ;
-  sh:message "A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full, and a work plan that takes a slot of it is reported too." .
+  sh:message "A delivery plan has exactly one `state`: named, written, live, done or stopped. Mend this first: until then, this plan is judged as one written in full." .
 
 # Where the state is missing, is not on the list, or there are two, delivery-plan-state says so and the
 # next two say nothing. An empty text is refused before any rule is asked.

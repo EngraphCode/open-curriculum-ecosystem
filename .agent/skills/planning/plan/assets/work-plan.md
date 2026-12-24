@@ -8,8 +8,8 @@ type: WorkPlan
 # The name by which people know the plan. It says what the plan does, to a reader who knows nothing else of it. It is also the heading at the top of the page, letter for letter.
 # A work plan has exactly one `title`, in words. Put one that is all digits in quotes.
 title:
-# The number by which other pages cite a work plan within the delivery plan that it serves or whose slot it takes. A work plan with neither has no number, and is known by its `id`. The number is a name, and says nothing of the order of work.
-# A work plan with `serves` or `takes_slot_of` has exactly one `number`, a whole number from 1 up, without quotes, and one with neither has none. Add it, mend it or take it out.
+# The number by which other pages cite a work plan within the delivery plan that it serves. A work plan that serves none has no number, and is known by its `id`. The number is a name, and says nothing of the order of work.
+# A work plan with `serves` has exactly one `number`, a whole number from 1 up, without quotes, and one without it has none. Add it, mend it or take it out.
 number:
 # The categories a plan carries, as a list of concepts from its repository's list of themes, for discovering and reasoning about intent. A theme is not something a plan serves. The list is `.agent/ontologies/planning/themes.ttl`, in the repository that the plans command is run in. The command knows no other list, so a plan of another repository leaves `themes` out.
 # Each of the `themes` is a word from the list of themes of this repository. Mend the one that is not, or take it out.
@@ -21,9 +21,6 @@ serves:
 # What upkeep puts right or keeps, in place of a parent: an accepted criterion of a strategic plan, or the thing in use. A plan has either this or `serves`, and not both.
 # Only a work plan of `kind: bug fix`, `kind: critical advisory` or `kind: maintenance` has `restores`, and it restores one thing: a criterion of a strategic plan with `accepted: true`, as that plan's `id`, `#` and its own, or the thing in use, as a package URL (pkg:...) or a web address.
 restores:
-# The delivery plan, live while the work is open, against whose limits a work plan that restores something is counted. It is not that work plan's parent. A work plan with `serves` has none. Where none is live, leave it out.
-# Such as `<the id of a live delivery plan>`.
-takes_slot_of:
 # Whether the work is new or upkeep. Where a work plan does not say, its delivery plan's answer holds. A job card states its own.
 # A work plan has one `kind`: new work, critical advisory, bug fix or maintenance. One with `restores` states its own, and one with `serves` may leave it to its delivery plan, if that gives one. Add it here, or mend it.
 # `new work`: Work that changes what a thing is for, or what its users can do, agents and maintainers included.
