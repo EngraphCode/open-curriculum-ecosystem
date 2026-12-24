@@ -10,6 +10,7 @@ const COMMENT = 'https://github.com/acme/widgets/pull/42#issuecomment-9100';
 describe('statedSignOffClass', () => {
   it.each([
     ['a sentence', 'Sign-off class A: no app runs these files.', 'A'],
+    ["the template's line, filled in", 'Sign-off class: A, because no app runs these files.', 'A'],
     ['a comma after the letter', 'Sign-off class B, proof: the suite passes.', 'B'],
     ['a bracket after the letter', 'Sign-off class A (no production effect): tooling.', 'A'],
     ['a colon before the letter', 'Sign-off class: A.', 'A'],
@@ -36,6 +37,10 @@ describe('statedSignOffClass', () => {
     ['another kind of class', '- Intake: class — prose; budget — 2'],
     ['a class spoken of in passing', 'It leaves what any sign-off class A change needs alone.'],
     ['a choice left open', 'Sign-off class: A, B, C or D'],
+    [
+      "the pull request template's line, not filled in",
+      'Sign-off class: A, B, C or D, because REASON',
+    ],
     ['a choice between two', 'Sign-off class A or B: to be settled.'],
     ['a heading with no class under it', '## Sign-off\n\nA reviewer read it.'],
     ['a comment that GitHub hides', '<!--\nSign-off class A: say why.\n-->'],
