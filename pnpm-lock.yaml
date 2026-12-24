@@ -176,7 +176,7 @@ overrides:
   glob: '>=13.0.7 <14'
   fast-uri: '>=3.1.9 <4'
   handlebars: '>=4.7.10 <5'
-  hono: '>=4.13.26 <5'
+  hono: '>=4.13.28 <5'
   '@hono/node-server': '>=2.1.6 <3'
   ip-address: '>=10.7.4 <11'
   js-cookie: '>=3.0.7'
@@ -396,7 +396,7 @@ importers:
         version: 2.1.96(express@5.3.0(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@clerk/mcp-tools':
         specifier: ^0.6.0
-        version: 0.6.0(@cfworker/json-schema@4.1.1)(@clerk/express@2.1.96(express@5.3.0(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(express@5.3.0(supports-color@10.2.2))(hono@4.13.26)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(zod@4.6.7)
+        version: 0.6.0(@cfworker/json-schema@4.1.1)(@clerk/express@2.1.96(express@5.3.0(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(express@5.3.0(supports-color@10.2.2))(hono@4.13.28)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(zod@4.6.7)
       '@elastic/elasticsearch':
         specifier: ^9.5.0
         version: 9.5.1(supports-color@10.2.2)
@@ -2417,7 +2417,7 @@ packages:
       '@clerk/nextjs': ^7.2.3
       better-sqlite3: ^8.7.0
       express: ^5.0.0
-      hono: '>=4.13.26 <5'
+      hono: '>=4.13.28 <5'
       next: ^15.2.8 || ^15.3.8 || ^15.4.10 || ^15.5.9 || ^15.6.0-0 || ^16.0.10 || ^16.1.0-0
       pg: ^8.11.0
       redis: ^4.0.0
@@ -2786,7 +2786,7 @@ packages:
     resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
     engines: {node: '>=20'}
     peerDependencies:
-      hono: '>=4.13.26 <5'
+      hono: '>=4.13.28 <5'
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -6306,8 +6306,8 @@ packages:
   highlight.js@10.7.3:
     resolution: {integrity: sha512-tzcUFauisWKNHaRkN4Wjl/ZA07gENAjFl3J/c480dprkGTg5EQstgaNFqBfUqCq54kZRIEcreTsAgF/m2quD7A==}
 
-  hono@4.13.26:
-    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
+  hono@4.13.28:
+    resolution: {integrity: sha512-LasKPaq2ZPkVTAOZj374th7lD1UXJx3Pl6dBmGzMi1KAoLd9JIiRABP8mlA3oKKF5JQmVD3EtBMUjVY6CtCwtw==}
     engines: {node: '>=16.9.0'}
 
   hook-std@4.0.0:
@@ -9564,13 +9564,13 @@ snapshots:
       - react
       - react-dom
 
-  '@clerk/mcp-tools@0.6.0(@cfworker/json-schema@4.1.1)(@clerk/express@2.1.96(express@5.3.0(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(express@5.3.0(supports-color@10.2.2))(hono@4.13.26)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(zod@4.6.7)':
+  '@clerk/mcp-tools@0.6.0(@cfworker/json-schema@4.1.1)(@clerk/express@2.1.96(express@5.3.0(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(express@5.3.0(supports-color@10.2.2))(hono@4.13.28)(next@16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(supports-color@10.2.2)(zod@4.6.7)':
     dependencies:
       '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.6.7)
     optionalDependencies:
       '@clerk/express': 2.1.96(express@5.3.0(supports-color@10.2.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       express: 5.3.0(supports-color@10.2.2)
-      hono: 4.13.26
+      hono: 4.13.28
       next: 16.4.6(@babel/core@7.29.7(supports-color@10.2.2))(@opentelemetry/api@1.9.1)(@playwright/test@1.65.2)(@types/node@24.19.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     transitivePeerDependencies:
       - '@cfworker/json-schema'
@@ -9885,9 +9885,9 @@ snapshots:
       '@shikijs/types': 3.23.0
       '@shikijs/vscode-textmate': 10.0.2
 
-  '@hono/node-server@2.1.11(hono@4.13.26)':
+  '@hono/node-server@2.1.11(hono@4.13.28)':
     dependencies:
-      hono: 4.13.26
+      hono: 4.13.28
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -10305,7 +10305,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(supports-color@10.2.2)(zod@4.6.7)':
     dependencies:
-      '@hono/node-server': 2.1.11(hono@4.13.26)
+      '@hono/node-server': 2.1.11(hono@4.13.28)
       ajv: 8.20.0
       ajv-formats: 3.0.1
       content-type: 1.0.5
@@ -10315,7 +10315,7 @@ snapshots:
       eventsource-parser: 3.1.0
       express: 5.3.0(supports-color@10.2.2)
       express-rate-limit: 8.6.0(express@5.3.0(supports-color@10.2.2))(supports-color@10.2.2)
-      hono: 4.13.26
+      hono: 4.13.28
       jose: 6.2.8
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -13418,7 +13418,7 @@ snapshots:
 
   highlight.js@10.7.3: {}
 
-  hono@4.13.26: {}
+  hono@4.13.28: {}
 
   hook-std@4.0.0: {}
 
