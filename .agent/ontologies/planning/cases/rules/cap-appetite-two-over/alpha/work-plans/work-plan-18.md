@@ -18,7 +18,9 @@ writes:
 estimate_minutes: 20
 closed:
   at: 2026-12-23T11:28:40Z
-  as: abandoned
+  as: stopped
+  why: No letter has asked for seeds since the spring
+  reconsider_when: A letter that asks for seeds arrives
 ---
 
 # Read a letter onto the shelf

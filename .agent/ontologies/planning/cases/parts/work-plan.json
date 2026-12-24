@@ -894,7 +894,7 @@
   {
     "file": "alpha/work-plans/work-plan-1.md",
     "part": "closed.as",
-    "change": { "set": ["done", "abandoned"] },
+    "change": { "set": ["done", "stopped"] },
     "breaks": {
       "closing-as": { "severity": "error", "places": ["alpha/work-plans/work-plan-1.md [closed]"] }
     }
@@ -937,6 +937,102 @@
     "change": "remove",
     "breaks": {
       "work-plan-section-when-it-stops": { "severity": "error", "places": ["alpha/work-plans/work-plan-5.md"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.why",
+    "change": "remove",
+    "breaks": {
+      "closing-why": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.why",
+    "change": { "set": "" },
+    "breaks": {
+      "closing-why": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.why",
+    "change": { "set": "  " },
+    "breaks": {
+      "closing-why": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.why",
+    "change": { "set": 7 },
+    "breaks": {
+      "closing-why": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.why",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "closing-why": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plans/work-plan-1.md",
+    "part": "closed.why",
+    "change": { "set": "A text" },
+    "breaks": {
+      "closing-why": { "severity": "error", "places": ["alpha/work-plans/work-plan-1.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.reconsider_when",
+    "change": "remove",
+    "breaks": {
+      "closing-reconsider-when": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.reconsider_when",
+    "change": { "set": "" },
+    "breaks": {
+      "closing-reconsider-when": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.reconsider_when",
+    "change": { "set": "  " },
+    "breaks": {
+      "closing-reconsider-when": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.reconsider_when",
+    "change": { "set": 7 },
+    "breaks": {
+      "closing-reconsider-when": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "beta/work-plans/work-plan-9.md",
+    "part": "closed.reconsider_when",
+    "change": { "set": ["one text", "another text"] },
+    "breaks": {
+      "closing-reconsider-when": { "severity": "error", "places": ["beta/work-plans/work-plan-9.md [closed]"] }
+    }
+  },
+  {
+    "file": "alpha/work-plans/work-plan-1.md",
+    "part": "closed.reconsider_when",
+    "change": { "set": "A text" },
+    "breaks": {
+      "closing-reconsider-when": { "severity": "error", "places": ["alpha/work-plans/work-plan-1.md [closed]"] }
     }
   }
 ]
