@@ -1,6 +1,6 @@
 # Graduate: steps 9 and 10, fitness pressure and the practice exchange
 
-Part of [the `graduate` skill](../SKILL.md). Read this at step 9, when a file is in the soft, hard or critical zone, when fitness pressure remains after a layer is processed, or at closure; and at step 10, when the practice box holds incoming or outgoing files.
+Part of [the `graduate` skill](../SKILL.md). Read this at step 9, when a file is in the soft, hard or critical zone, when fitness pressure remains after a layer is processed, or at closure; and at step 10, when the practice box holds incoming files or Practice substance is to go out.
 
 The core's section on learning preservation is the **per-write rule**: it governs the moment of
 individual capture or graduation. The companion **layer-orchestration
@@ -43,8 +43,8 @@ not full of substance to remove, it is full of substance to graduate.
    caught up. Reaching for "delete some lines" first is the
    failure mode this discipline forbids. Refusing to write or distil useful
    learning in order to keep fitness green is the companion failure. Run
-   `pnpm practice:fitness` (or `pnpm practice:fitness:informational` for a
-   non-blocking report). The validator discovers every live markdown file
+   `pnpm practice:fitness`; in every mode it only reports, and exits 0
+   whatever it finds (ADR-144 §Exit code semantics). The validator discovers every live markdown file
    that declares fitness or lifecycle metadata in YAML frontmatter, excluding
    archives, backups, and incoming practice boxes. Every declared metric
    lands in one of four zones:
@@ -55,7 +55,7 @@ not full of substance to remove, it is full of substance to graduate.
      `hard limit × CRITICAL_RATIO` (1.5). Preserve learning first, then
      remediate before consolidation closure, open an explicit remediation
      lane. Do not roll back or suppress
-     the learning to make the gate green.
+     the learning to soften the report.
    - `critical` ("loop failure signal"): above `hard limit × CRITICAL_RATIO`.
      Stop routine work and open a remediation lane — see ADR-144 §Loop
      Health. Critical is a loop-health alarm, not permission to delete or
@@ -87,8 +87,9 @@ not full of substance to remove, it is full of substance to graduate.
 
    For any file in `critical`, also run the short three-question post-mortem from ADR-144 §Loop Health: why the earlier zones did not fire, whether the hard limit is set correctly for the file's role, and whether the file is a symptom of a missing graduation (ADR, governance doc, README) elsewhere. Record the answers in the consolidation output.
 
-   At consolidation closure, run `pnpm practice:fitness:strict-hard` to
-   expose unresolved hard or critical pressure. If the command fails because
+   At consolidation closure, run `pnpm practice:fitness:strict-hard` and read
+   its report for unresolved hard or critical pressure: the exit code is 0
+   either way. If the pressure is there because
    knowledge was preserved correctly, do not undo the knowledge. Closure
    still needs a concrete disposition: remediate now, open an explicit
    remediation lane with acceptance criteria. Changes to fitness thresholds are self-documenting
@@ -98,14 +99,14 @@ not full of substance to remove, it is full of substance to graduate.
 
     **Incoming**: If `.agent/practice-core/incoming/` contains files, follow the integration flow in `.agent/practice-core/practice-lineage.md`. **Practice evolution is not linear** — an incoming Practice can be behind in some areas and ahead in others. Never dismiss an incoming as "stale" because one file or section is older than the current version. Compare bidirectionally, file by file and section by section. Key steps: (a) check the provenance chain in the YAML frontmatter; (b) compare across the full Practice system bidirectionally — including `practice-core/decision-records/` (PDRs and PDRs with `pdr_kind: pattern`), which is the first-class Core decision surface per PDR-007; (c) apply the three-part bar (validated by real work? prevents recurring mistakes? stable?); (d) present specific proposals to the user; (e) clear the box only after integration is complete and user-approved. Do not clear the box unilaterally. If distilled.md entries have matured into meta-principles about the Practice itself, they may graduate to a dedicated PDR in `.agent/practice-core/decision-records/` (or `practice.md` §Meta-Principles when intrinsic to the Practice's structure).
 
-    **Outgoing**: PDR-007 narrowed `.agent/practice-context/outgoing/` to **ephemeral exchange only** — transient sender→receiver notes that expire after integration. Substance with durable value has four proper homes:
+    **Outgoing**: the `.agent/practice-context/` surface is retired (PDR-007 and PDR-024, amendments of 2026-04-29). Outbound substance goes to its home by shape:
 
-    - **Portable Practice governance** (review/planning/consolidation/etc. discipline) → PDR in `practice-core/decision-records/` (travels with Core; no outgoing copy needed).
+    - **Portable Practice governance** (review/planning/consolidation/etc. discipline) → PDR in `practice-core/decision-records/` (travels with Core).
     - **General abstract patterns** (ecosystem-agnostic, ≥2 instance synthesis) → PDR with `pdr_kind: pattern` in `practice-core/decision-records/` (travels with Core; authored fresh via synthesis).
     - **Host-local reference material** (platform-specific notes, ecosystem-specific examples, scripts) → `.agent/reference/` (host-local; does not travel).
-    - **Ephemeral exchange context** (framing notes, short-lived write-back packs targeted at a specific receiver) → `.agent/practice-context/outgoing/`.
+    - **Exploratory material** → `.agent/research/`.
 
-    At consolidation, any `outgoing/` file whose substance exists nowhere else is a **defect** (per PDR-007): it must promote to one of the three durable homes or be deleted as a staging artefact that never graduated. New insights from completed work route to the appropriate home by substance shape, not by legacy "put it in outgoing" habit.
+    At consolidation, any file but the README in `.agent/practice-context/outgoing/` is homed by this list, or removed when it holds nothing useful. New insights from completed work route to the appropriate home by substance shape, not by legacy "put it in outgoing" habit.
 
     Practice Core structural changes (new Core directories, changes to the contract) are proposed as PDRs against the Core contract, with user approval.
 
